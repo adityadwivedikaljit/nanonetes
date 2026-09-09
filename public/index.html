@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanonetes — Behavioural sampling for psychology &amp; neuroscience</title>
+<meta name="description" content="Browser-based psychometric batteries and classic laboratory tasks — timed in milliseconds, exported as clean data. Home of seventeen live clinical practices at their own nanonetes.com addresses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C7C78'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23F5F5F1' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/brand/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <a class="wordmark" href="/">nanonetes</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="#instrument">Instrument</a>
+    <a href="#battery">Battery</a>
+    <a href="#network">Network</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Behaviour,<br>sampled.</h1>
+      <p class="lede">Nanonetes is a behavioural-sampling instrument for psychology and
+      neuroscience — open psychometric batteries and classic laboratory tasks, run in the
+      browser, timed in milliseconds, exported as clean data.</p>
+      <div class="hero-actions">
+        <a class="btn solid" href="#demo" id="cta-demo">Run the Stroop block</a>
+        <a class="btn ghost" href="#network">See the seventeen practices</a>
+      </div>
+      <p class="fineprint">The demo is the real instrument — it runs entirely in this page.
+      Nothing is uploaded.</p>
+    </div>
+
+    <aside class="panel" id="demo" aria-label="Stroop demonstration instrument">
+      <div class="panel-chrome">
+        <span class="chrome-name">Stroop · demo block</span>
+        <span class="chrome-count" id="trial-count">24 trials</span>
+      </div>
+
+      <div class="panel-stage">
+        <div class="state state-idle" id="state-idle">
+          <p class="stage-note">Respond to the <strong>ink colour</strong>,<br>not the word.</p>
+          <button class="pbtn" id="start-btn" type="button">Start · 24 trials</button>
+          <p class="stage-hint">keys <kbd>R</kbd> <kbd>G</kbd> <kbd>B</kbd> <kbd>Y</kbd> or tap</p>
+        </div>
+
+        <div class="state state-trial" id="state-trial" hidden>
+          <div class="fixation" id="fixation" aria-hidden="true">+</div>
+          <div class="stimulus" id="stimulus" aria-hidden="true"></div>
+        </div>
+
+        <div class="state state-summary" id="state-summary" hidden>
+          <p class="stage-note">Your Stroop effect</p>
+          <p class="cost" id="cost-value">—</p>
+          <dl class="summary-rows">
+            <div><dt>Congruent</dt><dd id="sum-con">—</dd></div>
+            <div><dt>Incongruent</dt><dd id="sum-inc">—</dd></div>
+            <div><dt>Accuracy</dt><dd id="sum-acc">—</dd></div>
+          </dl>
+          <p class="stage-hint" id="sum-note"></p>
+          <button class="pbtn" id="again-btn" type="button">Run again</button>
+        </div>
+      </div>
+
+      <div class="panel-readout">
+        <div class="readout"><span class="ro-label">RT</span><span class="ro-value" id="rt-now">—</span></div>
+        <div class="readout"><span class="ro-label">Acc</span><span class="ro-value" id="acc-now">—</span></div>
+        <div class="spark" id="spark" aria-hidden="true"></div>
+      </div>
+
+      <div class="panel-responses" id="response-row">
+        <button class="rbtn" type="button" data-ink="red" disabled><i style="background:var(--stim-red)"></i>Red<kbd>R</kbd></button>
+        <button class="rbtn" type="button" data-ink="green" disabled><i style="background:var(--stim-green)"></i>Green<kbd>G</kbd></button>
+        <button class="rbtn" type="button" data-ink="blue" disabled><i style="background:var(--stim-blue)"></i>Blue<kbd>B</kbd></button>
+        <button class="rbtn" type="button" data-ink="yellow" disabled><i style="background:var(--stim-yellow)"></i>Yellow<kbd>Y</kbd></button>
+      </div>
+
+      <p class="visually-hidden" role="status" aria-live="polite" id="live-status"></p>
+    </aside>
+  </section>
+
+  <section class="prose-section" id="instrument">
+    <h2>One instrument, three promises</h2>
+    <div class="promises">
+      <div class="promise">
+        <h3>Runs in the browser</h3>
+        <p>No installs, no lab licence, no app store. A participant opens a link, the
+        instrument loads, the trial clock starts. Timing is anchored to the display
+        refresh, and every keystroke is timestamped against it.</p>
+      </div>
+      <div class="promise">
+        <h3>Open instruments, open lineage</h3>
+        <p>Our tasks reimplement the classics of the open literature with parameters
+        documented like reagents. Where open ecosystems exist — PsyToolkit, jsPsych,
+        PEBL, lab.js — we speak their dialect, so a battery can move in or out.</p>
+      </div>
+      <div class="promise">
+        <h3>Sampling, not snapshots</h3>
+        <p>A questionnaire is a photograph; behaviour is a climate. Nanonetes schedules
+        repeated measurement — full batteries, micro-tasks, momentary checks — so a
+        participant becomes a time series, and a time series can be analysed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="battery-section" id="battery">
+    <div class="battery-head">
+      <h2>The battery</h2>
+      <p>Instruments on the bench and on the roadmap. Everything ships as a
+      browser task with documented parameters and a CSV export; the Stroop block
+      above is live now, in this page.</p>
+    </div>
+    <table class="battery-table">
+      <thead>
+        <tr><th scope="col">Instrument</th><th scope="col">Measures</th><th scope="col">Session</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr class="group"><th colspan="4" scope="rowgroup">Attention &amp; cognitive control</th></tr>
+        <tr><td>Stroop</td><td>Selective attention, interference control</td><td>3 min</td><td><a href="#demo">live — playing above</a></td></tr>
+        <tr><td>Eriksen flanker</td><td>Conflict monitoring</td><td>4 min</td><td>in development</td></tr>
+        <tr><td>Go / No-Go</td><td>Response inhibition</td><td>5 min</td><td>in development</td></tr>
+        <tr><td>Stop-signal task</td><td>Inhibitory control, SSRT</td><td>8 min</td><td>planned</td></tr>
+        <tr><td>Task switching</td><td>Cognitive flexibility</td><td>6 min</td><td>planned</td></tr>
+
+        <tr class="group"><th colspan="4" scope="rowgroup">Working memory &amp; speed</th></tr>
+        <tr><td>N-back (1–3)</td><td>Working memory updating</td><td>6 min</td><td>in development</td></tr>
+        <tr><td>Digit span, fwd / bwd</td><td>Verbal working memory</td><td>5 min</td><td>in development</td></tr>
+        <tr><td>Corsi block tapping</td><td>Visuospatial working memory</td><td>4 min</td><td>planned</td></tr>
+        <tr><td>Simple &amp; choice RT</td><td>Processing speed</td><td>3 min</td><td>in development</td></tr>
+        <tr><td>Symbol–digit modalities</td><td>Perceptual speed, attention</td><td>5 min</td><td>planned</td></tr>
+
+        <tr class="group"><th colspan="4" scope="rowgroup">Decision-making &amp; risk</th></tr>
+        <tr><td>Iowa gambling task</td><td>Affective decision-making</td><td>10 min</td><td>planned</td></tr>
+        <tr><td>Delay discounting</td><td>Impulsivity, temporal preference</td><td>5 min</td><td>planned</td></tr>
+        <tr><td>Balloon analogue risk</td><td>Risk-taking behaviour</td><td>5 min</td><td>planned</td></tr>
+        <tr><td>Implicit association test</td><td>Automatic associations</td><td>5 min</td><td>planned</td></tr>
+
+        <tr class="group"><th colspan="4" scope="rowgroup">Self-report scales</th></tr>
+        <tr><td>PHQ-9</td><td>Depression screening</td><td>2 min</td><td>in development</td></tr>
+        <tr><td>GAD-7</td><td>Anxiety screening</td><td>2 min</td><td>in development</td></tr>
+        <tr><td>PSS-10</td><td>Perceived stress</td><td>2 min</td><td>planned</td></tr>
+        <tr><td>WHO-5</td><td>Wellbeing index</td><td>1 min</td><td>planned</td></tr>
+        <tr><td>STAI-6</td><td>State anxiety</td><td>2 min</td><td>planned</td></tr>
+      </tbody>
+    </table>
+    <p class="battery-foot">Peripheral signals ride the same sampling timeline: webcam-based
+    pupillometry first, OpenBCI-class EEG on the roadmap. Batteries import and export in
+    the dialects of the open ecosystems — PsyToolkit, jsPsych, PEBL, lab.js, PCIbex.</p>
+  </section>
+
+  <section class="network-section" id="network">
+    <div class="network-head">
+      <h2>Seventeen rooms already open</h2>
+      <p>Every practice on the network gets its own address — a full site designed,
+      written and hosted for the clinician, at <em>their-name</em>.nanonetes.com.
+      Patients book through the clinician's own line; we handle everything behind it.
+      These are live now:</p>
+    </div>
+    <ul class="roster" id="roster-list"></ul>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2>Three ways in</h2>
+    <div class="ways">
+      <div class="way"><h3>Clinicians</h3><p>Your practice at your-name.nanonetes.com — designed, written, hosted — live within the week.</p></div>
+      <div class="way"><h3>Laboratories</h3><p>Bring a battery. We put it in the browser, run your participants, and hand you the CSV.</p></div>
+      <div class="way"><h3>Investors</h3><p>We are raising a pre-seed round to build the sampling layer for behavioural science.</p></div>
+    </div>
+    <a class="btn solid" href="mailto:dwikaljit@gmail.com?subject=Nanonetes">Write to Nanonetes</a>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>nanonetes — behavioural sampling, psychological + neuroscientific · Lucknow–NCR, India</span>
+  <span>© 2026 · nanonetes.com</span>
+</footer>
+
+<script src="assets/brand/stroop.js"></script>
+<script src="assets/brand/roster.js"></script>
+</body>
+</html>

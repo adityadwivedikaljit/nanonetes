@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ================================================================
+       AAROHAN MENTAL HEALTH — bespoke website for Dr. Aprajita Khanna
+       Concept: "Aarohan" (आरोहण) = the ascent. A warm, premium clinic
+       brand built on rising-sun arcs, arches and terracotta light.
+
+       FACTS POLICY — everything verifiable is sourced from her public
+       listings (links inline). Anything marked .sample is placeholder
+       content to be replaced/confirmed with Dr. Khanna before going
+       live. No invented fees, reviews or credentials. See README.md.
+       ================================================================ -->
+  <title>Aarohan Mental Health — Dr. Aprajita Khanna, Clinical Psychologist (RCI), Sector 31 Noida</title>
+  <meta name="description" content="Dr. Aprajita Khanna (PhD) — RCI-registered clinical psychologist and family counselor. Evidence-based therapy (CBT, DBT, ACT) for children, adolescents, adults and families at Aarohan, Sector 31, Noida, and online." />
+  <meta property="og:title" content="Aarohan Mental Health — Dr. Aprajita Khanna" />
+  <meta property="og:description" content="Every ascent begins with one honest conversation. Therapy for children, teens, adults and families in Noida and online." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FAF4E9" />
+
+  <!-- Type: Spectral (display serif) + Albert Sans (humanist sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <!-- ============ HEADER — warm ivory bar, sun wordmark ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <span class="brand-glyph" aria-hidden="true">
+          <!-- rising sun over the horizon -->
+          <svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M11 30a11 11 0 0 1 22 0"/>
+            <path d="M22 10v-4M33.5 18.5l4-4M10.5 18.5l-4-4M36 30h4M4 30h4"/>
+            <path d="M8 35.5h28" stroke-width="2.2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Aarohan</strong>
+          <small>Dr. Aprajita Khanna · Clinical Psychologist (RCI)</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="#home"      data-nav="home"      class="nav-link active">Home</a>
+        <a href="#about"     data-nav="about"     class="nav-link">About</a>
+        <a href="#approach"  data-nav="approach"  class="nav-link">Approach</a>
+        <a href="#services"  data-nav="services"  class="nav-link">Services</a>
+        <a href="#stories"   data-nav="stories"   class="nav-link">Stories</a>
+        <a href="#faq"       data-nav="faq"       class="nav-link">FAQ</a>
+        <a href="#visit"     data-nav="visit"     class="nav-link">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Light / dark">
+          <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#visit" data-nav="visit">Book a session</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ================================================================
+         PAGE 1 · HOME — the rising-arc hero
+         ================================================================ -->
+    <section class="view active" id="view-home" data-view="home" aria-label="Home">
+      <div class="hero">
+        <div class="hero-sky" aria-hidden="true">
+          <div class="arc arc-1"></div><div class="arc arc-2"></div><div class="arc arc-3"></div>
+        </div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Aarohan Mental Health Clinic · Sector 31, Noida</p>
+            <h1>Every ascent begins with <em>one honest conversation.</em></h1>
+            <p class="lead">
+              Dr. Aprajita Khanna (PhD) is an RCI-registered clinical psychologist and family
+              counselor helping children, adolescents, adults and families climb out of hard
+              seasons — through structured, evidence-based care, in Noida and online.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#visit" data-nav="visit">Book a session</a>
+              <a class="btn btn-ghost" href="#approach" data-nav="approach">See how I work
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <ul class="hero-trust">
+              <li><strong>RCI-registered</strong><span>clinical psychologist</span></li>
+              <li><strong>CBT · DBT · ACT</strong><span>evidence-based methods</span></li>
+              <li><strong>₹2,500</strong><span>consultation
+                <a class="src" href="https://www.practo.com/delhi/doctor/aprajita-dixit-psychologist" target="_blank" rel="noopener" title="As listed on Practo">· as listed&nbsp;↗</a></span></li>
+            </ul>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <!-- arch-framed portrait slot (client photo to be added with consent) -->
+            <figure class="arch-frame arch-photo">
+              <div class="arch-inner">
+                <img src="assets/workshop.jpg" alt="Dr. Aprajita Khanna leading a training workshop for psychologists — from her own programmes" width="960" height="720" />
+              </div>
+              <figcaption>Dr. Khanna, mid-workshop <a class="src" href="https://draprajitakhanna.com" target="_blank" rel="noopener" title="from her own website">↗</a></figcaption>
+            </figure>
+              <div class="arch-sun"></div>
+            </div>
+            <div class="float-chip chip-1">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.6-9.5-9C.9 8.7 2.6 5 6 5c2 0 3.2 1 4 2.1C11.8 6 13 5 15 5c3.4 0 5.1 3.7 3.5 7-2.5 4.4-6.5 9-6.5 9z"/></svg>
+              <div><strong>Founder &amp; Director</strong><span>Aarohan, Sector 31</span></div>
+            </div>
+            <div class="float-chip chip-2">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div><strong>Also serving as</strong><span>consultant, Richmond Fellowship Society (India)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-hill" aria-hidden="true"></div>
+      </div>
+
+      <!-- trust ribbon -->
+      <div class="ribbon" aria-label="Practice credentials">
+        <div class="wrap ribbon-grid">
+          <div class="ribbon-item"><strong>RCI</strong><span>Registered clinical psychologist</span></div>
+          <div class="ribbon-item"><strong>PhD</strong><span>Clinical psychology</span></div>
+          <div class="ribbon-item"><strong>All ages</strong><span>Child · teen · adult · family</span></div>
+          <div class="ribbon-item"><strong>3 modes</strong><span>In-clinic · video · phone</span></div>
+        </div>
+      </div>
+
+      <!-- who I walk with -->
+      <section class="sect" aria-labelledby="walk-h">
+        <div class="wrap">
+          <p class="kicker">Who I walk with</p>
+          <h2 class="h2" id="walk-h">A practice for every age of the family</h2>
+          <p class="sub">Different seasons of life ask for different kinds of care. Choose where you're starting from — the services page opens on your footing.</p>
+          <div class="aud-grid">
+            <a class="aud-card" href="#services" data-nav="services" data-jump="child">
+              <span class="aud-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-5 5-7 8-7s6.5 2 8 7"/></svg></span>
+              <strong>Children · 5–12</strong>
+              <span>Big feelings, school worries, attention and behaviour — understood, not managed away.</span>
+              <em class="aud-go">Begin for a child →</em>
+            </a>
+            <a class="aud-card" href="#services" data-nav="services" data-jump="teen">
+              <span class="aud-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M17 18c0-3 1-5 3-7l-4-2a6 6 0 0 0-12 0c0 4 2 6 2 9"/><path d="M9 13a3 3 0 0 0 6 0"/><circle cx="9.5" cy="8" r=".5"/><circle cx="14.5" cy="8" r=".5"/></svg></span>
+              <strong>Adolescents · 13–19</strong>
+              <span>Exam pressure, identity, screens, silence at the dinner table — a room where a teen talks.</span>
+              <em class="aud-go">Begin for a teen →</em>
+            </a>
+            <a class="aud-card" href="#services" data-nav="services" data-jump="adult">
+              <span class="aud-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-4.5 4.5-6 7-6s5.5 1.5 7 6"/></svg></span>
+              <strong>Adults</strong>
+              <span>Anxiety, low mood, burnout and the patterns that keep returning — worked through, properly.</span>
+              <em class="aud-go">Begin for yourself →</em>
+            </a>
+            <a class="aud-card" href="#services" data-nav="services" data-jump="family">
+              <span class="aud-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="10.5" r="2.5"/><path d="M3 19c1-3.5 3-5 5-5s4 1.5 5 5M14.5 17c.7-2.3 2-3.5 4-3.5s3 1.2 3.5 3.5"/></svg></span>
+              <strong>Parents &amp; families</strong>
+              <span>Communication that has frayed, conflict that loops — repaired together, with structure.</span>
+              <em class="aud-go">Begin together →</em>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- approach preview: numbered ascent steps -->
+      <section class="sect sect-tint" aria-labelledby="climb-h">
+        <div class="wrap">
+          <p class="kicker">The climb, in three steps</p>
+          <h2 class="h2" id="climb-h">A quieter kind of progress</h2>
+          <div class="steps">
+            <article class="step reveal">
+              <span class="step-no">01</span>
+              <div class="step-hill" aria-hidden="true"></div>
+              <h3>Understand</h3>
+              <p>The first sessions are careful listening — history, context, and where the strain actually began. For a child, this includes parents; for a couple, both voices.</p>
+            </article>
+            <article class="step reveal">
+              <span class="step-no">02</span>
+              <div class="step-hill" aria-hidden="true"></div>
+              <h3>Map</h3>
+              <p>Together we name the pattern out loud — the trigger, the thought, the reaction. Where helpful, validated psychometric assessments add real clarity, not guesswork.</p>
+            </article>
+            <article class="step reveal">
+              <span class="step-no">03</span>
+              <div class="step-hill" aria-hidden="true"></div>
+              <h3>Practice</h3>
+              <p>CBT, DBT or ACT skills, fitted to age and life, rehearsed between sessions. Progress is measured in ordinary days that get easier — not in jargon.</p>
+            </article>
+          </div>
+          <div class="center-row">
+            <a class="btn btn-ghost" href="#approach" data-nav="approach">The methods, in detail →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- clinic glimpse -->
+      <section class="sect" aria-labelledby="clinic-h">
+        <div class="wrap clinic-grid">
+          <div class="clinic-art">
+            <figure class="clinic-photo reveal">
+              <div class="ph-frame">
+                <img src="assets/art-sunrise-impression.jpg" alt="Claude Monet, Impression, Sunrise — the harbour at dawn, light held in moving water" loading="lazy"  />
+              </div>
+              <figcaption><span>the register the clinic keeps —</span> light, quiet, unhurried — Claude Monet · <em>Monet</em> · public domain <a class="src" href="https://commons.wikimedia.org/wiki/File%3AMonet_-_Impression%2C_Sunrise.jpg" target="_blank" rel="noopener" title="source: Wikimedia Commons">↗</a></figcaption>
+            </figure>
+          </div>
+          <div class="clinic-copy">
+            <p class="kicker">The clinic</p>
+            <h2 class="h2" id="clinic-h">Aarohan, Sector 31 — a calm address for hard days</h2>
+            <p class="sub">
+              A dedicated mental-health clinic in the heart of Noida, designed to feel nothing like a
+              hospital queue — a waiting space you wouldn't mind sitting in, and rooms where
+              a child can be a child. Consultations run in person, over video, or by phone.
+            </p>
+            <ul class="clinic-facts">
+              <li><span>Address</span><strong>Aarohan Mental Health Clinic, Sector 31, Noida</strong></li>
+              <li><span>Hours</span><strong>Mon–Sat <mark class="sample">confirm timings</mark></strong></li>
+              <li><span>Consultation</span><strong>₹2,500
+                <a class="src" href="https://www.practo.com/delhi/doctor/aprajita-dixit-psychologist" target="_blank" rel="noopener">as listed on Practo ↗</a></strong></li>
+            </ul>
+            <a class="btn btn-primary" href="#visit" data-nav="visit">Plan your first visit</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- stories preview -->
+      <section class="sect sect-tint" aria-labelledby="st-h">
+        <div class="wrap">
+          <p class="kicker">In their words</p>
+          <h2 class="h2" id="st-h">Families who found their footing</h2>
+          <div class="story-strip">
+            <article class="story-card sample-card">
+              <span class="sample" title="Placeholder — replace with a real, linked client quote">sample</span>
+              <p>“The first session felt like being handed a map after months of wandering in the dark.”</p>
+              <footer><cite>— a parent, Sector 31 <em>(placeholder quote)</em></cite></footer>
+            </article>
+            <article class="story-card sample-card">
+              <span class="sample" title="Placeholder — replace with a real, linked client quote">sample</span>
+              <p>“We came in barely speaking to our son. We left with words that worked.”</p>
+              <footer><cite>— couple, Noida <em>(placeholder quote)</em></cite></footer>
+            </article>
+          </div>
+          <p class="tiny-note">
+            Aarohan's public ratings live on independent platforms —
+            <a href="https://www.practo.com/noida/clinic/aarohan-mental-health-clinic-sector-31/psychotherapist-ps-115" target="_blank" rel="noopener">Aarohan on Practo ↗</a> ·
+            <a href="https://www.justdial.com/Noida/Psychotherapy-Doctors-in-Noida-Sector-49/nct-10941604/page-2" target="_blank" rel="noopener">Justdial listing ↗</a>.
+            Nothing on this page invents a client's words.
+          </p>
+          <div class="center-row"><a class="btn btn-ghost" href="#stories" data-nav="stories">Read more →</a></div>
+        </div>
+      </section>
+
+      <!-- big CTA -->
+      <section class="cta-band" aria-label="Book a session">
+        <div class="wrap cta-inner">
+          <div class="cta-sun" aria-hidden="true"></div>
+          <h2>The hardest step is the phone call.<br/>You've already taken the others.</h2>
+          <p>Book a session with Dr. Khanna at Aarohan — in Sector 31, over video, or by phone.</p>
+          <div class="hero-cta">
+            <a class="btn btn-light" href="#visit" data-nav="visit">Book a session</a>
+            <a class="btn btn-outline" href="https://wa.me/917799086233?text=Hello%20Dr.%20Khanna%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20Aarohan." target="_blank" rel="noopener">WhatsApp directly ↗</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         PAGE 2 · ABOUT — the clinician behind Aarohan
+         ================================================================ -->
+    <section class="view" id="view-about" data-view="about" aria-label="About Dr. Aprajita Khanna">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="kicker">About</p>
+          <h1 class="h1">The clinician behind <em>Aarohan</em></h1>
+          <p class="page-lead">Clinical psychologist, family counselor, trainer — and a firm believer that good therapy is structured, warm, and measurable.</p>
+        </div>
+      </header>
+
+      <div class="wrap about-grid">
+        <div class="about-narr">
+          <p class="drop">Dr. Aprajita Khanna is an RCI-registered clinical psychologist, counseling psychologist and family counselor with a doctorate in psychology. She is the founder and director of <strong>Aarohan Mental Health Clinic</strong> in Sector 31, Noida, where she leads a practice built around one idea: mental-health care for children, adolescents, adults and families should be both <em>evidence-based</em> and <em>deeply human</em>.</p>
+          <p>Her clinical work draws on structured, research-backed methods — cognitive behavioural therapy (CBT), dialectical behaviour therapy (DBT) and acceptance &amp; commitment therapy (ACT) — alongside formal psychometric assessment for children and adults. She is known in particular for her work in child and adolescent mental health, psychotherapy and family counselling.</p>
+          <p>Beyond the clinic, Dr. Khanna serves as a consultant clinical psychologist with <strong>The Richmond Fellowship Society (India)</strong> in Delhi, and trains fellow professionals — her workshops for psychologists and educators come with structured toolkits and scoring manuals. Aarohan, fittingly, is a Hindi word: <em>the ascent</em>.</p>
+
+          <figure class="pullquote sample-card">
+            <span class="sample" title="Placeholder — ask Dr. Khanna for a line she'd stand behind">sample</span>
+            <blockquote>“<em>Placeholder — replace with Dr. Khanna's own one-line philosophy, in her words.</em>”</blockquote>
+            <figcaption>— Dr. Aprajita Khanna</figcaption>
+          </figure>
+        </div>
+
+        <aside class="ledger" aria-label="Credentials and public profiles">
+          <h2 class="ledger-h">Credentials &amp; record</h2>
+          <ul class="ledger-list">
+            <li><span>Registration</span><strong>RCI-registered clinical psychologist</strong></li>
+            <li><span>Doctorate</span><strong>PhD, psychology</strong></li>
+            <li><span>Methods</span><strong>CBT · DBT · ACT · psychometrics</strong></li>
+            <li><span>Focus</span><strong>Child &amp; adolescent · adults · families</strong></li>
+            <li><span>Clinic</span><strong>Founder &amp; director, Aarohan (Sector 31, Noida)</strong></li>
+            <li><span>Consulting</span><strong>The Richmond Fellowship Society (India)</strong></li>
+          </ul>
+          <h2 class="ledger-h">Public profiles</h2>
+          <ul class="link-list">
+            <li><a href="https://www.practo.com/delhi/doctor/aprajita-dixit-psychologist" target="_blank" rel="noopener">Practo profile ↗</a><small>fees &amp; appointment booking</small></li>
+            <li><a href="https://www.practo.com/noida/clinic/aarohan-mental-health-clinic-sector-31/psychotherapist-ps-115" target="_blank" rel="noopener">Aarohan clinic on Practo ↗</a><small>clinic listing</small></li>
+            <li><a href="https://www.instagram.com/draprajitakhanna" target="_blank" rel="noopener">Instagram ↗</a><small>@draprajitakhanna</small></li>
+            <li><a href="https://in.linkedin.com/in/dr-aprajita-khanna-7a277159" target="_blank" rel="noopener">LinkedIn ↗</a><small>professional record</small></li>
+            <li><a href="https://www.docindia.org/doctors/noida/dr-aprajita-dixit-psychologist" target="_blank" rel="noopener">DocIndia profile ↗</a><small>independent listing</small></li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- photo band: real moments from her own practice & training work -->
+      <div class="wrap photo-band">
+        <figure class="pb-item reveal">
+          <img src="assets/workshop.jpg" alt="Dr. Aprajita Khanna leading a group workshop — participants seated in discussion in a bright room" loading="lazy" width="960" height="720" />
+          <figcaption><strong>In training</strong><span>her workshops for psychologists &amp; educators <a class="src" href="https://draprajitakhanna.com" target="_blank" rel="noopener" title="From her own website">↗</a></span></figcaption>
+        </figure>
+        <figure class="pb-item reveal">
+          <img src="assets/workshop2.jpg" alt="A counselling skills session in progress at a workshop" loading="lazy" width="853" height="568" />
+          <figcaption><strong>In session</strong><span>structured toolkits, scoring manuals, real practice <a class="src" href="https://draprajitakhanna.com" target="_blank" rel="noopener" title="From her own website">↗</a></span></figcaption>
+        </figure>
+        <figure class="pb-item reveal">
+          <img src="assets/art-wheat-field.jpg" alt="Vincent van Gogh, Wheat Field with Cypresses — open sky and breathing room" loading="lazy"  />
+          <figcaption><strong>The climb</strong><span>every ascent begins in a calm clearing — Vincent Van Gogh, <em>Vincent van Gogh</em> · public domain <a class="src" href="https://commons.wikimedia.org/wiki/File%3AVincent_van_Gogh_-_Wheat_Field_with_Cypresses_%28National_Gallery_version%29.jpg" target="_blank" rel="noopener">↗</a> <em class="smp">illustrative</em></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 3 · APPROACH — CBT / DBT / ACT / assessment
+         ================================================================ -->
+    <section class="view" id="view-approach" data-view="approach" aria-label="Approach and methods">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="kicker">Approach</p>
+          <h1 class="h1">Methods with evidence behind the name</h1>
+          <p class="page-lead">Dr. Khanna's practice is built on therapies with a research base — chosen and fitted to the person in the room, never the other way round.</p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="method-grid">
+          <article class="method-card reveal">
+            <header><span class="method-tag">CBT</span><h2>Cognitive Behavioural Therapy</h2></header>
+            <p>The most widely researched talk therapy. You learn to catch the thought patterns that fuel distress, test them against reality, and rehearse healthier responses — with homework, charts and visible progress. Especially effective for anxiety, low mood and exam stress.</p>
+            <footer>Best fit: anxiety · depression · intrusive thoughts</footer>
+          </article>
+          <article class="method-card reveal">
+            <header><span class="method-tag">DBT</span><h2>Dialectical Behaviour Therapy</h2></header>
+            <p>Skills for storms: emotional regulation, distress tolerance, and steadier relationships. DBT teaches that two things can be true at once — you accept yourself <em>and</em> you work to change. Structured modules make the skills learnable and concrete.</p>
+            <footer>Best fit: emotion storms · self-harm urges · unstable relationships</footer>
+          </article>
+          <article class="method-card reveal">
+            <header><span class="method-tag">ACT</span><h2>Acceptance &amp; Commitment Therapy</h2></header>
+            <p>Rather than fighting difficult feelings, ACT builds the capacity to hold them while moving toward what you actually value. Clients leave with a compass, not just comfort — a direction for the days when motivation runs dry.</p>
+            <footer>Best fit: life transitions · chronic stress · values work</footer>
+          </article>
+          <article class="method-card reveal">
+            <header><span class="method-tag">Δ</span><h2>Psychometric Assessment</h2></header>
+            <p>Standardised, validated testing — for IQ and learning profiles, ADHD, personality and clinical symptom scales. Dr. Khanna is a certified psychometrician; reports are written to be understood by parents and schools, not just clinicians.</p>
+            <footer>Best fit: diagnostic clarity · school &amp; board accommodations</footer>
+          </article>
+        </div>
+
+        <figure class="approach-band reveal">
+          <img src="assets/art-wheat-field.jpg" alt="Vincent van Gogh, Wheat Field with Cypresses — open sky and breathing room" loading="lazy" />
+          <figcaption>evidence-based, and unhurried — the two are not opposites — Vincent Van Gogh · <em>Vincent van Gogh</em> · public domain <a class="src" href="https://commons.wikimedia.org/wiki/File%3AVincent_van_Gogh_-_Wheat_Field_with_Cypresses_%28National_Gallery_version%29.jpg" target="_blank" rel="noopener" title="source: Wikimedia Commons">↗</a></figcaption>
+        </figure>
+
+        <div class="first-session" aria-labelledby="fs-h">
+          <h2 id="fs-h">What the first session actually looks like</h2>
+          <ol class="fs-list">
+            <li><strong>A soft landing.</strong><span>You arrive to a calm waiting space, not a queue. For children, the first minutes are often spent just drawing.</span></li>
+            <li><strong>A long listen.</strong><span>Dr. Khanna gathers history — school, family, sleep, appetite, what's been tried. Questions, never interrogation.</span></li>
+            <li><strong>A shared plan.</strong><span>You leave knowing the working hypothesis, the method proposed, and what progress will look like in your ordinary week.</span></li>
+          </ol>
+          <p class="conf-note">Everything shared in session is confidential within the limits Indian law requires — discussed plainly at the start, including how teen privacy works with parents.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 4 · SERVICES — audience switcher + fee card
+         ================================================================ -->
+    <section class="view" id="view-services" data-view="services" aria-label="Services">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="kicker">Services</p>
+          <h1 class="h1">Support for every age, at Aarohan</h1>
+          <p class="page-lead">Pick the footing you're starting from — the page reshapes around it.</p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <!-- signature interaction: the audience switcher -->
+        <div class="aud-switch" role="tablist" aria-label="Choose who the support is for">
+          <button role="tab" class="aud-tab" data-aud="child"  aria-selected="true">Children 5–12</button>
+          <button role="tab" class="aud-tab" data-aud="teen"  aria-selected="false">Teens 13–19</button>
+          <button role="tab" class="aud-tab" data-aud="adult" aria-selected="false">Adults</button>
+          <button role="tab" class="aud-tab" data-aud="family" aria-selected="false">Parents &amp; families</button>
+        </div>
+
+        <div class="aud-panels">
+          <div class="aud-panel" data-aud="child" role="tabpanel">
+            <p class="aud-intro">Early struggles rarely announce themselves in words — they show up as tummy aches, meltdowns, refusal and suddenly-faded smiles.</p>
+            <div class="svc-grid">
+              <article class="svc-card"><h3>Emotion &amp; behaviour support</h3><p>Tantrums, aggression, school refusal and fears — worked through at a child's pace, with play and drawing as language.</p></article>
+              <article class="svc-card"><h3>Assessment for clarity</h3><p>Psychometric testing for learning, attention and development — reports parents and schools can act on.</p></article>
+              <article class="svc-card"><h3>Parent partnership</h3><p>Structured sessions where parents learn what the behaviour is saying, and what to do before the next storm.</p></article>
+              <article class="svc-card"><h3>School &amp; friendship struggles</h3><p>Bullying, adjustment, and the quiet social anxieties that follow a child home from school.</p></article>
+            </div>
+          </div>
+          <div class="aud-panel" data-aud="teen" role="tabpanel" hidden>
+            <p class="aud-intro">Adolescence rewards adults who listen without flinching. Sessions are private, paced, and never a report card home.</p>
+            <div class="svc-grid">
+              <article class="svc-card"><h3>Exam &amp; academic pressure</h3><p>Board years, competitive exams and the anxiety that arrives with them — CBT-based, practical, finite.</p></article>
+              <article class="svc-card"><h3>Identity &amp; confidence</h3><p>Self-worth, body image, and the question of who they're becoming — held without judgment.</p></article>
+              <article class="svc-card"><h3>Screens, gaming &amp; social pressure</h3><p>Boundaries that survive contact with real teenage life, built together rather than imposed.</p></article>
+              <article class="svc-card"><h3>Parent–teen repair</h3><p>Joint sessions for homes where every conversation ends in a slammed door.</p></article>
+            </div>
+          </div>
+          <div class="aud-panel" data-aud="adult" role="tabpanel" hidden>
+            <p class="aud-intro">High-functioning on the outside, quietly worn on the inside. Adult therapy here is structured, not open-ended drifting.</p>
+            <div class="svc-grid">
+              <article class="svc-card"><h3>Anxiety &amp; panic</h3><p>The racing mind, the avoided calls, the 3 a.m. thinking — mapped and systematically retired.</p></article>
+              <article class="svc-card"><h3>Low mood &amp; burnout</h3><p>When the tank stays empty: behavioural activation and values work to rebuild traction.</p></article>
+              <article class="svc-card"><h3>Relationship patterns</h3><p>The same argument, the same ache, the next partner — patterns named and re-written.</p></article>
+              <article class="svc-card"><h3>Emotion regulation (DBT)</h3><p>Concrete skills for anger, impulsivity and emotional storms — module by module.</p></article>
+            </div>
+          </div>
+          <div class="aud-panel" data-aud="family" role="tabpanel" hidden>
+            <p class="aud-intro">A family is a system — when one strand pulls, everyone feels it. Sessions work on the weave, not just one thread.</p>
+            <div class="svc-grid">
+              <article class="svc-card"><h3>Family counselling</h3><p>Structured sessions where every voice is heard — including the smallest ones.</p></article>
+              <article class="svc-card"><h3>Couple &amp; marital therapy</h3><p>Communication that has frayed, conflict that loops — rebuilt with evidence-based tools.</p></article>
+              <article class="svc-card"><h3>Parenting through diagnoses</h3><p>ADHD, autism, learning differences — support that helps the whole household adapt.</p></article>
+              <article class="svc-card"><h3>Blended &amp; joint families</h3><p>Space for the complex, loving, exhausting arithmetic of modern Indian households.</p></article>
+            </div>
+          </div>
+        </div>
+
+        <!-- fee & modes card -->
+        <aside class="fee-card" aria-label="Fees and consultation modes">
+          <div class="fee-left">
+            <h2>Consultation at Aarohan</h2>
+            <p class="fee-amount">₹2,500 <span>per consultation</span></p>
+            <p class="fee-src">as listed on <a href="https://www.practo.com/delhi/doctor/aprajita-dixit-psychologist" target="_blank" rel="noopener">Practo ↗</a> · confirm when booking</p>
+          </div>
+          <div class="fee-right">
+            <ul class="mode-list">
+              <li><strong>In-clinic</strong><span>Aarohan, Sector 31, Noida</span></li>
+              <li><strong>Video</strong><span>private online consultations</span></li>
+              <li><strong>Phone</strong><span>for follow-ups &amp; check-ins</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#visit" data-nav="visit">Book a session</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 5 · STORIES — verified aggregates + honest placeholders
+         ================================================================ -->
+    <section class="view" id="view-stories" data-view="stories" aria-label="Client stories">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="kicker">Stories</p>
+          <h1 class="h1">What families say — and where to verify it</h1>
+          <p class="page-lead">This practice runs on a simple rule: no invented reviews. Ratings live on independent platforms you can check yourself.</p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="verify-grid">
+          <a class="verify-card" href="https://www.practo.com/noida/clinic/aarohan-mental-health-clinic-sector-31/psychotherapist-ps-115" target="_blank" rel="noopener">
+            <strong>Practo</strong><span>Aarohan clinic listing — appointments &amp; clinic feedback</span><em>view on Practo ↗</em>
+          </a>
+          <a class="verify-card" href="https://www.justdial.com/Noida/Psychotherapy-Doctors-in-Noida-Sector-49/nct-10941604/page-2" target="_blank" rel="noopener">
+            <strong>Justdial</strong><span>public rating aggregate for the practice</span><em>view on Justdial ↗</em>
+          </a>
+          <a class="verify-card" href="https://www.docindia.org/doctors/noida/dr-aprajita-dixit-psychologist" target="_blank" rel="noopener">
+            <strong>DocIndia</strong><span>independent profile &amp; patient feedback</span><em>view on DocIndia ↗</em>
+          </a>
+        </div>
+
+        <div class="story-strip">
+          <article class="story-card sample-card">
+            <span class="sample">sample</span>
+            <p>“The first session felt like being handed a map after months of wandering in the dark.”</p>
+            <footer><cite>— a parent, Sector 31 <em>(placeholder)</em></cite></footer>
+          </article>
+          <article class="story-card sample-card">
+            <span class="sample">sample</span>
+            <p>“We came in barely speaking to our son. We left with words that worked.”</p>
+            <footer><cite>— couple, Noida <em>(placeholder)</em></cite></footer>
+          </article>
+          <article class="story-card sample-card">
+            <span class="sample">sample</span>
+            <p>“She explained the assessment to us like we mattered in it. Because we did.”</p>
+            <footer><cite>— parents of a 9-year-old <em>(placeholder)</em></cite></footer>
+          </article>
+        </div>
+        <p class="tiny-note">Quotes shown are placeholders. Replace each with a real client quote — linked to its source platform — with the client's consent.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 6 · FAQ
+         ================================================================ -->
+    <section class="view" id="view-faq" data-view="faq" aria-label="Frequently asked questions">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="kicker">Questions</p>
+          <h1 class="h1">Asked at the front desk, answered here</h1>
+        </div>
+      </header>
+      <div class="wrap faq-wrap">
+        <details class="faq" open>
+          <summary>What does a session cost?<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Consultations are listed at ₹2,500 on <a href="https://www.practo.com/delhi/doctor/aprajita-dixit-psychologist" target="_blank" rel="noopener">Practo ↗</a>. Fees are confirmed at the time of booking and may differ for assessments or multi-session family work.</p>
+        </details>
+        <details class="faq">
+          <summary>How long is a session, and how many will we need?<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Sessions typically run 45–60 minutes <mark class="sample">confirm duration</mark>. A shared plan after the first session sets a realistic count — CBT for a specific anxiety often takes 8–16 sessions, while assessment has its own schedule.</p>
+        </details>
+        <details class="faq">
+          <summary>Will I be told what my child says in session?<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Parents receive the themes and the plan, while the child's private words stay private — a balance explained to both the child and the parents up front. Safety concerns are never kept from a parent.</p>
+        </details>
+        <details class="faq">
+          <summary>Is an online session as effective as coming in?<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>For most adult and teen therapy, yes — the evidence for teletherapy is solid. For young children and formal assessments, in-person sessions at Sector 31 are strongly preferred.</p>
+        </details>
+        <details class="faq">
+          <summary>What does “RCI-registered” mean for me?<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>The Rehabilitation Council of India maintains the national register of qualified clinical psychologists. Registration means verified training, a code of ethics, and accountability — a floor every family deserves.</p>
+        </details>
+        <details class="faq">
+          <summary>How do we begin?<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Send a message through the <a href="#visit" data-nav="visit">visit page</a> or WhatsApp directly — you'll hear back with available slots, then come in for the first conversation. That's the whole procedure.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 7 · VISIT — booking form, map, profiles, crisis card
+         ================================================================ -->
+    <section class="view" id="view-visit" data-view="visit" aria-label="Visit and book">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="kicker">Visit</p>
+          <h1 class="h1">Book a session</h1>
+          <p class="page-lead">Fill the short form and it opens WhatsApp with your details pre-written — no portal, no waiting on hold.</p>
+        </div>
+      </header>
+
+      <div class="wrap visit-grid">
+        <form class="book-form" id="bookForm" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Ritu Sharma" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="10-digit mobile" />
+          </div>
+          <div class="field">
+            <label for="f-who">Who is this for?</label>
+            <select id="f-who" name="who" required>
+              <option value="" selected disabled>Choose…</option>
+              <option>Myself (adult)</option>
+              <option>My child (5–12)</option>
+              <option>My teenager</option>
+              <option>Our family / couple</option>
+              <option>An assessment</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-mode">Mode</label>
+            <select id="f-mode" name="mode" required>
+              <option value="" selected disabled>Choose…</option>
+              <option>In-clinic · Sector 31, Noida</option>
+              <option>Video consultation</option>
+              <option>Phone consultation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-when">Preferred day &amp; time</label>
+            <input id="f-when" name="when" type="text" placeholder="e.g. weekday evenings after 6" />
+          </div>
+          <div class="field field-full">
+            <label for="f-msg">Anything you'd like to share (optional)</label>
+            <textarea id="f-msg" name="msg" rows="3" placeholder="A line about what's bringing you in — only what you're comfortable sharing."></textarea>
+          </div>
+          <div class="field-full">
+            <button class="btn btn-primary btn-wide" type="submit">Send booking request
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 3 3 10.5l6 2.5L11.5 21 21 3zM9 13l-2.5 5"/></svg>
+            </button>
+            <p class="form-note">Opens WhatsApp with your details pre-written.</p>
+          </div>
+        </form>
+
+        <aside class="visit-side">
+          <div class="map-card">
+            <iframe title="Map — Aarohan Mental Health Clinic, Sector 31, Noida" src="https://maps.google.com/maps?q=Aarohan%20Mental%20Health%20Clinic%2C%20Sector%2031%2C%20Noida&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-foot">
+              <strong>Aarohan Mental Health Clinic</strong>
+              <span>Sector 31, Noida · <mark class="sample">confirm exact block</mark></span>
+              <a href="https://maps.google.com/?q=Aarohan+Mental+Health+Clinic,+Sector+31,+Noida" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <h2>Clinic hours</h2>
+            <ul>
+              <li><span>Mon – Sat</span><strong>11 AM – 7 PM <mark class="sample">confirm</mark></strong></li>
+              <li><span>Sunday</span><strong>by appointment</strong></li>
+            </ul>
+            <a class="tel" href="tel:+917799086233">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+              +91 77990 86233</a>
+          </div>
+
+          <div class="crisis-card" role="note">
+            <h2>If it can't wait</h2>
+            <p>If you or someone near you is in immediate distress, please don't sit alone with it:</p>
+            <ul>
+              <li><strong>Tele-MANAS</strong><a href="tel:14416">14416</a><span>24×7, Govt. of India</span></li>
+              <li><strong>Kiran Helpline</strong><a href="tel:18005990019">1800-599-0019</a><span>24×7, toll-free</span></li>
+              <li><strong>iCall</strong><a href="tel:9152987821">9152-987821</a><span>Mon–Sat, 10 AM–8 PM</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M11 30a11 11 0 0 1 22 0"/>
+            <path d="M22 10v-4M33.5 18.5l4-4M10.5 18.5l-4-4M36 30h4M4 30h4"/>
+            <path d="M8 35.5h28" stroke-width="2.2"/>
+          </svg>
+        </span>
+        <div><strong>Aarohan</strong><span>Mental Health Clinic</span></div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#approach" data-nav="approach">Approach</a>
+        <a href="#services" data-nav="services">Services</a>
+        <a href="#stories" data-nav="stories">Stories</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
+        <a href="#visit" data-nav="visit">Book</a>
+      </nav>
+      <div class="footer-meta">
+        <span>Dr. Aprajita Khanna · Clinical Psychologist (RCI) · Sector 31, Noida</span>
+        <span class="foot-note">Built as a personalised demo — items marked “sample” await client confirmation.</span>
+      </div>
+    </div>
+    <p class="wrap footer-year">© <span id="year"></span> Aarohan Mental Health Clinic · आरोहण — the ascent</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

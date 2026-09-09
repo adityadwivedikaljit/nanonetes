@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- =====================================================================
+     THE WEATHER REPORT — bespoke website for Ms. Geeta Pande
+     Counselling psychologist, Noida — stress, anger, career counselling
+     for working adults. Concept: meteorography. Internal states mapped
+     as weather: storms tracked, fog lifted, heat managed, stillness
+     found. Slate, storm-blue, ember-orange. No verified public portrait
+     exists — designed slot; asking for her photo is the first-call opener.
+     FACTS POLICY: 10+ years & specialisations from lead research (marked
+     verify); no invented fees/ratings. Artworks: public domain.
+     ===================================================================== -->
+<title>Ms. Geeta Pande — Stress, Anger & Career Counselling, Noida</title>
+<meta name="description" content="Geeta Pande — counselling psychologist, Noida. The weather report for working adults: stress with a body address, anger that keeps its own schedule, careers at a crossroads." />
+<meta name="theme-color" content="#e9edf0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" data-nav="home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 34" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 24 a7 7 0 1 1 3-13 a8 8 0 0 1 15-2 a6 6 0 0 1 2 12 z" transform="translate(2,2)"/>
+          <path d="M14 30 h18 M20 30 l-2 2 M28 30 l2 2" opacity=".55"/>
+        </svg>
+      </span>
+      <span class="brand-text">Geeta&nbsp;Pande<small>the weather report · Noida</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="#station" data-nav="station">The station</a>
+      <a href="#report" data-nav="report">Today's report</a>
+      <a href="#forecasts" data-nav="forecasts">Forecasts</a>
+      <a href="#questions" data-nav="questions">Questions</a>
+      <a href="#visit" data-nav="visit">Visit</a>
+    </nav>
+    <div class="header-tools">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">◐</button>
+      <a class="cta-small" href="#visit" data-nav="visit">Request a consult</a>
+      <button id="burger" class="icon-btn burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="app">
+
+  <!-- HOME — designed portrait slot, first visual -->
+  <section class="view active" id="view-home" data-view="home" aria-label="Home">
+    <div class="wrap hero">
+      <figure class="hero-portrait reveal" data-reveal>
+        <div class="portrait-slot">
+          <span class="slot-glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="24" cy="24" r="16"/><path d="M24 8 v4 M24 36 v4 M8 24 h4 M36 24 h4" opacity=".5"/>
+              <path d="M24 16 a8 8 0 0 1 7.4 5"/><path d="M17 28 h14" />
+            </svg>
+          </span>
+          <p>Ms. Geeta Pande</p>
+          <small>photograph to be added with her consent — <em>this frame is waiting for her</em></small>
+        </div>
+        <figcaption>counselling psychologist · 10+ years <span class="sample">verify</span></figcaption>
+      </figure>
+      <div class="hero-copy">
+        <p class="over-line">Stress · anger · careers · working adults · Noida</p>
+        <h1>You wouldn't call the weather<br/><em>a personal failing.</em></h1>
+        <p class="lede">Stress, anger, burnout, a career that stopped fitting — internal weather, all of it. It has patterns, fronts, and forecasts. This practice reads them like a meteorologist: without blame, with instruments, and with a very good sense of what's coming.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#report" data-nav="report">File today's report →</a>
+          <a class="btn btn-ghost" href="#visit" data-nav="visit">Request a consult</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>10+ years</strong><span>of practice <span class="sample">verify</span></span></li>
+          <li><strong>Adults</strong><span>the working-week kind</span></li>
+          <li><strong>Three fronts</strong><span>stress · anger · career</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap strip reveal" data-reveal>
+      <figure class="art-band">
+        <img src="assets/art-hokusai-wave.jpg" alt="Hokusai — the Great Wave, energy held in its frame" loading="lazy" />
+        <figcaption>The storm, studied — which is how storms stop running us. <span class="placard">Katsushika Hokusai, <em>The Great Wave off Kanagawa</em> (c. 1831) · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg" target="_blank" rel="noopener">Commons ↗</a></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STATION -->
+  <section class="view" id="view-station" data-view="station" aria-label="The station">
+    <div class="wrap view-head">
+      <p class="over-line">The station</p>
+      <h1>A practice for people<br/><em>with calendars.</em></h1>
+    </div>
+    <div class="wrap two-col">
+      <div class="col prose">
+        <p class="drop">Geeta Pande's practice is built for the working adult: the stress that arrives by email, the anger that keeps its own schedule, the career questions that surface at 11 p.m. on a Sunday. Ten-plus years of counselling across exactly these fronts.</p>
+        <p>Sessions are practical and unsentimental — you will leave with something to actually do — but never clinical-cold. The premise is simple: you are not malfunctioning. You are weathering something, and weather can be read.</p>
+        <h3>The three fronts she tracks</h3>
+        <ul class="tick-list">
+          <li><strong>Stress.</strong> Load inventories, recovery that actually recovers, boundaries with words supplied.</li>
+          <li><strong>Anger.</strong> Not "anger management" as suppression — the pressure valve, the early-warning signs, the honourable exit.</li>
+          <li><strong>Career.</strong> Crossroads work: the fork in the road gets mapped properly, not agonised over endlessly.</li>
+        </ul>
+        <p class="src-note">Practice focus from lead research, to be confirmed with Ms. Pande on first conversation. <span class="sample">sample content</span></p>
+      </div>
+      <aside class="col side-figs">
+        <figure class="side-fig reveal" data-reveal>
+          <img src="assets/art-wheat-field.jpg" alt="Van Gogh — a wheat field under open sky" loading="lazy" />
+          <figcaption>After the front passes. <span class="placard">Vincent van Gogh, <em>Wheat Field with Cypresses</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheat_Field_with_Cypresses_(1889)_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Commons ↗</a></span></figcaption>
+        </figure>
+      </aside>
+    </div>
+  </section>
+
+  <!-- REPORT (signature tool) -->
+  <section class="view" id="view-report" data-view="report" aria-label="Today's report">
+    <div class="wrap view-head">
+      <p class="over-line">Signature tool</p>
+      <h1>File today's<br/><em>internal weather report.</em></h1>
+      <p class="sec-sub">One reading, honestly taken. The report generates a plain-language summary you can carry into a first consult. Nothing is saved or sent from this page.</p>
+    </div>
+    <div class="wrap report-board">
+      <div class="wx-picker" role="radiogroup" aria-label="Today's internal weather">
+        <button class="wx" data-wx="storm"><span aria-hidden="true">⛈</span><b>Storm</b><small>loud, fast, everywhere</small></button>
+        <button class="wx" data-wx="fog"><span aria-hidden="true">🌫</span><b>Fog</b><small>heavy, grey, unmoving</small></button>
+        <button class="wx" data-wx="heat"><span aria-hidden="true">🔥</span><b>Heat</b><small>simmering, tight, close to boiling</small></button>
+        <button class="wx" data-wx="still"><span aria-hidden="true">🌾</span><b>Still</b><small>clear, level, workable</small></button>
+      </div>
+      <div class="wx-report" id="wxReport" hidden>
+        <h3 id="wxTitle"></h3>
+        <p id="wxBody"></p>
+        <a class="btn btn-primary btn-sm" href="#visit" data-nav="visit">Carry this report to a consult →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORECASTS -->
+  <section class="view" id="view-forecasts" data-view="forecasts" aria-label="Forecasts">
+    <div class="wrap view-head">
+      <p class="over-line">Forecasts</p>
+      <h1>What the work<br/><em>actually looks like.</em></h1>
+    </div>
+    <div class="wrap two-col">
+      <div class="col prose">
+        <p class="drop">Counselling here follows the meteorologist's discipline: observe without judging the sky, model honestly, issue practical guidance.</p>
+        <ol class="steps">
+          <li><strong>First reading.</strong> An hour of history-taking — the seasons of the last few years, not just this week's front.</li>
+          <li><strong>The map.</strong> What sustains the pattern: load, beliefs, sleep, bosses, habits. Weather systems have sources; so do we.</li>
+          <li><strong>Advisories.</strong> Skills sized to real working weeks — micro-recoveries, pressure valves, scripts for hard rooms.</li>
+          <li><strong>Re-reading.</strong> Regular reviews; the forecast updates as you do.</li>
+        </ol>
+        <p>Career work adds proper instruments where useful — structured interest and strengths mapping — so decisions stop being vibes and become readings. <span class="sample">sample structure</span></p>
+      </div>
+      <aside class="col side-figs">
+        <figure class="side-fig reveal" data-reveal>
+          <img src="assets/art-starry-rhone.jpg" alt="Van Gogh — night sky over calm water, lamps reflected" loading="lazy" />
+          <figcaption>Night skies pass; the lights hold. <span class="placard">Vincent van Gogh, <em>Starry Night Over the Rhône</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Commons ↗</a></span></figcaption>
+        </figure>
+      </aside>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="view" id="view-questions" data-view="questions" aria-label="Questions">
+    <div class="wrap view-head">
+      <p class="over-line">Questions</p>
+      <h1>Phoned in.</h1>
+    </div>
+    <div class="wrap faq">
+      <details><summary>Is "anger counselling" about learning to not feel angry?</summary><p>No — anger is data, often excellent data. The work is lowering the boiling point, reading the early gauges, and finding exits that don't cost you relationships or jobs.</p></details>
+      <details><summary>I don't have time for therapy.</summary><p>The practice is built for people who say exactly that. Sessions are contained, and the between-session work is designed for commutes and lunch breaks, not retreats. <span class="sample">sample answer</span></p></details>
+      <details><summary>Career counselling — I'm 40. Too late?</summary><p>Crossroads work is age-agnostic; the 40-year-old version is usually faster because you bring data. The fork gets mapped properly either way.</p></details>
+      <details><summary>Fees & hours?</summary><p>Confirmed at booking, before you commit. <span class="sample">to confirm</span></p></details>
+      <details><summary>If tonight is a storm?</summary><p>Tele-MANAS <a href="tel:14416">14416</a> · Kiran <a href="tel:18005990019">1800-599-0019</a> · iCall <a href="tel:9152987821">915-298-7821</a>.</p></details>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="view" id="view-visit" data-view="visit" aria-label="Visit and book">
+    <div class="wrap view-head">
+      <p class="over-line">Visit</p>
+      <h1>The station,<br/><em>Noida.</em></h1>
+    </div>
+    <div class="wrap two-col">
+      <div class="col prose">
+        <ul class="visit-facts">
+          <li><strong>Location</strong> Noida — exact address on booking <span class="sample">confirm address & hours</span></li>
+          <li><strong>Consults</strong> by appointment; ask about evening slots for working calendars</li>
+          <li><strong>Fee</strong> confirmed before you commit</li>
+        </ul>
+        <form class="book-form" id="bookForm" novalidate>
+          <h3>Request a consultation</h3>
+          <label>Your name <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. D. Sharma" /></label>
+          <label>Front <select id="f-front" name="front" required>
+            <option value="">choose…</option><option>Stress / burnout</option><option>Anger</option><option>Career crossroads</option><option>A mix of weather</option>
+          </select></label>
+          <label>Mode <select id="f-mode" name="mode" required>
+            <option value="">choose…</option><option>In person — Noida</option><option>Online</option><option>Either</option>
+          </select></label>
+          <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
+          <p class="form-note">Opens WhatsApp with your message drafted — nothing sends until you do.</p>
+        </form>
+      </div>
+      <aside class="col side-figs">
+        <div class="map-card">
+          <iframe title="Map — Noida" src="https://www.google.com/maps?q=Noida%20Sector%2062&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="crisis-card">
+          <h4>If tonight is a storm</h4>
+          <p>Tele-MANAS <a href="tel:14416">14416</a> · Kiran <a href="tel:18005990019">1800-599-0019</a> · iCall <a href="tel:9152987821">915-298-7821</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Built for Ms. Geeta Pande · facts pending her confirmation · artworks public domain via Wikimedia Commons</p>
+    <p class="dim">Demonstration site for review; final content confirmed with Ms. Pande before going live.</p>
+  </div>
+</footer>
+</body>
+</html>

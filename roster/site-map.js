@@ -1,0 +1,20 @@
+export const APEX = "nanonetes.com";
+export const SITES = {
+  "anjali": "anjali-gupta",
+  "aprajita": "aprajita-khanna",
+  "deepak": "deepak-nandvanshi",
+  "deepali": "deepali-srivastava",
+  "geeta": "geeta-pande",
+  "kajal": "kajal-sharma",
+  "mehak": "mehak-arora",
+  "namrata": "namrata-singh",
+  "neha": "neha-nakra",
+  "preeti": "preeti-upadhyaya",
+  "priyanka": "priyanka-srivastava",
+  "sadaf": "sadaf-rais",
+  "sarita": "sarita-chauhan",
+  "shireen": "shireen-dargan",
+  "shreya": "shreya-tyagi",
+  "tanya": "tanya-dixit",
+  "vineeta": "vineeta-motiani",
+};

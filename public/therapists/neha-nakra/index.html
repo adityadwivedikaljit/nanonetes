@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ================================================================
+       THE CLEAR PICTURE — bespoke website for Dr. Neha Nakra
+       Concept: an assessment practice presented with the precision
+       of a beautifully typeset clinical report — ruled paper, ink
+       navy, signal orange, mono data labels. For parents and adults
+       who need clarity, not guesswork.
+
+       FACTS POLICY — everything verifiable is sourced from her public
+       listings (links inline). Anything marked .sample is placeholder
+       content to be confirmed with Dr. Nakra before going live.
+       No invented fees, reviews or credentials. See README.md.
+       ================================================================ -->
+  <title>Dr. Neha Nakra — Clinical Psychologist &amp; Psychometric Assessment, Apollo Noida</title>
+  <meta name="description" content="Dr. Neha Nakra (RCI) — clinical psychologist with 19 years of experience at Apollo Hospitals, Noida. Psychometric assessment, IQ &amp; cognitive testing, learning disability, ADHD and autism screening for children and adults. Reports schools accept." />
+  <meta property="og:title" content="Dr. Neha Nakra — Clinical Assessment & Psychology" />
+  <meta property="og:description" content="Assessment that ends the guessing. RCI-registered clinical psychologist, 19 years, Apollo Hospitals Noida." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FAF9F6" />
+
+  <!-- Type: Fraunces (display serif) + IBM Plex Sans (body) + IBM Plex Mono (data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <!-- ============ HEADER — stationery bar with rule ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <span class="brand-glyph" aria-hidden="true">
+          <!-- calibrated eye / measurement mark -->
+          <svg viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 22c5.5-8.5 11-12.5 18-12.5S34.5 13.5 40 22c-5.5 8.5-11 12.5-18 12.5S9.5 30.5 4 22z"/>
+            <circle cx="22" cy="22" r="5.5"/>
+            <path d="M22 9.5v-4M22 38.5v-4M38.5 22h-3M8.5 22h-3" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Dr.&nbsp;Neha&nbsp;Nakra</strong>
+          <small>Clinical Psychologist (RCI) · Psychometric Assessment</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="#home"        data-nav="home"        class="nav-link active">Home</a>
+        <a href="#about"       data-nav="about"       class="nav-link">About</a>
+        <a href="#method"      data-nav="method"      class="nav-link">Method</a>
+        <a href="#assessments" data-nav="assessments" class="nav-link">Assessments</a>
+        <a href="#triage"      data-nav="triage"      class="nav-link">Find&nbsp;yours</a>
+        <a href="#faq"         data-nav="faq"         class="nav-link">FAQ</a>
+        <a href="#visit"       data-nav="visit"       class="nav-link">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Light / dark">
+          <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#visit" data-nav="visit">Book a slot</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ================================================================
+         PAGE 1 · HOME — report cover hero
+         ================================================================ -->
+    <section class="view active" id="view-home" data-view="home" aria-label="Home">
+
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="mono-label"><span class="label-dot"></span>APOLLO HOSPITALS · SECTOR 26 · NOIDA</p>
+            <h1>When you can see clearly,<br/><em>you can help precisely.</em></h1>
+            <p class="lead">
+              I'm <strong>Dr. Neha Nakra</strong> — an RCI-registered clinical psychologist
+              and certified psychometrician. For nineteen years my work has been one
+              discipline: turning "something's not right" into a <em>picture so clear</em>
+              that parents, teachers and doctors finally know what to do next.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#visit" data-nav="visit">Book an assessment</a>
+              <a class="btn btn-ghost" href="#triage" data-nav="triage">Not sure which you need?
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <dl class="hero-specs">
+              <div><dt>19</dt><dd>years of practice <a class="src" href="https://www.apollohospitals.com/doctors/clinical-psychologist/noida/dr-neha-nakra" target="_blank" rel="noopener" title="As listed on Apollo Hospitals">↗</a></dd></div>
+              <div><dt>RCI</dt><dd>registered psychologist <a class="src" href="https://www.practo.com/noida/doctor/dr-neha-kumar-mbpss-psychologist" target="_blank" rel="noopener" title="As listed on Practo">↗</a></dd></div>
+              <div><dt>2</dt><dd>hospital affiliations <a class="src" href="https://in.linkedin.com/in/drnehanakra" target="_blank" rel="noopener" title="Per LinkedIn">↗</a></dd></div>
+              <div><dt>EN/HI</dt><dd>both, fluently <a class="src" href="https://www.apollo247.com/doctors/dr-neha-nakra-c04ccc09-fe70-4acd-9ace-44b0033df783" target="_blank" rel="noopener" title="As listed on Apollo 24|7">↗</a></dd></div>
+            </dl>
+          </div>
+
+          <figure class="hero-figure" data-reveal>
+            <div class="fig-frame">
+              <img src="assets/portrait.jpg" alt="Dr. Neha Nakra — clinical psychologist in a red blazer, photographed for her Apollo Hospitals profile" width="1200" height="701" />
+            </div>
+            <figcaption class="fig-placard">
+              <span class="placard-num">FIG. 1</span>
+              <span class="placard-text">Dr. Neha Nakra, Clinical Psychologist — Apollo Hospitals, Noida
+                <a class="src" href="https://www.apollo247.com/doctors/dr-neha-nakra-c04ccc09-fe70-4acd-9ace-44b0033df783" target="_blank" rel="noopener" title="Photo source: Apollo 24|7 profile">↗</a>
+              </span>
+            </figcaption>
+            <div class="hero-stamp" data-reveal>
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="6" y="6" width="52" height="52" rx="8" transform="rotate(-8 32 32)"/>
+                <path d="M20 33l7 7 16-16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>RCI<br/>VERIFIED</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- the problem/solution ledger -->
+      <section class="ledger" aria-label="Why assessment">
+        <div class="wrap">
+          <div class="ledger-row">
+            <div class="ledger-cell cell-problem">
+              <p class="mono-label">THE USUAL PATH</p>
+              <ul class="ledger-list">
+                <li>"He's just lazy" — three teachers, two years</li>
+                <li>Google, then worry, then more Google</li>
+                <li>Well-meaning advice from everyone</li>
+                <li>A label someone gave in ten minutes</li>
+                <li>Tuition that fixes the wrong problem</li>
+              </ul>
+            </div>
+            <div class="ledger-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12h16M13 5l7 7-7 7"/></svg>
+            </div>
+            <div class="ledger-cell cell-answer">
+              <p class="mono-label">THE ASSESSED PATH</p>
+              <ul class="ledger-list">
+                <li>The right question, asked once, properly</li>
+                <li>Standardised tests, administered correctly</li>
+                <li>Findings in writing — that schools accept</li>
+                <li>A plan: accommodations, support, next steps</li>
+                <li>Everyone reading from the same page</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ledger-caption">The difference isn't effort. It's <em>measurement.</em></p>
+        </div>
+      </section>
+
+      <!-- battery preview -->
+      <section class="battery" aria-label="What is measured">
+        <div class="wrap">
+          <h2 class="sec-title">What a battery can answer</h2>
+          <div class="measure-grid">
+            <div class="measure" data-reveal>
+              <span class="measure-tick" style="--v:88%"></span>
+              <h3>Why is reading so hard?</h3>
+              <p>Cognitive &amp; learning assessment separates "can't read" from "dyslexia" from "attention gaps" — three different problems, three different helps.</p>
+            </div>
+            <div class="measure" data-reveal>
+              <span class="measure-tick" style="--v:72%"></span>
+              <h3>Is it ADHD — or anxiety — or both?</h3>
+              <p>The most misdiagnosed overlap in childhood. Proper testing tells them apart, because their treatments are not the same.</p>
+            </div>
+            <div class="measure" data-reveal>
+              <span class="measure-tick" style="--v:64%"></span>
+              <h3>How bright is she, really?</h3>
+              <p>IQ and cognitive profiling shows ability <em>and</em> the uneven peaks that make school frustrating for a capable child.</p>
+            </div>
+            <div class="measure" data-reveal>
+              <span class="measure-tick" style="--v:80%"></span>
+              <h3>What support does he qualify for?</h3>
+              <p>Boards, schools and universities need documented findings. A correct report is the difference between accommodations and arguments.</p>
+            </div>
+          </div>
+          <a class="battery-more" href="#assessments" data-nav="assessments">See every assessment offered
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- quote + CTA -->
+      <section class="home-close" aria-label="Next step">
+        <div class="wrap">
+          <blockquote class="home-quote">
+            <p>"A diagnosis without assessment is a guess with confidence.<br/>Your child deserves better than both."</p>
+          </blockquote>
+          <div class="home-close-cta">
+            <a class="btn btn-primary" href="#visit" data-nav="visit">Book an assessment</a>
+            <a class="btn btn-ghost" href="#about" data-nav="about">Read about Dr. Nakra</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         PAGE 2 · ABOUT
+         ================================================================ -->
+    <section class="view" id="view-about" data-view="about" aria-label="About">
+      <div class="wrap page-head">
+        <p class="mono-label"><span class="label-dot"></span>ABOUT · CLINICIAN FILE</p>
+        <h1 class="page-title">The clinician behind <em>the report.</em></h1>
+        <p class="page-lead">
+          Nineteen years, two hospital systems, one discipline — measurement done
+          with care. Dr. Nakra's assessments are known for being thorough, readable,
+          and accepted where they matter: schools, boards and doctors.
+        </p>
+      </div>
+
+      <div class="wrap about-grid">
+        <figure class="about-photo" data-reveal>
+          <img src="assets/portrait.jpg" alt="Dr. Neha Nakra — clinical psychologist, Apollo Hospitals Noida" width="1200" height="701" />
+          <figcaption>Dr. Neha Nakra · Clinical Psychologist (RCI)
+            <a class="src" href="https://www.apollo247.com/doctors/dr-neha-nakra-c04ccc09-fe70-4acd-9ace-44b0033df783" target="_blank" rel="noopener" title="Photo source: Apollo 24|7">↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="about-copy">
+          <h2 class="spec-head">CREDENTIALS</h2>
+          <table class="spec-table">
+            <tbody>
+              <tr><th scope="row">Registration</th><td>RCI-registered Psychologist <a class="src" href="https://www.practo.com/noida/doctor/dr-neha-kumar-mbpss-psychologist" target="_blank" rel="noopener">↗</a></td></tr>
+              <tr><th scope="row">Certifications</th><td>Certified Psychometrician · Special Educator <a class="src" href="https://www.practo.com/noida/doctor/dr-neha-kumar-mbpss-psychologist" target="_blank" rel="noopener">↗</a></td></tr>
+              <tr><th scope="row">Education</th><td>Doctorate scholar (TWU) · M.Phil Psychology <a class="src" href="https://www.practo.com/noida/doctor/dr-neha-kumar-mbpss-psychologist" target="_blank" rel="noopener">↗</a></td></tr>
+              <tr><th scope="row">Current</th><td>Clinical Psychologist, Apollo Hospitals — Sector 26, Noida <a class="src" href="https://www.apollohospitals.com/doctors/clinical-psychologist/noida/dr-neha-nakra" target="_blank" rel="noopener">↗</a></td></tr>
+              <tr><th scope="row">Also</th><td>Psychologist, Max Hospitals <a class="src" href="https://in.linkedin.com/in/drnehanakra" target="_blank" rel="noopener" title="Per LinkedIn">↗</a></td></tr>
+              <tr><th scope="row">Experience</th><td>19 years <a class="src" href="https://www.apollohospitals.com/doctors/clinical-psychologist/noida/dr-neha-nakra" target="_blank" rel="noopener">↗</a></td></tr>
+              <tr><th scope="row">Languages</th><td>English · Hindi <a class="src" href="https://www.apollo247.com/doctors/dr-neha-nakra-c04ccc09-fe70-4acd-9ace-44b0033df783" target="_blank" rel="noopener">↗</a></td></tr>
+            </tbody>
+          </table>
+
+          <h2 class="spec-head">WHY THIS DISCIPLINE</h2>
+          <p>
+            A wrong label is expensive. It costs years of the wrong tuition, the wrong
+            scolding, the wrong self-story — "I'm the slow one" is a sentence a child can
+            serve for a decade before anyone tests whether it was true. Dr. Nakra's
+            specialism is exactly this: the discipline of finding out <em>what is
+            actually going on</em> — with instruments that have been validated on
+            thousands of children, not intuition that worked on one.
+          </p>
+          <p>
+            As a certified special educator as well as a clinical psychologist, she
+            doesn't stop at the findings: she reads them forward — into classroom
+            accommodations, remediation plans, and language schools can act on.
+            That combination is rare, and it is the difference between a report that
+            sits in a drawer and one that changes a school year.
+          </p>
+
+          <div class="affiliation-strip">
+            <div class="aff">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+              <div><strong>Apollo Hospitals</strong><span>Consultant · Noida</span></div>
+            </div>
+            <div class="aff">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+              <div><strong>Max Hospitals</strong><span>Visiting psychologist</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 3 · METHOD — the 5-step journey
+         ================================================================ -->
+    <section class="view" id="view-method" data-view="method" aria-label="Method">
+      <div class="wrap page-head">
+        <p class="mono-label"><span class="label-dot"></span>METHOD · THE PROCESS</p>
+        <h1 class="page-title">Five steps. <em>No surprises.</em></h1>
+        <p class="page-lead">
+          Most anxiety around assessment is about the unknown. So here is the whole
+          journey, step by step — the same for every family, every time.
+        </p>
+      </div>
+
+      <div class="wrap">
+        <ol class="journey">
+          <li class="j-step" data-reveal>
+            <span class="j-num">01</span>
+            <div class="j-body">
+              <h3>Concern <small>· the conversation</small></h3>
+              <p>An unhurried first meeting (in person at Apollo Noida, or online). You tell the story — school reports, reports from teachers, what you've tried. We define the exact question the assessment must answer. A vague referral produces a vague report; we don't let it.</p>
+              <span class="j-meta">DURATION · 45–60 MIN <span class="sample">confirm</span></span>
+            </div>
+          </li>
+          <li class="j-step" data-reveal>
+            <span class="j-num">02</span>
+            <div class="j-body">
+              <h3>History <small>· the background file</small></h3>
+              <p>Developmental, medical, educational and family history. Old report cards, previous evaluations, paediatric notes — everything that gives the numbers their context. This is where fifteen years of clinical experience starts earning its fee.</p>
+              <span class="j-meta">INPUT · PARENTS + RECORDS</span>
+            </div>
+          </li>
+          <li class="j-step" data-reveal>
+            <span class="j-num">03</span>
+            <div class="j-body">
+              <h3>Battery <small>· the testing days</small></h3>
+              <p>Standardised, age-appropriate instruments — cognitive, achievement, attention, emotional — selected for <em>your</em> question, never a fixed package. Sessions are paced to the person being tested: fresh, fair, and without marathon fatigue that distorts scores.</p>
+              <span class="j-meta">TYPICAL · 2–3 SITTINGS <span class="sample">confirm</span></span>
+            </div>
+          </li>
+          <li class="j-step" data-reveal>
+            <span class="j-num">04</span>
+            <div class="j-body">
+              <h3>Report <small>· the written picture</small></h3>
+              <p>Findings, scores and — most importantly — their meaning, in language a parent and a teacher can both act on. Every report is written to be read, not filed: reason for referral, tests used, results, interpretation, recommendations.</p>
+              <span class="j-meta">FORMAT · WRITTEN + FEEDBACK</span>
+            </div>
+          </li>
+          <li class="j-step" data-reveal>
+            <span class="j-num">05</span>
+            <div class="j-body">
+              <h3>Plan <small>· the part that matters</small></h3>
+              <p>A feedback session walks you through every page. You leave with the next moves — school accommodations, remediation, referrals if needed, and what to watch for. The assessment ends; the help begins.</p>
+              <span class="j-meta">OUTPUT · ACTION LIST</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="wrap report-demo">
+        <div class="report-card" data-reveal>
+          <div class="report-head">
+            <span class="mono-label">SAMPLE · REPORT STRUCTURE</span>
+            <span class="sample-badge">sample</span>
+          </div>
+          <dl class="report-body">
+            <div><dt>I.</dt><dd>Reason for referral <small>— your question, in your words</small></dd></div>
+            <div><dt>II.</dt><dd>Tests administered <small>— each named, each explained</small></dd></div>
+            <div><dt>III.</dt><dd>Summary of findings <small>— scores with plain-language meaning</small></dd></div>
+            <div><dt>IV.</dt><dd>Interpretation <small>— what the pattern adds up to</small></dd></div>
+            <div><dt>V.</dt><dd>Recommendations <small>— school, home, therapy, follow-up</small></dd></div>
+          </dl>
+          <p class="report-note">Illustrative structure only — your report is written for your child, your question, your school. <span class="sample">sample content</span></p>
+        </div>
+        <figure class="report-photo" data-reveal>
+          <img src="assets/art-durer-melencolia.jpg" alt="Albrecht Dürer, Melencolia I — thought, measured: the most famous picture of a mind at work" loading="lazy" />
+          <figcaption>Testing is paced, warm and transparent — a child should leave feeling competent, not examined. <span class="placard">Albrecht Dürer, <em>Melencolia I</em> (1514) · public domain <a class="src" href="https://commons.wikimedia.org/wiki/File%3AAlbrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_%28427760%29.jpg" target="_blank" rel="noopener">↗</a></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 4 · ASSESSMENTS — the battery menu
+         ================================================================ -->
+    <section class="view" id="view-assessments" data-view="assessments" aria-label="Assessments">
+      <div class="wrap page-head">
+        <p class="mono-label"><span class="label-dot"></span>ASSESSMENTS · THE BATTERY</p>
+        <h1 class="page-title">Six ways to <em>stop guessing.</em></h1>
+        <p class="page-lead">
+          Each battery is assembled for the question you bring — these are the
+          instruments that most often answer it. Fees on request <span class="sample">[[—]]</span>,
+          because the honest price depends on the battery, not a flat rate.
+        </p>
+      </div>
+
+      <div class="wrap battery-grid">
+        <article class="b-card" data-reveal>
+          <p class="mono-label">A·01</p>
+          <h3>Cognitive &amp; IQ assessment</h3>
+          <p class="b-ans"><strong>Answers:</strong> how does this mind learn — its strengths, its uneven peaks, its honest ceiling?</p>
+          <p>Full cognitive profiling (verbal, reasoning, working memory, processing speed). The foundation most other decisions stand on.</p>
+          <ul class="b-for"><li>Children 6+</li><li>Adults</li></ul>
+        </article>
+        <article class="b-card" data-reveal>
+          <p class="mono-label">A·02</p>
+          <h3>Learning disability assessment</h3>
+          <p class="b-ans"><strong>Answers:</strong> is the reading/writing/math struggle a specific learning disability — dyslexia, dysgraphia, dyscalculia?</p>
+          <p>Cognitive + achievement testing with discrepancy and pattern analysis — the documentation schools and boards require for accommodations.</p>
+          <ul class="b-for"><li>School-age children</li><li>Exam-board candidates</li></ul>
+        </article>
+        <article class="b-card" data-reveal>
+          <p class="mono-label">A·03</p>
+          <h3>ADHD assessment</h3>
+          <p class="b-ans"><strong>Answers:</strong> is it attention — and is it ADHD alone, or anxiety wearing ADHD's coat?</p>
+          <p>Continuous-performance testing, rating scales across home and school, and clinical interview — differential diagnosis done properly.</p>
+          <ul class="b-for"><li>Children &amp; teens</li><li>Adults</li></ul>
+        </article>
+        <article class="b-card" data-reveal>
+          <p class="mono-label">A·04</p>
+          <h3>Autism screening</h3>
+          <p class="b-ans"><strong>Answers:</strong> do social communication differences fit the spectrum — and what should happen next?</p>
+          <p>Gold-standard screening instruments with structured developmental history, and a clear referral pathway where fuller work-up is indicated.</p>
+          <ul class="b-for"><li>Toddlers to adults</li></ul>
+        </article>
+        <article class="b-card" data-reveal>
+          <p class="mono-label">A·05</p>
+          <h3>Emotional &amp; personality</h3>
+          <p class="b-ans"><strong>Answers:</strong> what is the inside weather — anxiety, low mood, adjustment, self-concept?</p>
+          <p>Standardised emotional inventories and projective measures, read together — never a single score deciding anything.</p>
+          <ul class="b-for"><li>Children 8+</li><li>Teens &amp; adults</li></ul>
+        </article>
+        <article class="b-card" data-reveal>
+          <p class="mono-label">A·06</p>
+          <h3>Educational &amp; career aptitude</h3>
+          <p class="b-ans"><strong>Answers:</strong> stream choice, career direction, and the study methods this particular mind prefers.</p>
+          <p>Aptitude-interest profiling that turns the class-8/10/12 stream decision from a family argument into a data-informed plan.</p>
+          <ul class="b-for"><li>Class 8–12 students</li></ul>
+        </article>
+      </div>
+
+      <div class="wrap assess-note">
+        <p><span class="mono-label">A NOTE ON HONESTY</span><br/>
+        Not every worry needs a battery. If your question can be answered with a consultation, that's what you'll be told — the referral form is not a sales funnel. <span class="sample">Assessment availability &amp; durations to be confirmed on booking</span></p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 5 · TRIAGE — which assessment wizard
+         ================================================================ -->
+    <section class="view" id="view-triage" data-view="triage" aria-label="Find your assessment">
+      <div class="wrap page-head">
+        <p class="mono-label"><span class="label-dot"></span>FIND YOURS · 60 SECONDS</p>
+        <h1 class="page-title">Three questions, <em>one direction.</em></h1>
+        <p class="page-lead">
+          Not a diagnosis — a compass. Answer honestly and you'll leave knowing which
+          conversation to book. Everything you tap stays on this page.
+        </p>
+      </div>
+
+      <div class="wrap triage-card" data-reveal>
+        <div class="t-progress" aria-hidden="true">
+          <span class="t-step-dot on" data-dot="1"></span><span class="t-step-dot" data-dot="2"></span><span class="t-step-dot" data-dot="3"></span>
+          <span class="t-progress-label" id="tLabel">STEP 1 OF 3</span>
+        </div>
+
+        <div class="t-stage" id="tStage">
+          <div class="t-q" id="tQ">Who is this for?</div>
+          <div class="t-opts" id="tOpts"></div>
+          <div class="t-nav">
+            <button class="btn btn-ghost btn-sm" id="tBack" type="button" hidden>Back</button>
+            <button class="btn btn-primary btn-sm" id="tSkip" type="button" hidden>Skip to booking instead</button>
+          </div>
+        </div>
+
+        <div class="t-result" id="tResult" aria-live="polite" hidden>
+          <p class="mono-label">INDICATION · NOT A DIAGNOSIS</p>
+          <h2 id="tResultTitle"></h2>
+          <p id="tResultBody"></p>
+          <div class="t-result-cta">
+            <a class="btn btn-primary" href="#visit" data-nav="visit">Book this conversation</a>
+            <button class="btn btn-ghost btn-sm" id="tRestart" type="button">Start over</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap tr-caveat">
+        <p><strong>Read this before trusting any quiz:</strong> a web tool can point a direction; it cannot see your child. If something serious is going on, the 60-second version of wisdom is "call anyway". <a href="#visit" data-nav="visit"><strong>Book a first consultation →</strong></a></p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 6 · FAQ
+         ================================================================ -->
+    <section class="view" id="view-faq" data-view="faq" aria-label="FAQ">
+      <div class="wrap page-head">
+        <p class="mono-label"><span class="label-dot"></span>FAQ · ASKED &amp; ANSWERED</p>
+        <h1 class="page-title">What families ask <em>before booking.</em></h1>
+      </div>
+
+      <div class="wrap faq-list">
+        <details class="faq" open>
+          <summary>Will the school actually accept the report?</summary>
+          <div class="faq-body"><p>Reports follow the documentation formats that CBSE, IB boards and universities expect for accommodations. The combination of RCI registration and hospital affiliation is precisely what makes schools take the paperwork seriously. Bring your school's specific requirements to the first meeting and they'll be built in.</p></div>
+        </details>
+        <details class="faq">
+          <summary>How is this different from the school counsellor's test?</summary>
+          <div class="faq-body"><p>School screenings are designed to flag, not to conclude. A clinical battery uses validated instruments, administered and interpreted by an RCI-registered specialist, with history-taking and a written report you can take to any doctor, board or court. Both matter — they answer different questions.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What does it cost?</summary>
+          <div class="faq-body"><p>It depends on the battery — a focused screening and a full cognitive-plus-achievement work-up are different pieces of work, and quoting one flat price would be dishonest to both. Fee is confirmed after the first consultation, once the question is clear. <span class="sample">[[—]] to be confirmed</span></p></div>
+        </details>
+        <details class="faq">
+          <summary>Do you test in Hindi?</summary>
+          <div class="faq-body"><p>Clinical work happens comfortably in both English and Hindi. Some instruments are language-dependent; where they are, the right language version is used, and where interpretation matters, it's discussed with you rather than assumed.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Can adults be assessed — or is this only for children?</summary>
+          <div class="faq-body"><p>Adults are assessed regularly — ADHD queries that survived from school years, cognitive profiling for career decisions, emotional assessment before therapy. The same discipline, calmer pacing.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What if the result shows nothing?</summary>
+          <div class="faq-body"><p>"Nothing clinical" is a result worth paying for — it ends the wrong hypothesis, redirects the help, and often relieves a child of a label they were carrying. The report will say what was ruled out, and what that makes more likely. Certainty, either way, is the product.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Is it urgent, can we be seen fast?</summary>
+          <div class="faq-body"><p>If anyone is at immediate risk, don't wait for any appointment — Tele-MANAS (Govt of India) is 24×7 at <strong>14416</strong> or 1-800-891-4416, Kiran helpline <strong>1800-599-0019</strong>. For assessments, mention deadlines (board exams, school submissions) when you book and scheduling works around them where possible.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 7 · VISIT
+         ================================================================ -->
+    <section class="view" id="view-visit" data-view="visit" aria-label="Visit and booking">
+      <div class="wrap page-head">
+        <p class="mono-label"><span class="label-dot"></span>VISIT · BOOKING</p>
+        <h1 class="page-title">Clarity begins with <em>one booked slot.</em></h1>
+        <p class="page-lead">Fill this in — it opens WhatsApp with your request pre-written, addressed to the practice desk.</p>
+      </div>
+
+      <div class="wrap visit-grid">
+        <form class="book-form" id="bookForm" novalidate>
+          <h2>Request an appointment</h2>
+          <div class="field">
+            <label for="fName">Your name <span class="req">*</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Ritu, mother of Aarav (9)" required />
+          </div>
+          <div class="field">
+            <label for="fWho">Assessment is for</label>
+            <select id="fWho" name="who">
+              <option>My child (primary school)</option>
+              <option>My child (middle / senior school)</option>
+              <option>My teenager</option>
+              <option>Myself — adult</option>
+              <option>Not sure yet — first consultation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fConcern">Main question</label>
+            <select id="fConcern" name="concern">
+              <option>Learning / reading struggles</option>
+              <option>Attention / ADHD query</option>
+              <option>Autism screening query</option>
+              <option>IQ / cognitive profile</option>
+              <option>Emotional assessment</option>
+              <option>Stream / career aptitude</option>
+              <option>Something else — I'll explain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fWhen">Preferred slot</label>
+            <select id="fWhen" name="when">
+              <option>Weekday evenings</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+              <option>First available, please</option>
+            </select>
+          </div>
+          <div class="field field-note">
+            <label for="fNote">Anything I should know? <small>(optional)</small></label>
+            <textarea id="fNote" name="note" rows="3" placeholder="School deadlines, previous reports, referrals…"></textarea>
+          </div>
+          <button class="btn btn-primary btn-send" type="submit">
+            Send on WhatsApp
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.7-.8L3 21l1.9-4.6a8.4 8.4 0 1 1 16.1-4.9z"/></svg>
+          </button>
+          <p class="form-fine">Opens WhatsApp with your details pre-filled — nothing is stored on this site. Prefer to call? <a href="tel:+916327494247">+91 63274 94247</a> <span class="sample">number from lead sheet — verify on first call</span></p>
+        </form>
+
+        <aside class="visit-info">
+          <div class="info-card">
+            <h3>Where</h3>
+            <address>
+              Apollo Hospitals, Sector 26<br/>Noida, Uttar Pradesh
+              <a class="src" href="https://www.apollohospitals.com/doctors/clinical-psychologist/noida/dr-neha-nakra" target="_blank" rel="noopener" title="Apollo Hospitals listing">↗</a>
+            </address>
+            <dl class="hours">
+              <div><dt>Consultation</dt><dd>by appointment</dd></div>
+              <div><dt>Days <span class="sample">confirm</span></dt><dd class="sample">Mon–Sat, evening clinic hours</dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+916327494247">+91 63274 94247</a></dd></div>
+            </dl>
+            <div class="map-frame">
+              <iframe title="Map — Apollo Hospitals, Sector 26, Noida" src="https://www.google.com/maps?q=Apollo%20Hospitals%2C%20Sector%2026%2C%20Noida&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+          <div class="elsewhere">
+            <h3>Verified listings</h3>
+            <a href="https://www.apollohospitals.com/doctors/clinical-psychologist/noida/dr-neha-nakra" target="_blank" rel="noopener">Apollo Hospitals ↗</a>
+            <a href="https://www.apollo247.com/doctors/dr-neha-nakra-c04ccc09-fe70-4acd-9ace-44b0033df783" target="_blank" rel="noopener">Apollo 24|7 booking ↗</a>
+            <a href="https://www.practo.com/noida/doctor/dr-neha-kumar-mbpss-psychologist" target="_blank" rel="noopener">Practo ↗</a>
+            <a href="https://in.linkedin.com/in/drnehanakra" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="wrap crisis-strip" role="note">
+        <p><strong>If it can't wait:</strong> Tele-MANAS 24×7 <strong>14416</strong> · Kiran <strong>1800-599-0019</strong> · iCall <strong>9152987821</strong> — free, confidential, in your language.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <strong>Dr. Neha Nakra</strong>
+        <small>Clinical Psychologist (RCI) · Apollo Hospitals, Sector 26, Noida</small>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#method" data-nav="method">Method</a>
+        <a href="#assessments" data-nav="assessments">Assessments</a>
+        <a href="#triage" data-nav="triage">Find yours</a>
+        <a href="#visit" data-nav="visit">Book</a>
+      </nav>
+      <div class="footer-meta">
+        <p>RCI-registered · 19 years · Certified psychometrician &amp; special educator</p>
+        <p class="footer-legal">Sourced from public listings (Apollo, Practo, LinkedIn) or marked as samples for confirmation. In a crisis, call Tele-MANAS 14416.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

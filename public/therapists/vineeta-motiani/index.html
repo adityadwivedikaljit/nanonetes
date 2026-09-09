@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ================================================================
+       VINEETA MOTIANI — "Built for busy minds"
+       Concept: therapy for Gurugram's working professionals, presented
+       like a calm, precise product — dark ink, electric mint, mono
+       labels, bento modules, a 60-second self-check.
+
+       FACTS POLICY — verifiable facts from her public listings on
+       Practo, Emoneeds, Docgenie and Justdial (linked inline).
+       Items marked .sample await her confirmation. No invented
+       fees, reviews or credentials. See README.md.
+       ================================================================ -->
+  <title>Vineeta Motiani — Clinical Psychologist (RCI), Gurugram · Built for busy minds</title>
+  <meta name="description" content="Ms. Vineeta Motiani — RCI-licensed clinical psychologist in Gurugram. Private therapy for anxiety, burnout, low mood and relationship strain, at Emoneeds South City-1 or online. 4.5★ on Practo." />
+  <meta property="og:title" content="Vineeta Motiani — Built for busy minds" />
+  <meta property="og:description" content="Therapy designed around working life in Gurugram. Anxiety, burnout, low mood, relationships." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0B100E" />
+
+  <!-- Type: Space Grotesk (display) + Inter (body) + Space Mono (data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <!-- ============ TOP BAR — slim, mono, precise ============ -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="#home" data-nav="home">
+        <span class="logo-mark" aria-hidden="true">VM<!-- --></span>
+        <span class="logo-text">vineeta&nbsp;motiani<small>clinical psychologist · RCI</small></span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="Main">
+        <a href="#home"      data-nav="home"      class="tn-link active">home</a>
+        <a href="#method"    data-nav="method"    class="tn-link">method</a>
+        <a href="#focus"     data-nav="focus"     class="tn-link">focus</a>
+        <a href="#check"     data-nav="check"     class="tn-link tn-accent">the reset check</a>
+        <a href="#clinician" data-nav="clinician" class="tn-link">clinician</a>
+        <a href="#stories"   data-nav="stories"   class="tn-link">stories</a>
+        <a href="#book"      data-nav="book"      class="tn-link">book</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark theme" title="Light / dark">
+          <svg class="ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#book" data-nav="book">Book a session</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ================================================================
+         PAGE 1 · HOME — bento grid + marquee + reset-check teaser
+         ================================================================ -->
+    <section class="view active" id="view-home" data-view="home" aria-label="Home">
+      <div class="home-hero">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="wrap bento">
+          <!-- headline tile -->
+          <div class="tile tile-hero">
+            <p class="mono-label">// private therapy · gurugram &amp; online</p>
+            <h1>For the minds that hold <em>everything</em> together.</h1>
+            <p class="tile-sub">
+              Anxiety, burnout, low mood, relationship strain — therapy built around
+              working life, with an RCI-licensed clinical psychologist. In-clinic at
+              South City-1, or over a private video call.
+            </p>
+            <div class="tile-cta">
+              <a class="btn btn-primary" href="#book" data-nav="book">Book a session</a>
+              <a class="btn btn-ghost" href="#check" data-nav="check">Take the 60-second check
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- clinician portrait tile (real photo, from her public team profile) -->
+          <a class="tile tile-photo" href="https://www.emoneeds.com/team/vineeta-motiani" target="_blank" rel="noopener" aria-label="Vineeta Motiani — view her team profile on Emoneeds">
+            <p class="mono-label">// the clinician</p>
+            <img src="assets/portrait.jpg" alt="Ms. Vineeta Motiani — clinical psychologist, from her Emoneeds team profile" width="1200" height="1200" />
+            <small>senior clinical psychologist, Emoneeds <em>view profile ↗</em></small>
+          </a>
+
+          <!-- rating tile -->
+          <a class="tile tile-stat" href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist/stories" target="_blank" rel="noopener">
+            <p class="mono-label">// practo verified</p>
+            <strong>4.5<span>★</span></strong>
+            <small>33 patient stories · 82% score <em>view ↗</em></small>
+          </a>
+
+          <!-- fee tile -->
+          <a class="tile tile-stat" href="https://www.justdial.com/Gurgaon/Psychologist-Doctors-in-Star-Mall-Gurgaon-Sector-30/nct-10941606" target="_blank" rel="noopener">
+            <p class="mono-label">// first consultation</p>
+            <strong>₹1,200</strong>
+            <small>as listed on Justdial · <em>confirm when booking ↗</em></small>
+          </a>
+
+          <!-- licence tile -->
+          <div class="tile tile-mark">
+            <p class="mono-label">// credential</p>
+            <strong>RCI-licensed</strong>
+            <small>clinical psychologist, ~9 years in practice</small>
+          </div>
+
+          <!-- modes tile -->
+          <div class="tile tile-modes">
+            <p class="mono-label">// three ways in</p>
+            <ul class="modes-list">
+              <li><span>01</span>In-clinic · Emoneeds, South City-1</li>
+              <li><span>02</span>Private video consultations</li>
+              <li><span>03</span>Phone follow-ups</li>
+            </ul>
+          </div>
+
+          <!-- focus tile -->
+          <div class="tile tile-focus">
+            <p class="mono-label">// what we work on</p>
+            <div class="chips">
+              <span class="chip">anxiety</span>
+              <span class="chip">burnout</span>
+              <span class="chip">low mood</span>
+              <span class="chip">relationships</span>
+              <span class="chip">high-functioning stress</span>
+            </div>
+          </div>
+          <!-- calm tile (mood visual) -->
+          <div class="tile tile-zen" aria-hidden="true">
+            <img src="assets/art-whistler-nocturne.jpg" alt="James McNeill Whistler, Nocturne in Black and Gold — calm as a held note, after dark" loading="lazy" />
+            <small>calm, kept deliberately <em class="smp">illustrative</em></small>
+          </div>
+        </div>
+      </div>
+
+      <!-- marquee strip -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Sunday dread</span><i>·</i><span>The 3 a.m. spiral</span><i>·</i><span>Doom-scrolling</span><i>·</i><span>Coffee instead of lunch</span><i>·</i><span>“I'm fine”</span><i>·</i><span>Snapping at home</span><i>·</i><span>Running on empty</span><i>·</i>
+          <span>Sunday dread</span><i>·</i><span>The 3 a.m. spiral</span><i>·</i><span>Doom-scrolling</span><i>·</i><span>Coffee instead of lunch</span><i>·</i><span>“I'm fine”</span><i>·</i><span>Snapping at home</span><i>·</i><span>Running on empty</span><i>·</i>
+        </div>
+      </div>
+
+      <!-- reset check teaser -->
+      <section class="wrap sect" aria-labelledby="rct-h">
+        <div class="teaser">
+          <div class="teaser-copy">
+            <p class="mono-label">// the reset check</p>
+            <h2 id="rct-h">Sixty honest seconds, before any appointment</h2>
+            <p>Six questions about the state you're actually in — not the one your calendar shows. No diagnosis, no email capture, no follow-up spam. Just a starting point, and a straight answer about whether a conversation would help.</p>
+            <a class="btn btn-primary" href="#check" data-nav="check">Take the check</a>
+          </div>
+          <div class="teaser-demo" aria-hidden="true">
+            <div class="demo-q">
+              <p class="mono-label">q.03 / 06</p>
+              <p class="demo-text">Snapping at people you love, then feeling awful about it?</p>
+              <div class="demo-opts"><span>never</span><span class="on">sometimes</span><span>often</span><span>almost always</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- method preview -->
+      <section class="wrap sect" aria-labelledby="mp-h">
+        <p class="mono-label">// the method</p>
+        <h2 class="h2" id="mp-h">Three moves, no mystery</h2>
+        <div class="method-row">
+          <article class="mcard">
+            <span class="mnum">01</span>
+            <h3>Name it</h3>
+            <p>The first session is a structured, un-rushed mapping — history, triggers, what stress actually does to your week. You leave with language for what's happening.</p>
+          </article>
+          <article class="mcard">
+            <span class="mnum">02</span>
+            <h3>Map it</h3>
+            <p>Clinical thinking applied to your patterns: the loop of trigger, thought, and reaction that keeps the tank empty. Drawn out plainly, on paper.</p>
+          </article>
+          <article class="mcard">
+            <span class="mnum">03</span>
+            <h3>Retrain it</h3>
+            <p>Concrete CBT-based skills rehearsed between sessions — built for a working week, measured by what changes in your ordinary days.</p>
+          </article>
+        </div>
+        <div class="center-row"><a class="btn btn-ghost" href="#method" data-nav="method">See the full method →</a></div>
+      </section>
+
+      <!-- affiliation strip -->
+      <section class="affil" aria-label="Affiliation">
+        <div class="wrap affil-inner">
+          <div class="affil-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="affil-copy">
+            <p class="mono-label">// senior clinical psychologist</p>
+            <p>Ms. Motiani practises at <strong>Emoneeds</strong>, Gurugram — a dedicated mental-health clinic at Q-50, South City-1, Sector 40. Sessions are also available via video and phone.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://www.emoneeds.com/team/vineeta-motiani" target="_blank" rel="noopener">Emoneeds team page ↗</a>
+        </div>
+      </section>
+
+      <!-- stats counters -->
+      <section class="wrap sect" aria-label="Practice numbers">
+        <div class="counters">
+          <div class="counter"><strong data-count="4.5" data-decimals="1">0</strong><span>clinic rating on Practo</span><a href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist/stories" target="_blank" rel="noopener">verify ↗</a></div>
+          <div class="counter"><strong data-count="33">0</strong><span>patient stories on Practo</span><a href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist/stories" target="_blank" rel="noopener">verify ↗</a></div>
+          <div class="counter"><strong data-count="82" data-suffix="%">0</strong><span>patient score on Practo</span><a href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist/stories" target="_blank" rel="noopener">verify ↗</a></div>
+          <div class="counter"><strong data-count="9" data-suffix="+">0</strong><span>years in clinical practice</span><a href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist" target="_blank" rel="noopener">verify ↗</a></div>
+        </div>
+      </section>
+
+      <!-- stories preview -->
+      <section class="wrap sect" aria-labelledby="sp-h">
+        <p class="mono-label">// in their words</p>
+        <h2 class="h2" id="sp-h">Words that live on Practo, not on this page</h2>
+        <div class="story-row">
+          <article class="scard sample-card">
+            <span class="sample">sample</span>
+            <p>“Sessions gave me practical tools for my anxiety. She listens without rushing to conclusions.”</p>
+            <footer><cite>— placeholder, in the style of her Practo stories · replace with a real one</cite></footer>
+          </article>
+          <article class="scard sample-card">
+            <span class="sample">sample</span>
+            <p>“After months of running on empty, this is the first place I felt properly understood.”</p>
+            <footer><cite>— placeholder · replace with a real one</cite></footer>
+          </article>
+          <a class="scard scard-link" href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist/stories" target="_blank" rel="noopener">
+            <p class="mono-label">// real reviews</p>
+            <p>Read all 33 patient stories on Practo ↗</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-slab" aria-label="Book">
+        <div class="wrap cta-slab-inner">
+          <h2>Your calendar is full.<br/><em>Your tank shouldn't be empty.</em></h2>
+          <p>One message starts it. Sessions at Emoneeds South City-1, over video, or by phone — ₹1,200 as publicly listed.</p>
+          <div class="tile-cta">
+            <a class="btn btn-light" href="#book" data-nav="book">Book a session</a>
+            <a class="btn btn-ghost-light" href="https://wa.me/919818093267?text=Hello%20Vineeta%2C%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener">WhatsApp directly ↗</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         PAGE 2 · METHOD
+         ================================================================ -->
+    <section class="view" id="view-method" data-view="method" aria-label="Method">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="mono-label">// method</p>
+          <h1 class="h1">How the work works</h1>
+          <p class="page-lead">Structured therapy for people who don't have time for vague therapy.</p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="method-col">
+          <article class="mline">
+            <span class="mnum big">01</span>
+            <div>
+              <h3>Name it</h3>
+              <p>The first consultation is a careful, structured history — sleep, work, appetite, relationships, what has helped, what hasn't. Nothing is assumed; nothing is rushed. You leave the first session with a clearer map of your own situation than you arrived with, and a plain-language plan for what comes next.</p>
+            </div>
+          </article>
+          <article class="mline">
+            <span class="mnum big">02</span>
+            <div>
+              <h3>Map it</h3>
+              <p>Anxiety and burnout run on loops: a trigger, an automatic thought, a reaction, a cost. Therapy draws that loop on paper, finds where yours actually bites, and marks the points where it can be interrupted. It's clinical thinking — the kind a licensed psychologist spends years training for — applied to your specific week, not a template.</p>
+            </div>
+          </article>
+          <article class="mline">
+            <span class="mnum big">03</span>
+            <div>
+              <h3>Retrain it</h3>
+              <p>Between sessions you practise concrete skills: thought records for the 3 a.m. spiral, exposure ladders for the avoided calls, recovery habits that survive a working week. Progress is reviewed out loud, against your own baseline — and if something isn't working, the plan changes.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- mood band: the register of the work -->
+        <div class="mood-band" aria-hidden="true">
+          <img src="assets/art-waterlilies.jpg" alt="Claude Monet, Water Lilies — the surface settles when you stop fighting it" loading="lazy" />
+          <span class="mb-cap mono-label">// the register the room keeps — attentive, warm, precise <em class="smp">illustrative</em></span>
+        </div>
+
+        <!-- signature widget: one minute of slow (box breathing) -->
+        <div class="breath" aria-labelledby="br-h">
+          <h2 id="br-h">One minute of slow, right now</h2>
+          <p>A taste of the skill set — box breathing, four counts each side. This runs entirely in your browser; nothing is sent anywhere.</p>
+          <div class="breath-stage">
+            <div class="breath-orb" id="breathOrb" aria-hidden="true"><span id="breathPhase">ready</span></div>
+            <div class="breath-ctrl">
+              <button class="btn btn-primary btn-sm" id="breathBtn">Begin</button>
+              <span class="breath-count mono-label" id="breathCount">4-4-4-4</span>
+            </div>
+          </div>
+          <p class="tiny">Not a treatment — a pause. If breathing exercises feel wrong for you, skip it; therapy works without them.</p>
+        </div>
+
+        <div class="conf-slab">
+          <h3>Confidentiality, in plain terms</h3>
+          <p>Sessions are confidential within the limits Indian law and safety require — explained before anything personal is shared. Nothing you discuss appears in any workplace or insurance record.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 3 · FOCUS (services)
+         ================================================================ -->
+    <section class="view" id="view-focus" data-view="focus" aria-label="What we work on">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="mono-label">// focus</p>
+          <h1 class="h1">What we work on</h1>
+          <p class="page-lead">The four strains that bring working people through the door — and what sessions actually target.</p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="focus-grid">
+          <article class="fcard">
+            <header><span class="mono-label">// 01</span><h2>Anxiety &amp; the racing mind</h2></header>
+            <ul class="signals">
+              <li>The 3 a.m. thought spiral</li>
+              <li>Dread before meetings that should be easy</li>
+              <li>Avoided calls, avoided conversations</li>
+              <li>Chest-tight, coffee-fast, always braced</li>
+            </ul>
+            <p>Targeted with structured CBT: mapping the loop, testing the thoughts that power it, and rebuilding tolerance step by step.</p>
+          </article>
+          <article class="fcard">
+            <header><span class="mono-label">// 02</span><h2>Burnout &amp; running empty</h2></header>
+            <ul class="signals">
+              <li>Drained by Wednesday, every week</li>
+              <li>Cynicism creeping into work you used to like</li>
+              <li>Weekends that fail to restore you</li>
+              <li>“Fine” as a full sentence</li>
+            </ul>
+            <p>Worked on from two sides: recovery habits that survive a real calendar, and the harder conversation about what is actually sustainable.</p>
+          </article>
+          <article class="fcard">
+            <header><span class="mono-label">// 03</span><h2>Low mood &amp; flatness</h2></header>
+            <ul class="signals">
+              <li>Things you enjoyed now feel grey</li>
+              <li>Sleep that doesn't restore anything</li>
+              <li>A heaviness that has stopped explaining itself</li>
+              <li>Functioning outside, empty inside</li>
+            </ul>
+            <p>Behavioural activation and structured tracking — small, deliberate re-engagement with life, reviewed honestly each session.</p>
+          </article>
+          <article class="fcard">
+            <header><span class="mono-label">// 04</span><h2>Relationships under strain</h2></header>
+            <ul class="signals">
+              <li>The same argument, on repeat</li>
+              <li>Snapping at the people you love</li>
+              <li>Distance that nobody chose</li>
+              <li>Communication that stopped somewhere</li>
+            </ul>
+            <p>Individual or joint sessions — patterns named, reactions understood, and better moves rehearsed where they matter: at home.</p>
+          </article>
+        </div>
+
+        <div class="fee-slab">
+          <div class="fee-main">
+            <p class="mono-label">// first consultation</p>
+            <strong class="fee-big">₹1,200</strong>
+            <p class="fee-src">as listed on <a href="https://www.justdial.com/Gurgaon/Psychologist-Doctors-in-Star-Mall-Gurgaon-Sector-30/nct-10941606" target="_blank" rel="noopener">Justdial ↗</a> — confirmed when booking</p>
+          </div>
+          <div class="fee-side">
+            <ul class="modes-list">
+              <li><span>01</span>In-clinic · Emoneeds, Q-50, South City-1, Sector 40, Gurugram</li>
+              <li><span>02</span>Private video consultations</li>
+              <li><span>03</span>Phone follow-ups</li>
+            </ul>
+            <a class="btn btn-primary" href="#book" data-nav="book">Book a session</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 4 · THE RESET CHECK (signature interactive)
+         ================================================================ -->
+    <section class="view" id="view-check" data-view="check" aria-label="The Reset Check">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="mono-label">// the reset check</p>
+          <h1 class="h1">Sixty honest seconds</h1>
+          <p class="page-lead">Six questions about the state you're actually in. Not a diagnosis — a starting point.</p>
+        </div>
+      </header>
+
+      <div class="wrap check-wrap">
+        <div class="check-progress" aria-hidden="true">
+          <div class="check-progress-bar" id="checkBar"></div>
+          <span class="mono-label" id="checkStep">q.01 / 06</span>
+        </div>
+
+        <div id="checkQuiz">
+          <!-- questions injected by script.js; noscript fallback below -->
+          <noscript>
+            <p class="tiny">The check needs JavaScript. If you'd rather skip it, <a href="#book" data-nav="book">book a session directly</a> — the conversation works either way.</p>
+          </noscript>
+        </div>
+
+        <div id="checkResult" hidden>
+          <div class="result-score" aria-live="polite">
+            <strong id="resultNum">0</strong><span id="resultDen">/ 18</span>
+          </div>
+          <h2 id="resultTitle"></h2>
+          <p id="resultBody"></p>
+          <div class="tile-cta" id="resultCta">
+            <a class="btn btn-primary" href="#book" data-nav="book">Book a session</a>
+            <button class="btn btn-ghost" id="checkReset">Retake the check</button>
+          </div>
+          <p class="tiny">This check is a reflection tool, not a diagnosis. Only a qualified clinician can assess what's actually going on — and that's a conversation, not a quiz. If things are heavy right now, the helplines at the bottom of this page answer immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 5 · CLINICIAN
+         ================================================================ -->
+    <section class="view" id="view-clinician" data-view="clinician" aria-label="The clinician">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="mono-label">// clinician</p>
+          <h1 class="h1">The clinician</h1>
+          <p class="page-lead">RCI-licensed, Emoneeds-based, and built for the working week.</p>
+        </div>
+      </header>
+
+      <div class="wrap clin-grid">
+        <div class="clin-narr">
+          <figure class="clin-photo">
+            <img src="assets/portrait.jpg" alt="Ms. Vineeta Motiani — RCI-licensed clinical psychologist, photographed for her Emoneeds team profile" width="1200" height="1200" />
+            <figcaption>senior clinical psychologist, Emoneeds Gurugram
+              <a class="src" href="https://www.emoneeds.com/team/vineeta-motiani" target="_blank" rel="noopener" title="Her Emoneeds team profile">↗</a>
+            </figcaption>
+          </figure>
+          <p class="drop">Ms. Vineeta Motiani is an RCI-licensed clinical psychologist practising in Gurugram, with around nine years in the field. She serves as a senior clinical psychologist at <strong>Emoneeds</strong>, the mental-health clinic in South City-1 — and sees private clients there, over video, and by phone.</p>
+          <p>Her practice is weighted toward what Gurugram actually generates: anxiety in high-functioning professionals, burnout that hides behind performance, low mood that gets labelled “laziness”, and relationships strained by everything above. The work is structured and evidence-based — skills, tracking, review — because her clients tend to be people who ask “what exactly are we doing, and is it working?”</p>
+          <p>Publicly, her practice stands at <strong>4.5★ across 33 patient stories on Practo</strong> — numbers you can verify yourself, linked below and throughout this site.</p>
+        </div>
+
+        <aside class="clin-side">
+          <h2 class="side-h">// the record</h2>
+          <ul class="rec-list">
+            <li><span>licence</span><strong>RCI-licensed clinical psychologist</strong></li>
+            <li><span>practice</span><strong>~9 years in the field</strong></li>
+            <li><span>role</span><strong>Senior clinical psychologist, Emoneeds Gurugram</strong></li>
+            <li><span>focus</span><strong>Anxiety · depression · burnout · relationships</strong></li>
+            <li><span>clinic</span><strong>Q-50, South City-1, Sector 40, Gurugram</strong></li>
+            <li><span>standing</span><strong>4.5★ · 33 stories · 82% on Practo</strong></li>
+          </ul>
+          <h2 class="side-h">// public profiles</h2>
+          <ul class="rec-links">
+            <li><a href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist" target="_blank" rel="noopener">Practo — profile &amp; booking ↗</a></li>
+            <li><a href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist/stories" target="_blank" rel="noopener">Practo — 33 patient stories ↗</a></li>
+            <li><a href="https://www.emoneeds.com/team/vineeta-motiani" target="_blank" rel="noopener">Emoneeds — team page ↗</a></li>
+            <li><a href="https://www.docgenie.in/psychologist/ms-vineeta-motiani/" target="_blank" rel="noopener">Docgenie — profile ↗</a></li>
+            <li><a href="https://www.justdial.com/Gurgaon/Psychologist-Doctors-in-Star-Mall-Gurgaon-Sector-30/nct-10941606" target="_blank" rel="noopener">Justdial — listing &amp; fees ↗</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 6 · STORIES
+         ================================================================ -->
+    <section class="view" id="view-stories" data-view="stories" aria-label="Stories and reviews">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="mono-label">// stories</p>
+          <h1 class="h1">Reviews that live elsewhere</h1>
+          <p class="page-lead">The honest version of a reviews page: the numbers and words patients left on independent platforms, linked so you can check them.</p>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="stories-board">
+          <a class="board-tile" href="https://www.practo.com/gurgaon/doctor/dr-vineeta-motiani-psychologist/stories" target="_blank" rel="noopener">
+            <p class="mono-label">// practo</p>
+            <strong>4.5★</strong>
+            <span>33 patient stories · 82% patient score — the full record, on Practo</span>
+            <em>read them ↗</em>
+          </a>
+          <a class="board-tile" href="https://www.emoneeds.com/team/vineeta-motiani" target="_blank" rel="noopener">
+            <p class="mono-label">// emoneeds</p>
+            <strong>senior clinician</strong>
+            <span>her staff profile at the Gurugram mental-health clinic</span>
+            <em>view profile ↗</em>
+          </a>
+          <a class="board-tile" href="https://www.docgenie.in/psychologist/ms-vineeta-motiani/" target="_blank" rel="noopener">
+            <p class="mono-label">// docgenie</p>
+            <strong>RCI licensed</strong>
+            <span>independent directory listing with verification notes</span>
+            <em>view listing ↗</em>
+          </a>
+        </div>
+
+        <div class="story-row">
+          <article class="scard sample-card">
+            <span class="sample">sample</span>
+            <p>“Sessions gave me practical tools for my anxiety. She listens without rushing to conclusions.”</p>
+            <footer><cite>— placeholder · replace with a real Practo story</cite></footer>
+          </article>
+          <article class="scard sample-card">
+            <span class="sample">sample</span>
+            <p>“After months of running on empty, this is the first place I felt properly understood.”</p>
+            <footer><cite>— placeholder · replace with a real Practo story</cite></footer>
+          </article>
+        </div>
+        <p class="tiny">Quotes on this page are marked placeholders. Real reviews stay on Practo, where they were written — linked, never copied out of context or invented.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 7 · BOOK
+         ================================================================ -->
+    <section class="view" id="view-book" data-view="book" aria-label="Book a session">
+      <header class="page-head">
+        <div class="wrap">
+          <p class="mono-label">// book</p>
+          <h1 class="h1">One message starts it</h1>
+          <p class="page-lead">Fill the short form — it opens WhatsApp with everything pre-written. A reply with available slots usually comes the same working day.</p>
+        </div>
+      </header>
+
+      <div class="wrap book-grid">
+        <form class="book-form" id="bookForm" novalidate>
+          <div class="field">
+            <label for="b-name">Your name</label>
+            <input id="b-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Arjun Mehta" />
+          </div>
+          <div class="field">
+            <label for="b-phone">Phone (optional)</label>
+            <input id="b-phone" name="phone" type="tel" autocomplete="tel" placeholder="10-digit mobile" />
+          </div>
+          <div class="field">
+            <label for="b-focus">Main concern</label>
+            <select id="b-focus" name="focus" required>
+              <option value="" selected disabled>choose…</option>
+              <option>Anxiety / racing mind</option>
+              <option>Burnout / running empty</option>
+              <option>Low mood / flatness</option>
+              <option>Relationship strain</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-mode">Mode</label>
+            <select id="b-mode" name="mode" required>
+              <option value="" selected disabled>choose…</option>
+              <option>In-clinic · Emoneeds, South City-1</option>
+              <option>Video consultation</option>
+              <option>Phone consultation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-when">Preferred day &amp; time</label>
+            <input id="b-when" name="when" type="text" placeholder="e.g. weekday after 7 PM" />
+          </div>
+          <div class="field field-full">
+            <label for="b-msg">Anything worth knowing (optional)</label>
+            <textarea id="b-msg" name="msg" rows="3" placeholder="One line is plenty. Only what you're comfortable sharing."></textarea>
+          </div>
+          <div class="field-full">
+            <button class="btn btn-primary btn-wide" type="submit">Send booking request
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 3 3 10.5l6 2.5L11.5 21 21 3zM9 13l-2.5 5"/></svg>
+            </button>
+            <p class="form-note">Opens WhatsApp with your details pre-written.</p>
+          </div>
+        </form>
+
+        <aside class="book-side">
+          <div class="map-tile">
+            <iframe title="Map — Emoneeds, Q-50 South City-1, Sector 40, Gurugram" src="https://maps.google.com/maps?q=Emoneeds%20Q-50%20South%20City-1%20Sector%2040%20Gurugram&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-foot">
+              <strong>Emoneeds · Gurugram clinic</strong>
+              <span>Q-50, South City-1, Sector 40, Gurugram <mark class="sample">confirm room</mark></span>
+              <a href="https://maps.google.com/?q=Emoneeds+Q-50+South+City-1+Sector+40+Gurugram" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hours-tile">
+            <p class="mono-label">// clinic hours</p>
+            <ul>
+              <li><span>Mon – Sat</span><strong>10 AM – 6 PM <mark class="sample">confirm</mark></strong></li>
+              <li><span>Sunday</span><strong>by appointment</strong></li>
+            </ul>
+            <a class="tel" href="tel:+919818093267">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+              +91 98180 93267</a>
+          </div>
+
+          <div class="crisis-tile" role="note">
+            <p class="mono-label">// if it can't wait</p>
+            <p class="crisis-p">For immediate distress, before any appointment can be arranged:</p>
+            <ul>
+              <li><strong>Tele-MANAS</strong><a href="tel:14416">14416</a><span>24×7</span></li>
+              <li><strong>Kiran</strong><a href="tel:18005990019">1800-599-0019</a><span>24×7</span></li>
+              <li><strong>iCall</strong><a href="tel:9152987821">9152-987821</a><span>Mon–Sat</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <span class="logo-mark" aria-hidden="true">VM</span>
+        <div><strong>Vineeta Motiani</strong><span>RCI-licensed clinical psychologist · Gurugram</span></div>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#method" data-nav="method">method</a>
+        <a href="#focus" data-nav="focus">focus</a>
+        <a href="#check" data-nav="check">reset check</a>
+        <a href="#clinician" data-nav="clinician">clinician</a>
+        <a href="#stories" data-nav="stories">stories</a>
+        <a href="#book" data-nav="book">book</a>
+      </nav>
+      <p class="foot-meta">Built as a personalised demo — items marked “sample” await client confirmation. Facts sourced from Practo, Emoneeds, Docgenie and Justdial listings.</p>
+    </div>
+  </footer>
+
+  <!-- mobile bottom dock -->
+  <nav class="dock" aria-label="Quick navigation">
+    <a href="#home" data-nav="home" class="dock-link active"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3v-10.5z"/></svg><span>home</span></a>
+    <a href="#focus" data-nav="focus" class="dock-link"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span>focus</span></a>
+    <a href="#check" data-nav="check" class="dock-link dock-accent"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>check</span></a>
+    <a href="#stories" data-nav="stories" class="dock-link"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg><span>stories</span></a>
+    <a href="#book" data-nav="book" class="dock-link"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg><span>book</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

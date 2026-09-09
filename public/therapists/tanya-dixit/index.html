@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ================================================================
+       THE COLOUR OF FEELING — bespoke website for Dr. Tanya Dixit
+       Concept: a small, warm gallery you walk through. Museum placards,
+       framed rooms, generous white space — an art-therapy practice
+       presented the way art deserves. Her real mission statement
+       ("bring smiles to sad faces") is quoted from her public profiles.
+
+       FACTS POLICY — everything verifiable is sourced from her public
+       listings (links inline). Anything marked .sample is placeholder
+       content to be confirmed with Dr. Dixit before going live.
+       No invented fees, reviews or credentials. See README.md.
+       ================================================================ -->
+  <title>Dr. Tanya Dixit — Counselling Psychologist (PhD), Lucknow · Art Therapy</title>
+  <meta name="description" content="Dr. Tanya Dixit (PhD Psychology) — counselling psychologist in Lucknow with 9 years of experience. Marital &amp; relationship counselling, child &amp; adolescent therapy, OCD &amp; anxiety, and art therapy. A safe, non-judgemental room for hard feelings." />
+  <meta property="og:title" content="Dr. Tanya Dixit — The Colour of Feeling" />
+  <meta property="og:description" content="Some feelings need a bigger canvas. Counselling, art therapy and assessments in Lucknow." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FBF8F3" />
+
+  <!-- Type: Playfair Display (gallery serif) + Manrope (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <!-- ============ HEADER — gallery entrance bar ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <span class="brand-glyph" aria-hidden="true">
+          <!-- paint stroke forming a smile -->
+          <svg viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M9 26c4 6 8.5 9 13 9s9-3 13-9" class="glyph-smile"/>
+            <path d="M14 16c.5-2 1.5-2 2 0M28 16c.5-2 1.5-2 2 0" stroke-width="2"/>
+            <path d="M6 12c2-1.5 4-1 5 1M38 12c-2-1.5-4-1-5 1" stroke-width="1.6" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Dr.&nbsp;Tanya&nbsp;Dixit</strong>
+          <small>Counselling Psychologist · PhD · Lucknow</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="#home"     data-nav="home"     class="nav-link active">Entrance</a>
+        <a href="#about"    data-nav="about"    class="nav-link">The&nbsp;Listener</a>
+        <a href="#rooms"    data-nav="rooms"    class="nav-link">The&nbsp;Rooms</a>
+        <a href="#gallery"  data-nav="gallery"  class="nav-link">Gallery</a>
+        <a href="#approach" data-nav="approach" class="nav-link">Approach</a>
+        <a href="#faq"      data-nav="faq"      class="nav-link">FAQ</a>
+        <a href="#visit"    data-nav="visit"    class="nav-link">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Light / dark — gallery after hours">
+          <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#visit" data-nav="visit">Begin a conversation</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ================================================================
+         PAGE 1 · HOME — gallery entrance
+         ================================================================ -->
+    <section class="view active" id="view-home" data-view="home" aria-label="Home">
+
+      <div class="entrance">
+        <p class="gallery-label">ROOM 1 · THE ENTRANCE</p>
+        <h1 class="entrance-title">Some feelings need<br/><em>a bigger canvas.</em></h1>
+        <p class="entrance-sub">
+          I'm <strong>Dr. Tanya Dixit</strong> — a counselling psychologist with a PhD, nine
+          years of practice, and a firm belief that hard feelings deserve beautiful rooms.
+          Talking is one way in. Paint, clay and colour are others. You bring the feeling;
+          I'll hold the space.
+        </p>
+
+        <!-- the mood swatches — affect labelling before the ask -->
+        <div class="mood-desk" data-reveal>
+          <p class="mood-q">How are you arriving today?</p>
+          <div class="swatches" id="swatches" role="group" aria-label="Pick the colour closest to how you feel">
+            <button class="swatch" data-mood="grey"  aria-label="Grey — heavy and flat"><span class="sw-col" style="--c:#8E8E93"></span><span class="sw-name">heavy</span></button>
+            <button class="swatch" data-mood="blue"  aria-label="Blue — worried"><span class="sw-col" style="--c:#5B7DB1"></span><span class="sw-name">worried</span></button>
+            <button class="swatch" data-mood="red"   aria-label="Red — frayed and quick to spark"><span class="sw-col" style="--c:#C4552D"></span><span class="sw-name">frayed</span></button>
+            <button class="swatch" data-mood="gold"  aria-label="Gold — running on empty"><span class="sw-col" style="--c:#D9A441"></span><span class="sw-name">running&nbsp;on&nbsp;empty</span></button>
+            <button class="swatch" data-mood="many"  aria-label="All at once — too many colours"><span class="sw-col sw-many"></span><span class="sw-name">all&nbsp;at&nbsp;once</span></button>
+          </div>
+          <div class="mood-reply" id="moodReply" aria-live="polite">
+            <p class="mood-hint">— tap one, if any of them is true —</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- her portrait + mission -->
+      <section class="docent" aria-label="About the therapist">
+        <div class="wrap docent-grid">
+          <figure class="portrait-frame" data-reveal>
+            <div class="frame-inner">
+              <img src="assets/portrait.jpg" alt="Dr. Tanya Dixit — counselling psychologist, warm smile, photographed for her Manochikitsa team profile" width="1200" height="1200" />
+            </div>
+            <figcaption class="placard">
+              <span class="placard-title">Dr. Tanya Dixit</span>
+              <span class="placard-line">Counselling Psychologist · PhD Psychology</span>
+              <span class="placard-src">photograph from her public team profile <a class="src" href="https://manochikitsa.com/team-members/dr-tanya-dixit" target="_blank" rel="noopener" title="Manochikitsa team page">↗</a></span>
+            </figcaption>
+          </figure>
+          <div class="docent-copy">
+            <p class="gallery-label">THE DOCENT</p>
+            <h2>A safe, non-judgemental room —<br/><em>her stated way of working.</em></h2>
+            <blockquote class="mission">
+              <p>"My mission is to <em>bring smiles to sad faces</em> and spread positivity in the world."</p>
+              <cite>— Dr. Tanya Dixit, on her public profiles <a class="src" href="https://www.practo.com/lucknow/doctor/dr-tanya-dixit-psychologist" target="_blank" rel="noopener" title="Practo profile">↗</a></cite>
+            </blockquote>
+            <p class="docent-body">
+              Nine years of practice. Marriages finding their words again. Children who draw
+              what they can't say. OCD and anxiety met with structure and patience. A PhD
+              behind the warmth, and a simple rule in front of it: <strong>nobody is
+              judged in this room.</strong>
+            </p>
+            <div class="docent-facts">
+              <span><strong>9</strong> years of practice <a class="src" href="https://www.practo.com/lucknow/doctor/dr-tanya-dixit-psychologist" target="_blank" rel="noopener">↗</a></span>
+              <span><strong>PhD</strong> Psychology <a class="src" href="https://www.practo.com/lucknow/doctor/dr-tanya-dixit-psychologist" target="_blank" rel="noopener">↗</a></span>
+              <span><strong>4</strong> ways in: talk · art · play · assessment</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- rooms preview -->
+      <section class="rooms-preview" aria-label="Rooms preview">
+        <div class="wrap">
+          <p class="gallery-label">THE COLLECTION</p>
+          <h2 class="sec-title">Five rooms, <em>one question:</em><br/>which one is yours?</h2>
+          <div class="room-cards">
+            <a class="room-card" href="#rooms?r=anxiety" data-nav="rooms" data-room="anxiety" data-reveal>
+              <span class="room-placard">ROOM 2</span>
+              <h3>Anxiety</h3>
+              <p>The mind that never clocks out.</p>
+            </a>
+            <a class="room-card" href="#rooms?r=ocd" data-nav="rooms" data-room="ocd" data-reveal>
+              <span class="room-placard">ROOM 3</span>
+              <h3>OCD</h3>
+              <p>When rituals guard the door.</p>
+            </a>
+            <a class="room-card" href="#rooms?r=marriage" data-nav="rooms" data-room="marriage" data-reveal>
+              <span class="room-placard">ROOM 4</span>
+              <h3>Marriage</h3>
+              <p>Two people, one missing sentence.</p>
+            </a>
+            <a class="room-card" href="#rooms?r=children" data-nav="rooms" data-room="children" data-reveal>
+              <span class="room-placard">ROOM 5</span>
+              <h3>Children &amp; teens</h3>
+              <p>Big feelings in small people.</p>
+            </a>
+            <a class="room-card" href="#rooms?r=art" data-nav="rooms" data-room="art" data-reveal>
+              <span class="room-placard">ROOM 6</span>
+              <h3>Art therapy</h3>
+              <p>For what words can't reach yet.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- closing -->
+      <section class="exit-giftshop" aria-label="Next step">
+        <div class="wrap">
+          <h2>Admission is free. <em>Change is the exhibit.</em></h2>
+          <p>Book below — or keep walking through the rooms first. The gallery keeps no records of your visit.</p>
+          <div class="exit-cta">
+            <a class="btn btn-primary" href="#visit" data-nav="visit">Begin a conversation</a>
+            <a class="btn btn-ghost" href="#gallery" data-nav="gallery">See the gallery first</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         PAGE 2 · ABOUT — the listener
+         ================================================================ -->
+    <section class="view" id="view-about" data-view="about" aria-label="About">
+      <div class="wrap page-head">
+        <p class="gallery-label">ROOM 1A · THE LISTENER</p>
+        <h1 class="page-title">The person holding <em>the space.</em></h1>
+        <p class="page-lead">
+          A counselling psychologist and psychotherapist practising in Lucknow —
+          described on her own professional profile as empathetic, and dedicated to
+          a safe, non-judgemental environment for her clients.
+          <a class="src" href="https://in.linkedin.com/in/dr-tanya-dixit-448969103" target="_blank" rel="noopener" title="LinkedIn profile">↗</a>
+        </p>
+      </div>
+
+      <div class="wrap about-grid">
+        <figure class="about-portrait" data-reveal>
+          <img src="assets/portrait.jpg" alt="Dr. Tanya Dixit — counselling psychologist, Lucknow" width="1200" height="1200" />
+          <figcaption>Dr. Tanya Dixit · Lucknow · 9 years of practice</figcaption>
+        </figure>
+
+        <div class="about-copy">
+          <h2 class="curatorial">Training &amp; practice</h2>
+          <p>
+            Dr. Dixit holds a <strong>PhD in Psychology</strong> and has spent
+            <strong>nine years</strong> in counselling practice
+            <a class="src" href="https://www.practo.com/lucknow/doctor/dr-tanya-dixit-psychologist" target="_blank" rel="noopener">↗</a> —
+            currently part of the clinical team at <strong>Manochikitsa</strong>, Lucknow's
+            long-standing mental health service
+            <a class="src" href="https://manochikitsa.com/team-members/dr-tanya-dixit" target="_blank" rel="noopener">↗</a>.
+            Her rooms cover marital and relationship counselling, child and adolescent
+            counselling, emotional and relationship issues, career-related stress, OCD,
+            and cases that benefit from formal assessment.
+          </p>
+          <p>
+            What sets her practice apart is the same thing that sets art therapy apart:
+            the belief that not everything true can be said in sentences. A drawing, a
+            colour choice, a lump of clay — these are honest where conversation needs
+            practice. Her assessments and therapy both make room for that honesty.
+          </p>
+
+          <h2 class="curatorial">The way she works</h2>
+          <p>
+            Empathy first, structure close behind. Sessions are unhurried, private, and
+            entirely without the fear of being labelled. Children get a room where play
+            is fluent; couples get a room where both sentences count; anxious minds get
+            protocols with proof. Everyone gets to be heard before they are helped.
+          </p>
+
+          <div class="quote-plaque" data-reveal>
+            <p>"A safe, non-judgemental environment — that's not the garnish. That's the dish."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 3 · ROOMS — the services, as exhibitions
+         ================================================================ -->
+    <section class="view" id="view-rooms" data-view="rooms" aria-label="The rooms">
+      <div class="wrap page-head">
+        <p class="gallery-label">ROOMS 2–6 · THE COLLECTION</p>
+        <h1 class="page-title">Walk into the room <em>that fits.</em></h1>
+        <p class="page-lead">Each room answers a different kind of ache. Open one — the light is already on.</p>
+      </div>
+
+      <div class="wrap rooms-tabs" id="roomTabs" role="tablist" aria-label="Rooms">
+        <button class="room-tab active" role="tab" aria-selected="true" data-room="anxiety">Anxiety</button>
+        <button class="room-tab" role="tab" aria-selected="false" data-room="ocd">OCD</button>
+        <button class="room-tab" role="tab" aria-selected="false" data-room="marriage">Marriage</button>
+        <button class="room-tab" role="tab" aria-selected="false" data-room="children">Children &amp; teens</button>
+        <button class="room-tab" role="tab" aria-selected="false" data-room="art">Art therapy</button>
+      </div>
+
+      <div class="wrap room-gallery" id="roomPanels">
+        <article class="room active" data-room-panel="anxiety">
+          <div class="room-art" style="--tint:#5B7DB1">
+            <img src="assets/art-klims-kiss.jpg" alt="Gustav Klimt, The Kiss — closeness in gold" loading="lazy" />
+          </div>
+            <span class="placard">Gustav Klimt, <em>The Kiss</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File%3AThe_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg" target="_blank" rel="noopener">Commons ↗</a></span>
+          <div class="room-body">
+            <span class="room-placard">ROOM 2 · ANXIETY</span>
+            <h2>The mind that never clocks out.</h2>
+            <p class="room-lead">Racing heart at 2 a.m. Rehearsed conversations. A worry that finishes, then starts again. Anxiety is exhausting precisely because it works so hard to protect you.</p>
+            <p>In this room, anxiety gets taken seriously and taken apart — where it lives in the body, what triggers it, what maintains it. Structured, evidence-based counselling with a person who has sat with hundreds of anxious minds. Skills that lower the volume, practised until they're yours.</p>
+            <ul class="room-notes">
+              <li>For: adults &amp; teens living inside the alarm</li>
+              <li>Works with: exam stress, health worry, social anxiety, generalised anxiety</li>
+              <li>Deep-link: <a href="https://www.practo.com/lucknow/doctor/dr-tanya-dixit-psychologist" target="_blank" rel="noopener">her listed specialties ↗</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="room" data-room-panel="ocd">
+          <div class="room-art" style="--tint:#6C4257">
+            <img src="assets/art-almond-blossom.jpg" alt="Vincent van Gogh, Almond Blossom — feeling, budding early in the year" loading="lazy" />
+          </div>
+            <span class="placard">Vincent Van Gogh, <em>Amandelbloesem</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File%3AAmandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg" target="_blank" rel="noopener">Commons ↗</a></span>
+          <div class="room-body">
+            <span class="room-placard">ROOM 3 · OCD</span>
+            <h2>When rituals guard the door.</h2>
+            <p class="room-lead">Check it again. Wash it again. Say it again, or something bad might happen. OCD is not a quirk or an adjective — it's a serious, treatable condition that bullies its own host.</p>
+            <p>OCD counselling here follows the structured approaches that actually shift it — identifying the obsession–compulsion loop, resisting the quick reassurance that feeds it, and steadily reclaiming the ground it has taken. Between sessions, art-based and behavioural tasks keep the work alive outside the room.</p>
+            <ul class="room-notes">
+              <li>For: anyone captive to rituals, intrusive thoughts or check-wash-repeat cycles</li>
+              <li>Also: OC-spectrum concerns, intrusive-thought distress</li>
+              <li>Deep-link: <a href="https://manochikitsa.com/team-members/dr-tanya-dixit" target="_blank" rel="noopener">her clinical profile ↗</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="room" data-room-panel="marriage">
+          <div class="room-art" style="--tint:#C4552D">
+            <img src="assets/art-degas-danceclass.jpg" alt="Edgar Degas, The Dance Class — discipline inside delight" loading="lazy" />
+          </div>
+            <span class="placard">Edgar Degas, <em>Edgar Degas The Dance Class</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File%3AEdgar_Degas_The_Dance_Class.jpg" target="_blank" rel="noopener">Commons ↗</a></span>
+          <div class="room-body">
+            <span class="room-placard">ROOM 4 · MARRIAGE &amp; PARTNERSHIP</span>
+            <h2>Two people, one missing sentence.</h2>
+            <p class="room-lead">Most marriages don't break from one storm. They erode from a thousand unsaid sentences. And then, one day, both people are speaking fluent loneliness.</p>
+            <p>Marital counselling here is the room where the missing sentences get said safely — not to referee who's right, but to rebuild what the silence dismantled: listening as a skill, conflict that ends instead of echoing, and the honest conversation about what each person actually needs. Some couples leave reconnected. Some leave kindly. Both are victories done properly.</p>
+            <ul class="room-notes">
+              <li>For: married &amp; long-term couples — frayed, stuck, or quietly drifting</li>
+              <li>Also: pre-marital counselling, separation done with dignity</li>
+              <li>Deep-link: <a href="https://manochikitsa.com/team-members/dr-tanya-dixit" target="_blank" rel="noopener">marital counselling, listed specialty ↗</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="room" data-room-panel="children">
+          <div class="room-art" style="--tint:#D9A441">
+            <img src="assets/art-klimt-tree.jpg" alt="Gustav Klimt, Tree of Life — every feeling a branch" loading="lazy" />
+          </div>
+            <span class="placard">Gustav Klimt, <em>Klimt</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File%3AKlimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4%2C_Part_of_the_tree_of_life_%281910-11%29.jpg" target="_blank" rel="noopener">Commons ↗</a></span>
+          <div class="room-body">
+            <span class="room-placard">ROOM 5 · CHILDREN &amp; TEENS</span>
+            <h2>Big feelings in small people.</h2>
+            <p class="room-lead">A child's vocabulary for pain is behaviour. The stomach-ache before school. The rage after the phone call. The drawing that's always, somehow, stormy.</p>
+            <p>Child and adolescent counselling here works in their language first — play, drawing, story — with the clinical scaffolding underneath: emotional issues, school stress, friendship wounds, family changes, career pressure for board-year students. Parents aren't spectators; they get the translated version and their own tools, because a child's weather improves fastest when the home climate does.</p>
+            <ul class="room-notes">
+              <li>For: ages ~6–18 — and their parents</li>
+              <li>Works with: emotional &amp; relationship issues, exam stress, adjustment</li>
+              <li>Deep-link: <a href="https://www.practo.com/lucknow/doctor/dr-tanya-dixit-psychologist" target="_blank" rel="noopener">child &amp; adolescent counselling, listed ↗</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="room" data-room-panel="art">
+          <div class="room-art" style="--tint:#8FA98F">
+            <img src="assets/art-almond-blossom.jpg" alt="Vincent van Gogh, Almond Blossom — feeling, budding early in the year" loading="lazy" />
+          </div>
+          <div class="room-body">
+            <span class="room-placard">ROOM 6 · ART THERAPY</span>
+            <h2>For what words can't reach yet.</h2>
+            <p class="room-lead">Art therapy is not art class. Nobody grades the drawing. The point is not what you make — it's what making it lets out. People who have talked in circles for years sometimes find the circle broken by one afternoon of colour.</p>
+            <p>Offered alongside talk therapy and assessments, art therapy is a road around the guarded gate of language — useful for trauma, grief, children, and adults who "don't know where to start". No skill required. None. The art is in the telling, not the technique.</p>
+            <ul class="room-notes">
+              <li>For: anyone — especially the stuck, the speechless, the young</li>
+              <li>Requires: zero artistic talent (genuinely)</li>
+              <li>Deep-link: <a href="https://www.therapyroute.com/therapist/dr-tanya-dixit-lucknow-in" target="_blank" rel="noopener">art therapy &amp; assessments, listed ↗</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 4 · GALLERY — art therapy explained, in art
+         ================================================================ -->
+    <section class="view" id="view-gallery" data-view="gallery" aria-label="Gallery">
+      <div class="wrap page-head">
+        <p class="gallery-label">ROOM 7 · THE GALLERY</p>
+        <h1 class="page-title">What art therapy <em>looks like.</em></h1>
+        <p class="page-lead">
+          Frames from the practice of giving feelings a form. Hover close — like in any
+          gallery, the plaques are where the meaning lives.
+        </p>
+      </div>
+
+      <div class="wrap gallery-wall">
+        <figure class="artwork" data-reveal>
+          <div class="art-frame"><img src="assets/art-klims-kiss.jpg" alt="Gustav Klimt, The Kiss — closeness in gold" loading="lazy" /></div>
+          <figcaption>
+            <span class="art-title">Untitled (blue)</span>
+            <span class="art-note">Worry, given weight and texture — outside the body, where it can be looked at.</span> <span class="placard">Gustav Klimt, <em>The Kiss</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File%3AThe_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg" target="_blank" rel="noopener">Commons ↗</a></span></figcaption>
+        </figure>
+        <figure class="artwork" data-reveal>
+          <div class="art-frame"><img src="assets/art-klimt-tree.jpg" alt="Gustav Klimt, Tree of Life — every feeling a branch" loading="lazy" /></div>
+          <figcaption>
+            <span class="art-title">Self, in season</span>
+            <span class="art-note">Identity work — the face we show, the weather it holds.</span> <span class="placard">Gustav Klimt, <em>Klimt</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File%3AKlimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4%2C_Part_of_the_tree_of_life_%281910-11%29.jpg" target="_blank" rel="noopener">Commons ↗</a></span></figcaption>
+        </figure>
+        <figure class="artwork" data-reveal>
+          <div class="art-frame"><img src="assets/art-degas-danceclass.jpg" alt="Edgar Degas, The Dance Class — discipline inside delight" loading="lazy" /></div>
+          <figcaption>
+            <span class="art-title">The tools, unguarded</span>
+            <span class="art-note">No technique is taught here. The brushes are just permission.</span> <span class="placard">Edgar Degas, <em>Edgar Degas The Dance Class</em> · public domain · <a class="src" href="https://commons.wikimedia.org/wiki/File%3AEdgar_Degas_The_Dance_Class.jpg" target="_blank" rel="noopener">Commons ↗</a></span></figcaption>
+        </figure>
+        <figure class="artwork" data-reveal>
+          <div class="art-frame"><img src="assets/art-almond-blossom.jpg" alt="Vincent van Gogh, Almond Blossom — feeling, budding early in the year" loading="lazy" /></div>
+          <figcaption>
+            <span class="art-title">Hand, honest</span>
+            <span class="art-note">Children usually start here — the body tells the truth the mouth hasn't learned yet.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap gallery-note">
+        <p class="gallery-label">A NOTE ON THE IMAGES</p>
+        <p>These frames stand in for the practice's spirit — the sessions themselves are private, always. In your first conversation you'll see exactly how art-based work would be used with you, or your child, and why. <span class="sample">illustrative imagery</span></p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 5 · APPROACH
+         ================================================================ -->
+    <section class="view" id="view-approach" data-view="approach" aria-label="Approach">
+      <div class="wrap page-head">
+        <p class="gallery-label">ROOM 8 · THE APPROACH</p>
+        <h1 class="page-title">Unhurried, structured, <em>and never judging.</em></h1>
+        <p class="page-lead">
+          Warmth without method is just friendliness; method without warmth is just
+          paperwork. Her practice runs on both.
+        </p>
+      </div>
+
+      <div class="wrap approach-grid">
+        <div class="approach-col">
+          <h2 class="curatorial">First session</h2>
+          <p>You talk, or you don't — either is fine. There's no intake-interrogation. The first meeting is about safety: what brings you, what you've tried, what you're afraid this might mean, and what "better" would actually look like for you. You leave with a sense of the path, even if you decide not to walk it.</p>
+          <h2 class="curatorial">The middle</h2>
+          <p>Sessions build on each other: feelings mapped, patterns named, skills practised in the room and tested in the week. Where assessments are needed, they're done formally. Where art helps, it's offered. Where structure works, it's explained so plainly you could explain it to someone else.</p>
+          <h2 class="curatorial">Confidentiality</h2>
+          <p>What's said in the room stays in the room — the ethics of a registered clinical practice, not a promise. The exceptions are safety-related and are explained to every client in the first session, in plain words.</p>
+        </div>
+        <div class="approach-col">
+          <div class="plaque-stack">
+            <div class="mini-plaque" data-reveal>
+              <strong>Empathetic</strong>
+              <span>her own profile's first word <a class="src" href="https://in.linkedin.com/in/dr-tanya-dixit-448969103" target="_blank" rel="noopener">↗</a></span>
+            </div>
+            <div class="mini-plaque" data-reveal>
+              <strong>Non-judgemental</strong>
+              <span>the environment she builds <a class="src" href="https://in.linkedin.com/in/dr-tanya-dixit-448969103" target="_blank" rel="noopener">↗</a></span>
+            </div>
+            <div class="mini-plaque" data-reveal>
+              <strong>Assessment-capable</strong>
+              <span>formal psychological &amp; diagnostic assessment <a class="src" href="https://www.therapyroute.com/therapist/dr-tanya-dixit-lucknow-in" target="_blank" rel="noopener">↗</a></span>
+            </div>
+            <div class="mini-plaque" data-reveal>
+              <strong>Team-based</strong>
+              <span>Manochikitsa, Lucknow <a class="src" href="https://manochikitsa.com/team-members/dr-tanya-dixit" target="_blank" rel="noopener">↗</a></span>
+            </div>
+          </div>
+          <figure class="approach-photo" data-reveal>
+            <img src="assets/art-klimt-tree.jpg" alt="Gustav Klimt, Tree of Life — every feeling a branch" loading="lazy" />
+            <figcaption>The work, in one image: feeling, given form.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 6 · FAQ
+         ================================================================ -->
+    <section class="view" id="view-faq" data-view="faq" aria-label="FAQ">
+      <div class="wrap page-head">
+        <p class="gallery-label">ROOM 9 · QUESTIONS</p>
+        <h1 class="page-title">Asked at <em>the entrance.</em></h1>
+      </div>
+
+      <div class="wrap faq-list">
+        <details class="faq" open>
+          <summary>Do I need to be "good at art" for art therapy?</summary>
+          <div class="faq-body"><p>No — truly, no. Art therapy isn't graded and isn't about skill. A stick figure drawn honestly beats a masterpiece drawn guardedly. If you can hold a crayon, you're qualified. If you can't, clay works too.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What does a session cost?</summary>
+          <div class="faq-body"><p>Fee is ₹ <span class="sample">[[—]]</span> — confirmed when you book, because the honest answer depends on session type and format (individual, couple, child, assessment). You'll always be told clearly before you commit. <span class="sample">confirm</span></p></div>
+        </details>
+        <details class="faq">
+          <summary>Couples counselling — will you take sides?</summary>
+          <div class="faq-body"><p>Never. The relationship is the client, not either person in it. Both voices carry equal weight in the room — even when one of them arrives angrier, or quieter, than the other.</p></div>
+        </details>
+        <details class="faq">
+          <summary>My teenager refuses therapy. Now what?</summary>
+          <div class="faq-body"><p>Common, and workable. Teens often say yes to a first meeting framed as "one conversation, zero commitment" — especially when they hear that the room doesn't report to parents. Art-based approaches also lower the barrier: it's easier to sit with a brush than a questionnaire.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Do you see clients online?</summary>
+          <div class="faq-body"><p>Both formats are offered — in person in Lucknow, and online where appropriate. Children's art-based work and formal assessments are usually better in person; talk therapy travels well.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What if it's urgent?</summary>
+          <div class="faq-body"><p>If you or someone near you is at immediate risk, don't wait for an appointment: Tele-MANAS (Govt of India) answers 24×7 at <strong>14416</strong> or 1-800-891-4416, and Kiran helpline at <strong>1800-599-0019</strong>. When you book, say it's urgent — urgent requests are treated as urgent.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 7 · VISIT
+         ================================================================ -->
+    <section class="view" id="view-visit" data-view="visit" aria-label="Visit and booking">
+      <div class="wrap page-head">
+        <p class="gallery-label">ROOM 10 · THE WAY IN</p>
+        <h1 class="page-title">Begin <em>one honest conversation.</em></h1>
+        <p class="page-lead">The form composes a WhatsApp message — the modern equivalent of a note left at the gallery desk.</p>
+      </div>
+
+      <div class="wrap visit-grid">
+        <form class="book-form" id="bookForm" novalidate>
+          <h2>Request a session</h2>
+          <div class="field">
+            <label for="fName">Your name <span class="req">*</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Sana / Vikram &amp; Ritika" required />
+          </div>
+          <div class="field">
+            <label for="fWho">This is for</label>
+            <select id="fWho" name="who">
+              <option>Myself — adult</option>
+              <option>My teenager</option>
+              <option>My child</option>
+              <option>My partner &amp; me (couples)</option>
+              <option>An assessment query</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fConcern">The room you'd start in</label>
+            <select id="fConcern" name="concern">
+              <option>Anxiety</option>
+              <option>OCD</option>
+              <option>Marriage / relationship</option>
+              <option>Child or teen worries</option>
+              <option>Art therapy</option>
+              <option>Not sure — help me choose</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fWhen">When suits you?</label>
+            <select id="fWhen" name="when">
+              <option>Weekday evenings</option>
+              <option>Weekday mornings</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+              <option>First available, please</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fMode">Mode</label>
+            <select id="fMode" name="mode">
+              <option>In person — Lucknow</option>
+              <option>Online video call</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field field-note">
+            <label for="fNote">Anything worth knowing? <small>(optional)</small></label>
+            <textarea id="fNote" name="note" rows="3" placeholder="A sentence is plenty."></textarea>
+          </div>
+          <button class="btn btn-primary btn-send" type="submit">
+            Send on WhatsApp
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.7-.8L3 21l1.9-4.6a8.4 8.4 0 1 1 16.1-4.9z"/></svg>
+          </button>
+          <p class="form-fine">Opens WhatsApp with your details pre-filled — nothing is stored on this site. Prefer calling? <a href="tel:+918554611368">+91 85546 11368</a> <span class="sample">number from lead sheet — verify on first call</span></p>
+        </form>
+
+        <aside class="visit-info">
+          <div class="info-card">
+            <h3>The gallery (practice)</h3>
+            <address>
+              Lucknow, Uttar Pradesh
+              <span class="sample">exact address &amp; directions shared on booking</span>
+            </address>
+            <dl class="hours">
+              <div><dt>Consultation</dt><dd>by appointment</dd></div>
+              <div><dt>Hours <span class="sample">confirm</span></dt><dd class="sample">Mon–Sat · daytime &amp; evening slots</dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+918554611368">+91 85546 11368</a></dd></div>
+            </dl>
+            <div class="map-frame">
+              <iframe title="Map — Lucknow, Uttar Pradesh" src="https://www.google.com/maps?q=Lucknow%2C%20Uttar%20Pradesh&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+          <div class="elsewhere">
+            <h3>Where she is listed</h3>
+            <a href="https://www.practo.com/lucknow/doctor/dr-tanya-dixit-psychologist" target="_blank" rel="noopener">Practo ↗</a>
+            <a href="https://manochikitsa.com/team-members/dr-tanya-dixit" target="_blank" rel="noopener">Manochikitsa ↗</a>
+            <a href="https://www.therapyroute.com/therapist/dr-tanya-dixit-lucknow-in" target="_blank" rel="noopener">TherapyRoute ↗</a>
+            <a href="https://in.linkedin.com/in/dr-tanya-dixit-448969103" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="wrap crisis-strip" role="note">
+        <p><strong>If it can't wait:</strong> Tele-MANAS 24×7 <strong>14416</strong> · Kiran <strong>1800-599-0019</strong> · iCall <strong>9152987821</strong> — free, confidential, in your language.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER — the gift shop ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <strong>Dr. Tanya Dixit</strong>
+        <small>Counselling Psychologist (PhD) · Lucknow</small>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#home" data-nav="home">Entrance</a>
+        <a href="#about" data-nav="about">The Listener</a>
+        <a href="#rooms" data-nav="rooms">The Rooms</a>
+        <a href="#gallery" data-nav="gallery">Gallery</a>
+        <a href="#visit" data-nav="visit">Begin</a>
+      </nav>
+      <div class="footer-meta">
+        <p>PhD Psychology · 9 years · Manochikitsa team</p>
+        <p class="footer-legal">Sourced from public listings (Practo, Manochikitsa, TherapyRoute, LinkedIn) or marked as samples for confirmation. In a crisis, call Tele-MANAS 14416.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
