@@ -408,6 +408,14 @@
       "tagline": "100% eggless patisserie",
       "specialty": "Custom cakes & desserts · Thane West, Mumbai",
       "tier": "curated"
+    },
+    {
+      "slug": "priya-rawat-fitness",
+      "sub": "priya-rawat-fitness",
+      "name": "Priya Rawat — Personal Trainer",
+      "tagline": "Women-first strength & fat loss",
+      "specialty": "Fitness coaching · Delhi NCR",
+      "tier": "curated"
     }
   ],
   "display": {

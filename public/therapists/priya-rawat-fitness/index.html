@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya Rawat — Female Personal Trainer · Delhi NCR</title>
+<meta name="description" content="Priya Rawat — certified female personal trainer, Delhi NCR. 1:1 home training for women, strength, fat loss and yoga. 5.0 rated on JustDial, 200+ clients trained. Book on WhatsApp.">
+<meta name="theme-color" content="#101012">
+<meta property="og:title" content="Priya Rawat — Female Personal Trainer, Delhi NCR">
+<meta property="og:description" content="5.0 rated · 200+ clients · 4+ years. 1:1 home training for women across Delhi NCR. Book on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101012'/%3E%3Cpath d='M18 44V20M24 38V26M40 44V20M46 38V26M24 32h16' stroke='%23D6F224' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --ink-black: #101012; --panel: #17171A; --chalk: #F2F2F0;
+    --volt: #D6F224; --steel: #9A9AA2;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ink-black); color: var(--chalk);
+    font-family: Saira, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .bar {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1000px; margin: 0 auto; padding: 18px 22px;
+    border-bottom: 1px solid #232328;
+  }
+  .bar .mark {
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 700; font-size: 22px;
+    color: var(--volt); letter-spacing: .04em;
+  }
+  .bar .loc { margin-left: auto; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }
+  main { max-width: 1000px; margin: 0 auto; padding: 0 22px 60px; }
+
+  .stats-open { padding-block: 40px 30px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 34px; }
+  .stat {
+    background: var(--panel); border: 1px solid #232328; border-radius: 12px;
+    padding: 16px 18px; text-align: center;
+  }
+  .stat b { display: block; font-family: "Big Shoulders Display", sans-serif; font-weight: 700;
+    font-size: clamp(30px, 4.5vw, 44px); color: var(--volt); line-height: 1; }
+  .stat span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+  h1 {
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 700;
+    font-size: clamp(46px, 8vw, 92px); line-height: .96; letter-spacing: .005em;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  h1 em { font-style: normal; color: var(--volt); }
+  .open-p { color: var(--steel); font-size: 18px; max-width: 54ch; }
+  .open-p strong { color: var(--chalk); }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--volt); color: var(--ink-black); text-decoration: none;
+    font-weight: 700; font-size: 16px; padding: 14px 28px; border-radius: 8px;
+    transition: transform 100ms ease, filter 100ms ease;
+  }
+  .cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+  section { border-top: 1px solid #232328; margin-top: 46px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-tag { color: var(--volt); font-size: 12px; letter-spacing: .18em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: "Big Shoulders Display", sans-serif; font-weight: 700;
+    font-size: clamp(30px, 4.4vw, 46px); text-transform: uppercase;
+    letter-spacing: .01em; margin-bottom: 24px; }
+
+  .programs { list-style: none; display: grid; gap: 12px; }
+  .programs li {
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center;
+    background: var(--panel); border: 1px solid #232328; border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .programs b { font-size: 17.5px; text-transform: uppercase; letter-spacing: .03em;
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 700; font-size: 21px; }
+  .programs span { grid-column: 1; color: var(--steel); font-size: 14.5px; }
+  .programs .who { grid-column: 2; grid-row: 1 / span 2; color: var(--volt);
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+  .proof { display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+    border: 1px solid #232328; border-radius: 14px; padding: 22px 26px;
+    background: var(--panel); }
+  .proof .score { font-family: "Big Shoulders Display", sans-serif; font-size: 52px;
+    font-weight: 700; color: var(--volt); line-height: 1; }
+  .proof p { color: var(--steel); font-size: 14.5px; flex: 1; min-width: 230px; }
+  .proof a { color: var(--volt); }
+
+  .note { color: var(--steel); font-size: 14px; margin-top: 18px; }
+  footer {
+    border-top: 1px solid #232328; max-width: 1000px; margin: 54px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--steel);
+  }
+  @container sec (max-width: 520px) {
+    .programs li { grid-template-columns: 1fr; }
+    .programs .who { grid-column: 1; grid-row: auto; }
+  }
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="mark">PRIYA RAWAT</span>
+  <span class="loc">Female Personal Trainer · Delhi NCR</span>
+</div>
+
+<main>
+  <section class="stats-open" aria-labelledby="open-h">
+    <div class="stats" role="list" aria-label="Track record">
+      <div class="stat" role="listitem"><b>5.0</b><span>JustDial rating</span></div>
+      <div class="stat" role="listitem"><b>200+</b><span>clients trained</span></div>
+      <div class="stat" role="listitem"><b>4+</b><span>years · ex-Gold's Gym</span></div>
+    </div>
+    <h1 id="open-h">Train at home.<br>Win <em>everywhere.</em></h1>
+    <p class="open-p"><strong>Women-first personal training</strong> across Delhi NCR —
+    strength, fat loss and yoga, delivered 1:1 in your home or online by a certified
+    female coach. No gym floor intimidation. No audience. Just the work.</p>
+    <a class="cta" href="https://wa.me/918192094140?text=Hi%20Priya!%20I%27m%20looking%20for%20a%20personal%20trainer%20—%20can%20we%20talk%20about%20goals%3F">Book a session on WhatsApp</a>
+  </section>
+
+  <section aria-labelledby="prog-h">
+    <p class="sec-tag">Programs</p>
+    <h2 id="prog-h">Pick your lane</h2>
+    <ul class="programs">
+      <li><b>1:1 Home Training</b><span>Strength and conditioning in your space — equipment brought to you.</span><span class="who">Women · Home</span></li>
+      <li><b>Fat Loss Programs</b><span>Progressive training plus simple nutrition guardrails. Measured weekly.</span><span class="who">Online / Home</span></li>
+      <li><b>Strength &amp; Muscle</b><span>Structured hypertrophy blocks for women who want to get genuinely strong.</span><span class="who">Online / Home</span></li>
+      <li><b>Yoga Fusion</b><span>RYT-certified yoga woven into lifting days — mobility that sticks.</span><span class="who">RYT certified</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="proof-h">
+    <p class="sec-tag">The record</p>
+    <h2 id="proof-h">Proved, then promised</h2>
+    <div class="proof">
+      <span class="score" aria-hidden="true">5.0★</span>
+      <p>Rated <strong>5.0 across 88 reviews on JustDial</strong> as a female personal
+      trainer in South Delhi — with 200+ clients trained over 4+ years, previously at
+      Gold's Gym Delhi &amp; Noida.
+      <a href="https://www.justdial.com/Delhi/Priya-Rawat-Female-Personal-Trainer-Near-Bengali-Sweet-Center-Kasaya-Boutique-South-Extension-1/011PXX11-XX11-221022210405-Y3M1_BZDET" target="_blank" rel="noopener">See the reviews →</a></p>
+    </div>
+    <p class="note">Certified personal trainer and nutrition expert · Registered Yoga Teacher (Yoga Alliance) · Online and home sessions across Delhi NCR, including Gurgaon.</p>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — programs, slots and photographs
+  are confirmed with Priya before going live. Facts sourced from public listings
+  (<a href="https://www.justdial.com/Delhi/Priya-Rawat-Female-Personal-Trainer-Near-Bengali-Sweet-Center-Kasaya-Boutique-South-Extension-1/011PXX11-XX11-221022210405-Y3M1_BZDET" target="_blank" rel="noopener">JustDial</a>,
+  <a href="https://www.instagram.com/pri_raw00/" target="_blank" rel="noopener">@pri_raw00</a>).</p>
+  <p>© 2026 · priya-rawat-fitness.nanonetes.com</p>
+</footer>
+</body>
+</html>
