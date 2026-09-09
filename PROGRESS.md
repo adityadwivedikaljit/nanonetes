@@ -21,7 +21,7 @@ The withInstagramLeads.csv has an 'Instagram Link' column per lead. ALWAYS:
 Never build from a name-search guess. Deferral is always acceptable.
 26: Dietitian Aanchal — Nutritionist
 27: designs-by-sanvi — DONE (full-craft, identity confirmed: Designs by Sanvi Gurgaon, est 2012, Somya Madan & Gaurav Kundra, 700+ projects, 5.0/245 JustDial + 4.8 Magicbricks, Trump Tower project, modular factory) — "the portfolio house": travertine/espresso/brass, Rosarivo+Schibsted Grotesk, editorial verticals i-iv
-28: Paimaish Interior — Designer
+28: paimaish-interior — SKIP BUILD — has paimaish.in (Space Creattors Heights, Sector 59 Gurgaon) -> platform pitch: budget-friendly positioning, refresh angle
 29: Glitzy Makeover Neha — Bridal MUA
 30: The Burrow Interior — Interior Design
 31: Bhavya Makeovers — MUA
