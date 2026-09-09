@@ -1,124 +1,172 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Makeup By Priya Sharma — Bridal MUA / IG Only - No Portfolio Site, South Delhi</title>
-<meta name="description" content="Makeup By Priya Sharma, Bridal MUA / IG Only - No Portfolio Site in South Delhi. Direct booking on WhatsApp. A Nanonetes demonstration site — confirmed with the practitioner before going live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#93A89A'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='#E9F2EC'>MB</text%3E%3C/svg%3E">
-<meta name="theme-color" content="#101613">
+<title>Makeup By Priya Sharma — Bridal Makeup Artist, South Delhi</title>
+<meta name="description" content="Bridal and occasion makeup by Priya Sharma, South Delhi. HD and airbrush looks for the wedding day, engagement, mehendi and reception. Book directly on WhatsApp.">
+<meta name="theme-color" content="#FBF5EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F4C430'%3EPS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @layer base {
-  :root { color-scheme: dark; }
+  :root {
+    --ivory: #FBF5EB; --maroon: #7A1F2B; --marigold: #C98A1B;
+    --ink: #2B1B14; --soft: #7A6A5E; --line: #E4D6C2;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ivory: #191210; --maroon: #E8B4A0; --marigold: #E0B05C;
+      --ink: #F4E9DC; --soft: #B39C8C; --line: #38281F;
+      color-scheme: dark;
+    }
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg); color: var(--ink);
-    font-family: var(--body), system-ui, sans-serif;
-    font-size: 17px; line-height: 1.65;
+    background: var(--ivory); color: var(--ink);
+    font-family: Archivo, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-  }
-  :root {
-    --bg: #101613; --surface: #17201B; --ink: #E9F2EC;
-    --soft: #93A89A; --accent: #63C99A; --fg: #8b75c7;
   }
 }
 @layer layout {
-  header.site {
-    display: flex; align-items: center; gap: 14px;
-    max-width: 1080px; margin: 0 auto; padding: 22px 24px;
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+  header.masthead {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1020px; margin: 0 auto; padding: 20px 22px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand-mark {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--surface);
-    display: grid; place-items: center; color: var(--accent);
-    font-family: Georgia, serif; font-weight: 700; font-size: 17px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  .monogram {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--maroon); color: #F4C430;
+    display: grid; place-items: center;
+    font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 16px;
   }
-  .site-nav { margin-left: auto; display: flex; gap: 22px; }
-  .site-nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
-  .site-nav a:hover { color: var(--ink); }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 60px; }
-  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  .hero { min-height: max(520px, calc(100svh - 130px)); align-content: center; padding-top: 12px; .hero{display:grid;gap:34px} }
-  .kicker { color: var(--accent); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-family: var(--display), Georgia, serif; font-weight: 600;
-       font-size: clamp(40px, 6.4vw, 74px); line-height: 1.04; letter-spacing: -.02em; margin: 14px 0 18px; }
-  .lede { color: var(--soft); font-size: 18.5px; max-width: 52ch; }
-  .centered .lede { margin-inline: auto; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 8px; }
-  .facts span { color: var(--soft); font-size: 14px; }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 10px;
-    border: 1px solid var(--accent); color: var(--accent);
-    transition: background-color .15s ease, color .15s ease;
+  .brand-name { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px; }
+  .brand-role { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  main { max-width: 1020px; margin: 0 auto; padding: 8px 22px 64px; }
+
+  .bridal-open {
+    display: grid; gap: 30px; align-items: center;
+    min-height: max(480px, calc(100svh - 120px));
+    padding-block: 26px 40px;
   }
-  .btn:hover { background: var(--accent); color: var(--bg); }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.primary:hover { filter: brightness(1.1); }
-  section.band { border-top: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
-    margin-top: 54px; padding-top: 44px; }
-  section.band h2 { font-family: var(--display), Georgia, serif; font-size: clamp(24px, 3.2vw, 34px);
-    letter-spacing: -.01em; margin-bottom: 16px; }
-  section.band p { color: var(--soft); max-width: 60ch; }
-  footer { border-top: 1px solid color-mix(in srgb, var(--soft) 22%, transparent);
-    max-width: 1080px; margin: 60px auto 0; padding: 24px; font-size: 13px; color: var(--soft); }
-  .motif { color: var(--accent); opacity: .8; }
-  @media (max-width: 720px) {
-    .site-nav { display: none; }
-    header.site, main, footer { padding-inline: 18px; }
+  .portrait {
+    width: min(300px, 78vw); aspect-ratio: 4 / 5; margin-inline: auto;
+    border-radius: 46% 46% 8px 8px / 40% 40% 8px 8px;
+    background:
+      radial-gradient(70% 55% at 50% 34%, color-mix(in srgb, var(--marigold) 55%, transparent), transparent 72%),
+      linear-gradient(165deg, var(--maroon), color-mix(in srgb, var(--maroon) 55%, #3A0E16));
+    display: grid; place-items: center; color: #F4C430;
+    font-family: Fraunces, Georgia, serif; font-size: 56px; font-weight: 700;
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .portrait-note { text-align: center; font-size: 12.5px; color: var(--soft); margin-top: 10px; }
+  h1 {
+    font-family: Fraunces, Georgia, serif; font-weight: 600;
+    font-size: clamp(38px, 6vw, 62px); line-height: 1.06; letter-spacing: -.015em;
+    margin: 10px 0 16px;
+  }
+  h1 em { font-style: italic; color: var(--maroon); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 46ch; }
+  .wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 24px; padding: 13px 24px; border-radius: 999px;
+    background: var(--maroon); color: #F4C430; text-decoration: none; font-weight: 600;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .wa:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+  section { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 44px; }
+  h2 {
+    font-family: Fraunces, Georgia, serif; font-weight: 600;
+    font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.01em; margin-bottom: 22px;
+  }
+  .looks { list-style: none; display: grid; gap: 14px; }
+  .looks li {
+    background: color-mix(in srgb, var(--maroon) 5%, transparent);
+    border-radius: 12px; padding: 16px 20px;
+    display: grid; gap: 2px;
+  }
+  .looks b { font-family: Fraunces, Georgia, serif; font-size: 18px; }
+  .looks span { color: var(--soft); font-size: 15px; }
+  .promise { display: grid; gap: 12px; max-width: 62ch; }
+  .promise li { list-style: none; padding-left: 26px; position: relative; }
+  .promise li::before { content: "✦"; position: absolute; left: 0; color: var(--marigold); }
+  .trial { display: grid; gap: 8px; max-width: 58ch; }
+  .trial strong { font-family: Fraunces, Georgia, serif; font-size: 20px; }
+  footer {
+    border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 22px 40px;
+    font-size: 13px; color: var(--soft);
+    max-width: 1020px; margin-inline: auto;
+  }
+  @media (max-width: 700px) {
+    .bridal-open { align-content: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
 </style>
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="#top"><span class="brand-mark">MB</span>
-    <span><strong>Makeup By Priya Sharma</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">BRIDAL MUA / IG ONLY - NO PORTFOLIO SITE</small></span></a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="#top">Home</a><a href="#approach">Approach</a><a href="#visit">Visit</a>
-  </nav>
+<header class="masthead">
+  <span class="monogram" aria-hidden="true">PS</span>
+  <span>
+    <span class="brand-name">Makeup By Priya Sharma</span><br>
+    <span class="brand-role">Bridal &amp; Occasion Makeup · South Delhi</span>
+  </span>
 </header>
-<main id="top">
-  <section class="hero editorial">
-    <p class="kicker">Bridal MUA / IG Only - No Portfolio Site · South Delhi</p>
-    <h1>Warm, unhurried care.</h1>
-    <p class="lede">You bring the story; the hour brings the structure. Makeup By Priya Sharma practises in South Delhi — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
-    <div class="facts mono">
-      <span>South Delhi · Bridal MUA / IG Only - No Portfolio Site</span>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href="https://wa.me/919319794764?text=Namaste%20Makeup%20—%20I%20found%20your%20Nanonetes%20page%20and%20would%20like%20to%20book%20a%20time.">Book on WhatsApp</a>
-      <a class="btn" href="#approach">The approach</a>
+
+<main>
+  <section class="bridal-open" aria-labelledby="open-h">
+    <figure>
+      <div class="portrait" aria-hidden="true">PS</div>
+      <figcaption class="portrait-note">Portfolio photography shot on location — brought to this page before going live.</figcaption>
+    </figure>
+    <div>
+      <p class="brand-role">Bridal makeup · HD &amp; airbrush · South Delhi</p>
+      <h1 id="open-h">The morning you<br>remember <em>in photographs.</em></h1>
+      <p class="open-lede">Bridal makeup that holds through the pheras, the tears and the
+      Delhi summer — built in layers, set to last, and matched to your skin, not to a filter.</p>
+      <a class="wa" href="https://wa.me/919319794764?text=Hi%20Priya%20—%20I%20found%20your%20page%20and%20would%20like%20to%20check%20dates%20for%20bridal%20makeup.">Check your date on WhatsApp</a>
     </div>
   </section>
 
-  <section class="band" id="approach" aria-labelledby="ap-h">
-    <h2 id="ap-h">The approach</h2>
-    <p>You bring the story; the hour brings the structure. Sessions are one-to-one, paced to you, and end with
-    something concrete — a plan, a note, or a next step you chose. Everything you
-    say stays in the room.</p>
+  <section aria-labelledby="looks-h">
+    <h2 id="looks-h">Four looks, one standard</h2>
+    <ul class="looks">
+      <li><b>The Wedding Day</b><span>HD or airbrush, lashes included. Built for twelve hours, three outfit changes and every close-up.</span></li>
+      <li><b>Engagement &amp; Rohka</b><span>Softer finish, camera-tested under daylight and ring-light both.</span></li>
+      <li><b>Mehendi</b><span>Light, sweat-proof, colour-forward — you are being hugged all afternoon.</span></li>
+      <li><b>Reception</b><span>The dramatic one. Contour, eyes and a lip that survives dinner.</span></li>
+    </ul>
   </section>
 
-  <section class="band" id="visit" aria-labelledby="vi-h">
-    <h2 id="vi-h">Visit</h2>
-    <p>South Delhi. Hours by WhatsApp — message any time and you will get
-    the next open slot, not a reception queue.</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/919319794764">Message on WhatsApp</a></div>
+  <section aria-labelledby="kit-h">
+    <h2 id="kit-h">The kit, and the promise</h2>
+    <ul class="promise">
+      <li>Professional-grade products only — the same lines used at destination weddings.</li>
+      <li>Brushes sanitised per client; single-use applicators for anything near the eye.</li>
+      <li>A trial before the date, so the morning itself has zero surprises.</li>
+      <li>I travel to your venue across Delhi NCR — the bride does not commute on her wedding day.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="trial-h">
+    <h2 id="trial-h">Book the trial first</h2>
+    <div class="trial">
+      <strong>The trial is where trust is built.</strong>
+      <p>We sit with your outfits, jewellery and reference photos, test the base on your
+      actual skin, and photograph it the way your photographer will. You leave with the
+      look agreed on, not hoped for.</p>
+      <a class="wa" href="https://wa.me/919319794764?text=Hi%20Priya%20—%20I%27d%20like%20to%20book%20a%20bridal%20trial.">Book a trial on WhatsApp</a>
+    </div>
   </section>
 </main>
+
 <footer>
-  <p>A Nanonetes demonstration site prepared for review — final content is confirmed
-  with Makeup By Priya Sharma before going live. Facts shown are from public listings.</p>
-  <p class="mono" style="opacity:.7">© 2026 · makeup-by-priya-sharma.nanonetes.com</p>
+  <p>A Nanonetes demonstration site prepared for review — content, rates and
+  photographs are confirmed with Priya before going live.</p>
+  <p>© 2026 · makeup-by-priya-sharma.nanonetes.com</p>
 </footer>
 </body>
 </html>

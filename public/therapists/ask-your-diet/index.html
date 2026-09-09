@@ -1,124 +1,152 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ask Your Diet — Nutritionist / IG Only - Medical authority gap, South Delhi</title>
-<meta name="description" content="Ask Your Diet, Nutritionist / IG Only - Medical authority gap in South Delhi. Direct booking on WhatsApp. A Nanonetes demonstration site — confirmed with the practitioner before going live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#9696A3'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='#EDEDF1'>AY</text%3E%3C/svg%3E">
-<meta name="theme-color" content="#101014">
+<title>Ask Your Diet — Nutrition Consultations, Online &amp; In-clinic</title>
+<meta name="description" content="Evidence-first nutrition consultations: a structured first assessment, plans built around your kitchen and schedule, and follow-ups that adjust — not lecture. Book on WhatsApp.">
+<meta name="theme-color" content="#F2F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E5C46'/%3E%3Cpath d='M20 40c8-2 12-8 14-16M32 40c0-10 4-16 12-20M18 40h28' stroke='%23F2F4EE' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @layer base {
-  :root { color-scheme: dark; }
+  :root {
+    --paper: #F2F4EE; --card: #FBFCF9; --sage: #3E5C46; --ink: #232A24;
+    --soft: #66716A; --line: #D8DDD2; --mark: #A4B494;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #161A16; --card: #1D231D; --sage: #9DBFA6; --ink: #E9EEE8;
+      --soft: #9AA69C; --line: #2C332C; --mark: #4C5C4E;
+      color-scheme: dark;
+    }
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg); color: var(--ink);
-    font-family: var(--body), system-ui, sans-serif;
-    font-size: 17px; line-height: 1.65;
+    background: var(--paper); color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 16px; line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-  }
-  :root {
-    --bg: #101014; --surface: #17171D; --ink: #EDEDF1;
-    --soft: #9696A3; --accent: #7B8CDE; --fg: #bcc775;
   }
 }
 @layer layout {
-  header.site {
-    display: flex; align-items: center; gap: 14px;
-    max-width: 1080px; margin: 0 auto; padding: 22px 24px;
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+  .bar {
+    display: flex; align-items: baseline; gap: 14px;
+    max-width: 880px; margin: 0 auto; padding: 22px 22px 14px;
+    border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand-mark {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--surface);
-    display: grid; place-items: center; color: var(--accent);
-    font-family: Georgia, serif; font-weight: 700; font-size: 17px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  .bar .name { font-family: Lora, Georgia, serif; font-size: 19px; font-weight: 600; }
+  .bar .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-left: auto; }
+  main { max-width: 880px; margin: 0 auto; padding: 30px 22px 60px; }
+
+  .protocol-open { padding-block: 22px 30px; min-height: max(440px, calc(100svh - 140px)); align-content: center; display: grid; }
+  .lab-no { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  h1 {
+    font-family: Lora, Georgia, serif; font-weight: 600;
+    font-size: clamp(34px, 5.2vw, 56px); line-height: 1.12;
+    margin: 12px 0 18px; max-width: 22ch;
   }
-  .site-nav { margin-left: auto; display: flex; gap: 22px; }
-  .site-nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
-  .site-nav a:hover { color: var(--ink); }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 60px; }
-  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  .hero { min-height: max(520px, calc(100svh - 130px)); align-content: center; padding-top: 12px; .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}@media(max-width:760px){.hero{grid-template-columns:1fr}} }
-  .kicker { color: var(--accent); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-family: var(--display), Georgia, serif; font-weight: 600;
-       font-size: clamp(40px, 6.4vw, 74px); line-height: 1.04; letter-spacing: -.02em; margin: 14px 0 18px; }
-  .lede { color: var(--soft); font-size: 18.5px; max-width: 52ch; }
-  .centered .lede { margin-inline: auto; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 8px; }
-  .facts span { color: var(--soft); font-size: 14px; }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 10px;
-    border: 1px solid var(--accent); color: var(--accent);
-    transition: background-color .15s ease, color .15s ease;
+  h1 em { font-style: italic; color: var(--sage); }
+  .open-p { font-size: 18px; max-width: 52ch; color: var(--ink); }
+  .book {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--sage); color: var(--paper); text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 8px;
+    transition: filter 120ms ease;
   }
-  .btn:hover { background: var(--accent); color: var(--bg); }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.primary:hover { filter: brightness(1.1); }
-  section.band { border-top: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
-    margin-top: 54px; padding-top: 44px; }
-  section.band h2 { font-family: var(--display), Georgia, serif; font-size: clamp(24px, 3.2vw, 34px);
-    letter-spacing: -.01em; margin-bottom: 16px; }
-  section.band p { color: var(--soft); max-width: 60ch; }
-  footer { border-top: 1px solid color-mix(in srgb, var(--soft) 22%, transparent);
-    max-width: 1080px; margin: 60px auto 0; padding: 24px; font-size: 13px; color: var(--soft); }
-  .motif { color: var(--accent); opacity: .8; }
-  @media (max-width: 720px) {
-    .site-nav { display: none; }
-    header.site, main, footer { padding-inline: 18px; }
+  .book:hover { filter: brightness(1.08); }
+
+  section { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 38px; }
+  .sec-label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Lora, Georgia, serif; font-weight: 600;
+    font-size: clamp(24px, 3.2vw, 32px); margin-bottom: 18px; }
+
+  .steps { list-style: none; display: grid; gap: 0; counter-reset: s; }
+  .steps li { counter-increment: s; padding: 16px 0 16px 58px; position: relative;
+    border-bottom: 1px dashed var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: "0" counter(s); position: absolute; left: 0; top: 18px;
+    font-family: Lora, Georgia, serif; font-size: 22px; color: var(--sage); }
+  .steps b { display: block; margin-bottom: 3px; }
+  .steps p { color: var(--soft); font-size: 15px; }
+
+  .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .who div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .who b { display: block; margin-bottom: 3px; font-size: 15.5px; }
+  .who span { font-size: 14px; color: var(--soft); }
+
+  .disclaimer {
+    margin-top: 26px; padding: 14px 18px; border-left: 3px solid var(--mark);
+    font-size: 13.5px; color: var(--soft); background: color-mix(in srgb, var(--card) 60%, transparent);
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .wa-inline { color: var(--sage); font-weight: 600; }
+  footer {
+    border-top: 1px solid var(--line); max-width: 880px; margin: 50px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
 </style>
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="#top"><span class="brand-mark">AY</span>
-    <span><strong>Ask Your Diet</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">NUTRITIONIST / IG ONLY - MEDICAL AUTHORITY GAP</small></span></a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="#top">Home</a><a href="#approach">Approach</a><a href="#visit">Visit</a>
-  </nav>
-</header>
-<main id="top">
-  <section class="hero split">
-    <p class="kicker">Nutritionist / IG Only - Medical authority gap · South Delhi</p>
-    <h1>Direct, unhurried care.</h1>
-    <p class="lede">No jargon. A plan you can repeat back by the end of week one. Ask Your Diet practises in South Delhi — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
-    <div class="facts mono">
-      <span>South Delhi · Nutritionist / IG Only - Medical authority gap</span>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href="https://wa.me/919871875298?text=Namaste%20Ask%20—%20I%20found%20your%20Nanonetes%20page%20and%20would%20like%20to%20book%20a%20time.">Book on WhatsApp</a>
-      <a class="btn" href="#approach">The approach</a>
-    </div>
+<div class="bar">
+  <span class="name">Ask Your Diet</span>
+  <span class="tag">Nutrition consultation · online &amp; in-clinic</span>
+</div>
+
+<main>
+  <section class="protocol-open" aria-labelledby="open-h">
+    <p class="lab-no">Consultation protocol · first visit</p>
+    <h1 id="open-h">A diet plan that starts from <em>your kitchen,</em> not a template.</h1>
+    <p class="open-p">The first consultation is ninety minutes of structured assessment —
+    history, routine, bloodwork if you have it, and the foods you actually eat.
+    What you get is a plan built to survive your weekdays.</p>
+    <a class="book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20a%20first%20nutrition%20consultation.">Book the first consult</a>
   </section>
 
-  <section class="band" id="approach" aria-labelledby="ap-h">
-    <h2 id="ap-h">The approach</h2>
-    <p>No jargon. A plan you can repeat back by the end of week one. Sessions are one-to-one, paced to you, and end with
-    something concrete — a plan, a note, or a next step you chose. Everything you
-    say stays in the room.</p>
+  <section aria-labelledby="first-h">
+    <p class="sec-label">Procedure · 90 minutes</p>
+    <h2 id="first-h">What the first consult covers</h2>
+    <ol class="steps">
+      <li><b>History &amp; routine</b><p>Medical background, reports, sleep, work hours, who cooks at home — the context the plan must fit.</p></li>
+      <li><b>Current plate audit</b><p>We map a normal week of eating. No judgement week required; honesty works better.</p></li>
+      <li><b>The plan, drafted together</b><p>Built from foods available in your kitchen and your schedule — the version you can actually repeat.</p></li>
+      <li><b>Follow-up that adjusts</b><p>Plans change as your body responds. Follow-ups revise; they don't lecture.</p></li>
+    </ol>
   </section>
 
-  <section class="band" id="visit" aria-labelledby="vi-h">
-    <h2 id="vi-h">Visit</h2>
-    <p>South Delhi. Hours by WhatsApp — message any time and you will get
-    the next open slot, not a reception queue.</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/919871875298">Message on WhatsApp</a></div>
+  <section aria-labelledby="who-h">
+    <p class="sec-label">Who this is for</p>
+    <h2 id="who-h">Common starting points</h2>
+    <div class="who">
+      <div><b>PCOS &amp; thyroid support</b><span>Structured eating alongside your treatment, not instead of it.</span></div>
+      <div><b>Pre-diabetes &amp; sugar control</b><span>Glycemic-aware plans that respect real meals and festivals.</span></div>
+      <div><b>Weight &amp; energy</b><span>Deficit without misery — portions, timing and swaps.</span></div>
+      <div><b>Sports &amp; fitness goals</b><span>Fuelling for training days, not just rest days.</span></div>
+    </div>
+    <p class="disclaimer">Nutrition counselling supports medical care; it does not replace it.
+    Plans are dietary guidance, not a prescription. Ongoing conditions stay with your physician,
+    and I coordinate with them where needed.</p>
+  </section>
+
+  <section aria-labelledby="book-h">
+    <p class="sec-label">Next step</p>
+    <h2 id="book-h">Book the assessment</h2>
+    <p>Message <span class="wa-inline">Ask Your Diet</span> on WhatsApp with your city and a
+    one-line reason for the visit. You'll get the next open consultation slot and the
+    pre-visit checklist — nothing else.</p>
+    <a class="book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20a%20first%20nutrition%20consultation.%20My%20city%3A%20">Book on WhatsApp</a>
   </section>
 </main>
+
 <footer>
-  <p>A Nanonetes demonstration site prepared for review — final content is confirmed
-  with Ask Your Diet before going live. Facts shown are from public listings.</p>
-  <p class="mono" style="opacity:.7">© 2026 · ask-your-diet.nanonetes.com</p>
+  <p>A Nanonetes demonstration site prepared for review — content, fees and schedules are
+  confirmed with the nutritionist before going live.</p>
+  <p>© 2026 · ask-your-diet.nanonetes.com</p>
 </footer>
 </body>
 </html>

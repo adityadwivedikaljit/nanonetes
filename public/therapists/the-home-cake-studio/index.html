@@ -3,122 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Home Cake Studio — Custom Baker / IG Only - Order management gap, Mumbai</title>
-<meta name="description" content="The Home Cake Studio, Custom Baker / IG Only - Order management gap in Mumbai. Direct booking on WhatsApp. A Nanonetes demonstration site — confirmed with the practitioner before going live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#9E93AC'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='#EFEBF4'>TH</text%3E%3C/svg%3E">
-<meta name="theme-color" content="#131016">
+<title>The Home Cake Studio — Custom Cakes, Baked to Order</title>
+<meta name="description" content="The Home Cake Studio bakes custom celebration cakes to order — eggless options, fresh cream and fondant, delivered with a confirmed slot. Order on WhatsApp.">
+<meta name="theme-color" content="#241712">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241712'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23F2A9B8'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @layer base {
-  :root { color-scheme: dark; }
+  :root {
+    --cocoa: #241712; --crust: #2E1D16; --cream: #F7EDE3;
+    --raspberry: #E4708E; --butter: #EFC97B; --soft: #C4AC9E;
+    color-scheme: dark;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg); color: var(--ink);
-    font-family: var(--body), system-ui, sans-serif;
-    font-size: 17px; line-height: 1.65;
+    background:
+      radial-gradient(70% 40% at 82% -6%, rgba(228,112,142,.09), transparent 70%),
+      var(--cocoa);
+    color: var(--cream);
+    font-family: Manrope, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-  }
-  :root {
-    --bg: #131016; --surface: #1B1720; --ink: #EFEBF4;
-    --soft: #9E93AC; --accent: #9D7BEA; --fg: #9fc775;
   }
 }
 @layer layout {
-  header.site {
-    display: flex; align-items: center; gap: 14px;
-    max-width: 1080px; margin: 0 auto; padding: 22px 24px;
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+  .top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 980px; margin: 0 auto; padding: 20px 22px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand-mark {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--surface);
-    display: grid; place-items: center; color: var(--accent);
-    font-family: Georgia, serif; font-weight: 700; font-size: 17px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  .whisk {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--crust); display: grid; place-items: center;
+    color: var(--raspberry); font-size: 19px;
+    border: 1px solid color-mix(in srgb, var(--raspberry) 40%, transparent);
   }
-  .site-nav { margin-left: auto; display: flex; gap: 22px; }
-  .site-nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
-  .site-nav a:hover { color: var(--ink); }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 60px; }
-  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  .hero { min-height: max(520px, calc(100svh - 130px)); align-content: center; padding-top: 12px; .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}@media(max-width:760px){.hero{grid-template-columns:1fr}} }
-  .kicker { color: var(--accent); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-family: var(--display), Georgia, serif; font-weight: 600;
-       font-size: clamp(40px, 6.4vw, 74px); line-height: 1.04; letter-spacing: -.02em; margin: 14px 0 18px; }
-  .lede { color: var(--soft); font-size: 18.5px; max-width: 52ch; }
-  .centered .lede { margin-inline: auto; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 8px; }
-  .facts span { color: var(--soft); font-size: 14px; }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 10px;
-    border: 1px solid var(--accent); color: var(--accent);
-    transition: background-color .15s ease, color .15s ease;
+  .b-name { font-family: "DM Serif Display", Georgia, serif; font-size: 19px; }
+  .b-sub { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  main { max-width: 980px; margin: 0 auto; padding: 10px 22px 60px; }
+
+  .open { padding-block: 30px 26px; }
+  .open h1 {
+    font-family: "DM Serif Display", Georgia, serif; font-weight: 400;
+    font-size: clamp(38px, 6vw, 66px); line-height: 1.05; letter-spacing: -.01em;
+    margin: 12px 0 14px;
   }
-  .btn:hover { background: var(--accent); color: var(--bg); }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.primary:hover { filter: brightness(1.1); }
-  section.band { border-top: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
-    margin-top: 54px; padding-top: 44px; }
-  section.band h2 { font-family: var(--display), Georgia, serif; font-size: clamp(24px, 3.2vw, 34px);
-    letter-spacing: -.01em; margin-bottom: 16px; }
-  section.band p { color: var(--soft); max-width: 60ch; }
-  footer { border-top: 1px solid color-mix(in srgb, var(--soft) 22%, transparent);
-    max-width: 1080px; margin: 60px auto 0; padding: 24px; font-size: 13px; color: var(--soft); }
-  .motif { color: var(--accent); opacity: .8; }
-  @media (max-width: 720px) {
-    .site-nav { display: none; }
-    header.site, main, footer { padding-inline: 18px; }
+  .open h1 em { font-style: normal; color: var(--raspberry); }
+  .open p.lede { color: var(--soft); font-size: 18px; max-width: 50ch; }
+  .order-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 22px;
+    background: var(--raspberry); color: #2A1218; text-decoration: none;
+    font-weight: 700; padding: 13px 26px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .order-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  section { border-top: 1px solid color-mix(in srgb, var(--cream) 16%, transparent);
+    margin-top: 46px; padding-top: 42px; }
+  h2 {
+    font-family: "DM Serif Display", Georgia, serif; font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 24px;
+  }
+  h2 small { display: block; font-family: Manrope, sans-serif; font-size: 12px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; }
+
+  .bakes { list-style: none; display: grid; gap: 12px; }
+  .bakes li {
+    display: flex; justify-content: space-between; gap: 18px; align-items: baseline;
+    padding: 15px 20px; border-radius: 12px;
+    background: color-mix(in srgb, var(--crust) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--raspberry) 22%, transparent);
+  }
+  .bakes b { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 19px; }
+  .bakes span { display: block; font-size: 13.5px; color: var(--soft); }
+  .bakes .price { font-weight: 700; color: var(--butter); white-space: nowrap; }
+
+  .steps { list-style: none; counter-reset: step; display: grid; gap: 18px; max-width: 60ch; }
+  .steps li { counter-increment: step; padding-left: 64px; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 2px;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: "DM Serif Display", Georgia, serif; font-size: 20px;
+    color: var(--raspberry); border: 1.5px solid var(--raspberry);
+  }
+  .steps b { display: block; font-size: 17px; }
+  .steps p { color: var(--soft); font-size: 15px; }
+
+  .fine { color: var(--soft); font-size: 14.5px; max-width: 58ch; }
+  footer {
+    border-top: 1px solid color-mix(in srgb, var(--cream) 14%, transparent);
+    max-width: 980px; margin: 56px auto 0; padding: 22px;
+    font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
 </style>
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="#top"><span class="brand-mark">TH</span>
-    <span><strong>The Home Cake Studio</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">CUSTOM BAKER / IG ONLY - ORDER MANAGEMENT GAP</small></span></a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="#top">Home</a><a href="#approach">Approach</a><a href="#visit">Visit</a>
-  </nav>
-</header>
-<main id="top">
-  <section class="hero split">
-    <p class="kicker">Custom Baker / IG Only - Order management gap · Mumbai</p>
-    <h1>Calm, unhurried care.</h1>
-    <p class="lede">Slow is fast here. We begin where it actually hurts. The Home Cake Studio practises in Mumbai — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
-    <div class="facts mono">
-      <span>Mumbai · Custom Baker / IG Only - Order management gap</span>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href="https://wa.me/919638133268?text=Namaste%20The%20—%20I%20found%20your%20Nanonetes%20page%20and%20would%20like%20to%20book%20a%20time.">Book on WhatsApp</a>
-      <a class="btn" href="#approach">The approach</a>
-    </div>
+<div class="top">
+  <span class="whisk" aria-hidden="true">✦</span>
+  <span>
+    <span class="b-name">The Home Cake Studio</span><br>
+    <span class="b-sub">Custom cakes · baked to order</span>
+  </span>
+</div>
+
+<main>
+  <section class="open" aria-labelledby="open-h">
+    <p class="b-sub">This week's oven slots are open</p>
+    <h1 id="open-h">Tell me the occasion.<br>I'll handle <em>the centre of the table.</em></h1>
+    <p class="lede">Custom celebration cakes — fresh cream or fondant, eggless on request,
+    baked the day of pickup. One oven, one baker, limited slots per week.</p>
+    <a class="order-cta" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20order%20a%20custom%20cake%20—%20occasion%2C%20date%20and%20servings%3A">Order on WhatsApp</a>
   </section>
 
-  <section class="band" id="approach" aria-labelledby="ap-h">
-    <h2 id="ap-h">The approach</h2>
-    <p>Slow is fast here. We begin where it actually hurts. Sessions are one-to-one, paced to you, and end with
-    something concrete — a plan, a note, or a next step you chose. Everything you
-    say stays in the room.</p>
+  <section aria-labelledby="bakes-h">
+    <h2 id="bakes-h"><small>The menu</small>This week's bakes</h2>
+    <ul class="bakes">
+      <li><span><b>Celebration tiers</b><span>Fresh cream, fondant finish, custom theme work</span></span><span class="price">from ₹1,400</span></li>
+      <li><span><b>Bento &amp; minis</b><span>For two. Little messages, big moments</span></span><span class="price">from ₹450</span></li>
+      <li><span><b>Pull-apart cupcakes</b><span>Twelve themes, no cutting ceremony needed</span></span><span class="price">from ₹600</span></li>
+      <li><span><b>Eggless everything</b><span>Every design on the menu, no exceptions</span></span><span class="price">same price</span></li>
+    </ul>
   </section>
 
-  <section class="band" id="visit" aria-labelledby="vi-h">
-    <h2 id="vi-h">Visit</h2>
-    <p>Mumbai. Hours by WhatsApp — message any time and you will get
-    the next open slot, not a reception queue.</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/919638133268">Message on WhatsApp</a></div>
+  <section aria-labelledby="how-h">
+    <h2 id="how-h"><small>How it works</small>Three messages, one cake</h2>
+    <ol class="steps">
+      <li><b>You message the occasion</b><p>Date, servings, and the one word that should be on it. A photo of an inspiration cake is welcome.</p></li>
+      <li><b>I reply with a design and a firm quote</b><p>No "starting from" games — you approve the exact price before the oven turns on.</p></li>
+      <li><b>It bakes the day of pickup</b><p>Fresh, boxed, and handed over at a confirmed slot. Delivery possible nearby.</p></li>
+    </ol>
+    <p class="fine" style="margin-top:18px">Slots are first-come. Weekends usually close by Wednesday.</p>
+  </section>
+
+  <section aria-labelledby="trust-h">
+    <h2 id="trust-h"><small>The small print, kept small</small>What you can ask me</h2>
+    <p class="fine">Eggless bakes at no premium. Sugar-conscious options on request — honestly
+    discussed, not oversold. Home kitchen, so I will tell you plainly if a design does not
+    travel well. Every ingredient list is shared before you pay.</p>
   </section>
 </main>
+
 <footer>
-  <p>A Nanonetes demonstration site prepared for review — final content is confirmed
-  with The Home Cake Studio before going live. Facts shown are from public listings.</p>
-  <p class="mono" style="opacity:.7">© 2026 · the-home-cake-studio.nanonetes.com</p>
+  <p>A Nanonetes demonstration site prepared for review — menu, slots and photographs
+  are confirmed with the baker before going live.</p>
+  <p>© 2026 · the-home-cake-studio.nanonetes.com</p>
 </footer>
 </body>
 </html>
