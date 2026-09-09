@@ -22,7 +22,7 @@ Never build from a name-search guess. Deferral is always acceptable.
 26: Dietitian Aanchal — Nutritionist
 27: designs-by-sanvi — DONE (full-craft, identity confirmed: Designs by Sanvi Gurgaon, est 2012, Somya Madan & Gaurav Kundra, 700+ projects, 5.0/245 JustDial + 4.8 Magicbricks, Trump Tower project, modular factory) — "the portfolio house": travertine/espresso/brass, Rosarivo+Schibsted Grotesk, editorial verticals i-iv
 28: paimaish-interior — SKIP BUILD — has paimaish.in (Space Creattors Heights, Sector 59 Gurgaon) -> platform pitch: budget-friendly positioning, refresh angle
-29: Glitzy Makeover Neha — Bridal MUA
+29: glitzy-makeover-nehah — DEFERRED — name search finds a Bareilly academy (Rachna Mishra), not our lead; needs her own IG link to confirm
 30: The Burrow Interior — Interior Design
 31: Bhavya Makeovers — MUA
 32: fit-with-nikita — DONE (full-craft, identity confirmed @fitwithnikita_ FWN Health & Wellbeing — anti-quick-fix, lasting habits) — "habit ledger": clay/forest/terra, Zilla Slab+Mulish, quick-fix-vs-FWN contrast
