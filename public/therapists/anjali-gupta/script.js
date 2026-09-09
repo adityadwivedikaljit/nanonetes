@@ -27,6 +27,9 @@ const CONFIG = {
   document.getElementById('themeToggle').addEventListener('click', flip);
   document.getElementById('themeToggleTop').addEventListener('click', flip);
 })();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('anjali-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+})();
 
 /* ---------- 2. Mobile chapter drawer (declared BEFORE the router so the
    router's closeDrawer() calls never hit an uninitialized binding) ---------- */
@@ -129,3 +132,6 @@ document.addEventListener('keydown', (e) => {
     form.reset();
   });
 })();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('anjali-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});

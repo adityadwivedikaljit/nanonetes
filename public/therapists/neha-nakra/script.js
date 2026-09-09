@@ -251,3 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bindTriage();
   bindBooking();
 });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('nakra-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});

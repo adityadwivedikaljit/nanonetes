@@ -72,3 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("hashchange", route);
   route();
 });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('namrata-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});

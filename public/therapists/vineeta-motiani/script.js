@@ -269,3 +269,10 @@ function runCounters() {
     form.reset();
   });
 })();
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('vineeta-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+})();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('vineeta-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});

@@ -193,3 +193,10 @@ burger.addEventListener('click', () => {
 
 /* ---------- 8. Footer year ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('arohan-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+})();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('arohan-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});

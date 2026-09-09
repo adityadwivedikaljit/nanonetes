@@ -201,3 +201,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bindMoods();
   bindBooking();
 });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('tanya-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});

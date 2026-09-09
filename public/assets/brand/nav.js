@@ -23,3 +23,11 @@
     }
   });
 })();
+
+/* theme toggle (brand + battery headers) */
+const tbtn = document.getElementById("theme-toggle");
+if (tbtn) tbtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("nanonetes-theme", next); } catch (e) {}
+});

@@ -118,3 +118,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bindTheme(); bindRouter(); bindBurger(); bindReveals(); bindTeaser(); bindBooking();
   route();
 });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('sadaf-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});

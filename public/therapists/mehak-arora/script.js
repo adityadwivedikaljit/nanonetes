@@ -286,3 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bindGuide();
   bindBooking();
 });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+  if (!localStorage.getItem('mehak-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+});
