@@ -1,22 +1,180 @@
 {
   "apex": "nanonetes.com",
   "therapists": [
-    { "slug": "anjali-gupta",       "sub": "anjali",   "name": "Dr. Anjali Gupta",      "tagline": "The Long Practice",          "specialty": "Clinical Psychologist (PhD) · Hazratganj, Lucknow" },
-    { "slug": "aprajita-khanna",    "sub": "aprajita", "name": "Dr. Aprajita Khanna",   "tagline": "Aarohan Mental Health",      "specialty": "Clinical Psychologist (RCI) · Sector 31, Noida" },
-    { "slug": "deepak-nandvanshi",  "sub": "deepak",   "name": "Dr. Deepak Nandvanshi", "tagline": "The Workshop",               "specialty": "CBT Psychologist & Corporate Coach · Lucknow" },
-    { "slug": "deepali-srivastava", "sub": "deepali",  "name": "Ms. Deepali Srivastava","tagline": "Anubhuti Counselling Center","specialty": "Counselling Psychologist · Aliganj, Lucknow" },
-    { "slug": "geeta-pande",        "sub": "geeta",    "name": "Ms. Geeta Pande",       "tagline": "The Weather Report",         "specialty": "Stress, Anger & Career Counselling · Noida" },
-    { "slug": "kajal-sharma",       "sub": "kajal",    "name": "Ms. Kajal Sharma",      "tagline": "Two Chairs",                 "specialty": "Clinical Psychologist · GK-1, Delhi" },
-    { "slug": "mehak-arora",        "sub": "mehak",    "name": "Mehak Arora",           "tagline": "The Parent's Field Guide",   "specialty": "Child & Adolescent Psychology · Gurugram" },
-    { "slug": "namrata-singh",      "sub": "namrata",  "name": "Mrs. Namrata Singh",    "tagline": "Hello Psychologist",         "specialty": "Child & Career Counselling · Lucknow" },
-    { "slug": "neha-nakra",         "sub": "neha",     "name": "Dr. Neha Nakra",        "tagline": "The Clear Picture",          "specialty": "Psychometric Assessment · Apollo, Noida" },
-    { "slug": "preeti-upadhyaya",   "sub": "preeti",   "name": "Dr. Preeti Upadhyaya",  "tagline": "A Personal Commitment",      "specialty": "Psychologist · Gomti Nagar, Lucknow" },
-    { "slug": "priyanka-srivastava","sub": "priyanka", "name": "Dr. Priyanka Srivastava","tagline": "Mind Mappers",              "specialty": "Mind Mappers Clinic · Noida" },
-    { "slug": "sadaf-rais",         "sub": "sadaf",    "name": "Ms. Sadaf Rais",        "tagline": "The First Good Hour",        "specialty": "Assessment-led Practice · GK-1, Delhi" },
-    { "slug": "sarita-chauhan",     "sub": "sarita",   "name": "Dr. Sarita Chauhan",    "tagline": "The Kitchen-Garden of Health","specialty": "Health Psychologist · Noida" },
-    { "slug": "shireen-dargan",     "sub": "shireen",  "name": "Ms. Shireen Dargan",    "tagline": "The Rehearsal Room",         "specialty": "Drama & Movement Therapy · Gurugram" },
-    { "slug": "shreya-tyagi",       "sub": "shreya",   "name": "Ms. Shreya Tyagi",      "tagline": "The Body Speaks First",      "specialty": "Dance-Movement Therapy · Noida" },
-    { "slug": "tanya-dixit",        "sub": "tanya",    "name": "Dr. Tanya Dixit",       "tagline": "The Colour of Feeling",      "specialty": "Counselling & Art Therapy · Lucknow" },
-    { "slug": "vineeta-motiani",    "sub": "vineeta",  "name": "Vineeta Motiani",       "tagline": "Built for busy minds",       "specialty": "Clinical Psychologist (RCI) · Gurugram" }
+    {
+      "slug": "anjali-gupta",
+      "sub": "anjali",
+      "name": "Dr. Anjali Gupta",
+      "tagline": "The Long Practice",
+      "specialty": "Clinical Psychologist (PhD) · Hazratganj, Lucknow"
+    },
+    {
+      "slug": "aprajita-khanna",
+      "sub": "aprajita",
+      "name": "Dr. Aprajita Khanna",
+      "tagline": "Aarohan Mental Health",
+      "specialty": "Clinical Psychologist (RCI) · Sector 31, Noida"
+    },
+    {
+      "slug": "deepak-nandvanshi",
+      "sub": "deepak",
+      "name": "Dr. Deepak Nandvanshi",
+      "tagline": "The Workshop",
+      "specialty": "CBT Psychologist & Corporate Coach · Lucknow"
+    },
+    {
+      "slug": "deepali-srivastava",
+      "sub": "deepali",
+      "name": "Ms. Deepali Srivastava",
+      "tagline": "Anubhuti Counselling Center",
+      "specialty": "Counselling Psychologist · Aliganj, Lucknow"
+    },
+    {
+      "slug": "geeta-pande",
+      "sub": "geeta",
+      "name": "Ms. Geeta Pande",
+      "tagline": "The Weather Report",
+      "specialty": "Stress, Anger & Career Counselling · Noida"
+    },
+    {
+      "slug": "kajal-sharma",
+      "sub": "kajal",
+      "name": "Ms. Kajal Sharma",
+      "tagline": "Two Chairs",
+      "specialty": "Clinical Psychologist · GK-1, Delhi"
+    },
+    {
+      "slug": "mehak-arora",
+      "sub": "mehak",
+      "name": "Mehak Arora",
+      "tagline": "The Parent's Field Guide",
+      "specialty": "Child & Adolescent Psychology · Gurugram"
+    },
+    {
+      "slug": "namrata-singh",
+      "sub": "namrata",
+      "name": "Mrs. Namrata Singh",
+      "tagline": "Hello Psychologist",
+      "specialty": "Child & Career Counselling · Lucknow"
+    },
+    {
+      "slug": "neha-nakra",
+      "sub": "neha",
+      "name": "Dr. Neha Nakra",
+      "tagline": "The Clear Picture",
+      "specialty": "Psychometric Assessment · Apollo, Noida"
+    },
+    {
+      "slug": "preeti-upadhyaya",
+      "sub": "preeti",
+      "name": "Dr. Preeti Upadhyaya",
+      "tagline": "A Personal Commitment",
+      "specialty": "Psychologist · Gomti Nagar, Lucknow"
+    },
+    {
+      "slug": "priyanka-srivastava",
+      "sub": "priyanka",
+      "name": "Dr. Priyanka Srivastava",
+      "tagline": "Mind Mappers",
+      "specialty": "Mind Mappers Clinic · Noida"
+    },
+    {
+      "slug": "sadaf-rais",
+      "sub": "sadaf",
+      "name": "Ms. Sadaf Rais",
+      "tagline": "The First Good Hour",
+      "specialty": "Assessment-led Practice · GK-1, Delhi"
+    },
+    {
+      "slug": "sarita-chauhan",
+      "sub": "sarita",
+      "name": "Dr. Sarita Chauhan",
+      "tagline": "The Kitchen-Garden of Health",
+      "specialty": "Health Psychologist · Noida"
+    },
+    {
+      "slug": "shireen-dargan",
+      "sub": "shireen",
+      "name": "Ms. Shireen Dargan",
+      "tagline": "The Rehearsal Room",
+      "specialty": "Drama & Movement Therapy · Gurugram"
+    },
+    {
+      "slug": "shreya-tyagi",
+      "sub": "shreya",
+      "name": "Ms. Shreya Tyagi",
+      "tagline": "The Body Speaks First",
+      "specialty": "Dance-Movement Therapy · Noida"
+    },
+    {
+      "slug": "tanya-dixit",
+      "sub": "tanya",
+      "name": "Dr. Tanya Dixit",
+      "tagline": "The Colour of Feeling",
+      "specialty": "Counselling & Art Therapy · Lucknow"
+    },
+    {
+      "slug": "vineeta-motiani",
+      "sub": "vineeta",
+      "name": "Vineeta Motiani",
+      "tagline": "Built for busy minds",
+      "specialty": "Clinical Psychologist (RCI) · Gurugram"
+    },
+    {
+      "slug": "arati-bhatt",
+      "sub": "arati-bhatt",
+      "name": "Dr. Arati Bhatt",
+      "tagline": "Psychologist / Counselor",
+      "specialty": "Psychologist / Counselor · Noida"
+    },
+    {
+      "slug": "surabhi-sengar",
+      "sub": "surabhi-sengar",
+      "name": "Ms. Surabhi Sengar",
+      "tagline": "Psychologist / Counselor",
+      "specialty": "Psychologist / Counselor · —"
+    },
+    {
+      "slug": "nimesh-g-desai",
+      "sub": "nimesh-g-desai",
+      "name": "Dr. Nimesh G Desai",
+      "tagline": "Psychiatrist",
+      "specialty": "Psychiatrist · —"
+    },
+    {
+      "slug": "bridal-makeup-artist",
+      "sub": "bridal-makeup-artist",
+      "name": "Bridal Makeup Artist (Delhi)",
+      "tagline": "Freelance Makeup Artist",
+      "specialty": "Freelance Makeup Artist · Delhi"
+    },
+    {
+      "slug": "bridal-party-makeup-artist",
+      "sub": "bridal-party-makeup-artist",
+      "name": "Bridal & Party Makeup Artist (Delhi)",
+      "tagline": "Freelance Makeup Artist",
+      "specialty": "Freelance Makeup Artist · Delhi"
+    },
+    {
+      "slug": "delhi-makeup-artist",
+      "sub": "delhi-makeup-artist",
+      "name": "Delhi Makeup Artist",
+      "tagline": "Freelance Makeup Artist",
+      "specialty": "Freelance Makeup Artist · Delhi"
+    },
+    {
+      "slug": "ncr-by-namrata-purohit-delhi",
+      "sub": "ncr-by-namrata-purohit-delhi",
+      "name": "NCR by Namrata Purohit",
+      "tagline": "Pilates Instructor",
+      "specialty": "Pilates Instructor · Delhi"
+    },
+    {
+      "slug": "tattoo-studio-artist-in-delhi-ncr-india",
+      "sub": "tattoo-studio-artist-in-delhi-ncr-india",
+      "name": "Devil'z Tattoooz",
+      "tagline": "Tattoo Artist",
+      "specialty": "Tattoo Artist · Delhi NCR"
+    }
   ]
 }

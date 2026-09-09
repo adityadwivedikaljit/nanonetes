@@ -17,4 +17,12 @@ export const SITES = {
   "shreya": "shreya-tyagi",
   "tanya": "tanya-dixit",
   "vineeta": "vineeta-motiani",
+  "arati-bhatt": "arati-bhatt",
+  "surabhi-sengar": "surabhi-sengar",
+  "nimesh-g-desai": "nimesh-g-desai",
+  "bridal-makeup-artist": "bridal-makeup-artist",
+  "bridal-party-makeup-artist": "bridal-party-makeup-artist",
+  "delhi-makeup-artist": "delhi-makeup-artist",
+  "ncr-by-namrata-purohit-delhi": "ncr-by-namrata-purohit-delhi",
+  "tattoo-studio-artist-in-delhi-ncr-india": "tattoo-studio-artist-in-delhi-ncr-india",
 };
