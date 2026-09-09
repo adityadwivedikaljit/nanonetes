@@ -211,3 +211,52 @@ html .site-header .nav-link:hover, html .site-header .nav-link.active {
   background: transparent; color: #2A2438;
   text-decoration: line-through; text-decoration-color: #FF6F61; text-decoration-thickness: 2px;
 }
+
+/* —— main-page length pass: full-screen chapters + practice register —— */
+html .view.active { min-height: max(560px, calc(100svh - 96px)); }
+.practice-register {
+  margin: 64px auto 8px; padding: 26px 24px; max-width: 860px;
+  border-block: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+.practice-register h2 {
+  font-family: inherit; font-size: .95rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin: 0 0 18px;
+}
+.register-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 28px; margin: 0;
+}
+.register-grid dt {
+  font-size: .66rem; letter-spacing: .11em; text-transform: uppercase;
+  opacity: .55; margin-bottom: 5px;
+}
+.register-grid dd { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.5; }
+.register-grid .register-wide { grid-column: 1 / -1; }
+.register-grid .register-wide dd { font-weight: 500; }
+.register-src { margin: 18px 0 0; font-size: .78rem; opacity: .5; }
+@media (max-width: 560px) { .practice-register { padding: 20px 4px; } }
+
+/* —— narrow-device tier (≤370px): density without losing tap safety —— */
+@media (max-width: 370px) {
+  html .icon-btn,
+  html [class*="icon-btn"],
+  html [class*="theme-toggle"] {
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+    height: 40px;
+  }
+  html .header-inner,
+  html .site-header,
+  html .topbar { gap: 10px; }
+  html .brand-text strong,
+  html .brand strong,
+  html .brand-name { font-size: 1.02rem; }
+  html .nav-toggle { width: 42px; height: 42px; }
+}
+
+@media (max-width: 370px) {
+  html .site-header,
+  html .header-inner { flex-wrap: wrap; row-gap: 8px; }
+  html .header-tools { margin-left: auto; }
+}
