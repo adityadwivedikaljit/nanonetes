@@ -12,7 +12,8 @@ Content: only CSV facts + honest demo disclaimer. No fabricated reviews/fees.
 """
 import csv, hashlib, html, json, pathlib, re, sys
 
-CSV_PATH = "/home/kaljit/dev/workspace/warm_highPriorityWhatsapp.csv"
+import os
+CSV_PATH = os.environ.get("LEADS_CSV", "/home/kaljit/dev/workspace/warm_highPriorityWhatsapp.csv")
 OUT = pathlib.Path("/home/kaljit/dev/workspace/nanonetes/public/therapists")
 
 PALETTES = [  # (bg, surface, ink, soft, accent) — curated, WCAG-checked pairs

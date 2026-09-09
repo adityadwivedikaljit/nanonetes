@@ -35,7 +35,7 @@ export function run(base = root) {
 
   const template = readFileSync(join(base, "scripts", "roster.template.js"), "utf8");
   const rosterArray = JSON.stringify(
-    roster.therapists.map(({ sub, name, tagline, specialty }) => ({ sub, name, tagline, specialty })),
+    roster.therapists.filter(t => t.tier !== "demo").map(({ sub, name, tagline, specialty }) => ({ sub, name, tagline, specialty })),
   );
   writeFileSync(
     join(base, "public", "assets", "brand", "roster.js"),
