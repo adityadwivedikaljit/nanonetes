@@ -19,7 +19,7 @@ export default {
   minutes: 2,
   mode: "scale",
   regions: ["vmpfc", "dlpfc", "hip"],
-  refs: "WHO (1998); Topp et al. (2015); raw ×4 gives 0–100",
+  refsHtml: `Topp, C. W., Østergaard, S. D., Søndergaard, S., &amp; Bech, P. (2015). <em>Psychotherapy and Psychosomatics, 84</em>(1), 12–28. <a href='https://doi.org/10.1159/000376585' target='_blank' rel='noopener'>doi:10.1159/000376585</a>`,
   brief: [
     "Five simple statements about the last two weeks. A positive instrument — it measures wellbeing, not illness.",
     "A raw total below 13 (or a percentage below 50) suggests the conversation with a professional is worth having.",

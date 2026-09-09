@@ -7,7 +7,7 @@ export default {
   minutes: 4,
   mode: "scale",
   regions: ["vmpfc", "fpc", "acn", "dlpfc"],
-  refs: "Kirby, Petry & Bickel (1999), 27-item questionnaire",
+  refsHtml: `Kirby, K. N., Petry, N. M., &amp; Bickel, W. R. (1999). <em>Journal of Experimental Psychology: Applied, 5</em>(3), 241–253. <a href='https://doi.org/10.1037/1076-898X.5.3.241' target='_blank' rel='noopener'>doi:10.1037/1076-898X.5.3.241</a>`,
   brief: [
     "Twenty-seven choices between a smaller amount of money today and a larger amount later. Answer as if real — there are no trick items.",
     "The pattern of choices implies a discounting rate k: how steeply future value decays for you. Higher k = steeper temporal discounting.",

@@ -235,7 +235,7 @@ async function renderBrief(id) {
     el("div", {}, el("dt", {}, "Measures"), el("dd", {}, meta.measures)),
     el("div", {}, el("dt", {}, "Duration"), el("dd", {}, `≈ ${meta.minutes} minutes`)),
     el("div", {}, el("dt", {}, "Mode"), el("dd", {}, meta.mode === "scale" ? "Self-report questionnaire" : "Performance task")),
-    el("div", {}, el("dt", {}, "Reference"), el("dd", {}, meta.refs)),
+    el("div", {}, el("dt", {}, "Reference"), el("dd", { html: meta.refsHtml || meta.refs }),),
   );
   const body = $("brief-body");
   body.replaceChildren(...meta.brief.map((p) => el("p", {}, p)));

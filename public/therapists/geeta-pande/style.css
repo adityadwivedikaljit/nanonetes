@@ -270,3 +270,10 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .header-inner { flex-wrap: wrap; row-gap: 8px; }
   html .header-tools { margin-left: auto; }
 }
+
+@layer nano-register {
+  .practice-register { container-type: inline-size; container-name: register; }
+  @container register (max-width: 480px) {
+    .register-grid { grid-template-columns: 1fr 1fr; }
+  }
+}

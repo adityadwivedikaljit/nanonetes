@@ -21,7 +21,7 @@ export default {
   minutes: 2,
   mode: "scale",
   regions: ["amy", "acc", "ins", "dlpfc"],
-  refs: "Spitzer et al. (2006); scored 0–21 with bands at 5/10/15",
+  refsHtml: `Spitzer, R. L., Kroenke, K., Williams, J. B. W., &amp; Löwe, B. (2006). <em>Archives of General Psychiatry, 63</em>(8), 917–924. <a href='https://doi.org/10.1001/archpsyc.63.8.917' target='_blank' rel='noopener'>doi:10.1001/archpsyc.63.8.917</a>`,
   brief: [
     "Seven questions about the last two weeks. Over the last two weeks, how often have you been bothered by each problem?",
     "A screening score opens a conversation; it does not close one.",

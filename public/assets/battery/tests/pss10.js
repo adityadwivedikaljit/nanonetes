@@ -24,7 +24,7 @@ export default {
   minutes: 3,
   mode: "scale",
   regions: ["amy", "acc", "hip", "vmpfc"],
-  refs: "Cohen, Kamarck & Mermelstein (1983); 0–40, four items reverse-scored",
+  refsHtml: `Cohen, S., Kamarck, T., &amp; Mermelstein, R. (1983). <em>Journal of Health and Social Behavior, 24</em>(4), 385–396. <a href='https://doi.org/10.2307/2136404' target='_blank' rel='noopener'>doi:10.2307/2136404</a>`,
   brief: [
     "Ten questions about your feelings and thoughts during the last month. In the last month, how often have you…?",
     "The PSS measures perceived stress — not the events themselves, but the load you carry them with.",

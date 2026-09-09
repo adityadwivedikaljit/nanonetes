@@ -554,3 +554,9 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .header-inner { flex-wrap: wrap; row-gap: 8px; }
   html .header-tools { margin-left: auto; }
 }
+
+/* photo-first mobile reorder */
+@media (max-width: 720px) {
+  html .chapter-head { display: flex; flex-direction: column; }
+  html .chapter-head .plate-cover { order: -1; margin: 0 0 22px; }
+}

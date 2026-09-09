@@ -8,7 +8,7 @@ export default {
   minutes: 8,
   mode: "performance",
   regions: ["vlpfcR", "sma", "stn", "acc", "m1"],
-  refs: "Logan & Cowan (1984); Verbruggen et al. (2019) protocol",
+  refsHtml: `Logan, G. D., &amp; Cowan, W. B. (1984). <em>Psychological Review, 91</em>(3), 295–327. <a href='https://doi.org/10.1037/0033-295X.91.2.296' target='_blank' rel='noopener'>doi:10.1037/0033-295X.91.2.296</a> · Verbruggen, F., et al. (2019). <em>eLife, 8</em>, e46353. <a href='https://doi.org/10.7554/eLife.46353' target='_blank' rel='noopener'>doi:10.7554/eLife.46353</a>`,
   brief: [
     "An arrow points left or right — press F or J quickly. On a minority of trials the arrow turns red after a variable delay: that is the stop signal. Try to cancel the response entirely.",
     "A staircase tunes the delay so you cancel about half the time. From your go speed and that delay we estimate your stop-signal reaction time (SSRT) — the speed of the brake itself.",

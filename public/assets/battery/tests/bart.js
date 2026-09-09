@@ -7,7 +7,7 @@ export default {
   minutes: 5,
   mode: "performance",
   regions: ["acn", "ins", "acc", "vmpfc", "dlpfc"],
-  refs: "Lejuez et al. (2002); automatic pump-by-pump form",
+  refsHtml: `Lejuez, C. W., et al. (2002). <em>Journal of Personality and Social Psychology, 82</em>(5), 756–769. <a href='https://doi.org/10.1037/0022-3514.82.5.756' target='_blank' rel='noopener'>doi:10.1037/0022-3514.82.5.756</a>`,
   brief: [
     "Thirty balloons. Each pump inflates the balloon and adds ₹0.05 to that balloon's pot — but every pump risks popping it, which forfeits the pot. Bank a balloon at any moment to keep its money.",
     "The pop point is random per balloon. The headline measure is your average pumps on the balloons you did not pop — your risk set-point.",

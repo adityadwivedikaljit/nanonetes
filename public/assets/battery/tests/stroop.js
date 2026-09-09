@@ -10,7 +10,7 @@ export default {
   minutes: 4,
   mode: "performance",
   regions: ["acc", "dlpfc", "fug", "vassoc", "m1"],
-  refs: "Stroop (1935); MacLeod (1991), millisecond-level implementation",
+  refsHtml: `Stroop, J. R. (1935). <em>Journal of Experimental Psychology, 18</em>(6), 643–662. · MacLeod, C. M. (1991). <a href='https://doi.org/10.1037/0033-2909.109.2.163' target='_blank' rel='noopener'>doi:10.1037/0033-2909.109.2.163</a>`,
   brief: [
     "One rule, four colours: a colour word appears, printed in one of four inks. Respond to the ink it is printed in — never what the word says.",
     "Half the trials are congruent (word matches ink), half incongruent (word fights the ink). The extra time incongruent trials cost you is the classic Stroop effect.",

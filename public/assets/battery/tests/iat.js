@@ -8,7 +8,7 @@ export default {
   minutes: 6,
   mode: "performance",
   regions: ["amy", "dlpfc", "vassoc", "acc"],
-  refs: "Greenwald et al. (1998); D-score per Greenwald et al. (2003)",
+  refsHtml: `Greenwald, A. G., McGhee, D. E., &amp; Schwartz, J. L. K. (1998). <em>JPSP, 74</em>(6), 1464–1480. <a href='https://doi.org/10.1037/0022-3514.74.6.1464' target='_blank' rel='noopener'>doi:10.1037/0022-3514.74.6.1464</a> · D-score: Greenwald et al. (2003). <em>JPSP, 85</em>(2), 197–216. <a href='https://doi.org/10.1037/0022-3514.85.2.197' target='_blank' rel='noopener'>doi:10.1037/0022-3514.85.2.197</a>`,
   brief: [
     "Words flash in the centre. Sort each one left (E) or right (I) using the category labels shown on each side. Categories pair up and swap over the blocks — sort as fast as you can while staying accurate.",
     "The D-score compares your speed when flowers share a side with pleasant words versus when insects do. The difference indexes an automatic association, not a belief.",

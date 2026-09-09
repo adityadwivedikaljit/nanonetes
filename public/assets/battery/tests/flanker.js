@@ -7,7 +7,7 @@ export default {
   minutes: 4,
   mode: "performance",
   regions: ["acc", "vassoc", "vlpfcR", "m1", "pul"],
-  refs: "Eriksen & Eriksen (1974)",
+  refsHtml: `Eriksen, B. A., &amp; Eriksen, C. W. (1974). <em>Perception &amp; Psychophysics, 16</em>(1), 143–149. <a href='https://doi.org/10.3758/BF03212709' target='_blank' rel='noopener'>doi:10.3758/BF03212709</a>`,
   brief: [
     "Five arrows appear in a row. Respond only to the direction of the middle arrow: F = pointing left, J = pointing right.",
     "On some trials the flanking arrows point the same way (congruent); on others they fight it (incongruent). The reaction-time gap between the two is the flanker effect.",

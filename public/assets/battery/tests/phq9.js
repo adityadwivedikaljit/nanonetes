@@ -23,7 +23,7 @@ export default {
   minutes: 3,
   mode: "scale",
   regions: ["dlpfc", "acc", "hip", "vmpfc"],
-  refs: "Kroenke, Spitzer & Williams (2001); scored 0–27 with bands at 5/10/15/20",
+  refsHtml: `Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. (2001). <em>Journal of General Internal Medicine, 16</em>(9), 606–613. <a href='https://doi.org/10.1046/j.1525-1497.2001.016009606.x' target='_blank' rel='noopener'>doi:10.1046/j.1525-1497.2001.016009606.x</a>`,
   brief: [
     "Nine questions about the last two weeks, exactly as published. Over the last two weeks, how often have you been bothered by each problem?",
     "This is a screening instrument, not a diagnosis — and it belongs in a conversation with a clinician, not a replacement for one.",

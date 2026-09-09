@@ -629,3 +629,9 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .header-inner { flex-wrap: wrap; row-gap: 8px; }
   html .header-tools { margin-left: auto; }
 }
+
+/* photo-first mobile reorder */
+@media (max-width: 720px) {
+  html .entrance { display: flex; flex-direction: column; }
+  html .entrance .mood-desk { order: -1; margin: 0 0 22px; }
+}
