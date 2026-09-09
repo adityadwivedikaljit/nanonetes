@@ -86,7 +86,9 @@ main > section, .site-head, .site-foot {
   text-decoration: none;
 }
 
-.site-nav { display: flex; gap: 30px; margin-left: auto; }
+.site-nav { display: flex; gap: 30px; margin-left: auto; order: 2; }
+.theme-toggle { order: 3; }
+.nav-toggle { order: 4; }
 .site-nav a {
   color: var(--soft);
   text-decoration: none;
