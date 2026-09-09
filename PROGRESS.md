@@ -25,7 +25,7 @@ Never build from a name-search guess. Deferral is always acceptable.
 29: Glitzy Makeover Neha — Bridal MUA
 30: The Burrow Interior — Interior Design
 31: Bhavya Makeovers — MUA
-32: Fit with Nikita — Health Coach
+32: fit-with-nikita — DONE (full-craft, identity confirmed @fitwithnikita_ FWN Health & Wellbeing — anti-quick-fix, lasting habits) — "habit ledger": clay/forest/terra, Zilla Slab+Mulish, quick-fix-vs-FWN contrast
 33: Chef Aditi Bakes — Artisan Baker
 34: Interior Story — Designer
 35: Dr. Megha — Counselor

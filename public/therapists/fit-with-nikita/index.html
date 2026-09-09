@@ -1,124 +1,169 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fit with Nikita — Health Coach / IG Only - Client results gap, South Delhi</title>
-<meta name="description" content="Fit with Nikita, Health Coach / IG Only - Client results gap in South Delhi. Direct booking on WhatsApp. A Nanonetes demonstration site — confirmed with the practitioner before going live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#A89C8E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='#F2EDE6'>FW</text%3E%3C/svg%3E">
-<meta name="theme-color" content="#151312">
+<title>Fit with Nikita — Habit-First Health Coaching</title>
+<meta name="description" content="Fit with Nikita (FWN Health & Wellbeing) — health coaching that moves away from quick fixes and builds lasting habits. Sustainable exercise and diet plans. Start on WhatsApp.">
+<meta name="theme-color" content="#F6F0E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F4A3C'/%3E%3Cpath d='M16 34h8l4-10 6 20 5-14 3 4h8' stroke='%23C96F4A' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @layer base {
-  :root { color-scheme: dark; }
+  :root {
+    --clay: #F6F0E8; --forest: #2F4A3C; --terra: #C96F4A;
+    --ink: #27302A; --soft: #6E7A6E; --line: #E2D9CB;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --clay: #171B17; --forest: #A8C5AE; --terra: #E08A64;
+      --ink: #EAEFE8; --soft: #97A297; --line: #2A332A;
+      color-scheme: dark;
+    }
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg); color: var(--ink);
-    font-family: var(--body), system-ui, sans-serif;
-    font-size: 17px; line-height: 1.65;
+    background: var(--clay); color: var(--ink);
+    font-family: Mulish, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.68;
     -webkit-font-smoothing: antialiased;
-  }
-  :root {
-    --bg: #151312; --surface: #1E1B18; --ink: #F2EDE6;
-    --soft: #A89C8E; --accent: #E0A458; --fg: #c3c775;
   }
 }
 @layer layout {
-  header.site {
-    display: flex; align-items: center; gap: 14px;
-    max-width: 1080px; margin: 0 auto; padding: 22px 24px;
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+  .mast {
+    display: flex; align-items: baseline; gap: 12px;
+    max-width: 900px; margin: 0 auto; padding: 22px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand-mark {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--surface);
-    display: grid; place-items: center; color: var(--accent);
-    font-family: Georgia, serif; font-weight: 700; font-size: 17px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  .m-name { font-family: "Zilla Slab", Georgia, serif; font-weight: 700; font-size: 20px; }
+  .m-sub { margin-left: auto; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  main { max-width: 900px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .open {
+    display: grid; gap: 24px; align-content: center;
+    min-height: max(460px, calc(100svh - 130px)); padding-block: 24px;
+    container-type: inline-size; container-name: open;
   }
-  .site-nav { margin-left: auto; display: flex; gap: 22px; }
-  .site-nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
-  .site-nav a:hover { color: var(--ink); }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 60px; }
-  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  .hero { min-height: max(520px, calc(100svh - 130px)); align-content: center; padding-top: 12px; .hero{display:grid;gap:26px;border-left:3px solid var(--accent);padding-left:26px} }
-  .kicker { color: var(--accent); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-family: var(--display), Georgia, serif; font-weight: 600;
-       font-size: clamp(40px, 6.4vw, 74px); line-height: 1.04; letter-spacing: -.02em; margin: 14px 0 18px; }
-  .lede { color: var(--soft); font-size: 18.5px; max-width: 52ch; }
-  .centered .lede { margin-inline: auto; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 8px; }
-  .facts span { color: var(--soft); font-size: 14px; }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 10px;
-    border: 1px solid var(--accent); color: var(--accent);
-    transition: background-color .15s ease, color .15s ease;
+  @container open (min-width: 700px) {
+    .open { grid-template-columns: 1.15fr .85fr; align-items: center; gap: 50px; }
   }
-  .btn:hover { background: var(--accent); color: var(--bg); }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.primary:hover { filter: brightness(1.1); }
-  section.band { border-top: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
-    margin-top: 54px; padding-top: 44px; }
-  section.band h2 { font-family: var(--display), Georgia, serif; font-size: clamp(24px, 3.2vw, 34px);
-    letter-spacing: -.01em; margin-bottom: 16px; }
-  section.band p { color: var(--soft); max-width: 60ch; }
-  footer { border-top: 1px solid color-mix(in srgb, var(--soft) 22%, transparent);
-    max-width: 1080px; margin: 60px auto 0; padding: 24px; font-size: 13px; color: var(--soft); }
-  .motif { color: var(--accent); opacity: .8; }
-  @media (max-width: 720px) {
-    .site-nav { display: none; }
-    header.site, main, footer { padding-inline: 18px; }
+  .whisper { color: var(--terra); font-size: 13px; letter-spacing: .18em;
+    text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+  h1 {
+    font-family: "Zilla Slab", Georgia, serif; font-weight: 600;
+    font-size: clamp(36px, 5.4vw, 58px); line-height: 1.1; margin-bottom: 16px;
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  h1 em { font-style: italic; color: var(--forest); }
+  .open-p { color: var(--soft); font-size: 18px; max-width: 46ch; }
+  .start {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--forest); color: var(--clay); text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 10px;
+    transition: filter 120ms ease, transform 120ms ease;
+  }
+  .start:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+  .habit-card {
+    background: var(--forest); color: var(--clay); border-radius: 16px;
+    padding: 24px 26px; font-family: "Zilla Slab", Georgia, serif;
+  }
+  .habit-card h2 { font-size: 21px; margin-bottom: 14px; color: var(--clay); }
+  .habit-card ul { list-style: none; display: grid; gap: 10px; }
+  .habit-card li { display: flex; gap: 10px; align-items: baseline;
+    font-size: 16px; line-height: 1.5; }
+  .habit-card li::before { content: "✓"; color: var(--terra); font-weight: 700; }
+
+  section { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--terra); font-weight: 700; margin-bottom: 8px; }
+  h2 { font-family: "Zilla Slab", Georgia, serif; font-weight: 600;
+    font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 20px; }
+
+  .notlist { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @container sec (max-width: 560px) { .notlist { grid-template-columns: 1fr; } }
+  .notlist div { border-radius: 12px; padding: 16px 20px; }
+  .notlist .no { background: color-mix(in srgb, var(--terra) 10%, transparent); }
+  .notlist .yes { background: color-mix(in srgb, var(--forest) 10%, transparent); }
+  .notlist b { display: block; margin-bottom: 4px; font-size: 15.5px; }
+  .notlist p { font-size: 14.5px; color: var(--soft); }
+
+  .where { display: grid; gap: 10px; max-width: 60ch; }
+  .where li { list-style: none; padding-left: 26px; position: relative; }
+  .where li::before { content: "→"; position: absolute; left: 0; color: var(--terra); font-weight: 700; }
+
+  .start-again {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--forest); color: var(--clay); text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 10px;
+  }
+  .start-again:hover { filter: brightness(1.12); }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 900px; margin: 52px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
 </style>
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="#top"><span class="brand-mark">FW</span>
-    <span><strong>Fit with Nikita</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">HEALTH COACH / IG ONLY - CLIENT RESULTS GAP</small></span></a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="#top">Home</a><a href="#approach">Approach</a><a href="#visit">Visit</a>
-  </nav>
-</header>
-<main id="top">
-  <section class="hero ledger">
-    <p class="kicker">Health Coach / IG Only - Client results gap · South Delhi</p>
-    <h1>Direct, unhurried care.</h1>
-    <p class="lede">No jargon. A plan you can repeat back by the end of week one. Fit with Nikita practises in South Delhi — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
-    <div class="facts mono">
-      <span>South Delhi · Health Coach / IG Only - Client results gap</span>
+<div class="mast">
+  <span class="m-name">Fit with Nikita</span>
+  <span class="m-sub">FWN Health &amp; Wellbeing</span>
+</div>
+
+<main>
+  <section class="open" aria-labelledby="open-h">
+    <div>
+      <p class="whisper">Habit-first health coaching</p>
+      <h1 id="open-h">No hacks.<br>Habits that <em>stay.</em></h1>
+      <p class="open-p">Fit with Nikita is for people done with detox teas and 30-day
+      miracles. Sustainable exercise and diet plans, built around your real schedule —
+      and adjusted when life happens.</p>
+      <a class="start" href="https://wa.me/919910055667?text=Hi%20Nikita!%20I%27m%20done%20with%20quick%20fixes%20—%20I%20want%20to%20build%20lasting%20habits.">Start on WhatsApp</a>
     </div>
-    <div class="actions">
-      <a class="btn primary" href="https://wa.me/919910055667?text=Namaste%20Fit%20—%20I%20found%20your%20Nanonetes%20page%20and%20would%20like%20to%20book%20a%20time.">Book on WhatsApp</a>
-      <a class="btn" href="#approach">The approach</a>
+    <aside class="habit-card" aria-label="What lasting habits look like">
+      <h2>A week with FWN</h2>
+      <ul>
+        <li>Three movement sessions you didn't have to force</li>
+        <li>Meals from your own kitchen, planned once</li>
+        <li>Sleep treated as part of the program</li>
+        <li>A check-in that adjusts, not lectures</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section aria-labelledby="no-h">
+    <p class="sec-label">The difference</p>
+    <h2 id="no-h">Quick fixes vs the FWN way</h2>
+    <div class="notlist">
+      <div class="no"><b>The quick fix</b><p>A strict plan you abandon in three weeks —
+      then the weight, and the guilt, return with interest.</p></div>
+      <div class="yes"><b>The FWN way</b><p>Small, boring, repeatable habits — the kind
+      that keep working when life gets loud.</p></div>
     </div>
   </section>
 
-  <section class="band" id="approach" aria-labelledby="ap-h">
-    <h2 id="ap-h">The approach</h2>
-    <p>No jargon. A plan you can repeat back by the end of week one. Sessions are one-to-one, paced to you, and end with
-    something concrete — a plan, a note, or a next step you chose. Everything you
-    say stays in the room.</p>
-  </section>
-
-  <section class="band" id="visit" aria-labelledby="vi-h">
-    <h2 id="vi-h">Visit</h2>
-    <p>South Delhi. Hours by WhatsApp — message any time and you will get
-    the next open slot, not a reception queue.</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/919910055667">Message on WhatsApp</a></div>
+  <section aria-labelledby="in-h">
+    <p class="sec-label">Included in every plan</p>
+    <h2 id="in-h">What you actually get</h2>
+    <ul class="where">
+      <li>A sustainable exercise plan — home or gym, built for your week</li>
+      <li>Diet guidance around your real kitchen, not a spreadsheet of strangers' food</li>
+      <li>Regular check-ins that adjust the plan when your schedule changes</li>
+      <li>Someone in your corner who notices when you're slipping — and plans for it</li>
+    </ul>
+    <a class="start-again" href="https://wa.me/919910055667?text=Hi%20Nikita!%20Let%27s%20start.">Start your first month</a>
   </section>
 </main>
+
 <footer>
-  <p>A Nanonetes demonstration site prepared for review — final content is confirmed
-  with Fit with Nikita before going live. Facts shown are from public listings.</p>
-  <p class="mono" style="opacity:.7">© 2026 · fit-with-nikita.nanonetes.com</p>
+  <p>A Nanonetes demonstration site prepared for review — plans and schedules are
+  confirmed with Nikita before going live. FWN Health &amp; Wellbeing.</p>
+  <p>© 2026 · fit-with-nikita.nanonetes.com</p>
 </footer>
 </body>
 </html>
