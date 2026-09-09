@@ -1,0 +1,422 @@
+/* Nanonetes brain atlas — zero-dependency WebGL wireframe brain.
+   Geometry is generated procedurally (stylised cortex, cerebellum, brainstem);
+   region nodes come from regions.json (Mai, Majtanik & Paxinos nomenclature).
+   Interactions: drag = orbit, wheel/pinch = zoom, two-finger/shift-drag = pan,
+   tap/hover = inspect a region, network chips = light up pathways. */
+
+const canvas = document.getElementById("brain-canvas");
+const info = document.getElementById("brain-info");
+const gl = canvas.getContext("webgl", { antialias: true, alpha: true });
+
+const NETWORK_COLORS = {
+  executive: "#7FD7FF", salience: "#FFD75E", inhibition: "#FF8A7A",
+  reward: "#7ED0A5", default: "#C9A7FF", visual: "#F2F2EC",
+  motor: "#FFA94D", limbic: "#F27EA9", auditory: "#6BD5C8",
+};
+
+if (!gl) {
+  document.getElementById("brain-hint").textContent =
+    "This browser cannot run WebGL — the atlas needs it for the 3D view.";
+  throw new Error("no webgl");
+}
+
+/* ---------- tiny mat4 / vec3 ---------- */
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+function perspective(fov, aspect, near, far) {
+  const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+  return [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+}
+function lookAt(eye, target, up) {
+  const z = norm3(sub3(eye, target));
+  const x = norm3(cross3(up, z));
+  const y = cross3(z, x);
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+    -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1];
+}
+function multiply(a, b) {
+  const o = new Array(16);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    o[r * 4 + c] = a[c] * b[r * 4] + a[4 + c] * b[r * 4 + 1] + a[8 + c] * b[r * 4 + 2] + a[12 + c] * b[r * 4 + 3];
+  }
+  return o;
+}
+
+/* ---------- shaders ---------- */
+const VS = `
+attribute vec3 aPos; attribute vec4 aColor; attribute float aSize;
+uniform mat4 uMVP; uniform float uPixelRatio;
+varying vec4 vColor;
+void main() {
+  gl_Position = uMVP * vec4(aPos, 1.0);
+  gl_PointSize = aSize * uPixelRatio;
+  vColor = aColor;
+}`;
+const FS = `
+precision mediump float; varying vec4 vColor;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float d = length(c);
+  if (d > 0.5) discard;
+  float soft = smoothstep(0.5, 0.3, d);
+  gl_FragColor = vec4(vColor.rgb, vColor.a * soft);
+}`;
+const prog = (() => {
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    return s;
+  };
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(p);
+  return p;
+})();
+gl.enable(gl.BLEND);
+gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+const loc = {
+  aPos: gl.getAttribLocation(prog, "aPos"),
+  aColor: gl.getAttribLocation(prog, "aColor"),
+  aSize: gl.getAttribLocation(prog, "aSize"),
+  uMVP: gl.getUniformLocation(prog, "uMVP"),
+  uPR: gl.getUniformLocation(prog, "uPixelRatio"),
+};
+
+/* ---------- buffers ---------- */
+const objects = [];               // static geometry, drawn every frame
+function addObject(verts, mode) {
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+  const o = { buffer, count: verts.length / 8, mode };
+  objects.push(o);
+  return o;
+}
+/* vertex stride: x,y,z, r,g,b,a, size */
+const V = (p, hex, a, size) => {
+  const n = parseInt(hex.slice(1), 16);
+  return [p[0], p[1], p[2], ((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, a, size];
+};
+
+/* ---------- procedural geometry ---------- */
+function cortexDeform(x, y, z) {
+  x *= 0.74; z *= 0.66;
+  const temporal = Math.exp(-Math.pow((y + 0.28) / 0.22, 2));
+  if (y > -0.5 && y < -0.05) { x *= 1 + 0.30 * temporal; z *= 1 - 0.12 * temporal; }
+  if (y > 0.45) { const k = (y - 0.45) / 0.55; x *= 1 - 0.22 * k; z *= 1 - 0.12 * k; }
+  if (y < -0.55) x *= 1 - 0.28 * Math.max(0, (-y - 0.55) / 0.45);
+  if (z < -0.28) z = -0.28 + (z + 0.28) * 0.45;
+  if (z > 0.15 && Math.abs(x) < 0.09) z -= 0.09 * (1 - Math.abs(x) / 0.09);
+  return [x, y, z];
+}
+function buildCortex() {
+  const LON = 88, LAT = 56, pts = [], lines = [];
+  const grid = [];
+  for (let i = 0; i <= LAT; i++) {
+    grid[i] = [];
+    const v = (i / LAT) * Math.PI;
+    for (let j = 0; j <= LON; j++) {
+      const u = (j / LON) * Math.PI * 2;
+      let x = Math.sin(v) * Math.cos(u), y = Math.cos(v), z = Math.sin(v) * Math.sin(u);
+      const ripple = 1 + 0.022 * Math.sin(9 * u + 3 * Math.sin(v * 6)) + 0.018 * Math.sin(5 * v);
+      [x, y, z] = cortexDeform(x * ripple, y * ripple, z * ripple);
+      const shade = Math.min(0.85, 0.34 + 0.3 * (z * 0.5 + 0.5) + 0.08 * Math.sin(u * 11));
+      grid[i][j] = { p: [x, y, z], a: shade };
+    }
+  }
+  for (let i = 0; i <= LAT; i++) for (let j = 0; j <= LON; j++) {
+    const g = grid[i][j];
+    pts.push(...V(g.p, "#EDEDE8", 0.2 + 0.62 * g.a, 2.4));
+    if (j < LON && i < LAT) {
+      lines.push(...V(g.p, "#EDEDE8", 0.13, 1), ...V(grid[i][j + 1].p, "#EDEDE8", 0.13, 1));
+      lines.push(...V(g.p, "#EDEDE8", 0.115, 1), ...V(grid[i + 1][j].p, "#EDEDE8", 0.115, 1));
+    }
+  }
+  addObject(pts, gl.POINTS);
+  addObject(lines, gl.LINES);
+}
+function buildCerebellum() {
+  const pts = [];
+  let made = 0;
+  while (made < 1600) {
+    let x = Math.random() * 2 - 1, y = Math.random() * 2 - 1, z = Math.random() * 2 - 1;
+    const l = Math.hypot(x, y, z);
+    if (l > 1 || l < 0.3) continue;
+    x /= l; y /= l; z /= l;
+    const py = -0.56 + y * 0.3;
+    const striate = 0.35 + 0.4 * Math.abs(Math.sin(py * 34));
+    pts.push(...V([x * 0.5, py, -0.34 + z * 0.24], "#EDEDE8", 0.1 + 0.45 * striate, 2.1));
+    made++;
+  }
+  addObject(pts, gl.POINTS);
+}
+function buildBrainstem() {
+  const pts = [];
+  for (let i = 0; i < 420; i++) {
+    const t = Math.random(), a = Math.random() * Math.PI * 2;
+    const r = 0.085 + Math.random() * 0.05;
+    pts.push(...V([Math.cos(a) * r, 0.08 - t * 0.42, -0.12 - t * 0.58 + Math.sin(a) * r * 0.8], "#EDEDE8", 0.4, 1.8));
+  }
+  addObject(pts, gl.POINTS);
+}
+buildCortex();
+buildCerebellum();
+buildBrainstem();
+
+/* ---------- regions ---------- */
+let REGIONS = null;
+let nodeObject = null, haloObject = null, edgeObject = null;
+let activeNetwork = null, hoverId = null, selectedId = null;
+
+function buildNodes() {
+  const pts = [], halos = [];
+  for (const id of Object.keys(REGIONS)) {
+    const r = REGIONS[id];
+    const color = NETWORK_COLORS[r.networks[0]] || "#FFFFFF";
+    pts.push(...V(r.coords, color, 0.98, 9));
+    halos.push(...V(r.coords, color, 0.2, 24));
+  }
+  nodeObject = addObject(pts, gl.POINTS);
+  haloObject = addObject(halos, gl.POINTS);
+}
+function refreshNodeColors() {
+  if (!REGIONS) return;
+  const verts = [], halos = [];
+  for (const id of Object.keys(REGIONS)) {
+    const r = REGIONS[id];
+    const color = NETWORK_COLORS[r.networks[0]] || "#FFFFFF";
+    const inNet = !activeNetwork || r.networks.includes(activeNetwork);
+    const focus = id === selectedId || id === hoverId;
+    verts.push(...V(r.coords, color, (inNet ? 1 : 0.12) * (focus ? 1 : 0.9), focus ? 15 : 10.5));
+    halos.push(...V(r.coords, color, inNet ? 0.26 : 0.04, focus ? 34 : 26));
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, nodeObject.buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, haloObject.buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(halos), gl.DYNAMIC_DRAW);
+}
+function buildEdges(networkKey) {
+  if (edgeObject) { objects.splice(objects.indexOf(edgeObject), 1); edgeObject = null; }
+  if (!networkKey) return;
+  const members = Object.keys(REGIONS).filter((id) => REGIONS[id].networks.includes(networkKey));
+  const color = NETWORK_COLORS[networkKey];
+  const lines = [];
+  const SEG = 14;
+  for (let i = 0; i < members.length; i++) {
+    for (let j = i + 1; j < members.length; j++) {
+      const a = REGIONS[members[i]].coords, b = REGIONS[members[j]].coords;
+      for (let s = 0; s < SEG; s++) {
+        const t0 = s / SEG, t1 = (s + 1) / SEG;
+        const L = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+          .map((v) => v * (1 + 0.4 * Math.sin(Math.PI * t)));
+        lines.push(...V(L(t0), color, 0.38, 1.4), ...V(L(t1), color, 0.38, 1.4));
+      }
+    }
+  }
+  if (lines.length) edgeObject = addObject(lines, gl.LINES);
+}
+
+/* ---------- camera ---------- */
+const view = { yaw: 1.15, pitch: 0.32, dist: 3.1, target: [0, 0, 0], minDist: 1.9, maxDist: 5.5 };
+let mvp = null;
+
+function updateMatrix() {
+  const proj = perspective(38 * Math.PI / 180, canvas.width / canvas.height, 0.1, 20);
+  const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+  const eye = [
+    view.target[0] + view.dist * Math.sin(view.yaw) * cp,
+    view.target[1] + view.dist * Math.cos(view.yaw) * cp,
+    view.target[2] + view.dist * sp,
+  ];
+  mvp = multiply(proj, lookAt(eye, view.target, [0, 0, 1]));
+}
+function resize() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+window.addEventListener("resize", resize);
+
+/* ---------- pointer interaction ---------- */
+const pointers = new Map();
+let lastPinch = 0, dragged = false;
+/* pointer events give viewport coords; projected nodes are canvas-relative */
+const toLocal = (e) => {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+};
+
+canvas.addEventListener("pointerdown", (e) => {
+  try { canvas.setPointerCapture(e.pointerId); } catch {}
+  const l = toLocal(e);
+  pointers.set(e.pointerId, { x: l.x, y: l.y, pan: e.shiftKey || e.button === 1 });
+  dragged = false;
+});
+canvas.addEventListener("pointermove", (e) => {
+  const l = toLocal(e);
+  const p = pointers.get(e.pointerId);
+  if (!p) { hoverId = nearestNode(l.x, l.y); canvas.style.cursor = hoverId ? "pointer" : "grab"; refreshNodeColors(); return; }
+  const dx = l.x - p.x, dy = l.y - p.y;
+  p.x = l.x; p.y = l.y;
+  if (pointers.size === 1) {
+    if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true;
+    if (p.pan) {
+      const k = view.dist * 0.0016;
+      const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+      const fwd = norm3([-Math.sin(view.yaw) * cp, -Math.cos(view.yaw) * cp, -sp]);
+      const right = norm3(cross3(fwd, [0, 0, 1]));
+      const up = cross3(right, fwd);
+      for (let i = 0; i < 3; i++) view.target[i] += -right[i] * dx * k + up[i] * dy * k;
+    } else {
+      view.yaw -= dx * 0.0052;
+      view.pitch = Math.max(-1.2, Math.min(1.35, view.pitch + dy * 0.0042));
+    }
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (lastPinch) view.dist = Math.max(view.minDist, Math.min(view.maxDist, view.dist * (lastPinch / d)));
+    lastPinch = d;
+    dragged = true;
+  }
+});
+function endPointer(e) {
+  const wasSingle = pointers.size === 1;
+  const l = toLocal(e);
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) lastPinch = 0;
+  if (wasSingle && !dragged) {
+    const id = nearestNode(l.x, l.y);
+    if (id) select(id); else deselect();
+  }
+}
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  view.dist = Math.max(view.minDist, Math.min(view.maxDist, view.dist * (1 + e.deltaY * 0.0011)));
+}, { passive: false });
+
+function nearestNode(x, y) {
+  if (!window.__nodeScreen) return null;
+  let best = null, bestD = 34;
+  for (const n of window.__nodeScreen) {
+    const d = Math.hypot(n.x - x, n.y - y);
+    if (d < bestD) { bestD = d; best = n.id; }
+  }
+  return best;
+}
+function project(p) {
+  const m = mvp;
+  const cx = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12];
+  const cy = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13];
+  const cw = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+  return [(cx / cw * 0.5 + 0.5) * canvas.clientWidth, (1 - (cy / cw * 0.5 + 0.5)) * canvas.clientHeight];
+}
+
+/* ---------- selection UI ---------- */
+function select(id) {
+  selectedId = id;
+  const r = REGIONS[id];
+  info.hidden = false;
+  document.getElementById("info-abbrev").textContent = r.abbrev;
+  document.getElementById("info-name").textContent = r.name;
+  document.getElementById("info-area").textContent = r.area;
+  document.getElementById("info-fn").textContent = r.fn;
+  document.getElementById("info-networks").innerHTML =
+    "networks: " + r.networks.map((n) => `<b style="color:${NETWORK_COLORS[n]}">${n}</b>`).join(", ");
+  refreshNodeColors();
+}
+function deselect() {
+  selectedId = null;
+  info.hidden = true;
+  refreshNodeColors();
+}
+document.getElementById("info-close").addEventListener("click", deselect);
+
+/* ---------- render loop ---------- */
+let lastInteraction = 0;
+["pointerdown", "pointermove", "wheel"].forEach((ev) =>
+  canvas.addEventListener(ev, () => { lastInteraction = performance.now(); }, { passive: true }));
+function frame() {
+  if (performance.now() - lastInteraction > 2500 && pointers.size === 0) view.yaw += 0.0011;
+  resize();
+  updateMatrix();
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(prog);
+  gl.uniformMatrix4fv(loc.uMVP, false, new Float32Array(mvp));
+  gl.uniform1f(loc.uPR, Math.min(2, window.devicePixelRatio || 1));
+
+  const bind = (o) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, o.buffer);
+    gl.enableVertexAttribArray(loc.aPos);
+    gl.enableVertexAttribArray(loc.aColor);
+    gl.enableVertexAttribArray(loc.aSize);
+    gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 32, 0);
+    gl.vertexAttribPointer(loc.aColor, 4, gl.FLOAT, false, 32, 12);
+    gl.vertexAttribPointer(loc.aSize, 1, gl.FLOAT, false, 28, 28);
+  };
+  for (const o of objects) {
+    if (o === nodeObject || o === haloObject) continue;
+    bind(o);
+    gl.drawArrays(o.mode, 0, o.count);
+  }
+  if (nodeObject) {
+    window.__nodeScreen = Object.keys(REGIONS).map((id) => {
+      const [x, y] = project(REGIONS[id].coords);
+      return { id, x, y };
+    });
+    bind(haloObject);
+    gl.drawArrays(gl.POINTS, 0, haloObject.count);
+    bind(nodeObject);
+    gl.drawArrays(gl.POINTS, 0, nodeObject.count);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- boot ---------- */
+async function main() {
+  const data = await (await fetch("/assets/brain/regions.json")).json();
+  REGIONS = data.regions;
+  buildNodes();
+
+  const chips = document.getElementById("network-chips");
+  const note = document.getElementById("picker-note");
+  for (const [key, n] of Object.entries(data.networks)) {
+    const li = document.createElement("li");
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "region-chip";
+    chip.innerHTML = `<span class="dot" style="background:${NETWORK_COLORS[key]}"></span>${n.name}`;
+    chip.addEventListener("click", () => {
+      const wasActive = chip.classList.contains("active");
+      chips.querySelectorAll(".region-chip").forEach((c) => c.classList.remove("active"));
+      activeNetwork = wasActive ? null : key;
+      if (wasActive) { note.textContent = ""; buildEdges(null); }
+      else {
+        chip.classList.add("active");
+        note.innerHTML = `<strong>${n.name}.</strong> ${n.fn}`;
+        buildEdges(key);
+      }
+      refreshNodeColors();
+    });
+    li.append(chip);
+    chips.append(li);
+  }
+
+  const preset = new URLSearchParams(location.search).get("region");
+  if (preset && REGIONS[preset]) {
+    select(preset);
+    view.target = REGIONS[preset].coords.map((v) => v * 0.4);
+    view.dist = 2.5;
+  }
+  resize();
+  refreshNodeColors();
+  requestAnimationFrame(frame);
+}
+main();

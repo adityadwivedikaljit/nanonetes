@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain atlas — Nanonetes</title>
+<meta name="description" content="An interactive wireframe human brain: hover, tap and isolate regions and networks. Nomenclature follows Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed.).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237C7C78'/%3E%3Cpath d='M20 47V26a10 10 0 0 1 20 0v21' stroke='%23F5F5F1' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#17171B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/brand/style.css?v=@@V@@">
+<link rel="stylesheet" href="/assets/battery/battery.css?v=@@V@@">
+<link rel="stylesheet" href="/assets/brain/brain.css?v=@@V@@">
+</head>
+<body class="brain-page">
+
+<header class="site-head">
+  <a class="wordmark" href="/">nanonetes</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <span class="lines" aria-hidden="true"></span>
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/battery/">Battery</a>
+    <a href="/#network">Network</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="app">
+  <section class="brain-hero" aria-labelledby="brain-title">
+    <h1 id="brain-title">The brain, in the loop</h1>
+    <p class="brain-lede">Every instrument in the battery names the structures it
+    engages. This is the map — rotate it, tap a region to read what it does,
+    light up a network to see its pathways. Region nomenclature follows
+    <strong>Mai, Majtanik &amp; Paxinos, <cite>Atlas of the Human Brain</cite>, 4th ed.</strong></p>
+  </section>
+
+  <section class="brain-stage-wrap" aria-label="Interactive brain atlas">
+    <canvas id="brain-canvas" aria-label="3D wireframe brain with selectable regions"></canvas>
+    <aside class="brain-info" id="brain-info" hidden aria-live="polite">
+      <button class="info-close" id="info-close" type="button" aria-label="Close">×</button>
+      <p class="info-abbrev mono" id="info-abbrev"></p>
+      <h2 class="info-name" id="info-name"></h2>
+      <p class="info-area" id="info-area"></p>
+      <p class="info-fn" id="info-fn"></p>
+      <p class="info-networks" id="info-networks"></p>
+    </aside>
+    <div class="brain-hint mono" id="brain-hint">drag to rotate · pinch or scroll to zoom · tap a region</div>
+  </section>
+
+  <section class="network-picker" aria-label="Networks">
+    <p class="picker-label">Light up a network</p>
+    <ul class="region-chips" id="network-chips"></ul>
+    <p class="picker-note" id="picker-note"></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>nanonetes — behavioural sampling, psychological + neuroscientific</span>
+  <span>© 2026 · nomenclature: Mai, Majtanik &amp; Paxinos (2016) · schematic visualisation</span>
+</footer>
+
+<script src="/assets/brand/nav.js?v=@@V@@"></script>
+<script type="module" src="/assets/brain/brain.js?v=@@V@@"></script>
+</body>
+</html>
