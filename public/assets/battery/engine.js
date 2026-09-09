@@ -1,0 +1,313 @@
+/* Nanonetes battery engine.
+   Precise stimulus timing (performance.now + rAF), unified keyboard/pointer
+   input, per-trial logging, metric computation (mean/SD RT, accuracy, d'),
+   CSV export, and local run history — all client-side, nothing uploaded.
+   Region names resolve against /assets/brain/regions.json (Mai et al. nomenclature). */
+
+export const REGIONS_URL = "/assets/brain/regions.json";
+let regionIndex = null;
+async function regions() {
+  if (!regionIndex) {
+    regionIndex = await fetch(REGIONS_URL).then((r) => r.json());
+  }
+  return regionIndex;
+}
+
+/* ---------- registry ---------- */
+
+export const TESTS = {
+  stroop:        { mod: "/assets/battery/tests/stroop.js",        group: "Attention & cognitive control" },
+  flanker:       { mod: "/assets/battery/tests/flanker.js",       group: "Attention & cognitive control" },
+  gonogo:        { mod: "/assets/battery/tests/gonogo.js",        group: "Attention & cognitive control" },
+  stopsignal:    { mod: "/assets/battery/tests/stopsignal.js",    group: "Attention & cognitive control" },
+  switching:     { mod: "/assets/battery/tests/switching.js",     group: "Attention & cognitive control" },
+  nback:         { mod: "/assets/battery/tests/nback.js",         group: "Working memory & speed" },
+  digitspan:     { mod: "/assets/battery/tests/digitspan.js",     group: "Working memory & speed" },
+  corsi:         { mod: "/assets/battery/tests/corsi.js",         group: "Working memory & speed" },
+  rt:            { mod: "/assets/battery/tests/rt.js",            group: "Working memory & speed" },
+  sdmt:          { mod: "/assets/battery/tests/sdmt.js",          group: "Working memory & speed" },
+  igt:           { mod: "/assets/battery/tests/igt.js",           group: "Decision-making & risk" },
+  ddt:           { mod: "/assets/battery/tests/ddt.js",           group: "Decision-making & risk" },
+  bart:          { mod: "/assets/battery/tests/bart.js",          group: "Decision-making & risk" },
+  iat:           { mod: "/assets/battery/tests/iat.js",           group: "Decision-making & risk" },
+  phq9:          { mod: "/assets/battery/tests/phq9.js",          group: "Self-report scales" },
+  gad7:          { mod: "/assets/battery/tests/gad7.js",          group: "Self-report scales" },
+  pss10:         { mod: "/assets/battery/tests/pss10.js",         group: "Self-report scales" },
+  who5:          { mod: "/assets/battery/tests/who5.js",          group: "Self-report scales" },
+  stai6:         { mod: "/assets/battery/tests/stai6.js",         group: "Self-report scales" },
+};
+
+/* ---------- tiny DOM + timing helpers ---------- */
+
+export const el = (tag, attrs = {}, ...children) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k === "html") node.innerHTML = v; // engine-authored markup only
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined) node.setAttribute(k, v);
+  }
+  for (const c of children.flat()) {
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+};
+
+export const now = () => performance.now();
+export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+export const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+
+export function shuffled(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function mean(xs) { return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; }
+export function sd(xs) {
+  if (xs.length < 2) return null;
+  const m = mean(xs);
+  return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / (xs.length - 1));
+}
+export function ms(x) { return x === null || x === undefined ? "—" : Math.round(x) + " ms"; }
+
+/* d' with log-linear correction (Hautus 1995) */
+export function dprime(hits, nSignals, fa, nNoise) {
+  const z = (p) => {
+    const a = [1.24818979, -0.68185363, 2.67823845, 3.2, 1];
+    const b = [3.08025124, 2.34224655, 1.73897488, 1];
+    const pl = p <= 0 ? 1e-6 : p >= 1 ? 1 - 1e-6 : p;
+    const x = pl < 0.5 ? pl : 1 - pl;
+    let num = 0, den = 1;
+    for (let i = 0; i < 4; i++) { num = (num + a[i]) * x; den = (den + b[i]) * x; }
+    const zval = pl < 0.5 ? -(num / den + 0.8) : num / den + 0.8;
+    return pl < 0.5 ? -zval : zval;
+  };
+  const pH = (hits + 0.5) / (nSignals + 1);
+  const pF = (fa + 0.5) / (nNoise + 1);
+  return z(pH) - z(pF);
+}
+
+/* ---------- response capture ---------- */
+
+/* Awaits the first matching keyboard key or a click on one of the given
+   buttons. Resolves { key, rt, t } — rt measured from awaitPoint. */
+export function awaitChoice({ keys = [], buttons = null, deadline = null, target = null } = {}) {
+  const t0 = now();
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (key) => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("keydown", onKey);
+      if (buttons) buttons.forEach((b) => b.removeEventListener("click", onBtn));
+      if (timer) clearTimeout(timer);
+      resolve({ key, rt: now() - t0 });
+    };
+    const onKey = (e) => {
+      if (e.repeat) return;
+      const k = e.key.toLowerCase();
+      if (keys.includes(k)) { e.preventDefault(); finish(k); }
+    };
+    const onBtn = (e) => finish(e.currentTarget.dataset.key);
+    let timer = deadline ? setTimeout(() => finish(null), deadline) : null;
+    window.addEventListener("keydown", onKey);
+    if (buttons) buttons.forEach((b) => b.addEventListener("click", onBtn));
+  });
+}
+
+export function buttonRow(stage, options) {
+  const row = el("div", { class: "choice-row", role: "group" });
+  const buttons = options.map((o) => {
+    const b = el("button", { class: "choice-btn" + (o.mod ? " " + o.mod : ""), type: "button", "data-key": o.key },
+      el("span", { class: "choice-label" }, o.label),
+      o.hint ? el("kbd", {}, o.hint) : null);
+    row.append(b);
+    return b;
+  });
+  stage.append(row);
+  return buttons;
+}
+
+/* ---------- metrics + results ---------- */
+
+export function rtMetrics(trials, filter = (t) => t.correct && t.rt != null) {
+  const rts = trials.filter(filter).map((t) => t.rt);
+  return { mean: mean(rts), sd: sd(rts), n: rts.length };
+}
+
+export function condRT(trials, cond, filter = (t) => t.correct && t.rt != null) {
+  return rtMetrics(trials.filter((t) => t.cond === cond), filter);
+}
+
+export function storeHistory(id, record) {
+  const key = "nanonetes-battery-" + id;
+  const hist = JSON.parse(localStorage.getItem(key) || "[]");
+  hist.push({ at: Date.now(), ...record });
+  localStorage.setItem(key, JSON.stringify(hist.slice(-20)));
+  return hist;
+}
+export function readHistory(id) {
+  return JSON.parse(localStorage.getItem("nanonetes-battery-" + id) || "[]");
+}
+
+export function toCSV(rows) {
+  if (!rows.length) return "";
+  const cols = Object.keys(rows[0]);
+  const esc = (v) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  return [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
+}
+
+/* ---------- page orchestration ---------- */
+
+const $ = (id) => document.getElementById(id);
+const sections = ["choose", "brief", "run", "results"];
+function show(id) {
+  for (const s of sections) $(s).hidden = s !== id;
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function regionChips(container, regionIds) {
+  container.replaceChildren();
+  regions().then((idx) => {
+    for (const rid of regionIds) {
+      const r = idx[rid] || { name: rid, abbrev: rid, area: "" };
+      container.append(
+        el("li", {},
+          el("a", {
+            class: "region-chip", href: `/brain/?region=${encodeURIComponent(rid)}`,
+            title: (r.area ? r.area + " — " : "") + (r.function || ""),
+          },
+            el("strong", {}, r.abbrev || rid), " ", r.name || "")));
+    }
+  });
+}
+
+async function renderChooser() {
+  const list = $("test-index");
+  list.replaceChildren();
+  let group = null;
+  for (const [id, t] of Object.entries(TESTS)) {
+    const meta = (await import(t.mod)).default;
+    if (meta.group !== group) {
+      group = meta.group;
+      const li = el("li", { class: "group-row", "aria-hidden": "true" }, group);
+      li.setAttribute("role", "presentation");
+      list.append(li);
+    }
+    const hist = readHistory(id);
+    const last = hist.length ? hist[hist.length - 1] : null;
+    list.append(
+      el("li", {},
+        el("a", { class: "test-card", href: `#/` + id },
+          el("span", { class: "test-name" }, meta.name),
+          el("span", { class: "test-measures" }, meta.measures),
+          el("span", { class: "test-meta mono" },
+            `≈ ${meta.minutes} min`,
+            meta.mode === "scale" ? " · self-report" : " · performance",
+            last ? ` · last run ${new Date(last.at).toLocaleDateString()}` : " · first run"))));
+  }
+}
+
+async function renderBrief(id) {
+  const meta = (await import(TESTS[id].mod)).default;
+  $("brief-title").textContent = meta.name;
+  const facts = $("brief-facts");
+  facts.replaceChildren(
+    el("div", {}, el("dt", {}, "Measures"), el("dd", {}, meta.measures)),
+    el("div", {}, el("dt", {}, "Duration"), el("dd", {}, `≈ ${meta.minutes} minutes`)),
+    el("div", {}, el("dt", {}, "Mode"), el("dd", {}, meta.mode === "scale" ? "Self-report questionnaire" : "Performance task")),
+    el("div", {}, el("dt", {}, "Reference"), el("dd", {}, meta.refs)),
+  );
+  const body = $("brief-body");
+  body.replaceChildren(...meta.brief.map((p) => el("p", {}, p)));
+  if (meta.safety) body.append(el("p", { class: "safety-note" }, meta.safety));
+  regionChips($("brief-regions"), meta.regions);
+  show("brief");
+  return meta;
+}
+
+async function runTest(id) {
+  const meta = (await import(TESTS[id].mod)).default;
+  $("run-name").textContent = meta.name;
+  show("run");
+  const stage = $("stage");
+  stage.replaceChildren();
+  const setProgress = (txt) => { $("run-progress").textContent = txt; };
+  const setFoot = (html) => { $("run-foot").innerHTML = html; };
+  let results;
+  try {
+    results = await meta.mount(stage, { el, wait, now, nextFrame, shuffled, awaitChoice, buttonRow, setProgress, setFoot, ms });
+  } catch (err) {
+    $("run-foot").textContent = "Something interrupted this run — choose the instrument again.";
+    console.error(err);
+    return;
+  }
+  renderResults(id, meta, results);
+}
+
+function renderResults(id, meta, results) {
+  const hist = storeHistory(id, results.metrics.reduce((a, m) => (a[m.key] = m.value, a), {}));
+  const grid = $("result-metrics");
+  grid.replaceChildren();
+  for (const m of results.metrics) {
+    grid.append(
+      el("div", { class: "metric" + (m.primary ? " primary" : "") },
+        el("dt", {}, m.label),
+        el("dd", {}, m.display ?? String(m.value)),
+        m.hint ? el("small", {}, m.hint) : null));
+  }
+  // delta vs previous run for the primary metric
+  const prev = hist.length >= 2 ? hist[hist.length - 2] : null;
+  const primary = results.metrics.find((m) => m.primary);
+  const note = $("result-note");
+  if (prev && primary && typeof prev[primary.key] === "number" && typeof primary.value === "number") {
+    const delta = primary.value - prev[primary.key];
+    const dir = delta === 0 ? "unchanged from" : (delta > 0 ? "+" : "−") + Math.abs(Math.round(delta * 100) / 100) + " vs";
+    note.textContent = `One run is a photograph. This is run ${hist.length}: ${dir} your previous (${new Date(prev.at).toLocaleDateString()}). Repeated sampling is what turns a number into a signal.`;
+  } else if (primary) {
+    note.textContent = "One run is a photograph. Run it again on another day — the change between runs is the signal.";
+  } else {
+    note.textContent = "";
+  }
+
+  const table = $("trial-table");
+  table.replaceChildren();
+  if (results.trials?.length) {
+    const cols = Object.keys(results.trials[0]);
+    table.append(el("thead", {}, el("tr", {}, cols.map((c) => el("th", { scope: "col" }, c)))));
+    const tbody = el("tbody", {});
+    for (const t of results.trials) tbody.append(el("tr", {}, cols.map((c) => el("td", {}, t[c] ?? ""))));
+    table.append(tbody);
+  } else {
+    table.replaceChildren(el("caption", {}, "This instrument reports summary metrics only."));
+  }
+  $("csv-btn").onclick = () => {
+    const blob = new Blob([toCSV(results.trials || [])], { type: "text/csv" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: `nanonetes-${id}-${new Date().toISOString().slice(0, 10)}.csv` });
+    a.click();
+    a.remove();
+  };
+  $("again-btn2").onclick = () => { location.hash = "#/" + id; runTest(id); };
+  show("results");
+}
+
+/* ---------- router ---------- */
+
+async function route() {
+  const hash = location.hash.replace(/^#\/?/, "");
+  if (hash && TESTS[hash]) {
+    await renderBrief(hash);
+  } else {
+    show("choose");
+    await renderChooser();
+  }
+}
+window.addEventListener("hashchange", route);
+route();
