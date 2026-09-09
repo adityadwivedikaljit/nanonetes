@@ -5,20 +5,21 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Prefer Deno; fall back to npm if this machine ever loses it.
+# Deno runs everything we own (manifest sync). The deploy itself invokes
+# wrangler under Node: wrangler's Pages bundler trips over Deno's
+# node-compat polyfills (unenv resolution), while Node runs it clean.
+# Credentials (~/.config/.wrangler) are shared between both runtimes.
 if command -v deno >/dev/null 2>&1; then
-  WRANGLER="deno run -A npm:wrangler"
   deno task sync
 else
-  WRANGLER="npx -y wrangler"
   node scripts/sync-manifest.mjs
 fi
+WRANGLER="npx -y wrangler"
 
 if ! $WRANGLER whoami >/dev/null 2>&1; then
-  echo "Not authorized with Cloudflare. Run: deno run -A npm:wrangler login"
-  exit 1
+  echo "warning: whoami check failed — attempting deploy anyway (it will error clearly if unauthenticated)"
 fi
 
-$WRANGLER deploy
+$WRANGLER pages deploy public --project-name nanonetes --commit-dirty=true
 echo
 echo "Live at: https://nanonetes.pages.dev  (+ your custom domains once attached)"

@@ -34,7 +34,12 @@ deno task deploy                  # → https://nanonetes.pages.dev + custom dom
 deno run -A npm:wrangler login    # one-time Cloudflare authorization
 CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task attach          # attach all hostnames
 CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task attach -- anjali aprajita vineeta
+deno task dns -- anjali           # create the CNAME for a subdomain
 ```
+
+The `dns` task reads the Global Key from
+`~/dev/workspace/.cloudflare-secrets.env` (`CF_GLOBAL_KEY`, `CF_EMAIL`) —
+that file lives outside this repo and must never be committed.
 
 Test the router locally with `curl`:
 

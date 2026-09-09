@@ -16,8 +16,12 @@
     // attach hostnames to the Pages project (needs CF env vars)
     "attach": "deno run --allow-net=api.cloudflare.com --allow-env=CF_ACCOUNT_ID,CF_API_TOKEN --allow-read=roster/sites.json scripts/attach-domains.mjs",
 
-    // onboard clinician #18+: npm run add-therapist -- <slug> <sub> "Name" "Tagline" "Specialty"
-    "add-therapist": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/add-therapist.mjs"
+    // onboard clinician #18+: deno task add-therapist -- <slug> <sub> "Name" "Tagline" "Specialty"
+    "add-therapist": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/add-therapist.mjs",
+
+    // create the CNAME for a subdomain: deno task dns -- anjali
+    // (uses the Global Key from the secrets file — never commit that file)
+    "dns": "deno run --allow-net=api.cloudflare.com --allow-read=.,/home/kaljit/dev/workspace/.cloudflare-secrets.env --allow-env=CLOUDFLARE_SECRETS scripts/dns-cname.ts"
   },
   "fmt": { "lineWidth": 100 },
   "nodeModulesDir": "none"
