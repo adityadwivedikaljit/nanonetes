@@ -3,122 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bombay Bake House — Artisan Baker / IG Only - Visual gallery gap, Mumbai</title>
-<meta name="description" content="Bombay Bake House, Artisan Baker / IG Only - Visual gallery gap in Mumbai. Direct booking on WhatsApp. A Nanonetes demonstration site — confirmed with the practitioner before going live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#AB918C'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='#F2EAE8'>BB</text%3E%3C/svg%3E">
-<meta name="theme-color" content="#171212">
+<title>Bombay Bake House — 100% Eggless Desserts · Khar West, Mumbai</title>
+<meta name="description" content="Bombay Bake House, Khar West — premium eggless desserts: brownies, cookie tins and customised celebration cakes, baked to order in Mumbai. Rated 5.0 on JustDial. Pre-order on WhatsApp.">
+<meta name="theme-color" content="#1A120C">
+<meta property="og:title" content="Bombay Bake House — 100% Eggless Desserts, Khar West">
+<meta property="og:description" content="Premium eggless brownies, cookie tins and customised cakes. Baked to order in Khar West, Mumbai. Rated 5.0 on JustDial.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A120C'/%3E%3Crect x='14' y='20' width='36' height='26' rx='4' fill='none' stroke='%23D9B36A' stroke-width='2.6'/%3E%3Cpath d='M14 26h36' stroke='%23D9B36A' stroke-width='2'/%3E%3Ccircle cx='32' cy='36' r='3.4' fill='%23D9B36A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400;600&family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @layer base {
-  :root { color-scheme: dark; }
+  :root {
+    --black-cocoa: #1A120C; --shell: #241A12; --gold: #D9B36A;
+    --cream: #F3E9DA; --mute: #B39C82; --line: rgba(217,179,106,.28);
+    color-scheme: dark;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg); color: var(--ink);
-    font-family: var(--body), system-ui, sans-serif;
-    font-size: 17px; line-height: 1.65;
+    background:
+      radial-gradient(60% 34% at 50% -4%, rgba(217,179,106,.12), transparent 70%),
+      var(--black-cocoa);
+    color: var(--cream);
+    font-family: Jost, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
-  :root {
-    --bg: #171212; --surface: #201919; --ink: #F2EAE8;
-    --soft: #AB918C; --accent: #E56B4E; --fg: #757cc7;
-  }
+  ::selection { background: var(--gold); color: var(--black-cocoa); }
 }
 @layer layout {
-  header.site {
-    display: flex; align-items: center; gap: 14px;
-    max-width: 1080px; margin: 0 auto; padding: 22px 24px;
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+  .marquee-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    max-width: 1060px; margin: 0 auto; padding: 18px 24px;
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--black-cocoa) 86%, transparent);
+    backdrop-filter: blur(9px);
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand-mark {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--surface);
-    display: grid; place-items: center; color: var(--accent);
-    font-family: Georgia, serif; font-weight: 700; font-size: 17px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  .crest { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); }
+  .crest-box {
+    width: 44px; height: 44px; border-radius: 10px;
+    border: 1.5px solid var(--gold);
+    display: grid; place-items: center; color: var(--gold);
+    font-family: Marcellus, Georgia, serif; font-size: 15px; letter-spacing: .06em;
   }
-  .site-nav { margin-left: auto; display: flex; gap: 22px; }
-  .site-nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
-  .site-nav a:hover { color: var(--ink); }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 60px; }
-  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  .hero { min-height: max(520px, calc(100svh - 130px)); align-content: center; padding-top: 12px; .hero{display:flex;flex-direction:column;align-items:center;text-align:center} }
-  .kicker { color: var(--accent); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-family: var(--display), Georgia, serif; font-weight: 600;
-       font-size: clamp(40px, 6.4vw, 74px); line-height: 1.04; letter-spacing: -.02em; margin: 14px 0 18px; }
-  .lede { color: var(--soft); font-size: 18.5px; max-width: 52ch; }
-  .centered .lede { margin-inline: auto; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 8px; }
-  .facts span { color: var(--soft); font-size: 14px; }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 10px;
-    border: 1px solid var(--accent); color: var(--accent);
+  .crest-name { font-family: Marcellus, Georgia, serif; font-size: 18px; letter-spacing: .04em; }
+  .crest-sub { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+  .top-order {
+    border: 1px solid var(--gold); color: var(--gold); text-decoration: none;
+    font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 999px;
     transition: background-color .15s ease, color .15s ease;
   }
-  .btn:hover { background: var(--accent); color: var(--bg); }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.primary:hover { filter: brightness(1.1); }
-  section.band { border-top: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
-    margin-top: 54px; padding-top: 44px; }
-  section.band h2 { font-family: var(--display), Georgia, serif; font-size: clamp(24px, 3.2vw, 34px);
-    letter-spacing: -.01em; margin-bottom: 16px; }
-  section.band p { color: var(--soft); max-width: 60ch; }
-  footer { border-top: 1px solid color-mix(in srgb, var(--soft) 22%, transparent);
-    max-width: 1080px; margin: 60px auto 0; padding: 24px; font-size: 13px; color: var(--soft); }
-  .motif { color: var(--accent); opacity: .8; }
-  @media (max-width: 720px) {
-    .site-nav { display: none; }
-    header.site, main, footer { padding-inline: 18px; }
+  .top-order:hover { background: var(--gold); color: var(--black-cocoa); }
+
+  main { max-width: 1060px; margin: 0 auto; padding: 0 24px 70px; }
+
+  .hero {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 54px; align-items: center;
+    min-height: max(520px, calc(100svh - 120px)); padding-block: 40px;
+    container-type: inline-size; container-name: hero;
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @container hero (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; gap: 30px; }
+  }
+  .eggless-seal {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px;
+  }
+  .eggless-seal::before { content: "●"; font-size: 8px; }
+  h1 {
+    font-family: Marcellus, Georgia, serif; font-weight: 400;
+    font-size: clamp(42px, 5.6vw, 72px); line-height: 1.08; letter-spacing: .01em;
+    margin: 20px 0 16px;
+  }
+  h1 em { font-style: normal; color: var(--gold); }
+  .hero-lede { color: var(--mute); font-size: 18px; max-width: 46ch; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  .gold-btn, .ghost-btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font-weight: 600; font-size: 15.5px; padding: 13px 26px; border-radius: 999px;
+    transition: filter .15s ease, background-color .15s ease, color .15s ease;
+  }
+  .gold-btn { background: var(--gold); color: var(--black-cocoa); }
+  .gold-btn:hover { filter: brightness(1.08); }
+  .ghost-btn { border: 1px solid var(--line); color: var(--cream); }
+  .ghost-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .trust-aside { display: grid; gap: 14px; justify-items: center; text-align: center; }
+  .score { font-family: Marcellus, Georgia, serif; font-size: 54px; color: var(--gold); line-height: 1; }
+  .score-row { display: flex; gap: 6px; color: var(--gold); letter-spacing: 4px; margin: 6px 0 2px; }
+  .trust-aside small { color: var(--mute); font-size: 13px; }
+  .trust-aside a { color: var(--mute); }
+
+  section.course {
+    border-top: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+    margin-top: 56px; padding-top: 50px;
+    container-type: inline-size; container-name: course;
+  }
+  .course-label { font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  h2 { font-family: Marcellus, Georgia, serif; font-weight: 400;
+    font-size: clamp(28px, 3.6vw, 40px); letter-spacing: .01em; margin: 10px 0 26px; }
+
+  .menu-grid { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @container course (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
+  .menu-grid li {
+    border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+    border-radius: 14px; padding: 20px 24px;
+    background: color-mix(in srgb, var(--shell) 70%, transparent);
+  }
+  .menu-grid b { font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: 20px; display: block; margin-bottom: 4px; }
+  .menu-grid p { color: var(--mute); font-size: 14.5px; }
+  .menu-grid .tag { display: inline-block; margin-top: 12px; font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold); }
+
+  .process { list-style: none; display: grid; gap: 20px; max-width: 62ch; }
+  .process li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; }
+  .process .n {
+    font-family: Marcellus, Georgia, serif; font-size: 21px; color: var(--gold);
+    border: 1px solid var(--line); border-radius: 50%; width: 52px; height: 52px;
+    display: grid; place-items: center;
+  }
+  .process b { display: block; font-size: 17px; }
+  .process p { color: var(--mute); font-size: 15px; }
+
+  .review-band {
+    margin-top: 26px; border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 28px; display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
+    background: color-mix(in srgb, var(--shell) 60%, transparent);
+  }
+  .review-band .score { font-size: 44px; }
+  .review-band p { color: var(--mute); font-size: 14.5px; flex: 1; min-width: 240px; }
+  .review-band a { color: var(--gold); }
+
+  .order-strip {
+    margin-top: 56px; text-align: center; padding: 40px 26px; border-radius: 18px;
+    background: linear-gradient(150deg, color-mix(in srgb, var(--gold) 16%, transparent), color-mix(in srgb, var(--gold) 5%, transparent));
+    border: 1px solid var(--line);
+  }
+  .order-strip h2 { margin-bottom: 8px; }
+  .order-strip p { color: var(--mute); margin-bottom: 22px; }
+
+  footer {
+    border-top: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+    max-width: 1060px; margin: 60px auto 0; padding: 24px; font-size: 13px; color: var(--mute);
+  }
+  footer a { color: var(--gold); }
+  @media (max-width: 640px) {
+    .marquee-top { padding-inline: 18px; }
+    main { padding-inline: 18px; }
+    .crest-sub { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
 </style>
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="#top"><span class="brand-mark">BB</span>
-    <span><strong>Bombay Bake House</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">ARTISAN BAKER / IG ONLY - VISUAL GALLERY GAP</small></span></a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="#top">Home</a><a href="#approach">Approach</a><a href="#visit">Visit</a>
-  </nav>
-</header>
+<div class="marquee-top">
+  <a class="crest" href="#top">
+    <span class="crest-box" aria-hidden="true">BB</span>
+    <span>
+      <span class="crest-name">Bombay Bake House</span><br>
+      <span class="crest-sub">100% Eggless · Khar West, Mumbai</span>
+    </span>
+  </a>
+  <a class="top-order" href="https://wa.me/919820288990?text=Hi!%20I%27d%20like%20to%20pre-order%20from%20Bombay%20Bake%20House.">Pre-order</a>
+</div>
+
 <main id="top">
-  <section class="hero centered">
-    <p class="kicker">Artisan Baker / IG Only - Visual gallery gap · Mumbai</p>
-    <h1>Direct, unhurried care.</h1>
-    <p class="lede">No jargon. A plan you can repeat back by the end of week one. Bombay Bake House practises in Mumbai — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
-    <div class="facts mono">
-      <span>Mumbai · Artisan Baker / IG Only - Visual gallery gap</span>
+  <section class="hero" aria-labelledby="hero-h">
+    <div>
+      <p class="eggless-seal">Everything eggless. Everything intentional.</p>
+      <h1 id="hero-h">Premium desserts,<br>baked like we <em>mean it.</em></h1>
+      <p class="hero-lede">A Mumbai home bakery from Khar West — brownies, cookie tins and
+      customised celebration cakes, made from scratch and pre-ordered with a message.</p>
+      <div class="hero-actions">
+        <a class="gold-btn" href="https://wa.me/919820288990?text=Hi!%20I%27d%20like%20to%20pre-order%20desserts.">Pre-order on WhatsApp</a>
+        <a class="ghost-btn" href="#menu">See what we bake</a>
+      </div>
     </div>
-    <div class="actions">
-      <a class="btn primary" href="https://wa.me/919833512234?text=Namaste%20Bombay%20—%20I%20found%20your%20Nanonetes%20page%20and%20would%20like%20to%20book%20a%20time.">Book on WhatsApp</a>
-      <a class="btn" href="#approach">The approach</a>
+    <aside class="trust-aside" aria-label="Customer rating">
+      <div>
+        <div class="score">5.0</div>
+        <div class="score-row" aria-hidden="true">★ ★ ★ ★ ★</div>
+        <small>49 reviews on <a href="https://www.justdial.com/Mumbai/Bombay-Bake-House-Behind-Citi-Bank-Khar-West/022PXX22-XX22-200828090144-B3B5_BZDET" target="_blank" rel="noopener">JustDial</a></small>
+      </div>
+    </aside>
+  </section>
+
+  <section class="course" aria-labelledby="menu-h">
+    <p class="course-label">The menu</p>
+    <h2 id="menu-h">Baked from scratch, never from a box</h2>
+    <ul class="menu-grid">
+      <li><b>Fudge brownies</b><p>Dense, crackle-topped squares in dark and milk chocolate. By the box, always eggless.</p><span class="tag">Bestseller</span></li>
+      <li><b>Cookie tins</b><p>Giftable tins for festivals and thank-yous — packed to travel well anywhere in Mumbai.</p><span class="tag">Gifting</span></li>
+      <li><b>Customised cakes</b><p>Celebration cakes designed over WhatsApp: theme, size, message — quoted firm before baking.</p><span class="tag">Made to order</span></li>
+      <li><b>Seasonal bakes</b><p>The rotating specials board — ask what the oven is doing this week.</p><span class="tag">Limited</span></li>
+    </ul>
+    <div class="review-band">
+      <div class="score" aria-hidden="true">5.0★</div>
+      <p>Rated <strong>5.0 out of 5 by 49 customers on JustDial</strong> — a home bakery
+      behind Citibank, Khar West, delivering premium desserts across Mumbai.
+      <a href="https://www.justdial.com/Mumbai/Bombay-Bake-House-Behind-Citi-Bank-Khar-West/022PXX22-XX22-200828090144-B3B5_BZDET" target="_blank" rel="noopener">Read the listings →</a></p>
     </div>
   </section>
 
-  <section class="band" id="approach" aria-labelledby="ap-h">
-    <h2 id="ap-h">The approach</h2>
-    <p>No jargon. A plan you can repeat back by the end of week one. Sessions are one-to-one, paced to you, and end with
-    something concrete — a plan, a note, or a next step you chose. Everything you
-    say stays in the room.</p>
+  <section class="course" aria-labelledby="how-h">
+    <p class="course-label">Pre-order</p>
+    <h2 id="how-h">Everything is pre-ordered. Here is how.</h2>
+    <ol class="process">
+      <li><span class="n" aria-hidden="true">1</span><span><b>Message the occasion</b><p>Date, quantity, and any design in your head. Photos welcome.</p></span></li>
+      <li><span class="n" aria-hidden="true">2</span><span><b>Get a firm quote</b><p>Exact price, confirmed before anything is baked.</p></span></li>
+      <li><span class="n" aria-hidden="true">3</span><span><b>Collect or receive</b><p>From Khar West, or delivered to your door in Mumbai.</p></span></li>
+    </ol>
   </section>
 
-  <section class="band" id="visit" aria-labelledby="vi-h">
-    <h2 id="vi-h">Visit</h2>
-    <p>Mumbai. Hours by WhatsApp — message any time and you will get
-    the next open slot, not a reception queue.</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/919833512234">Message on WhatsApp</a></div>
+  <section class="order-strip" aria-labelledby="order-h">
+    <h2 id="order-h">The oven is pre-heating.</h2>
+    <p>Weekend slots close first. Message early.</p>
+    <a class="gold-btn" href="https://wa.me/919820288990?text=Hi!%20I%27d%20like%20to%20pre-order%20this%20week.">Pre-order this week</a>
   </section>
 </main>
+
 <footer>
-  <p>A Nanonetes demonstration site prepared for review — final content is confirmed
-  with Bombay Bake House before going live. Facts shown are from public listings.</p>
-  <p class="mono" style="opacity:.7">© 2026 · bombay-bake-house.nanonetes.com</p>
+  <p>A Nanonetes demonstration site prepared for review — menu, slots and photographs are
+  confirmed with Bombay Bake House before going live. Facts sourced from public listings
+  (<a href="https://www.justdial.com/Mumbai/Bombay-Bake-House-Behind-Citi-Bank-Khar-West/022PXX22-XX22-200828090144-B3B5_BZDET" target="_blank" rel="noopener">JustDial</a>,
+  <a href="https://www.instagram.com/bombaybakehouse/" target="_blank" rel="noopener">@bombaybakehouse</a>).</p>
+  <p>© 2026 · bombay-bake-house.nanonetes.com</p>
 </footer>
 </body>
 </html>
