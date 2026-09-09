@@ -1,124 +1,196 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Designs by Sanvi — Luxury Interior / No Site - High-res portfolio gap, Gurgaon</title>
-<meta name="description" content="Designs by Sanvi, Luxury Interior / No Site - High-res portfolio gap in Gurgaon. Direct booking on WhatsApp. A Nanonetes demonstration site — confirmed with the practitioner before going live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#9AA8B5'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='#E8EDF2'>DB</text%3E%3C/svg%3E">
-<meta name="theme-color" content="#101418">
+<title>Designs by Sanvi — Luxury Interior Design · Gurgaon, since 2012</title>
+<meta name="description" content="Designs by Sanvi — Gurgaon luxury interior design house since 2012. 700+ projects across villas, builder floors and corporate spaces. Italian-inspired detailing, in-house execution, modular factory. Rated 5.0 on JustDial.">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:title" content="Designs by Sanvi — Luxury Interiors, Gurgaon · since 2012">
+<meta property="og:description" content="700+ projects. Villas, builder floors, corporate. Italian-inspired luxury with in-house execution and a modular factory.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B3126'/%3E%3Cpath d='M22 44V20l20 24V20' stroke='%23D9C9A8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Epilogue:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @layer base {
-  :root { color-scheme: dark; }
+  :root {
+    --travertine: #F4F1EA; --espresso: #3B3126; --brass: #A98D5F;
+    --ink: #2E2A24; --soft: #857B6E; --line: #DED7C8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --travertine: #1C1915; --espresso: #E4DCCB; --brass: #C9AE7C;
+      --ink: #EFEAE0; --soft: #A39A8A; --line: #353023;
+      color-scheme: dark;
+    }
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg); color: var(--ink);
-    font-family: var(--body), system-ui, sans-serif;
-    font-size: 17px; line-height: 1.65;
+    background: var(--travertine); color: var(--ink);
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.66;
     -webkit-font-smoothing: antialiased;
-  }
-  :root {
-    --bg: #101418; --surface: #181E24; --ink: #E8EDF2;
-    --soft: #9AA8B5; --accent: #5FB4E5; --fg: #75c79b;
   }
 }
 @layer layout {
-  header.site {
-    display: flex; align-items: center; gap: 14px;
-    max-width: 1080px; margin: 0 auto; padding: 22px 24px;
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+  .house-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 1060px; margin: 0 auto; padding: 22px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand-mark {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--surface);
-    display: grid; place-items: center; color: var(--accent);
-    font-family: Georgia, serif; font-weight: 700; font-size: 17px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  .house-name {
+    font-family: Rosarivo, Georgia, serif; font-size: 20px; letter-spacing: .02em;
   }
-  .site-nav { margin-left: auto; display: flex; gap: 22px; }
-  .site-nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
-  .site-nav a:hover { color: var(--ink); }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 60px; }
-  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  .hero { min-height: max(520px, calc(100svh - 130px)); align-content: center; padding-top: 12px; .hero{display:flex;flex-direction:column;align-items:center;text-align:center} }
-  .kicker { color: var(--accent); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-family: var(--display), Georgia, serif; font-weight: 600;
-       font-size: clamp(40px, 6.4vw, 74px); line-height: 1.04; letter-spacing: -.02em; margin: 14px 0 18px; }
-  .lede { color: var(--soft); font-size: 18.5px; max-width: 52ch; }
-  .centered .lede { margin-inline: auto; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 8px; }
-  .facts span { color: var(--soft); font-size: 14px; }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 10px;
-    border: 1px solid var(--accent); color: var(--accent);
-    transition: background-color .15s ease, color .15s ease;
+  .house-name small { display: block; font-family: "Schibsted Grotesk", sans-serif;
+    font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
+  .since { font-family: Rosarivo, Georgia, serif; font-size: 14px; color: var(--brass); }
+  main { max-width: 1060px; margin: 0 auto; padding: 0 22px 64px; }
+
+  .house-open {
+    padding-block: 30px 40px; min-height: max(500px, calc(100svh - 120px));
+    align-content: center; display: grid;
+    container-type: inline-size; container-name: open;
   }
-  .btn:hover { background: var(--accent); color: var(--bg); }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.primary:hover { filter: brightness(1.1); }
-  section.band { border-top: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
-    margin-top: 54px; padding-top: 44px; }
-  section.band h2 { font-family: var(--display), Georgia, serif; font-size: clamp(24px, 3.2vw, 34px);
-    letter-spacing: -.01em; margin-bottom: 16px; }
-  section.band p { color: var(--soft); max-width: 60ch; }
-  footer { border-top: 1px solid color-mix(in srgb, var(--soft) 22%, transparent);
-    max-width: 1080px; margin: 60px auto 0; padding: 24px; font-size: 13px; color: var(--soft); }
-  .motif { color: var(--accent); opacity: .8; }
-  @media (max-width: 720px) {
-    .site-nav { display: none; }
-    header.site, main, footer { padding-inline: 18px; }
+  .house-open .est { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--brass); font-weight: 600; margin-bottom: 16px; }
+  h1 {
+    font-family: Rosarivo, Georgia, serif; font-weight: 400;
+    font-size: clamp(40px, 6vw, 72px); line-height: 1.1; letter-spacing: 0;
+    margin-bottom: 20px; max-width: 20ch;
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  h1 em { font-style: italic; color: var(--brass); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 54ch; }
+  .house-stats {
+    display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 34px;
+    border-top: 1px solid var(--line); padding-top: 22px;
+  }
+  .house-stats div b { font-family: Rosarivo, Georgia, serif; font-size: 30px;
+    font-weight: 400; color: var(--espresso); display: block; }
+  .house-stats div span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  .consult {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 34px;
+    background: var(--espresso); color: var(--travertine); text-decoration: none;
+    font-weight: 600; padding: 13px 28px; border-radius: 6px;
+    transition: filter 120ms ease, transform 120ms ease;
+  }
+  .consult:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+  section { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 44px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--brass); font-weight: 600; margin-bottom: 10px; }
+  h2 { font-family: Rosarivo, Georgia, serif; font-weight: 400;
+    font-size: clamp(27px, 3.6vw, 38px); margin-bottom: 24px; }
+  h2 em { font-style: italic; color: var(--brass); }
+
+  .verticals { list-style: none; display: grid; gap: 0; }
+  .verticals li {
+    display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start;
+    padding: 22px 4px; border-bottom: 1px solid var(--line);
+  }
+  .verticals .vn { font-family: Rosarivo, Georgia, serif; font-size: 26px; color: var(--brass); }
+  .verticals b { display: block; font-size: 18px; margin-bottom: 3px; }
+  .verticals p { color: var(--soft); font-size: 15px; max-width: 58ch; }
+  @container sec (max-width: 560px) {
+    .verticals li { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  .edge-band {
+    margin-top: 30px; border-left: 3px solid var(--brass); padding: 6px 0 6px 24px;
+    max-width: 66ch; color: var(--ink); font-size: 16.5px;
+  }
+  .edge-band b { font-weight: 600; }
+
+  .project-line { display: flex; justify-content: space-between; gap: 20px;
+    padding: 13px 4px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .project-line span:first-child { font-weight: 500; }
+  .project-line span:last-child { color: var(--soft); font-size: 13.5px; white-space: nowrap; }
+  .projects-list { margin-top: 6px; }
+
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;
+    background: var(--espresso); color: var(--travertine); text-decoration: none;
+    font-weight: 600; padding: 13px 28px; border-radius: 6px;
+    transition: filter 120ms ease, transform 120ms ease;
+  }
+  .cta:hover { transform: translateY(-2px); filter: brightness(1.15); }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 1060px; margin: 56px auto 0;
+    padding: 22px; font-size: 13px; color: var(--soft);
+  }
+  footer a { color: var(--brass); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
 </style>
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="#top"><span class="brand-mark">DB</span>
-    <span><strong>Designs by Sanvi</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">LUXURY INTERIOR / NO SITE - HIGH-RES PORTFOLIO GAP</small></span></a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="#top">Home</a><a href="#approach">Approach</a><a href="#visit">Visit</a>
-  </nav>
-</header>
-<main id="top">
-  <section class="hero centered">
-    <p class="kicker">Luxury Interior / No Site - High-res portfolio gap · Gurgaon</p>
-    <h1>Direct, unhurried care.</h1>
-    <p class="lede">No jargon. A plan you can repeat back by the end of week one. Designs by Sanvi practises in Gurgaon — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
-    <div class="facts mono">
-      <span>Gurgaon · Luxury Interior / No Site - High-res portfolio gap</span>
+<div class="house-top">
+  <span class="house-name">Designs by Sanvi<small>Interior design house · Gurgaon</small></span>
+  <span class="since">est. 2012</span>
+</div>
+
+<main>
+  <section class="house-open" aria-labelledby="open-h">
+    <p class="est">Since 2012 · Somya Madan &amp; Gaurav Kundra</p>
+    <h1 id="open-h">Fourteen years of homes that <em>hold their value.</em></h1>
+    <p class="open-lede">Designs by Sanvi is a Gurgaon interior design house — Italian-inspired
+    luxury, executed by our own team and our own modular factory. Villas, builder floors
+    and corporate spaces across Delhi NCR.</p>
+    <div class="house-stats">
+      <div><b>700+</b><span>projects delivered</span></div>
+      <div><b>5.0</b><span>JustDial · 245+ ratings</span></div>
+      <div><b>4.8</b><span>Magicbricks</span></div>
+      <div><b>14</b><span>years</span></div>
     </div>
-    <div class="actions">
-      <a class="btn primary" href="https://wa.me/919582228698?text=Namaste%20Designs%20—%20I%20found%20your%20Nanonetes%20page%20and%20would%20like%20to%20book%20a%20time.">Book on WhatsApp</a>
-      <a class="btn" href="#approach">The approach</a>
+    <a class="consult" href="https://wa.me/919582228698?text=Hi!%20I%27d%20like%20to%20discuss%20an%20interior%20project%20with%20Designs%20by%20Sanvi.">Discuss your project</a>
+  </section>
+
+  <section aria-labelledby="ver-h">
+    <p class="sec-label">Practice verticals</p>
+    <h2 id="ver-h">What we take on</h2>
+    <ul class="verticals">
+      <li><span class="vn">i</span><span><b>Villas &amp; independent floors</b><p>Turnkey luxury homes — civil to styling, delivered by our in-house team.</p></span></li>
+      <li><span class="vn">ii</span><span><b>Builder floors</b><span>Gurgaon's signature format, designed for resale value from day one.</span></span></li>
+      <li><span class="vn">iii</span><span><b>Walk-in wardrobes &amp; kitchens</b><span>Built in our modular factory — precision the site can't fake.</span></span></li>
+      <li><span class="vn">iv</span><span><b>Corporate spaces</b><span>Offices that work the way the company actually does.</span></span></li>
+    </ul>
+    <div class="edge-band">
+      The house difference: <b>design and execution under one roof.</b> Our modular factory
+      and in-house teams mean the drawing you approve is the home you receive — no
+      contractor telephone game.
     </div>
   </section>
 
-  <section class="band" id="approach" aria-labelledby="ap-h">
-    <h2 id="ap-h">The approach</h2>
-    <p>No jargon. A plan you can repeat back by the end of week one. Sessions are one-to-one, paced to you, and end with
-    something concrete — a plan, a note, or a next step you chose. Everything you
-    say stays in the room.</p>
+  <section aria-labelledby="proj-h">
+    <p class="sec-label">Selected work</p>
+    <h2 id="proj-h">Recent projects</h2>
+    <div class="projects-list">
+      <div class="project-line"><span>Ultra-luxury residence · Trump Tower sector</span><span>Gurgaon</span></div>
+      <div class="project-line"><span>Villa interiors, Italian-inspired</span><span>Delhi NCR</span></div>
+      <div class="project-line"><span>Walk-in wardrobe collections</span><span>Modular factory build</span></div>
+      <div class="project-line"><span>Corporate interiors</span><span>Gurgaon</span></div>
+    </div>
+    <a class="consult" href="https://wa.me/919582228698?text=Hi!%20I%27d%20like%20to%20see%20your%20portfolio%20for%20a%20similar%20project.">Request the full portfolio</a>
   </section>
 
-  <section class="band" id="visit" aria-labelledby="vi-h">
-    <h2 id="vi-h">Visit</h2>
-    <p>Gurgaon. Hours by WhatsApp — message any time and you will get
-    the next open slot, not a reception queue.</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/919582228698">Message on WhatsApp</a></div>
+  <section aria-labelledby="studio-h">
+    <p class="sec-label">The studio</p>
+    <h2 id="studio-h">Visit the house</h2>
+    <div class="project-line"><span>Studio</span><span>337A, 3rd Floor, Tower A, Spaze I-Tech Park, Sector 49, Sohna Road, Gurgaon 122018</span></div>
+    <div class="project-line"><span>Phone</span><span>+91 95822 28698</span></div>
+    <div class="project-line"><span>Founders</span><span>Somya Madan &amp; Gaurav Kundra</span></div>
   </section>
 </main>
+
 <footer>
-  <p>A Nanonetes demonstration site prepared for review — final content is confirmed
-  with Designs by Sanvi before going live. Facts shown are from public listings.</p>
-  <p class="mono" style="opacity:.7">© 2026 · designs-by-sanvi.nanonetes.com</p>
+  <p>A Nanonetes demonstration site prepared for review — content and photographs are
+  confirmed with Designs by Sanvi before going live. Facts sourced from public listings
+  (<a href="https://www.justdial.com/Gurgaon/Designs-By-Sanvi" target="_blank" rel="noopener">JustDial</a>,
+  <a href="https://www.instagram.com/designsbysanvi/" target="_blank" rel="noopener">@designsbysanvi</a>,
+  KreateCube, Magicbricks).</p>
+  <p>© 2026 · designs-by-sanvi.nanonetes.com</p>
 </footer>
 </body>
 </html>

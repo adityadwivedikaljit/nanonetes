@@ -20,7 +20,7 @@ The withInstagramLeads.csv has an 'Instagram Link' column per lead. ALWAYS:
  3. Only then enrich with name/city searches (listings, reviews, menu, fees).
 Never build from a name-search guess. Deferral is always acceptable.
 26: Dietitian Aanchal — Nutritionist
-27: Designs by Sanvi — Luxury Interior
+27: designs-by-sanvi — DONE (full-craft, identity confirmed: Designs by Sanvi Gurgaon, est 2012, Somya Madan & Gaurav Kundra, 700+ projects, 5.0/245 JustDial + 4.8 Magicbricks, Trump Tower project, modular factory) — "the portfolio house": travertine/espresso/brass, Rosarivo+Schibsted Grotesk, editorial verticals i-iv
 28: Paimaish Interior — Designer
 29: Glitzy Makeover Neha — Bridal MUA
 30: The Burrow Interior — Interior Design
