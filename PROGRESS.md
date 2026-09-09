@@ -4,7 +4,8 @@ concept, palette, type pairing, layout, and copy voice. Self-contained
 index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
-## QUEUE (instagram CSV, leads 25-100 — 1-24 exist as generator previews)
+## QUEUE
+25b: magic-dust-by-anukriti — DONE (full-craft, identity confirmed: Anukriti Sachdeva, 7+ yrs, 500+ brides, Rent It Studio Delhi, travels globally, Nov-Dec 26 filling/2027 open — "noir atelier + drift dust": noir/champagne/rose, Playfair+Albert Sans) (instagram CSV, leads 25-100 — 1-24 exist as generator previews)
 Hand-craft these next (lead #: name — niche — city):
 25: soulful-yoga-with-s — DONE — "dawn sanctuary": night-indigo/saffron/dusk-lilac, Cormorant+Karla, practices+retreat-waitlist (research: @soul.ful.yoga RYT200+, energy healing, Bangalore)
 26: Interiors by Akriti — DEFERRED — web research found no confirmed match (Aakriti Studio Vasant Kunj already has aakriti.studio; Akriti Interior Lajpat Nagar on Justdial). Needs lead's own IG link from withInstagramLeads.csv to confirm identity before building. DO NOT build unverified.
