@@ -392,6 +392,14 @@
       "tagline": "Nanonetes preview",
       "specialty": " demonstration site — pending confirmation",
       "tier": "demo"
+    },
+    {
+      "slug": "soulful-yoga-with-s",
+      "sub": "soulful-yoga-with-s",
+      "name": "Soulful Yoga with S",
+      "tagline": "Ashtanga & energy healing",
+      "specialty": "Yoga · Bangalore & online",
+      "tier": "demo"
     }
   ],
   "display": {

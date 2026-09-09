@@ -1,0 +1,44 @@
+# CRAFTSMAN WORKSHOP — LIVE LEDGER
+Rules: one site per lead, hand-authored, no generator. Each site gets its own
+concept, palette, type pairing, layout, and copy voice. Self-contained
+index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
+Commit every ~4 sites. Update this file after EVERY site.
+
+## QUEUE (instagram CSV, leads 25-100 — 1-24 exist as generator previews)
+Hand-craft these next (lead #: name — niche — city):
+25: soulful-yoga-with-s — DONE — "dawn sanctuary": night-indigo/saffron/dusk-lilac, Cormorant+Karla, practices+retreat-waitlist (research: @soul.ful.yoga RYT200+, energy healing, Bangalore)
+26: Interiors by Akriti — DEFERRED — web research found no confirmed match (Aakriti Studio Vasant Kunj already has aakriti.studio; Akriti Interior Lajpat Nagar on Justdial). Needs lead's own IG link from withInstagramLeads.csv to confirm identity before building. DO NOT build unverified.
+27: Bombay Bake House — Artisan Baker
+26: Dietitian Aanchal — Nutritionist
+27: Designs by Sanvi — Luxury Interior
+28: Paimaish Interior — Designer
+29: Glitzy Makeover Neha — Bridal MUA
+30: The Burrow Interior — Interior Design
+31: Bhavya Makeovers — MUA
+32: Fit with Nikita — Health Coach
+33: Chef Aditi Bakes — Artisan Baker
+34: Interior Story — Designer
+35: Dr. Megha — Counselor
+36: The Sugar Palette — Custom Baker
+37: Makeup by Ritika — MUA
+38: Luxe Spaces India — Interior Designer
+39: Nutrition with Neha — Dietitian
+40: The Cake Boutique — Home Baker
+(remaining IG leads + warm-CSV leads continue after these; read
+ withInstagramLeads.csv rows 41+ and warm_highPriorityWhatsapp.csv for more)
+
+## DONE (curated, hand-crafted)
+- makeup-by-priya-sharma: "bridal ledger" ivory/maroon/marigold, Fraunces+Archivo
+- the-home-cake-studio: "order-first bakery" cocoa/raspberry, DM Serif+Manrope
+- ask-your-diet: "clinical protocol" sage/paper, Lora+Inter
+
+## RULES (do not drift)
+- Semantic HTML (header/main/section/figure/dl), div only for layout hooks
+- Embedded <style> with @layer base/layout; system light-dark via
+  prefers-color-scheme + [data-theme] overrides; color-scheme set
+- Mobile-first; no fixed widths; min-height hero; WhatsApp deep link
+- Honest demo footer; monogram portrait slot with "photography before going live"
+- Distinct: palette + type + layout + copy voice + section ORDER must differ
+  from every previous site. Log the concept here BEFORE writing.
+- After each site: check syntax (node --check n/a for html — verify tags balanced
+  via quick grep), overflow test occasionally, update ledger, git commit batch
