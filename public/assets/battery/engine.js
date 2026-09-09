@@ -258,29 +258,36 @@ async function runTest(id) {
 }
 
 function renderResults(id, meta, results) {
-  const hist = storeHistory(id, results.metrics.reduce((a, m) => (a[m.key] = m.value, a), {}));
+  // An ungated block (e.g. accuracy below the instrument's threshold) shows
+  // what happened but earns no score, no history entry, and no delta.
+  $("results-title").textContent = results.incomplete ? "Block incomplete" : "Result";
+
   const grid = $("result-metrics");
   grid.replaceChildren();
   for (const m of results.metrics) {
     grid.append(
-      el("div", { class: "metric" + (m.primary ? " primary" : "") },
+      el("div", { class: "metric" + (m.primary && !results.incomplete ? " primary" : "") },
         el("dt", {}, m.label),
         el("dd", {}, m.display ?? String(m.value)),
         m.hint ? el("small", {}, m.hint) : null));
   }
-  // delta vs previous run for the primary metric
-  const prev = hist.length >= 2 ? hist[hist.length - 2] : null;
-  const primary = results.metrics.find((m) => m.primary);
+
   const note = $("result-note");
-  if (prev && primary && typeof prev[primary.key] === "number" && typeof primary.value === "number") {
+  const prev = results.incomplete ? null : readHistory(id).slice(-1)[0];
+  const primary = results.metrics.find((m) => m.primary);
+  if (results.incomplete) {
+    note.textContent = "A scored block needs every trial answered with at least 80% accuracy. This one stays unscored — run it again; quieter hands, same rule.";
+  } else if (prev && primary && typeof prev[primary.key] === "number" && typeof primary.value === "number") {
     const delta = primary.value - prev[primary.key];
     const dir = delta === 0 ? "unchanged from" : (delta > 0 ? "+" : "−") + Math.abs(Math.round(delta * 100) / 100) + " vs";
-    note.textContent = `One run is a photograph. This is run ${hist.length}: ${dir} your previous (${new Date(prev.at).toLocaleDateString()}). Repeated sampling is what turns a number into a signal.`;
+    note.textContent = `One run is a photograph. This is run ${readHistory(id).length + 1}: ${dir} your previous (${new Date(prev.at).toLocaleDateString()}). Repeated sampling is what turns a number into a signal.`;
   } else if (primary) {
     note.textContent = "One run is a photograph. Run it again on another day — the change between runs is the signal.";
   } else {
     note.textContent = "";
   }
+
+  if (!results.incomplete) storeHistory(id, results.metrics.reduce((a, m) => (a[m.key] = m.value, a), {}));
 
   const table = $("trial-table");
   table.replaceChildren();
@@ -305,13 +312,27 @@ function renderResults(id, meta, results) {
 
 /* ---------- router ---------- */
 
-async function route() {
+async function route(attempt = 0) {
   const hash = location.hash.replace(/^#\/?/, "");
-  if (hash && TESTS[hash]) {
-    await renderBrief(hash);
-  } else {
+  try {
+    if (hash && TESTS[hash]) {
+      await renderBrief(hash);
+    } else {
+      show("choose");
+      await renderChooser();
+    }
+  } catch (err) {
+    // A flaky network can fail the lazy module import — retry once, then
+    // surface the failure in the chooser instead of a blank page.
+    console.warn("route failed:", err);
+    if (attempt === 0) {
+      await wait(600);
+      return route(1);
+    }
     show("choose");
-    await renderChooser();
+    const list = $("test-index");
+    list.replaceChildren(
+      el("li", { class: "group-row" }, "The battery could not load on this connection — pull to refresh and try again."));
   }
 }
 window.addEventListener("hashchange", route);
