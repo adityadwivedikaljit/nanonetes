@@ -52,4 +52,5 @@ export const SITES = {
   "soulful-yoga-with-s": "soulful-yoga-with-s",
   "the-bakers-box": "the-bakers-box",
   "priya-rawat-fitness": "priya-rawat-fitness",
+  "glow-by-shweta": "glow-by-shweta",
 };

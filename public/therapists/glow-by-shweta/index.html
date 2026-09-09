@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow by Shweta — Bridal & Party Makeup · Delhi NCR</title>
+<meta name="description" content="Glow by Shweta — professional makeup artist and hairstylist for brides, engagements and parties across Delhi NCR. Founding-client rates while slots last. Book on WhatsApp.">
+<meta name="theme-color" content="#FFF4EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFEDE0'/%3E%3Ccircle cx='32' cy='30' r='10' fill='%23F2A47C'/%3E%3Cpath d='M20 46c4-8 20-8 24 0' stroke='%23C46744' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --dawn-cream: #FFF4EC; --peach: #F2A47C; --terra: #C46744;
+    --ink: #3A2A22; --soft: #8A7264; --line: #F0DCCE;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --dawn-cream: #201713; --peach: #F2A47C; --terra: #E8926B;
+      --ink: #F6E8DE; --soft: #B39A8A; --line: #3A2A22;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--dawn-cream); color: var(--ink);
+    font-family: Sora, system-ui, sans-serif;
+    font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .edge {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 900px; margin: 0 auto; padding: 20px 22px;
+  }
+  .sunrise {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(160deg, var(--peach), var(--terra));
+    display: grid; place-items: center; color: #FFF4EC; font-size: 18px;
+  }
+  .g-name { font-family: "Yeseva One", Georgia, serif; font-size: 19px; }
+  .g-role { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); }
+  main { max-width: 900px; margin: 0 auto; padding: 8px 22px 60px; }
+
+  .first-light {
+    display: grid; gap: 26px; align-items: center;
+    min-height: max(460px, calc(100svh - 120px)); padding-block: 20px 30px;
+  }
+  .halo {
+    width: min(280px, 74vw); aspect-ratio: 1; margin-inline: auto; border-radius: 50%;
+    background: radial-gradient(58% 50% at 42% 36%, var(--peach), var(--terra) 82%);
+    display: grid; place-items: center;
+    font-family: "Yeseva One", Georgia, serif; font-size: 52px; color: #FFF4EC;
+    box-shadow: 0 30px 60px -26px color-mix(in srgb, var(--terra) 75%, transparent);
+  }
+  .halo-cap { text-align: center; font-size: 12.5px; color: var(--soft); margin-top: 10px; }
+  .founding {
+    display: inline-flex; align-items: center; gap: 9px;
+    border: 1.5px dashed var(--terra); border-radius: 999px; padding: 7px 16px;
+    color: var(--terra); font-weight: 600; font-size: 13.5px; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: "Yeseva One", Georgia, serif; font-weight: 400;
+    font-size: clamp(36px, 5.6vw, 58px); line-height: 1.12; margin: 12px 0 16px;
+  }
+  h1 em { font-style: normal; color: var(--terra); }
+  .open-lede { color: var(--soft); font-size: 17.5px; max-width: 48ch; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+    background: var(--terra); color: #FFF4EC; text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  section { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--soft); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: "Yeseva One", Georgia, serif; font-weight: 400;
+    font-size: clamp(25px, 3.4vw, 34px); margin-bottom: 20px; }
+
+  .services { list-style: none; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .services li { border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px;
+    background: color-mix(in srgb, var(--peach) 8%, transparent); }
+  .services b { display: block; margin-bottom: 3px; font-size: 16px; }
+  .services span { color: var(--soft); font-size: 14px; }
+
+  .honest { display: grid; gap: 12px; max-width: 60ch; }
+  .honest li { list-style: none; padding-left: 26px; position: relative; }
+  .honest li::before { content: "☀"; position: absolute; left: 0; color: var(--terra); }
+  .honest li b { color: var(--ink); }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 900px; margin: 52px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="edge">
+  <span class="sunrise" aria-hidden="true">☀</span>
+  <span>
+    <span class="g-name">Glow by Shweta</span><br>
+    <span class="g-role">Makeup &amp; hairstyling · Delhi NCR</span>
+  </span>
+</div>
+
+<main>
+  <section class="first-light" aria-labelledby="open-h">
+    <figure>
+      <div class="halo" aria-hidden="true">S</div>
+      <figcaption class="halo-cap">Portfolio photography confirmed with Shweta before going live.</figcaption>
+    </figure>
+    <div>
+      <p class="founding">Founding-client slots · Delhi NCR</p>
+      <h1 id="open-h">Every artist's <em>first</em> clients<br>get the longest hours.</h1>
+      <p class="open-lede">Glow by Shweta is new as a name — not as a skill. Professional makeup
+      and hairstyling for brides, engagements and parties, with founding-client rates while
+      the calendar fills.</p>
+      <a class="cta" href="https://wa.me/919811166778?text=Hi%20Shweta!%20I%27d%20like%20to%20know%20more%20about%20makeup%20for%20my%20event.">Check your date on WhatsApp</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="svc-h">
+    <p class="sec-label">Services</p>
+    <h2 id="svc-h">Bridal, and everything around it</h2>
+    <ul class="services">
+      <li><b>Bridal makeup + hair</b><span>HD finish, lashes, draping and styling — one calm person for both.</span></li>
+      <li><b>Engagement &amp; party</b><span>Soft glam built for photos and long evenings.</span></li>
+      <li><b>Hairstyling alone</b><span>Buns, waves and braids for outfits that already have their makeup plan.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <p class="sec-label">Why founding clients win</p>
+    <h2 id="why-h">The honest part</h2>
+    <ul class="honest">
+      <li><b>Longest hours, lowest rates</b><span>Founding clients set the portfolio — you get unhurried sessions at the friendliest prices I will ever offer.</span></li>
+      <li><b>Trained, then certified</b><span>Professionally trained in makeup and hairstyling; every product is professional-grade.</span></li>
+      <li><b>Delhi NCR, at your place</b><span>Home and venue visits across Delhi and Noida — the bride doesn't travel.</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — rates, slots and photographs are
+  confirmed with Shweta before going live. Find her on
+  Instagram (<a href="https://www.instagram.com/glow.byshweta/" target="_blank" rel="noopener">@glow.byshweta</a>)
+  and YouTube (<a href="https://www.youtube.com/@GlowByShweta" target="_blank" rel="noopener">GlowByShweta</a>).</p>
+  <p>© 2026 · glow-by-shweta.nanonetes.com</p>
+</footer>
+</body>
+</html>
