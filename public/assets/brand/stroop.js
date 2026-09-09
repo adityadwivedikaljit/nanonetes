@@ -85,6 +85,7 @@
     if (index >= trials.length) { finish(); return; }
     var t = trials[index];
     trialCount.textContent = "Trial " + (index + 1) + " / " + N_TRIALS;
+    el("pprogress").style.width = (index / N_TRIALS) * 100 + "%";
     stimulus.textContent = "";
     fixation.hidden = false;
     armed = false;
@@ -113,6 +114,18 @@
     drawSparkCell(index, rt, correct, t.ink.name);
     liveStatus.textContent = correct ? "Correct." : rt === null ? "Missed." : "Wrong — that was " + t.ink.name + ".";
 
+    // pad feedback: quick outline pulse on the key you pressed
+    if (inkName !== null) {
+      var pad = responseRow.querySelector('[data-ink="' + inkName + '"]');
+      if (pad) {
+        var cls = correct ? "flash-ok" : "flash-err";
+        pad.classList.remove("flash-ok", "flash-err");
+        void pad.offsetWidth;
+        pad.classList.add(cls);
+        setTimeout(function () { pad.classList.remove(cls); }, 220);
+      }
+    }
+
     index++;
     later(nextTrial, 230);
   }
@@ -134,6 +147,7 @@
   function finish() {
     setState("summary");
     trialCount.textContent = N_TRIALS + " trials";
+    el("pprogress").style.width = "100%";
     var conRt = results.filter(function (r) { return r.correct && r.congruent; }).map(function (r) { return r.rt; });
     var incRt = results.filter(function (r) { return r.correct && !r.congruent; }).map(function (r) { return r.rt; });
     var mCon = mean(conRt), mInc = mean(incRt);

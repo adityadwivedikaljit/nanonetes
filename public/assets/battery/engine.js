@@ -175,10 +175,12 @@ function show(id) {
 
 function regionChips(container, regionIds) {
   container.replaceChildren();
+  const unique = [...new Set(regionIds)];
   regions().then((idx) => {
-    for (const rid of regionIds) {
+    const frag = document.createDocumentFragment();
+    for (const rid of unique) {
       const r = idx[rid] || { name: rid, abbrev: rid, area: "" };
-      container.append(
+      frag.append(
         el("li", {},
           el("a", {
             class: "region-chip", href: `/brain/?region=${encodeURIComponent(rid)}`,
@@ -186,24 +188,25 @@ function regionChips(container, regionIds) {
           },
             el("strong", {}, r.abbrev || rid), " ", r.name || "")));
     }
+    container.replaceChildren(frag);
   });
 }
 
 async function renderChooser() {
   const list = $("test-index");
-  list.replaceChildren();
+  const frag = document.createDocumentFragment(); // build fully, then swap — immune to render races
   let group = null;
   for (const [id, t] of Object.entries(TESTS)) {
     const meta = (await import(t.mod)).default;
     if (meta.group !== group) {
       group = meta.group;
-      const li = el("li", { class: "group-row", "aria-hidden": "true" }, group);
+      const li = el("li", { class: "group-row" }, group);
       li.setAttribute("role", "presentation");
-      list.append(li);
+      frag.append(li);
     }
     const hist = readHistory(id);
     const last = hist.length ? hist[hist.length - 1] : null;
-    list.append(
+    frag.append(
       el("li", {},
         el("a", { class: "test-card", href: `#/` + id },
           el("span", { class: "test-name" }, meta.name),
@@ -213,6 +216,7 @@ async function renderChooser() {
             meta.mode === "scale" ? " · self-report" : " · performance",
             last ? ` · last run ${new Date(last.at).toLocaleDateString()}` : " · first run"))));
   }
+  list.replaceChildren(frag);
 }
 
 async function renderBrief(id) {
@@ -229,6 +233,7 @@ async function renderBrief(id) {
   body.replaceChildren(...meta.brief.map((p) => el("p", {}, p)));
   if (meta.safety) body.append(el("p", { class: "safety-note" }, meta.safety));
   regionChips($("brief-regions"), meta.regions);
+  $("begin-btn").onclick = () => runTest(id);
   show("brief");
   return meta;
 }

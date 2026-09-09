@@ -18,7 +18,7 @@ export default {
       { key: "j", label: "Right ►" },
     ];
     const trials = [];
-    for (let i = 0; i < 48 / 2; i++) {
+    for (let i = 0; i < 12; i++) {
       trials.push({ dir: "left", congruent: true }, { dir: "right", congruent: true },
         { dir: "left", congruent: false }, { dir: "right", congruent: false });
     }
