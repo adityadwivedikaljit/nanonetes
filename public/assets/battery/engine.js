@@ -164,6 +164,14 @@ export function toCSV(rows) {
   return [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
 }
 
+/* A module fetch can stall (flaky mobile networks do this) — race it so the
+   UI always recovers instead of hanging on a blank brief. */
+const importWithTimeout = (url, ms = 8000) =>
+  Promise.race([
+    import(url),
+    new Promise((_, rej) => setTimeout(() => rej(new Error("module load timed out")), ms)),
+  ]);
+
 /* ---------- page orchestration ---------- */
 
 const $ = (id) => document.getElementById(id);
@@ -197,7 +205,7 @@ async function renderChooser() {
   const frag = document.createDocumentFragment(); // build fully, then swap — immune to render races
   let group = null;
   for (const [id, t] of Object.entries(TESTS)) {
-    const meta = (await import(t.mod)).default;
+    const meta = (await importWithTimeout(t.mod)).default;
     if (meta.group !== group) {
       group = meta.group;
       const li = el("li", { class: "group-row" }, group);
@@ -220,7 +228,7 @@ async function renderChooser() {
 }
 
 async function renderBrief(id) {
-  const meta = (await import(TESTS[id].mod)).default;
+  const meta = (await importWithTimeout(TESTS[id].mod)).default;
   $("brief-title").textContent = meta.name;
   const facts = $("brief-facts");
   facts.replaceChildren(
