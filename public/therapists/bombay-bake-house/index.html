@@ -67,6 +67,11 @@
   @container hero (max-width: 720px) {
     .hero { grid-template-columns: 1fr; gap: 30px; }
   }
+  @container hero (max-width: 480px) {
+    .trust-aside { width: 100%; max-width: 300px; margin-inline: auto; overflow-wrap: anywhere; }
+    .score { font-size: 40px; }
+    .score-row { letter-spacing: 2px; }
+  }
   .eggless-seal {
     display: inline-flex; align-items: center; gap: 10px;
     font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
