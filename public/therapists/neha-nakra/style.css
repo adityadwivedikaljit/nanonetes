@@ -583,3 +583,13 @@ html[data-theme="dark"] .hero{opacity:1}
     justify-content: center;
   }
 }
+
+/* —— nav signature: report margin-marks (neha-nakra) —— */
+html .site-header { border-bottom: 1px solid #2E3440 !important; }
+html .site-header .nav-link { background: transparent; position: relative; padding-left: 15px; }
+html .site-header .nav-link::before {
+  content: "▪"; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  color: #E0762E; font-size: 10px; opacity: 0; transition: opacity .15s;
+}
+html .site-header .nav-link:hover, html .site-header .nav-link.active { background: transparent; color: #E0762E; }
+html .site-header .nav-link:hover::before, html .site-header .nav-link.active::before { opacity: 1; }

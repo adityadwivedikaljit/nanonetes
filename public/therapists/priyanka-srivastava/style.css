@@ -206,3 +206,11 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
     justify-content: center;
   }
 }
+
+/* —— nav signature: copper meridians (priyanka-srivastava) —— */
+html .site-header { border-bottom: 1px solid color-mix(in srgb, #C77E3C 45%, transparent) !important; }
+html .site-header .nav-link { background: transparent; }
+html .site-header .nav-link:hover, html .site-header .nav-link.active {
+  background: transparent; color: #8A5A28;
+  text-decoration: underline dotted; text-decoration-color: #C77E3C; text-underline-offset: 6px;
+}

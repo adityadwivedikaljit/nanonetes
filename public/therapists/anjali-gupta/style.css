@@ -498,3 +498,10 @@ Truly Beautiful. I'm absolutely in love with your work. But, I need you to add p
     justify-content: center;
   }
 }
+
+/* —— nav signature: heritage chapter rules (anjali-gupta) —— */
+html .sidebar .chap { border-left: 2px solid transparent; transition: border-color .2s, color .2s, padding-left .2s; }
+html .sidebar .chap:hover, html .sidebar .chap.active {
+  border-left-color: #C9A96A; padding-left: 14px; color: #6E2B2B; background: transparent;
+}
+html .sidebar .chap .no { color: #C9A96A; }

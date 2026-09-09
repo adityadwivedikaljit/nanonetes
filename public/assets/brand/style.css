@@ -128,30 +128,36 @@ h1 {
 /* ---------- the instrument panel ---------- */
 
 .panel {
-  background: var(--panel);
-  border-radius: 12px;
+  background:
+    radial-gradient(90% 60% at 50% 30%, rgba(255,255,255,.07), transparent 70%),
+    linear-gradient(180deg, #232327 0%, #1B1B1E 100%);
+  border: 1px solid #0E0E10;
+  border-radius: 18px;
   box-shadow:
-    0 1px 0 rgba(255,255,255,.25) inset,
-    0 18px 44px -20px rgba(29,29,27,.45);
+    0 1px 0 rgba(255,255,255,.16) inset,
+    0 1px 2px rgba(0,0,0,.5),
+    0 30px 60px -28px rgba(20,20,24,.85);
   color: var(--white);
   display: flex;
   flex-direction: column;
   user-select: none;
-}
-
-.panel-progress {
-  height: 3px;
-  background: rgba(245,245,241,.14);
-  border-radius: 3px 3px 0 0;
   overflow: hidden;
 }
-.panel-progress i {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: var(--white);
-  transition: width 220ms ease;
+
+.panel-ticks {
+  display: flex;
+  gap: 3px;
+  padding: 12px 18px 0;
 }
+.panel-ticks i {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(245,245,241,.14);
+  transition: background-color 160ms ease;
+}
+.panel-ticks i.done { background: rgba(245,245,241,.75); }
+.panel-ticks i.now  { background: var(--stim-yellow); }
 
 .panel-chrome {
   display: flex;
@@ -218,10 +224,23 @@ kbd {
 }
 
 .stimulus {
-  font-size: clamp(44px, 5.6vw, 62px);
+  font-size: clamp(52px, 7vw, 84px);
   font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.1;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+  text-shadow: 0 0 34px rgba(255,255,255,.22);
+  animation: stim-in 140ms cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes stim-in {
+  from { transform: scale(.86); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.fixation {
+  animation: fix-pulse 1.6s ease-in-out infinite;
+}
+@keyframes fix-pulse {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50%      { opacity: .95; transform: scale(1.12); }
 }
 .ink-red    { color: var(--stim-red); }
 .ink-green  { color: var(--stim-green); }
@@ -230,10 +249,15 @@ kbd {
 
 .state-summary .cost {
   font-family: var(--mono);
-  font-size: 42px;
+  font-size: clamp(38px, 6vw, 52px);
   font-weight: 500;
   color: var(--white);
   margin-bottom: 20px;
+  animation: cost-pop 260ms cubic-bezier(.2,.9,.3,1.3);
+}
+@keyframes cost-pop {
+  from { transform: scale(.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
 }
 
 .summary-rows {
@@ -269,7 +293,7 @@ kbd {
   flex: 1;
   height: 3px;
   min-width: 2px;
-  background: rgba(245,245,241,.16);
+  background: rgba(245,245,241,.2);
   border-radius: 1px;
   transition: height 120ms ease;
 }
@@ -293,17 +317,21 @@ kbd {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  min-height: 64px;
-  padding: 10px 12px;
+  min-height: 68px;
+  padding: 11px 13px;
   font-family: var(--sans);
   font-size: 15.5px;
   font-weight: 600;
   color: var(--white);
   border: 0;
-  border-radius: 12px;
+  border-radius: 13px;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 8px 18px -10px rgba(0,0,0,.55);
-  transition: transform 90ms ease, filter 90ms ease, opacity 120ms ease;
+  background-image: linear-gradient(160deg, rgba(255,255,255,.24), rgba(255,255,255,0) 46%), linear-gradient(0deg, rgba(0,0,0,.14), rgba(0,0,0,0) 60%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.4) inset,
+    0 -8px 16px rgba(0,0,0,.16) inset,
+    0 12px 22px -12px rgba(0,0,0,.6);
+  transition: transform 90ms cubic-bezier(.2,.9,.3,1.2), filter 90ms ease, opacity 120ms ease;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }

@@ -211,3 +211,13 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
     justify-content: center;
   }
 }
+
+/* —— nav signature: forecast dots (geeta-pande) —— */
+html .site-header { border-bottom: 1px solid color-mix(in srgb, #37474F 30%, transparent) !important; }
+html .site-header .nav-link { background: transparent; position: relative; padding-left: 16px; }
+html .site-header .nav-link::before {
+  content: ""; position: absolute; left: 2px; top: 50%; width: 6px; height: 6px;
+  border-radius: 50%; background: #E8853B; transform: translateY(-50%) scale(0); transition: transform .18s ease;
+}
+html .site-header .nav-link:hover, html .site-header .nav-link.active { background: transparent; color: #B85C1B; }
+html .site-header .nav-link:hover::before, html .site-header .nav-link.active::before { transform: translateY(-50%) scale(1); }

@@ -203,3 +203,11 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
     justify-content: center;
   }
 }
+
+/* —— nav signature: coral strike (shreya-tyagi) —— */
+html .site-header { border-bottom: none !important; }
+html .site-header .nav-link { background: transparent; }
+html .site-header .nav-link:hover, html .site-header .nav-link.active {
+  background: transparent; color: #2A2438;
+  text-decoration: line-through; text-decoration-color: #FF6F61; text-decoration-thickness: 2px;
+}

@@ -189,3 +189,8 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
     justify-content: center;
   }
 }
+
+/* —— nav signature: two-chair underline, softened rules (kajal-sharma) —— */
+html .site-header { border-bottom-color: color-mix(in srgb, #7A3B4F 30%, transparent) !important; }
+html .site-header .icon-btn { background: transparent; border-color: transparent; }
+html .site-header .icon-btn:hover { border-color: #7A3B4F; }

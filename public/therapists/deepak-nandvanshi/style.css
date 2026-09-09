@@ -220,3 +220,11 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
     justify-content: center;
   }
 }
+
+/* —— nav signature: brass blueprint labels (deepak-nandvanshi) —— */
+html .site-header { border-bottom: 1px solid color-mix(in srgb, #D9B36A 55%, transparent) !important; }
+html .site-header .nav-link { background: transparent; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; }
+html .site-header .nav-link:hover, html .site-header .nav-link.active {
+  background: transparent; color: #B8860B;
+  text-decoration: underline; text-decoration-color: #D9B36A; text-underline-offset: 6px; text-decoration-thickness: 2px;
+}

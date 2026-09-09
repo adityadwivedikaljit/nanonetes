@@ -27,7 +27,7 @@
       liveStatus = el("live-status"), responseRow = el("response-row");
 
   var block = [], results = [], index = 0, armed = false, t0 = 0;
-  var timers = [], sparkCells = [];
+  var timers = [], sparkCells = [], ticks = [];
 
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
@@ -60,10 +60,16 @@
   function buildSpark() {
     spark.innerHTML = "";
     sparkCells = [];
+    var strip = el("pticks");
+    strip.innerHTML = "";
+    ticks = [];
     for (var i = 0; i < N_TRIALS; i++) {
       var cell = document.createElement("i");
       spark.appendChild(cell);
       sparkCells.push(cell);
+      var tick = document.createElement("i");
+      strip.appendChild(tick);
+      ticks.push(tick);
     }
   }
 
@@ -90,7 +96,9 @@
     if (index >= block.length) { finish(); return; }
     var t = block[index];
     trialCount.textContent = "Trial " + (index + 1) + " / " + N_TRIALS;
-    el("pprogress").style.width = (index / N_TRIALS) * 100 + "%";
+    for (var ti = 0; ti < ticks.length; ti++) {
+      ticks[ti].className = ti < index ? "done" : ti === index ? "now" : "";
+    }
     stimulus.textContent = "";
     stimulus.className = "stim";
     fixation.hidden = false;
@@ -193,7 +201,7 @@
 
     setState("summary");
     trialCount.textContent = N_TRIALS + " trials";
-    el("pprogress").style.width = "100%";
+    for (var ti = 0; ti < ticks.length; ti++) ticks[ti].className = "done";
 
     el("sum-acc").textContent = nOk + "/" + results.length;
     el("sum-con").textContent = mCon === null ? "—" : Math.round(mCon) + " ms";

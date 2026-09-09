@@ -208,3 +208,10 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
     justify-content: center;
   }
 }
+
+/* —— nav signature: velvet stage rules (shireen-dargan) —— */
+html .site-header { border-bottom: 3px double color-mix(in srgb, #D9B36A 60%, transparent) !important; }
+html .site-header .nav-link { background: transparent; }
+html .site-header .nav-link:hover, html .site-header .nav-link.active {
+  background: transparent; color: #E3B85C; font-style: italic;
+}

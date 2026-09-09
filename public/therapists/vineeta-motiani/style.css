@@ -635,3 +635,9 @@ html[data-theme="light"] .ic-moon { display: none; }
     justify-content: center;
   }
 }
+
+/* —— nav signature: mint signal (vineeta-motiani) —— */
+html .topnav { gap: 6px; }
+html .topnav .tn-link { border-color: transparent; background: transparent; }
+html .topnav .tn-link:hover { background: rgba(123,217,192,.08); color: #7BD9C0; }
+html .topnav .tn-link.active { border-color: transparent; background: transparent; color: #7BD9C0; box-shadow: inset 0 -2px 0 #7BD9C0; }

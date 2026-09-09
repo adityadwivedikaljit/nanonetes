@@ -211,3 +211,11 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
     justify-content: center;
   }
 }
+
+/* —— nav signature: woven dashes (deepali-srivastava) —— */
+html .site-header { border-bottom: 3px double color-mix(in srgb, #1F5F5B 55%, transparent) !important; }
+html .site-header .nav-link { background: transparent; }
+html .site-header .nav-link:hover, html .site-header .nav-link.active {
+  background: transparent; color: #8E3B46;
+  text-decoration: underline; text-decoration-style: dashed; text-decoration-color: #8E3B46; text-underline-offset: 5px;
+}

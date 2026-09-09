@@ -125,7 +125,10 @@
   width: min(820px, 100%);
   margin: 0 auto;
   min-height: 460px;
-  background: var(--panel);
+  background:
+    radial-gradient(90% 60% at 50% 30%, rgba(255,255,255,.07), transparent 70%),
+    linear-gradient(180deg, #232327 0%, #1B1B1E 100%);
+  border: 1px solid #0E0E10;
   border-radius: 14px;
   color: var(--white);
   display: flex;
