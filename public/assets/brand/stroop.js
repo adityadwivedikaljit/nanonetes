@@ -120,9 +120,11 @@
   function lapse() {
     if (!armed) return;
     armed = false;
-    stimulus.textContent = "";
-    fixation.hidden = false;
-    trialCount.textContent = "Paused — tap to continue";
+    stimulus.textContent = "Paused";
+    stimulus.className = "stim";
+    stimulus.style.color = "rgba(245,245,241,.75)";
+    fixation.hidden = true;
+    trialCount.textContent = "PAUSED";
     liveStatus.textContent = "Paused. The trial will be presented again.";
     var resume = function (e) {
       window.removeEventListener("keydown", resume);
@@ -137,6 +139,7 @@
 
   function presentStimulus() {
     var t = block[index];
+    stimulus.style.color = "";
     stimulus.textContent = t.word.name.toUpperCase();
     stimulus.className = "stim ink-" + t.ink.name;
     t0 = performance.now();
