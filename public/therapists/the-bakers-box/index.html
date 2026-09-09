@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Baker's Box — 100% Eggless Custom Cakes & Desserts · Thane West, Mumbai</title>
+<meta name="description" content="The Baker's Box, Thane West — 100% eggless custom cakes, Nutella bomboloni, Belgian chocolate cake and tiramisu, baked fresh to order by Deepika Thakur. Rated 5.0 with 223 reviews. Order on WhatsApp.">
+<meta name="theme-color" content="#FAF3EF">
+<meta property="og:title" content="The Baker's Box — 100% Eggless Custom Cakes, Thane West">
+<meta property="og:description" content="Nutella bomboloni, Belgian chocolate cake, eggless tiramisu. Rated 5.0 with 223 reviews. Baked fresh to order.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A2430'/%3E%3Crect x='16' y='18' width='32' height='30' rx='3' fill='none' stroke='%23C4707F' stroke-width='2.4'/%3E%3Cpath d='M16 26h32M32 26v22' stroke='%23C4707F' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --blush: #FAF3EF; --plum: #3A2430; --rose: #C4707F; --cocoa: #5C4033;
+    --ink: #33222B; --soft: #8A7580; --line: #E8D8CE;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --blush: #1E161B; --plum: #E8B4C0; --rose: #D98A98; --cocoa: #C9A38E;
+      --ink: #F2E6EA; --soft: #A8939E; --line: #352832;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--blush); color: var(--ink);
+    font-family: "Work Sans", system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .tape {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 980px; margin: 0 auto; padding: 20px 22px;
+  }
+  .boxmark {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--plum); display: grid; place-items: center;
+  }
+  .boxmark svg { width: 24px; height: 24px; }
+  .t-name { font-family: Italiana, Georgia, serif; font-size: 21px; letter-spacing: .04em; }
+  .t-sub { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  main { max-width: 980px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .open {
+    display: grid; gap: 28px; align-items: center;
+    min-height: max(480px, calc(100svh - 118px)); padding-block: 20px 34px;
+    container-type: inline-size; container-name: open;
+  }
+  @container open (max-width: 720px) {
+    .open { gap: 18px; }
+    .box-figure { order: -1; margin-bottom: 8px; }
+  }
+  .box-figure {
+    width: min(320px, 82vw); aspect-ratio: 1; margin-inline: auto;
+    border-radius: 18px; background: var(--plum);
+    display: grid; place-items: center; position: relative;
+    box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--plum) 70%, transparent);
+  }
+  .box-figure::after {
+    content: ""; position: absolute; inset: 12px; border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--blush) 55%, transparent);
+  }
+  .box-figure span { font-family: Italiana, Georgia, serif; font-size: 44px; color: var(--blush); }
+  .box-cap { text-align: center; font-size: 12.5px; color: var(--soft); margin-top: 10px; }
+  .stars { color: #C98A2B; letter-spacing: 3px; font-size: 14px; }
+  .stars small { color: var(--soft); letter-spacing: 0; margin-left: 8px; }
+  h1 {
+    font-family: Italiana, Georgia, serif; font-weight: 400;
+    font-size: clamp(40px, 5.8vw, 68px); line-height: 1.08; letter-spacing: .015em;
+    margin: 12px 0 16px;
+  }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 48ch; }
+  .open-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+    background: var(--plum); color: var(--blush); text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 10px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .open-cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+  section { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 42px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--rose); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Italiana, Georgia, serif; font-weight: 400;
+    font-size: clamp(27px, 3.4vw, 38px); margin-bottom: 22px; }
+
+  .sigs { list-style: none; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .sigs li {
+    border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+    background: color-mix(in srgb, var(--card, var(--blush)) 40%, transparent);
+  }
+  .sigs b { font-family: Italiana, Georgia, serif; font-weight: 400; font-size: 20px;
+    display: block; margin-bottom: 4px; }
+  .sigs span { color: var(--soft); font-size: 14.5px; }
+
+  .num { display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+    padding: 20px 24px; border: 1px solid var(--line); border-radius: 14px; }
+  .num .big { font-family: Italiana, Georgia, serif; font-size: 46px; color: var(--rose); }
+  .num p { color: var(--soft); font-size: 14.5px; flex: 1; min-width: 220px; }
+  .num a { color: var(--rose); }
+
+  .egg { display: grid; gap: 10px; max-width: 60ch; }
+  .egg li { list-style: none; padding-left: 26px; position: relative; }
+  .egg li::before { content: "◦"; position: absolute; left: 6px; color: var(--rose); font-weight: 700; }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 980px; margin: 54px auto 0;
+    padding: 22px; font-size: 13px; color: var(--soft);
+  }
+  footer a { color: var(--rose); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="tape">
+  <span class="boxmark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M4 11h16M12 7v13"/></svg>
+  </span>
+  <span>
+    <span class="t-name">The Baker's Box</span><br>
+    <span class="t-sub">100% eggless · Thane West, Mumbai</span>
+  </span>
+</div>
+
+<main>
+  <section class="open" aria-labelledby="open-h">
+    <figure class="box-figure">
+      <span aria-hidden="true">TBB</span>
+      <figcaption class="box-cap" style="position:absolute;bottom:-26px;left:0;right:0">
+        Portfolio photography confirmed with Deepika before going live.
+      </figcaption>
+    </figure>
+    <div>
+      <p class="stars" aria-label="Rated 5.0 out of 5">★ ★ ★ ★ ★ <small>5.0 · 223 reviews on JustDial</small></p>
+      <h1 id="open-h">Fresh from the box,<br>entirely <em>eggless.</em></h1>
+      <p class="open-lede">Custom cakes and patisserie from Deepika Thakur's home kitchen in
+      Thane West — Nutella bomboloni, Belgian chocolate cake, biscoff tiramisu — baked
+      fresh against your date.</p>
+      <a class="open-cta" href="https://wa.me/?text=Hi%20Deepika!%20I%27d%20like%20to%20order%20from%20The%20Baker%27s%20Box%20—%20occasion%20and%20date%3A">Order on WhatsApp</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="sig-h">
+    <p class="sec-label">Signature box</p>
+    <h2 id="sig-h">What the box is known for</h2>
+    <ul class="sigs">
+      <li><b>Nutella bomboloni</b><span>Fresh, pillowy, filled to order — the box's calling card.</span></li>
+      <li><b>Belgian chocolate cake</b><span>The celebration standard, deep and glossy.</span></li>
+      <li><b>Eggless tiramisu</b><span>Biscoff-kissed, set overnight, served cold.</span></li>
+      <li><b>Custom occasion cakes</b><span>Designed over WhatsApp against your date and servings.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="num-h">
+    <p class="sec-label">The record</p>
+    <h2 id="num-h">Rated by the people who ate it</h2>
+    <div class="num">
+      <span class="big">5.0 ★</span>
+      <p>Across <strong>223 reviews on JustDial</strong> for the Thane West kitchen —
+      one of the highest-rated eggless home bakeries in the Mumbai region.
+      <a href="https://www.justdial.com/Thane/The-Bakers-Box-Ritu-Estate-Thane-West/022PXX22-XX22-220610131227-S2I5_BZDET" target="_blank" rel="noopener">Read the reviews →</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="egg-h">
+    <p class="sec-label">The promise</p>
+    <h2 id="egg-h">100% eggless, no exceptions</h2>
+    <ul class="egg">
+      <li>Every item on the menu is eggless — the classics don't lose a seat at the table.</li>
+      <li>Baked fresh against your date; nothing sits waiting to be sold.</li>
+      <li>Pickup from Thane West or delivery across Mumbai.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — menu, rates and photographs are
+  confirmed with Deepika before going live. Facts sourced from public listings
+  (<a href="https://www.justdial.com/Thane/The-Bakers-Box-Ritu-Estate-Thane-West/022PXX22-XX22-220610131227-S2I5_BZDET" target="_blank" rel="noopener">JustDial</a>,
+  <a href="https://www.indiacakes.com/cake-shop/thane/the-bakers-box-thane" target="_blank" rel="noopener">IndiaCakes</a>,
+  <a href="https://www.instagram.com/thebakersbox_official/" target="_blank" rel="noopener">@thebakersbox_official</a>).</p>
+  <p>© 2026 · the-bakers-box.nanonetes.com</p>
+</footer>
+</body>
+</html>

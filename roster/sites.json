@@ -400,6 +400,14 @@
       "tagline": "Ashtanga & energy healing",
       "specialty": "Yoga · Bangalore & online",
       "tier": "demo"
+    },
+    {
+      "slug": "the-bakers-box",
+      "sub": "the-bakers-box",
+      "name": "The Baker's Box",
+      "tagline": "100% eggless patisserie",
+      "specialty": "Custom cakes & desserts · Thane West, Mumbai",
+      "tier": "curated"
     }
   ],
   "display": {

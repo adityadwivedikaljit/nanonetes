@@ -50,4 +50,5 @@ export const SITES = {
   "the-sugar-palette": "the-sugar-palette",
   "the-yoga-soul": "the-yoga-soul",
   "soulful-yoga-with-s": "soulful-yoga-with-s",
+  "the-bakers-box": "the-bakers-box",
 };
