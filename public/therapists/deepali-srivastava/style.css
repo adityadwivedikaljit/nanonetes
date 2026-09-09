@@ -184,3 +184,30 @@ html.js [data-reveal].revealed{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--madder);outline-offset:3px}
 .skip-link{position:absolute;left:-9999px;background:var(--teal);color:var(--bg);padding:10px 16px;z-index:99}
 .skip-link:focus{left:12px;top:12px}
+
+/* —— mobile tap-target patch (appended by nanonetes mobile pass) —— */
+@media (max-width: 720px) {
+  .icon-btn,
+  [class*="icon-btn"],
+  [class*="theme-toggle"],
+  button[class*="toggle"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  nav a,
+  header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  a[href*="wa.me"],
+  a[href*="whatsapp"],
+  a[class*="book"],
+  button[class*="book"] {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

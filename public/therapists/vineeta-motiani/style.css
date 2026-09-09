@@ -608,3 +608,30 @@ html[data-theme="light"] .ic-moon { display: none; }
   .tile-photo, .tile-zen, .tile-modes { grid-column: span 6; }
   .clin-photo img { max-width: 300px; }
 }
+
+/* —— mobile tap-target patch (appended by nanonetes mobile pass) —— */
+@media (max-width: 720px) {
+  .icon-btn,
+  [class*="icon-btn"],
+  [class*="theme-toggle"],
+  button[class*="toggle"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  nav a,
+  header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  a[href*="wa.me"],
+  a[href*="whatsapp"],
+  a[class*="book"],
+  button[class*="book"] {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
