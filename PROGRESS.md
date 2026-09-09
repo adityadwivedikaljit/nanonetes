@@ -9,7 +9,8 @@ Hand-craft these next (lead #: name — niche — city):
 25: soulful-yoga-with-s — DONE — "dawn sanctuary": night-indigo/saffron/dusk-lilac, Cormorant+Karla, practices+retreat-waitlist (research: @soul.ful.yoga RYT200+, energy healing, Bangalore)
 26: Interiors by Akriti — DEFERRED — web research found no confirmed match (Aakriti Studio Vasant Kunj already has aakriti.studio; Akriti Interior Lajpat Nagar on Justdial). Needs lead's own IG link from withInstagramLeads.csv to confirm identity before building. DO NOT build unverified.
 27: bombay-bake-house — DONE + QA (320px clean) — "midnight chocolatier": black-cocoa/gold, Marcellus+Jost, CQ menu grid, 5.0/49 JustDial trust band (research-confirmed: 100% eggless, Khar West, @bombaybakehouse)
-28: Glow by Shweta — MUA — Noida
+28: glow-by-shweta — DEFERRED — no confirmed match ('Blush & Glow By Shweta' is Mehrauli; several Shweta MUAs Delhi NCR — needs lead's own IG link to disambiguate. DO NOT build unverified.)
+29: Healthy Bites Noida — Nutritionist — Noida
 26: Dietitian Aanchal — Nutritionist
 27: Designs by Sanvi — Luxury Interior
 28: Paimaish Interior — Designer
