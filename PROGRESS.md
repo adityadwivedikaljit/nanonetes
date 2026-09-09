@@ -10,7 +10,13 @@ Hand-craft these next (lead #: name — niche — city):
 26: Interiors by Akriti — DEFERRED — web research found no confirmed match (Aakriti Studio Vasant Kunj already has aakriti.studio; Akriti Interior Lajpat Nagar on Justdial). Needs lead's own IG link from withInstagramLeads.csv to confirm identity before building. DO NOT build unverified.
 27: bombay-bake-house — DONE + QA (320px clean) — "midnight chocolatier": black-cocoa/gold, Marcellus+Jost, CQ menu grid, 5.0/49 JustDial trust band (research-confirmed: 100% eggless, Khar West, @bombaybakehouse)
 28: glow-by-shweta — DEFERRED — no confirmed match ('Blush & Glow By Shweta' is Mehrauli; several Shweta MUAs Delhi NCR — needs lead's own IG link to disambiguate. DO NOT build unverified.)
-29: Healthy Bites Noida — Nutritionist — Noida
+29: healthy-bites-noida — DEFERRED — name matches healthy-food restaurants, not the lead.
+== RESEARCH PROTOCOL FIX (apply to every lead from here) ==
+The withInstagramLeads.csv has an 'Instagram Link' column per lead. ALWAYS:
+ 1. Read the lead's IG Link from the CSV (source of identity).
+ 2. Verify the handle/profile matches the lead (fetch or search the exact handle).
+ 3. Only then enrich with name/city searches (listings, reviews, menu, fees).
+Never build from a name-search guess. Deferral is always acceptable.
 26: Dietitian Aanchal — Nutritionist
 27: Designs by Sanvi — Luxury Interior
 28: Paimaish Interior — Designer
