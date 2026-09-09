@@ -151,11 +151,11 @@ h1 {
 }
 
 .panel-stage {
-  min-height: 318px;
+  min-height: 372px;
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 24px 20px;
+  padding: 20px 20px;
 }
 
 .state-idle .stage-note,
@@ -271,23 +271,41 @@ kbd {
 
 .rbtn {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--white);
   background: transparent;
-  border: 1px solid rgba(245,245,241,.5);
-  border-radius: 6px;
-  padding: 10px 6px;
+  border: 1px solid rgba(245,245,241,.4);
+  border-radius: 8px;
+  padding: 7px;
+  min-height: 56px;
   cursor: pointer;
-  transition: background-color 120ms ease, opacity 120ms ease;
+  transition: background-color 120ms ease, opacity 120ms ease, border-color 120ms ease;
 }
-.rbtn:hover:not(:disabled) { background: rgba(255,255,255,.1); }
-.rbtn:disabled { opacity: 0.35; cursor: default; }
-.rbtn i { width: 11px; height: 11px; border-radius: 2.5px; flex: none; }
+.rbtn i { display: block; height: 22px; border-radius: 4px; flex: none; }
+.rbtn span { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 2px; }
+.rbtn:hover:not(:disabled) { background: rgba(255,255,255,.1); border-color: rgba(245,245,241,.75); }
+.rbtn:disabled { opacity: 0.32; cursor: default; }
+
+.howto {
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(245,245,241,.85);
+  max-width: 34ch;
+  margin: 0 auto 6px;
+  display: grid;
+  gap: 6px;
+}
+.example-word {
+  font-weight: 700;
+  color: var(--stim-green);
+  letter-spacing: .04em;
+}
 
 /* ---------- sections ---------- */
 

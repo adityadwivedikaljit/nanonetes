@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nanonetes — Behavioural sampling for psychology &amp; neuroscience</title>
 <meta name="description" content="Browser-based psychometric batteries and classic laboratory tasks — timed in milliseconds, exported as clean data. Home of seventeen live clinical practices at their own nanonetes.com addresses.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C7C78'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23F5F5F1' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237C7C78'/%3E%3Cpath d='M20 47V26a10 10 0 0 1 20 0v21' stroke='%23F5F5F1' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ECECE8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -47,9 +48,15 @@
 
       <div class="panel-stage">
         <div class="state state-idle" id="state-idle">
-          <p class="stage-note">Respond to the <strong>ink colour</strong>,<br>not the word.</p>
+          <p class="stage-note">One rule, four colours</p>
+          <div class="howto">
+            <p>A colour word appears — say <span class="example-word">RED</span> —
+            printed in one of four inks.</p>
+            <p>Respond to the <strong>ink it is printed in</strong>, never what the word
+            says. Here, that would be <strong>green</strong>.</p>
+          </div>
           <button class="pbtn" id="start-btn" type="button">Start · 24 trials</button>
-          <p class="stage-hint">keys <kbd>R</kbd> <kbd>G</kbd> <kbd>B</kbd> <kbd>Y</kbd> or tap</p>
+          <p class="stage-hint">keys <kbd>R</kbd> <kbd>G</kbd> <kbd>B</kbd> <kbd>Y</kbd> — or tap the colour</p>
         </div>
 
         <div class="state state-trial" id="state-trial" hidden>
@@ -77,10 +84,10 @@
       </div>
 
       <div class="panel-responses" id="response-row">
-        <button class="rbtn" type="button" data-ink="red" disabled><i style="background:var(--stim-red)"></i>Red<kbd>R</kbd></button>
-        <button class="rbtn" type="button" data-ink="green" disabled><i style="background:var(--stim-green)"></i>Green<kbd>G</kbd></button>
-        <button class="rbtn" type="button" data-ink="blue" disabled><i style="background:var(--stim-blue)"></i>Blue<kbd>B</kbd></button>
-        <button class="rbtn" type="button" data-ink="yellow" disabled><i style="background:var(--stim-yellow)"></i>Yellow<kbd>Y</kbd></button>
+        <button class="rbtn" type="button" data-ink="red" disabled><i style="background:var(--stim-red)"></i><span>Red<kbd>R</kbd></span></button>
+        <button class="rbtn" type="button" data-ink="green" disabled><i style="background:var(--stim-green)"></i><span>Green<kbd>G</kbd></span></button>
+        <button class="rbtn" type="button" data-ink="blue" disabled><i style="background:var(--stim-blue)"></i><span>Blue<kbd>B</kbd></span></button>
+        <button class="rbtn" type="button" data-ink="yellow" disabled><i style="background:var(--stim-yellow)"></i><span>Yellow<kbd>Y</kbd></span></button>
       </div>
 
       <p class="visually-hidden" role="status" aria-live="polite" id="live-status"></p>
