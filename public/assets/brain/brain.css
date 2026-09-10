@@ -122,8 +122,12 @@
 
 /* ---------- view controls ---------- */
 .gizmo {
-  position: absolute; top: 14px; right: 14px; width: 96px; height: 96px;
+  position: absolute; top: 14px; right: 14px; width: 104px; height: 104px;
   z-index: 5; cursor: grab; touch-action: none;
+  border-radius: 14px;
+  background: rgba(16,16,20,.55);
+  border: 1px solid rgba(217,179,106,.25);
+  backdrop-filter: blur(4px);
 }
 .gizmo:active { cursor: grabbing; }
 .axis-tools {
@@ -131,10 +135,11 @@
   display: flex; flex-direction: column; gap: 6px;
 }
 .axis-tools button {
-  font: 600 11px var(--mono, ui-monospace, monospace); letter-spacing: .08em;
-  background: rgba(23,23,27,.85); color: var(--ink, #EDEDE8);
-  border: 1px solid rgba(217,179,106,.4); border-radius: 7px;
-  padding: 7px 10px; cursor: pointer; transition: all .12s ease;
+  font: 600 11.5px var(--mono, ui-monospace, monospace); letter-spacing: .1em;
+  background: rgba(20,20,25,.72); color: #D9DEE6;
+  border: 1px solid rgba(217,179,106,.35); border-radius: 8px;
+  padding: 8px 12px; cursor: pointer; backdrop-filter: blur(4px);
+  transition: all .12s ease;
 }
 .axis-tools button:hover { border-color: #D9B36A; color: #D9B36A; }
 .zoom-wrap {
@@ -143,13 +148,14 @@
 }
 .zoom-wrap input {
   appearance: none; -webkit-appearance: none;
-  width: 180px; height: 3px; transform: rotate(-90deg);
-  background: linear-gradient(90deg, var(--amber, #D9A05B), rgba(217,160,91,.25));
+  width: 190px; height: 2px; transform: rotate(-90deg);
+  background: linear-gradient(90deg, #D9A05B, rgba(217,160,91,.18));
   border-radius: 2px; outline: none; cursor: pointer;
 }
 .zoom-wrap input::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%;
-  background: var(--amber, #D9A05B); border: 2px solid #1C1613; cursor: pointer;
+  -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%;
+  background: #E8B45C; border: 2px solid #1C1613; cursor: pointer;
+  box-shadow: 0 0 12px rgba(232,180,92,.5);
 }
 .zoom-wrap input::-moz-range-thumb {
   width: 15px; height: 15px; border-radius: 50%;
@@ -161,9 +167,10 @@
 }
 .view-tools-bottom button {
   font: 600 13px "Schibsted Grotesk", system-ui, sans-serif;
-  background: rgba(23,23,27,.85); color: var(--ink, #EDEDE8);
-  border: 1px solid rgba(217,179,106,.4); border-radius: 999px;
-  padding: 8px 18px; cursor: pointer; transition: all .12s ease;
+  background: rgba(20,20,25,.72); color: #E4DEE6;
+  border: 1px solid rgba(217,179,106,.35); border-radius: 999px;
+  padding: 9px 20px; cursor: pointer; backdrop-filter: blur(4px);
+  transition: all .12s ease;
 }
 .view-tools-bottom button:hover { border-color: #D9B36A; color: #D9B36A; }
 .view-tools-bottom button.on { background: #D9B36A; color: #1C1613; border-color: #D9B36A; }

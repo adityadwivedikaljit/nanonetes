@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NES Tutors — Premium Home Tutoring · South Delhi</title>
+<meta name="description" content="NES Tutors — premium one-to-one home tutoring in South Delhi. Nursery to Class 12, all boards and subjects. Vetted tutors, monthly assessments. Enquire on WhatsApp.">
+<meta name="theme-color" content="#152238">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23152238'/%3E%3Cpath d='M32 12l22 10-22 10L10 22z' fill='none' stroke='%23D9B36A' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M18 27v10c0 3 6 6 14 6s14-3 14-6V27' stroke='%23D9B36A' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --navy: #152238; --parchment: #F6F1E4; --gold: #D9B36A;
+    --ink: #EAE4D6; --soft: #9CA3B5; --line: rgba(217,179,106,.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(50% 30% at 80% 0%, rgba(217,179,106,.08), transparent 70%),
+      var(--navy);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .academy-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 940px; margin: 0 auto; padding: 20px 22px;
+  }
+  .seal {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--gold); display: grid; place-items: center;
+    font-family: Spectral, Georgia, serif; font-size: 15px; color: var(--gold);
+  }
+  .t-name { font-family: Spectral, Georgia, serif; font-size: 20px; }
+  .t-sub { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  .enrol {
+    margin-left: auto; border: 1px solid var(--gold); color: var(--gold);
+    text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 999px;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .enrol:hover { background: var(--gold); color: var(--navy); }
+  main { max-width: 940px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .scholar-open {
+    padding-block: 34px 30px; min-height: max(460px, calc(100svh - 130px));
+    align-content: center; display: grid;
+    container-type: inline-size; container-name: open;
+  }
+  .motto { font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  h1 {
+    font-family: Spectral, Georgia, serif; font-weight: 500;
+    font-size: clamp(36px, 5.6vw, 62px); line-height: 1.14; margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 50ch; }
+  .enrol-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--gold); color: var(--navy); text-decoration: none;
+    font-weight: 600; padding: 13px 28px; border-radius: 6px;
+    transition: filter 120ms ease, transform 120ms ease;
+  }
+  .enrol-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  section { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Spectral, Georgia, serif; font-weight: 500;
+    font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 22px; }
+
+  .subjects { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .subjects div { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+    text-align: center; font-weight: 500; }
+  .subjects small { display: block; color: var(--soft); font-size: 12px; margin-top: 3px; }
+
+  .how { list-style: none; display: grid; gap: 18px; max-width: 62ch; counter-reset: how; }
+  .how li { counter-increment: how; padding-left: 54px; position: relative; }
+  .how li::before {
+    content: counter(how, decimal-leading-zero); position: absolute; left: 0; top: 1px;
+    font-family: Spectral, Georgia, serif; color: var(--gold); font-size: 19px;
+  }
+  .how b { display: block; margin-bottom: 2px; }
+  .how p { color: var(--soft); font-size: 15px; }
+
+  .board-note { color: var(--soft); font-size: 14.5px; margin-top: 20px; }
+  footer {
+    border-top: 1px solid var(--line); max-width: 940px; margin: 52px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="academy-top">
+  <span class="seal" aria-hidden="true">N</span>
+  <span>
+    <span class="t-name">NES Tutors</span><br>
+    <span class="t-sub">Premium home tutoring · South Delhi</span>
+  </span>
+  <a class="enrol" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20enrol%20with%20NES%20Tutors.">Enquire</a>
+</div>
+
+<main>
+  <section class="scholar-open" aria-labelledby="open-h">
+    <p class="motto">One student · one tutor · one goal</p>
+    <h1 id="open-h">A tutor who teaches <em>your child,</em><br>not a classroom.</h1>
+    <p class="open-lede">Premium one-to-one home tutoring across South Delhi — nursery to
+    Class 12, every board, every core subject. Tutors are vetted in person, and the first
+    week is a trial for both sides.</p>
+    <a class="enrol-cta" href="https://wa.me/?text=Hi!%20I%27d%20like%20a%20tutor%20for%20my%20child%20—%20class%2C%20board%20and%20subjects%3A">Enrol on WhatsApp</a>
+  </section>
+
+  <section aria-labelledby="sub-h">
+    <p class="sec-label">Subjects</p>
+    <h2 id="sub-h">Nursery to Class 12, all boards</h2>
+    <div class="subjects">
+      <div>Mathematics<small>CBSE · ICSE · IB · IGCSE</small></div>
+      <div>Science<small>Physics · Chemistry · Biology</small></div>
+      <div>English<small>Language &amp; literature</small></div>
+      <div>Hindi<small>Course A &amp; B</small></div>
+      <div>Social Studies<small>History · Civics · Geography</small></div>
+      <div>Early years<small>Nursery &amp; primary foundations</small></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <p class="sec-label">How enrolment works</p>
+    <h2 id="how-h">Three steps, one week</h2>
+    <ol class="how">
+      <li><b>Tell us the child</b><p>Class, board, subjects, and what's not working — one WhatsApp message.</p></li>
+      <li><b>Meet a matched tutor</b><p>We shortlist from vetted tutors and send one profile. You decide after meeting.</p></li>
+      <li><b>Trial week</b><p>Three sessions before the month begins. If it isn't clicking, we rematch free.</p></li>
+    </ol>
+    <p class="board-note">Monthly plans include progress summaries after every assessment cycle — parents never have to ask how it's going.</p>
+    <a class="enrol-cta" href="https://wa.me/?text=Hi!%20I%27d%20like%20a%20tutor%20match%20for%20my%20child.">Start the match</a>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — content, subjects and terms are
+  confirmed with NES Tutors before going live.</p>
+  <p>© 2026 · nes-tutors.nanonetes.com</p>
+</footer>
+</body>
+</html>

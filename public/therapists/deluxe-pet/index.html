@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deluxe Pet Store & Grooming Parlour — Palam Vihar, Gurgaon</title>
+<meta name="description" content="Deluxe Pet Store & Grooming Parlour, Palam Vihar, Gurgaon — gentle grooming for dogs and cats: bath, haircut, nail care and spa. Book your pet's slot on WhatsApp.">
+<meta name="theme-color" content="#F0F7F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E7D7B'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23F0F7F4'/%3E%3Ccircle cx='40' cy='24' r='6' fill='%23F0F7F4'/%3E%3Ccircle cx='32' cy='38' r='8' fill='%23F0F7F4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --mint-cream: #F0F7F4; --teal: #2E7D7B; --coral: #E8896B;
+    --ink: #22403E; --soft: #63837F; --line: #D5E6DF;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --mint-cream: #12211F; --teal: #7FC4C1; --coral: #F0A184;
+      --ink: #E4F1EC; --soft: #8FB0AB; --line: #1F3A37;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--mint-cream); color: var(--ink);
+    font-family: Nunito, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .pet-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 920px; margin: 0 auto; padding: 20px 22px;
+  }
+  .paw {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: var(--teal); display: grid; place-items: center;
+    color: var(--mint-cream); font-size: 21px;
+  }
+  .p-name { font-family: "Baloo 2", cursive; font-weight: 700; font-size: 19px; }
+  .p-sub { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  main { max-width: 920px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .spa-open {
+    display: grid; gap: 26px; align-items: center;
+    min-height: max(440px, calc(100svh - 120px)); padding-block: 20px 30px;
+  }
+  .p-portrait {
+    width: min(270px, 72vw); aspect-ratio: 1; margin-inline: auto; border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%;
+    background: radial-gradient(60% 50% at 40% 34%, color-mix(in srgb, var(--coral) 45%, transparent), var(--teal) 85%);
+    display: grid; place-items: center; font-size: 64px;
+    box-shadow: 0 26px 50px -24px color-mix(in srgb, var(--teal) 60%, transparent);
+  }
+  .p-portrait-cap { text-align: center; font-size: 12.5px; color: var(--soft); margin-top: 10px; }
+  .tail { color: var(--teal); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  h1 {
+    font-family: "Baloo 2", cursive; font-weight: 700;
+    font-size: clamp(36px, 5.6vw, 58px); line-height: 1.12; margin: 12px 0 14px;
+  }
+  h1 em { font-style: normal; color: var(--coral); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 48ch; }
+  .book {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+    background: var(--teal); color: var(--mint-cream); text-decoration: none;
+    font-weight: 700; padding: 13px 26px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .book:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  section { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--teal); font-weight: 700; margin-bottom: 8px; }
+  h2 { font-family: "Baloo 2", cursive; font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 20px; }
+
+  .packages { list-style: none; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .packages li { border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    background: color-mix(in srgb, var(--teal) 6%, transparent); }
+  .packages li.hot { border-color: var(--teal); border-width: 2px; }
+  .packages b { font-family: "Baloo 2", cursive; font-weight: 700; font-size: 18px; display: block; }
+  .packages .for { color: var(--soft); font-size: 13.5px; display: block; margin: 2px 0 8px; }
+  .packages span { font-size: 14px; }
+
+  .calm { display: grid; gap: 12px; max-width: 62ch; }
+  .calm li { list-style: none; padding-left: 30px; position: relative; }
+  .calm li::before { content: "🐾"; position: absolute; left: 0; font-size: 14px; }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 920px; margin: 52px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="pet-top">
+  <span class="paw" aria-hidden="true">🐾</span>
+  <span>
+    <span class="p-name">Deluxe Pet Store & Grooming Parlour</span><br>
+    <span class="p-sub">Pet grooming · Palam Vihar, Gurgaon</span>
+  </span>
+</div>
+
+<main>
+  <section class="spa-open" aria-labelledby="open-h">
+    <figure>
+      <div class="p-portrait" aria-hidden="true">🐶</div>
+      <figcaption class="p-portrait-cap">Photos of our groomed guests confirmed before going live.</figcaption>
+    </figure>
+    <div>
+      <p class="tail">Gentle hands · patient hearts</p>
+      <h1 id="open-h">Your pet leaves <em>prouder</em> than they walked in.</h1>
+      <p class="open-lede">Baths, haircuts, nail care and spa days for dogs and cats in
+      Palam Vihar, Gurgaon — slow sessions for nervous pets, and no cage dryers, ever.</p>
+      <a class="book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20a%20grooming%20session%20for%20my%20pet.">Book a grooming day</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="pk-h">
+    <p class="sec-label">Grooming packages</p>
+    <h2 id="pk-h">Pick the spa day</h2>
+    <ul class="packages">
+      <li><b>Bath & Blow-Dry</b><span class="for">dogs & cats · all sizes</span><span>Gentle shampoo, blow-dry, brush-out, ear check.</span></li>
+      <li class="hot"><b>The Full Groom</b><span class="for">the complete reset</span><span>Bath, haircut to breed style, nails, ears, and a bandana exit.</span></li>
+      <li><b>Puppy's First Spa</b><span class="for">under 6 months</span><span>Slow, treat-filled introduction so grooming stays easy for life.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="calm-h">
+    <p class="sec-label">The calm-pet promise</p>
+    <h2 id="calm-h">Why pets relax here</h2>
+    <ul class="calm">
+      <li><b>No cage dryers, no rush.</b> Nervous pets get extra time and a quieter room.</li>
+      <li><b>Breaks on demand.</b> Treats, water and pauses whenever a pet asks for them.</li>
+      <li><b>One groomer per pet</b> — the same hands from bath to bandana.</li>
+      <li>Cats get their own quiet hours, away from the dogs entirely.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — packages and photographs are
+  confirmed with Deluxe Pet before going live. Source:
+  <a href="https://www.justdial.com/Gurgaon/Deluxe-Pet-Store-And-Grooming-Parlour-Near-Bharat-Gas-Office-Palam-Vihar/011PXX11-XX11-230615000613-F9Y3_BZDET" target="_blank" rel="noopener">JustDial listing</a>.</p>
+  <p>© 2026 · deluxe-pet.nanonetes.com</p>
+</footer>
+</body>
+</html>

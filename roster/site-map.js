@@ -56,4 +56,5 @@ export const SITES = {
   "plush-grooming": "plush-grooming",
   "martina-wu-salon": "martina-wu-salon",
   "vipull-yoga-academy": "vipull-yoga-academy",
+  "nes-tutors": "nes-tutors",
 };

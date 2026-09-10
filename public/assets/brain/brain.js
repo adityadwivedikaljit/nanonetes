@@ -426,6 +426,8 @@ function drawGizmo() {
   if (!gtx) return;
   const w = gz.width, h = gz.height, cx = w / 2, cy = h / 2, R = w * 0.31;
   gtx.clearRect(0, 0, w, h);
+  gtx.beginPath(); gtx.arc(w/2, h/2, w*0.42, 0, 7);
+  gtx.fillStyle = "rgba(16,16,20,.5)"; gtx.fill();
   const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
   const sy = Math.sin(view.yaw), cyw = Math.cos(view.yaw);
   const fwd = norm3([-sy * cp, -cyw * cp, -sp]);

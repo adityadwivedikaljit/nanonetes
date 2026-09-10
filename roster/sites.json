@@ -448,6 +448,14 @@
       "tagline": "Traditional yoga · Rishikesh parampara",
       "specialty": "Yoga therapy & classes · Pushp Vihar, South Delhi",
       "tier": "curated"
+    },
+    {
+      "slug": "nes-tutors",
+      "sub": "nes-tutors",
+      "name": "NES Tutors",
+      "tagline": "Premium home tutoring",
+      "specialty": "Tutoring · South Delhi",
+      "tier": "curated"
     }
   ],
   "display": {
