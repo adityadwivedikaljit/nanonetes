@@ -48,12 +48,15 @@ function multiply(a, b) {
 /* ---------- shaders ---------- */
 const VS = `
 attribute vec3 aPos; attribute vec4 aColor; attribute float aSize;
-uniform mat4 uMVP; uniform float uPixelRatio;
-varying vec4 vColor;
+uniform mat4 uMVP; uniform float uPixelRatio; uniform float uTime;
+varying vec4 vColor; varying float vFade;
 void main() {
-  gl_Position = uMVP * vec4(aPos, 1.0);
-  gl_PointSize = aSize * uPixelRatio;
-  vColor = aColor;
+  vec4 clip = uMVP * vec4(aPos, 1.0);
+  gl_Position = clip;
+  float twinkle = 1.0 + 0.10 * sin(uTime * 1.7 + aPos.x * 9.0 + aPos.y * 5.0);
+  gl_PointSize = aSize * uPixelRatio * twinkle;
+  float depthFade = smoothstep(11.0, 3.4, clip.w);
+  vColor = vec4(aColor.rgb, aColor.a * mix(0.45, 1.0, depthFade));
 }`;
 const FS = `
 precision mediump float; varying vec4 vColor;
@@ -61,7 +64,7 @@ void main() {
   vec2 c = gl_PointCoord - 0.5;
   float d = length(c);
   if (d > 0.5) discard;
-  float soft = smoothstep(0.5, 0.3, d);
+  float soft = smoothstep(0.5, 0.28, d);
   gl_FragColor = vec4(vColor.rgb, vColor.a * soft);
 }`;
 const prog = (() => {
@@ -84,6 +87,7 @@ const loc = {
   aSize: gl.getAttribLocation(prog, "aSize"),
   uMVP: gl.getUniformLocation(prog, "uMVP"),
   uPR: gl.getUniformLocation(prog, "uPixelRatio"),
+  uTime: gl.getUniformLocation(prog, "uTime"),
 };
 
 /* ---------- buffers ---------- */
@@ -131,7 +135,7 @@ function hemisphereDeform(x, y, z) {
   return [x * rr, y * rr, z * rr];
 }
 function buildHemisphere(side) {
-  const LON = 64, LAT = 44, pts = [], lines = [];
+  const LON = 76, LAT = 52, pts = [], lines = [];
   const grid = [];
   const GAP = 0.045; // interhemispheric gap half-width
   for (let i = 0; i <= LAT; i++) {
@@ -164,7 +168,7 @@ function buildHemisphere(side) {
 function buildCerebellum() {
   const pts = [];
   let made = 0;
-  while (made < 2400) {
+  while (made < 3400) {
     let x = Math.random() * 2 - 1, y = Math.random() * 2 - 1, z = Math.random() * 2 - 1;
     const l = Math.hypot(x, y, z);
     if (l > 1 || l < 0.25) continue;
@@ -377,7 +381,7 @@ let lastInteraction = 0;
   canvas.addEventListener(ev, () => { lastInteraction = performance.now(); }, { passive: true }));
 function frame() {
   stepCamera();
-  if (performance.now() - lastInteraction > 2500 && pointers.size === 0 && !panMode) view.yaw += 0.0011;
+  if (performance.now() - lastInteraction > 2500 && pointers.size === 0 && !panMode) view.yaw += 0.0008;
   resize();
   updateMatrix();
   drawGizmo();
@@ -386,6 +390,7 @@ function frame() {
   gl.useProgram(prog);
   gl.uniformMatrix4fv(loc.uMVP, false, new Float32Array(mvp));
   gl.uniform1f(loc.uPR, Math.min(2, window.devicePixelRatio || 1));
+  gl.uniform1f(loc.uTime, performance.now() / 1000);
 
   const bind = (o) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, o.buffer);
