@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tattoo Artist — Custom Ink · Delhi NCR</title>
+<meta name="description" content="Custom tattoo artistry in Delhi NCR. Custom designs, cover-ups, fine line and blackwork. Every piece is one of one. Book your consultation on WhatsApp.">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0F'/%3E%3Cpath d='M32 10c-6 10-14 16-14 26 0 8 6 14 14 14s14-6 14-14c0-10-8-16-14-26z' fill='none' stroke='%23D6F224' stroke-width='2.4'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0D0D0F; color: #E8E8E4;
+    font-family: Epilogue, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .top { display: flex; align-items: center; gap: 12px;
+    max-width: 900px; margin: 0 auto; padding: 20px 22px; }
+  .mark { width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid #D6F224;
+    display: grid; place-items: center; color: #D6F224;
+    font-family: Syne, sans-serif; font-weight: 700; font-size: 15px; }
+  .nm { font-family: Syne, sans-serif; font-weight: 700; font-size: 18px; }
+  .sub { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #7A7A82; }
+  .cta { margin-left: auto; border: 1.5px solid #D6F224; color: #D6F224;
+    text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 8px 18px; border-radius: 8px; }
+  .cta:hover { background: #D6F224; color: #0D0D0F; }
+  main { max-width: 900px; margin: 0 auto; padding: 8px 22px 60px; }
+  .open { padding-block: 36px 24px; min-height: max(440px, calc(100svh - 130px));
+    align-content: center; display: grid; }
+  .kick { color: #D6F224; font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 14px; }
+  h1 { font-family: Syne, sans-serif; font-weight: 700;
+    font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; text-transform: uppercase;
+    letter-spacing: -.01em; margin-bottom: 16px; }
+  h1 em { font-style: normal; color: #D6F224; }
+  .lede { color: #9A9AA2; font-size: 18px; max-width: 50ch; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+    background: #D6F224; color: #0D0D0F; text-decoration: none;
+    font-weight: 700; padding: 14px 30px; border-radius: 8px;
+    transition: transform 100ms ease, filter 100ms ease; }
+  .cta-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  section { border-top: 1px solid #232328; margin-top: 48px; padding-top: 44px; }
+  h2 { font-family: Syne, sans-serif; font-weight: 700;
+    font-size: clamp(26px, 3.6vw, 38px); text-transform: uppercase; margin-bottom: 22px; }
+  .grid { list-style: none; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid li { border: 1px solid #232328; border-radius: 12px; padding: 20px 22px;
+    background: #161619; }
+  .grid b { display: block; margin-bottom: 4px; font-size: 17px; color: #D6F224; }
+  .grid span { color: #9A9AA2; font-size: 14.5px; }
+  .note { color: #7A7A82; font-size: 13.5px; margin-top: 22px; }
+  footer { border-top: 1px solid #232328; max-width: 900px; margin: 52px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: #7A7A82; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="mark" aria-hidden="true">INK</span>
+  <span><span class="nm">Custom Ink Studio</span><br><span class="sub">Tattoo artistry · Delhi NCR</span></span>
+  <a class="cta" href="https://wa.me/919876543210?text=Hi!%20I%27d%20like%20to%20discuss%20a%20tattoo%20design.">Consult</a>
+</div>
+<main>
+  <section class="open" aria-labelledby="h1">
+    <p class="kick">Custom tattoos · Delhi NCR</p>
+    <h1 id="h1">Your skin is<br>the <em>canvas.</em></h1>
+    <p class="lede">Every piece starts from your story. Custom designs drawn for your body —
+    not picked off a wall. Fine line, blackwork, geometric, cover-ups.</p>
+    <a class="cta-btn" href="https://wa.me/919876543210?text=Hi!%20I%27d%20like%20to%20book%20a%20consultation.">Book a consultation</a>
+  </section>
+  <section aria-labelledby="w-h">
+    <h2 id="w-h">What we do</h2>
+    <ul class="grid">
+      <li><b>Custom design</b><span>Drawn for your body — never repeated, never copied.</span></li>
+      <li><b>Cover-ups</b><span>Old work reimagined into something you're proud of.</span></li>
+      <li><b>Fine line</b><span>Delicate single-needle work for first-timers and minimalists.</span></li>
+      <li><b>Blackwork</b><span>Bold solid black — statements that age with you.</span></li>
+    </ul>
+  </section>
+  <section aria-labelledby="safety-h">
+    <h2 id="safety-h">Studio standards</h2>
+    <ul class="grid">
+      <li><b>Sterile</b><span>Single-use needles, hospital-grade autoclave, gloves changed per client.</span></li>
+      <li><b>Vegan inks</b><span>Premium pigments, no animal products, no compromises.</span></li>
+      <li><b>Aftercare</b><span>Detailed instructions and a free touch-up within 6 months.</span></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — confirmed with the artist before going live.</p>
+  <p>© 2026 · tattoo-studio.nanonetes.com</p>
+</footer>
+</body>
+</html>

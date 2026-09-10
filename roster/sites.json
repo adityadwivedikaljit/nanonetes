@@ -488,6 +488,14 @@
       "tagline": "Custom cakes · 100% eggless",
       "specialty": "Custom cakes · Bengaluru",
       "tier": "curated"
+    },
+    {
+      "slug": "tattoo-studio",
+      "sub": "tattoo-studio",
+      "name": "Custom Ink Studio",
+      "tagline": "Custom tattoos · Delhi NCR",
+      "specialty": "Tattoo artistry · Delhi NCR",
+      "tier": "curated"
     }
   ],
   "display": {
