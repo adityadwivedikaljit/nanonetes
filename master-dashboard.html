@@ -165,9 +165,14 @@
     setStatus(`${rows.length} leads loaded. Edits stage and priority inline; Save writes the whole CSV back to the file.`);
   }
 
+  // auto-load the deployed CSV so all leads are visible immediately (read-only)
+  fetch("/data/master-leads.csv").then(r => { if (r.ok) return r.text(); throw 0; })
+    .then(t => { loadData(t); setStatus("Read-only view of the deployed CSV — open the local copy to edit and save."); })
+    .catch(() => setStatus("Deployed CSV not reachable — open the local copy to edit."));
+
   $("file").addEventListener("change", async (e) => {
     const file = e.target.files[0]; if (!file) return;
-    handle = file; loadData(await file.text());
+    handle = file; loadData(await file.text()); $("save").disabled = false;
     if ("showSaveFilePicker" in window) {
       try {
         handle = await window.showSaveFilePicker({ suggestedName: "master-leads.csv",
