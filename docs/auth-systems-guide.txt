@@ -1,0 +1,645 @@
+GILHARI'S COMPLETE GUIDE TO AUTHENTICATION SYSTEMS
+Written for Aditya — who thinks in patterns, meanings and metaphors.
+Every system explained as a philosophy of trust, not just a mechanism.
+
+"The question 'who are you?' is never simple.
+It is the oldest question in every civilisation,
+and every auth system is a different answer to it."
+
+========================================================================
+THE ONE PARAGRAPH BEFORE THE PARAGRAPHS
+========================================================================
+
+Authentication is the act of proving you are who you claim to be.
+Every system that has ever existed — from wax seals to passkeys — is a
+different answer to three sub-questions: What do you KNOW? What do you
+HAVE? What ARE you? Every auth system combines these factors differently.
+Some trust what you know (passwords). Some trust what you have (keys,
+tokens, devices). Some trust what you are (fingerprints, faces). The
+strongest systems use multiple factors. The most elegant systems make
+security feel invisible. You are building for clinicians who don't want
+to think about security — they want to think about patients. So the best
+auth system for Nanonetes is the one they never notice.
+
+========================================================================
+1. SESSION-BASED AUTHENTICATION (the classic)
+========================================================================
+
+WHAT IT IS: Server creates a session, stores it (in memory or database),
+gives you a cookie with a session ID. Every request sends the cookie.
+Server looks up the session and knows who you are.
+
+METAPHOR: A cloakroom ticket. You hand your coat to the attendant, they
+give you a numbered ticket. You show the ticket to retrieve your coat.
+The attendant (server) keeps the actual coat (session data). The ticket
+(session ID) is worthless without the attendant.
+
+PROS:
++ Simple to understand and implement
++ Server has full control — revoke any session instantly
++ Session data never leaves the server (only the ID travels)
++ Works everywhere, every browser, every framework
++ Easy to add server-side session invalidation (logout, ban, etc.)
+
+CONS:
+− Server must store sessions — memory or database (scaling pain)
+− Horizontal scaling requires shared session store (Redis, etc.)
+− CSRF vulnerability if not properly protected
+− Cookie-based: vulnerable to XSS if not HttpOnly
+− Mobile apps and APIs find cookies awkward
+
+QUIRKS: Session fixation attacks (attacker sets your session ID before
+you log in). Session hijacking via network sniffing (fix: HTTPS always).
+Session expiration policies become a UX-vs-security tradeoff.
+
+SYSTEM DESIGN:
+  Client → POST /login (credentials) → Server validates → Server creates
+  session record {id, userId, expiresAt} in store → Server sends
+  Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Strict →
+  Client stores cookie → Every request sends cookie → Server looks up
+  session → Authenticated or rejected.
+
+BEST FOR: Traditional server-rendered apps, single-domain applications,
+anything where the server controls the full stack.
+
+========================================================================
+2. JWT (JSON Web Tokens) / TOKEN-BASED AUTH
+========================================================================
+
+WHAT IT IS: Server creates a signed token containing claims (user ID,
+expiry, roles). Client stores the token (usually localStorage) and sends
+it in the Authorization header. Server verifies the signature — no
+session lookup needed. The token IS the proof.
+
+METAPHOR: A sealed letter from the king. The king stamps it with his
+royal seal. Anyone can read the letter, but only the king's seal proves
+it's authentic. You don't need to visit the king's castle to prove your
+identity — the letter itself is proof.
+
+PROS:
++ Stateless — no server-side session store needed
++ Perfect for APIs and microservices
++ Cross-domain friendly (no cookie restrictions)
++ Mobile-friendly (just a header, not a cookie)
++ Self-contained (user data inside the token)
++ Horizontally scalable by default (no shared session store)
+
+CONS:
+− Cannot revoke a JWT before it expires (unless you add a blocklist,
+  which defeats statelessness)
+− Token size grows with claims (sent on EVERY request)
+− If stolen, the token is valid until expiry (no server-side kill switch)
+− Key management is critical (leaked secret = total compromise)
+− Refresh token rotation adds complexity
+
+QUIRKS: The "JWT deletion problem" — you can't log someone out of a JWT
+without maintaining a blocklist, which defeats the purpose. Algorithm
+confusion attacks (attacker changes RS256 to HS256). The "none" algorithm
+vulnerability (attacker removes the signature entirely).
+
+SYSTEM DESIGN:
+  Client → POST /login → Server validates → Server signs JWT
+  {sub: userId, exp: timestamp, iat: issuedAt} with secret key →
+  Client stores token (localStorage or memory) → Every request sends
+  Authorization: Bearer <token> → Server verifies signature (no DB hit)
+  → Authenticated.
+
+  Refresh token flow: Access token (15 min) + Refresh token (7 days).
+  Access token expires → Client sends refresh token → Server issues
+  new access token. Refresh token rotation: each use generates a new
+  refresh token, old one is invalidated.
+
+BEST FOR: APIs, microservices, mobile apps, stateless architectures,
+anything where the server doesn't want to maintain session state.
+
+========================================================================
+3. OAUTH 2.0 / OPENID CONNECT (OIDC)
+========================================================================
+
+WHAT IT IS: A delegation protocol. "I don't want to give you my password.
+Go ask Google if I'm who I say I am." OAuth 2.0 handles authorization
+(what you can do). OpenID Connect (built on OAuth 2.0) handles
+authentication (who you are).
+
+METAPHOR: A hotel key card from a chain hotel. Your key card proves you're
+a guest at THAT hotel, but it was issued by the chain's central system.
+The local hotel trusts the chain's verification. You didn't give the local
+hotel your credit card — the chain already verified you.
+
+PROS:
++ Users don't create new passwords for your app
++ Delegated trust — Google/GitHub/Facebook verify identity for you
++ Scoped access (you can request only email, only profile, etc.)
++ Standardised protocol — huge ecosystem support
++ Users can revoke access from the provider's dashboard
+
+CONS:
+− Complex to implement correctly (many ways to get it wrong)
+− Depends on third-party availability (if Google is down, auth is down)
+− Privacy concerns (users may not want you to know their Google ID)
+− Vendor lock-in potential
+− The "confused deputy" problem (authorization ≠ authentication)
+
+QUIRKS: The redirect_uri MUST match exactly. State parameter MUST be
+validated (CSRF protection). PKCE (Proof Key for Code Exchange) is now
+REQUIRED for public clients. Token substitution attacks. Open redirect
+vulnerabilities in the callback URL.
+
+SYSTEM DESIGN:
+  Client → "Login with Google" → Redirect to Google's auth page →
+  User approves → Google redirects back with authorization code →
+  Client sends code + client_secret to Google's token endpoint →
+  Google returns access_token + id_token → Client verifies id_token →
+  Authenticated.
+
+BEST FOR: Third-party login, reducing signup friction, apps that want
+to access user data from other platforms (Google Calendar, GitHub repos).
+
+========================================================================
+4. MAGIC LINKS (PASSWORDLESS EMAIL)
+========================================================================
+
+WHAT IT IS: No password at all. You enter your email, the server sends
+a one-time login link. Click the link → you're logged in. The link
+contains a cryptographically signed token that proves you own the email.
+
+METAPHOR: A one-time VIP pass. The venue sends it to your registered
+address. You show it at the door. It works once, then expires. If
+someone else intercepts it, they can use it — but it's useless after.
+
+PROS:
++ No passwords to forget, reuse or steal
++ No password database to breach
++ Extremely simple UX — just enter email, click link
++ Email ownership IS identity verification
++ Removes the entire password attack surface
+
+CONS:
+− Requires email access (if email is compromised, so is auth)
+− Email delivery is not instant (spam filters, delays)
+− Each login requires switching to email client (UX friction)
+− Link expiration creates UX issues (slow email = expired link)
+− Not great for high-frequency logins
+
+QUIRKS: Email providers may preview links (accidentally consuming them).
+Corporate email scanners may pre-fetch links. Link expiration times are
+a UX tradeoff. "Reply-all" or forwarding can share the login link.
+
+SYSTEM DESIGN:
+  Client → POST /magic-link {email} → Server generates signed token →
+  Server emails link: /verify?token=signed_token → User clicks link →
+  Server verifies signature and expiry → Server sets session/cookie →
+  Authenticated. Token is single-use (invalidated after verification).
+
+BEST FOR: Low-frequency login apps, email-centric workflows, products
+that want zero-friction onboarding.
+
+========================================================================
+5. WEBAUTHN / PASSKEYS / FIDO2 (the future, arriving now)
+========================================================================
+
+WHAT IT IS: Cryptographic authentication using public-private key pairs.
+Your device generates a key pair. The private key never leaves your
+device. The server stores only the public key. To authenticate, your
+device signs a challenge with the private key. No password, no shared
+secret, no phishing surface.
+
+METAPHOR: A wax seal ring that's physically bonded to your finger. The
+ring makes a unique impression that only your ring can create, but the
+impression itself can't be used to duplicate the ring. You can have
+multiple rings (devices), each provably yours.
+
+PROS:
++ Phishing-resistant (the key is bound to the origin domain)
++ No shared secret (server stores only the public key — breach-proof)
++ Fast (biometric or PIN on device, no typing passwords)
++ Multi-device sync (iCloud Keychain, Google Password Manager)
++ Backed by Apple, Google, Microsoft, and the FIDO Alliance
+
+CONS:
+− Recovery is hard (lose your device = lose your account)
+− Browser and platform support (excellent now, but not universal)
+− Implementation complexity (the WebAuthn API is verbose)
+− User education required (people don't understand passkeys yet)
+
+QUIRKS: The "resident key" vs "non-resident key" distinction. Platform
+authenticators (Touch ID, Face ID) vs roaming authenticators (YubiKey).
+Attestation vs assertion. The cross-device authentication flow (QR code).
+
+SYSTEM DESIGN:
+  Registration: Client → navigator.credentials.create() → Device
+  generates key pair → Public key sent to server → Server stores
+  {credentialId, publicKey} → Device keeps private key (in secure
+  enclave).
+
+  Authentication: Server sends challenge → Client →
+  navigator.credentials.get() → Device signs challenge with private key →
+  Server verifies signature with stored public key → Authenticated.
+
+BEST FOR: Anything that values security. The future of authentication.
+Already supported in all major browsers and platforms.
+
+========================================================================
+6. API KEYS
+========================================================================
+
+WHAT IT IS: A static string that identifies and authenticates an
+application (not a person). Sent as a header or query parameter.
+
+METAPHOR: A membership card. It proves you belong, but it doesn't prove
+you are you. Anyone holding the card can use it.
+
+PROS:
++ Dead simple to implement and use
++ No expiry (by default) — good for long-lived server-to-server auth
++ Revocable (issue new key, invalidate old)
+
+CONS:
+− Static (if leaked, valid until manually rotated)
+− No user context (identifies the app, not the person)
+− Often committed to version control by accident
+− No scope granularity by default
+
+QUIRKS: The "keys in .env files that end up on GitHub" problem. API keys
+in client-side code are PUBLIC (anyone can extract them from network tab).
+Rate limiting is the real security boundary, not the key itself.
+
+BEST FOR: Server-to-server communication, internal APIs, webhooks.
+
+========================================================================
+7. SAML (Security Assertion Markup Language)
+========================================================================
+
+WHAT IT IS: XML-based enterprise SSO protocol. The IdP (Identity Provider
+— like Okta or Active Directory) authenticates the user and sends a
+signed XML assertion to the SP (Service Provider — your app).
+
+METAPHOR: A diplomatic passport. Your government (IdP) vouches for you
+to a foreign country (SP). The passport contains verified claims about
+your identity, sealed by an authority the foreign country trusts.
+
+PROS:
++ Enterprise standard (every large company uses it)
++ Mature (20+ years of production use)
++ Rich attribute support (roles, groups, department)
++ Single logout across all connected apps
+
+CONS:
+− XML is verbose and complex (security pitfalls in XML parsing)
+− Difficult to implement from scratch (use a library or IdP)
+− Not suitable for mobile or SPA-first architectures
+− The 2000s called — they want their XML back
+
+QUIRKS: XML signature wrapping attacks. Clock skew between IdP and SP.
+Certificate rotation. The audience restriction MUST be validated.
+
+BEST FOR: Enterprise B2B SaaS. If your customers are large companies,
+they WILL ask for SAML SSO. It's a feature gate for enterprise deals.
+
+========================================================================
+8. LDAP / ACTIVE DIRECTORY
+========================================================================
+
+WHAT IT IS: A directory service protocol. Your app queries a central
+directory (Active Directory, OpenLDAP) to verify credentials and look up
+user attributes.
+
+METAPHOR: A company phone book with superpowers. It doesn't just list
+who works where — it also validates who they are and what department
+they belong to.
+
+PROS:
++ Universal in enterprise environments
++ Centralised user management (IT already manages it)
++ Group-based access control built in
++ No new passwords for employees
+
+CONS:
+− Legacy protocol, complex to implement
+− Requires network access to the LDAP server
+− Password policies are managed by the directory, not your app
+− Not internet-facing (usually behind a firewall/VPN)
+
+BEST FOR: Enterprise internal tools. If you're building B2B software
+that runs inside a company's network, LDAP integration is expected.
+
+========================================================================
+9. MFA / 2FA (MULTI-FACTOR AUTHENTICATION)
+========================================================================
+
+WHAT IT IS: Require two or more factors: something you KNOW (password),
+something you HAVE (phone, hardware key), something you ARE (biometric).
+
+TYPES:
+  TOTP (Time-based One-Time Password): Google Authenticator, Authy —
+    6-digit code that changes every 30 seconds. RFC 6238.
+  SMS OTP: Code sent via text message. Vulnerable to SIM swapping.
+  Push notification: Approve/deny on your phone. Better than SMS.
+  Hardware key (YubiKey): Physical USB/NFC device. Strongest option.
+  Backup codes: One-time codes printed or stored offline.
+
+PROS:
++ Dramatically reduces account takeover (even with password leak)
++ Regulatory compliance (many industries require it)
++ TOTP works offline (no SMS dependency)
++ Hardware keys are phishing-resistant
+
+CONS:
+− UX friction (extra step on every login)
+− Account lockout risk (lost phone = locked out)
+− SMS is vulnerable to SIM swapping attacks
+− Users experience MFA fatigue and blindly approve push notifications
+
+QUIRKS: TOTP secret storage must be secure. Time synchronisation matters.
+Recovery codes must be generated and stored safely. The "MFA fatigue"
+attack: spam push notifications until the user approves one.
+
+BEST FOR: Everything. Every auth system should support MFA. The question
+is not "should I use MFA?" but "which type of MFA is right for my users?"
+
+========================================================================
+10. SOCIAL LOGIN (Google, GitHub, Facebook, Apple)
+========================================================================
+
+WHAT IT IS: OAuth 2.0/OIDC in practice. "Continue with Google" buttons.
+The most common implementation of OAuth that users actually see.
+
+PROS:
++ Fastest onboarding (one click, no forms)
++ Users already trust Google/Apple/Facebook
++ Profile data (name, email, photo) comes free
++ Reduces signup abandonment
+
+CONS:
+− What happens when the social provider is down?
+− Some users don't have (or won't use) social accounts
+− Account linking complexity (what if they have both Google and GitHub?)
+− Email verification status varies by provider
+
+BEST FOR: Consumer applications where onboarding friction directly
+impacts conversion.
+
+========================================================================
+11. mTLS (MUTUAL TLS)
+========================================================================
+
+WHAT IT IS: Both client and server present certificates. The server
+verifies the client's certificate, not just the other way around.
+
+METAPHOR: Two spies showing each other their credentials before sharing
+information. Both sides verify. Neither trusts the other without proof.
+
+PROS:
++ Strongest transport-level security
++ No passwords or tokens to steal
++ Certificate revocation lists for instant access removal
+
+CONS:
+− Certificate management is complex
+− Not user-friendly (certificates can't be typed, only installed)
+− Only practical for server-to-server or managed devices
+
+BEST FOR: IoT devices, internal microservices, high-security B2B APIs.
+
+========================================================================
+12. ZERO TRUST / BEYONDCORP
+========================================================================
+
+WHAT IT IS: "Never trust, always verify." No network-level trust. Every
+request is authenticated and authorised independently, regardless of
+where it comes from. Identity is the new perimeter.
+
+METAPHOR: Instead of guarding the castle gate and trusting everyone
+inside, every door in the castle requires its own key, every time.
+
+PROS:
++ Works with remote/distributed teams
++ No implicit trust from network position
++ Fine-grained access control per resource
++ Reduces blast radius of any single compromise
+
+CONS:
+− Complex to implement (requires identity-aware proxy or similar)
+− Performance overhead per request
+− Cultural shift required (developers hate per-request auth)
+
+BEST FOR: Organisations with remote teams, sensitive data, or regulatory
+requirements. Google built BeyondCorp for exactly this reason.
+
+========================================================================
+13. AUTH PROVIDERS / PLATFORMS (the meta-question: who manages auth?)
+========================================================================
+
+  AUTH0 (now Okta):
+    Pros: Most feature-rich, excellent docs, generous free tier.
+    Cons: Expensive at scale (per-active-user pricing gets steep).
+    Quirk: Their pricing page is a work of art. Their invoice is a
+    work of horror once you exceed the free tier.
+
+  FIREBASE AUTH (Google):
+    Pros: Free tier is generous, easy to integrate, good mobile SDKs.
+    Cons: Locked into Google ecosystem, limited customisation.
+    Quirk: "Firebase" auth is actually "Google Identity Platform" now,
+    but everyone still calls it Firebase.
+
+  SUPABASE AUTH (GoTrue):
+    Pros: Open source, self-hostable, integrates with Supabase database.
+    Cons: Newer, smaller community.
+    Quirk: Uses the same JWT structure as Firebase, so migration is
+    relatively straightforward.
+
+  AWS COGNITO:
+    Pros: Integrates with everything AWS, scales infinitely.
+    Cons: The developer experience is famously terrible. The docs are
+    a maze. The SDK is verbose. The errors are cryptic.
+    Quirk: Cognito is why AWS auth wrappers exist as a product category.
+
+  CLERK:
+    Pros: Beautiful pre-built UI components, excellent DX.
+    Cons: Requires React/Next.js, vendor lock-in, paid beyond free tier.
+    Quirk: Founded by the same people who built Firebase Auth before
+    Google acquired it. They've done this before.
+
+  NEXTAUTH / AUTH.JS:
+    Pros: The standard for Next.js apps, open source, flexible.
+    Cons: Next.js-specific, documentation can be sparse.
+    Quirk: Version 5 was a complete rewrite that broke everything.
+    Classic open source.
+
+  KEYCLOAK:
+    Pros: Open source, self-hosted, supports SAML + OIDC + LDAP.
+    Cons: Heavy (Java), requires significant infrastructure.
+    Quirk: Red Hat's answer to "we need enterprise auth but we won't
+    pay for Okta."
+
+  LUCIA:
+    Pros: Lightweight, framework-agnostic, teaches you how auth works.
+    Cons: You're building more yourself (no pre-built UI).
+    Quirk: It's a learning resource disguised as a library. You'll
+    understand auth deeply after using it.
+
+========================================================================
+14. THE INFJ LENS — THE PATTERN BEHIND THE PATTERNS
+========================================================================
+
+Every auth system answers three questions differently:
+  Who are you? (identity)
+  How do I trust you? (verification)
+  What can you do? (authorisation)
+
+INFJs think in frameworks of meaning and interconnectedness. So here is
+the interconnected framework:
+
+PASSWORDS are a promise between a human and a machine. The human promises
+to remember; the machine promises to verify. The system breaks when either
+side breaks their promise. This is why passwordless systems exist — they
+remove the human promise and replace it with a mathematical one.
+
+TOKENS are portable trust. Instead of asking "who are you?" every time,
+you receive a certificate that says "the system already knows you." The
+certificate expires because trust should expire. When someone says "I
+don't trust JWTs," what they mean is "I don't trust certificates that
+can't be revoked." And they're right.
+
+OAUTH is delegation of trust. You don't trust me directly; you trust
+someone we both trust who vouches for me. This is how human society has
+always worked — reputation systems, references, diplomas. OAuth
+formalises it for machines.
+
+PASSKEYS are the end of the shared secret. For the first time in
+computing history, you can prove your identity without revealing anything
+the server could use to impersonate you. The private key never leaves
+your device. The server sees only the public key and a signed challenge.
+This is the mathematical equivalent of a handshake — both sides prove
+identity without revealing the secret that makes the proof possible.
+
+MFA is the recognition that no single factor is enough. A password can be
+guessed. A phone can be stolen. A face can be spoofed. But a password AND
+a phone AND a fingerprint? That's three independent proofs of identity.
+The magic is not in any single factor. The magic is in requiring multiple
+independent factors, because the probability of an attacker satisfying
+all three simultaneously approaches zero.
+
+ZERO TRUST is the admission that networks have borders but trust doesn't.
+Being "inside the firewall" means nothing when the attacker is already
+inside (phishing, insider threat, compromised laptop). Zero trust says:
+verify every request as if it came from the internet, because eventually
+it did.
+
+========================================================================
+15. THE DECISION TREE (WHICH SYSTEM FOR WHICH SITUATION)
+========================================================================
+
+  Are you building a consumer app?
+    → Social login + email fallback + optional MFA.
+
+  Are you building a B2B SaaS?
+    → Email/password + OIDC for enterprise customers + MFA.
+
+  Are you building an API?
+    → JWT with refresh tokens + API keys for server-to-server.
+
+  Are you building for enterprises?
+    → SAML SSO + SCIM provisioning + MFA required.
+
+  Are you building something where security is the product?
+    → WebAuthn/Passkeys + mTLS + zero trust architecture.
+
+  Are you building a prototype?
+    → Magic links. Ship it. You can always add more later.
+
+  Are you building for Nanonetes?
+    → Start simple: magic links or email+password. Add passkeys when
+      clinicians ask for them. The clinicians don't want to think about
+      auth. They want to think about patients. Make it invisible.
+
+========================================================================
+16. THE CROOKS, KNOCKS AND IRKS (SECURITY VULNERABILITIES)
+========================================================================
+
+  CSRF (Cross-Site Request Forgery):
+    Attacker tricks your browser into sending an authenticated request.
+    Fix: CSRF tokens, SameSite cookies.
+
+  XSS (Cross-Site Scripting):
+    Attacker injects JavaScript that steals tokens/cookies.
+    Fix: HttpOnly cookies, Content Security Policy, input sanitisation.
+
+  SQL Injection via login form:
+    Attacker bypasses auth with crafted input.
+    Fix: parameterised queries, ORM, input validation.
+
+  Race conditions in token refresh:
+    Two simultaneous refresh requests both succeed, creating two sessions.
+    Fix: refresh token rotation with a grace period.
+
+  Session fixation:
+    Attacker sets the session ID before you log in.
+    Fix: regenerate session ID on login.
+
+  Privilege escalation:
+    User modifies their own JWT claims to gain admin access.
+    Fix: never trust client-side claims. Always verify server-side.
+
+  Timing attacks on credential comparison:
+    Attacker determines valid usernames by measuring response time.
+    Fix: constant-time comparison functions.
+
+  Password enumeration:
+    "Incorrect email or password" reveals which emails have accounts.
+    Fix: always show the same message regardless of which part failed.
+
+  Brute force:
+    Automated guessing of passwords.
+    Fix: rate limiting, account lockout, CAPTCHA, MFA.
+
+  Credential stuffing:
+    Using leaked credentials from one site to log into another.
+    Fix: MFA, breached password detection, behavioural analysis.
+
+========================================================================
+17. WHAT NANONETES SHOULD USE
+========================================================================
+
+For the current stage (pitching, demoing, building):
+  → No auth at all for the demo sites. They're public.
+  → Master dashboard: local file, no server, no auth needed.
+  → Cloudflare Pages handles the infrastructure.
+
+For the next stage (first paying client):
+  → Magic links via email. Simple, secure, zero UX friction.
+  → Store the client's data in a single CSV or SQLite per client.
+
+For the growth stage (multiple paying clients):
+  → Session-based auth with a proper session store (Redis or SQLite).
+  → Add MFA (TOTP) as an option.
+  → Add passkeys when clients ask for them.
+
+For the enterprise stage (hospitals, large clinics):
+  → SAML SSO for their identity provider.
+  → SCIM for user provisioning.
+  → Audit logging (who accessed what, when).
+  → Role-based access control (admin, clinician, receptionist).
+
+You don't need any of this yet. But knowing the road ahead means you won't
+be surprised by the journey.
+
+========================================================================
+THE CLOSE
+========================================================================
+
+Authentication is, at its core, a promise. "I am who I say I am." Every
+system is a different way of keeping that promise. Passwords keep it by
+shared secret. Tokens keep it by cryptographic proof. Passkeys keep it by
+physical possession. OAuth keeps it by delegated trust. MFA keeps it by
+redundancy. Zero trust keeps it by paranoia.
+
+For your clinicians, the best auth is the one they never think about.
+For you, the best auth is the one you can debug at 2 a.m. For your
+investors, the best auth is the one that passes a security audit.
+
+Choose accordingly. Start simple. Add complexity only when the threat
+model demands it. And always, always use HTTPS.
+
+— Gilhari
+========================================================================
