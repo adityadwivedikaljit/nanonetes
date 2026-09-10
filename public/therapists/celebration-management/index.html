@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebration Management — Event Design & Production · New Delhi</title>
+<meta name="description" content="Celebration Management, New Delhi — intimate gatherings, milestone birthdays, anniversaries and corporate celebrations. Designed, planned and produced. Enquire on WhatsApp.">
+<meta name="theme-color" content="#1E1418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1418'/%3E%3Cpath d='M32 8c2 10 6 14 16 16-10 2-14 6-16 16-2-10-6-14-16-16 10-2 14-6 16-16z' fill='%23D9A05B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@9..144,300;9..144,400;9..144,600;1,9..144,300&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --plum: #1E1418; --velvet: #2A1C26; --champagne: #D9A05B;
+    --ink: #F0E4D8; --soft: #A08C92; --line: rgba(217,160,91,.22);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(50% 30% at 80% 0%, rgba(217,160,91,.06), transparent 70%),
+      var(--plum);
+    color: var(--ink);
+    font-family: Hind, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .ev-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 920px; margin: 0 auto; padding: 20px 22px;
+  }
+  .ev-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--champagne); display: grid; place-items: center;
+    color: var(--champagne); font-size: 17px;
+  }
+  .ev-nm { font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 400; }
+  .ev-rl { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+  .ev-bk { margin-left: auto; border: 1px solid var(--champagne); color: var(--champagne);
+    text-decoration: none; font-weight: 600; font-size: 13px; padding: 8px 18px; border-radius: 999px; }
+  .ev-bk:hover { background: var(--champagne); color: var(--plum); }
+  main { max-width: 920px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .ev-open {
+    padding-block: 34px 28px; min-height: max(460px, calc(100svh - 130px));
+    align-content: center; display: grid; gap: 6px;
+  }
+  .ev-kick { color: var(--champagne); font-size: 12px; letter-spacing: .22em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+  h1 {
+    font-family: Fraunces, Georgia, serif; font-weight: 300;
+    font-size: clamp(40px, 6vw, 72px); line-height: 1.08; margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--champagne); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 50ch; }
+  .ev-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--champagne); color: var(--plum); text-decoration: none;
+    font-weight: 600; padding: 13px 28px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .ev-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  section { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--champagne); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 20px; }
+  h2 em { font-style: italic; color: var(--champagne); }
+
+  .events { list-style: none; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  @container sec (max-width: 560px) { .events { grid-template-columns: 1fr; } }
+  .events li { border: 1px solid rgba(217,160,91,.24); border-radius: 12px;
+    padding: 18px 22px; background: rgba(217,160,91,.04); }
+  .events b { font-family: Fraunces, Georgia, serif; font-weight: 400;
+    font-size: 20px; display: block; margin-bottom: 3px; }
+  .events span { color: var(--soft); font-size: 14.5px; }
+
+  .steps { list-style: none; display: grid; gap: 18px; max-width: 60ch; counter-reset: how; }
+  .steps li { counter-increment: how; padding-left: 54px; position: relative; }
+  .steps li::before { content: counter(how, decimal-leading-zero); position: absolute;
+    left: 0; top: 2px; font-family: Fraunces, Georgia, serif; font-size: 19px;
+    color: var(--champagne); }
+  .steps b { display: block; margin-bottom: 2px; font-size: 17px; }
+  .steps p { color: var(--soft); font-size: 15px; }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 920px;
+    margin: 52px auto 0; padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="ev-top">
+  <span class="ev-mark" aria-hidden="true">✦</span>
+  <span>
+    <span class="ev-nm">Celebration Management</span><br>
+    <span class="ev-rl">Event design &amp; production · New Delhi</span>
+  </span>
+  <a class="ev-bk" href="https://wa.me/919311636123?text=Hi!%20I%27d%20like%20to%20plan%20a%20celebration.">Enquire</a>
+</div>
+
+<main>
+  <section class="ev-open" aria-labelledby="open-h">
+    <p class="ev-kick">Event design &amp; production · New Delhi</p>
+    <h1 id="open-h">The party you'll<br><em>actually remember.</em></h1>
+    <p class="open-lede">Celebration Management designs, plans and produces intimate
+    gatherings, milestone birthdays, anniversaries and corporate celebrations across
+    Delhi NCR. You bring the reason. We build the moment.</p>
+    <a class="ev-cta" href="https://wa.me/919311636123?text=Hi!%20I%27d%20like%20to%20plan%20a%20celebration.">Start planning</a>
+  </section>
+
+  <section aria-labelledby="what-h">
+    <p class="sec-label">What we produce</p>
+    <h2 id="what-h">Every milestone deserves a <em>stage</em></h2>
+    <ul class="events">
+      <li><b>Milestone Birthdays</b><span>30th, 40th, 50th — the ones that matter. Themed decor, catering, entertainment, photography.</span></li>
+      <li><b>Anniversaries</b><span>Recreate the first date or design something entirely new. Private, intimate, unforgettable.</span></li>
+      <li><b>Baby Showers &amp; Namkaran</b><span>Warm, personal gatherings that honour the newest member of the family.</span></li>
+      <li><b>Corporate Celebrations</b><span>Team milestones, product launches, office parties — professional, polished, on time.</span></li>
+      <li><b>Festival Parties</b><span>Diwali, Holi, Christmas — themed celebrations that bring people together.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <p class="sec-label">How it works</p>
+    <h2 id="how-h">Three steps to a <em>celebration</em></h2>
+    <ol class="steps">
+      <li><b>The conversation</b><p>We meet, we listen, we understand what the celebration means to you — the people, the feeling, the vibe.</p></li>
+      <li><b>The design</b><p>We propose a theme, a venue, a menu, and a timeline. You approve, we adjust, you approve again.</p></li>
+      <li><b>The production</b><p>Decor, catering, entertainment, photography — managed by us, experienced by you. You show up and enjoy.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <p class="sec-label">Why us</p>
+    <h2 id="why-h">You enjoy. <em>We handle everything.</em></h2>
+    <p class="ev-open" style="color:var(--soft); max-width:58ch; font-size:15.5px;">
+    Most event managers coordinate vendors. We design experiences. The difference
+    shows in the details — the lighting that makes everyone look good, the music
+    that fills the pauses, the timing that means nobody waits. A celebration is
+    not a to-do list. It's a memory in the making.</p>
+    <a class="ev-cta" href="https://wa.me/919311636123?text=Hi!%20Let%27s%20plan%20something%20special.">Start planning</a>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — services, packages and
+  photographs are confirmed with Celebration Management before going live.</p>
+  <p>© 2026 · celebration-management.nanonetes.com</p>
+</footer>
+</body>
+</html>

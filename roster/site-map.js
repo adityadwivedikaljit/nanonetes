@@ -67,4 +67,5 @@ export const SITES = {
   "movement-pilates": "movement-pilates",
   "the-dental-studio": "the-dental-studio",
   "udayan-mental-health": "udayan-mental-health",
+  "celebration-management": "celebration-management",
 };

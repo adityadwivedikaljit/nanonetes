@@ -536,6 +536,14 @@
       "tagline": "Psychiatry · confidential care",
       "specialty": "Psychiatry · Greater Kailash, New Delhi",
       "tier": "curated"
+    },
+    {
+      "slug": "celebration-management",
+      "sub": "celebration-management",
+      "name": "Celebration Management",
+      "tagline": "Event design & production",
+      "specialty": "Celebrations & events · New Delhi",
+      "tier": "curated"
     }
   ],
   "display": {
