@@ -235,14 +235,14 @@ function buildEdges(networkKey) {
   const members = Object.keys(REGIONS).filter((id) => REGIONS[id].networks.includes(networkKey));
   const color = NETWORK_COLORS[networkKey];
   const lines = [];
-  const SEG = 14;
+  const SEG = 20;
   for (let i = 0; i < members.length; i++) {
     for (let j = i + 1; j < members.length; j++) {
       const a = REGIONS[members[i]].coords, b = REGIONS[members[j]].coords;
       for (let s = 0; s < SEG; s++) {
         const t0 = s / SEG, t1 = (s + 1) / SEG;
         const L = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
-          .map((v) => v * (1 + 0.4 * Math.sin(Math.PI * t)));
+          .map((v) => v * (1 + 0.55 * Math.sin(Math.PI * t)));
         lines.push(...V(L(t0), color, 0.38, 1.4), ...V(L(t1), color, 0.38, 1.4));
       }
     }
