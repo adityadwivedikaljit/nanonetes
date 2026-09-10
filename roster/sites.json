@@ -456,6 +456,14 @@
       "tagline": "Premium home tutoring",
       "specialty": "Tutoring · South Delhi",
       "tier": "curated"
+    },
+    {
+      "slug": "deluxe-pet",
+      "sub": "deluxe-pet",
+      "name": "Deluxe Pet Store & Grooming Parlour",
+      "tagline": "The calm-pet promise",
+      "specialty": "Pet grooming · Palam Vihar, Gurgaon",
+      "tier": "curated"
     }
   ],
   "display": {
