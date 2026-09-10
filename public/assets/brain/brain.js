@@ -113,27 +113,49 @@ function cortexDeform(x, y, z) {
   if (z > 0.15 && Math.abs(x) < 0.09) z -= 0.09 * (1 - Math.abs(x) / 0.09);
   return [x, y, z];
 }
-function buildCortex() {
-  const LON = 88, LAT = 56, pts = [], lines = [];
+function hemisphereDeform(x, y, z) {
+  // base ellipsoid — lateral 0.70, anterior-posterior 1.0, vertical 0.60
+  x *= 0.70; z *= 0.60;
+  // temporal lobe: lateral bulge, low and central
+  const tb = Math.exp(-Math.pow((y + 0.28) / 0.26, 2)) * Math.exp(-Math.pow((z + 0.12) / 0.34, 2));
+  x *= 1 + 0.38 * tb; z -= 0.10 * tb;
+  // frontal taper
+  if (y > 0.42) { const k = (y - 0.42) / 0.58; x *= 1 - 0.16 * k; z *= 1 - 0.06 * k; }
+  // occipital taper
+  if (y < -0.5) { const k = (-y - 0.5) / 0.5; x *= 1 - 0.10 * k; }
+  // flat-ish base
+  if (z < -0.26) z = -0.26 + (z + 0.26) * 0.45;
+  // gyri folds — layered ripple reads as cortical texture
+  const rr = 1 + 0.05 * Math.sin(13 * Math.atan2(z + 0.1, y) + 2.2 * Math.sin(7 * x * 3))
+               + 0.03 * Math.sin(9 * z * 3 + y * 6);
+  return [x * rr, y * rr, z * rr];
+}
+function buildHemisphere(side) {
+  const LON = 64, LAT = 44, pts = [], lines = [];
   const grid = [];
+  const GAP = 0.045; // interhemispheric gap half-width
   for (let i = 0; i <= LAT; i++) {
     grid[i] = [];
-    const v = (i / LAT) * Math.PI;
+    const v = (i / LAT) * Math.PI; // pole +y (frontal) → -y (occipital)
     for (let j = 0; j <= LON; j++) {
-      const u = (j / LON) * Math.PI * 2;
-      let x = Math.sin(v) * Math.cos(u), y = Math.cos(v), z = Math.sin(v) * Math.sin(u);
-      const ripple = 1 + 0.022 * Math.sin(9 * u + 3 * Math.sin(v * 6)) + 0.018 * Math.sin(5 * v);
-      [x, y, z] = cortexDeform(x * ripple, y * ripple, z * ripple);
-      const shade = Math.min(0.85, 0.34 + 0.3 * (z * 0.5 + 0.5) + 0.08 * Math.sin(u * 11));
+      const u = (j / LON) * Math.PI; // half revolution: lateral 0 → 1 → 0, height +z → -z
+      let x = Math.sin(v) * Math.sin(u);      // lateral, ≥ 0
+      let y = Math.cos(v);                     // anterior → posterior
+      let z = Math.sin(v) * Math.cos(u);       // superior → inferior
+      // medial flat wall — every hemisphere keeps a flat inner face
+      x = Math.max(x, 0.05);
+      [x, y, z] = hemisphereDeform(x, y, z);
+      x = side * (x + GAP);
+      const shade = Math.min(1, 0.38 + 0.55 * (z * 0.5 + 0.5) + 0.1 * Math.sin(u * 9));
       grid[i][j] = { p: [x, y, z], a: shade };
     }
   }
   for (let i = 0; i <= LAT; i++) for (let j = 0; j <= LON; j++) {
     const g = grid[i][j];
-    pts.push(...V(g.p, "#EDEDE8", 0.2 + 0.62 * g.a, 2.4));
+    pts.push(...V(g.p, "#EDEDE8", 0.4 + 0.5 * g.a, 2.8));
     if (j < LON && i < LAT) {
-      lines.push(...V(g.p, "#EDEDE8", 0.13, 1), ...V(grid[i][j + 1].p, "#EDEDE8", 0.13, 1));
-      lines.push(...V(g.p, "#EDEDE8", 0.115, 1), ...V(grid[i + 1][j].p, "#EDEDE8", 0.115, 1));
+      lines.push(...V(g.p, "#EDEDE8", 0.22, 1), ...V(grid[i][j + 1].p, "#EDEDE8", 0.22, 1));
+      lines.push(...V(g.p, "#EDEDE8", 0.2, 1), ...V(grid[i + 1][j].p, "#EDEDE8", 0.2, 1));
     }
   }
   addObject(pts, gl.POINTS);
@@ -142,28 +164,29 @@ function buildCortex() {
 function buildCerebellum() {
   const pts = [];
   let made = 0;
-  while (made < 1600) {
+  while (made < 2400) {
     let x = Math.random() * 2 - 1, y = Math.random() * 2 - 1, z = Math.random() * 2 - 1;
     const l = Math.hypot(x, y, z);
-    if (l > 1 || l < 0.3) continue;
+    if (l > 1 || l < 0.25) continue;
     x /= l; y /= l; z /= l;
-    const py = -0.56 + y * 0.3;
-    const striate = 0.35 + 0.4 * Math.abs(Math.sin(py * 34));
-    pts.push(...V([x * 0.5, py, -0.34 + z * 0.24], "#EDEDE8", 0.1 + 0.45 * striate, 2.1));
+    const py = -0.52 + y * 0.30;
+    const folia = 0.3 + 0.45 * Math.abs(Math.sin(py * 38));
+    pts.push(...V([x * 0.52, py, -0.40 + z * 0.24], "#EDEDE8", 0.12 + 0.5 * folia, 2.1));
     made++;
   }
   addObject(pts, gl.POINTS);
 }
 function buildBrainstem() {
   const pts = [];
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 500; i++) {
     const t = Math.random(), a = Math.random() * Math.PI * 2;
-    const r = 0.085 + Math.random() * 0.05;
-    pts.push(...V([Math.cos(a) * r, 0.08 - t * 0.42, -0.12 - t * 0.58 + Math.sin(a) * r * 0.8], "#EDEDE8", 0.4, 1.8));
+    const r = 0.075 + Math.random() * 0.045;
+    pts.push(...V([Math.cos(a) * r, 0.05 - t * 0.40, -0.10 - t * 0.55 + Math.sin(a) * r * 0.8], "#EDEDE8", 0.45, 1.8));
   }
   addObject(pts, gl.POINTS);
 }
-buildCortex();
+buildHemisphere(1);   // right
+buildHemisphere(-1);  // left
 buildCerebellum();
 buildBrainstem();
 
@@ -188,11 +211,14 @@ function refreshNodeColors() {
   const verts = [], halos = [];
   for (const id of Object.keys(REGIONS)) {
     const r = REGIONS[id];
+    const c = r.coords;
+    const len = Math.hypot(c[0], c[1], c[2]) || 1;
+    const pulled = c.map(v => v * (len > 0.74 ? 0.74 / len : 1)); // keep beacons on/near the shell
     const color = NETWORK_COLORS[r.networks[0]] || "#FFFFFF";
-    const inNet = !activeNetwork || r.networks.includes(activeNetwork);
+    const inN = !activeNetwork || r.networks.includes(activeNetwork);
     const focus = id === selectedId || id === hoverId;
-    verts.push(...V(r.coords, color, (inNet ? 1 : 0.12) * (focus ? 1 : 0.9), focus ? 15 : 10.5));
-    halos.push(...V(r.coords, color, inNet ? 0.26 : 0.04, focus ? 34 : 26));
+    verts.push(...V(pulled, color, (inN ? 1 : 0.12) * (focus ? 1 : 0.9), focus ? 15 : 10.5));
+    halos.push(...V(pulled, color, inN ? 0.26 : 0.04, focus ? 34 : 26));
   }
   gl.bindBuffer(gl.ARRAY_BUFFER, nodeObject.buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
