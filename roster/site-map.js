@@ -65,4 +65,6 @@ export const SITES = {
   "iza-setia": "iza-setia",
   "dr-ranjan-upadhyay": "dr-ranjan-upadhyay",
   "movement-pilates": "movement-pilates",
+  "the-dental-studio": "the-dental-studio",
+  "udayan-mental-health": "udayan-mental-health",
 };

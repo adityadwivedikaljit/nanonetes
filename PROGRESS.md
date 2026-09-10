@@ -5,8 +5,14 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## QUEUE
+NEW: the-dental-studio — DONE (full-craft; dental clinic, mist/teal/seafoam, Fraunces+Figtree)
+NEW: udayan-mental-health — DONE (full-craft; psychiatry, ground/leaf, Source Serif+Schibsted Grotesk)
+## QUEUE
 NEW: dr-ranjan-upadhyay — DONE (full-craft; dermatologist, ice/deep-blue, Cardo+Fira Sans)
 NEW: movement-pilates — DONE (full-craft; pilates studio, bone/cocoa/sage, Lora+Work Sans)
+## QUEUE
+NEW: the-dental-studio — DONE (full-craft; dental clinic, mist/teal/seafoam, Fraunces+Figtree)
+NEW: udayan-mental-health — DONE (full-craft; psychiatry, ground/leaf, Source Serif+Schibsted Grotesk)
 ## QUEUE
 25c: grace-by-priyanka — DONE (full-craft, identity confirmed via IG link: Priyanka Diwaker, Delhi/Kanpur MUA, 5.0-rated — "grace notes": porcelain/mauve/sage, Newsreader+Hanken Grotesk, arch portrait figure)
 25b: magic-dust-by-anukriti — DONE (full-craft, identity confirmed: Anukriti Sachdeva, 7+ yrs, 500+ brides, Rent It Studio Delhi, travels globally, Nov-Dec 26 filling/2027 open — "noir atelier + drift dust": noir/champagne/rose, Playfair+Albert Sans) (instagram CSV, leads 25-100 — 1-24 exist as generator previews)

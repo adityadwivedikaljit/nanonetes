@@ -520,6 +520,22 @@
       "tagline": "Reformer & mat Pilates",
       "specialty": "Pilates studio · Delhi NCR",
       "tier": "curated"
+    },
+    {
+      "slug": "the-dental-studio",
+      "sub": "the-dental-studio",
+      "name": "The Dental Studio",
+      "tagline": "Gentle dentistry",
+      "specialty": "Dental care · Saket, New Delhi",
+      "tier": "curated"
+    },
+    {
+      "slug": "udayan-mental-health",
+      "sub": "udayan-mental-health",
+      "name": "Udayan Mental Health",
+      "tagline": "Psychiatry · confidential care",
+      "specialty": "Psychiatry · Greater Kailash, New Delhi",
+      "tier": "curated"
     }
   ],
   "display": {

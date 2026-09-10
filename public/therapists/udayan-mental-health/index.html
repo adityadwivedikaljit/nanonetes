@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Udayan Mental Health — Psychiatry · Greater Kailash, New Delhi</title>
+<meta name="description" content="Udayan Mental Health — psychiatry and mental health care in Greater Kailash, New Delhi. Evidence-based treatment for depression, anxiety, ADHD and more. Confidential. Book on WhatsApp.">
+<meta name="theme-color" content="#1A2820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A2820'/%3E%3Cpath d='M32 10c8 6 14 14 14 22 0 8-6 14-14 14s-14-6-14-14c0-8 6-16 14-22z' fill='none' stroke='%238BC49F' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%238BC49F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@8..60,400;8..60,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --ground: #1A2820; --card: #212E28; --leaf: #8BC49F;
+    --ink: #E4EEE8; --soft: #8FA89A; --line: rgba(139,196,159,.18);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(50% 30% at 80% 0%, rgba(139,196,159,.06), transparent 70%),
+      var(--ground);
+    color: var(--ink);
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .mh-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 880px; margin: 0 auto; padding: 20px 22px;
+  }
+  .mh-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--leaf); display: grid; place-items: center;
+    color: var(--leaf); font-size: 18px;
+  }
+  .mh-nm { font-family: "Source Serif 4", Georgia, serif; font-size: 20px; font-weight: 600; }
+  .mh-rl { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  .mh-book { margin-left: auto; border: 1px solid var(--leaf); color: var(--leaf);
+    text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 8px 18px; border-radius: 999px; }
+  .mh-book:hover { background: var(--leaf); color: var(--ground); }
+  main { max-width: 880px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .mh-open {
+    padding-block: 34px 28px; min-height: max(460px, calc(100svh - 130px));
+    align-content: center; display: grid; gap: 6px;
+  }
+  .mh-kick { color: var(--leaf); font-size: 12.5px; letter-spacing: .22em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+  h1 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: clamp(36px, 5.6vw, 60px); line-height: 1.12; margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--leaf); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 50ch; }
+  .mh-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--leaf); color: var(--ground); text-decoration: none;
+    font-weight: 600; padding: 13px 28px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .mh-cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+  section { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--leaf); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 20px; }
+  h2 em { font-style: italic; color: var(--leaf); }
+
+  .conditions { list-style: none; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  @container sec (max-width: 560px) { .conditions { grid-template-columns: 1fr; } }
+  .conditions li {
+    border: 1px solid rgba(139,196,159,.2); border-radius: 12px;
+    padding: 16px 20px; background: rgba(139,196,159,.05);
+  }
+  .conditions b { font-size: 16.5px; display: block; margin-bottom: 3px; }
+  .conditions span { color: var(--soft); font-size: 14px; }
+
+  .approach { color: var(--soft); max-width: 58ch; font-size: 15.5px; }
+  .approach strong { color: var(--ink); }
+  .confidential {
+    margin-top: 26px; padding: 16px 20px; border-radius: 10px;
+    border-left: 3px solid var(--leaf);
+    font-size: 14px; color: var(--soft);
+    background: rgba(139,196,159,.05);
+  }
+  .confidential strong { color: var(--leaf); }
+  footer {
+    border-top: 1px solid var(--line); max-width: 880px;
+    margin: 52px auto 0; padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="mh-top">
+  <span class="mh-mark" aria-hidden="true">🌿</span>
+  <span>
+    <span class="mh-nm">Udayan Mental Health</span><br>
+    <span class="mh-rl">Psychiatry · Greater Kailash, New Delhi</span>
+  </span>
+  <a class="mh-book" href="https://wa.me/919873457828?text=Hi!%20I%27d%20like%20to%20book%20a%20consultation.">Book</a>
+</div>
+
+<main>
+  <section class="mh-open" aria-labelledby="open-h">
+    <p class="mh-kick">Psychiatry · Greater Kailash Enclave 1 · New Delhi</p>
+    <h1 id="open-h">Feeling better starts with<br><em>being heard.</em></h1>
+    <p class="open-lede">Psychiatric care that treats you as a person, not a diagnosis.
+    Evidence-based medication when needed, therapy when it helps, and always —
+    someone who listens first.</p>
+    <a class="mh-cta" href="https://wa.me/919873457828?text=Hi!%20I%27d%20like%20to%20book%20a%20psychiatric%20consultation.">Book a consultation</a>
+  </section>
+
+  <section aria-labelledby="cond-h">
+    <p class="sec-label">What we treat</p>
+    <h2 id="cond-h">Conditions we support</h2>
+    <ul class="conditions">
+      <li><b>Depression</b><span>Persistent low mood, loss of interest, hopelessness — treatable with the right support.</span></li>
+      <li><b>Anxiety disorders</b><span>Generalised anxiety, panic attacks, social anxiety — you don't have to white-knuckle through it.</span></li>
+      <li><b>ADHD</b><span>Attention, focus and impulsivity — diagnosed properly and managed effectively.</span></li>
+      <li><b>Bipolar disorder</b><span>Mood stabilisation with a plan that includes you, not just your prescription.</span></li>
+      <li><b>Sleep disorders</b><span>When sleep won't come or won't stay — medical evaluation and treatment.</span></li>
+      <li><b>Addiction</b><span>Alcohol, substances, behavioural — judgment-free support for recovery.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="approach-h">
+    <p class="sec-label">The approach</p>
+    <h2 id="approach-h">Medicine <em>and</em> meaning</h2>
+    <p class="approach">Psychiatry works best when <strong>medication and understanding
+    work together.</strong> Medication can correct the chemistry; therapy can reframe the
+    thinking; and both work better when the person feels heard. That's the approach here —
+    <strong>thorough assessment, honest conversation, and a treatment plan you actually
+    understand.</strong></p>
+    <p class="approach">Follow-ups are scheduled, not rushed. Adjustments are explained.
+    You will never feel like a prescription number.</p>
+  </section>
+
+  <div class="confidential">
+    <strong>Confidential.</strong> Everything discussed in a psychiatric consultation is
+    protected by doctor-patient confidentiality. Nothing is shared without your consent.
+  </div>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — confirmed with
+  Udayan Mental Health before going live.</p>
+  <p>© 2026 · udayan-mental-health.nanonetes.com</p>
+</footer>
+</body>
+</html>
