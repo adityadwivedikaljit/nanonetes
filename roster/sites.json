@@ -432,6 +432,14 @@
       "tagline": "The neighbourhood grooming lounge",
       "specialty": "Unisex salon · CR Park, South Delhi",
       "tier": "curated"
+    },
+    {
+      "slug": "martina-wu-salon",
+      "sub": "martina-wu-salon",
+      "name": "Martina Wu Salon",
+      "tagline": "Where Delhi gets its dream hair",
+      "specialty": "Hair studio · Malviya Nagar & Defence Colony",
+      "tier": "curated"
     }
   ],
   "display": {

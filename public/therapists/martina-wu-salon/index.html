@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martina Wu Salon — Where Delhi Gets Its Dream Hair · 15 Years</title>
+<meta name="description" content="Martina Wu Salon — luxury hair studio in South Delhi for 15 years. Cuts, colour and treatments with AVEDA, KEUNE, Schwarzkopf and L'Oréal. Malviya Nagar & Defence Colony. Book on WhatsApp.">
+<meta name="theme-color" content="#F7F1E8">
+<meta property="og:title" content="Martina Wu Salon — Where Delhi Gets Its Dream Hair">
+<meta property="og:description" content="15 years. Two studios in South Delhi. AVEDA, KEUNE, Schwarzkopf, L'Oréal. Simply, purely, detailed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1E16'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23B26B3F'%3EMW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --ivory: #F7F1E8; --espresso: #2A1E16; --copper: #B26B3F;
+    --ink: #2C211A; --soft: #8A7666; --line: #E0D3C2;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ivory: #1A1410; --espresso: #F0E2D2; --copper: #D08A52;
+      --ink: #F2E9DE; --soft: #A8917D; --line: #3A2C20;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ivory); color: var(--ink);
+    font-family: Onest, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .mw-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1020px; margin: 0 auto; padding: 20px 22px;
+  }
+  .mw-mark {
+    width: 46px; height: 46px; border-radius: 4px;
+    background: var(--espresso); color: var(--ivory);
+    display: grid; place-items: center;
+    font-family: Cardo, Georgia, serif; font-size: 17px; letter-spacing: .05em;
+  }
+  .mw-name { font-family: Cardo, Georgia, serif; font-size: 20px; }
+  .mw-role { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  .mw-book {
+    margin-left: auto; border: 1px solid var(--copper); color: var(--copper);
+    text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 3px;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .mw-book:hover { background: var(--copper); color: var(--ivory); }
+  main { max-width: 1020px; margin: 0 auto; padding: 6px 22px 64px; }
+
+  .hair-open {
+    padding-block: 30px 36px; min-height: max(480px, calc(100svh - 130px));
+    align-content: center; display: grid; gap: 8px;
+    container-type: inline-size; container-name: open;
+  }
+  .cut-line { font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--copper); font-weight: 600; }
+  h1 {
+    font-family: Cardo, Georgia, serif; font-weight: 700;
+    font-size: clamp(40px, 6vw, 70px); line-height: 1.06; margin: 14px 0 16px;
+  }
+  h1 em { font-style: italic; color: var(--copper); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 50ch; }
+  .open-book {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; justify-self: start;
+    background: var(--espresso); color: var(--ivory); text-decoration: none;
+    font-weight: 600; padding: 13px 28px; border-radius: 3px;
+    transition: filter 120ms ease, transform 120ms ease;
+  }
+  .open-book:hover { transform: translateY(-2px); filter: brightness(1.15); }
+
+  .house-facts {
+    display: flex; flex-wrap: wrap; gap: 12px 44px; margin-top: 30px;
+    border-top: 1px solid var(--line); padding-top: 20px;
+  }
+  .house-facts div b { font-family: Cardo, Georgia, serif; font-size: 26px; display: block; color: var(--ink); }
+  .house-facts div span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+
+  section { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 44px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--copper); font-weight: 600; margin-bottom: 10px; }
+  h2 { font-family: Cardo, Georgia, serif; font-weight: 700;
+    font-size: clamp(27px, 3.6vw, 38px); margin-bottom: 22px; }
+  h2 em { font-style: italic; color: var(--copper); }
+
+  .services { list-style: none; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .services li { border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; }
+  .services b { font-family: Cardo, Georgia, serif; font-size: 19px; display: block; margin-bottom: 3px; }
+  .services span { color: var(--soft); font-size: 14px; }
+  .services .brand { display: inline-block; margin-top: 12px; font-size: 11px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--copper); }
+
+  .philosophy {
+    font-family: Cardo, Georgia, serif; font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.4; max-width: 24ch; margin-bottom: 14px;
+  }
+  .philosophy em { font-style: italic; color: var(--copper); }
+  .phil-note { color: var(--soft); max-width: 56ch; }
+
+  .studios { list-style: none; display: grid; gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .studios li { padding: 18px 20px; border: 1px solid var(--line); }
+  .studios b { font-family: Cardo, Georgia, serif; font-size: 18px; display: block; }
+  .studios span { color: var(--soft); font-size: 14px; }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 1020px; margin: 54px auto 0;
+    padding: 22px; font-size: 13px; color: var(--soft);
+  }
+  footer a { color: var(--copper); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<header class="mw-top">
+  <span class="mw-mark" aria-hidden="true">MW</span>
+  <span>
+    <span class="mw-name">Martina Wu Salon</span><br>
+    <span class="mw-role">Hair studio · Malviya Nagar &amp; Defence Colony</span>
+  </span>
+  <a class="mw-book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment%20at%20Martina%20Wu%20Salon.">Book</a>
+</header>
+
+<main>
+  <section class="hair-open" aria-labelledby="open-h">
+    <p class="cut-line">Est. 2011 · South Delhi · 173K community</p>
+    <h1 id="open-h">Where Delhi gets<br>its <em>dream hair.</em></h1>
+    <p class="open-lede">Fifteen years of cuts, colour and care from Martina Wu's chairs —
+    with AVEDA, KEUNE, Schwarzkopf and L'Oréal on the shelf, and a philosophy you can
+    read in every result: simply, purely, detailed.</p>
+    <div class="house-facts">
+      <div><b>15</b><span>years in South Delhi</span></div>
+      <div><b>2</b><span>studios — Malviya Nagar &amp; Defence Colony</span></div>
+      <div><b>173K</b><span>community on Instagram</span></div>
+    </div>
+    <a class="open-book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment%20at%20Martina%20Wu%20Salon.">Book your chair</a>
+  </section>
+
+  <section aria-labelledby="svc-h">
+    <p class="sec-label">Services</p>
+    <h2 id="svc-h">Cut. Colour. Care.</h2>
+    <ul class="services">
+      <li><b>Cut &amp; style</b><span>Precision cuts built around your hair's natural fall — from ₹499.</span></li>
+      <li><b>Colour</b><span>Gloss, global, highlights and bespoke colour work.</span><span class="brand">Schwarzkopf · L'Oréal</span></li>
+      <li><b>Spa &amp; treatments</b><span>Repair, smoothness and scalp care with AVEDA and KEUNE rituals.</span><span class="brand">AVEDA · KEUNE</span></li>
+      <li><b>Bridal &amp; occasion</b><span>Hair styling and makeup for the days that get photographed forever.</span><span class="brand">By consultation</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="phi-h">
+    <p class="sec-label">The philosophy</p>
+    <h2 class="philosophy" id="phi-h">"Simply, purely, <em>detailed."</em></h2>
+    <p class="phil-note">That's how the studio was designed, and how every appointment runs.
+    No upselling between wash and finish — just healthy, bouncy hair and a cut that grows
+    out as well as it starts.</p>
+  </section>
+
+  <section aria-labelledby="stu-h">
+    <p class="sec-label">Two studios</p>
+    <h2 id="stu-h">Find your chair</h2>
+    <ul class="studios">
+      <li><b>Malviya Nagar</b><span>Shivalik, next to Jammu &amp; Kashmir Bank — the original house.</span></li>
+      <li><b>Defence Colony</b><span>The second chapter — same team philosophy, new chairs.</span></li>
+    </ul>
+    <a class="open-book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment%20at%20Martina%20Wu%20Salon.">Book on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — services, prices and photographs are
+  confirmed with Martina Wu Salon before going live. Facts sourced from public listings
+  (<a href="https://www.instagram.com/martinawusalon/" target="_blank" rel="noopener">@martinawusalon — 173K</a>,
+  <a href="https://www.justdial.com/Delhi/Martina-Wu-Next-To-Jammu-And-Kashmir-Bank-Shivalik-Malviya-Nagar/011PXX11-XX11-091130172445-F7B3_BZDET" target="_blank" rel="noopener">JustDial</a>,
+  <a href="https://feelaxo.com/salon/south-delhi/martina-wu-salons" target="_blank" rel="noopener">Feelaxo</a>).</p>
+  <p>© 2026 · martina-wu-salon.nanonetes.com</p>
+</footer>
+</body>
+</html>
