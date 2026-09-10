@@ -544,6 +544,14 @@
       "tagline": "Event design & production",
       "specialty": "Celebrations & events · New Delhi",
       "tier": "curated"
+    },
+    {
+      "slug": "dr-megha",
+      "sub": "dr-megha",
+      "name": "Dr. Megha",
+      "tagline": "Wellness counselling",
+      "specialty": "Counselling psychologist · Noida",
+      "tier": "curated"
     }
   ],
   "display": {

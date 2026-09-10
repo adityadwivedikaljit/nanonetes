@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Megha — Wellness Counselling · Noida</title>
+<meta name="description" content="Dr. Megha — wellness counselling in Noida. A warm, approachable space for anxiety, relationships, self-esteem, life transitions. Online and in-person sessions. Book on WhatsApp.">
+<meta name="theme-color" content="#FAF5EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A9B76'/%3E%3Cpath d='M20 40c0-8 4-14 12-14s12 6 12 14-4 8-12 8-12-2-12-8z' fill='%23FAF5EE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --sage: #7A9B76; --cream: #FAF5EE; --terra: #C4956A;
+    --forest: #2C3B2E; --soft: #6B8E6B; --line: #D5E0D0;
+    --ink: #2A3628;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --sage: #8BB888; --cream: #1A2018; --terra: #D9A476;
+      --forest: #D4E0D0; --soft: #8FA88F; --line: #2A3A2C;
+      --ink: #D4E0D0;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream); color: var(--ink);
+    font-family: "Nunito Sans", system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .meg-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 860px; margin: 0 auto; padding: 20px 22px;
+  }
+  .meg-m {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--sage); color: var(--cream);
+    display: grid; place-items: center;
+    font-family: Faustina, Georgia, serif; font-size: 17px; font-weight: 600;
+  }
+  .meg-nm { font-family: Faustina, Georgia, serif; font-size: 20px; font-weight: 600; }
+  .meg-rl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  .meg-bk { margin-left: auto; border: 1px solid var(--sage); color: var(--sage);
+    text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 8px 18px; border-radius: 999px; }
+  .meg-bk:hover { background: var(--sage); color: var(--cream); }
+  main { max-width: 860px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .meg-open {
+    padding-block: 30px 26px; min-height: max(440px, calc(100svh - 130px));
+    align-content: center; display: grid; gap: 6px;
+  }
+  .meg-kick { color: var(--terra); font-size: 12.5px; letter-spacing: .2em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+  h1 {
+    font-family: Faustina, Georgia, serif; font-weight: 600;
+    font-size: clamp(36px, 5.6vw, 58px); line-height: 1.12; margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--sage); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 50ch; }
+  .meg-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--sage); color: var(--cream); text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .meg-cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+  section { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 40px; }
+  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--soft); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Faustina, Georgia, serif; font-weight: 600;
+    font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 20px; }
+  h2 em { font-style: italic; color: var(--sage); }
+
+  .areas { list-style: none; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .areas li { border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; background: color-mix(in srgb, var(--sage) 6%, transparent); }
+  .areas b { display: block; margin-bottom: 3px; font-size: 16.5px; }
+  .areas span { color: var(--soft); font-size: 14px; }
+
+  .steps { list-style: none; display: grid; gap: 16px; counter-reset: s; }
+  .steps li { counter-increment: s; padding-left: 50px; position: relative; }
+  .steps li::before { content: counter(s, decimal-leading-zero); position: absolute;
+    left: 0; top: 2px; font-family: Faustina, Georgia, serif; font-size: 19px; color: var(--sage); }
+  .steps b { display: block; margin-bottom: 2px; font-size: 16.5px; }
+  .steps p { color: var(--soft); font-size: 14.5px; }
+
+  .safety {
+    margin-top: 22px; padding: 14px 18px; border-radius: 10px;
+    border-left: 3px solid var(--terra); font-size: 13.5px; color: var(--soft);
+    background: color-mix(in srgb, var(--terra) 6%, transparent);
+  }
+  .safety strong { color: var(--terra); }
+  footer {
+    border-top: 1px solid var(--line); max-width: 860px;
+    margin: 52px auto 0; padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="meg-top">
+  <span class="meg-m" aria-hidden="true">M</span>
+  <span>
+    <span class="meg-nm">Dr. Megha</span><br>
+    <span class="meg-rl">Wellness counselling · Noida</span>
+  </span>
+  <a class="meg-bk" href="https://wa.me/919311100998?text=Hi%20Dr.%20Megha!%20I%27d%20like%20to%20book%20a%20session.">Book</a>
+</div>
+
+<main>
+  <section class="meg-open" aria-labelledby="open-h">
+    <p class="meg-kick">Wellness counselling · Noida · online &amp; in-person</p>
+    <h1 id="open-h">You don't need to be<br>in crisis to <em>ask for help.</em></h1>
+    <p class="open-lede">Wellness counselling for the moments between the milestones —
+    when life feels heavy, confusing, or just quietly harder than it should be.
+    A space to think out loud, without being fixed, judged or rushed.</p>
+    <a class="meg-cta" href="https://wa.me/919311100998?text=Hi%20Dr.%20Megha!%20I%27d%20like%20to%20book%20a%20session.">Book a session</a>
+  </section>
+
+  <section aria-labelledby="areas-h">
+    <p class="sec-label">What I help with</p>
+    <h2 id="areas-h">Areas of support</h2>
+    <ul class="areas">
+      <li><b>Anxiety &amp; overthinking</b><span>When your mind won't stop replaying, rehearsing, or predicting the worst.</span></li>
+      <li><b>Relationships</b><span>Patterns that repeat, boundaries that blur, conversations you keep avoiding.</span></li>
+      <li><b>Self-esteem</b><span>The inner critic that sounds like truth but isn't.</span></li>
+      <li><b>Work &amp; burnout</b><span>When Monday feels like a weight and rest doesn't recharge.</span></li>
+      <li><b>Life transitions</b><span>Career changes, moving cities, loss, new beginnings — the in-between spaces.</span></li>
+      <li><b>Personal growth</b><span>You don't need to be struggling to want to understand yourself better.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <p class="sec-label">How sessions work</p>
+    <h2 id="how-h">What to expect</h2>
+    <ol class="steps">
+      <li><b>We talk</b><p>You share what's on your mind. I listen — properly, without an agenda or a diagnosis in the first five minutes.</p></li>
+      <li><b>We find the thread</b><p>Together, we identify what's really going on beneath the surface story.</p></li>
+      <li><b>We build tools</b><p>Practical strategies you can use between sessions — not homework, but lifelines.</p></li>
+      <li><b>We review</b><p>Every few sessions, we pause and look at how far you've come.</p></li>
+    </ol>
+  </section>
+
+  <div class="safety">
+    <strong>Confidential.</strong> Everything you share stays between us, protected by
+    professional ethics and the law. Tele-MANAS 14416 — free, 24×7 crisis support.
+  </div>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — content is confirmed with
+  Dr. Megha before going live.</p>
+  <p>© 2026 · dr-megha.nanonetes.com</p>
+</footer>
+</body>
+</html>

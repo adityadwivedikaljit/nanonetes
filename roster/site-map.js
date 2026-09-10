@@ -68,4 +68,5 @@ export const SITES = {
   "the-dental-studio": "the-dental-studio",
   "udayan-mental-health": "udayan-mental-health",
   "celebration-management": "celebration-management",
+  "dr-megha": "dr-megha",
 };
