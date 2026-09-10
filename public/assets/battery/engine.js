@@ -35,6 +35,10 @@ export const TESTS = {
   pss10:         { mod: "/assets/battery/tests/pss10.js",         group: "Self-report scales" },
   who5:          { mod: "/assets/battery/tests/who5.js",          group: "Self-report scales" },
   stai6:         { mod: "/assets/battery/tests/stai6.js",         group: "Self-report scales" },
+  trailmaking:   { mod: "/assets/battery/tests/trailmaking.js",   group: "Attention & cognitive control" },
+  dass21:        { mod: "/assets/battery/tests/dass21.js",        group: "Self-report scales" },
+  k10:           { mod: "/assets/battery/tests/k10.js",            group: "Self-report scales" },
+  audit:         { mod: "/assets/battery/tests/audit.js",           group: "Self-report scales" },
 };
 
 /* ---------- tiny DOM + timing helpers ---------- */
