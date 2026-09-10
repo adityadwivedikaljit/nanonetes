@@ -46,6 +46,9 @@ export const TESTS = {
   grit:          { mod: "/assets/battery/tests/grit.js",                 group: "Self-report scales" },
   ess:           { mod: "/assets/battery/tests/ess.js",                   group: "Self-report scales" },
   aq10:          { mod: "/assets/battery/tests/aq10.js",                   group: "Self-report scales" },
+  rses:           { mod: "/assets/battery/tests/rses.js",               group: "Self-report scales" },
+  brs:            { mod: "/assets/battery/tests/brs.js",                 group: "Self-report scales" },
+  pss4:           { mod: "/assets/battery/tests/pss4.js",                 group: "Self-report scales" },
 };
 
 /* ---------- tiny DOM + timing helpers ---------- */
