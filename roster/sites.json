@@ -496,6 +496,14 @@
       "tagline": "Custom tattoos · Delhi NCR",
       "specialty": "Tattoo artistry · Delhi NCR",
       "tier": "curated"
+    },
+    {
+      "slug": "iza-setia",
+      "sub": "iza-setia",
+      "name": "Iza Setia",
+      "tagline": "Celebrity MUA · Academy",
+      "specialty": "Bridal & celebrity makeup · South Delhi",
+      "tier": "curated"
     }
   ],
   "display": {

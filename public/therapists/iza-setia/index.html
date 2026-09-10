@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iza Setia — Celebrity Makeup Artist & Academy · South Delhi</title>
+<meta name="description" content="Iza Setia — award-winning celebrity and bridal makeup artist. International glam, mehndi looks, masterclasses and certification at Iza Setia Academy, South Delhi. Book on WhatsApp.">
+<meta name="theme-color" content="#0D0D0D">
+<meta property="og:title" content="Iza Setia — Celebrity Makeup Artist, South Delhi">
+<meta property="og:description" content="Award-winning bridal and celebrity makeup. Masterclasses and certification at Iza Setia Academy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0D'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23D9B36A'%3EIS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@6..96,400;6..96,700;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --noir: #0D0D0D; --gold: #D9B36A; --champagne: #F0E6D6;
+    --ink: #EAEAE6; --soft: #9A9A92; --line: rgba(217,179,106,.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--noir); color: var(--ink);
+    font-family: Jost, system-ui, sans-serif;
+    font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 940px; margin: 0 auto; padding: 20px 22px;
+  }
+  .sigil {
+    width: 44px; height: 44px; border-radius: 0;
+    border: 1.5px solid var(--gold); display: grid; place-items: center;
+    font-family: "Bodoni Moda", Georgia, serif; font-size: 15px; color: var(--gold);
+  }
+  .t-nm { font-family: "Bodoni Moda", Georgia, serif; font-size: 19px; letter-spacing: .06em; }
+  .t-rl { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); }
+  .t-book { margin-left: auto; border: 1px solid var(--gold); color: var(--gold);
+    text-decoration: none; font-weight: 600; font-size: 13px; padding: 8px 18px;
+    transition: background-color .15s ease, color .15s ease; }
+  .t-book:hover { background: var(--gold); color: var(--noir); }
+  main { max-width: 940px; margin: 0 auto; padding: 0 22px 60px; }
+
+  .cover {
+    text-align: center; padding-block: 50px 36px;
+    min-height: max(480px, calc(100svh - 130px));
+    align-content: center; display: grid; justify-items: center; gap: 6px;
+  }
+  .mag-label { font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 16px; }
+  h1 {
+    font-family: "Bodoni Moda", Georgia, serif; font-weight: 400;
+    font-size: clamp(46px, 7vw, 84px); line-height: 1.02; letter-spacing: -.01em;
+    margin: 0 0 16px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .cover-lede { color: var(--soft); font-size: 18px; max-width: 48ch; margin-bottom: 6px; }
+  .awards { color: var(--gold); font-size: 13.5px; letter-spacing: .06em; margin-top: 14px; }
+  .awards::before { content: "★ "; }
+  .cover-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    border: 1.5px solid var(--gold); color: var(--gold); text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 13px 32px; border-radius: 0;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .cover-cta:hover { background: var(--gold); color: var(--noir); }
+
+  section { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 44px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 10px; }
+  h2 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 400;
+    font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 22px; }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .services { list-style: none; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  @container sec (max-width: 560px) { .services { grid-template-columns: 1fr; } }
+  .services li { border: 1px solid var(--line); border-radius: 0; padding: 20px 22px;
+    transition: border-color .15s ease; }
+  .services li:hover { border-color: var(--gold); }
+  .services b { font-family: "Bodoni Moda", Georgia, serif; font-weight: 400;
+    font-size: 19px; display: block; margin-bottom: 4px; }
+  .services span { color: var(--soft); font-size: 14px; }
+
+  .academy-band {
+    margin-top: 30px; padding: 26px 28px; border: 1.5px solid var(--gold);
+    background: linear-gradient(135deg, rgba(217,179,106,.08), transparent 70%);
+  }
+  .academy-band .ac-label { font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .academy-band p { color: var(--soft); font-size: 15px; max-width: 54ch; }
+  .academy-band .ac-cta { display: inline-flex; margin-top: 14px;
+    border: 1px solid var(--gold); color: var(--gold); text-decoration: none;
+    font-weight: 600; font-size: 14px; padding: 10px 24px; }
+  .academy-band .ac-cta:hover { background: var(--gold); color: var(--noir); }
+
+  .where { display: grid; gap: 10px; max-width: 56ch; }
+  .where li { list-style: none; padding-left: 22px; position: relative; }
+  .where li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+
+  footer {
+    border-top: 1px solid var(--line); max-width: 940px; margin: 52px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="sigil" aria-hidden="true">IS</span>
+  <span>
+    <span class="t-nm">Iza Setia</span><br>
+    <span class="t-rl">Celebrity MUA · South Delhi</span>
+  </span>
+  <a class="t-book" href="https://wa.me/918826545352?text=Hi%20Iza!%20I%27d%20like%20to%20book%20a%20makeup%20session.">Book</a>
+</div>
+
+<main>
+  <section class="cover" aria-labelledby="open-h">
+    <p class="mag-label">Celebrity Makeup Artist · South Delhi</p>
+    <h1 id="open-h">Iza <em>Setia</em></h1>
+    <p class="cover-lede">Award-winning bridal and celebrity makeup artist. International glam,
+    mehndi artistry, and a masterclass academy for the next generation of artists.</p>
+    <p class="awards">Most Preferred Bridal Makeup Artist — 4th award this season</p>
+    <a class="cover-cta" href="https://wa.me/918826545352?text=Hi%20Iza!%20I%27d%20like%20to%20book%20a%20session.">Book Iza</a>
+  </section>
+
+  <section aria-labelledby="svc-h">
+    <p class="sec-label">Services</p>
+    <h2 id="svc-h">Artistry for every <em>stage</em></h2>
+    <ul class="services">
+      <li><b>Bridal Makeup</b><span>HD and airbrush. Traditional reds to international soft glam — built to last the full ceremony.</span></li>
+      <li><b>Engagement &amp; Reception</b><span>Camera-tested looks for the moments between the big day.</span></li>
+      <li><b>Mehndi Artistry</b><span>Light, colour-forward looks that celebrate without overwhelming.</span></li>
+      <li><b>Party Glam</b><span>Evening and event makeup — bold where you want it, subtle where you don't.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="academy-h">
+    <p class="sec-label">Iza Setia Academy</p>
+    <h2 id="academy-h">Learn from the <em>artist</em></h2>
+    <div class="academy-band">
+      <p class="ac-label">Masterclasses &amp; Certification</p>
+      <p>One-week and three-day intensive programs covering international glam, mehndi artistry
+      and bridal looks. Hands-on training, real client techniques, portfolio creation and
+      certification. Small batches — every student gets personal attention.</p>
+      <a class="ac-cta" href="https://wa.me/918826545352?text=Hi!%20I%27d%20like%20to%20know%20about%20upcoming%20masterclasses.">Enquire about courses</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="where-h">
+    <p class="sec-label">Where</p>
+    <h2 id="where-h">South Delhi · On-location · Worldwide</h2>
+    <ul class="where">
+      <li>Studio sessions at the academy in South Delhi</li>
+      <li>On-location bridal and event makeup across Delhi NCR</li>
+      <li>Destination weddings — the kit travels</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — services, rates and photographs are
+  confirmed with Iza Setia before going live. Find her:
+  <a href="https://www.instagram.com/izasetia_makeovers/" target="_blank" rel="noopener">@izasetia_makeovers</a></p>
+  <p>© 2026 · iza-setia.nanonetes.com</p>
+</footer>
+</body>
+</html>

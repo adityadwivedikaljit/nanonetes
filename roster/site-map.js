@@ -62,4 +62,5 @@ export const SITES = {
   "simi-couture": "simi-couture",
   "the-cake-studio-b": "the-cake-studio-b",
   "tattoo-studio": "tattoo-studio",
+  "iza-setia": "iza-setia",
 };
