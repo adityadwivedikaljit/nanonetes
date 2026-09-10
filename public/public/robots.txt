@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /master-dashboard
+
+Sitemap: https://nanonetes.com/sitemap.xml
