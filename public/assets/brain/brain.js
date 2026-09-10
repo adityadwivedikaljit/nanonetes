@@ -248,6 +248,13 @@ function buildEdges(networkKey) {
 
 /* ---------- camera ---------- */
 const view = { yaw: 1.15, pitch: 0.32, dist: 3.1, target: [0, 0, 0], minDist: 1.9, maxDist: 5.5 };
+const goal = { ...view };
+function snapAngle(a, from) {
+  let d = a - from;
+  while (d > Math.PI) d -= 2 * Math.PI;
+  while (d < -Math.PI) d += 2 * Math.PI;
+  return from + d;
+}
 let mvp = null;
 
 function updateMatrix() {
@@ -291,21 +298,21 @@ canvas.addEventListener("pointermove", (e) => {
   p.x = l.x; p.y = l.y;
   if (pointers.size === 1) {
     if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true;
-    if (p.pan) {
-      const k = view.dist * 0.0016;
+    if (p.pan || panMode) {
+      const k = goal.dist * 0.0016;
       const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
       const fwd = norm3([-Math.sin(view.yaw) * cp, -Math.cos(view.yaw) * cp, -sp]);
       const right = norm3(cross3(fwd, [0, 0, 1]));
       const up = cross3(right, fwd);
-      for (let i = 0; i < 3; i++) view.target[i] += -right[i] * dx * k + up[i] * dy * k;
+      for (let i = 0; i < 3; i++) goal.target[i] += -right[i] * dx * k + up[i] * dy * k;
     } else {
-      view.yaw -= dx * 0.0052;
-      view.pitch = Math.max(-1.2, Math.min(1.35, view.pitch + dy * 0.0042));
+      goal.yaw -= dx * 0.0052;
+      goal.pitch = Math.max(-1.35, Math.min(1.45, goal.pitch + dy * 0.0042));
     }
   } else if (pointers.size === 2) {
     const [a, b] = [...pointers.values()];
     const d = Math.hypot(a.x - b.x, a.y - b.y);
-    if (lastPinch) view.dist = Math.max(view.minDist, Math.min(view.maxDist, view.dist * (lastPinch / d)));
+    if (lastPinch) goal.dist = Math.max(goal.minDist, Math.min(goal.maxDist, goal.dist * (lastPinch / d)));
     lastPinch = d;
     dragged = true;
   }
@@ -324,7 +331,7 @@ canvas.addEventListener("pointerup", endPointer);
 canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  view.dist = Math.max(view.minDist, Math.min(view.maxDist, view.dist * (1 + e.deltaY * 0.0011)));
+  goal.dist = Math.max(goal.minDist, Math.min(goal.maxDist, goal.dist * (1 + e.deltaY * 0.0011)));
 }, { passive: false });
 
 function nearestNode(x, y) {
@@ -369,9 +376,11 @@ let lastInteraction = 0;
 ["pointerdown", "pointermove", "wheel"].forEach((ev) =>
   canvas.addEventListener(ev, () => { lastInteraction = performance.now(); }, { passive: true }));
 function frame() {
-  if (performance.now() - lastInteraction > 2500 && pointers.size === 0) view.yaw += 0.0011;
+  stepCamera();
+  if (performance.now() - lastInteraction > 2500 && pointers.size === 0 && !panMode) view.yaw += 0.0011;
   resize();
   updateMatrix();
+  drawGizmo();
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.useProgram(prog);
@@ -404,6 +413,46 @@ function frame() {
   }
   requestAnimationFrame(frame);
 }
+
+/* ---------- orientation gizmo (2D overlay) ---------- */
+const gz = document.getElementById("gizmo");
+const gtx = gz ? gz.getContext("2d") : null;
+const AXES = [
+  { v: [1, 0, 0], c: "#E56B4E", l: "X" },
+  { v: [0, 1, 0], c: "#7ED0A5", l: "Y" },
+  { v: [0, 0, 1], c: "#5FB4E5", l: "Z" },
+];
+function drawGizmo() {
+  if (!gtx) return;
+  const w = gz.width, h = gz.height, cx = w / 2, cy = h / 2, R = w * 0.31;
+  gtx.clearRect(0, 0, w, h);
+  const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+  const sy = Math.sin(view.yaw), cyw = Math.cos(view.yaw);
+  const fwd = norm3([-sy * cp, -cyw * cp, -sp]);
+  const right = norm3(cross3([0, 0, 1], fwd));
+  const up = cross3(fwd, right);
+  for (const ax of AXES) {
+    const ex = dot3(ax.v, right), ey = dot3(ax.v, up);
+    gtx.strokeStyle = ax.c; gtx.lineWidth = 1.6; gtx.globalAlpha = 0.9;
+    gtx.beginPath(); gtx.moveTo(cx, cy); gtx.lineTo(cx + ex * R, cy - ey * R); gtx.stroke();
+    gtx.beginPath(); gtx.arc(cx + ex * R, cy - ey * R, 5.5, 0, 7); gtx.fillStyle = ax.c; gtx.fill();
+    gtx.fillStyle = "#101014"; gtx.font = "600 8px sans-serif"; gtx.textAlign = "center"; gtx.textBaseline = "middle";
+    gtx.fillText(ax.l, cx + ex * R, cy - ey * R);
+  }
+  gtx.globalAlpha = 1;
+}
+let gDrag = null;
+gz.addEventListener("pointerdown", (e) => {
+  gDrag = { x: e.clientX, y: e.clientY };
+  try { gz.setPointerCapture(e.pointerId); } catch {}
+});
+gz.addEventListener("pointermove", (e) => {
+  if (!gDrag) return;
+  goal.yaw -= (e.clientX - gDrag.x) * 0.012;
+  goal.pitch = Math.max(-1.45, Math.min(1.5, goal.pitch + (e.clientY - gDrag.y) * 0.008));
+  gDrag = { x: e.clientX, y: e.clientY };
+});
+gz.addEventListener("pointerup", () => { gDrag = null; });
 
 /* ---------- boot ---------- */
 async function main() {
@@ -443,6 +492,46 @@ async function main() {
   }
   resize();
   refreshNodeColors();
+  wireViewControls();
   requestAnimationFrame(frame);
 }
 main();
+
+/* ---------- axis snap + zoom + reset + pan ---------- */
+let panMode = false;
+function stepCamera() {
+  const k = 0.18;
+  view.yaw += (goal.yaw - view.yaw) * k;
+  view.pitch += (goal.pitch - view.pitch) * k;
+  view.dist += (goal.dist - view.dist) * k;
+  for (let i = 0; i < 3; i++) view.target[i] += (goal.target[i] - view.target[i]) * k;
+}
+function wireViewControls() {
+  document.querySelectorAll("[data-view]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const v = b.dataset.view;
+      if (v === "xy") { goal.pitch = 1.5; }
+      if (v === "yz") { goal.yaw = Math.PI / 2; goal.pitch = 0; }
+      if (v === "xz") { goal.yaw = 0; goal.pitch = 0; }
+    });
+  });
+  const z = document.getElementById("zoom");
+  if (z) {
+    z.value = String(goal.dist);
+    z.addEventListener("input", () => { goal.dist = Number(z.value); });
+    setInterval(() => { z.value = String(Math.round(view.dist * 100) / 100); }, 400);
+  }
+  const pb = document.getElementById("pan-toggle");
+  if (pb) pb.addEventListener("click", () => {
+    panMode = !panMode;
+    pb.setAttribute("aria-pressed", String(panMode));
+    pb.classList.toggle("on", panMode);
+  });
+  const rb = document.getElementById("reset-view");
+  if (rb) rb.addEventListener("click", () => {
+    Object.assign(goal, { yaw: 1.15, pitch: 0.32, dist: 3.1, target: [0, 0, 0] });
+    panMode = false;
+    const pbt = document.getElementById("pan-toggle");
+    if (pbt) { pbt.setAttribute("aria-pressed", "false"); pbt.classList.remove("on"); }
+  });
+}

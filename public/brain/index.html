@@ -48,7 +48,20 @@
       <p class="info-fn" id="info-fn"></p>
       <p class="info-networks" id="info-networks"></p>
     </aside>
-    <div class="brain-hint mono" id="brain-hint">drag to rotate · pinch or scroll to zoom · tap a region</div>
+      <canvas id="gizmo" class="gizmo" width="120" height="120" aria-hidden="true"></canvas>
+  <div class="axis-tools" role="group" aria-label="Axis views">
+    <button type="button" data-view="xy" title="Axial — X/Y plane">X·Y</button>
+    <button type="button" data-view="yz" title="Sagittal — Y/Z plane">Y·Z</button>
+    <button type="button" data-view="xz" title="Coronal — X/Z plane">X·Z</button>
+  </div>
+  <div class="zoom-wrap">
+    <input id="zoom" type="range" min="1.9" max="5.5" step="0.01" value="3.1" aria-label="Zoom">
+  </div>
+  <div class="view-tools-bottom">
+    <button id="pan-toggle" type="button" aria-pressed="false">Pan</button>
+    <button id="reset-view" type="button">Reset view</button>
+  </div>
+  <div class="brain-hint mono" id="brain-hint">drag to rotate · pinch or scroll to zoom · tap a region</div>
   </section>
 
   <section class="network-picker" aria-label="Networks">
