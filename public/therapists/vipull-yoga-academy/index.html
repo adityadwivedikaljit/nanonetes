@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vipull Yoga Academy — Traditional Yoga · Pushp Vihar, South Delhi</title>
+<meta name="description" content="Vipull Yoga Academy, Pushp Vihar, South Delhi — yoga therapist and spiritual healer in the Rishikesh tradition. Morning and evening classes, home sessions and therapy. Rated 5.0. Begin on WhatsApp.">
+<meta name="theme-color" content="#FFF9F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8862B'/%3E%3Cpath d='M32 14v14M20 40c4-6 8-8 12-8s8 2 12 8' stroke='%23FFF9F0' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='12' r='2.6' fill='%23FFF9F0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Khula:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --gurukul: #FFF9F0; --saffron: #E8862B; --earth: #4A2E14;
+    --ink: #3A2A18; --soft: #8A6F52; --line: #EAD9BE;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --gurukul: #1D150C; --saffron: #F0A050; --earth: #F0D9BC;
+      --ink: #F5EAD8; --soft: #B39C7E; --line: #3A2C18;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--gurukul); color: var(--ink);
+    font-family: Khula, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .academy-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 880px; margin: 0 auto; padding: 20px 22px;
+  }
+  .diya {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--saffron); display: grid; place-items: center;
+    color: var(--gurukul); font-size: 18px;
+  }
+  .a-name { font-family: "Rozha One", Georgia, serif; font-size: 20px; }
+  .a-sub { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  main { max-width: 880px; margin: 0 auto; padding: 8px 22px 60px; }
+
+  .gurukul-open {
+    text-align: center; padding-block: 30px 34px;
+    min-height: max(460px, calc(100svh - 130px)); align-content: center;
+    display: grid; justify-items: center; gap: 6px;
+    container-type: inline-size; container-name: open;
+  }
+  .lineage { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--saffron); font-weight: 700; }
+  h1 {
+    font-family: "Rozha One", Georgia, serif; font-weight: 400;
+    font-size: clamp(40px, 6.4vw, 70px); line-height: 1.12; margin: 14px 0 14px;
+  }
+  h1 em { font-style: normal; color: var(--saffron); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 46ch; }
+  .class-times {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0 4px;
+    width: min(560px, 100%);
+  }
+  .class-time {
+    border: 1.5px solid var(--saffron); border-radius: 12px; padding: 16px 18px;
+    background: color-mix(in srgb, var(--saffron) 7%, transparent);
+  }
+  .class-time b { font-family: "Rozha One", Georgia, serif; font-weight: 400;
+    font-size: 19px; display: block; color: var(--saffron); }
+  .class-time span { font-size: 14px; color: var(--ink); }
+  .begin {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 22px;
+    background: var(--saffron); color: var(--gurukul); text-decoration: none;
+    font-weight: 700; padding: 13px 28px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .begin:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  section { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 40px;
+    container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--saffron); font-weight: 700; margin-bottom: 8px; }
+  h2 { font-family: "Rozha One", Georgia, serif; font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 20px; }
+
+  .paths { list-style: none; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .paths li { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .paths b { font-family: "Rozha One", Georgia, serif; font-weight: 400; font-size: 18px;
+    display: block; margin-bottom: 3px; }
+  .paths span { color: var(--soft); font-size: 14.5px; }
+
+  .therapist {
+    display: grid; gap: 12px; max-width: 60ch; margin-inline: auto;
+  }
+  .therapist li { list-style: none; padding-left: 26px; position: relative; }
+  .therapist li::before { content: "🕉"; position: absolute; left: 0; font-size: 14px; }
+  .rating {
+    display: inline-flex; gap: 10px; align-items: center;
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px;
+    font-size: 13.5px; color: var(--soft); margin-top: 18px;
+  }
+  .rating b { color: var(--saffron); }
+  footer {
+    border-top: 1px solid var(--line); max-width: 880px; margin: 52px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (max-width: 560px) { .class-times { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="academy-top">
+  <span class="diya" aria-hidden="true">🕉</span>
+  <span>
+    <span class="a-name">Vipull Yoga Academy</span><br>
+    <span class="a-sub">Traditional yoga · Pushp Vihar, South Delhi</span>
+  </span>
+</div>
+
+<main>
+  <section class="gurukul-open" aria-labelledby="open-h">
+    <p class="lineage">Rishikesh parampara · Yoga therapist &amp; spiritual healer</p>
+    <h1 id="open-h">Traditional yoga,<br>taught the <em>traditional way.</em></h1>
+    <p class="open-lede">Morning and evening classes at the academy in Pushp Vihar, home
+    sessions across South Delhi, and online — in the Rishikesh lineage, by a certified
+    yoga therapist.</p>
+    <div class="class-times" role="list" aria-label="Class timings">
+      <div class="class-time" role="listitem"><b>Morning · 6–7 AM</b><span>Begin the day with the academy</span></div>
+      <div class="class-time" role="listitem"><b>Evening · 6–7 PM</b><span>Unwind the day, online &amp; at the academy</span></div>
+    </div>
+    <a class="begin" href="https://wa.me/919997868140?text=Hari%20Om!%20I%27d%20like%20to%20join%20a%20class%20at%20Vipull%20Yoga%20Academy.">Begin on WhatsApp</a>
+    <p class="rating"><b>5.0</b> · 25 reviews · Pushp Vihar, near Saket</p>
+  </section>
+
+  <section aria-labelledby="paths-h">
+    <p class="sec-label">The paths</p>
+    <h2 id="paths-h">Three ways to study here</h2>
+    <ul class="paths">
+      <li><b>Academy classes</b><span>Morning and evening batches at Pushp Vihar — asana, pranayama, meditation.</span></li>
+      <li><b>Home sessions</b><p>Traditional yoga taught one-to-one in your home, across South Delhi.</p></li>
+      <li><b>Yoga therapy</b><span>Therapeutic practice for specific conditions — back, breath, stress, sleep.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="guru-h">
+    <p class="sec-label">The teacher</p>
+    <h2 id="guru-h">Yogi Vipull</h2>
+    <ul class="therapist">
+      <li>Yoga therapist — therapeutic practice prescribed to the person, not the crowd.</li>
+      <li>Spiritual healer — energy work in the Rishikesh tradition.</li>
+      <li>Traditional yoga teacher — asana the way the source texts intend it.</li>
+    </ul>
+    <p class="rating">Rated <b>5.0</b> by students · LyfSkills verified listing</p>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — schedule and fees are confirmed
+  with Yogi Vipull before going live. Facts sourced from public listings
+  (LyfSkills · JustDial · <a href="https://www.instagram.com/vipull_yoga_academy/" target="_blank" rel="noopener">@vipull_yoga_academy</a>).</p>
+  <p>© 2026 · vipull-yoga-academy.nanonetes.com</p>
+</footer>
+</body>
+</html>

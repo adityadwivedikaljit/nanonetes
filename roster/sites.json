@@ -440,6 +440,14 @@
       "tagline": "Where Delhi gets its dream hair",
       "specialty": "Hair studio · Malviya Nagar & Defence Colony",
       "tier": "curated"
+    },
+    {
+      "slug": "vipull-yoga-academy",
+      "sub": "vipull-yoga-academy",
+      "name": "Vipull Yoga Academy",
+      "tagline": "Traditional yoga · Rishikesh parampara",
+      "specialty": "Yoga therapy & classes · Pushp Vihar, South Delhi",
+      "tier": "curated"
     }
   ],
   "display": {
