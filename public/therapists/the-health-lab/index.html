@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Health Lab — Sustainable Fat-Loss & Wellness Coaching</title>
+<meta name="description" content="The Health Lab — coaching built on method, not misery: assessment, a plan around your life, and adjustments that stick. Sustainable fat loss and wellness. Start with an assessment on WhatsApp.">
+<meta name="theme-color" content="#0F1820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1820'/%3E%3Cpath d='M14 44l10-14 8 8 12-18' stroke='%23FF7A59' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='20' r='3' fill='%23FF7A59'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --lab: #0F1820; --bench: #16222C; --coral: #FF7A59; --mint: #7FE0C3;
+    --ink: #EAF2F0; --soft: #8FA3A8; --line: rgba(127,224,195,.2);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(50% 30% at 85% 0%, rgba(255,122,89,.08), transparent 70%),
+      var(--lab);
+    color: var(--ink);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .lab-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 960px; margin: 0 auto; padding: 20px 22px;
+  }
+  .flask {
+    width: 44px; height: 44px; border-radius: 12px;
+    border: 1.5px solid var(--coral); display: grid; place-items: center;
+    color: var(--coral); font-size: 18px;
+  }
+  .l-name { font-family: Unbounded, sans-serif; font-weight: 400; font-size: 15px; }
+  .l-sub { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+  .l-book {
+    margin-left: auto; border: 1px solid var(--coral); color: var(--coral);
+    text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .l-book:hover { background: var(--coral); color: #0F1820; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 22px 60px; }
+
+  .lab-open {
+    padding-block: 40px 30px; min-height: max(480px, calc(100svh - 130px));
+    align-content: center; display: grid; gap: 8px;
+    container-type: inline-size; container-name: open;
+  }
+  .lab-kicker { color: var(--coral); font-size: 12.5px; letter-spacing: .2em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+  h1 {
+    font-family: Unbounded, sans-serif; font-weight: 400;
+    font-size: clamp(32px, 5vw, 58px); line-height: 1.15; margin-bottom: 18px;
+  }
+  h1 em { font-style: normal; color: var(--coral); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 52ch; }
+  .lab-cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+    background: var(--coral); color: #0F1820; text-decoration: none;
+    font-weight: 600; padding: 14px 28px; border-radius: 999px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .lab-cta:hover { transform: translateY(-2px); filter: brightness(1.07); }
+  .lab-note { margin-top: 14px; font-size: 13.5px; color: var(--soft); }
+
+  .case-band {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+    margin-top: 40px;
+  }
+  .case { background: var(--bench); border: 1px solid rgba(127,224,195,.18);
+    border-radius: 14px; padding: 20px 22px; }
+  .case b { font-family: Unbounded, sans-serif; font-weight: 400; font-size: 26px;
+    color: var(--mint); display: block; margin-bottom: 4px; }
+  .case span { font-size: 13.5px; color: var(--soft); }
+
+  section { border-top: 1px solid rgba(127,224,195,.16); margin-top: 48px;
+    padding-top: 44px; container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--coral); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Unbounded, sans-serif; font-weight: 400;
+    font-size: clamp(22px, 3.2vw, 32px); line-height: 1.25; margin-bottom: 24px; }
+
+  .method { list-style: none; display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .method li { border: 1px solid rgba(127,224,195,.22); border-radius: 14px; padding: 20px 22px; }
+  .method .n { font-family: Unbounded, sans-serif; font-size: 13px; color: var(--coral);
+    display: block; margin-bottom: 8px; }
+  .method b { display: block; margin-bottom: 4px; font-size: 16.5px; }
+  .method p { color: var(--soft); font-size: 14.5px; }
+
+  .promise { color: var(--soft); font-size: 15.5px; max-width: 58ch; }
+  .promise strong { color: var(--ink); }
+  footer {
+    border-top: 1px solid rgba(127,224,195,.16); max-width: 960px;
+    margin: 54px auto 0; padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="lab-top">
+  <span class="flask" aria-hidden="true">⚗</span>
+  <span>
+    <span class="l-name">THE HEALTH LAB</span><br>
+    <span class="l-sub">Sustainable fat-loss &amp; wellness coaching</span>
+  </span>
+  <a class="l-book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20start%20with%20an%20assessment%20at%20The%20Health%20Lab.">Assessment</a>
+</div>
+
+<main>
+  <section class="lab-open" aria-labelledby="open-h">
+    <p class="lab-kicker">Method · not misery</p>
+    <h1 id="open-h">Fat loss is a <em>protocol,</em><br>not a punishment.</h1>
+    <p class="open-lede">The Health Lab builds sustainable fat-loss programs around your
+    actual life — the foods you eat, the hours you keep, the body you're in. Measured
+    weekly. Adjusted always. Starving, never.</p>
+    <a class="lab-cta" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20start%20with%20an%20assessment.">Start with an assessment</a>
+    <p class="lab-note">Online coaching · structured weekly check-ins · plans you can repeat for years</p>
+  </section>
+
+  <div class="case-band" role="list" aria-label="What changes look like">
+    <div class="case" role="listitem"><b>−32 kg</b><span>one client, sustained — no gym required</span></div>
+    <div class="case" role="listitem"><b>90 days</b><span>the first real protocol cycle</span></div>
+    <div class="case" role="listitem"><b>0</b><span>starvation days prescribed</span></div>
+  </div>
+
+  <section aria-labelledby="method-h">
+    <p class="sec-label">The method</p>
+    <h2 id="method-h">Assess. Plan. Adjust. Repeat.</h2>
+    <ol class="method">
+      <li><span class="n">01</span><b>Assessment</b><p>History, routine, reports, relationship with food — the full baseline before anything changes.</p></li>
+      <li><span class="n">02</span><b>The plan</b><p>Built around your kitchen, your work hours and your favourite meals — not against them.</p></li>
+      <li><span class="n">03</span><b>The loop</b><p>Weekly check-ins. What worked gets kept, what didn't gets redesigned. The plan learns you.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="promise-h">
+    <p class="sec-label">The promise</p>
+    <h2 id="promise-h">Boring where it counts.<br><em>Interesting where it matters.</em></h2>
+    <p class="promise"><strong>The results should be dramatic; the process shouldn't be.</strong> No juice
+    fasts. No 1,200-calorie starvation scripts. No "cheat day" guilt architecture. Just a
+    method that respects your body's actual biology — protein, fibre, sleep, strength,
+    and the patience to let them compound.</p>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — programs are confirmed with the
+  coach before going live. Facts sourced from public listings
+  (<a href="https://www.instagram.com/thehealthlab.in/" target="_blank" rel="noopener">@thehealthlab.in</a>).</p>
+  <p>© 2026 · the-health-lab.nanonetes.com</p>
+</footer>
+</body>
+</html>

@@ -58,4 +58,5 @@ export const SITES = {
   "vipull-yoga-academy": "vipull-yoga-academy",
   "nes-tutors": "nes-tutors",
   "deluxe-pet": "deluxe-pet",
+  "the-health-lab": "the-health-lab",
 };

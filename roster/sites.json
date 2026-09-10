@@ -464,6 +464,14 @@
       "tagline": "The calm-pet promise",
       "specialty": "Pet grooming · Palam Vihar, Gurgaon",
       "tier": "curated"
+    },
+    {
+      "slug": "the-health-lab",
+      "sub": "the-health-lab",
+      "name": "The Health Lab",
+      "tagline": "Fat loss is a protocol, not a punishment",
+      "specialty": "Nutrition & wellness coaching · online",
+      "tier": "curated"
     }
   ],
   "display": {
