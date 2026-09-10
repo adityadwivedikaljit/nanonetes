@@ -504,6 +504,22 @@
       "tagline": "Celebrity MUA · Academy",
       "specialty": "Bridal & celebrity makeup · South Delhi",
       "tier": "curated"
+    },
+    {
+      "slug": "dr-ranjan-upadhyay",
+      "sub": "dr-ranjan-upadhyay",
+      "name": "Dr. Ranjan Upadhyay",
+      "tagline": "Evidence-based dermatology",
+      "specialty": "Dermatologist & aesthetic clinic · Delhi",
+      "tier": "curated"
+    },
+    {
+      "slug": "movement-pilates",
+      "sub": "movement-pilates",
+      "name": "Movement Pilates",
+      "tagline": "Reformer & mat Pilates",
+      "specialty": "Pilates studio · Delhi NCR",
+      "tier": "curated"
     }
   ],
   "display": {

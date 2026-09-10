@@ -63,4 +63,6 @@ export const SITES = {
   "the-cake-studio-b": "the-cake-studio-b",
   "tattoo-studio": "tattoo-studio",
   "iza-setia": "iza-setia",
+  "dr-ranjan-upadhyay": "dr-ranjan-upadhyay",
+  "movement-pilates": "movement-pilates",
 };
