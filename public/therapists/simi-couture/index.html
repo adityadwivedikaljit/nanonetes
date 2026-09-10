@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simi Couture — Fashion Boutique · SDA, New Delhi</title>
+<meta name="description" content="Simi Couture — a fashion boutique in Safdarjung Development Area, New Delhi. Visits by appointment; message on WhatsApp for the current collection.">
+<meta name="theme-color" content="#14100E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100E'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23C9A96A'%3ESC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@layer base {
+  :root {
+    --noir: #14100E; --gold: #C9A96A; --ivory: #F2EBDF;
+    --ink: #EDE6DA; --soft: #A69C8C; --line: rgba(201,169,106,.32);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(46% 30% at 78% 0%, rgba(201,169,106,.08), transparent 70%),
+      var(--noir);
+    color: var(--ink);
+    font-family: Hind, system-ui, sans-serif;
+    font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .atelier-top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 920px; margin: 0 auto; padding: 22px;
+  }
+  .sc { font-family: "EB Garamond", Georgia, serif; font-style: italic;
+    font-size: 21px; color: var(--gold); }
+  .sc-sub { margin-left: auto; font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--soft); }
+  main { max-width: 920px; margin: 0 auto; padding: 6px 22px 60px; }
+
+  .boutique-open {
+    text-align: center; padding-block: 40px 30px;
+    min-height: max(460px, calc(100svh - 140px)); align-content: center;
+    display: grid; justify-items: center; gap: 6px;
+    container-type: inline-size; container-name: open;
+  }
+  .since { font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  h1 {
+    font-family: "EB Garamond", Georgia, serif; font-weight: 400;
+    font-size: clamp(40px, 6.2vw, 68px); line-height: 1.1; margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .open-lede { color: var(--soft); font-size: 18px; max-width: 46ch; margin-bottom: 4px; }
+  .visit {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+    border: 1px solid var(--gold); color: var(--gold); text-decoration: none;
+    font-weight: 600; padding: 12px 28px; border-radius: 3px;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .visit:hover { background: var(--gold); color: var(--noir); }
+
+  section { border-top: 1px solid rgba(201,169,106,.22); margin-top: 46px;
+    padding-top: 42px; container-type: inline-size; container-name: sec; }
+  .sec-label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: "EB Garamond", Georgia, serif; font-weight: 400;
+    font-size: clamp(27px, 3.4vw, 36px); margin-bottom: 20px; }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .notes { list-style: none; display: grid; gap: 14px; max-width: 58ch; margin-inline: auto; }
+  .notes li { padding: 14px 18px; border: 1px solid rgba(201,169,106,.28);
+    border-radius: 6px; text-align: left; }
+  .notes b { display: block; margin-bottom: 2px; font-family: "EB Garamond", Georgia, serif;
+    font-size: 18px; font-weight: 600; }
+  .notes span { color: var(--soft); font-size: 14.5px; }
+
+  footer {
+    border-top: 1px solid rgba(201,169,106,.22); max-width: 920px;
+    margin: 52px auto 0; padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="atelier-top">
+  <span class="sc">Simi Couture</span>
+  <span class="sc-sub">Fashion boutique · SDA, New Delhi</span>
+</div>
+
+<main>
+  <section class="boutique-open" aria-labelledby="open-h">
+    <p class="since">By appointment · Safdarjung Development Area</p>
+    <h1 id="open-h">Clothes that arrive<br>before the <em>occasion does.</em></h1>
+    <p class="open-lede">A boutique built around your calendar — message the current
+    collection, book a fitting visit, and walk out with something made for the evening,
+    not the rack.</p>
+    <a class="visit" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20visit%20Simi%20Couture%20—%20what%27s%20in%20the%20current%20collection%3F">Message the boutique</a>
+  </section>
+
+  <section aria-labelledby="visit-h">
+    <p class="sec-label">Visits</p>
+    <h2 id="visit-h">How a visit works</h2>
+    <ul class="notes">
+      <li><b>Message first</b><span>WhatsApp what the occasion is and when you need it — the current collection comes to you as photos before you travel.</span></li>
+      <li><b>Book the slot</b><span>Visits run by appointment, so the boutique is yours for the hour.</span></li>
+      <li><b>Fittings at the boutique</b><span>Alterations handled in-house — SDA, New Delhi.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="follow-h">
+    <p class="sec-label">Follow the collection</p>
+    <h2 id="follow-h">New pieces land on <em>Instagram</em> first</h2>
+    <ul class="notes">
+      <li><span>See the latest arrivals and DM the boutique directly —
+      <a href="https://www.instagram.com/simicouture_delhi/" target="_blank" rel="noopener" style="color:var(--gold)">@simicouture_delhi</a></span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>A Nanonetes demonstration site prepared for review — the collection and visits are
+  confirmed with the boutique before going live.</p>
+  <p>© 2026 · simi-couture.nanonetes.com</p>
+</footer>
+</body>
+</html>

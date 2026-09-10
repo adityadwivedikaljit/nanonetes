@@ -179,3 +179,13 @@
   .axis-tools { right: 10px; top: 96px; }
   .zoom-wrap { left: 12px; height: 150px; }
 }
+
+/* ---------- region hover tooltip ---------- */
+.node-tip {
+  position: absolute; z-index: 40; pointer-events: none;
+  background: rgba(16,16,20,.92); color: var(--ink, #EDEDE8);
+  border: 1px solid rgba(217,179,106,.45); border-radius: 8px;
+  padding: 6px 11px; font-size: 12.5px; white-space: nowrap;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  box-shadow: 0 10px 24px -12px rgba(0,0,0,.7);
+}

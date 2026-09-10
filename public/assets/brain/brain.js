@@ -297,7 +297,15 @@ canvas.addEventListener("pointerdown", (e) => {
 canvas.addEventListener("pointermove", (e) => {
   const l = toLocal(e);
   const p = pointers.get(e.pointerId);
-  if (!p) { hoverId = nearestNode(l.x, l.y); canvas.style.cursor = hoverId ? "pointer" : "grab"; refreshNodeColors(); return; }
+  if (!p) {
+    hoverId = nearestNode(l.x, l.y);
+    canvas.style.cursor = hoverId ? "pointer" : "grab";
+    refreshNodeColors();
+    if (hoverId) {
+      showTip(l.x + 16, l.y - 30, REGIONS[hoverId].abbrev + " · " + REGIONS[hoverId].name);
+    } else hideTip();
+    return;
+  }
   const dx = l.x - p.x, dy = l.y - p.y;
   p.x = l.x; p.y = l.y;
   if (pointers.size === 1) {
@@ -412,7 +420,9 @@ function frame() {
       return { id, x, y };
     });
     bind(haloObject);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);           // additive bloom for halos
     gl.drawArrays(gl.POINTS, 0, haloObject.count);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     bind(nodeObject);
     gl.drawArrays(gl.POINTS, 0, nodeObject.count);
   }
@@ -460,6 +470,31 @@ gz.addEventListener("pointermove", (e) => {
   gDrag = { x: e.clientX, y: e.clientY };
 });
 gz.addEventListener("pointerup", () => { gDrag = null; });
+
+/* ---------- hover label ---------- */
+const tip = document.createElement("div");
+tip.className = "node-tip";
+tip.hidden = true;
+document.querySelector(".brain-stage-wrap").append(tip);
+function updateTip() {
+  if (!hoverId || window.innerWidth < 700) { tip.hidden = true; return; }
+  const r = REGIONS[hoverId];
+  const p = window.__nodeScreen.find(n => n.id === hoverId);
+  if (!r || !p) { tip.hidden = true; return; }
+  const wrap = document.querySelector(".brain-stage-wrap").getBoundingClientRect();
+  tip.hidden = false;
+  tip.style.left = (p.x + wrap.left - wrapLeftCache) + "px";
+  tip.style.top = (p.y + wrap.top - wrapTopCache) + "px";
+  tip.textContent = r.abbrev + " · " + r.name;
+}
+let wrapLeftCache = 0, wrapTopCache = 0;
+function updateTipPos(x, y) {
+  const wrap = document.querySelector(".brain-stage-wrap").getBoundingClientRect();
+  tip.hidden = false;
+  tip.style.left = (x - wrap.left + 14) + "px";
+  tip.style.top = (y - wrap.top - 10) + "px";
+  tip.textContent = hoverId ? (REGIONS[hoverId].abbrev + " · " + REGIONS[hoverId].name) : "";
+}
 
 /* ---------- boot ---------- */
 async function main() {

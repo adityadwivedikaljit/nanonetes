@@ -59,4 +59,5 @@ export const SITES = {
   "nes-tutors": "nes-tutors",
   "deluxe-pet": "deluxe-pet",
   "the-health-lab": "the-health-lab",
+  "simi-couture": "simi-couture",
 };
