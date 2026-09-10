@@ -424,6 +424,14 @@
       "tagline": "Founding-client slots · Delhi NCR",
       "specialty": "Makeup & hairstyling",
       "tier": "curated"
+    },
+    {
+      "slug": "plush-grooming",
+      "sub": "plush-grooming",
+      "name": "Plush Luxury Grooming",
+      "tagline": "The neighbourhood grooming lounge",
+      "specialty": "Unisex salon · CR Park, South Delhi",
+      "tier": "curated"
     }
   ],
   "display": {
