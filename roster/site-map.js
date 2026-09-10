@@ -60,4 +60,5 @@ export const SITES = {
   "deluxe-pet": "deluxe-pet",
   "the-health-lab": "the-health-lab",
   "simi-couture": "simi-couture",
+  "the-cake-studio-b": "the-cake-studio-b",
 };

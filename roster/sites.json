@@ -480,6 +480,14 @@
       "tagline": "Fashion boutique · by appointment",
       "specialty": "Fashion boutique · SDA, New Delhi",
       "tier": "curated"
+    },
+    {
+      "slug": "the-cake-studio-b",
+      "sub": "the-cake-studio-b",
+      "name": "The Cake Studio Bengaluru",
+      "tagline": "Custom cakes · 100% eggless",
+      "specialty": "Custom cakes · Bengaluru",
+      "tier": "curated"
     }
   ],
   "display": {
