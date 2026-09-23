@@ -6,7 +6,7 @@
 Idempotent via markers."""
 import json, re, html as htmllib, pathlib
 
-RESEARCH = pathlib.Path("/home/kaljit/dev/workspace/websites/research")
+RESEARCH = pathlib.Path("/home/kaljit/dev/workspace/nanonetes/research")
 SITES = ["anjali-gupta","aprajita-khanna","deepak-nandvanshi","deepali-srivastava","geeta-pande",
          "kajal-sharma","mehak-arora","namrata-singh","neha-nakra","preeti-upadhyaya",
          "priyanka-srivastava","sadaf-rais","sarita-chauhan","shireen-dargan","shreya-tyagi",
@@ -89,8 +89,7 @@ def insert_before_home_close(html, band):
             i += 1
     return None
 
-for root in ["/home/kaljit/dev/workspace/websites",
-             "/home/kaljit/dev/workspace/nanonetes/public/therapists"]:
+for root in ["/home/kaljit/dev/workspace/nanonetes/public/therapists"]:
     tag = root.split("/")[-1]
     for slug in SITES:
         d = pathlib.Path(root) / slug

@@ -1,0 +1,28 @@
+{
+ "name": "Dr. Preeti Upadhyaya",
+ "city": "Lucknow (B-707 Tulip Residency, Vikalp Khand, Gomti Nagar 226010)",
+ "phone": "8725397749",
+ "creds": [
+  "Psychologist (Lybrate)"
+ ],
+ "exp_years": null,
+ "fee": "₹1,000 clinic · ₹1,500 online (Lybrate)",
+ "rating": "Lybrate 93% · 20 · clinic 'misty minds' 4.7 · 20",
+ "spec": [
+  "Adult counselling",
+  "Anxiety & mood (generalist listing)"
+ ],
+ "portrait": {
+  "file": "preeti-upadhyaya.jpg",
+  "src": "https://assets.lybrate.com/img/documents/doctor/dp/3193028e5716212d702e513f9ae52eb2/Psychology-PreetiUpadhyaya-Lucknow-482b19",
+  "conf": "high"
+ },
+ "links": {
+  "lybrate": "https://www.lybrate.com/lucknow/doctor/dr-preeti-upadhyaya-psychologist"
+ },
+ "quotes": [
+  "I believe in health care that is based on a personal commitment to meet patient needs with compassion and care. (Lybrate statement)"
+ ],
+ "notes": "Her own statement is the design's heart; Gomti Nagar residential practice",
+ "slug": "preeti-upadhyaya"
+}

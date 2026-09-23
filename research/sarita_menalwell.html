@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctor Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        h3 {
+            margin-top: 10px;
+        }
+
+        .mt-100 {
+            margin-top: 100px;
+        }
+
+        .card-body p {
+            line-height: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Your additional styles go here */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: black;
+            width: 60px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        #button-search {
+            background-color: rgb(24 205 205);
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+            <div class="ms-5">
+                <a href="/" class="d-inline-flex link-body-emphasis text-decoration-none">
+                    <img width="50%" src="./Image/logo.png" alt="">
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <div class="ms-5 row">
+                    <ul class="nav ms-5 col-12">
+                        <li class="ms-5"><a href="#" class="nav-link px-2 ms-5">List your practice, it's free</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Help</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Policy</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="me-5 mt-2 dropdown">
+                <button id="button-search" class="dropbtn btn btn-primary dropbtn">Login</button>
+                <div class="dropdown-content p-2">
+                    <span class="d-flex mt-2">
+                        <span>Doctor</span>
+                        <a href="Doctor_login.php">Login</a>
+                        <a href="Doctor_Sign_up.php">Sign up</a>
+                    </span>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bootstrap Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+
+             <div class='container mt-100'>
+                <div class='row'>
+                    <div class='col-lg-8 col-md-12'>
+                        <div class='card mb-3 col-12'>
+                            <div class='row g-0'>
+                                <div class='col-md-4'>
+                                    <img src='./admin/Image/65f007e0bbc74.jpg' class='img-fluid p-5 rounded-start' alt='Doctor Image'>                                </div>
+                                <div class='col-lg-8 col-md-12'>
+                                    <div class='card-body'>
+                                        <h5 class='card-title'>
+                                            Dr.Sarita   Chauhan                                        </h5>
+
+                                        <p>MBBS  , MA - Counseling Psychology  , </p>                                        <p>Physicians</p>
+                                        <p>25</p>
+                                                                                <h6>Introduction:</h6>
+                                        <div id="introTextContainer">
+                                            <p style="line-height: normal;" id="introText">Dr.Sarita Chauhan is a experienced general physician & counselling psychologist with a demonstrated history of working in the healthcare and wellness industry in the public and private sectors. I am skilled in mental health management, chronic health issues management, psychological diagnosis (adult and child) psychotherapy, adult child & adolescent counselling,</p>
+                                            <p style="line-height: normal; display: none;" id="fullIntroText">Dr.Sarita Chauhan is a experienced general physician & counselling psychologist with a demonstrated history of working in the healthcare and wellness industry in the public and private sectors. I am skilled in mental health management, chronic health issues management, psychological diagnosis (adult and child) psychotherapy, adult child & adolescent counselling, family counselling marriage/ marital counselling, psychotherapy for couples, pre-marital counselling, cognitive behavioral therapy (cbt), clinical research, family therapy, and medicine.
+
+Strong healthcare services professional with mbbs, masters in counselling psychology, and master of philosophy (mphil) focused on child and adolescent psychology. </p>
+                                        </div>
+                                        <a href="#" id="readMoreBtn" onclick="toggleIntroduction()">Read more</a>
+
+                                        <script>
+                                            function toggleIntroduction() {
+                                                var introText = document.getElementById('introText');
+                                                var fullIntroText = document.getElementById('fullIntroText');
+                                                var readMoreBtn = document.getElementById('readMoreBtn');
+
+                                                if (introText.style.display === 'none') {
+                                                    introText.style.display = 'block';
+                                                    fullIntroText.style.display = 'none';
+                                                    readMoreBtn.textContent = 'Read more';
+                                                } else {
+                                                    introText.style.display = 'none';
+                                                    fullIntroText.style.display = 'block';
+                                                    readMoreBtn.textContent = 'Read less';
+                                                }
+                                            }
+                                        </script>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="container">
+                <!-- Nav tabs -->
+                <ul class="nav nav-tabs" id="myTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="tab1-tab" data-toggle="tab" href="#tab1">Info</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tab2-tab" data-toggle="tab" href="#tab2">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tab3-tab" data-toggle="tab" href="#tab3">Consult Q&A</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tab4-tab" data-toggle="tab" href="#tab4">Healthfeed</a>
+                    </li>
+                </ul>
+
+                <!-- Tab panes -->
+                <div class="tab-content">
+                <div class="tab-pane fade show active" id="tab1">
+    <div class='row'><div class='col-md-4'><p><strong>Clinic Name:</strong> Sanaroo Healthcare  </p><p><strong>Clinic Address:</strong> B1-405, Eldeco Ananda, Landmark: Near Kesar Garden Apratment, Noida</p><p><strong>Direction:</strong> <a href='https://www.google.com/maps/place/28.55345212279,77.373390509083'>Google Maps Direction</a></p></div><div class='col-md-4'><p><strong>Opening Days:</strong> Thu</p><p><strong>Morning Time:</strong> 11:00:00 - 13:00:00</p><p><strong>Afternoon Time:</strong> 00:00:00 - 00:00:00</p><p><strong>Evening Time:</strong> 17:00:00 - 19:00:00</p></div><div class='col-md-4'><p><strong>Fees:</strong> 2000.00</p></div></div>    
+</div>
+
+                    <div class="tab-pane fade" id="tab2">
+                        <h3>Content for Tab 2</h3>
+                        <p>This is the content of Tab 2.</p>
+                    </div>
+                    <div class="tab-pane fade" id="tab3">
+                        <h3>Content for Tab 3</h3>
+                        <p>This is the content of Tab 3.</p>
+                    </div>
+                    <div class="tab-pane fade" id="tab4">
+                        <h3>Content for Tab 4</h3>
+                        <p>This is the content of Tab 4.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-8 border-bottom">
+                        <h3 class="fs-5">Services</h3>
+                        <div class="row">
+                                                        <div class="row">
+                                </div><div class="row">                                    <div class="col-lg-4">
+                                        Health Checkup (General),Adolescent Medicine,Diabetes Management , Fever Treatment ,Stress Management Counselling ,Head and Neck Infection Treatment, Viral Fever Treatment ,Allergy Treatment,Infectious Disease Treatment , Abdominal Pain Treatment,Geriatric Healthcare,Hypertension Treatment ,Home Care ,Treatment,Lower/Upper Respiratory Tract Infection ,Fever Treatment ,Elder care Dengue ,Headache Management ,Constipation Treatment,Men and Women Wellness Screening ,Childhood Infections ,Herpes Infection Treatment , Piles Treatment ,Irritable Bowel Syndrome ( IBS ) Treatment,Coronavirus Symptoms Treatment ,Bronchitis Treatment,Tuberculosis (TB) Treatment, (COPD) Treatment , Chronic Obstructive Pulmonary Disease,Difficulty in Breathing , Allergy Treatment,Allergy Testing                                    </div>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 border-bottom">
+                        <h3 class="fs-5">Specializations</h3>
+                        <p>Physicians</p>
+                    </div>
+                    <div class="col-lg-5 col-md-12 ms-4 border-bottom text-start">
+                        <h3 class="fs-5 ms-5">Awards and Recognitions</h3>
+                        <p> - </p>                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 border-bottom">
+                        <h3 class="fs-5">Education</h3>
+                                                        <p>MBBS  - - G B Pant Hospital / Moulana Azad Medical College, New Delhi,  - 1998</p>
+                                                        <p>MA - Counseling Psychology  - - Amity University Campus, Noida,  - 2015</p>
+                                            </div>
+                    <div class="col-lg-5 col-md-12 ms-4 border-bottom">
+                        <h3 class="fs-5 ms-5 ">Memberships</h3>
+                        <p>UTTAR PRADESH MEDICAL COUNCIL  - </p><p>Indian Chest Society - </p>                    </div>
+
+                </div>
+                <div class="row mb-3">
+                    <div class="col-lg-6 col-md-12 border-bottom">
+                        <h3 class="fs-5">Experience</h3>
+                                                        <p>General Physician & Counselling Psychologist - Sanaroo Healthcare - 2007</p>
+                                            </div>
+                    <div class="col-lg-5 col-md-12 ms-4 border-bottom">
+                        <h3 class="fs-5 ms-5">Registrations</h3>
+                        <p>20359 Medical Council of India (MCI),  - 2000</p>                    </div>
+
+                </div>
+            </div>
+
+
+            <script>
+                function showTab(tabId) {
+                    // Hide all tabs
+                    var tabs = document.getElementsByClassName('tab-pane');
+                    for (var i = 0; i < tabs.length; i++) {
+                        tabs[i].classList.add('hidden');
+                    }
+
+                    // Show the selected tab
+                    document.getElementById(tabId).classList.remove('hidden');
+
+                    // Update active class in the tabs
+                    var tabLinks = document.getElementById('tabs').getElementsByTagName('a');
+                    for (var i = 0; i < tabLinks.length; i++) {
+                        tabLinks[i].classList.remove('active');
+                    }
+                    document.querySelector(`[href="#${tabId}"]`).classList.add('active');
+                }
+            </script>
+
+        
+    <!doctype html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <script src="../assets/js/color-modes.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.118.2">
+    <title></title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/footers/">
+
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+
+    <link href="./Vender/bootstrap-5.3.2-dist/css/bootstrap.min.css"  rel="stylesheet">
+
+    <style>
+        .bd-placeholder-img {
+            font-size: 1.125rem;
+            text-anchor: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+        }
+
+        @media (min-width: 768px) {
+            .bd-placeholder-img-lg {
+                font-size: 3.5rem;
+            }
+        }
+
+        .b-example-divider {
+            width: 100%;
+            height: 3rem;
+            background-color: rgba(0, 0, 0, .1);
+            border: solid rgba(0, 0, 0, .15);
+            border-width: 1px 0;
+            box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+        }
+
+        .b-example-vr {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 100vh;
+        }
+
+        .bi {
+            vertical-align: -.125em;
+            fill: currentColor;
+        }
+
+        .nav-scroller {
+            position: relative;
+            z-index: 2;
+            height: 2.75rem;
+            overflow-y: hidden;
+        }
+
+        .nav-scroller .nav {
+            display: flex;
+            flex-wrap: nowrap;
+            padding-bottom: 1rem;
+            margin-top: -1px;
+            overflow-x: auto;
+            text-align: center;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .btn-bd-primary {
+            --bd-violet-bg: #712cf9;
+            --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+            --bs-btn-font-weight: 600;
+            --bs-btn-color: var(--bs-white);
+            --bs-btn-bg: var(--bd-violet-bg);
+            --bs-btn-border-color: var(--bd-violet-bg);
+            --bs-btn-hover-color: var(--bs-white);
+            --bs-btn-hover-bg: #6528e0;
+            --bs-btn-hover-border-color: #6528e0;
+            --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+            --bs-btn-active-color: var(--bs-btn-hover-color);
+            --bs-btn-active-bg: #5a23c8;
+            --bs-btn-active-border-color: #5a23c8;
+        }
+
+        .bd-mode-toggle {
+            z-index: 1500;
+        }
+
+        .bd-mode-toggle .dropdown-menu .active .bi {
+            display: block !important;
+        }
+    </style>
+
+
+</head>
+
+<body>
+<div class="container-fluid bg-body-tertiary">
+<div class="container">
+  <footer class="py-5">
+    <div class="row">
+      <div class="col-6 col-md-3 mb-3">
+        <h5>General Links</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About Us</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Contact Us</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Privacy Policy</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Terms & Conditions</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Careers</a></li><li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 mb-3">
+        <h5>For Doctors</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Doctors Profile</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Schedule Appointments</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Diagnostic Assistant</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Patient Alerts</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">E-Prescriptions</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Earn from Phone</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">ROI</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 mb-3">
+        <h5>For Patient</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Find Doctors</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Find Clinics</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Online Consultation</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home Visit Consultation</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Emergency Hospitals</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Emergency Ambulance</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Medicine Details</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 mb-3">
+        <h5>For Clinics</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Clinic Profile</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Manage Staff</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Health Packages & Plans</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Sponsored Listing</a></li>
+          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Patient Relationship Management</a></li>
+          <li class="nav-item mb-2"><img src="./Image/payumoney.png" alt=""></li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+      <p>&copy; Copyright © 2019, Menalwell. All rights reserved.</p>
+      <ul class="list-unstyled d-flex">
+       <li><a class="text-decoration-none" href="http://menalwell.com/">Menalwell Technologies Pvt. Ltd.</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="./Vender/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var fullIntroVisible = false;
+
+        function toggleIntroduction() {
+            var introText = document.getElementById('introText');
+            var readMoreBtn = document.getElementById('readMoreBtn');
+
+            if (!fullIntroVisible) {
+                introText.innerHTML = 'Dr.Sarita Chauhan is a experienced general physician & counselling psychologist with a demonstrated history of working in the healthcare and wellness industry in the public and private sectors. I am skilled in mental health management, chronic health issues management, psychological diagnosis (adult and child) psychotherapy, adult child & adolescent counselling, family counselling marriage/ marital counselling, psychotherapy for couples, pre-marital counselling, cognitive behavioral therapy (cbt), clinical research, family therapy, and medicine.
+
+Strong healthcare services professional with mbbs, masters in counselling psychology, and master of philosophy (mphil) focused on child and adolescent psychology. ';
+                readMoreBtn.innerHTML = 'Read less';
+            } else {
+                introText.innerHTML = '';
+                readMoreBtn.innerHTML = 'Read more';
+            }
+
+            fullIntroVisible = !fullIntroVisible;
+        }
+    </script>
+
+</body>
+
+</html>

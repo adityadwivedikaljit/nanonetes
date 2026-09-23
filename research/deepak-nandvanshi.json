@@ -1,0 +1,47 @@
+{
+  "slug": "deepak-nandvanshi",
+  "name": "Dr. Deepak Nandvanshi",
+  "city": "Lucknow",
+  "phone": "9132562373 (lead-provided, unverified against listings; his own site drnandvanshi.in lists +91 92356 91635 and Practo listing shows Kant Brain Centre +91 0522-4006030)",
+  "credentials": [
+    {"claim": "PhD - Psychology, Devi Ahilya Vishwa Vidhyalaya (DAVV), Indore, 2012", "source": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist (marked Unverified by Practo); corroborated by https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist and https://drnandvanshi.in/"},
+    {"claim": "MA - Clinical Psychology, Dev Sanskriti University (DSVV Haridwar), 2006 (Lybrate lists as M.Sc Clinical Psychology, DSPV Haridwar 2006)", "source": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist; https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"claim": "B.Sc Psychology, Lucknow University, 2004", "source": "https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"claim": "Claimed on own site: India's first PhD holder in Neurofeedback Therapy; 33 research papers; 19 supervised academic projects", "source": "https://drnandvanshi.in/ (self-claimed, unverified elsewhere)"},
+    {"claim": "Award: Emerging Professional Award - 2011; Membership: IPS (Indian Psychological Society), South Asia Sport Psychologist Association", "source": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist; https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"}
+  ],
+  "experience": {"years": 20, "source": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist ('20 Years Experience Overall (8 years as specialist)') — ranges across platforms: SecondMedic 17, Lybrate 22, own site '20+', MediBuddy 18 per search snippets"},
+  "workplaces": [
+    {"name": "Kant Brain Centre, 1/182 Vikas Nagar, Lucknow (Sr. Psychologist 2006-2015 per Practo role history)", "source": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"name": "Mind Labs, Shop No. 1 C1-B SBI Colony, near Gayatri Mandir, Gayatri Puram, Kursi Road, Lucknow (Director 2013-2015 per Practo)", "source": "https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"name": "SecondMedic (online teleconsult platform)", "source": "https://www.secondmedic.com/app/doctors/deepak-nandvanshi"}
+  ],
+  "specializations": ["Cognitive Behavioral Therapy (CBT)", "Counselling Psychologist", "Psychotherapist", "Individual and Couple/Marriage counselling", "De-addiction (nicotine, drug abuse via Mind Labs)", "Corporate training (leadership, stress management, emotional intelligence)", "Life coaching / business coaching", "Neurofeedback therapy (EEG-based)", "Psychological assessment (MMPI, MCMI, Rorschach, IQ, neuropsych testing)", "LGBTQ+ affirming care", "Marital & pre-marital counseling"],
+  "ratings": [
+    {"platform": "Practo", "value": "94%", "count": 97, "url": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"platform": "Justdial", "value": "4.7", "count": 104, "url": "https://www.justdial.com/Lucknow/Dr-Deepak-Nandvanshi-Kant-Brain-Centre-Batha-Sabauli/0522PX522-X522-170125004417-S7E3_BZDET (page bot-blocked; value from Google search snippet 'Rated 4.7 stars based on 104 customer reviews')"},
+    {"platform": "Lybrate (clinic: Mind Labs)", "value": "4.4", "count": 49, "url": "https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"platform": "Lybrate (clinic: Kant Brain Centre)", "value": "4.5", "count": 14, "url": "https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"platform": "SecondMedic", "value": "4.5", "count": 1, "url": "https://www.secondmedic.com/app/doctors/deepak-nandvanshi"}
+  ],
+  "fees": [
+    {"value": "Rs 1400", "context": "Clinic appointment fee on Practo (Kant Brain Centre)", "url": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"value": "Rs 1200 clinic / Rs 600 online", "context": "Lybrate listed fees", "url": "https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+    {"value": "Rs 1100", "context": "SecondMedic flat fee for text, phone AND video consultation", "url": "https://www.secondmedic.com/app/doctors/deepak-nandvanshi"}
+  ],
+  "portrait": {"file": "portraits/deepak-nandvanshi.jpg", "source_url": "https://images1-fabric.practo.com/doctor/335667/dr-deepak-nandvanshi-58e3979dd9c88.jpg (linked from https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist)", "confidence": "high", "notes": "766x918 JPEG, verified visually: professional male portrait (suit, Practo watermark). From his own claimed Practo doctor profile. Lybrate also has an image: https://assets.lybrate.com/img/documents/doctor/dp/57553f801297a8ff63518e8dd0464e41/Psychology-DeepakNandvanshi-Lucknow-a82bc2.jpg (male in gray suit at conference)."},
+  "links": {
+    "practo": "https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist",
+    "lybrate": "https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist",
+    "justdial": "https://www.justdial.com/Lucknow/Dr-Deepak-Nandvanshi-Kant-Brain-Centre-Batha-Sabauli/0522PX522-X522-170125004417-S7E3_BZDET",
+    "linkedin": "https://in.linkedin.com/in/drnanvanshi (URL from search results; page auth-blocked, content unverified)",
+    "other": ["https://drnandvanshi.in/", "https://drnandvanshi.in/gallery", "https://www.secondmedic.com/app/doctors/deepak-nandvanshi", "https://www.medibuddy.in/doctor-consultations/lucknow/psychology/dr-deepak-nandvanshi-112485", "https://cognispace.in/booking/drdeepaknandvanshi (booking portal used by his site)"]
+  },
+  "quotes": [
+    {"text": "Mental health isn't a luxury. It's the foundation on which everything else is built.", "source": "https://drnandvanshi.in/ (personal philosophy statement)"},
+    {"text": "Start Living the Life You Truly Want — Lucknow's Trusted Psychologist", "source": "https://drnandvanshi.in/ (hero tagline)"},
+    {"text": "Helping individuals rediscover clarity, resilience, and purpose — one session at a time.", "source": "https://drnandvanshi.in/ (footer tagline)"}
+  ],
+  "address": {"text": "Mind Labs: C1-B SBI Colony, near Gayatri Mandir, Gayatri Puram, Kursi Road, Lucknow (UP) 226022 (own site; Lybrate gives same). Kant Brain Centre: 1/182, Vikas Nagar, near Shiv Murti, Lucknow (Practo). Hours on own site: Mon-Fri & Sun 3:30 PM - 9:00 PM, closed Saturday.", "source": "https://drnandvanshi.in/ ; https://www.lybrate.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist ; https://www.practo.com/lucknow/doctor/dr-deepak-nandvanshi-psychologist"},
+  "notes": "STRONGEST web presence of the four: personal site drnandvanshi.in (pitch = redesign/upgrade), Practo claimed profile, Lybrate, SecondMedic, MediBuddy, Justdial. Pitch angles: CBT + corporate training + life coaching triple positioning; neurofeedback pioneer claim; 10k+ clients claim; media panelist claim; LGBTQ+ affirming care is a differentiator in Lucknow. Caveats: experience ranges 17-22 yrs across platforms (bio text on Practo/SecondMedic says 9 years private practice); both Practo degrees marked unverified by Practo; site phone (+91 92356 91635) differs from lead phone 9132562373. Site testimonials (Priya S., Rajesh M., Ananya K.) are unverifiable first-name reviews."
+}

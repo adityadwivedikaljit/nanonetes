@@ -44,8 +44,7 @@ def inject(head, slug, letter, bg, fg):
         new = head.replace("<head>", "<head>\n" + tag, 1)
     return new, new != head
 
-roots = ["/home/kaljit/dev/workspace/websites",
-         "/home/kaljit/dev/workspace/nanonetes/public/therapists"]
+roots = ["/home/kaljit/dev/workspace/nanonetes/public/therapists"]
 
 for root in roots:
     print(f"== {root} ==")

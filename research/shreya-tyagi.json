@@ -1,0 +1,28 @@
+{
+ "name": "Ms. Shreya Tyagi",
+ "city": "Noida (Sector 36)",
+ "phone": "6306793018",
+ "creds": [
+  "MA Clinical Psychology (Practo profile)"
+ ],
+ "exp_years": 4,
+ "exp_src": "prior-session research",
+ "fee": "₹1,200 (Practo page token — confirm)",
+ "rating": "3 patient stories (Practo)",
+ "spec": [
+  "Dance-Movement Therapy (DMT)",
+  "Queer-affirmative practice",
+  "Burnout / EAP",
+  "Founder of Samanvay (prior research — verify)"
+ ],
+ "portrait": {
+  "file": "shreya-practo.jpg",
+  "src": "https://images1-fabric.practo.com/doctor/1060955/ms-shreya-tyagi-64c262eb5557a.jpeg",
+  "conf": "high"
+ },
+ "links": {
+  "practo": "https://www.practo.com/noida/therapist/ms-shreya-tyagi-psychologist"
+ },
+ "notes": "Kinetic, embodied, values-led practice — motion-first design",
+ "slug": "shreya-tyagi"
+}

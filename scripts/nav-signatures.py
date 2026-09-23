@@ -155,7 +155,7 @@ html .topnav .tn-link.active { border-color: transparent; background: transparen
 }
 
 MARKER = "nav-signature"
-for root in ["/home/kaljit/dev/workspace/websites", "/home/kaljit/dev/workspace/nanonetes/public/therapists"]:
+for root in ["/home/kaljit/dev/workspace/nanonetes/public/therapists"]:
     for slug, css in SIG.items():
         p = pathlib.Path(root) / slug / "style.css"
         if not p.exists():

@@ -1,0 +1,27 @@
+{
+ "name": "Ms. Kajal Sharma",
+ "city": "Delhi (M-20 GK-1, near M Block Market, above AK Clinics, 110048)",
+ "phone": "9434337136",
+ "creds": [
+  "Clinical Psychologist (Practo listing)"
+ ],
+ "exp_years": 5,
+ "exp_src": "prior-session research (mark unverified)",
+ "fee": "₹1,500 consultation",
+ "rating": "94% · 17 patient stories (Practo)",
+ "spec": [
+  "Individual therapy",
+  "Group therapy",
+  "Young-adult focus"
+ ],
+ "portrait": {
+  "file": "kajal-sharma.jpg",
+  "src": "https://images1-fabric.practo.com/doctor/2168040/ms-kajal-sharma-695f3cb93d111.png",
+  "conf": "high"
+ },
+ "links": {
+  "practo": "https://www.practo.com/delhi/therapist/dr-kajal-sharma-psychologist"
+ },
+ "notes": "Early-career, same GK-1 building area as Sadaf; group+individual dyad",
+ "slug": "kajal-sharma"
+}

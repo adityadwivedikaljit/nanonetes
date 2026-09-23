@@ -1,0 +1,32 @@
+{
+ "name": "Ms. Shireen Dargan",
+ "city": "Gurugram",
+ "phone": "7735896042",
+ "creds": [
+  "RCI-registered rehabilitation counsellor (prior research — verify)",
+  "Drama & movement therapy training"
+ ],
+ "exp_years": null,
+ "fee": "₹1,500 (Practo listing — confirm)",
+ "rating": "—",
+ "spec": [
+  "Rehabilitation counselling",
+  "Drama therapy",
+  "Movement-based therapy",
+  "Expressive arts"
+ ],
+ "workplaces": [
+  "Maarga Mind Care (prior research)",
+  "Vita Nova (prior research)"
+ ],
+ "portrait": {
+  "file": "shireen-practo.jpg",
+  "src": "https://images1-fabric.practo.com/doctor/1103088/ms-shireen-dargan-69de21f9a748f.jpg",
+  "conf": "high"
+ },
+ "links": {
+  "practo": "https://www.practo.com/gurgaon/therapist/dr-shireen-dargan-psychologist"
+ },
+ "notes": "Theatrical, expressive-arts practice — the most design-distinctive of the eleven",
+ "slug": "shireen-dargan"
+}
