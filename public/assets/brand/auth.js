@@ -1,0 +1,170 @@
+// Nanonetes auth — Firebase Auth (email/password + Google), one account
+// across the brand site, battery and brain. Renders into #auth-slot in the
+// shared header; #auth-dialog is the <dialog> element with the email form.
+// Config comes from firebase-config.js (window.NN_FIREBASE).
+/* eslint-env browser */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence,
+  signInWithPopup, GoogleAuthProvider,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut,
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const app = initializeApp(window.NN_FIREBASE);
+const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(() => {
+  /* private-window fallback: session persistence; sign-in still works */
+});
+
+const FRIENDLY = {
+  "auth/invalid-credential": "That email and password combination did not match an account.",
+  "auth/invalid-email": "That email address does not look valid.",
+  "auth/weak-password": "Passwords need at least 8 characters.",
+  "auth/email-already-in-use": "An account with this email already exists — sign in instead.",
+  "auth/too-many-requests": "Too many attempts — wait a moment and try again.",
+  "auth/popup-closed-by-user": "The Google window closed before finishing.",
+  "auth/popup-blocked": "The browser blocked the Google window — allow popups for this site.",
+  "auth/network-request-failed": "Network problem reaching the sign-in service.",
+  "auth/operation-not-allowed": "This sign-in method is not enabled for the project yet.",
+};
+
+let createMode = false;
+let adminClaim = false;
+
+function friendly(error) {
+  return FRIENDLY[error && error.code] || (error && error.message) || "Sign-in failed.";
+}
+
+function slotRender(user) {
+  const slot = document.getElementById("auth-slot");
+  if (!slot) return;
+  if (!user) {
+    slot.innerHTML = "";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "auth-signin";
+    btn.id = "auth-open";
+    btn.textContent = "Sign in";
+    btn.addEventListener("click", () => {
+      const dlg = document.getElementById("auth-dialog");
+      if (dlg) dlg.showModal();
+    });
+    slot.appendChild(btn);
+    return;
+  }
+  const email = user.email || "";
+  const initial = (email[0] || "n").toUpperCase();
+  slot.replaceChildren();
+  const account = document.createElement("details");
+  account.className = "auth-account";
+  const summary = document.createElement("summary");
+  const monogram = document.createElement("span");
+  monogram.className = "auth-monogram";
+  monogram.textContent = initial;
+  const label = document.createElement("span");
+  label.className = "auth-label";
+  label.textContent = email;
+  summary.append(monogram, label);
+  const menu = document.createElement("div");
+  menu.className = "auth-menu";
+  menu.setAttribute("role", "menu");
+  if (adminClaim) {
+    const dash = document.createElement("a");
+    dash.setAttribute("role", "menuitem");
+    dash.href = "/master-dashboard/";
+    dash.textContent = "Master dashboard";
+    menu.appendChild(dash);
+  }
+  const profile = document.createElement("a");
+  profile.setAttribute("role", "menuitem");
+  profile.href = "/account/";
+  profile.textContent = "Your profile";
+  menu.appendChild(profile);
+  const out = document.createElement("button");
+  out.type = "button";
+  out.setAttribute("role", "menuitem");
+  out.id = "auth-signout";
+  out.textContent = "Sign out";
+  out.addEventListener("click", async () => {
+    try { await signOut(auth); } catch (e) { console.error("signout failed", e); }
+    account.removeAttribute("open");
+  });
+  menu.appendChild(out);
+  account.append(summary, menu);
+  slot.appendChild(account);
+}
+
+function wireDialog() {
+  const dlg = document.getElementById("auth-dialog");
+  if (!dlg) return;
+  const form = dlg.querySelector("#auth-email-form");
+  const errorOut = dlg.querySelector("#auth-error");
+  const submit = dlg.querySelector("#auth-submit");
+  const alt = dlg.querySelector("#auth-altmode");
+  const google = dlg.querySelector("#auth-google");
+  const close = dlg.querySelector("#auth-close");
+  const password = dlg.querySelector("#auth-password");
+
+  if (alt) alt.addEventListener("click", () => {
+    createMode = !createMode;
+    if (alt) alt.textContent = createMode ? "Sign in to an existing account" : "Create an account instead";
+    if (submit) submit.textContent = createMode ? "Create account" : "Sign in";
+    if (password) password.setAttribute("autocomplete", createMode ? "new-password" : "current-password");
+    if (errorOut) errorOut.textContent = "";
+  });
+
+  if (close) close.addEventListener("click", () => dlg.close());
+
+  if (google) google.addEventListener("click", async () => {
+    if (errorOut) errorOut.textContent = "";
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+      dlg.close();
+    } catch (e) { if (errorOut) errorOut.textContent = friendly(e); }
+  });
+
+  if (form) form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (errorOut) errorOut.textContent = "";
+    if (submit) submit.disabled = true;
+    const email = (dlg.querySelector("#auth-email") || {}).value || "";
+    const pass = (dlg.querySelector("#auth-password") || {}).value || "";
+    try {
+      if (createMode) await createUserWithEmailAndPassword(auth, email, pass);
+      else await signInWithEmailAndPassword(auth, email, pass);
+      dlg.close();
+      form.reset();
+    } catch (e) {
+      if (errorOut) errorOut.textContent = friendly(e);
+    } finally {
+      if (submit) submit.disabled = false;
+    }
+  });
+}
+
+onAuthStateChanged(auth, async (user) => {
+  adminClaim = false;
+  if (user) {
+    try {
+      const token = await user.getIdTokenResult();
+      adminClaim = !!token.claims.admin;
+    } catch (e) {
+      /* claim read failed: render without admin affordances */
+    }
+  }
+  slotRender(user);
+});
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", wireDialog);
+} else {
+  wireDialog();
+}
+
+// Minimal public surface for battery/brain pages to read auth state later.
+window.NN_AUTH = {
+  get user() { return auth.currentUser; },
+  isAdmin: () => adminClaim,
+  open: () => { const d = document.getElementById("auth-dialog"); if (d) d.showModal(); },
+};
