@@ -13,7 +13,7 @@
 })();
 </script>
 <title>Nanonetes</title>
-<meta name="description" content="Browser-based psychometric batteries and classic laboratory tasks — timed in milliseconds, exported as clean data. Home of twenty-three live clinical practices at their own nanonetes.com addresses.">
+<meta name="description" content="Nanonetes builds neurotechnology and psychological technology — browser-native instruments for computational psychology, an interactive brain atlas, and a practice platform carrying both into the clinic.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101014'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%23F5F5F1' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#ECECE8">
 <script type="application/ld+json">
@@ -37,7 +37,7 @@
     --soft: #5B5B52;
     --rule: #D8D8CF;
     --raise: #FFFFFF;
-    --signal: #C6392E;
+    --signal: #2D5DA8;
     --signal-ink: #F4F4EF;
     --hover: rgba(20,20,18,.055);
     --sans: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -49,7 +49,7 @@
     --soft: #A9A9A0;
     --rule: #34343B;
     --raise: #1D1D23;
-    --signal: #E15548;
+    --signal: #7EA6E8;
     --signal-ink: #141412;
     --hover: rgba(236,236,232,.07);
     color-scheme: dark;
@@ -162,15 +162,11 @@
   }
   @media (min-width: 64.0625rem) { /* T4 desk: full behavior */
     .site-nav { display: flex; }
-    .nav-toggle { display: none; }
   }
   @media (min-width: 90rem) { /* T5 wide: large displays */
     .site-head, main > section, .site-foot { width: min(82.5rem, 100%); }
     .roster { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
     main > section { padding-block: clamp(4.5rem, 9vw, 9rem); }
-  }
-  @media (min-width: 44.0625rem) and (max-width: 64rem) {
-    .nav-toggle { display: none; }
   }
 }
 
@@ -249,6 +245,12 @@
     & .lines::before { inset-block-start: -5.5px; }
     & .lines::after { inset-block-start: 5.5px; }
     &[aria-expanded="true"] { border-color: var(--ink); }
+  }
+  @media (min-width: 44.0625rem) {
+    .nav-toggle { display: none; }
+  }
+  @media (max-width: 30rem) {
+    .theme-toggle { display: none; }
   }
   /* ---- auth slot + dialog (contract: assets/brand/auth.js) ---- */
   .auth-signin {
@@ -546,29 +548,29 @@
 
 <header class="site-head">
   <a class="wordmark" href="/">nanonetes</a>
-  <div class="auth-slot" id="auth-slot"></div>
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
-    <svg class="ic-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
-    <svg class="ic-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
-  </button>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-    <span class="lines" aria-hidden="true"></span>
-  </button>
   <nav class="site-nav" id="site-nav" aria-label="Site">
     <a href="#battery">Battery</a>
     <a href="/brain/">Brain</a>
     <a href="#network">Network</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+  <div class="auth-slot" id="auth-slot"></div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <span class="lines" aria-hidden="true"></span>
+  </button>
 </header>
 
 <main>
 
   <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
-    <h1 id="manifesto-title">Behaviour,<br>sampled<span class="sample-dot">.</span></h1>
-    <p class="lede">Nanonetes is a behavioural-sampling instrument for psychology and
-    neuroscience — open psychometric batteries and classic laboratory tasks, run in the
-    browser, timed in milliseconds, exported as clean data.</p>
+    <h1 id="manifesto-title">Neurotech &amp; psytech,<br>built for the clinic.</h1>
+    <p class="lede">Nanonetes builds browser-native instruments for computational
+    psychology, an interactive brain atlas for computational neuroscience, and the
+    practice platform that carries both into clinical work.</p>
     <div class="hero-actions">
       <a class="btn solid" href="/battery/">Open the battery</a>
       <a class="btn ghost" href="#network">See the practices on the network</a>
@@ -652,8 +654,8 @@
       </article>
       <article class="way">
         <h3>Investors</h3>
-        <p>We are raising a pre-seed round to build the sampling layer for behavioural
-        science.</p>
+        <p>We are raising a pre-seed round for clinically-grounded neurotechnology and
+        psychological technology.</p>
       </article>
     </div>
     <a class="btn solid contact-action" href="mailto:dwikaljit@gmail.com?subject=Nanonetes">Write to Nanonetes</a>
@@ -662,7 +664,7 @@
 </main>
 
 <footer class="site-foot">
-  <span>nanonetes — behavioural sampling, psychological + neuroscientific · Lucknow–NCR, India</span>
+  <span>nanonetes — neurotechnology · psychological technology · Lucknow–NCR, India</span>
   <span>© 2026 · nanonetes.com</span>
 </footer>
 
