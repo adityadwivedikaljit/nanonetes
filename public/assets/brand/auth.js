@@ -9,6 +9,7 @@ import {
   getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence,
   signInWithPopup, GoogleAuthProvider,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut,
+  sendPasswordResetEmail, sendEmailVerification,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app = initializeApp(window.NN_FIREBASE);
@@ -27,6 +28,7 @@ const FRIENDLY = {
   "auth/popup-blocked": "The browser blocked the Google window — allow popups for this site.",
   "auth/network-request-failed": "Network problem reaching the sign-in service.",
   "auth/operation-not-allowed": "This sign-in method is not enabled for the project yet.",
+  "reset-sent": "Password reset link sent — check the inbox.",
 };
 
 let createMode = false;
@@ -116,6 +118,22 @@ function wireDialog() {
 
   if (close) close.addEventListener("click", () => dlg.close());
 
+  const forgot = dlg.querySelector("#auth-forgot");
+  if (forgot) forgot.addEventListener("click", async () => {
+    const email = ((dlg.querySelector("#auth-email") || {}).value || "").trim();
+    if (!email) { if (errorOut) errorOut.textContent = "Enter the account email above first."; return; }
+    if (errorOut) errorOut.textContent = "";
+    forgot.disabled = true;
+    try {
+      await sendPasswordResetEmail(auth, email);
+      if (errorOut) errorOut.textContent = friendly({ code: "reset-sent" });
+    } catch (e) {
+      if (errorOut) errorOut.textContent = friendly(e);
+    } finally {
+      forgot.disabled = false;
+    }
+  });
+
   if (google) google.addEventListener("click", async () => {
     if (errorOut) errorOut.textContent = "";
     try {
@@ -131,8 +149,12 @@ function wireDialog() {
     const email = (dlg.querySelector("#auth-email") || {}).value || "";
     const pass = (dlg.querySelector("#auth-password") || {}).value || "";
     try {
-      if (createMode) await createUserWithEmailAndPassword(auth, email, pass);
-      else await signInWithEmailAndPassword(auth, email, pass);
+      if (createMode) {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        try { await sendEmailVerification(cred.user); } catch (e) { /* resendable later */ }
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+      }
       dlg.close();
       form.reset();
     } catch (e) {

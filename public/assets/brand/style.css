@@ -765,6 +765,17 @@ html .ic-moon { display: none; }
 }
 .auth-submit:hover { background: var(--soft); }
 .auth-submit:disabled { opacity: .6; cursor: wait; }
+.auth-forgot {
+  font: 500 .84rem/1 var(--sans);
+  color: var(--soft);
+  background: none;
+  border: 0;
+  padding: .4rem;
+  margin-top: .1rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .auth-altmode {
   font: 500 14px/1 var(--sans);
   color: var(--soft);

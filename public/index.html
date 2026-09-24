@@ -362,6 +362,17 @@
     &:hover { background: var(--soft); }
     &:disabled { opacity: .6; cursor: wait; }
   }
+  .auth-forgot {
+    font: 500 .84rem/1 var(--sans);
+    color: var(--soft);
+    background: none;
+    border: 0;
+    padding: .4rem;
+    margin-top: .1rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .auth-altmode {
     font: 500 .9rem/1 var(--sans);
     color: var(--soft);
@@ -681,6 +692,7 @@
     <output class="auth-error" id="auth-error" role="alert" for="auth-email-form"></output>
     <button class="auth-submit" type="submit" id="auth-submit">Sign in</button>
     <button class="auth-altmode" type="button" id="auth-altmode">Create an account instead</button>
+    <button class="auth-forgot" type="button" id="auth-forgot">Forgot password?</button>
   </form>
   <button class="auth-close" type="button" id="auth-close" aria-label="Close sign-in">Close</button>
 </dialog>
