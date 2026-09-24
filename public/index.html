@@ -10,150 +10,653 @@
   var saved = null;
   try { saved = localStorage.getItem(k); } catch (e) {}
   apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
-    if (!s) apply(e.matches ? "dark" : "light");
-  });
 })();
 </script>
-<title>Nanonetes — Behavioural sampling for psychology &amp; neuroscience</title>
-<meta name="description" content="Browser-based psychometric batteries and classic laboratory tasks — timed in milliseconds, exported as clean data. Home of seventeen live clinical practices at their own nanonetes.com addresses.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D1D1B'/%3E%3Cpath d='M18 48V28a14 14 0 0 1 28 0v20' stroke='%23F5F5F1' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='13' r='6.5' fill='%23C6392E' stroke='%231D1D1B' stroke-width='2'/%3E%3C/svg%3E">
+<title>Nanonetes</title>
+<meta name="description" content="Browser-based psychometric batteries and classic laboratory tasks — timed in milliseconds, exported as clean data. Home of twenty-three live clinical practices at their own nanonetes.com addresses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101014'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%23F5F5F1' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#ECECE8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/brand/style.css?v=@@V@@">
-
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Nanonetes","url":"https://nanonetes.com"}
 </script>
 <meta property="og:title" content="Nanonetes"><meta property="og:type" content="website">
+<style>
+/* Nanonetes brand — rebuilt 2026-09-24 on docs/engineering-standards.md
+   (the Tony Alicea rules): semantic HTML, div as last resort, id'ed
+   sections, meaning-named classes; @layer, nesting, :has(), container
+   queries; one accent (signal red = the sampled point); system stacks,
+   zero external requests; fluid 1px → ∞, overflow impossible by
+   construction (min-width:0, minmax(min(100%,…)), overflow-wrap). */
+
+@layer base, layout, components, utilities;
+
+@layer base {
+  :root {
+    --paper: #F4F4EF;
+    --ink: #141412;
+    --soft: #5B5B52;
+    --rule: #D8D8CF;
+    --raise: #FFFFFF;
+    --signal: #C6392E;
+    --signal-ink: #F4F4EF;
+    --hover: rgba(20,20,18,.055);
+    --sans: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --paper: #121216;
+    --ink: #ECECE8;
+    --soft: #A9A9A0;
+    --rule: #34343B;
+    --raise: #1D1D23;
+    --signal: #E15548;
+    --signal-ink: #141412;
+    --hover: rgba(236,236,232,.07);
+    color-scheme: dark;
+  }
+  :root { color-scheme: light; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+
+  html { overflow-x: clip; scroll-behavior: smooth; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body {
+    font-family: var(--sans);
+    font-size: clamp(16px, 0.35vw + 15.4px, 18.5px);
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    max-width: 100dvw;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  :is(h1, h2, h3) { line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+  a { color: inherit; }
+  :is(a, button, input, summary):focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer layout {
+  .site-head, main > section, .site-foot {
+    width: min(72.5rem, 100%);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 6vw, 5.5rem);
+  }
+
+  .site-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    padding-block: clamp(1rem, 2.2vw, 1.6rem);
+    position: relative;
+    z-index: 10;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: clamp(1.1rem, 2vw, 1.9rem);
+    margin-left: auto;
+    align-items: center;
+  }
+
+  main > section {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+    & + section { border-top: 1px solid var(--rule); }
+  }
+
+  .site-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+    justify-content: space-between;
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* The five-query ladder — docs/engineering-standards.md §6.
+     Fluid clamp() carries within each tier; tiers set the scale. */
+  @media (max-width: 30rem) { /* T1 compact: phones */
+    .site-head { gap: .65rem; }
+    .wordmark { font-size: 1.15rem; }
+    .theme-toggle { display: none; }
+    .nav-toggle { inline-size: 2.5rem; block-size: 2.5rem; }
+    .hero-note { gap: .25rem .9rem; font-size: .72rem; }
+    .roster { gap: .75rem; }
+  }
+  @media (max-width: 44rem) { /* T2 hand: large phones, small panes */
+    .site-nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 5.5rem 1.5rem 1.25rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      display: none;
+      &.open { display: flex; }
+      & a {
+        padding: 1rem .25rem;
+        font-size: 1.15rem;
+        border-bottom: 1px solid var(--rule);
+        &:last-of-type { border-bottom: 0; }
+      }
+    }
+    .site-head { position: static; }
+    .site-head:has(.site-nav.open) { position: fixed; inset: 0 0 auto 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .site-head:has(.site-nav.open) .theme-toggle, .site-head:has(.site-nav.open) .auth-slot { display: none; }
+  }
+  @media (max-width: 64rem) { /* T3 tablet: panes, small laptops */
+    .manifesto h1 { max-inline-size: 12ch; }
+    .roster { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  }
+  @media (min-width: 64.0625rem) { /* T4 desk: full behavior */
+    .site-nav { display: flex; }
+    .nav-toggle { display: none; }
+  }
+  @media (min-width: 90rem) { /* T5 wide: large displays */
+    .site-head, main > section, .site-foot { width: min(82.5rem, 100%); }
+    .roster { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+    main > section { padding-block: clamp(4.5rem, 9vw, 9rem); }
+  }
+  @media (min-width: 44.0625rem) and (max-width: 64rem) {
+    .nav-toggle { display: none; }
+  }
+}
+
+@layer components {
+  /* ---- header pieces ---- */
+  .wordmark {
+    font-size: 1.45rem;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    &::before {
+      content: "";
+      inline-size: .58em;
+      block-size: .58em;
+      border-radius: 50%;
+      background: var(--signal);
+      flex: none;
+    }
+  }
+  .site-nav a {
+    font-size: clamp(.9rem, 1.1vw, 1rem);
+    font-weight: 550;
+    color: var(--soft);
+    text-decoration: none;
+    &:hover { color: var(--ink); }
+    &:hover::after, &[aria-current="page"]::after {
+      content: "";
+      display: block;
+      block-size: 2px;
+      background: var(--signal);
+      margin-top: 2px;
+    }
+  }
+  .theme-toggle {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    color: var(--soft);
+    cursor: pointer;
+    align-self: center;
+    &:hover { color: var(--ink); border-color: var(--soft); }
+  }
+  [data-theme="dark"] .ic-sun { display: none; }
+  [data-theme="light"] .ic-moon { display: none; }
+  .nav-toggle {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: .6rem;
+    cursor: pointer;
+    margin-left: auto;
+    & .lines, & .lines::before, & .lines::after {
+      content: "";
+      display: block;
+      inline-size: 1.15rem;
+      block-size: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      position: relative;
+    }
+    & .lines::before, & .lines::after { position: absolute; inset-inline-start: 0; }
+    & .lines::before { inset-block-start: -5.5px; }
+    & .lines::after { inset-block-start: 5.5px; }
+    &[aria-expanded="true"] { border-color: var(--ink); }
+  }
+  /* ---- auth slot + dialog (contract: assets/brand/auth.js) ---- */
+  .auth-signin {
+    font: 550 clamp(.9rem, 1.1vw, 1rem)/1 var(--sans);
+    color: var(--soft);
+    background: none;
+    border: 0;
+    padding: .25rem 0;
+    cursor: pointer;
+    &:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  }
+  .auth-account { position: relative; }
+  .auth-account summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3rem .55rem;
+    border-radius: 999px;
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "\\25BE"; font-size: .6rem; color: var(--soft); }
+    &:hover, .auth-account[open] & { background: var(--hover); }
+  }
+  .auth-monogram {
+    inline-size: 1.5rem; block-size: 1.5rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--ink); color: var(--paper);
+    font: 500 .72rem/1 var(--mono);
+  }
+  .auth-label {
+    font: 500 .85rem/1 var(--sans);
+    color: var(--soft);
+    max-width: 16ch;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .auth-menu {
+    position: absolute;
+    inset-block-start: calc(100% + .5rem);
+    inset-inline-end: 0;
+    display: flex; flex-direction: column;
+    min-inline-size: 12.5rem;
+    background: var(--raise);
+    border: 1px solid var(--rule);
+    border-radius: .8rem;
+    padding: .4rem;
+    box-shadow: 0 1.4rem 2.6rem -1.2rem rgba(0,0,0,.28);
+    z-index: 50;
+    & a, & button {
+      font: 500 .95rem/1 var(--sans);
+      color: var(--ink);
+      text-align: start;
+      text-decoration: none;
+      background: none;
+      border: 0;
+      border-radius: .5rem;
+      padding: .65rem .7rem;
+      cursor: pointer;
+      &:hover { background: var(--hover); }
+    }
+  }
+  @media (max-width: 30rem) { .auth-label { display: none; } }
+
+  .auth-dialog {
+    border: 0;
+    border-radius: 1.1rem;
+    padding: clamp(1.4rem, 4vw, 1.9rem);
+    background: var(--paper);
+    color: var(--ink);
+    inline-size: min(25rem, calc(100vw - 2.5rem));
+    box-shadow: 0 2.6rem 5.6rem -1.8rem rgba(0,0,0,.5);
+    &::backdrop { background: rgba(10,10,14,.55); }
+  }
+  .auth-title { font-size: 1.5rem; }
+  .auth-sub { color: var(--soft); font-size: .95rem; margin: .4rem 0 1.1rem; }
+  .auth-google {
+    inline-size: 100%;
+    font: 600 1rem/1 var(--sans);
+    color: var(--ink);
+    background: var(--raise);
+    border: 1px solid var(--rule);
+    border-radius: .65rem;
+    padding: .8rem;
+    cursor: pointer;
+    &:hover { border-color: var(--ink); }
+  }
+  .auth-or { text-align: center; font: 400 .8rem/1 var(--mono); color: var(--soft); margin: .9rem 0; }
+  .auth-email-form { display: flex; flex-direction: column; }
+  .auth-field-label { font: 650 .78rem/1 var(--sans); letter-spacing: .03em; color: var(--soft); margin: .65rem 0 .35rem; }
+  .auth-field {
+    font: 400 1rem/1.4 var(--sans);
+    color: var(--ink);
+    background: var(--raise);
+    border: 1px solid var(--rule);
+    border-radius: .65rem;
+    padding: .7rem .75rem;
+  }
+  .auth-error { display: block; min-block-size: 1.3rem; font: 400 .85rem/1.5 var(--sans); color: var(--signal); margin-top: .5rem; }
+  .auth-submit {
+    font: 650 .95rem/1 var(--sans);
+    color: var(--signal-ink);
+    background: var(--ink);
+    border: 0;
+    border-radius: .65rem;
+    padding: .8rem;
+    margin-top: .35rem;
+    cursor: pointer;
+    &:hover { background: var(--soft); }
+    &:disabled { opacity: .6; cursor: wait; }
+  }
+  .auth-altmode {
+    font: 500 .9rem/1 var(--sans);
+    color: var(--soft);
+    background: none;
+    border: 0;
+    padding: .6rem;
+    margin-top: .25rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .auth-close {
+    position: absolute;
+    inset-block-start: .8rem;
+    inset-inline-end: .8rem;
+    font: 500 .8rem/1 var(--sans);
+    color: var(--soft);
+    background: none;
+    border: 0;
+    border-radius: .5rem;
+    padding: .4rem .5rem;
+    cursor: pointer;
+    &:hover { color: var(--ink); background: var(--hover); }
+  }
+  .auth-dialog { position: relative; }
+
+  /* ---- manifesto ---- */
+  .manifesto {
+    padding-block: clamp(4rem, 11vw, 9rem) clamp(3.5rem, 9vw, 7rem);
+    & h1 {
+      font-size: clamp(2.9rem, 8.5vw + .5rem, 7.8rem);
+      line-height: .98;
+      letter-spacing: -0.035em;
+      font-weight: 780;
+      max-inline-size: 14ch;
+    }
+    & .sample-dot { color: var(--signal); }
+    & .lede {
+      font-size: clamp(1.05rem, 1.4vw + .8rem, 1.45rem);
+      line-height: 1.55;
+      color: var(--soft);
+      max-inline-size: 46ch;
+      margin-top: clamp(1.2rem, 2.5vw, 2rem);
+    }
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem 1.1rem;
+    margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font: 650 clamp(.95rem, 1.1vw, 1.05rem)/1 var(--sans);
+    text-decoration: none;
+    border-radius: .65rem;
+    padding: .85rem 1.35rem;
+    cursor: pointer;
+    &.solid { background: var(--ink); color: var(--paper); &:hover { background: var(--soft); } }
+    &.ghost { color: var(--ink); border: 1px solid var(--rule); &:hover { border-color: var(--ink); } }
+  }
+  .hero-note {
+    margin-top: clamp(1.4rem, 2.5vw, 2rem);
+    font: 400 .82rem/1.7 var(--mono);
+    color: var(--soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.4rem;
+    & span::before { content: "— "; color: var(--signal); }
+  }
+
+  /* ---- battery ---- */
+  .battery-head, .network-head {
+    max-inline-size: 52ch;
+    margin-block-end: clamp(1.8rem, 4vw, 3rem);
+    & h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    & p { color: var(--soft); margin-top: .6rem; }
+  }
+  .battery-card {
+    container-type: inline-size;
+    background: var(--raise);
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.8rem);
+  }
+  .battery-table { inline-size: 100%; border-collapse: collapse; }
+  .battery-table caption {
+    text-align: start;
+    font: 650 .78rem/1 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--soft);
+    padding-block-end: 1rem;
+  }
+  .battery-table :is(td, th) { padding: .55rem .75rem .55rem 0; vertical-align: top; }
+  .battery-table thead th {
+    font: 650 .75rem/1.4 var(--mono);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--soft);
+    border-block-end: 1px solid var(--rule);
+    text-align: start;
+  }
+  .battery-table tbody tr { border-block-end: 1px solid var(--rule); }
+  .battery-table tbody tr:last-child { border-block-end: 0; }
+  .battery-table .group-row th {
+    font: 700 .8rem/1.4 var(--sans);
+    color: var(--ink);
+    padding-block-start: 1.1rem;
+  }
+  .battery-table .instrument-name { font-weight: 600; overflow-wrap: anywhere; }
+  .battery-table .instrument-run {
+    font: 500 .82rem/1 var(--mono);
+    color: var(--signal);
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  .battery-foot {
+    margin-block-start: 1.2rem;
+    font-size: .88rem;
+    color: var(--soft);
+    max-inline-size: 68ch;
+  }
+  @container (max-width: 38rem) {
+    .battery-table, .battery-table tbody, .battery-table tr, .battery-table td, .battery-table th {
+      display: block;
+      inline-size: 100%;
+    }
+    .battery-table thead { display: none; }
+    .battery-table tr { padding-block: .55rem; }
+    .battery-table .group-row { padding-block-start: 1rem; }
+    .battery-table td { padding: .12rem 0; }
+  }
+
+  /* ---- network roster ---- */
+  .roster {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    & li { container-type: inline-size; }
+    & a {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      block-size: 100%;
+      padding: 1.1rem 1.2rem;
+      background: var(--raise);
+      border: 1px solid var(--rule);
+      border-radius: .9rem;
+      text-decoration: none;
+      &:hover { border-color: var(--ink); }
+      &:hover .r-name { text-decoration: underline; text-underline-offset: 3px; }
+    }
+    & .r-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; }
+    & .r-name { font-weight: 650; font-size: 1.02rem; }
+    & .r-url { font: 400 .78rem/1.5 var(--mono); color: var(--signal); }
+    & .r-sub { color: var(--soft); font-size: .88rem; line-height: 1.5; }
+  }
+
+  /* ---- contact ---- */
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.2rem;
+    margin-block-end: clamp(1.6rem, 3vw, 2.4rem);
+  }
+  .way {
+    padding: 1.3rem 1.4rem;
+    background: var(--raise);
+    border: 1px solid var(--rule);
+    border-radius: .9rem;
+    & h3 { font-size: 1.05rem; margin-block-end: .45rem; }
+    & p { color: var(--soft); font-size: .92rem; }
+  }
+  .contact-action { display: inline-flex; }
+}
+</style>
 </head>
 <body>
 
 <header class="site-head">
   <a class="wordmark" href="/">nanonetes</a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
-    <svg class="ic-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
-    <svg class="ic-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  <div class="auth-slot" id="auth-slot"></div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
   </button>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
     <span class="lines" aria-hidden="true"></span>
   </button>
   <nav class="site-nav" id="site-nav" aria-label="Site">
-    <a href="#instrument">Instrument</a>
     <a href="#battery">Battery</a>
     <a href="/brain/">Brain</a>
     <a href="#network">Network</a>
     <a href="#contact">Contact</a>
   </nav>
-  <div class="auth-slot" id="auth-slot"></div>
 </header>
 
 <main>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <h1>Behaviour,<br>sampled.</h1>
-      <p class="lede">Nanonetes is a behavioural-sampling instrument for psychology and
-      neuroscience — open psychometric batteries and classic laboratory tasks, run in the
-      browser, timed in milliseconds, exported as clean data.</p>
-      <div class="hero-actions">
-        <a class="btn solid" href="/battery/">Open the battery</a>
-        <a class="btn ghost" href="#network">See the practices on the network</a>
-      </div>
+  <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+    <h1 id="manifesto-title">Behaviour,<br>sampled<span class="sample-dot">.</span></h1>
+    <p class="lede">Nanonetes is a behavioural-sampling instrument for psychology and
+    neuroscience — open psychometric batteries and classic laboratory tasks, run in the
+    browser, timed in milliseconds, exported as clean data.</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="/battery/">Open the battery</a>
+      <a class="btn ghost" href="#network">See the practices on the network</a>
     </div>
-
+    <p class="hero-note">
+      <span>33 instruments, live in the browser</span>
+      <span>millisecond trial timing</span>
+      <span>trial-level CSV export</span>
+    </p>
   </section>
 
-  <section class="prose-section" id="instrument">
-    <h2>One instrument, three promises</h2>
-    <div class="promises">
-      <div class="promise">
-        <h3>Runs in the browser</h3>
-        <p>No installs, no lab licence, no app store. A participant opens a link, the
-        instrument loads, the trial clock starts. Timing is anchored to the display
-        refresh, and every keystroke is timestamped against it.</p>
-      </div>
-      <div class="promise">
-        <h3>Open instruments, open lineage</h3>
-        <p>Our tasks reimplement the classics of the open literature with parameters
-        documented like reagents. Where open ecosystems exist — PsyToolkit, jsPsych,
-        PEBL, lab.js — we speak their dialect, so a battery can move in or out.</p>
-      </div>
-      <div class="promise">
-        <h3>Sampling, not snapshots</h3>
-        <p>A questionnaire is a photograph; behaviour is a climate. Nanonetes schedules
-        repeated measurement — full batteries, micro-tasks, momentary checks — so a
-        participant becomes a time series, and a time series can be analysed.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="battery-section" id="battery">
+  <section class="battery-section" id="battery" aria-labelledby="battery-title">
     <div class="battery-head">
-      <h2>The battery</h2>
-      <p>33 psychometric instruments, every one live in your browser — documented parameters,
-      millisecond timing, trial-level CSV export, and your run history kept locally. Each states the brain regions it engages.</p>
+      <h2 id="battery-title">The battery</h2>
+      <p>Every instrument states the brain regions it engages. Parameters are documented
+      like reagents; your run history stays yours.</p>
     </div>
-    <table class="battery-table">
-      <thead>
-        <tr><th scope="col">Instrument</th><th scope="col">Measures</th><th scope="col">Session</th><th scope="col">Status</th></tr>
-      </thead>
-      <tbody>
-        <tr class="group"><th colspan="4" scope="rowgroup">Attention &amp; cognitive control</th></tr>
-        <tr><td>Stroop</td><td><a href="/battery/#stroop">run now</a></tr>
-        <tr><td>Eriksen flanker</td><td><a href="/battery/#flanker">run now</a></tr>
-        <tr><td>Go / No-Go</td><td><a href="/battery/#gonogo">run now</a></tr>
-        <tr><td>Stop-signal task</td><td><a href="/battery/#stopsignal">run now</a></tr>
-        <tr><td>Task switching</td><td><a href="/battery/#switching">run now</a></tr>
-
-        <tr class="group"><th colspan="4" scope="rowgroup">Working memory &amp; speed</th></tr>
-        <tr><td>N-back (1–3)</td><td><a href="/battery/#nback">run now</a></tr>
-        <tr><td>Digit span, fwd / bwd</td><td><a href="/battery/#digitspan">run now</a></tr>
-        <tr><td>Corsi block tapping</td><td><a href="/battery/#corsi">run now</a></tr>
-        <tr><td>Simple &amp; choice RT</td><td><a href="/battery/#rt">run now</a></tr>
-        <tr><td>Symbol–digit modalities</td><td><a href="/battery/#sdmt">run now</a></tr>
-
-        <tr class="group"><th colspan="4" scope="rowgroup">Decision-making &amp; risk</th></tr>
-        <tr><td>Iowa gambling task</td><td><a href="/battery/#igt">run now</a></tr>
-        <tr><td>Delay discounting</td><td><a href="/battery/#ddt">run now</a></tr>
-        <tr><td>Balloon analogue risk</td><td><a href="/battery/#bart">run now</a></tr>
-        <tr><td>Implicit association test</td><td><a href="/battery/#iat">run now</a></tr>
-
-        <tr class="group"><th colspan="4" scope="rowgroup">Self-report scales</th></tr>
-        <tr><td>PHQ-9</td><td><a href="/battery/#phq9">run now</a></tr>
-        <tr><td>GAD-7</td><td><a href="/battery/#gad7">run now</a></tr>
-        <tr><td>PSS-10</td><td><a href="/battery/#pss10">run now</a></tr>
-        <tr><td>WHO-5</td><td><a href="/battery/#who5">run now</a></tr>
-        <tr><td>STAI-6</td><td><a href="/battery/#stai6">run now</a></tr>
-      </tbody>
-    </table>
+    <div class="battery-card">
+      <table class="battery-table">
+        <caption>Instruments · attention to self-report</caption>
+        <thead>
+          <tr><th scope="col">Instrument</th><th scope="col">Run</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group-row"><th scope="rowgroup" colspan="2">Attention &amp; cognitive control</th></tr>
+          <tr><td class="instrument-name">Stroop</td><td><a class="instrument-run" href="/battery/#stroop">run →</a></td></tr>
+          <tr><td class="instrument-name">Eriksen flanker</td><td><a class="instrument-run" href="/battery/#flanker">run →</a></td></tr>
+          <tr><td class="instrument-name">Go / No-Go</td><td><a class="instrument-run" href="/battery/#gonogo">run →</a></td></tr>
+          <tr><td class="instrument-name">Stop-signal task</td><td><a class="instrument-run" href="/battery/#stopsignal">run →</a></td></tr>
+          <tr><td class="instrument-name">Task switching</td><td><a class="instrument-run" href="/battery/#switching">run →</a></td></tr>
+          <tr class="group-row"><th scope="rowgroup" colspan="2">Working memory &amp; speed</th></tr>
+          <tr><td class="instrument-name">N-back (1–3)</td><td><a class="instrument-run" href="/battery/#nback">run →</a></td></tr>
+          <tr><td class="instrument-name">Digit span, fwd / bwd</td><td><a class="instrument-run" href="/battery/#digitspan">run →</a></td></tr>
+          <tr><td class="instrument-name">Corsi block tapping</td><td><a class="instrument-run" href="/battery/#corsi">run →</a></td></tr>
+          <tr><td class="instrument-name">Simple &amp; choice RT</td><td><a class="instrument-run" href="/battery/#rt">run →</a></td></tr>
+          <tr><td class="instrument-name">Symbol–digit modalities</td><td><a class="instrument-run" href="/battery/#sdmt">run →</a></td></tr>
+          <tr class="group-row"><th scope="rowgroup" colspan="2">Decision-making &amp; risk</th></tr>
+          <tr><td class="instrument-name">Iowa gambling task</td><td><a class="instrument-run" href="/battery/#igt">run →</a></td></tr>
+          <tr><td class="instrument-name">Delay discounting</td><td><a class="instrument-run" href="/battery/#ddt">run →</a></td></tr>
+          <tr><td class="instrument-name">Balloon analogue risk</td><td><a class="instrument-run" href="/battery/#bart">run →</a></td></tr>
+          <tr><td class="instrument-name">Implicit association test</td><td><a class="instrument-run" href="/battery/#iat">run →</a></td></tr>
+          <tr class="group-row"><th scope="rowgroup" colspan="2">Self-report scales</th></tr>
+          <tr><td class="instrument-name">PHQ-9</td><td><a class="instrument-run" href="/battery/#phq9">run →</a></td></tr>
+          <tr><td class="instrument-name">GAD-7</td><td><a class="instrument-run" href="/battery/#gad7">run →</a></td></tr>
+          <tr><td class="instrument-name">PSS-10</td><td><a class="instrument-run" href="/battery/#pss10">run →</a></td></tr>
+          <tr><td class="instrument-name">WHO-5</td><td><a class="instrument-run" href="/battery/#who5">run →</a></td></tr>
+          <tr><td class="instrument-name">STAI-6</td><td><a class="instrument-run" href="/battery/#stai6">run →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
     <p class="battery-foot">Peripheral signals ride the same sampling timeline: webcam-based
     pupillometry first, OpenBCI-class EEG on the roadmap. Batteries import and export in
     the dialects of the open ecosystems — PsyToolkit, jsPsych, PEBL, lab.js, PCIbex.</p>
   </section>
 
-  <section class="network-section" id="network">
+  <section class="network-section" id="network" aria-labelledby="network-title">
     <div class="network-head">
-      <h2>Practices already on the network</h2>
-      <p>Every practice on the network gets its own address — a full site designed,
-      written and hosted for the clinician, at <em>their-name</em>.nanonetes.com.
-      Patients book through the clinician's own line; we handle everything behind it.
-      These are live now:</p>
+      <h2 id="network-title">Practices already on the network</h2>
+      <p>Every practice gets its own address — a full site designed, written and hosted for
+      the clinician, at <em>their-name</em>.nanonetes.com. Patients book through the
+      clinician's own line; we handle everything behind it. These are live now:</p>
     </div>
     <ul class="roster" id="roster-list"></ul>
   </section>
 
-  <section class="contact-section" id="contact">
-    <h2>Three ways in</h2>
-    <div class="ways">
-      <div class="way"><h3>Clinicians</h3><p>Your practice at your-name.nanonetes.com — designed, written, hosted — live within the week.</p></div>
-      <div class="way"><h3>Laboratories</h3><p>Bring a battery. We put it in the browser, run your participants, and hand you the CSV.</p></div>
-      <div class="way"><h3>Investors</h3><p>We are raising a pre-seed round to build the sampling layer for behavioural science.</p></div>
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="battery-head">
+      <h2 id="contact-title">Three ways in</h2>
+      <p>Whether you practise, research, or invest — there is a door here for you.</p>
     </div>
-    <a class="btn solid" href="mailto:dwikaljit@gmail.com?subject=Nanonetes">Write to Nanonetes</a>
+    <div class="ways">
+      <article class="way">
+        <h3>Clinicians</h3>
+        <p>Your practice at your-name.nanonetes.com — designed, written, hosted — live
+        within the week.</p>
+      </article>
+      <article class="way">
+        <h3>Laboratories</h3>
+        <p>Bring a battery. We put it in the browser, run your participants, and hand you
+        the CSV.</p>
+      </article>
+      <article class="way">
+        <h3>Investors</h3>
+        <p>We are raising a pre-seed round to build the sampling layer for behavioural
+        science.</p>
+      </article>
+    </div>
+    <a class="btn solid contact-action" href="mailto:dwikaljit@gmail.com?subject=Nanonetes">Write to Nanonetes</a>
   </section>
 
 </main>
@@ -180,9 +683,9 @@
   <button class="auth-close" type="button" id="auth-close" aria-label="Close sign-in">Close</button>
 </dialog>
 
-<script src="assets/brand/nav.js?v=@@V@@"></script>
-<script src="assets/brand/roster.js?v=@@V@@"></script>
-<script src="assets/brand/firebase-config.js?v=@@V@@"></script>
-<script type="module" src="assets/brand/auth.js?v=@@V@@"></script>
+<script src="/assets/brand/nav.js?v=@@V@@"></script>
+<script src="/assets/brand/roster.js?v=@@V@@"></script>
+<script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
+<script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 </body>
 </html>
