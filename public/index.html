@@ -60,66 +60,11 @@
       neuroscience — open psychometric batteries and classic laboratory tasks, run in the
       browser, timed in milliseconds, exported as clean data.</p>
       <div class="hero-actions">
-        <a class="btn solid" href="#demo" id="cta-demo">Run the Stroop block</a>
-        <a class="btn ghost" href="#network">See the seventeen practices</a>
+        <a class="btn solid" href="/battery/">Open the battery</a>
+        <a class="btn ghost" href="#network">See the practices on the network</a>
       </div>
-      <p class="fineprint">The demo is the real instrument — it runs entirely in this page.
-      Nothing is uploaded.</p>
     </div>
 
-    <aside class="panel" id="demo" aria-label="Stroop demonstration instrument">
-      <div class="panel-ticks" id="pticks" aria-hidden="true"></div>
-      <div class="panel-chrome">
-        <span class="chrome-name">Stroop · demo block</span>
-        <span class="chrome-count" id="trial-count">24 trials</span>
-      </div>
-
-      <div class="panel-stage">
-        <div class="state state-idle" id="state-idle">
-          <p class="stage-note">One rule, four colours</p>
-          <div class="howto">
-            <p>A colour word appears — say <span class="example-word">RED</span> —
-            printed in one of four inks.</p>
-            <p>Respond to the <strong>ink it is printed in</strong>, never what the word
-            says. Here, that would be <strong>green</strong>.</p>
-          </div>
-          <button class="pbtn" id="start-btn" type="button">Start · 24 trials</button>
-          <p class="stage-hint">keys <kbd>R</kbd> <kbd>G</kbd> <kbd>B</kbd> <kbd>Y</kbd> — or tap the colour</p>
-        </div>
-
-        <div class="state state-trial" id="state-trial" hidden>
-          <div class="fixation" id="fixation" aria-hidden="true">+</div>
-          <div class="stimulus" id="stimulus" aria-hidden="true"></div>
-        </div>
-
-        <div class="state state-summary" id="state-summary" hidden>
-          <p class="stage-note">Your Stroop effect</p>
-          <p class="cost" id="cost-value">—</p>
-          <dl class="summary-rows">
-            <div><dt>Congruent</dt><dd id="sum-con">—</dd></div>
-            <div><dt>Incongruent</dt><dd id="sum-inc">—</dd></div>
-            <div><dt>Accuracy</dt><dd id="sum-acc">—</dd></div>
-          </dl>
-          <p class="stage-hint" id="sum-note"></p>
-          <button class="pbtn" id="again-btn" type="button">Run again</button>
-        </div>
-      </div>
-
-      <div class="panel-readout">
-        <div class="readout"><span class="ro-label">RT</span><span class="ro-value" id="rt-now">—</span></div>
-        <div class="readout"><span class="ro-label">Acc</span><span class="ro-value" id="acc-now">—</span></div>
-        <div class="spark" id="spark" aria-hidden="true"></div>
-      </div>
-
-      <div class="panel-responses" id="response-row">
-        <button class="rbtn" type="button" data-ink="red" disabled style="background:var(--stim-red)"><span>Red</span><kbd>R</kbd></button>
-        <button class="rbtn" type="button" data-ink="green" disabled style="background:var(--stim-green)"><span>Green</span><kbd>G</kbd></button>
-        <button class="rbtn" type="button" data-ink="blue" disabled style="background:var(--stim-blue)"><span>Blue</span><kbd>B</kbd></button>
-        <button class="rbtn" type="button" data-ink="yellow" disabled style="background:var(--stim-yellow)"><span>Yellow</span><kbd>Y</kbd></button>
-      </div>
-
-      <p class="visually-hidden" role="status" aria-live="polite" id="live-status"></p>
-    </aside>
   </section>
 
   <section class="prose-section" id="instrument">
@@ -236,7 +181,6 @@
 </dialog>
 
 <script src="assets/brand/nav.js?v=@@V@@"></script>
-<script src="assets/brand/stroop.js?v=@@V@@"></script>
 <script src="assets/brand/roster.js?v=@@V@@"></script>
 <script src="assets/brand/firebase-config.js?v=@@V@@"></script>
 <script type="module" src="assets/brand/auth.js?v=@@V@@"></script>

@@ -56,8 +56,8 @@ body {
 main > section, .site-head, .site-foot {
   max-width: 1120px;
   margin: 0 auto;
-  padding-left: 28px;
-  padding-right: 28px;
+  padding-left: clamp(28px, 6vw, 72px);
+  padding-right: clamp(28px, 6vw, 72px);
 }
 
 .visually-hidden {
@@ -87,8 +87,8 @@ main > section, .site-head, .site-foot {
 }
 
 .site-nav { display: flex; gap: 30px; margin-left: auto; order: 2; }
-.auth-slot { order: 3; display: flex; align-items: center; }
-.theme-toggle { order: 4; }
+.auth-slot { order: 3; display: flex; align-items: center; margin-left: 30px; }
+.theme-toggle { order: 4; margin-left: 26px; align-self: center; }
 .nav-toggle { order: 5; }
 .site-nav a {
   color: var(--soft);
@@ -101,13 +101,10 @@ main > section, .site-head, .site-foot {
 /* ---------- hero ---------- */
 
 .hero {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 64px;
-  align-items: center;
-  padding-top: 44px;
-  padding-bottom: 96px;
+  padding-top: 72px;
+  padding-bottom: 110px;
 }
+.hero .lede { max-width: 52ch; }
 
 h1 {
   font-size: clamp(48px, 7.2vw, 84px);
@@ -521,7 +518,7 @@ h2 {
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; gap: 48px; padding-bottom: 72px; }
   .panel { max-width: 540px; }
-  .promises, .ways { grid-template-columns: 1fr; gap: 34px; }
+  .promises, .ways { grid-template-columns: 1fr; gap: 34px; max-width: 62ch; }
   .roster { grid-template-columns: 1fr; }
 }
 
@@ -638,16 +635,14 @@ html .ic-moon { display: none; }
 /* ---------- auth (sign-in slot + dialog) ---------- */
 
 .auth-signin {
-  font: 600 14.5px/1 var(--sans);
-  letter-spacing: .01em;
+  font: 500 15.5px/1 var(--sans);
   color: var(--soft);
   background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 8px 16px;
+  border: 0;
+  padding: 0;
   cursor: pointer;
 }
-.auth-signin:hover { color: var(--ink); border-color: var(--ink); }
+.auth-signin:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .auth-account { position: relative; }
 .auth-account summary {
@@ -655,13 +650,20 @@ html .ic-moon { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--rule);
+  border: 0;
   border-radius: 999px;
-  padding: 4px 14px 4px 4px;
+  padding: 4px 6px;
   cursor: pointer;
 }
 .auth-account summary::-webkit-details-marker { display: none; }
-.auth-account[open] summary { border-color: var(--ink); }
+.auth-account summary::after {
+  content: "\25BE";
+  font-size: 10px;
+  color: var(--soft);
+  margin-left: 2px;
+}
+.auth-account summary:hover,
+.auth-account[open] summary { background: var(--hover); }
 .auth-monogram {
   display: inline-flex;
   align-items: center;
@@ -789,6 +791,11 @@ html .ic-moon { display: none; }
 .auth-close:hover { color: var(--ink); background: var(--hover); }
 .auth-dialog { position: relative; }
 
+@media (max-width: 720px) {
+  .auth-slot { margin-left: 0; }
+  .theme-toggle { margin-left: 0; }
+  .auth-signin { font-size: 16.5px; }
+}
 @media (max-width: 560px) {
   .auth-label { display: none; }
   .auth-account summary { padding: 4px; }
