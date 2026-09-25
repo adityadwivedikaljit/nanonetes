@@ -5,6 +5,26 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-25 · Shweta executing Protocol ALIA — Workstream 2 (C1 live) — DONE
+- Endpoints on nn-core: POST/GET /api/me (token→user upsert + session cookie),
+  GET/PUT /api/profile, POST/GET /api/results (timeline), GET /api/admin/users
+  (LIVE bearer claim check — session never grants admin), GET /auth/session
+  (SSO groundwork). Token verification: RS256 against Google's service-account
+  JWK set via WebCrypto — zero deps, all spec claims checked, unit-proven with
+  a local RSA keypair (8 defect cases → 401).
+- Proven: local wrangler-dev battery (real Firebase token: upsert, cookie,
+  profile, result append/list, 403 non-admin, 401 anon) AND remote battery at
+  https://nanonetes-api.dwikaljit.workers.dev (D1+KV live, migrations applied).
+- Admin: claim admin:true seeded for dwikaljit@gmail.com (identitytoolkit; flaky
+  proxy — 3rd attempt). Token-mint claim propagation lagged, so the 200-path
+  proof lands on Aditya's first real sign-in; the 403 enforcement is live-proven.
+  e2e@nanonetes.test temp-claimed then REVOKED (clean).
+- Load: 2,276 req / 8s @50 conns on laptop workerd, zero errors (~284 rps local).
+  Edge load-test needs a different vantage point (this machine's egress proxy
+  throttles sustained TLS) — honest caveat, revisit before any launch push.
+- Bugs found & fixed en route: workerd Response headers immutable (rebuild, not
+  mutate); resolveAuth middleware returned undefined instead of next() (chain
+  contract); Python-ism token.count() in JS. Next: C2 (Tamannah) consumes this.
 2026-09-25 · Shweta executing Protocol ALIA — Workstream 1 (C1 foundation) — DONE
 - workers/nn-core: router (method+pattern+params, 404/405 contract shape, Allow header,
   x-request-id on everything), middleware chain (request-id, one-line logger, JSON body
