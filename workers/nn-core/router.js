@@ -106,7 +106,12 @@ export class Router {
       if (!(res instanceof Response)) {
         throw internal(); // empty chain — programming error, logged below
       }
-      if (!res.headers.has("x-request-id")) res.headers.set("x-request-id", rid);
+      // workerd Response headers are immutable — never mutate, rebuild.
+      if (!res.headers.has("x-request-id")) {
+        const headers = new Headers(res.headers);
+        headers.set("x-request-id", rid);
+        return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+      }
       return res;
     } catch (err) {
       if (!(err instanceof HttpError)) {

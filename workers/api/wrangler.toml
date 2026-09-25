@@ -9,7 +9,14 @@ compatibility_date = "2026-09-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "nanonetes"
-database_id = "00000000-0000-0000-0000-000000000000" # placeholder — created in WS2
+database_id = "7cdcc63a-7375-447f-93b9-c2e89a1d6268"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "728b61b066554e8dbbc00646ac765660"
+
+[vars]
+FIREBASE_PROJECT_ID = "nanonetes" # public value (shipped in firebase-config.js)
 
 # Migrations: npx -y wrangler d1 migrations apply nanonetes --local
 # (then --remote after the real database exists in WS2)

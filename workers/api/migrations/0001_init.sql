@@ -15,14 +15,13 @@ CREATE TABLE users (
 
 CREATE TABLE profiles (
   id           TEXT PRIMARY KEY,
-  user_id      TEXT NOT NULL REFERENCES users(id),
+  user_id      TEXT NOT NULL UNIQUE REFERENCES users(id),  -- one profile per user
   display_name TEXT NOT NULL,
   role         TEXT NOT NULL CHECK (role IN ('therapist', 'patient', 'researcher', 'admin')),
   timezone     TEXT NOT NULL DEFAULT 'Asia/Kolkata',
   created_at   INTEGER NOT NULL,
   updated_at   INTEGER NOT NULL
 );
-CREATE INDEX idx_profiles_user ON profiles(user_id);
 
 -- One row per battery run / questionnaire completion (C2 writes here).
 CREATE TABLE results (
