@@ -5,6 +5,12 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-25 · agent005 (Shweta) — sectioning pass (item 20), batch 2/4 — CLEAN
+- shireen-dargan: .curtain.left/.right deleted — positioning/animation now via
+  .hero-stage>.curtain:nth-of-type(1/2) (§2 pseudo-classes over class proliferation);
+  curtain-rise verified computationally (risen ±124.8px, h1 visible).
+- megha-psych hero id=intro; udayan-mental-health +ids intro/conditions/approach;
+  dr-megha +ids intro/areas/what-to-expect. 4/4 audit-clean, 20/20 gates.
 2026-09-25 · agent005 (Shweta) — sectioning pass (directive item 20), batch 1/4
 - scripts/section-audit.mjs: read-only idempotent judge (Tony Alicea §1 + §4.6) —
   [S] sections need ids, [D] div-as-thematic-block, [C] appearance classes, [L] @layer.
