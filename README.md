@@ -73,6 +73,21 @@ curl -s -H "Host: anjali.nanonetes.com" http://localhost:8770/ | head -3
 3. `deno task deploy`
 4. `deno task attach -- <sub>`
 
+## Standards gate (standing — run after ANY therapist-site edit)
+
+```bash
+deno run --allow-read=. scripts/section-audit.mjs        # exit 0 = sectioning conformant (item 20)
+node tests/section-gates.mjs [slug …]                    # browser battery: errors, 320/390/1440
+                                                         # overflow, NN_CONTACT dormant, booking
+                                                         # hrefs byte-identical, section ids
+```
+
+Every therapist site is fully sectioned (`<section id>` per thematic block,
+meaning-named classes, `@layer` stylesheets — 23/23 conformant since
+2026-09-25). New sites join the roster already conformant, and `deno task
+contact` covers them automatically (the injector reads the roster). Section
+ids are C4's data-addressable units — semantic and stable, never cosmetic.
+
 ## Rules the sites follow
 
 - All asset paths relative (`assets/x.jpg`, never `/assets/x.jpg`) so one router

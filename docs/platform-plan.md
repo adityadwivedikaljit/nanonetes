@@ -3,6 +3,16 @@
 Written 2026-09-23 (agent004). Directs the build after the 26-item directive.
 Companions: `backend-and-auth.md` (backend/auth decisions), `engineering-standards.md` (gates).
 
+> **STATE UPDATE 2026-09-25 (agent005 Shweta):** Phase **C0 is DONE** (commits
+> `50366b6`…`abc948e`) — sectioning 23/23 audit-clean (+15 semantic ids, appearance
+> classes eliminated, `@layer` fleet-wide, proven rendering-identical via 412
+> computed-style fingerprints) and the test-contact layer live-but-dormant in all
+> 23 sites (toggle: `roster/contact-test.json`; `deno task contact`; deploy
+> re-stamps). Standing enforcement now exists: `scripts/section-audit.mjs` (exit 0
+> = conformant) and `tests/section-gates.mjs` — future site edits must keep both
+> green. Execution order below ran C0 ahead of A/B-builds by Aditya's call; the
+> phase CONTENTS are unchanged.
+
 ## Verified baseline (measured 2026-09-23, not remembered)
 
 - Roster: 69 sites (44 curated, 25 demo) + 1 unrostered folder (dr-geetika-srivastava,
@@ -76,13 +86,12 @@ engine (still zero-dependency WebGL).
 
 ## Phase C — the platform (items 15–26)
 
-- **C0 · Sectioning + test-contact (items 20, 23):** normalize all 23+ sites to the
-  sectioned structure (every thematic block a `<section id>` with semantic classes) via an
-  idempotent per-site pass; sections become data-addressable so admin toggles/hides/
-  edits them later. Contact-redirect layer: `window.NN_CONTACT` override checked by a
-  shared snippet — test mode points all `wa.me`/`tel:`/`mailto:` at
-  +91 92361 80780 / dwikaljit@gmail.com; master admin toggles globally or per-site;
-  off = pristine originals. Default OFF at ship.
+- **C0 · Sectioning + test-contact (items 20, 23):** ✅ **DONE 2026-09-25 (agent005)** —
+  23/23 sites sectioned and audit-clean (`scripts/section-audit.mjs` exit 0); contact
+  layer injected and dormant fleet-wide (`roster/contact-test.json` + `deno task contact`,
+  covers static anchors AND `window.open` compose flows; OFF = byte-identical hrefs,
+  proven by `tests/contact.e2e.mjs` 19/19). Sections are now C4-addressable: ids are
+  semantic and stable — treat them as API.
 - **C1 · Auth + profiles (15, 16):** per backend-and-auth.md — nn-core worker, Firebase
   core, Domain cookie, admin claim, D1 profile + results timeline.
 - **C2 · Results + share links (17):** every battery run / questionnaire completion writes
