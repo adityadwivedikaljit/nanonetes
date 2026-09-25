@@ -236,7 +236,7 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .nav-toggle { width: 42px; height: 42px; }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 420px) {
   html .site-header,
   html .header-inner { flex-wrap: wrap; row-gap: 8px; }
   html .header-tools { margin-left: auto; }

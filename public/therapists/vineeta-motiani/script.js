@@ -270,9 +270,11 @@ function runCounters() {
   });
 })();
 
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-  if (!localStorage.getItem('vineeta-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-})();
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-  if (!localStorage.getItem('vineeta-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-});
+try {
+  var sysTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  var followSystem = function (e) {
+    if (!localStorage.getItem('vineeta-theme')) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+  };
+  if (typeof sysTheme.addEventListener === 'function') sysTheme.addEventListener('change', followSystem);
+  else if (typeof sysTheme.addListener === 'function') sysTheme.addListener(followSystem);
+} catch (err) { /* theme-follow is progressive enhancement — must never break the page */ }
