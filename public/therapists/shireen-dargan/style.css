@@ -85,11 +85,11 @@ html[data-theme="light"] .brand-glyph{color:var(--velvet)}
   repeating-linear-gradient(90deg, var(--velvet) 0 26px, var(--velvet-2) 26px 40px);
   opacity:.9;z-index:1;transition:transform 1.4s cubic-bezier(.22,.8,.28,1)}
 .curtain::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35))}
-.curtain.left{left:0}.curtain.right{right:0}
-html.js .curtain.left{transform:translateX(-104%)}
-html.js .curtain.right{transform:translateX(104%)}
-html.js .hero-stage.risen .curtain.left{transform:translateX(-38%)}
-html.js .hero-stage.risen .curtain.right{transform:translateX(38%)}
+.hero-stage>.curtain:nth-of-type(1){left:0}.hero-stage>.curtain:nth-of-type(2){right:0}
+html.js .hero-stage>.curtain:nth-of-type(1){transform:translateX(-104%)}
+html.js .hero-stage>.curtain:nth-of-type(2){transform:translateX(104%)}
+html.js .hero-stage.risen>.curtain:nth-of-type(1){transform:translateX(-38%)}
+html.js .hero-stage.risen>.curtain:nth-of-type(2){transform:translateX(38%)}
 @media (max-width:900px){.curtain{display:none}}
 .hero{display:grid;grid-template-columns:1.15fr minmax(260px,390px);gap:52px;align-items:center;position:relative;z-index:2}
 .hero-copy .lede{font-size:1.12rem;color:var(--ink-soft);max-width:56ch;margin-top:16px}
