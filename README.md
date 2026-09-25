@@ -12,8 +12,10 @@ public/
   404.html
   assets/brand/         brand styles + scripts (incl. generated roster.js)
   _worker.js            hostname router: <sub>.nanonetes.com → /therapists/<slug>/
-  therapists/<slug>/    one self-contained static site per clinician (17 live)
+  therapists/<slug>/    one self-contained static site per clinician (23 live)
 roster/sites.json       single source of truth: slug ↔ subdomain ↔ name
+roster/contact-test.json  test-contact toggle: ON → every booking link fleet-wide
+                          points at the test phone/email; OFF (default) → dormant
 scripts/
   sync-manifest.mjs     regenerates router map + brand roster from sites.json
   deploy.sh             sync + wrangler deploy to Cloudflare Pages
@@ -31,11 +33,26 @@ plain ESM and also runs under Node as a fallback.
 deno task sync                    # regenerate router map + brand roster
 deno task dev                     # local preview: http://localhost:8770
 deno task deploy                  # → https://nanonetes.pages.dev + custom domains
+deno task contact                 # (re)inject the test-contact layer into all sites
 deno run -A npm:wrangler login    # one-time Cloudflare authorization
 CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task attach          # attach all hostnames
 CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task attach -- anjali aprajita vineeta
 deno task dns -- anjali           # create the CNAME for a subdomain
 ```
+
+## Test-contact layer (sharing sites for review)
+
+Every therapist site carries a marked `<!--NN-CONTACT v1-->` block before
+`</body>`, stamped from `roster/contact-test.json` by `deno task contact`
+(deploy re-stamps it automatically). With `testMode: false` (default) the
+block is dormant — no listeners, hrefs byte-identical to authored markup.
+Flip `testMode: true`, run `deno task contact`, deploy, and every booking
+channel (static `wa.me`/`tel:`/`mailto:` anchors **and** the 13 sites whose
+booking forms compose WhatsApp links via `window.open`) lands on the test
+contacts instead of real clinicians. Flip back + re-run when done; per-site
+overrides go under `"sites"`. Verified end-to-end by
+`node tests/contact.e2e.mjs` (19 assertions; needs `deno task dev` + CDP
+Chrome on :9222).
 
 The `dns` task reads the Global Key from
 `~/dev/workspace/.cloudflare-secrets.env` (`CF_GLOBAL_KEY`, `CF_EMAIL`) —

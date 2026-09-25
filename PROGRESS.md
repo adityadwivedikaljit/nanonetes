@@ -4,6 +4,27 @@ concept, palette, type pairing, layout, and copy voice. Self-contained
 index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
+## WORKSTREAM LOG
+2026-09-25 · agent005 (Shweta) — test-contact layer (directive item 23) — DONE
+- Fleet-wide (23 sites): marked NN-CONTACT block before </body>, stamped from
+  roster/contact-test.json by `deno task contact` (deploy re-stamps). OFF
+  (default) = dormant, hrefs byte-identical; ON = every booking channel →
+  test contacts (+91 92361 80780 / dwikaljit@gmail.com), incl. the 13 sites
+  composing wa.me links via window.open. E2E: tests/contact.e2e.mjs — 19/19
+  (byte-identity OFF, 100/100 links rewritten ON, idempotency, restore).
+- Pre-existing debt found by the new 320/390/1440 sweep + fixed (verified):
+  · anjali-gupta, aprajita-khanna, vineeta-motiani — duplicate top-level
+    matchMedia listener registrations killed ALL script below them (drawer,
+    router, booking compose) in Chrome 152; now one guarded registration each
+    (addEventListener→addListener fallback, try/catch, progressive-enhancement
+    semantics). Proven pre-existing at HEAD before any of my edits.
+  · neha-nakra — hero-stamp entrance scaled 1.6→1, ballooning its bbox past
+    the viewport mid-animation (overflow at 320 AND 390); now .6→1 (stamps
+    land, they don't balloon).
+  · deepak-nandvanshi, preeti-upadhyaya — header flex-wrap patch gated at
+    max-width:370px, missing 390/375 entirely; now 420px.
+
+
 ## QUEUE
 NEW: the-dental-studio — DONE (full-craft; dental clinic, mist/teal/seafoam, Fraunces+Figtree)
 NEW: udayan-mental-health — DONE (full-craft; psychiatry, ground/leaf, Source Serif+Schibsted Grotesk)
