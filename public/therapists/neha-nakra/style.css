@@ -1,3 +1,4 @@
+@layer site {
 /* =====================================================================
    THE CLEAR PICTURE — style system for neha-nakra
    Concept: a beautifully typeset clinical report. Paper white, ink
@@ -641,4 +642,5 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .site-header,
   html .header-inner { flex-wrap: wrap; row-gap: 8px; }
   html .header-tools { margin-left: auto; }
+}
 }

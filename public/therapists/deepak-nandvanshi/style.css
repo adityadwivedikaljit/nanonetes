@@ -1,3 +1,4 @@
+@layer site {
 /* =====================================================================
    THE WORKSHOP — style system for deepak-nandvanshi
    Concept: a craftsman's bench. Walnut panels, brass rules, a blueprint
@@ -276,4 +277,5 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .site-header,
   html .header-inner { flex-wrap: wrap; row-gap: 8px; }
   html .header-tools { margin-left: auto; }
+}
 }
