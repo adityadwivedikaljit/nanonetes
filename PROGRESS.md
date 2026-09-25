@@ -5,6 +5,11 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-25 · agent005 (Shweta) — sectioning pass (item 20), batch 3/4 — CLEAN
+- deepak/kajal/sadaf: figure .tall → .portrait (the 4:5 people-crop figure IS a
+  portrait figure). vineeta: p.tiny → .disclaimer (all four usages are caveats),
+  span.mnum.big → .mnum.lead (the 1.6rem feature-step numeral vs the 12px list
+  numeral). 4/4 audit-clean of [C], 20/20 gates. Only [L] @layer remains fleet-wide.
 2026-09-25 · agent005 (Shweta) — sectioning pass (item 20), batch 2/4 — CLEAN
 - shireen-dargan: .curtain.left/.right deleted — positioning/animation now via
   .hero-stage>.curtain:nth-of-type(1/2) (§2 pseudo-classes over class proliferation);
