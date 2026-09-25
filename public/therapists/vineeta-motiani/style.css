@@ -83,7 +83,7 @@ mark.sample { font: 700 9.5px/1 var(--mono); padding: 2px 7px; background: var(-
   font: 700 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase;
   color: var(--muted); margin: 0 0 8px;
 }
-.tiny { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.disclaimer { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
 /* ---------- 3. Buttons ---------- */
 .btn {
@@ -244,7 +244,7 @@ html[data-theme="light"] .ic-moon { display: none; }
 }
 .mcard:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--mint) 45%, var(--line)); }
 .mnum { font: 700 12px/1 var(--mono); color: var(--mint); letter-spacing: .1em; }
-.mnum.big { font: 700 1.6rem/1 var(--mono); color: var(--mint); }
+.mnum.lead { font: 700 1.6rem/1 var(--mono); color: var(--mint); }
 .mcard h3 { font-size: 1.2rem; margin: 12px 0 8px; }
 .mcard p { color: var(--muted); font-size: 14px; margin: 0; }
 
@@ -383,7 +383,7 @@ html[data-theme="light"] .ic-moon { display: none; }
 #resultTitle { font-size: 1.7rem; }
 #resultBody { color: var(--muted); max-width: 36em; margin: 0 auto 10px; }
 #resultCta { justify-content: center; margin-top: 22px; }
-#checkResult .tiny { text-align: left; margin-top: 22px; }
+#checkResult .disclaimer { text-align: left; margin-top: 22px; }
 
 /* ---------- 11. Clinician / stories ---------- */
 .clin-grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: 44px; align-items: start; max-width: 1000px; }
