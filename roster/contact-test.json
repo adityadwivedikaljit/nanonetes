@@ -1,0 +1,8 @@
+{
+  "_doc": "Test-contact layer (directive item 23). scripts/inject-contact-layer.mjs bakes this into every therapist site at build/deploy time. testMode=false → the runtime ships dormant: no listeners, no rewrites, byte-identical hrefs. To share sites for review safely: set testMode=true, run `deno task contact`, deploy; flip back and re-run when done. Per-site override: \"sites\": {\"<slug>\": {\"testMode\": true}}. The C4 master admin will own these toggles later — keep key names stable. Test contacts never appear in visible site copy.",
+  "testMode": false,
+  "testWhatsapp": "919236180780",
+  "testTel": "+919236180780",
+  "testMailto": "dwikaljit@gmail.com",
+  "sites": {}
+}

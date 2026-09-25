@@ -14,6 +14,15 @@ if command -v deno >/dev/null 2>&1; then
 else
   node scripts/sync-manifest.mjs
 fi
+
+# Stamp the test-contact layer (roster/contact-test.json) into every
+# therapist site. Dormant while that config has testMode=false — but the
+# block must always be present so a later flip needs no markup surgery.
+if command -v deno >/dev/null 2>&1; then
+  deno task contact
+else
+  node scripts/inject-contact-layer.mjs
+fi
 WRANGLER="npx -y wrangler"
 
 if ! $WRANGLER whoami >/dev/null 2>&1; then

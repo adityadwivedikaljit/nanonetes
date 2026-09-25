@@ -19,6 +19,10 @@
     // onboard clinician #18+: deno task add-therapist -- <slug> <sub> "Name" "Tagline" "Specialty"
     "add-therapist": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/add-therapist.mjs",
 
+    // bake the test-contact layer (roster/contact-test.json) into every
+    // therapist site — dormant while config testMode is false
+    "contact": "deno run --allow-read=. --allow-write=public/therapists scripts/inject-contact-layer.mjs",
+
     // create the CNAME for a subdomain: deno task dns -- anjali
     // (uses the Global Key from the secrets file — never commit that file)
     "dns": "deno run --allow-net=api.cloudflare.com --allow-read=.,/home/kaljit/dev/workspace/.cloudflare-secrets.env --allow-env=CLOUDFLARE_SECRETS scripts/dns-cname.ts"
