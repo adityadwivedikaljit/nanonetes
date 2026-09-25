@@ -5,6 +5,15 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-25 · agent005 (Shweta) — sectioning pass (directive item 20), batch 1/4
+- scripts/section-audit.mjs: read-only idempotent judge (Tony Alicea §1 + §4.6) —
+  [S] sections need ids, [D] div-as-thematic-block, [C] appearance classes, [L] @layer.
+- tests/section-gates.mjs: per-batch browser battery (errors/overflow 320-390-1440/
+  NN_CONTACT dormant/booking hrefs byte-identical/section ids) — default all 23.
+- Batch 1 CLEAN (20/20 gates): aprajita-khanna +5 semantic ids (ages, progress,
+  clinic, outcomes, book — collision-checked against view-* hash routes);
+  arati/surabhi/nimesh heroes id="intro"; arati .centered folded into .hero
+  (flex column already centers children). @layer pass deferred to batch 4.
 2026-09-25 · agent005 (Shweta) — test-contact layer (directive item 23) — DONE
 - Fleet-wide (23 sites): marked NN-CONTACT block before </body>, stamped from
   roster/contact-test.json by `deno task contact` (deploy re-stamps). OFF
