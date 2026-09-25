@@ -5,6 +5,15 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-25 · agent005 (Shweta) — sectioning pass (item 20), batch 4/4 — FLEET CLEAN
+- @layer site { …whole stylesheet… } for anjali/aprajita/deepak/mehak/neha/tanya/
+  vineeta (single-sheet sites, no inline competition → cascade-neutral by
+  construction). Equivalence PROVEN: tests/style-fingerprint.mjs captured
+  computed styles of 412 key elements before/after — 0 diffs across 7 sites.
+- FINAL STATE: 23/23 sites audit-clean (scripts/section-audit.mjs exit 0),
+  115/115 section-gates, contact-layer E2E still 19/19 (byte-identity held),
+  roster sync zero-drift. Sections are now stable, semantic, C4-addressable
+  units on every therapist site.
 2026-09-25 · agent005 (Shweta) — sectioning pass (item 20), batch 3/4 — CLEAN
 - deepak/kajal/sadaf: figure .tall → .portrait (the 4:5 people-crop figure IS a
   portrait figure). vineeta: p.tiny → .disclaimer (all four usages are caveats),
