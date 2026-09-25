@@ -1,0 +1,15 @@
+# nanonetes-api — Cloudflare Worker (Phase C1).
+# Workstream 1: framework + schema; local dev works today against local D1.
+# Workstream 2 creates the real D1 database + routes + deploys — update
+# database_id there before `npx -y wrangler deploy` from this directory.
+name = "nanonetes-api"
+main = "src/worker.js"
+compatibility_date = "2026-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nanonetes"
+database_id = "00000000-0000-0000-0000-000000000000" # placeholder — created in WS2
+
+# Migrations: npx -y wrangler d1 migrations apply nanonetes --local
+# (then --remote after the real database exists in WS2)
