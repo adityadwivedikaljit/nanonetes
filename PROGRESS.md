@@ -5,6 +5,19 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-25 · Shweta executing Protocol ALIA — Workstream 1 (C1 foundation) — DONE
+- workers/nn-core: router (method+pattern+params, 404/405 contract shape, Allow header,
+  x-request-id on everything), middleware chain (request-id, one-line logger, JSON body
+  at the boundary: content-type + 256KB cap + invalid-JSON → 400/413), composable
+  validator (string/int/email/enum/iso/arrayOf/object/required/optional, per-field
+  issues), errors module — one exact shape {error:{code,message}} (+issues on
+  validation_failed). Zero dependencies, JSDoc-typed, no `any`.
+- workers/api: entry + /api/health + wrangler.toml (local D1 ready) + migrations/
+  0001_init.sql — users/profiles/results/shares/appointments/forms/form_responses,
+  FKs + uniques + CHECKs + timeline indexes, users.is_test for C4 seed bots.
+- Tests 19/19: node:test for the framework (incl. 500-no-leak, middleware order,
+  validation matrix) + node:sqlite applying the REAL migration with constraint
+  enforcement proven. WS2 = endpoints + sessions + deploy, on this foundation.
 2026-09-25 · agent005 (Shweta) — sectioning pass (item 20), batch 4/4 — FLEET CLEAN
 - @layer site { …whole stylesheet… } for anjali/aprajita/deepak/mehak/neha/tanya/
   vineeta (single-sheet sites, no inline competition → cascade-neutral by
