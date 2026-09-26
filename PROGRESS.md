@@ -5,6 +5,30 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-26 · Shweta executing Protocol RIVA — Workstream 2 (six views) — DONE
+- ?view= router + tab strip (Explore/Atlas/Boundaries/Graph/Slices/Pathways/
+  Clinic — URL-addressable, shareable; history.replaceState on switch).
+- atlas: per-region distinct colors under the lobe convention (Aditya's own
+  build already encodes it), legend note, plate stepper sweeping coronal
+  levels rostral→caudal labelled with atlas pages, mesh-picking → region card.
+- boundaries: transparent DoubleSide shells at 0.16 + EdgesGeometry outlines,
+  hover isolate (others 0.04), click → card.
+- graph: 109 region nodes at real coordinates, light 3-D relax (lobe-pull +
+  repulsion), bezier arcs within lobe families, node picking → card.
+- slices: regions mode + densified interiors + z-cut default + labels
+  brighten where the plane passes them (restore re-applies label density).
+- pathways: 8 system tracers (white-matter, deep nuclei, lobe systems,
+  cerebellum) — cortex → wireframe ghost, chosen system highlighted, chips
+  toggle.
+- clinic: region card extension — functions (engine desc), ENGAGING BATTERY
+  INSTRUMENTS (join via homepage table + source-parsed regions keys; curated
+  key→region anatomical map, documented), lesion one-liners (majors only,
+  honest "—" fallback), reflection-not-diagnosis disclaimer. The clinic
+  import-executes-nothing rule: test modules are read as TEXT (importing them
+  boots the battery engine, which expects its own DOM — found the hard way).
+- Engine discipline: atlas.js gained ONLY the documented NN_ENGINE seam
+  (getters + setMode/setClip); render loop untouched. Gates: 7/7 views
+  zero-error + overflow-clean 390/1440, clinic VLM-verified live, auth 18/18.
 2026-09-26 · Aditya's order: homepage opens on the brain — DONE
 - Authorized partial lift of the brand-site freeze (recorded here): the atlas
   is now the FIRST thing on nanonetes.com — .atlas-stage (92svh, 78svh mobile)
