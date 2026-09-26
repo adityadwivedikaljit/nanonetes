@@ -112,3 +112,13 @@ body {
   #views { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); border-radius: 14px; }
   #info { left: 10px; right: 10px; max-width: none; }
 }
+
+/* ---- embed mode: mounted inside the homepage hero — the parent page's
+   brand header serves; ours steps aside ---- */
+.brain-page.embed .site-head { display: none; }
+.brain-page.embed #views { top: 14px; }
+.brain-page.embed #panel { top: 60px; }
+.brain-page.embed #controls { top: 60px; }
+@media (max-width: 860px) {
+  .brain-page.embed #views { top: 12px; }
+}

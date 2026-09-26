@@ -23,6 +23,14 @@
 </script>
 </head>
 <body class="brain-page">
+<script>
+  /* embed mode: this page is mounted inside the homepage hero — the parent
+     provides the brand header, so ours steps aside (nn-chrome.css .embed) */
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.documentElement.classList.add("embed");
+    document.body.classList.add("embed");
+  }
+</script>
 
 <header class="site-head">
   <a class="wordmark" href="/">nanonetes</a>

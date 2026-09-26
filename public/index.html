@@ -553,6 +553,37 @@
   }
   .contact-action { display: inline-flex; }
 }
+
+/* ---- atlas hero stage (2026-09-26, authorized hero lift) ---- */
+@layer atlas-stage {
+  .atlas-stage {
+    position: relative;
+    min-height: 92svh;
+    padding: 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+  .atlas-stage > iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0; display: block;
+  }
+  .atlas-open {
+    position: absolute; right: 14px; bottom: 12px; z-index: 5;
+    font: 500 12px/1 var(--sans);
+    color: var(--paper);
+    background: rgba(23,23,27,.72);
+    border: 1px solid rgba(236,236,232,.25);
+    border-radius: 999px;
+    padding: 8px 13px;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+  }
+  .atlas-open:hover { border-color: var(--paper); }
+  @media (max-width: 720px) {
+    .atlas-stage { min-height: 78svh; }
+  }
+}
 </style>
 </head>
 <body>
@@ -576,6 +607,15 @@
 </header>
 
 <main>
+
+  <!-- The atlas opens the site (Aditya's order, 2026-09-26: the brain appears
+       as soon as anyone opens nanonetes). Full experience lives at /brain/;
+       this is the same engine embedded — section carries no heading so the
+       manifesto h1 remains the page's first heading. -->
+  <section class="atlas-stage" id="atlas" aria-label="Interactive 3D brain atlas — drag to rotate, search 900+ structures">
+    <iframe src="/brain/?embed=1" title="Interactive 3D brain atlas" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="atlas-open" href="/brain/">open the atlas&nbsp;↗</a>
+  </section>
 
   <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
     <h1 id="manifesto-title">Neurotech &amp; psytech,<br>built for the clinic.</h1>
