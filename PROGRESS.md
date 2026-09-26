@@ -5,6 +5,17 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-26 · Aditya's order: homepage opens on the brain — DONE
+- Authorized partial lift of the brand-site freeze (recorded here): the atlas
+  is now the FIRST thing on nanonetes.com — .atlas-stage (92svh, 78svh mobile)
+  embedding /brain/?embed=1 (same-origin iframe; embed mode hides the in-frame
+  header — parent provides it; engine untouched). Approved manifesto copy
+  preserved directly below; h1 remains the page's first heading (atlas section
+  is a heading-free landmark by design). 'open the atlas ↗' chip links the
+  full-page experience. Zero errors page+frame, overflow-clean, VLM-verified
+  render, auth e2e 18/18. Note for future: homepage now pulls the 27MB models
+  on first visit (same-origin cached after); a poster/lazy-init optimization
+  is available if Aditya ever wants it — his call, he asked for immediate.
 2026-09-26 · Shweta executing Protocol RIVA — Workstream 1 (brain acquisition) — DONE
 - Aditya's atlas build (/home/kaljit/dev/brain/, two-part Mai/Majtanik/Paxinos +
   fsaverage surface) acquired INTO nanonetes as THE brain at /brain/: models
