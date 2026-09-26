@@ -4,15 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brain atlas — Nanonetes</title>
-<meta name="description" content="An interactive wireframe human brain: hover, tap and isolate regions and networks. Nomenclature follows Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed.).">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101014'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%23F5F5F1' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="A photorealistic, interactive 3D atlas of the human brain: 900+ structures, lobes and regions from Mai, Majtanik &amp; Paxinos, Atlas of the Human Brain (4th ed.) on the fsaverage cortical surface. Search, slice, isolate and fly to any structure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317171B'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%238FAFDA' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#17171B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/brand/style.css?v=@@V@@">
-<link rel="stylesheet" href="/assets/battery/battery.css?v=@@V@@">
-<link rel="stylesheet" href="/assets/brain/brain.css?v=@@V@@">
+<link rel="stylesheet" href="/assets/brain/atlas.css?v=@@V@@">
+<link rel="stylesheet" href="/assets/brain/nn-chrome.css?v=@@V@@">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/assets/brain/vendor/three/three.module.js",
+    "three/addons/": "/assets/brain/vendor/three/addons/"
+  }
+}
+</script>
 </head>
 <body class="brain-page">
 
@@ -30,52 +38,89 @@
   <div class="auth-slot" id="auth-slot"></div>
 </header>
 
-<main id="app">
-  <section class="brain-hero" aria-labelledby="brain-title">
-    <h1 id="brain-title">The brain, in the loop</h1>
-    <p class="brain-lede">Every instrument in the battery names the structures it
-    engages. This is the map — rotate it, tap a region to read what it does,
-    light up a network to see its pathways. Region nomenclature follows
-    <strong>Mai, Majtanik &amp; Paxinos, <cite>Atlas of the Human Brain</cite>, 4th ed.</strong></p>
-  </section>
+<!-- the atlas experience (engine: atlas.js, verbatim from the 2026-09 build) -->
+<div id="stage" aria-label="Interactive photorealistic brain atlas"></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
 
-  <section class="brain-stage-wrap" aria-label="Interactive brain atlas">
-    <canvas id="brain-canvas" aria-label="3D wireframe brain with selectable regions"></canvas>
-    <aside class="brain-info" id="brain-info" hidden aria-live="polite">
-      <button class="info-close" id="info-close" type="button" aria-label="Close">×</button>
-      <p class="info-abbrev mono" id="info-abbrev"></p>
-      <h2 class="info-name" id="info-name"></h2>
-      <p class="info-area" id="info-area"></p>
-      <p class="info-fn" id="info-fn"></p>
-      <p class="info-networks" id="info-networks"></p>
-    </aside>
-      <canvas id="gizmo" class="gizmo" width="120" height="120" aria-hidden="true"></canvas>
-  <div class="axis-tools" role="group" aria-label="Axis views">
-    <button type="button" data-view="xy" title="Axial — X/Y plane">X·Y</button>
-    <button type="button" data-view="yz" title="Sagittal — Y/Z plane">Y·Z</button>
-    <button type="button" data-view="xz" title="Coronal — X/Z plane">X·Z</button>
-  </div>
-  <div class="zoom-wrap">
-    <input id="zoom" type="range" min="1.9" max="5.5" step="0.01" value="3.1" aria-label="Zoom">
-  </div>
-  <div class="view-tools-bottom">
-    <button id="pan-toggle" type="button" aria-pressed="false">Pan</button>
-    <button id="reset-view" type="button">Reset view</button>
-  </div>
-  <div class="brain-hint mono" id="brain-hint">drag to rotate · pinch or scroll to zoom · tap a region</div>
-  </section>
+<nav id="views" aria-label="Camera views">
+  <button data-view="hero" class="active" title="Hero angle">Hero</button>
+  <button data-view="front" title="Anterior view">Front</button>
+  <button data-view="left" title="Left lateral">Left</button>
+  <button data-view="right" title="Right lateral">Right</button>
+  <button data-view="top" title="Superior view">Top</button>
+  <button data-view="back" title="Posterior view">Back</button>
+</nav>
 
-  <section class="network-picker" aria-label="Networks">
-    <p class="picker-label">Light up a network</p>
-    <ul class="region-chips" id="network-chips"></ul>
-    <p class="picker-note" id="picker-note"></p>
-  </section>
-</main>
+<aside id="panel" aria-label="Atlas index and search">
+  <div class="modes" id="modes">
+    <button data-mode="photoreal" class="active">Photoreal</button>
+    <button data-mode="regions">Regions</button>
+    <button data-mode="ghost">Ghost</button>
+  </div>
+  <div id="modeNote" class="note">Photoreal — full cortex with natural folding. Hover a marker, or pick a region from the index.</div>
+  <div id="lobeLegend" class="legend hidden"></div>
+  <input id="search" type="search" placeholder="Search 900+ structures or regions…" autocomplete="off" spellcheck="false">
+  <div id="searchResults" class="results hidden"></div>
+  <div id="tree" class="tree"></div>
+  <details id="fullIndex">
+    <summary>Complete atlas index <span id="idxCount" class="count"></span></summary>
+    <div id="indexTree" class="tree small"></div>
+  </details>
+  <p class="atlas-cite">Mai, Majtanik &amp; Paxinos, <em>Atlas of the Human Brain</em>, 4th ed. · fsaverage cortical surface</p>
+</aside>
 
-<footer class="site-foot">
-  <span>nanonetes — neurotechnology · psychological technology</span>
-  <span>© 2026 · nomenclature: Mai, Majtanik &amp; Paxinos (2016) · schematic visualisation</span>
-</footer>
+<div id="controls">
+  <div class="ctl">
+    <label>Labels</label>
+    <div class="seg" id="labelDensity">
+      <button data-d="key" class="active">Key</button>
+      <button data-d="all">All</button>
+      <button data-d="none">Off</button>
+    </div>
+  </div>
+  <div class="ctl" id="clipCtl">
+    <label>Cut <span class="hint">reveal slices</span></label>
+    <div class="seg" id="clipAxis">
+      <button data-a="none" class="active">Off</button>
+      <button data-a="x">Sag.</button>
+      <button data-a="y">Axial</button>
+      <button data-a="z">Cor.</button>
+    </div>
+    <input id="clipPos" type="range" min="-0.8" max="0.8" step="0.005" value="0" disabled>
+  </div>
+  <div class="ctl hidden" id="ghostCtl">
+    <label>Cortex opacity</label>
+    <input id="ghostOpacity" type="range" min="0.04" max="0.6" step="0.01" value="0.15">
+  </div>
+  <div class="ctl">
+    <label>Spin</label>
+    <button id="autorotate" class="toggle on" title="Auto-rotate">◉</button>
+    <button id="resetCam" class="toggle" title="Reset camera">⌂</button>
+  </div>
+</div>
+
+<button id="toggle-index" class="chrome-toggle" type="button" aria-expanded="false">Index</button>
+<button id="toggle-controls" class="chrome-toggle" type="button" aria-expanded="false">Tools</button>
+
+<div id="info" class="hidden">
+  <button id="infoClose" title="Close">✕</button>
+  <div class="tagrow">
+    <span id="infoAbbr" class="abbr"></span>
+    <span id="infoSide" class="chip"></span>
+    <span id="infoLobe" class="chip lobe"></span>
+  </div>
+  <h2 id="infoName"></h2>
+  <div id="infoCat" class="cat"></div>
+  <p id="infoDesc"></p>
+  <div id="infoPages" class="pages"></div>
+  <button id="infoFly">Fly to structure</button>
+</div>
+
+<div id="tooltip" class="hidden"></div>
+<div id="hint">drag&nbsp;·&nbsp;rotate&nbsp;&nbsp;&nbsp;scroll&nbsp;·&nbsp;zoom&nbsp;&nbsp;&nbsp;click marker&nbsp;·&nbsp;details</div>
+
+<div id="loading"><div class="spin"></div><div id="loadMsg">Assembling the brain…</div></div>
 
 <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
   <h2 class="auth-title" id="auth-title">Sign in to nanonetes</h2>
@@ -97,7 +142,17 @@
 
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
 <script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
-<script type="module" src="/assets/brain/brain.js?v=@@V@@"></script>
+<script>
+  /* chrome-layer glue: the panel and controls are guests on small screens */
+  for (const [btn, sel] of [["toggle-index", "#panel"], ["toggle-controls", "#controls"]]) {
+    document.getElementById(btn).addEventListener("click", (e) => {
+      const t = document.querySelector(sel);
+      const open = t.classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+  }
+</script>
+<script type="module" src="/assets/brain/atlas.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 </body>
 </html>

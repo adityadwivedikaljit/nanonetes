@@ -1,0 +1,640 @@
+// Human Brain — 3D Photorealistic Atlas
+// data: Mai, Majtanik & Paxinos, Atlas of the Human Brain 4th ed. + fsaverage surface
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const qs = new URLSearchParams(location.search);
+const SHOT = qs.get('shot') === '1';
+
+const $ = (id) => document.getElementById(id);
+const stage = $('stage');
+
+// ---------------------------------------------------------------- scene ----
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
+stage.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+Object.assign(labelRenderer.domElement.style, { position: 'fixed', inset: '0', pointerEvents: 'none' });
+$('labels').appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#101216');
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 40);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.9;
+controls.maxDistance = 6;
+controls.autoRotate = !SHOT;
+controls.autoRotateSpeed = 0.55;
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const keyLight = new THREE.DirectionalLight('#fff1e2', 1.35);
+keyLight.position.set(-1.6, 1.6, -2.2);
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight('#bcd6ff', 0.55);
+rimLight.position.set(2.0, 0.6, 2.4);
+scene.add(rimLight);
+scene.add(new THREE.AmbientLight('#3a3f46', 0.5));
+
+// ---------------------------------------------------------------- state ----
+let DATA = null;            // regions.json
+let STRUCTURES = null;      // structures.json
+const nodeMeshes = new Map();   // name -> Mesh
+const regions = [];             // {..json, marker, labelObj, labelEl, mesh?}
+let mode = qs.get('mode') || 'photoreal';
+let labelDensity = qs.get('labels') || 'key';
+let selected = null;
+let lobesGlb = null;        // lobes.glb root (regions mode)
+const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
+let clipAxis = 'none';
+
+const MAJOR = new Set(['FP','SFG','MFG','PrG','PoG','SPL','PCun','AnG','SMG','TP','STG',
+  'MTG','ITG','FuG','PHG','TTG','OcP','Cun','LgG','CG','EC','Ins','ce','lf','cs',
+  'CH','Ver','Pons','Md','Mb-Mes','To']);
+
+// lobe colors mirror build_brain.py LOBE_COLORS (+ fixed extra chips)
+const LOBE_HEX = {
+  frontal: '#6f9fc9', parietal: '#c9b96f', temporal: '#c98a6f',
+  occipital: '#9a7fc9', limbic: '#7fc9a6', insula: '#d97fa6',
+  cerebellum: '#c9a06a', brainstem: '#a8b8a0',
+};
+
+// -------------------------------------------------------------- loading ----
+const loadMsg = $('loadMsg');
+function setMsg(t) { loadMsg.textContent = t; }
+
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return r.json();
+}
+
+function upgradeMaterial(src, { vertexColors = false } = {}) {
+  const m = new THREE.MeshPhysicalMaterial({
+    color: src.color ? src.color.clone() : new THREE.Color('#c99a88'),
+    roughness: src.roughness ?? 0.5,
+    metalness: 0.0,
+    vertexColors,
+    envMapIntensity: 0.9,
+    clearcoat: 0.07,
+    clearcoatRoughness: 0.5,
+    sheen: 0.35,
+    sheenRoughness: 0.55,
+    sheenColor: new THREE.Color('#ff9d8c'),
+    transparent: !!src.transparent,
+    opacity: src.opacity ?? 1.0,
+    depthWrite: !(src.transparent),
+    side: THREE.FrontSide,
+    clippingPlanes: clipPlanes,
+  });
+  return m;
+}
+
+async function loadModel(url) {
+  return new Promise((res, rej) => {
+    new GLTFLoader().load(url, (g) => res(g.scene), undefined, rej);
+  });
+}
+
+function collectMeshes(root, map) {
+  root.traverse((o) => { if (o.isMesh) map.set(o.name, o); });
+}
+
+// ---------------------------------------------------------------- modes ----
+function applyMode() {
+  const ghost = mode === 'ghost';
+  const regions_ = mode === 'regions';
+  for (const [name, mesh] of nodeMeshes) {
+    const isSurface = name.startsWith('Cortex') || name === 'Cerebellum' || name === 'Brainstem';
+    const mat = mesh.material;
+    if (isSurface) {
+      mat.transparent = ghost;
+      mat.opacity = ghost ? parseFloat($('ghostOpacity').value) : 1.0;
+      mat.depthWrite = !ghost;
+    } else {
+      mesh.visible = ghost;
+    }
+    mat.needsUpdate = true;
+    if (mesh.userData.labelGroup) mesh.userData.labelGroup = mesh.userData.labelGroup; // noop
+  }
+  if (lobesGlb) {
+    lobesGlb.traverse((o) => { if (o.isMesh) o.visible = regions_; });
+    for (const n of ['Cortex_L', 'Cortex_R']) {
+      if (nodeMeshes.has(n)) nodeMeshes.get(n).visible = !regions_;
+    }
+  }
+  $('ghostCtl').classList.toggle('hidden', !ghost);
+  $('lobeLegend').classList.toggle('hidden', !regions_);
+  document.querySelectorAll('#modes button').forEach((b) =>
+    b.classList.toggle('active', b.dataset.mode === mode));
+  $('modeNote').textContent = {
+    photoreal: 'Photoreal — natural cortical folding with sulcal shading. Hover a marker or pick from the index.',
+    regions: 'Regions — schematic lobar paint. Boundaries are approximate teaching boundaries.',
+    ghost: 'Ghost — translucent cortex reveals the deep nuclei, ventricles and pathways.',
+  }[mode];
+}
+
+// ----------------------------------------------------------------- clip ----
+function applyClip() {
+  const axis = clipAxis;
+  const p = clipPlanes[0];
+  if (axis === 'none') {
+    p.normal.set(0, 0, 1); p.constant = 10; // fully outside
+  } else {
+    const v = parseFloat($('clipPos').value);
+    if (axis === 'x') { p.normal.set(1, 0, 0); p.constant = -v; }
+    if (axis === 'y') { p.normal.set(0, 1, 0); p.constant = -v; }
+    if (axis === 'z') { p.normal.set(0, 0, 1); p.constant = -v; }
+  }
+}
+
+// -------------------------------------------------------------- markers ----
+const markerGeo = new THREE.SphereGeometry(0.0085, 12, 10);
+const markerRoot = new THREE.Group();
+scene.add(markerRoot);
+
+function hexToCss(hexNum) { return '#' + hexNum.toString(16).padStart(6, '0'); }
+
+function regionColor(r) {
+  if (r.lobe && LOBE_HEX[r.lobe]) return LOBE_HEX[r.lobe];
+  const n = r.node && DATA.nodes.find((x) => x.name === r.node);
+  return n ? n.color : '#cccccc';
+}
+
+function groupOf(r) {
+  if (r.kind === 'area') return 'Brodmann areas';
+  if (r.kind === 'internal') {
+    if (/Ventricle|Aqueduct/.test(r.node)) return 'Ventricles & CSF';
+    if (/CorpusCallosum|Fornix/.test(r.node)) return 'White matter & limbic pathways';
+    if (/Olfactory|Optic|Pituitary|Pineal/.test(r.node)) return 'Optic, endocrine & midline';
+    if (/Cerebellum|Dentate/.test(r.node)) return 'Cerebellum & brainstem';
+    return 'Deep gray nuclei & medial temporal';
+  }
+  if (r.lobe === 'insula') return 'Insula & opercula';
+  if (r.lobe === 'cerebellum' || r.lobe === 'brainstem' || r.kind === 'surface' && /CH|Ver|To|Pons|Md|Mb-Mes|SC|IC/.test(r.abbr))
+    return 'Cerebellum & brainstem';
+  return { frontal: 'Frontal lobe', parietal: 'Parietal lobe', temporal: 'Temporal lobe',
+           occipital: 'Occipital lobe', limbic: 'Limbic & medial surfaces' }[r.lobe] || 'Other';
+}
+
+function buildMarkers() {
+  const byId = new Map();
+  for (const r of DATA.regions) {
+    const color = regionColor(r);
+    const mesh = new THREE.Mesh(markerGeo, new THREE.MeshBasicMaterial({ color }));
+    mesh.position.set(...r.pos);
+    if (r.kind !== 'internal') {
+      const n = new THREE.Vector3(...r.normal);
+      mesh.position.addScaledVector(n, 0.006);
+    }
+    mesh.userData.region = r;
+    markerRoot.add(mesh);
+    r.marker = mesh;
+
+    const el = document.createElement('div');
+    el.className = 'lbl';
+    el.style.color = color;
+    el.textContent = r.abbr;
+    const lo = new CSS2DObject(el);
+    lo.position.set(0, 0, 0);
+    mesh.add(lo);
+    r.labelEl = el;
+    r.labelObj = lo;
+    byId.set(r.id, r);
+    regions.push(r);
+  }
+  applyLabelDensity();
+}
+
+function applyLabelDensity() {
+  for (const r of regions) {
+    let show;
+    if (labelDensity === 'none') show = false;
+    else if (labelDensity === 'all') show = true;
+    else show = r.kind === 'internal' || MAJOR.has(r.abbr) || (r.kind === 'surface' && r.abbr.length <= 3);
+    // internals live inside the cortex: only advertise them in ghost mode
+    if (r.kind === 'internal' && mode !== 'ghost') show = false;
+    r.labelObj.visible = show;
+    r.marker.visible = show;
+  }
+  if (selected) selected.marker.visible = true;
+}
+
+function updateLabelFade() {
+  const camPos = camera.position;
+  for (const r of regions) {
+    if (!r.labelObj.visible) continue;
+    let op = 1;
+    if (r.kind !== 'internal') {
+      const n = new THREE.Vector3(...r.normal);
+      const v = camPos.clone().sub(r.marker.getWorldPosition(new THREE.Vector3())).normalize();
+      const d = n.dot(v);
+      op = THREE.MathUtils.smoothstep(d, -0.15, 0.25);
+      op = 0.15 + 0.85 * op;
+    }
+    r.labelEl.style.opacity = op.toFixed(2);
+  }
+}
+
+// -------------------------------------------------------------- picking ----
+const ray = new THREE.Raycaster();
+ray.params.Points = { threshold: 0.02 };
+let hovered = null;
+const tooltip = $('tooltip');
+
+function pick(ev) {
+  const mouse = new THREE.Vector2((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(markerRoot.children, false);
+  return hits.length ? hits[0].object.userData.region : null;
+}
+
+renderer.domElement.addEventListener('pointermove', (ev) => {
+  const r = pick(ev);
+  if (r !== hovered) {
+    if (hovered && hovered !== selected) hovered.marker.scale.setScalar(1);
+    hovered = r;
+    if (hovered) {
+      hovered.marker.scale.setScalar(1.7);
+      tooltip.innerHTML = `<div class="t">${hovered.name}</div><div class="s">${hovered.abbr} · ${hovered.kind}${hovered.pages ? ' · atlas p. ' + hovered.pages.split(',')[0] : ''}</div>`;
+      tooltip.classList.remove('hidden');
+    } else {
+      tooltip.classList.add('hidden');
+    }
+    renderer.domElement.style.cursor = hovered ? 'pointer' : '';
+  }
+  if (hovered) {
+    tooltip.style.left = Math.min(ev.clientX + 14, innerWidth - 280) + 'px';
+    tooltip.style.top = (ev.clientY + 14) + 'px';
+  }
+});
+
+renderer.domElement.addEventListener('click', (ev) => {
+  const r = pick(ev);
+  if (r) select(r, { fly: false });
+});
+
+// -------------------------------------------------------------- selection --
+function select(r, { fly = true } = {}) {
+  if (selected) {
+    selected.marker.scale.setScalar(1);
+    selected.labelEl.classList.remove('sel');
+    const nm = selected.node && nodeMeshes.get(selected.node);
+    if (nm) nm.material.emissive.setHex(0x000000);
+    document.querySelectorAll('.tree .item.selected').forEach((e) => e.classList.remove('selected'));
+  }
+  selected = r;
+  r.marker.scale.setScalar(1.7);
+  r.labelEl.classList.add('sel');
+  const nm = r.node && nodeMeshes.get(r.node);
+  if (nm) nm.material.emissive.set(nm.material.color).multiplyScalar(0.35);
+
+  $('info').classList.remove('hidden');
+  $('infoAbbr').textContent = r.abbr;
+  $('infoSide').textContent = r.side === 'M' ? 'midline' : r.side + ' hemisphere';
+  const lobeChip = $('infoLobe');
+  lobeChip.textContent = r.lobe || '';
+  lobeChip.style.background = (LOBE_HEX[r.lobe] || '#666') + '55';
+  $('infoName').textContent = r.name;
+  $('infoCat').textContent = `atlas category: ${r.cat || catOf(r)}`;
+  $('infoDesc').textContent = r.desc || '';
+  $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
+  $('info').dataset.id = r.id;
+  document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
+  if (fly) flyToRegion(r);
+}
+
+function catOf(r) {
+  const g = groupOf(r);
+  return g + (r.kind === 'area' ? ' (cytoarchitectonic area)' : r.kind === 'sulcus' ? ' (sulcus)' : '');
+}
+
+$('infoClose').addEventListener('click', () => { $('info').classList.add('hidden'); });
+$('infoFly').addEventListener('click', () => { if (selected) flyToRegion(selected); });
+
+// ---------------------------------------------------------------- camera ---
+let flyAnim = null;
+function flyTo(pos, target, ms = 850) {
+  flyAnim = {
+    t0: performance.now(), ms,
+    p0: camera.position.clone(), p1: new THREE.Vector3(...pos),
+    t0v: controls.target.clone(), t1: new THREE.Vector3(...target),
+  };
+}
+function flyToRegion(r) {
+  const tgt = r.marker.getWorldPosition(new THREE.Vector3());
+  const dir = r.kind === 'internal'
+    ? new THREE.Vector3(...r.pos).normalize()
+    : new THREE.Vector3(...r.normal);
+  const dist = r.kind === 'internal' ? 1.15 : 0.85;
+  flyTo(tgt.clone().add(dir.multiplyScalar(dist)).toArray(), tgt.toArray(), 900);
+}
+
+function applyView(name) {
+  const v = DATA.views[name];
+  if (!v) return;
+  flyTo(v.pos, v.target, 700);
+  document.querySelectorAll('#views button').forEach((b) =>
+    b.classList.toggle('active', b.dataset.view === name));
+}
+
+document.querySelectorAll('#views button').forEach((b) =>
+  b.addEventListener('click', () => applyView(b.dataset.view)));
+
+// -------------------------------------------------------------------- ui ---
+function buildLegend() {
+  const el = $('lobeLegend');
+  el.innerHTML = '';
+  for (const l of DATA.lobes) {
+    if (l.key === 'insula') continue; // painted in ghost mode, not in lobar paint
+    const row = document.createElement('div');
+    row.className = 'chip-row';
+    const sw = document.createElement('span');
+    sw.className = 'swatch';
+    sw.style.background = l.color;
+    row.append(sw, document.createTextNode(l.label));
+    el.append(row);
+  }
+  const d = document.createElement('div');
+  d.className = 'desc';
+  d.textContent = 'Schematic teaching boundaries — not histological borders.';
+  el.append(d);
+}
+
+function buildTree() {
+  const tree = $('tree');
+  tree.innerHTML = '';
+  const groups = new Map();
+  for (const r of regions) {
+    const g = groupOf(r);
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(r);
+  }
+  const order = ['Frontal lobe', 'Parietal lobe', 'Temporal lobe', 'Occipital lobe',
+    'Limbic & medial surfaces', 'Insula & opercula', 'Brodmann areas',
+    'Deep gray nuclei & medial temporal', 'Ventricles & CSF',
+    'White matter & limbic pathways', 'Optic, endocrine & midline', 'Cerebellum & brainstem', 'Other'];
+  for (const g of order) {
+    const items = groups.get(g);
+    if (!items) continue;
+    const det = document.createElement('details');
+    if (['Frontal lobe', 'Deep gray nuclei & medial temporal', 'Cerebellum & brainstem'].includes(g)) det.open = true;
+    const sum = document.createElement('summary');
+    sum.textContent = `${g} `;
+    const n = document.createElement('span');
+    n.className = 'count';
+    n.textContent = items.length;
+    sum.append(n);
+    const box = document.createElement('div');
+    box.className = 'items';
+    for (const r of items) {
+      const it = document.createElement('div');
+      it.className = 'item';
+      it.dataset.id = r.id;
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.background = regionColor(r);
+      const a = document.createElement('span');
+      a.className = 'a';
+      a.textContent = r.abbr;
+      const nm = document.createElement('span');
+      nm.textContent = r.name + (r.side !== 'M' ? ` (${r.side})` : '');
+      it.append(dot, a, nm);
+      it.addEventListener('click', () => select(r, { fly: true }));
+      box.append(it);
+    }
+    det.append(sum, box);
+    tree.append(det);
+  }
+}
+
+function buildIndex() {
+  $('idxCount').textContent = `· ${STRUCTURES.length} structures`;
+  const box = $('indexTree');
+  box.innerHTML = '';
+  const cats = new Map();
+  for (const s of STRUCTURES) {
+    if (!cats.has(s.category)) cats.set(s.category, []);
+    cats.get(s.category).push(s);
+  }
+  for (const [cat, items] of [...cats.entries()].sort((a, b) => b[1].length - a[1].length)) {
+    const det = document.createElement('details');
+    const sum = document.createElement('summary');
+    sum.textContent = `${cat} `;
+    const n = document.createElement('span');
+    n.className = 'count';
+    n.textContent = items.length;
+    sum.append(n);
+    const box2 = document.createElement('div');
+    box2.className = 'items';
+    for (const s of items) {
+      const it = document.createElement('div');
+      it.className = 'item';
+      it.dataset.abbr = s.abbr;
+      const a = document.createElement('span');
+      a.className = 'a';
+      a.textContent = s.abbr;
+      const nm = document.createElement('span');
+      nm.textContent = s.name;
+      it.append(a, nm);
+      it.addEventListener('click', () => selectStructure(s));
+      box2.append(it);
+    }
+    det.append(sum, box2);
+    box.append(det);
+  }
+}
+
+function selectStructure(s) {
+  const matches = regions.filter((r) => r.abbr === s.abbr);
+  if (matches.length) {
+    select(matches[0], { fly: true });
+    return;
+  }
+  $('info').classList.remove('hidden');
+  $('infoAbbr').textContent = s.abbr;
+  $('infoSide').textContent = 'atlas index';
+  $('infoLobe').textContent = '';
+  $('infoName').textContent = s.name;
+  $('infoCat').textContent = `atlas category: ${s.category}`;
+  $('infoDesc').textContent = `Listed in the Atlas of the Human Brain (4th ed.) under “${s.category}”. This deep/subdivided structure is labeled in the atlas plates; use Ghost mode to explore its 3D neighborhood.`;
+  $('infoPages').textContent = s.pages ? `atlas pp. ${s.pages}` : '';
+  $('infoFly').style.display = 'none';
+}
+
+// search
+const searchBox = $('search');
+searchBox.addEventListener('input', () => {
+  const q = searchBox.value.trim().toLowerCase();
+  const box = $('searchResults');
+  if (q.length < 2) { box.classList.add('hidden'); return; }
+  box.innerHTML = '';
+  const add = (hit) => {
+    const el = document.createElement('div');
+    el.className = 'hit';
+    el.innerHTML = `<span class="a"></span><span class="n"></span><span class="c"></span>`;
+    el.querySelector('.a').textContent = hit.abbr;
+    el.querySelector('.n').textContent = hit.name;
+    el.querySelector('.c').textContent = hit.extra || '';
+    el.addEventListener('click', () => {
+      box.classList.add('hidden');
+      searchBox.value = '';
+      hit.go();
+    });
+    box.append(el);
+  };
+  let count = 0;
+  for (const r of regions) {
+    if (count >= 8) break;
+    if (r.name.toLowerCase().includes(q) || r.abbr.toLowerCase().includes(q)) {
+      add({ abbr: r.abbr, name: r.name + (r.side !== 'M' ? ` (${r.side})` : ''), extra: '3D', go: () => select(r, { fly: true }) });
+      count++;
+    }
+  }
+  for (const s of STRUCTURES) {
+    if (count >= 14) break;
+    if (s.name.toLowerCase().includes(q) || s.abbr.toLowerCase().includes(q)) {
+      const dup = regions.some((r) => r.abbr === s.abbr);
+      if (!dup) { add({ abbr: s.abbr, name: s.name, extra: s.category.split(',')[0], go: () => selectStructure(s) }); count++; }
+    }
+  }
+  box.classList.remove('hidden');
+});
+
+// controls wiring
+document.querySelectorAll('#modes button').forEach((b) =>
+  b.addEventListener('click', () => { mode = b.dataset.mode; applyMode(); applyLabelDensity(); }));
+
+document.querySelectorAll('#labelDensity button').forEach((b) =>
+  b.addEventListener('click', () => {
+    labelDensity = b.dataset.d;
+    document.querySelectorAll('#labelDensity button').forEach((x) => x.classList.toggle('active', x === b));
+    applyLabelDensity();
+  }));
+
+document.querySelectorAll('#clipAxis button').forEach((b) =>
+  b.addEventListener('click', () => {
+    clipAxis = b.dataset.a;
+    document.querySelectorAll('#clipAxis button').forEach((x) => x.classList.toggle('active', x === b));
+    $('clipPos').disabled = clipAxis === 'none';
+    applyClip();
+  }));
+$('clipPos').addEventListener('input', applyClip);
+$('ghostOpacity').addEventListener('input', applyMode);
+
+$('autorotate').addEventListener('click', (e) => {
+  controls.autoRotate = !controls.autoRotate;
+  e.currentTarget.classList.toggle('on', controls.autoRotate);
+});
+$('resetCam').addEventListener('click', () => applyView('hero'));
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+});
+
+// ------------------------------------------------------------------ main ---
+async function main() {
+  setMsg('Loading atlas data…');
+  DATA = await fetchJSON('/assets/brain/data/regions.json');
+  STRUCTURES = await fetchJSON('/assets/brain/data/structures.json');
+
+  setMsg('Loading cortical surface (655k triangles)…');
+  const brain = await loadModel('/assets/brain/models/brain.glb');
+  collectMeshes(brain, nodeMeshes);
+
+  setMsg('Loading deep structures…');
+  lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
+  scene.add(lobesGlb);
+  lobesGlb.traverse((o) => {
+    if (o.isMesh) {
+      o.material = upgradeMaterial(o.material, { vertexColors: true });
+      o.material.clippingPlanes = clipPlanes;
+      o.visible = false;
+    }
+  });
+
+  for (const [name, mesh] of nodeMeshes) {
+    mesh.material = upgradeMaterial(mesh.material, {
+      vertexColors: name.startsWith('Cortex'),
+    });
+    mesh.material.clippingPlanes = clipPlanes;
+    scene.add(mesh);
+  }
+
+  setMsg('Placing region markers…');
+  buildMarkers();
+  buildLegend();
+  buildTree();
+  buildIndex();
+  applyMode();
+  applyClip();
+
+  // URL overrides for deterministic screenshots
+  const pose = qs.get('pose');
+  if (pose && DATA.views[pose]) {
+    camera.position.set(...DATA.views[pose].pos);
+    controls.target.set(...DATA.views[pose].target);
+  } else {
+    const v = DATA.views.hero;
+    camera.position.set(...v.pos);
+    controls.target.set(...v.target);
+  }
+  const sel = qs.get('sel');
+  if (sel) {
+    const r = regions.find((x) => x.id === sel || x.abbr.toLowerCase() === sel.toLowerCase());
+    if (r) { mode = 'ghost'; applyMode(); select(r, { fly: false }); }
+  }
+  if (qs.get('index') === '1') {
+    const d = $('fullIndex');
+    d.open = true;
+    d.querySelectorAll('details').forEach((x, i) => { if (i < 3) x.open = true; });
+  }
+  const clip = qs.get('clip');
+  if (clip) {
+    const [a, p] = clip.split(':');
+    clipAxis = a;
+    $('clipPos').value = p ?? 0;
+    document.querySelectorAll('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === a));
+    $('clipPos').disabled = a === 'none';
+    applyClip();
+  }
+
+  $('loading').remove();
+  let frames = 0;
+  renderer.setAnimationLoop(() => {
+    if (flyAnim) {
+      const t = Math.min(1, (performance.now() - flyAnim.t0) / flyAnim.ms);
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      camera.position.lerpVectors(flyAnim.p0, flyAnim.p1, e);
+      controls.target.lerpVectors(flyAnim.t0v, flyAnim.t1, e);
+      if (t >= 1) flyAnim = null;
+    }
+    controls.update();
+    updateLabelFade();
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
+    if (SHOT && ++frames === 3) window.__READY = true;
+  });
+}
+
+main().catch((e) => {
+  setMsg('Failed: ' + e.message);
+  console.error(e);
+});

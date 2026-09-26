@@ -1,0 +1,5516 @@
+[
+ {
+  "name": "agranular insular cortex (claustrocortex insularis)",
+  "abbr": "AIn",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "amygdalohippocampal area",
+  "abbr": "AHi",
+  "category": "Cortex regions",
+  "pages": "221, 435"
+ },
+ {
+  "name": "anterior cingulate cortex (B.Vogt)",
+  "abbr": "ACC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "anterior midcingulate cortex (B.Vogt)",
+  "abbr": "aMCC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "area orbitoinsularis",
+  "abbr": "AOI",
+  "category": "Cortex regions",
+  "pages": "229~302"
+ },
+ {
+  "name": "area piriformis insulae",
+  "abbr": "API",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "Brodmann areas 1-52",
+  "abbr": "BA1-52",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "field of hippocampus",
+  "abbr": "CA1",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "field of hippocampus",
+  "abbr": "CA2",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "CA3 field of hippocampus",
+  "abbr": "CA3",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "cortico-amygdaloid transition area",
+  "abbr": "CxA",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "dorsal presubiculum",
+  "abbr": "dPrS",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "dorsal temporopolar region",
+  "abbr": "DTP",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "entorhinal cortex",
+  "abbr": "EC",
+  "category": "Cortex regions",
+  "pages": "179, 181-183"
+ },
+ {
+  "name": "entorhinal cortex",
+  "abbr": "Ent",
+  "category": "Cortex regions",
+  "pages": "24-27, 51-59, 95, 97, 166~261, 406-408, 410, 142~208, 404~414 411"
+ },
+ {
+  "name": "entorhinal cortex, caudal limiting subfield",
+  "abbr": "ECL",
+  "category": "Cortex regions",
+  "pages": "251, 253, 254"
+ },
+ {
+  "name": "entorhinal cortex, caudal subfield",
+  "abbr": "Ec",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "entorhinal cortex, intermediate subfield",
+  "abbr": "EI",
+  "category": "Cortex regions",
+  "pages": "215~233"
+ },
+ {
+  "name": "entorhinal cortex, lateral caudal subfield",
+  "abbr": "ELC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "entorhinal cortex, lateral rostral subfield",
+  "abbr": "ELR",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "Gratiolet)",
+  "abbr": "POc",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "entorhinal cortex, medial intermediate subfield",
+  "abbr": "EMI",
+  "category": "Cortex regions",
+  "pages": "209~224"
+ },
+ {
+  "name": "entorhinal cortex, olfactory subfield",
+  "abbr": "Eo",
+  "category": "Cortex regions",
+  "pages": "205, 206 405~413"
+ },
+ {
+  "name": "entorhinal cortex, rostral subfield",
+  "abbr": "ER",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "fascia dentata",
+  "abbr": "FD",
+  "category": "Cortex regions",
+  "pages": "240~252"
+ },
+ {
+  "name": "fields of hippocampus",
+  "abbr": "CA1-3",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "fimbria of the hippocampus",
+  "abbr": "fi",
+  "category": "Cortex regions",
+  "pages": "23, 25, 78, 241~292"
+ },
+ {
+  "name": "frontal limbic area",
+  "abbr": "FLA",
+  "category": "Cortex regions",
+  "pages": "48-56"
+ },
+ {
+  "name": "frontopolar cortex (or gyrus)",
+  "abbr": "FrP",
+  "category": "Cortex regions",
+  "pages": "45, 46, 47, 96"
+ },
+ {
+  "name": "hippocampal head",
+  "abbr": "HiH",
+  "category": "Cortex regions",
+  "pages": "216, 217, 220, 222, 226, 228, 232"
+ },
+ {
+  "name": "hippocampo amygdaloid transitional area",
+  "abbr": "HATA",
+  "category": "Cortex regions",
+  "pages": "227, 229, 230, 233"
+ },
+ {
+  "name": "hippocampus",
+  "abbr": "Hi",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "insula",
+  "abbr": "Ins",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "lateral temporopolar cortex",
+  "abbr": "TPCl",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "lingual-parahippocampal transition area",
+  "abbr": "LPHT",
+  "category": "Cortex regions",
+  "pages": "97"
+ },
+ {
+  "name": "margo denticulatus",
+  "abbr": "MDe",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "medial temporopolar cortex",
+  "abbr": "TPCm",
+  "category": "Cortex regions",
+  "pages": "147~167"
+ },
+ {
+  "name": "olfactory area",
+  "abbr": "OlfA",
+  "category": "Cortex regions",
+  "pages": "156~180, 407, 409, 410"
+ },
+ {
+  "name": "parahippocampal area TF",
+  "abbr": "TF",
+  "category": "Cortex regions",
+  "pages": "253~297"
+ },
+ {
+  "name": "parahippocampal area TH",
+  "abbr": "TH",
+  "category": "Cortex regions",
+  "pages": "257~281"
+ },
+ {
+  "name": "parahippocampal-amygdaloid transition area",
+  "abbr": "PHA",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "parainsular region",
+  "abbr": "PIR",
+  "category": "Cortex regions",
+  "pages": "178, 180, 184, 186"
+ },
+ {
+  "name": "parastriate area",
+  "abbr": "PStr",
+  "category": "Cortex regions",
+  "pages": "318, 321, 322, 324, 327, 328, 330, 333"
+ },
+ {
+  "name": "parasubiculum",
+  "abbr": "PaS",
+  "category": "Cortex regions",
+  "pages": "234~278"
+ },
+ {
+  "name": "parietooccipital transition zone",
+  "abbr": "POTZ",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "periamygdalar area",
+  "abbr": "PAA",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "periamygdaloid cortex",
+  "abbr": "PAC",
+  "category": "Cortex regions",
+  "pages": "179~224"
+ },
+ {
+  "name": "periamygdaloid cortex",
+  "abbr": "PAM",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "perirhinal cortex",
+  "abbr": "PRC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "perirhinal cortex, BA 35",
+  "abbr": "PRC35",
+  "category": "Cortex regions",
+  "pages": "35"
+ },
+ {
+  "name": "perirhinal cortex, BA 36",
+  "abbr": "PRC36",
+  "category": "Cortex regions",
+  "pages": "36 169~255"
+ },
+ {
+  "name": "perisplenial cortex(B.Vogt )",
+  "abbr": "PSC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "piriform cortex",
+  "abbr": "Pir",
+  "category": "Cortex regions",
+  "pages": "52, 53, 80, 169~189, 201, 207, 407, 410-412"
+ },
+ {
+  "name": "piriform cortex, frontal part",
+  "abbr": "PirF",
+  "category": "Cortex regions",
+  "pages": "168~206, 407"
+ },
+ {
+  "name": "piriform cortex, temporal part",
+  "abbr": "PirT",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "postcentral insular cortex",
+  "abbr": "PCI",
+  "category": "Cortex regions",
+  "pages": "222~244"
+ },
+ {
+  "name": "posterior cingulate cortex (B.Vogt)",
+  "abbr": "PCC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "posterior midcingulate cortex (B.Vogt)",
+  "abbr": "pMCC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "precommissural archicortex",
+  "abbr": "PCA",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "precuneiform area",
+  "abbr": "PrCuF",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "precuneus",
+  "abbr": "PCun",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "presubiculum",
+  "abbr": "PrS",
+  "category": "Cortex regions",
+  "pages": "224~293"
+ },
+ {
+  "name": "retrosplenial cortex",
+  "abbr": "RSC",
+  "category": "Cortex regions",
+  "pages": ""
+ },
+ {
+  "name": "retrosplenial limbic gyri",
+  "abbr": "RSG",
+  "category": "Cortex regions",
+  "pages": "97"
+ },
+ {
+  "name": "amygdalostriatal transition area",
+  "abbr": "AStr",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "subcallosal area",
+  "abbr": "SCA",
+  "category": "Cortex regions",
+  "pages": "52, 84, 97, 156~181, 406, 407, 409"
+ },
+ {
+  "name": "subiculum",
+  "abbr": "S",
+  "category": "Cortex regions",
+  "pages": "24, 25, 54-59, 221~307, 406, 407, 408, 411"
+ },
+ {
+  "name": "ambiens gyrus",
+  "abbr": "AG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "221"
+ },
+ {
+  "name": "angular gyrus",
+  "abbr": "AnG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "34-40, 45, 47, 76-79"
+ },
+ {
+  "name": "angular gyrus, anterior division",
+  "abbr": "AAnG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "1-52 101~399 410, 420~423"
+ },
+ {
+  "name": "anterior (intermediate) orbital gyrus",
+  "abbr": "AOrG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "313"
+ },
+ {
+  "name": "anterior (intermediate) orbital gyrus, lateral part",
+  "abbr": "AOrGL",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "anterior (intermediate) orbital gyrus, medial part",
+  "abbr": "AOrGM",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "anterior central operculum",
+  "abbr": "COp-a",
+  "category": "Gyri, Surface Morphology",
+  "pages": "214, 216~244, 405, 406, 413"
+ },
+ {
+  "name": "anterior orbital gyrus, lateral part",
+  "abbr": "AOrG-l",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 144~317"
+ },
+ {
+  "name": "anterior orbital gyrus, medial part",
+  "abbr": "AOrG-m",
+  "category": "Gyri, Surface Morphology",
+  "pages": "149, 151, 155, 157, 161"
+ },
+ {
+  "name": "anterior subcentral gyrus",
+  "abbr": "ASCe",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "anterior transverse temporal gyrus",
+  "abbr": "TTG1",
+  "category": "Gyri, Surface Morphology",
+  "pages": "210~292, 405, 412-414"
+ },
+ {
+  "name": "arcus parieto-occipitalis, anterior division",
+  "abbr": "APOc-a",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "arcus parieto-occipitalis, posterior division",
+  "abbr": "APOc-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "basal operculum",
+  "abbr": "BOp",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "brainstem",
+  "abbr": "BSt",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "central operculum (Rolandi)",
+  "abbr": "COp",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 412, 413"
+ },
+ {
+  "name": "cerebellar hemisphere",
+  "abbr": "CH",
+  "category": "Gyri, Surface Morphology",
+  "pages": "57-60"
+ },
+ {
+  "name": "cerebellum",
+  "abbr": "Cb",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "cingulate gyrus",
+  "abbr": "CG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "16-25, 49-63, 80-84, 97, 118~322, 403-410"
+ },
+ {
+  "name": "cuneal point",
+  "abbr": "*CP",
+  "category": "Gyri, Surface Morphology",
+  "pages": "25"
+ },
+ {
+  "name": "cuneolingual gyrus (in depth)",
+  "abbr": "*X",
+  "category": "Gyri, Surface Morphology",
+  "pages": "166-169, 173"
+ },
+ {
+  "name": "cuneus",
+  "abbr": "Cun",
+  "category": "Gyri, Surface Morphology",
+  "pages": "20, 63-68, 80, 81, 82, 84, 97"
+ },
+ {
+  "name": "dentate gyrus",
+  "abbr": "DG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "25, 78, 79, 81, 229~299"
+ },
+ {
+  "name": "diverticulum unci",
+  "abbr": "du",
+  "category": "Gyri, Surface Morphology",
+  "pages": "220, 221"
+ },
+ {
+  "name": "fasciolar gyrus",
+  "abbr": "FG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "60, 81, 292"
+ },
+ {
+  "name": "frontal dimple",
+  "abbr": "fd",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 102, 103, 106"
+ },
+ {
+  "name": "frontal lobe",
+  "abbr": "FL",
+  "category": "Gyri, Surface Morphology",
+  "pages": "47"
+ },
+ {
+  "name": "frontal operculum",
+  "abbr": "FOp",
+  "category": "Gyri, Surface Morphology",
+  "pages": "20, 21, 76-79, 96, 148~225, 405, 406, 411-413"
+ },
+ {
+  "name": "frontal pole",
+  "abbr": "FP",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "frontomarginal gyrus",
+  "abbr": "FMG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95-97, 102~118, 406~411"
+ },
+ {
+  "name": "fusiform gyrus",
+  "abbr": "FuG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "23, 49-64, 75-80, 95-97, 166~375, 406-408, 410- 215 412"
+ },
+ {
+  "name": "fusiform gyrus, posterior part",
+  "abbr": "FuG-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": "352~393"
+ },
+ {
+  "name": "gyri Andreae Retzii",
+  "abbr": "ARG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "gyrus ambiens",
+  "abbr": "GA",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "gyrus descendens",
+  "abbr": "GDe",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 382~399, 405~410"
+ },
+ {
+  "name": "gyrus semilunaris",
+  "abbr": "GSL",
+  "category": "Gyri, Surface Morphology",
+  "pages": "203, 205, 209, 211, 215, 221"
+ },
+ {
+  "name": "gyrus uncinate",
+  "abbr": "GU",
+  "category": "Gyri, Surface Morphology",
+  "pages": "229, 230"
+ },
+ {
+  "name": "inferior frontal gyrus",
+  "abbr": "IFG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "17, 24, 25, 45-57, 73-79 96, 142~160"
+ },
+ {
+  "name": "inferior frontal gyrus, ascending part",
+  "abbr": "IFG-asc",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "inferior frontal gyrus, basilar part",
+  "abbr": "IFG-ba",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96 436"
+ },
+ {
+  "name": "inferior frontal gyrus, opercular part",
+  "abbr": "IFGOp",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "inferior frontal gyrus, orbital part",
+  "abbr": "IFGOr",
+  "category": "Gyri, Surface Morphology",
+  "pages": "20-23, 95-97, 112~160, 406~413"
+ },
+ {
+  "name": "inferior frontal gyrus, triangular part",
+  "abbr": "IFGTr",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "inferior frontopolar gyrus",
+  "abbr": "IFPG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 102~118, 406~411"
+ },
+ {
+  "name": "inferior lingual gyrus",
+  "abbr": "ILG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "328~340"
+ },
+ {
+  "name": "inferior lingual gyrus",
+  "abbr": "ILgG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 406~411"
+ },
+ {
+  "name": "inferior lingual gyrus, lateral part",
+  "abbr": "ILG-l",
+  "category": "Gyri, Surface Morphology",
+  "pages": "342~387"
+ },
+ {
+  "name": "inferior lingual gyrus, medial part",
+  "abbr": "ILG-m",
+  "category": "Gyri, Surface Morphology",
+  "pages": "342~382 226, 227"
+ },
+ {
+  "name": "inferior occipital gyrus",
+  "abbr": "IOG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95-97, 342~399, 405-407, 410-413"
+ },
+ {
+  "name": "inferior parietal lobule",
+  "abbr": "IPL",
+  "category": "Gyri, Surface Morphology",
+  "pages": "16-20"
+ },
+ {
+  "name": "inferior rostral gyrus",
+  "abbr": "IRoG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "46-50"
+ },
+ {
+  "name": "inferior sagittal gyrus",
+  "abbr": "ISG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 405, 406, 409, 410 419-425"
+ },
+ {
+  "name": "inferior temporal gyrus",
+  "abbr": "ITG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "22-27, 49-64, 73-79, 95-97, 156~375, 425"
+ },
+ {
+  "name": "inferior temporopolar region",
+  "abbr": "ITP",
+  "category": "Gyri, Surface Morphology",
+  "pages": "147~177, 411"
+ },
+ {
+  "name": "infundibular stalk",
+  "abbr": "InfS",
+  "category": "Gyri, Surface Morphology",
+  "pages": "53, 197, 199, 203, 205"
+ },
+ {
+  "name": "insular gyrus",
+  "abbr": "IG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "148~172"
+ },
+ {
+  "name": "insular pole",
+  "abbr": "IPo",
+  "category": "Gyri, Surface Morphology",
+  "pages": "407, 412"
+ },
+ {
+  "name": "intermediate orbital gyrus",
+  "abbr": "IOrG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "isthmus",
+  "abbr": "I",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 406"
+ },
+ {
+  "name": "isthmus of cingulate gyrus",
+  "abbr": "ICG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "298~333"
+ },
+ {
+  "name": "lamina terminalis",
+  "abbr": "LT",
+  "category": "Gyri, Surface Morphology",
+  "pages": "25, 84, 179, 181, 185, 187"
+ },
+ {
+  "name": "lateral fusiform gyrus",
+  "abbr": "LFuG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97"
+ },
+ {
+  "name": "lateral orbital gyrus",
+  "abbr": "LOrG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 118~142, 406, 407, 411, 412"
+ },
+ {
+  "name": "limen insulae",
+  "abbr": "Li",
+  "category": "Gyri, Surface Morphology",
+  "pages": "80, 82, 83, 178-181, 184-187, 191"
+ },
+ {
+  "name": "medulla oblongata",
+  "abbr": "Md",
+  "category": "Gyri, Surface Morphology",
+  "pages": "31"
+ },
+ {
+  "name": "middle frontal gyrus",
+  "abbr": "MFG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "middle frontopolar gyrus",
+  "abbr": "MFPG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "middle occipital gyrus",
+  "abbr": "MOG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 370~388, 404-406, 411-413 97, 172~181, 407, 409"
+ },
+ {
+  "name": "middle sagittal gyrus",
+  "abbr": "MSG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 376~393, 404, 405, 409, 410"
+ },
+ {
+  "name": "middle temporal gyrus",
+  "abbr": "MTG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "408, 412-414"
+ },
+ {
+  "name": "occipital gyrus (gyri)",
+  "abbr": "OcG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "409-411"
+ },
+ {
+  "name": "occipital pole",
+  "abbr": "OcP",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 97"
+ },
+ {
+  "name": "occipito-temporal gyrus",
+  "abbr": "OTG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "olfactory bulb",
+  "abbr": "OB",
+  "category": "Gyri, Surface Morphology",
+  "pages": "47 174~209, 407"
+ },
+ {
+  "name": "olfactory trigone",
+  "abbr": "OTr",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "optic papilla",
+  "abbr": "pap",
+  "category": "Gyri, Surface Morphology",
+  "pages": "45"
+ },
+ {
+  "name": "orbital gyrus/gyri",
+  "abbr": "OrG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "24-27, 96"
+ },
+ {
+  "name": "orbitofrontal gyri",
+  "abbr": "OFG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "45-51, 76-84"
+ },
+ {
+  "name": "paracentral fossa",
+  "abbr": "pcf",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 250~281"
+ },
+ {
+  "name": "paracentral lobule",
+  "abbr": "PCL",
+  "category": "Gyri, Surface Morphology",
+  "pages": "14, 16, 17, 59-65, 97, 208~310, 402-404, 409, 30, 31"
+ },
+ {
+  "name": "paracingulate gyrus",
+  "abbr": "PCg",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "parahippocampal gyrus",
+  "abbr": "PHG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "paraterminal gyrus",
+  "abbr": "PTG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "52, 53, 97, 168, 171~180, 407"
+ },
+ {
+  "name": "parietal operculum",
+  "abbr": "POp",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "parieto-occipital arc, anterior part",
+  "abbr": "POc-A",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "parieto-occipital arc, posterior part",
+  "abbr": "POc-P",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "perisplenial gyri (von Economo)",
+  "abbr": "PSG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "planum polare",
+  "abbr": "PPo",
+  "category": "Gyri, Surface Morphology",
+  "pages": "55, 56, 148~249, 406-408, 412-414"
+ },
+ {
+  "name": "planum polare, lateral part",
+  "abbr": "PPo-l",
+  "category": "Gyri, Surface Morphology",
+  "pages": "184~225"
+ },
+ {
+  "name": "planum temporale",
+  "abbr": "PTe",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "pons",
+  "abbr": "Pons",
+  "category": "Gyri, Surface Morphology",
+  "pages": "27, 29, 55-57, 82, 84, 235~263"
+ },
+ {
+  "name": "postcentral gyrus",
+  "abbr": "PoG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "11-23, 55-66, 73-84, 95-97, 220~309, 402~414"
+ },
+ {
+  "name": "posterior angular gyrus",
+  "abbr": "PAnG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 330~382, 402-405, 411-413"
+ },
+ {
+  "name": "posterior central operculum",
+  "abbr": "COp-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": "228~255, 404, 405, 413, 414"
+ },
+ {
+  "name": "posterior orbital gyrus",
+  "abbr": "POrG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 130~166, 406, 407, 410, 411"
+ },
+ {
+  "name": "posterior subcentral gyrus",
+  "abbr": "PSCe",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "posterior transverse temporal gyrus",
+  "abbr": "TTG2",
+  "category": "Gyri, Surface Morphology",
+  "pages": "252~292, 404, 405"
+ },
+ {
+  "name": "posteromedial orbital lobule",
+  "abbr": "PMOL",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "precallosal gyrus",
+  "abbr": "PCG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 142~159"
+ },
+ {
+  "name": "precentral gyrus",
+  "abbr": "PrG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "preoccipital notch",
+  "abbr": "pi",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 97"
+ },
+ {
+  "name": "radiation of straight gyrus",
+  "abbr": "rsg",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "radiation of straight gyrus",
+  "abbr": "sgr",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "rostral gyrus",
+  "abbr": "RoG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 118~154, 406~410"
+ },
+ {
+  "name": "spinal cord",
+  "abbr": "Spinal",
+  "category": "Gyri, Surface Morphology",
+  "pages": "35"
+ },
+ {
+  "name": "straight gyrus",
+  "abbr": "SG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "striate area (Brodmann area 17)",
+  "abbr": "17",
+  "category": "Gyri, Surface Morphology",
+  "pages": "31, 33, 80"
+ },
+ {
+  "name": "subcallosal gyrus",
+  "abbr": "SCG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "149, 166"
+ },
+ {
+  "name": "subsplenial gyrus",
+  "abbr": "SSpG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "299, 300, 303, 304"
+ },
+ {
+  "name": "superior frontal gyrus",
+  "abbr": "SFG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "superior frontal gyrus, lateral part",
+  "abbr": "SFGL",
+  "category": "Gyri, Surface Morphology",
+  "pages": "112~244, 402-405"
+ },
+ {
+  "name": "superior frontal gyrus, medial part",
+  "abbr": "SFGM",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 112~225, 402-405, 409"
+ },
+ {
+  "name": "superior frontopolar gyrus",
+  "abbr": "SFPG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95-7, 102~124, 404-406, 409-411"
+ },
+ {
+  "name": "superior lingual gyrus",
+  "abbr": "SLG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "52, 53, 226, 228, 232, 328~369"
+ },
+ {
+  "name": "superior lingual gyrus",
+  "abbr": "SLgG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 405-407, 409-411"
+ },
+ {
+  "name": "superior medullary velum",
+  "abbr": "SMV",
+  "category": "Gyri, Surface Morphology",
+  "pages": "58"
+ },
+ {
+  "name": "superior occipital gyrus",
+  "abbr": "SOG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95-97, 394, 399, 404-406, 410-412"
+ },
+ {
+  "name": "superior occipital gyrus, lat part",
+  "abbr": "SOG-l",
+  "category": "Gyri, Surface Morphology",
+  "pages": "382, 384, 387, 388, 390, 393"
+ },
+ {
+  "name": "superior occipital gyrus, medial part",
+  "abbr": "SOG-m",
+  "category": "Gyri, Surface Morphology",
+  "pages": "376~393"
+ },
+ {
+  "name": "superior parietal lobule",
+  "abbr": "SPL",
+  "category": "Gyri, Surface Morphology",
+  "pages": "404, 409-413"
+ },
+ {
+  "name": "superior rostral gyrus",
+  "abbr": "SRoG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "45, 46-51"
+ },
+ {
+  "name": "superior sagittal gyrus",
+  "abbr": "SSG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "404-406, 409, 410"
+ },
+ {
+  "name": "superior sagittal gyrus, anterior part",
+  "abbr": "SSG-a",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95"
+ },
+ {
+  "name": "superior sagittal gyrus, posterior part",
+  "abbr": "SSG-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95 150, 153, 154"
+ },
+ {
+  "name": "superior temporal gyrus",
+  "abbr": "STG",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "supramarginal gyrus",
+  "abbr": "SMG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "15-21, 60-65, 73-75, 95, 96, 228~327, 402- 25, 29, 55, 57 405, 411-414"
+ },
+ {
+  "name": "temporal lobe",
+  "abbr": "TL",
+  "category": "Gyri, Surface Morphology",
+  "pages": "28, 29, 51, 55"
+ },
+ {
+  "name": "temporal operculum",
+  "abbr": "TOp",
+  "category": "Gyri, Surface Morphology",
+  "pages": "74-77, 96"
+ },
+ {
+  "name": "temporal pole",
+  "abbr": "TP",
+  "category": "Gyri, Surface Morphology",
+  "pages": "26, 27, 49, 50, 51, 96, 407, 408, 410-412"
+ },
+ {
+  "name": "temporopolar gyrus",
+  "abbr": "TPG",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 156~172, 407, 408, 411-413"
+ },
+ {
+  "name": "anterior occipital sulcus",
+  "abbr": "aos",
+  "category": "Gyri, Surface Morphology",
+  "pages": "29 430"
+ },
+ {
+  "name": "anterior occipital sulcus, dorsal segment",
+  "abbr": "aos-d",
+  "category": "Gyri, Surface Morphology",
+  "pages": "33"
+ },
+ {
+  "name": "anterior occipital sulcus, inferior ramus",
+  "abbr": "aos-i",
+  "category": "Gyri, Surface Morphology",
+  "pages": "27, 28, 51, 53"
+ },
+ {
+  "name": "anterior occipital sulcus, superior ramus",
+  "abbr": "aos-s",
+  "category": "Gyri, Surface Morphology",
+  "pages": "78-80"
+ },
+ {
+  "name": "anterior parietal sulcus (Vogt), (precuneal limiting sulcus)",
+  "abbr": "apa",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 405, 406"
+ },
+ {
+  "name": "anterior parolfactory sulcus",
+  "abbr": "aps",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "anterior parolfactory sulcus, inferior branch",
+  "abbr": "apsi",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "anterior parolfactory sulcus, superior branch",
+  "abbr": "apss",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "anterior subcentral sulcus",
+  "abbr": "ascs",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "anterior transverse collateral sulcus",
+  "abbr": "atcos",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "calcarine sulcus",
+  "abbr": "cs",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "calcarine sulcus, anterior part",
+  "abbr": "acs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 214-216, 286~353 227"
+ },
+ {
+  "name": "calcarine sulcus, central part",
+  "abbr": "ccs",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "calcarine sulcus, central part",
+  "abbr": "cs-c",
+  "category": "Gyri, Surface Morphology",
+  "pages": "354~383"
+ },
+ {
+  "name": "callosal sulcus",
+  "abbr": "cals",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "central sulcus",
+  "abbr": "ce",
+  "category": "Gyri, Surface Morphology",
+  "pages": "55, 95-97, 214~299"
+ },
+ {
+  "name": "choroidal fissure",
+  "abbr": "chf",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "cingulate sulcus",
+  "abbr": "cgs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "157, 232, 234, 235, 238-241, 244-247, 256~277"
+ },
+ {
+  "name": "cingulate sulcus, anterior p",
+  "abbr": "cgs-a",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 120~205"
+ },
+ {
+  "name": "cingulate sulcus, posterior p",
+  "abbr": "cgs-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 208~283"
+ },
+ {
+  "name": "circular insular sulcus",
+  "abbr": "cis",
+  "category": "Gyri, Surface Morphology",
+  "pages": "150~287"
+ },
+ {
+  "name": "collateral sulcus (medial occipitotemporal sulcus)",
+  "abbr": "cos",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 268~385"
+ },
+ {
+  "name": "collateral sulcus, occipital ramus",
+  "abbr": "cos-o",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97"
+ },
+ {
+  "name": "collateral sulcus, temporal ramus",
+  "abbr": "cos-t",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 210, 214, 216, 217"
+ },
+ {
+  "name": "cuneal limiting sulcus",
+  "abbr": "culs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 376, 378, 382-385, 388, 389"
+ },
+ {
+  "name": "diagonal sulcus",
+  "abbr": "dgs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 154, 156"
+ },
+ {
+  "name": "endorhinal sulcus",
+  "abbr": "ers",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "fragmentosus sulcus",
+  "abbr": "frs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 124, 125-127, 130-133, 136"
+ },
+ {
+  "name": "frontal paramidline sulcus",
+  "abbr": "fmps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "frontal paramidline sulcus",
+  "abbr": "fpms",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 150~210"
+ },
+ {
+  "name": "frontomarginal sulcus",
+  "abbr": "fms",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 97"
+ },
+ {
+  "name": "fronto-orbital sulcus",
+  "abbr": "fors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "frontopolar sulcus",
+  "abbr": "fps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "103 196~228, 231~292, 404~413"
+ },
+ {
+  "name": "Heschl sulcus",
+  "abbr": "sH",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "hippocampal fissure",
+  "abbr": "hf",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "inferior cingulate sulcus",
+  "abbr": "cgs-i",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "inferior frontal sulcus",
+  "abbr": "ifs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 112~167"
+ },
+ {
+  "name": "inferior frontopolar sulcus",
+  "abbr": "ifps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 102~113"
+ },
+ {
+  "name": "inferior occipital sulcus",
+  "abbr": "ios",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95-97, 354~385"
+ },
+ {
+  "name": "inferior postcentral sulcus",
+  "abbr": "ipocs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "232~239, 264~287"
+ },
+ {
+  "name": "inferior precentral sulcus",
+  "abbr": "iprs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 168~209"
+ },
+ {
+  "name": "inferior sagittal sulcus (S. limitans superior)",
+  "abbr": "iss",
+  "category": "Gyri, Surface Morphology",
+  "pages": "55, 57, 378~389 423"
+ },
+ {
+  "name": "inferior temporal sulcus",
+  "abbr": "its",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 97, 156~371"
+ },
+ {
+  "name": "intermediate frontal sulcus",
+  "abbr": "imfs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "136~149"
+ },
+ {
+  "name": "intermediate orbital sulcus",
+  "abbr": "imos",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "intermediate orbital sulcus",
+  "abbr": "iors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97"
+ },
+ {
+  "name": "intralingual sulcus",
+  "abbr": "ils",
+  "category": "Gyri, Surface Morphology",
+  "pages": "328~365"
+ },
+ {
+  "name": "intraparietal sulcus",
+  "abbr": "ips",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 298~341"
+ },
+ {
+  "name": "intraparietal sulcus, horizontal segment",
+  "abbr": "ips-h",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 300~313, 342~379"
+ },
+ {
+  "name": "intrarhinal sulcus",
+  "abbr": "irhs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "168~199 39, 40, 51, 53"
+ },
+ {
+  "name": "intrarhinal sulcus",
+  "abbr": "irs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "217, 233"
+ },
+ {
+  "name": "lateral (Sylvian) fissure",
+  "abbr": "lf",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "lateral fissure, horizontal segment",
+  "abbr": "lf-h",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "lateral fissure, anterior segment",
+  "abbr": "lf-a",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "lateral fissure, middle segment",
+  "abbr": "lf-m",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "lateral fissure, posterior segment",
+  "abbr": "lf-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "lateral fissure, vertical segment",
+  "abbr": "lf-v",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "lateral frontomarginal sulcus",
+  "abbr": "lfms",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 106-109, 112-114, 118, 120"
+ },
+ {
+  "name": "lateral occipitotemporal sulcus",
+  "abbr": "lots",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 156~226, 244~359"
+ },
+ {
+  "name": "lateral orbital sulcus",
+  "abbr": "lors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 97, 108~143"
+ },
+ {
+  "name": "lateral occipital sulcus",
+  "abbr": "los",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 372~397"
+ },
+ {
+  "name": "lingual sulcus",
+  "abbr": "lgs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 406"
+ },
+ {
+  "name": "lingual sulcus, posterior ramus",
+  "abbr": "lg-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": "372, 373, 376-379"
+ },
+ {
+  "name": "lunate sulcus",
+  "abbr": "lus",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 405, 406"
+ },
+ {
+  "name": "marginal precentral sulcus",
+  "abbr": "maprs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "222, 226-229, 232-235, 238-240, 244"
+ },
+ {
+  "name": "medial frontomarginal sulcus",
+  "abbr": "mfms",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "middle frontopolar sulcus",
+  "abbr": "mfps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "102, 103, 106-109, 112, 114"
+ },
+ {
+  "name": "middle orbital sulcus",
+  "abbr": "mors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 112-115, 118-121, 124, 125"
+ },
+ {
+  "name": "midfusiform sulcus",
+  "abbr": "mfs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 305"
+ },
+ {
+  "name": "occipitopolar sulcus (extreme fissure of Seitz)",
+  "abbr": "ops",
+  "category": "Gyri, Surface Morphology",
+  "pages": "394, 395"
+ },
+ {
+  "name": "olfactory sulcus",
+  "abbr": "olfs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 112~169 238, 240, 252"
+ },
+ {
+  "name": "orbital sulcus",
+  "abbr": "ors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "169"
+ },
+ {
+  "name": "paracentral sulcus",
+  "abbr": "pacs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95-97, 192~239 420"
+ },
+ {
+  "name": "paracingulate sulcus",
+  "abbr": "pcgs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 142"
+ },
+ {
+  "name": "paraterminal sulcus",
+  "abbr": "pts",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97"
+ },
+ {
+  "name": "parieto-occipital fissure",
+  "abbr": "pof",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "polar sulcus",
+  "abbr": "ps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "150~175"
+ },
+ {
+  "name": "postcentral sulcus",
+  "abbr": "pocs",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "posterior orbital sulcus",
+  "abbr": "pors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 136~168 275"
+ },
+ {
+  "name": "posterior orbital sulcus, middle branch",
+  "abbr": "porsm",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "posterior paramidline sulcus",
+  "abbr": "ppms",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 276~335 185, 187, 191, 193"
+ },
+ {
+  "name": "posterior parietal sulcus (Vogt)",
+  "abbr": "ppa",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 97"
+ },
+ {
+  "name": "posterior parolfactory sulcus",
+  "abbr": "pps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 168~180"
+ },
+ {
+  "name": "semiannular sulcus",
+  "abbr": "sas",
+  "category": "Gyri, Surface Morphology",
+  "pages": "204~232"
+ },
+ {
+  "name": "subcalcarine sulcus",
+  "abbr": "scs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 262, 409"
+ },
+ {
+  "name": "subparietal sulcus",
+  "abbr": "sbps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 292~367"
+ },
+ {
+  "name": "sulcus acusticus",
+  "abbr": "acus",
+  "category": "Gyri, Surface Morphology",
+  "pages": "215, 223, 227 270, 271~300"
+ },
+ {
+  "name": "sulcus semiannularis",
+  "abbr": "ssa",
+  "category": "Gyri, Surface Morphology",
+  "pages": "413 425"
+ },
+ {
+  "name": "superior frontal sulcus",
+  "abbr": "sfs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 108~223"
+ },
+ {
+  "name": "superior frontopolar sulcus",
+  "abbr": "sfps",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 106-109, 112-115, 118-121"
+ },
+ {
+  "name": "superior occipital sulcus",
+  "abbr": "sos",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 102~119, 126, 127, 382, 383"
+ },
+ {
+  "name": "superior parietal sulcus",
+  "abbr": "spas",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 322~343"
+ },
+ {
+  "name": "superior postcentral sulcus",
+  "abbr": "spcs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 289~307"
+ },
+ {
+  "name": "superior precentral sulcus",
+  "abbr": "sprs",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 174~235"
+ },
+ {
+  "name": "superior sagittal sulcus",
+  "abbr": "sss",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 376~391"
+ },
+ {
+  "name": "superior temporal sulcus",
+  "abbr": "sts",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 151~307, 354~371"
+ },
+ {
+  "name": "superior temporal sulcus, anterior segment",
+  "abbr": "sts-a",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "superior temporal sulcus, horizontal segment",
+  "abbr": "sts-h",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96, 306~365"
+ },
+ {
+  "name": "superior temporal sulcus, posterior segment",
+  "abbr": "sts-p",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "supraorbital sulcus",
+  "abbr": "sors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97"
+ },
+ {
+  "name": "lateral part",
+  "abbr": "BSTPL",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "third intermediate parietal sulcus",
+  "abbr": "imIII",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "transverse occipital sulcus",
+  "abbr": "tos",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 382-385"
+ },
+ {
+  "name": "medial part",
+  "abbr": "BSTPM",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "transverse occipital sulcus, lateral ramus",
+  "abbr": "tos-l",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 384, 388, 389"
+ },
+ {
+  "name": "transverse occipital sulcus, medial ramus",
+  "abbr": "tos-m",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 96, 384, 388, 389 256, 258"
+ },
+ {
+  "name": "transverse orbital sulcus",
+  "abbr": "tors",
+  "category": "Gyri, Surface Morphology",
+  "pages": "97, 126, 127, 130-133, 136"
+ },
+ {
+  "name": "transverse temporal sulcus",
+  "abbr": "tvt",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "triangular sulcus",
+  "abbr": "ts",
+  "category": "Gyri, Surface Morphology",
+  "pages": "96"
+ },
+ {
+  "name": "uncal sulcus",
+  "abbr": "us",
+  "category": "Gyri, Surface Morphology",
+  "pages": "95, 97, 221, 241, 245, 247"
+ },
+ {
+  "name": "vertical ramus of lateral fissure",
+  "abbr": "lfv",
+  "category": "Gyri, Surface Morphology",
+  "pages": ""
+ },
+ {
+  "name": "arachnoid granulations",
+  "abbr": "argr",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "calcar avis",
+  "abbr": "cal",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "cavity of septum pellucidum",
+  "abbr": "CSP",
+  "category": "Ventricular system, CSF",
+  "pages": "163, 167, 169, 203, 209"
+ },
+ {
+  "name": "central part of lateral ventricle",
+  "abbr": "CLV",
+  "category": "Ventricular system, CSF",
+  "pages": "54, 56, 57"
+ },
+ {
+  "name": "cerebral aqueduct (Sylvius)",
+  "abbr": "Aq",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "choroid plexus",
+  "abbr": "chpx",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "cistern",
+  "abbr": "Ci",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "fourth ventricle",
+  "abbr": "4V",
+  "category": "Ventricular system, CSF",
+  "pages": "120~136"
+ },
+ {
+  "name": "frontal horn of lateral ventricle",
+  "abbr": "FLV",
+  "category": "Ventricular system, CSF",
+  "pages": "187~199"
+ },
+ {
+  "name": "great (cerebellomedullary) cistern",
+  "abbr": "GrCi",
+  "category": "Ventricular system, CSF",
+  "pages": "59"
+ },
+ {
+  "name": "interpeduncular cistern",
+  "abbr": "IPCi",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "interpeduncular fossa",
+  "abbr": "IPF",
+  "category": "Ventricular system, CSF",
+  "pages": "24, 25, 55, 82, 241, 253"
+ },
+ {
+  "name": "interventricular foramen",
+  "abbr": "IVF",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "lateral ventricle",
+  "abbr": "LV",
+  "category": "Ventricular system, CSF",
+  "pages": "18~26, 53, 58, 59, 203~211, 229~287"
+ },
+ {
+  "name": "occipital horn of lateral ventricle",
+  "abbr": "OLV",
+  "category": "Ventricular system, CSF",
+  "pages": "21, 23, 62-65, 79"
+ },
+ {
+  "name": "pontine cistern",
+  "abbr": "PoCi",
+  "category": "Ventricular system, CSF",
+  "pages": "27, 29, 55"
+ },
+ {
+  "name": "preoptic recess of the third ventricle",
+  "abbr": "P3V",
+  "category": "Ventricular system, CSF",
+  "pages": "84, 179~193 95, 97, 168~256, 407, 408, 411, 412"
+ },
+ {
+  "name": "subarachnoid space",
+  "abbr": "SArS",
+  "category": "Ventricular system, CSF",
+  "pages": "35"
+ },
+ {
+  "name": "tela choroidea of the lateral ventricle",
+  "abbr": "tclv",
+  "category": "Ventricular system, CSF",
+  "pages": "247"
+ },
+ {
+  "name": "temporal horn of lateral ventricle",
+  "abbr": "TLV",
+  "category": "Ventricular system, CSF",
+  "pages": "27, 54-59, 80, 217~287 421-424"
+ },
+ {
+  "name": "tenia of fimbria",
+  "abbr": "tfi",
+  "category": "Ventricular system, CSF",
+  "pages": "239, 247, 253"
+ },
+ {
+  "name": "tenia of fornix",
+  "abbr": "tfx",
+  "category": "Ventricular system, CSF",
+  "pages": ""
+ },
+ {
+  "name": "tenia of thalamus",
+  "abbr": "tt",
+  "category": "Ventricular system, CSF",
+  "pages": "217, 227, 239, 253"
+ },
+ {
+  "name": "tenia semicircularis",
+  "abbr": "tsc",
+  "category": "Ventricular system, CSF",
+  "pages": "217, 239, 247, 253, 277"
+ },
+ {
+  "name": "third ventricle",
+  "abbr": "3V",
+  "category": "Ventricular system, CSF",
+  "pages": "95, 96, 108~119, 139"
+ },
+ {
+  "name": "trigone of lateral ventricle",
+  "abbr": "TrLV",
+  "category": "Ventricular system, CSF",
+  "pages": "60, 61, 78, 79, 289~307"
+ },
+ {
+  "name": "velum terminale",
+  "abbr": "vt",
+  "category": "Ventricular system, CSF",
+  "pages": "235"
+ },
+ {
+  "name": "accessory basal amygdaloid nucleus",
+  "abbr": "AB",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "193~209, 215, 221~233, 429"
+ },
+ {
+  "name": "accumbens nucleus",
+  "abbr": "Ac",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "409"
+ },
+ {
+  "name": "accumbens nucleus, central part",
+  "abbr": "AcC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "45, 49"
+ },
+ {
+  "name": "accumbens nucleus, lateral part",
+  "abbr": "AcL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "265~287, 424-426"
+ },
+ {
+  "name": "accumbens nucleus, medial part",
+  "abbr": "AcM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "203~211, 217, 229, 233, 407~411, 25, 65"
+ },
+ {
+  "name": "amygdala",
+  "abbr": "Amg",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "26, 27, 54-57, 78-80, 239~251, 407, 435 197, 199, 435"
+ },
+ {
+  "name": "amygdaloid island (extended amygdala)",
+  "abbr": "AI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior (oral) pulvinar nucleus",
+  "abbr": "APul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior amygdaloid area",
+  "abbr": "AAA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "209 37, 55~59, 82, 84"
+ },
+ {
+  "name": "anterior cortical amygdaloid nucleus",
+  "abbr": "ACo",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "203~214 221, 223, 227"
+ },
+ {
+  "name": "anterior cortical amygdaloid nucleus, dorsal part",
+  "abbr": "ACoD",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior cortical amygdaloid nucleus, ventral part",
+  "abbr": "ACoV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "209, 211, 215 227 39"
+ },
+ {
+  "name": "anterior hypothalamic area",
+  "abbr": "AHA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior lateral preoptic nucleus",
+  "abbr": "ALPO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior medial preoptic nucleus",
+  "abbr": "AMPO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "203, 205, 209"
+ },
+ {
+  "name": "the anterior commissure",
+  "abbr": "IPAC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior olfactory nucleus (retrobulbar region)",
+  "abbr": "AO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "52, 151~167 241~299"
+ },
+ {
+  "name": "anterior olfactory nucleus, posterior part",
+  "abbr": "AOP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior perforated substance",
+  "abbr": "APS",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior thalamic nucleus",
+  "abbr": "ATh",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior ventrolateral thalamic nucleus",
+  "abbr": "VLA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior ventrolateral thalamic nucleus, external part",
+  "abbr": "VLAE",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterior ventrolateral thalamic nucleus, internal part",
+  "abbr": "VLAI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "anterodorsal thalamic nucleus",
+  "abbr": "AD",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basolateral amygdaloid nucleus, intermediate part",
+  "abbr": "BLI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basolateral amygdaloid nucleus, paralaminar part",
+  "abbr": "BLPL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basolateral amygdaloid nucleus, ventrolateral part",
+  "abbr": "BLVL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basolateral amygdaloid nucleus, ventromedial part",
+  "abbr": "BLVM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basomedial amygdaloid nucleus",
+  "abbr": "BM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basomedial amygdaloid nucleus, centromedial part",
+  "abbr": "BMCM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basomedial amygdaloid nucleus, dorsolateral part",
+  "abbr": "BMDL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basomedial amygdaloid nucleus, dorsomedial part",
+  "abbr": "BMDM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "basomedial amygdaloid nucleus, ventromedial part",
+  "abbr": "BMVM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "bed nucleus of the stria terminalis",
+  "abbr": "BST",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "bed nucleus of the stria terminalis, central division",
+  "abbr": "BSTC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "bed nucleus of the stria terminalis, medial division",
+  "abbr": "BSTM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "bed nucleus of the stria terminalis, ventral division",
+  "abbr": "BSTV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "body of caudate nucleus",
+  "abbr": "BCd",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "capsule of red nucleus",
+  "abbr": "cr",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "239, 241, 245, 247, 251, 420"
+ },
+ {
+  "name": "caudate nucleus",
+  "abbr": "Cd",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "central amygdaloid nucleus",
+  "abbr": "Ce",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "central amygdaloid nucleus, lateral part",
+  "abbr": "CeL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "central amygdaloid nucleus, medial part",
+  "abbr": "CeM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "221, 223, 227, 229, 233"
+ },
+ {
+  "name": "central medial thalamic nucleus",
+  "abbr": "CeMe",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "223, 229, 233, 235, 239, 418-420"
+ },
+ {
+  "name": "centromedian thalamic nucleus",
+  "abbr": "CM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "claustrum",
+  "abbr": "Cl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "commissural nucleus",
+  "abbr": "Co",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "229, 233, 241"
+ },
+ {
+  "name": "compact insular claustrum",
+  "abbr": "CoCl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "167~241"
+ },
+ {
+  "name": "cucullaris nucleus",
+  "abbr": "Cuc",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "229~239, 419, 420"
+ },
+ {
+  "name": "cuneiform area",
+  "abbr": "CuA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "275"
+ },
+ {
+  "name": "cuneiform nucleus",
+  "abbr": "CuF",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "281, 283"
+ },
+ {
+  "name": "dentate nucleus",
+  "abbr": "Dt",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "60"
+ },
+ {
+  "name": "diffuse insular claustrum",
+  "abbr": "DiCl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "179~233"
+ },
+ {
+  "name": "diffuse pulvinar nucleus",
+  "abbr": "DiPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "424, 425, 426"
+ },
+ {
+  "name": "dorsal claustrum",
+  "abbr": "DCl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "203~223, 229, 233, 245"
+ },
+ {
+  "name": "dorsal hypothalamic area",
+  "abbr": "DH",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "209, 215"
+ },
+ {
+  "name": "dorsal hypothalamic nucleus",
+  "abbr": "DoH",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "203, 205"
+ },
+ {
+  "name": "dorsal periventricular hypothalamic nucleus",
+  "abbr": "DPeH",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "dorsal raphe nucleus",
+  "abbr": "DR",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "275, 277"
+ },
+ {
+  "name": "dorsal superficial nucleus",
+  "abbr": "DSF",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "410, 420~424, 436 406~412, 434"
+ },
+ {
+  "name": "dorsal tegmental nucleus",
+  "abbr": "DTg",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "281, 283"
+ },
+ {
+  "name": "dorsomedial hypothalamic nucleus",
+  "abbr": "DMH",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "dorsomedial hypothalamic nucleus, compact part",
+  "abbr": "DMHC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "217, 429, 430"
+ },
+ {
+  "name": "Edinger-Westphal nucleus",
+  "abbr": "EW",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "257, 259, 263, 265"
+ },
+ {
+  "name": "entopeduncular nucleus",
+  "abbr": "EP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "223, 227"
+ },
+ {
+  "name": "extended amygdala",
+  "abbr": "EA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "203, 205"
+ },
+ {
+  "name": "external globus pallidus",
+  "abbr": "EGP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "54, 55, 179~251, 406, 410, 411 223 95, 96, 97, 127~151"
+ },
+ {
+  "name": "fasciculosus nucleus",
+  "abbr": "Fa",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215, 217, 221, 223, 227, 417-419"
+ },
+ {
+  "name": "fundus region of caudate nucleus",
+  "abbr": "FCd",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "410"
+ },
+ {
+  "name": "fundus region of putamen",
+  "abbr": "FPu",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "155~209, 406, 407"
+ },
+ {
+  "name": "fundus striati",
+  "abbr": "FStr",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "25, 82, 83"
+ },
+ {
+  "name": "globus pallidus",
+  "abbr": "GP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "23, 56, 57, 79-81, 436"
+ },
+ {
+  "name": "great terminal island",
+  "abbr": "GTI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "179~199"
+ },
+ {
+  "name": "habenula",
+  "abbr": "Hb",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "23"
+ },
+ {
+  "name": "head of caudate nucleus",
+  "abbr": "HCd",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "H-field of Forel",
+  "abbr": "H",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "233"
+ },
+ {
+  "name": "horizontal limb of the diagonal band",
+  "abbr": "HDB",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "191, 193, 428, 429"
+ },
+ {
+  "name": "hypothalamus",
+  "abbr": "Hy",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "24, 25, 54, 436"
+ },
+ {
+  "name": "indusium griseum",
+  "abbr": "IGr",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "149~247, 257, 277, 289, 293~301"
+ },
+ {
+  "name": "inferior colliculus",
+  "abbr": "IC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "275, 280, 281, 283, 287, 426"
+ },
+ {
+  "name": "inferior olive",
+  "abbr": "IO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "57, 82"
+ },
+ {
+  "name": "inferior pulvinar nucleus",
+  "abbr": "IPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "277, 283, 287, 406, 424, 425"
+ },
+ {
+  "name": "inferior pulvinar nucleus, dorsal part",
+  "abbr": "IDPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "275, 277, 281, 283, 425, 426 96"
+ },
+ {
+  "name": "inferior pulvinar nucleus, intermediate part",
+  "abbr": "ILPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "275, 277, 283, 287"
+ },
+ {
+  "name": "inferior pulvinar nucleus, ventral p",
+  "abbr": "IVPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "infundibular nucleus",
+  "abbr": "Inf",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "407, 409, 429, 430"
+ },
+ {
+  "name": "interfascicular nucleus",
+  "abbr": "IF",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "253, 257, 259"
+ },
+ {
+  "name": "intergeniculate pulvinar nucleus",
+  "abbr": "IGPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "271, 424"
+ },
+ {
+  "name": "internal globus pallidus",
+  "abbr": "IGP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "54, 55, 209~241, 406~411"
+ },
+ {
+  "name": "interpeduncular nucleus",
+  "abbr": "IP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "154, 156, 160, 251~265 199, 203"
+ },
+ {
+  "name": "interthalamic adhesion",
+  "abbr": "IThA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "223, 227"
+ },
+ {
+  "name": "lateral amygdaloid nucleus",
+  "abbr": "La",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "193~227, 407, 408, 411"
+ },
+ {
+  "name": "lateral amygdaloid nucleus, dorsal anterior part",
+  "abbr": "LaDA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215, 217, 221"
+ },
+ {
+  "name": "lateral amygdaloid nucleus, dorsal lateral part",
+  "abbr": "LaDL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "211, 215, 217"
+ },
+ {
+  "name": "lateral amygdaloid nucleus, dorsomedial part",
+  "abbr": "LaDM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215"
+ },
+ {
+  "name": "lateral amygdaloid nucleus, intermediate part",
+  "abbr": "LaI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215, 221"
+ },
+ {
+  "name": "lateral amygdaloid nucleus, ventral part",
+  "abbr": "LaV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "221"
+ },
+ {
+  "name": "lateral caudate nucleus",
+  "abbr": "CdL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "lateral dorsal thalamic nucleus",
+  "abbr": "LD",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "57, 82"
+ },
+ {
+  "name": "lateral geniculate nucleus",
+  "abbr": "LG",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "limitans nucleus",
+  "abbr": "Lim",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "265, 269, 271, 275, 406, 423-425"
+ },
+ {
+  "name": "limitans putamen",
+  "abbr": "PuLi",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "235"
+ },
+ {
+  "name": "locus coeruleus",
+  "abbr": "LC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "83"
+ },
+ {
+  "name": "mammillary body",
+  "abbr": "MB",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "25, 55"
+ },
+ {
+  "name": "medial amygdaloid nucleus",
+  "abbr": "Me",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "227, 229, 233, 235"
+ },
+ {
+  "name": "medial amygdaloid nucleus, anterior part",
+  "abbr": "MeA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "211, 215, 217"
+ },
+ {
+  "name": "medial caudate nucleus",
+  "abbr": "CdM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "medial geniculate nucleus",
+  "abbr": "MG",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "80, 263, 406, 410, 423, 424, 425"
+ },
+ {
+  "name": "medial geniculate nucleus, dorsal posterior part",
+  "abbr": "MGDP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "271"
+ },
+ {
+  "name": "medial geniculate nucleus, fibrosus part",
+  "abbr": "MGFi",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "medial geniculate nucleus, limitans part",
+  "abbr": "MGLi",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "265, 269, 271"
+ },
+ {
+  "name": "medial geniculate nucleus, magnocellular part",
+  "abbr": "MGMC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "265, 269"
+ },
+ {
+  "name": "medial geniculate nucleus, parvocellular part",
+  "abbr": "MGPC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "265"
+ },
+ {
+  "name": "medial habenular nucleus",
+  "abbr": "MHb",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "265, 269 407"
+ },
+ {
+  "name": "medial mammillary nucleus, lateral part",
+  "abbr": "ML",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "223, 227, 430, 431"
+ },
+ {
+  "name": "medial mammillary nucleus, medial part",
+  "abbr": "MM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "431"
+ },
+ {
+  "name": "medial preoptic nucleus",
+  "abbr": "MPO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "191, 193, 197, 199, 203, 205, 409, 428"
+ },
+ {
+  "name": "medial preoptic nucleus, lateral part",
+  "abbr": "MPOL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "197, 429"
+ },
+ {
+  "name": "medial pulvinar nucleus",
+  "abbr": "MPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "426 410"
+ },
+ {
+  "name": "medial putamen",
+  "abbr": "PuM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "medial septal nucleus",
+  "abbr": "MS",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "197, 199, 203, 205, 209, 211, 215, 217, 435 230, 407, 435"
+ },
+ {
+  "name": "medial ventroanterior thalamic nucleus",
+  "abbr": "VAM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "(ventral anterior nucleus)",
+  "abbr": "VA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "median eminence",
+  "abbr": "ME",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "217"
+ },
+ {
+  "name": "median preoptic nucleus",
+  "abbr": "MnPO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "193"
+ },
+ {
+  "name": "median raphe nucleus",
+  "abbr": "MnR",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "269, 271, 275"
+ },
+ {
+  "name": "dorsomedial part",
+  "abbr": "VMHDM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "mediodorsal thalamic nucleus",
+  "abbr": "MD",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "mediodorsal thalamic nucleus, magnocellular part",
+  "abbr": "MDMC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "ventrolateral part",
+  "abbr": "VMHVL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "mediodorsal thalamic nucleus, paralamellar part",
+  "abbr": "MDPL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "mediodorsal thalamic nucleus, parvicellular part",
+  "abbr": "MDPC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "239~257, 265"
+ },
+ {
+  "name": "mediolateral pulvinar nucleus",
+  "abbr": "MLPul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "275, 277, 281, 283, 287, 425, 426 31 414"
+ },
+ {
+  "name": "mesencephalic trigeminal nucleus",
+  "abbr": "Me5",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "281, 283"
+ },
+ {
+  "name": "microcellular tegmental nucleus",
+  "abbr": "MiTg",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "277"
+ },
+ {
+  "name": "nucleus Darkschewitsch",
+  "abbr": "Dk",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "251"
+ },
+ {
+  "name": "nucleus of the diagonal band",
+  "abbr": "DB",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "53, 435"
+ },
+ {
+  "name": "nucleus of the diagonal band, angular part",
+  "abbr": "ADB",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "197~233, 407, 435 409, 420-423"
+ },
+ {
+  "name": "olfactory tubercle",
+  "abbr": "Tu",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "52, 53, 175~205"
+ },
+ {
+  "name": "pallidohypothalamic nucleus",
+  "abbr": "PalHy",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "221, 223, 227"
+ },
+ {
+  "name": "parabigeminal nucleus",
+  "abbr": "PBG",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "287"
+ },
+ {
+  "name": "parabrachial pigmented nucleus",
+  "abbr": "PBP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "247~259, 265"
+ },
+ {
+  "name": "parafascicular thalamic nucleus",
+  "abbr": "PF",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "245~263, 420-423 232, 233, 234, 235, 238, 239"
+ },
+ {
+  "name": "paranigral nucleus",
+  "abbr": "PN",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "245, 263, 265"
+ },
+ {
+  "name": "paraoptic nucleus",
+  "abbr": "PaO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215"
+ },
+ {
+  "name": "paratenial thalamic nucleus",
+  "abbr": "PT",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215~251, 257, 417-423"
+ },
+ {
+  "name": "paraventricular hypothalamic nucleus, dorsal part",
+  "abbr": "PaD",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "paraventricular hypothalamic nucleus, posterior part",
+  "abbr": "PaPo",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "paraventricular thalamic nucleus",
+  "abbr": "PV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215~259, 418-423"
+ },
+ {
+  "name": "peduncle of lentiform nucleus",
+  "abbr": "PedL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "223, 227, 229, 233, 411"
+ },
+ {
+  "name": "periaqueductal gray",
+  "abbr": "PAG",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "perifornical nucleus",
+  "abbr": "PeF",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "211, 215, 217, 429, 430"
+ },
+ {
+  "name": "peripeduncular area",
+  "abbr": "PPA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "259, 263, 265, 269, 422, 423 402, 409-412"
+ },
+ {
+  "name": "peripeduncular nucleus",
+  "abbr": "PP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "259, 269"
+ },
+ {
+  "name": "periventricular nucleus",
+  "abbr": "Pe",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "209, 211, 215, 217, 409"
+ },
+ {
+  "name": "pineal gland",
+  "abbr": "Pi",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "23, 58, 59, 271, 275, 277, 281, 283"
+ },
+ {
+  "name": "posterior cortical amygdaloid nucleus",
+  "abbr": "PCo",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "posterior hypothalamic area",
+  "abbr": "PH",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "221~233, 407, 409, 430, 431"
+ },
+ {
+  "name": "posterior ventrolateral thalamic nucleus, internal part",
+  "abbr": "VLPI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "preamygdalar claustrum",
+  "abbr": "PACl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "185~215"
+ },
+ {
+  "name": "prepiriform claustrum",
+  "abbr": "PPCl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "161~191"
+ },
+ {
+  "name": "prereticular zone",
+  "abbr": "PRt",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "191~221, 417, 418"
+ },
+ {
+  "name": "pretectal area",
+  "abbr": "PTc",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "265, 269, 271, 275, 424, 425"
+ },
+ {
+  "name": "pulvinar thalami",
+  "abbr": "Pul",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "23, 58, 59, 79, 80, 82, 405, 409-411"
+ },
+ {
+  "name": "putamen",
+  "abbr": "Pu",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "23, 52-57, 78-80, 151~277, 405-407, 411, 436"
+ },
+ {
+  "name": "quadrigeminal plate",
+  "abbr": "QP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "59"
+ },
+ {
+  "name": "red nucleus",
+  "abbr": "R",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "24, 56, 57, 82-84, 245, 406, 407, 409, 438"
+ },
+ {
+  "name": "red nucleus, parvocellular part",
+  "abbr": "RPC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "247, 251, 253, 257, 259, 263"
+ },
+ {
+  "name": "reticular thalamic nucleus",
+  "abbr": "Rt",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "56-59, 215~287, 405, 406, 417~426"
+ },
+ {
+  "name": "reuniens thalamic nucleus",
+  "abbr": "Re",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "223~257, 418-422"
+ },
+ {
+  "name": "rostral linear nucleus",
+  "abbr": "RLi",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "245, 253, 257, 259"
+ },
+ {
+  "name": "septofimbrial nucleus",
+  "abbr": "SFi",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "septum pellucidum",
+  "abbr": "SptP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "53, 173"
+ },
+ {
+  "name": "sexual dimorphic nucleus",
+  "abbr": "SxD",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "suprageniculate nucleus",
+  "abbr": "SGe",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "257, 271, 275, 424"
+ },
+ {
+  "name": "supramammillary nucleus",
+  "abbr": "SuM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "221, 223, 227, 430, 431 221, 223, 229, 409, 417, 418"
+ },
+ {
+  "name": "supraoptic nucleus",
+  "abbr": "SO",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "191~205, 407, 409, 428, 429"
+ },
+ {
+  "name": "supraoptic nucleus, dorsolateral part",
+  "abbr": "SODL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "209, 211, 215, 429, 430 197, 199"
+ },
+ {
+  "name": "supraoptic nucleus, ventromedial part",
+  "abbr": "SOVM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "209, 211, 215, 429, 430"
+ },
+ {
+  "name": "tail of caudate nucleus",
+  "abbr": "TCd",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "21, 23, 55-59, 79, 229~289, 406, 407, 411"
+ },
+ {
+  "name": "tectum of midbrain",
+  "abbr": "Tec",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "58, 82-84"
+ },
+ {
+  "name": "temporal claustrum",
+  "abbr": "TCl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "181~211"
+ },
+ {
+  "name": "thalamus",
+  "abbr": "Th",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "20-23, 81, 83, 84, 436"
+ },
+ {
+  "name": "triangular septal nucleus",
+  "abbr": "TS",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "191, 193, 197, 199"
+ },
+ {
+  "name": "tubercular terminal islands",
+  "abbr": "TuTI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "179~199"
+ },
+ {
+  "name": "tuberomammillary complex",
+  "abbr": "TMC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "tuberomammillary nucleus",
+  "abbr": "TM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215, 217, 221, 223, 407, 430, 431"
+ },
+ {
+  "name": "ventral caudate nucleus",
+  "abbr": "CdV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "ventral claustrum",
+  "abbr": "VCl",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "175~245"
+ },
+ {
+  "name": "ventral extension of BSTC",
+  "abbr": "BSTCV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "ventral pallidum",
+  "abbr": "VGP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "187~245"
+ },
+ {
+  "name": "ventral periventricular hypothalamic nucleus",
+  "abbr": "VPeH",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "ventral putamen",
+  "abbr": "PuV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "217~251"
+ },
+ {
+  "name": "ventral tegmental area",
+  "abbr": "VTA",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "235~245, 251~259"
+ },
+ {
+  "name": "ventroanterior thalamic nucleus, magnocellular part",
+  "abbr": "VAMC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "ventrointermedius nucleus",
+  "abbr": "VIM",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "ventrolateral thalamic nucleus",
+  "abbr": "VL",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "56, 57, 229, 405, 406, 410, 435"
+ },
+ {
+  "name": "ventroposterior thalamic nucleus",
+  "abbr": "VP",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "193~205, 221~245"
+ },
+ {
+  "name": "ventroposterior thalamic nucleus, parvicellular part",
+  "abbr": "VPPC",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": ""
+ },
+ {
+  "name": "vertical limb of the diagonal nucleus",
+  "abbr": "VDB",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "185, 187, 191"
+ },
+ {
+  "name": "zona incerta",
+  "abbr": "ZI",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "215~239, 245~259, 406, 418-422, 435"
+ },
+ {
+  "name": "zona incerta, dorsal part",
+  "abbr": "ZID",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "241"
+ },
+ {
+  "name": "zona incerta, ventral part",
+  "abbr": "ZIV",
+  "category": "Nuclei and Subcortical Brain Areas",
+  "pages": "241"
+ },
+ {
+  "name": "alveus of the hippocampus",
+  "abbr": "alv",
+  "category": "Fibers",
+  "pages": "185, 191~199 33, 82, 84 300, 304"
+ },
+ {
+  "name": "angular bundle",
+  "abbr": "Ab",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "ansa cervicalis",
+  "abbr": "ancer",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "ansa lenticularis",
+  "abbr": "al",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "ansa peduncularis",
+  "abbr": "ap",
+  "category": "Fibers",
+  "pages": "54~58, 82, 167~193, 229, 235, 239~271"
+ },
+ {
+  "name": "anterior commissure",
+  "abbr": "ac",
+  "category": "Fibers",
+  "pages": "97, 162~268"
+ },
+ {
+  "name": "anterior commissure, anterior (olfactory) limb",
+  "abbr": "aco",
+  "category": "Fibers",
+  "pages": "186, 187, 190-193, 435"
+ },
+ {
+  "name": "anterior corona radiata",
+  "abbr": "acr",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "anterior limb of the internal capsule",
+  "abbr": "aic",
+  "category": "Fibers",
+  "pages": "144~160, 406~412"
+ },
+ {
+  "name": "anterior longitudinal ligament",
+  "abbr": "all",
+  "category": "Fibers",
+  "pages": "37, 38, 83 205, 209, 435"
+ },
+ {
+  "name": "anterior thalamic peduncle",
+  "abbr": "athp",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "anterior thalamic radiation",
+  "abbr": "atr",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "apical ligament of dens",
+  "abbr": "ald",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "arcuate fasciculus",
+  "abbr": "arc",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "auditory radiation",
+  "abbr": "aud",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "band of Giacomini",
+  "abbr": "bG",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "body of corpus callosum",
+  "abbr": "bcc",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "body of fornix",
+  "abbr": "bfx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "brachium of the inferior colliculus",
+  "abbr": "bic",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "brachium of the superior colliculus",
+  "abbr": "bsc",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "capsule of medial geniculate nucleus",
+  "abbr": "cmg",
+  "category": "Fibers",
+  "pages": "274, 275"
+ },
+ {
+  "name": "central tegmental tract",
+  "abbr": "ctg",
+  "category": "Fibers",
+  "pages": "264, ~271, 424, 425"
+ },
+ {
+  "name": "cerebello-rubro thalamic fibers (dentato-thalamic tract)",
+  "abbr": "crt",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "cerebral peduncle",
+  "abbr": "cp",
+  "category": "Fibers",
+  "pages": "25, 55-57, 80, 81, 226~268"
+ },
+ {
+  "name": "cingulum bundle",
+  "abbr": "cgb",
+  "category": "Fibers",
+  "pages": "124~322"
+ },
+ {
+  "name": "column of fornix",
+  "abbr": "cfx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "system",
+  "abbr": "comb",
+  "category": "Fibers",
+  "pages": "222~246"
+ },
+ {
+  "name": "commissure of the inferior colliculi",
+  "abbr": "cic",
+  "category": "Fibers",
+  "pages": "280, 282, 286, 287"
+ },
+ {
+  "name": "commissure of the superior colliculi",
+  "abbr": "csx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "corpus callosum",
+  "abbr": "cc",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "corticospinal tract",
+  "abbr": "cst",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "crus of fornix",
+  "abbr": "crfx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "decussation of the superior cerebellar peduncles",
+  "abbr": "xscp",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "diagonal band (Bandeletta diagonalis, Broca)",
+  "abbr": "db",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "dorsal hippocampal commissure",
+  "abbr": "dhx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "dorsal tegmental decussation",
+  "abbr": "dtx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "dorsal trigeminothalamic tract",
+  "abbr": "tth",
+  "category": "Fibers",
+  "pages": "265"
+ },
+ {
+  "name": "external capsule",
+  "abbr": "ec",
+  "category": "Fibers",
+  "pages": "23, 148~257"
+ },
+ {
+  "name": "external medullary lamina of the thalamus",
+  "abbr": "eml",
+  "category": "Fibers",
+  "pages": "417-426"
+ },
+ {
+  "name": "extreme capsule",
+  "abbr": "ex",
+  "category": "Fibers",
+  "pages": "23, 148~226, 234~257"
+ },
+ {
+  "name": "fasciculus mammillaris princeps",
+  "abbr": "mpr",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "fasciculus retroflexus (habenulo-interpeduncular tract)",
+  "abbr": "fr",
+  "category": "Fibers",
+  "pages": "421-424"
+ },
+ {
+  "name": "forceps major of the corpus callosum",
+  "abbr": "fmj",
+  "category": "Fibers",
+  "pages": "21, 286~318"
+ },
+ {
+  "name": "forceps minor of the corpus callosum",
+  "abbr": "fmi",
+  "category": "Fibers",
+  "pages": "21, 143~169"
+ },
+ {
+  "name": "fornix",
+  "abbr": "fx",
+  "category": "Fibers",
+  "pages": "21, 23, 54, 55, 59, 84, 193~223, 406, 407, 409, 417~431"
+ },
+ {
+  "name": "fornix longus",
+  "abbr": "fxl",
+  "category": "Fibers",
+  "pages": "156~174, 186, 196, 198~216"
+ },
+ {
+  "name": "lenticular fasciculus",
+  "abbr": "h2",
+  "category": "Fibers",
+  "pages": "240, 409, 419-422"
+ },
+ {
+  "name": "lenticular fasciculus",
+  "abbr": "lenf",
+  "category": "Fibers",
+  "pages": "220~240, 419, 420"
+ },
+ {
+  "name": "limiting medullary lamina of the globus pallidus",
+  "abbr": "liml",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "longitudinal stria",
+  "abbr": "ls",
+  "category": "Fibers",
+  "pages": "301"
+ },
+ {
+  "name": "mammillotegmental tract",
+  "abbr": "mtg",
+  "category": "Fibers",
+  "pages": "226~241, 247, 253, 257, 259, 419-426"
+ },
+ {
+  "name": "mammillothalamic tract",
+  "abbr": "mt",
+  "category": "Fibers",
+  "pages": "227-229, 232-234, 418-420"
+ },
+ {
+  "name": "medial forebrain bundle",
+  "abbr": "mfb",
+  "category": "Fibers",
+  "pages": "180~234, 417-422"
+ },
+ {
+  "name": "medial lemniscus",
+  "abbr": "ml",
+  "category": "Fibers",
+  "pages": "246~277, 423-425"
+ },
+ {
+  "name": "medial longitudinal fasciculus",
+  "abbr": "mlfc",
+  "category": "Fibers",
+  "pages": "264, 268, 270, 271, 274-277"
+ },
+ {
+  "name": "medial longitudinal stria",
+  "abbr": "mls",
+  "category": "Fibers",
+  "pages": "144~241, 250, 262, 294, 298, 300, 304"
+ },
+ {
+  "name": "medial medullary lamina of the globus pallidus",
+  "abbr": "mml",
+  "category": "Fibers",
+  "pages": "196~239, 241"
+ },
+ {
+  "name": "medial olfactory radiation",
+  "abbr": "molf",
+  "category": "Fibers",
+  "pages": "173, 175 97"
+ },
+ {
+  "name": "middle cerebellar peduncle",
+  "abbr": "mcp",
+  "category": "Fibers",
+  "pages": "56, 57, 80"
+ },
+ {
+  "name": "middle longitudinal fasciculus",
+  "abbr": "mlf",
+  "category": "Fibers",
+  "pages": "178~294, 424, 425 205, 209, 211, 428-430"
+ },
+ {
+  "name": "olfactory peduncle",
+  "abbr": "1p",
+  "category": "Fibers",
+  "pages": "289, 292, 294-296"
+ },
+ {
+  "name": "olfactory radiation",
+  "abbr": "olfr",
+  "category": "Fibers",
+  "pages": "168, 172, 173"
+ },
+ {
+  "name": "olfactory tract",
+  "abbr": "olf",
+  "category": "Fibers",
+  "pages": "26, 49, 51, 169, 172, 173"
+ },
+ {
+  "name": "optic chiasma",
+  "abbr": "ox",
+  "category": "Fibers",
+  "pages": "26, 52, 53, 84, 178~199, 407, 409, 428"
+ },
+ {
+  "name": "optic tract",
+  "abbr": "opt",
+  "category": "Fibers",
+  "pages": "24, 25, 52, 54, 55-57, 80, 197~252, 407~411, 417-421"
+ },
+ {
+  "name": "orbitofrontal fibers",
+  "abbr": "ofr",
+  "category": "Fibers",
+  "pages": "144~196 96, 97, 348~385"
+ },
+ {
+  "name": "pallidohypothalamic fibers",
+  "abbr": "palhy",
+  "category": "Fibers",
+  "pages": "220, 221, 417, 418"
+ },
+ {
+  "name": "pallidosubthalamic fibers",
+  "abbr": "psf",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "pontine fibers",
+  "abbr": "pons",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "posterior commissure",
+  "abbr": "pc",
+  "category": "Fibers",
+  "pages": "97, 264~271, 406, 409, 424-426"
+ },
+ {
+  "name": "posterior corona radiata",
+  "abbr": "pcr",
+  "category": "Fibers",
+  "pages": "244~282"
+ },
+ {
+  "name": "posterior limb of the internal capsule",
+  "abbr": "pic",
+  "category": "Fibers",
+  "pages": "23, 228~276"
+ },
+ {
+  "name": "posterior thalamic radiation",
+  "abbr": "ptr",
+  "category": "Fibers",
+  "pages": "298, 300, 304"
+ },
+ {
+  "name": "precommissural fornix",
+  "abbr": "pcfx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "principal mammillary fasciculus",
+  "abbr": "prf",
+  "category": "Fibers",
+  "pages": "227, 228, 233, 235, 418, 419"
+ },
+ {
+  "name": "pyramidal tract",
+  "abbr": "py",
+  "category": "Fibers",
+  "pages": "57, 84, 240, 244, 246, 250"
+ },
+ {
+  "name": "radiation of corpus callosum",
+  "abbr": "racc",
+  "category": "Fibers",
+  "pages": "138~240, 301, 305, 307"
+ },
+ {
+  "name": "rostrum of corpus callosum",
+  "abbr": "rcc",
+  "category": "Fibers",
+  "pages": "51, 97, 154, 156, 160, 162, 166"
+ },
+ {
+  "name": "sagittal stratum",
+  "abbr": "sstr",
+  "category": "Fibers",
+  "pages": "304~378"
+ },
+ {
+  "name": "spinothalamic tract",
+  "abbr": "spth",
+  "category": "Fibers",
+  "pages": "270, 271, 274, 276, 280"
+ },
+ {
+  "name": "splenium of the corpus callosum",
+  "abbr": "scc",
+  "category": "Fibers",
+  "pages": "21, 59, 60, 97, 270~310"
+ },
+ {
+  "name": "stria medullaris of thalamus",
+  "abbr": "sm",
+  "category": "Fibers",
+  "pages": "23, 210~265, 417-424 341"
+ },
+ {
+  "name": "stria terminalis",
+  "abbr": "st",
+  "category": "Fibers",
+  "pages": "21, 23, 56, 59, 79, 80, 82, 186~287, 417-426"
+ },
+ {
+  "name": "subcallosal fasciculus",
+  "abbr": "scal",
+  "category": "Fibers",
+  "pages": "155~169, 187~193, 197, 271, 275"
+ },
+ {
+  "name": "subcallosal stratum",
+  "abbr": "SCS",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "subependymal stratum",
+  "abbr": "SEpS",
+  "category": "Fibers",
+  "pages": "211, 215, 229, 235, 239"
+ },
+ {
+  "name": "sublenticular part of the internal capsule",
+  "abbr": "slic",
+  "category": "Fibers",
+  "pages": "216~288"
+ },
+ {
+  "name": "sublenticular stria",
+  "abbr": "sls",
+  "category": "Fibers",
+  "pages": "192, 196, 198, 202, 204, 208, 210"
+ },
+ {
+  "name": "superficial medullary stratum",
+  "abbr": "sms",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "superior cerebellar peduncle",
+  "abbr": "scp",
+  "category": "Fibers",
+  "pages": "58, 246~263, 270~283, 426"
+ },
+ {
+  "name": "superior corona radiata",
+  "abbr": "scr",
+  "category": "Fibers",
+  "pages": "150~226"
+ },
+ {
+  "name": "superior fronto-occipital fasciculus",
+  "abbr": "sfo",
+  "category": "Fibers",
+  "pages": "136~268, 274~294"
+ },
+ {
+  "name": "superior longitudinal fasciculus",
+  "abbr": "slf",
+  "category": "Fibers",
+  "pages": "420, 421, 422"
+ },
+ {
+  "name": "superior longitudinal fasciculus I, dorsal component",
+  "abbr": "slfI",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "superior longitudinal fasciculus II, central component",
+  "abbr": "slfII",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "superior longitudinal fasciculus III, ventral component",
+  "abbr": "slfIII",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "superior occipitofrontal fasciculus",
+  "abbr": "sof",
+  "category": "Fibers",
+  "pages": "21, 155"
+ },
+ {
+  "name": "superior thalamic stria",
+  "abbr": "str",
+  "category": "Fibers",
+  "pages": "208~244"
+ },
+ {
+  "name": "supramammillary commissure",
+  "abbr": "sumx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "supraoptic commissure",
+  "abbr": "sox",
+  "category": "Fibers",
+  "pages": "196~215, 220, 221, 417-419"
+ },
+ {
+  "name": "tapetum",
+  "abbr": "tp",
+  "category": "Fibers",
+  "pages": "216~372"
+ },
+ {
+  "name": "thalamic fasciculus",
+  "abbr": "h1",
+  "category": "Fibers",
+  "pages": "232~252, 418~422 406~414"
+ },
+ {
+  "name": "thalamic radiation (corona radiata)",
+  "abbr": "thr",
+  "category": "Fibers",
+  "pages": "79"
+ },
+ {
+  "name": "triangular area (Wernicke)",
+  "abbr": "TrA",
+  "category": "Fibers",
+  "pages": "265, 269"
+ },
+ {
+  "name": "uncinate fasciculus",
+  "abbr": "unc",
+  "category": "Fibers",
+  "pages": "120~232"
+ },
+ {
+  "name": "ventral amygdalofugal fibers (pathway)",
+  "abbr": "vaf",
+  "category": "Fibers",
+  "pages": "196~216, 417-419"
+ },
+ {
+  "name": "ventral tegmental decussation",
+  "abbr": "vtx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "Nerves",
+  "abbr": "Ganglia",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "root",
+  "abbr": "6n",
+  "category": "Fibers",
+  "pages": "79"
+ },
+ {
+  "name": "accessory nerve",
+  "abbr": "11n",
+  "category": "Fibers",
+  "pages": "25, 265, 269~277"
+ },
+ {
+  "name": "auriculotemporal nerve",
+  "abbr": "5au",
+  "category": "Fibers",
+  "pages": "97, 108~125"
+ },
+ {
+  "name": "buccal nerve",
+  "abbr": "bucn",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "carotid plexus",
+  "abbr": "cpx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "cervical nerve",
+  "abbr": "cern",
+  "category": "Fibers",
+  "pages": "39, 40"
+ },
+ {
+  "name": "cervical plexus",
+  "abbr": "cerpx",
+  "category": "Fibers",
+  "pages": "55"
+ },
+ {
+  "name": "chorda tympani",
+  "abbr": "cty",
+  "category": "Fibers",
+  "pages": "31, 32"
+ },
+ {
+  "name": "root",
+  "abbr": "7n",
+  "category": "Fibers",
+  "pages": "217~245, 259, 263, 405, 408, 434"
+ },
+ {
+  "name": "frontal nerve",
+  "abbr": "5fr",
+  "category": "Fibers",
+  "pages": "211~223, 229~257"
+ },
+ {
+  "name": "glossopharyngeal nerve",
+  "abbr": "9n",
+  "category": "Fibers",
+  "pages": "191, 193, 428"
+ },
+ {
+  "name": "greater occipital nerve",
+  "abbr": "gocn",
+  "category": "Fibers",
+  "pages": "25, 29-36, 78-81"
+ },
+ {
+  "name": "greater petrosal nerve",
+  "abbr": "7gp",
+  "category": "Fibers",
+  "pages": "51, 78~81"
+ },
+ {
+  "name": "root",
+  "abbr": "12n",
+  "category": "Fibers",
+  "pages": "118~294"
+ },
+ {
+  "name": "inferior alveolar artery, vein and nerve",
+  "abbr": "ial",
+  "category": "Fibers",
+  "pages": "35-38, 47"
+ },
+ {
+  "name": "inferior alveolar nerve",
+  "abbr": "5ial",
+  "category": "Fibers",
+  "pages": "83"
+ },
+ {
+  "name": "infraorbital nerve",
+  "abbr": "5ior",
+  "category": "Fibers",
+  "pages": "95, 97"
+ },
+ {
+  "name": "lacrimal nerve",
+  "abbr": "5lac",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "lingual nerve",
+  "abbr": "5lg",
+  "category": "Fibers",
+  "pages": "23, 55, 56"
+ },
+ {
+  "name": "mandibular nerve",
+  "abbr": "5man",
+  "category": "Fibers",
+  "pages": "234~268, 282"
+ },
+ {
+  "name": "pterygopalatine ganglion",
+  "abbr": "PtgPal",
+  "category": "Fibers",
+  "pages": "30, 31, 49"
+ },
+ {
+  "name": "superior cervical ganglion",
+  "abbr": "SCGn",
+  "category": "Fibers",
+  "pages": "36, 37, 38"
+ },
+ {
+  "name": "superior laryngeal nerve",
+  "abbr": "sln",
+  "category": "Fibers",
+  "pages": "37, 38, 39, 40"
+ },
+ {
+  "name": "supratrochlear nerve",
+  "abbr": "sutrn",
+  "category": "Fibers",
+  "pages": "27"
+ },
+ {
+  "name": "sympathetic trunk",
+  "abbr": "Symp",
+  "category": "Fibers",
+  "pages": "37-40, 76 418, 419, 435"
+ },
+ {
+  "name": "trigeminal ganglion",
+  "abbr": "5Gn",
+  "category": "Fibers",
+  "pages": "322~399"
+ },
+ {
+  "name": "trigeminal nerve",
+  "abbr": "5n",
+  "category": "Fibers",
+  "pages": "83"
+ },
+ {
+  "name": "root",
+  "abbr": "4n",
+  "category": "Fibers",
+  "pages": "120~143"
+ },
+ {
+  "name": "vagus nerve",
+  "abbr": "10n",
+  "category": "Fibers",
+  "pages": "257~271, 406, 421-424 420-422"
+ },
+ {
+  "name": "ventral root",
+  "abbr": "vr",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "vestibulocochlear nerve",
+  "abbr": "8n",
+  "category": "Fibers",
+  "pages": "29 406, 409, 417-420, 436"
+ },
+ {
+  "name": "Arteries, Veins and",
+  "abbr": "Sinuses",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "(anterior) choroidal artery",
+  "abbr": "cha",
+  "category": "Fibers",
+  "pages": "22, 26, 52~58"
+ },
+ {
+  "name": "angular artery",
+  "abbr": "anga",
+  "category": "Fibers",
+  "pages": "30~38"
+ },
+ {
+  "name": "angular artery and vein",
+  "abbr": "ang",
+  "category": "Fibers",
+  "pages": "30, 31 205, 435 268~289"
+ },
+ {
+  "name": "angular vein",
+  "abbr": "angv",
+  "category": "Fibers",
+  "pages": "27-29"
+ },
+ {
+  "name": "anterior auricular artery",
+  "abbr": "aaua",
+  "category": "Fibers",
+  "pages": "406, 409 406, 409"
+ },
+ {
+  "name": "anterior cerebral artery",
+  "abbr": "acer",
+  "category": "Fibers",
+  "pages": "40"
+ },
+ {
+  "name": "anterior inferior cerebellar artery",
+  "abbr": "aica",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "ascending palatine artery",
+  "abbr": "apala",
+  "category": "Fibers",
+  "pages": "39, 40, 53, 55"
+ },
+ {
+  "name": "ascending pharyngeal artery",
+  "abbr": "aph",
+  "category": "Fibers",
+  "pages": "80, 81, 149, 221~283, 404-406, 409, 410, 436"
+ },
+ {
+  "name": "basilar artery",
+  "abbr": "bas",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "callosal vein",
+  "abbr": "calv",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "cavernous sinus",
+  "abbr": "cavs",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "central artery of retina",
+  "abbr": "cret",
+  "category": "Fibers",
+  "pages": "47"
+ },
+ {
+  "name": "common carotid artery",
+  "abbr": "cctd",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "confluence of sinuses",
+  "abbr": "cosi",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "deep cervical artery and vein",
+  "abbr": "dpc",
+  "category": "Fibers",
+  "pages": "32-40"
+ },
+ {
+  "name": "deep lingual artery and vein",
+  "abbr": "dlg",
+  "category": "Fibers",
+  "pages": "45"
+ },
+ {
+  "name": "deep temporal artery",
+  "abbr": "dta",
+  "category": "Fibers",
+  "pages": "30, 31, 47, 49"
+ },
+ {
+  "name": "descending palatine artery",
+  "abbr": "dpala",
+  "category": "Fibers",
+  "pages": "32, 33, 47, 49, 80, 81"
+ },
+ {
+  "name": "diploic vein",
+  "abbr": "dip",
+  "category": "Fibers",
+  "pages": "57"
+ },
+ {
+  "name": "emissary vein",
+  "abbr": "emi",
+  "category": "Fibers",
+  "pages": "29, 59, 61"
+ },
+ {
+  "name": "external carotid artery",
+  "abbr": "ectd",
+  "category": "Fibers",
+  "pages": "34-39, 53, 74-77 39, 40, 53, 80 95, 96, 144~289"
+ },
+ {
+  "name": "external jugular vein",
+  "abbr": "ejugv",
+  "category": "Fibers",
+  "pages": "55, 73"
+ },
+ {
+  "name": "facial artery (glandular branches)",
+  "abbr": "fac",
+  "category": "Fibers",
+  "pages": "79"
+ },
+ {
+  "name": "facial vein",
+  "abbr": "facv",
+  "category": "Fibers",
+  "pages": "33-37, 40, 45, 47, 49, 51, 53, 75, 76, 79 76-79"
+ },
+ {
+  "name": "greater palatine artery",
+  "abbr": "gpala",
+  "category": "Fibers",
+  "pages": "34-37"
+ },
+ {
+  "name": "greater palatine artery, vein and nerve",
+  "abbr": "gpal",
+  "category": "Fibers",
+  "pages": "45"
+ },
+ {
+  "name": "greater palatine vein",
+  "abbr": "gpalv",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "inferior alveolar artery",
+  "abbr": "iala",
+  "category": "Fibers",
+  "pages": "34, 49, 51, 76"
+ },
+ {
+  "name": "inferior alveolar vein",
+  "abbr": "ialv",
+  "category": "Fibers",
+  "pages": "34"
+ },
+ {
+  "name": "inferior labial artery and vein",
+  "abbr": "ilab",
+  "category": "Fibers",
+  "pages": "39, 40"
+ },
+ {
+  "name": "inferior petrosal sinus",
+  "abbr": "ipets",
+  "category": "Fibers",
+  "pages": "29, 55, 77, 81"
+ },
+ {
+  "name": "inferior sagittal sinus",
+  "abbr": "issi",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "inferior temporal artery",
+  "abbr": "ita",
+  "category": "Fibers",
+  "pages": "24"
+ },
+ {
+  "name": "infraorbital artery",
+  "abbr": "iora",
+  "category": "Fibers",
+  "pages": "31-33, 45, 47, 49, 79"
+ },
+ {
+  "name": "internal carotid artery",
+  "abbr": "ictd",
+  "category": "Fibers",
+  "pages": "26-39, 51, 53, 55, 76-82"
+ },
+ {
+  "name": "internal cerebral vein",
+  "abbr": "icv",
+  "category": "Fibers",
+  "pages": "59"
+ },
+ {
+  "name": "internal jugular vein (sigmoid sinus/jugular bulb)",
+  "abbr": "ijugv",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "internal nasal vein",
+  "abbr": "inav",
+  "category": "Fibers",
+  "pages": "51"
+ },
+ {
+  "name": "internal vertebral venous plexus",
+  "abbr": "ivvpx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "labial artery",
+  "abbr": "lab",
+  "category": "Fibers",
+  "pages": "79"
+ },
+ {
+  "name": "lacrimal artery",
+  "abbr": "lac",
+  "category": "Fibers",
+  "pages": "47"
+ },
+ {
+  "name": "lacrimal vein",
+  "abbr": "lacv",
+  "category": "Fibers",
+  "pages": "29"
+ },
+ {
+  "name": "lingual artery",
+  "abbr": "lga",
+  "category": "Fibers",
+  "pages": "38-40, 47, 49, 51, 78-81"
+ },
+ {
+  "name": "lingual vein",
+  "abbr": "lgv",
+  "category": "Fibers",
+  "pages": "47, 49, 51"
+ },
+ {
+  "name": "maxillary artery",
+  "abbr": "mxa",
+  "category": "Fibers",
+  "pages": "30-33, 49, 51, 53, 76-80"
+ },
+ {
+  "name": "maxillary vein",
+  "abbr": "mxv",
+  "category": "Fibers",
+  "pages": "53"
+ },
+ {
+  "name": "middle cerebral artery",
+  "abbr": "mcer",
+  "category": "Fibers",
+  "pages": "16~26, 46, 48, 52-58, 60, 62, 64, 77"
+ },
+ {
+  "name": "middle meningeal artery",
+  "abbr": "mm",
+  "category": "Fibers",
+  "pages": "28, 29, 53, 55"
+ },
+ {
+  "name": "middle meningeal artery, frontal branch",
+  "abbr": "mmf",
+  "category": "Fibers",
+  "pages": "27, 51"
+ },
+ {
+  "name": "middle meningeal artery, parietal branch",
+  "abbr": "mmp",
+  "category": "Fibers",
+  "pages": "55, 59"
+ },
+ {
+  "name": "nasopalatine artery (sphenopalatine artery)",
+  "abbr": "npal",
+  "category": "Fibers",
+  "pages": "35, 84"
+ },
+ {
+  "name": "occipital artery",
+  "abbr": "occa",
+  "category": "Fibers",
+  "pages": "25, 30-37, 53~67, 74, 76-78"
+ },
+ {
+  "name": "occipital artery, vein and (greater occipital) nerve",
+  "abbr": "occ",
+  "category": "Fibers",
+  "pages": "26-29"
+ },
+ {
+  "name": "occipital vein",
+  "abbr": "occv",
+  "category": "Fibers",
+  "pages": "25, 31, 34, 63, 65, 73, 74"
+ },
+ {
+  "name": "ophthalmic artery",
+  "abbr": "opha",
+  "category": "Fibers",
+  "pages": "45, 47, 49, 80, 81"
+ },
+ {
+  "name": "ophthalmic vein",
+  "abbr": "ophv",
+  "category": "Fibers",
+  "pages": "49"
+ },
+ {
+  "name": "posterior auricular artery",
+  "abbr": "paua",
+  "category": "Fibers",
+  "pages": "53, 55, 57 31, 51, 75, 76, 78, 79"
+ },
+ {
+  "name": "posterior auricular artery and vein",
+  "abbr": "pau",
+  "category": "Fibers",
+  "pages": "34, 35"
+ },
+ {
+  "name": "posterior auricular vein",
+  "abbr": "pauv",
+  "category": "Fibers",
+  "pages": "26-29, 57, 59"
+ },
+ {
+  "name": "posterior cerebral artery",
+  "abbr": "pcer",
+  "category": "Fibers",
+  "pages": "18~26, 54-60, 62, 64, 66"
+ },
+ {
+  "name": "posterior communicating artery",
+  "abbr": "pcoma",
+  "category": "Fibers",
+  "pages": "26 409"
+ },
+ {
+  "name": "posterior inferior cerebellar artery",
+  "abbr": "pica",
+  "category": "Fibers",
+  "pages": "26, 57, 61"
+ },
+ {
+  "name": "posterior nasal artery",
+  "abbr": "pna",
+  "category": "Fibers",
+  "pages": "49"
+ },
+ {
+  "name": "posterior superior alveolar artery",
+  "abbr": "psa",
+  "category": "Fibers",
+  "pages": "32, 33, 45, 47, 79"
+ },
+ {
+  "name": "posterior superior alveolar nerve",
+  "abbr": "psan",
+  "category": "Fibers",
+  "pages": "33"
+ },
+ {
+  "name": "pterygoid plexus",
+  "abbr": "ptgpx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "retroarticular (venous) plexus",
+  "abbr": "rapx",
+  "category": "Fibers",
+  "pages": ""
+ },
+ {
+  "name": "retromandibular vein",
+  "abbr": "rmv",
+  "category": "Fibers",
+  "pages": "34-36, 38, 51, 53, 73-77"
+ },
+ {
+  "name": "septal vein",
+  "abbr": "sv",
+  "category": "Fibers",
+  "pages": "145, 163~211 410, 418-420, 435"
+ },
+ {
+  "name": "superior thyroid vein",
+  "abbr": "sthyv",
+  "category": "Fibers",
+  "pages": "51"
+ },
+ {
+  "name": "supraorbital artery",
+  "abbr": "sora",
+  "category": "Fibers",
+  "pages": "45"
+ },
+ {
+  "name": "supratrochlear artery",
+  "abbr": "sutra",
+  "category": "Fibers",
+  "pages": "233~241, 406, 409, 419, 420"
+ },
+ {
+  "name": "supratrochlear vein",
+  "abbr": "sutrv",
+  "category": "Fibers",
+  "pages": "26"
+ },
+ {
+  "name": "temporal vein(s)",
+  "abbr": "tv",
+  "category": "Fibers",
+  "pages": "26, 27, 29"
+ },
+ {
+  "name": "thalamostriate vein",
+  "abbr": "tsv",
+  "category": "Fibers",
+  "pages": "21, 58, 191~241, 247, 251, 257, 263, 283, 287"
+ },
+ {
+  "name": "transverse facial artery",
+  "abbr": "tfa",
+  "category": "Fibers",
+  "pages": "32, 33, 45, 47, 49, 51, 53"
+ },
+ {
+  "name": "transverse facial vein",
+  "abbr": "tfv",
+  "category": "Fibers",
+  "pages": "53"
+ },
+ {
+  "name": "transverse sinus",
+  "abbr": "trs",
+  "category": "Fibers",
+  "pages": "63, 65, 74-76, 78, 79"
+ },
+ {
+  "name": "vein",
+  "abbr": "v",
+  "category": "Fibers",
+  "pages": "37-40"
+ },
+ {
+  "name": "vertebral artery",
+  "abbr": "vert",
+  "category": "Fibers",
+  "pages": "30-38, 40, 55, 57, 59, 78-81"
+ },
+ {
+  "name": "anterior cervical intertransversarii muscles",
+  "abbr": "AceIT",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "anterior rectus capitis muscle",
+  "abbr": "AReCa",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "aryepiglotticus muscle",
+  "abbr": "AryE",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "buccinator muscle",
+  "abbr": "BucM",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "cervical interspinal muscle",
+  "abbr": "CISM",
+  "category": "Muscles",
+  "pages": "61"
+ },
+ {
+  "name": "ciliaris muscle",
+  "abbr": "CilM",
+  "category": "Muscles",
+  "pages": "29"
+ },
+ {
+  "name": "corrugator supercilii muscle",
+  "abbr": "CSCil",
+  "category": "Muscles",
+  "pages": "26, 27"
+ },
+ {
+  "name": "depressor anguli oris muscle",
+  "abbr": "DpAO",
+  "category": "Muscles",
+  "pages": "38, 39, 40, 78"
+ },
+ {
+  "name": "depressor labii inferioris muscle",
+  "abbr": "DpLb",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "depressor supercilii muscle",
+  "abbr": "DpSCil",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "digastric muscle",
+  "abbr": "Dig",
+  "category": "Muscles",
+  "pages": "30-40, 45, 47, 51, 53, 55, 57, 74-82"
+ },
+ {
+  "name": "digastric muscle, tendon",
+  "abbr": "DigT",
+  "category": "Muscles",
+  "pages": "38, 39, 49, 78, 79"
+ },
+ {
+  "name": "genioglossus muscle",
+  "abbr": "GeGl",
+  "category": "Muscles",
+  "pages": "38-40, 45, 47, 82-84"
+ },
+ {
+  "name": "geniohyoid muscle",
+  "abbr": "GeHy",
+  "category": "Muscles",
+  "pages": "40, 45, 47, 83, 84"
+ },
+ {
+  "name": "greater zygomaticus muscle",
+  "abbr": "MjZyg",
+  "category": "Muscles",
+  "pages": "32-38, 45, 73-75"
+ },
+ {
+  "name": "hyoglossus muscle",
+  "abbr": "HyGl",
+  "category": "Muscles",
+  "pages": "37-40, 45, 47, 49, 80"
+ },
+ {
+  "name": "iliocostalis cervicis muscle",
+  "abbr": "ICCe",
+  "category": "Muscles",
+  "pages": "40"
+ },
+ {
+  "name": "inferior constrictor muscle of the pharynx",
+  "abbr": "ICM",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "inferior oblique capitis muscle",
+  "abbr": "IObCa",
+  "category": "Muscles",
+  "pages": "34, 57, 59, 61, 76-84"
+ },
+ {
+  "name": "inferior oblique muscle (tendon)",
+  "abbr": "IOb",
+  "category": "Muscles",
+  "pages": "30, 31, 45, 78, 81"
+ },
+ {
+  "name": "inferior rectus muscle",
+  "abbr": "IRec",
+  "category": "Muscles",
+  "pages": "28-31, 45, 47, 49"
+ },
+ {
+  "name": "interspinalis muscle",
+  "abbr": "ISM",
+  "category": "Muscles",
+  "pages": "36-40"
+ },
+ {
+  "name": "intertransversarii muscles",
+  "abbr": "InTrM",
+  "category": "Muscles",
+  "pages": "36, 37, 38"
+ },
+ {
+  "name": "lateral pterygoid muscle",
+  "abbr": "LPtg",
+  "category": "Muscles",
+  "pages": "32, 33, 49, 51, 53, 76, 77, 79"
+ },
+ {
+  "name": "lateral pterygoid muscle, lateral belly",
+  "abbr": "LPtgL",
+  "category": "Muscles",
+  "pages": "30, 31"
+ },
+ {
+  "name": "lateral pterygoid muscle, medial belly",
+  "abbr": "LPtgM",
+  "category": "Muscles",
+  "pages": "30, 31"
+ },
+ {
+  "name": "lateral rectus capitis muscle",
+  "abbr": "LReCa",
+  "category": "Muscles",
+  "pages": "32, 33, 55, 74"
+ },
+ {
+  "name": "lateral rectus muscle",
+  "abbr": "LRec",
+  "category": "Muscles",
+  "pages": "28, 29, 45, 47, 49, 78"
+ },
+ {
+  "name": "levator anguli oris muscle",
+  "abbr": "LAngO",
+  "category": "Muscles",
+  "pages": "33-37, 78, 79"
+ },
+ {
+  "name": "levator labii superioris alaeque nasi muscle",
+  "abbr": "LLbAN",
+  "category": "Muscles",
+  "pages": "33"
+ },
+ {
+  "name": "levator labii superioris muscle",
+  "abbr": "LLb",
+  "category": "Muscles",
+  "pages": "32, 33, 35, 78, 79"
+ },
+ {
+  "name": "levator palpebrae superioris muscle",
+  "abbr": "LPal",
+  "category": "Muscles",
+  "pages": "26, 27, 45, 47, 49, 80"
+ },
+ {
+  "name": "levator scapulae muscle",
+  "abbr": "LSc",
+  "category": "Muscles",
+  "pages": "36-40, 57, 59, 74, 75"
+ },
+ {
+  "name": "levator veli palatini muscle",
+  "abbr": "LeVePal",
+  "category": "Muscles",
+  "pages": "32, 33, 51, 53, 80, 81"
+ },
+ {
+  "name": "longissimus capitis muscle",
+  "abbr": "LgsCa",
+  "category": "Muscles",
+  "pages": "32-40, 57, 59, 61, 74-77"
+ },
+ {
+  "name": "longissimus cervicis muscle",
+  "abbr": "LgsCe",
+  "category": "Muscles",
+  "pages": "36-40"
+ },
+ {
+  "name": "longissimus cervicis muscle, tendon",
+  "abbr": "LgsCeT",
+  "category": "Muscles",
+  "pages": "37, 38"
+ },
+ {
+  "name": "longus capitis and colli muscles",
+  "abbr": "LgC",
+  "category": "Muscles",
+  "pages": "78-81"
+ },
+ {
+  "name": "longus capitis muscle",
+  "abbr": "LgCa",
+  "category": "Muscles",
+  "pages": "30-40, 53, 55"
+ },
+ {
+  "name": "longus colli muscle",
+  "abbr": "LgCo",
+  "category": "Muscles",
+  "pages": "30, 35-40"
+ },
+ {
+  "name": "masseter muscle",
+  "abbr": "MasM",
+  "category": "Muscles",
+  "pages": "31-38, 45, 47, 49, 51, 73-75"
+ },
+ {
+  "name": "medial pterygoid muscle",
+  "abbr": "MPtg",
+  "category": "Muscles",
+  "pages": "32-38, 49, 51, 76-81"
+ },
+ {
+  "name": "medial rectus muscle",
+  "abbr": "MRec",
+  "category": "Muscles",
+  "pages": "28, 29, 45, 47, 49, 80"
+ },
+ {
+  "name": "mentalis muscle",
+  "abbr": "MentM",
+  "category": "Muscles",
+  "pages": "40"
+ },
+ {
+  "name": "middle constrictor muscle of the pharynx",
+  "abbr": "MCM",
+  "category": "Muscles",
+  "pages": ""
+ },
+ {
+  "name": "middle scalenus muscle",
+  "abbr": "MScal",
+  "category": "Muscles",
+  "pages": "35, 36"
+ },
+ {
+  "name": "minor zygomaticus muscle",
+  "abbr": "MiZyg",
+  "category": "Muscles",
+  "pages": "32, 33, 34, 35 199, 203, 205, 209, 211, 429"
+ },
+ {
+  "name": "multifidus cervicis muscle",
+  "abbr": "Mul",
+  "category": "Muscles",
+  "pages": "36-40, 59, 80"
+ },
+ {
+  "name": "mylohyoid muscle",
+  "abbr": "MyHy",
+  "category": "Muscles",
+  "pages": "37-40, 45, 47, 78-84"
+ },
+ {
+  "name": "nasalis muscle",
+  "abbr": "Nas",
+  "category": "Muscles",
+  "pages": "30-35"
+ },
+ {
+  "name": "occipito-frontal muscle, frontal belly",
+  "abbr": "OcFrF",
+  "category": "Muscles",
+  "pages": "45, 47, 73~82 408, 410"
+ },
+ {
+  "name": "occipito-frontal muscle, occipital belly",
+  "abbr": "OcFrO",
+  "category": "Muscles",
+  "pages": "65, 67, 73, 75, 76"
+ },
+ {
+  "name": "omohyoid muscle",
+  "abbr": "OmHy",
+  "category": "Muscles",
+  "pages": "40, 49, 51 412-414"
+ },
+ {
+  "name": "orbicularis oculi muscle",
+  "abbr": "OO",
+  "category": "Muscles",
+  "pages": "26-33, 45, 73-80"
+ },
+ {
+  "name": "orbicularis oris muscle",
+  "abbr": "OOr",
+  "category": "Muscles",
+  "pages": "36-40, 77-80, 82"
+ },
+ {
+  "name": "palatoglossus muscle",
+  "abbr": "PalGl",
+  "category": "Muscles",
+  "pages": "37"
+ },
+ {
+  "name": "palatopharyngeus muscle",
+  "abbr": "PalPh",
+  "category": "Muscles",
+  "pages": "38, 51, 80"
+ },
+ {
+  "name": "platysma",
+  "abbr": "Plat",
+  "category": "Muscles",
+  "pages": "37-40, 45, 47, 49, 73, 75-78, 80, 82"
+ },
+ {
+  "name": "posterior auricular muscle",
+  "abbr": "PAu",
+  "category": "Muscles",
+  "pages": "28"
+ },
+ {
+  "name": "rectus capitis posterior major muscle",
+  "abbr": "RePMj",
+  "category": "Muscles",
+  "pages": "32-35, 61, 63, 76-81"
+ },
+ {
+  "name": "rectus capitis posterior minor muscle",
+  "abbr": "RePMi",
+  "category": "Muscles",
+  "pages": "30-33, 61, 63, 80, 81"
+ },
+ {
+  "name": "risorius muscle",
+  "abbr": "RisM",
+  "category": "Muscles",
+  "pages": "38, 39"
+ },
+ {
+  "name": "salpingopharyngeus muscle",
+  "abbr": "SalPh",
+  "category": "Muscles",
+  "pages": "33"
+ },
+ {
+  "name": "scalenus muscle",
+  "abbr": "ScalM",
+  "category": "Muscles",
+  "pages": "36-40, 55, 57, 59, 77"
+ },
+ {
+  "name": "semispinal cervicis muscle",
+  "abbr": "SSpCe",
+  "category": "Muscles",
+  "pages": "37-40, 61, 79"
+ },
+ {
+  "name": "semispinalis capitis muscle",
+  "abbr": "SSpCa",
+  "category": "Muscles",
+  "pages": "26-40, 59, 61, 63, 65, 76-79, 81"
+ },
+ {
+  "name": "spinalis muscle",
+  "abbr": "SpM",
+  "category": "Muscles",
+  "pages": "37-40"
+ },
+ {
+  "name": "splenius capitis and cervicis muscle",
+  "abbr": "SplM",
+  "category": "Muscles",
+  "pages": "40"
+ },
+ {
+  "name": "splenius capitis muscle",
+  "abbr": "SplCa",
+  "category": "Muscles",
+  "pages": "28-40, 59, 61, 63, 65, 73-79, 81"
+ },
+ {
+  "name": "splenius cervicis muscle",
+  "abbr": "SplCe",
+  "category": "Muscles",
+  "pages": "36-40, 77"
+ },
+ {
+  "name": "sternohyoid muscle",
+  "abbr": "StHy",
+  "category": "Muscles",
+  "pages": "47, 49, 79-81"
+ },
+ {
+  "name": "trapezius muscle",
+  "abbr": "TzM",
+  "category": "Muscles",
+  "pages": "31-40, 65, 67, 76-81"
+ },
+ {
+  "name": "zygomatic muscle(s)",
+  "abbr": "ZygM",
+  "category": "Muscles",
+  "pages": "76, 77"
+ },
+ {
+  "name": "anterior arch of atlas",
+  "abbr": "AAT",
+  "category": "Bones, joints & soft tissue",
+  "pages": "26-29, 55"
+ },
+ {
+  "name": "articular disc of temporo-mandibular joint",
+  "abbr": "Disc",
+  "category": "Bones, joints & soft tissue",
+  "pages": "30, 31, 75"
+ },
+ {
+  "name": "articular tubercle",
+  "abbr": "ATub",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "atlanto-axial membrane",
+  "abbr": "AtAxMe",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "atlantooccipital joint",
+  "abbr": "AtOc",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "atlantooccipital membrane",
+  "abbr": "AtOcMe",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "atlas (C1 vertebra)",
+  "abbr": "Atlas",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "auditory tube",
+  "abbr": "Aud",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "axis (C2 vertebra)",
+  "abbr": "Axis",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "body of hyoid bone",
+  "abbr": "BHy",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "body of mandible",
+  "abbr": "BMan",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "buccal fat pad",
+  "abbr": "BFat",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "cartilage of auditory tube",
+  "abbr": "CAT",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "cervical vertebra",
+  "abbr": "Vert",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "common anular tendon",
+  "abbr": "CAnT",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "condylar process of the mandible",
+  "abbr": "Cond",
+  "category": "Bones, joints & soft tissue",
+  "pages": "30, 31, 53"
+ },
+ {
+  "name": "coronoid process of the mandible",
+  "abbr": "Cor",
+  "category": "Bones, joints & soft tissue",
+  "pages": "31"
+ },
+ {
+  "name": "crista galli",
+  "abbr": "CGal",
+  "category": "Bones, joints & soft tissue",
+  "pages": "27, 45, 47"
+ },
+ {
+  "name": "dens axis",
+  "abbr": "DAx",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "diaphragma sellae",
+  "abbr": "DS",
+  "category": "Bones, joints & soft tissue",
+  "pages": "53 228~269, 268, 75~288, 292, 293"
+ },
+ {
+  "name": "dura mater",
+  "abbr": "Dura",
+  "category": "Bones, joints & soft tissue",
+  "pages": "81"
+ },
+ {
+  "name": "epiglottis",
+  "abbr": "EGl",
+  "category": "Bones, joints & soft tissue",
+  "pages": "51, 81, 82, 84"
+ },
+ {
+  "name": "ethmoidal cell(s)",
+  "abbr": "EthC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "28, 29, 45, 47, 49"
+ },
+ {
+  "name": "external auditory meatus",
+  "abbr": "EAud",
+  "category": "Bones, joints & soft tissue",
+  "pages": "73, 75"
+ },
+ {
+  "name": "eyeball",
+  "abbr": "eye",
+  "category": "Bones, joints & soft tissue",
+  "pages": "27, 29, 45"
+ },
+ {
+  "name": "falx cerebri",
+  "abbr": "FxC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "45, 49"
+ },
+ {
+  "name": "frontal bone",
+  "abbr": "Fro",
+  "category": "Bones, joints & soft tissue",
+  "pages": "25"
+ },
+ {
+  "name": "frontal bone, nasal part",
+  "abbr": "FroN",
+  "category": "Bones, joints & soft tissue",
+  "pages": "26, 27"
+ },
+ {
+  "name": "frontal bone, orbital part",
+  "abbr": "FroO",
+  "category": "Bones, joints & soft tissue",
+  "pages": "26, 27, 45"
+ },
+ {
+  "name": "frontal bone, squamosal part",
+  "abbr": "FroSq",
+  "category": "Bones, joints & soft tissue",
+  "pages": "47"
+ },
+ {
+  "name": "frontal bone,crest",
+  "abbr": "FroC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "45, 75"
+ },
+ {
+  "name": "frontal sinus",
+  "abbr": "FrS",
+  "category": "Bones, joints & soft tissue",
+  "pages": "25, 28, 45, 47"
+ },
+ {
+  "name": "galea aponeurotica (epicranial aponeurosis)",
+  "abbr": "gapo",
+  "category": "Bones, joints & soft tissue",
+  "pages": "25"
+ },
+ {
+  "name": "greater horn of hyoid bone",
+  "abbr": "GHHy",
+  "category": "Bones, joints & soft tissue",
+  "pages": "38, 39, 40"
+ },
+ {
+  "name": "greater palatine foramen",
+  "abbr": "GPalF",
+  "category": "Bones, joints & soft tissue",
+  "pages": "47"
+ },
+ {
+  "name": "hamulus of the pterygoid bone",
+  "abbr": "HPtg",
+  "category": "Bones, joints & soft tissue",
+  "pages": "35, 49"
+ },
+ {
+  "name": "hyoid bone",
+  "abbr": "Hyoid",
+  "category": "Bones, joints & soft tissue",
+  "pages": "49, 51, 53, 79-81"
+ },
+ {
+  "name": "hypoglossal canal",
+  "abbr": "12C",
+  "category": "Bones, joints & soft tissue",
+  "pages": "423"
+ },
+ {
+  "name": "incisive canal",
+  "abbr": "IncC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "37"
+ },
+ {
+  "name": "inferior nasal concha",
+  "abbr": "INaC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "33, 45"
+ },
+ {
+  "name": "infraorbital canal",
+  "abbr": "IOrC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "45, 47"
+ },
+ {
+  "name": "infraorbital foramen",
+  "abbr": "IOrF",
+  "category": "Bones, joints & soft tissue",
+  "pages": "79"
+ },
+ {
+  "name": "internal auditory meatus",
+  "abbr": "IAud",
+  "category": "Bones, joints & soft tissue",
+  "pages": "78, 79"
+ },
+ {
+  "name": "jugular process",
+  "abbr": "JugP",
+  "category": "Bones, joints & soft tissue",
+  "pages": "78, 79"
+ },
+ {
+  "name": "lacrimal gland",
+  "abbr": "Lac",
+  "category": "Bones, joints & soft tissue",
+  "pages": "26, 27, 45"
+ },
+ {
+  "name": "lambdoid suture",
+  "abbr": "lds",
+  "category": "Bones, joints & soft tissue",
+  "pages": "25, 26, 27"
+ },
+ {
+  "name": "lateral lamina of pterygoid process",
+  "abbr": "LLPt",
+  "category": "Bones, joints & soft tissue",
+  "pages": "49"
+ },
+ {
+  "name": "lens",
+  "abbr": "Lens",
+  "category": "Bones, joints & soft tissue",
+  "pages": "78, 79"
+ },
+ {
+  "name": "lingual follicle",
+  "abbr": "LgFo",
+  "category": "Bones, joints & soft tissue",
+  "pages": "81"
+ },
+ {
+  "name": "lingual gland",
+  "abbr": "Lg",
+  "category": "Bones, joints & soft tissue",
+  "pages": "39, 49"
+ },
+ {
+  "name": "lingual septum",
+  "abbr": "LgSpt",
+  "category": "Bones, joints & soft tissue",
+  "pages": "45"
+ },
+ {
+  "name": "lymph node",
+  "abbr": "Ly",
+  "category": "Bones, joints & soft tissue",
+  "pages": "37-40, 47, 55, 74-76"
+ },
+ {
+  "name": "major alar cartilage",
+  "abbr": "MjAC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "33, 34"
+ },
+ {
+  "name": "mandible",
+  "abbr": "Man",
+  "category": "Bones, joints & soft tissue",
+  "pages": "32, 33, 35, 36, 37, 39, 49, 75-83"
+ },
+ {
+  "name": "mandibular canal",
+  "abbr": "ManC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "40, 45, 47, 49"
+ },
+ {
+  "name": "mandibular fossa",
+  "abbr": "ManF",
+  "category": "Bones, joints & soft tissue",
+  "pages": "75"
+ },
+ {
+  "name": "mastoid antrum",
+  "abbr": "MaA",
+  "category": "Bones, joints & soft tissue",
+  "pages": "57"
+ },
+ {
+  "name": "mastoid cells",
+  "abbr": "MstC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "73, 74 411"
+ },
+ {
+  "name": "mastoid process of temporal bone",
+  "abbr": "Mst",
+  "category": "Bones, joints & soft tissue",
+  "pages": "57, 73-75"
+ },
+ {
+  "name": "maxilla",
+  "abbr": "Mx",
+  "category": "Bones, joints & soft tissue",
+  "pages": "31, 33, 35-37, 78, 82, 84"
+ },
+ {
+  "name": "maxillary sinus",
+  "abbr": "MxS",
+  "category": "Bones, joints & soft tissue",
+  "pages": "30, 31, 45, 47, 49, 78-81 217"
+ },
+ {
+  "name": "medial lamina of pterygoid process",
+  "abbr": "MLPt",
+  "category": "Bones, joints & soft tissue",
+  "pages": "49 217, 221, 417, 430"
+ },
+ {
+  "name": "middle nasal concha",
+  "abbr": "MNaC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "45"
+ },
+ {
+  "name": "nasal bone",
+  "abbr": "Na",
+  "category": "Bones, joints & soft tissue",
+  "pages": "29, 31"
+ },
+ {
+  "name": "nasal septum",
+  "abbr": "NSpt",
+  "category": "Bones, joints & soft tissue",
+  "pages": "31, 45, 47"
+ },
+ {
+  "name": "nasolacrimal duct",
+  "abbr": "nlac",
+  "category": "Bones, joints & soft tissue",
+  "pages": "31"
+ },
+ {
+  "name": "nasopharyngeal tonsil",
+  "abbr": "NPhT",
+  "category": "Bones, joints & soft tissue",
+  "pages": "83"
+ },
+ {
+  "name": "nuchal fascia",
+  "abbr": "nuf",
+  "category": "Bones, joints & soft tissue",
+  "pages": "29, 31, 33, 37"
+ },
+ {
+  "name": "nuchal ligament",
+  "abbr": "nl",
+  "category": "Bones, joints & soft tissue",
+  "pages": "31, 33, 35"
+ },
+ {
+  "name": "occipital bone",
+  "abbr": "Occ",
+  "category": "Bones, joints & soft tissue",
+  "pages": "25-27, 29, 31, 33, 82"
+ },
+ {
+  "name": "occipital sinus",
+  "abbr": "occs",
+  "category": "Bones, joints & soft tissue",
+  "pages": "26, 59, 61, 63 97"
+ },
+ {
+  "name": "occipito-mastoid suture",
+  "abbr": "ocm",
+  "category": "Bones, joints & soft tissue",
+  "pages": "96"
+ },
+ {
+  "name": "oral cavity",
+  "abbr": "Oral",
+  "category": "Bones, joints & soft tissue",
+  "pages": "78, 80, 82"
+ },
+ {
+  "name": "orbital fat body",
+  "abbr": "OFat",
+  "category": "Bones, joints & soft tissue",
+  "pages": "45, 47"
+ },
+ {
+  "name": "palatine bone",
+  "abbr": "Pal",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "palatine gland(s)",
+  "abbr": "PalG",
+  "category": "Bones, joints & soft tissue",
+  "pages": "35, 36, 45, 47"
+ },
+ {
+  "name": "palatine tonsil septal",
+  "abbr": "PtT",
+  "category": "Bones, joints & soft tissue",
+  "pages": ""
+ },
+ {
+  "name": "nasal cartilage",
+  "abbr": "SeC",
+  "category": "Bones, joints & soft tissue",
+  "pages": "33, 35"
+ },
+ {
+  "name": "superior petrosal sinus",
+  "abbr": "spets",
+  "category": "Bones, joints & soft tissue",
+  "pages": "55, 57"
+ },
+ {
+  "name": "zygomatic arch",
+  "abbr": "ZygA",
+  "category": "Bones, joints & soft tissue",
+  "pages": "47, 49, 51, 73"
+ },
+ {
+  "name": "sigmoid sinus",
+  "abbr": "sigs",
+  "category": "Bones, joints & soft tissue",
+  "pages": "26-31, 57, 59, 61, 75"
+ },
+ {
+  "name": "temporal bone",
+  "abbr": "Temp",
+  "category": "Bones, joints & soft tissue",
+  "pages": "25-27, 31, 55 39, 40, 55"
+ },
+ {
+  "name": "zygomatic bone",
+  "abbr": "Zyg",
+  "category": "Bones, joints & soft tissue",
+  "pages": "29, 31, 33, 45, 75"
+ },
+ {
+  "name": "soft palate",
+  "abbr": "SPal",
+  "category": "Bones, joints & soft tissue",
+  "pages": "49, 51, 83, 84"
+ },
+ {
+  "name": "temporal bone, petrosal part",
+  "abbr": "TempP",
+  "category": "Bones, joints & soft tissue",
+  "pages": "29"
+ },
+ {
+  "name": "sphenoid bone",
+  "abbr": "Sph",
+  "category": "Bones, joints & soft tissue",
+  "pages": "26, 27, 29, 31 245 419-421"
+ },
+ {
+  "name": "temporal fascia",
+  "abbr": "tf",
+  "category": "Bones, joints & soft tissue",
+  "pages": "25, 29, 31 241~247, 410, 420, 421"
+ }
+]

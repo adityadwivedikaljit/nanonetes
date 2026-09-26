@@ -1,0 +1,114 @@
+/* ==========================================================================
+   nn-chrome.css — the Nanonetes customization layer over the atlas.
+   Aditya's atlas engine (atlas.js) and its stylesheet (atlas.css) are kept
+   VERBATIM; every nanonetes-specific decision lives here, loadable and
+   reviewable as one file. Brand language: research-blue accent on the
+   editorial dark paper (#17171B), Barlow + Spline Sans Mono, 1px ink
+   borders, mono for figures and counts.
+   ========================================================================== */
+
+/* ---- token remap: the atlas stage keeps its immersive darkness, now in
+   brand-paper values; the warm terracotta becomes research-blue ---- */
+:root {
+  --bg: #17171B;
+  --panel: rgba(23, 23, 27, 0.88);
+  --panel-line: rgba(236, 236, 232, 0.09);
+  --text: #ECECE8;
+  --text-dim: #9AA0A8;
+  --accent: #8FAFDA;   /* research-blue (#2D5DA8), lifted for the dark stage */
+  --accent-2: #7fb2d9;
+  --mono: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+body {
+  font-family: "Barlow", system-ui, "Segoe UI", Inter, Roboto, sans-serif;
+  color-scheme: dark;
+}
+#views button.active {
+  color: #fff;
+  background: rgba(45, 93, 168, 0.30);
+  border-color: rgba(143, 175, 218, 0.45);
+}
+
+/* ---- brand chrome over the stage ---- */
+.brain-page {
+  background: var(--bg);
+  /* scope the brand's own variables so header/auth render in dark ink-paper */
+  --paper: #17171B;
+  --ink: #ECECE8;
+}
+.brain-page .site-head {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  max-width: none;
+  margin: 0;
+  padding: 12px clamp(16px, 4vw, 28px);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(rgba(23, 23, 27, 0.92), rgba(23, 23, 27, 0));
+  z-index: 40;
+  pointer-events: none;
+}
+.brain-page .site-head > * { pointer-events: auto; }
+.brain-page .site-head .wordmark { font-size: 19px; }
+.brain-page .site-nav { display: flex; gap: 16px; margin-left: auto; }
+.brain-page .site-nav a { color: var(--text-dim); text-decoration: none; font-size: 14px; }
+.brain-page .site-nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- atlas chrome re-flow: the view strip centers under the header ---- */
+#views {
+  position: fixed;
+  top: 58px; left: 50%; transform: translateX(-50%);
+  z-index: 25;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  padding: 3px;
+  backdrop-filter: blur(14px);
+}
+#panel { top: 104px; }
+#controls { top: 104px; }
+
+/* the atlas's own citation line, kept honest and visible */
+.atlas-cite {
+  font-size: 11px; color: var(--text-dim); line-height: 1.5; padding: 4px 2px 0;
+}
+.atlas-cite em { font-style: italic; }
+#hint::after {
+  content: " · nomenclature: Mai, Majtanik & Paxinos (4th ed.)";
+  color: #6a7076;
+}
+
+/* ---- small screens: panel + controls become guests, not residents ---- */
+.chrome-toggle {
+  position: fixed; z-index: 26;
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px;
+  color: var(--text); font: 600 12px/1 "Barlow", system-ui, sans-serif;
+  padding: 8px 12px; cursor: pointer; backdrop-filter: blur(14px);
+  display: none;
+}
+@media (max-width: 860px) {
+  #panel {
+    left: 10px; right: 10px; width: auto; max-width: 340px;
+    top: 104px; bottom: auto; max-height: min(62vh, 520px);
+    transform: translateX(-120%); transition: transform .22s ease;
+  }
+  #panel.open { transform: none; }
+  #controls {
+    top: auto; bottom: 54px; right: 10px;
+    width: auto; max-width: calc(100vw - 20px);
+    flex-direction: row; flex-wrap: wrap; align-items: center;
+  }
+  #controls .ctl { flex-direction: row; align-items: center; gap: 8px; }
+  .chrome-toggle { display: block; }
+  #toggle-index { bottom: 54px; left: 10px; }
+  #toggle-controls { bottom: 54px; right: 10px; }
+  #controls:not(.open) { display: none; }
+  #hint { display: none; }
+  #views { top: 56px; }
+  .brain-page .site-nav { display: none; }  /* nav-toggle menu takes over */
+}
+@media (max-width: 480px) {
+  #views { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); border-radius: 14px; }
+  #info { left: 10px; right: 10px; max-width: none; }
+}
