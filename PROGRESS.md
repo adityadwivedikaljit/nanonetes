@@ -5,6 +5,24 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-26 · Shweta executing Protocol RIVA — Workstream 1 (brain acquisition) — DONE
+- Aditya's atlas build (/home/kaljit/dev/brain/, two-part Mai/Majtanik/Paxinos +
+  fsaverage surface) acquired INTO nanonetes as THE brain at /brain/: models
+  (brain.glb 14M + lobes.glb 13M), data (regions + structures, 919 structures),
+  vendored three.js (2.3M, no CDN), engine atlas.js VERBATIM (only 4 asset paths
+  absolutized — his craft untouched). All nanonetes customization isolated in
+  public/assets/brain/nn-chrome.css: brand dark paper #17171B, research-blue
+  accents, Barlow + Spline Sans Mono, fixed brand header over the immersive
+  stage, centered view pills, panel/controls become guests (collapsible) at
+  390px. Old wireframe (brain.js/brain.css/31-region regions.json) retired —
+  git history keeps it.
+- Gates: 6 views × 3 modes live, search + tree + complete index (919) built,
+  ZERO console errors, ZERO overflow 320/390/1440, VLM-verified photoreal
+  render, Alexandria's binding auth suite 18/18 on the new page.
+- OPEN DECISION (Aditya's): make the atlas the nanonetes.com homepage hero?
+  Brand site is FROZEN by his own order — /brain/ ships complete and nav-linked;
+  homepage integration awaits his explicit unfreeze. WS2: the six analytic
+  views (atlas/boundaries/graph/slices/pathways/clinic) built ON this base.
 2026-09-26 · Shweta — CORRECTION + admin path fully proven (Alia WS2 addendum)
 - Yesterday's "claim seeded ✓" was FALSE: the REST v1 accounts:update silently
   drops customClaims (and my seeder printed its own intent, not the server's
