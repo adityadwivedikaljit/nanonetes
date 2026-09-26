@@ -295,3 +295,41 @@ Never build from a name-search guess. Deferral is always acceptable.
   identity, 5 = one 'Mindful Living' business split across truncated rows sharing
   one phone). CSV classified append-only with evidence. Build gate holds: no
   fabrication about real people; Aditya can verify warm leads via own WhatsApp.
+2026-09-27 · Shreya WS1 build #1 — CONCEPT LOGGED BEFORE WRITING (per rules)
+- Lead: Dr. Aarushi Dewan — VERIFIED (Practo + LinkedIn + IG @draarushidewan +
+  Aartas + HexaHealth; PhD/Psy.D, RCI-licensed; Lajpat Nagar 4 + Gurugram;
+  founder, Coping Keys; public practice line +91 81128 11279 — CRM phone
+  6484963282 contradicted by public sources; booking uses the verified public
+  number, flagged verify-with-client before live).
+- Concept: "THE CASE FILE" — the site reads as a clinician's own morning
+  case file: stamped register entries (Record 01…06), an index-tab ribbon
+  nav across the top (card-catalogue tabs, NOT a sidebar), red-seal accents
+  like a registrar's stamp, lino-cut inline SVG art (keys + window light,
+  no photography — honest monogram portrait slot).
+- Distinctness ledger: palette chalk #f3f1ea / graphite #26231f /
+  ultramarine #31519c / red-seal #a83a2e (no ivory/sage/cocoa/teal collision);
+  type system serif display (Georgia/Iowan stack) + system-ui body (offline);
+  layout = top index-tab ribbon + numbered records (vs anjali's book-chapter
+  sidebar); copy voice = spare first-person-clinical ("Record 01 — how I
+  work"); section order = approach → for whom → two rooms → the hour →
+  record (about) → book (register last, tab ribbon keeps it one tap away).
+2026-09-27 · Shreya WS1 build #1 — DONE: aarushi-dewan (The Case File)
+- Site: public/therapists/aarushi-dewan/ (index.html + style.css + script.js +
+  favicon.svg). Roster 24 — https://aarushi.nanonetes.com (deploy + DNS attach
+  pending, per one-deploy-after-batch rule).
+- Concept shipped as logged: index-tab ribbon + numbered records, stamp/keys
+  lino-cut SVG, monogram portrait slot, sample-badged fee, source-linked
+  credentials, WhatsApp register to the VERIFIED public line +91 81128 11279.
+- Gates: section-audit exit 0 · contact layer injected (dormant) · sync 24
+  subdomains · 390px overflow 0 · zero console errors · booking compose proven
+  in-browser (wa.me deep link, full entry text).
+2026-09-27 · Verification remarks pushed into the Lead Master dashboard (Aditya order)
+- data/master-leads.csv: remarks column added to all 31 psych rows (8 VERIFIED
+  with source summaries + aarushi SITE BUILT note, 16 DEFERRED with reason,
+  5 DUPLICATE merge-warning, 2 CORRUPTED source-artifact flags).
+- master-dashboard.html: Remarks column (green verified / rose duplicate-
+  corrupted), identity-verified + needs-identity filter chips, and a
+  schema-preserving toCSV fix — the old save hardcoded 9 columns and would
+  have silently dropped the remarks on first save.
+- Gates: browser-proven on repo-root server — 358 rows auto-load, chips
+  8/16, 8 ok + 7 warn cells, aarushi row green with full evidence, zero JS errors.
