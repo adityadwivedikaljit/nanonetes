@@ -122,3 +122,64 @@ body {
 @media (max-width: 860px) {
   .brain-page.embed #views { top: 12px; }
 }
+
+/* ---- WS2: the six analytic views ---- */
+#viewTabs {
+  position: fixed;
+  top: 96px; left: 50%; transform: translateX(-50%);
+  z-index: 24;
+  display: flex; gap: 3px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  padding: 3px;
+  backdrop-filter: blur(14px);
+}
+#viewTabs button {
+  background: transparent; border: 0; color: var(--text-dim);
+  font: 600 11.5px/1 "Barlow", system-ui, sans-serif;
+  letter-spacing: .4px; text-transform: uppercase;
+  padding: 7px 12px; border-radius: 999px; cursor: pointer;
+}
+#viewTabs button:hover { color: var(--text); }
+#viewTabs button.active { color: #fff; background: rgba(45, 93, 168, 0.35); }
+@media (max-width: 860px) {
+  #viewTabs { top: 100px; max-width: calc(100vw - 16px); flex-wrap: wrap; justify-content: center; border-radius: 14px; }
+}
+
+#plateStep { display: flex; flex-direction: column; gap: 6px; }
+#plateStep label { font-size: 11px; color: var(--text-dim); letter-spacing: .6px; text-transform: uppercase; }
+#plateStep .plateLbl { font: 500 11px/1.4 var(--mono); color: var(--accent); }
+
+#pathwayPicker { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+#pathwayPicker .picker-label { font-size: 11px; color: var(--text-dim); letter-spacing: .6px; text-transform: uppercase; margin: 0; }
+#pathwayPicker .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+#pathwayPicker .chips button {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--panel-line); color: var(--text-dim);
+  font: 500 11.5px/1 "Barlow", system-ui, sans-serif; padding: 6px 10px; border-radius: 999px; cursor: pointer;
+}
+#pathwayPicker .chips button:hover { color: var(--text); }
+#pathwayPicker .chips button.active { color: #fff; border-color: var(--accent); background: rgba(45,93,168,.3); }
+
+.lbl.plate { font-weight: 700; text-shadow: 0 0 6px rgba(0,0,0,.9); }
+
+#clinicCard {
+  position: fixed; right: 14px; top: 104px; z-index: 22;
+  width: 320px; max-width: calc(100vw - 28px);
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 14px;
+  padding: 16px; backdrop-filter: blur(14px);
+}
+#clinicCard h2 { margin: 6px 0 4px; font-size: 17px; }
+#clinicCard .clinic-fn { color: var(--text-dim); font-size: 12.5px; line-height: 1.55; margin: 0 0 12px; }
+#clinicCard .clinic-block { margin: 0 0 12px; }
+#clinicCard .clinic-block label { display: block; font-size: 10.5px; color: var(--accent); letter-spacing: .8px; text-transform: uppercase; margin-bottom: 6px; }
+#clinicCard #clinicInstruments { display: flex; flex-direction: column; gap: 4px; }
+#clinicCard #clinicInstruments a { color: var(--text); text-decoration: none; border-left: 2px solid var(--accent); padding-left: 8px; font-size: 13px; }
+#clinicCard #clinicInstruments a:hover { color: var(--accent); }
+#clinicCard #clinicInstruments .none { color: var(--text-dim); font-size: 12px; }
+#clinicCard #clinicLesion { margin: 0; font-size: 12.5px; color: var(--text); line-height: 1.5; }
+#clinicCard .clinic-note { margin: 8px 0 0; font-size: 10.5px; color: #6a7076; line-height: 1.45; }
+#clinicClose { position: absolute; top: 10px; right: 10px; background: none; border: 0; color: var(--text-dim); cursor: pointer; font-size: 13px; }
+@media (max-width: 860px) {
+  #clinicCard { right: 10px; left: 10px; width: auto; top: 96px; }
+}

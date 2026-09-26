@@ -1,0 +1,522 @@
+/* ==========================================================================
+   nn-views.js — the six analytic views (Brain v2 WS2, items 3–8), built ON
+   Aditya's atlas engine via the NN_ENGINE seam. The engine's render loop,
+   modes and picking are untouched; each view is a configuration + extension
+   that restores the engine state when it leaves.
+
+   Views (URL-addressable and shareable via ?view=…):
+     atlas      per-region convention colors + legend + plate browsing
+     boundaries transparent shells + region outlines, hover isolates
+     graph      regions as nodes at real coordinates, lobe-family arcs
+     slices     colored cross-sections on the cut + plate-style labels
+     pathways   pick a system — everything else dims to wireframe
+     clinic     region → functions → battery instruments → lesion effects
+   ========================================================================== */
+
+const E = window.NN_ENGINE;
+const VIEWS = ["explore", "atlas", "boundaries", "graph", "slices", "pathways", "clinic"];
+const qs = new URLSearchParams(location.search);
+
+/* ---------- shared helpers ---------- */
+const lobeColor = (lobe) => (E.DATA.lobes.find((l) => l.key === lobe) || {}).color || "#cccccc";
+
+function regionsByLobe() {
+  const m = new Map();
+  for (const r of E.regions) {
+    if (!m.has(r.lobe)) m.set(r.lobe, []);
+    m.get(r.lobe).push(r);
+  }
+  return m;
+}
+
+/** Per-region distinct color: hue locked to lobe (the documented convention,
+    which Aditya's build already encodes), lightness stepped within the lobe. */
+function regionDistinctColor(r, i, n) {
+  const c = new E.THREE.Color(lobeColor(r.lobe || "frontal"));
+  const hsl = {};
+  c.getHSL(hsl);
+  c.setHSL(hsl.h, Math.min(1, hsl.s * 1.05), 0.34 + 0.42 * (n <= 1 ? 0.5 : i / (n - 1)));
+  return c;
+}
+
+function regionMeshOf(r) {
+  if (!E.lobesGlb || !r.node) return null;
+  let mesh = null;
+  E.lobesGlb.traverse((o) => { if (o.isMesh && o.name === r.node) mesh = o; });
+  return mesh;
+}
+
+/* ---------- view state + restore ---------- */
+let activeView = "explore";
+const restoreFns = [];
+function onLeave(fn) { restoreFns.push(fn); }
+function leaveView() { while (restoreFns.length) restoreFns.pop()(); }
+
+function setMode(m) { E.setMode(m); }
+function note(t) { document.getElementById("modeNote").textContent = t; }
+
+/* ---------- mesh picking (atlas/boundaries views raycast region meshes) --- */
+const ray = new E.THREE.Raycaster();
+function pickRegionMesh(ev) {
+  const el = E.renderer.domElement;
+  const b = el.getBoundingClientRect();
+  const m = new E.THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
+  ray.setFromCamera(m, E.camera);
+  if (!E.lobesGlb) return null;
+  const hits = ray.intersectObjects(E.lobesGlb.children, true).filter((h) => h.object.isMesh);
+  if (!hits.length) return null;
+  const name = hits[0].object.name;
+  return E.regions.find((r) => r.node === name) || null;
+}
+
+/* =========================================================== atlas view === */
+function enterAtlas() {
+  setMode("regions");
+  const byLobe = regionsByLobe();
+  for (const [, list] of byLobe) {
+    list.forEach((r, i) => {
+      const mesh = regionMeshOf(r);
+      if (!mesh) return;
+      const mat = mesh.material;
+      onLeave(() => { mat.color.set(lobeColor(r.lobe)); mat.opacity = 1; mat.transparent = false; mat.needsUpdate = true; });
+      mat.color.copy(regionDistinctColor(r, i, list.length));
+      mat.needsUpdate = true;
+      r._distinct = "#" + regionDistinctColor(r, i, list.length).getHexString();
+    });
+  }
+  // legend gains the convention note
+  const legend = document.getElementById("lobeLegend");
+  const conv = document.createElement("div");
+  conv.className = "desc";
+  conv.textContent = "Atlas convention: hue locked to lobe; shade distinguishes regions within it. Click any region.";
+  legend.append(conv);
+  onLeave(() => conv.remove());
+
+  // plate browsing: coronal levels ordered rostral→caudal, labelled with the
+  // atlas pages of the regions nearest the cut (Mai & Paxinos order)
+  const cor = E.regions.filter((r) => r.kind !== "internal" && r.pages).sort((a, b) => b.pos[2] - a.pos[2]);
+  const step = document.createElement("div");
+  step.id = "plateStep";
+  step.innerHTML = `<label>Plates <span class="hint">coronal · rostral → caudal</span></label>
+    <input type="range" min="0" max="${cor.length - 1}" step="1" value="0">
+    <div class="plateLbl mono"></div>`;
+  document.getElementById("clipCtl").before(step);
+  const input = step.querySelector("input");
+  const lbl = step.querySelector(".plateLbl");
+  const showPlate = () => {
+    const r = cor[+input.value];
+    lbl.textContent = `${r.abbr} — atlas pp. ${r.pages}`;
+    E.setClip("z", (-r.pos[2]).toFixed(3));
+  };
+  input.addEventListener("input", showPlate);
+  showPlate();
+  onLeave(() => { step.remove(); E.setClip("none"); });
+
+  const move = (ev) => { const r = pickRegionMesh(ev); E.renderer.domElement.style.cursor = r ? "pointer" : ""; };
+  const click = (ev) => { const r = pickRegionMesh(ev); if (r) E.select(r, { fly: true }); };
+  E.renderer.domElement.addEventListener("pointermove", move);
+  E.renderer.domElement.addEventListener("click", click);
+  onLeave(() => { E.renderer.domElement.removeEventListener("pointermove", move); E.renderer.domElement.removeEventListener("click", click); });
+
+  note("Atlas — every region its own color under the lobe convention. Sweep the plates; click a region for its card.");
+}
+
+/* ====================================================== boundaries view === */
+function enterBoundaries() {
+  setMode("regions");
+  const outlines = [];
+  for (const r of E.regions) {
+    const mesh = regionMeshOf(r);
+    if (!mesh) continue;
+    const mat = mesh.material;
+    onLeave(() => {
+      mat.opacity = 1; mat.transparent = false; mat.depthWrite = true; mat.side = E.THREE.FrontSide; mat.needsUpdate = true;
+    });
+    mat.transparent = true; mat.opacity = 0.16; mat.depthWrite = false; mat.side = E.THREE.DoubleSide;
+    mat.color.copy(new E.THREE.Color(lobeColor(r.lobe || "frontal")));
+    mat.needsUpdate = true;
+
+    const edges = new E.THREE.LineSegments(
+      new E.THREE.EdgesGeometry(mesh.geometry, 24),
+      new E.THREE.LineBasicMaterial({ color: regionDistinctColor(r, r._i || 0, 8), transparent: true, opacity: 0.55 })
+    );
+    mesh.add(edges);
+    outlines.push({ mesh, edges, mat });
+    onLeave(() => { mesh.remove(edges); edges.geometry.dispose(); edges.material.dispose(); });
+  }
+
+  let hovered = null;
+  const isolate = (r) => {
+    for (const o of outlines) {
+      const mine = r && o.mesh.name === r.node;
+      o.mat.opacity = !r ? 0.16 : mine ? 0.5 : 0.04;
+      o.edges.material.opacity = !r ? 0.55 : mine ? 1 : 0.08;
+      o.mat.needsUpdate = true;
+    }
+  };
+  const move = (ev) => {
+    const r = pickRegionMesh(ev);
+    if (r !== hovered) { hovered = r; isolate(r); E.renderer.domElement.style.cursor = r ? "pointer" : ""; }
+  };
+  const click = (ev) => { const r = pickRegionMesh(ev); if (r) E.select(r, { fly: true }); };
+  E.renderer.domElement.addEventListener("pointermove", move);
+  E.renderer.domElement.addEventListener("click", click);
+  onLeave(() => {
+    E.renderer.domElement.removeEventListener("pointermove", move);
+    E.renderer.domElement.removeEventListener("click", click);
+    isolate(null);
+  });
+
+  note("Boundaries — transparent shells; hover isolates a region so the nesting reads. Click for its card.");
+}
+
+/* =========================================================== graph view === */
+let graphRoot = null;
+function enterGraph() {
+  setMode("ghost");
+  E.nodeMeshes.forEach((mesh, name) => { if (!name.startsWith("Cortex")) mesh.visible = false; });
+
+  graphRoot = new E.THREE.Group();
+  E.scene.add(graphRoot);
+  onLeave(() => { E.scene.remove(graphRoot); graphRoot = null; });
+
+  const byLobe = regionsByLobe();
+  const nodeMeshes = new Map();
+  const positions = new Map();
+
+  // light 3-D relaxation: pulled toward the lobe centroid, pushed apart
+  for (const [, list] of byLobe) {
+    const c = new E.THREE.Vector3();
+    list.forEach((r) => c.add(new E.THREE.Vector3(...r.pos)));
+    c.divideScalar(list.length);
+    list.forEach((r, i) => {
+      const p = new E.THREE.Vector3(...r.pos);
+      p.lerp(c, 0.45);
+      p.y += (i % 2 ? 1 : -1) * 0.012 * (1 + (i % 3));
+      positions.set(r.id, p);
+    });
+  }
+  const all = [...positions.entries()];
+  for (let iter = 0; iter < 24; iter++) {
+    for (const [, p] of all) {
+      for (const [, q] of all) {
+        if (p === q) continue;
+        const d = p.distanceTo(q);
+        if (d < 0.035) p.addScaledVector(p.clone().sub(q).normalize(), 0.0015);
+      }
+    }
+  }
+
+  const nodeGeo = new E.THREE.SphereGeometry(0.011, 14, 12);
+  for (const r of E.regions) {
+    const p = positions.get(r.id);
+    if (!p) continue;
+    const col = regionDistinctColor(r, 0, 1);
+    const m = new E.THREE.Mesh(nodeGeo, new E.THREE.MeshBasicMaterial({ color: col }));
+    m.position.copy(p);
+    m.userData.region = r;
+    graphRoot.add(m);
+    nodeMeshes.set(r.id, m);
+    // arcs within each lobe (nearest-neighbour chain) — the lobe-family network
+  }
+  const arcMat = {};
+  for (const [lobe, list] of byLobe) {
+    const ordered = [...list].sort((a, b) => positions.get(a.id).x - positions.get(b.id).x);
+    arcMat[lobe] = new E.THREE.LineBasicMaterial({ color: new E.THREE.Color(lobeColor(lobe)), transparent: true, opacity: 0.38 });
+    for (let i = 1; i < ordered.length; i++) {
+      const a = positions.get(ordered[i - 1].id), b = positions.get(ordered[i].id);
+      const mid = a.clone().add(b).multiplyScalar(0.5);
+      mid.addScaledVector(a.clone().cross(b).normalize().length() ? a.clone().cross(b).normalize() : new E.THREE.Vector3(0, 1, 0), 0.022);
+      const curve = new E.THREE.QuadraticBezierCurve3(a, mid, b);
+      graphRoot.add(new E.THREE.Line(new E.THREE.BufferGeometry().setFromPoints(curve.getPoints(20)), arcMat[lobe]));
+    }
+  }
+
+  const gRay = new E.THREE.Raycaster();
+  const move = (ev) => {
+    const el = E.renderer.domElement;
+    const b = el.getBoundingClientRect();
+    gRay.setFromCamera(new E.THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1), E.camera);
+    const hit = gRay.intersectObjects(graphRoot.children, false)[0];
+    E.renderer.domElement.style.cursor = hit ? "pointer" : "";
+  };
+  const click = (ev) => {
+    const el = E.renderer.domElement;
+    const b = el.getBoundingClientRect();
+    gRay.setFromCamera(new E.THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1), E.camera);
+    const hit = gRay.intersectObjects(graphRoot.children, false)[0];
+    if (hit && hit.object.userData.region) E.select(hit.object.userData.region, { fly: true });
+  };
+  E.renderer.domElement.addEventListener("pointermove", move);
+  E.renderer.domElement.addEventListener("click", click);
+  onLeave(() => {
+    E.renderer.domElement.removeEventListener("pointermove", move);
+    E.renderer.domElement.removeEventListener("click", click);
+    E.setMode("photoreal");
+  });
+
+  E.camera.position.set(2.6, 1.4, 2.9);
+  E.controls.target.set(0, 0, 0);
+  note("Graph — regions as nodes at their real coordinates, arcs within lobe families. Click a node for its card.");
+}
+
+/* ========================================================== slices view === */
+function enterSlices() {
+  setMode("regions");
+  // denser interior colors so the cut reads as a painted section
+  for (const r of E.regions) {
+    const mesh = regionMeshOf(r);
+    if (!mesh) continue;
+    const mat = mesh.material;
+    onLeave(() => { if (mat._pre) { mat.color.copy(mat._pre); mat.needsUpdate = true; } });
+    mat._pre = mat.color.clone();
+    mat.color.multiplyScalar(0.82);
+    mat.side = E.THREE.DoubleSide;
+    mat.needsUpdate = true;
+    onLeave(() => { mat.side = E.THREE.FrontSide; });
+  }
+  E.setClip("z", 0);
+  const controls = document.getElementById("clipCtl");
+  controls.querySelector("label").innerHTML = `Cut <span class="hint">sagittal · axial · coronal</span>`;
+  // plate-style labels near the cut plane
+  const tick = () => {
+    const v = parseFloat(document.getElementById("clipPos").value);
+    const n = E.clipPlanes[0].normal;
+    for (const r of E.regions) {
+      if (!r.labelObj) continue;
+      const d = Math.abs(new E.THREE.Vector3(...r.pos).dot(n) + E.clipPlanes[0].constant);
+      const near = d < 0.16;
+      r.labelEl.classList.toggle("plate", near && (r.kind !== "internal"));
+      r.labelObj.visible = near || r.labelObj.visible;
+    }
+  };
+  const iv = setInterval(tick, 300);
+  onLeave(() => {
+    clearInterval(iv);
+    E.setClip("none");
+    controls.querySelector("label").innerHTML = `Cut <span class="hint">reveal slices</span>`;
+    document.querySelectorAll(".lbl.plate").forEach((e) => e.classList.remove("plate"));
+    E.applyLabelDensity();
+  });
+  note("Slices — paint the section, sweep the plane; labels brighten where the cut passes them.");
+}
+
+/* ======================================================= pathways view === */
+function enterPathways() {
+  setMode("ghost");
+  const systems = [
+    { key: "wm", label: "White-matter highways", match: (r) => /CorpusCallosum|Fornix|Ventricles|Aqueduct/.test(r.node || "") },
+    { key: "deep", label: "Deep gray nuclei", match: (r) => r.kind === "internal" && !/Ventricle|Aqueduct|CorpusCallosum|Fornix/.test(r.node || "") },
+    { key: "frontal", label: "Frontal system", match: (r) => r.lobe === "frontal" },
+    { key: "parietal", label: "Parietal system", match: (r) => r.lobe === "parietal" },
+    { key: "temporal", label: "Temporal system", match: (r) => r.lobe === "temporal" },
+    { key: "occipital", label: "Occipital system", match: (r) => r.lobe === "occipital" },
+    { key: "limbic", label: "Limbic system", match: (r) => r.lobe === "limbic" || r.lobe === "insula" },
+    { key: "cer", label: "Cerebellum & stem", match: (r) => r.lobe === "cerebellum" || r.lobe === "brainstem" },
+  ];
+
+  // dim the cortex to a wireframe ghost so the chosen system is the story
+  const wireMats = [];
+  E.nodeMeshes.forEach((mesh, name) => {
+    if (!name.startsWith("Cortex")) return;
+    const prev = mesh.material;
+    const wire = new E.THREE.MeshBasicMaterial({ color: "#3a4250", wireframe: true, transparent: true, opacity: 0.22, clippingPlanes: E.clipPlanes });
+    mesh.material = wire;
+    wireMats.push({ mesh, prev, wire });
+    onLeave(() => { mesh.material = prev; wire.dispose(); });
+  });
+
+  const strip = document.createElement("div");
+  strip.id = "pathwayPicker";
+  strip.innerHTML = `<p class="picker-label">Trace a system</p><div class="chips"></div>`;
+  const chips = strip.querySelector(".chips");
+  const apply = (sys) => {
+    strip.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.sys === (sys && sys.key)));
+    for (const r of E.regions) {
+      const inSys = sys && sys.match(r);
+      const mesh = regionMeshOf(r);
+      if (mesh) {
+        mesh.visible = true;
+        mesh.material.transparent = true;
+        mesh.material.opacity = inSys ? 0.92 : 0.05;
+        mesh.material.depthWrite = inSys;
+        mesh.material.color.copy(new E.THREE.Color(inSys ? lobeColor(r.lobe || "frontal") : "#666"));
+        mesh.material.needsUpdate = true;
+      }
+      if (r.marker) { r.marker.visible = !!inSys; if (inSys) r.labelObj.visible = true; }
+    }
+    note(sys ? `Pathways — ${sys.label}: everything else fades to wireframe.` : "Pathways — pick a system to trace it.");
+  };
+  for (const sys of systems) {
+    const b = document.createElement("button");
+    b.dataset.sys = sys.key;
+    b.textContent = sys.label;
+    b.addEventListener("click", () => apply(b.classList.contains("active") ? null : sys));
+    chips.append(b);
+  }
+  document.querySelector("#modes").after(strip);
+  apply(systems[0]);
+  onLeave(() => {
+    strip.remove();
+    for (const r of E.regions) {
+      const mesh = regionMeshOf(r);
+      if (mesh) { mesh.material.opacity = 1; mesh.material.transparent = false; mesh.material.depthWrite = true; mesh.material.needsUpdate = true; }
+    }
+  });
+
+  note("Pathways — pick a system; the rest of the brain steps back to wireframe.");
+}
+
+/* ========================================================== clinic view === */
+/* Battery keys → atlas regions (documented anatomical equivalences; the join
+   is editorial — instruments declare keys, the atlas names structures). */
+const KEY_MAP = {
+  dlpfc: { abbrs: ["MFG"] }, acc: { abbrs: ["CG"] }, acn: { abbrs: ["CG"] },
+  vmpfc: { abbrs: ["FP", "IFGOr"] }, vlpfcR: { abbrs: ["IFGOr"] }, ofc: { abbrs: ["IFGOr"] },
+  fpc: { abbrs: ["FP"] }, broca: { abbrs: ["IFGOp", "IFGTr"] }, sma: { abbrs: ["SFG", "PrG"] },
+  m1: { abbrs: ["PrG"] }, ins: { abbrs: ["Ins"] }, spl: { abbrs: ["SPL", "PCun"] },
+  smg: { abbrs: ["SMG", "AnG"] }, fug: { abbrs: ["FuG"] }, itg: { abbrs: ["ITG"] },
+  stg: { abbrs: ["STG"] }, aud: { abbrs: ["TTG", "STG"] }, phg: { abbrs: ["PHG", "EC"] },
+  vis: { abbrs: ["Cun", "LgG"] }, vassoc: { abbrs: ["OcP", "Cun"] }, psc: { abbrs: ["CG", "PCun"] },
+  amy: { names: [/amygdala/i] }, hip: { names: [/hippocampus|subiculum|entorhinal/i] },
+  thal: { names: [/thalamus|pulvinar/i] }, pul: { names: [/pulvinar|thalamus/i] },
+  stn: { names: [/subthalamic|subthalamus/i] }, cer: { names: [/cerebellum/i] },
+};
+/* Lesion one-liners — standard teaching neuroanatomy, majors only; the card
+   carries an explicit reflection-not-diagnosis disclaimer. */
+const LESIONS = {
+  MFG: "Dysexecutive syndrome — planning, working memory and self-monitoring falter.",
+  IFGOp: "Broca's aphasia — effortful, non-fluent speech; comprehension largely spared.",
+  IFGTr: "Broca's-area contribution loss — syntax and speech planning degrade.",
+  PrG: "Contralateral weakness of face, arm or leg, by the lesion's extent.",
+  STG: "Wernicke-type aphasia (dominant side) — fluent but empty, poorly understood speech.",
+  SPL: "Contralateral neglect; spatial reasoning and attention fail (usually right-sided).",
+  SMG: "Gerstmann-type features — finger agnosia, left–right confusion, acalculia.",
+  CG: "Apathy or akinetic mutism; motivation and pain–emotion integration suffer.",
+  FP: "Personality change, disinhibition, collapsed long-range planning.",
+  IFGOr: "Disinhibition and impaired reversal learning; olfactory and taste circuits dull.",
+  FuG: "Visual agnosia — faces and objects lose meaning along the ventral stream.",
+  ITG: "Object and semantic knowledge thin out; face processing degrades.",
+  PHG: "Memory consolidation falters — early territory of Alzheimer's pathology.",
+  EC: "Early memory and smell decline; medial-temporal memory circuits fail first.",
+  Ins: "Interoception blunts — internal states, pain affect and taste grow mute.",
+  Cun: "Cortical blindness or field cuts in the affected visual territory.",
+  LgG: "Visual-field deficits; reading can suffer with dominant-side lesions.",
+  OcP: "Visual association loss — sight without recognition in the affected field.",
+};
+
+let batteryIndex = null; // [{id,name,group,regions:[keys]}] — loaded once
+async function loadBatteryIndex() {
+  if (batteryIndex) return batteryIndex;
+  batteryIndex = [];
+  const res = await fetch("/");
+  const html = await res.text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  for (const row of doc.querySelectorAll("tr")) {
+    const link = row.querySelector("a[href^='/battery/#']");
+    if (!link) continue;
+    batteryIndex.push({ id: link.getAttribute("href").split("#")[1], name: row.querySelector(".instrument-name")?.textContent?.trim() || link.textContent });
+  }
+  return batteryIndex;
+}
+
+function instrumentsFor(region, batteryRows, keyUsage) {
+  const keys = Object.entries(KEY_MAP)
+    .filter(([, cand]) => {
+      const byAbbr = cand.abbrs?.includes(region.abbr);
+      const byName = cand.names?.some((rx) => rx.test(region.name));
+      return byAbbr || byName;
+    })
+    .map(([k]) => k);
+  return batteryRows.filter((b) => keys.some((k) => keyUsage[b.id]?.includes(k)));
+}
+
+function enterClinic() {
+  setMode("ghost");
+  loadBatteryIndex().then(async (rows) => {
+    // pull each instrument's declared region keys
+    const keyUsage = {};
+    for (const b of rows) {
+      try {
+        // read SOURCE, never execute: importing test modules transitively
+        // boots the battery engine, which expects its own page DOM
+        const src = await (await fetch(`/assets/battery/tests/${b.id}.js`)).text();
+        const m = /regions:\s*\[([^\]]*)\]/.exec(src);
+        keyUsage[b.id] = m ? m[1].split(",").map((k) => k.trim().replace(/^['"]|['"]$/g, "")).filter(Boolean) : [];
+      } catch { /* instruments that fail to read simply don't join */ }
+    }
+    E._clinicJoin = { rows, keyUsage };
+
+    const card = document.createElement("div");
+    card.id = "clinicCard";
+    card.className = "hidden";
+    card.innerHTML = `
+      <button id="clinicClose" title="Close">✕</button>
+      <div class="tagrow"><span class="chip" id="clinicChip"></span></div>
+      <h2 id="clinicName"></h2>
+      <p class="clinic-fn" id="clinicFn"></p>
+      <div class="clinic-block"><label>Battery instruments that engage it</label><div id="clinicInstruments"></div></div>
+      <div class="clinic-block"><label>What lesions here tend to do</label><p id="clinicLesion"></p></div>
+      <p class="clinic-note">Teaching neuroanatomy, not diagnosis — a clinician maps lesions to the person, never the reverse.</p>`;
+    document.getElementById("info").after(card);
+    onLeave(() => card.remove());
+
+    document.getElementById("clinicClose").addEventListener("click", () => card.classList.add("hidden"));
+    const refresh = () => {
+      const sel = document.querySelector("#info[data-id]:not(.hidden)");
+      const r = sel ? E.regions.find((x) => x.id === sel.dataset.id) : null;
+      if (!r) { card.classList.add("hidden"); return; }
+      card.classList.remove("hidden");
+      document.getElementById("clinicChip").textContent = r.abbr + " · " + (r.lobe || "deep");
+      document.getElementById("clinicName").textContent = r.name;
+      document.getElementById("clinicFn").textContent = r.desc || "";
+      const list = instrumentsFor(r, rows, keyUsage);
+      document.getElementById("clinicInstruments").innerHTML = list.length
+        ? list.map((b) => `<a href="/battery/#${b.id}">${b.name}</a>`).join("")
+        : `<span class="none">No instrument singles this region out yet — see the full battery.</span>`;
+      document.getElementById("clinicLesion").textContent = LESIONS[r.abbr] || "—";
+    };
+    const iv = setInterval(refresh, 400);
+    onLeave(() => clearInterval(iv));
+  }).catch(() => { /* battery page unavailable — clinic card simply won't render */ });
+
+  note("Clinic — pick a structure (index, search, or the model): its functions, the instruments that engage it, and what lesions do.");
+}
+
+/* ============================================================== router === */
+const ENTER = { atlas: enterAtlas, boundaries: enterBoundaries, graph: enterGraph, slices: enterSlices, pathways: enterPathways, clinic: enterClinic };
+
+function activate(name, { push = true } = {}) {
+  if (!VIEWS.includes(name) || name === activeView) return;
+  leaveView();
+  activeView = name;
+  document.querySelectorAll("#viewTabs button").forEach((b) => b.classList.toggle("active", b.dataset.v === name));
+  if (push) {
+    const u = new URL(location.href);
+    if (name === "explore") u.searchParams.delete("view"); else u.searchParams.set("view", name);
+    history.replaceState(null, "", u);
+  }
+  if (ENTER[name]) ENTER[name]();
+  else note("Explore — Aditya's atlas: photoreal, regions, ghost. Hover a marker or pick from the index.");
+}
+
+function buildTabs() {
+  const tabs = document.createElement("nav");
+  tabs.id = "viewTabs";
+  tabs.setAttribute("aria-label", "Analytic views");
+  for (const v of VIEWS) {
+    const b = document.createElement("button");
+    b.dataset.v = v;
+    b.textContent = v === "explore" ? "Explore" : v[0].toUpperCase() + v.slice(1);
+    b.addEventListener("click", () => activate(b.dataset.v));
+    tabs.append(b);
+  }
+  document.getElementById("views").after(tabs);
+}
+
+(async () => {
+  await E.ready;
+  buildTabs();
+  const v = qs.get("view");
+  if (v && VIEWS.includes(v)) activate(v, { push: false });
+})();

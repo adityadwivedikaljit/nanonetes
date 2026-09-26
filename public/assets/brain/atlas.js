@@ -634,7 +634,28 @@ async function main() {
   });
 }
 
-main().catch((e) => {
+const ready = main().catch((e) => {
   setMsg('Failed: ' + e.message);
   console.error(e);
 });
+
+// ---- WS2 extension seam (consumed by nn-views.js) --------------------------
+// The engine above is unchanged; this exposes live handles for the six
+// analytic views. Getters keep the `let`-bound state honest as main() loads.
+window.NN_ENGINE = {
+  THREE, scene, camera, controls, renderer, labelRenderer,
+  regions, nodeMeshes, markerRoot, clipPlanes, STRUCTURES_REF: null,
+  get DATA() { return DATA; },
+  get STRUCTURES() { return STRUCTURES; },
+  get lobesGlb() { return lobesGlb; },
+  get ready() { return ready; },
+  select, flyTo, applyView, applyMode, applyClip, applyLabelDensity,
+  setMode(m) { mode = m; applyMode(); applyLabelDensity(); },
+  setClip(axis, pos) {
+    clipAxis = axis;
+    if (pos !== undefined) $('clipPos').value = pos;
+    document.querySelectorAll('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === axis));
+    $('clipPos').disabled = axis === 'none';
+    applyClip();
+  },
+};
