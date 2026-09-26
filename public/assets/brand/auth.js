@@ -165,6 +165,7 @@ function wireDialog() {
   });
 }
 
+const authListeners = [];
 onAuthStateChanged(auth, async (user) => {
   adminClaim = false;
   if (user) {
@@ -176,6 +177,9 @@ onAuthStateChanged(auth, async (user) => {
     }
   }
   slotRender(user);
+  for (const cb of authListeners) {
+    try { cb(user); } catch (e) { console.warn("[nn-auth] listener failed:", e); }
+  }
 });
 
 if (document.readyState === "loading") {
@@ -189,4 +193,5 @@ window.NN_AUTH = {
   get user() { return auth.currentUser; },
   isAdmin: () => adminClaim,
   open: () => { const d = document.getElementById("auth-dialog"); if (d) d.showModal(); },
+  onAuth: (cb) => authListeners.push(cb),
 };

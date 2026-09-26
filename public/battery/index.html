@@ -94,6 +94,7 @@
       <div class="table-scroll"><table class="battery-table" id="trial-table"></table></div>
     </details>
     <div class="result-actions">
+      <span class="result-sync mono" id="result-sync" role="status"></span>
       <button class="btn ghost" id="csv-btn" type="button">Download CSV</button>
       <button class="btn ghost" id="again-btn2" type="button">Run again</button>
       <a class="btn solid" href="/battery/">Choose another instrument</a>
@@ -104,7 +105,7 @@
 
 <footer class="site-foot">
   <span>nanonetes — neurotechnology · psychological technology</span>
-  <span>© 2026 · runs entirely in your browser · nothing is uploaded</span>
+  <span>© 2026 · results stay in this browser unless you sign in to keep them</span>
 </footer>
 
 <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
@@ -127,6 +128,7 @@
 
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
 <script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
+<script src="/assets/brand/nn-results.js?v=@@V@@"></script>
 <script type="module" src="/assets/battery/engine.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 </body>

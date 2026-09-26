@@ -9,3 +9,7 @@ window.NN_FIREBASE = {
   storageBucket: "nanonetes.firebasestorage.app",
   messagingSenderId: "709923784141",
 };
+
+// Platform API (workers/api) — separate Worker origin. Browser clients use
+// Bearer ID tokens against it: the .nanonetes.com cookie cannot cross sites.
+window.NN_API_BASE = "https://nanonetes-api.dwikaljit.workers.dev";

@@ -162,6 +162,10 @@ export function storeHistory(id, record) {
   const hist = JSON.parse(localStorage.getItem(key) || "[]");
   hist.push({ at: Date.now(), ...record });
   localStorage.setItem(key, JSON.stringify(hist.slice(-20)));
+  /* C2 seam: pages that sync results to the API listen for "nn-result".
+     Firing it here (once per stored run) keeps the engine free of
+     network/auth code. A listener absence is the normal case. */
+  try { window.dispatchEvent(new CustomEvent("nn-result", { detail: { instrument: id, record: hist[hist.length - 1] } })); } catch (e) {}
   return hist;
 }
 export function readHistory(id) {

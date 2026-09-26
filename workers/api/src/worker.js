@@ -1,28 +1,73 @@
 /**
- * nanonetes-api — the platform Worker (Phase C1, Alia's mandate).
- * WS1 shipped the framework + schema; WS2 adds the endpoints:
+ * nanonetes-api — the platform Worker.
+ * C1 (Alia): auth, profiles, results timeline, admin.
+ * C2 (Tamannah WS1): per-result share tokens (/s/<token>), owner-revocable.
  *
  *   POST /api/me          verify Firebase ID token (bearer) → upsert user →
  *                         mint HttpOnly Domain=.nanonetes.com session cookie
  *   GET  /api/me          session → user + profile
  *   GET/PUT /api/profile  session → profile (create on first PUT)
- *   POST /api/results     session → append a battery-run result
- *   GET  /api/results     session → results timeline (newest first)
+ *   POST /api/results     session/bearer → append a battery-run result
+ *   GET  /api/results     session/bearer → results timeline (newest first)
+ *   POST /api/results/:id/share   owner → {token,url,expiresAt} capability link
+ *   GET  /api/shares              owner → their shares (newest first)
+ *   DELETE /api/shares/:id        owner → revoke (instant, cache-busting)
+ *   GET  /s/:token        PUBLIC capability read — JSON, or the HTML shell
+ *                         when the client asks for text/html (a person)
  *   GET  /api/admin/users LIVE bearer token, claims.admin === true → all users
- *   GET  /auth/session?token=…  SSO groundwork for auth.nanonetes.com:
- *                         verify → cookie → 302 home
+ *   GET  /auth/session?token=…  SSO groundwork for auth.nanonetes.com
+ *
+ * Auth transports: the .nanonetes.com cookie can never reach this
+ * workers.dev origin from the browser (different site, SameSite=Lax), so
+ * browser clients authenticate with a fresh Bearer ID token per request —
+ * resolveAuth upserts the user on a valid bearer. Sessions stay for SSO.
  */
 
-import { Router, withRequestId, withLogger, withJsonBody, validate, validationFailed, forbidden, unauthorized } from "../../nn-core/index.js";
+import { Router, withRequestId, withLogger, withJsonBody, validate, validationFailed, forbidden, unauthorized, notFound, badRequest } from "../../nn-core/index.js";
 import { string, integer, email as emailSchema, enumOf, object, required, optional, json as jsonSchema } from "../../nn-core/validate.js";
 import { verifyIdToken } from "./firebase-auth.js";
 import { mintSession, readSession, cookieMap, sessionCookie, SESSION_COOKIE } from "./session.js";
 import * as db from "./db.js";
 
 const router = new Router();
-router.use(withRequestId(), withLogger(), withJsonBody());
 
-// ---- auth resolution: cookie session first, bearer token recorded for admin routes ----
+// ---- CORS: allowlisted browser origins only (bearer-first, no credentials) ----
+const CORS_DEFAULT_ORIGINS = ["https://nanonetes.com", "https://www.nanonetes.com", "http://localhost:8770", "http://127.0.0.1:8770"];
+function corsOrigins(env) {
+  return new Set([...CORS_DEFAULT_ORIGINS, ...String(env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean)]);
+}
+const withCors = () => async (ctx, next) => {
+  const allowed = corsOrigins(ctx.env);
+  const origin = ctx.req.headers.get("origin");
+    const ok = origin && allowed.has(origin) ? origin : null;
+    if (ctx.req.method === "OPTIONS") {
+      const preflight = ok
+        ? {
+            "access-control-allow-origin": ok,
+            "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+            "access-control-allow-headers": "authorization, content-type",
+            "access-control-max-age": "86400",
+            vary: "Origin",
+          }
+        : { vary: "Origin" };
+      return new Response(null, { status: 204, headers: preflight });
+    }
+    const res = await next();
+    if (ok) {
+      const headers = new Headers(res.headers);
+      headers.set("access-control-allow-origin", ok);
+      headers.append("vary", "Origin");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
+    return res;
+};
+router.use(withCors(), withRequestId(), withLogger(), withJsonBody());
+// The router matches before middleware runs, so preflights need a routable
+// target — this handler is unreachable in practice: withCors short-circuits
+// every OPTIONS above it. Without it, OPTIONS to a known path dies as 405.
+router.on("OPTIONS", "*", () => new Response(null, { status: 204 }));
+
+// ---- auth resolution: cookie session first; a valid bearer upserts-and-uses ----
 async function resolveAuth(ctx, next) {
   ctx.state = { user: null, bearer: null };
   const auth = ctx.req.headers.get("authorization") || "";
@@ -35,7 +80,14 @@ async function resolveAuth(ctx, next) {
   }
   const cookies = cookieMap(ctx.req.headers.get("cookie"));
   const sess = cookies[SESSION_COOKIE] ? await readSession(ctx.env.SESSIONS, cookies[SESSION_COOKIE]) : null;
-  if (sess) ctx.state.user = await db.userById(ctx.env.DB, sess.uid);
+  if (sess) {
+    ctx.state.user = await db.userById(ctx.env.DB, sess.uid);
+  } else if (ctx.state.bearer) {
+    // Browser clients on nanonetes.com cannot carry the .nanonetes.com cookie
+    // to this workers.dev origin — a verified bearer IS the session.
+    const t = ctx.state.bearer;
+    ctx.state.user = await db.upsertUser(ctx.env.DB, { uid: t.uid, email: t.email, isAdmin: t.claims.admin === true });
+  }
   return next(); // middleware contract: the chain's response must flow back up
 }
 router.use(resolveAuth);
@@ -108,6 +160,470 @@ router.get("/api/results", async (ctx) => {
   if (!q.ok) throw validationFailed(q.issues);
   const results = await db.listResults(ctx.env.DB, user.id, { limit: q.value.limit ?? 20, instrument: q.value.instrument });
   return Response.json({ results });
+});
+
+// ---- shares (C2): capability links over results ----
+const shareUrl = (ctx, token) => new URL(ctx.req.url).origin + "/s/" + token;
+const publicShare = (ctx, s) => ({
+  id: s.id,
+  token: s.token,
+  url: shareUrl(ctx, s.token),
+  instrument: s.instrument,
+  resultId: s.result_id,
+  expiresAt: s.expires_at,
+  revokedAt: s.revoked_at,
+  createdAt: s.created_at,
+});
+
+const ShareSchema = object({ ttlDays: optional(integer({ min: 1, max: 365 })) });
+router.post("/api/results/:id/share", async (ctx) => {
+  const user = requireSession(ctx);
+  const r = validate(ShareSchema, ctx.body ?? {});
+  if (!r.ok) throw validationFailed(r.issues);
+  const created = await db.createShare(ctx.env.DB, user.id, {
+    resultId: ctx.params.id,
+    ttlSec: r.value.ttlDays ? r.value.ttlDays * 86400 : null,
+  });
+  if (!created) throw notFound("No result with that id belongs to you.");
+  return Response.json({ share: publicShare(ctx, created) }, { status: 201 });
+});
+
+router.get("/api/shares", async (ctx) => {
+  const user = requireSession(ctx);
+  const rows = await db.listSharesByOwner(ctx.env.DB, user.id);
+  return Response.json({ shares: rows.map((s) => publicShare(ctx, s)) });
+});
+
+router.del("/api/shares/:id", async (ctx) => {
+  const user = requireSession(ctx);
+  const revoked = await db.revokeShare(ctx.env.DB, user.id, ctx.params.id);
+  if (!revoked) throw notFound("No revocable share with that id belongs to you.");
+  return Response.json({ share: revoked });
+});
+
+// ---- PUBLIC capability read: /s/<token> — JSON for programs, HTML for people ----
+router.get("/s/:token", async (ctx) => {
+  const live = await db.liveShareByToken(ctx.env.DB, ctx.params.token);
+  if (!live) throw notFound("This link is no longer valid.");
+  const body = {
+    result: { instrument: live.instrument, batteryRunId: live.batteryRunId, createdAt: live.createdAt, payload: live.payload },
+    share: { expiresAt: live.expiresAt },
+  };
+  const wantsHtml = (ctx.req.headers.get("accept") || "").includes("text/html");
+  if (!wantsHtml) {
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  // The shell ships NO result data: the page fetches its own JSON (same
+  // origin) and builds DOM via textContent — no server-side escaping to get
+  // wrong, nothing user-controlled ever inside the HTML.
+  return new Response(SHARE_SHELL, {
+    status: 200,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+});
+
+const SHARE_SHELL = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared result — Nanonetes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ECECE8">
+<style>
+@layer base, components;
+@layer base {
+  :root { color-scheme: light dark; --ink: #1c1c22; --paper: #f7f7f4; --line: #d9d9d2; --accent: #3d5a45; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceae4; --paper: #17171b; --line: #33333b; --accent: #8fbf9f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .share-note { color: color-mix(in srgb, var(--ink) 62%, transparent); margin: 0 0 28px; }
+}
+@layer components {
+  .share-card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .share-instrument { font-weight: 650; font-size: 1.05rem; }
+  .share-meta { color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 0.9rem; margin: 4px 0 16px; }
+  .share-fields dt { font-weight: 600; margin-top: 10px; }
+  .share-fields dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .share-json { background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 8px; padding: 12px; font: 0.85rem/1.5 ui-monospace, monospace; overflow-x: auto; white-space: pre-wrap; }
+  .share-gone { border: 1px dashed var(--line); border-radius: 12px; padding: 32px 20px; text-align: center; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section aria-labelledby="share-title" class="share-section">
+    <h1 id="share-title">Shared result</h1>
+    <p class="share-note">A read-only view of one measurement. Anyone with this link can see it; the owner can revoke it at any time.</p>
+    <div id="share-body"><p class="share-loading" role="status">Loading…</p></div>
+    <noscript><p class="share-gone">This view needs JavaScript to render.</p></noscript>
+  </section>
+</main>
+<script type="module">
+  const body = document.getElementById("share-body");
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  try {
+    const res = await fetch(location.pathname, { headers: { accept: "application/json" } });
+    if (res.status === 404) throw new Error("gone");
+    if (!res.ok) throw new Error("retry");
+    const { result, share } = await res.json();
+    const card = el("article", "share-card");
+    card.append(el("p", "share-instrument", result.instrument));
+    const when = new Date(result.createdAt * 1000);
+    card.append(el("p", "share-meta", when.toLocaleString() + (share.expiresAt ? " · link expires " + new Date(share.expiresAt * 1000).toLocaleDateString() : "")));
+    const fields = el("dl", "share-fields");
+    let plain = true;
+    for (const [k, v] of Object.entries(result.payload ?? {})) {
+      if (v === null || ["string", "number", "boolean"].includes(typeof v)) {
+        fields.append(el("dt", "", k), el("dd", "", String(v)));
+      } else plain = false;
+    }
+    card.append(fields);
+    if (!plain) card.append(el("pre", "share-json", JSON.stringify(result.payload, null, 2)));
+    body.replaceChildren(card);
+  } catch (err) {
+    const gone = err && err.message === "gone";
+    body.replaceChildren(el("p", "share-gone", gone ? "This link is no longer valid. Ask the owner for a fresh one." : "This result could not be loaded right now — try again in a moment."));
+  }
+</script>
+</body>
+</html>`;
+
+// ---- forms (C3): builder schemas, completion links, responses, CSV ----
+// The form definition is user-authored JSON, so it gets its own explicit
+// validator — a shape the generic combinators can't express (per-type rules).
+function validateFormDef(fields) {
+  if (!Array.isArray(fields) || fields.length === 0 || fields.length > 40) return "1–40 fields required.";
+  const seen = new Set();
+  for (const f of fields) {
+    if (!f || typeof f !== "object" || Array.isArray(f)) return "each field must be an object.";
+    if (!/^[a-z0-9-]{1,32}$/.test(String(f.id ?? ""))) return "field ids must be slugs (a-z, 0-9, dash, ≤32).";
+    if (seen.has(f.id)) return `duplicate field id "${f.id}".`;
+    seen.add(f.id);
+    if (typeof f.label !== "string" || !f.label.trim() || f.label.length > 200) return "each field needs a label of 1–200 characters.";
+    if (!["text", "likert", "choice"].includes(f.type)) return 'field type must be "text", "likert" or "choice".';
+    if (f.type === "choice" && (!Array.isArray(f.options) || f.options.length < 2 || f.options.length > 12 || !f.options.every((o) => typeof o === "string" && o.trim() && o.length <= 100)))
+      return "choice fields need 2–12 options of 1–100 characters each.";
+    if (f.type === "likert" && f.max !== undefined && (!Number.isInteger(f.max) || f.max < 2 || f.max > 10)) return "likert max must be an integer 2–10.";
+    if (f.required !== undefined && typeof f.required !== "boolean") return "required must be a boolean.";
+  }
+  return null;
+}
+
+/** Submission validation against the owning schema. Returns issues or null. */
+function validateSubmission(fields, payload) {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return ["payload object required."];
+  const issues = [];
+  const known = new Set(fields.map((f) => f.id));
+  for (const f of fields) {
+    const v = payload[f.id];
+    if (v === undefined || v === null || v === "") {
+      if (f.required) issues.push(`${f.id} is required.`);
+      continue;
+    }
+    if (f.type === "text" && (typeof v !== "string" || v.length > 2000)) issues.push(`${f.id} must be text of at most 2000 characters.`);
+    if (f.type === "likert") {
+      const max = f.max ?? 5;
+      if (!Number.isInteger(v) || v < 1 || v > max) issues.push(`${f.id} must be an integer from 1 to ${max}.`);
+    }
+    if (f.type === "choice" && !f.options.includes(v)) issues.push(`${f.id} must be one of the offered options.`);
+  }
+  for (const k of Object.keys(payload)) if (!known.has(k)) issues.push(`unknown field "${k}".`);
+  return issues.length ? issues : null;
+}
+
+const FormSchema = object({
+  title: required(string({ min: 1, max: 120 })),
+  fields: required(jsonSchema()),
+});
+const publicForm = (f) => ({ id: f.id, title: f.title, fields: f.fields, createdAt: f.createdAt });
+
+router.post("/api/forms", async (ctx) => {
+  const user = requireSession(ctx);
+  const r = validate(FormSchema, ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const problem = validateFormDef(r.value.fields);
+  if (problem) throw badRequest(problem);
+  const form = await db.createForm(ctx.env.DB, user.id, { title: r.value.title, fields: r.value.fields });
+  return Response.json({ form: publicForm(form) }, { status: 201 });
+});
+
+router.get("/api/forms", async (ctx) => {
+  const user = requireSession(ctx);
+  const forms = await db.listFormsByOwner(ctx.env.DB, user.id);
+  return Response.json({ forms });
+});
+
+router.get("/api/forms/:id", async (ctx) => {
+  const user = requireSession(ctx);
+  const form = await db.ownedFormById(ctx.env.DB, user.id, ctx.params.id);
+  if (!form) throw notFound("No form with that id belongs to you.");
+  return Response.json({ form: publicForm(form) });
+});
+
+router.del("/api/forms/:id", async (ctx) => {
+  const user = requireSession(ctx);
+  const revoked = await db.revokeForm(ctx.env.DB, user.id, ctx.params.id);
+  if (!revoked) throw notFound("No form with that id belongs to you.");
+  return Response.json({ form: revoked });
+});
+
+const linkUrl = (ctx, token) => new URL(ctx.req.url).origin + "/f/" + token;
+const publicLink = (ctx, l) => ({ id: l.id, token: l.token, url: linkUrl(ctx, l.token), formId: l.form_id, expiresAt: l.expires_at, revokedAt: l.revoked_at, createdAt: l.created_at });
+
+router.post("/api/forms/:id/links", async (ctx) => {
+  const user = requireSession(ctx);
+  const r = validate(ShareSchema, ctx.body ?? {}); // same ttlDays grammar
+  if (!r.ok) throw validationFailed(r.issues);
+  const created = await db.createFormLink(ctx.env.DB, user.id, ctx.params.id, { ttlSec: r.value.ttlDays ? r.value.ttlDays * 86400 : null });
+  if (!created) throw notFound("No form with that id belongs to you.");
+  return Response.json({ link: publicLink(ctx, created) }, { status: 201 });
+});
+
+router.get("/api/forms/:id/links", async (ctx) => {
+  const user = requireSession(ctx);
+  const form = await db.ownedFormById(ctx.env.DB, user.id, ctx.params.id);
+  if (!form) throw notFound("No form with that id belongs to you.");
+  const links = await db.listFormLinksByOwner(ctx.env.DB, user.id, ctx.params.id);
+  return Response.json({ links: links.map((l) => publicLink(ctx, l)) });
+});
+
+router.del("/api/links/:id", async (ctx) => {
+  const user = requireSession(ctx);
+  const revoked = await db.revokeFormLink(ctx.env.DB, user.id, ctx.params.id);
+  if (!revoked) throw notFound("No revocable link with that id belongs to you.");
+  return Response.json({ link: revoked });
+});
+
+router.get("/api/forms/:id/responses", async (ctx) => {
+  const user = requireSession(ctx);
+  const rows = await db.listFormResponses(ctx.env.DB, user.id, ctx.params.id);
+  if (!rows) throw notFound("No form with that id belongs to you.");
+  return Response.json({ responses: rows });
+});
+
+router.get("/api/forms/:id/responses.csv", async (ctx) => {
+  const user = requireSession(ctx);
+  const form = await db.ownedFormById(ctx.env.DB, user.id, ctx.params.id);
+  if (!form) throw notFound("No form with that id belongs to you.");
+  const rows = await db.listFormResponses(ctx.env.DB, user.id, ctx.params.id);
+  const cols = [...form.fields.map((f) => f.id), "submitted_at", "patient_ref"];
+  const esc = (v) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const line = (arr) => arr.map(esc).join(",");
+  const csv = [line(cols), ...(rows ?? []).map((r) => line([...form.fields.map((f) => r.payload[f.id] ?? ""), new Date(r.submittedAt * 1000).toISOString(), r.patientRef ?? ""]))].join("\n");
+  return new Response(csv, {
+    status: 200,
+    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="form-${ctx.params.id}.csv"`, "cache-control": "no-store" },
+  });
+});
+
+// ---- PUBLIC form completion: /f/<token> — GET schema, POST response ----
+router.get("/f/:token", async (ctx) => {
+  const live = await db.liveFormByToken(ctx.env.DB, ctx.params.token);
+  if (!live) throw notFound("This link is no longer valid.");
+  const body = { form: { title: live.title, fields: live.fields }, link: { expiresAt: live.expiresAt } };
+  const wantsHtml = (ctx.req.headers.get("accept") || "").includes("text/html");
+  if (!wantsHtml) {
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  return new Response(FORM_SHELL, {
+    status: 200,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+});
+
+router.post("/f/:token", async (ctx) => {
+  const live = await db.liveFormByToken(ctx.env.DB, ctx.params.token);
+  if (!live) throw notFound("This link is no longer valid.");
+  const payload = ctx.body?.payload;
+  const issues = validateSubmission(live.fields, payload);
+  if (issues) throw validationFailed(Object.fromEntries(issues.map((m) => [m.replace(/^unknown field "([^"]+)".*/, "$1").split(" ")[0], m])));
+  const saved = await db.insertFormResponse(ctx.env.DB, ctx.params.token, { formId: live.formId, payload });
+  return Response.json({ ok: true, id: saved.id, submittedAt: saved.submittedAt }, { status: 201 });
+});
+
+const FORM_SHELL = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire — Nanonetes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ECECE8">
+<style>
+@layer base, components;
+@layer base {
+  :root { color-scheme: light dark; --ink: #1c1c22; --paper: #f7f7f4; --line: #d9d9d2; --accent: #3d5a45; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceae4; --paper: #17171b; --line: #33333b; --accent: #8fbf9f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .form-note { color: color-mix(in srgb, var(--ink) 62%, transparent); margin: 0 0 28px; }
+}
+@layer components {
+  .form-card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 22px; }
+  .form-field { display: grid; gap: 6px; }
+  .form-field > span { font-weight: 600; }
+  .form-field .req { color: #a33327; }
+  .form-field input[type="text"] { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; }
+  .form-scale { display: flex; flex-wrap: wrap; gap: 8px; }
+  .form-scale label { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .form-scale label:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .form-scale input { position: absolute; opacity: 0; pointer-events: none; }
+  .form-scale label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .form-scale .scale-num { font-weight: 650; margin-inline-end: 6px; }
+  .form-submit { justify-self: start; font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--accent); color: var(--paper); cursor: pointer; }
+  .form-status { min-height: 1.4em; }
+  .form-status[data-tone="error"] { color: #a33327; }
+  .form-done { border: 1px solid var(--line); border-radius: 12px; padding: 32px 20px; text-align: center; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section aria-labelledby="form-title" class="form-section">
+    <h1 id="form-title">Questionnaire</h1>
+    <p class="form-note" id="form-note">Your therapist sent this. Answer honestly — only they see it.</p>
+    <div id="form-body"><p class="form-loading" role="status">Loading…</p></div>
+    <noscript><p class="form-done">This questionnaire needs JavaScript to render.</p></noscript>
+  </section>
+</main>
+<script type="module">
+  const body = document.getElementById("form-body");
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const path = location.pathname;
+  try {
+    const res = await fetch(path, { headers: { accept: "application/json" } });
+    if (res.status === 404) throw new Error("gone");
+    if (!res.ok) throw new Error("retry");
+    const { form } = await res.json();
+    document.getElementById("form-title").textContent = form.title;
+
+    const card = el("form", "form-card");
+    const controls = new Map();
+    for (const f of form.fields) {
+      const wrap = el("div", "form-field");
+      const label = el("span", "", f.label);
+      if (f.required) label.append(el("span", "req", " *"));
+      wrap.append(label);
+      if (f.type === "text") {
+        const input = el("input");
+        input.type = "text"; input.id = "fld-" + f.id; input.maxLength = 2000;
+        wrap.append(input); controls.set(f.id, () => input.value.trim() || undefined);
+      } else {
+        const group = el("div", "form-scale");
+        group.setAttribute("role", "radiogroup");
+        const opts = f.type === "likert" ? Array.from({ length: f.max ?? 5 }, (_, i) => String(i + 1)) : f.options;
+        for (const o of opts) {
+          const lab = el("label");
+          const radio = el("input");
+          radio.type = "radio"; radio.name = "fld-" + f.id; radio.value = o;
+          lab.append(radio, el("span", "scale-num", f.type === "likert" ? o : ""), el("span", "", f.type === "likert" ? "" : o));
+          if (f.type === "likert") lab.title = o;
+          group.append(lab);
+        }
+        wrap.append(group);
+        controls.set(f.id, () => {
+          const picked = group.querySelector("input:checked");
+          if (!picked) return undefined;
+          return f.type === "likert" ? Number(picked.value) : picked.value;
+        });
+      }
+      card.append(wrap);
+    }
+    const status = el("p", "form-status");
+    const submit = el("button", "form-submit", "Submit");
+    submit.type = "submit";
+    card.append(status, submit);
+    card.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {};
+      for (const [id, get] of controls) { const v = get(); if (v !== undefined) payload[id] = v; }
+      submit.disabled = true;
+      status.textContent = "Sending…"; status.removeAttribute("data-tone");
+      try {
+        const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ payload }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error?.issues ? Object.values(data.error.issues).join(" ") : data.error?.message || "Send failed.");
+        body.replaceChildren(el("p", "form-done", "Received — thank you. Your therapist can see this now."));
+      } catch (err) {
+        status.textContent = err.message || "Send failed — try again.";
+        status.setAttribute("data-tone", "error");
+        submit.disabled = false;
+      }
+    });
+    body.replaceChildren(card);
+  } catch (err) {
+    const gone = err && err.message === "gone";
+    body.replaceChildren(el("p", "form-done", gone ? "This link is no longer valid. Ask your therapist for a fresh one." : "This questionnaire could not be loaded — try again in a moment."));
+  }
+</script>
+</body>
+</html>`;
+
+// ---- workspace remainder: result intakes + appointment stubs ----
+router.post("/api/workspace/results", async (ctx) => {
+  const user = requireSession(ctx);
+  const r = validate(object({ token: required(string({ min: 22, max: 22, pattern: /^[A-Za-z0-9_-]{22}$/, patternMsg: "share tokens are 22-char links' last path segment." })) }), ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const intake = await db.intakeSharedResult(ctx.env.DB, user.id, r.value.token);
+  if (intake === null) throw notFound("That is not a live share link — ask the patient for a fresh one.");
+  if (intake === "dup") return Response.json({ intake: { duplicate: true, instrument: undefined, resultCreatedAt: undefined } }, { status: 200 });
+  return Response.json({ intake: { duplicate: false, instrument: intake.instrument, resultCreatedAt: intake.resultCreatedAt } }, { status: 201 });
+});
+
+router.get("/api/workspace/results", async (ctx) => {
+  const user = requireSession(ctx);
+  const rows = await db.listResultIntakes(ctx.env.DB, user.id);
+  return Response.json({ intakes: rows });
+});
+
+router.del("/api/workspace/results/:id", async (ctx) => {
+  const user = requireSession(ctx);
+  const removed = await db.removeResultIntake(ctx.env.DB, user.id, ctx.params.id);
+  if (!removed) throw notFound("No intake with that id belongs to you.");
+  return Response.json({ intake: removed });
+});
+
+const AppointmentSchema = object({
+  patientEmail: required(emailSchema()),
+  scheduledAt: required(integer({ min: 0 })),
+  notes: optional(string({ min: 1, max: 2000 })),
+});
+router.post("/api/appointments", async (ctx) => {
+  const user = requireSession(ctx);
+  const r = validate(AppointmentSchema, ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const appt = await db.createAppointment(ctx.env.DB, user.id, r.value);
+  if (!appt) throw notFound("No nanonetes user with that email yet — ask them to sign in first.");
+  return Response.json({ appointment: appt }, { status: 201 });
+});
+
+router.get("/api/appointments", async (ctx) => {
+  const user = requireSession(ctx);
+  const rows = await db.listAppointmentsByTherapist(ctx.env.DB, user.id);
+  return Response.json({ appointments: rows });
+});
+
+router.patch("/api/appointments/:id", async (ctx) => {
+  const user = requireSession(ctx);
+  const r = validate(object({ status: required(enumOf("scheduled", "completed", "cancelled", "no_show")) }), ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const updated = await db.updateAppointmentStatus(ctx.env.DB, user.id, ctx.params.id, r.value.status);
+  if (!updated) throw notFound("No appointment with that id belongs to you.");
+  return Response.json({ appointment: updated });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----

@@ -209,3 +209,89 @@ Never build from a name-search guess. Deferral is always acceptable.
   from every previous site. Log the concept here BEFORE writing.
 - After each site: check syntax (node --check n/a for html — verify tags balanced
   via quick grep), overflow test occasionally, update ledger, git commit batch
+2026-09-27 · Shweta executing Protocol TAMANNAH — Workstream 1 (C2 results + share links) — DONE
+- Workers API (workers/api): 4 share endpoints on nn-core. POST /api/results/:id/share
+  (owner-only, optional ttlDays 1–365) → {share:{token,url,expiresAt}}; GET /api/shares;
+  DELETE /api/shares/:id (soft-revoke via revoked_at, RETURNING-based); GET /s/:token —
+  PUBLIC capability read: JSON for programs, HTML shell for people (Accept negotiation).
+  Revoked/expired/never-existed all answer identical 404 not_found (no state oracle).
+- db.js: mintShareToken (16 bytes → 22-char base64url, 128-bit), createShare (ownership
+  checked in SQL before insert), listSharesByOwner (join instrument, newest first),
+  liveShareByToken (revocation+expiry filtered IN SQL), revokeShare.
+- Bearer-first auth reality: the .nanonetes.com cookie cannot reach the workers.dev API
+  origin from the browser (different site, SameSite=Lax) — resolveAuth now upserts-and-
+  uses a verified Bearer ID token; cookie stays for future same-site SSO. CORS: strict
+  allowlist (nanonetes.com + dev :8770 + env ALLOWED_ORIGINS), no credentials, preflight
+  via a routable OPTIONS catch-all (router matches before middleware — found the hard way).
+- Battery seam: engine.js storeHistory now dispatches window "nn-result" (1 line, engine
+  otherwise untouched); brand/nn-results.js listens — signed-in visitors auto-POST the
+  result to /api/results (deduped per stored run), anonymous = local-only by design;
+  #result-sync status line; battery footer honesty fix ("nothing is uploaded" → "results
+  stay in this browser unless you sign in to keep them" — the old line became false).
+- /account/ page (new): results timeline + share links with copy/revoke, signed-out
+  prompt, brand chrome, account.css (@layer, nesting, meaning-named classes);
+  auth.js gained ONLY onAuth listener registration (gate re-run: 18/18 ALL GREEN).
+- PHI discipline: public share JSON carries NO owner identity; HTML shell ships zero
+  result data (page fetches its own JSON, renders via textContent — no escaping surface);
+  cache-control: no-store on both (revocation must propagate).
+- Gates: node --test workers/api/test/ = 38/38 (11 new share tests: create→view→revoke,
+  ownership 404s, expiry, ttl, PHI-leak absence in JSON AND HTML, CORS allow/deny,
+  preflight, error contract, request-id). section-audit exit 0 (incl. new page).
+  /account/ @390px: zero overflow, zero JS errors, correct signed-out contract.
+- Pending to WS2/deploy day: wrangler-dev click-through of /s/<token>, live deploy
+  (Aditya's call), therapist workspace + forms (C3).
+2026-09-27 · Shweta executing Protocol TAMANNAH — Workstream 2 (C3 workspace + forms) — DONE
+- Migration 0002_form_links.sql (form_links: token UNIQUE, form FK, expires/revokes) —
+  0001 untouched per mandate. db.js form layer: createForm, listFormsByOwner
+  (json_array_length field-count-light), ownedFormById, revokeForm (soft),
+  createFormLink/listFormLinksByOwner/revokeFormLink, liveFormByToken (link+form
+  liveness joined IN SQL — revoked link OR deleted form = same 404),
+  insertFormResponse (patient_ref = link token — identity without login),
+  listFormResponses (owner-gated).
+- worker.js endpoints: POST/GET/DELETE /api/forms(+/:id), POST/GET
+  /api/forms/:id/links, DELETE /api/links/:id, GET /api/forms/:id/responses
+  (+ .csv export: schema-ordered columns, RFC-escaped, attachment), PUBLIC
+  GET/POST /f/<token> (JSON schema + Accept:text/html FORM_SHELL; submission
+  validated per-field against the schema server-side: required/likert-range/
+  choice-membership/unknown-key rejection; owner identity NEVER in the public
+  payload; no-store everywhere). validateFormDef: 1–40 fields, slug ids,
+  per-type option/range rules — user-authored JSON gets its own explicit
+  boundary validator.
+- Client: /workspace/ (builder: title + add/remove fields + type select +
+  required + comma-options; forms list with new-link/copy/revoke, responses
+  summary expand, CSV blob download, soft delete; respondents section =
+  distinct link-refs with counts, no emails ever). workspace.css (@layer,
+  meaning-named). nn-results.js gained apiRaw (bearer Response for downloads).
+- Gates: node --test workers/api/test/ = 51/51 (13 new form tests: boundary
+  rejections, ownership 404s, PHI-absence in JSON AND shell, submission
+  validation matrix, CSV columns, revoke-kills-both-directions). section-audit
+  exit 0. /workspace/ @390px: overflow 0, JS errors 0, signed-out contract
+  correct. Honest note: FORM_SHELL rendering is browser-exercised only after
+  first wrangler deploy — HTTP contract fully proven in-suite.
+2026-09-27 · Mandate audit (Aditya: "ensure Tamannah's all tasks done") → gap found + closed — MANDATE NOW COMPLETE
+- Line-by-line check against agent008 scope found item 3 half-done: /workspace/ had
+  forms+responses but NOT "per-patient result timeline" or "appointment stubs".
+- Closed: migration 0003_workspace.sql (result_intakes: snapshot on intake,
+  UNIQUE(therapist,share_token,result_created_at)); db.js intakeSharedResult
+  (resolves LIVE share, point-in-time snapshot survives later revocation — a
+  clinical record must not un-exist), list/remove, createAppointment (patient
+  resolved by email, must be a signed-in user), listByTherapist (patient email
+  joined), updateAppointmentStatus (owner-only, CHECK-constrained states).
+- worker.js: POST/GET/DELETE /api/workspace/results (22-char token boundary,
+  dedupe → 200 {duplicate:true}), GET/POST /api/appointments, PATCH
+  /api/appointments/:id (status enum enforced).
+- /workspace/ now has SHARED RESULTS (paste a patient's /s/ link → grouped
+  per-patient timeline, removable) and APPOINTMENTS (book by email + datetime,
+  status chips, complete/cancel/no-show). workspace.css intake-form styles.
+- Gates: 58/58 api suite (7 new: dedupe, dead-link 404, revoke-survival,
+  email-ghost 404, bad-status 400, isolation, 401 shapes) · section-audit 0 ·
+  /workspace/ 390px: overflow 0, JS errors 0, all sections correctly hidden
+  signed-out.
+2026-09-27 · Fleet-wide sweep (Aditya's audit order) — ALL GREEN + Shreya WS1 verification pass
+- Standing gates re-run: section-audit 0 · api 58/58 · contact.e2e 19/19 ·
+  auth.e2e 18/18 · live edge /api/health OK (x-request-id) · nanonetes.com 200 ·
+  all 7 brain views live-load with zero page errors · roster 23 intact.
+- Shreya WS1 = identity verification first: 31 leads → 0 verifiable (26 no online
+  identity, 5 = one 'Mindful Living' business split across truncated rows sharing
+  one phone). CSV classified append-only with evidence. Build gate holds: no
+  fabrication about real people; Aditya can verify warm leads via own WhatsApp.
