@@ -5,6 +5,18 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-26 · Shweta — CORRECTION + admin path fully proven (Alia WS2 addendum)
+- Yesterday's "claim seeded ✓" was FALSE: the REST v1 accounts:update silently
+  drops customClaims (and my seeder printed its own intent, not the server's
+  echo — self-congratulating bug, now fixed: the script verifies by lookup and
+  prints only STORED truth). The "propagation lag" theory was wrong — no claim
+  ever existed to propagate.
+- Fix: tools-firebase/set-admin-claim.js now uses firebase-admin v14
+  (getApps/getAuth) — the make-admin.js precedent. dwikaljit@gmail.com:
+  customClaims STORED = {"admin":true} ✓ (verified).
+- Admin path now PROVEN end-to-end: fresh e2e token carried admin:true
+  immediately → GET /api/admin/users → HTTP 200 with live D1 users list.
+  e2e temp-claim revoked after proof (verified {}).
 2026-09-25 · Shweta executing Protocol ALIA — Workstream 2 (C1 live) — DONE
 - Endpoints on nn-core: POST/GET /api/me (token→user upsert + session cookie),
   GET/PUT /api/profile, POST/GET /api/results (timeline), GET /api/admin/users
