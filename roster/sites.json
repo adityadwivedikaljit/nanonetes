@@ -184,6 +184,13 @@
       "tagline": "Wellness counselling",
       "specialty": "Counselling psychologist · Noida",
       "tier": "curated"
+    },
+    {
+      "slug": "aarushi-dewan",
+      "sub": "aarushi",
+      "name": "Dr. Aarushi Dewan",
+      "tagline": "Clinical psychologist, Lajpat Nagar & Gurugram",
+      "specialty": "Depression, anxiety, trauma, couples"
     }
   ],
   "display": {

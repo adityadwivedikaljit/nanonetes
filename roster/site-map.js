@@ -23,4 +23,5 @@ export const SITES = {
   "megha-psych": "megha-psych",
   "udayan-mental-health": "udayan-mental-health",
   "dr-megha": "dr-megha",
+  "aarushi": "aarushi-dewan",
 };

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "aarushi-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Dr. Aarushi Dewan — Clinical Psychologist · Lajpat Nagar &amp; Gurugram</title>
+<meta name="description" content="Dr. Aarushi Dewan (PhD), RCI-licensed clinical psychologist — depression, anxiety, trauma and relationship therapy in Lajpat Nagar, New Delhi and Gurugram.">
+<meta name="theme-color" content="#f3f1ea">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#approach">Skip to content</a>
+
+<header class="file-head">
+  <p class="file-identity">
+    <span class="file-mark" aria-hidden="true">A<span class="file-mark-dot">·</span>D</span>
+    <span class="file-name">Dr. Aarushi Dewan <abbr class="file-cred" title="Doctor of Psychology">Psy.D.</abbr></span>
+    <span class="file-sub">Clinical Psychologist · RCI licensed</span>
+  </p>
+  <nav class="tab-ribbon" aria-label="Records">
+    <a class="tab" href="#approach"><span class="tab-no" aria-hidden="true">01</span> Approach</a>
+    <a class="tab" href="#for-whom"><span class="tab-no" aria-hidden="true">02</span> For whom</a>
+    <a class="tab" href="#rooms"><span class="tab-no" aria-hidden="true">03</span> Two rooms</a>
+    <a class="tab" href="#hour"><span class="tab-no" aria-hidden="true">04</span> The hour</a>
+    <a class="tab" href="#record"><span class="tab-no" aria-hidden="true">05</span> Record</a>
+    <a class="tab tab-book" href="#book"><span class="tab-no" aria-hidden="true">06</span> Book</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main class="file-main">
+
+  <section class="record record-hero" id="top" aria-label="Introduction">
+    <div class="hero-stamp" aria-hidden="true">
+      <svg viewBox="0 0 120 120" role="img" aria-label="">
+        <circle cx="60" cy="60" r="54" class="stamp-ring"/>
+        <circle cx="60" cy="60" r="44" class="stamp-ring thin"/>
+        <path class="stamp-key" d="M60 30 v34 M60 44 h14 M60 54 h10 M52 64 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" transform="rotate(35 60 60)"/>
+      </svg>
+    </div>
+    <h1>Dr. Aarushi Dewan</h1>
+    <p class="hero-line">Clinical psychologist, Lajpat Nagar &amp; Gurugram.<br>
+    Therapy for depression, anxiety, trauma — and for the relationships we live inside.</p>
+    <p class="hero-note">This page is a case file, not a brochure. Six records. Read them in order, or jump straight to <a href="#book">the register</a>.</p>
+  </section>
+
+  <section class="record" id="approach" aria-labelledby="approach-h">
+    <p class="record-no" aria-hidden="true">Record 01</p>
+    <h2 id="approach-h">How I work</h2>
+    <p>I practise evidence-led therapy — cognitive behavioural therapy at the core, widened with
+    family and couple work when the problem does not live in one person alone.</p>
+    <ul class="record-list">
+      <li><strong>Assessment first.</strong> The first sessions map the problem properly — history, patterns, strengths — before any plan is made.</li>
+      <li><strong>Plans you can hold.</strong> CBT gives you something to practise between sessions, not only something to discuss inside them.</li>
+      <li><strong>Measured progress.</strong> We review what is shifting — mood, sleep, work, closeness — in plain terms, at honest intervals.</li>
+    </ul>
+    <figure class="file-art">
+      <svg viewBox="0 0 200 64" role="img" aria-label="Lino-cut style drawing of a key resting in window light">
+        <rect class="art-light" x="8" y="6" width="26" height="52"/>
+        <rect class="art-light" x="40" y="6" width="12" height="52"/>
+        <path class="art-key" d="M96 32 h64 m-64 0 l-10 -8 v16 z M138 32 v10 m12 -10 v14 m10 -14 v8"/>
+        <circle class="art-key" cx="88" cy="32" r="10"/>
+      </svg>
+      <figcaption>Every lock is a question. Every key is a session.</figcaption>
+    </figure>
+  </section>
+
+  <section class="record" id="for-whom" aria-labelledby="forwhom-h">
+    <p class="record-no" aria-hidden="true">Record 02</p>
+    <h2 id="forwhom-h">For whom</h2>
+    <p>Adults, adolescents and couples. The doors people most often walk in through:</p>
+    <dl class="for-whom-list">
+      <div><dt>Depression &amp; mood</dt><dd>Low, flat, or swinging — including the high-functioning kind nobody notices.</dd></div>
+      <div><dt>Anxiety &amp; OCD</dt><dd>Worry that has stopped being useful; rituals that have started running the day.</dd></div>
+      <div><dt>Trauma &amp; PTSD</dt><dd>After accidents, loss, violence — at the pace the nervous system allows.</dd></div>
+      <div><dt>Couples &amp; families</dt><dd>Where two good people are stuck in one bad loop — and the children watching it.</dd></div>
+    </dl>
+  </section>
+
+  <section class="record" id="rooms" aria-labelledby="rooms-h">
+    <p class="record-no" aria-hidden="true">Record 03</p>
+    <h2 id="rooms-h">Two rooms</h2>
+    <div class="rooms-grid">
+      <article class="room-card">
+        <h3>Delhi</h3>
+        <p>Lajpat Nagar 4, South Delhi.<br>
+        Consulting room, by appointment.</p>
+        <p class="room-note">Also attached to hospital work in Dwarka — Aakash Healthcare, mental health &amp; behavioural sciences.</p>
+      </article>
+      <article class="room-card">
+        <h3>Gurugram</h3>
+        <p>Gurugram, by appointment.<br>
+        Same practice, second room.</p>
+        <p class="room-note">Online sessions available for either room when travel is the barrier.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="record" id="hour" aria-labelledby="hour-h">
+    <p class="record-no" aria-hidden="true">Record 04</p>
+    <h2 id="hour-h">The hour</h2>
+    <p>Sessions run fifty minutes. Frequency is usually weekly to begin with, then spaced as things hold.</p>
+    <p class="hour-fee">Fee: stated plainly at booking — before you commit, never after.</p>
+    <p class="hour-note"><span class="sample-badge">sample</span> Fee amount not published here; it is confirmed on enquiry, as practices update it.</p>
+  </section>
+
+  <section class="record" id="record" aria-labelledby="record-h">
+    <p class="record-no" aria-hidden="true">Record 05</p>
+    <h2 id="record-h">The record</h2>
+    <div class="about-grid">
+      <div class="portrait-slot">
+        <span class="monogram" aria-hidden="true">AD</span>
+        <span class="portrait-note">photography before going live</span>
+      </div>
+      <div class="about-body">
+        <p>Psy.D. in clinical psychology; RCI-licensed. Around nine years of clinical practice —
+        including hospital work and a founder's practice, <strong>Coping Keys</strong>, across
+        South Delhi and Gurugram.</p>
+        <p>The work I know best: mood disorders, the anxiety family, trauma and its after-effects,
+        and counselling for children, adolescents, couples and families.</p>
+        <p class="about-sources">Credentials summarised from public professional listings
+        (<a href="https://www.practo.com/delhi/doctor/dr-aarushi-dewan-psychologist" rel="noopener">Practo</a>,
+        <a href="https://in.linkedin.com/in/dr-aarushi-dewan-psy-d-904490b3" rel="noopener">LinkedIn</a>)
+        — reviewed with Dr. Dewan before this page goes live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="record record-book" id="book" aria-labelledby="book-h">
+    <p class="record-no" aria-hidden="true">Record 06</p>
+    <h2 id="book-h">The register</h2>
+    <p>Write your name, who the session is for, and how you would like to meet.
+    The register opens WhatsApp with the entry already composed — I confirm the earliest slot.</p>
+    <form class="register-form" id="register-form" novalidate>
+      <label class="reg-label" for="reg-name">Your name</label>
+      <input class="reg-field" id="reg-name" name="name" type="text" autocomplete="name" required>
+      <label class="reg-label" for="reg-for">For whom</label>
+      <input class="reg-field" id="reg-for" name="for" type="text" required placeholder="yourself / your child / you and your partner…">
+      <label class="reg-label" for="reg-mode">Mode</label>
+      <select class="reg-field" id="reg-mode" name="mode">
+        <option value="In person — Delhi">In person — Delhi</option>
+        <option value="In person — Gurugram">In person — Gurugram</option>
+        <option value="Online">Online</option>
+        <option value="Not sure yet">Not sure yet</option>
+      </select>
+      <label class="reg-label" for="reg-when">Preferred time <span class="reg-optional">(optional)</span></label>
+      <input class="reg-field" id="reg-when" name="when" type="text" placeholder="weekday mornings, evenings after 6…">
+      <output class="reg-error" id="reg-error" role="alert"></output>
+      <button class="reg-submit" type="submit">Open the register</button>
+      <p class="reg-fallback">Prefer to call? The practice line is
+      <a class="reg-tel" href="tel:+918112811279">+91 81128 11279</a>.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="file-foot">
+  <p class="foot-rule">Dr. Aarushi Dewan · Clinical Psychologist · Lajpat Nagar, New Delhi &amp; Gurugram</p>
+  <p class="foot-note">Demo build pending the owner's review — content summarised from public professional
+  listings; portrait and fee to be confirmed before this page goes live.</p>
+</footer>
+
+<script src="script.js"></script>
+<!--NN-CONTACT v1-->
+<script>window.NN_CONTACT={"v":1,"testMode":false,"whatsapp":"919236180780","tel":"+919236180780","mailto":"dwikaljit@gmail.com"};</script>
+<script>
+/*
+ * NN_CONTACT runtime — test-contact layer (directive item 23).
+ * Inlined verbatim into every therapist site by
+ * scripts/inject-contact-layer.mjs, immediately after a per-site
+ * `window.NN_CONTACT = {…}` config stamped from roster/contact-test.json.
+ *
+ * OFF (default): one guard statement, then nothing — no listeners, no
+ * rewrites; every href stays byte-identical to the authored markup.
+ * ON: every booking channel — static anchors, late-added anchors,
+ * click-time compositions, and window.open flows — is redirected to the
+ * test contacts. Test contacts never appear in visible copy.
+ */
+(function () {
+  "use strict";
+  var C = window.NN_CONTACT;
+  if (!C || !C.testMode) return;
+
+  var WA = /^(?:https?:)?\/\/wa\.me\/([^\s?#'"]*)([?#][^\s]*)?$/i;
+
+  function rewrite(href) {
+    if (!href || typeof href !== "string") return null;
+    var m = href.match(WA);
+    if (m) return "https://wa.me/" + C.whatsapp + (m[2] || "");
+    if (/^tel:/i.test(href)) {
+      return "tel:" + C.tel + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    if (/^mailto:/i.test(href)) {
+      return "mailto:" + C.mailto + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    return null;
+  }
+  C.rewrite = rewrite; // exposed for the e2e probe only
+
+  function rewriteAnchor(a) {
+    var next = rewrite(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  }
+
+  function sweep(root) {
+    if (!root || !root.querySelectorAll) return;
+    var anchors = root.querySelectorAll("a[href]");
+    for (var i = 0; i < anchors.length; i++) rewriteAnchor(anchors[i]);
+  }
+
+  // Channel 1 — anchors present at load.
+  sweep(document);
+
+  // Channel 2 — anchors added later (view switches, injected panels).
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === "A") rewriteAnchor(n);
+        else sweep(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Channel 3 — hrefs composed microseconds before the click lands.
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) rewriteAnchor(a);
+  }, true);
+
+  // Channel 4 — window.open("https://wa.me/…") flows: 13 sites compose
+  // booking messages in JS. Everything else passes through untouched.
+  var open = window.open;
+  window.open = function (url) {
+    var next = rewrite(typeof url === "string" ? url : String(url == null ? "" : url));
+    return open.call(window, next != null ? next : url, arguments[1], arguments[2], arguments[3]);
+  };
+
+  document.documentElement.setAttribute("data-nn-contact-test", "on");
+  console.info("[NN_CONTACT] test mode ON — booking links → " + C.tel + " / " + C.mailto);
+})();
+</script>
+<!--/NN-CONTACT-->
+</body>
+</html>
