@@ -30,5 +30,5 @@ export const SITES = {
   "archana": "archana-krishna",
   "harshmeet": "harshmeet-kaur",
   "kavita": "kavita-dhingra",
-  "megha": "megha-psych",
+  "megha-psych": "megha-psych",
 };
