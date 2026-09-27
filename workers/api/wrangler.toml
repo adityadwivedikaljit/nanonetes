@@ -6,6 +6,17 @@ name = "nanonetes-api"
 main = "src/worker.js"
 compatibility_date = "2026-09-01"
 
+# Shipped browser clients (firebase-config.js) point at the workers.dev URL —
+# keep it serving alongside the SSO custom domain.
+workers_dev = true
+
+# SSO host (backend-and-auth.md §3): auth.nanonetes.com serves this worker —
+# /auth/session mints the .nanonetes.com session cookie. The custom domain is
+# created and certified automatically on deploy (the zone is on Cloudflare).
+routes = [
+  { pattern = "auth.nanonetes.com", custom_domain = true }
+]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "nanonetes"

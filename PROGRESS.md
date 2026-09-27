@@ -415,3 +415,17 @@ Never build from a name-search guess. Deferral is always acceptable.
   /f/<dead-token> 404 · CORS preflight 204 (old said 405).
 - Result sharing, forms, appointments, impersonation, seed-bots endpoints
   are NOW LIVE. Sequence status: A1 ✅ A2 ✅ → next A3 domain attachment.
+2026-09-27 · A3 EXECUTED — domains attached (Aditya's order)
+- 8 practitioner subdomains attached to Pages project: aarushi, owais,
+  vijayta, pinky, shilpa, archana, harshmeet, kavita → all "attached",
+  provisioning status pending (CF auto-creates DNS + certificates; script
+  notes certs issue within minutes of attachment).
+- auth.nanonetes.com bound to nanonetes-api worker as a custom domain
+  (wrangler.toml routes, custom_domain=true) — /auth/session SSO endpoint
+  now has its production host. Verified: auth host serves /api/health 200.
+- Side effect caught + fixed: custom-domain attach disabled the workers.dev
+  route, which shipped clients point at — workers_dev=true restored BOTH
+  hosts (verified 200 on each).
+- Secrets-file CF_API_TOKEN found invalid (9109) — fleet deploys run on the
+  machine's wrangler OAuth session; token rotation is an ops TODO for Aditya.
+- Pending verification: 8 hostnames once CF finishes provisioning (A4 gate).
