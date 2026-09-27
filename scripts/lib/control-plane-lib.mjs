@@ -51,3 +51,72 @@ export function validateEdit(content) {
   if (content.includes("@@V@@")) return "Page contains the raw @@V@@ template token — leave version stamps to the deploy script.";
   return null;
 }
+
+/**
+ * B3 — client reassignment pipeline (pure policy).
+ *
+ * A "slot" = one subdomain + one site folder. When a practitioner exits,
+ * the slot is RETIRED: the roster drops the entry, the site folder moves to
+ * the aside inventory, the subdomain gracefully 404s, and the transition is
+ * logged. When a verified practitioner takes the slot, it is REACTIVATED.
+ */
+
+/**
+ * Validate and compute a retirement plan without mutating inputs.
+ * @param {{ therapists: {slug: string, sub: string, name: string}[] }} roster
+ * @param {{ therapists: {slug: string}[] }} contactConfig
+ * @param {string} slug
+ * @returns {{ entry: object, roster: object, contactConfig: object }}
+ */
+export function retirePlan(roster, contactConfig, slug) {
+  const entry = roster.therapists.find((t) => t.slug === slug);
+  if (!entry) throw new Error(`Unknown slug "${slug}" — nothing to retire.`);
+  const seen = new Set();
+  const dup = roster.therapists.filter((t) => t.sub === entry.sub);
+  if (dup.length > 1) throw new Error(`Subdomain "${entry.sub}" is shared by multiple roster entries — fix the roster first.`);
+  void seen;
+  return {
+    entry,
+    roster: { ...roster, therapists: roster.therapists.filter((t) => t.slug !== slug) },
+    contactConfig: applyRetirement(contactConfig, slug),
+  };
+}
+
+/** Remove a slug's contact override (pure). */
+export function applyRetirement(contactConfig, slug) {
+  const next = { ...contactConfig, sites: { ...(contactConfig.sites || {}) } };
+  delete next.sites[slug];
+  return next;
+}
+
+/**
+ * Validate and compute a reactivation plan without mutating inputs.
+ * @param {{ therapists: {slug: string, sub: string}[] }} roster
+ * @param {{ slug: string, sub: string, name: string, tagline: string, specialty: string }} add
+ */
+export function reactivatePlan(roster, add) {
+  const LABEL = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
+  if (!LABEL.test(add.slug) || !LABEL.test(add.sub)) throw new Error("Slug and sub must be lowercase letters, digits and hyphens.");
+  if (roster.therapists.some((t) => t.slug === add.slug)) throw new Error(`Slug "${add.slug}" is already active.`);
+  if (roster.therapists.some((t) => t.sub === add.sub)) throw new Error(`Subdomain "${add.sub}" is already taken.`);
+  if (!add.name || !add.tagline || !add.specialty) throw new Error("Name, tagline and specialty are required.");
+  return {
+    roster: { ...roster, therapists: [...roster.therapists, { slug: add.slug, sub: add.sub, name: add.name, tagline: add.tagline, specialty: add.specialty }] },
+    entry: { slug: add.slug, sub: add.sub, name: add.name },
+  };
+}
+
+/** Normalized transition-log entry (append-only reassignment history). */
+export function logEntry({ slug, sub, action, client, reason, by }) {
+  const entry = {
+    at: new Date().toISOString(),
+    slug,
+    sub,
+    action, // "retired" | "reactivated"
+    client: client || null,
+    reason: reason || null,
+    by: by || "control-plane",
+  };
+  if (action !== "retired" && action !== "reactivated") throw new Error("action must be retired or reactivated.");
+  return entry;
+}

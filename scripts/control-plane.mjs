@@ -13,13 +13,14 @@
  * Do NOT expose this port beyond loopback. There is no other guardrail.
  */
 import http from "node:http";
+import { readdirSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { flipContact, validateEdit } from "./lib/control-plane-lib.mjs";
+import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry } from "./lib/control-plane-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require_ = createRequire(join(root, "..", "tools-firebase", "package.json"));
@@ -44,6 +45,10 @@ const send = (res, status, body, extra = {}) => {
   });
   res.end(JSON.stringify(body));
 };
+
+function readLog(file) {
+  try { return JSON.parse(readFileSync(file, "utf8")); } catch { return []; }
+}
 
 const run = async (cmd, args, opts = {}) => {
   const { stdout } = await exec(cmd, args, { cwd: root, ...opts });
@@ -129,6 +134,56 @@ const server = http.createServer(async (req, res) => {
       await run("git", ["add", "roster/contact-test.json", "public/therapists"]);
       await run("git", ["commit", "-q", "-m", "chore(contact): fleet reverted to dormant baseline (control plane)"]).catch(() => {});
       return send(res, 200, { ok: true, output: out.split("\n").slice(-4) });
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/pipeline") {
+      const config = JSON.parse(readFileSync(CONTACT, "utf8"));
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      let log = [];
+      try { log = JSON.parse(readFileSync(join(root, "data", "reassignments.json"), "utf8")); } catch {}
+      return send(res, 200, {
+        active: roster.therapists.map((t) => ({
+          slug: t.slug, sub: t.sub, name: t.name, tagline: t.tagline,
+          contact: (config.sites?.[t.slug]?.testMode ?? config.testMode) ? "test" : "dormant",
+        })),
+        retired: (() => { try { return readdirSync(join(root, "aside")).filter((n2) => !n2.startsWith(".")); } catch { return []; } })(),
+        log: log.slice(-10).reverse(),
+      });
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/pipeline/retire") {
+      const body = await json(req);
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      const config = JSON.parse(readFileSync(CONTACT, "utf8"));
+      const plan = retirePlan(roster, config, body.slug);
+      await run("git", ["mv", join("public", "therapists", body.slug), join("aside", body.slug)]);
+      writeFileSync(join(root, "roster", "sites.json"), JSON.stringify(plan.roster, null, 2) + "\n");
+      writeFileSync(CONTACT, JSON.stringify(plan.contactConfig, null, 2) + "\n");
+      await run("node", ["scripts/sync-manifest.mjs"]);
+      const log = readLog(join(root, "data", "reassignments.json"));
+      log.push(logEntry({ slug: body.slug, sub: plan.entry.sub, action: "retired", client: plan.entry.name, reason: body.reason || null, by: body.by || "founder" }));
+      writeFileSync(join(root, "data", "reassignments.json"), JSON.stringify(log, null, 2) + "\n");
+      await run("git", ["add", "aside", "public/therapists", "roster", "data/reassignments.json"]);
+      await run("git", ["commit", "-q", "-m", `chore(pipeline): retired ${body.slug} (${body.reason || "no reason given"})`]);
+      return send(res, 200, { ok: true, entry: plan.entry, note: "Slot retired. Subdomain now serves the brand 404 after the next deploy." });
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/pipeline/reactivate") {
+      const body = await json(req);
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      const config = JSON.parse(readFileSync(CONTACT, "utf8"));
+      const plan = reactivatePlan(roster, body);
+      const asideDir = join(root, "aside", body.slug);
+      await run("git", ["mv", asideDir, join("public", "therapists", body.slug)]);
+      writeFileSync(join(root, "roster", "sites.json"), JSON.stringify(plan.roster, null, 2) + "\n");
+      writeFileSync(CONTACT, JSON.stringify(applyRetirement(config, body.slug), null, 2) + "\n");
+      await run("node", ["scripts/sync-manifest.mjs"]);
+      const log = readLog(join(root, "data", "reassignments.json"));
+      log.push(logEntry({ slug: body.slug, sub: body.sub, action: "reactivated", client: body.name, by: body.by || "founder" }));
+      writeFileSync(join(root, "data", "reassignments.json"), JSON.stringify(log, null, 2) + "\n");
+      await run("git", ["add", "aside", "public/therapists", "roster", "data/reassignments.json"]);
+      await run("git", ["commit", "-q", "-m", `chore(pipeline): reactivated ${body.slug} for ${body.name}`]);
+      return send(res, 200, { ok: true, note: "Slot reactivated. Deploy to bring the subdomain back." });
     }
 
     if (req.method === "POST" && url.pathname === "/api/deploy") {
