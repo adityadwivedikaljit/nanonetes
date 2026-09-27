@@ -232,6 +232,13 @@
       "name": "Dr. Kavita Dhingra",
       "tagline": "Child & clinical psychologist · Lucknow",
       "specialty": "Child psychology, clinical psychology"
+    },
+    {
+      "slug": "megha-psych",
+      "sub": "megha",
+      "name": "Dr. Megha Psych",
+      "tagline": "Counselling psychologist — demonstration site",
+      "specialty": "Counselling psychology"
     }
   ],
   "display": {

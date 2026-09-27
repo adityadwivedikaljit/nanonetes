@@ -7,5 +7,14 @@
     "client": "Dr. Megha Psych",
     "reason": "B3 pipeline cycle test",
     "by": "founder"
+  },
+  {
+    "at": "2026-09-27T19:24:08.666Z",
+    "slug": "megha-psych",
+    "sub": "megha",
+    "action": "reactivated",
+    "client": "Dr. Megha Psych",
+    "reason": null,
+    "by": "founder"
   }
 ]
