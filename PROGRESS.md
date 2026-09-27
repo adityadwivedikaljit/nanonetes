@@ -396,3 +396,10 @@ Never build from a name-search guess. Deferral is always acceptable.
 - C4 remaining: dashboard UI (claim-gated), site content/sections editing,
   contact revert one-click, person-swap pipeline. CLI seed wrapper for prod
   D1 (wrangler d1 execute) comes with deploy day.
+2026-09-27 · A1 EXECUTED — all 31 websites released to public hosting (Aditya's order)
+- bash scripts/deploy.sh: sync + contact stamp + commit-stamped bundle to
+  Cloudflare Pages. 105 files uploaded (142 unchanged), worker compiled.
+- Public verification: nanonetes.com 200; all 8 new practitioner sites 200
+  at /therapists/<slug>/; battery + brain 200; honesty note confirmed live.
+- Subdomain addresses (aarushi.nanonetes.com etc.) remain A3 (domain attach).
+- Next in sequence: A2 platform deployment.
