@@ -536,3 +536,21 @@ Form completion link revoked → 404; form retired → 200. A4 stands green.
   console restored. Zero console errors throughout.
 - Also added: roster search filter, Administration link in the auth menu
   (admins), auth.e2e re-run 18/18 after the auth.js touch.
+2026-09-27 · B2 EXECUTED — control plane: dashboard-driven content editing + one-click contact revert
+- scripts/control-plane.mjs: LOCAL-ONLY server (127.0.0.1:8788) — every endpoint
+  requires a Firebase ID token with the admin claim (verified via
+  firebase-admin against the project's public keys). No loopback exposure.
+- Endpoints: GET /api/sites (roster + per-site contact state + git health),
+  POST /api/contact (per-site test/dormant flip → injector re-stamp →
+  auto-commit), GET/POST /api/site/<slug> (whole-page read/edit with
+  validation: DOCTYPE, closed page, size bounds, no template tokens),
+  POST /api/revert-all (fleet dormant baseline), POST /api/deploy (runs
+  scripts/deploy.sh), GET /api/status.
+- /admin/ console: "Site control plane (local)" section — per-site contact
+  toggles, page editor dialog, revert-all (armed), deploy button; section
+  self-hides when the plane is not running.
+- Policy logic in scripts/lib/control-plane-lib.mjs with 7 unit tests
+  (flip semantics, global-test refusal by design, validation bounds).
+- Live roundtrip on production tooling: anjali-gupta test→dormant (injector
+  re-stamped, auto-committed) · edit save→commit→verified · bad edit 400 ·
+  test edit reverted via git. Fleet deploy shipped the console.

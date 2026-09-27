@@ -150,3 +150,15 @@
 
     & p { margin: 0; flex: 1 1 320px; }
   }
+
+  .cp-editor-text {
+    width: 100%;
+    min-height: 50vh;
+    font: 0.85rem/1.5 ui-monospace, monospace;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    box-sizing: border-box;
+  }
