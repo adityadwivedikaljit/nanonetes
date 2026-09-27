@@ -429,3 +429,13 @@ Never build from a name-search guess. Deferral is always acceptable.
 - Secrets-file CF_API_TOKEN found invalid (9109) — fleet deploys run on the
   machine's wrangler OAuth session; token rotation is an ops TODO for Aditya.
 - Pending verification: 8 hostnames once CF finishes provisioning (A4 gate).
+2026-09-27 · A3 COMPLETION — DNS created, edge serving confirmed
+- Root cause of pending: CF auto-create didn't fire for the 8 records;
+  CNAMEs (→ nanonetes.pages.dev, proxied) created manually via Global Key —
+  matching the fleet pattern exactly (anjali/arati samples compared).
+- Edge-pin proof: all 8 hostnames serve HTTP 200 through Cloudflare's edge
+  (local ISP resolver still negative-caches pre-creation NXDOMAIN; public
+  propagation follows normal TTL expiry).
+- auth.nanonetes.com live + serving (health 200 on both API hosts).
+- A3 COMPLETE. Next: A4 live verification walk-through once public DNS
+  propagates (edge-serving already proven).
