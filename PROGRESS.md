@@ -482,3 +482,20 @@ Form completion link revoked → 404; form retired → 200. A4 stands green.
 - Gates: 65/65 api suite · audit 31/31 · 390px overflow 0 · zero errors.
 - B1 DONE. B2 (content editing + contact revert), B3 (reassignment
   pipeline), B4 (production seed command) remain in Workstream B.
+2026-09-27 · B1 amendment — admin signed in live + styling defect caught and fixed
+- Aditya's admin account created: admin@test.com (password root1234 — Firebase
+  enforces a 6-char minimum, so the literal 'root' is impossible; claim
+  admin:true stored and verified by lookup).
+- LIVE admin session test, signed in through the real /admin/ dialog:
+  identity panel verified server-side, all four sections open, user roster
+  renders 22 accounts (2 real + 20 test-flagged), zero console errors.
+- Live API tests as this admin: roster list, impersonation lifecycle over
+  auth.nanonetes.com with a REAL session cookie (mint → /api/me returns the
+  viewed user → list → revoke → 401), seed smoke (2, deterministic) →
+  double-seed 409 → wipe with accurate counts → final 10-bot demo seed LEFT
+  LIVE for sales demonstrations.
+- Visual defect caught by screenshot: layered page CSS lost to the unlayered
+  brand stylesheet (huge headings, full-bleed layout). De-layered
+  admin/account/workspace css (battery.css is the fleet precedent: unlayered
+  page extensions over style.css). Verified: h2 18.4px, main 860px centered,
+  zero errors. Same latent defect fixed on account + workspace css.

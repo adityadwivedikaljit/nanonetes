@@ -1,8 +1,6 @@
 /* Administration console — dense, calm, operator-first. Same family as
    workspace.css. Meaning-named classes; layered cascade; system stacks. */
-@layer admin-base, admin-components;
 
-@layer admin-base {
   .admin-main {
     max-width: 860px;
     margin: 0 auto;
@@ -51,9 +49,7 @@
     border-radius: 12px;
     padding: 14px 16px;
   }
-}
 
-@layer admin-components {
   .admin-inline-form {
     display: flex;
     flex-wrap: wrap;
@@ -141,4 +137,3 @@
   .admin-status[data-tone="error"] {
     color: #a33327;
   }
-}

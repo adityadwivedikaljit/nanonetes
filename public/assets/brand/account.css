@@ -1,9 +1,7 @@
 /* Account page — the personal results timeline (C2).
    Layered like the rest of the brand: base = page chrome, components =
    the timeline and share cards. Meaning-named classes only. */
-@layer account-base, account-components;
 
-@layer account-base {
   .account-main {
     max-width: 720px;
     margin: 0 auto;
@@ -28,9 +26,7 @@
     font-size: 1.15rem;
     margin: 0 0 14px;
   }
-}
 
-@layer account-components {
   /* signed-out state */
   .account-signin-prompt {
     border: 1px dashed var(--line, color-mix(in srgb, currentColor 30%, transparent));
@@ -151,4 +147,3 @@
       transition: color 0.2s ease;
     }
   }
-}

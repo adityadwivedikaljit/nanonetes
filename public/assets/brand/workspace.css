@@ -1,8 +1,6 @@
 /* Therapist workspace (C3) — dense, calm, professional. Cloudflare-dashboard
    clarity, not art: rows, states, actions. Layered like the fleet. */
-@layer workspace-base, workspace-components;
 
-@layer workspace-base {
   .workspace-main {
     max-width: 860px;
     margin: 0 auto;
@@ -34,9 +32,7 @@
     padding: 36px 24px;
     text-align: center;
   }
-}
 
-@layer workspace-components {
   /* ---- builder ---- */
   .builder-form {
     border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
@@ -243,4 +239,3 @@
   .workspace-status[data-tone="error"] {
     color: #a33327;
   }
-}
