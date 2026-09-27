@@ -100,6 +100,10 @@ for (const path of ["/", "/battery/", "/brain/"]) {
 
 console.log("\n[2] sign-in dialog open/close");
 await open(page, "/");
+// state normalization: a persistent profile may still hold the e2e session
+const pre = await signOutIfSignedIn(page);
+ok("pre-clean signed-out state", pre === "already-out" || pre === "signed-out", pre);
+await sleep(400);
 await page.evaluate(() => document.getElementById("auth-open").click());
 await sleep(400);
 ok("dialog opens", await page.evaluate(() => document.getElementById("auth-dialog").open));
