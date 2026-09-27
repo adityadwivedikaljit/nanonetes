@@ -403,3 +403,15 @@ Never build from a name-search guess. Deferral is always acceptable.
   at /therapists/<slug>/; battery + brain 200; honesty note confirmed live.
 - Subdomain addresses (aarushi.nanonetes.com etc.) remain A3 (domain attach).
 - Next in sequence: A2 platform deployment.
+2026-09-27 · A2 EXECUTED — platform services live on the public API (Aditya's order)
+- Remote D1 migrations applied first: 0002_form_links + 0003_workspace
+  (form_links, result_intakes now in production; API timeout retried per
+  standing flakiness discipline).
+- npx wrangler deploy: nanonetes-api live at
+  https://nanonetes-api.dwikaljit.workers.dev, version affff84b, bindings
+  verified (D1 nanonetes, KV SESSIONS).
+- Public probes proving the new release: /api/health ok · /api/shares 401
+  (old code said 404) · /s/<dead-token> exact revocation message ·
+  /f/<dead-token> 404 · CORS preflight 204 (old said 405).
+- Result sharing, forms, appointments, impersonation, seed-bots endpoints
+  are NOW LIVE. Sequence status: A1 ✅ A2 ✅ → next A3 domain attachment.
