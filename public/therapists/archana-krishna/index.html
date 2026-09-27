@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "archana-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Dr. Archana Krishna — Clinical &amp; Organisational Psychologist · Gurgaon</title>
+<meta name="description" content="Dr. Archana Krishna, Ph.D. Clinical Psychology (M.Phil, Gold Medalist; research work at AIIMS New Delhi) — clinical and organisational psychologist in Gurgaon. Chief Psychologist, Dr Krishna's Wellness Centre; Consultant Clinical Psychologist &amp; Counsellor, Nidaan Multi Speciality Hospital, Sector 15. Training and psychology internships.">
+<meta name="theme-color" content="#f2f4f6">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#prospectus">Skip to content</a>
+
+<header class="institute-head">
+  <p class="institute-mark">Dr Krishna's Wellness Centre &amp; Mental Health Training Institute</p>
+  <nav class="contents" aria-label="Prospectus contents">
+    <a class="contents-link" href="#dept-clinical"><span class="contents-numeral" aria-hidden="true">I.</span>Clinical</a>
+    <a class="contents-link" href="#dept-organisational"><span class="contents-numeral" aria-hidden="true">II.</span>Organisational</a>
+    <a class="contents-link" href="#dept-training"><span class="contents-numeral" aria-hidden="true">III.</span>Training</a>
+    <a class="contents-link" href="#admissions">Admissions</a>
+    <a class="contents-link" href="#principal">Principal</a>
+    <a class="contents-link" href="#office">Office</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main class="prospectus-main">
+
+  <section class="front-matter" id="prospectus" aria-labelledby="prospectus-h">
+    <p class="front-edition">Prospectus · Gurgaon</p>
+    <figure class="front-crest">
+      <svg viewBox="0 0 240 150" role="img" aria-label="The mark of the Institute: a line drawing of an open book beneath a small flame, flanked by two laurel sprigs">
+        <g class="crest-line" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="crest-flame" d="M120 16c-8 11-10 19-3 28 3 4 3 7-1 10 10-2 16-10 13-20-2-7-5-12-9-18Z"/>
+          <path class="crest-sprig" d="M86 62c9-13 21-21 28-23"/>
+          <path class="crest-leaf" d="M94 52l-9-3M102 45l-7-6M110 41l-3-8"/>
+          <path class="crest-sprig" d="M154 62c-9-13-21-21-28-23"/>
+          <path class="crest-leaf" d="M146 52l9-3M138 45l7-6M130 41l3-8"/>
+          <path class="crest-book" d="M120 84c-14-9-34-12-58-8-6 1-10 2-14 4v50c4-2 8-3 14-4 24-4 44-1 58 8 14-9 34-12 58-8 6 1 10 2 14 4V80c-4-2-8-3-14-4-24-4-44-1-58 8Z"/>
+          <path class="crest-spine" d="M120 84v50"/>
+          <path class="crest-page" d="M58 90c17-3 37 0 52 8"/>
+          <path class="crest-page" d="M58 102c17-3 37 0 52 8"/>
+          <path class="crest-page" d="M58 114c17-3 37 0 52 8"/>
+          <path class="crest-page" d="M182 90c-17-3-37 0-52 8"/>
+          <path class="crest-page" d="M182 102c-17-3-37 0-52 8"/>
+          <path class="crest-page" d="M182 114c-17-3-37 0-52 8"/>
+        </g>
+      </svg>
+      <figcaption class="crest-caption">the mark of the Institute</figcaption>
+    </figure>
+    <h1 id="prospectus-h">Dr. Archana Krishna</h1>
+    <p class="front-degrees">Ph.D. Clinical Psychology · M.Phil, Gold Medalist · Research work at AIIMS, New Delhi</p>
+    <p class="front-standfirst">Clinical and organisational psychologist, life coach, trainer and educator.
+    Nearly twenty years in practice; Chief Psychologist of this Institute; since February 2019
+    Consultant Clinical Psychologist &amp; Counsellor at Nidaan Multi Speciality Hospital, Gurgaon.</p>
+    <p class="front-note">This prospectus records the practice in six entries — three departments, the
+    terms of admission, the Principal, and the Office. Read it in order, or go straight to
+    <a href="#office">the Office</a> to write to us.</p>
+  </section>
+
+  <section class="department" id="dept-clinical" aria-labelledby="dept-clinical-h">
+    <h2 class="department-title" id="dept-clinical-h"><span class="department-numeral" aria-hidden="true">I.</span>Clinical Practice</h2>
+    <p class="department-opening">The first department of this prospectus is the consulting practice
+    itself. Since February 2019, Dr. Krishna has served as Consultant Clinical Psychologist &amp;
+    Counsellor at Nidaan Multi Speciality Hospital, 96 Jharsa Road, Sector 15, Gurgaon, receiving
+    patients at the hospital by appointment.</p>
+    <p>The department's own rooms are kept at Dr Krishna's Wellness Centre &amp; Mental Health Training
+    Institute, where Dr. Krishna holds the office of Chief Psychologist. Her clinical work rests on
+    some twenty years as a practising psychologist — psychological assessment, counselling, and the
+    longer work of therapy, conducted with the discretion the consulting room requires.</p>
+    <dl class="department-register">
+      <dt>Hospital desk</dt>
+      <dd>Nidaan Multi Speciality Hospital, 96 Jharsa Road, Sector 15, Gurgaon — the hospital practice, since February 2019.</dd>
+      <dt>Wellness practice</dt>
+      <dd>Dr Krishna's Wellness Centre &amp; Mental Health Training Institute, Gurgaon — by appointment.</dd>
+    </dl>
+  </section>
+
+  <section class="department" id="dept-organisational" aria-labelledby="dept-org-h">
+    <h2 class="department-title" id="dept-org-h"><span class="department-numeral" aria-hidden="true">II.</span>Organisational Work</h2>
+    <p class="department-opening">The second department carries the organisational side of a twenty-year
+    career. Alongside her clinical practice, Dr. Krishna has worked throughout as an organisational
+    psychologist — engaged with the life of workplaces and the people who carry them.</p>
+    <p>The department also keeps her coaching practice. As a life coach she works with individuals on
+    the questions that precede a diagnosis — direction, steadiness, and the conduct of a working life.
+    Enquiries for organisational engagements and for coaching are taken at <a href="#office">the
+    Office</a>.</p>
+  </section>
+
+  <section class="department" id="dept-training" aria-labelledby="dept-train-h">
+    <h2 class="department-title" id="dept-train-h"><span class="department-numeral" aria-hidden="true">III.</span>Training &amp; Internships</h2>
+    <p class="department-opening">The third department is the Mental Health Training Institute, of which
+    Dr. Krishna is Mental Health Trainer. Here the twenty years include her work as trainer and
+    educator — the instruction of others in the discipline she practises.</p>
+    <p>The Institute receives interns. Psychology internships are offered to students of the
+    discipline, and are arranged by enquiry through <a href="#office">the Office</a>, where places
+    and terms are confirmed.</p>
+  </section>
+
+  <section class="terms-block" id="admissions" aria-labelledby="admissions-h">
+    <h2 class="block-title" id="admissions-h">Admissions &amp; Terms</h2>
+    <p class="block-opening">Consultation is by appointment, at the hospital desk or the wellness
+    practice named under Department I. An appointment is made by writing to <a href="#office">the
+    Office</a>, which confirms the earliest place and hour.</p>
+    <p class="terms-fee"><strong>The fee</strong> is disclosed at the office, or on enquiry. It is not
+    printed in this prospectus.</p>
+    <p class="terms-note"><span class="sample-badge">sample</span>Amount withheld from this
+    demonstration build; the Office confirms the fee current at the time of enquiry, as fees are
+    revised from time to time.</p>
+  </section>
+
+  <section class="principal-record" id="principal" aria-labelledby="principal-h">
+    <h2 class="block-title" id="principal-h">The Principal</h2>
+    <figure class="portrait-slot">
+      <span class="monogram" aria-hidden="true">AK</span>
+      <figcaption class="portrait-note">photography before going live</figcaption>
+    </figure>
+    <p>Dr. Archana Krishna holds the degree of Ph.D. in Clinical Psychology and the degree of M.Phil,
+    taken as a gold medalist, with research work carried out at AIIMS, New Delhi.</p>
+    <p>Her career now spans some twenty years as a clinical and organisational psychologist, life
+    coach, trainer and educator. She is Chief Psychologist and Mental Health Trainer at Dr Krishna's
+    Wellness Centre &amp; Mental Health Training Institute, and since February 2019 has served as
+    Consultant Clinical Psychologist &amp; Counsellor at Nidaan Multi Speciality Hospital, Sector 15,
+    Gurgaon.</p>
+    <p class="about-sources">This record is summarised from public professional sources —
+    <a href="https://drarchanapsychologist.com" rel="noopener">drarchanapsychologist.com</a>,
+    <a href="https://in.linkedin.com/in/dr-archana-krishna-912727b" rel="noopener">LinkedIn</a> and
+    <a href="https://www.lybrate.com/gurgaon/doctor/dr-archana-krishna-psychologist" rel="noopener">Lybrate</a> —
+    and is to be reviewed with Dr. Krishna before this page goes live.</p>
+  </section>
+
+  <section class="office-block" id="office" aria-labelledby="office-h">
+    <h2 class="block-title" id="office-h">The Office</h2>
+    <address class="office-address">
+      <strong>Nidaan Multi Speciality Hospital</strong><br>
+      96 Jharsa Road, Sector 15, Gurgaon<br>
+      Consulting by appointment
+    </address>
+    <form class="office-form" id="office-form" novalidate>
+      <label class="form-label" for="reg-name">Your name</label>
+      <input class="form-field" id="reg-name" name="name" type="text" autocomplete="name" required>
+      <label class="form-label" for="reg-for">The consultation is for</label>
+      <input class="form-field" id="reg-for" name="for" type="text" required placeholder="yourself / a family member / your organisation…">
+      <label class="form-label" for="reg-mode">Place</label>
+      <select class="form-field" id="reg-mode" name="mode">
+        <option value="In person — Nidaan Multi Speciality Hospital, Sector 15, Gurgaon">In person — Nidaan Hospital, Sector 15</option>
+        <option value="In person — Dr Krishna's Wellness Centre, Gurgaon">In person — Dr Krishna's Wellness Centre</option>
+        <option value="To be advised by the Office">To be advised by the Office</option>
+      </select>
+      <label class="form-label" for="reg-when">Preferred day or hour <span class="form-optional">(optional)</span></label>
+      <input class="form-field" id="reg-when" name="when" type="text" placeholder="weekday mornings, weekends…">
+      <output class="form-error" id="reg-error" role="alert"></output>
+      <button class="form-submit" type="submit">Enter the register</button>
+    </form>
+    <p class="office-note">The Office acknowledges every entry on WhatsApp and confirms the earliest
+    available appointment. Fees are never taken through this page.</p>
+  </section>
+
+</main>
+
+<footer class="prospectus-foot">
+  <p class="foot-imprint">Dr. Archana Krishna · Chief Psychologist, Dr Krishna's Wellness Centre &amp; Mental Health Training Institute · Gurgaon</p>
+  <p class="foot-note">Demo build pending the owner's review — content summarised from public professional
+  listings; portrait and details to be confirmed before this page goes live.</p>
+</footer>
+
+<script src="script.js"></script>
+<!--NN-CONTACT v1-->
+<script>window.NN_CONTACT={"v":1,"testMode":false,"whatsapp":"919236180780","tel":"+919236180780","mailto":"dwikaljit@gmail.com"};</script>
+<script>
+/*
+ * NN_CONTACT runtime — test-contact layer (directive item 23).
+ * Inlined verbatim into every therapist site by
+ * scripts/inject-contact-layer.mjs, immediately after a per-site
+ * `window.NN_CONTACT = {…}` config stamped from roster/contact-test.json.
+ *
+ * OFF (default): one guard statement, then nothing — no listeners, no
+ * rewrites; every href stays byte-identical to the authored markup.
+ * ON: every booking channel — static anchors, late-added anchors,
+ * click-time compositions, and window.open flows — is redirected to the
+ * test contacts. Test contacts never appear in visible copy.
+ */
+(function () {
+  "use strict";
+  var C = window.NN_CONTACT;
+  if (!C || !C.testMode) return;
+
+  var WA = /^(?:https?:)?\/\/wa\.me\/([^\s?#'"]*)([?#][^\s]*)?$/i;
+
+  function rewrite(href) {
+    if (!href || typeof href !== "string") return null;
+    var m = href.match(WA);
+    if (m) return "https://wa.me/" + C.whatsapp + (m[2] || "");
+    if (/^tel:/i.test(href)) {
+      return "tel:" + C.tel + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    if (/^mailto:/i.test(href)) {
+      return "mailto:" + C.mailto + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    return null;
+  }
+  C.rewrite = rewrite; // exposed for the e2e probe only
+
+  function rewriteAnchor(a) {
+    var next = rewrite(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  }
+
+  function sweep(root) {
+    if (!root || !root.querySelectorAll) return;
+    var anchors = root.querySelectorAll("a[href]");
+    for (var i = 0; i < anchors.length; i++) rewriteAnchor(anchors[i]);
+  }
+
+  // Channel 1 — anchors present at load.
+  sweep(document);
+
+  // Channel 2 — anchors added later (view switches, injected panels).
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === "A") rewriteAnchor(n);
+        else sweep(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Channel 3 — hrefs composed microseconds before the click lands.
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) rewriteAnchor(a);
+  }, true);
+
+  // Channel 4 — window.open("https://wa.me/…") flows: 13 sites compose
+  // booking messages in JS. Everything else passes through untouched.
+  var open = window.open;
+  window.open = function (url) {
+    var next = rewrite(typeof url === "string" ? url : String(url == null ? "" : url));
+    return open.call(window, next != null ? next : url, arguments[1], arguments[2], arguments[3]);
+  };
+
+  document.documentElement.setAttribute("data-nn-contact-test", "on");
+  console.info("[NN_CONTACT] test mode ON — booking links → " + C.tel + " / " + C.mailto);
+})();
+</script>
+<!--/NN-CONTACT-->
+</body>
+</html>

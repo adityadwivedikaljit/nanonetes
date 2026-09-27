@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "kavita-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Dr. Kavita Dhingra — Child &amp; Clinical Psychologist · Lucknow</title>
+<meta name="description" content="Dr. Kavita Dhingra (PhD), child and clinical psychologist in Lucknow. A plain-language guide for parents: when to seek help, what an assessment looks like, and how to reach the centre on Kursi Road, Tedhi Pulia.">
+<meta name="theme-color" content="#eef4f8">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#welcome">Skip to content</a>
+
+<header class="guide-head">
+  <p class="brand">
+    <span class="brand-mark" aria-hidden="true">KD</span>
+    <span class="brand-text">
+      <span class="brand-name">Dr. Kavita Dhingra</span>
+      <span class="brand-sub">The Parent’s Guide · Lucknow</span>
+    </span>
+  </p>
+  <nav class="guide-nav" aria-label="Guide contents">
+    <a class="guide-link" href="#when"><span class="link-no" aria-hidden="true">01</span> When to seek help</a>
+    <a class="guide-link" href="#assessment"><span class="link-no" aria-hidden="true">02</span> The assessment</a>
+    <a class="guide-link" href="#centre"><span class="link-no" aria-hidden="true">03</span> The centre</a>
+    <a class="guide-link" href="#about"><span class="link-no" aria-hidden="true">04</span> About</a>
+    <a class="guide-link guide-link-talk" href="#talk"><span class="link-no" aria-hidden="true">05</span> Talk to us</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main class="guide-main">
+
+  <section class="welcome" id="welcome" aria-labelledby="welcome-h">
+    <div class="welcome-body">
+      <p class="ask-chip">“Something has changed — who do I ask?”</p>
+      <h1 id="welcome-h">Dr. Kavita Dhingra</h1>
+      <p class="welcome-line">PhD · Child &amp; clinical psychologist · Lucknow.<br>
+      A guide for the parent who has started to wonder — written plainly, in the order you would ask.</p>
+      <p class="welcome-note">Five short parts, each answering a question parents actually bring.
+      Begin at <a href="#when">Part 1</a>, or go straight to <a href="#talk">talking to us</a>.</p>
+    </div>
+    <figure class="welcome-art">
+      <svg viewBox="0 0 160 190" role="img" aria-label="Line drawing of a diamond kite climbing, a sun behind it, a ribboned tail below and its string trailing down to the ground">
+        <circle class="kite-sky" cx="112" cy="26" r="20"/>
+        <path class="kite-sail" d="M80 14 L130 66 L80 150 L30 66 Z"/>
+        <path class="kite-spar" d="M80 14 L80 150 M30 66 L130 66"/>
+        <path class="kite-string" d="M30 66 C 10 92, 8 134, 26 182"/>
+        <path class="kite-tail" d="M80 150 C 90 158, 70 168, 80 178"/>
+        <path class="kite-bow" d="M75 154.5 L90 161 M90 154.5 L75 161"/>
+        <path class="kite-bow" d="M70.5 164.5 L85.5 171 M85.5 164.5 L70.5 171"/>
+        <path class="kite-bow" d="M72.5 173 L87.5 179.5 M87.5 173 L72.5 179.5"/>
+      </svg>
+      <figcaption>A kite climbs because someone steady is holding the string.</figcaption>
+    </figure>
+  </section>
+
+  <section class="guide-part" id="when" aria-labelledby="when-h">
+    <p class="ask-chip">“Is this more than a phase?”</p>
+    <h2 id="when-h">When to seek help</h2>
+    <p>Some worry is simply part of growing up. These are the changes parents most often bring
+    to the centre — worth asking about when one has stayed for weeks, or several have arrived together.</p>
+    <div class="sign-grid">
+      <article class="sign-card">
+        <h3>A change that stays</h3>
+        <p>In mood, sleep, appetite or energy — lasting weeks rather than days, and not explained by anything obvious.</p>
+      </article>
+      <article class="sign-card">
+        <h3>School turning heavy</h3>
+        <p>Mornings that begin with stomach aches, marks sliding without a reason, or a refusal to go that is new.</p>
+      </article>
+      <article class="sign-card">
+        <h3>Pulling away</h3>
+        <p>From friends, from the dinner table, from games they used to love — the child is present but further away.</p>
+      </article>
+      <article class="sign-card">
+        <h3>Feelings too big to settle</h3>
+        <p>Worry or anger that returns daily and does not ease with comfort, routine, or time.</p>
+      </article>
+    </div>
+    <p class="part-close">One sign alone is not a diagnosis. It is a reason to ask a professional — which is exactly what the next step is.</p>
+  </section>
+
+  <section class="guide-part" id="assessment" aria-labelledby="assessment-h">
+    <p class="ask-chip">“What actually happens there?”</p>
+    <h2 id="assessment-h">What an assessment looks like</h2>
+    <p>Three steps, in this order. No step obliges you to take the next one.</p>
+    <ol class="step-track">
+      <li class="step">
+        <span class="step-no" aria-hidden="true">1</span>
+        <h3>Notice</h3>
+        <p>You have already begun. A pattern has stayed long enough that you are reading a page like this one.
+        Noticing is not overreacting — it is the first reliable piece of information.</p>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">2</span>
+        <h3>Ask</h3>
+        <p>A first conversation — by phone or through the form below — in your own words.
+        Nothing is diagnosed on this call and nothing is decided; it only sets down what you are seeing.</p>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">3</span>
+        <h3>Assess</h3>
+        <p>A structured session at the centre. Depending on your child’s age it is play-based, talk-based, or both —
+        and it ends with the findings in plain language, and a plan you can hold.</p>
+      </li>
+    </ol>
+    <p class="part-close">Many parents stop after step 2 with their questions answered. That is a good outcome too.</p>
+  </section>
+
+  <section class="guide-part" id="centre" aria-labelledby="centre-h">
+    <p class="ask-chip">“Where do we go?”</p>
+    <h2 id="centre-h">The centre</h2>
+    <div class="centre-grid">
+      <article class="place-card">
+        <h3>Dr. Kavita Dhingra Centre For Mental Health Care</h3>
+        <p>Kursi Road, in the Tedhi Pulia area of Lucknow.<br>
+        Visits are by appointment, agreed when you call or write.</p>
+      </article>
+      <article class="place-card">
+        <h3>The first call</h3>
+        <p>You describe what you have been noticing, in your own words. The centre agrees a time for the
+        first conversation — nothing more is asked of you on the phone.</p>
+        <p class="place-line">Clinic line: <a class="place-tel" href="tel:+918460386610">+91 84603 86610</a></p>
+      </article>
+    </div>
+    <p class="part-close part-note">A note while this page is in review: one directory record carries a different
+    number for this practice. The number published here is the clinic line from the practice’s Justdial listing —
+    the two will be reconciled with Dr. Dhingra before going live.</p>
+  </section>
+
+  <section class="guide-part" id="about" aria-labelledby="about-h">
+    <p class="ask-chip">“Who are we meeting?”</p>
+    <h2 id="about-h">About Dr. Kavita Dhingra</h2>
+    <div class="about-grid">
+      <div class="portrait-slot">
+        <span class="monogram" aria-hidden="true">KD</span>
+        <span class="portrait-note">photography before going live</span>
+      </div>
+      <div class="about-body">
+        <p>Dr. Kavita Dhingra (Nandvanshi), PhD, is a child and clinical psychologist practising in Lucknow,
+        where she runs the <strong>Dr. Kavita Dhingra Centre For Mental Health Care</strong> on Kursi Road.</p>
+        <p>Her work sits where her two titles meet: understanding children in their own language, and keeping
+        clinical rigour behind what is concluded — so that parents leave with answers, not just appointments.</p>
+        <p class="about-sources">Practice details summarised from public professional listings —
+        <a href="https://www.justdial.com" rel="noopener">listed on Justdial — Tedhi Pulia, Lucknow</a>,
+        and profiled on <a href="https://www.lybrate.com" rel="noopener">Lybrate</a> and
+        <a href="https://www.sulekha.com" rel="noopener">Sulekha</a> — reviewed with Dr. Dhingra
+        before this page goes live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-part guide-part-talk" id="talk" aria-labelledby="talk-h">
+    <p class="ask-chip">“How do we begin?”</p>
+    <h2 id="talk-h">Talk to us</h2>
+    <p>Write your name, who the visit is for, and anything you would like the centre to know beforehand.
+    The form opens WhatsApp with your note already composed — the centre confirms the earliest slot.</p>
+    <form class="talk-form" id="talk-form" novalidate>
+      <label class="talk-label" for="talk-name">Your name</label>
+      <input class="talk-field" id="talk-name" name="name" type="text" autocomplete="name" required>
+      <label class="talk-label" for="talk-for">Who the visit is for</label>
+      <input class="talk-field" id="talk-for" name="for" type="text" required placeholder="my child (age 7) / my teenage daughter / myself…">
+      <label class="talk-label" for="talk-concern">What you have noticed <span class="talk-optional">(optional)</span></label>
+      <input class="talk-field" id="talk-concern" name="concern" type="text" placeholder="sleep changed in March, mornings are a struggle…">
+      <label class="talk-label" for="talk-when">Preferred time <span class="talk-optional">(optional)</span></label>
+      <input class="talk-field" id="talk-when" name="when" type="text" placeholder="weekday afternoons, Saturday mornings…">
+      <output class="talk-error" id="talk-error" role="alert"></output>
+      <button class="talk-submit" type="submit">Open WhatsApp</button>
+      <p class="talk-fallback">Prefer to call? The clinic line is
+      <a class="talk-tel" href="tel:+918460386610">+91 84603 86610</a>.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="guide-foot">
+  <p class="foot-rule">Dr. Kavita Dhingra · Child &amp; Clinical Psychologist · Kursi Road (Tedhi Pulia), Lucknow</p>
+  <p class="foot-note">Demo build pending the owner’s review — content summarised from public professional
+  listings; portrait and details to be confirmed before this page goes live.</p>
+</footer>
+
+<script src="script.js"></script>
+<!--NN-CONTACT v1-->
+<script>window.NN_CONTACT={"v":1,"testMode":false,"whatsapp":"919236180780","tel":"+919236180780","mailto":"dwikaljit@gmail.com"};</script>
+<script>
+/*
+ * NN_CONTACT runtime — test-contact layer (directive item 23).
+ * Inlined verbatim into every therapist site by
+ * scripts/inject-contact-layer.mjs, immediately after a per-site
+ * `window.NN_CONTACT = {…}` config stamped from roster/contact-test.json.
+ *
+ * OFF (default): one guard statement, then nothing — no listeners, no
+ * rewrites; every href stays byte-identical to the authored markup.
+ * ON: every booking channel — static anchors, late-added anchors,
+ * click-time compositions, and window.open flows — is redirected to the
+ * test contacts. Test contacts never appear in visible copy.
+ */
+(function () {
+  "use strict";
+  var C = window.NN_CONTACT;
+  if (!C || !C.testMode) return;
+
+  var WA = /^(?:https?:)?\/\/wa\.me\/([^\s?#'"]*)([?#][^\s]*)?$/i;
+
+  function rewrite(href) {
+    if (!href || typeof href !== "string") return null;
+    var m = href.match(WA);
+    if (m) return "https://wa.me/" + C.whatsapp + (m[2] || "");
+    if (/^tel:/i.test(href)) {
+      return "tel:" + C.tel + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    if (/^mailto:/i.test(href)) {
+      return "mailto:" + C.mailto + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    return null;
+  }
+  C.rewrite = rewrite; // exposed for the e2e probe only
+
+  function rewriteAnchor(a) {
+    var next = rewrite(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  }
+
+  function sweep(root) {
+    if (!root || !root.querySelectorAll) return;
+    var anchors = root.querySelectorAll("a[href]");
+    for (var i = 0; i < anchors.length; i++) rewriteAnchor(anchors[i]);
+  }
+
+  // Channel 1 — anchors present at load.
+  sweep(document);
+
+  // Channel 2 — anchors added later (view switches, injected panels).
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === "A") rewriteAnchor(n);
+        else sweep(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Channel 3 — hrefs composed microseconds before the click lands.
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) rewriteAnchor(a);
+  }, true);
+
+  // Channel 4 — window.open("https://wa.me/…") flows: 13 sites compose
+  // booking messages in JS. Everything else passes through untouched.
+  var open = window.open;
+  window.open = function (url) {
+    var next = rewrite(typeof url === "string" ? url : String(url == null ? "" : url));
+    return open.call(window, next != null ? next : url, arguments[1], arguments[2], arguments[3]);
+  };
+
+  document.documentElement.setAttribute("data-nn-contact-test", "on");
+  console.info("[NN_CONTACT] test mode ON — booking links → " + C.tel + " / " + C.mailto);
+})();
+</script>
+<!--/NN-CONTACT-->
+</body>
+</html>

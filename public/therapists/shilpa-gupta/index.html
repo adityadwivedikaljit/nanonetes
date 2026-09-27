@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "shilpa-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Dr. Shilpa Gupta — Therapist &amp; EFT Trainer · Greater Kailash Enclave, New Delhi</title>
+<meta name="description" content="Dr. Shilpa Gupta — therapist and EFT (Emotional Freedom Techniques) Master Trainer with EFTMRA India. Trauma-informed therapy including Matrix Reimprinting, relationship therapy and parenting consultation at EmoAid Wellness Centre, Greater Kailash Enclave 1, New Delhi.">
+<meta name="theme-color" content="#efe6d8">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#doorway">Skip to content</a>
+
+<aside class="door-panel" aria-label="The studio door">
+  <p class="panel-identity">
+    <span class="panel-mark" aria-hidden="true">SG</span>
+    <span class="panel-name">Dr. Shilpa Gupta</span>
+    <span class="panel-sub">Therapist &amp; EFT trainer<br>EmoAid Wellness Centre</span>
+    <span class="panel-note">photography before going live</span>
+  </p>
+  <nav class="panel-nav" aria-label="Page sections">
+    <a href="#doorway">The doorway</a>
+    <a href="#eft">What EFT is</a>
+    <a href="#sessions">A session</a>
+    <a href="#people">Who it's for</a>
+    <a href="#studio">The studio</a>
+    <a href="#practitioner">The practitioner</a>
+    <a class="panel-step" href="#step-in">Step in</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</aside>
+
+<main class="studio-hall">
+
+  <section class="doorway" id="doorway" aria-label="The doorway">
+    <svg class="door-art" viewBox="0 0 220 260" role="img" aria-label="Line drawing of a calm studio door with an arched top and a round handle">
+      <path class="art-arch" d="M52 240 V104 a58 58 0 0 1 116 0 V240"/>
+      <path class="art-leaf" d="M66 240 V106 a44 44 0 0 1 88 0 V240 Z"/>
+      <path class="art-grain" d="M96 230 V118 M124 230 V118"/>
+      <circle class="art-handle" cx="138" cy="152" r="8"/>
+      <path class="art-step" d="M40 240 h140 M50 254 h120"/>
+    </svg>
+    <h1>Dr. Shilpa Gupta</h1>
+    <p class="hero-lede">Therapist &amp; EFT trainer · Greater Kailash Enclave, New Delhi.</p>
+    <p class="hero-copy">Some weeks the body keeps score of busy days — shoulders climbed, breath shallow,
+    sleep thinner than it should be. This studio is a room where some of that can be set down.
+    Dr. Gupta has worked in mental health for more than fifteen years, and the practice still begins
+    the same way each time: a chair, an unhurried hour, and the door closed on the rest of the day.</p>
+    <p class="hero-note">Six short pages and a door to knock on. Read them in order, or go straight to
+    <a href="#step-in">stepping in</a>.</p>
+  </section>
+
+  <section class="technique" id="eft" aria-labelledby="eft-h">
+    <h2 id="eft-h">What EFT is</h2>
+    <p>Emotional Freedom Techniques — EFT — is usually just called tapping. While you talk, fingertips
+    rest on and tap a short sequence of points on the face, hands and collarbone: small points of calm
+    that most people find settle the body enough for the harder sentences to arrive.</p>
+    <p class="eft-honest">Said plainly: EFT is not an eraser, and it is not a substitute for medical or
+    psychiatric care. It is a steadying technique used alongside talk therapy — and alongside any care
+    you already receive. You do not have to believe in it; you only have to try a round and notice.</p>
+    <p>The round runs through eight points — the same sequence you can use at home between sessions:</p>
+    <ol class="calm-points">
+      <li>Eyebrow</li>
+      <li>Side of the eye</li>
+      <li>Under the eye</li>
+      <li>Under the nose</li>
+      <li>The chin</li>
+      <li>The collarbone</li>
+      <li>Under the arm</li>
+      <li>Top of the head</li>
+    </ol>
+    <p>Dr. Gupta teaches the technique to other practitioners as an EFT Master Trainer with EFTMRA India,
+    and works trauma-informed — including Matrix Reimprinting, a guided way of returning to old scenes
+    so they can be re-held rather than re-lived.</p>
+  </section>
+
+  <section class="rhythm" id="sessions" aria-labelledby="sessions-h">
+    <h2 id="sessions-h">How a session runs</h2>
+    <p>Sessions are unhurried, in person at the studio or online. A first hour usually moves like this:</p>
+    <ol class="session-rhythm">
+      <li><strong>Arrive and settle.</strong> The first minutes belong to how you actually are today — not how the week says you should be.</li>
+      <li><strong>Name it.</strong> Whatever is carried in gets put into words, at whatever size it is: an hour, a year, a decade.</li>
+      <li><strong>Tap it through.</strong> Together, through the points of calm — talking as you tap, pausing when something lands.</li>
+      <li><strong>Notice what shifts.</strong> Breath, shoulders, a sentence that finally softens. Small movements count here.</li>
+      <li><strong>Close with steadiness.</strong> No one leaves mid-open. The hour ends settled, with a round to use at home.</li>
+    </ol>
+    <p class="sessions-note">Length and fee are stated plainly when you enquire — before you commit, never after.</p>
+  </section>
+
+  <section class="who-for" id="people" aria-labelledby="people-h">
+    <h2 id="people-h">Who the studio is for</h2>
+    <p>The door is open to:</p>
+    <dl class="people-list">
+      <div><dt>Individuals</dt>
+      <dd>Trauma-informed therapy for stress that has moved into the body, and for old scenes that still arrive uninvited.</dd></div>
+      <div><dt>Couples</dt>
+      <dd>Relationship therapy for two people who would rather not drift into being strangers — the conversation neither can quite start alone.</dd></div>
+      <div><dt>Parents</dt>
+      <dd>Parenting consultation: the hard evenings, the big feelings in small people, and a plan that holds on a tired day.</dd></div>
+    </dl>
+  </section>
+
+  <section class="studio" id="studio" aria-labelledby="studio-h">
+    <h2 id="studio-h">The studio</h2>
+    <p>The practice runs from <strong>EmoAid Wellness Centre</strong> — a ground-floor room in
+    Greater Kailash Enclave, kept quiet on purpose.</p>
+    <address class="studio-address">
+      <span class="studio-org">EmoAid Wellness Centre</span>
+      <span>C-10, Ground Floor, Greater Kailash Enclave 1</span>
+      <span>New Delhi 110048</span>
+    </address>
+    <dl class="studio-lines">
+      <div><dt>Days</dt><dd>Monday to Saturday</dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+918302997891">+91 8302 997 891</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:contact@emoaid.in">contact@emoaid.in</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="practitioner" id="practitioner" aria-labelledby="practitioner-h">
+    <h2 id="practitioner-h">The practitioner</h2>
+    <p>Dr. Shilpa Gupta has spent more than fifteen years in mental health practice, and founded
+    EmoAid Wellness Centre as its home in Greater Kailash Enclave.</p>
+    <p>She teaches as an EFT Master Trainer with EFTMRA India, works trauma-informed — including
+    Matrix Reimprinting — and offers relationship therapy and parenting consultation alongside
+    individual work.</p>
+    <p class="practitioner-sources">This page summarises public professional listings
+    (<a href="https://www.drshilpagupta.com" rel="noopener">drshilpagupta.com</a>,
+    <a href="https://emoaid.com/emoaid-team" rel="noopener">EmoAid — the team</a>,
+    <a href="https://in.linkedin.com/in/dr-shilpa-gupta" rel="noopener">LinkedIn</a>)
+    — reviewed with Dr. Gupta before it goes live.</p>
+  </section>
+
+  <section class="booking" id="step-in" aria-labelledby="step-in-h">
+    <h2 id="step-in-h">Step in</h2>
+    <p>Write a name and a sentence or two. The note opens in WhatsApp already composed —
+    the studio replies to confirm a time.</p>
+    <form class="booking-form" id="booking-form" novalidate>
+      <label class="booking-label" for="booking-name">Your name</label>
+      <input class="booking-field" id="booking-name" name="name" type="text" autocomplete="name" required>
+      <label class="booking-label" for="booking-for">For whom</label>
+      <input class="booking-field" id="booking-for" name="for" type="text" required placeholder="yourself / you and your partner / a parenting question…">
+      <label class="booking-label" for="booking-mode">How you'd like to meet</label>
+      <select class="booking-field" id="booking-mode" name="mode">
+        <option value="In person — GK Enclave studio">In person — GK Enclave studio</option>
+        <option value="Online">Online</option>
+        <option value="Not sure yet">Not sure yet</option>
+      </select>
+      <label class="booking-label" for="booking-when">Preferred day <span class="booking-optional">(optional)</span></label>
+      <input class="booking-field" id="booking-when" name="when" type="text" placeholder="weekday mornings, Saturday afternoons…">
+      <output class="booking-error" id="booking-error" role="alert"></output>
+      <button class="booking-submit" type="submit">Open WhatsApp with my note</button>
+      <p class="booking-fallback">Prefer another way? The studio line is
+      <a class="booking-tel" href="tel:+918302997891">+91 8302 997 891</a>, or write to
+      <a class="booking-mail" href="mailto:contact@emoaid.in">contact@emoaid.in</a>.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="studio-foot">
+  <p class="foot-rule">Dr. Shilpa Gupta · Therapist &amp; EFT trainer · EmoAid Wellness Centre, Greater Kailash Enclave 1, New Delhi</p>
+  <p class="foot-note">Demo build pending the owner's review — content summarised from public professional
+  listings; portrait and details to be confirmed before this page goes live.</p>
+</footer>
+
+<script src="script.js"></script>
+<!--NN-CONTACT v1-->
+<script>window.NN_CONTACT={"v":1,"testMode":false,"whatsapp":"919236180780","tel":"+919236180780","mailto":"dwikaljit@gmail.com"};</script>
+<script>
+/*
+ * NN_CONTACT runtime — test-contact layer (directive item 23).
+ * Inlined verbatim into every therapist site by
+ * scripts/inject-contact-layer.mjs, immediately after a per-site
+ * `window.NN_CONTACT = {…}` config stamped from roster/contact-test.json.
+ *
+ * OFF (default): one guard statement, then nothing — no listeners, no
+ * rewrites; every href stays byte-identical to the authored markup.
+ * ON: every booking channel — static anchors, late-added anchors,
+ * click-time compositions, and window.open flows — is redirected to the
+ * test contacts. Test contacts never appear in visible copy.
+ */
+(function () {
+  "use strict";
+  var C = window.NN_CONTACT;
+  if (!C || !C.testMode) return;
+
+  var WA = /^(?:https?:)?\/\/wa\.me\/([^\s?#'"]*)([?#][^\s]*)?$/i;
+
+  function rewrite(href) {
+    if (!href || typeof href !== "string") return null;
+    var m = href.match(WA);
+    if (m) return "https://wa.me/" + C.whatsapp + (m[2] || "");
+    if (/^tel:/i.test(href)) {
+      return "tel:" + C.tel + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    if (/^mailto:/i.test(href)) {
+      return "mailto:" + C.mailto + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    return null;
+  }
+  C.rewrite = rewrite; // exposed for the e2e probe only
+
+  function rewriteAnchor(a) {
+    var next = rewrite(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  }
+
+  function sweep(root) {
+    if (!root || !root.querySelectorAll) return;
+    var anchors = root.querySelectorAll("a[href]");
+    for (var i = 0; i < anchors.length; i++) rewriteAnchor(anchors[i]);
+  }
+
+  // Channel 1 — anchors present at load.
+  sweep(document);
+
+  // Channel 2 — anchors added later (view switches, injected panels).
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === "A") rewriteAnchor(n);
+        else sweep(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Channel 3 — hrefs composed microseconds before the click lands.
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) rewriteAnchor(a);
+  }, true);
+
+  // Channel 4 — window.open("https://wa.me/…") flows: 13 sites compose
+  // booking messages in JS. Everything else passes through untouched.
+  var open = window.open;
+  window.open = function (url) {
+    var next = rewrite(typeof url === "string" ? url : String(url == null ? "" : url));
+    return open.call(window, next != null ? next : url, arguments[1], arguments[2], arguments[3]);
+  };
+
+  document.documentElement.setAttribute("data-nn-contact-test", "on");
+  console.info("[NN_CONTACT] test mode ON — booking links → " + C.tel + " / " + C.mailto);
+})();
+</script>
+<!--/NN-CONTACT-->
+</body>
+</html>

@@ -333,3 +333,30 @@ Never build from a name-search guess. Deferral is always acceptable.
   have silently dropped the remarks on first save.
 - Gates: browser-proven on repo-root server — 358 rows auto-load, chips
   8/16, 8 ok + 7 warn cells, aarushi row green with full evidence, zero JS errors.
+2026-09-27 · Shreya WS1 builds #2–#8 — CONCEPTS LOGGED BEFORE WRITING (per rules; no collisions with fleet or each other)
+2. owais-farooqui — "THE QUARTER-CENTURY SPINE": left vertical timeline spine of practice decades; bone #efe9dd / coffee-black #221c17 / copper #9c5b2e / steel-blue; serif+mono stacks; voice: measured third-person senior-clinical. Order: record-of-practice (timeline) → ways of working → the clinic → the hour → about → book.
+3. vijayta-jagnani — "FIRST-NAME BASIS": conversational Q&A blocks (question left, answer right; stacked mobile), off-white #faf7f2 / charcoal #2b2724 / warm coral #e2725b; humanist sans stack; voice: warm second-person, direct. Order: hello (intro) → what brings people → how a first session feels → practicalities → about → say hello (book).
+4. pinky-goswami — "THE CAMPUS BOARD": seminar-notice cards in a grid under programme headings; ivory #f6f1e7 / deep green #1e4d3b / mustard #c9971c; serif display + sans body; voice: authoritative-academic. Order: notice (intro) → clinical practice → corporate & training programmes → developmental work → the clinic → about → enrol (book).
+5. shilpa-gupta — "THE STUDIO DOOR": split screen — fixed narrow left panel (monogram + nav) with right scrolling column; sand #efe6d8 / plum-dust #6d4a5c / copper #b0713e; serif+sans; voice: gentle, embodied (EFT metaphors). Order: doorway (intro) → what EFT is → sessions → for individuals & couples → the studio (GK Enclave) → the practitioner → step in (book).
+6. archana-krishna — "THE PROSPECTUS": formal numbered departments (I. Clinical, II. Organisational, III. Training) two-column; ice-white #f2f4f6 / slate #2f3a44 / institutional blue #3a5a7a / silver lines; Times-like serif; voice: institute-formal, credential-forward. Order: prospectus (intro) → I clinical → II organisational → III training → admissions (the hour) → the principal (about) → office (book).
+7. harshmeet-kaur — "THE LISTENING ROOM": single centered typographic column, extreme whitespace, hairline rules; warm paper #f7f4ee / ink #22201c / moss #5a6b3f; single serif family throughout, size contrast only; voice: quiet, minimal — sentences under 12 words. Order: room (intro) → what I hear → how we sit → practicalities → who I am → sit with me (book).
+8. kavita-dhingra — "THE PARENT'S GUIDE": rounded soft cards, parent-directed numbered guidance; soft sky #eef4f8 / slate #33424e / sunshine #e8b93b / white cards; rounded sans stack; voice: reassuring, parent-first, child-centred. Order: welcome → when to seek help → what an assessment looks like → the centre (Lucknow) → about Dr. Kavita → talk to us (book).
+- All: booking = wa.me to the number in each spec (verified public line where known; CRM number + verify-flag otherwise); fees never invented (sample badge); monogram portrait slots; honest demo footer; system stacks only.
+2026-09-27 · Shreya WS1 builds #2–#8 — DONE: all 8 verified leads now have sites
+- owais-farooqui ("Quarter-Century Spine"), vijayta-jagnani ("First-Name Basis"),
+  pinky-goswami ("Campus Board"), shilpa-gupta ("Studio Door" split-screen),
+  archana-krishna ("Prospectus" roman-numeral departments),
+  harshmeet-kaur ("Listening Room" single typographic column),
+  kavita-dhingra ("Parent's Guide" numbered stepper) — each with honest
+  footer, monogram photography slots, sourced facts/fees, wa.me register to
+  verified-public or CRM-flagged numbers (conflicts documented in CONFIG comments).
+- pinky-goswami hand-built by Shweta (build agent hit a provider rate limit
+  mid-flight; folder was absent, no partial files).
+- Roster 31 (8 new subdomains: owais vijayta pinky shilpa archana harshmeet kavita
+  + aarushi from build #1). Contact layer: 5 injected + 2 agent-prebaked
+  (byte-identical, idempotent). Sync: 31 subdomains.
+- Gates: section-audit 31/31 clean, 0 defects · browser battery all 7 PASS
+  (390px overflow 0, one h1, NN-CONTACT present, zero console errors) ·
+  pinky booking compose proven in-browser (wa.me/917607805161 full entry).
+- DEPLOY HELD per one-deploy-after-batch rule: 8 new subdomains go live only
+  on Aditya's order + per-client confirmation calls (numbers flagged in CONFIG).

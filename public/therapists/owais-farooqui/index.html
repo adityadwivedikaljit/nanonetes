@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "owais-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Dr. Owais Akram Farooqui — Clinical Psychologist · Noida</title>
+<meta name="description" content="Dr. Owais Akram Farooqui (PhD), clinical psychologist with twenty-six years' experience — consulting at Pathfinders Clinic, Sector 19, Noida. Practo-listed consultation fee ₹2,000; 97% positive feedback across 440+ patient stories.">
+<meta name="theme-color" content="#efe9dd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1812" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#record">Skip to content</a>
+
+<header class="spine-head">
+  <p class="spine-identity">
+    <span class="spine-mark" aria-hidden="true">O<span class="spine-mark-dot">·</span>F</span>
+    <span class="spine-name">Dr. Owais Akram Farooqui <abbr class="spine-cred" title="Doctor of Philosophy">PhD</abbr></span>
+    <span class="spine-sub">Clinical Psychologist · Pathfinders Clinic, Noida</span>
+  </p>
+  <nav class="index-nav" aria-label="Entries">
+    <a class="index-link" href="#record"><span class="index-no" aria-hidden="true">01</span> Record</a>
+    <a class="index-link" href="#practice"><span class="index-no" aria-hidden="true">02</span> Practice</a>
+    <a class="index-link" href="#clinic"><span class="index-no" aria-hidden="true">03</span> Clinic</a>
+    <a class="index-link" href="#hour"><span class="index-no" aria-hidden="true">04</span> The hour</a>
+    <a class="index-link" href="#about"><span class="index-no" aria-hidden="true">05</span> About</a>
+    <a class="index-link index-link-book" href="#book"><span class="index-no" aria-hidden="true">06</span> Book</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main class="spine-main">
+
+  <section class="entry entry-hero" id="record" aria-label="Introduction">
+    <p class="milestone" aria-hidden="true">01 · record</p>
+    <p class="hero-eyebrow">PhD · Clinical Psychologist · Noida</p>
+    <h1>Dr. Owais Akram Farooqui</h1>
+    <p class="hero-line">Twenty-six years of clinical practice, kept in order.<br>
+    Pathfinders Clinic, Sector 19, Noida.</p>
+    <p class="hero-note">This page is kept as a record: one spine, six entries. Read them in order,
+    or go straight to <a href="#book">the register</a>.</p>
+  </section>
+
+  <section class="entry" id="practice" aria-labelledby="practice-h">
+    <p class="milestone" aria-hidden="true">02 · practice</p>
+    <h2 id="practice-h">Ways of working</h2>
+    <p>Twenty-six years shows less in volume than in order. Assessment comes before advice:
+    the first consultations map history, present patterns and strengths before any plan is written.</p>
+    <ul class="practice-list">
+      <li><strong>Mapping before planning.</strong> The problem is drawn whole — where it began,
+      what sets it off, what it costs in a week — before anything is prescribed.</li>
+      <li><strong>Plain words.</strong> Findings are stated so they can be acted on without a
+      dictionary, by the person carrying them.</li>
+      <li><strong>Measured reviews.</strong> Progress is checked at honest intervals — sleep, mood,
+      work, closeness — and the plan is adjusted against what is actually shifting.</li>
+    </ul>
+    <figure class="spine-art">
+      <svg viewBox="0 0 220 72" role="img" aria-label="Lino-cut style drawing of a path marked with milestone diamonds, forking into a young branch">
+        <path class="art-path" d="M10 58 C 44 58 58 46 88 44 S 140 40 168 22"/>
+        <path class="art-branch" d="M106 41 C 124 33 134 22 152 12 M132 26 l-9 4 M120 33 l-9 2"/>
+        <path class="art-mark" d="M52 47 l5 6 -5 6 -5 -6 z"/>
+        <path class="art-mark" d="M100 38 l5 6 -5 6 -5 -6 z"/>
+      </svg>
+      <figcaption>A record is a line. A practice is what grew along it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="entry" id="clinic" aria-labelledby="clinic-h">
+    <p class="milestone" aria-hidden="true">03 · clinic</p>
+    <h2 id="clinic-h">The clinic</h2>
+    <p>Consultations are held in person, by appointment:</p>
+    <address class="clinic-address">
+      Pathfinders Clinic<br>
+      Sector 19, Noida
+    </address>
+    <p class="clinic-note">Appointment times are arranged through <a href="#book">the register</a> —
+    the practice confirms a slot before anything is owed.</p>
+  </section>
+
+  <section class="entry" id="hour" aria-labelledby="hour-h">
+    <p class="milestone" aria-hidden="true">04 · hour</p>
+    <h2 id="hour-h">The hour</h2>
+    <p>A consultation hour is arranged at booking. Terms are stated before commitment, never after.</p>
+    <p class="hour-fee">Practo-listed consultation fee: ₹2,000
+    <a class="hour-source" href="https://www.practo.com/noida/clinical-psychologist/sector-5" rel="noopener">as listed on Practo</a>
+    — confirm when booking.</p>
+    <p class="hour-note">Fees move; a listing is a record, not a promise. The current fee is
+    confirmed when the appointment is made.</p>
+  </section>
+
+  <section class="entry" id="about" aria-labelledby="about-h">
+    <p class="milestone" aria-hidden="true">05 · about</p>
+    <h2 id="about-h">About</h2>
+    <div class="about-grid">
+      <div class="portrait-slot">
+        <span class="monogram" aria-hidden="true">OF</span>
+        <span class="portrait-note">photography before going live</span>
+      </div>
+      <div class="about-body">
+        <p>Dr. Owais Akram Farooqui holds a PhD and has practised as a clinical psychologist for
+        twenty-six years. He consults at Pathfinders Clinic in Sector 19, Noida.</p>
+        <p>On <a href="https://www.practo.com/noida/clinical-psychologist/sector-5" rel="noopener">Practo</a>,
+        the practice carries 440+ patient stories with 97% positive feedback, as listed.</p>
+        <p class="about-sources">This page is summarised from public professional listings
+        (<a href="https://www.practo.com/noida/clinical-psychologist/sector-5" rel="noopener">Practo</a>)
+        — details are reviewed with Dr. Farooqui before it goes live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry entry-final" id="book" aria-labelledby="book-h">
+    <p class="milestone" aria-hidden="true">06 · register</p>
+    <h2 id="book-h">The register</h2>
+    <p>Write your name, who the session is for, and how you would like to meet. The register opens
+    WhatsApp with the entry already composed; the earliest slot is confirmed from there.</p>
+    <form class="register-form" id="register-form" novalidate>
+      <label class="reg-label" for="reg-name">Your name</label>
+      <input class="reg-field" id="reg-name" name="name" type="text" autocomplete="name" required>
+      <label class="reg-label" for="reg-for">For whom</label>
+      <input class="reg-field" id="reg-for" name="for" type="text" required placeholder="yourself / your child / a family member…">
+      <label class="reg-label" for="reg-mode">Mode</label>
+      <select class="reg-field" id="reg-mode" name="mode">
+        <option value="In person — Pathfinders Clinic, Sector 19, Noida">In person — Pathfinders Clinic, Sector 19, Noida</option>
+        <option value="Not sure yet">Not sure yet</option>
+      </select>
+      <label class="reg-label" for="reg-when">Preferred time <span class="reg-optional">(optional)</span></label>
+      <input class="reg-field" id="reg-when" name="when" type="text" placeholder="weekday mornings, evenings after 6…">
+      <output class="reg-error" id="reg-error" role="alert"></output>
+      <button class="reg-submit" type="submit">Open the register</button>
+      <p class="reg-fallback">Prefer to open the chat yourself?
+      <a class="reg-link" href="https://wa.me/918064012708" rel="noopener">Message the booking line directly</a>.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="spine-foot">
+  <p class="foot-rule">Dr. Owais Akram Farooqui · Clinical Psychologist · Pathfinders Clinic, Sector 19, Noida</p>
+  <p class="foot-note">Demo build pending the owner's review — content summarised from public professional
+  listings; portrait and details to be confirmed before this page goes live.</p>
+</footer>
+
+<script src="script.js"></script>
+<!--NN-CONTACT v1-->
+<script>window.NN_CONTACT={"v":1,"testMode":false,"whatsapp":"919236180780","tel":"+919236180780","mailto":"dwikaljit@gmail.com"};</script>
+<script>
+/*
+ * NN_CONTACT runtime — test-contact layer (directive item 23).
+ * Inlined verbatim into every therapist site by
+ * scripts/inject-contact-layer.mjs, immediately after a per-site
+ * `window.NN_CONTACT = {…}` config stamped from roster/contact-test.json.
+ *
+ * OFF (default): one guard statement, then nothing — no listeners, no
+ * rewrites; every href stays byte-identical to the authored markup.
+ * ON: every booking channel — static anchors, late-added anchors,
+ * click-time compositions, and window.open flows — is redirected to the
+ * test contacts. Test contacts never appear in visible copy.
+ */
+(function () {
+  "use strict";
+  var C = window.NN_CONTACT;
+  if (!C || !C.testMode) return;
+
+  var WA = /^(?:https?:)?\/\/wa\.me\/([^\s?#'"]*)([?#][^\s]*)?$/i;
+
+  function rewrite(href) {
+    if (!href || typeof href !== "string") return null;
+    var m = href.match(WA);
+    if (m) return "https://wa.me/" + C.whatsapp + (m[2] || "");
+    if (/^tel:/i.test(href)) {
+      return "tel:" + C.tel + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    if (/^mailto:/i.test(href)) {
+      return "mailto:" + C.mailto + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    return null;
+  }
+  C.rewrite = rewrite; // exposed for the e2e probe only
+
+  function rewriteAnchor(a) {
+    var next = rewrite(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  }
+
+  function sweep(root) {
+    if (!root || !root.querySelectorAll) return;
+    var anchors = root.querySelectorAll("a[href]");
+    for (var i = 0; i < anchors.length; i++) rewriteAnchor(anchors[i]);
+  }
+
+  // Channel 1 — anchors present at load.
+  sweep(document);
+
+  // Channel 2 — anchors added later (view switches, injected panels).
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === "A") rewriteAnchor(n);
+        else sweep(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Channel 3 — hrefs composed microseconds before the click lands.
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) rewriteAnchor(a);
+  }, true);
+
+  // Channel 4 — window.open("https://wa.me/…") flows: 13 sites compose
+  // booking messages in JS. Everything else passes through untouched.
+  var open = window.open;
+  window.open = function (url) {
+    var next = rewrite(typeof url === "string" ? url : String(url == null ? "" : url));
+    return open.call(window, next != null ? next : url, arguments[1], arguments[2], arguments[3]);
+  };
+
+  document.documentElement.setAttribute("data-nn-contact-test", "on");
+  console.info("[NN_CONTACT] test mode ON — booking links → " + C.tel + " / " + C.mailto);
+})();
+</script>
+<!--/NN-CONTACT-->
+</body>
+</html>

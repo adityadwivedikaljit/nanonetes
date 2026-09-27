@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "pinky-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Dr. Pinky Goswami — Psychologist · 28 years · Gurgaon</title>
+<meta name="description" content="Dr. Pinky Goswami (PhD, Behavioural Psychology) — clinical practice, corporate training (POSH, POCSO) and developmental-disability work at 1 Wellness Clinic, Gurgaon.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#notice">Skip to content</a>
+
+<header class="board-head">
+  <p class="board-identity">
+    <span class="board-seal" aria-hidden="true">PG</span>
+    <span class="board-name">Dr. Pinky Goswami</span>
+    <span class="board-sub">PhD Behavioural Psychology · Director &amp; Chief Psychologist, 1 Wellness Clinic</span>
+  </p>
+  <nav class="board-nav" aria-label="Sections">
+    <a href="#notice">Notice</a>
+    <a href="#clinical">Clinical</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#developmental">Developmental</a>
+    <a href="#clinic">Clinic</a>
+    <a href="#about">About</a>
+    <a class="board-enrol" href="#enrol">Enrol</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main class="board-main">
+
+  <section class="notice" id="notice" aria-labelledby="notice-h">
+    <p class="notice-label" aria-hidden="true">Notice board</p>
+    <h1 id="notice-h">Dr. Pinky Goswami</h1>
+    <p class="notice-line">Twenty-eight years across the consulting room, the classroom
+    and the conference hall — psychologist, psychotherapist, professor.</p>
+    <p class="notice-sub">1 Wellness Clinic · Sushant Lok Phase 3 / Sector 57, Gurgaon</p>
+    <figure class="board-art">
+      <svg viewBox="0 0 220 70" role="img" aria-label="Line drawing of a notice board with a pinned programme card">
+        <rect class="art-frame" x="6" y="8" width="208" height="54" rx="4"/>
+        <rect class="art-card" x="24" y="20" width="64" height="30" rx="2"/>
+        <circle class="art-pin" cx="56" cy="20" r="3"/>
+        <path class="art-rule" d="M32 30 h48 M32 36 h40 M32 42 h44"/>
+        <path class="art-rule" d="M104 26 h92 M104 34 h84 M104 42 h90 M104 50 h76"/>
+      </svg>
+      <figcaption>Programmes run on schedule. People run on trust.</figcaption>
+    </figure>
+  </section>
+
+  <section class="board-section" id="clinical" aria-labelledby="clinical-h">
+    <h2 id="clinical-h"><span class="dept-label" aria-hidden="true">Clinical practice</span></h2>
+    <div class="card-grid">
+      <article class="programme-card">
+        <h3>Relationship &amp; couple counselling</h3>
+        <p>Partnerships under load — communication, trust, distance — worked through with both people in the room.</p>
+      </article>
+      <article class="programme-card">
+        <h3>Mental health counselling</h3>
+        <p>Individual therapy for the common burdens: stress, low mood, anxiety, adjustment at home and at work.</p>
+      </article>
+      <article class="programme-card">
+        <h3>Psychotherapy</h3>
+        <p>Longer-form work for patterns that short counselling cannot reach — informed by 28 years of practice and teaching.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="board-section" id="programmes" aria-labelledby="programmes-h">
+    <h2 id="programmes-h"><span class="dept-label" aria-hidden="true">Corporate &amp; training programmes</span></h2>
+    <div class="card-grid">
+      <article class="programme-card">
+        <h3>POSH training</h3>
+        <p>Prevention of Sexual Harassment at the workplace — awareness, compliance and internal-committee enablement for organisations.</p>
+      </article>
+      <article class="programme-card">
+        <h3>POCSO training</h3>
+        <p>Protection of Children from Sexual Offences — training for schools and institutions that work with children.</p>
+      </article>
+      <article class="programme-card">
+        <h3>Workplace wellness</h3>
+        <p>Mental-health programmes for teams — from awareness sessions to structured wellbeing calendars.</p>
+      </article>
+      <article class="programme-card">
+        <h3>Talks &amp; lectures</h3>
+        <p>Motivational and psycho-education lectures for institutions, delivered in an academician's plain language.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="board-section" id="developmental" aria-labelledby="developmental-h">
+    <h2 id="developmental-h"><span class="dept-label" aria-hidden="true">Developmental work</span></h2>
+    <div class="card-grid">
+      <article class="programme-card">
+        <h3>Autism</h3>
+        <p>Support for autistic children and their families — behaviour, communication and everyday routines.</p>
+      </article>
+      <article class="programme-card">
+        <h3>Cerebral palsy &amp; Down syndrome</h3>
+        <p>Psychological support alongside medical care, for the child and for the parents carrying the load.</p>
+      </article>
+      <article class="programme-card">
+        <h3>Parent guidance</h3>
+        <p>Coaching parents of children with developmental disabilities — the child's plan works better when the parents are held too.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="board-section" id="clinic" aria-labelledby="clinic-h">
+    <h2 id="clinic-h"><span class="dept-label" aria-hidden="true">The clinic</span></h2>
+    <address class="clinic-card">
+      <strong>1 Wellness Clinic</strong><br>
+      Sushant Lok Phase 3 / Sector 57 (near Aloha Apartments, Bhondsi), Gurgaon<br>
+      <span class="clinic-note">In-person consultations by appointment · online sessions available</span>
+    </address>
+  </section>
+
+  <section class="board-section" id="about" aria-labelledby="about-h">
+    <h2 id="about-h"><span class="dept-label" aria-hidden="true">About</span></h2>
+    <div class="about-grid">
+      <div class="portrait-slot">
+        <span class="monogram" aria-hidden="true">PG</span>
+        <span class="portrait-note">photography before going live</span>
+      </div>
+      <div class="about-body">
+        <p>PhD in Behavioural Psychology (University of Delhi). Twenty-eight years as a practising
+        psychologist, psychotherapist and professor — now Director &amp; Chief Psychologist at
+        1 Wellness Clinic, Gurgaon, alongside corporate training and institutional work.</p>
+        <p class="about-sources">Profile summarised from public professional listings —
+        <a href="https://1wellnessclinic.com" rel="noopener">1wellnessclinic.com</a>,
+        <a href="https://www.practo.com/gurgaon/doctor/dr-pinky-goswami-psychologist" rel="noopener">Practo</a>,
+        <a href="https://in.linkedin.com/in/dr-pinky-goswami-psychologist" rel="noopener">LinkedIn</a>
+        — reviewed with Dr. Goswami before this page goes live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="board-section board-enrol" id="enrol" aria-labelledby="enrol-h">
+    <h2 id="enrol-h"><span class="dept-label" aria-hidden="true">Enrol / book</span></h2>
+    <p>Write your name, who the session or programme is for, and the mode you prefer.
+    The form opens WhatsApp with the entry composed — the clinic confirms times.</p>
+    <form class="enrol-form" id="enrol-form" novalidate>
+      <label class="enrol-label" for="enrol-name">Your name</label>
+      <input class="enrol-field" id="enrol-name" name="name" type="text" autocomplete="name" required>
+      <label class="enrol-label" for="enrol-for">For whom</label>
+      <input class="enrol-field" id="enrol-for" name="for" type="text" required placeholder="yourself / your child / your organisation…">
+      <label class="enrol-label" for="enrol-track">Track</label>
+      <select class="enrol-field" id="enrol-track" name="track">
+        <option value="Clinical — in person">Clinical — in person</option>
+        <option value="Clinical — online">Clinical — online</option>
+        <option value="Child / developmental">Child / developmental</option>
+        <option value="Corporate programme (POSH/POCSO/wellness)">Corporate programme (POSH/POCSO/wellness)</option>
+      </select>
+      <output class="enrol-error" id="enrol-error" role="alert"></output>
+      <button class="enrol-submit" type="submit">Send to the clinic</button>
+      <p class="enrol-note">Prefer to call? The clinic line is
+      <a href="tel:+917607805161">+91 76078 05161</a>.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="board-foot">
+  <p class="foot-rule">Dr. Pinky Goswami · Psychologist · 1 Wellness Clinic, Gurgaon</p>
+  <p class="foot-note">Demo build pending the owner's review — content summarised from public professional
+  listings; portrait and details to be confirmed before this page goes live.</p>
+</footer>
+
+<script src="script.js"></script>
+<!--NN-CONTACT v1-->
+<script>window.NN_CONTACT={"v":1,"testMode":false,"whatsapp":"919236180780","tel":"+919236180780","mailto":"dwikaljit@gmail.com"};</script>
+<script>
+/*
+ * NN_CONTACT runtime — test-contact layer (directive item 23).
+ * Inlined verbatim into every therapist site by
+ * scripts/inject-contact-layer.mjs, immediately after a per-site
+ * `window.NN_CONTACT = {…}` config stamped from roster/contact-test.json.
+ *
+ * OFF (default): one guard statement, then nothing — no listeners, no
+ * rewrites; every href stays byte-identical to the authored markup.
+ * ON: every booking channel — static anchors, late-added anchors,
+ * click-time compositions, and window.open flows — is redirected to the
+ * test contacts. Test contacts never appear in visible copy.
+ */
+(function () {
+  "use strict";
+  var C = window.NN_CONTACT;
+  if (!C || !C.testMode) return;
+
+  var WA = /^(?:https?:)?\/\/wa\.me\/([^\s?#'"]*)([?#][^\s]*)?$/i;
+
+  function rewrite(href) {
+    if (!href || typeof href !== "string") return null;
+    var m = href.match(WA);
+    if (m) return "https://wa.me/" + C.whatsapp + (m[2] || "");
+    if (/^tel:/i.test(href)) {
+      return "tel:" + C.tel + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    if (/^mailto:/i.test(href)) {
+      return "mailto:" + C.mailto + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    return null;
+  }
+  C.rewrite = rewrite; // exposed for the e2e probe only
+
+  function rewriteAnchor(a) {
+    var next = rewrite(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  }
+
+  function sweep(root) {
+    if (!root || !root.querySelectorAll) return;
+    var anchors = root.querySelectorAll("a[href]");
+    for (var i = 0; i < anchors.length; i++) rewriteAnchor(anchors[i]);
+  }
+
+  // Channel 1 — anchors present at load.
+  sweep(document);
+
+  // Channel 2 — anchors added later (view switches, injected panels).
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === "A") rewriteAnchor(n);
+        else sweep(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Channel 3 — hrefs composed microseconds before the click lands.
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) rewriteAnchor(a);
+  }, true);
+
+  // Channel 4 — window.open("https://wa.me/…") flows: 13 sites compose
+  // booking messages in JS. Everything else passes through untouched.
+  var open = window.open;
+  window.open = function (url) {
+    var next = rewrite(typeof url === "string" ? url : String(url == null ? "" : url));
+    return open.call(window, next != null ? next : url, arguments[1], arguments[2], arguments[3]);
+  };
+
+  document.documentElement.setAttribute("data-nn-contact-test", "on");
+  console.info("[NN_CONTACT] test mode ON — booking links → " + C.tel + " / " + C.mailto);
+})();
+</script>
+<!--/NN-CONTACT-->
+</body>
+</html>

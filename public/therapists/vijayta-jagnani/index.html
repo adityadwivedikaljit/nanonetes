@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "vijayta-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Ms. Vijayta Jagnani — Counselling Psychologist · Noida</title>
+<meta name="description" content="Vijayta Jagnani, counselling psychologist at Haal Chaal Clinic, Sector 31, Noida. What counselling is for, how a first session feels, and how to book — in plain words.">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211d1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#hello">Skip to content</a>
+
+<header class="site-head">
+  <p class="site-identity">
+    <span class="site-mark" aria-hidden="true">VJ</span>
+    <span class="site-name">Ms. Vijayta Jagnani</span>
+    <span class="site-tagline">Counselling psychologist · Noida</span>
+  </p>
+  <nav class="site-nav" aria-label="Sections">
+    <a class="menu-link" href="#brings">Coming here</a>
+    <a class="menu-link" href="#first">A first session</a>
+    <a class="menu-link" href="#practical">Practicalities</a>
+    <a class="menu-link" href="#about">About</a>
+    <a class="menu-link menu-link-book" href="#say-hello">Say hello</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main class="page-body">
+
+  <section class="opening" id="hello" aria-label="Introduction">
+    <h1>Hello, I'm Vijayta.</h1>
+    <p class="opening-role">Ms. Vijayta Jagnani · counselling psychologist · Haal Chaal Clinic, Sector 31, Noida</p>
+    <p class="opening-line">If something has been sitting heavily on you lately, this page answers the questions people tell me they almost didn't ask.</p>
+  </section>
+
+  <section id="brings" aria-labelledby="brings-h">
+    <h2 id="brings-h">What brings people here?</h2>
+    <dl class="exchange">
+      <dt class="ask">Do I need a serious enough reason to come to counselling?</dt>
+      <dd class="reply">No. Most people arrive carrying ordinary things they have carried alone for a little too long:
+      <ul class="everyday-list">
+        <li>Worry that won't switch off, even when things look fine from the outside.</li>
+        <li>A low stretch that has outlasted whatever started it.</li>
+        <li>A relationship that keeps snagging — a partner, a parent, a friend, work.</li>
+        <li>A change you didn't choose: a loss, a move, a job ending, a health scare.</li>
+        <li>Sleep, focus, patience — running lower than you'd like.</li>
+      </ul>
+      And some people arrive not knowing what it is yet, only that something feels off. That counts too.</dd>
+    </dl>
+    <p class="brings-close">You don't need a crisis to deserve an hour of someone's full attention.</p>
+  </section>
+
+  <section id="first" aria-labelledby="first-h">
+    <h2 id="first-h">How a first session feels</h2>
+    <dl class="exchange">
+      <dt class="ask">What actually happens in a first session?</dt>
+      <dd class="reply">We talk — that's most of it. You say what made you reach out, in your own words and your own order. I listen properly, ask a few questions, and we go at your pace. Nothing gets decided in that first hour except one thing: whether this feels like a room you could keep talking in.</dd>
+    </dl>
+    <dl class="exchange">
+      <dt class="ask">Do I need the right words ready?</dt>
+      <dd class="reply">No. “I don't really know where to start” is a perfectly good opening line. We start there, and the rest usually follows.</dd>
+    </dl>
+    <dl class="exchange">
+      <dt class="ask">Will what I say stay private?</dt>
+      <dd class="reply">Yes. What you say in the room stays in the room. There are a small number of serious legal exceptions, and I'll explain those plainly in the first session — so nothing surprises you later.</dd>
+    </dl>
+    <dl class="exchange">
+      <dt class="ask">What if I book and then feel unsure?</dt>
+      <dd class="reply">That's allowed too. Telling me you're not ready yet is still a conversation we can have — no pressure, and no awkward follow-ups.</dd>
+    </dl>
+    <figure class="door-art">
+      <svg viewBox="0 0 220 130" role="img" aria-label="Line drawing of a door left ajar, with light coming through the open doorway">
+        <path class="art-glow" d="M116 20h60v88h-60z"/>
+        <path class="art-slat" d="M138 28v72M162 28v72"/>
+        <path class="art-door" d="M116 18v92L64 97V31Z"/>
+        <path class="art-handle" d="M73 61v8"/>
+        <path class="art-frame" d="M108 14h76M108 14v98M184 14v98M40 112h140"/>
+      </svg>
+      <figcaption>The first session is a door held open. You decide whether — and when — to walk through.</figcaption>
+    </figure>
+  </section>
+
+  <section id="practical" aria-labelledby="practical-h">
+    <h2 id="practical-h">Practicalities</h2>
+    <dl class="exchange">
+      <dt class="ask">Where do sessions happen?</dt>
+      <dd class="reply">In person at <strong>Haal Chaal Clinic, Sector 31, Noida</strong>. If getting there is the difficult part, mention it when you write and we'll figure it out together.</dd>
+    </dl>
+    <dl class="exchange">
+      <dt class="ask">What does a session cost?</dt>
+      <dd class="reply">A consultation is around ₹2,500, <a href="https://www.practo.com" rel="noopener">as listed on Practo</a> — confirm when booking. Listings can fall behind, so the exact fee is settled before the first session, never after.</dd>
+    </dl>
+    <dl class="exchange">
+      <dt class="ask">How do I start?</dt>
+      <dd class="reply">One message is enough. <a href="#say-hello">Say hello below</a> — your name and a line about what's going on, and I'll come back to you with times.</dd>
+    </dl>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">A little about me</h2>
+    <div class="about-columns">
+      <figure class="portrait-slot">
+        <span class="monogram" aria-hidden="true">VJ</span>
+        <figcaption class="portrait-note">photography before going live</figcaption>
+      </figure>
+      <div class="about-text">
+        <p>I'm a counselling psychologist with about three years of practice, seeing people at
+        Haal Chaal Clinic in Sector 31, Noida.</p>
+        <p>My work is conversation first — listening properly before suggesting anything. It isn't
+        hurried, and it isn't a lecture. It's two people, one room, going at your pace.</p>
+        <p class="about-sources">This page was put together from public professional listings
+        (<a href="https://www.practo.com" rel="noopener">Practo</a>) — it will be reviewed with
+        Ms. Jagnani before it goes live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="say-hello" aria-labelledby="say-hello-h">
+    <h2 id="say-hello-h">Say hello</h2>
+    <p>Two lines are plenty: your name, and what's bringing you here. Sending this opens WhatsApp
+    with your message already written — I'll reply with times.</p>
+    <form class="hello-form" id="hello-form" novalidate>
+      <label class="form-label" for="hello-name">Your name</label>
+      <input class="form-field" id="hello-name" name="name" type="text" autocomplete="name" required>
+      <label class="form-label" for="hello-brings">What brings you here?</label>
+      <textarea class="form-field" id="hello-brings" name="brings" rows="3" required placeholder="as much or as little as you want to share"></textarea>
+      <label class="form-label" for="hello-when">Preferred time <span class="form-optional">(optional)</span></label>
+      <input class="form-field" id="hello-when" name="when" type="text" placeholder="weekday mornings, evenings after 6…">
+      <output class="form-error" id="hello-error" role="alert"></output>
+      <button class="form-submit" type="submit">Open WhatsApp</button>
+      <p class="form-fallback">Forms not your thing? <a href="https://wa.me/917941593585" rel="noopener">Message me directly on WhatsApp</a>.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p class="foot-line">Ms. Vijayta Jagnani · Counselling Psychologist · Haal Chaal Clinic, Sector 31, Noida</p>
+  <p class="foot-honesty">Demo build pending the owner's review — content summarised from public professional
+  listings; portrait and details to be confirmed before this page goes live.</p>
+</footer>
+
+<script src="script.js"></script>
+<!--NN-CONTACT v1-->
+<script>window.NN_CONTACT={"v":1,"testMode":false,"whatsapp":"919236180780","tel":"+919236180780","mailto":"dwikaljit@gmail.com"};</script>
+<script>
+/*
+ * NN_CONTACT runtime — test-contact layer (directive item 23).
+ * Inlined verbatim into every therapist site by
+ * scripts/inject-contact-layer.mjs, immediately after a per-site
+ * `window.NN_CONTACT = {…}` config stamped from roster/contact-test.json.
+ *
+ * OFF (default): one guard statement, then nothing — no listeners, no
+ * rewrites; every href stays byte-identical to the authored markup.
+ * ON: every booking channel — static anchors, late-added anchors,
+ * click-time compositions, and window.open flows — is redirected to the
+ * test contacts. Test contacts never appear in visible copy.
+ */
+(function () {
+  "use strict";
+  var C = window.NN_CONTACT;
+  if (!C || !C.testMode) return;
+
+  var WA = /^(?:https?:)?\/\/wa\.me\/([^\s?#'"]*)([?#][^\s]*)?$/i;
+
+  function rewrite(href) {
+    if (!href || typeof href !== "string") return null;
+    var m = href.match(WA);
+    if (m) return "https://wa.me/" + C.whatsapp + (m[2] || "");
+    if (/^tel:/i.test(href)) {
+      return "tel:" + C.tel + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    if (/^mailto:/i.test(href)) {
+      return "mailto:" + C.mailto + (href.indexOf("?") > -1 ? href.slice(href.indexOf("?")) : "");
+    }
+    return null;
+  }
+  C.rewrite = rewrite; // exposed for the e2e probe only
+
+  function rewriteAnchor(a) {
+    var next = rewrite(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  }
+
+  function sweep(root) {
+    if (!root || !root.querySelectorAll) return;
+    var anchors = root.querySelectorAll("a[href]");
+    for (var i = 0; i < anchors.length; i++) rewriteAnchor(anchors[i]);
+  }
+
+  // Channel 1 — anchors present at load.
+  sweep(document);
+
+  // Channel 2 — anchors added later (view switches, injected panels).
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var added = muts[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === "A") rewriteAnchor(n);
+        else sweep(n);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Channel 3 — hrefs composed microseconds before the click lands.
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) rewriteAnchor(a);
+  }, true);
+
+  // Channel 4 — window.open("https://wa.me/…") flows: 13 sites compose
+  // booking messages in JS. Everything else passes through untouched.
+  var open = window.open;
+  window.open = function (url) {
+    var next = rewrite(typeof url === "string" ? url : String(url == null ? "" : url));
+    return open.call(window, next != null ? next : url, arguments[1], arguments[2], arguments[3]);
+  };
+
+  document.documentElement.setAttribute("data-nn-contact-test", "on");
+  console.info("[NN_CONTACT] test mode ON — booking links → " + C.tel + " / " + C.mailto);
+})();
+</script>
+<!--/NN-CONTACT-->
+</body>
+</html>

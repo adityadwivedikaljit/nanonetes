@@ -191,6 +191,55 @@
       "name": "Dr. Aarushi Dewan",
       "tagline": "Clinical psychologist, Lajpat Nagar & Gurugram",
       "specialty": "Depression, anxiety, trauma, couples"
+    },
+    {
+      "slug": "owais-farooqui",
+      "sub": "owais",
+      "name": "Dr. Owais Akram Farooqui",
+      "tagline": "Clinical psychologist, 26 years · Noida",
+      "specialty": "Clinical psychology, Pathfinders Clinic"
+    },
+    {
+      "slug": "vijayta-jagnani",
+      "sub": "vijayta",
+      "name": "Ms. Vijayta Jagnani",
+      "tagline": "Counselling psychologist · Noida",
+      "specialty": "Counselling psychology, Haal Chaal Clinic"
+    },
+    {
+      "slug": "pinky-goswami",
+      "sub": "pinky",
+      "name": "Dr. Pinky Goswami",
+      "tagline": "Psychologist · 28 years · Gurgaon",
+      "specialty": "Clinical, corporate training, developmental work"
+    },
+    {
+      "slug": "shilpa-gupta",
+      "sub": "shilpa",
+      "name": "Dr. Shilpa Gupta",
+      "tagline": "Therapist & EFT trainer · GK Enclave, New Delhi",
+      "specialty": "EFT, trauma-informed therapy, relationships"
+    },
+    {
+      "slug": "archana-krishna",
+      "sub": "archana",
+      "name": "Dr. Archana Krishna",
+      "tagline": "Clinical & organisational psychologist · Gurgaon",
+      "specialty": "Clinical psychology, organisational work, training"
+    },
+    {
+      "slug": "harshmeet-kaur",
+      "sub": "harshmeet",
+      "name": "Harshmeet Kaur (PhD)",
+      "tagline": "Counselling psychologist · GK Part 2, Delhi",
+      "specialty": "Counselling psychology"
+    },
+    {
+      "slug": "kavita-dhingra",
+      "sub": "kavita",
+      "name": "Dr. Kavita Dhingra",
+      "tagline": "Child & clinical psychologist · Lucknow",
+      "specialty": "Child psychology, clinical psychology"
     }
   ],
   "display": {
