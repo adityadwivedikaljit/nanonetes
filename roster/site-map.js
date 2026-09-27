@@ -20,7 +20,6 @@ export const SITES = {
   "arati-bhatt": "arati-bhatt",
   "surabhi-sengar": "surabhi-sengar",
   "nimesh-g-desai": "nimesh-g-desai",
-  "megha-psych": "megha-psych",
   "udayan-mental-health": "udayan-mental-health",
   "dr-megha": "dr-megha",
   "aarushi": "aarushi-dewan",
