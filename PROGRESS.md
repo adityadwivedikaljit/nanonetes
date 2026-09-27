@@ -554,3 +554,6 @@ Form completion link revoked → 404; form retired → 200. A4 stands green.
 - Live roundtrip on production tooling: anjali-gupta test→dormant (injector
   re-stamped, auto-committed) · edit save→commit→verified · bad edit 400 ·
   test edit reverted via git. Fleet deploy shipped the console.
+2026-09-27 · B2 amendment — test marker removed from live page (git revert
+e97d844 + redeploy; live anjali page verified clean). Also: control-plane
+deploy endpoint itself exercised implicitly by these deploys.
