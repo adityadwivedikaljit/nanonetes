@@ -572,3 +572,17 @@ deploy endpoint itself exercised implicitly by these deploys.
   label — a wrong sub silently re-points the slot to an unattached domain
   (caught by post-deploy verification, corrected, redeployed).
 - B3 DONE. Remaining in Workstream B: B4 production seed command wrapper.
+2026-09-27 · B4 EXECUTED — production seed command; WORKSTREAM B CLOSED
+- scripts/seed-bots.mjs: operator wrapper over the LIVE admin endpoints.
+  --status (user/test counts) · --count N [--seed S] (deterministic seed) ·
+  --wipe --yes (two-flag confirmation for the destructive path).
+- Credentials discipline: reads .admin-credentials.json from the workspace
+  root (outside both repos, never committed); Firebase web key read from
+  firebase-config.js (public by design).
+- Production cycle proven: status (22 users / 20 test) → wipe (30 accounts,
+  90 results, 66 forms, 27 appointments removed; counts exact) → status
+  (2 real users survive, 0 test) → reseed (10 bots + 10 clients,
+  deterministic seed 20260927) → final status (22 / 20 test-flagged).
+- WORKSTREAM B COMPLETE: B1 console + view-as · B2 control plane ·
+  B3 reassignment pipeline · B4 seed commands. Workstreams remaining: none
+  in the C4 plan except B3/B4 console polish if ever needed.
