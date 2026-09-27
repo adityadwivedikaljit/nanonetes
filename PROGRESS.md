@@ -439,3 +439,15 @@ Never build from a name-search guess. Deferral is always acceptable.
 - auth.nanonetes.com live + serving (health 200 on both API hosts).
 - A3 COMPLETE. Next: A4 live verification walk-through once public DNS
   propagates (edge-serving already proven).
+2026-09-27 · A4 EXECUTED — live verification walk-through on production (all green)
+- Identity: real Firebase sign-in (e2e account) against the live platform.
+- Result recorded → share link created (ttlDays 30) → opened FROM OUTSIDE with
+  no cookies (JSON correct, human HTML 200, ZERO owner-identity leak) →
+  revoked → link dead everywhere (404).
+- Questionnaire created → completion link → TWO no-login patient submissions →
+  responses visible in therapist view → CSV export schema-correct → link
+  revoked → completion dead (404) → form retired.
+- Appointment booked → listed → completed. Timeline integrity confirmed.
+- One walk-through scripting hiccup (empty shell var hit a 405) — recovered,
+  not a product defect; every subsequent step green.
+- A4 COMPLETE. Next: A5 load test.
