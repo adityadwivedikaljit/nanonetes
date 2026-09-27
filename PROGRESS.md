@@ -466,3 +466,19 @@ Form completion link revoked → 404; form retired → 200. A4 stands green.
 - WORKSTREAM A COMPLETE: A1 ✅ A2 ✅ A3 ✅ A4 ✅ A5 ✅ — the platform is
   publicly live and certified stable. B (internal tooling) continues;
   C (commercial surface) is prepared.
+2026-09-27 · B1 EXECUTED — master administration dashboard live at /admin/
+- Server: withCors now issues allow-credentials ONLY with an exact
+  allowlisted origin (never "*") — the admin console holds the view-as
+  session cookie cross-host via auth.nanonetes.com (same-site, SameSite=Lax).
+- /admin/ console: identity panel (claim verified server-side per call),
+  impersonation console (mint → 2h view-as cookie → active list → revoke →
+  exit), seed-bot console (count/seed fields, armed two-step wipe, live
+  wiped-count feedback), user roster (email + admin/test flags + view-as
+  shortcut). Non-admin sees a closed console; the server gate holds
+  regardless of this page.
+- Live proof: non-admin bearer 403 on /api/admin/impersonations AND
+  /api/admin/seed-bots (production); /admin/ live 200 after a stale-staging
+  deploy was caught and corrected (deploy.sh is the only deploy path now).
+- Gates: 65/65 api suite · audit 31/31 · 390px overflow 0 · zero errors.
+- B1 DONE. B2 (content editing + contact revert), B3 (reassignment
+  pipeline), B4 (production seed command) remain in Workstream B.

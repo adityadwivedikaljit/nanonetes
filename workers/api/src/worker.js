@@ -47,6 +47,9 @@ const withCors = () => async (ctx, next) => {
             "access-control-allow-origin": ok,
             "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
             "access-control-allow-headers": "authorization, content-type",
+            // credentials stay enabled ONLY with an exact allowlisted origin —
+            // the admin console holds the view-as session cookie cross-host.
+            "access-control-allow-credentials": "true",
             "access-control-max-age": "86400",
             vary: "Origin",
           }
@@ -57,6 +60,7 @@ const withCors = () => async (ctx, next) => {
     if (ok) {
       const headers = new Headers(res.headers);
       headers.set("access-control-allow-origin", ok);
+      headers.set("access-control-allow-credentials", "true");
       headers.append("vary", "Origin");
       return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
     }
