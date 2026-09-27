@@ -521,3 +521,18 @@ Form completion link revoked → 404; form retired → 200. A4 stands green.
 - Browser sweep as signed-in admin: /admin/ /account/ /workspace/ at 1280
   and 390 — zero overflow, zero console errors, sections render.
 - Demo environment: 10 bot therapists + 10 clients left live for sales.
+2026-09-27 · B1 completion — view-as is now REAL in the browser (verified live)
+- Gap found by testing: minting view-as set the cookie, but pages still sent
+  the admin's bearer — the cookie was inert, so "view exactly what they see"
+  never actually changed what an operator saw.
+- Fix: nn-results.js now suppresses the bearer while a view-as flag is active
+  (localStorage, 2h expiry) and routes ALL API calls through the same-site
+  auth host (auth.nanonetes.com) so the HttpOnly cookie travels; admin
+  console shows a green banner + Exit (revoke + flag clear + cookie clear)
+  and pauses its sections while viewing.
+- Live proof (production browser): mint on e2e → banner + sections paused →
+  /account/ renders the VIEWED user's timeline (stroop/loadtest/trail-making)
+  → banner persists across pages → Exit → admin's own timeline returns →
+  console restored. Zero console errors throughout.
+- Also added: roster search filter, Administration link in the auth menu
+  (admins), auth.e2e re-run 18/18 after the auth.js touch.
