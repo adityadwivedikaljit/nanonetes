@@ -451,3 +451,6 @@ Never build from a name-search guess. Deferral is always acceptable.
 - One walk-through scripting hiccup (empty shell var hit a 405) — recovered,
   not a product defect; every subsequent step green.
 - A4 COMPLETE. Next: A5 load test.
+2026-09-27 · A4 amendment — cleanup completed with corrected URLs (the two
+405s were the walk-through script omitting the /api prefix; product clean).
+Form completion link revoked → 404; form retired → 200. A4 stands green.
