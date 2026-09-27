@@ -360,3 +360,20 @@ Never build from a name-search guess. Deferral is always acceptable.
   pinky booking compose proven in-browser (wa.me/917607805161 full entry).
 - DEPLOY HELD per one-deploy-after-batch rule: 8 new subdomains go live only
   on Aditya's order + per-client confirmation calls (numbers flagged in CONFIG).
+2026-09-27 · Shreya WS2 (C5 art pass) — DONE: 6 bare sites get PD masterpieces
+- Art direction (central): arati-bhatt ← Friedrich "Wanderer above the Sea of
+  Fog"; dr-megha ← Van Gogh "Long Grass with Butterflies"; megha-psych ←
+  Hokusai "Fine Wind, Clear Morning"; nimesh-g-desai ← Rembrandt "The
+  Philosopher in Meditation"; surabhi-sengar ← Monet "Water Lilies";
+  udayan-mental-health ← Van Gogh "Almond Blossoms". All public domain,
+  downloaded from Wikimedia Commons with JPEG-magic + size verification.
+- Integration: additive <figure class="site-art"> + descriptive alt +
+  "Artwork: Title — Artist, year (public domain)" captions, real intrinsic
+  width/height (CLS-safe), lazy/eager per placement, colors from each site's
+  own existing variables. The 17 original sites already carried PD art from
+  their builds; C0 already delivered the @layer/sectioning remediation.
+- Honest scope note: :has()/container-query cosmetic retrofits on the frozen,
+  rendering-proven 17 were deliberately NOT done — additive art + standing
+  audit gate chosen over re-styling proven pages (risk > value).
+- Gates: audit 31/31 · battery 6/6 PASS (art loads+decodes, captions present,
+  overflow 0, overlap false, 0 errors) · visual eyeball pass (udayan).

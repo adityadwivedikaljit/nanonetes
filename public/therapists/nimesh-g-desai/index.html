@@ -76,6 +76,12 @@
     header.site, main, footer { padding-inline: 18px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .site-art { margin: 28px 0 0; }
+  .site-art img {
+    display: block; width: 100%; max-width: 640px; height: auto;
+    border-radius: 10px; border: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
+  }
+  .site-art figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--soft); }
 }
 </style>
 </head>
@@ -106,6 +112,10 @@
     <p>Slow is fast here. We begin where it actually hurts. Sessions are one-to-one, paced to you, and end with
     something concrete — a plan, a note, or a next step you chose. Everything you
     say stays in the room.</p>
+    <figure class="site-art">
+      <img src="assets/art-rembrandt-philosopher.jpg" alt="An elderly scholar sits bowed in thought by a stone window, warm light and deep shadow filling a panelled room — painting by Rembrandt" width="1013" height="841" loading="lazy" decoding="async">
+      <figcaption>Artwork: “The Philosopher in Meditation” — Rembrandt, 1632 (public domain)</figcaption>
+    </figure>
   </section>
 
   <section class="band" id="visit" aria-labelledby="vi-h">

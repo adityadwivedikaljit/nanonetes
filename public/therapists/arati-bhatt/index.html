@@ -77,6 +77,12 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 }
+@layer components {
+  .site-art { margin: 28px 0 0; }
+  .site-art img { display: block; width: 100%; max-width: 640px; height: auto;
+    border-radius: 10px; border: 1px solid color-mix(in srgb, var(--soft) 26%, transparent); }
+  .site-art figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--soft); }
+}
 </style>
 </head>
 <body>
@@ -92,6 +98,10 @@
     <p class="kicker">Psychologist / Counselor · Gurgaon</p>
     <h1>Precise, unhurried care.</h1>
     <p class="lede">Clear method, honest milestones, no theatre. Dr. Arati Bhatt practises in Gurgaon — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
+    <figure class="site-art">
+      <img src="assets/art-friedrich-wanderer.jpg" alt="A lone figure in a dark green coat stands on a rocky crag, looking out over a fog-covered valley — painting by Caspar David Friedrich" width="1920" height="2459" loading="eager" decoding="async">
+      <figcaption>Artwork: “Wanderer above the Sea of Fog” — Caspar David Friedrich, 1818 (public domain)</figcaption>
+    </figure>
     <div class="facts mono">
       <span>Gurgaon · Psychologist / Counselor</span>
     </div>

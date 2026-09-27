@@ -77,6 +77,12 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 }
+@layer components {
+  .site-art { margin: 28px 0 0; }
+  .site-art img { display: block; width: 100%; max-width: 640px; height: auto;
+    border-radius: 10px; border: 1px solid color-mix(in srgb, var(--soft) 26%, transparent); }
+  .site-art figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--soft); }
+}
 </style>
 </head>
 <body>
@@ -92,6 +98,10 @@
     <p class="kicker">Counselor / IG Only - Patient privacy gap · Noida</p>
     <h1>Warm, unhurried care.</h1>
     <p class="lede">You bring the story; the hour brings the structure. Dr. Megha Psych practises in Noida — book a direct hour on WhatsApp, no forms, no waiting rooms.</p>
+    <figure class="site-art">
+      <img src="assets/art-hokusai-fuji.jpg" alt="Mount Fuji rising in deep red with a snow-capped summit beneath a sky of dark storm clouds — colour woodblock print by Katsushika Hokusai" width="1920" height="1282" loading="eager" decoding="async">
+      <figcaption>Artwork: “Fine Wind, Clear Morning (Red Fuji)” — Katsushika Hokusai, ~1831 (public domain)</figcaption>
+    </figure>
     <div class="facts mono">
       <span>Noida · Counselor / IG Only - Patient privacy gap</span>
     </div>

@@ -76,6 +76,12 @@
     header.site, main, footer { padding-inline: 18px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .site-art { margin: 28px 0 0; }
+  .site-art img {
+    display: block; width: 100%; max-width: 640px; height: auto;
+    border-radius: 10px; border: 1px solid color-mix(in srgb, var(--soft) 26%, transparent);
+  }
+  .site-art figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--soft); }
 }
 </style>
 </head>
@@ -106,6 +112,10 @@
     <p>Clear method, honest milestones, no theatre. Sessions are one-to-one, paced to you, and end with
     something concrete — a plan, a note, or a next step you chose. Everything you
     say stays in the room.</p>
+    <figure class="site-art">
+      <img src="assets/art-monet-waterlilies.jpg" alt="Pink and white water lilies drift on a still green-blue pond, their reflections scattered among trailing willow branches — painting by Claude Monet" width="1920" height="1845" loading="lazy" decoding="async">
+      <figcaption>Artwork: “Water Lilies” — Claude Monet, 1906 (public domain)</figcaption>
+    </figure>
   </section>
 
   <section class="band" id="visit" aria-labelledby="vi-h">

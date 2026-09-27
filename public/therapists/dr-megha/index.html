@@ -105,6 +105,12 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
+@layer components {
+  .site-art { margin: 28px 0 0; }
+  .site-art img { display: block; width: 100%; max-width: 640px; height: auto;
+    border-radius: 10px; border: 1px solid var(--line); }
+  .site-art figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--soft); }
+}
 </style>
 </head>
 <body>
@@ -124,6 +130,10 @@
     <p class="open-lede">Wellness counselling for the moments between the milestones —
     when life feels heavy, confusing, or just quietly harder than it should be.
     A space to think out loud, without being fixed, judged or rushed.</p>
+    <figure class="site-art">
+      <img src="assets/art-vangogh-longgrass.jpg" alt="Tall meadow grasses painted in vibrant strokes of green and yellow, with pale butterflies fluttering above them — painting by Vincent van Gogh" width="1920" height="1561" loading="eager" decoding="async">
+      <figcaption>Artwork: “Long Grass with Butterflies” — Vincent van Gogh, 1890 (public domain)</figcaption>
+    </figure>
     <a class="meg-cta" href="https://wa.me/919311100998?text=Hi%20Dr.%20Megha!%20I%27d%20like%20to%20book%20a%20session.">Book a session</a>
   </section>
 
