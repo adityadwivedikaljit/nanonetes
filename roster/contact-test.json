@@ -4,5 +4,9 @@
   "testWhatsapp": "919236180780",
   "testTel": "+919236180780",
   "testMailto": "dwikaljit@gmail.com",
-  "sites": {}
+  "sites": {
+    "anjali-gupta": {
+      "testMode": true
+    }
+  }
 }
