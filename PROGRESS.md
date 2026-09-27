@@ -499,3 +499,25 @@ Form completion link revoked → 404; form retired → 200. A4 stands green.
   admin/account/workspace css (battery.css is the fleet precedent: unlayered
   page extensions over style.css). Verified: h2 18.4px, main 860px centered,
   zero errors. Same latent defect fixed on account + workspace css.
+2026-09-27 · Full admin capability audit on production — ALL GREEN
+- Access-control matrix re-verified with corrected probes: anon 401/403 per
+  route contract, non-admin 403 on all five admin endpoints, admin 200.
+  Two initial mismatches were harness artifacts (empty -d bodies → middleware
+  400; users-route 401 is its own strict fresh-bearer contract).
+- Admin door 2 proven live: SSO session cookie from auth.nanonetes.com
+  (Domain=.nanonetes.com) authorizes cookie-only /api/me + /api/shares —
+  the is_admin session path works without any bearer.
+- Impersonation: self-target refused 403; full mint/view-as/list/revoke
+  lifecycle previously proven live.
+- DEFECT FOUND + FIXED: the OPTIONS catch-all made every unknown path return
+  405 instead of 404 (it polluted the 405 Allow set). nn-core match() now
+  excludes OPTIONS from Allow; regression test added; deployed.
+  Production probes: unknown path 404 restored, wrong-method 405+Allow
+  intact, preflight 204 intact. Version b2a24f41.
+- Admin normal-user powers verified live: profile, results, share lifecycle,
+  form lifecycle (create/link/no-login submit/CSV/revoke/retire),
+  appointments (book/list/complete). Error contract spot checks green
+  (validation_failed shape, 404 shape, x-request-id on every response).
+- Browser sweep as signed-in admin: /admin/ /account/ /workspace/ at 1280
+  and 390 — zero overflow, zero console errors, sections render.
+- Demo environment: 10 bot therapists + 10 clients left live for sales.

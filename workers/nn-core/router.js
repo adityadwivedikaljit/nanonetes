@@ -68,7 +68,9 @@ export class Router {
       const m = r.rx.exec(path);
       if (!m) continue;
       if (r.method !== method) {
-        allowed.add(r.method);
+        // OPTIONS never counts toward 405's Allow set: the preflight catch-all
+        // ("*") must not turn unknown-path 404s into method_not_allowed.
+        if (r.method !== "OPTIONS") allowed.add(r.method);
         continue;
       }
       const params = {};

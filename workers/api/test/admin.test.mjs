@@ -157,3 +157,10 @@ test("determinism: same seed grows the same shapes", async () => {
                    b.bots.map((x) => [x.results, x.forms, x.responses, x.appointments]));
   await call("DELETE", "/api/admin/test-bots", { cookie: adminCookie }); // leave clean
 });
+
+test("unknown path stays 404 (catch-all preflight must not mask it as 405)", async () => {
+  const res = await call("GET", "/api/definitely-not-a-route");
+  assert.equal(res.status, 404);
+  const body = await res.json();
+  assert.equal(body.error.code, "not_found");
+});
