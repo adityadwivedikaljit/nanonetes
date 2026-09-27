@@ -24,4 +24,11 @@ export const SITES = {
   "udayan-mental-health": "udayan-mental-health",
   "dr-megha": "dr-megha",
   "aarushi": "aarushi-dewan",
+  "owais": "owais-farooqui",
+  "vijayta": "vijayta-jagnani",
+  "pinky": "pinky-goswami",
+  "shilpa": "shilpa-gupta",
+  "archana": "archana-krishna",
+  "harshmeet": "harshmeet-kaur",
+  "kavita": "kavita-dhingra",
 };
