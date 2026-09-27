@@ -68,6 +68,8 @@
     align-items: baseline;
     gap: 10px;
     min-width: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
   }
   .board-seal {
     font: 700 0.95rem Georgia, serif;
@@ -76,8 +78,14 @@
     border-radius: 6px;
     padding: 3px 7px;
     letter-spacing: 0.06em;
+    flex-shrink: 0;
   }
-  .board-name { font-weight: 650; white-space: nowrap; }
+  .board-name {
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .board-sub { display: none; font-size: 0.78rem; color: color-mix(in srgb, var(--ink) 60%, transparent); }
   @media (min-width: 900px) { .board-sub { display: inline; } }
 
