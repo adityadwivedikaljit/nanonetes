@@ -557,3 +557,18 @@ Form completion link revoked → 404; form retired → 200. A4 stands green.
 2026-09-27 · B2 amendment — test marker removed from live page (git revert
 e97d844 + redeploy; live anjali page verified clean). Also: control-plane
 deploy endpoint itself exercised implicitly by these deploys.
+2026-09-27 · B3 EXECUTED — client reassignment pipeline, full production cycle proven
+- Pure policy in scripts/lib/control-plane-lib.mjs (retirePlan, applyRetirement,
+  reactivatePlan, logEntry) with 4 unit tests: ownership/override cleanup,
+  unknown-slug and shared-subdomain guards, collision refusal, log normalization.
+- Control plane: GET /api/pipeline (active slots + aside inventory + transition
+  log), POST /api/pipeline/retire (git mv site → aside, roster drop, contact
+  override cleanup, sync, log append, auto-commit), POST /api/pipeline/reactivate
+  (reverse path with slug/sub collision guards).
+- LIVE full cycle on megha-psych (demo-tier slot): retired → deploy → subdomain
+  dark (404), fleet intact (anjali/aarushi 200) → reactivated → deploy →
+  subdomain restored (200, correct title). Transition log records both moves.
+- One operational lesson captured: reactivate requires the slot's ORIGINAL sub
+  label — a wrong sub silently re-points the slot to an unattached domain
+  (caught by post-deploy verification, corrected, redeployed).
+- B3 DONE. Remaining in Workstream B: B4 production seed command wrapper.
