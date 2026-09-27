@@ -454,3 +454,15 @@ Never build from a name-search guess. Deferral is always acceptable.
 2026-09-27 · A4 amendment — cleanup completed with corrected URLs (the two
 405s were the walk-through script omitting the /api prefix; product clean).
 Form completion link revoked → 404; form retired → 200. A4 stands green.
+2026-09-27 · A5 EXECUTED — load test green; WORKSTREAM A CLOSED
+- autocannon from this vantage (single-origin caveat on absolute rps; the
+  judged metrics are stability: errors, non-2xx, latency ceiling).
+- Websites: brand + new practitioner site + battery index — 15s @ 20 conns
+  each: 0 errors, 0 non-2xx, p50 198-260ms, p99 627-761ms, max < 1s.
+- API: /api/health + public /s/<token> — 10s @ 10 conns each: 0 errors,
+  0 non-2xx, p50 201-403ms, p99 714-939ms. D1-backed public read (share)
+  stays sub-second at p99. Free-tier quota respected (~2.5k requests total).
+- Load-target share revoked after the run; post-revoke 404 confirmed.
+- WORKSTREAM A COMPLETE: A1 ✅ A2 ✅ A3 ✅ A4 ✅ A5 ✅ — the platform is
+  publicly live and certified stable. B (internal tooling) continues;
+  C (commercial surface) is prepared.
