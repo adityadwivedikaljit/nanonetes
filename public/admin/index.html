@@ -125,6 +125,31 @@
     </div>
   </dialog>
 
+  <section class="admin-section" id="pipeline-section" hidden aria-labelledby="pipeline-heading">
+    <h2 id="pipeline-heading">Slots &amp; reassignment</h2>
+    <p class="admin-note">When a practitioner exits, retire their slot: the site moves to the aside inventory, the
+    subdomain stops serving, and the transition is recorded. When a verified practitioner takes the slot, reactivate it.</p>
+    <div class="admin-inline-form" id="retire-form">
+      <input class="admin-field" id="retire-slug" type="text" placeholder="Slug to retire" aria-label="Slug to retire">
+      <input class="admin-field" id="retire-reason" type="text" placeholder="Reason (sold / declined / exited)" aria-label="Reason">
+      <button class="btn ghost" id="retire-btn" type="submit">Retire slot</button>
+    </div>
+    <details class="pipeline-details" id="reactivate-details">
+      <summary>Reactivate a retired slot</summary>
+      <div class="admin-inline-form">
+        <input class="admin-field" id="react-slot" type="text" placeholder="Slug" aria-label="Slug">
+        <input class="admin-field" id="react-sub" type="text" placeholder="Subdomain label" aria-label="Subdomain">
+        <input class="admin-field" id="react-name" type="text" placeholder="Practitioner name" aria-label="Name">
+        <input class="admin-field" id="react-tag" type="text" placeholder="Tagline" aria-label="Tagline">
+        <input class="admin-field" id="react-spec" type="text" placeholder="Specialty" aria-label="Specialty">
+        <button class="btn solid" id="react-btn" type="button">Reactivate</button>
+      </div>
+      <ul class="admin-list" id="retired-list"></ul>
+    </details>
+    <h3 class="pipeline-sub">Transition log</h3>
+    <ul class="admin-list" id="pipeline-log"></ul>
+  </section>
+
   <output class="admin-status" id="admin-status" aria-live="polite"></output>
 
 </main>
@@ -158,5 +183,10 @@
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/admin.js?v=@@V@@"></script>
 <script src="/assets/brand/control-plane.js?v=@@V@@"></script>
+<style>
+  .pipeline-sub { font-size: 0.95rem; margin: 18px 0 8px; }
+  .pipeline-details { border: 1px solid color-mix(in srgb, currentColor 16%, transparent); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+  .pipeline-details summary { cursor: pointer; font-weight: 600; }
+</style>
 </body>
 </html>

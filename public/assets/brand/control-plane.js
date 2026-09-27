@@ -101,10 +101,60 @@
     if (!up) return;
     try {
       await loadSites();
+      await loadPipeline();
     } catch (err) {
       say("Control plane reachable but listing failed: " + err.message, "error");
     }
   });
+
+  /* ---------- slots & reassignment (B3) ---------- */
+
+  async function loadPipeline() {
+    const data = await cpFetch("/api/pipeline");
+    const list = $("pipeline-log");
+    list.replaceChildren();
+    for (const e of data.log) {
+      list.append(el("li", "admin-row", `${e.at.slice(0, 10)} — ${e.action}: ${e.slug} (${e.client || e.reason || "—"})`));
+    }
+    if (!data.log.length) list.append(el("li", "admin-empty", "No transitions recorded yet."));
+    $("pipeline-section").hidden = false;
+  }
+
+  function wirePipeline() {
+    $("retire-btn").addEventListener("click", async () => {
+      const slug = $("retire-slug").value.trim();
+      const reason = $("retire-reason").value.trim() || "no reason given";
+      if (!slug) return say("Enter the slug to retire.", "error");
+      if ($("retire-btn").dataset.armed !== "yes") {
+        $("retire-btn").dataset.armed = "yes";
+        $("retire-btn").textContent = "Confirm retire";
+        setTimeout(() => { delete $("retire-btn").dataset.armed; $("retire-btn").textContent = "Retire slot"; }, 5000);
+        return;
+      }
+      delete $("retire-btn").dataset.armed;
+      $("retire-btn").textContent = "Retire slot";
+      try {
+        const r = await cpFetch("/api/pipeline/retire", { method: "POST", body: { slug, reason } });
+        say(`Retired ${slug}. Subdomain goes dark at the next deploy.`);
+        await loadPipeline();
+        await loadSites();
+      } catch (err) { say("Retire failed: " + err.message, "error"); }
+    });
+    $("react-btn").addEventListener("click", async () => {
+      try {
+        const r = await cpFetch("/api/pipeline/reactivate", { method: "POST", body: {
+          slug: $("react-slot").value.trim(),
+          sub: $("react-sub").value.trim(),
+          name: $("react-name").value.trim(),
+          tagline: $("react-tag").value.trim(),
+          specialty: $("react-spec").value.trim(),
+        }});
+        say(`Reactivated ${r.entry.slug} for ${r.entry.name}. Deploy to publish.`);
+        await loadPipeline();
+        await loadSites();
+      } catch (err) { say("Reactivate failed: " + err.message, "error"); }
+    });
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     $("cp-revert-all").addEventListener("click", async () => {
@@ -122,6 +172,7 @@
         await loadSites();
       } catch (err) { say("Revert failed: " + err.message, "error"); }
     });
+    wirePipeline();
     $("cp-deploy").addEventListener("click", async () => {
       const b = $("cp-deploy");
       b.disabled = true;
