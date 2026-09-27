@@ -377,3 +377,22 @@ Never build from a name-search guess. Deferral is always acceptable.
   audit gate chosen over re-styling proven pages (risk > value).
 - Gates: audit 31/31 · battery 6/6 PASS (art loads+decodes, captions present,
   overflow 0, overlap false, 0 errors) · visual eyeball pass (udayan).
+2026-09-27 · C4 master admin — WS1 slice (backend) — DONE (Shweta's own workstream)
+- Impersonation (C4 spec: "view exactly what they see"): session.js gained an
+  imp: session space (mint/read/list/revoke, 2h TTL) riding the SAME
+  nn_session cookie — the admin's browser literally becomes the user until
+  revoke/expire. Endpoints: POST /api/admin/impersonate {userId} (admin
+  target refused), GET /api/admin/impersonations, DELETE .../:sid.
+- Admin doors: live bearer with admin claim OR a session of is_admin=1 user —
+  both server-side, never the email (requireAdmin).
+- Seed bots (C4 spec): deterministic generator (mulberry32, seed-in data-out)
+  in src/seed.js — 10 test therapists + 10 test clients, 8 months of results/
+  forms/responses/appointments, every row is_test=1. Endpoints: POST
+  /api/admin/seed-bots (409 if bots exist), DELETE /api/admin/test-bots
+  (one-command wipe in FK-safe order; real users untouched).
+- nn-core gained conflict(409). Impersonation fallback in resolveAuth (real
+  session first, imp: second, bearer third).
+- Gates: api suite 65/65 (7 new) · audit untouched-clean 31/31 · syntax clean.
+- C4 remaining: dashboard UI (claim-gated), site content/sections editing,
+  contact revert one-click, person-swap pipeline. CLI seed wrapper for prod
+  D1 (wrangler d1 execute) comes with deploy day.

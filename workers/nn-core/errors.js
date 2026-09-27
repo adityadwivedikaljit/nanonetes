@@ -34,6 +34,7 @@ export const methodNotAllowed = (allowed, message = "Method not allowed on this 
 };
 export const payloadTooLarge = (limitBytes) =>
   new HttpError(413, "payload_too_large", `Request body exceeds the ${limitBytes} byte limit.`);
+export const conflict = (message = "This resource already exists in a conflicting state.") => new HttpError(409, "conflict", message);
 export const internal = () => new HttpError(500, "internal_error", "Something went wrong on our side.");
 
 /**

@@ -6,18 +6,29 @@
 
 const nowSec = () => Math.floor(Date.now() / 1000);
 
-/** @param {D1Database} db @param {{uid:string, email:string|null, isAdmin:boolean}} t */
-export async function upsertUser(db, { uid, email, isAdmin }) {
+/** @param {D1Database} db @param {{uid:string, email:string|null, isAdmin:boolean, isTest?:boolean, displayName?:string}} t */
+export async function upsertUser(db, { uid, email, isAdmin, isTest = false, displayName }) {
   const t = nowSec();
   await db
     .prepare(
-      `INSERT INTO users (id, firebase_uid, email, is_admin, created_at, updated_at)
-       VALUES (?1, ?1, ?2, ?3, ?4, ?4)
+      `INSERT INTO users (id, firebase_uid, email, is_admin, is_test, created_at, updated_at)
+       VALUES (?1, ?1, ?2, ?3, ?5, ?4, ?4)
        ON CONFLICT(firebase_uid) DO UPDATE SET email = ?2, is_admin = ?3, updated_at = ?4`
     )
-    .bind(uid, email ?? `uid-${uid}@nanonetes.invalid`, isAdmin ? 1 : 0, t)
+    .bind(uid, email ?? `uid-${uid}@nanonetes.invalid`, isAdmin ? 1 : 0, t, isTest ? 1 : 0)
     .run();
-  return userByUid(db, uid);
+  const user = await userByUid(db, uid);
+  if (displayName) {
+    await db
+      .prepare(
+        `INSERT INTO profiles (id, user_id, display_name, role, created_at, updated_at)
+         VALUES (?1, ?2, ?3, 'therapist', ?4, ?4)
+         ON CONFLICT(user_id) DO UPDATE SET display_name = ?3, updated_at = ?4`
+      )
+      .bind(crypto.randomUUID(), user.id, displayName, t)
+      .run();
+  }
+  return user;
 }
 
 /** @param {D1Database} db @param {string} uid */
@@ -362,6 +373,44 @@ export async function updateAppointmentStatus(db, therapistId, appointmentId, st
     .bind(appointmentId, therapistId, status)
     .first();
   return row ? { id: row.id, status: row.status } : null;
+}
+
+/** @param {D1Database} db @returns {Promise<number>} existing is_test users */
+export async function countTestBots(db) {
+  const row = await db.prepare("SELECT COUNT(*) AS c FROM users WHERE is_test = 1").bind().first();
+  return row ? row.c : 0;
+}
+
+/**
+ * Wipe every seed bot (is_test = 1) and ALL their data, in FK-safe order.
+ * Never touches a real user: the is_test column is the only switch.
+ * @param {D1Database} db @returns {Promise<{ users: number, results: number, appointments: number, forms: number }>}
+ */
+export async function wipeTestBots(db) {
+  const counts = { users: 0, results: 0, appointments: 0, forms: 0 };
+  const testIds = (await db.prepare("SELECT id FROM users WHERE is_test = 1").bind().all()).results.map((r) => r.id);
+  if (!testIds.length) return counts;
+  const placeholders = testIds.map(() => "?").join(",");
+  const idList = testIds;
+
+  const run = async (sql) => (await db.prepare(sql).bind(...idList).run()).meta?.changes ?? 0;
+
+  // responses + forms owned by bots
+  counts.forms += await run(
+    `DELETE FROM form_responses WHERE form_id IN (SELECT id FROM forms WHERE owner_id IN (${placeholders}))`);
+  counts.forms += await run(`DELETE FROM forms WHERE owner_id IN (${placeholders})`);
+  // intakes received by bot therapists / shares on bot results
+  await db.prepare(`DELETE FROM result_intakes WHERE therapist_id IN (${placeholders})`).bind(...idList).run();
+  counts.results += await run(
+    `DELETE FROM shares WHERE result_id IN (SELECT id FROM results WHERE user_id IN (${placeholders}))`);
+  counts.results += await run(`DELETE FROM results WHERE user_id IN (${placeholders})`);
+  // appointments either direction (id list bound twice — both FK columns)
+  counts.appointments += (await db.prepare(
+    `DELETE FROM appointments WHERE user_id IN (${placeholders}) OR therapist_id IN (${placeholders})`
+  ).bind(...idList, ...idList).run()).meta?.changes ?? 0;
+  counts.users += await run(`DELETE FROM profiles WHERE user_id IN (${placeholders})`);
+  counts.users += await run(`DELETE FROM users WHERE id IN (${placeholders})`);
+  return counts;
 }
 
 /** @param {D1Database} db @param {number} limit */

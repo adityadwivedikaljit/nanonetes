@@ -23,10 +23,11 @@
  * resolveAuth upserts the user on a valid bearer. Sessions stay for SSO.
  */
 
-import { Router, withRequestId, withLogger, withJsonBody, validate, validationFailed, forbidden, unauthorized, notFound, badRequest } from "../../nn-core/index.js";
+import { Router, withRequestId, withLogger, withJsonBody, validate, validationFailed, forbidden, unauthorized, notFound, conflict, badRequest } from "../../nn-core/index.js";
 import { string, integer, email as emailSchema, enumOf, object, required, optional, json as jsonSchema } from "../../nn-core/validate.js";
 import { verifyIdToken } from "./firebase-auth.js";
-import { mintSession, readSession, cookieMap, sessionCookie, SESSION_COOKIE } from "./session.js";
+import { mintSession, readSession, cookieMap, sessionCookie, SESSION_COOKIE, IMPERSONATION_TTL_SEC, mintImpersonation, readImpersonation, listImpersonations, revokeImpersonation } from "./session.js";
+import { seedBots, } from "./seed.js";
 import * as db from "./db.js";
 
 const router = new Router();
@@ -79,10 +80,14 @@ async function resolveAuth(ctx, next) {
     }
   }
   const cookies = cookieMap(ctx.req.headers.get("cookie"));
-  const sess = cookies[SESSION_COOKIE] ? await readSession(ctx.env.SESSIONS, cookies[SESSION_COOKIE]) : null;
-  if (sess) {
-    ctx.state.user = await db.userById(ctx.env.DB, sess.uid);
-  } else if (ctx.state.bearer) {
+  const v = cookies[SESSION_COOKIE];
+  if (v) {
+    // first: a real session; else: an admin impersonation riding the same cookie
+    const sess = await readSession(ctx.env.SESSIONS, v);
+    const uid = sess ? sess.uid : (await readImpersonation(ctx.env.SESSIONS, v))?.uid;
+    if (uid) ctx.state.user = await db.userById(ctx.env.DB, uid);
+  }
+  if (!ctx.state.user && ctx.state.bearer) {
     // Browser clients on nanonetes.com cannot carry the .nanonetes.com cookie
     // to this workers.dev origin — a verified bearer IS the session.
     const t = ctx.state.bearer;
@@ -94,6 +99,16 @@ router.use(resolveAuth);
 
 const requireSession = (ctx) => {
   if (!ctx.state.user) throw unauthorized("Sign in first (POST /api/me with a Firebase ID token).");
+  return ctx.state.user;
+};
+
+// C4: two admin doors, both server-side — a live bearer with the admin claim
+// (machine/CLI path) or a session of a user whose row is is_admin = 1
+// (dashboard path). Never the email, never the client's word.
+const requireAdmin = (ctx) => {
+  const byClaim = ctx.state.bearer && ctx.state.bearer.claims.admin === true;
+  const bySession = ctx.state.user && ctx.state.user.is_admin === 1;
+  if (!byClaim && !bySession) throw forbidden("Admin access required.");
   return ctx.state.user;
 };
 
@@ -624,6 +639,49 @@ router.patch("/api/appointments/:id", async (ctx) => {
   const updated = await db.updateAppointmentStatus(ctx.env.DB, user.id, ctx.params.id, r.value.status);
   if (!updated) throw notFound("No appointment with that id belongs to you.");
   return Response.json({ appointment: updated });
+});
+
+// ---- C4 master admin: impersonation + seed bots ----
+const ImpersonateSchema = object({ userId: required(string({ min: 1, max: 64 })) });
+
+router.post("/api/admin/impersonate", async (ctx) => {
+  const admin = requireAdmin(ctx);
+  const r = validate(ImpersonateSchema, ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const target = await db.userById(ctx.env.DB, r.value.userId);
+  if (!target) throw notFound("No user with that id.");
+  if (target.is_admin === 1) throw forbidden("Impersonating an admin is not allowed.");
+  const sid = await mintImpersonation(ctx.env.SESSIONS, target.id, admin.id);
+  return new Response(
+    JSON.stringify({ impersonation: { sid, userId: target.id, expiresAt: Math.floor(Date.now() / 1000) + IMPERSONATION_TTL_SEC } }),
+    { status: 201, headers: { "content-type": "application/json; charset=utf-8", "set-cookie": sessionCookie(sid, IMPERSONATION_TTL_SEC) } }
+  );
+});
+
+router.get("/api/admin/impersonations", async (ctx) => {
+  requireAdmin(ctx);
+  return Response.json({ impersonations: await listImpersonations(ctx.env.SESSIONS) });
+});
+
+router.del("/api/admin/impersonations/:sid", async (ctx) => {
+  requireAdmin(ctx);
+  const existed = await revokeImpersonation(ctx.env.SESSIONS, ctx.params.sid);
+  if (!existed) throw notFound("No active impersonation with that sid.");
+  return Response.json({ revoked: true, sid: ctx.params.sid });
+});
+
+router.post("/api/admin/seed-bots", async (ctx) => {
+  requireAdmin(ctx);
+  const r = validate(object({ seed: optional(integer({ min: 1 })), count: optional(integer({ min: 1, max: 25 })) }), ctx.body ?? {});
+  if (!r.ok) throw validationFailed(r.issues);
+  if ((await db.countTestBots(ctx.env.DB)) > 0) throw conflict("Test bots already exist — wipe them first.");
+  const { bots } = await seedBots(ctx.env.DB, { seed: r.value.seed, count: r.value.count });
+  return Response.json({ seeded: bots.length, bots }, { status: 201 });
+});
+
+router.del("/api/admin/test-bots", async (ctx) => {
+  requireAdmin(ctx);
+  return Response.json({ wiped: await db.wipeTestBots(ctx.env.DB) });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----

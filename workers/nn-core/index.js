@@ -7,7 +7,7 @@ export { Router, compile } from "./router.js";
 export { runChain, withRequestId, withLogger, withJsonBody } from "./middleware.js";
 export {
   HttpError, badRequest, validationFailed, unauthorized, forbidden, notFound,
-  methodNotAllowed, payloadTooLarge, internal, toErrorResponse,
+  methodNotAllowed, payloadTooLarge, internal, conflict, toErrorResponse,
 } from "./errors.js";
 export {
   validate, string, integer, isoDate, email, enumOf, bool, json, arrayOf,
