@@ -371,3 +371,13 @@
     max-width: 66ch;
   }
 }
+
+.practitioner-photo {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}

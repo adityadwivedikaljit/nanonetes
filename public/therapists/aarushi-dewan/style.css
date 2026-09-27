@@ -289,3 +289,12 @@
   .foot-rule { margin: 0 0 6px; font-size: 0.9rem; }
   .foot-note { margin: 0; font-size: 0.8rem; color: var(--ink-soft); max-width: 60ch; margin-inline: auto; }
 }
+
+.practitioner-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}

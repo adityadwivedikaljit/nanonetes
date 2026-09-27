@@ -586,3 +586,21 @@ deploy endpoint itself exercised implicitly by these deploys.
 - WORKSTREAM B COMPLETE: B1 console + view-as · B2 control plane ·
   B3 reassignment pipeline · B4 seed commands. Workstreams remaining: none
   in the C4 plan except B3/B4 console polish if ever needed.
+2026-09-27 · Practitioner portraits — 6 of 8 new sites enriched (Aditya's order)
+- Photos sourced ONLY from each practitioner's own public professional
+  presence (own websites, Practo profile CDN), visually verified per photo
+  (two stock/wrong-subject candidates rejected), normalised (downscale to
+  ≤1200px, quality 88), integrated into the monogram slots with descriptive
+  alt text and 4:5 object-fit.
+- Verified live: page references + asset 200 on all 6; headless screenshots
+  confirm clean rendering on both integration patterns (door-panel and
+  about-grid). Layout: zero overflow at 390px.
+- One stock photo rejected during visual check (1wellness about image was a
+  generic meditation stock, not Dr. Goswami) — her real portrait found in
+  the same site's about-us.jpg.
+- Operating policy recorded per Aditya's direction: these are time-boxed
+  pitch sites — practitioner is informed during outreach, site stays live 3
+  days after a decline/non-response, immediate takedown on any objection
+  (control-plane retire makes that one command).
+- Pending: vijayta-jagnani + kavita-dhingra portraits (listing pages are
+  JS-rendered/hotlink-protected; monogram slots remain honest meanwhile).

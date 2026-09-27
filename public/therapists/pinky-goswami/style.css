@@ -248,3 +248,12 @@
   .foot-rule { margin: 0 0 6px; font-size: 0.9rem; }
   .foot-note { margin: 0 auto; font-size: 0.8rem; color: color-mix(in srgb, var(--ink) 58%, transparent); max-width: 62ch; }
 }
+
+.practitioner-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
