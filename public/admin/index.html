@@ -61,6 +61,12 @@
     </div>
   </section>
 
+  <section class="admin-section viewas-banner" id="viewas-banner" hidden aria-label="Viewing as another user">
+    <p><strong>Viewing as another user.</strong> Every page in this browser now shows their data.
+    Platform administration is paused until you exit.</p>
+    <button class="btn solid" id="viewas-exit" type="button">Exit view-as</button>
+  </section>
+
   <section class="admin-section" id="identity-section" hidden aria-labelledby="identity-heading">
     <h2 id="identity-heading">Signed-in administrator</h2>
     <p class="admin-identity" id="admin-identity"></p>
@@ -91,6 +97,7 @@
 
   <section class="admin-section" id="users-section" hidden aria-labelledby="users-heading">
     <h2 id="users-heading">Users</h2>
+    <input class="admin-field" id="users-search" type="search" placeholder="Filter by email…" aria-label="Filter users by email">
     <ul class="admin-list" id="users-list"></ul>
     <p class="admin-empty" id="users-empty" hidden>No users yet.</p>
   </section>

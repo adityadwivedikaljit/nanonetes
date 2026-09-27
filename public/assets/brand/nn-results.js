@@ -1,20 +1,35 @@
 /* Nanonetes results sync (C2) — the only client code that talks to the API.
  *
  * Battery pages: completing an instrument fires engine.js's "nn-result"
- * event; when the visitor is signed in we POST it to /api/results so it
- * lands on their profile timeline. Anonymous runs stay local-only.
- * Account page: imports the same helpers for timeline / share / revoke.
+ * event; when the visitor is signed in we POST it to the API so it lands on
+ * their profile timeline. Account/workspace pages reuse the same helpers.
  *
  * Auth transport: a fresh Firebase ID token per request (Authorization:
- * Bearer). The .nanonetes.com session cookie cannot reach the workers.dev
- * API origin from the browser — different site under SameSite — so the
- * bearer IS the session for client calls. Errors never vanish silently:
- * they surface as console warnings and an "nn-result:sync-failed" event.
+ * Bearer), EXCEPT while an admin support-impersonation is active — then the
+ * view-as session cookie (Domain=.nanonetes.com, same-site) is the identity
+ * and the bearer is suppressed, so every page shows exactly what the viewed
+ * user sees. Errors never vanish silently: console warnings plus an
+ * "nn-result:sync-failed" event.
  */
 /* eslint-env browser */
 
 (function initResultsSync() {
   const API = (window.NN_API_BASE || "").replace(/\/$/, "");
+  const AUTH = "https://auth.nanonetes.com"; // same-site host: the view-as session cookie flows here
+  const VIEWAS_KEY = "nn-viewas";
+
+  /** true while an admin support-impersonation is active in this browser */
+  function viewAsActive() {
+    try {
+      const raw = localStorage.getItem(VIEWAS_KEY);
+      return !!raw && JSON.parse(raw).exp * 1000 > Date.now();
+    } catch {
+      return false;
+    }
+  }
+  function endViewAsFlag() {
+    try { localStorage.removeItem(VIEWAS_KEY); } catch (e) {}
+  }
 
   async function idToken() {
     const auth = window.NN_AUTH;
@@ -23,15 +38,21 @@
     return user.getIdToken();
   }
 
-  /** Call the API with the current identity. Returns parsed JSON or throws Error with .code. */
+  /** Call the API with the current identity. Returns parsed JSON or throws Error with .code.
+   *  While an admin view-as is active the session cookie is the transport:
+   *  no bearer is sent, so the server resolves to the VIEWED user. */
   async function nnApi(path, { method = "GET", body } = {}) {
     if (!API) throw Object.assign(new Error("API base not configured."), { code: "config" });
-    const token = await idToken();
-    if (!token) throw Object.assign(new Error("Sign in first."), { code: "unauthenticated" });
-    const res = await fetch(API + path, {
+    const viewingAs = viewAsActive();
+    const token = viewingAs ? null : await idToken();
+    if (!token && !viewingAs) throw Object.assign(new Error("Sign in first."), { code: "unauthenticated" });
+    // While viewing as, the cookie only travels same-site — route through the auth host.
+    const base = viewingAs ? AUTH : API;
+    const res = await fetch(base + path, {
       method,
+      credentials: "include", // carries the view-as session cookie when present
       headers: {
-        authorization: "Bearer " + token,
+        ...(token ? { authorization: "Bearer " + token } : {}),
         ...(body !== undefined ? { "content-type": "application/json" } : {}),
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -44,9 +65,14 @@
   /** Raw Response variant — for downloads (CSV) where JSON parsing is wrong. */
   async function nnApiRaw(path) {
     if (!API) throw Object.assign(new Error("API base not configured."), { code: "config" });
-    const token = await idToken();
-    if (!token) throw Object.assign(new Error("Sign in first."), { code: "unauthenticated" });
-    return fetch(API + path, { headers: { authorization: "Bearer " + token } });
+    const viewingAs = viewAsActive();
+    const token = viewingAs ? null : await idToken();
+    if (!token && !viewingAs) throw Object.assign(new Error("Sign in first."), { code: "unauthenticated" });
+    const base = viewingAs ? AUTH : API;
+    return fetch(base + path, {
+      credentials: "include",
+      headers: token ? { authorization: "Bearer " + token } : {},
+    });
   }
 
   /* ---- battery auto-sync ---- */
@@ -76,5 +102,11 @@
       });
   });
 
-  window.NN_RESULTS = { api: nnApi, apiRaw: nnApiRaw };
+  window.NN_RESULTS = {
+    api: nnApi,
+    apiRaw: nnApiRaw,
+    viewAsActive,
+    clearViewAsFlag: endViewAsFlag,
+    VIEWAS_KEY,
+  };
 })();

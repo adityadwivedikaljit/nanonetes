@@ -137,3 +137,16 @@
   .admin-status[data-tone="error"] {
     color: #a33327;
   }
+
+  .viewas-banner {
+    border: 2px solid #2e6b3f;
+    border-radius: 12px;
+    padding: 16px 20px;
+    background: color-mix(in srgb, #2e6b3f 12%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+
+    & p { margin: 0; flex: 1 1 320px; }
+  }

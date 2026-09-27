@@ -77,6 +77,11 @@ function slotRender(user) {
     dash.href = "/master-dashboard/";
     dash.textContent = "Master dashboard";
     menu.appendChild(dash);
+    const admin = document.createElement("a");
+    admin.setAttribute("role", "menuitem");
+    admin.href = "/admin/";
+    admin.textContent = "Administration";
+    menu.appendChild(admin);
   }
   const profile = document.createElement("a");
   profile.setAttribute("role", "menuitem");

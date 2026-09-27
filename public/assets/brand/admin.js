@@ -19,6 +19,40 @@ function el(tag, cls, text) {
   return n;
 }
 
+/* ---------- view-as state (C4) ---------- */
+
+function enterViewAs(imp) {
+  try {
+    localStorage.setItem(window.NN_RESULTS.VIEWAS_KEY, JSON.stringify({ sid: imp.sid, exp: imp.expiresAt }));
+  } catch (e) { console.warn("[admin] could not persist view-as flag:", e); }
+  showViewAs();
+}
+
+function showViewAs() {
+  // administration pauses while viewing: every admin call would otherwise
+  // authenticate as the VIEWED user (cookie beats bearer server-side).
+  for (const id of ["identity-section", "impersonation-section", "bots-section", "users-section"]) $(id).hidden = true;
+  $("viewas-banner").hidden = false;
+}
+
+async function exitViewAs() {
+  const raw = (() => { try { return localStorage.getItem(window.NN_RESULTS.VIEWAS_KEY); } catch { return null; } })();
+  const sid = raw ? (JSON.parse(raw).sid || null) : null;
+  window.NN_RESULTS.clearViewAsFlag();
+  if (sid) {
+    try {
+      await window.NN_RESULTS.api(`/api/admin/impersonations/${encodeURIComponent(sid)}`, { method: "DELETE" });
+    } catch (err) {
+      if (err.code !== "not_found") { say("Revoke failed: " + err.message, "error"); return; }
+    }
+  }
+  // clear the view-as cookie locally (server side is already revoked)
+  document.cookie = "nn_session=; Max-Age=0; domain=.nanonetes.com; path=/";
+  $("viewas-banner").hidden = true;
+  say("View-as ended — you are yourself again.");
+  await renderAll();
+}
+
 function fmtExpiry(unixSec) {
   const mins = Math.max(0, Math.round((unixSec * 1000 - Date.now()) / 60000));
   return mins > 60 ? Math.round(mins / 60) + " h left" : mins + " min left";
@@ -80,9 +114,9 @@ $("impersonate-form").addEventListener("submit", async (e) => {
   if (!userId) return say("Enter a user id first.", "error");
   try {
     const imp = await mintImpersonation(userId);
-    say(`View-as session open (${fmtExpiry(imp.expiresAt)}). This browser now holds that user's session cookie — open any platform page to see what they see.`);
     $("impersonate-user").value = "";
-    await renderImpersonations(window.NN_RESULTS.api);
+    say(`View-as session open (${fmtExpiry(imp.expiresAt)}). This browser now shows that user's data on every platform page.`);
+    enterViewAs(imp);
   } catch (err) {
     say(err.message, "error");
   }
@@ -124,13 +158,17 @@ $("bots-wipe").addEventListener("click", async () => {
 
 /* ---------- users ---------- */
 
-async function renderUsers(api) {
+let loadedUsers = [];
+let userFilter = "";
+
+function paintUsers(users) {
   const list = $("users-list");
   const empty = $("users-empty");
-  const { users } = await api("/api/admin/users?limit=50");
+  const q = userFilter.toLowerCase();
+  const visible = q ? users.filter((u) => u.email.toLowerCase().includes(q)) : users;
   list.replaceChildren();
-  empty.hidden = users.length > 0;
-  for (const u of users) {
+  empty.hidden = visible.length > 0;
+  for (const u of visible) {
     const row = el("li", "admin-row");
     row.append(el("span", "", u.email));
     if (u.isAdmin) { const t = el("span", "admin-tag", "admin"); t.dataset.kind = "admin"; row.append(t); }
@@ -147,7 +185,12 @@ async function renderUsers(api) {
     row.append(viewBtn);
     list.append(row);
   }
-  $("users-section").hidden = false;
+}
+
+async function renderUsers(api) {
+  const { users } = await api("/api/admin/users?limit=50");
+  loadedUsers = users;
+  paintUsers(loadedUsers);
 }
 
 /* ---------- access gate ---------- */
@@ -158,7 +201,21 @@ function closed(message) {
   for (const id of ["identity-section", "impersonation-section", "bots-section", "users-section"]) $(id).hidden = true;
 }
 
+async function renderAll() {
+  await renderImpersonations(window.NN_RESULTS.api);
+  await renderUsers(window.NN_RESULTS.api);
+  $("impersonation-section").hidden = false;
+  $("bots-section").hidden = false;
+}
+
+$("users-search").addEventListener("input", () => {
+  userFilter = $("users-search").value.trim();
+  paintUsers(loadedUsers);
+});
+
 $("signin-open").addEventListener("click", () => window.NN_AUTH.open());
+
+$("viewas-exit").addEventListener("click", () => exitViewAs());
 
 window.NN_AUTH.onAuth(async (user) => {
   if (!user) { closed("signed-out"); return; }
@@ -167,6 +224,7 @@ window.NN_AUTH.onAuth(async (user) => {
   $("not-admin").hidden = true;
   $("admin-identity").textContent = user.email + " — administrator claim verified server-side on every call.";
   $("identity-section").hidden = false;
+  if (window.NN_RESULTS.viewAsActive()) { showViewAs(); return; }
   try {
     await renderImpersonations(window.NN_RESULTS.api);
     await renderUsers(window.NN_RESULTS.api);
