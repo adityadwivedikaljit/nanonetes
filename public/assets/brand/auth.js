@@ -187,6 +187,19 @@ onAuthStateChanged(auth, async (user) => {
     } catch (e) {
       /* claim read failed: render without admin affordances */
     }
+    // SSO cookie mint (backend-and-auth §3): the .nanonetes.com session cookie
+    // can only be set by the same-site auth host. Mint it from the live
+    // Firebase session once per sign-in, so every subdomain (crm, account,
+    // workspace) inherits the session without re-authenticating.
+    try {
+      const fresh = await user.getIdToken();
+      await fetch((window.NN_AUTH_HOST || "https://auth.nanonetes.com") + "/api/me", {
+        method: "POST",
+        headers: { authorization: "Bearer " + fresh },
+        credentials: "include",
+        keepalive: true,
+      });
+    } catch (e) { /* best-effort; bearer flows still work */ }
   }
   slotRender(user);
   for (const cb of authListeners) {

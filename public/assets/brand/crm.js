@@ -175,18 +175,40 @@ function exportCsv() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+const AUTH = "https://auth.nanonetes.com"; // same-site host: the .nanonetes.com
+// session cookie rides every request here — the SSO path (backend-and-auth §3).
+
+async function cookieMe() {
+  try {
+    const r = await fetch(AUTH + "/api/me", { credentials: "include" });
+    if (!r.ok) return null;
+    return (await r.json()).user || null;
+  } catch (e) { return null; }
+}
+
 async function load() {
-  const user = window.NN_AUTH && window.NN_AUTH.user;
-  if (!user) { say("Sign in as an administrator to view the CRM."); return; }
-  if (!window.NN_AUTH.isAdmin()) {
+  // 1. try the domain-wide session cookie (SSO — works from any nanonetes origin)
+  let me = await cookieMe();
+  // 2. no cookie? mint one from a live Firebase session (Google popup, one click)
+  if (!me && window.NN_AUTH && window.NN_AUTH.user) {
+    try {
+      const token = await window.NN_AUTH.user.getIdToken();
+      await fetch(AUTH + "/api/me", {
+        method: "POST",
+        headers: { authorization: "Bearer " + token },
+        credentials: "include",
+      });
+      me = await cookieMe();
+    } catch (e) { /* fall through to the gate */ }
+  }
+  if (!me) { say("Sign in as an administrator to view the CRM."); return; }
+  if (!me.isAdmin) {
     say("This account does not carry the administrator claim. The CRM stays closed — server-side, not just here.");
     return;
   }
-  let token;
-  try { token = await user.getIdToken(); } catch (e) { say("Could not read your session token: " + e.message); return; }
   let res;
   try {
-    res = await fetch(API, { headers: { authorization: "Bearer " + token } });
+    res = await fetch(AUTH + "/api/admin/crm/leads", { credentials: "include" });
   } catch (e) { say("Could not reach the API: " + e.message); return; }
   if (res.status === 403) { say("The server refused: this session is not an administrator."); return; }
   if (!res.ok) { say("The API returned " + res.status + "."); return; }
