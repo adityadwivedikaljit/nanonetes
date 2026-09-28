@@ -1,64 +1,217 @@
-# Nanonetes — Engineering Standards
+# Nanonetes — Engineering Standards v2
 
-Written 2026-09-23 (agent004). Enforced on every new build and every remediation pass.
-Reference library cloned at `resources/teachers/` (Tony Alicea's own course repo + top student
-notes; Joseph Heidari's cpeak-code, node-networking, understanding-streams-final, node-1m-rps).
+Written 2026-09-23 (agent004), upgraded 2026-09-28 to v2 (Alexandria, CTO) after the
+A1–A13 debugging session. Every rule below was paid for by a real bug, a real deploy
+refusal, or a real waste of the CEO's time. **This document is the contract.** Briefs
+reference it; deploys are gated by it; violations are reverted, not debated.
+Teachers of record: Tony Alicea (HTML/CSS discipline) + Joseph Heidari "Cododev"
+(own-the-framework, measure everything) — library at `resources/teachers/`.
+v1 archived at `docs/engineering-standards-v1-archive.md`.
+
+Companions: `docs/platform-plan.md` (26-item directive, phases A–C) ·
+`docs/backend-and-auth.md` (identity/backend decisions + live auth scope) ·
+`docs/aside-fleet.md` (standalone cash-cow fleet runbook) ·
+`docs/closeout-report.md` (fleet era) · `/home/kaljit/dev/workspace/SECRETS.md`
+(credentials map — the only place secrets are ever described) · `PROGRESS.md` (ledger).
+
+---
 
 ## 1. HTML — the Tony Alicea rules (non-negotiable)
 
-1. **Semantic elements first; `<div>` is the last resort** — use it only when no semantic
-   element exists for the grouping (`header, nav, main, section, article, aside, footer,
-   figure, blockquote, ol/ul, dl, table`).
-2. **Every thematic grouping of `<body>` is a `<section>` with an `id`** — the page outline
-   must read like a document outline.
-3. **Class names describe what the thing IS, never what it looks like** — `class="fees-table"`,
-   `class="crisis-note"`, never `class="big-red-box"`. Visual aspiration classes are a defect.
-4. Accessibility is not a feature: one `h1`, logical heading order, alt text that means
-   something, `:focus` visible, `aria-` only where semantics can't speak.
-5. No presentational attributes, no inline styles except genuinely dynamic values.
+1. **Semantic elements first; `<div>` is the last resort** — `header, nav, main,
+   section, article, aside, footer, figure, blockquote, ol/ul, dl, table` cover
+   everything a real page needs.
+2. **Every thematic grouping is `<section id="…">`** — the id is not decoration: it
+   is the address the admin editor (C4) and the section-gates read. No id, no ship.
+   The gate asserts every `main > section` carries one (fleet: 210+ ids, 0 missing).
+3. **Class names describe what the thing IS, never what it looks like** — `fees-table`,
+   `crisis-note` yes; `big-red-box`, `thin`, `left-col` no. Appearance-word classes are
+   a defect; violators rename (precedents: `.thin` → `.stamp-ring-inner`,
+   `.tall` → `.portrait`, `.curtain.left` → `:nth-of-type`).
+4. **Container-id'd components:** a section whose internals adapt to their own size
+   declares `container-type: inline-size` (that declaration IS its container id for
+   CSS) and children respond with `@container` queries — never viewport media
+   queries for component-level adaptation.
+5. Accessibility is not a feature: one `h1`, logical heading order, meaningful alt
+   text, `:focus-visible` styled, `aria-` only where semantics can't speak.
+6. No presentational attributes; inline styles only for genuinely dynamic values.
 
-## 2. CSS — modern conventions, thoroughly used
+## 2. CSS — modern conventions, and the traps that shipped real bugs
 
-- **`@layer`** (base, components, utilities) in every stylesheet — cascade intent made explicit.
-- **Nesting** where it clarifies structure (baseline-stable in 2026 browsers).
-- **`:has()`** for parent/state logic instead of JS class toggling where possible.
-- **Container queries** (`@container`, `cqi`) for component-responsive layout — the component
-  adapts to its slot, not just the viewport.
-- Pseudo-elements/classes preferred over wrapper-element proliferation.
-- One accent per site; system font stacks allowed; no external CDNs (sites must work offline).
+**Required vocabulary, every stylesheet:** `@layer` (base / layout / components),
+nesting where it clarifies, `:has()` for parent/state logic, container queries for
+components, pseudo-elements over wrapper elements, `minmax(min(100%, …), 1fr)`
+grids, `clamp()` fluid sizing, logical properties. Fleet baseline verified:
+`@layer` 31/31 sites.
 
-## 3. JS
+**The trap ledger — each row shipped a real bug in this codebase:**
 
-- Browsers' platform first (`fetch`, streams, `matchMedia`, `IntersectionObserver`) — no
-  libraries for things the platform does.
-- Every module has explicit error paths; no silent `catch {}`.
-- State that matters persists (the dashboard lesson: localStorage + disk backup).
+| Trap | Symptom we lived | Law |
+|---|---|---|
+| **@layer precedence** | A media-query hide in `@layer layout` was silently defeated by a base rule in `@layer components` — the hamburger stayed visible at desktop | Behavior overrides live in the SAME layer as the base rule, positioned after it. Never rely on a cross-layer media override. |
+| **Flex `min-width: auto`** | Nav/action clusters refused to shrink; page spilled at 256–320px (kavita `guide-nav`, anjali topbar) | Every shrinkable flex child: `min-width: 0`. Headers wrap at ultra-compact. |
+| **Grid min-content blowout** | Forms/labels overflowed fixed or auto columns (archana, shilpa, aarushi) | Forms: `grid-template-columns: minmax(0, 1fr)` + `width: 100%` on fields. Any fixed-px grid column collapses at `≤ 20rem`. |
+| **Input intrinsic width** | `input[type=date/number]` floored a column at ~220px under `width: 100%` | `min-width: 0` on every form control. |
+| **Transform bounding-box** | `rotate(-.6deg)` portrait frames added ~2px to `getBoundingClientRect` → false gate positives (neha) | Decorative rotations drop in the ultra-compact tier; know that the gate measures the transformed box. |
+| **Unclipped motion** | 2716px marquee track and a 326px floating dock extended page scroll (vineeta) | Anything that moves: parent `overflow: hidden` + `max-width: 100%`. Floating UI: `max-width: calc(100vw - 16px)`. |
+| **Fixed-width decoration** | 560–760px absolute "arcs"/"suns" spilled at sub-phone (aprajita) | Decorative absolutes: `display: none` in the ultra-compact tier. |
+| **Min-width floors** | `.affil-copy { min-width: 260px }` defeated flex-wrap (vineeta) | No `min-width` above `min(100%, …)` on any responsive column. |
+| **Unconstrained containers** | CRM headline rendered at x=0; identity card refused to shrink | Every main region: `width: min(<cap>, 100%); margin-inline: auto;` + `min-width: 0` + `overflow-wrap: anywhere` on user text. |
 
-## 4. Per-site QA gates (build script refuses to pass without)
+**Ultra-compact tier (≤ 20rem):** each site may append a small block resolving its
+last sub-phone spill (hide decorations, wrap headers, collapse grids). The gate
+sweeps 256px — a red there means the block is missing or wrong.
 
-1. `node --check` clean on all JS.
-2. 0 broken local asset references; 0 console errors in a real browser.
-3. 390px viewport: zero horizontal overflow (automated scrollWidth check).
-4. Booking compose verified: `wa.me` number matches the site's CONFIG and the CRM.
-5. Roster entry exists; sync passes; site appears in brand roster and sitemap.
-6. Standards audit: `<div` count vs semantic count reported; grep for appearance-words in
-   class names (`big|red|left|small-box|…`) must be zero; `@layer` present.
-7. **Responsiveness ladder (CEO rule 1px→∞, A9):** overflow gates sweep each site at
-   **256 / 320 / 390 / 1440 / 3840 px** — clean ≥224px is guaranteed; below 224px pages
-   degrade to graceful horizontal scroll, never clipped breakage. Fluid `clamp()`/
-   `minmax(min(100%,…))`/`min-width:0` carry the layout between tiers; five-query
-   media ladder sets the scale. Animations are frozen during measurement so
-   entrance transitions can't fake overflow.
-8. **Subdomain uniqueness (CEO rule, 2026-09-28): no two sites may share a subdomain,
-   a slug, or a sub↔slug clash — globally unique across the entire roster, forever.**
-   `deno task sync` hard-fails on violation (duplicate sub, duplicate slug, or a sub
-   equal to another site's slug). Never "temporarily reuse" a subdomain; pick a new one.
-7. Honesty system intact: every unconfirmed fact badged `sample`; fees source-linked.
+## 3. The overflow law — 1px → ∞ (CEO constitution)
 
-## 5. Backend gates (nn-core / Workers)
+- **Clean from 224px to ∞, guaranteed.** Below 224px (no real device): graceful
+  horizontal scroll — never clipped, never broken.
+- **Fluid-first:** `clamp()`, `minmax(min(100%, …))`, `overflow-wrap: anywhere` on
+  user text. The five-query media ladder sets scale — fluid CSS carries between tiers:
+  `≤30rem` compact (shed theme control, shrink wordmark) · `≤44rem` hand (nav
+  collapses) · `≤64rem` tablet/panes · `≥64.0625rem` desk (full nav) · `≥90rem` wide.
+- **Gate widths: 256 / 320 / 390 / 1440 / 3840**, run by `deno task gates` inside
+  every deploy. A red here is a one-line fix *today* — delay turns it into
+  archaeology (kavita/archana taught this twice; the A9 widening then caught nine
+  more in one sweep).
 
-- Every endpoint: input validated at the boundary; explicit error JSON shape; no `any`.
-- Auth: HttpOnly `Domain=.nanonetes.com` cookie; admin = custom claim, checked server-side.
-- Load-test with autocannon before any public launch (the 1m-rps discipline).
-- No secrets in the repo — `.cloudflare-secrets.env` / `.firebase-service-account.json` stay
-  at workspace root, gitignored.
+## 3b. Measurement discipline (how the gates must measure)
+
+- **Disable the HTTP cache** in gate browser pages (`Network.setCacheDisabled`) —
+  stale stylesheets made fixed code look broken for three consecutive gate runs.
+- **Freeze animations + transitions** during measurement and **re-measure after a
+  settle window** — entrance transitions mid-flight fake overflow (neha's verdict
+  flip-flopped between runs).
+- **Ignore clipped children** when hunting spillers — `getBoundingClientRect`
+  ignores ancestor `overflow: hidden`; a clipped 2716px marquee track is not a page
+  spill.
+- **Verify DNS via public DoH** (`cloudflare-dns.com/dns-query`) before diagnosing
+  "dead" new domains — local resolvers cache NXDOMAIN and lie.
+- **Screenshot → Read → ship.** Three redesign waves shipped blind before this
+  became law. An agent that ships UI it never looked at has failed the task.
+
+## 4. JS — the platform rules
+
+1. Browser platform first (`fetch`, streams, `matchMedia`, `IntersectionObserver`)
+   — shipped pages carry **zero dependencies**.
+2. Every module has explicit error paths; **no silent `catch {}`** — a silent
+   failure delayed the SSO cookie by a full session.
+3. State that matters persists (localStorage + server, both).
+4. `window.NN_*` namespaces are **cross-page contracts**: `NN_AUTH`, `NN_FIREBASE`,
+   `NN_API_BASE`, `NN_AUTH_HOST`, `NN_RESULTS`, `NN_CONTACT`, `NN_ENGINE`.
+   Changing a contract means updating every consumer + the auth e2e in the same
+   commit.
+5. Firebase sessions use `browserLocalPersistence`; the domain-wide session rides
+   the `nn_session` cookie (HttpOnly, Secure, SameSite=Lax, Domain=.nanonetes.com),
+   minted **only** by `auth.nanonetes.com` (same-site). Workers.dev origins cannot
+   set that cookie (browser rejects cross-domain Set-Cookie) — ShwetaD's ledger
+   lesson, twice-confirmed.
+6. nn-core: method table is UPPERCASE via `.on("OPTIONS", …)` — there is no
+   `.options()` helper (a wrong guess cost a full battery run).
+
+## 5. Auth & security (locked)
+
+- Identity: Firebase. **Live:** Google + email/password (managed: reset,
+  verification), admin claim server-side on `dwikaljit@gmail.com` AND test admin
+  `admin@test.com` / `root1234` (CEO-kept). **Deliberately skipped (B1, CEO
+  order):** Apple/Facebook/GitHub/ORCID buttons — backend supports them; revisit on
+  CEO's word. **Deferred:** SMS (MSG91, post-revenue); Academia/ResearchGate/
+  Scholar (no public OAuth). Email-link passwordless: console-enabled, client flow
+  queued behind B1.
+- Sessions: 180-day KV + cookie, sliding refresh past half-life; sign-out revokes
+  KV + clears cookie + signs out Firebase — all three.
+- New platform origins: add to `CORS_DEFAULT_ORIGINS` (worker) AND Firebase
+  authorized domains (`tools-firebase/patch-domains.js`) in the same change —
+  both bites were hit live (A6).
+- Lead data (phones) never ships in any public bundle — CRM data is worker-bundle
+  only, behind `requireAdmin`. The route 403s non-admins; proven by test.
+- Secrets: workspace-root files only; `SECRETS.md` is the map. Never in a repo
+  file, never in `public/`.
+
+## 6. Testing & verification discipline
+
+1. **The gates run at deploy** (`deploy.sh` → `scripts/pre-deploy-gates.sh`:
+   section-gates + auth-e2e, self-managing dev server + Chrome). RED = no ship.
+   `SKIP_GATES=1` is the CEO's emergency lever, logged loudly. The gate refused a
+   real deploy on day one (missing worker deploy) — it works.
+2. **Gate tooling disables cache and freezes animations**, and re-measures after a
+   settle window — a gate that measures stale or mid-animation pages is a random
+   number generator.
+3. **Negative tests are mandatory for guards:** uniqueness proven with an injected
+   duplicate; CRM gate with non-admin 403. A guard never tested against its own
+   violation is decoration.
+4. **Flake protocol:** a red gate is re-run up to 3×; persistent red blocks, always.
+   Never ship between reruns.
+5. **Fix-at-first-sight:** overflow at 256px is a one-line CSS fix today,
+   archaeology next week.
+6. **Worker battery** (`node --test test/*.test.mjs` in `workers/api`) must be all
+   green whenever worker code or migrations change; migrations are added to every
+   test harness's migration list the moment they're created.
+
+## 7. Infrastructure sequencing (the deploy dance)
+
+1. **Commit first, deploy second** — asset cache-stamps are commit-based; shipping
+   uncommitted work serves stale assets (ShwetaD ledger lesson).
+2. **D1 migrations → worker deploy → pages deploy.** The profile-fields API shipped
+   before its remote migration and would have 500'd — caught in review; then the
+   real sequencing ran (0004 applied remote → worker deployed).
+3. **Worker routes before dependent pages** — CRM lived at `/crm/` before its API
+   route deployed; the coupling was tracked in the commit message, not discovered
+   in production.
+4. **Domain attach + DNS last**, always with assertions when moving hostnames
+   between projects (the 47-domain aside migration asserted
+   `aside ∩ roster === ∅` before any detach).
+5. **Sync the D1 migration tracker** when migrations were applied via `execute` —
+   the tracker drifted once and made `migrations apply` retry applied files.
+6. **Hyprland 0.56:** `hyprctl dispatch/keyword` with comma args is broken (lua
+   parser), `eval` API is undocumented — browser windows are pinned to spare
+   workspaces **by config** (`~/.config/hypr/nn-browsers.conf`, sourced from
+   hyprland.conf; rule: `workspace 9 silent, class:google-chrome`). Re-verify after
+   Hyprland upgrades.
+
+## 8. Agent process (the fleet constitution)
+
+1. **Briefs are self-contained** — the brief is the agent's entire universe.
+   Every referenced file by exact path, plus a verify-on-arrival clause
+   (environments may be fresh; verify before trusting).
+2. **Living documents** — agents update their own brief as they work. Untouched
+   brief at the end = hidden process = work not done.
+3. **Reports are mandatory** — `reports/<name>-report.md`, indexed in
+   `reports/README.md`. No report = not done.
+4. **Handoff protocol** — the finishing agent appends a dated note to the next
+   agent's brief. Relay order lives in `reports/README.md`.
+5. **Model-agnosticism, proven** — the platform was executed across GLM-5.3,
+   GLM-5.3-Flash, DeepSeek-flash and a partial free-Nemotron fallback. The brief
+   and the gates carry quality; the model carries the tokens.
+6. **`chat/` logs are realtime** — started at execution, appended per step.
+7. **Cross-session reality:** an in-chat automation cannot spawn an independent
+   chat (harness hard-block, verbatim error on record). Independent sessions are
+   the CEO's New-task click, one per stage.
+8. **One screen of humility:** every brief carries the record of what its
+   predecessors got wrong (the 320px class of bugs, the false-positive claim).
+   Not to shame — to inoculate.
+
+## 9. Known-trap ledger (symptom → cause → the rule it created)
+
+| Symptom | Root cause | Standing rule |
+|---|---|---|
+| Deploy ships stale assets | deploy before commit | Commit first. Always. (§7.1) |
+| Sign-out didn't fully sign out | Firebase-only signout left KV session + cookie | Sign-out revokes all three halves (§5) |
+| "Failed to fetch" on working endpoints | CORS allowlist missing the new origin | New platform origin → `CORS_DEFAULT_ORIGINS`, same PR (§5) |
+| CRM/login dead on a new subdomain | Origin missing from Firebase authorized domains | `tools-firebase/patch-domains.js` (§5) |
+| Gate flips green/red randomly | Cache + animation races in gate pages | §3b measurement discipline |
+| OPTIONS 405 on a real route | nn-core router API | `.on("OPTIONS", …)` (§4.6) |
+| Hamburger visible at desktop | @layer precedence | §2 trap table |
+| New site 404s after "deploy complete" | Content ships with the *next* deploy | New site ⇒ deploy in its registering batch (§7.4) |
+| Resolver swears a live domain is dead | Local negative DNS cache | DoH before diagnosis (§3b) |
+| Profile saves revert in UI | Worker not yet deployed | Deploy coupling is tracked in commit messages (§7.3) |
+| New-origin login silently dead | Missing authorized domain + CORS | §5 — both lists, same change |
+
+## 10. Definition of done (every task, every agent)
+
+1. Gates green locally (section-gates + auth-e2e; worker battery if worker touched).
+2. Evidence captured — commands, outputs, screenshots **Read**.
+3. Brief updated in place; report written to `reports/`; PROGRESS ledger appended.
+4. Deploy through the gate; live URLs verified; production e2e green.
+5. Nothing unexplained left behind — untracked files committed, ignored, or deleted.
+6. The next agent could start from your report alone.
