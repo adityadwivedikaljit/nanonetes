@@ -357,6 +357,8 @@ window.NN_AUTH.onAuth(async (user) => {
     return;
   }
   $("signin-prompt").hidden = true;
+  const qcrm = $("quicknav-crm");
+  if (qcrm) qcrm.hidden = !((window.NN_AUTH) && window.NN_AUTH.isAdmin());
   try {
     await loadIdentity();
     wireInlineEdit();

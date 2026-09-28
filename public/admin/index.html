@@ -26,6 +26,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/brand/style.css?v=@@V@@">
 <link rel="stylesheet" href="/assets/brand/admin.css?v=@@V@@">
+<style>
+.fleet-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin-block: 8px; }
+.fleet-table-wrap h3 { margin: 12px 14px 0; }
+.crm-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.crm-table th { text-align: start; font: 700 .68rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--soft); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.crm-table td { padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.crm-table tr:last-child td { border-bottom: 0; }
+.crm-table tr:hover td { background: var(--hover, rgba(255,255,255,.03)); }
+.crm-table a { color: var(--signal, #7EA6E8); }
+#fleet-section h3 { font-size: 1rem; color: var(--soft); }
+</style>
 </head>
 <body>
 
@@ -93,6 +104,28 @@
       <button class="btn solid" type="submit">Seed demo accounts</button>
       <button class="btn ghost" id="bots-wipe" type="button">Wipe all test data</button>
     </form>
+  </section>
+
+  <section class="admin-section" id="fleet-section" hidden aria-labelledby="fleet-heading">
+    <h2 id="fleet-heading">Fleet — every subdomain</h2>
+    <p class="admin-note">Platform practices (nanonetes project) and standalone aside sites (aside-sites project).
+    Lead data with phones lives in the <a href="https://crm.nanonetes.com/">CRM</a>.</p>
+    <div class="admin-inline-form">
+      <input class="admin-field" id="fleet-search" type="search" placeholder="Filter subdomains…" aria-label="Filter subdomains">
+      <output class="admin-empty" id="fleet-count" for="fleet-tables"></output>
+    </div>
+    <h3>Fleet — all subdomains</h3>
+    <div class="fleet-table-wrap"><table class="crm-table" id="fleet-platform-table">
+      <caption class="admin-note" style="text-align:left">Platform (nanonetes Pages project)</caption>
+      <thead><tr><th>Subdomain</th><th>Name</th><th>Specialty</th><th>State</th><th>Priority</th></tr></thead>
+      <tbody id="fleet-platform-body"></tbody>
+    </table></div>
+    <h3 style="margin-top:18px">Aside — all subdomains</h3>
+    <div class="fleet-table-wrap"><table class="crm-table" id="fleet-aside-table">
+      <caption class="admin-note" style="text-align:left">Standalone aside fleet (aside-sites Pages project)</caption>
+      <thead><tr><th>Subdomain</th><th>Name</th><th>State</th><th>Priority</th></tr></thead>
+      <tbody id="fleet-aside-body"></tbody>
+    </table></div>
   </section>
 
   <section class="admin-section" id="users-section" hidden aria-labelledby="users-heading">
@@ -183,6 +216,55 @@
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/admin.js?v=@@V@@"></script>
 <script src="/assets/brand/control-plane.js?v=@@V@@"></script>
+<script type="module">
+// Fleet section: platform + aside subdomains from the admin CRM dataset.
+const AUTH = "https://auth.nanonetes.com";
+async function cookieMe() {
+  try {
+    const r = await fetch(AUTH + "/api/me", { credentials: "include" });
+    if (!r.ok) return null;
+    return (await r.json()).user || null;
+  } catch { return null; }
+}
+window.NN_AUTH?.onAuth(async (user) => {
+  const sec = document.getElementById("fleet-section");
+  if (!sec) return;
+  if (!user) { sec.hidden = true; return; }
+  sec.hidden = false;
+  try {
+    let me = await cookieMe();
+    if (!me?.isAdmin) {
+      const t = await user.getIdToken();
+      await fetch(AUTH + "/api/me", { method: "POST", headers: { authorization: "Bearer " + t }, credentials: "include" });
+      me = await cookieMe();
+    }
+    if (!me?.isAdmin) return;
+    const r = await fetch(AUTH + "/api/admin/crm/leads", { credentials: "include" });
+    if (!r.ok) return;
+    const { leads } = await r.json();
+    const platform = leads.filter(l => l.priority === "highest" && l.siteUrl);
+    const aside = leads.filter(l => l.state === "website built (standalone)");
+    const row = (tb, cells) => {
+      const tr = document.createElement("tr");
+      for (const c of cells) tr.appendChild(Object.assign(document.createElement("td"), { textContent: c }));
+      tb.appendChild(tr);
+    };
+    const pb = document.getElementById("fleet-platform-body"), ab = document.getElementById("fleet-aside-body");
+    pb.replaceChildren(); ab.replaceChildren();
+    for (const l of platform) row(pb, [l.siteUrl?.replace("https://",""), l.name, l.profession || "", l.state, l.priority]);
+    for (const l of aside) row(ab, [l.siteUrl?.replace("https://",""), l.name, l.state, l.priority]);
+    const cnt = document.getElementById("fleet-count");
+    if (cnt) cnt.textContent = platform.length + " platform · " + aside.length + " aside";
+    const q = document.getElementById("fleet-search");
+    q?.addEventListener("input", () => {
+      const v = q.value.toLowerCase();
+      [[pb],[ab]].forEach(([tb]) => [...tb.rows].forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(v) ? "" : "none";
+      }));
+    });
+  } catch (e) { console.warn("[fleet]", e); }
+});
+</script>
 <style>
   .pipeline-sub { font-size: 0.95rem; margin: 18px 0 8px; }
   .pipeline-details { border: 1px solid color-mix(in srgb, currentColor 16%, transparent); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }

@@ -27,11 +27,14 @@ export default {
     }
 
     // First-class platform hosts served by this same project (not therapist
-    // sites): crm.nanonetes.com → /crm/. The page gates on the admin claim.
+    // sites): crm.nanonetes.com → /crm/. Only the page path is rewritten —
+    // assets live at the project root and must pass through untouched
+    // (rewriting /assets/* into /crm/assets/* 404s the whole page: A13 lesson).
     if (candidate === "crm") {
-      const rewritten = new URL(request.url);
-      rewritten.pathname = "/crm" + (url.pathname === "/" ? "/" : url.pathname);
-      return env.ASSETS.fetch(new Request(rewritten, request));
+      if (url.pathname === "/" || url.pathname === "") {
+        return env.ASSETS.fetch(new Request(new URL("/crm/", url.origin), request));
+      }
+      return env.ASSETS.fetch(request);
     }
 
     let slug = null;

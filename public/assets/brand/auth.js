@@ -88,6 +88,30 @@ function slotRender(user) {
   profile.href = "/account/";
   profile.textContent = "Your profile";
   menu.appendChild(profile);
+  const settingsLink = document.createElement("a");
+  settingsLink.setAttribute("role", "menuitem");
+  settingsLink.href = "/account/#settings-section";
+  settingsLink.textContent = "Settings";
+  menu.appendChild(settingsLink);
+
+  if (adminClaim) {
+    // CEO menu: CRM surface for claim-holders
+    const crmLink = document.createElement("a");
+    crmLink.setAttribute("role", "menuitem");
+    crmLink.href = "https://crm.nanonetes.com/";
+    crmLink.textContent = "CRM";
+    menu.appendChild(crmLink);
+    const nav = document.getElementById("site-nav");
+    if (nav && !nav.querySelector("a[data-crm]")) {
+      const crmNav = document.createElement("a");
+      crmNav.href = "https://crm.nanonetes.com/";
+      crmNav.textContent = "CRM";
+      crmNav.dataset.crm = "1";
+      nav.appendChild(crmNav);
+    }
+  }
+
+
   const out = document.createElement("button");
   out.type = "button";
   out.setAttribute("role", "menuitem");

@@ -245,3 +245,17 @@
   .settings-form { grid-template-columns: 1fr; }
   .settings-save { justify-self: stretch; }
 }
+
+.account-quicknav {
+  display: flex; flex-wrap: wrap; gap: 6px 10px;
+  margin: 0 0 18px;
+  & a {
+    font: 600 .82rem/1 var(--mono);
+    color: var(--soft);
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 6px 12px;
+    &:hover { color: var(--ink); border-color: var(--soft); }
+  }
+}
