@@ -1,7 +1,7 @@
 // Sectioning-pass gates (item 20) — runs the QA battery for the given
 // therapist sites against the REAL dev server + CDP Chrome (no mocks):
 //   1. zero script errors on load
-//   2. overflow sweep 320/390/1440 (scrollW ≤ clientW + 1)
+//   2. overflow sweep 256…3840 (scrollW ≤ clientW + 1) — CEO 1px→∞ rule
 //   3. NN_CONTACT block present and dormant (testMode=false, no marker)
 //   4. booking hrefs in DOM byte-identical to authored markup
 //   5. every <section> under <main> has an id (mirrors the audit's [S])
@@ -28,6 +28,11 @@ const browser = await connect({ browserURL: "http://127.0.0.1:9222", defaultView
 let page = (await browser.pages()).find((p) => p.url().startsWith("http"));
 if (!page) page = await browser.newPage();
 await page.bringToFront();
+// A9: stale stylesheets poison the sweep — disable cache for this page
+{
+  const cdp = await page.createCDPSession();
+  await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+}
 
 for (const slug of SLUGS) {
   let errs = [];
@@ -44,14 +49,21 @@ for (const slug of SLUGS) {
   ok(`${slug}: zero script errors`, errs.length === 0, errs[0]);
 
   let overflows = 0;
-  for (const w of [320, 390, 1440]) {
+  // freeze animations so entrance transitions can't masquerade as overflow
+  await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; }" });
+  for (const w of [256, 320, 390, 1440, 3840]) {
     await page.setViewport({ width: w, height: 900 });
-    await sleep(120);
+    await sleep(350);
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
-    if (m.sw > m.cw + 1) overflows++;
+    if (m.sw > m.cw + 1) {
+      // re-measure once after a settle window — entrance settles, real overflow stays
+      await sleep(650);
+      const r = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+      if (r.sw > r.cw + 1) overflows++;
+    }
   }
   await page.setViewport({ width: 1280, height: 900 });
-  ok(`${slug}: overflow clean 320/390/1440`, overflows === 0);
+  ok(`${slug}: overflow clean 256…3840`, overflows === 0);
 
   const state = await page.evaluate(() => ({
     cfg: typeof window.NN_CONTACT !== "undefined",

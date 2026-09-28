@@ -746,3 +746,11 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .header-tools { margin-left: auto; }
 }
 }
+
+/* ultra-compact (A9): keep 1px→∞ overflow rule at sub-phone widths */
+@media (max-width: 20rem) {
+  .arc, .cta-sun { display: none; }
+  .story-strip { grid-template-columns: minmax(0, 1fr); }
+  .story-card { min-width: 0; max-width: 100%; }
+  .story-card > p { overflow-wrap: anywhere; }
+}

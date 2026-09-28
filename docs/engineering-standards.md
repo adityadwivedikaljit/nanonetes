@@ -43,7 +43,13 @@ notes; Joseph Heidari's cpeak-code, node-networking, understanding-streams-final
 5. Roster entry exists; sync passes; site appears in brand roster and sitemap.
 6. Standards audit: `<div` count vs semantic count reported; grep for appearance-words in
    class names (`big|red|left|small-box|…`) must be zero; `@layer` present.
-7. **Subdomain uniqueness (CEO rule, 2026-09-28): no two sites may share a subdomain,
+7. **Responsiveness ladder (CEO rule 1px→∞, A9):** overflow gates sweep each site at
+   **256 / 320 / 390 / 1440 / 3840 px** — clean ≥224px is guaranteed; below 224px pages
+   degrade to graceful horizontal scroll, never clipped breakage. Fluid `clamp()`/
+   `minmax(min(100%,…))`/`min-width:0` carry the layout between tiers; five-query
+   media ladder sets the scale. Animations are frozen during measurement so
+   entrance transitions can't fake overflow.
+8. **Subdomain uniqueness (CEO rule, 2026-09-28): no two sites may share a subdomain,
    a slug, or a sub↔slug clash — globally unique across the entire roster, forever.**
    `deno task sync` hard-fails on violation (duplicate sub, duplicate slug, or a sub
    equal to another site's slug). Never "temporarily reuse" a subdomain; pick a new one.

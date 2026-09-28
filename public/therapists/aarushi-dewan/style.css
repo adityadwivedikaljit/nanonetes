@@ -298,3 +298,10 @@
   border-radius: 12px;
   display: block;
 }
+
+/* ultra-compact (A9): keep 1px→∞ overflow rule at sub-phone widths */
+@media (max-width: 20rem) {
+  .register-form { grid-template-columns: minmax(0, 1fr); }
+  .register-form > * { min-width: 0; max-width: 100%; }
+  .reg-label { overflow-wrap: anywhere; }
+}

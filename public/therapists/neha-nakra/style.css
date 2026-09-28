@@ -644,3 +644,10 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .header-tools { margin-left: auto; }
 }
 }
+
+/* ultra-compact (A9): keep 1px→∞ overflow rule at sub-phone widths */
+@media (max-width: 20rem) {
+  .hero-figure, .fig-frame { max-width: 100%; min-width: 0; width: 100%; }
+  .fig-frame { transform: none; }
+  .fig-frame:hover { transform: none; }
+}

@@ -390,3 +390,10 @@
   border-radius: 12px;
   display: block;
 }
+
+/* ultra-compact (A9): keep 1px→∞ overflow rule at sub-phone widths */
+@media (max-width: 20rem) {
+  .booking-form { grid-template-columns: minmax(0, 1fr); }
+  .booking-form > * { min-width: 0; max-width: 100%; }
+  .booking-label { overflow-wrap: anywhere; }
+}

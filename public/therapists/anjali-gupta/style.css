@@ -562,3 +562,13 @@ html .view.active { min-height: max(560px, calc(100svh - 96px)); }
   html .chapter-head .plate-cover { order: -1; margin: 0 0 22px; }
 }
 }
+
+/* ultra-compact (A9): keep 1px→∞ overflow rule at sub-phone widths */
+@media (max-width: 20rem) {
+  .topbar { flex-wrap: wrap; row-gap: 6px; }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .number { min-width: 0; padding: 12px 8px; }
+  .chapter-body, .wrap > .chapters { grid-template-columns: minmax(0, 1fr); }
+  .brought li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .brought em { display: block; }
+}
