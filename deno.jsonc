@@ -5,6 +5,10 @@
     // regenerate router map + brand roster from roster/sites.json
     "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.mjs",
 
+    // A8: pre-deploy quality gates (section-gates + auth-e2e). deploy.sh runs
+    // these automatically; SKIP_GATES=1 bypasses in emergencies.
+    "gates": "bash scripts/pre-deploy-gates.sh",
+
     // pure-Deno local preview: serves the brand site + all therapist
     // subdomains exactly like the edge router will (no wrangler needed)
     "dev": "deno run --allow-read=public --allow-net=127.0.0.1:8770 scripts/dev-server.ts",

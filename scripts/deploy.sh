@@ -23,6 +23,14 @@ if command -v deno >/dev/null 2>&1; then
 else
   node scripts/inject-contact-layer.mjs
 fi
+# A8 deploy gate (CEO rule): quality gates must be green before shipping.
+# SKIP_GATES=1 bypasses — emergency only, logged loudly.
+if [ "${SKIP_GATES:-0}" = "1" ]; then
+  echo "⚠ SKIP_GATES=1 — pre-deploy quality gates BYPASSED (emergency deploy)."
+else
+  bash scripts/pre-deploy-gates.sh
+fi
+
 WRANGLER="npx -y wrangler"
 
 if ! $WRANGLER whoami >/dev/null 2>&1; then
