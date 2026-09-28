@@ -28,10 +28,14 @@ async function signOutIfSignedIn(page) {
     const acc = document.querySelector(".auth-account");
     if (!acc) return "no-account-ui";
     acc.setAttribute("open", "");
-    const btn = document.getElementById("auth-signout");
-    if (!btn) return "no-signout-btn";
-    btn.click();
-    await new Promise((r) => setTimeout(r, 2500));
+    // retry up to 3× — under load the click can race the menu render
+    for (let i = 0; i < 3; i++) {
+      const btn = document.getElementById("auth-signout");
+      if (btn) { btn.click(); await new Promise((r) => setTimeout(r, 2500)); }
+      if (!window.NN_AUTH.user) return "signed-out";
+      acc.setAttribute("open", "");
+      await new Promise((r) => setTimeout(r, 800));
+    }
     return window.NN_AUTH.user ? "still-signed-in" : "signed-out";
   });
 }
