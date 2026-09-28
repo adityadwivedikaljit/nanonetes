@@ -652,3 +652,13 @@ deploy endpoint itself exercised implicitly by these deploys.
   (control-plane retire makes that one command).
 - Pending: vijayta-jagnani + kavita-dhingra portraits (listing pages are
   JS-rendered/hotlink-protected; monogram slots remain honest meanwhile).
+
+## 2026-09-28 · A7 COMPLETE — aside fleet LIVE (47/47)
+- Deployed the standalone `aside-sites` Pages project (47 sites, own router, zero
+  platform surface — build gate enforces independence).
+- Domain migration: detached all 47 hostnames from the `nanonetes` project, attached
+  to `aside-sites`, repointed their CNAMEs `nanonetes.pages.dev → aside-sites.pages.dev`.
+  Disjointness assertion (`aside subs ∩ roster subs === ∅`) ran before any detach.
+- VERIFIED 47/47 live with their own titles; platform subs untouched (31/33 live;
+  rachna + psychline have domains+DNS attached, content ships with the next deploy).
+- Runbook of record: `docs/aside-fleet.md`.
