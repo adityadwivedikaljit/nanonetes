@@ -709,9 +709,53 @@ router.del("/api/admin/test-bots", async (ctx) => {
 // ---- CRM (CEO E4/A6): the whole lead ocean, admin-only ----
 // Lead data (incl. phones) never ships in any public bundle; it is served
 // here behind requireAdmin after the build-crm-data compiler.
-router.get("/api/admin/crm/leads", (ctx) => {
+const CRM_EDIT_PREFIX = "crm-edit:";
+async function crmMerged(env) {
+  const overlays = new Map();
+  const list = await env.SESSIONS.list({ prefix: CRM_EDIT_PREFIX });
+  for (const k of (list.keys ?? [])) {
+    try {
+      const v = JSON.parse(await env.SESSIONS.get(k.name));
+      overlays.set(v.id, v);
+    } catch (e) { /* skip unparsable overlays */ }
+  }
+  const leads = CRM_LEADS.leads.map((l) => {
+    const o = overlays.get(l.id);
+    return o ? { ...l, ...o.patch, edited: 1 } : l;
+  });
+  const byPriority = {}, byState = {};
+  for (const l of leads) {
+    byPriority[l.priority] = (byPriority[l.priority] || 0) + 1;
+    byState[l.state] = (byState[l.state] || 0) + 1;
+  }
+  return { generatedAt: CRM_LEADS.generatedAt, summary: { total: leads.length, byPriority, byState }, leads };
+}
+
+router.get("/api/admin/crm/leads", async (ctx) => {
   requireAdmin(ctx);
-  return Response.json(CRM_LEADS);
+  return Response.json(await crmMerged(ctx.env));
+});
+
+// Edit one lead (admin): overlay persisted in KV; the compiled dataset stays
+// regenerable — edits survive recompiles because they overlay by id.
+const CrmEditSchema = object({
+  priority: optional(enumOf("highest", "high", "medium", "low")),
+  state: optional(string({ min: 1, max: 40 })),
+  remarks: optional(string({ min: 1, max: 300 })),
+  phone: optional(string({ min: 5, max: 20 })),
+});
+router.put("/api/admin/crm/leads/:id", async (ctx) => {
+  requireAdmin(ctx);
+  const r = validate(CrmEditSchema, ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const id = ctx.params.id;
+  const existing = CRM_LEADS.leads.find((l) => l.id === id);
+  if (!existing) throw notFound("No such lead.");
+  const prevRaw = await ctx.env.SESSIONS.get(CRM_EDIT_PREFIX + id);
+  const prev = prevRaw ? JSON.parse(prevRaw).patch || {} : {};
+  const patch = { ...prev, ...r.value };
+  await ctx.env.SESSIONS.put(CRM_EDIT_PREFIX + id, JSON.stringify({ id, patch, by: ctx.state.user?.id || "admin", at: Math.floor(Date.now() / 1000) }));
+  return Response.json({ ok: true, id, patch });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----

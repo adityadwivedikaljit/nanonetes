@@ -74,7 +74,15 @@
 .crm-table a { color: var(--signal, #2D5DA8); text-decoration: none; }
 .crm-table a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.crm-pri { font: 700 .68rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.crm-pri { white-space: nowrap; }
+.crm-edit { font: 650 .7rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 4px; cursor: pointer; }
+.crm-edit:hover, .crm-edit:focus-visible { border-color: var(--rule); background: rgba(0,0,0,.04); }
+.crm-edit option { text-transform: none; }
+.crm-editable { cursor: text; border-bottom: 1px dashed var(--rule); padding-bottom: 1px; }
+.crm-editable:hover { border-bottom-color: var(--soft); }
+.crm-edit-input { font: 500 .85rem/1.3 var(--sans); width: 100%; min-width: 0; padding: 3px 6px; border: 1px solid var(--accent, #2D5DA8); border-radius: 5px; background: #fff; color: #101012; }
+.field-empty { color: var(--faint, var(--soft)); font-style: italic; }
+#crm-table thead th { user-select: none; }
 .crm-pri-highest { color: #1F7A4D; }
 .crm-pri-high { color: #2D5DA8; }
 .crm-pri-medium { color: var(--soft); }

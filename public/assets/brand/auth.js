@@ -102,7 +102,7 @@ function slotRender(user) {
     crmLink.textContent = "CRM";
     menu.appendChild(crmLink);
     const nav = document.getElementById("site-nav");
-    if (nav && !nav.querySelector("a[data-crm]")) {
+    if (nav && !nav.querySelector('a[href*="crm.nanonetes.com"]') && !nav.querySelector("a[data-crm]")) {
       const crmNav = document.createElement("a");
       crmNav.href = "https://crm.nanonetes.com/";
       crmNav.textContent = "CRM";
@@ -173,7 +173,9 @@ function wireDialog() {
   if (google) google.addEventListener("click", async () => {
     if (errorOut) errorOut.textContent = "";
     try {
-      await signInWithPopup(auth, new GoogleAuthProvider());
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" }); // always let him choose
+      await signInWithPopup(auth, provider);
       dlg.close();
     } catch (e) { if (errorOut) errorOut.textContent = friendly(e); }
   });

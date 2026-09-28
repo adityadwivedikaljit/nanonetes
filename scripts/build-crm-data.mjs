@@ -73,6 +73,12 @@ for (const t of roster.therapists) rosterByName.set(key(t.name), t);
 
 
 const leads = [];
+const idOf = (name, phone) => {
+  let h = 5381;
+  const s = (name + "|" + phone).toLowerCase();
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return "L" + h.toString(36);
+};
 const seenPhone = new Set();
 const seenKey = new Set();
 
@@ -88,6 +94,7 @@ const push = (l) => {
 // 1) platform-built sites first (they are leads whose fate is sealed: built)
 for (const t of roster.therapists) {
   const lead = {
+    id: idOf(t.name || "", normPhone(t.phone || "")),
     name: t.name, profession: t.specialty || "Psychologist", city: (t.specialty || "").split("·").pop().trim(),
     phone: "", instagram: "", website: "https://" + t.sub + ".nanonetes.com",
     source: "roster (platform)", state: "website built", priority: "highest",
@@ -113,6 +120,7 @@ for (const r of psych) {
   const isBuilt = /verified/.test(clean(r.identity_verification)) &&
     rosterByName.get(key(r.name)) !== undefined;
   push({
+    id: idOf(r.name || "", normPhone(r.phone || "")),
     name: r.name, profession: r.profession, city: r.city, phone: r.phone,
     instagram: r.instagram, website: r.website, source: "psych pipeline",
     state: isBuilt ? "website built" : clean(r.identity_verification) || "deferred",
@@ -126,6 +134,7 @@ for (const r of psych) {
 for (const r of master) {
   const built = clean(r.stage) === "website built";
   push({
+    id: idOf(r.name || "", normPhone(r.phone || "")),
     name: r.name, profession: r.profession, city: r.city, phone: r.phone,
     instagram: r.instagram, website: r.website, source: clean(r.source) || "master",
     state: built ? "website built" : clean(r.stage) || "lead",

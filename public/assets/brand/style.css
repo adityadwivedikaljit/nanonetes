@@ -826,3 +826,18 @@ html .ic-moon { display: none; }
   html { overflow-x: auto; }
 }
 .auth-menu { min-inline-size: min(12.5rem, 86vw); }
+
+/* ---------- dialogs: centered + blurred backdrop (every platform page) ---------- */
+dialog.auth-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+dialog.auth-dialog::backdrop {
+  background: rgba(10, 10, 14, 0.45);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}

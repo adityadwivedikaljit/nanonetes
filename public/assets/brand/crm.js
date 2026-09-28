@@ -10,7 +10,7 @@ const PAGE = 200;
 const PRIORITY_LABEL = { highest: "Highest", high: "High", medium: "Medium", low: "Low" };
 
 let ALL = [];
-let state = { q: "", priority: "", state: "", shown: PAGE };
+let state = { q: "", priority: "", state: "", shown: PAGE, sortKey: "", sortDir: 1 };
 
 const $ = (id) => document.getElementById(id);
 
@@ -90,36 +90,104 @@ function matches(l) {
   return true;
 }
 
+const PRIORITIES = ["highest", "high", "medium", "low"];
+async function saveLead(l, patch) {
+  const r = await fetch(AUTH + "/api/admin/crm/leads/" + encodeURIComponent(l.id), {
+    method: "PUT",
+    credentials: "include",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(patch),
+  });
+  if (!r.ok) throw new Error("save failed (" + r.status + ")");
+  Object.assign(l, patch);
+}
+
+function priorityCell(l) {
+  const td = cell("td", "crm-pri crm-pri-" + l.priority);
+  const sel = document.createElement("select");
+  sel.className = "crm-edit";
+  for (const p of PRIORITIES) {
+    const o = document.createElement("option");
+    o.value = p; o.textContent = PRIORITY_LABEL[p];
+    if (p === l.priority) o.selected = true;
+    sel.appendChild(o);
+  }
+  sel.addEventListener("change", async () => {
+    sel.disabled = true;
+    try { await saveLead(l, { priority: sel.value }); td.className = "crm-pri crm-pri-" + sel.value; }
+    catch (e) { sel.value = l.priority; alert("Save failed: " + e.message); }
+    sel.disabled = false;
+  });
+  td.appendChild(sel);
+  return td;
+}
+
+function textCell(l, key, cls) {
+  const td = cell("td", cls);
+  const span = cell("span", "crm-editable", l[key] || "—");
+  if (!l[key]) span.classList.add("field-empty");
+  span.title = "click to edit";
+  span.addEventListener("click", () => {
+    if (td.querySelector("input")) return;
+    const input = document.createElement("input");
+    input.className = "crm-edit-input";
+    input.value = l[key] || "";
+    span.replaceWith(input);
+    input.focus();
+    const commit = async () => {
+      const v = input.value.trim();
+      if (v === (l[key] || "")) { input.replaceWith(span); return; }
+      input.disabled = true;
+      try { await saveLead(l, { [key]: v }); span.textContent = v || "—"; span.classList.toggle("field-empty", !v); }
+      catch (e) { alert("Save failed: " + e.message); }
+      input.replaceWith(span);
+    };
+    input.addEventListener("keydown", (ev) => { if (ev.key === "Enter") commit(); if (ev.key === "Escape") input.replaceWith(span); });
+    input.addEventListener("blur", () => { if (document.body.contains(input)) commit(); });
+  });
+  td.appendChild(span);
+  return td;
+}
+
 function renderTable() {
   const body = $("crm-body");
   body.replaceChildren();
-  const rows = ALL.filter(matches);
+  let rows = ALL.filter(matches);
+  if (state.sortKey) {
+    const rank = { highest: 0, high: 1, medium: 2, low: 3 };
+    rows = rows.slice().sort((a, b) => {
+      const av = a[state.sortKey] || "", bv = b[state.sortKey] || "";
+      const c = state.sortKey === "priority" ? (rank[av] ?? 9) - (rank[bv] ?? 9) : String(av).localeCompare(String(bv));
+      return c * state.sortDir;
+    });
+  }
   const slice = rows.slice(0, state.shown);
   const frag = document.createDocumentFragment();
 
   for (const l of slice) {
     const tr = document.createElement("tr");
+    tr.dataset.id = l.id;
     tr.dataset.priority = l.priority;
 
-    tr.appendChild(cell("td", "crm-pri crm-pri-" + l.priority, PRIORITY_LABEL[l.priority] || l.priority));
+    const priTd = priorityCell(l);
     const nameTd = cell("td", "crm-name");
     if (l.siteUrl) {
       const a = cell("a", "", l.name);
       a.href = l.siteUrl; a.target = "_blank"; a.rel = "noopener";
       nameTd.appendChild(a);
     } else nameTd.textContent = l.name;
+    nameTd.insertBefore(priTd, nameTd.firstChild);
     tr.appendChild(nameTd);
 
     tr.appendChild(cell("td", "crm-prof", l.profession || "—"));
     tr.appendChild(cell("td", "crm-city", l.city || "—"));
-    tr.appendChild(cell("td", "crm-state", l.state || "—"));
+    tr.appendChild(textCell(l, "state", "crm-state crm-editable"));
 
     const contactTd = cell("td", "crm-contact");
     if (l.phone) {
       const wa = waLink(l.phone);
-      const t = telLink(l.phone);
       const a = cell("a", "crm-wa", l.phone);
-      a.href = wa || t; a.target = "_blank"; a.rel = "noopener";
+      a.href = wa || telLink(l.phone); a.target = "_blank"; a.rel = "noopener";
       contactTd.appendChild(a);
     } else contactTd.textContent = "—";
     tr.appendChild(contactTd);
@@ -128,7 +196,7 @@ function renderTable() {
     const socials = (l.socials || []).filter(Boolean).map(external).filter(Boolean);
     if (socials.length) {
       socials.slice(0, 4).forEach((u, i) => {
-        const a = cell("a", "crm-link", (l.website && u === external(l.website) ? "site" : (i === 0 ? "link" : "link" + (i + 1))));
+        const a = cell("a", "crm-link", (l.website && u === external(l.website) ? "site" : "link" + (i + 1)));
         a.href = u; a.target = "_blank"; a.rel = "noopener";
         linksTd.appendChild(a);
       });
@@ -136,9 +204,7 @@ function renderTable() {
     tr.appendChild(linksTd);
 
     tr.appendChild(cell("td", "crm-source", l.source || "—"));
-    const remTd = cell("td", "crm-remarks", l.remarks ? l.remarks.slice(0, 110) : "");
-    if (l.verification) remTd.title = "verification: " + l.verification;
-    tr.appendChild(remTd);
+    tr.appendChild(textCell(l, "remarks", "crm-remarks"));
 
     frag.appendChild(tr);
   }
@@ -225,5 +291,21 @@ $("crm-search").addEventListener("input", (e) => { state.q = e.target.value.trim
 $("crm-priority").addEventListener("change", (e) => { state.priority = e.target.value; state.shown = PAGE; renderTable(); });
 $("crm-state").addEventListener("change", (e) => { state.state = e.target.value; state.shown = PAGE; renderTable(); });
 $("crm-export").addEventListener("click", exportCsv);
+
+// column sorting — click a header to sort
+document.querySelectorAll("#crm-table thead th").forEach((th) => {
+  const key = th.dataset.sort;
+  if (!key) return;
+  th.style.cursor = "pointer";
+  th.title = "sort";
+  th.addEventListener("click", () => {
+    if (state.sortKey === key) state.sortDir *= -1;
+    else { state.sortKey = key; state.sortDir = 1; }
+    document.querySelectorAll("#crm-table thead th").forEach((x) => (x.textContent = x.textContent.replace(/ [▲▼]$/, "")));
+    th.textContent += state.sortDir === 1 ? " ▲" : " ▼";
+    state.shown = PAGE;
+    renderTable();
+  });
+});
 
 window.NN_AUTH.onAuth(() => load());
