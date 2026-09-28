@@ -13,3 +13,5 @@ window.NN_FIREBASE = {
 // Platform API (workers/api) — separate Worker origin. Browser clients use
 // Bearer ID tokens against it: the .nanonetes.com cookie cannot cross sites.
 window.NN_API_BASE = "https://nanonetes-api.dwikaljit.workers.dev";
+// Same-site auth host (cookie flows: SSO session mint + explicit sign-out).
+window.NN_AUTH_HOST = "https://auth.nanonetes.com";

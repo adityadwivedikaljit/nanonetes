@@ -26,7 +26,7 @@
 import { Router, withRequestId, withLogger, withJsonBody, validate, validationFailed, forbidden, unauthorized, notFound, conflict, badRequest } from "../../nn-core/index.js";
 import { string, integer, email as emailSchema, enumOf, object, required, optional, json as jsonSchema } from "../../nn-core/validate.js";
 import { verifyIdToken } from "./firebase-auth.js";
-import { mintSession, readSession, cookieMap, sessionCookie, SESSION_COOKIE, IMPERSONATION_TTL_SEC, mintImpersonation, readImpersonation, listImpersonations, revokeImpersonation } from "./session.js";
+import { mintSession, readSession, revokeSession, cookieMap, sessionCookie, SESSION_COOKIE, IMPERSONATION_TTL_SEC, mintImpersonation, readImpersonation, listImpersonations, revokeImpersonation } from "./session.js";
 import { seedBots, } from "./seed.js";
 import * as db from "./db.js";
 
@@ -85,9 +85,11 @@ async function resolveAuth(ctx, next) {
   }
   const cookies = cookieMap(ctx.req.headers.get("cookie"));
   const v = cookies[SESSION_COOKIE];
+  let slideCookie = null;
   if (v) {
     // first: a real session; else: an admin impersonation riding the same cookie
     const sess = await readSession(ctx.env.SESSIONS, v);
+    if (sess?.refreshed) slideCookie = sessionCookie(v); // both halves slide together
     const uid = sess ? sess.uid : (await readImpersonation(ctx.env.SESSIONS, v))?.uid;
     if (uid) ctx.state.user = await db.userById(ctx.env.DB, uid);
   }
@@ -97,7 +99,13 @@ async function resolveAuth(ctx, next) {
     const t = ctx.state.bearer;
     ctx.state.user = await db.upsertUser(ctx.env.DB, { uid: t.uid, email: t.email, isAdmin: t.claims.admin === true });
   }
-  return next(); // middleware contract: the chain's response must flow back up
+  const res = await next(); // middleware contract: the chain's response must flow back up
+  if (slideCookie && res instanceof Response) {
+    const headers = new Headers(res.headers);
+    headers.append("set-cookie", slideCookie);
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  }
+  return res;
 }
 router.use(resolveAuth);
 
@@ -707,6 +715,21 @@ router.get("/auth/session", async (ctx) => {
   const session = await mintSession(ctx.env.SESSIONS, user.id);
   const home = ctx.query.next && ctx.query.next.startsWith("/") ? ctx.query.next : "/";
   return new Response(null, { status: 302, headers: { "set-cookie": sessionCookie(session), location: home } });
+});
+
+// ---- explicit sign-out (CEO rule A2: only this — or revoke — ends a session) ----
+// Same-site auth host carries the Lax cookie; credentialed CORS lets the brand
+// page call it silently. Idempotent: dead cookie is still a 204.
+router.post("/auth/signout", async (ctx) => {
+  const token = cookieMap(ctx.req.headers.get("cookie"))[SESSION_COOKIE];
+  await revokeSession(ctx.env.SESSIONS, token);
+  const clear = `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Domain=.nanonetes.com; Path=/; Max-Age=0`;
+  return new Response(null, { status: 204, headers: {
+    "set-cookie": clear,
+    "access-control-allow-origin": ctx.req.headers.get("origin") || "https://nanonetes.com",
+    "access-control-allow-credentials": "true",
+    "vary": "origin",
+  } });
 });
 
 // ---- health (kept from WS1) ----

@@ -94,6 +94,13 @@ function slotRender(user) {
   out.id = "auth-signout";
   out.textContent = "Sign out";
   out.addEventListener("click", async () => {
+    // Explicit sign-out is the ONLY thing that ends a session (CEO rule A2):
+    // revoke the KV session + clear the cookie via the same-site auth host…
+    const host = window.NN_AUTH_HOST || "https://auth.nanonetes.com";
+    try {
+      await fetch(host + "/auth/signout", { method: "POST", credentials: "include", keepalive: true });
+    } catch (e) { console.error("session signout failed", e); }
+    // …then Firebase itself.
     try { await signOut(auth); } catch (e) { console.error("signout failed", e); }
     account.removeAttribute("open");
   });
