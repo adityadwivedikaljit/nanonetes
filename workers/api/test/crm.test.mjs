@@ -25,7 +25,15 @@ const d1 = {
     };
   },
 };
-const kv = { m: new Map(), async get(k) { return this.m.get(k) ?? null; }, async put(k, v) { this.m.set(k, v); }, async delete(k) { return this.m.delete(k); } };
+const kv = { m: new Map(),
+  async get(k) { return this.m.get(k) ?? null; },
+  async put(k, v) { this.m.set(k, v); },
+  async delete(k) { return this.m.delete(k); },
+  async list({ prefix }) {
+    const out = { keys: [] };
+    for (const k of this.m.keys()) if (k.startsWith(prefix)) out.keys.push({ name: k });
+    return out;
+  } };
 const env = { DB: d1, SESSIONS: kv, FIREBASE_PROJECT_ID: "nanonetes" };
 
 const call = (cookie) =>
@@ -72,4 +80,22 @@ test("no lead phone leaks into a state that implies public data files", async ()
   const fs = await import("node:fs");
   const pub = fs.readdirSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "public"));
   assert.ok(!pub.includes("leads-crm.js") && !pub.some((f) => /leads/.test(f)), "no leads file in public/");
+});
+
+test("PUT /api/admin/crm/leads/:id edits + merged read reflects patch", async () => {
+  const ac = "nn_session=" + await mintSession(kv, "adm");
+  const all = await (await call(ac)).json();
+  const lead = all.leads.find((l) => l.priority !== "highest");
+  assert.ok(lead, "target lead exists");
+  const put = await worker.fetch(new Request("https://api.test/api/admin/crm/leads/" + lead.id, {
+    method: "PUT",
+    headers: { cookie: ac, "content-type": "application/json" },
+    body: JSON.stringify({ priority: "high", remarks: "audited by qaynat" }),
+  }), env, {});
+  assert.equal(put.status, 200);
+  const merged = await (await call(ac)).json();
+  const edited = merged.leads.find((l) => l.id === lead.id);
+  assert.equal(edited.priority, "high");
+  assert.equal(edited.remarks, "audited by qaynat");
+  assert.equal(edited.edited, 1);
 });
