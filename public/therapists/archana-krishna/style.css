@@ -283,10 +283,12 @@
   }
   .office-form {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     align-content: start;
     max-width: 470px;
   }
+  .form-field { width: 100%; }
   .form-label {
     font-size: 0.98rem;
     font-variant-caps: all-small-caps;

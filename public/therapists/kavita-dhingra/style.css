@@ -131,6 +131,8 @@
     gap: 4px;
     overflow-x: auto;
     scrollbar-width: none;
+    min-width: 0;
+    max-inline-size: 100%;
     &::-webkit-scrollbar { display: none; }
   }
   .guide-link {
@@ -350,9 +352,11 @@
   /* ---- talk: the note home ---- */
   .talk-form {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     max-width: 500px;
   }
+  .talk-field { width: 100%; }
   .talk-label {
     font-size: 0.85rem;
     font-weight: 700;
