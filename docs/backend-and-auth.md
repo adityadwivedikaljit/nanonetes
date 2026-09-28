@@ -41,6 +41,18 @@ A literal Node server would need a second host (Oracle Cloud Always-Free ARM VM 
 - **Phone SMS OTP**: email-only at launch. SMS via **MSG91** (~₹0.19/SMS, DLT-compliant for India) when first revenue lands — Firebase's own phone auth would force Blaze billing; MSG91 keeps us cost-master.
 - **Profiles** (item 16): D1 tables `users`, `profiles`, `results`, `shares`, `appointments`, `forms`, `form_responses` — result records land on the profile at the right place (battery run → results timeline; brain region opens → activity log).
 
+## 3b. Live auth scope (locked by CEO, 2026-09-28)
+
+**Live:** email+password (managed: reset + verification), Google sign-in, 180-day
+sliding sessions, explicit sign-out (POST /auth/signout), admin claim on
+dwikaljit@gmail.com AND the test admin `admin@test.com` (password `root1234`, kept
+per CEO; e2e account `e2e@nanonetes.test` kept for the binding suite).
+**Deliberately skipped (CEO order, B1):** Apple, Facebook, GitHub, ORCID buttons —
+backend supports them; revisit on CEO's word.
+**Deferred by decision:** SMS OTP (MSG91, post-revenue); Academia/ResearchGate/
+Google Scholar (no public OAuth exists). Email-link passwordless: console-enabled,
+client flow not yet built — queue behind B1.
+
 ## 4. What this requires from Aditya
 
 1. Create the Firebase project with dwikaljit@gmail.com (console.firebase.google.com), enable Authentication → Email link, Google, GitHub, Facebook, Apple.
