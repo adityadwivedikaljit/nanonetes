@@ -24,7 +24,7 @@
  */
 
 import { Router, withRequestId, withLogger, withJsonBody, validate, validationFailed, forbidden, unauthorized, notFound, conflict, badRequest } from "../../nn-core/index.js";
-import { string, integer, email as emailSchema, enumOf, object, required, optional, json as jsonSchema } from "../../nn-core/validate.js";
+import { string, integer, isoDate, email as emailSchema, enumOf, object, required, optional, json as jsonSchema } from "../../nn-core/validate.js";
 import { verifyIdToken } from "./firebase-auth.js";
 import { mintSession, readSession, revokeSession, cookieMap, sessionCookie, SESSION_COOKIE, IMPERSONATION_TTL_SEC, mintImpersonation, readImpersonation, listImpersonations, revokeImpersonation } from "./session.js";
 import { seedBots, } from "./seed.js";
@@ -153,18 +153,27 @@ const ProfileSchema = object({
   displayName: required(string({ min: 1, max: 80 })),
   role: required(enumOf("therapist", "patient", "researcher", "admin")),
   timezone: optional(string({ min: 1, max: 64 })),
+  age: optional(integer({ min: 13, max: 120 })),           // CEO A4: editable, starts empty
+  gender: optional(string({ min: 1, max: 24 })),           // free text; UI offers a select
+  birthdate: optional(isoDate()),                           // YYYY-MM-DD or cleared
 });
 router.get("/api/profile", async (ctx) => {
   const user = requireSession(ctx);
   const p = await db.getProfile(ctx.env.DB, user.id);
-  return Response.json({ profile: p ? { displayName: p.display_name, role: p.role, timezone: p.timezone } : null });
+  return Response.json({ profile: p ? {
+    displayName: p.display_name, role: p.role, timezone: p.timezone,
+    age: p.age ?? null, gender: p.gender ?? null, birthdate: p.birthdate ?? null,
+  } : null, user: { email: user.email, isAdmin: user.is_admin === 1, createdAt: user.created_at } });
 });
 router.put("/api/profile", async (ctx) => {
   const user = requireSession(ctx);
   const r = validate(ProfileSchema, ctx.body);
   if (!r.ok) throw validationFailed(r.issues);
   const p = await db.upsertProfile(ctx.env.DB, user.id, r.value);
-  return Response.json({ profile: { displayName: p.display_name, role: p.role, timezone: p.timezone } });
+  return Response.json({ profile: {
+    displayName: p.display_name, role: p.role, timezone: p.timezone,
+    age: p.age ?? null, gender: p.gender ?? null, birthdate: p.birthdate ?? null,
+  } });
 });
 
 // ---- results ----
@@ -718,6 +727,19 @@ router.get("/auth/session", async (ctx) => {
 });
 
 // ---- explicit sign-out (CEO rule A2: only this — or revoke — ends a session) ----
+// Credentialed cross-origin POST needs its own preflight; the generic CORS
+// catch-all answers with wildcard origins, which credentialed fetch rejects.
+router.options("/auth/signout", (ctx) => {
+  const origin = ctx.req.headers.get("origin") || "https://nanonetes.com";
+  return new Response(null, { status: 204, headers: {
+    "access-control-allow-origin": origin,
+    "access-control-allow-credentials": "true",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": "86400",
+    "vary": "origin",
+  } });
+});
 // Same-site auth host carries the Lax cookie; credentialed CORS lets the brand
 // page call it silently. Idempotent: dead cookie is still a 204.
 router.post("/auth/signout", async (ctx) => {

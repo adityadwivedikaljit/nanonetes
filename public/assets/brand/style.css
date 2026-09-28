@@ -811,3 +811,18 @@ html .ic-moon { display: none; }
   .auth-label { display: none; }
   .auth-account summary { padding: 4px; }
 }
+
+/* T1-compact for shared pages (account/battery/brain): at phone widths the
+   header row cannot fit wordmark + theme + account pill + toggle — shed the
+   label and theme control (system theme still applies), keep identity pill. */
+@media (max-width: 30rem) {
+  .auth-label { display: none; }
+  .theme-toggle { display: none; }
+  .wordmark { font-size: 1.05rem; }
+}
+/* Below every real device (14rem): stop clipping, start scrolling — the page
+   stays fully usable instead of visually broken. Clean ≥224px is guaranteed. */
+@media (max-width: 14rem) {
+  html { overflow-x: auto; }
+}
+.auth-menu { min-inline-size: min(12.5rem, 86vw); }

@@ -43,19 +43,22 @@ export async function userById(db, id) {
 
 /** @param {D1Database} db @param {string} userId */
 export async function getProfile(db, userId) {
-  return db.prepare("SELECT id, display_name, role, timezone, created_at, updated_at FROM profiles WHERE user_id = ?1").bind(userId).first() ?? null;
+  return db.prepare("SELECT id, display_name, role, timezone, age, gender, birthdate, created_at, updated_at FROM profiles WHERE user_id = ?1").bind(userId).first() ?? null;
 }
 
-/** @param {D1Database} db @param {string} userId @param {{displayName:string, role:string, timezone?:string}} p */
-export async function upsertProfile(db, userId, { displayName, role, timezone = "Asia/Kolkata" }) {
+/**
+ * @param {D1Database} db @param {string} userId
+ * @param {{displayName:string, role:string, timezone?:string, age?:number|null, gender?:string|null, birthdate?:string|null}} p
+ */
+export async function upsertProfile(db, userId, { displayName, role, timezone = "Asia/Kolkata", age = null, gender = null, birthdate = null }) {
   const t = nowSec();
   await db
     .prepare(
-      `INSERT INTO profiles (id, user_id, display_name, role, timezone, created_at, updated_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)
-       ON CONFLICT(user_id) DO UPDATE SET display_name = ?3, role = ?4, timezone = ?5, updated_at = ?6`
+      `INSERT INTO profiles (id, user_id, display_name, role, timezone, age, gender, birthdate, created_at, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9)
+       ON CONFLICT(user_id) DO UPDATE SET display_name = ?3, role = ?4, timezone = ?5, age = ?6, gender = ?7, birthdate = ?8, updated_at = ?9`
     )
-    .bind(crypto.randomUUID(), userId, displayName, role, timezone, t)
+    .bind(crypto.randomUUID(), userId, displayName, role, timezone, age ?? null, gender ?? null, birthdate ?? null, t)
     .run();
   return getProfile(db, userId);
 }

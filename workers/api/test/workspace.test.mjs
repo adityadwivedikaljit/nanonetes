@@ -11,7 +11,7 @@ import { DatabaseSync } from "node:sqlite";
 import worker from "../src/worker.js";
 import { mintSession } from "../src/session.js";
 
-const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql", "0003_workspace.sql"].map((f) =>
+const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql", "0003_workspace.sql", "0004_profile_fields.sql"].map((f) =>
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "migrations", f), "utf8")
 );
 

@@ -61,6 +61,38 @@
     </div>
   </section>
 
+  <section class="account-section identity-section" id="identity-section" hidden aria-labelledby="identity-heading">
+    <h2 id="identity-heading" class="visually-hidden">Identity</h2>
+    <div class="identity-card">
+      <p class="identity-avatar" id="identity-avatar" aria-hidden="true"></p>
+      <div class="identity-copy">
+        <p class="identity-name" id="identity-name">—</p>
+        <p class="identity-email mono" id="identity-email">—</p>
+        <p class="identity-meta" id="identity-meta"></p>
+      </div>
+    </div>
+    <dl class="identity-fields" id="identity-fields">
+      <div class="identity-field" data-field="displayName">
+        <dt>Name</dt><dd><button class="field-value" type="button" data-edit="displayName">—</button></dd>
+      </div>
+      <div class="identity-field" data-field="age">
+        <dt>Age</dt><dd><button class="field-value" type="button" data-edit="age">—</button></dd>
+      </div>
+      <div class="identity-field" data-field="gender">
+        <dt>Gender</dt><dd><button class="field-value" type="button" data-edit="gender">—</button></dd>
+      </div>
+      <div class="identity-field" data-field="birthdate">
+        <dt>Birthdate</dt><dd><button class="field-value" type="button" data-edit="birthdate">—</button></dd>
+      </div>
+    </dl>
+    <p class="identity-hint">tap any field to edit — changes save to your profile</p>
+  </section>
+
+  <section class="account-section" id="stats-section" hidden aria-labelledby="stats-heading">
+    <h2 id="stats-heading" class="visually-hidden">Activity</h2>
+    <dl class="stats-strip" id="stats-strip"></dl>
+  </section>
+
   <section class="account-section" id="results-section" hidden aria-labelledby="results-heading">
     <h2 id="results-heading">Results timeline</h2>
     <ul class="results-timeline" id="results-list"></ul>
@@ -73,7 +105,28 @@
     <p class="shares-empty" id="shares-empty" hidden>Nothing shared yet. Share a result above and its link appears here.</p>
   </section>
 
-  <output class="account-status" id="account-status" for="results-section shares-section"></output>
+  <section class="account-section" id="settings-section" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <form class="settings-form" id="settings-form" novalidate>
+      <label class="settings-label" for="set-name">Name</label>
+      <input class="settings-input" id="set-name" name="displayName" type="text" maxlength="80" autocomplete="name">
+      <label class="settings-label" for="set-age">Age</label>
+      <input class="settings-input" id="set-age" name="age" type="number" min="13" max="120" inputmode="numeric">
+      <label class="settings-label" for="set-gender">Gender</label>
+      <select class="settings-input" id="set-gender" name="gender">
+        <option value="">—</option>
+        <option>Woman</option><option>Man</option><option>Non-binary</option>
+        <option>Prefer not to say</option><option value="__other">Other…</option>
+      </select>
+      <input class="settings-input settings-gender-other" id="set-gender-other" name="genderOther" type="text" maxlength="24" placeholder="Your words" hidden>
+      <label class="settings-label" for="set-birthdate">Birthdate</label>
+      <input class="settings-input" id="set-birthdate" name="birthdate" type="date">
+      <output class="settings-status" id="settings-status" role="status" for="settings-form"></output>
+      <button class="btn solid settings-save" id="settings-save" type="submit">Save settings</button>
+    </form>
+  </section>
+
+  <output class="account-status" id="account-status" for="results-section shares-section identity-section settings-section"></output>
 
 </main>
 
