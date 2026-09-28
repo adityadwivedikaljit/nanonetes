@@ -1,0 +1,207 @@
+/* Nanonetes CRM (CEO E4/A6) — the lead ocean, admin-only.
+   Auth: Firebase ID token (bearer) with the admin claim; the API re-checks it
+   server-side. Data: GET /api/admin/crm/leads. Rendering is paged (200 rows)
+   so a 350-row ocean stays instant; search + filters run on the full set. */
+/* eslint-env browser */
+
+const API = (window.NN_API_BASE || "") + "/api/admin/crm/leads";
+const PAGE = 200;
+
+const PRIORITY_LABEL = { highest: "Highest", high: "High", medium: "Medium", low: "Low" };
+
+let ALL = [];
+let state = { q: "", priority: "", state: "", shown: PAGE };
+
+const $ = (id) => document.getElementById(id);
+
+function say(msg) {
+  const gate = $("crm-gate");
+  const note = $("crm-gate-note");
+  if (note) note.textContent = msg;
+  if (gate) gate.hidden = false;
+}
+
+function digitsOf(s) { return (s || "").replace(/[^0-9]/g, ""); }
+
+/** wa.me wants country code; Indian 10-digit numbers get 91. */
+function waLink(phone) {
+  const d = digitsOf(phone);
+  if (!d) return null;
+  const full = d.length === 10 ? "91" + d : d;
+  return "https://wa.me/" + full;
+}
+
+function telLink(phone) {
+  const d = digitsOf(phone);
+  if (!d) return null;
+  return "tel:+" + (d.length === 10 ? "91" + d : d);
+}
+
+function external(u) {
+  if (!u) return null;
+  let s = String(u).trim();
+  if (!s) return null;
+  if (!/^https?:\/\//i.test(s)) {
+    if (/^@|instagram\.com/i.test(s)) return "https://instagram.com/" + s.replace(/^@/, "").replace(/^.*instagram\.com\//i, "");
+    return "https://" + s.replace(/^\/+/, "");
+  }
+  return s;
+}
+
+function cell(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function renderStats(summary) {
+  const strip = $("crm-stats");
+  strip.replaceChildren();
+  const add = (v, label) => {
+    const wrap = cell("div", "stat");
+    wrap.append(cell("dd", "", String(v)), cell("dt", "", label));
+    strip.appendChild(wrap);
+  };
+  add(summary.total, "leads");
+  add(summary.byPriority.highest || 0, "highest (built)");
+  add(summary.byPriority.high || 0, "high");
+  add(summary.byPriority.medium || 0, "warm medium");
+  add(summary.byState["website built"] || 0, "platform sites live");
+}
+
+function fillStateFilter(summary) {
+  const sel = $("crm-state");
+  Object.keys(summary.byState).sort().forEach((s) => {
+    const o = document.createElement("option");
+    o.value = s; o.textContent = s + " (" + summary.byState[s] + ")";
+    sel.appendChild(o);
+  });
+}
+
+function matches(l) {
+  if (state.priority && l.priority !== state.priority) return false;
+  if (state.state && l.state !== state.state) return false;
+  if (state.q) {
+    const hay = [l.name, l.profession, l.city, l.phone, l.source, l.remarks, (l.socials || []).join(" ")]
+      .join(" ").toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function renderTable() {
+  const body = $("crm-body");
+  body.replaceChildren();
+  const rows = ALL.filter(matches);
+  const slice = rows.slice(0, state.shown);
+  const frag = document.createDocumentFragment();
+
+  for (const l of slice) {
+    const tr = document.createElement("tr");
+    tr.dataset.priority = l.priority;
+
+    tr.appendChild(cell("td", "crm-pri crm-pri-" + l.priority, PRIORITY_LABEL[l.priority] || l.priority));
+    const nameTd = cell("td", "crm-name");
+    if (l.siteUrl) {
+      const a = cell("a", "", l.name);
+      a.href = l.siteUrl; a.target = "_blank"; a.rel = "noopener";
+      nameTd.appendChild(a);
+    } else nameTd.textContent = l.name;
+    tr.appendChild(nameTd);
+
+    tr.appendChild(cell("td", "crm-prof", l.profession || "—"));
+    tr.appendChild(cell("td", "crm-city", l.city || "—"));
+    tr.appendChild(cell("td", "crm-state", l.state || "—"));
+
+    const contactTd = cell("td", "crm-contact");
+    if (l.phone) {
+      const wa = waLink(l.phone);
+      const t = telLink(l.phone);
+      const a = cell("a", "crm-wa", l.phone);
+      a.href = wa || t; a.target = "_blank"; a.rel = "noopener";
+      contactTd.appendChild(a);
+    } else contactTd.textContent = "—";
+    tr.appendChild(contactTd);
+
+    const linksTd = cell("td", "crm-links");
+    const socials = (l.socials || []).filter(Boolean).map(external).filter(Boolean);
+    if (socials.length) {
+      socials.slice(0, 4).forEach((u, i) => {
+        const a = cell("a", "crm-link", (l.website && u === external(l.website) ? "site" : (i === 0 ? "link" : "link" + (i + 1))));
+        a.href = u; a.target = "_blank"; a.rel = "noopener";
+        linksTd.appendChild(a);
+      });
+    } else linksTd.textContent = "—";
+    tr.appendChild(linksTd);
+
+    tr.appendChild(cell("td", "crm-source", l.source || "—"));
+    const remTd = cell("td", "crm-remarks", l.remarks ? l.remarks.slice(0, 110) : "");
+    if (l.verification) remTd.title = "verification: " + l.verification;
+    tr.appendChild(remTd);
+
+    frag.appendChild(tr);
+  }
+  body.appendChild(frag);
+
+  const count = $("crm-count");
+  if (count) count.textContent = slice.length + " of " + rows.length + " shown" + (rows.length !== ALL.length ? " (" + ALL.length + " total)" : "");
+  const more = $("crm-more");
+  if (more) {
+    if (rows.length > slice.length) {
+      more.hidden = false;
+      more.textContent = "";
+      const b = cell("button", "crm-loadmore", "Show " + Math.min(PAGE, rows.length - slice.length) + " more");
+      b.type = "button";
+      b.addEventListener("click", () => { state.shown += PAGE; renderTable(); });
+      more.appendChild(b);
+    } else more.hidden = true;
+  }
+}
+
+function exportCsv() {
+  const rows = ALL.filter(matches);
+  const cols = ["priority", "name", "profession", "city", "state", "phone", "website", "socials", "source", "verification", "remarks"];
+  const esc = (v) => '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
+  const lines = [cols.map(esc).join(",")];
+  for (const l of rows) {
+    lines.push(cols.map((c) => esc(c === "socials" ? (l.socials || []).join(" | ") : l[c])).join(","));
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nanonetes-leads-" + new Date().toISOString().slice(0, 10) + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function load() {
+  const user = window.NN_AUTH && window.NN_AUTH.user;
+  if (!user) { say("Sign in as an administrator to view the CRM."); return; }
+  if (!window.NN_AUTH.isAdmin()) {
+    say("This account does not carry the administrator claim. The CRM stays closed — server-side, not just here.");
+    return;
+  }
+  let token;
+  try { token = await user.getIdToken(); } catch (e) { say("Could not read your session token: " + e.message); return; }
+  let res;
+  try {
+    res = await fetch(API, { headers: { authorization: "Bearer " + token } });
+  } catch (e) { say("Could not reach the API: " + e.message); return; }
+  if (res.status === 403) { say("The server refused: this session is not an administrator."); return; }
+  if (!res.ok) { say("The API returned " + res.status + "."); return; }
+  const data = await res.json();
+  ALL = data.leads || [];
+  $("crm-gate").hidden = true;
+  $("crm-section").hidden = false;
+  renderStats(data.summary || { total: ALL.length, byPriority: {}, byState: {} });
+  fillStateFilter(data.summary || { byState: {} });
+  renderTable();
+}
+
+$("crm-search").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = PAGE; renderTable(); });
+$("crm-priority").addEventListener("change", (e) => { state.priority = e.target.value; state.shown = PAGE; renderTable(); });
+$("crm-state").addEventListener("change", (e) => { state.state = e.target.value; state.shown = PAGE; renderTable(); });
+$("crm-export").addEventListener("click", exportCsv);
+
+window.NN_AUTH.onAuth(() => load());

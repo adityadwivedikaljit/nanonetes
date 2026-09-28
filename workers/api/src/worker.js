@@ -27,13 +27,14 @@ import { Router, withRequestId, withLogger, withJsonBody, validate, validationFa
 import { string, integer, isoDate, email as emailSchema, enumOf, object, required, optional, json as jsonSchema } from "../../nn-core/validate.js";
 import { verifyIdToken } from "./firebase-auth.js";
 import { mintSession, readSession, revokeSession, cookieMap, sessionCookie, SESSION_COOKIE, IMPERSONATION_TTL_SEC, mintImpersonation, readImpersonation, listImpersonations, revokeImpersonation } from "./session.js";
+import { CRM_LEADS } from "./data/leads-crm.js";
 import { seedBots, } from "./seed.js";
 import * as db from "./db.js";
 
 const router = new Router();
 
 // ---- CORS: allowlisted browser origins only (bearer-first, no credentials) ----
-const CORS_DEFAULT_ORIGINS = ["https://nanonetes.com", "https://www.nanonetes.com", "http://localhost:8770", "http://127.0.0.1:8770"];
+const CORS_DEFAULT_ORIGINS = ["https://nanonetes.com", "https://www.nanonetes.com", "https://crm.nanonetes.com", "https://auth.nanonetes.com", "http://localhost:8770", "http://127.0.0.1:8770"];
 function corsOrigins(env) {
   return new Set([...CORS_DEFAULT_ORIGINS, ...String(env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean)]);
 }
@@ -703,6 +704,14 @@ router.post("/api/admin/seed-bots", async (ctx) => {
 router.del("/api/admin/test-bots", async (ctx) => {
   requireAdmin(ctx);
   return Response.json({ wiped: await db.wipeTestBots(ctx.env.DB) });
+});
+
+// ---- CRM (CEO E4/A6): the whole lead ocean, admin-only ----
+// Lead data (incl. phones) never ships in any public bundle; it is served
+// here behind requireAdmin after the build-crm-data compiler.
+router.get("/api/admin/crm/leads", (ctx) => {
+  requireAdmin(ctx);
+  return Response.json(CRM_LEADS);
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----

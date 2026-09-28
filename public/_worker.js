@@ -26,6 +26,14 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    // First-class platform hosts served by this same project (not therapist
+    // sites): crm.nanonetes.com → /crm/. The page gates on the admin claim.
+    if (candidate === "crm") {
+      const rewritten = new URL(request.url);
+      rewritten.pathname = "/crm" + (url.pathname === "/" ? "/" : url.pathname);
+      return env.ASSETS.fetch(new Request(rewritten, request));
+    }
+
     let slug = null;
     if (!candidate.includes(".") && SITES[candidate]) {
       slug = candidate;
