@@ -1,0 +1,243 @@
+{
+  "apex": "nanonetes.com",
+  "project": "aside-sites",
+  "source": "recovered from roster/sites.json @ 610237e~1 (pre-TAM-narrowing 69-site roster), 2026-09-28",
+  "sites": [
+    {
+      "slug": "anushka-s-kitchen",
+      "sub": "anushka-s-kitchen",
+      "name": "Anushka's Kitchen"
+    },
+    {
+      "slug": "ask-your-diet",
+      "sub": "ask-your-diet",
+      "name": "Ask Your Diet"
+    },
+    {
+      "slug": "bhavya-makeovers",
+      "sub": "bhavya-makeovers",
+      "name": "Bhavya Makeovers"
+    },
+    {
+      "slug": "bombay-bake-house",
+      "sub": "bombay-bake-house",
+      "name": "Bombay Bake House"
+    },
+    {
+      "slug": "bridal-makeup-artist",
+      "sub": "bridal-makeup-artist",
+      "name": "Bridal Makeup Artist (Delhi)"
+    },
+    {
+      "slug": "bridal-party-makeup-artist",
+      "sub": "bridal-party-makeup-artist",
+      "name": "Bridal & Party Makeup Artist (Delhi)"
+    },
+    {
+      "slug": "celebration-management",
+      "sub": "celebration-management",
+      "name": "Celebration Management"
+    },
+    {
+      "slug": "chef-aditi-bakes",
+      "sub": "chef-aditi-bakes",
+      "name": "Chef Aditi Bakes"
+    },
+    {
+      "slug": "delhi-makeup-artist",
+      "sub": "delhi-makeup-artist",
+      "name": "Delhi Makeup Artist"
+    },
+    {
+      "slug": "deluxe-pet",
+      "sub": "deluxe-pet",
+      "name": "Deluxe Pet Store & Grooming Parlour"
+    },
+    {
+      "slug": "designs-by-sanvi",
+      "sub": "designs-by-sanvi",
+      "name": "Designs by Sanvi"
+    },
+    {
+      "slug": "dietitian-aanchal",
+      "sub": "dietitian-aanchal",
+      "name": "Dietitian Aanchal"
+    },
+    {
+      "slug": "dr-geetika-srivastava",
+      "sub": "dr-geetika-srivastava",
+      "name": "Dr. Geetika Srivastava",
+      "note": "never in any roster (added to public/ unregistered at f9b941f); sub follows the identity convention used by the other 46"
+    },
+    {
+      "slug": "dr-ranjan-upadhyay",
+      "sub": "dr-ranjan-upadhyay",
+      "name": "Dr. Ranjan Upadhyay"
+    },
+    {
+      "slug": "fit-with-nikita",
+      "sub": "fit-with-nikita",
+      "name": "Fit with Nikita"
+    },
+    {
+      "slug": "glitzy-makeover-neha",
+      "sub": "glitzy-makeover-neha",
+      "name": "Glitzy Makeover Neha"
+    },
+    {
+      "slug": "glow-by-shweta",
+      "sub": "glow-by-shweta",
+      "name": "Glow by Shweta"
+    },
+    {
+      "slug": "grace-by-priyanka",
+      "sub": "grace-by-priyanka",
+      "name": "Grace by Priyanka"
+    },
+    {
+      "slug": "interior-story",
+      "sub": "interior-story",
+      "name": "Interior Story"
+    },
+    {
+      "slug": "iza-setia",
+      "sub": "iza-setia",
+      "name": "Iza Setia"
+    },
+    {
+      "slug": "luxe-spaces-india",
+      "sub": "luxe-spaces-india",
+      "name": "Luxe Spaces India"
+    },
+    {
+      "slug": "magic-dust-by-anukriti",
+      "sub": "magic-dust-by-anukriti",
+      "name": "Magic Dust by Anukriti"
+    },
+    {
+      "slug": "makeup-by-priya-sharma",
+      "sub": "makeup-by-priya-sharma",
+      "name": "Makeup By Priya Sharma"
+    },
+    {
+      "slug": "makeup-by-ritika",
+      "sub": "makeup-by-ritika",
+      "name": "Makeup by Ritika"
+    },
+    {
+      "slug": "martina-wu-salon",
+      "sub": "martina-wu-salon",
+      "name": "Martina Wu Salon"
+    },
+    {
+      "slug": "movement-pilates",
+      "sub": "movement-pilates",
+      "name": "Movement Pilates"
+    },
+    {
+      "slug": "ncr-by-namrata-purohit-delhi",
+      "sub": "ncr-by-namrata-purohit-delhi",
+      "name": "NCR by Namrata Purohit"
+    },
+    {
+      "slug": "nes-tutors",
+      "sub": "nes-tutors",
+      "name": "NES Tutors"
+    },
+    {
+      "slug": "nutrition-with-neha",
+      "sub": "nutrition-with-neha",
+      "name": "Nutrition with Neha"
+    },
+    {
+      "slug": "paimaish-interior",
+      "sub": "paimaish-interior",
+      "name": "Paimaish Interior"
+    },
+    {
+      "slug": "plush-grooming",
+      "sub": "plush-grooming",
+      "name": "Plush Luxury Grooming"
+    },
+    {
+      "slug": "priya-rawat-fitness",
+      "sub": "priya-rawat-fitness",
+      "name": "Priya Rawat — Personal Trainer"
+    },
+    {
+      "slug": "simi-couture",
+      "sub": "simi-couture",
+      "name": "Simi Couture"
+    },
+    {
+      "slug": "soulful-yoga-with-s",
+      "sub": "soulful-yoga-with-s",
+      "name": "Soulful Yoga with S"
+    },
+    {
+      "slug": "sweet-retreat-homebaker",
+      "sub": "sweet-retreat-homebaker",
+      "name": "Sweet Retreat Homebaker"
+    },
+    {
+      "slug": "tattoo-studio",
+      "sub": "tattoo-studio",
+      "name": "Custom Ink Studio"
+    },
+    {
+      "slug": "tattoo-studio-artist-in-delhi-ncr-india",
+      "sub": "tattoo-studio-artist-in-delhi-ncr-india",
+      "name": "Devil'z Tattoooz"
+    },
+    {
+      "slug": "the-bakers-box",
+      "sub": "the-bakers-box",
+      "name": "The Baker's Box"
+    },
+    {
+      "slug": "the-burrow-interior",
+      "sub": "the-burrow-interior",
+      "name": "The Burrow Interior"
+    },
+    {
+      "slug": "the-cake-boutique",
+      "sub": "the-cake-boutique",
+      "name": "The Cake Boutique"
+    },
+    {
+      "slug": "the-cake-studio-b",
+      "sub": "the-cake-studio-b",
+      "name": "The Cake Studio Bengaluru"
+    },
+    {
+      "slug": "the-dental-studio",
+      "sub": "the-dental-studio",
+      "name": "The Dental Studio"
+    },
+    {
+      "slug": "the-health-lab",
+      "sub": "the-health-lab",
+      "name": "The Health Lab"
+    },
+    {
+      "slug": "the-home-cake-studio",
+      "sub": "the-home-cake-studio",
+      "name": "The Home Cake Studio"
+    },
+    {
+      "slug": "the-sugar-palette",
+      "sub": "the-sugar-palette",
+      "name": "The Sugar Palette"
+    },
+    {
+      "slug": "the-yoga-soul",
+      "sub": "the-yoga-soul",
+      "name": "The Yoga Soul"
+    },
+    {
+      "slug": "vipull-yoga-academy",
+      "sub": "vipull-yoga-academy",
+      "name": "Vipull Yoga Academy"
+    }
+  ]
+}
