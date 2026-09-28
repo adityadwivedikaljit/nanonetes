@@ -187,6 +187,15 @@ sweeps 256px — a red there means the block is missing or wrong.
 7. **Cross-session reality:** an in-chat automation cannot spawn an independent
    chat (harness hard-block, verbatim error on record). Independent sessions are
    the CEO's New-task click, one per stage.
+8. **Commit-per-reply + context duty:** one completing reply = one commit. After
+   every commit, write the updated master context file at the workspace root —
+   named `context-<shorthash>.md` (copy the newest, update state) — so any agent
+   or chat landing at any commit has a true snapshot. Previous context files are
+   history, never deleted.
+9. **Personas of record:** `alexandria.md` (CTO identity) and `Qaynat/`
+   (consultant persona + CEO care protocol + Qwen task prompts) at the workspace
+   root. The LinkedIn briefs (Meera, Kavya) are standalone — unrelated to the
+   B-series relay.
 8. **One screen of humility:** every brief carries the record of what its
    predecessors got wrong (the 320px class of bugs, the false-positive claim).
    Not to shame — to inoculate.
