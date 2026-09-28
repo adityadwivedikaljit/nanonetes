@@ -25,7 +25,24 @@
 
     // create the CNAME for a subdomain: deno task dns -- anjali
     // (uses the Global Key from the secrets file — never commit that file)
-    "dns": "deno run --allow-net=api.cloudflare.com --allow-read=.,/home/kaljit/dev/workspace/.cloudflare-secrets.env --allow-env=CLOUDFLARE_SECRETS scripts/dns-cname.ts"
+    "dns": "deno run --allow-net=api.cloudflare.com --allow-read=.,/home/kaljit/dev/workspace/.cloudflare-secrets.env --allow-env=CLOUDFLARE_SECRETS scripts/dns-cname.ts",
+
+    // ---- aside fleet (independent of the platform; see aside/README.md) ----
+
+    // assemble aside-sites/public/ from aside/ (enforces the independence gate)
+    "aside-build": "deno run --allow-read=. --allow-write=aside-sites scripts/aside-build.mjs",
+
+    // local preview of the generated aside router: http://localhost:8771
+    "aside-dev": "deno run --allow-read=aside-sites --allow-net=127.0.0.1:8771 scripts/aside-dev.ts",
+
+    // assemble + deploy the independent fleet to its own Pages project
+    "aside-deploy": "deno task aside-build && npx -y wrangler pages deploy aside-sites/public --project-name aside-sites --commit-dirty=true",
+
+    // attach the 47 former *.nanonetes.com hostnames to the aside project
+    "aside-attach": "deno run --allow-net=api.cloudflare.com --allow-env=CF_ACCOUNT_ID,CF_API_TOKEN --allow-read=aside/aside-subs.json scripts/attach-domains.mjs --project-name aside-sites",
+
+    // CNAMEs for the aside fleet: deno task aside-dns [--replace]
+    "aside-dns": "deno run --allow-net=api.cloudflare.com --allow-read=.,/home/kaljit/dev/workspace/.cloudflare-secrets.env --allow-env=CLOUDFLARE_SECRETS scripts/dns-cname.ts --project aside-sites"
   },
   "fmt": { "lineWidth": 100 },
   "nodeModulesDir": "none"

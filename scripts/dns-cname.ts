@@ -1,11 +1,12 @@
 #!/usr/bin/env -S deno run --allow-net=api.cloudflare.com --allow-read=. --allow-env=CLOUDFLARE_SECRETS
 /**
  * Create the CNAME record for a new subdomain (label.nanonetes.com ->
- * nanonetes.pages.dev, proxied) using the Global Key stored in the
+ * <project>.pages.dev, proxied) using the Global Key stored in the
  * secrets file. Idempotent: an existing record is reported and skipped.
  *
- *   deno task dns -- anjali
+ *   deno task dns -- anjali                      # platform project (nanonetes.pages.dev)
  *   deno task dns -- anjali.nanonetes.com
+ *   deno task dns -- --project aside-sites bombay-bake-house
  *
  * Secrets file location (default ~/dev/workspace/.cloudflare-secrets.env):
  *   CF_GLOBAL_KEY=...  CF_EMAIL=...
@@ -41,26 +42,74 @@ async function api(method: string, path: string, body?: unknown) {
   return data.result;
 }
 
-const label = Deno.args.filter((a) => a !== "--")[0];
-if (!label) {
-  console.error("Usage: deno task dns -- <label | full.hostname>");
+// --project <name> targets an independent fleet: apex + pages.dev target
+// come from aside/aside-subs.json instead of the platform roster.
+const rawArgs = Deno.args.filter((a) => a !== "--");
+let PROJECT = "nanonetes";
+const rest: string[] = [];
+for (let i = 0; i < rawArgs.length; i++) {
+  if (rawArgs[i] === "--project") PROJECT = rawArgs[++i];
+  else if (rawArgs[i].startsWith("--project=")) PROJECT = rawArgs[i].split("=")[1];
+  else if (rawArgs[i] === "--replace") continue; // handled below
+  else rest.push(rawArgs[i]);
+}
+const replace = rawArgs.includes("--replace");
+
+let apex = APEX;
+let target = "nanonetes.pages.dev";
+if (PROJECT !== "nanonetes") {
+  const manifest = JSON.parse(readFileSync("./aside/aside-subs.json", "utf8"));
+  apex = manifest.apex;
+  target = `${PROJECT}.pages.dev`;
+}
+
+let labels = rest;
+if (labels.length === 0 && PROJECT !== "nanonetes") {
+  // fleet mode: an independent project with no explicit labels touches all
+  // of its subdomains (this is how the aside fleet's DNS is managed)
+  const manifest = JSON.parse(readFileSync("./aside/aside-subs.json", "utf8"));
+  labels = manifest.sites.map((s: { sub: string }) => s.sub);
+}
+if (labels.length === 0) {
+  console.error("Usage: deno task dns -- [--project <name>] [--replace] <label | full.hostname> …");
   Deno.exit(1);
 }
-const name = label.includes(".") ? label : `${label}.${APEX}`;
 
-const zone = (await api("GET", `/zones?name=${APEX}`))[0];
-const existing = await api("GET", `/zones/${zone.id}/dns_records?type=CNAME&name=${name}`);
-if (existing.length > 0) {
-  console.log(`${name} already points to ${existing[0].content} — nothing to do.`);
-  Deno.exit(0);
+const zone = (await api("GET", `/zones?name=${apex}`))[0];
+
+for (const label of labels) {
+  const name = label.includes(".") ? label : `${label}.${apex}`;
+  const existing = await api(
+    "GET",
+    `/zones/${zone.id}/dns_records?type=CNAME&name=${name}`,
+  );
+  if (existing.length > 0) {
+    if (existing[0].content === target) {
+      console.log(`${name} already points to ${existing[0].content} — nothing to do.`);
+      continue;
+    }
+    if (!replace) {
+      console.log(
+        `${name} exists but points to ${existing[0].content} (expected ${target}).` +
+          ` Re-run with --replace to repoint it.`,
+      );
+      continue;
+    }
+    await api("PATCH", `/zones/${zone.id}/dns_records/${existing[0].id}`, {
+      content: target,
+      comment: `${PROJECT} fleet -> Pages project`,
+    });
+    console.log(`replaced: ${name} ${existing[0].content} -> ${target} (proxied)`);
+    continue;
+  }
+
+  await api("POST", `/zones/${zone.id}/dns_records`, {
+    type: "CNAME",
+    name,
+    content: target,
+    proxied: true,
+    ttl: 1,
+    comment: `${PROJECT} fleet -> Pages project`,
+  });
+  console.log(`created: ${name} -> ${target} (proxied)`);
 }
-
-await api("POST", `/zones/${zone.id}/dns_records`, {
-  type: "CNAME",
-  name,
-  content: "nanonetes.pages.dev",
-  proxied: true,
-  ttl: 1,
-  comment: "Nanonetes network -> Pages project",
-});
-console.log(`created: ${name} -> nanonetes.pages.dev (proxied)`);

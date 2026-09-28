@@ -40,6 +40,21 @@ CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task attach -- anjali aprajita vineeta
 deno task dns -- anjali           # create the CNAME for a subdomain
 ```
 
+## Aside fleet (independent, non-platform)
+
+The 47 non-psychologist sites in `aside/` deploy to their **own** Pages
+project (`aside-sites`) and serve at their former `*.nanonetes.com`
+subdomains with zero platform coupling — no sign-in, no auth chip, no
+contact-test layer, no brand assets. See `aside/README.md`.
+
+```bash
+deno task aside-build    # assemble aside-sites/public/ (independence gate enforced)
+deno task aside-dev      # router preview: http://localhost:8771
+deno task aside-deploy   # assemble + wrangler pages deploy --project-name aside-sites
+CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task aside-attach   # attach the 47 hostnames
+deno task aside-dns      # CNAMEs -> aside-sites.pages.dev (add --replace to repoint stale records)
+```
+
 ## Test-contact layer (sharing sites for review)
 
 Every therapist site carries a marked `<!--NN-CONTACT v1-->` block before
