@@ -5,6 +5,54 @@ index.html (embedded style = 1 request = fastest load). Verify at 320/390/1440.
 Commit every ~4 sites. Update this file after EVERY site.
 
 ## WORKSTREAM LOG
+2026-09-28 · Kavya-2 — roster 31 → 33 (CEO order: two CEO-verified psychologist leads) — SITE 1 DONE, SITE 2 DONE
+- Lead selection: the two corrupted-data rows re-extracted → source rows themselves
+  carry the %s city artifact (master-leads.csv = warm_highPriorityWhatsapp.csv rows
+  152/153, no IG/website fields), so identity came from the leads' own web presence:
+  (1) "Mind and Wellness Studio" = Dr. Rachna Khanna Singh, The Mind & Wellness
+  Studio, M-65 GK-1 New Delhi — her own site themindandwellness.com lists the EXACT
+  lead phone 9810021945; also Justdial (229 reviews) + FB workshop post. VERIFIED.
+  (2) PsychLine.in — psychline.in resolves (Psychline India Pvt Ltd, online therapy),
+  lists +91 99930 54009 = lead phone 9993054009 exactly. VERIFIED. Deferred
+  no-match rows: all sixteen carry zero own-links; none verifiable per protocol.
+- CONCEPT A · slug rachna-khanna-singh / sub rachna — "The Consulting-Room Almanac":
+  palette porcelain slate #ECF0EF + petrol ink #0F3B40 + single copper accent #B26A2C
+  (fleet light sites are warm-paper+maroon/bone/Georgia — none cool-slate); type =
+  Charter/Bitstream Charter serif display + system-ui sans, small-caps labels;
+  layout = sticky left identity rail + main column (fleet is single-column
+  everywhere), stacks <900px; copy voice = first-person, senior, ledger-flavoured;
+  section order identity → approach → what brings people → who I work with →
+  sessions & fees → the studio → begin. Fees "from ₹2,200" sourced WhatClinic,
+  confirm-when-booking; credentials summarised from her practice site; monogram
+  placeholder + photography-before-live badge. wa.me/919810021945 (lead number).
+- CONCEPT B · slug psychline / sub psychline — "The Switchboard": the platform IS a
+  line — status strip header ("line open"), numbered route blocks, semantic tariff
+  <table>; palette true white #FFFFFF + near-black ink #121417 + single signal
+  green #0E7A46 (no dark bg — avoids fleet's dark family); type = monospace-forward
+  meta (ui-monospace stack) + system-ui prose (no fleet therapist site is
+  mono-forward); copy voice = brisk second-person platform voice ("Someone picks
+  up."); section order the line → how a call goes → tariff board → what people call
+  about → the people on the line → reach the line → crisis/not-emergency. Fees
+  ₹700/₹2,000/₹5,000 sourced to psychline.in itself; their "not an emergency
+  service" statement preserved verbatim in substance; monogram + photography badge.
+  wa.me/919993054009 (lead number).
+- Both: self-contained index.html (embedded @layer CSS, system stacks, zero CDNs,
+  data-URI favicon), NN_CONTACT fleet block dormant, crisis notes Tele-MANAS 14416 +
+  KIRAN 1800-599-0019, distinct from each other (rail vs switchboard; serif vs mono;
+  cool-slate vs white+green; I-voice vs we-voice; different section orders).
+- BUILD + QA (both sites): zero console errors; overflow ZERO at
+  256/320/390/480/768/1024/1280/1440/1920/2560/3840 (scrollWidth ≤ clientWidth+1);
+  wa.me verified = lead's real number (919810021945 / 919993054009); fleet
+  section-gates 10/10 for the two slugs; scripts/section-audit 33/33 CLEAN;
+  screenshots at 1440/390/320 × 2 sites captured, Read and reviewed
+  (screenshots/kavya-<slug>-{desktop,390,320}.png). Honesty: Rachna fee "from
+  ₹2,200" badged sample + WhatClinic source; record sourced to her own site;
+  NO degree claimed (her profile lists none); monogram + photography-pending
+  badge. PsychLine fees = its own published tariff (₹700/₹2,000/₹5,000,
+  psychline.in); founder NOT named (CRM "Sakshi" unverified); its "not an
+  emergency service" statement kept. NOT DEPLOYED — CTO deploys after audit.
+  Note: concurrent session is modifying brand auth/firebase + workers/api in
+  this working tree; committed ONLY my own paths.
 2026-09-26 · Shweta executing Protocol RIVA — Workstream 2 (six views) — DONE
 - ?view= router + tab strip (Explore/Atlas/Boundaries/Graph/Slices/Pathways/
   Clinic — URL-addressable, shareable; history.replaceState on switch).

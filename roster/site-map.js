@@ -32,4 +32,5 @@ export const SITES = {
   "kavita": "kavita-dhingra",
   "megha-psych": "megha-psych",
   "rachna": "rachna-khanna-singh",
+  "psychline": "psychline",
 };
