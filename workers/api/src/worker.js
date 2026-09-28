@@ -729,7 +729,7 @@ router.get("/auth/session", async (ctx) => {
 // ---- explicit sign-out (CEO rule A2: only this — or revoke — ends a session) ----
 // Credentialed cross-origin POST needs its own preflight; the generic CORS
 // catch-all answers with wildcard origins, which credentialed fetch rejects.
-router.options("/auth/signout", (ctx) => {
+router.on("OPTIONS", "/auth/signout", (ctx) => {
   const origin = ctx.req.headers.get("origin") || "https://nanonetes.com";
   return new Response(null, { status: 204, headers: {
     "access-control-allow-origin": origin,
