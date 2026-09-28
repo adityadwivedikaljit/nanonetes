@@ -43,6 +43,10 @@ notes; Joseph Heidari's cpeak-code, node-networking, understanding-streams-final
 5. Roster entry exists; sync passes; site appears in brand roster and sitemap.
 6. Standards audit: `<div` count vs semantic count reported; grep for appearance-words in
    class names (`big|red|left|small-box|…`) must be zero; `@layer` present.
+7. **Subdomain uniqueness (CEO rule, 2026-09-28): no two sites may share a subdomain,
+   a slug, or a sub↔slug clash — globally unique across the entire roster, forever.**
+   `deno task sync` hard-fails on violation (duplicate sub, duplicate slug, or a sub
+   equal to another site's slug). Never "temporarily reuse" a subdomain; pick a new one.
 7. Honesty system intact: every unconfirmed fact badged `sample`; fees source-linked.
 
 ## 5. Backend gates (nn-core / Workers)

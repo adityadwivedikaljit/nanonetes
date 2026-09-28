@@ -16,6 +16,7 @@ export function run(base = root) {
   const roster = JSON.parse(readFileSync(join(base, "roster", "sites.json"), "utf8"));
 
   const seen = new Set();
+  const slugsSeen = new Set();
   const lines = [`export const APEX = ${JSON.stringify(roster.apex)};`, "export const SITES = {"];
   for (const t of roster.therapists) {
     if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(t.sub)) {
@@ -25,7 +26,15 @@ export function run(base = root) {
     if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(t.slug)) {
       throw new Error(`Invalid slug: ${t.slug}`);
     }
+    if (slugsSeen.has(t.slug)) throw new Error(`Duplicate slug: ${t.slug}`);
+    if (t.slug !== t.sub && slugsSeen.has(t.sub)) {
+      throw new Error(`Subdomain clash: ${t.sub} equals another site's slug — every sub and slug must be globally unique`);
+    }
+    if (t.slug !== t.sub && seen.has(t.slug)) {
+      throw new Error(`Subdomain clash: slug ${t.slug} equals another site's subdomain — every sub and slug must be globally unique`);
+    }
     seen.add(t.sub);
+    slugsSeen.add(t.slug);
     lines.push(`  ${JSON.stringify(t.sub)}: ${JSON.stringify(t.slug)},`);
   }
   lines.push("};", "");
