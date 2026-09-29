@@ -1,0 +1,1190 @@
+{
+  "_doc": "section-registry-v1",
+  "_version": 1,
+  "generatedAt": "2026-09-29T23:22:26.195Z",
+  "sites": {
+    "anjali-gupta": {
+      "site": "anjali-gupta.nanonetes.com",
+      "slug": "anjali-gupta",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The Practice",
+          "order": 0
+        },
+        {
+          "id": "view-clinician",
+          "title": "The Clinician",
+          "order": 1
+        },
+        {
+          "id": "view-working",
+          "title": "The Way of Working",
+          "order": 2
+        },
+        {
+          "id": "view-ledger",
+          "title": "The Ledger",
+          "order": 3
+        },
+        {
+          "id": "view-words",
+          "title": "Words &amp; Numbers",
+          "order": 4
+        },
+        {
+          "id": "view-questions",
+          "title": "Fair Questions",
+          "order": 5
+        },
+        {
+          "id": "view-registry",
+          "title": "The Registry",
+          "order": 6
+        }
+      ]
+    },
+    "aprajita-khanna": {
+      "site": "aprajita-khanna.nanonetes.com",
+      "slug": "aprajita-khanna",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "A practice for every age of the family",
+          "order": 0
+        },
+        {
+          "id": "ages",
+          "title": "A practice for every age of the family",
+          "order": 1
+        },
+        {
+          "id": "progress",
+          "title": "A quieter kind of progress",
+          "order": 2
+        },
+        {
+          "id": "clinic",
+          "title": "Aarohan, Sector 31 — a calm address for hard days",
+          "order": 3
+        },
+        {
+          "id": "outcomes",
+          "title": "Families who found their footing",
+          "order": 4
+        },
+        {
+          "id": "book",
+          "title": null,
+          "order": 5
+        },
+        {
+          "id": "view-about",
+          "title": "Credentials &amp; record",
+          "order": 6
+        },
+        {
+          "id": "view-approach",
+          "title": "Methods with evidence behind the name",
+          "order": 7
+        },
+        {
+          "id": "view-services",
+          "title": "Support for every age, at Aarohan",
+          "order": 8
+        },
+        {
+          "id": "view-stories",
+          "title": "What families say — and where to verify it",
+          "order": 9
+        },
+        {
+          "id": "view-faq",
+          "title": "Asked at the front desk, answered here",
+          "order": 10
+        },
+        {
+          "id": "view-visit",
+          "title": "Book a session",
+          "order": 11
+        }
+      ]
+    },
+    "deepak-nandvanshi": {
+      "site": "deepak-nandvanshi.nanonetes.com",
+      "slug": "deepak-nandvanshi",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "view-bench",
+          "title": "The three rooms of the practice",
+          "order": 1
+        },
+        {
+          "id": "view-craft",
+          "title": null,
+          "order": 2
+        },
+        {
+          "id": "view-record",
+          "title": "Now the craftsman's question",
+          "order": 3
+        },
+        {
+          "id": "view-rooms",
+          "title": "Therapy",
+          "order": 4
+        },
+        {
+          "id": "view-questions",
+          "title": "Asked before the bench.",
+          "order": 5
+        },
+        {
+          "id": "view-visit",
+          "title": "Book a session",
+          "order": 6
+        }
+      ]
+    },
+    "deepali-srivastava": {
+      "site": "deepali-srivastava.nanonetes.com",
+      "slug": "deepali-srivastava",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-loom",
+          "title": "What comes to this loom",
+          "order": 1
+        },
+        {
+          "id": "view-weave",
+          "title": "Your starting sentence",
+          "order": 2
+        },
+        {
+          "id": "view-care",
+          "title": "Sessions, practically.",
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "Before you come in.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Draft your first message",
+          "order": 5
+        }
+      ]
+    },
+    "geeta-pande": {
+      "site": "geeta-pande.nanonetes.com",
+      "slug": "geeta-pande",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-station",
+          "title": "The three fronts she tracks",
+          "order": 1
+        },
+        {
+          "id": "view-report",
+          "title": null,
+          "order": 2
+        },
+        {
+          "id": "view-forecasts",
+          "title": null,
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "Phoned in.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Request a consultation",
+          "order": 5
+        }
+      ]
+    },
+    "kajal-sharma": {
+      "site": "kajal-sharma.nanonetes.com",
+      "slug": "kajal-sharma",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-rooms",
+          "title": "The shape of the work",
+          "order": 1
+        },
+        {
+          "id": "view-alone",
+          "title": "Often in this room",
+          "order": 2
+        },
+        {
+          "id": "view-together",
+          "title": "Couples & family hours",
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": null,
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Take a seat.",
+          "order": 5
+        }
+      ]
+    },
+    "mehak-arora": {
+      "site": "mehak-arora.nanonetes.com",
+      "slug": "mehak-arora",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "view-about",
+          "title": "Why children &amp; families?",
+          "order": 1
+        },
+        {
+          "id": "view-approach",
+          "title": "Behaviour therapy",
+          "order": 2
+        },
+        {
+          "id": "view-services",
+          "title": "Little ones, big weather",
+          "order": 3
+        },
+        {
+          "id": "view-translator",
+          "title": "What are you seeing?",
+          "order": 4
+        },
+        {
+          "id": "view-faq",
+          "title": null,
+          "order": 5
+        },
+        {
+          "id": "view-visit",
+          "title": "Request a session",
+          "order": 6
+        }
+      ]
+    },
+    "namrata-singh": {
+      "site": "namrata-singh.nanonetes.com",
+      "slug": "namrata-singh",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-practice",
+          "title": "Credentials, plainly",
+          "order": 1
+        },
+        {
+          "id": "view-who",
+          "title": "A child",
+          "order": 2
+        },
+        {
+          "id": "view-fair",
+          "title": null,
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "Asked over the gate.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Book the free first consultation",
+          "order": 5
+        }
+      ]
+    },
+    "neha-nakra": {
+      "site": "neha-nakra.nanonetes.com",
+      "slug": "neha-nakra",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "view-about",
+          "title": "CREDENTIALS",
+          "order": 1
+        },
+        {
+          "id": "view-method",
+          "title": null,
+          "order": 2
+        },
+        {
+          "id": "view-assessments",
+          "title": "Cognitive &amp; IQ assessment",
+          "order": 3
+        },
+        {
+          "id": "view-triage",
+          "title": null,
+          "order": 4
+        },
+        {
+          "id": "view-faq",
+          "title": null,
+          "order": 5
+        },
+        {
+          "id": "view-visit",
+          "title": "Request an appointment",
+          "order": 6
+        }
+      ]
+    },
+    "preeti-upadhyaya": {
+      "site": "preeti-upadhyaya.nanonetes.com",
+      "slug": "preeti-upadhyaya",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-commitment",
+          "title": "The three clauses",
+          "order": 1
+        },
+        {
+          "id": "view-care",
+          "title": "Commonly seen here",
+          "order": 2
+        },
+        {
+          "id": "view-practical",
+          "title": "₹1,000",
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "Before you write.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Begin.",
+          "order": 5
+        }
+      ]
+    },
+    "priyanka-srivastava": {
+      "site": "priyanka-srivastava.nanonetes.com",
+      "slug": "priyanka-srivastava",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-founder",
+          "title": "The three things she is known for",
+          "order": 1
+        },
+        {
+          "id": "view-atlas",
+          "title": "The Testing Bench",
+          "order": 2
+        },
+        {
+          "id": "view-trust",
+          "title": null,
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "From the waiting room.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Book a consult",
+          "order": 5
+        }
+      ]
+    },
+    "sadaf-rais": {
+      "site": "sadaf-rais.nanonetes.com",
+      "slug": "sadaf-rais",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "Not sure what you need? Ninety seconds.",
+          "order": 0
+        },
+        {
+          "id": "view-practice",
+          "title": "What she works with",
+          "order": 1
+        },
+        {
+          "id": "view-assessment",
+          "title": null,
+          "order": 2
+        },
+        {
+          "id": "view-begin",
+          "title": "Assess it",
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": null,
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Compose your first message",
+          "order": 5
+        }
+      ]
+    },
+    "sarita-chauhan": {
+      "site": "sarita-chauhan.nanonetes.com",
+      "slug": "sarita-chauhan",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-garden",
+          "title": "What a health-psychology hour treats",
+          "order": 1
+        },
+        {
+          "id": "view-beds",
+          "title": "Sleep",
+          "order": 2
+        },
+        {
+          "id": "view-plates",
+          "title": "From the herbarium.",
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "Before the first hour.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Request a consultation",
+          "order": 5
+        }
+      ]
+    },
+    "shireen-dargan": {
+      "site": "shireen-dargan.nanonetes.com",
+      "slug": "shireen-dargan",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-studio",
+          "title": "Who the room is for",
+          "order": 1
+        },
+        {
+          "id": "view-method",
+          "title": null,
+          "order": 2
+        },
+        {
+          "id": "view-firstclass",
+          "title": "You arrive as you are",
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "From the wings.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Book the room",
+          "order": 5
+        }
+      ]
+    },
+    "shreya-tyagi": {
+      "site": "shreya-tyagi.nanonetes.com",
+      "slug": "shreya-tyagi",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "The practice, at a glance",
+          "order": 0
+        },
+        {
+          "id": "view-room",
+          "title": "The room is good for",
+          "order": 1
+        },
+        {
+          "id": "view-dmt",
+          "title": null,
+          "order": 2
+        },
+        {
+          "id": "view-arrive",
+          "title": "Land",
+          "order": 3
+        },
+        {
+          "id": "view-questions",
+          "title": "Held, answered.",
+          "order": 4
+        },
+        {
+          "id": "view-visit",
+          "title": "Move with me",
+          "order": 5
+        }
+      ]
+    },
+    "tanya-dixit": {
+      "site": "tanya-dixit.nanonetes.com",
+      "slug": "tanya-dixit",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "view-about",
+          "title": "Training &amp; practice",
+          "order": 1
+        },
+        {
+          "id": "view-rooms",
+          "title": "The mind that never clocks out.",
+          "order": 2
+        },
+        {
+          "id": "view-gallery",
+          "title": null,
+          "order": 3
+        },
+        {
+          "id": "view-approach",
+          "title": "First session",
+          "order": 4
+        },
+        {
+          "id": "view-faq",
+          "title": null,
+          "order": 5
+        },
+        {
+          "id": "view-visit",
+          "title": "Request a session",
+          "order": 6
+        }
+      ]
+    },
+    "vineeta-motiani": {
+      "site": "vineeta-motiani.nanonetes.com",
+      "slug": "vineeta-motiani",
+      "sections": [
+        {
+          "id": "view-home",
+          "title": "Sixty honest seconds, before any appointment",
+          "order": 0
+        },
+        {
+          "id": "view-method",
+          "title": "How the work works",
+          "order": 1
+        },
+        {
+          "id": "view-focus",
+          "title": "What we work on",
+          "order": 2
+        },
+        {
+          "id": "view-check",
+          "title": "Sixty honest seconds",
+          "order": 3
+        },
+        {
+          "id": "view-clinician",
+          "title": "The clinician",
+          "order": 4
+        },
+        {
+          "id": "view-stories",
+          "title": "Reviews that live elsewhere",
+          "order": 5
+        },
+        {
+          "id": "view-book",
+          "title": "One message starts it",
+          "order": 6
+        }
+      ]
+    },
+    "arati-bhatt": {
+      "site": "arati-bhatt.nanonetes.com",
+      "slug": "arati-bhatt",
+      "sections": [
+        {
+          "id": "intro",
+          "title": "Precise, unhurried care.",
+          "order": 0
+        },
+        {
+          "id": "approach",
+          "title": "The approach",
+          "order": 1
+        },
+        {
+          "id": "visit",
+          "title": "Visit",
+          "order": 2
+        }
+      ]
+    },
+    "surabhi-sengar": {
+      "site": "surabhi-sengar.nanonetes.com",
+      "slug": "surabhi-sengar",
+      "sections": [
+        {
+          "id": "intro",
+          "title": "Precise, unhurried care.",
+          "order": 0
+        },
+        {
+          "id": "approach",
+          "title": "The approach",
+          "order": 1
+        },
+        {
+          "id": "visit",
+          "title": "Visit",
+          "order": 2
+        }
+      ]
+    },
+    "nimesh-g-desai": {
+      "site": "nimesh-g-desai.nanonetes.com",
+      "slug": "nimesh-g-desai",
+      "sections": [
+        {
+          "id": "intro",
+          "title": "Calm, unhurried care.",
+          "order": 0
+        },
+        {
+          "id": "approach",
+          "title": "The approach",
+          "order": 1
+        },
+        {
+          "id": "visit",
+          "title": "Visit",
+          "order": 2
+        }
+      ]
+    },
+    "udayan-mental-health": {
+      "site": "udayan-mental-health.nanonetes.com",
+      "slug": "udayan-mental-health",
+      "sections": [
+        {
+          "id": "intro",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "conditions",
+          "title": "Conditions we support",
+          "order": 1
+        },
+        {
+          "id": "approach",
+          "title": null,
+          "order": 2
+        }
+      ]
+    },
+    "dr-megha": {
+      "site": "dr-megha.nanonetes.com",
+      "slug": "dr-megha",
+      "sections": [
+        {
+          "id": "intro",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "areas",
+          "title": "Areas of support",
+          "order": 1
+        },
+        {
+          "id": "what-to-expect",
+          "title": "What to expect",
+          "order": 2
+        }
+      ]
+    },
+    "aarushi-dewan": {
+      "site": "aarushi-dewan.nanonetes.com",
+      "slug": "aarushi-dewan",
+      "sections": [
+        {
+          "id": "top",
+          "title": "Dr. Aarushi Dewan",
+          "order": 0
+        },
+        {
+          "id": "approach",
+          "title": "How I work",
+          "order": 1
+        },
+        {
+          "id": "for-whom",
+          "title": "For whom",
+          "order": 2
+        },
+        {
+          "id": "rooms",
+          "title": "Two rooms",
+          "order": 3
+        },
+        {
+          "id": "hour",
+          "title": "The hour",
+          "order": 4
+        },
+        {
+          "id": "record",
+          "title": "The record",
+          "order": 5
+        },
+        {
+          "id": "book",
+          "title": "The register",
+          "order": 6
+        }
+      ]
+    },
+    "owais-farooqui": {
+      "site": "owais-farooqui.nanonetes.com",
+      "slug": "owais-farooqui",
+      "sections": [
+        {
+          "id": "record",
+          "title": "Dr. Owais Akram Farooqui",
+          "order": 0
+        },
+        {
+          "id": "practice",
+          "title": "Ways of working",
+          "order": 1
+        },
+        {
+          "id": "clinic",
+          "title": "The clinic",
+          "order": 2
+        },
+        {
+          "id": "hour",
+          "title": "The hour",
+          "order": 3
+        },
+        {
+          "id": "about",
+          "title": "About",
+          "order": 4
+        },
+        {
+          "id": "book",
+          "title": "The register",
+          "order": 5
+        }
+      ]
+    },
+    "vijayta-jagnani": {
+      "site": "vijayta-jagnani.nanonetes.com",
+      "slug": "vijayta-jagnani",
+      "sections": [
+        {
+          "id": "hello",
+          "title": "Hello, I'm Vijayta.",
+          "order": 0
+        },
+        {
+          "id": "brings",
+          "title": "What brings people here?",
+          "order": 1
+        },
+        {
+          "id": "first",
+          "title": "How a first session feels",
+          "order": 2
+        },
+        {
+          "id": "practical",
+          "title": "Practicalities",
+          "order": 3
+        },
+        {
+          "id": "about",
+          "title": "A little about me",
+          "order": 4
+        },
+        {
+          "id": "say-hello",
+          "title": "Say hello",
+          "order": 5
+        }
+      ]
+    },
+    "pinky-goswami": {
+      "site": "pinky-goswami.nanonetes.com",
+      "slug": "pinky-goswami",
+      "sections": [
+        {
+          "id": "notice",
+          "title": "Dr. Pinky Goswami",
+          "order": 0
+        },
+        {
+          "id": "clinical",
+          "title": "Relationship &amp; couple counselling",
+          "order": 1
+        },
+        {
+          "id": "programmes",
+          "title": "POSH training",
+          "order": 2
+        },
+        {
+          "id": "developmental",
+          "title": "Autism",
+          "order": 3
+        },
+        {
+          "id": "clinic",
+          "title": null,
+          "order": 4
+        },
+        {
+          "id": "about",
+          "title": null,
+          "order": 5
+        },
+        {
+          "id": "enrol",
+          "title": null,
+          "order": 6
+        }
+      ]
+    },
+    "shilpa-gupta": {
+      "site": "shilpa-gupta.nanonetes.com",
+      "slug": "shilpa-gupta",
+      "sections": [
+        {
+          "id": "doorway",
+          "title": "Dr. Shilpa Gupta",
+          "order": 0
+        },
+        {
+          "id": "eft",
+          "title": "What EFT is",
+          "order": 1
+        },
+        {
+          "id": "sessions",
+          "title": "How a session runs",
+          "order": 2
+        },
+        {
+          "id": "people",
+          "title": "Who the studio is for",
+          "order": 3
+        },
+        {
+          "id": "studio",
+          "title": "The studio",
+          "order": 4
+        },
+        {
+          "id": "practitioner",
+          "title": "The practitioner",
+          "order": 5
+        },
+        {
+          "id": "step-in",
+          "title": "Step in",
+          "order": 6
+        }
+      ]
+    },
+    "archana-krishna": {
+      "site": "archana-krishna.nanonetes.com",
+      "slug": "archana-krishna",
+      "sections": [
+        {
+          "id": "prospectus",
+          "title": "Dr. Archana Krishna",
+          "order": 0
+        },
+        {
+          "id": "dept-clinical",
+          "title": null,
+          "order": 1
+        },
+        {
+          "id": "dept-organisational",
+          "title": null,
+          "order": 2
+        },
+        {
+          "id": "dept-training",
+          "title": null,
+          "order": 3
+        },
+        {
+          "id": "admissions",
+          "title": "Admissions &amp; Terms",
+          "order": 4
+        },
+        {
+          "id": "principal",
+          "title": "The Principal",
+          "order": 5
+        },
+        {
+          "id": "office",
+          "title": "The Office",
+          "order": 6
+        }
+      ]
+    },
+    "harshmeet-kaur": {
+      "site": "harshmeet-kaur.nanonetes.com",
+      "slug": "harshmeet-kaur",
+      "sections": [
+        {
+          "id": "room",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "hear",
+          "title": "What I hear",
+          "order": 1
+        },
+        {
+          "id": "sit",
+          "title": "How we sit",
+          "order": 2
+        },
+        {
+          "id": "practical",
+          "title": "Practicalities",
+          "order": 3
+        },
+        {
+          "id": "who",
+          "title": "Who I am",
+          "order": 4
+        },
+        {
+          "id": "sit-with",
+          "title": "Sit with me",
+          "order": 5
+        }
+      ]
+    },
+    "kavita-dhingra": {
+      "site": "kavita-dhingra.nanonetes.com",
+      "slug": "kavita-dhingra",
+      "sections": [
+        {
+          "id": "welcome",
+          "title": "Dr. Kavita Dhingra",
+          "order": 0
+        },
+        {
+          "id": "when",
+          "title": "When to seek help",
+          "order": 1
+        },
+        {
+          "id": "assessment",
+          "title": "What an assessment looks like",
+          "order": 2
+        },
+        {
+          "id": "centre",
+          "title": "The centre",
+          "order": 3
+        },
+        {
+          "id": "about",
+          "title": "About Dr. Kavita Dhingra",
+          "order": 4
+        },
+        {
+          "id": "talk",
+          "title": "Talk to us",
+          "order": 5
+        }
+      ]
+    },
+    "megha-psych": {
+      "site": "megha-psych.nanonetes.com",
+      "slug": "megha-psych",
+      "sections": [
+        {
+          "id": "intro",
+          "title": "Warm, unhurried care.",
+          "order": 0
+        },
+        {
+          "id": "approach",
+          "title": "The approach",
+          "order": 1
+        },
+        {
+          "id": "visit",
+          "title": "Visit",
+          "order": 2
+        }
+      ]
+    },
+    "rachna-khanna-singh": {
+      "site": "rachna-khanna-singh.nanonetes.com",
+      "slug": "rachna-khanna-singh",
+      "sections": [
+        {
+          "id": "practitioner",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "approach",
+          "title": "The mind rarely troubles alone",
+          "order": 1
+        },
+        {
+          "id": "concerns",
+          "title": "Concerns carried into this room",
+          "order": 2
+        },
+        {
+          "id": "whom",
+          "title": "Who this practice works with",
+          "order": 3
+        },
+        {
+          "id": "sessions",
+          "title": "How a sitting is arranged",
+          "order": 4
+        },
+        {
+          "id": "studio",
+          "title": "The Mind &amp; Wellness Studio",
+          "order": 5
+        },
+        {
+          "id": "begin",
+          "title": "Write one line. The studio replies.",
+          "order": 6
+        }
+      ]
+    },
+    "psychline": {
+      "site": "psychline.nanonetes.com",
+      "slug": "psychline",
+      "sections": [
+        {
+          "id": "the-line",
+          "title": null,
+          "order": 0
+        },
+        {
+          "id": "how-a-call-goes",
+          "title": "Three steps, then you are talking",
+          "order": 1
+        },
+        {
+          "id": "tariff",
+          "title": "What a call costs",
+          "order": 2
+        },
+        {
+          "id": "what-people-call-about",
+          "title": "The calls we take",
+          "order": 3
+        },
+        {
+          "id": "the-people-on-the-line",
+          "title": "Who answers, and how they are chosen",
+          "order": 4
+        },
+        {
+          "id": "reach-the-line",
+          "title": "Pick up, or make it ring",
+          "order": 5
+        }
+      ]
+    }
+  }
+}

@@ -188,10 +188,10 @@ sweeps 256px — a red there means the block is missing or wrong.
    chat (harness hard-block, verbatim error on record). Independent sessions are
    the CEO's New-task click, one per stage.
 8. **Commit-per-reply + context duty:** one completing reply = one commit. After
-   every commit, write the updated master context file at the workspace root —
-   named `context-<shorthash>.md` (copy the newest, update state) — so any agent
-   or chat landing at any commit has a true snapshot. Previous context files are
-   history, never deleted.
+   every commit, overwrite the master context file at the workspace root —
+   `context.md`, ONE file, rewritten in place every commit, new commit hash
+   stamped in its header line — so any agent or chat has a true snapshot. History
+   lives in git, never in file copies.
 9. **Personas of record:** `alexandria.md` (CTO identity) and `Qaynat/`
    (consultant persona + CEO care protocol + Qwen task prompts) at the workspace
    root. The LinkedIn briefs (Meera, Kavya) are standalone — unrelated to the

@@ -188,3 +188,151 @@
     });
   });
 })();
+
+// =============================================================================
+// B5 — Per-section visual editor
+// =============================================================================
+
+(function initSectionEditor() {
+  const CP = "http://127.0.0.1:8788";
+  
+  let currentSite = null;
+  let currentSectionId = null;
+  
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  
+  function say(message, tone = "ok") {
+    const out = $("b5-section-count");
+    if (out) {
+      out.textContent = message;
+      out.dataset.tone = tone;
+    }
+  }
+  
+  async function loadSites() {
+    try {
+      const data = await fetch(CP + "/api/sites", {
+        headers: { authorization: "Bearer " + await window.NN_AUTH.user.getIdToken() },
+      }).then(r => r.json());
+      
+      const select = $("b5-site-select");
+      select.replaceChildren();
+      for (const s of data.sites) {
+        const opt = el("option", "", `${s.name} (${s.slug})`);
+        opt.value = s.slug;
+        select.appendChild(opt);
+      }
+      
+      select.addEventListener("change", () => {
+        currentSite = select.value;
+        loadSections(currentSite);
+      });
+      
+      $("b5-sections").hidden = false;
+    } catch (e) {
+      console.warn("[B5] Load sites failed:", e);
+    }
+  }
+  
+  async function loadSections(slug) {
+    try {
+      const data = await fetch(CP + `/api/sections/${slug}`, {
+        headers: { authorization: "Bearer " + await window.NN_AUTH.user.getIdToken() },
+      }).then(r => r.json());
+      
+      const list = $("b5-section-list");
+      list.replaceChildren();
+      $("b5-section-count").textContent = `${data.sections.length} sections • ${slug}`;
+      
+      for (const sec of data.sections) {
+        const card = el("div", "admin-card");
+        card.innerHTML = `<strong>${sec.id}</strong> · ${sec.title || "No title"}`;
+        
+        const row = el("div", "admin-inline-form");
+        
+        // Hide/show button
+        const hideBtn = el("button", "btn ghost", "Hide");
+        hideBtn.type = "button";
+        hideBtn.addEventListener("click", async () => {
+          currentSectionId = sec.id;
+          const dlg = $("b5-hide-dialog");
+          const btn = $("b5-confirm-hide");
+          btn.onclick = async () => {
+            try {
+              await fetch(CP + `/api/sections/${slug}/hide`, {
+                method: "POST",
+                headers: {
+                  authorization: "Bearer " + await window.NN_AUTH.user.getIdToken(),
+                  "content-type": "application/json",
+                },
+                body: JSON.stringify({ sectionId: sec.id }),
+              });
+              say(`Hidden ${slug}#${sec.id}`, "ok");
+              dlg.close();
+              loadSections(slug);
+            } catch (err) {
+              say(`Hide failed: ${err.message}`, "error");
+            }
+          };
+          $("b5-cancel-hide").onclick = () => dlg.close();
+          dlg.showModal();
+        });
+        
+        // Edit button
+        const editBtn = el("button", "btn solid", "Edit");
+        editBtn.type = "button";
+        editBtn.addEventListener("click", () => {
+          currentSectionId = sec.id;
+          const dlg = $("b5-edit-dialog");
+          $("b5-find-text").value = "";
+          $("b5-replace-text").value = "";
+          
+          const saveBtn = $("b5-save-edit");
+          saveBtn.onclick = async () => {
+            const findText = $("b5-find-text").value.trim();
+            const replaceText = $("b5-replace-text").value.trim();
+            if (!findText || !replaceText) return say("Enter both find and replace text.", "error");
+            
+            try {
+              await fetch(CP + `/api/sections/${slug}/edit`, {
+                method: "POST",
+                headers: {
+                  authorization: "Bearer " + await window.NN_AUTH.user.getIdToken(),
+                  "content-type": "application/json",
+                },
+                body: JSON.stringify({ sectionId: sec.id, findText, replaceText }),
+              });
+              say(`Edited ${slug}#${sec.id}: "${findText}" → "${replaceText}"`, "ok");
+              dlg.close();
+              loadSections(slug);
+            } catch (err) {
+              say(`Edit failed: ${err.message}`, "error");
+            }
+          };
+          $("b5-close-edit").onclick = () => dlg.close();
+          dlg.showModal();
+        });
+        
+        row.append(hideBtn, editBtn);
+        card.append(row);
+        list.append(card);
+      }
+    } catch (e) {
+      console.warn("[B5] Load sections failed:", e);
+      say("Failed to load sections.", "error");
+    }
+  }
+  
+  window.NN_AUTH.onAuth(async (user) => {
+    if (!user || !window.NN_AUTH.isAdmin()) return;
+    try {
+      await loadSites();
+    } catch (e) {}
+  });
+})();

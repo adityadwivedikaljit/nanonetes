@@ -120,3 +120,164 @@ export function logEntry({ slug, sub, action, client, reason, by }) {
   if (action !== "retired" && action !== "reactivated") throw new Error("action must be retired or reactivated.");
   return entry;
 }
+
+// =============================================================================
+// B5 — Section hide/unhide + edit helpers
+// =============================================================================
+
+const SECTION_HIDDEN_PREFIX = "NN_SECTION_HIDDEN_START:";
+const SECTION_HIDDEN_SUFFIX = "NN_SECTION_HIDDEN_END";
+const SECTION_ID_RE = /<!--\s*NN_SECTION_HIDDEN_START:([^\s]+)\s*-->([\s\S]*?)<!--\s*NN_SECTION_HIDDEN_END\s*-->|<!--\s*NN_SECTION_HIDDEN_START:([^\s]+)\s*-->/im;
+
+/**
+ * Hide a section by wrapping it with comment markers.
+ * @param {string} html HTML content
+ * @param {string} sectionId The section id to hide
+ * @returns {{ html: string, original: string } | null} wrapped html + captured original, or null if not found
+ */
+export function hideSection(html, sectionId) {
+  const pattern = new RegExp(`(<section\\b[^>]*\\bid=["'][^"']*[\'"]>.*?)(<\\/section>)`, "si");
+  const fullPattern = `((?:<section[^>]*\\bid=["'][^"' ]*["'][^>]*)\\b.*?</section>)`;
+  
+  // Find exact section by id attribute
+  let match = null;
+  let pos = 0;
+  while ((pos = html.indexOf(`<section`, pos)) !== -1) {
+    const tagEnd = html.indexOf(">", pos);
+    if (tagEnd === -1) break;
+    const tagContent = html.substring(pos, tagEnd + 1);
+    const idMatch = tagContent.match(/\bid\s*=\s*['"]([^'"]+)['"]/i);
+    if (idMatch && idMatch[1] === sectionId) {
+      // Find closing </section>
+      let closePos = html.indexOf("</section", tagEnd);
+      if (closePos === -1) break;
+      const sectionHtml = html.substring(pos, closePos + 10);
+      
+      // Wrap with comments
+      const wrapped = `<!-- ${SECTION_HIDDEN_PREFIX}${sectionId} -->${sectionHtml}<!-- ${SECTION_HIDDEN_SUFFIX} -->`;
+      return {
+        html: html.substring(0, pos) + wrapped + html.substring(closePos + 10),
+        original: sectionHtml,
+      };
+    }
+    pos = tagEnd + 1;
+  }
+  
+  return null;
+}
+
+/**
+ * Show (unhide) a section by removing comment wrappers.
+ * @param {string} html HTML content
+ * @param {string} sectionId The section id to show
+ * @returns {{ html: string } | null} unwrapped html, or null if no wrapper found
+ */
+export function showSection(html, sectionId) {
+  const pattern = new RegExp(`<!--\\s*${SECTION_HIDDEN_PREFIX}${sectionId}\\s*-->((?:[^-]|-(?!>${SECTION_HIDDEN_SUFFIX})|-[^>]*(?!${SECTION_HIDDEN_SUFFIX}))*?)<!--\\s*${SECTION_HIDDEN_SUFFIX}\\s*-->`, "si");
+  const regex = new RegExp(`<!--\\s*${SECTION_HIDDEN_PREFIX}${sectionId}\\s*-->[\\s\\S]*?<!--\\s*${SECTION_HIDDEN_SUFFIX}\\s*-->`, "si");
+  
+  if (!regex.test(html)) return null;
+  
+  const match = html.match(regex);
+  if (!match) return null;
+  
+  // Extract inner HTML between comment markers (strip comments entirely)
+  const replaced = html.replace(regex, match[0].replace(/<!--\s*[^>]*-->[\s\n]*/, "").trim());
+  
+  // Simpler: extract what's between the two markers
+  const openIdx = html.indexOf(`<!-- ${SECTION_HIDDEN_PREFIX}${sectionId} -->`);
+  const closeIdx = html.indexOf(`<!-- ${SECTION_HIDDEN_SUFFIX} -->`, openIdx);
+  if (openIdx === -1 || closeIdx === -1) return null;
+  
+  const innerStart = openIdx + (`<!-- ${SECTION_HIDDEN_PREFIX}${sectionId} -->`).length;
+  const innerEnd = closeIdx;
+  const innerHTML = html.substring(innerStart, innerEnd).trim();
+  
+  return {
+    html: html.substring(0, openIdx) + innerHTML + html.substring(closeIdx + (`<!-- ${SECTION_HIDDEN_SUFFIX} -->`).length),
+  };
+}
+
+/**
+ * Edit text within a specific section. Returns updated HTML.
+ * @param {string} html HTML content
+ * @param {string} sectionId The section id to edit
+ * @param {string} findText Text to find
+ * @param {string} replaceText Text to replace with
+ * @returns {{ html: string, originalSnippet: string } | null}
+ */
+export function editSectionText(html, sectionId, findText, replaceText) {
+  const openMarker = `<!-- ${SECTION_HIDDEN_PREFIX}${sectionId} -->`;
+  const closeMarker = `<!-- ${SECTION_HIDDEN_SUFFIX} -->`;
+  
+  let sectionStart = html.indexOf(openMarker);
+  if (sectionStart === -1) {
+    // Not hidden — search for plain <section...id="xxx"...>...</section>
+    let pos = 0;
+    while ((pos = html.indexOf("<section", pos)) !== -1) {
+      const tagEnd = html.indexOf(">", pos);
+      if (tagEnd === -1) break;
+      const tagContent = html.substring(pos, tagEnd + 1);
+      const idMatch = tagContent.match(/\bid\s*=\s*['"]([^'"]+)['"]/i);
+      if (idMatch && idMatch[1] === sectionId) {
+        const closePos = html.indexOf("</section", tagEnd);
+        if (closePos !== -1) {
+          sectionStart = pos;
+          sectionEnd = closePos + 10;
+          break;
+        }
+      }
+      pos = tagEnd + 1;
+    }
+    if (sectionStart === -1) return null;
+  } else {
+    sectionStart += openMarker.length;
+    const sectionEnd = html.indexOf(closeMarker, sectionStart);
+    if (sectionEnd === -1) return null;
+    
+    // Extract inner HTML, apply replacement, re-wrap
+    const innerBefore = html.substring(sectionStart, sectionEnd);
+    const modifiedInner = innerBefore.replace(new RegExp(findText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), "g"), replaceText);
+    const nextHtml = html.substring(0, sectionStart - openMarker.length) + openMarker + modifiedInner + closeMarker + html.substring(sectionEnd + closeMarker.length);
+    return {
+      html: nextHtml,
+      originalSnippet: innerBefore,
+    };
+  }
+  
+  return null;
+}
+
+/**
+ * Extend validateEdit to also check image uploads (POST /api/sections/<slug>/edit/image).
+ * @param {object} data { type: "html"|"image", content?: string, imageData?: string, filename?: string }
+ * @returns {string | null} problem description or null
+ */
+export function validateSectionEdit(data) {
+  if (data.type === "html") {
+    return validateEdit(data.content || "");
+  }
+  
+  if (data.type === "image") {
+    if (!data.imageData) return "Missing imageData.";
+    if (!data.filename) return "Missing filename.";
+    
+    // Basic checks: allowed extensions, size cap (~2MB), magic bytes
+    const ext = data.filename.split(".").pop()?.toLowerCase();
+    const allowedExts = ["jpg", "jpeg", "png", "webp"];
+    if (!allowedExts.includes(ext)) return `Image extension not allowed: ${ext}.`;
+    
+    const base64Data = data.imageData.split(",")[1];
+    const buf = Buffer.from(base64Data, "base64");
+    if (buf.length > 2_000_000) return "Image exceeds 2MB limit.";
+    
+    // Magic byte check
+    const magic = buf.slice(0, 4).toString("hex").toLowerCase();
+    const validMagic = ["ffd8ff", "89504e47", "4749", "52464669"];
+    if (!validMagic.some(m => magic.startsWith(m))) return "Invalid image magic bytes.";
+    
+    return null;
+  }
+  
+  return "Unknown edit type.";
+}

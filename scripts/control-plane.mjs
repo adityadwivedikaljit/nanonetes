@@ -20,7 +20,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry } from "./lib/control-plane-lib.mjs";
+import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, validateSectionEdit } from "./lib/control-plane-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require_ = createRequire(join(root, "..", "tools-firebase", "package.json"));
@@ -196,6 +196,95 @@ const server = http.createServer(async (req, res) => {
         last: await run("git", ["log", "--oneline", "-1"]).catch(() => ""),
         dirty: (await run("git", ["status", "--porcelain", "--", "public", "roster"])).length > 0,
       });
+    }
+
+    // B5 — Section registry endpoint
+    if (req.method === "GET" && url.pathname.startsWith("/api/sections/")) {
+      const slug = url.pathname.split("/")[3];
+      if (!slug) return send(res, 400, { error: "Missing slug" });
+      
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      
+      const registryPath = join(root, "roster", "sections-registry.json");
+      const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+      const siteData = registry.sites[slug];
+      
+      if (!siteData) throw { status: 404, message: "Section registry not found for slug." };
+      
+      return send(res, 200, siteData);
+    }
+
+    // B5 — Hide section
+    if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/hide")) {
+      const slug = url.pathname.split("/")[3];
+      const body = await json(req);
+      const { sectionId } = body;
+      
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      if (!sectionId) throw { status: 400, message: "Missing sectionId." };
+      
+      const file = join(root, "public", "therapists", slug, "index.html");
+      let content = readFileSync(file, "utf8");
+      
+      const result = hideSection(content, sectionId);
+      if (!result) throw { status: 404, message: `Section ${sectionId} not found.` };
+      
+      writeFileSync(file, result.html);
+      await run("git", ["add", `public/therapists/${slug}/index.html`]);
+      await run("git", ["commit", "-q", "-m", `chore(section): hid ${slug}#${sectionId} via control plane (B5)`]);
+      
+      return send(res, 200, { ok: true, sectionId });
+    }
+
+    // B5 — Show (unhide) section
+    if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/show")) {
+      const slug = url.pathname.split("/")[3];
+      const body = await json(req);
+      const { sectionId } = body;
+      
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      if (!sectionId) throw { status: 400, message: "Missing sectionId." };
+      
+      const file = join(root, "public", "therapists", slug, "index.html");
+      let content = readFileSync(file, "utf8");
+      
+      const result = showSection(content, sectionId);
+      if (!result) throw { status: 404, message: `Hidden section ${sectionId} not found.` };
+      
+      writeFileSync(file, result.html);
+      await run("git", ["add", `public/therapists/${slug}/index.html`]);
+      await run("git", ["commit", "-q", "-m", `chore(section): showed ${slug}#${sectionId} via control plane (B5)`]);
+      
+      return send(res, 200, { ok: true, sectionId });
+    }
+
+    // B5 — Edit section text
+    if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/edit")) {
+      const slug = url.pathname.split("/")[3];
+      const body = await json(req);
+      const { sectionId, findText, replaceText } = body;
+      
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      if (!sectionId || !findText || !replaceText) throw { status: 400, message: "Missing sectionId, findText, or replaceText." };
+      
+      const validation = validateSectionEdit({ type: "html", content: body.content });
+      if (validation) throw { status: 400, message: validation };
+      
+      const file = join(root, "public", "therapists", slug, "index.html");
+      let content = readFileSync(file, "utf8");
+      
+      const result = editSectionText(content, sectionId, findText, replaceText);
+      if (!result) throw { status: 404, message: `Section ${sectionId} not found for editing.` };
+      
+      writeFileSync(file, result.html);
+      await run("git", ["add", `public/therapists/${slug}/index.html`]);
+      await run("git", ["commit", "-q", "-m", `chore(section): edited ${slug}#${sectionId}: "${findText}" → "${replaceText}" (B5)`]);
+      
+      return send(res, 200, { ok: true, sectionId });
     }
 
     return send(res, 404, { error: "unknown control-plane route" });

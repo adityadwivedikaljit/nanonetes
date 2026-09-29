@@ -149,6 +149,37 @@
     <ul class="admin-list" id="cp-sites-list"></ul>
   </section>
 
+  <section class="admin-section" id="b5-sections" hidden aria-labelledby="b5-heading">
+    <h2 id="b5-heading">Per-section visual editor</h2>
+    <p class="admin-note">Edit text, hide/show sections within each practitioner site. Changes are auto-committed; restore returns pages byte-identical. The registry lives in roster/sections-registry.json (197 sections across 33 sites).</p>
+    <div class="admin-inline-form">
+      <select class="admin-field" id="b5-site-select" aria-label="Select site"></select>
+      <output class="admin-empty" id="b5-section-count"></output>
+    </div>
+    <div id="b5-section-list" class="admin-grid"></div>
+  </section>
+
+  <dialog class="auth-dialog" id="b5-edit-dialog" aria-labelledby="b5-edit-title">
+    <h2 class="auth-title" id="b5-edit-title">Edit section</h2>
+    <label for="b5-find-text" class="auth-field-label">Find text</label>
+    <input class="auth-field" type="text" id="b5-find-text" placeholder="Text to find">
+    <label for="b5-replace-text" class="auth-field-label">Replace with</label>
+    <input class="auth-field" type="text" id="b5-replace-text" placeholder="Replacement text">
+    <div class="admin-inline-form" style="margin-top:10px">
+      <button class="btn solid" id="b5-save-edit" type="button">Save &amp; commit</button>
+      <button class="btn ghost" id="b5-close-edit" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="auth-dialog" id="b5-hide-dialog" aria-labelledby="b5-hide-title">
+    <h2 class="auth-title" id="b5-hide-title">Hide section?</h2>
+    <p>This will wrap the section with comment markers. Restore removes them entirely.</p>
+    <div class="admin-inline-form" style="margin-top:10px">
+      <button class="btn solid" id="b5-confirm-hide" type="button">Hide</button>
+      <button class="btn ghost" id="b5-cancel-hide" type="button">Cancel</button>
+    </div>
+  </dialog>
+
   <dialog class="auth-dialog" id="cp-editor" aria-labelledby="cp-editor-title">
     <h2 class="auth-title" id="cp-editor-title">Edit page</h2>
     <textarea id="cp-editor-text" class="cp-editor-text" spellcheck="false" aria-label="Page HTML"></textarea>
