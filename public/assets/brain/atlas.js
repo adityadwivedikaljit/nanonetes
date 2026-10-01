@@ -631,12 +631,96 @@ async function main() {
     }
   });
 
+// ------------------------------------------------- partial rendering -------
+// The two photoreal hemispheres are single ~655k-triangle meshes, so the
+// renderer's frustum cull is all-or-nothing per hemisphere. Split each into a
+// spatial grid of index chunks that SHARE the source attributes — the GPU
+// uploads vertex data once (the buffer cache is keyed by attribute object),
+// only the index buffer is partitioned — and every chunk gets its own
+// bounding sphere, so off-screen / behind-camera chunks are skipped per view.
+// The win is at close zoom: flying to a region leaves most chunks outside
+// the frustum. Group.material forwards to the shared material so every
+// existing handle (applyMode, select, pathways view) keeps working untouched.
+// Grid resolution: 4³ ≈ 60 chunks/hemisphere (cheap, ~3% culled at close-up);
+// finer grids cull more but add draw calls at wide views. ?chunks=N overrides
+// for measurement.
+const CHUNK_GRID = Math.min(10, Math.max(1, parseInt(qs.get('chunks'), 10) || 4));
+const _cv = new THREE.Vector3();
+const _cbox = new THREE.Box3();
+const _csph = new THREE.Sphere();
+
+function splitHemisphere(mesh) {
+  const geo = mesh.geometry, index = geo.index, pos = geo.attributes.position;
+  if (!index) return mesh;
+  geo.computeBoundingBox();
+  const min = geo.boundingBox.min;
+  const size = new THREE.Vector3();
+  geo.boundingBox.getSize(size);
+  const G = CHUNK_GRID, G2 = G * G;
+  const buckets = new Map();
+  for (let i = 0; i < index.count; i += 3) {
+    let cx = 0, cy = 0, cz = 0;
+    for (let j = 0; j < 3; j++) {
+      _cv.fromBufferAttribute(pos, index.getX(i + j));
+      cx += _cv.x; cy += _cv.y; cz += _cv.z;
+    }
+    const gx = Math.min(G - 1, Math.max(0, ((cx / 3 - min.x) / size.x * G) | 0));
+    const gy = Math.min(G - 1, Math.max(0, ((cy / 3 - min.y) / size.y * G) | 0));
+    const gz = Math.min(G - 1, Math.max(0, ((cz / 3 - min.z) / size.z * G) | 0));
+    const key = gx * G2 + gy * G + gz;
+    let b = buckets.get(key);
+    if (!b) buckets.set(key, b = []);
+    b.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
+  }
+  const group = new THREE.Group();
+  group.name = mesh.name;
+  for (const idx of buckets.values()) {
+    const g = new THREE.BufferGeometry();
+    for (const name in geo.attributes) {
+      const attr = geo.attributes[name];
+      if (attr) g.setAttribute(name, attr);   // copy whatever exists (this atlas: position + color, no normals)
+    }
+    g.setIndex(idx);
+    // bounding sphere from ONLY the vertices this chunk indexes — the shared
+    // position attribute spans the whole hemisphere, and computeBoundingSphere
+    // would give every chunk the full-hemisphere sphere (nothing ever culls).
+    let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (let j = 0; j < idx.length; j++) {
+      _cv.fromBufferAttribute(pos, idx[j]);
+      if (_cv.x < minX) minX = _cv.x; else if (_cv.x > maxX) maxX = _cv.x;
+      if (_cv.y < minY) minY = _cv.y; else if (_cv.y > maxY) maxY = _cv.y;
+      if (_cv.z < minZ) minZ = _cv.z; else if (_cv.z > maxZ) maxZ = _cv.z;
+    }
+    _cbox.min.set(minX, minY, minZ);
+    _cbox.max.set(maxX, maxY, maxZ);
+    _cbox.getBoundingSphere(_csph);
+    g.boundingSphere = _csph.clone();
+    const chunk = new THREE.Mesh(g, mesh.material);
+    group.add(chunk);
+  }
+  Object.defineProperty(group, 'material', {
+    get: () => mesh.material,
+    set: (m) => { mesh.material = m; for (const c of group.children) c.material = m; },
+  });
+  return group;
+}
+
   for (const [name, mesh] of nodeMeshes) {
     mesh.material = upgradeMaterial(mesh.material, {
       vertexColors: name.startsWith('Cortex'),
     });
     mesh.material.clippingPlanes = clipPlanes;
     scene.add(mesh);
+  }
+
+  for (const name of ['Cortex_L', 'Cortex_R']) {
+    const hemi = nodeMeshes.get(name);
+    if (!hemi) continue;
+    const group = splitHemisphere(hemi);
+    if (group === hemi) continue;
+    scene.remove(hemi);
+    scene.add(group);
+    nodeMeshes.set(name, group);
   }
 
   setMsg('Placing region markers…');

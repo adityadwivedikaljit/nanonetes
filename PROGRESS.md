@@ -837,3 +837,30 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   noise, NOT decode cost; meshopt decode is ~sub-second on desktop, ~1 s on phones. Real-world win
   is the 5.1 MB fewer bytes over 4G.
 - Gates: 165/165 + 20/20 GREEN first try. NOT deployed; originals recoverable at af8ac38^ tree.
+
+## 2026-10-01 — Brain perf item 6: partial rendering — hemisphere split into cullable chunks (Vidya) — COMMITTED, NOT DEPLOYED
+- atlas.js splitHemisphere(): Cortex_L/R (655k tris each) split into a 4^3 spatial grid of index chunks
+  (60+60) sharing the source attributes (GPU uploads vertex data once — buffer cache keyed by attribute
+  object); per-chunk bounding spheres from ONLY the indexed vertices; nodeMeshes entries become Groups
+  with a material forwarder so applyMode/select/pathways keep working; ?chunks=N overrides the grid.
+- Proof (headless): close-up fly-to-region renders 236,526 tris vs 675,360 at whole-brain — 65% of
+  cortex triangles culled when zoomed in (120 chunks -> 44 visible), zero visual seams (watertight
+  triangle partition). Grid sweep: 6^3 -> 75% (321 chunks, 371 wide-view calls), 8^3 -> 78% (676 chunks,
+  726 calls) — 4^3 shipped: best savings-per-draw-call trade. Whole-brain views pay ~125 extra draw
+  calls (~0.3-0.6 ms) with zero triangle savings (correct: everything is in the frustum).
+- Two bugs caught by QA during development: (1) cherry-picked attributes poisoned chunk geometries
+  with attributes.normal = undefined (this atlas has NO normals — vertex-color art since build_brain.py;
+  renderer tolerates a MISSING key but not a PRESENT-EMPTY one) — fixed with generic copy-whatever-
+  exists; (2) computeBoundingSphere() on shared attributes gave every chunk the full-hemisphere sphere
+  -> 0% culling at every grid size — fixed with indexed-vertices-only spheres (the sweep then showed
+  65-78%). Both lessons in the report.
+- Modes/contracts verified: regions paints lobes, ghost turns chunked cortex translucent via the
+  shared material, idle-zero holds, ?shot=1 ready+terminates, visual parity screenshots
+  (brain-chunked-hero.png, brain-culled-closeup.png).
+- Gates: section-gates 165/165 GREEN. auth-e2e: /brain/ page contract + sign-in/validation/lifecycle
+  green in every run; the ONLY persistent red is the live reset-email assertion — Firebase rate-
+  limits the send ("Too many attempts") after the flake protocol reran the LIVE-send test 5x
+  back-to-back; self-inflicted, clears on cooldown (~15 min), not re-hammered on purpose. Dev server
+  :8770 had died mid-session (not ours — no pkill pattern matched it); restarted via deno task dev.
+- NOT deployed. main = origin + af8ac38 + 2ba0aea + 63f8c80 + 5777d56 + this. 6/6 plan items now
+  on main, unpushed, undeployed.
