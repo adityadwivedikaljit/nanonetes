@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const qs = new URLSearchParams(location.search);
 const SHOT = qs.get('shot') === '1';
@@ -113,7 +114,9 @@ function upgradeMaterial(src, { vertexColors = false } = {}) {
 
 async function loadModel(url) {
   return new Promise((res, rej) => {
-    new GLTFLoader().load(url, (g) => res(g.scene), undefined, rej);
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);   // models are meshopt-compressed (EXT_meshopt_compression)
+    loader.load(url, (g) => res(g.scene), undefined, rej);
   });
 }
 

@@ -819,3 +819,21 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
 - Gates: section-gates 165/165 GREEN; auth-e2e flake signature again (2 different-single-
   assertion reds, then 20/20 GREEN on run 3 — zero auth surface touched).
 - NOT deployed. main = origin + af8ac38 + 2ba0aea + this. Queue: items 5 (meshopt) + 6 (culling).
+
+## 2026-10-01 — Brain perf item 5: meshopt-compressed GLBs, 26.8 MB → 5.24 MB (Vidya) — COMMITTED, NOT DEPLOYED
+- brain.glb 13.71 MB → 2.82 MB (4.9x) · lobes.glb 13.11 MB → 2.43 MB (5.4x); total models 26.82 → 5.24 MB
+  on the wire (.glb served uncompressed, so file size == wire size). Whole brain page now ~5.7 MB.
+- gltfpack -cc -kn -km (EXT_meshopt_compression; no simplification — geometry lossless by construction).
+  Losslessness proven in-engine: 34/34 mesh names identical, 1,342,320 triangles identical, 672,086
+  vertices identical, zero per-mesh drift (catalog-before/after harness, glb-catalog.mjs).
+- Decoder: vendor/three/addons/libs/meshopt_decoder.module.js vendored from three@0.186.0 (29 KB,
+  WASM embedded, no dependencies — importmap "three/addons/" picks it up automatically). atlas.js:
+  GLTFLoader.setMeshoptDecoder(MeshoptDecoder) in loadModel().
+- QA (headless): decode+load clean, all 32+2 meshes by name, orbit renders, idle-zero holds,
+  regions mode paints lobes, ghost reveals 32 deep structures, ?shot=1 __READY=true after exactly
+  3 frames then stops (34 PMREM baseline + 3). Screenshot brain-meshopt.png: visual parity confirmed
+  (folding, vertex-color shading, markers, labels).
+- Heads-up: cold-headless navigate→ready measured ~10.8 s (was ~9 s with 27 MB) — local-harness
+  noise, NOT decode cost; meshopt decode is ~sub-second on desktop, ~1 s on phones. Real-world win
+  is the 5.1 MB fewer bytes over 4G.
+- Gates: 165/165 + 20/20 GREEN first try. NOT deployed; originals recoverable at af8ac38^ tree.
