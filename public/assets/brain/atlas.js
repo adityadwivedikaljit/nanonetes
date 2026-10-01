@@ -244,19 +244,28 @@ function applyLabelDensity() {
   invalidate();
 }
 
+// Reusable temps: updateLabelFade runs every rendered frame for every visible
+// label — allocating here fed the GC ~400 Vector3/s at "All" density and
+// caused mobile jank spikes. These three never leave module scope.
+const _labelN = new THREE.Vector3();
+const _labelV = new THREE.Vector3();
+const _labelW = new THREE.Vector3();
+
 function updateLabelFade() {
   const camPos = camera.position;
   for (const r of regions) {
     if (!r.labelObj.visible) continue;
     let op = 1;
     if (r.kind !== 'internal') {
-      const n = new THREE.Vector3(...r.normal);
-      const v = camPos.clone().sub(r.marker.getWorldPosition(new THREE.Vector3())).normalize();
-      const d = n.dot(v);
+      _labelN.set(...r.normal);
+      r.marker.getWorldPosition(_labelW);
+      _labelV.copy(camPos).sub(_labelW).normalize();
+      const d = _labelN.dot(_labelV);
       op = THREE.MathUtils.smoothstep(d, -0.15, 0.25);
       op = 0.15 + 0.85 * op;
     }
-    r.labelEl.style.opacity = op.toFixed(2);
+    const s = op.toFixed(2);
+    if (r.labelEl.style.opacity !== s) r.labelEl.style.opacity = s;   // skip unchanged: no style churn
   }
 }
 

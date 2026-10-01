@@ -799,3 +799,23 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
 - NOT deployed. Pre-existing mobile-portrait quirks observed, NOT fixed (out of lane, noted):
   hero camera pose is aspect-tuned to desktop (brain overflows portrait), view-tabs overlap
   portrait view nav.
+
+## 2026-10-01 — Brain perf item 4: zero per-frame Vector3 allocations (Vidya) — COMMITTED, NOT DEPLOYED
+- atlas.js updateLabelFade: three module-scoped reusable temps (_labelN/_labelV/_labelW) replace the
+  per-label new Vector3 + camPos.clone() + getWorldPosition(new) each frame; opacity write skipped
+  when unchanged (kills style churn too). All remaining allocations in atlas.js are init-time
+  (scene/buildMarkers) or per-user-action (flyToRegion) — audited by grep.
+- Proof (headless, HeapProfiler sampling across a 221-frame driven orbit, labels visible): ZERO
+  bytes in Vector3 constructors (old code: 2-3 per label per frame ≈ thousands). Remaining sampled
+  allocations are three.js render-path internals (~75B/frame, library scope). Behavior parity:
+  every visible label matches the original formula exactly at an off-axis pose (48/48). idle-zero
+  holds; ?shot=1 contract intact (ready=true, terminates).
+- PRE-EXISTING DATA BUG FOUND (reported, NOT fixed — needs the Python build pipeline): 87 of 109
+  regions in data/regions.json have near-zero normals (|n| ≈ 0.011, should be ~1.0; only 22 are
+  unit). The label fade therefore never actually worked for 87 labels — they have always rendered
+  flat at ~0.4 opacity regardless of camera angle (n·v ≤ 0.011). Fix = regenerate normals in
+  build_brain.py (or a runtime normalize fallback), then the fade gets a real purpose. QA note:
+  my first fade assertion tested a property the app never had; parity check replaced it.
+- Gates: section-gates 165/165 GREEN; auth-e2e flake signature again (2 different-single-
+  assertion reds, then 20/20 GREEN on run 3 — zero auth surface touched).
+- NOT deployed. main = origin + af8ac38 + 2ba0aea + this. Queue: items 5 (meshopt) + 6 (culling).
