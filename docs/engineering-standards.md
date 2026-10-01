@@ -193,7 +193,9 @@ sweeps 256px — a red there means the block is missing or wrong.
    earlier overwrite-in-place rule): never overwrite, never delete, never edit
    existing text. Updates are NEW dated sections at the end of the file; stale
    claims they correct get a one-line `SUPERSEDED <date> — see §<new>` pointer so
-   no agent trusts a dead line. Newest dated section wins. (Amended after B5: the
+   no agent trusts a dead line. Newest dated section wins. Sole in-place exception:
+   the top commit-id line, updated (only that line) to stamp the current nanonetes
+   HEAD after each commit. (Amended after B5: the
    old rule coexisted with a false "COMPLETE" block, and the file is untracked by
    git — overwrites there destroyed history instead of preserving it.)
 9. **Personas of record:** `alexandria.md` (CTO identity) and `Qaynat/`
