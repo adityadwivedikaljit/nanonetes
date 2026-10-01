@@ -1,7 +1,7 @@
 {
-  "_doc": "section-registry-v1",
-  "_version": 1,
-  "generatedAt": "2026-09-29T23:22:26.195Z",
+  "_doc": "section-registry-v1 — inventory of <section id> under <main>, nested-safe; hidden state lives in site-file markers, not here",
+  "_version": 2,
+  "generatedAt": "2026-10-01T01:57:01.781Z",
   "sites": {
     "anjali-gupta": {
       "site": "anjali-gupta.nanonetes.com",
@@ -29,7 +29,7 @@
         },
         {
           "id": "view-words",
-          "title": "Words &amp; Numbers",
+          "title": "Words & Numbers",
           "order": 4
         },
         {
@@ -80,7 +80,7 @@
         },
         {
           "id": "view-about",
-          "title": "Credentials &amp; record",
+          "title": "Credentials & record",
           "order": 6
         },
         {
@@ -270,7 +270,7 @@
         },
         {
           "id": "view-about",
-          "title": "Why children &amp; families?",
+          "title": "Why children & families?",
           "order": 1
         },
         {
@@ -342,7 +342,7 @@
       "sections": [
         {
           "id": "view-home",
-          "title": null,
+          "title": "What a battery can answer",
           "order": 0
         },
         {
@@ -357,7 +357,7 @@
         },
         {
           "id": "view-assessments",
-          "title": "Cognitive &amp; IQ assessment",
+          "title": "Cognitive & IQ assessment",
           "order": 3
         },
         {
@@ -599,12 +599,12 @@
       "sections": [
         {
           "id": "view-home",
-          "title": null,
+          "title": "Anxiety",
           "order": 0
         },
         {
           "id": "view-about",
-          "title": "Training &amp; practice",
+          "title": "Training & practice",
           "order": 1
         },
         {
@@ -904,7 +904,7 @@
         },
         {
           "id": "clinical",
-          "title": "Relationship &amp; couple counselling",
+          "title": "Relationship & couple counselling",
           "order": 1
         },
         {
@@ -1001,7 +1001,7 @@
         },
         {
           "id": "admissions",
-          "title": "Admissions &amp; Terms",
+          "title": "Admissions & Terms",
           "order": 4
         },
         {
@@ -1140,7 +1140,7 @@
         },
         {
           "id": "studio",
-          "title": "The Mind &amp; Wellness Studio",
+          "title": "The Mind & Wellness Studio",
           "order": 5
         },
         {

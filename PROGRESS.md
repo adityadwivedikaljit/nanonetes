@@ -662,3 +662,43 @@ deploy endpoint itself exercised implicitly by these deploys.
 - VERIFIED 47/47 live with their own titles; platform subs untouched (31/33 live;
   rachna + psychline have domains+DNS attached, content ships with the next deploy).
 - Runbook of record: `docs/aside-fleet.md`.
+
+## 2026-10-01 · B5 COMPLETE — per-section visual editor (audit + rebuild by Ishita)
+- Inherited Qaynat/Qwen's commit cd8fbd0 (registry + hide/show/edit scaffolding); full
+  audit found the edit endpoint dead on arrival (validated a field the client never
+  sends), editSectionText crashing on visible sections (undeclared var + dead branch),
+  the endpoints test never passing (asserted `true`, killed a Promise), no /restore,
+  no Show button, unproven byte-identity, dead code, and fabricated handoff/export claims.
+  Her registry (33 sites, 197 sections — recount verified by the new scanner) survives.
+- Rebuilt the B5 layer: nested-section-safe span walk (≥8 fleet sites nest <section>
+  inside <section> — her first-`</section>`-indexOf logic malformed wraps there);
+  idempotent hide (double-hide → 409); show removes exactly the two markers →
+  hide∘show byte-identical BY CONSTRUCTION, proven strict === in lib tests and vs the
+  pre-hide git blob in integration; working section-scoped literal find/replace on
+  hidden AND visible sections; NEW /restore (authored-baseline walk, git is the
+  snapshot — diff authored..HEAD empty, proven); NEW /image swap (extension↔magic-byte
+  law: JPEG/PNG/GIF/WebP, 2MB cap, asset lands in the site's own assets/); GET
+  /api/sections now carries live hidden flags (file markers are the truth, registry is
+  the inventory); forged tokens → 401 (was 500, B2-era); CORS allowlist gains the local
+  dev origin (loopback→loopback); commit messages follow the brief's cp(...) law.
+- Admin console: Show button (one-action recovery), site-level "Restore original"
+  (mirrors revert-all UX), Image dialog, honest error surfacing (non-2xx throws with
+  the server's message — a 200-or-throw UI), auth-init race fixed for both IIFEs
+  (an unguarded window.NN_AUTH access killed the whole module at load).
+- Gates: node --check 5/5 · lib tests 11/11 (byte-identity flat + nested) ·
+  control-plane 7/7 · pipeline 4/4 · section-endpoints 27/27 (REAL Firebase token via
+  Identity Toolkit, full mutation matrix, round-trips proven in git:
+  cp(edit)→cp(hide)→cp(show)→cp(image)→cp(restore), diff authored..HEAD EMPTY) ·
+  section-gates 165/165 · auth.e2e 19/19.
+- Live proof: dashboard-driven edit/hide/show/restore on anjali-gupta in profiled
+  Chrome, screenshots/ishita-b5-*.png (8, READ); repeatable harness: tests/b5-live-proof.mjs.
+- Registry v2: nested-safe scanner, entity-decoded titles (2 titles recovered from
+  null), drift gate: `node scripts/section-registry.mjs --check` (exit 1 + report on
+  drift; never auto-fixes). Count re-verified: 197/33 — the brief's "210+" estimate
+  was optimistic.
+- Deliberate non-goals: no site markup touched (nesting is authored structure, CEO
+  affirmed); test's committed asset removed post-proof; kavya-*.png shots that rode in
+  cd8fbd0 left in place (Kavya's lane) — documented, not relocated.
+- Open threads: restore covers index.html (cp-added assets are inert orphans, removed
+  on sight); auth.nanonetes.com/api/me CORS does not allowlist the dev origin
+  (out-of-lane notice, one line per brief); production deploy ships this console.

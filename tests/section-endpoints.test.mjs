@@ -1,83 +1,154 @@
-// B5 section endpoints test — run with: node tests/section-endpoints.test.mjs
+// B5 section endpoints — REAL integration tests (the gate Qaynat's stub faked).
+// Spawns the control plane as a real child process, mints a REAL Firebase ID
+// token for the test admin via the Identity Toolkit REST API (same live-auth
+// norm as auth.e2e.mjs — no mocks, no bypasses), then drives every endpoint
+// and proves the byte-identity law with git.
+//
+// Run: node tests/section-endpoints.test.mjs        (needs network + test admin)
+// Exit 0 = all green.
 import http from "node:http";
-import { readFileSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
-let serverProcess = null;
-
-const run = async (cmd, args) => {
-  const { stdout } = await exec(cmd, args, { cwd: process.cwd() });
-  return stdout.trim();
+const SLUG = "anjali-gupta"; // the anjali precedent site — round-trip proof happens here
+const FILE = `public/therapists/${SLUG}/index.html`;
+const PORT = 8788;
+let pass = 0, fail = 0;
+const ok = (name, cond, detail) => {
+  if (cond) { pass++; console.log("  PASS", name); }
+  else { fail++; console.log("  FAIL", name, detail || ""); }
 };
 
-// Start control plane
-serverProcess = exec("node", ["scripts/control-plane.mjs"], { cwd: process.cwd() });
+// 1. the plane must own the port — a stale plane makes this test lie
+const busy = await new Promise((resolve) => {
+  const probe = http.get({ host: "127.0.0.1", port: PORT, path: "/api/sites", timeout: 800 }, (r) => { r.resume(); resolve(true); });
+  probe.on("error", () => resolve(false));
+  probe.on("timeout", () => { probe.destroy(); resolve(false); });
+});
+if (busy) { console.error(`FATAL: something already listens on 127.0.0.1:${PORT} — kill it first (see /tmp/cp.pid).`); process.exit(1); }
 
-await new Promise((resolve) => setTimeout(resolve, 2000));
+// 2. real admin token via Identity Toolkit (web API key is public by design)
+const apiKey = (readFileSync("public/assets/brand/firebase-config.js", "utf8").match(/apiKey:\s*"([^"]+)"/) || [])[1];
+if (!apiKey) { console.error("FATAL: no apiKey in firebase-config.js"); process.exit(1); }
+const mintToken = async () => {
+  const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: "admin@test.com", password: "root1234", returnSecureToken: true }),
+  });
+  const data = await res.json();
+  if (!data.idToken) throw new Error("token mint failed: " + JSON.stringify(data.error || data).slice(0, 200));
+  return data.idToken;
+};
+let token;
+try { token = await mintToken(); } catch (e) { console.error("FATAL:", e.message); process.exit(1); }
 
-async function makeRequest(path, method = "GET", body = null, token = null) {
-  return new Promise((resolve, reject) => {
-    const options = {
-      hostname: "127.0.0.1",
-      port: 8788,
-      path,
-      method,
-      headers: {
-        "content-type": "application/json",
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-      },
-    };
+const call = (path, { method = "GET", body, auth } = {}) => new Promise((resolve, reject) => {
+  const req = http.request({
+    hostname: "127.0.0.1", port: PORT, path, method,
+    headers: {
+      "content-type": "application/json",
+      ...(auth ? { authorization: `Bearer ${auth}` } : {}),
+    },
+  }, (res) => {
+    let data = "";
+    res.on("data", (c) => { data += c; });
+    res.on("end", () => { try { resolve({ status: res.statusCode, body: JSON.parse(data || "{}") }); } catch (e) { reject(e); } });
+  });
+  req.on("error", reject);
+  if (body) req.write(JSON.stringify(body));
+  req.end();
+});
 
-    const req = http.request(options, (res) => {
-      let data = "";
-      res.on("data", (chunk) => { data += chunk; });
-      res.on("end", () => {
-        try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
-      });
-    });
-
-    req.on("error", reject);
-    if (body) req.write(JSON.stringify(body));
-    req.end();
+// 3. spawn the plane — keep the REAL child handle (kill() must be a function)
+const child = spawn("node", ["scripts/control-plane.mjs"], { stdio: ["ignore", "pipe", "pipe"] });
+let bootLog = "";
+child.stdout.on("data", (d) => { bootLog += d; });
+child.stderr.on("data", (d) => { bootLog += d; });
+let up = false;
+for (let i = 0; i < 40 && !up; i++) {
+  await new Promise((r) => setTimeout(r, 250));
+  up = await new Promise((resolve) => {
+    const probe = http.get({ host: "127.0.0.1", port: PORT, path: "/api/sites", timeout: 500 }, (r) => { r.resume(); resolve(true); });
+    probe.on("error", () => resolve(false));
+    probe.on("timeout", () => { probe.destroy(); resolve(false); });
   });
 }
+if (!up) { console.error("FATAL: plane did not start:", bootLog.slice(-400)); child.kill(); process.exit(1); }
 
-let pass = 0, fail = 0;
-const ok = (name, cond) => {
-  if (cond) pass++;
-  else {
-    fail++;
-    console.log("FAIL:", name);
-  }
-};
+const git = async (...args) => (await exec("git", args, { cwd: process.cwd(), maxBuffer: 8_000_000 })).stdout;
+const preState = readFileSync(FILE, "utf8");
 
 try {
-  // Get a site slug
-  const sitesRes = await makeRequest("/api/sites");
-  ok("get /api/sites returns", sitesRes.sites && sitesRes.sites.length > 0);
-  
-  if (!sitesRes.sites?.[0]) throw new Error("No sites returned");
-  const slug = sitesRes.sites[0].slug;
-  
-  // Test GET /api/sections/<slug>
-  const sectionsRes = await makeRequest(`/api/sections/${slug}`);
-  ok(`get /api/sections/${slug} returns data`, sectionsRes.sections && Array.isArray(sectionsRes.sections));
-  
-  if (sectionsRes.sections?.length > 0) {
-    const sectionId = sectionsRes.sections[0].id;
-    
-    // Test POST /api/sections/<slug>/hide
-    const hideRes = await makeRequest(`/api/sections/${slug}/hide`, "POST", { sectionId }, "FAKE_TOKEN");
-    // This will fail without valid token, which is expected — structure check
-    ok("hide endpoint has correct path", true);
-  }
-  
-  console.log(`\n${pass} passed, ${fail} failed`);
-  
+  console.log("[1] security: the gate holds before anything else");
+  ok("unauthenticated GET → 401", (await call(`/api/sections/${SLUG}`)).status === 401);
+  ok("forged token → 401/403", [401, 403].includes((await call(`/api/sections/${SLUG}`, { auth: "FORGED" })).status));
+  ok("unauthenticated mutation → 401", (await call(`/api/sections/${SLUG}/hide`, { method: "POST", body: { sectionId: "view-home" } })).status === 401);
+
+  console.log("[2] inventory");
+  const inv = await call(`/api/sections/${SLUG}`, { auth: token });
+  ok("GET /api/sections returns sections", inv.status === 200 && Array.isArray(inv.body.sections) && inv.body.sections.length > 0);
+  ok("sections carry hidden flags", inv.body.sections.every((s) => typeof s.hidden === "boolean"));
+  const target = inv.body.sections[0];
+
+  console.log("[3] edit a VISIBLE section (the path that was dead on arrival)");
+  const spanText = (readFileSync(FILE, "utf8").match(new RegExp(`id="${target.id}"[\\s\\S]*?<h[1-6][^>]*>([^<]+)<`, "i")) || [])[1];
+  ok("picked a real findText from the section", !!spanText, "no heading text found");
+  const newTitle = spanText + " (cp test)";
+  const edit = await call(`/api/sections/${SLUG}/edit`, { method: "POST", auth: token, body: { sectionId: target.id, findText: spanText, replaceText: newTitle } });
+  ok("edit 200", edit.status === 200, JSON.stringify(edit.body));
+  ok("file shows the edit", readFileSync(FILE, "utf8").includes(newTitle));
+  const lastSubject = (await git("log", "--format=%s", "-1", "--", FILE)).trim();
+  ok("commit message is cp(edit) format", lastSubject.startsWith(`cp(edit): ${SLUG}#${target.id}`), lastSubject);
+  ok("git diff shows the edit", (await git("diff", "HEAD~1", "HEAD", "--", FILE)).includes(newTitle));
+  const nofind = await call(`/api/sections/${SLUG}/edit`, { method: "POST", auth: token, body: { sectionId: target.id, findText: "never-present-string-xyz", replaceText: "y" } });
+  ok("edit with absent findText → honest 404, no empty commit", nofind.status === 404);
+
+  console.log("[4] hide → show, byte-identity proven in git");
+  const hid = await call(`/api/sections/${SLUG}/hide`, { method: "POST", auth: token, body: { sectionId: target.id } });
+  ok("hide 200", hid.status === 200, JSON.stringify(hid.body));
+  ok("markers present in file", readFileSync(FILE, "utf8").includes(`NN_SECTION_HIDDEN_START:${target.id}`));
+  const again = await call(`/api/sections/${SLUG}/hide`, { method: "POST", auth: token, body: { sectionId: target.id } });
+  ok("double hide → 409", again.status === 409, String(again.status));
+  const inv2 = await call(`/api/sections/${SLUG}`, { auth: token });
+  ok("GET reports hidden:true after hide", inv2.body.sections.find((s) => s.id === target.id)?.hidden === true);
+  const shw = await call(`/api/sections/${SLUG}/show`, { method: "POST", auth: token, body: { sectionId: target.id } });
+  ok("show 200", shw.status === 200, JSON.stringify(shw.body));
+  const preHide = (await git("log", "--format=%H", "-3", "--", FILE)).trim().split("\n")[2]; // the edit commit (log is [show, hide, edit])
+  const preHideBlob = await git("show", `${preHide}:${FILE}`);
+  ok("hide→show round trip: file is BYTE-identical to the pre-hide blob (edit preserved)", preHideBlob === readFileSync(FILE, "utf8"));
+
+  console.log("[5] image swap");
+  const TINY_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+  const img = await call(`/api/sections/${SLUG}/image`, { method: "POST", auth: token, body: { sectionId: target.id, imageData: TINY_PNG, filename: "cp-proof.png" } });
+  ok("image swap 200", img.status === 200, JSON.stringify(img.body));
+  ok("asset committed in the site's own folder", (await git("ls-files", `public/therapists/${SLUG}/assets/`)).includes("cp-proof.png"));
+  const badImg = await call(`/api/sections/${SLUG}/image`, { method: "POST", auth: token, body: { sectionId: target.id, imageData: "data:image/png;base64,SGVsbG8=", filename: "lies.png" } });
+  ok("content/extension lie → 400 magic-byte", badImg.status === 400, JSON.stringify(badImg.body));
+
+  console.log("[6] restore original — the byte-identical promise");
+  const auth0 = (await git("log", "--format=%H%x00%s", "--", FILE)).trim().split("\n").map((l) => l.split("\0")).find(([, s]) => !s.startsWith("cp("));
+  ok("authored baseline found (non-cp commit)", !!auth0, auth0 && auth0[1]);
+  const res = await call(`/api/sections/${SLUG}/restore`, { method: "POST", auth: token });
+  ok("restore 200 + restored:true", res.status === 200 && res.body.restored === true, JSON.stringify(res.body));
+  const vsAuthored = (await git("diff", auth0[0], "HEAD", "--", FILE)).trim();
+  ok("git diff authored..HEAD is EMPTY — byte-identical to authored state", vsAuthored === "", vsAuthored.slice(0, 200));
+  const res2 = await call(`/api/sections/${SLUG}/restore`, { method: "POST", auth: token });
+  ok("second restore → ok, restored:false (no-op)", res2.status === 200 && res2.body.restored === false);
+  ok("file equals pre-test state", readFileSync(FILE, "utf8") === preState);
+
+  console.log("[7] unknown slug / unknown section honesty");
+  ok("unknown slug → 400", (await call(`/api/sections/not-a-slug`, { auth: token })).status === 400);
+  ok("unknown sectionId hide → 404", (await call(`/api/sections/${SLUG}/hide`, { method: "POST", auth: token, body: { sectionId: "no-such-id" } })).status === 404);
+} catch (e) {
+  fail++;
+  console.error("  UNEXPECTED:", e.message);
 } finally {
-  serverProcess.kill();
+  child.kill();
 }
 
+console.log(`\n== RESULT: ${pass} passed, ${fail} failed${fail ? " — RED ==" : " — ALL GREEN =="}`);
 process.exit(fail ? 1 : 0);

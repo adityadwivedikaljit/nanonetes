@@ -16,11 +16,11 @@ import http from "node:http";
 import { readdirSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, validateSectionEdit } from "./lib/control-plane-lib.mjs";
+import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData } from "./lib/control-plane-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require_ = createRequire(join(root, "..", "tools-firebase", "package.json"));
@@ -36,9 +36,12 @@ const CONTACT = join(root, "roster", "contact-test.json");
 const exec = promisify(execFile);
 
 const send = (res, status, body, extra = {}) => {
+  // Origin allowlist: the production console + the local dev server's console
+  // (loopback→loopback). Every route stays admin-gated regardless of origin.
+  const ALLOWED_ORIGINS = new Set(["https://nanonetes.com", "http://127.0.0.1:8770", "http://localhost:8770"]);
   res.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
-    "access-control-allow-origin": "https://nanonetes.com",
+    "access-control-allow-origin": ALLOWED_ORIGINS.has(res.req?.headers?.origin) ? res.req.headers.origin : "https://nanonetes.com",
     "access-control-allow-headers": "authorization, content-type",
     "access-control-allow-methods": "GET, POST, OPTIONS",
     ...extra,
@@ -58,7 +61,12 @@ const run = async (cmd, args, opts = {}) => {
 async function requireAdmin(req) {
   const auth = req.headers.authorization || "";
   if (!auth.startsWith("Bearer ")) throw { status: 401, message: "Bearer token required." };
-  const decoded = await getAuth().verifyIdToken(auth.slice(7));
+  let decoded;
+  try {
+    decoded = await getAuth().verifyIdToken(auth.slice(7));
+  } catch {
+    throw { status: 401, message: "Invalid or expired token." }; // malformed/forged tokens are 401, never a 500
+  }
   if (decoded.admin !== true) throw { status: 403, message: "Administrator claim required." };
   return decoded.uid;
 }
@@ -198,93 +206,151 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // B5 — Section registry endpoint
-    if (req.method === "GET" && url.pathname.startsWith("/api/sections/")) {
+    // B5 — Section inventory for one site (registry + live hidden state).
+    // The file's markers are the truth of hidden state; the registry is the inventory.
+    if (req.method === "GET" && url.pathname.startsWith("/api/sections/") && url.pathname.split("/").length === 4) {
       const slug = url.pathname.split("/")[3];
-      if (!slug) return send(res, 400, { error: "Missing slug" });
-      
       const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
       if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
-      
-      const registryPath = join(root, "roster", "sections-registry.json");
-      const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+
+      const registry = JSON.parse(readFileSync(join(root, "roster", "sections-registry.json"), "utf8"));
       const siteData = registry.sites[slug];
-      
-      if (!siteData) throw { status: 404, message: "Section registry not found for slug." };
-      
-      return send(res, 200, siteData);
+      if (!siteData) throw { status: 404, message: "Section registry not found for slug — run scripts/section-registry.mjs." };
+
+      const html = readFileSync(join(root, "public", "therapists", slug, "index.html"), "utf8");
+      const hidden = new Set(hiddenSectionIds(html));
+      return send(res, 200, {
+        slug,
+        site: siteData.site,
+        sections: siteData.sections.map((s) => ({ ...s, hidden: hidden.has(s.id) })),
+      });
     }
 
-    // B5 — Hide section
+    // B5 — Hide section (idempotent-guarded: double-hide is a 409, never a double wrap)
     if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/hide")) {
       const slug = url.pathname.split("/")[3];
       const body = await json(req);
       const { sectionId } = body;
-      
+
       const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
       if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
-      if (!sectionId) throw { status: 400, message: "Missing sectionId." };
-      
+      if (!sectionId || typeof sectionId !== "string") throw { status: 400, message: "Missing sectionId." };
+
       const file = join(root, "public", "therapists", slug, "index.html");
-      let content = readFileSync(file, "utf8");
-      
+      const content = readFileSync(file, "utf8");
+
       const result = hideSection(content, sectionId);
       if (!result) throw { status: 404, message: `Section ${sectionId} not found.` };
-      
+      if (result.alreadyHidden) throw { status: 409, message: `Section ${sectionId} is already hidden.` };
+
       writeFileSync(file, result.html);
       await run("git", ["add", `public/therapists/${slug}/index.html`]);
-      await run("git", ["commit", "-q", "-m", `chore(section): hid ${slug}#${sectionId} via control plane (B5)`]);
-      
+      await run("git", ["commit", "-q", "-m", `cp(hide): ${slug}#${sectionId} — section hidden`]);
       return send(res, 200, { ok: true, sectionId });
     }
 
-    // B5 — Show (unhide) section
+    // B5 — Show (unhide) section: removes exactly the two markers
     if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/show")) {
       const slug = url.pathname.split("/")[3];
       const body = await json(req);
       const { sectionId } = body;
-      
+
       const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
       if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
-      if (!sectionId) throw { status: 400, message: "Missing sectionId." };
-      
+      if (!sectionId || typeof sectionId !== "string") throw { status: 400, message: "Missing sectionId." };
+
       const file = join(root, "public", "therapists", slug, "index.html");
-      let content = readFileSync(file, "utf8");
-      
+      const content = readFileSync(file, "utf8");
+
       const result = showSection(content, sectionId);
       if (!result) throw { status: 404, message: `Hidden section ${sectionId} not found.` };
-      
+
       writeFileSync(file, result.html);
       await run("git", ["add", `public/therapists/${slug}/index.html`]);
-      await run("git", ["commit", "-q", "-m", `chore(section): showed ${slug}#${sectionId} via control plane (B5)`]);
-      
+      await run("git", ["commit", "-q", "-m", `cp(show): ${slug}#${sectionId} — section restored`]);
       return send(res, 200, { ok: true, sectionId });
     }
 
-    // B5 — Edit section text
+    // B5 — Edit text within ONE section (literal find/replace, section-scoped)
     if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/edit")) {
       const slug = url.pathname.split("/")[3];
       const body = await json(req);
       const { sectionId, findText, replaceText } = body;
-      
+
       const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
       if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
-      if (!sectionId || !findText || !replaceText) throw { status: 400, message: "Missing sectionId, findText, or replaceText." };
-      
-      const validation = validateSectionEdit({ type: "html", content: body.content });
-      if (validation) throw { status: 400, message: validation };
-      
+      const problem = validateSectionText(findText, replaceText);
+      if (problem) throw { status: 400, message: problem };
+      if (!sectionId || typeof sectionId !== "string") throw { status: 400, message: "Missing sectionId." };
+
       const file = join(root, "public", "therapists", slug, "index.html");
-      let content = readFileSync(file, "utf8");
-      
+      const content = readFileSync(file, "utf8");
+
       const result = editSectionText(content, sectionId, findText, replaceText);
-      if (!result) throw { status: 404, message: `Section ${sectionId} not found for editing.` };
-      
+      if (!result) throw { status: 404, message: `Section ${sectionId} not found.` };
+      if (!result.changed) throw { status: 404, message: `findText not found inside section ${sectionId} — nothing changed.` };
+
+      const summary = `"${String(findText).slice(0, 60)}" → "${String(replaceText).slice(0, 60)}"`;
       writeFileSync(file, result.html);
       await run("git", ["add", `public/therapists/${slug}/index.html`]);
-      await run("git", ["commit", "-q", "-m", `chore(section): edited ${slug}#${sectionId}: "${findText}" → "${replaceText}" (B5)`]);
-      
+      await run("git", ["commit", "-q", "-m", `cp(edit): ${slug}#${sectionId} — ${summary}`]);
       return send(res, 200, { ok: true, sectionId });
+    }
+
+    // B5 — Swap the first image of ONE section; the new file lands in the site's own assets/
+    if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/image")) {
+      const slug = url.pathname.split("/")[3];
+      const body = await json(req);
+      const { sectionId, imageData, filename } = body;
+
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      if (!sectionId || typeof sectionId !== "string") throw { status: 400, message: "Missing sectionId." };
+      const problem = validateImageUpload({ imageData, filename });
+      if (problem) throw { status: 400, message: problem };
+
+      const assetName = `cp-${Date.now()}-${String(filename).replace(/[^\w.-]/g, "_")}`;
+      const assetsDir = join(root, "public", "therapists", slug, "assets");
+      writeFileSync(join(assetsDir, assetName), decodeImageData(imageData));
+
+      const file = join(root, "public", "therapists", slug, "index.html");
+      const content = readFileSync(file, "utf8");
+      const result = swapSectionImage(content, sectionId, `assets/${assetName}`);
+      if (!result) {
+        try { unlinkSync(join(assetsDir, assetName)); } catch {}
+        throw { status: 404, message: `Section ${sectionId} has no <img> to swap — upload discarded, nothing committed.` };
+      }
+
+      writeFileSync(file, result.html);
+      await run("git", ["add", `public/therapists/${slug}/index.html`, `public/therapists/${slug}/assets/${assetName}`]);
+      await run("git", ["commit", "-q", "-m", `cp(image): ${slug}#${sectionId} — swapped image to ${assetName}`]);
+      return send(res, 200, { ok: true, sectionId, asset: `assets/${assetName}`, oldSrc: result.oldSrc });
+    }
+
+    // B5 — Restore a site's index.html byte-identical to its authored state.
+    // Git is the snapshot: authored = newest commit on the file that is NOT a
+    // control-plane cp(...) mutation. No copies, no second source of truth.
+    if (req.method === "POST" && url.pathname.startsWith("/api/sections/") && url.pathname.endsWith("/restore")) {
+      const slug = url.pathname.split("/")[3];
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      const relPath = `public/therapists/${slug}/index.html`;
+
+      const log = await run("git", ["log", "--format=%H%x00%s", "--", relPath]);
+      const authored = log.split("\n").map((l) => l.split("\0")).find(([, subject]) => !subject.startsWith("cp("));
+      if (!authored) throw { status: 409, message: "No authored baseline found for this site." };
+
+      const { stdout: authoredHtml } = await exec("git", ["show", `${authored[0]}:${relPath}`], { cwd: root, maxBuffer: 4_000_000 });
+      const file = join(root, relPath);
+      const current = readFileSync(file, "utf8");
+      if (current === authoredHtml) {
+        return send(res, 200, { ok: true, restored: false, authoredCommit: authored[0].slice(0, 10), note: "Already at authored state — nothing to restore." });
+      }
+
+      writeFileSync(file, authoredHtml);
+      await run("git", ["add", relPath]);
+      await run("git", ["commit", "-q", "-m", `cp(restore): ${slug} — restored to authored state (byte-identical)`]);
+      return send(res, 200, { ok: true, restored: true, authoredCommit: authored[0].slice(0, 10), note: "Restored byte-identical to the authored baseline." });
     }
 
     return send(res, 404, { error: "unknown control-plane route" });

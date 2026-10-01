@@ -1,75 +1,103 @@
 #!/usr/bin/env node
 /**
- * Section registry generator (B5) — scans 33 therapist sites for every `<section id>` under `<main>`.
- * Produces roster/sections-registry.json with stable per-site inventories; treat drift as an error.
- * Usage: deno run --allow-read=. --allow-write=roster scripts/section-registry.mjs
+ * Section registry generator (B5) — scans every therapist site for each
+ * `<section id>` under `<main>`, nested-section-safe (depth-aware span walk).
+ * Produces roster/sections-registry.json: stable per-site inventories.
+ *
+ * Modes:
+ *   node scripts/section-registry.mjs            regenerate the registry
+ *   node scripts/section-registry.mjs --check    drift gate: exit 1 + report if
+ *                                                the sites no longer match the
+ *                                                stored registry (ids drift is
+ *                                                an error to REPORT, never to
+ *                                                silently auto-fix)
+ *
+ * The registry is an inventory only — hidden state lives in the site files'
+ * comment markers, never here. One source of truth per fact.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const CHECK = process.argv.includes("--check");
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ROSTER_PATH = join(ROOT, "roster", "sites.json");
 const OUTPUT_PATH = join(ROOT, "roster", "sections-registry.json");
 const THERAPISTS_PATH = join(ROOT, "public", "therapists");
 
-const rosterData = JSON.parse(readFileSync(ROSTER_PATH, "utf8"));
-const therapistSites = rosterData.therapists;
+const decodeEntities = (s) => s
+  .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ");
 
+function scanSite(html) {
+  const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/i);
+  if (!main) return { sections: [], noMain: true };
+  const mainHtml = main[1];
+  const sections = [];
+  const openRe = /<section\b/gi;
+  let m;
+  while ((m = openRe.exec(mainHtml)) !== null) {
+    const tagEnd = mainHtml.indexOf(">", m.index);
+    if (tagEnd === -1) break;
+    const tag = mainHtml.slice(m.index, tagEnd + 1);
+    const id = (tag.match(/\bid\s*=\s*(['"])(.*?)\1/i) || [])[2];
+    // walk to the matching close, counting nested <section> opens
+    let depth = 1;
+    const walkRe = /<section\b|<\/section/gi;
+    walkRe.lastIndex = tagEnd + 1;
+    let t;
+    while ((t = walkRe.exec(mainHtml)) !== null) {
+      depth += t[0].toLowerCase().startsWith("<section") ? 1 : -1;
+      if (depth === 0) {
+        const closeEnd = mainHtml.indexOf(">", t.index);
+        const inner = mainHtml.slice(tagEnd + 1, closeEnd === -1 ? undefined : closeEnd);
+        const title = (inner.match(/<h[1-6][^>]*>([^<]+)<\/h[1-6]>/i) || [])[1];
+        if (id) sections.push({ id, title: title ? decodeEntities(title.trim()) : null, order: sections.length });
+        break;
+      }
+    }
+  }
+  return { sections, noMain: false };
+}
+
+const rosterData = JSON.parse(readFileSync(ROSTER_PATH, "utf8"));
 const registry = {};
 let totalSections = 0;
+const warnings = [];
 
-for (const site of therapistSites) {
+for (const site of rosterData.therapists) {
   const slug = site.slug;
-  const indexPath = join(THERAPISTS_PATH, slug, "index.html");
   try {
-    const html = readFileSync(indexPath, "utf8");
-    
-    // Extract content between <main...> and </main>
-    const mainMatch = html.match(/<main[^>]*>([\s\S]*)<\/main>/i);
-    if (!mainMatch) {
-      console.warn(`WARN: ${slug} has no <main>`);
-      continue;
-    }
-    const mainHtml = mainMatch[1];
-    
-    // Match all <section...> tags under main and collect ids
-    let pos = 0;
-    while (pos < mainHtml.length) {
-      const tagStart = mainHtml.indexOf("<section", pos);
-      if (tagStart === -1) break;
-      
-      const tagEnd = mainHtml.indexOf(">", tagStart);
-      if (tagEnd === -1) { pos = tagStart + 1; continue; }
-      
-      const tagContent = mainHtml.substring(tagStart, tagEnd + 1);
-      const idMatch = tagContent.match(/\bid\s*=\s*['"]([^'"]+)['"]/i);
-      if (idMatch) {
-        const id = idMatch[1];
-        
-        // Find first h1/h2/h3 in this section by finding </section>
-        let closeTagPos = mainHtml.indexOf("</section", tagEnd);
-        if (closeTagPos !== -1) {
-          const sectionInner = mainHtml.substring(tagEnd + 1, closeTagPos);
-          const titleMatch = sectionInner.match(/<h[1-6][^>]*>([^<]+)<\/h[1-6]>/i);
-          const title = titleMatch ? titleMatch[1].trim() : null;
-          
-          registry[slug] = registry[slug] || { site: `${slug}.nanonetes.com`, slug, sections: [] };
-          registry[slug].sections.push({ id, title, order: registry[slug].sections.length });
-          totalSections++;
-        }
-      }
-      
-      pos = tagEnd + 1;
-    }
-    
-    registry[slug] = registry[slug] || { site: `${slug}.nanonetes.com`, slug, sections: [] };
+    const html = readFileSync(join(THERAPISTS_PATH, slug, "index.html"), "utf8");
+    const { sections, noMain } = scanSite(html);
+    if (noMain) warnings.push(`${slug}: no <main>`);
+    registry[slug] = { site: `${slug}.nanonetes.com`, slug, sections };
+    totalSections += sections.length;
+    const dup = sections.map((s) => s.id).filter((id, i, a) => a.indexOf(id) !== i);
+    if (dup.length) warnings.push(`${slug}: duplicate section ids ${[...new Set(dup)].join(", ")}`);
   } catch (e) {
-    console.warn(`WARN: ${slug} failed: ${e.message}`);
+    warnings.push(`${slug}: FAILED — ${e.message}`);
   }
 }
 
-const output = { _doc: "section-registry-v1", _version: 1, generatedAt: new Date().toISOString(), sites: registry };
-writeFileSync(OUTPUT_PATH, JSON.stringify(output, null, 2) + "\n");
+if (CHECK) {
+  const stored = JSON.parse(readFileSync(OUTPUT_PATH, "utf8"));
+  const fresh = JSON.stringify({ sites: Object.fromEntries(Object.entries(registry).map(([k, v]) => [k, { site: v.site, slug: v.slug, sections: v.sections }])) });
+  const old = JSON.stringify({ sites: Object.fromEntries(Object.entries(stored.sites).map(([k, v]) => [k, { site: v.site, slug: v.slug, sections: v.sections }])) });
+  if (fresh === old) {
+    console.log(`drift-check clean: ${Object.keys(registry).length} sites, ${totalSections} sections match the stored registry.`);
+    process.exit(0);
+  }
+  console.error(`REGISTRY DRIFT — the sites no longer match ${"roster/sections-registry.json"}. Report it; never auto-fix.`);
+  for (const slug of Object.keys(registry).sort()) {
+    const a = JSON.stringify(registry[slug].sections);
+    const b = JSON.stringify(stored.sites[slug]?.sections);
+    if (a !== b) console.error(`  ${slug}: ${registry[slug].sections.length} now vs ${stored.sites[slug]?.sections.length ?? 0} stored`);
+  }
+  process.exit(1);
+}
 
+for (const w of warnings) console.warn(`WARN: ${w}`);
+const output = { _doc: "section-registry-v1 — inventory of <section id> under <main>, nested-safe; hidden state lives in site-file markers, not here", _version: 2, generatedAt: new Date().toISOString(), sites: registry };
+writeFileSync(OUTPUT_PATH, JSON.stringify(output, null, 2) + "\n");
 console.log(`Wrote ${OUTPUT_PATH}: ${Object.keys(registry).length} sites, ${totalSections} sections total.`);

@@ -94,7 +94,9 @@
     }
   }
 
-  window.NN_AUTH.onAuth(async (user) => {
+  // auth.js initializes window.NN_AUTH asynchronously — wait for it instead of
+  // racing it (an unguarded access here once killed the whole module at load).
+  const onAuthReady = async (user) => {
     if (!user || !window.NN_AUTH.isAdmin()) return;
     const up = await probe();
     $("cp-section").hidden = !up;
@@ -105,7 +107,12 @@
     } catch (err) {
       say("Control plane reachable but listing failed: " + err.message, "error");
     }
-  });
+  };
+  let cpWaited = 0;
+  (function waitCpAuth() {
+    if (window.NN_AUTH && typeof window.NN_AUTH.onAuth === "function") return window.NN_AUTH.onAuth(onAuthReady);
+    if ((cpWaited += 200) < 15000) return setTimeout(waitCpAuth, 200);
+  })();
 
   /* ---------- slots & reassignment (B3) ---------- */
 
@@ -195,10 +202,9 @@
 
 (function initSectionEditor() {
   const CP = "http://127.0.0.1:8788";
-  
-  let currentSite = null;
-  let currentSectionId = null;
-  
+
+  let imagePayload = null; // { imageData, filename } staged for the image dialog
+
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -206,7 +212,25 @@
     if (text !== undefined) n.textContent = text;
     return n;
   };
-  
+
+  // Honest API helper: non-2xx THROWS with the server's error message.
+  // (A fetch that resolves is not a success — the pre-B5 UI learned this the hard way.)
+  async function api(path, { method = "GET", body } = {}) {
+    const token = await window.NN_AUTH.user.getIdToken();
+    const res = await fetch(CP + path, {
+      method,
+      credentials: "omit",
+      headers: {
+        authorization: "Bearer " + token,
+        ...(body !== undefined ? { "content-type": "application/json" } : {}),
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || "Control-plane request failed."), { status: res.status });
+    return data;
+  }
+
   function say(message, tone = "ok") {
     const out = $("b5-section-count");
     if (out) {
@@ -214,125 +238,177 @@
       out.dataset.tone = tone;
     }
   }
-  
+
   async function loadSites() {
-    try {
-      const data = await fetch(CP + "/api/sites", {
-        headers: { authorization: "Bearer " + await window.NN_AUTH.user.getIdToken() },
-      }).then(r => r.json());
-      
-      const select = $("b5-site-select");
-      select.replaceChildren();
-      for (const s of data.sites) {
-        const opt = el("option", "", `${s.name} (${s.slug})`);
-        opt.value = s.slug;
-        select.appendChild(opt);
-      }
-      
-      select.addEventListener("change", () => {
-        currentSite = select.value;
-        loadSections(currentSite);
-      });
-      
-      $("b5-sections").hidden = false;
-    } catch (e) {
-      console.warn("[B5] Load sites failed:", e);
+    const data = await api("/api/sites");
+    const select = $("b5-site-select");
+    select.replaceChildren();
+    for (const s of data.sites) {
+      const opt = el("option", "", `${s.name} (${s.slug})`);
+      opt.value = s.slug;
+      select.appendChild(opt);
     }
+    $("b5-sections").hidden = false;
+    if (select.value) await loadSections(select.value);
   }
-  
+
   async function loadSections(slug) {
-    try {
-      const data = await fetch(CP + `/api/sections/${slug}`, {
-        headers: { authorization: "Bearer " + await window.NN_AUTH.user.getIdToken() },
-      }).then(r => r.json());
-      
-      const list = $("b5-section-list");
-      list.replaceChildren();
-      $("b5-section-count").textContent = `${data.sections.length} sections • ${slug}`;
-      
-      for (const sec of data.sections) {
-        const card = el("div", "admin-card");
-        card.innerHTML = `<strong>${sec.id}</strong> · ${sec.title || "No title"}`;
-        
-        const row = el("div", "admin-inline-form");
-        
-        // Hide/show button
-        const hideBtn = el("button", "btn ghost", "Hide");
-        hideBtn.type = "button";
-        hideBtn.addEventListener("click", async () => {
-          currentSectionId = sec.id;
+    const data = await api(`/api/sections/${slug}`);
+    const list = $("b5-section-list");
+    list.replaceChildren();
+    const hiddenCount = data.sections.filter((s) => s.hidden).length;
+    $("b5-section-count").textContent = `${data.sections.length} sections · ${hiddenCount} hidden · ${slug}`;
+
+    for (const sec of data.sections) {
+      const card = el("div", "admin-card");
+      const head = el("div");
+      const idLine = el("strong", null, sec.id);
+      if (sec.hidden) idLine.textContent += " (hidden)";
+      head.append(idLine, document.createTextNode(" · " + (sec.title || "No title")));
+
+      const row = el("div", "admin-inline-form");
+
+      // One-action recovery: Show acts immediately; Hide confirms first.
+      const toggleBtn = sec.hidden
+        ? el("button", "btn solid", "Show")
+        : el("button", "btn ghost", "Hide");
+      toggleBtn.type = "button";
+      toggleBtn.addEventListener("click", async () => {
+        if (sec.hidden) {
+          try {
+            await api(`/api/sections/${slug}/show`, { method: "POST", body: { sectionId: sec.id } });
+            say(`Shown ${slug}#${sec.id}`, "ok");
+          } catch (err) {
+            say(`Show failed: ${err.message}`, "error");
+          }
+        } else {
           const dlg = $("b5-hide-dialog");
-          const btn = $("b5-confirm-hide");
-          btn.onclick = async () => {
+          $("b5-confirm-hide").onclick = async () => {
             try {
-              await fetch(CP + `/api/sections/${slug}/hide`, {
-                method: "POST",
-                headers: {
-                  authorization: "Bearer " + await window.NN_AUTH.user.getIdToken(),
-                  "content-type": "application/json",
-                },
-                body: JSON.stringify({ sectionId: sec.id }),
-              });
+              await api(`/api/sections/${slug}/hide`, { method: "POST", body: { sectionId: sec.id } });
               say(`Hidden ${slug}#${sec.id}`, "ok");
               dlg.close();
-              loadSections(slug);
             } catch (err) {
               say(`Hide failed: ${err.message}`, "error");
+              dlg.close();
             }
+            loadSections(slug);
           };
           $("b5-cancel-hide").onclick = () => dlg.close();
           dlg.showModal();
-        });
-        
-        // Edit button
-        const editBtn = el("button", "btn solid", "Edit");
-        editBtn.type = "button";
-        editBtn.addEventListener("click", () => {
-          currentSectionId = sec.id;
-          const dlg = $("b5-edit-dialog");
-          $("b5-find-text").value = "";
-          $("b5-replace-text").value = "";
-          
-          const saveBtn = $("b5-save-edit");
-          saveBtn.onclick = async () => {
-            const findText = $("b5-find-text").value.trim();
-            const replaceText = $("b5-replace-text").value.trim();
-            if (!findText || !replaceText) return say("Enter both find and replace text.", "error");
-            
-            try {
-              await fetch(CP + `/api/sections/${slug}/edit`, {
-                method: "POST",
-                headers: {
-                  authorization: "Bearer " + await window.NN_AUTH.user.getIdToken(),
-                  "content-type": "application/json",
-                },
-                body: JSON.stringify({ sectionId: sec.id, findText, replaceText }),
-              });
-              say(`Edited ${slug}#${sec.id}: "${findText}" → "${replaceText}"`, "ok");
-              dlg.close();
-              loadSections(slug);
-            } catch (err) {
-              say(`Edit failed: ${err.message}`, "error");
-            }
+          return;
+        }
+        loadSections(slug);
+      });
+
+      // Edit button — the dialog owns its own inline error line
+      const editBtn = el("button", "btn solid", "Edit");
+      editBtn.type = "button";
+      editBtn.addEventListener("click", () => {
+        const dlg = $("b5-edit-dialog");
+        $("b5-find-text").value = "";
+        $("b5-replace-text").value = "";
+        $("b5-edit-error").textContent = "";
+        $("b5-save-edit").onclick = async () => {
+          const findText = $("b5-find-text").value.trim();
+          const replaceText = $("b5-replace-text").value.trim();
+          if (!findText || !replaceText) {
+            $("b5-edit-error").textContent = "Enter both find and replace text.";
+            return;
+          }
+          try {
+            await api(`/api/sections/${slug}/edit`, { method: "POST", body: { sectionId: sec.id, findText, replaceText } });
+            say(`Edited ${slug}#${sec.id}`, "ok");
+            dlg.close();
+            loadSections(slug);
+          } catch (err) {
+            $("b5-edit-error").textContent = err.message;
+          }
+        };
+        $("b5-close-edit").onclick = () => dlg.close();
+        dlg.showModal();
+      });
+
+      // Image button — swaps the first <img> inside the section
+      const imageBtn = el("button", "btn ghost", "Image");
+      imageBtn.type = "button";
+      imageBtn.addEventListener("click", () => {
+        imagePayload = null;
+        $("b5-image-file").value = "";
+        $("b5-image-error").textContent = "";
+        $("b5-save-image").disabled = true;
+        const dlg = $("b5-image-dialog");
+        $("b5-image-file").onchange = () => {
+          const f = $("b5-image-file").files[0];
+          if (!f) { imagePayload = null; $("b5-save-image").disabled = true; return; }
+          const reader = new FileReader();
+          reader.onload = () => {
+            imagePayload = { imageData: reader.result, filename: f.name };
+            $("b5-save-image").disabled = false;
           };
-          $("b5-close-edit").onclick = () => dlg.close();
-          dlg.showModal();
-        });
-        
-        row.append(hideBtn, editBtn);
-        card.append(row);
-        list.append(card);
-      }
-    } catch (e) {
-      console.warn("[B5] Load sections failed:", e);
-      say("Failed to load sections.", "error");
+          reader.readAsDataURL(f);
+        };
+        $("b5-save-image").onclick = async () => {
+          if (!imagePayload) return;
+          try {
+            const r = await api(`/api/sections/${slug}/image`, { method: "POST", body: { sectionId: sec.id, ...imagePayload } });
+            say(`Image swapped on ${slug}#${sec.id} → ${r.asset}`, "ok");
+            dlg.close();
+            loadSections(slug);
+          } catch (err) {
+            $("b5-image-error").textContent = err.message;
+          }
+        };
+        $("b5-close-image").onclick = () => dlg.close();
+        dlg.showModal();
+      });
+
+      row.append(toggleBtn, editBtn, imageBtn);
+      card.append(head, row);
+      list.append(card);
     }
   }
-  
-  window.NN_AUTH.onAuth(async (user) => {
+
+  // Site-level "restore original" — mirrors the revert-all UX (confirm dialog first)
+  $("b5-restore-site").addEventListener("click", () => {
+    const slug = $("b5-site-select").value;
+    if (!slug) return say("Pick a site first.", "error");
+    const dlg = $("b5-restore-dialog");
+    $("b5-restore-note").textContent = `This undoes every control-plane change to ${slug}'s page and returns it byte-identical to its authored state.`;
+    $("b5-confirm-restore").onclick = async () => {
+      try {
+        const r = await api(`/api/sections/${slug}/restore`, { method: "POST" });
+        say(r.restored
+          ? `Restored ${slug} byte-identical (authored at ${r.authoredCommit})`
+          : `${slug}: already at authored state`, "ok");
+      } catch (err) {
+        say(`Restore failed: ${err.message}`, "error");
+      }
+      dlg.close();
+      loadSections(slug);
+    };
+    $("b5-cancel-restore").onclick = () => dlg.close();
+    dlg.showModal();
+  });
+
+  let sitesLoaded = false;
+  const onReady = async (user) => {
     if (!user || !window.NN_AUTH.isAdmin()) return;
+    if (sitesLoaded) return;
+    sitesLoaded = true;
     try {
       await loadSites();
-    } catch (e) {}
-  });
+    } catch (e) {
+      sitesLoaded = false;
+      say("Control plane unreachable — is `node scripts/control-plane.mjs` running?", "error");
+    }
+  };
+  // auth.js initializes window.NN_AUTH asynchronously — it may not exist when
+  // this module executes. Poll for it instead of racing it.
+  let waited = 0;
+  (function waitAuth() {
+    if (window.NN_AUTH && typeof window.NN_AUTH.onAuth === "function") return window.NN_AUTH.onAuth(onReady);
+    if ((waited += 200) < 15000) return setTimeout(waitAuth, 200);
+    say("auth.js never initialized — sign-in state unknown.", "error");
+  })();
 })();
