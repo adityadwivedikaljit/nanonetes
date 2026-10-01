@@ -36,8 +36,6 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.minDistance = 0.9;
 controls.maxDistance = 6;
-controls.autoRotate = !SHOT;
-controls.autoRotateSpeed = 0.55;
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -146,6 +144,7 @@ function applyMode() {
     regions: 'Regions — schematic lobar paint. Boundaries are approximate teaching boundaries.',
     ghost: 'Ghost — translucent cortex reveals the deep nuclei, ventricles and pathways.',
   }[mode];
+  invalidate();
 }
 
 // ----------------------------------------------------------------- clip ----
@@ -160,6 +159,7 @@ function applyClip() {
     if (axis === 'y') { p.normal.set(0, 1, 0); p.constant = -v; }
     if (axis === 'z') { p.normal.set(0, 0, 1); p.constant = -v; }
   }
+  invalidate();
 }
 
 // -------------------------------------------------------------- markers ----
@@ -232,6 +232,7 @@ function applyLabelDensity() {
     r.marker.visible = show;
   }
   if (selected) selected.marker.visible = true;
+  invalidate();
 }
 
 function updateLabelFade() {
@@ -276,12 +277,16 @@ renderer.domElement.addEventListener('pointermove', (ev) => {
       tooltip.classList.add('hidden');
     }
     renderer.domElement.style.cursor = hovered ? 'pointer' : '';
+    invalidate();                       // marker scale / tooltip state changed
   }
+  if (ev.buttons !== 0) invalidate();   // orbit drag: deltas render on the next frame
   if (hovered) {
     tooltip.style.left = Math.min(ev.clientX + 14, innerWidth - 280) + 'px';
     tooltip.style.top = (ev.clientY + 14) + 'px';
   }
 });
+renderer.domElement.addEventListener('pointerdown', () => invalidate());
+renderer.domElement.addEventListener('wheel', () => invalidate(), { passive: true });
 
 renderer.domElement.addEventListener('click', (ev) => {
   const r = pick(ev);
@@ -315,6 +320,7 @@ function select(r, { fly = true } = {}) {
   $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
   $('info').dataset.id = r.id;
   document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
+  invalidate();
   if (fly) flyToRegion(r);
 }
 
@@ -334,6 +340,7 @@ function flyTo(pos, target, ms = 850) {
     p0: camera.position.clone(), p1: new THREE.Vector3(...pos),
     t0v: controls.target.clone(), t1: new THREE.Vector3(...target),
   };
+  invalidate();
 }
 function flyToRegion(r) {
   const tgt = r.marker.getWorldPosition(new THREE.Vector3());
@@ -536,10 +543,6 @@ document.querySelectorAll('#clipAxis button').forEach((b) =>
 $('clipPos').addEventListener('input', applyClip);
 $('ghostOpacity').addEventListener('input', applyMode);
 
-$('autorotate').addEventListener('click', (e) => {
-  controls.autoRotate = !controls.autoRotate;
-  e.currentTarget.classList.toggle('on', controls.autoRotate);
-});
 $('resetCam').addEventListener('click', () => applyView('hero'));
 
 addEventListener('resize', () => {
@@ -547,7 +550,43 @@ addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
   labelRenderer.setSize(innerWidth, innerHeight);
+  invalidate();
 });
+
+// ---------------------------------------------------- on-demand rendering ---
+// The GPU only wakes when something can change: an orbit/zoom gesture, a
+// damping settle, a camera flight, or an explicit invalidate() from any state
+// mutation (mode, clip, selection, view extensions). Idle tab = zero rendered
+// frames — no heat, no battery drain, phones especially. controls.update()
+// returns true exactly while the camera is still moving, which is what keeps
+// the loop alive through drag + inertia and lets it die on the first still frame.
+let rafId = null;
+let dirty = true;          // a mutation is waiting to be shown
+let shotFrames = 0;        // ?shot=1 contract: __READY after 3 rendered frames
+
+function frame() {
+  rafId = null;
+  if (flyAnim) {
+    const t = Math.min(1, (performance.now() - flyAnim.t0) / flyAnim.ms);
+    const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    camera.position.lerpVectors(flyAnim.p0, flyAnim.p1, e);
+    controls.target.lerpVectors(flyAnim.t0v, flyAnim.t1, e);
+    if (t >= 1) flyAnim = null;
+  }
+  const moved = controls.update();
+  if (moved || dirty || (SHOT && shotFrames < 3)) {
+    updateLabelFade();
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
+    dirty = false;
+    if (SHOT && ++shotFrames === 3) window.__READY = true;
+  }
+  if (moved || flyAnim || (SHOT && shotFrames < 3)) invalidate();
+}
+
+function invalidate() {
+  if (rafId === null) rafId = requestAnimationFrame(frame);
+}
 
 // ------------------------------------------------------------------ main ---
 async function main() {
@@ -617,21 +656,7 @@ async function main() {
   }
 
   $('loading').remove();
-  let frames = 0;
-  renderer.setAnimationLoop(() => {
-    if (flyAnim) {
-      const t = Math.min(1, (performance.now() - flyAnim.t0) / flyAnim.ms);
-      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      camera.position.lerpVectors(flyAnim.p0, flyAnim.p1, e);
-      controls.target.lerpVectors(flyAnim.t0v, flyAnim.t1, e);
-      if (t >= 1) flyAnim = null;
-    }
-    controls.update();
-    updateLabelFade();
-    renderer.render(scene, camera);
-    labelRenderer.render(scene, camera);
-    if (SHOT && ++frames === 3) window.__READY = true;
-  });
+  invalidate();          // first frame renders here; the loop sleeps after it
 }
 
 const ready = main().catch((e) => {
@@ -649,7 +674,7 @@ window.NN_ENGINE = {
   get STRUCTURES() { return STRUCTURES; },
   get lobesGlb() { return lobesGlb; },
   get ready() { return ready; },
-  select, flyTo, applyView, applyMode, applyClip, applyLabelDensity,
+  select, flyTo, applyView, applyMode, applyClip, applyLabelDensity, invalidate,
   setMode(m) { mode = m; applyMode(); applyLabelDensity(); },
   setClip(axis, pos) {
     clipAxis = axis;

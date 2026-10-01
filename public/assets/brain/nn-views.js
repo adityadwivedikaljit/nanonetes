@@ -153,6 +153,7 @@ function enterBoundaries() {
       o.edges.material.opacity = !r ? 0.55 : mine ? 1 : 0.08;
       o.mat.needsUpdate = true;
     }
+    E.invalidate();
   };
   const move = (ev) => {
     const r = pickRegionMesh(ev);
@@ -281,14 +282,17 @@ function enterSlices() {
   // plate-style labels near the cut plane
   const tick = () => {
     const v = parseFloat(document.getElementById("clipPos").value);
-    const n = E.clipPlanes[0].normal;
+    const n = E.clipPlanes[0].constant === 10 ? null : E.clipPlanes[0].normal;
+    let changed = false;
     for (const r of E.regions) {
       if (!r.labelObj) continue;
-      const d = Math.abs(new E.THREE.Vector3(...r.pos).dot(n) + E.clipPlanes[0].constant);
-      const near = d < 0.16;
-      r.labelEl.classList.toggle("plate", near && (r.kind !== "internal"));
-      r.labelObj.visible = near || r.labelObj.visible;
+      const near = n && Math.abs(new E.THREE.Vector3(...r.pos).dot(n) + E.clipPlanes[0].constant) < 0.16;
+      const had = r.labelEl.classList.contains("plate");
+      r.labelEl.classList.toggle("plate", !!near && (r.kind !== "internal"));
+      if (r.labelEl.classList.contains("plate") !== had) changed = true;
+      if (near && !r.labelObj.visible) { r.labelObj.visible = true; changed = true; }
     }
+    if (changed) E.invalidate();   // labels only repaint when one newly brightens
   };
   const iv = setInterval(tick, 300);
   onLeave(() => {
@@ -345,6 +349,7 @@ function enterPathways() {
       }
       if (r.marker) { r.marker.visible = !!inSys; if (inSys) r.labelObj.visible = true; }
     }
+    E.invalidate();
     note(sys ? `Pathways — ${sys.label}: everything else fades to wireframe.` : "Pathways — pick a system to trace it.");
   };
   for (const sys of systems) {
@@ -498,6 +503,7 @@ function activate(name, { push = true } = {}) {
   }
   if (ENTER[name]) ENTER[name]();
   else note("Explore — Aditya's atlas: photoreal, regions, ghost. Hover a marker or pick from the index.");
+  E.invalidate();   // view enter/leave mutates state outside the engine's own paths
 }
 
 function buildTabs() {

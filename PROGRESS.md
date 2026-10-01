@@ -753,3 +753,32 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
 - Note: an unexplained external reversion wiped the uncommitted B6 lib section
   mid-session (file back to HEAD, no git ref of the loss); rebuilt in full and
   committed immediately after — commit-early discipline re-earned.
+
+## 2026-10-01 — Brain perf: autorotate removed + on-demand rendering (Vidya, agent014) — COMMITTED, NOT DEPLOYED
+- CEO order: items 1+2 of the 6-point perf plan, on main, no deploy until merge order. Items 3-6
+  (mobile DPR cap, allocation fix, meshopt, culling) remain queued.
+- Fix 1 (autorotate): button + wiring deleted (index.html controls → "View ⌂" only; atlas.js
+  autoRotate/autoRotateSpeed/toggle listener gone). Zero references repo-wide (grep-verified).
+- Fix 2 (on-demand): setAnimationLoop replaced by invalidate()-driven rAF. One pending frame max;
+  controls.update() return value is the motion oracle (true while gesture/damping/flight moves the
+  camera); loop dies on first still frame. Invalidation wired at: pointer drag (buttons!==0),
+  pointerdown, wheel, hover change, select, applyMode, applyClip, applyLabelDensity, flyTo, resize,
+  main() end. NN_ENGINE.invalidate exposed; nn-views.js calls it at its four out-of-engine mutation
+  points (router activate, boundaries isolate, pathways apply, slices tick).
+- REAL BUG the QA net caught (mine, introduced this session): nn-views slices tick used
+  classList.toggle() return as a "changed" signal — it reports presence, not change → slices view
+  invalidated every 300ms forever (permanent ~3fps render tax). Fixed with contains() before/after
+  compare + hard-false near when cut is off (constant===10 short-circuit).
+- ?shot=1 contract preserved: 3 rendered frames then __READY then loop stops (cdp.js + audit-shots
+  + b5/b6 live-proof depend on it). powerPreference untouched; items 3-6 untouched.
+- QA (throwaway headless Chrome :9555 + local server, CEO profile untouched): idle tab renders ZERO
+  frames (2.5s windows, every state); drag renders at input rate; fly lands exactly on target and
+  terminates; every mutation renders then loop dies; ?shot=1 __READY + no runaway; screenshot
+  evidence /tmp/vidya-qa/brain-after.png (brain + "View ⌂" panel verified visually). Headless caveat
+  documented: self-driven rAF chains are BeginFrame-starved (~3fps) in headless — cadence claims are
+  vsync guarantees on real displays; termination/landing/idle-zero are cadence-independent proofs.
+- Gates: section-gates 165/165 GREEN · auth-e2e 20/20 GREEN (reused running :8770 + :9222, spawned
+  nothing). 6 harness iterations (v1→v7) — v1 failures were harness artifacts (PMREM ~35-frame
+  baseline in renderer.info; BeginFrame starvation; evaluate-feeding), diagnosed and documented.
+- NOTHING DEPLOYED. main is ahead of origin by this commit only. Next on CEO order: item 3 (DPR
+  cap) or 5 (meshopt, biggest load win).
