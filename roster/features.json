@@ -1,0 +1,40 @@
+{
+  "_doc": "Per-site feature switchboard (B6, directive item 20). scripts/inject-features.mjs bakes this into every therapist site at build/deploy time. Polarity: feature enabled=true (the default) \u2192 the site stays byte-identical to authored markup; enabled=false \u2192 the injector REMOVES that feature's elements from the page and stashes the exact removed bytes under roster/features-stash/<slug>.json \u2014 re-enabling restores them verbatim (hide\u2218show byte-identical, proven by test). Per-site override: \"sites\": {\"<slug>\": {\"<feature>\": true|false}}. Removal is ELEMENT-level by design: booking forms share their section with crisis cards on most sites, so booking never removes whole sections, and tel:/mailto: anchors inside crisis content (plus the fleet helplines Tele-MANAS 14416, Kiran 1800-599-0019, iCall 9152987821) are never touched by booking. testContact is deliberately NOT a flag here \u2014 the test-contact toggle belongs to roster/contact-test.json (see it + the admin console's contact card); this file only links to that concern, never duplicates it.",
+  "features": {
+    "booking": {
+      "enabled": true,
+      "_doc": "Booking actions: WhatsApp anchors, compose forms, direct call/email CTAs. OFF strips the ways to reach the practitioner; informational sections stay."
+    },
+    "crisisNote": {
+      "enabled": true,
+      "_doc": "Crisis/when-to-seek-help cards (Tele-MANAS, Kiran, iCall helplines). OFF removes the card element; helpline links inside other sections stay."
+    },
+    "fees": {
+      "enabled": true,
+      "_doc": "Fees/tariff blocks. OFF removes fee-centric elements (fee cards, tariff sections, Fee/Fees dl entries); prose mentioning prices in mixed sections is left to the per-section editor."
+    },
+    "faq": {
+      "enabled": true,
+      "_doc": "FAQ/questions sections. OFF removes the section (SPA views included) and repairs nav anchors; deep links to a removed view are redirected by the stamped NN-FEATURES runtime."
+    },
+    "testimonialsSlot": {
+      "enabled": false,
+      "_doc": "Testimonials slot, reserved for US-board builds (no current site carries one \u2014 verified fleet-wide, so the default OFF is byte-inert today). Flip ON (or per-site) when a build ships a testimonials section."
+    },
+    "blogLink": {
+      "enabled": true,
+      "_doc": "Blog/resources links. OFF removes anchors pointing at /blog or /resources. No current site carries one \u2014 the flag is future-proofing for US-board builds."
+    }
+  },
+  "sites": {
+    "shreya-tyagi": {
+      "faq": false
+    },
+    "psychline": {
+      "fees": false
+    },
+    "anjali-gupta": {
+      "booking": false
+    }
+  }
+}

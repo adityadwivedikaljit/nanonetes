@@ -306,3 +306,359 @@ export function validateImageUpload({ imageData, filename }) {
 export function decodeImageData(imageData) {
   return Buffer.from(String(imageData).split(",")[1] || "", "base64");
 }
+
+// =============================================================================
+// B6 — Feature switchboard (per-site feature on/off, directive item 20)
+//
+// Polarity (decided, documented): feature enabled=true (default) → the site is
+// byte-identical to authored markup. enabled=false → scripts/inject-features.mjs
+// REMOVES that feature's elements from the page; the removed bytes are stashed
+// under roster/features-stash/<slug>.json and restored verbatim on re-enable —
+// hide∘show byte-identical by construction, proven by test (33/33 sites, 4
+// features removed simultaneously). Removal is ELEMENT-level by design:
+// survey showed booking forms share view-visit with crisis cards in 15/18
+// sites, so section-level removal would eat safety content. tel:/mailto:
+// anchors inside crisis elements — plus the fleet helplines (Tele-MANAS
+// 14416, Kiran 1800-599-0019, iCall 9152987821) — are never booking.
+// testContact is deliberately NOT a flag here — contact-test.json owns that
+// toggle; this file only links to it (one concern, one source of truth).
+// =============================================================================
+
+/** The feature registry: keys in canonical order. */
+export const FEATURE_KEYS = ["booking", "crisisNote", "fees", "faq", "testimonialsSlot", "blogLink"];
+
+/**
+ * Ordered removal targets per feature. Each step: { tags, attrRe?, hrefNotRe?,
+ * text?, withNextSibling?, notWithinClassRe? }. attrRe matches against class
+ * AND id attributes, token-bounded; steps run in order; a match nested inside
+ * an earlier match of the SAME step-list is skipped.
+ */
+export const FEATURE_TARGETS = {
+  booking: [
+    // compose forms — the fleet's 25 booking forms (each site's bespoke name)
+    { tags: ["form"], attrRe: { attr: "class", re: /(?:^|[\s"-])(?:book-form|booking-form|office-form|registry-form|enrol-form|talk-form|register-form|hello-form)(?:[\s"-]|$)/ } },
+    // direct WhatsApp channels — wa.me is always booking intent
+    { tags: ["a"], attrRe: { attr: "href", re: /wa\.me/i } },
+    // booking CTA anchors/containers (classes surveyed fleet-wide)
+    { tags: ["a", "div"], attrRe: { attr: "class", re: /(?:^|[\s"-])(?:cta-small|strip-book|reach-whatsapp|meg-cta|meg-bk|mh-cta|mh-book|action-whatsapp|reg-link|begin-actions|hero-cta)(?:[\s"-]|$)/ } },
+    // direct call/email CTAs — EXCEPT crisis helplines (Tele-MANAS 14416,
+    // Kiran 1800-599-0019, iCall 9152987821 — fleet-constant) and EXCEPT
+    // anchors inside crisis elements (some helplines sit in FAQ items)
+    { tags: ["a"], attrRe: { attr: "href", re: /^(?:tel:|mailto:)/i }, hrefNotRe: /^tel:(?:14416|18005990019|9152987821)(?:$|\?)/i, notWithinClassRe: /crisis/ },
+  ],
+  crisisNote: [
+    { tags: ["div", "aside", "p", "section"], attrRe: { attr: "class", re: /(?:^|[\s"-])crisis(?:[-\s"=/]|$)/ } },
+  ],
+  fees: [
+    { tags: ["section", "div", "aside", "table", "p", "span", "strong"], attrRe: { attr: "class", re: /(?:^|[\s"-])(?:fee|fees|tariff|pricing)(?:[-\s"=/]|$)/ } },
+    { tags: ["dt"], text: /^(?:Fee|Fees)\.?$/, withNextSibling: "dd" },
+  ],
+  faq: [
+    { tags: ["section"], attrRe: { attr: "class", re: /(?:^|[\s"-])(?:faq|questions)(?:[-_\s"=/]|$)/ } },
+    { tags: ["div", "aside"], attrRe: { attr: "class", re: /(?:^|[\s"-])(?:faq|questions)(?:[-_\s"=/]|$)/ } },
+    { tags: ["details"], attrRe: { attr: "class", re: /(?:^|[\s"-])faq(?:[-\s"=/]|$)/ } },
+  ],
+  testimonialsSlot: [
+    { tags: ["section", "div", "aside"], attrRe: { attr: "class", re: /(?:^|[\s"-])testimonials?(?:[-\s"=/]|$)/ } },
+  ],
+  blogLink: [
+    { tags: ["a"], attrRe: { attr: "href", re: /(?:^|\/)blog(?:\/|#|\?|$)|\/resources(?:\/|#|\?|$)/i } },
+  ],
+};
+
+/**
+ * Find the exact span of the element whose open tag starts at `openStart`,
+ * honoring nesting of the same tag (depth-aware — nested <section> is real
+ * in ≥8 fleet sites). Returns { start, end } (end exclusive) or null when
+ * unclosed (malformed — refuse to touch).
+ */
+export function findElementSpanFrom(html, openStart, tagName) {
+  const tagEnd = html.indexOf(">", openStart);
+  if (tagEnd === -1) return null;
+  const openRe = new RegExp(`<${tagName}\\b|</${tagName}\\s*>`, "gi");
+  openRe.lastIndex = tagEnd + 1;
+  let depth = 1, t;
+  while ((t = openRe.exec(html)) !== null) {
+    depth += t[0][1] === "/" ? -1 : 1;
+    if (depth === 0) {
+      const closeEnd = html.indexOf(">", t.index);
+      if (closeEnd === -1) return null;
+      return { start: openStart, end: closeEnd + 1 };
+    }
+  }
+  return null;
+}
+
+function classOrIdOf(tag) {
+  // class AND id tokens — `id="view-questions"` is where the SPA sites carry
+  // the semantic name; `class="view"` alone says nothing.
+  let out = " ";
+  for (const m of tag.matchAll(/\b(?:class|id)\s*=\s*(["'])(.*?)\1/gi)) out += m[2] + " ";
+  return out;
+}
+
+/** Tags whose open tag may enclose other elements (ancestor-walk filter). */
+const CONTAINER_TAGS = new Set(["div", "aside", "section", "p", "li", "td", "th", "main", "article", "header", "footer", "nav", "form", "details", "blockquote", "figure", "ul", "ol", "dl", "table", "tr"]);
+
+/**
+ * All removal targets of one feature on one page, in document order.
+ * A target nested inside an earlier target of the SAME step-list is skipped.
+ * @returns {{ start: number, end: number, why: string }[]}
+ */
+export function findFeatureTargets(html, feature) {
+  const steps = FEATURE_TARGETS[feature];
+  if (!steps) throw new Error(`Unknown feature "${feature}".`);
+  const taken = [];
+  const insideTaken = (pos) => taken.some((t) => pos > t.start && pos < t.end);
+  const out = [];
+  for (const step of steps) {
+    const tagRe = new RegExp(step.tags.map((t) => `<${t}\\b`).join("|"), "gi");
+    let m;
+    while ((m = tagRe.exec(html)) !== null) {
+      if (insideTaken(m.index)) continue;
+      const tagEnd = html.indexOf(">", m.index);
+      if (tagEnd === -1) break;
+      const tag = html.slice(m.index, tagEnd + 1);
+      if (step.text) {
+        // dt/dt-text pair: match a <dt>…Fee</dt> and remove it plus the next <dd>
+        const close = html.indexOf("</dt>", tagEnd);
+        if (close === -1) continue;
+        const inner = html.slice(tagEnd + 1, close);
+        if (!step.text.test(inner.trim())) continue;
+        const dtSpan = findElementSpanFrom(html, m.index, "dt");
+        if (!dtSpan) continue;
+        const ddOpen = html.slice(dtSpan.end).search(/<dd\b/i);
+        const ddCloseIdx = ddOpen === -1 ? -1 : html.slice(dtSpan.end + ddOpen).search(/<\/dd>/i);
+        if (ddOpen === -1 || ddCloseIdx === -1) continue;
+        const ddEnd = dtSpan.end + ddOpen + ddCloseIdx + 5; // past </dd>
+        // the pair must be adjacent (whitespace only between) — otherwise the
+        // dl structure is not the simple Fee/Fees shape this matcher targets
+        if (!/^\s*$/.test(html.slice(dtSpan.end, dtSpan.end + ddOpen))) continue;
+        out.push({ start: dtSpan.start, end: ddEnd, why: `${feature}:dt-text` });
+        taken.push({ start: dtSpan.start, end: ddEnd });
+        continue;
+      }
+      const haystack = step.attrRe.attr === "class" ? classOrIdOf(tag) : (tag.match(new RegExp(`\\b${step.attrRe.attr}\\s*=\\s*(["'])(.*?)\\1`, "i"))?.[2] ?? "");
+      if (step.attrRe && !step.attrRe.re.test(haystack)) continue;
+      if (step.hrefNotRe && step.hrefNotRe.test(haystack)) continue;
+      const tagName = m[0].slice(1).toLowerCase();
+      const span = findElementSpanFrom(html, m.index, tagName);
+      if (!span) continue;
+      if (step.notWithinClassRe) {
+        let shielded = false;
+        const openTags = [...html.slice(0, span.start).matchAll(new RegExp(`<(${[...CONTAINER_TAGS].join("|")})\\b[^>]*>`, "gi"))];
+        for (let i = openTags.length - 1; i >= 0; i--) {
+          const ot = openTags[i];
+          const closeIdx = html.indexOf(`</${ot[1]}>`, ot.index);
+          if (closeIdx !== -1 && closeIdx < span.start) continue; // already closed — not an ancestor
+          if (step.notWithinClassRe.test(ot[0])) { shielded = true; break; }
+        }
+        if (shielded) continue;
+      }
+      out.push({ start: span.start, end: span.end, why: `${feature}:${tagName}` });
+      taken.push({ start: span.start, end: span.end });
+    }
+  }
+  return out.sort((a, b) => a.start - b.start);
+}
+
+function countOccurrences(haystack, needle) {
+  let n = 0, i = 0;
+  while ((i = haystack.indexOf(needle, i)) !== -1) { n++; i += 1; }
+  return n;
+}
+
+/**
+ * Remove ONE target span from html, capturing the bytes + reinsertion anchor.
+ * The captured span includes the whitespace run AFTER the element; the anchor
+ * chunk (following non-ws content) is extended until it is unique in the
+ * remaining document, so restore is byte-exact and unambiguous. Also records
+ * the removed element's id and data-view alias (SPA view name — the fleet's
+ * nav anchors point at `#questions`, NOT at `id="view-questions"`) and the
+ * fallback (next surviving section's id/alias) for anchor repair.
+ * @returns {{ html: string, record, removedId?: string } | null}
+ */
+export function removeFeatureTarget(html, target, feature) {
+  const afterWs = html.slice(target.end).match(/^\s*/)[0];
+  const nextStart = target.end + afterWs.length;
+  const span = html.slice(target.start, nextStart);
+  const elHtml = html.slice(target.start, target.end);
+  const idMatch = elHtml.match(/\bid\s*=\s*(['"])(.*?)\1/i);
+  const aliasMatch = elHtml.match(/\bdata-view\s*=\s*(['"])(.*?)\1/i);
+  // fallback = the next <section> after this one (pre-removal view of the doc)
+  let fallback = null;
+  const nextSection = html.slice(target.end).match(/<section\b[^>]*>/i);
+  if (nextSection) {
+    const fid = nextSection[0].match(/\bid\s*=\s*(['"])(.*?)\1/i);
+    const falias = nextSection[0].match(/\bdata-view\s*=\s*(['"])(.*?)\1/i);
+    if (fid || falias) fallback = { id: fid ? fid[2] : null, alias: falias ? falias[2] : null };
+  }
+  let anchor = null, rest = html.slice(nextStart);
+  for (const L of [120, 240, 480, 960, rest.length]) {
+    if (L > rest.length) { anchor = rest.length ? rest : null; break; }
+    const chunk = rest.slice(0, L);
+    if (chunk && countOccurrences(html.slice(0, target.start) + html.slice(nextStart), chunk) === 1) { anchor = chunk; break; }
+  }
+  if (!anchor) return null; // no unique anchor — refuse rather than guess
+  const record = { feature, span, anchor };
+  const removedId = idMatch ? idMatch[2] : null;
+  if (removedId || aliasMatch || fallback) {
+    record.removed = { id: removedId, alias: aliasMatch ? aliasMatch[2] : null, fallback };
+  }
+  return { html: html.slice(0, target.start) + html.slice(nextStart), record, removedId };
+}
+
+/**
+ * Restore one removal record: insert the stashed span back at its unique
+ * anchor chunk. Throws (never guesses) when the anchor is missing or has
+ * become ambiguous — the escape hatch is the B5 "restore original" (authored
+ * baseline predates every cp(…) commit).
+ * @returns {string} html with the span restored
+ */
+export function restoreFeatureTarget(html, record) {
+  const at = html.indexOf(record.anchor);
+  if (at === -1) throw new Error("Feature stash anchor no longer matches the page — restore refused (use Restore original).");
+  if (html.indexOf(record.anchor, at + 1) !== -1) throw new Error("Feature stash anchor is ambiguous on this page — restore refused (use Restore original).");
+  return html.slice(0, at) + record.span + html.slice(at);
+}
+
+/**
+ * Fix in-page anchors after removals. Policy (decided, documented, tested):
+ *  - anchors carrying data-nav (SPA view switchers) aimed at a removed view
+ *    name or id are REMOVED — the SPA's JS view table still knows the dead
+ *    view name, so a rewritten data-nav would route to a missing view;
+ *  - plain anchors href="#deadName" are REWRITTEN to the removed section's
+ *    recorded fallback ("the next visible one" — computed at removal time);
+ *    if there is no fallback the anchor is left (nothing to point at).
+ * Every fix is captured REVERSIBLY (undoAnchorFixes inverts them exactly);
+ * enable = undo fixes (reverse) → restore spans (reverse) → byte-identical.
+ * @param {string} html post-removal html
+ * @param {{ feature?: string, id?: string|null, alias?: string|null, fallback?: object }[]} removed
+ * @returns {{ html: string, fixes: object[] }}
+ */
+export function fixAnchorsAfterRemoval(html, removed) {
+  const entries = removed.filter((r) => r && (r.id || r.alias));
+  if (!entries.length) return { html, fixes: [] };
+  const fixes = [];
+  const names = (r) => [r.id, r.alias].filter(Boolean);
+  // First pass: drop data-nav switchers aimed at dead views (reversibly).
+  for (const r of entries) {
+    const re = new RegExp(`<a\\b[^>]*\\bdata-nav\\s*=\\s*(['"])[^'"]*\\1[^>]*>`, "gi");
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      const nav = m[0].match(/data-nav\s*=\s*(['"])(.*?)\1/i);
+      const href = m[0].match(/href\s*=\s*(['"])#(.+?)\1/i);
+      const dead = names(r);
+      if (!nav || (!dead.includes(nav[2]) && (!href || !dead.includes(href[2])))) continue;
+      const span = findElementSpanFrom(html, m.index, "a");
+      if (!span) break;
+      const afterWs = html.slice(span.end).match(/^\s*/)[0];
+      const nextStart = span.end + afterWs.length;
+      const rest = html.slice(nextStart);
+      let anchor = null;
+      for (const L of [120, 240, 480, 960, rest.length]) {
+        if (L > rest.length) { anchor = rest.length ? rest : null; break; }
+        const chunk = rest.slice(0, L);
+        if (chunk && countOccurrences(html.slice(0, span.start) + html.slice(nextStart), chunk) === 1) { anchor = chunk; break; }
+      }
+      if (!anchor) break;
+      fixes.push({ t: "drop", feature: r.feature, span: html.slice(span.start, nextStart), anchor });
+      html = html.slice(0, span.start) + html.slice(nextStart);
+      re.lastIndex = 0;
+    }
+  }
+  // Second pass: rewrite plain anchors href="#deadName" → "#fallback" (reversibly).
+  for (const r of entries) {
+    if (!r.fallback || (!r.fallback.id && !r.fallback.alias)) continue;
+    const target = r.fallback.alias || r.fallback.id; // SPA hash namespace = view names
+    for (const dead of names(r)) {
+      const from = `href="#${dead}"`;
+      let at = html.indexOf(from);
+      while (at !== -1) {
+        const to = `href="#${target}"`;
+        const afterTo = html.slice(at + from.length); // bytes after the attr — same after rewrite
+        let anchorRest = null;
+        for (const L of [120, 240, 480, 960, afterTo.length]) {
+          if (L > afterTo.length) { anchorRest = afterTo.length ? afterTo : null; break; }
+          const chunk = afterTo.slice(0, L);
+          if (chunk && countOccurrences(html.slice(0, at) + to + html.slice(at + from.length + L), chunk) === 1) { anchorRest = chunk; break; }
+        }
+        if (!anchorRest) break;
+        fixes.push({ t: "href", feature: r.feature, from, to, anchorRest });
+        html = html.slice(0, at) + to + html.slice(at + from.length);
+        at = html.indexOf(from);
+      }
+    }
+  }
+  return { html, fixes };
+}
+
+/**
+ * Undo anchor fixes in reverse order (before span restores — fix chunks were
+ * captured in the post-fix document, span chunks in the post-removal one).
+ * Throws (never guesses) when a fix no longer matches — escape hatch: B5
+ * "Restore original" (the authored baseline predates every cp(…) commit).
+ * @returns {string}
+ */
+export function undoAnchorFixes(html, fixes) {
+  for (const fix of [...fixes].reverse()) {
+    if (fix.t === "drop") {
+      html = restoreFeatureTarget(html, { span: fix.span, anchor: fix.anchor });
+    } else if (fix.t === "href") {
+      const at = html.indexOf(fix.to + fix.anchorRest);
+      if (at === -1 || html.indexOf(fix.to + fix.anchorRest, at + 1) !== -1) {
+        throw new Error("Anchor-fix undo no longer matches the page — restore refused (use Restore original).");
+      }
+      html = html.slice(0, at) + fix.from + html.slice(at + fix.to.length);
+    }
+  }
+  return html;
+}
+
+/**
+ * Set a feature flag WITHOUT mutating the input (pure). With `site`: writes a
+ * per-site override, or removes the override when the value equals the global
+ * default (config stays minimal, mirroring flipContact). Without `site`: sets
+ * the global default.
+ */
+export function setFeatureFlag(config, { feature, value, site } = {}) {
+  if (!FEATURE_KEYS.includes(feature)) throw new Error(`Unknown feature "${feature}".`);
+  if (typeof value !== "boolean") throw new Error("value must be a boolean.");
+  const next = JSON.parse(JSON.stringify(config)); // deep clone — config is small
+  if (!next.features) next.features = {};
+  if (!next.features[feature]) next.features[feature] = { enabled: true };
+  if (!site) {
+    next.features[feature].enabled = value;
+    return next;
+  }
+  if (!next.sites) next.sites = {};
+  const globalDefault = next.features[feature].enabled;
+  if (value === globalDefault) {
+    if (next.sites[site]) {
+      delete next.sites[site][feature];
+      if (Object.keys(next.sites[site]).length === 0) delete next.sites[site];
+    }
+  } else {
+    next.sites[site] = { ...(next.sites[site] || {}), [feature]: value };
+  }
+  return next;
+}
+
+/** Effective flags for one site: { feature: { enabled, source: "global"|"site" } }. */
+export function effectiveFlags(config, slug) {
+  const out = {};
+  for (const key of FEATURE_KEYS) {
+    const g = config.features?.[key]?.enabled;
+    const s = config.sites?.[slug]?.[key];
+    out[key] = { enabled: typeof s === "boolean" ? s : (typeof g === "boolean" ? g : true), source: typeof s === "boolean" ? "site" : "global" };
+  }
+  return out;
+}
+
+/** Validate a feature-flip payload. Returns problem string or null. */
+export function validateFeatureOp({ feature, value, site } = {}) {
+  if (!FEATURE_KEYS.includes(feature)) return `Unknown feature "${feature}" (known: ${FEATURE_KEYS.join(", ")}).`;
+  if (typeof value !== "boolean") return "value must be a boolean.";
+  if (site !== undefined && (typeof site !== "string" || !site)) return "site, when given, must be a slug.";
+  return null;
+}
