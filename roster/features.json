@@ -28,7 +28,8 @@
   },
   "sites": {
     "shreya-tyagi": {
-      "faq": false
+      "faq": false,
+      "crisisNote": false
     }
   }
 }

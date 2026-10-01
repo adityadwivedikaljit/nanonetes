@@ -13,6 +13,11 @@
           "alias": "visit"
         }
       }
+    },
+    {
+      "feature": "crisisNote",
+      "span": "<div class=\"crisis-card\">\n          <h4>If tonight is hard</h4>\n          <p>Tele-MANAS <a href=\"tel:14416\">14416</a> · Kiran <a href=\"tel:18005990019\">1800-599-0019</a> · iCall <a href=\"tel:9152987821\">915-298-7821</a></p>\n        </div>\n      ",
+      "anchor": "</aside>\n    </div>\n  </section>\n</main>\n\n<footer class=\"site-footer\">\n  <div class=\"wrap footer-inner\">\n    <p>Built fo"
     }
   ],
   "fixes": [
