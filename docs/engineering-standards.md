@@ -188,10 +188,14 @@ sweeps 256px — a red there means the block is missing or wrong.
    chat (harness hard-block, verbatim error on record). Independent sessions are
    the CEO's New-task click, one per stage.
 8. **Commit-per-reply + context duty:** one completing reply = one commit. After
-   every commit, overwrite the master context file at the workspace root —
-   `context.md`, ONE file, rewritten in place every commit, new commit hash
-   stamped in its header line — so any agent or chat has a true snapshot. History
-   lives in git, never in file copies.
+   every commit, APPEND to the master context file at the workspace root —
+   `context.md` is STRICTLY APPEND-ONLY (CEO ruling 2026-10-01, superseding the
+   earlier overwrite-in-place rule): never overwrite, never delete, never edit
+   existing text. Updates are NEW dated sections at the end of the file; stale
+   claims they correct get a one-line `SUPERSEDED <date> — see §<new>` pointer so
+   no agent trusts a dead line. Newest dated section wins. (Amended after B5: the
+   old rule coexisted with a false "COMPLETE" block, and the file is untracked by
+   git — overwrites there destroyed history instead of preserving it.)
 9. **Personas of record:** `alexandria.md` (CTO identity) and `Qaynat/`
    (consultant persona + CEO care protocol + Qwen task prompts) at the workspace
    root. The LinkedIn briefs (Meera, Kavya) are standalone — unrelated to the
