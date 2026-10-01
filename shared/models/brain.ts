@@ -1,0 +1,207 @@
+// shared/models/brain.ts — the atlas domain: regions, structures, views.
+// Sources of truth: public/assets/brain/data/regions.json (Mai et al. 4th ed.
+// mapping) and structures.json (the 919-entry index; the file's ROOT is the
+// items array). Bounds law: these are curated data files with no production
+// validator, so the model type-checks and enum-checks but invents NO length
+// limits — a limit that doesn't mirror a real validator is a lie that real
+// data will break (meta.cortex proved it on day one).
+// Known data law of record: 87/109 regions.json normals are near-zero
+// (Vidya, context §14-of-record) — the model types the field; the FIX belongs
+// in the Python build pipeline, not here.
+
+import {
+  ParseError,
+  finiteOf,
+  nullString,
+  arrayOf,
+  reqArray,
+  reqBool,
+  reqEnumOf,
+  reqObj,
+  reqString,
+  stringOf,
+} from "../parse.ts";
+
+export const BRAIN_SIDES = ["M", "L", "R"] as const;
+export type BrainSide = (typeof BRAIN_SIDES)[number];
+
+export const BRAIN_REGION_KINDS = ["surface", "area", "sulcus", "internal"] as const;
+export type BrainRegionKind = (typeof BRAIN_REGION_KINDS)[number];
+
+export const ATLAS_VIEW_NAMES = [
+  "hero",
+  "front",
+  "left",
+  "right",
+  "top",
+  "back",
+  "ghost",
+] as const;
+export type AtlasViewName = (typeof ATLAS_VIEW_NAMES)[number];
+
+/** A 3D point, parsed from the JSON [x, y, z] triple. */
+export interface Vec3 {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+}
+
+function vec3(x: unknown, what: string): Vec3 {
+  if (!Array.isArray(x) || x.length !== 3) {
+    throw new ParseError(`${what}: expected [x, y, z]`);
+  }
+  return {
+    x: finiteOf(x[0], `${what}[0]`),
+    y: finiteOf(x[1], `${what}[1]`),
+    z: finiteOf(x[2], `${what}[2]`),
+  };
+}
+
+export function vec3ToJson(v: Vec3): readonly [number, number, number] {
+  return [v.x, v.y, v.z];
+}
+
+export interface BrainLobe {
+  readonly key: string;
+  readonly label: string;
+  readonly color: string;
+  readonly desc: string;
+}
+
+export interface BrainRegion {
+  readonly id: string;
+  readonly name: string;
+  readonly abbr: string;
+  readonly side: BrainSide;
+  readonly kind: BrainRegionKind;
+  /** Lobe key (lobes[].key). */
+  readonly lobe: string;
+  /** GLB mesh name, or a functional note when the region has no mesh. */
+  readonly node: string;
+  readonly pos: Vec3;
+  readonly normal: Vec3;
+  readonly mni: Vec3;
+  /** Atlas page references (Mai et al.). */
+  readonly pages: string;
+  readonly desc: string;
+}
+
+export interface BrainNode {
+  /** GLB mesh name (the name-keyed law — gltfpack must never strip these). */
+  readonly name: string;
+  readonly color: string;
+  readonly opacity: number;
+  readonly roughness: number;
+  readonly ghost: boolean;
+  readonly desc: string;
+}
+
+export interface AtlasPose {
+  readonly pos: Vec3;
+  readonly target: Vec3;
+}
+
+export interface AtlasMeta {
+  readonly scale: number;
+  readonly cortex: string;
+  readonly structures: string;
+  readonly axis: string;
+}
+
+export interface AtlasData {
+  readonly meta: AtlasMeta;
+  readonly lobes: readonly BrainLobe[];
+  readonly regions: readonly BrainRegion[];
+  readonly nodes: readonly BrainNode[];
+  readonly views: ReadonlyMap<AtlasViewName, AtlasPose>;
+}
+
+export function brainRegionFromRaw(x: unknown): BrainRegion {
+  const o = reqObj(x, "region");
+  return {
+    id: reqString(o, "id"),
+    name: reqString(o, "name"),
+    abbr: reqString(o, "abbr"),
+    side: reqEnumOf(o, "side", BRAIN_SIDES),
+    kind: reqEnumOf(o, "kind", BRAIN_REGION_KINDS),
+    lobe: reqString(o, "lobe"),
+    node: reqString(o, "node"),
+    pos: vec3(o["pos"], "pos"),
+    normal: vec3(o["normal"], "normal"),
+    mni: vec3(o["mni"], "mni"),
+    pages: nullString(o, "pages") ?? "",
+    desc: nullString(o, "desc") ?? "",
+  };
+}
+
+/** Parse the whole regions.json document. */
+export function atlasDataFromRaw(x: unknown): AtlasData {
+  const o = reqObj(x, "regions.json");
+  const meta = reqObj(o["meta"], "meta");
+  const viewsRaw = reqObj(o["views"], "views");
+  const views = new Map<AtlasViewName, AtlasPose>();
+  for (const name of ATLAS_VIEW_NAMES) {
+    const pose = viewsRaw[name];
+    if (pose === undefined) continue;
+    const p = reqObj(pose, `views.${name}`);
+    views.set(name, { pos: vec3(p["pos"], "pos"), target: vec3(p["target"], "target") });
+  }
+  return {
+    meta: {
+      scale: finiteOf(meta["scale"], "meta.scale"),
+      cortex: stringOf(meta["cortex"], "meta.cortex"),
+      structures: stringOf(meta["structures"], "meta.structures"),
+      axis: stringOf(meta["axis"], "meta.axis"),
+    },
+    lobes: reqArray(o, "lobes").map((l) => {
+      const lo = reqObj(l, "lobe");
+      return {
+        key: reqString(lo, "key"),
+        label: reqString(lo, "label"),
+        color: reqString(lo, "color"),
+        desc: reqString(lo, "desc"),
+      };
+    }),
+    regions: reqArray(o, "regions").map(brainRegionFromRaw),
+    nodes: reqArray(o, "nodes").map((n) => {
+      const no = reqObj(n, "node");
+      return {
+        name: reqString(no, "name"),
+        color: reqString(no, "color"),
+        opacity: finiteOf(no["opacity"], "opacity"),
+        roughness: finiteOf(no["roughness"], "roughness"),
+        ghost: reqBool(no, "ghost"),
+        desc: reqString(no, "desc"),
+      };
+    }),
+    views,
+  };
+}
+
+// ---- structures.json — the 919-entry full index (root IS the array) ----
+
+export interface BrainStructure {
+  readonly name: string;
+  readonly abbr: string;
+  readonly category: string;
+  /** Atlas page refs, often "". */
+  readonly pages: string;
+}
+
+export function brainStructureFromRaw(x: unknown): BrainStructure {
+  const o = reqObj(x, "structure");
+  return {
+    name: reqString(o, "name"),
+    abbr: nullString(o, "abbr") ?? "",
+    category: reqString(o, "category"),
+    pages: nullString(o, "pages") ?? "",
+  };
+}
+
+export interface StructureIndex {
+  readonly items: readonly BrainStructure[];
+}
+
+export function structureIndexFromRaw(x: unknown): StructureIndex {
+  return { items: arrayOf(x, "structures.json").map(brainStructureFromRaw) };
+}

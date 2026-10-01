@@ -23,6 +23,9 @@
     // a deploy — lint widens as each phase converts its files.
     "check": "deno check scripts/ shared/",
     "lint": "deno lint scripts/dev-server.ts scripts/aside-dev.ts scripts/dns-cname.ts shared/",
+    // Phase 1 model battery: pure round-trips (zero permissions) + the
+    // real-data pass (roster, features, registry, ocean, atlas) as drift canaries
+    "test-models": "deno test --allow-read=roster,public/assets/brain/data shared/",
 
     // regenerate router map + brand roster from roster/sites.json
     "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.mjs",

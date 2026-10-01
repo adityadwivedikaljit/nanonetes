@@ -21,8 +21,11 @@ echo "== pre-deploy gates =="
 # --- gate 0: type safety (Total Type Safety law, standards §11) ---
 # Static, side-effect-free, fast — fails in seconds BEFORE any server/browser
 # spin-up, so a red type gate never burns the heavier machinery's cost.
-echo "-- gate: typecheck (deno check + deno lint) --"
-if deno task check && deno task lint; then
+# check: compile-time laws. lint: style laws. test-models: the shared model
+# battery incl. real-data drift canaries (33 sites / 197 sections / 303 leads
+# / 109 regions / 919 structures).
+echo "-- gate: typecheck (deno check + deno lint + models) --"
+if deno task check && deno task lint && deno task test-models; then
   echo "typecheck: GREEN"
 else
   echo "typecheck: RED — DEPLOY REFUSED"
