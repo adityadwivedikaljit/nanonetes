@@ -195,7 +195,10 @@ sweeps 256px — a red there means the block is missing or wrong.
    claims they correct get a one-line `SUPERSEDED <date> — see §<new>` pointer so
    no agent trusts a dead line. Newest dated section wins. Sole in-place exception:
    the top commit-id line, updated (only that line) to stamp the current nanonetes
-   HEAD after each commit. (Amended after B5: the
+   HEAD after each commit. Report law (same ruling): every agent's final report
+   is `reports/<NNN>_<agent>_<commithash>.md` — sequential NNN, the nanonetes
+   HEAD at report time; no descriptive filenames. Reports so far: 000_subAlexandria,
+   001_ishita; next: 002_diya, then 003_nisha. (Amended after B5: the
    old rule coexisted with a false "COMPLETE" block, and the file is untracked by
    git — overwrites there destroyed history instead of preserving it.)
 9. **Personas of record:** `alexandria.md` (CTO identity) at the workspace root.
