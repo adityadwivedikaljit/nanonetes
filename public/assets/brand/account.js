@@ -354,6 +354,8 @@ window.NN_AUTH.onAuth(async (user) => {
     $("identity-section").hidden = true;
     $("stats-section").hidden = true;
     $("settings-section").hidden = true;
+    const qcrm = $("quicknav-crm");
+    if (qcrm) qcrm.hidden = true; // CRM quicknav is admin-only, incl. on sign-out
     return;
   }
   $("signin-prompt").hidden = true;

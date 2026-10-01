@@ -38,11 +38,30 @@ function friendly(error) {
   return FRIENDLY[error && error.code] || (error && error.message) || "Sign-in failed.";
 }
 
+/* CRM lives in the site nav for admins ONLY — and the nav is NOT re-rendered
+   on auth changes, so the link must be removed just as deliberately as it is
+   added (otherwise it lingers after sign-out or an account switch). */
+function syncNavCrm(show) {
+  const nav = document.getElementById("site-nav");
+  if (!nav) return;
+  const existing = nav.querySelector("a[data-crm]");
+  if (show && !existing) {
+    const crmNav = document.createElement("a");
+    crmNav.href = "https://crm.nanonetes.com/";
+    crmNav.textContent = "CRM";
+    crmNav.dataset.crm = "1";
+    nav.appendChild(crmNav);
+  } else if (!show && existing) {
+    existing.remove();
+  }
+}
+
 function slotRender(user) {
   const slot = document.getElementById("auth-slot");
   if (!slot) return;
   if (!user) {
     slot.innerHTML = "";
+    syncNavCrm(false);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "auth-signin";
@@ -72,6 +91,7 @@ function slotRender(user) {
   menu.className = "auth-menu";
   menu.setAttribute("role", "menu");
   if (adminClaim) {
+    // CEO menu: CRM + master surfaces for claim-holders only
     const dash = document.createElement("a");
     dash.setAttribute("role", "menuitem");
     dash.href = "/master-dashboard/";
@@ -95,21 +115,15 @@ function slotRender(user) {
   menu.appendChild(settingsLink);
 
   if (adminClaim) {
-    // CEO menu: CRM surface for claim-holders
+    // CEO-only: CRM in the dropdown and in the site nav (syncNavCrm also
+    // removes it when the claim is gone — sign-out or account switch)
     const crmLink = document.createElement("a");
     crmLink.setAttribute("role", "menuitem");
     crmLink.href = "https://crm.nanonetes.com/";
     crmLink.textContent = "CRM";
     menu.appendChild(crmLink);
-    const nav = document.getElementById("site-nav");
-    if (nav && !nav.querySelector('a[href*="crm.nanonetes.com"]') && !nav.querySelector("a[data-crm]")) {
-      const crmNav = document.createElement("a");
-      crmNav.href = "https://crm.nanonetes.com/";
-      crmNav.textContent = "CRM";
-      crmNav.dataset.crm = "1";
-      nav.appendChild(crmNav);
-    }
   }
+  syncNavCrm(!!adminClaim);
 
 
   const out = document.createElement("button");
