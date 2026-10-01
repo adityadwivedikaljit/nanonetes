@@ -141,7 +141,7 @@ for (const slug of targets) {
 
     if (next === html) {
       unchanged++;
-      console.log(`  ok    ${label} unchanged (${disabled.length ? "off: " + disabled.join(",") : "authored"})`);
+      console.log(`  ok    ${label} unchanged (${live.length ? "off: " + live.join(",") : "authored"})`);
       continue;
     }
     writeFileSync(file, next);

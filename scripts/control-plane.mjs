@@ -20,7 +20,7 @@ import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData } from "./lib/control-plane-lib.mjs";
+import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS } from "./lib/control-plane-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require_ = createRequire(join(root, "..", "tools-firebase", "package.json"));
@@ -33,6 +33,7 @@ if (!getApps().length) {
 
 const PORT = 8788;
 const CONTACT = join(root, "roster", "contact-test.json");
+const FEATURES = join(root, "roster", "features.json");
 const exec = promisify(execFile);
 
 const send = (res, status, body, extra = {}) => {
@@ -351,6 +352,63 @@ const server = http.createServer(async (req, res) => {
       await run("git", ["add", relPath]);
       await run("git", ["commit", "-q", "-m", `cp(restore): ${slug} — restored to authored state (byte-identical)`]);
       return send(res, 200, { ok: true, restored: true, authoredCommit: authored[0].slice(0, 10), note: "Restored byte-identical to the authored baseline." });
+    }
+
+    // B6 — Feature switchboard. config flips auto-commit (cp(feature) …) and
+    // re-run the injector so the page state always matches the config.
+    if (req.method === "GET" && url.pathname === "/api/features") {
+      const config = JSON.parse(readFileSync(FEATURES, "utf8"));
+      return send(res, 200, {
+        features: Object.fromEntries(FEATURE_KEYS.map((k) => [k, {
+          enabled: config.features?.[k]?.enabled ?? true,
+          doc: config.features?.[k]?._doc || "",
+        }])),
+        sites: config.sites || {},
+      });
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/features") {
+      // global default flip + fleet-wide re-inject (mirror of revert-all UX)
+      const body = await json(req);
+      const problem = validateFeatureOp(body);
+      if (problem) throw { status: 400, message: problem };
+      const config = JSON.parse(readFileSync(FEATURES, "utf8"));
+      const next = setFeatureFlag(config, { feature: body.feature, value: body.value });
+      writeFileSync(FEATURES, JSON.stringify(next, null, 2) + "\n");
+      const out = await run("node", ["scripts/inject-features.mjs"]);
+      await run("git", ["add", "roster/features.json", "roster/features-stash", "public/therapists"]);
+      await run("git", ["commit", "-q", "-m", `cp(feature): global — ${body.feature} ${body.value ? "ON" : "OFF"}`]).catch(() => {});
+      return send(res, 200, { ok: true, scope: "global", output: out.split("\n").slice(-4) });
+    }
+
+    if (req.method === "GET" && url.pathname.startsWith("/api/features/") && url.pathname.split("/").length === 4) {
+      const slug = url.pathname.split("/")[3];
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      const config = JSON.parse(readFileSync(FEATURES, "utf8"));
+      let removed = [];
+      try {
+        const stash = JSON.parse(readFileSync(join(root, "roster", "features-stash", slug + ".json"), "utf8"));
+        removed = [...new Set(stash.removals.map((r) => r.feature))];
+      } catch {}
+      return send(res, 200, { slug, flags: effectiveFlags(config, slug), removed });
+    }
+
+    if (req.method === "POST" && url.pathname.startsWith("/api/features/") && url.pathname.split("/").length === 4) {
+      const slug = url.pathname.split("/")[3];
+      const body = await json(req);
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      const problem = validateFeatureOp({ ...body, site: slug });
+      if (problem) throw { status: 400, message: problem };
+      const config = JSON.parse(readFileSync(FEATURES, "utf8"));
+      const next = setFeatureFlag(config, { feature: body.feature, value: body.value, site: slug });
+      writeFileSync(FEATURES, JSON.stringify(next, null, 2) + "\n");
+      const out = await run("node", ["scripts/inject-features.mjs", slug]);
+      if (out.includes("FAIL")) throw { status: 500, message: "injector failed: " + out.split("\n").filter((l) => l.includes("FAIL"))[0] };
+      await run("git", ["add", "roster/features.json", "roster/features-stash", `public/therapists/${slug}`]);
+      await run("git", ["commit", "-q", "-m", `cp(feature): ${slug} — ${body.feature} ${body.value ? "ON" : "OFF"}`]).catch(() => {});
+      return send(res, 200, { ok: true, slug, feature: body.feature, value: body.value, output: out.split("\n").slice(-3) });
     }
 
     return send(res, 404, { error: "unknown control-plane route" });

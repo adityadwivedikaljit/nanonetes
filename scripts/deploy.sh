@@ -23,6 +23,14 @@ if command -v deno >/dev/null 2>&1; then
 else
   node scripts/inject-contact-layer.mjs
 fi
+# Stamp the feature switchboard (roster/features.json). Sites at default
+# config are untouched (byte-identical to authored); disabled features are
+# removed + stashed so the flip back is byte-exact (B6).
+if command -v deno >/dev/null 2>&1; then
+  deno task features
+else
+  node scripts/inject-features.mjs
+fi
 # A8 deploy gate (CEO rule): quality gates must be green before shipping.
 # SKIP_GATES=1 bypasses — emergency only, logged loudly.
 if [ "${SKIP_GATES:-0}" = "1" ]; then

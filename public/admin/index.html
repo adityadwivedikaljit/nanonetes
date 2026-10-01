@@ -203,6 +203,32 @@
     </div>
   </dialog>
 
+  <section class="admin-section" id="features-section" hidden aria-labelledby="features-heading">
+    <h2 id="features-heading">Feature switchboard</h2>
+    <p class="admin-note">Turn features on or off per site (item 20). OFF removes the feature's markup from the page —
+    the removed bytes are stashed and restored verbatim on re-enable, so ON always returns the site byte-identical to
+    its authored state. The test-contact toggle lives in the site control plane card above; this board links to it and
+    does not duplicate it. Every flip auto-commits (<code>cp(feature) …</code>) — deploy to publish.</p>
+    <div class="admin-inline-form">
+      <select class="admin-field" id="features-site-select" aria-label="Select site"></select>
+      <output class="admin-empty" id="features-count"></output>
+    </div>
+    <ul class="admin-list" id="features-list"></ul>
+    <h3 class="pipeline-sub">Global defaults</h3>
+    <p class="admin-note">The fleet-wide default for each feature. Per-site overrides beat these; flipping a global
+    default re-stamps every site (confirm first).</p>
+    <ul class="admin-list" id="features-global-list"></ul>
+  </section>
+
+  <dialog class="auth-dialog" id="features-off-dialog" aria-labelledby="features-off-title">
+    <h2 class="auth-title" id="features-off-title">Turn feature off?</h2>
+    <p class="admin-note" id="features-off-note"></p>
+    <div class="admin-inline-form" style="margin-top:10px">
+      <button class="btn solid" id="features-confirm-off" type="button">Turn off</button>
+      <button class="btn ghost" id="features-cancel-off" type="button">Cancel</button>
+    </div>
+  </dialog>
+
   <dialog class="auth-dialog" id="cp-editor" aria-labelledby="cp-editor-title">
     <h2 class="auth-title" id="cp-editor-title">Edit page</h2>
     <textarea id="cp-editor-text" class="cp-editor-text" spellcheck="false" aria-label="Page HTML"></textarea>

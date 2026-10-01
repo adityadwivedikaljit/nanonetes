@@ -412,3 +412,179 @@
     say("auth.js never initialized — sign-in state unknown.", "error");
   })();
 })();
+
+// =============================================================================
+// B6 — Feature switchboard (per-site feature on/off, item 20)
+// =============================================================================
+
+(function initFeatureSwitchboard() {
+  const CP = "http://127.0.0.1:8788";
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  // Honest API helper (B5 law): non-2xx THROWS with the server's message.
+  async function api(path, { method = "GET", body } = {}) {
+    const token = await window.NN_AUTH.user.getIdToken();
+    const res = await fetch(CP + path, {
+      method,
+      credentials: "omit",
+      headers: {
+        authorization: "Bearer " + token,
+        ...(body !== undefined ? { "content-type": "application/json" } : {}),
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || "Control-plane request failed."), { status: res.status });
+    return data;
+  }
+
+  function say(message, tone = "ok") {
+    const out = $("features-count");
+    if (out) {
+      out.textContent = message;
+      out.dataset.tone = tone;
+    }
+  }
+
+  let featureDocs = {}; // key → doc line, from GET /api/features
+
+  async function loadSites() {
+    const data = await api("/api/sites");
+    const select = $("features-site-select");
+    select.replaceChildren();
+    for (const s of data.sites) {
+      const opt = el("option", "", `${s.name} (${s.slug})`);
+      opt.value = s.slug;
+      select.appendChild(opt);
+    }
+    $("features-section").hidden = false;
+    if (select.value) await loadSiteFlags(select.value);
+  }
+
+  function flagRow({ name, doc, enabled, source, onToggle }) {
+    const li = el("li", "admin-row");
+    const label = el("strong", null, name);
+    label.title = doc || "";
+    li.append(label);
+    const state = el("span", "admin-tag", enabled ? "on" : "OFF");
+    state.dataset.kind = enabled ? "live" : "test";
+    li.append(state);
+    if (source === "site") li.append(el("span", "admin-tag", "site override"));
+    else li.append(el("span", "admin-tag", "global default"));
+    li.append(el("span", "admin-spacer"));
+    const btn = enabled ? el("button", "btn ghost", "Turn off") : el("button", "btn solid", "Turn on");
+    btn.type = "button";
+    btn.addEventListener("click", onToggle);
+    li.append(btn);
+    return li;
+  }
+
+  async function loadSiteFlags(slug) {
+    const data = await api(`/api/features/${slug}`);
+    const list = $("features-list");
+    list.replaceChildren();
+    const off = Object.entries(data.flags).filter(([, f]) => !f.enabled);
+    say(`${slug}: ${Object.keys(data.flags).length - off.length} on · ${off.length} off${data.removed.length ? " · removed: " + data.removed.join(", ") : ""}`);
+
+    for (const key of Object.keys(data.flags)) {
+      const f = data.flags[key];
+      list.append(flagRow({
+        name: key,
+        doc: featureDocs[key] || "",
+        enabled: f.enabled,
+        source: f.source,
+        onToggle: async () => {
+          if (f.enabled) {
+            const dlg = $("features-off-dialog");
+            $("features-off-note").textContent = `${key} on ${slug}: ${featureDocs[key] || ""} The feature's markup is removed from the page; turning it back on restores the exact bytes.`;
+            $("features-confirm-off").onclick = async () => {
+              try {
+                await api(`/api/features/${slug}`, { method: "POST", body: { feature: key, value: false } });
+                say(`${key} is OFF on ${slug} — committed. Deploy to publish.`);
+              } catch (err) { say(`Flip failed: ${err.message}`, "error"); }
+              dlg.close();
+              loadSiteFlags(slug);
+            };
+            $("features-cancel-off").onclick = () => dlg.close();
+            dlg.showModal();
+          } else {
+            try {
+              await api(`/api/features/${slug}`, { method: "POST", body: { feature: key, value: true } });
+              say(`${key} is back ON on ${slug} — site byte-identical to authored. Deploy to publish.`);
+            } catch (err) { say(`Flip failed: ${err.message}`, "error"); }
+            loadSiteFlags(slug);
+          }
+        },
+      }));
+    }
+    // testContact: linked, never duplicated (one concern, one source of truth)
+    const li = el("li", "admin-row");
+    li.append(el("strong", null, "testContact"));
+    li.append(el("span", "admin-tag", "linked"));
+    li.append(el("span", "", "toggled from the “Site control plane” card above — see roster/contact-test.json"));
+    list.append(li);
+  }
+
+  async function loadGlobal() {
+    const data = await api("/api/features");
+    featureDocs = Object.fromEntries(Object.entries(data.features).map(([k, v]) => [k, v.doc]));
+    const list = $("features-global-list");
+    list.replaceChildren();
+    for (const [key, f] of Object.entries(data.features)) {
+      list.append(flagRow({
+        name: key,
+        doc: f.doc,
+        enabled: f.enabled,
+        source: "global",
+        onToggle: async () => {
+          const b = $(`features-global-btn-${key}`) || null;
+          // armed two-click confirm (revert-all pattern) — global flips re-stamp the fleet
+          if (b && b.dataset.armed !== "yes") {
+            b.dataset.armed = "yes";
+            b.textContent = "Confirm fleet flip";
+            setTimeout(() => { delete b.dataset.armed; b.textContent = f.enabled ? "Turn off" : "Turn on"; }, 4000);
+            return;
+          }
+          if (b) { delete b.dataset.armed; b.textContent = f.enabled ? "Turn off" : "Turn on"; }
+          try {
+            await api("/api/features", { method: "POST", body: { feature: key, value: !f.enabled } });
+            say(`Global default ${key} → ${!f.enabled ? "OFF" : "ON"} — fleet re-stamped. Deploy to publish.`);
+          } catch (err) { say(`Global flip failed: ${err.message}`, "error"); }
+          loadGlobal();
+        },
+      }));
+      const row = list.lastChild;
+      const btn = row.querySelector("button");
+      btn.id = `features-global-btn-${key}`;
+    }
+  }
+
+  $("features-site-select").addEventListener("change", () => loadSiteFlags($("features-site-select").value));
+
+  let sitesLoaded = false;
+  const onReady = async (user) => {
+    if (!user || !window.NN_AUTH.isAdmin()) return;
+    if (sitesLoaded) return;
+    sitesLoaded = true;
+    try {
+      await loadGlobal();
+      await loadSites();
+    } catch (e) {
+      sitesLoaded = false;
+      say("Control plane unreachable — is `node scripts/control-plane.mjs` running?", "error");
+    }
+  };
+  let waited = 0;
+  (function waitAuth() {
+    if (window.NN_AUTH && typeof window.NN_AUTH.onAuth === "function") return window.NN_AUTH.onAuth(onReady);
+    if ((waited += 200) < 15000) return setTimeout(waitAuth, 200);
+    say("auth.js never initialized — sign-in state unknown.", "error");
+  })();
+})();
