@@ -1,0 +1,50 @@
+{
+  "_doc": "B6 feature stash for rachna-khanna-singh — removed spans + reinsertion anchors, written by scripts/inject-features.mjs. The site file is the truth; this file is the way back. Escape hatch if anchors ever stop matching: the B5 Restore-original endpoint (the authored baseline predates every cp(…) commit).",
+  "removals": [
+    {
+      "feature": "booking",
+      "span": "<a href=\"https://wa.me/919810021945?text=Namaste%20Dr.%20Singh%20-%20I%20would%20like%20to%20book%20a%20session.\">Message on WhatsApp</a>\n      ",
+      "anchor": "<a href=\"tel:+919810021945\">+91 98100 21945</a>\n      <a href=\"mailto:rachnaksingh1@gmail.com\">rachnaksingh1@gmail.com</",
+      "removed": {
+        "id": null,
+        "alias": null,
+        "fallback": {
+          "id": "practitioner",
+          "alias": null
+        }
+      }
+    },
+    {
+      "feature": "booking",
+      "span": "<a href=\"tel:+919810021945\">+91 98100 21945</a>\n      ",
+      "anchor": "<a href=\"mailto:rachnaksingh1@gmail.com\">rachnaksingh1@gmail.com</a>\n    </address>\n    <p class=\"rail-elsewhere\">Her pr",
+      "removed": {
+        "id": null,
+        "alias": null,
+        "fallback": {
+          "id": "practitioner",
+          "alias": null
+        }
+      }
+    },
+    {
+      "feature": "booking",
+      "span": "<a href=\"mailto:rachnaksingh1@gmail.com\">rachnaksingh1@gmail.com</a>\n    ",
+      "anchor": "</address>\n    <p class=\"rail-elsewhere\">Her practice online:\n    <a href=\"http://www.themindandwellness.com/\" rel=\"noop",
+      "removed": {
+        "id": null,
+        "alias": null,
+        "fallback": {
+          "id": "practitioner",
+          "alias": null
+        }
+      }
+    },
+    {
+      "feature": "booking",
+      "span": "<div class=\"begin-actions\">\n        <a class=\"action-whatsapp\" href=\"https://wa.me/919810021945?text=Namaste%20Dr.%20Singh%20-%20I%20would%20like%20to%20book%20a%20session.\">Book a session on WhatsApp</a>\n        <a class=\"action-secondary\" href=\"mailto:rachnaksingh1@gmail.com\">or write: rachnaksingh1@gmail.com</a>\n        <a class=\"action-secondary\" href=\"tel:+919810021945\">or call: +91 98100 21945</a>\n      </div>\n    ",
+      "anchor": "</section>\n\n    <aside class=\"crisis-note\" aria-label=\"Crisis support\">\n      <p><strong>If tonight is hard:</strong> th"
+    }
+  ],
+  "fixes": []
+}
