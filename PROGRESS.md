@@ -744,6 +744,12 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   (services+fees combined — B5's per-section editor is the surgical tool);
   inert flags (testimonialsSlot fleet-wide, blogLink 0/33) stamp nothing;
   no aside-fleet coupling; no new dependencies.
+- DEPLOYED 2026-10-01 through green pre-deploy gates (auth-e2e flaked twice on
+  the profiled Chrome's slow firebase-module race, green on rerun per the flake
+  protocol — three different single assertions across three reds, zero on the
+  shipping run); wrangler shipped, nanonetes.pages.dev verified: switchboard
+  card live, control-plane.js B6 IIFE live, shreya-tyagi authored + contact
+  block only (no NN-FEATURES at defaults), booking/faq intact. Pushed origin/main.
 - Note: an unexplained external reversion wiped the uncommitted B6 lib section
   mid-session (file back to HEAD, no git ref of the loss); rebuilt in full and
   committed immediately after — commit-early discipline re-earned.
