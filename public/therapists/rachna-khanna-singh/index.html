@@ -266,7 +266,10 @@
       <li><span class="fact-label">Hours</span><br>By appointment</li>
     </ul>
     <address class="rail-contact">
-      </address>
+      <a href="https://wa.me/919810021945?text=Namaste%20Dr.%20Singh%20-%20I%20would%20like%20to%20book%20a%20session.">Message on WhatsApp</a>
+      <a href="tel:+919810021945">+91 98100 21945</a>
+      <a href="mailto:rachnaksingh1@gmail.com">rachnaksingh1@gmail.com</a>
+    </address>
     <p class="rail-elsewhere">Her practice online:
     <a href="http://www.themindandwellness.com/" rel="noopener">themindandwellness.com</a></p>
   </aside>
@@ -356,7 +359,12 @@
       <h2 id="begin-h">Write one line. The studio replies.</h2>
       <p>Say your name and what brings you. WhatsApp opens with your words already
       written; the studio replies to arrange a time.</p>
-      </section>
+      <div class="begin-actions">
+        <a class="action-whatsapp" href="https://wa.me/919810021945?text=Namaste%20Dr.%20Singh%20-%20I%20would%20like%20to%20book%20a%20session.">Book a session on WhatsApp</a>
+        <a class="action-secondary" href="mailto:rachnaksingh1@gmail.com">or write: rachnaksingh1@gmail.com</a>
+        <a class="action-secondary" href="tel:+919810021945">or call: +91 98100 21945</a>
+      </div>
+    </section>
 
     <aside class="crisis-note" aria-label="Crisis support">
       <p><strong>If tonight is hard:</strong> this page is not the fastest help in a crisis.
@@ -460,34 +468,5 @@
 })();
 </script>
 <!--/NN-CONTACT-->
-<!--NN-FEATURES v1-->
-<script>window.NN_FEATURES={"v":1,"site":"rachna-khanna-singh","disabled":["booking"],"fallback":{}};</script>
-<script>
-/*
- * NN_FEATURES runtime — per-site feature switchboard (B6, item 20).
- * Inlined verbatim into a therapist site by scripts/inject-features.mjs,
- * ONLY when that site has ≥1 feature disabled (the block never ships on a
- * default-config site — authored markup stays byte-identical).
- *
- * Job: deep links (and stale in-page hashes) that name a removed view/section
- * are redirected to the fallback section recorded at removal time. No
- * listeners beyond hashchange; no DOM writes; no analytics.
- */
-(function () {
-  var cfg = window.NN_FEATURES;
-  if (!cfg || !cfg.fallback) return;
-  function fix() {
-    var id = (location.hash || "").slice(1);
-    var to = id && cfg.fallback[id];
-    if (!to) return;
-    try { history.replaceState(null, "", "#" + to); } catch (e) { return; }
-    // The SPA routers re-route on hashchange; replaceState does not fire it.
-    try { window.dispatchEvent(new HashChangeEvent("hashchange")); } catch (e) {}
-  }
-  window.addEventListener("hashchange", fix);
-  fix();
-})();
-</script>
-<!--/NN-FEATURES-->
 </body>
 </html>
