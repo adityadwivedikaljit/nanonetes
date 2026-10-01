@@ -428,3 +428,12 @@
 @media (prefers-reduced-motion: reduce) {
   .run-stage * { transition: none !important; }
 }
+
+/* ---------- embed mode (B7, item 21): mounted inside a practitioner site —
+   the host page provides the context, so the battery's own site chrome steps
+   aside. Same contract as the brain's ?embed=1 (nn-chrome.css .embed).
+   Param-gated: without ?embed=1 nothing here ever matches. ---------- */
+html.embed .site-head,
+html.embed .site-foot,
+html.embed .crumb { display: none; }
+html.embed body { padding: 0; }

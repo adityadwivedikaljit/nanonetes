@@ -27,6 +27,15 @@
 <link rel="stylesheet" href="/assets/battery/battery.css?v=@@V@@">
 </head>
 <body>
+<script>
+  /* embed mode: this page is mounted inside a practitioner site (B7 item 21) —
+     the parent page provides the context, so our site chrome steps aside
+     (battery.css .embed — same mechanism as the brain's ?embed=1) */
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.documentElement.classList.add("embed");
+    document.body.classList.add("embed");
+  }
+</script>
 
 <header class="site-head">
   <a class="wordmark" href="/">nanonetes</a>

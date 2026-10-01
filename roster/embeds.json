@@ -1,0 +1,286 @@
+{
+  "_doc": "Embeddable-tool catalog (B7, directive item 21) — the roster the admin console's embed picker offers for placement into practitioner-site sections. scripts/control-plane.mjs generates each site's placeholder block from a tool spec here (data-nn-* attributes; the page is the render-time source of truth, so this file is only needed at authoring time). EVERY src carries its headerless contract (?embed=1): the frame renders ONLY the tool — no nanonetes nav, no sign-in — never the full webpage. Sizing contract: data-nn-height is a CSS height the runtime applies to the frame — host pages stay overflow-clean because the wrapper is width:100%/max-width:100%/overflow:hidden and the frame is width:100%. Frames are cross-origin (apex origin inside a subdomain page), which is itself the style-isolation guarantee; sandbox tokens block top-navigation and unsolicited popups. src values are ABSOLUTE to the apex: the edge router rewrites every path on a therapist subdomain under /therapists/<slug>/, so relative /brain/ or /battery/ would 404 there. Runtime: public/assets/brand/nn-embed.js (canonical, inlined into the page by the control plane — same discipline as NN-CONTACT).",
+  "tools": {
+    "brain-atlas": {
+      "label": "Brain atlas (3D)",
+      "group": "Explore",
+      "src": "https://nanonetes.com/brain/?embed=1",
+      "height": "clamp(420px, 78svh, 860px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "The full 3D atlas, headerless (?embed=1 — the same mount nanonetes.com's hero uses). Drag to rotate, search 900+ structures. WebGL inside the frame."
+    },
+    "battery-stroop": {
+      "label": "Stroop",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#stroop",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-flanker": {
+      "label": "Eriksen flanker",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#flanker",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-gonogo": {
+      "label": "Go / No-Go",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#gonogo",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-stopsignal": {
+      "label": "Stop-signal task",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#stopsignal",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-switching": {
+      "label": "Task switching",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#switching",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-trailmaking": {
+      "label": "Trail making",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#trailmaking",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-sart": {
+      "label": "SART",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#sart",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-simon": {
+      "label": "Simon task",
+      "group": "Battery · Attention & cognitive control",
+      "src": "https://nanonetes.com/battery/?embed=1#simon",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-nback": {
+      "label": "N-back (1–3)",
+      "group": "Battery · Working memory & speed",
+      "src": "https://nanonetes.com/battery/?embed=1#nback",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-digitspan": {
+      "label": "Digit span, fwd / bwd",
+      "group": "Battery · Working memory & speed",
+      "src": "https://nanonetes.com/battery/?embed=1#digitspan",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-corsi": {
+      "label": "Corsi block tapping",
+      "group": "Battery · Working memory & speed",
+      "src": "https://nanonetes.com/battery/?embed=1#corsi",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-rt": {
+      "label": "Simple & choice RT",
+      "group": "Battery · Working memory & speed",
+      "src": "https://nanonetes.com/battery/?embed=1#rt",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-sdmt": {
+      "label": "Symbol–digit modalities",
+      "group": "Battery · Working memory & speed",
+      "src": "https://nanonetes.com/battery/?embed=1#sdmt",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-igt": {
+      "label": "Iowa gambling task",
+      "group": "Battery · Decision-making & risk",
+      "src": "https://nanonetes.com/battery/?embed=1#igt",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-ddt": {
+      "label": "Delay discounting",
+      "group": "Battery · Decision-making & risk",
+      "src": "https://nanonetes.com/battery/?embed=1#ddt",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-bart": {
+      "label": "Balloon analogue risk",
+      "group": "Battery · Decision-making & risk",
+      "src": "https://nanonetes.com/battery/?embed=1#bart",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-iat": {
+      "label": "Implicit association test",
+      "group": "Battery · Decision-making & risk",
+      "src": "https://nanonetes.com/battery/?embed=1#iat",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-phq9": {
+      "label": "PHQ-9",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#phq9",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-gad7": {
+      "label": "GAD-7",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#gad7",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-pss10": {
+      "label": "PSS-10",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#pss10",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-who5": {
+      "label": "WHO-5",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#who5",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-stai6": {
+      "label": "STAI-6",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#stai6",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-dass21": {
+      "label": "DASS-21",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#dass21",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-k10": {
+      "label": "K10",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#k10",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-audit": {
+      "label": "AUDIT",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#audit",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-swls": {
+      "label": "SWLS",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#swls",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-isi": {
+      "label": "ISI (sleep)",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#isi",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-grit": {
+      "label": "Grit scale",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#grit",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-ess": {
+      "label": "Epworth sleepiness",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#ess",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-aq10": {
+      "label": "AQ-10",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#aq10",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-rses": {
+      "label": "Rosenberg self-esteem",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#rses",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-brs": {
+      "label": "Brief resilience",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#brs",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "battery-pss4": {
+      "label": "PSS-4",
+      "group": "Battery · Self-report scales",
+      "src": "https://nanonetes.com/battery/?embed=1#pss4",
+      "height": "clamp(560px, 80svh, 780px)",
+      "sandbox": "allow-scripts allow-same-origin",
+      "_doc": "Battery instrument, deep link, HEADERLESS embed mode (?embed=1 strips the site chrome — no nanonetes nav, no sign-in; only the instrument renders in the frame). Results stay on nanonetes.com, never on the host site."
+    },
+    "form-link": {
+      "label": "Questionnaire form link",
+      "group": "Questionnaires & forms",
+      "srcTemplate": "https://nanonetes.com/f/{token}",
+      "param": "token",
+      "height": "clamp(640px, 85svh, 900px)",
+      "sandbox": "allow-scripts allow-same-origin allow-forms",
+      "_doc": "Renders one of the practitioner's own workspace forms inline (workspace → form → share link → paste token). The form page is a login-free shell by design. PHI law: only embed a link the owner minted for sharing — that mint IS the explicit flow. Revoking the link in the workspace un-embeds the content (frame shows the gone state)."
+    }
+  }
+}

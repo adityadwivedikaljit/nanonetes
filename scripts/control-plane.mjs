@@ -13,14 +13,14 @@
  * Do NOT expose this port beyond loopback. There is no other guardrail.
  */
 import http from "node:http";
-import { readdirSync } from "node:fs";
+import { readdirSync, existsSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS } from "./lib/control-plane-lib.mjs";
+import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS, embedsOnPage, applyEmbed, removeEmbed, validateEmbedOp, buildEmbedBlock, syncEmbedRuntime, sectionInnerEnd } from "./lib/control-plane-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require_ = createRequire(join(root, "..", "tools-firebase", "package.json"));
@@ -34,6 +34,8 @@ if (!getApps().length) {
 const PORT = 8788;
 const CONTACT = join(root, "roster", "contact-test.json");
 const FEATURES = join(root, "roster", "features.json");
+const EMBEDS = join(root, "roster", "embeds.json");
+const EMBED_RUNTIME = join(root, "public", "assets", "brand", "nn-embed.js");
 const exec = promisify(execFile);
 
 const send = (res, status, body, extra = {}) => {
@@ -57,6 +59,14 @@ function readLog(file) {
 const run = async (cmd, args, opts = {}) => {
   const { stdout } = await exec(cmd, args, { cwd: root, ...opts });
   return stdout.trim();
+};
+
+// git add that tolerates absent paths: roster/features-stash exists only while
+// some feature removal is live — on a clean tree `git add` on it hard-errors
+// and the flip would 500 (latent since B6; surfaces only when the dir is gone).
+const gitAdd = async (...paths) => {
+  const existing = paths.filter((p) => { try { return existsSync(join(root, p)); } catch { return false; } });
+  if (existing.length) await run("git", ["add", ...existing]);
 };
 
 async function requireAdmin(req) {
@@ -376,7 +386,7 @@ const server = http.createServer(async (req, res) => {
       const next = setFeatureFlag(config, { feature: body.feature, value: body.value });
       writeFileSync(FEATURES, JSON.stringify(next, null, 2) + "\n");
       const out = await run("node", ["scripts/inject-features.mjs"]);
-      await run("git", ["add", "roster/features.json", "roster/features-stash", "public/therapists"]);
+      await gitAdd("roster/features.json", "roster/features-stash", "public/therapists");
       await run("git", ["commit", "-q", "-m", `cp(feature): global — ${body.feature} ${body.value ? "ON" : "OFF"}`]).catch(() => {});
       return send(res, 200, { ok: true, scope: "global", output: out.split("\n").slice(-4) });
     }
@@ -406,9 +416,84 @@ const server = http.createServer(async (req, res) => {
       writeFileSync(FEATURES, JSON.stringify(next, null, 2) + "\n");
       const out = await run("node", ["scripts/inject-features.mjs", slug]);
       if (out.includes("FAIL")) throw { status: 500, message: "injector failed: " + out.split("\n").filter((l) => l.includes("FAIL"))[0] };
-      await run("git", ["add", "roster/features.json", "roster/features-stash", `public/therapists/${slug}`]);
+      await gitAdd("roster/features.json", "roster/features-stash", `public/therapists/${slug}`);
       await run("git", ["commit", "-q", "-m", `cp(feature): ${slug} — ${body.feature} ${body.value ? "ON" : "OFF"}`]).catch(() => {});
       return send(res, 200, { ok: true, slug, feature: body.feature, value: body.value, output: out.split("\n").slice(-3) });
+    }
+
+    // B7 — Tool embeds (item 21). Catalog + per-site apply/remove, admin-gated,
+    // auto-commit. Guards hold server-side: a hidden section (B5 markers) and a
+    // section currently removed by a B6 feature flag both refuse to host an embed.
+    if (req.method === "GET" && url.pathname === "/api/embeds") {
+      return send(res, 200, JSON.parse(readFileSync(EMBEDS, "utf8")));
+    }
+
+    if (req.method === "GET" && url.pathname.startsWith("/api/embeds/") && url.pathname.split("/").length === 4) {
+      const slug = url.pathname.split("/")[3];
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      const html = readFileSync(join(root, "public", "therapists", slug, "index.html"), "utf8");
+      const hidden = new Set(hiddenSectionIds(html));
+      let titles = {};
+      try {
+        const registry = JSON.parse(readFileSync(join(root, "roster", "sections-registry.json"), "utf8"));
+        titles = Object.fromEntries((registry.sites[slug]?.sections || []).map((s) => [s.id, s.title]));
+      } catch {}
+      return send(res, 200, {
+        slug,
+        embeds: embedsOnPage(html).map((e) => ({
+          ...e,
+          title: titles[e.sectionId] || null,
+          sectionHidden: hidden.has(e.sectionId),
+          mounted: sectionInnerEnd(html, e.sectionId) !== null,
+        })),
+      });
+    }
+
+    if (req.method === "POST" && url.pathname.startsWith("/api/embeds/") && url.pathname.split("/").length === 4) {
+      const slug = url.pathname.split("/")[3];
+      const body = await json(req);
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      const catalog = JSON.parse(readFileSync(EMBEDS, "utf8"));
+      const problem = validateEmbedOp(catalog, body);
+      if (problem) throw { status: 400, message: problem };
+
+      const file = join(root, "public", "therapists", slug, "index.html");
+      const html = readFileSync(file, "utf8");
+      if (hiddenSectionIds(html).includes(body.sectionId)) {
+        throw { status: 409, message: `Section ${body.sectionId} is hidden — show it before embedding into it.` };
+      }
+      if (sectionInnerEnd(html, body.sectionId) === null) {
+        throw { status: 404, message: `Section ${body.sectionId} is not on the page (wrong id, or its markup is currently removed by a feature flag).` };
+      }
+      const block = buildEmbedBlock(catalog.tools[body.tool], body);
+      const result = applyEmbed(html, { tool: body.tool, sectionId: body.sectionId, block });
+      if (!result) throw { status: 404, message: `Section ${body.sectionId} vanished mid-edit — nothing changed.` };
+      if (result.alreadyEmbedded) throw { status: 409, message: `${body.tool} is already embedded in ${body.sectionId}.` };
+
+      writeFileSync(file, syncEmbedRuntime(result.html, readFileSync(EMBED_RUNTIME, "utf8")));
+      await run("git", ["add", `public/therapists/${slug}/index.html`]);
+      await run("git", ["commit", "-q", "-m", `cp(embed): ${slug}#${body.sectionId} — ${body.tool} applied`]);
+      return send(res, 200, { ok: true, tool: body.tool, sectionId: body.sectionId });
+    }
+
+    if (req.method === "POST" && url.pathname.startsWith("/api/embeds/") && url.pathname.endsWith("/remove")) {
+      const slug = url.pathname.split("/")[3];
+      const body = await json(req);
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+      if (!roster.therapists.some((t) => t.slug === slug)) throw { status: 400, message: "Unknown slug." };
+      if (typeof body.tool !== "string" || typeof body.sectionId !== "string") throw { status: 400, message: "tool and sectionId are required." };
+
+      const file = join(root, "public", "therapists", slug, "index.html");
+      const html = readFileSync(file, "utf8");
+      const result = removeEmbed(html, body);
+      if (!result) throw { status: 404, message: `No ${body.tool} embed in ${body.sectionId} on ${slug}.` };
+
+      writeFileSync(file, syncEmbedRuntime(result.html, readFileSync(EMBED_RUNTIME, "utf8")));
+      await run("git", ["add", `public/therapists/${slug}/index.html`]);
+      await run("git", ["commit", "-q", "-m", `cp(embed): ${slug}#${body.sectionId} — ${body.tool} removed`]);
+      return send(res, 200, { ok: true, tool: body.tool, sectionId: body.sectionId });
     }
 
     return send(res, 404, { error: "unknown control-plane route" });

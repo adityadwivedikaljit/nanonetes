@@ -49,6 +49,11 @@ export function validateEdit(content) {
   if (!/<!DOCTYPE\s+html/i.test(content)) return "Missing <!DOCTYPE html> — this editor edits whole pages only.";
   if (!content.includes("</html>")) return "Page is not closed (missing </html>).";
   if (content.includes("@@V@@")) return "Page contains the raw @@V@@ template token — leave version stamps to the deploy script.";
+  // B7: embed blocks may ride along a whole-page edit, but never half of one —
+  // an unbalanced marker pair would leak an END-less block into the page.
+  const begins = (content.match(/<!--NN-EMBED v1:/g) || []).length;
+  const ends = (content.match(/<!--\/NN-EMBED-->/g) || []).length;
+  if (begins !== ends) return `Unbalanced NN-EMBED markers (${begins} begin / ${ends} end) — apply or remove embeds through the embed picker.`;
   return null;
 }
 
@@ -661,4 +666,147 @@ export function validateFeatureOp({ feature, value, site } = {}) {
   if (typeof value !== "boolean") return "value must be a boolean.";
   if (site !== undefined && (typeof site !== "string" || !site)) return "site, when given, must be a slug.";
   return null;
+}
+
+// =============================================================================
+// B7 — Tool embeds (directive item 21)
+//
+// Mechanism (decided, documented): an embed is ONE marked block
+//   <!--NN-EMBED v1:<tool>@<sectionId>--> <div class="nn-embed" data-nn-*>…</div>
+//   <!--/NN-EMBED-->
+// inserted at the END of the target section's inner content (before its
+// closing </section>), generated verbatim from roster/embeds.json. The page
+// carries the full spec as data-nn-* attributes — the page is the render-time
+// source of truth; this catalog is only needed at authoring time.
+// apply∘remove is byte-identical BY CONSTRUCTION: apply inserts exactly
+// `block + "\n"`; remove cuts exactly that range (asserting the newline).
+// The shared runtime (public/assets/brand/nn-embed.js) is INLINED per page in
+// a marked NN-EMBED-RUNTIME block before </body>, present iff ≥1 embed block
+// exists — the same presence-flagged stamping law as NN-CONTACT/NN-FEATURES.
+// Hidden sections (B5 markers) must not host embeds; a section currently
+// removed by a B6 feature flag is simply absent from the page, so the span
+// lookup fails and apply refuses — both guards hold server-side.
+// =============================================================================
+
+export const EMBED_TOOL_RE = /^[a-z0-9-]+$/;
+export const EMBED_SECTION_RE = /^[A-Za-z0-9_-]+$/;
+export const EMBED_TOKEN_RE = /^[A-Za-z0-9_-]{4,64}$/;
+
+const embedBegin = (tool, sectionId) => `<!--NN-EMBED v1:${tool}@${sectionId}-->`;
+const EMBED_END = "<!--/NN-EMBED-->";
+export const EMBED_RUNTIME_BEGIN = "<!--NN-EMBED-RUNTIME v1-->";
+export const EMBED_RUNTIME_END = "<!--/NN-EMBED-RUNTIME-->";
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Embeds currently on a page, in document order: [{ tool, sectionId }]. */
+export function embedsOnPage(html) {
+  const out = [];
+  const re = /<!--\s*NN-EMBED v1:([a-z0-9-]+)@([A-Za-z0-9_-]+)\s*-->/g;
+  let m;
+  while ((m = re.exec(html)) !== null) out.push({ tool: m[1], sectionId: m[2] });
+  return out;
+}
+
+/**
+ * Index of the target section's closing `</section` (the embed insert point —
+ * end of the section's inner content). Depth-aware via findSectionSpan, so a
+ * nested inner section can never capture the insert. Null when absent/unclosed.
+ */
+export function sectionInnerEnd(html, sectionId) {
+  const span = findSectionSpan(html, sectionId);
+  if (!span) return null;
+  const inner = html.slice(span.start, span.end);
+  let last = -1, m;
+  const re = /<\/section\b/gi;
+  while ((m = re.exec(inner)) !== null) last = m.index;
+  return last === -1 ? null : span.start + last;
+}
+
+/**
+ * Insert one embed block at the end of a section. Refuses (null) when the
+ * section is absent — including when a B6 feature removal took it away — and
+ * reports alreadyEmbedded for a double apply (server → 409, never a dupe).
+ * @returns {{ html: string, alreadyEmbedded?: boolean } | null}
+ */
+export function applyEmbed(html, { tool, sectionId, block }) {
+  const begin = embedBegin(tool, sectionId);
+  if (html.includes(begin)) return { html, alreadyEmbedded: true };
+  const at = sectionInnerEnd(html, sectionId);
+  if (at === null) return null;
+  return { html: html.slice(0, at) + block + "\n" + html.slice(at) };
+}
+
+/**
+ * Remove exactly the bytes applyEmbed added (strict byte-identity with the
+ * pre-apply page). Null when the embed is not on the page.
+ * @returns {{ html: string } | null}
+ */
+export function removeEmbed(html, { tool, sectionId }) {
+  const begin = embedBegin(tool, sectionId);
+  const start = html.indexOf(begin);
+  if (start === -1) return null;
+  const endAt = html.indexOf(EMBED_END, start + begin.length);
+  if (endAt === -1) return null;
+  const cutEnd = endAt + EMBED_END.length;
+  const swallow = html[cutEnd] === "\n" ? 1 : 0; // the exact newline apply added
+  return { html: html.slice(0, start) + html.slice(cutEnd + swallow) };
+}
+
+const escapeAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * Validate an embed op against the catalog. Returns problem string or null.
+ * `token` is required only for templated tools (form-link's /f/<token>).
+ */
+export function validateEmbedOp(catalog, { tool, sectionId, token } = {}) {
+  if (!catalog || typeof catalog !== "object" || !catalog.tools) return "Embed catalog missing or malformed.";
+  if (typeof tool !== "string" || !EMBED_TOOL_RE.test(tool)) return "tool must be a catalog key (lowercase letters, digits, hyphens).";
+  const spec = catalog.tools[tool];
+  if (!spec) return `Unknown embed tool "${tool}" — pick one from GET /api/embeds.`;
+  if (typeof sectionId !== "string" || !EMBED_SECTION_RE.test(sectionId)) return "sectionId must be a registry section id.";
+  if (spec.srcTemplate) {
+    if (typeof token !== "string" || !EMBED_TOKEN_RE.test(token)) {
+      return `Tool "${tool}" needs its ${spec.param || "param"} (${spec.srcTemplate}) — paste the link the owner minted.`;
+    }
+  }
+  return null;
+}
+
+/**
+ * Build the marked embed block from a catalog spec (pure — no fs, no DOM).
+ * Every attribute value is escaped; the note text is what noscript users see.
+ * @returns {string} `<!--NN-EMBED v1:…-->…<!--/NN-EMBED-->` (no trailing newline)
+ */
+export function buildEmbedBlock(spec, { tool, sectionId, token }) {
+  const src = spec.srcTemplate ? spec.srcTemplate.replace("{token}", encodeURIComponent(token)) : spec.src;
+  const title = `${spec.label} · Nanonetes`;
+  const note = `${spec.label} — a Nanonetes tool. It loads right here (JavaScript required).`;
+  const div =
+    `<div class="nn-embed" data-nn-embed="${escapeAttr(tool)}" data-nn-src="${escapeAttr(src)}"` +
+    ` data-nn-height="${escapeAttr(spec.height || "560px")}"` +
+    (spec.sandbox ? ` data-nn-sandbox="${escapeAttr(spec.sandbox)}"` : "") +
+    ` data-nn-title="${escapeAttr(title)}">${escapeAttr(note)}</div>`;
+  return `${embedBegin(tool, sectionId)}\n${div}\n${EMBED_END}`;
+}
+
+/**
+ * Presence-flagged runtime sync: with ≥1 embed on the page the NN-EMBED-RUNTIME
+ * block is stamped (or refreshed) before </body>; with none it is removed.
+ * A block that already matches is left untouched (byte-identical skip — the
+ * contact injector's law).
+ * @param {string} html
+ * @param {string} runtimeSource contents of public/assets/brand/nn-embed.js
+ * @returns {string} html
+ */
+export function syncEmbedRuntime(html, runtimeSource) {
+  const block = `${EMBED_RUNTIME_BEGIN}\n<script>\n${runtimeSource.trimEnd()}\n</script>\n${EMBED_RUNTIME_END}\n`;
+  const rx = new RegExp(escapeRe(EMBED_RUNTIME_BEGIN) + "[\\s\\S]*?" + escapeRe(EMBED_RUNTIME_END) + "\\n?");
+  const existing = rx.exec(html);
+  if (embedsOnPage(html).length > 0) {
+    if (existing) return existing[0] === block ? html : html.replace(rx, () => block);
+    const at = html.lastIndexOf("</body>");
+    if (at === -1) throw new Error("Page has no </body> — cannot stamp the embed runtime.");
+    return html.slice(0, at) + block + html.slice(at);
+  }
+  return existing ? html.replace(rx, "") : html;
 }
