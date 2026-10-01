@@ -435,5 +435,6 @@
    Param-gated: without ?embed=1 nothing here ever matches. ---------- */
 html.embed .site-head,
 html.embed .site-foot,
-html.embed .crumb { display: none; }
+html.embed .crumb,
+html.embed a[href="/battery/"] { display: none; }
 html.embed body { padding: 0; }
