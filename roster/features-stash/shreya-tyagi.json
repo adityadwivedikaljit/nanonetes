@@ -2,30 +2,10 @@
   "_doc": "B6 feature stash for shreya-tyagi — removed spans + reinsertion anchors, written by scripts/inject-features.mjs. The site file is the truth; this file is the way back. Escape hatch if anchors ever stop matching: the B5 Restore-original endpoint (the authored baseline predates every cp(…) commit).",
   "removals": [
     {
-      "feature": "faq",
-      "span": "<section class=\"view\" id=\"view-questions\" data-view=\"questions\" aria-label=\"Questions\">\n    <div class=\"wrap view-head\">\n      <p class=\"over-line\">Questions</p>\n      <h1>Held, answered.</h1>\n    </div>\n    <div class=\"wrap faq\">\n      <details><summary>\"I have two left feet and zero rhythm.\"</summary><p>The single most common sentence in DMT. There is nothing to perform. If you can shift weight from one foot to the other, you have the full prerequisite list.</p></details>\n      <details><summary>Is talking still allowed?</summary><p>Encouraged. Sessions braid movement and conversation; the ratio follows you, not a method.</p></details>\n      <details><summary>Queer-affirmative — what does that mean in practice?</summary><p>Names and pronouns used without ceremony, partners included as naturally as any family member, and zero education-duty on you. The explaining burden stays where it belongs: with the professional.</p></details>\n      <details><summary>Online sessions — does movement work over video?</summary><p>Surprisingly well. The camera sees enough, you see yourself, and the body doesn't care about bandwidth. <span class=\"sample\">confirm availability</span></p></details>\n      <details><summary>If tonight is heavy?</summary><p>Tele-MANAS <a href=\"tel:14416\">14416</a> · Kiran <a href=\"tel:18005990019\">1800-599-0019</a> · iCall <a href=\"tel:9152987821\">915-298-7821</a>.</p></details>\n    </div>\n  </section>\n\n  ",
-      "anchor": "<!-- VISIT -->\n  <section class=\"view\" id=\"view-visit\" data-view=\"visit\" aria-label=\"Visit and book\">\n    <div class=\"wr",
-      "removed": {
-        "id": "view-questions",
-        "alias": "questions",
-        "fallback": {
-          "id": "view-visit",
-          "alias": "visit"
-        }
-      }
-    },
-    {
       "feature": "crisisNote",
       "span": "<div class=\"crisis-card\">\n          <h4>If tonight is hard</h4>\n          <p>Tele-MANAS <a href=\"tel:14416\">14416</a> · Kiran <a href=\"tel:18005990019\">1800-599-0019</a> · iCall <a href=\"tel:9152987821\">915-298-7821</a></p>\n        </div>\n      ",
       "anchor": "</aside>\n    </div>\n  </section>\n</main>\n\n<footer class=\"site-footer\">\n  <div class=\"wrap footer-inner\">\n    <p>Built fo"
     }
   ],
-  "fixes": [
-    {
-      "t": "drop",
-      "feature": "faq",
-      "span": "<a href=\"#questions\" data-nav=\"questions\">Questions</a>\n      ",
-      "anchor": "<a href=\"#visit\" data-nav=\"visit\">Visit</a>\n    </nav>\n    <div class=\"header-tools\">\n      <button id=\"themeToggle\" cla"
-    }
-  ]
+  "fixes": []
 }
