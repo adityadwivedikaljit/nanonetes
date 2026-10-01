@@ -17,6 +17,17 @@ function ok(name, cond, detail) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// auth.js injects its UI asynchronously (after the Firebase module loads) and
+// renders DIFFERENT UI per auth state: #auth-open/.auth-signin when signed OUT,
+// the .auth-account chip when signed IN. Wait for whichever appears — on a
+// signed-in persistent profile #auth-open will not exist until sign-out.
+async function waitAuthUi(page, timeoutMs = 30000) {
+  return page.waitForFunction(
+    () => document.querySelector(".auth-account") || document.getElementById("auth-open") || document.querySelector(".auth-signin"),
+    { timeout: timeoutMs },
+  ).then(() => true).catch(() => false);
+}
+
 async function open(page, path) {
   await page.goto(BASE + path, { waitUntil: "networkidle2", timeout: 60000 });
   await sleep(1200);
@@ -104,6 +115,7 @@ for (const path of ["/", "/battery/", "/brain/"]) {
 
 console.log("\n[2] sign-in dialog open/close");
 await open(page, "/");
+ok("auth UI injected", await waitAuthUi(page));
 // state normalization: a persistent profile may still hold the e2e session
 const pre = await signOutIfSignedIn(page);
 ok("pre-clean signed-out state", pre === "already-out" || pre === "signed-out", pre);
@@ -160,6 +172,7 @@ ok("sign out works", so2 === "signed-out", so2);
 ok("sign-in button restored", await page.evaluate(() => !!document.querySelector(".auth-signin")));
 
 console.log("\n[5] password reset (live send)");
+await waitAuthUi(page); // re-navigation re-runs auth.js init — never assume the button
 await page.evaluate(() => document.getElementById("auth-open").click());
 await sleep(300);
 r = await page.evaluate(async (email) => {
