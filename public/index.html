@@ -459,61 +459,73 @@
     & h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
     & p { color: var(--soft); margin-top: .6rem; }
   }
-  .battery-card {
-    container-type: inline-size;
+  /* ---- battery: separated groups, whole-row links, show-more with fade ---- */
+  .battery-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    gap: 1.2rem;
+    align-items: start;
+  }
+  .battery-group {
     background: var(--raise);
     border: 1px solid var(--rule);
     border-radius: 1rem;
-    padding: clamp(1rem, 2.5vw, 1.8rem);
+    padding: clamp(1.1rem, 2.5vw, 1.6rem);
+    & h3 { font-size: 1.05rem; }
+    & .group-note { color: var(--soft); font-size: .86rem; margin: .25rem 0 .9rem; }
   }
-  .battery-table { inline-size: 100%; border-collapse: collapse; }
-  .battery-table caption {
-    text-align: start;
-    font: 650 .78rem/1 var(--mono);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--soft);
-    padding-block-end: 1rem;
+  .instrument-list {
+    list-style: none;
+    &.clipped { overflow: hidden; }
+    &.clipped:not(.open) {
+      mask-image: linear-gradient(180deg, #000 52%, transparent 98%);
+      -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 98%);
+    }
   }
-  .battery-table :is(td, th) { padding: .55rem .75rem .55rem 0; vertical-align: top; }
-  .battery-table thead th {
-    font: 650 .75rem/1.4 var(--mono);
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: var(--soft);
-    border-block-end: 1px solid var(--rule);
-    text-align: start;
-  }
-  .battery-table tbody tr { border-block-end: 1px solid var(--rule); }
-  .battery-table tbody tr:last-child { border-block-end: 0; }
-  .battery-table .group-row th {
-    font: 700 .8rem/1.4 var(--sans);
-    color: var(--ink);
-    padding-block-start: 1.1rem;
-  }
-  .battery-table .instrument-name { font-weight: 600; overflow-wrap: anywhere; }
-  .battery-table .instrument-run {
-    font: 500 .82rem/1 var(--mono);
-    color: var(--signal);
+  .instrument-list > li + li { border-block-start: 1px solid var(--rule); }
+  .instrument-row {
+    display: block;
+    position: relative;
+    padding: .75rem .4rem;
     text-decoration: none;
-    white-space: nowrap;
+    border-radius: .5rem;
+    &:hover { background: var(--hover); }
+    &:hover .instrument-run { text-decoration: underline; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+  }
+  .instrument-name { font-weight: 600; overflow-wrap: anywhere; & abbr { color: var(--soft); font-weight: 450; font-size: .88em; text-decoration: none; } }
+  .instrument-desc {
+    display: block;
+    color: var(--soft);
+    font-size: .85rem;
+    line-height: 1.5;
+    margin-top: .18rem;
+    padding-inline-end: 2.8rem;
+    max-inline-size: 48ch;
+  }
+  .instrument-run {
+    position: absolute;
+    inset-block-start: .8rem;
+    inset-inline-end: .2rem;
+    font: 500 .78rem/1 var(--mono);
+    color: var(--signal);
+  }
+  .group-more {
+    margin-block-start: .75rem;
+    font: 550 .82rem/1 var(--sans);
+    color: var(--signal);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: .3rem 0;
     &:hover { text-decoration: underline; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
   }
   .battery-foot {
     margin-block-start: 1.2rem;
     font-size: .88rem;
     color: var(--soft);
     max-inline-size: 68ch;
-  }
-  @container (max-width: 38rem) {
-    .battery-table, .battery-table tbody, .battery-table tr, .battery-table td, .battery-table th {
-      display: block;
-      inline-size: 100%;
-    }
-    .battery-table thead { display: none; }
-    .battery-table tr { padding-block: .55rem; }
-    .battery-table .group-row { padding-block-start: 1rem; }
-    .battery-table td { padding: .12rem 0; }
   }
 
   /* ---- contact ---- */
@@ -617,38 +629,129 @@
       <p>Every instrument states the brain regions it engages. Parameters are documented
       like reagents; your run history stays yours.</p>
     </div>
-    <div class="battery-card">
-      <table class="battery-table">
-        <caption>Instruments · attention to self-report</caption>
-        <thead>
-          <tr><th scope="col">Instrument</th><th scope="col">Run</th></tr>
-        </thead>
-        <tbody>
-          <tr class="group-row"><th scope="rowgroup" colspan="2">Attention &amp; cognitive control</th></tr>
-          <tr><td class="instrument-name">Stroop</td><td><a class="instrument-run" href="/battery/#stroop">run →</a></td></tr>
-          <tr><td class="instrument-name">Eriksen flanker</td><td><a class="instrument-run" href="/battery/#flanker">run →</a></td></tr>
-          <tr><td class="instrument-name">Go / No-Go</td><td><a class="instrument-run" href="/battery/#gonogo">run →</a></td></tr>
-          <tr><td class="instrument-name">Stop-signal task</td><td><a class="instrument-run" href="/battery/#stopsignal">run →</a></td></tr>
-          <tr><td class="instrument-name">Task switching</td><td><a class="instrument-run" href="/battery/#switching">run →</a></td></tr>
-          <tr class="group-row"><th scope="rowgroup" colspan="2">Working memory &amp; speed</th></tr>
-          <tr><td class="instrument-name">N-back (1–3)</td><td><a class="instrument-run" href="/battery/#nback">run →</a></td></tr>
-          <tr><td class="instrument-name">Digit span, fwd / bwd</td><td><a class="instrument-run" href="/battery/#digitspan">run →</a></td></tr>
-          <tr><td class="instrument-name">Corsi block tapping</td><td><a class="instrument-run" href="/battery/#corsi">run →</a></td></tr>
-          <tr><td class="instrument-name">Simple &amp; choice RT</td><td><a class="instrument-run" href="/battery/#rt">run →</a></td></tr>
-          <tr><td class="instrument-name">Symbol–digit modalities</td><td><a class="instrument-run" href="/battery/#sdmt">run →</a></td></tr>
-          <tr class="group-row"><th scope="rowgroup" colspan="2">Decision-making &amp; risk</th></tr>
-          <tr><td class="instrument-name">Iowa gambling task</td><td><a class="instrument-run" href="/battery/#igt">run →</a></td></tr>
-          <tr><td class="instrument-name">Delay discounting</td><td><a class="instrument-run" href="/battery/#ddt">run →</a></td></tr>
-          <tr><td class="instrument-name">Balloon analogue risk</td><td><a class="instrument-run" href="/battery/#bart">run →</a></td></tr>
-          <tr><td class="instrument-name">Implicit association test</td><td><a class="instrument-run" href="/battery/#iat">run →</a></td></tr>
-          <tr class="group-row"><th scope="rowgroup" colspan="2">Self-report scales</th></tr>
-          <tr><td class="instrument-name">PHQ-9</td><td><a class="instrument-run" href="/battery/#phq9">run →</a></td></tr>
-          <tr><td class="instrument-name">GAD-7</td><td><a class="instrument-run" href="/battery/#gad7">run →</a></td></tr>
-          <tr><td class="instrument-name">PSS-10</td><td><a class="instrument-run" href="/battery/#pss10">run →</a></td></tr>
-          <tr><td class="instrument-name">WHO-5</td><td><a class="instrument-run" href="/battery/#who5">run →</a></td></tr>
-          <tr><td class="instrument-name">STAI-6</td><td><a class="instrument-run" href="/battery/#stai6">run →</a></td></tr>
-        </tbody>
-      </table>
+    <div class="battery-groups">
+      <article class="battery-group" id="battery-attention">
+        <h3>Attention &amp; cognitive control</h3>
+        <p class="group-note">How well you focus, hold your impulses, and ignore noise.</p>
+        <ul class="instrument-list">
+          <li><a class="instrument-row" href="/battery/#stroop">
+            <span class="instrument-name">Stroop</span>
+            <span class="instrument-desc">Name the ink colour, not the word — the classic clash between automatic reading and deliberate attention.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#flanker">
+            <span class="instrument-name">Eriksen flanker</span>
+            <span class="instrument-desc">Respond to the centre arrow while ignoring misleading arrows either side — resistance to distraction.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#gonogo">
+            <span class="instrument-name">Go / No-Go</span>
+            <span class="instrument-desc">Tap on one cue, hold perfectly still on the other — a direct measure of impulse control.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#stopsignal">
+            <span class="instrument-name">Stop-signal task <abbr title="Stop-signal task">(SST)</abbr></span>
+            <span class="instrument-desc">Cancel an already-started tap the instant a stop signal appears — times your brain's internal brakes.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#switching">
+            <span class="instrument-name">Task switching</span>
+            <span class="instrument-desc">Flip back and forth between sorting rules — the mental cost of changing gears, measured precisely.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+        </ul>
+      </article>
+
+      <article class="battery-group" id="battery-memory">
+        <h3>Working memory &amp; speed</h3>
+        <p class="group-note">Holding information in mind, and how fast you process it.</p>
+        <ul class="instrument-list">
+          <li><a class="instrument-row" href="/battery/#nback">
+            <span class="instrument-name">N-back (1–3)</span>
+            <span class="instrument-desc">Does the current letter match the one from 1, 2 or 3 steps ago? — the standard working-memory workout.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#digitspan">
+            <span class="instrument-name">Digit span, fwd / bwd</span>
+            <span class="instrument-desc">Repeat an ever-longer number sequence forward, then in reverse — your short-term memory capacity.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#corsi">
+            <span class="instrument-name">Corsi block tapping</span>
+            <span class="instrument-desc">Watch blocks light up, tap them back in order — working memory for positions in space.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#rt">
+            <span class="instrument-name">Simple &amp; choice RT <abbr title="reaction time">(RT)</abbr></span>
+            <span class="instrument-desc">React to a light, then pick the right response among several — raw reaction speed versus decision speed.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#sdmt">
+            <span class="instrument-name">Symbol–digit modalities <abbr title="Symbol–digit modalities task">(SDMT)</abbr></span>
+            <span class="instrument-desc">Match unfamiliar symbols to digits using a key, against the clock — the clinical standard for processing speed.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+        </ul>
+      </article>
+
+      <article class="battery-group" id="battery-decision">
+        <h3>Decision-making &amp; risk</h3>
+        <p class="group-note">How you judge risk, reward, and waiting.</p>
+        <ul class="instrument-list">
+          <li><a class="instrument-row" href="/battery/#igt">
+            <span class="instrument-name">Iowa gambling task <abbr title="Iowa gambling task">(IGT)</abbr></span>
+            <span class="instrument-desc">Draw cards from decks that differ in risk and payoff, and learn which to avoid — real-life risk judgement in miniature.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#ddt">
+            <span class="instrument-name">Delay discounting</span>
+            <span class="instrument-desc">Money now, or more money later? — measures how steeply you devalue waiting (temporal impulsivity).</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#bart">
+            <span class="instrument-name">Balloon analogue risk <abbr title="Balloon analogue risk task">(BART)</abbr></span>
+            <span class="instrument-desc">Pump an inflating balloon for more points before it bursts — risk-taking measured decision by decision.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#iat">
+            <span class="instrument-name">Implicit association test <abbr title="Implicit association test">(IAT)</abbr></span>
+            <span class="instrument-desc">Sort words and images into paired categories — surfaces automatic associations you can't easily self-report.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+        </ul>
+      </article>
+
+      <article class="battery-group" id="battery-scales">
+        <h3>Self-report scales</h3>
+        <p class="group-note">Standard clinical questionnaires, scored instantly.</p>
+        <ul class="instrument-list">
+          <li><a class="instrument-row" href="/battery/#phq9">
+            <span class="instrument-name">PHQ-9 · Patient Health Questionnaire</span>
+            <span class="instrument-desc">The nine-question clinical standard for depression severity, used worldwide.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#gad7">
+            <span class="instrument-name">GAD-7 · Generalised Anxiety Disorder scale</span>
+            <span class="instrument-desc">The seven-question clinical screen for anxiety severity.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#pss10">
+            <span class="instrument-name">PSS-10 · Perceived Stress Scale</span>
+            <span class="instrument-desc">Ten questions on how unpredictable, uncontrollable and overloaded life feels.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#who5">
+            <span class="instrument-name">WHO-5 · Well-Being Index</span>
+            <span class="instrument-desc">Five questions on everyday wellbeing and mood, from the World Health Organization.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+          <li><a class="instrument-row" href="/battery/#stai6">
+            <span class="instrument-name">STAI-6 · State–Trait Anxiety Inventory (short form)</span>
+            <span class="instrument-desc">Six questions separating right-now anxiety from your usual baseline.</span>
+            <span class="instrument-run" aria-hidden="true">run →</span>
+          </a></li>
+        </ul>
+      </article>
     </div>
     <p class="battery-foot">Peripheral signals ride the same sampling timeline: webcam-based
     pupillometry first, OpenBCI-class EEG on the roadmap. Batteries import and export in
@@ -708,6 +811,56 @@
 <canvas id="pointer-net" aria-hidden="true"></canvas>
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
 <script src="/assets/brand/pointer-network.js?v=@@V@@"></script>
+<script>
+/* battery groups: show the first three instruments, fade out below the cut,
+   "Show N more" reveals the rest (Aditya's order, 2026-10-01). Rows past the
+   fold are inert so keyboard/touch can't land on invisible links. */
+(function () {
+  "use strict";
+  var VISIBLE = 3;
+  var groups = document.querySelectorAll(".battery-group");
+  Array.prototype.forEach.call(groups, function (group) {
+    var list = group.querySelector(".instrument-list");
+    if (!list) return;
+    var rows = [].slice.call(list.children);
+    if (rows.length <= VISIBLE) return;
+    var more = document.createElement("button");
+    more.type = "button";
+    more.className = "group-more";
+    group.appendChild(more);
+    function clip() {
+      if (list.classList.contains("open")) return;
+      list.classList.add("clipped");
+      var listTop = list.getBoundingClientRect().top;
+      var cut = rows[VISIBLE - 1].getBoundingClientRect().bottom;
+      list.style.maxHeight = Math.max(0, cut - listTop) + "px";
+      rows.slice(VISIBLE).forEach(function (r) { r.setAttribute("inert", ""); });
+    }
+    function expand() {
+      list.style.maxHeight = "";
+      rows.forEach(function (r) { r.removeAttribute("inert"); });
+      list.classList.add("open");
+    }
+    function label() {
+      var open = list.classList.contains("open");
+      more.textContent = open ? "Show fewer" : "Show " + (rows.length - VISIBLE) + " more";
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    more.addEventListener("click", function () {
+      if (list.classList.contains("open")) clip(); else expand();
+      label();
+    });
+    window.addEventListener("resize", function () {
+      if (!list.classList.contains("open")) clip();
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      if (!list.classList.contains("open")) clip();
+    });
+    clip();
+    label();
+  });
+})();
+</script>
 <script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 </body>
