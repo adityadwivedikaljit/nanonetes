@@ -782,3 +782,20 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   baseline in renderer.info; BeginFrame starvation; evaluate-feeding), diagnosed and documented.
 - NOTHING DEPLOYED. main is ahead of origin by this commit only. Next on CEO order: item 3 (DPR
   cap) or 5 (meshopt, biggest load win).
+
+## 2026-10-01 — Brain perf item 3: mobile pixel-ratio cap (Vidya) — COMMITTED, NOT DEPLOYED
+- atlas.js: DPR_CAP = 1.5 for coarse-pointer (finger) devices via matchMedia("(pointer: coarse)"),
+  else legacy 2; ?shot=1 keeps the legacy 2 cap so captures stay deterministic/full-quality;
+  resize re-applies (monitors move between DPRs). applyDPR() helper at the single usage point.
+- Math: 3x phone at 1.5x = 585x1266 framebuffer on 390x844 CSS — 1.78x fewer fragments than the old
+  2x cap, 4x fewer than native 3x; visually indistinguishable at palm distance.
+- QA (headless, emulated 390x844@3x + touch): phone reports dpr=3 coarse=true -> getPixelRatio 1.5,
+  framebuffer exactly 585x1266; idle-zero regression holds under the cap; ?shot=1 on phone -> ratio 2,
+  __READY true, loop terminates; desktop unchanged (min(dpr,2)). Mobile screenshot
+  /tmp/vidya-qa/brain-mobile-390.png visually clean (cortex/markers/labels).
+- Gates: section-gates 165/165 GREEN; auth-e2e flaked per the known firebase-module race
+  (run1: 3 unrelated assertions, run2: a different one, run3: 20/20 GREEN — flake protocol,
+  zero brain-surface changes in this commit).
+- NOT deployed. Pre-existing mobile-portrait quirks observed, NOT fixed (out of lane, noted):
+  hero camera pose is aspect-tuned to desktop (brain overflows portrait), view-tabs overlap
+  portrait view nav.

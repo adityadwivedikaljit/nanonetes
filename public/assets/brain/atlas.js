@@ -13,9 +13,18 @@ const $ = (id) => document.getElementById(id);
 const stage = $('stage');
 
 // ---------------------------------------------------------------- scene ----
+// Pixel budget: a coarse-pointer (finger) device is a palm-distance device —
+// it cannot resolve more than ~1.5 device px per CSS px, but it pays full GPU
+// fragment cost for them. Capping 3x phones at 1.5 renders ~1.8x fewer
+// fragments than the old flat 2x cap (4x fewer than native 3x), with no
+// visible difference. ?shot=1 keeps the legacy 2x cap so captures stay
+// deterministic and full-quality.
+const DPR_CAP = !SHOT && matchMedia('(pointer: coarse)').matches ? 1.5 : 2;
+const applyDPR = () => renderer.setPixelRatio(Math.min(devicePixelRatio, DPR_CAP));
+
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+applyDPR();
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -548,6 +557,7 @@ $('resetCam').addEventListener('click', () => applyView('hero'));
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, DPR_CAP));   // monitors can move between DPRs
   renderer.setSize(innerWidth, innerHeight);
   labelRenderer.setSize(innerWidth, innerHeight);
   invalidate();
