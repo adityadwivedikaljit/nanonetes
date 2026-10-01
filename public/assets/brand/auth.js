@@ -60,8 +60,11 @@ function slotRender(user) {
   const slot = document.getElementById("auth-slot");
   if (!slot) return;
   if (!user) {
-    slot.innerHTML = "";
     syncNavCrm(false);
+    const panel = document.getElementById("auth-panel");
+    if (document.body.dataset.crmOpen === "1") { location.reload(); return; }
+    if (panel) { wirePanel(); panel.hidden = false; slot.innerHTML = ""; return; }
+    slot.innerHTML = "";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "auth-signin";
@@ -74,6 +77,8 @@ function slotRender(user) {
     slot.appendChild(btn);
     return;
   }
+  const panel = document.getElementById("auth-panel");
+  if (panel) panel.hidden = true;
   const email = user.email || "";
   const initial = (email[0] || "n").toUpperCase();
   slot.replaceChildren();
@@ -90,39 +95,30 @@ function slotRender(user) {
   const menu = document.createElement("div");
   menu.className = "auth-menu";
   menu.setAttribute("role", "menu");
-  if (adminClaim) {
-    // CEO menu: CRM + master surfaces for claim-holders only
-    const dash = document.createElement("a");
-    dash.setAttribute("role", "menuitem");
-    dash.href = "/master-dashboard/";
-    dash.textContent = "Master dashboard";
-    menu.appendChild(dash);
-    const admin = document.createElement("a");
-    admin.setAttribute("role", "menuitem");
-    admin.href = "/admin/";
-    admin.textContent = "Administration";
-    menu.appendChild(admin);
-  }
+  // dropdown law (CEO 2026-10-01): Profile / Administration / CRM / Settings —
+  // Administration and CRM exist ONLY for the admin claim, here and nowhere else
   const profile = document.createElement("a");
   profile.setAttribute("role", "menuitem");
   profile.href = "/account/";
   profile.textContent = "Your profile";
   menu.appendChild(profile);
-  const settingsLink = document.createElement("a");
-  settingsLink.setAttribute("role", "menuitem");
-  settingsLink.href = "/account/#settings-section";
-  settingsLink.textContent = "Settings";
-  menu.appendChild(settingsLink);
-
   if (adminClaim) {
-    // CEO-only: CRM in the dropdown and in the site nav (syncNavCrm also
-    // removes it when the claim is gone — sign-out or account switch)
+    const admin = document.createElement("a");
+    admin.setAttribute("role", "menuitem");
+    admin.href = "/admin/";
+    admin.textContent = "Administration";
+    menu.appendChild(admin);
     const crmLink = document.createElement("a");
     crmLink.setAttribute("role", "menuitem");
     crmLink.href = "https://crm.nanonetes.com/";
     crmLink.textContent = "CRM";
     menu.appendChild(crmLink);
   }
+  const settingsLink = document.createElement("a");
+  settingsLink.setAttribute("role", "menuitem");
+  settingsLink.href = "/account/#settings-section";
+  settingsLink.textContent = "Settings";
+  menu.appendChild(settingsLink);
   syncNavCrm(!!adminClaim);
 
 
@@ -145,6 +141,38 @@ function slotRender(user) {
   menu.appendChild(out);
   account.append(summary, menu);
   slot.appendChild(account);
+}
+
+/* Inline sign-in panel (crm.nanonetes.com): sign-in only — Google + email.
+   No signup, no forgot, no dialog; errors render into the panel itself. */
+function wirePanel() {
+  const panel = document.getElementById("auth-panel");
+  if (!panel || panel.dataset.wired) return;
+  panel.dataset.wired = "1";
+  const err = () => panel.querySelector("#panel-error");
+  const google = panel.querySelector("#panel-google");
+  if (google) google.addEventListener("click", async () => {
+    if (err()) err().textContent = "";
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      await signInWithPopup(auth, provider);
+    } catch (e) { if (err()) err().textContent = friendly(e); }
+  });
+  const form = panel.querySelector("#panel-form");
+  if (form) form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (err()) err().textContent = "";
+    const submit = panel.querySelector("#panel-submit");
+    if (submit) submit.disabled = true;
+    const email = (panel.querySelector("#panel-email") || {}).value || "";
+    const pass = (panel.querySelector("#panel-password") || {}).value || "";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      form.reset();
+    } catch (e) { if (err()) err().textContent = friendly(e); }
+    finally { if (submit) submit.disabled = false; }
+  });
 }
 
 function wireDialog() {

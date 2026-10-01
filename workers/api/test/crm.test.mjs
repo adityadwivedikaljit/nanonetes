@@ -127,7 +127,7 @@ test("POST creates a lead; it rides the merge; name is required", async () => {
   const noName = await call(ac, "/api/admin/crm/leads", "POST", { city: "Delhi" });
   assert.equal(noName.status, 400);
   const created = await call(ac, "/api/admin/crm/leads", "POST", {
-    name: "Test Salon New Delhi", phone: "9876500000", stage: "warm", value: 3000,
+    name: "Test Salon New Delhi", phone: "9876500000", stage: "warm", value: 3000, practo: "https://practo.com/drsalon",
   });
   assert.equal(created.status, 200);
   const { id } = await created.json();
@@ -138,6 +138,7 @@ test("POST creates a lead; it rides the merge; name is required", async () => {
   assert.equal(lead.name, "Test Salon New Delhi");
   assert.equal(lead.stage, "warm");
   assert.equal(lead.value, 3000);
+  assert.equal(lead.practo, "https://practo.com/drsalon", "practo field persists");
   assert.equal(merged.summary.total, merged.leads.length, "summary counts custom leads");
 });
 

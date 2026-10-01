@@ -726,6 +726,7 @@ const CrmEditSchema = object({
   website: optional(string({ max: 300 })),
   facebook: optional(string({ max: 300 })),
   linkedin: optional(string({ max: 300 })),
+  practo: optional(string({ max: 300 })),
   email: optional(string({ max: 160 })),
   digitalGap: optional(string({ max: 200 })),
   pitch: optional(string({ max: 500 })),

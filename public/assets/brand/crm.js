@@ -48,6 +48,7 @@ const IC = {
   globe: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.7 2.6 4.2 6 4.2 9.5s-1.5 6.9-4.2 9.5c-2.7-2.6-4.2-6-4.2-9.5S9.3 5.1 12 2.5Z"/></svg>`,
   fb: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.6l.4-3h-3V9.1c0-.87.24-1.46 1.49-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.41-3.9 4v2.17H7.7v3h2.65v7Z"/></svg>`,
   ln: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.4 8.5h3.16V21H3.4Zm5.72 0h3.03v1.65h.04c.42-.79 1.46-1.93 3.35-1.93 2.5 0 3.9 1.63 3.9 4.72V21h-3.15v-6.5c0-1.55-.55-2.6-1.94-2.6-1.06 0-1.69.71-1.97 1.4-.1.24-.12.58-.12.92V21H9.12Z"/></svg>`,
+  practo: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E4573D"/><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fff">p</text></svg>`,
   x: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>`,
   grip: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>`,
   open: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>`,
@@ -120,12 +121,13 @@ const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("nn-crm") : nul
 // locally per device (nn-crm-prefs). Lead is pinned first — the anchor.
 const COLS = [
   { id: "lead",     label: "Lead",       type: "lead",   w: 250, min: 150, max: 480, pinned: true },
-  { id: "links",    label: "Links",      type: "links",  w: 168, min: 110, max: 300 },
+  { id: "hyperlinks", label: "HyperLinks", type: "links", w: 196, min: 160, max: 340 },
+  { id: "nanonetes", label: "Nanonetes", type: "nn",     w: 104, min: 84,  max: 150 },
   { id: "stage",    label: "Stage",      type: "select", w: 116, min: 92,  max: 180, opts: STAGES, field: "stage" },
   { id: "priority", label: "Priority",   type: "select", w: 102, min: 86,  max: 160, opts: PRIORITIES, field: "priority" },
   { id: "nextFollowUp", label: "Follow-up", type: "date", w: 114, min: 96, max: 170, field: "nextFollowUp" },
   { id: "value",    label: "Value",      type: "money",  w: 96,  min: 74,  max: 160, field: "value" },
-  { id: "city",     label: "City",       type: "text",   w: 132, min: 80,  max: 260, field: "city" },
+  { id: "location", label: "Location",   type: "location", w: 172, min: 116, max: 300, field: "city" },
   { id: "profession", label: "Profession", type: "text", w: 148, min: 90,  max: 260, field: "profession" },
   { id: "source",   label: "Source",     type: "text",   w: 124, min: 80,  max: 220, field: "source" },
   { id: "business", label: "Business",   type: "text",   w: 160, min: 90,  max: 300, field: "business", hidden: true },
@@ -136,6 +138,7 @@ const COLS = [
   { id: "instagram", label: "Instagram", type: "url",    w: 150, min: 90,  max: 280, field: "instagram", hidden: true },
   { id: "website",  label: "Website",    type: "url",    w: 170, min: 90,  max: 300, field: "website", hidden: true },
   { id: "linkedin", label: "LinkedIn",   type: "url",    w: 150, min: 90,  max: 280, field: "linkedin", hidden: true },
+  { id: "practo",   label: "Practo",     type: "url",    w: 150, min: 90,  max: 280, field: "practo", hidden: true },
   { id: "facebook", label: "Facebook",   type: "url",    w: 150, min: 90,  max: 280, field: "facebook", hidden: true },
   { id: "email",    label: "Email",      type: "text",   w: 170, min: 90,  max: 280, field: "email", hidden: true },
   { id: "lastContact", label: "Last contact", type: "date", w: 118, min: 96, max: 170, field: "lastContact", hidden: true },
@@ -257,8 +260,9 @@ if (bc) bc.addEventListener("message", (ev) => {
 
 // ---- auth + load ------------------------------------------------------------
 function say(msg) {
-  $("crm-gate").hidden = false;
-  $("crm-gate-note").textContent = msg;
+  const note = $("crm-gate-note");
+  note.hidden = false;
+  note.textContent = msg;
 }
 
 async function cookieMe() {
@@ -282,8 +286,19 @@ async function load() {
       me = await cookieMe();
     } catch (e) { /* fall through to the gate */ }
   }
-  if (!me) { say("Sign in as an administrator to open the CRM."); return; }
-  if (!me.isAdmin) { say("This account does not carry the administrator claim — the CRM stays closed, server-side."); return; }
+  if (!me) {
+    // Firebase signed out: if the CRM was open, reset to the sign-in screen;
+    // otherwise reveal the panel — it IS the sign-in screen.
+    delete document.body.dataset.crmOpen;
+    const panel = document.getElementById("auth-panel");
+    if (panel) panel.hidden = false;
+    return;
+  }
+  if (!me.isAdmin) {
+    if (panel) panel.hidden = true;
+    say("This account does not carry the administrator claim — the CRM stays closed, server-side.");
+    return;
+  }
 
   state.admin = true;
   const savedOutbox = load_(OUTBOX_KEY);
@@ -317,6 +332,9 @@ function hydrate(leads) {
 }
 
 function show() {
+  document.body.dataset.crmOpen = "1";
+  const panel = document.getElementById("auth-panel");
+  if (panel) panel.hidden = true;
   $("crm-gate").hidden = true;
   $("crm-shell").hidden = false;
   applyDensity();
@@ -344,6 +362,12 @@ function visibleLeads() {
       if (key === "stage") c = (STAGE_RANK[a.stage] ?? 9) - (STAGE_RANK[b.stage] ?? 9);
       else if (key === "priority") c = (PRI_RANK[a.priority] ?? 1) - (PRI_RANK[b.priority] ?? 1);
       else if (key === "value") c = (+a.value || 0) - (+b.value || 0);
+      else if (key.startsWith("link:")) {
+        const f = key.slice(5);
+        const av = linkSortValue(a, f), bv = linkSortValue(b, f);
+        c = av < bv ? -1 : av > bv ? 1 : 0;
+      }
+      else if (key === "nn") c = (isNanonetesSite(a) ? 0 : 1) - (isNanonetesSite(b) ? 0 : 1);
       else if (key === "nextFollowUp" || key === "lastContact") {
         const A = a[key] || "9999", B = b[key] || "9999";
         c = A < B ? -1 : A > B ? 1 : 0;
@@ -445,6 +469,60 @@ function renderFilterOptions() {
 }
 
 // ---- link icons (one tap to wherever they live) ------------------------------
+// ---- link icons -------------------------------------------------------------
+// The HyperLinks column is sectioned: WhatsApp | Call | Instagram | LinkedIn |
+// Practo — one icon each, shown only when the lead has one. The same sections
+// reappear in the column header on hover, and clicking one there sorts by it.
+const LINK_SECTIONS = [
+  { field: "whatsapp", label: "WhatsApp" },
+  { field: "phone", label: "Call" },
+  { field: "instagram", label: "Instagram" },
+  { field: "linkedin", label: "LinkedIn" },
+  { field: "practo", label: "Practo" },
+];
+function sectionLink(lead, field, s) {
+  if (field === "whatsapp") {
+    const href = waLink(lead.phone);
+    return href ? { cls: "wa", href, html: IC.wa(s), title: "WhatsApp " + (lead.phone || "") } : null;
+  }
+  if (field === "phone") return lead.phone ? { cls: "tel", href: telLink(lead.phone), html: IC.tel(s), title: "Call " + lead.phone } : null;
+  if (field === "instagram") return lead.instagram ? { cls: "ig", href: external(lead.instagram), html: IC.ig(s), title: "Instagram" } : null;
+  if (field === "linkedin") return lead.linkedin ? { cls: "ln", href: external(lead.linkedin), html: IC.ln(s), title: "LinkedIn" } : null;
+  if (field === "practo") return lead.practo ? { cls: "pr", href: external(lead.practo), html: IC.practo(s), title: "Practo" } : null;
+  return null;
+}
+function sectionSortIcon(field) {
+  const probe = sectionLink({ phone: "9", instagram: "x", linkedin: "x", practo: "x" }, field, 13);
+  return probe ? probe.html : "";
+}
+function hyperlinkIcons(lead, compact) {
+  const row = el("span", "linkrow");
+  const s = compact ? 14 : 15;
+  for (const sec of LINK_SECTIONS) {
+    const l = sectionLink(lead, sec.field, s);
+    if (!l) continue;
+    const a = el("a", "linkbtn " + l.cls);
+    a.href = l.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.title = l.title;
+    a.tabIndex = -1;
+    a.innerHTML = l.html;
+    row.appendChild(a);
+  }
+  if (!row.children.length) row.appendChild(el("span", "nonelink", "—"));
+  return row;
+}
+const linkSortValue = (lead, field) => {
+  if (field === "whatsapp") return lead.phone ? phoneFull(lead.phone) : "zzz";
+  const v = String(lead[field] || "").toLowerCase();
+  return v || "zzz"; // leads without the link sort last (direction flips on re-click)
+};
+const isNanonetesSite = (lead) => {
+  const h = hostOf(lead.website);
+  return h && /(^|\.)nanonetes\.com$/i.test(h) ? external(lead.website) : null;
+};
+
 function faviconFor(lead) {
   const url = external(lead.website);
   if (!url) return null;
@@ -469,42 +547,6 @@ function faviconFor(lead) {
   return img;
 }
 
-function linkIcons(lead, compact) {
-  const row = el("span", "linkrow");
-  const add = (cls, href, html, title) => {
-    const a = el("a", "linkbtn " + cls);
-    a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.title = title;
-    a.tabIndex = -1;
-    a.innerHTML = html;
-    row.appendChild(a);
-  };
-  const s = compact ? 14 : 15;
-  if (waLink(lead.phone)) add("wa", waLink(lead.phone), IC.wa(s), "WhatsApp " + lead.phone);
-  if (lead.phone) add("tel", telLink(lead.phone), IC.tel(s), "Call " + lead.phone);
-  if (lead.instagram) add("ig", external(lead.instagram), IC.ig(s), "Instagram");
-  if (lead.facebook) add("fb", external(lead.facebook), IC.fb(s), "Facebook");
-  if (lead.linkedin) add("ln", external(lead.linkedin), IC.ln(s), "LinkedIn");
-  if (lead.email) add("mail", "mailto:" + lead.email, IC.mail(s), lead.email);
-  if (lead.website) {
-    const a = el("a", "linkbtn site");
-    a.href = external(lead.website);
-    a.target = "_blank"; a.rel = "noopener";
-    a.title = lead.website;
-    a.tabIndex = -1;
-    const img = faviconFor(lead);
-    if (img) a.appendChild(img);
-    row.appendChild(a);
-  }
-  const q = [lead.business || lead.name, lead.city].filter(Boolean).join(" ");
-  if (q) add("maps", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q), IC.maps(s), "Find on Maps");
-  if (!row.children.length) row.appendChild(el("span", "nonelink", "—"));
-  return row;
-}
-
-// ---- chips ------------------------------------------------------------------
 function stageChip(lead) {
   const b = el("button", "chip chip-stage-" + (lead.stage || "new"));
   b.type = "button";
@@ -718,24 +760,75 @@ function renderTable() {
     const th = el("th");
     th.dataset.col = c.id;
     th.className = "col-" + c.id;
-    if (!["links"].includes(c.id)) th.dataset.sort = c.field || (c.id === "lead" ? "name" : c.id);
-    const label = el("span", "thlabel", c.label);
-    th.appendChild(label);
-    if (state.sort.key === (th.dataset.sort || "")) {
-      const dir = el("span", "dir", state.sort.dir === 1 ? "▲" : "▼");
-      th.appendChild(dir);
-    }
     const handle = el("span", "resize-h");
     handle.title = "Drag to resize · double-click to fit";
+
+    if (c.id === "hyperlinks") {
+      // hover the header → it becomes the section icons; click one to sort by it
+      const label = el("span", "thlabel", c.label);
+      th.appendChild(label);
+      const icons = el("span", "hicons");
+      icons.setAttribute("aria-label", "Sort by contact link");
+      for (const sec of LINK_SECTIONS) {
+        const key = "link:" + sec.field;
+        const b = el("button", "hicon");
+        b.type = "button";
+        b.title = "Sort by " + sec.label;
+        b.setAttribute("aria-label", "Sort by " + sec.label);
+        b.innerHTML = sectionSortIcon(sec.field);
+        if (state.sort.key === key) {
+          b.classList.add("on");
+          b.insertAdjacentHTML("beforeend", '<span class="dir">' + (state.sort.dir === 1 ? "▲" : "▼") + "</span>");
+        }
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (state.sort.key === key) state.sort.dir *= -1;
+          else state.sort = { key, dir: 1 };
+          state.shown = PAGE;
+          renderTable();
+        });
+        icons.appendChild(b);
+      }
+      th.appendChild(icons);
+    } else if (c.id === "nanonetes") {
+      const logo = el("button", "nn-logo");
+      logo.type = "button";
+      logo.title = "Nanonetes sites — click to sort";
+      const img = document.createElement("img");
+      img.src = NN_MARK;
+      img.alt = "Nanonetes";
+      logo.appendChild(img);
+      if (state.sort.key === "nn") {
+        logo.classList.add("on");
+        logo.insertAdjacentHTML("beforeend", '<span class="dir">' + (state.sort.dir === 1 ? "▲" : "▼") + "</span>");
+      }
+      logo.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.sort.key === "nn") state.sort.dir *= -1;
+        else state.sort = { key: "nn", dir: 1 };
+        state.shown = PAGE;
+        renderTable();
+      });
+      th.appendChild(logo);
+    } else {
+      if (c.id !== "lead") th.dataset.sort = c.field || c.id;
+      const label = el("span", "thlabel", c.label);
+      th.appendChild(label);
+      if (state.sort.key === (th.dataset.sort || "")) {
+        const dir = el("span", "dir", state.sort.dir === 1 ? "▲" : "▼");
+        th.appendChild(dir);
+      }
+      th.addEventListener("click", (e) => {
+        if (e.target === handle) return;
+        const key = th.dataset.sort;
+        if (!key) return;
+        if (state.sort.key === key) state.sort.dir *= -1;
+        else state.sort = { key, dir: 1 };
+        state.shown = PAGE;
+        renderTable();
+      });
+    }
     th.appendChild(handle);
-    th.addEventListener("click", (e) => {
-      if (e.target === handle || th.dataset.sort === undefined) return;
-      const key = th.dataset.sort;
-      if (state.sort.key === key) state.sort.dir *= -1;
-      else state.sort = { key, dir: 1 };
-      state.shown = PAGE;
-      renderTable();
-    });
     if (!c.pinned) {
       th.draggable = true;
       th.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", "col:" + c.id); e.dataTransfer.effectAllowed = "move"; th.classList.add("is-dragsrc"); });
@@ -842,7 +935,37 @@ function renderCell(td, l, c) {
     td.appendChild(openBtn);
     return;
   }
-  if (t === "links") { td.appendChild(linkIcons(l)); return; }
+  if (t === "links") { td.appendChild(hyperlinkIcons(l)); return; }
+  if (t === "nn") {
+    const site = isNanonetesSite(l);
+    if (site) {
+      const a = el("a", "nn-link");
+      a.href = site;
+      a.target = "_blank"; a.rel = "noopener";
+      a.title = site.replace(/^https?:\/\//, "");
+      a.tabIndex = -1;
+      const img = document.createElement("img");
+      img.src = NN_MARK;
+      img.alt = "nanonetes site";
+      a.appendChild(img);
+      td.appendChild(a);
+    } else td.appendChild(el("span", "cellwrap empty", "—"));
+    return;
+  }
+  if (t === "location") {
+    const q = [l.business || l.name, l.city].filter(Boolean).join(" ");
+    if (q) {
+      const a = el("a", "loc-pin");
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      a.target = "_blank"; a.rel = "noopener";
+      a.title = "Map — " + (l.city || q);
+      a.tabIndex = -1;
+      a.innerHTML = IC.maps(13);
+      td.appendChild(a);
+    }
+    td.appendChild(el("span", "cellwrap" + (l.city ? "" : " empty"), l.city || "—"));
+    return;
+  }
   if (t === "select") {
     td.appendChild(c.id === "stage" ? stageChip(l) : priChip(l));
     return;
@@ -1128,7 +1251,7 @@ function renderPipeline() {
       rowEl.appendChild(fuChip(l));
       if (l.value) rowEl.appendChild(el("span", "pc-val", inr(l.value)));
       const links = el("span", "pc-links");
-      links.appendChild(linkIcons(l, true));
+      links.appendChild(hyperlinkIcons(l, true));
       rowEl.appendChild(links);
       card.appendChild(rowEl);
 
@@ -1173,6 +1296,7 @@ const DRAWER_FIELDS = [
   ["instagram", "Instagram", "text"],
   ["website", "Website", "text"],
   ["linkedin", "LinkedIn", "text"],
+  ["practo", "Practo", "text"],
   ["email", "Email", "text"],
   ["facebook", "Facebook", "text"],
   ["digitalGap", "Digital gap", "text"],
@@ -1248,7 +1372,9 @@ function fillDrawer(lead, soft) {
   if (lead.phone) { const a = el("a", "qa tel"); a.href = telLink(lead.phone); a.innerHTML = IC.tel(14) + "<span>Call</span>"; quick.appendChild(a); }
   if (lead.instagram) qa("ig", external(lead.instagram), IC.ig, "Instagram");
   if (lead.linkedin) qa("ln", external(lead.linkedin), IC.ln, "LinkedIn");
-  if (lead.website) { const a = el("a", "qa"); a.href = external(lead.website); a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IC.globe(14) + "<span>" + esc(hostOf(lead.website)) + "</span>"; quick.appendChild(a); }
+  if (lead.practo) { const a = el("a", "qa"); a.href = external(lead.practo); a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IC.practo(14) + "<span>Practo</span>"; quick.appendChild(a); }
+  if (isNanonetesSite(lead)) { const a = el("a", "qa"); a.href = isNanonetesSite(lead); a.target = "_blank"; a.rel = "noopener"; a.innerHTML = '<img src="' + NN_MARK + '" width="14" height="14" alt="nanonetes"><span>' + esc(hostOf(lead.website)) + "</span>"; quick.appendChild(a); }
+  else if (lead.website) { const a = el("a", "qa"); a.href = external(lead.website); a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IC.globe(14) + "<span>" + esc(hostOf(lead.website)) + "</span>"; quick.appendChild(a); }
   const mq = [lead.business || lead.name, lead.city].filter(Boolean).join(" ");
   if (mq) qa("", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mq), IC.maps, "Maps");
   d.appendChild(quick);
@@ -1393,6 +1519,7 @@ const HEADER_MAP = {
   website: ["website", "websiteurl", "site", "url", "web", "weblink"],
   facebook: ["facebook", "facebooklink", "fb", "fblink"],
   linkedin: ["linkedin", "linkedinlink", "linkedinurl", "li"],
+  practo: ["practo", "practolink", "practourl", "practoprofile"],
   email: ["email", "emailaddress", "mail"],
   digitalGap: ["digitalgap", "gap", "gapnote"],
   pitch: ["pitchstrategy", "pitch", "strategy", "angle", "play"],
@@ -1426,7 +1553,7 @@ function normImportPriority(s) {
 }
 
 // keep imported values inside the API schema (enums, ints, ISO dates, maxes)
-const FIELD_MAX = { name: 140, business: 140, profession: 120, city: 120, rating: 8, phone: 24, instagram: 300, website: 300, facebook: 300, linkedin: 300, email: 160, digitalGap: 200, pitch: 500, notes: 4000, source: 120 };
+const FIELD_MAX = { name: 140, business: 140, profession: 120, city: 120, rating: 8, phone: 24, instagram: 300, website: 300, facebook: 300, linkedin: 300, practo: 300, email: 160, digitalGap: 200, pitch: 500, notes: 4000, source: 120 };
 function sanitizeRow(r) {
   const out = {};
   for (const [k, v0] of Object.entries(r)) {
@@ -1548,7 +1675,7 @@ async function runImport() {
 // ---- export -------------------------------------------------------------------------
 function exportCsv() {
   const rows = visibleLeads();
-  const cols = ["name", "business", "profession", "city", "phone", "instagram", "website", "linkedin", "email", "facebook", "rating", "digitalGap", "pitch", "stage", "priority", "value", "nextFollowUp", "lastContact", "notes", "source"];
+  const cols = ["name", "business", "profession", "city", "phone", "instagram", "website", "linkedin", "practo", "email", "facebook", "rating", "digitalGap", "pitch", "stage", "priority", "value", "nextFollowUp", "lastContact", "notes", "source"];
   const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
   const lines = [cols.map(q).join(",")];
   for (const l of rows) lines.push(cols.map((c) => q(l[c])).join(","));

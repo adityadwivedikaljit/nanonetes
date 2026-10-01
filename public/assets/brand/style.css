@@ -38,6 +38,9 @@ html { color-scheme: light; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* native dialogs center via margin:auto — restore what the reset removes */
+dialog { margin: auto; }
+
 html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
@@ -398,7 +401,7 @@ kbd {
 
 /* ---------- sections ---------- */
 
-.prose-section, .battery-section, .network-section, .contact-section {
+.prose-section, .battery-section, .contact-section {
   border-top: 1px solid var(--rule);
   padding-top: 76px;
   padding-bottom: 88px;
@@ -472,30 +475,6 @@ h2 {
   color: var(--soft);
   max-width: 70ch;
 }
-
-/* ---------- network roster ---------- */
-
-.network-head p { color: var(--soft); max-width: 62ch; margin: -10px 0 36px; }
-.network-head em { font-style: italic; }
-
-.roster {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 64px;
-}
-.roster li { border-bottom: 1px solid var(--rule); }
-.roster a {
-  display: block;
-  text-decoration: none;
-  color: var(--ink);
-  padding: 13px 0;
-}
-.r-top { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
-.r-name { font-size: 16.5px; font-weight: 600; }
-.roster a:hover .r-name { text-decoration: underline; text-underline-offset: 3px; }
-.r-url { font-family: var(--mono); font-size: 12.5px; color: var(--soft); white-space: nowrap; }
-.r-sub { font-size: 14px; color: var(--soft); margin-top: 1px; }
 
 /* ---------- contact & footer ---------- */
 

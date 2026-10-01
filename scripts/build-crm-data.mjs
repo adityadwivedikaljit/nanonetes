@@ -105,7 +105,7 @@ const byPhone = new Map(); // 10-digit → lead
 const byName = new Map();  // name key → lead
 const EMPTY = {
   business: "", profession: "", city: "", rating: "", phone: "", instagram: "",
-  website: "", facebook: "", linkedin: "", email: "", digitalGap: "", pitch: "", notes: "",
+  website: "", facebook: "", linkedin: "", practo: "", email: "", digitalGap: "", pitch: "", notes: "",
 };
 
 // defense in depth: a phone that isn't digits is a parse shift — refuse it,
