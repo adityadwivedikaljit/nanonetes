@@ -23,9 +23,19 @@ const stage = $('stage');
 const DPR_CAP = !SHOT && matchMedia('(pointer: coarse)').matches ? 1.5 : 2;
 const applyDPR = () => renderer.setPixelRatio(Math.min(devicePixelRatio, DPR_CAP));
 
+// Render into the STAGE's box, not the window — on phones the stage is a
+// 52svh banner and the chrome flows beneath it (nn-chrome.css). Defined
+// before renderer/camera exist; first invoked after both are constructed.
+function sizeToStage() {
+  const w = stage.clientWidth || innerWidth;
+  const h = stage.clientHeight || innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  labelRenderer.setSize(w, h);
+}
+
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setSize(innerWidth, innerHeight);
-applyDPR();
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -33,8 +43,7 @@ renderer.localClippingEnabled = true;
 stage.appendChild(renderer.domElement);
 
 const labelRenderer = new CSS2DRenderer();
-labelRenderer.setSize(innerWidth, innerHeight);
-Object.assign(labelRenderer.domElement.style, { position: 'fixed', inset: '0', pointerEvents: 'none' });
+Object.assign(labelRenderer.domElement.style, { position: 'absolute', top: '0', left: '0', pointerEvents: 'none' });
 $('labels').appendChild(labelRenderer.domElement);
 
 const scene = new THREE.Scene();
@@ -49,6 +58,10 @@ controls.maxDistance = 6;
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// everything exists — first true sizing pass (stage box, not window)
+sizeToStage();
+applyDPR();
 
 const keyLight = new THREE.DirectionalLight('#fff1e2', 1.35);
 keyLight.position.set(-1.6, 1.6, -2.2);
@@ -567,11 +580,10 @@ $('ghostOpacity').addEventListener('input', applyMode);
 $('resetCam').addEventListener('click', () => applyView('hero'));
 
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, DPR_CAP));   // monitors can move between DPRs
-  renderer.setSize(innerWidth, innerHeight);
-  labelRenderer.setSize(innerWidth, innerHeight);
+  sizeToStage();
+  applyDPR();
+  // keep the fitted framing when the phone rotates / the banner resizes
+  if (!SHOT && camera.aspect < 1.05 && fitReady) fitBrainToView(false);
   invalidate();
 });
 
@@ -608,6 +620,40 @@ function frame() {
 
 function invalidate() {
   if (rafId === null) rafId = requestAnimationFrame(frame);
+}
+
+// --------------------------------------------- portrait fit (module scope) --
+// CEO order 2026-10-02: on phones/narrow screens the authored hero pose
+// (desktop-tuned) overflows the frame. Fit the whole brain with generous air
+// at the top — the controls live below the stage banner there. SHOT keeps the
+// authored pose: captures must stay deterministic.
+let fitRadius = 1.0;
+const fitCenter = new THREE.Vector3();
+let fitReady = false;
+
+function computeFit() {
+  const box = new THREE.Box3();
+  for (const name of ['Cortex_L', 'Cortex_R']) {
+    const g = nodeMeshes.get(name);
+    if (g) box.expandByObject(g);
+  }
+  if (box.isEmpty()) return;
+  const s = new THREE.Sphere();
+  box.getBoundingSphere(s);
+  fitRadius = s.radius;
+  fitCenter.copy(s.center);
+  fitReady = true;
+}
+
+function fitBrainToView(recenter = true) {
+  const halfY = THREE.MathUtils.degToRad(camera.fov * 0.5);
+  const halfX = Math.atan(Math.tan(halfY) * camera.aspect);
+  const dist = (fitRadius * 1.5) / Math.sin(Math.min(halfY, halfX));
+  if (recenter) controls.target.set(fitCenter.x, fitCenter.y + fitRadius * 0.12, fitCenter.z);
+  const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+  if (dir.lengthSq() < 1e-6) dir.set(0.4, 0.25, 1).normalize();
+  camera.position.copy(controls.target).addScaledVector(dir.normalize(), dist);
+  invalidate();
 }
 
 // ------------------------------------------------------------------ main ---
@@ -741,6 +787,8 @@ function splitHemisphere(mesh) {
     camera.position.set(...v.pos);
     controls.target.set(...v.target);
   }
+  computeFit();
+  if (!SHOT && camera.aspect < 1.05 && fitReady) fitBrainToView();
   const sel = qs.get('sel');
   if (sel) {
     const r = regions.find((x) => x.id === sel || x.abbr.toLowerCase() === sel.toLowerCase());

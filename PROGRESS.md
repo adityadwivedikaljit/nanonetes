@@ -864,3 +864,34 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   :8770 had died mid-session (not ours — no pkill pattern matched it); restarted via deno task dev.
 - NOT deployed. main = origin + af8ac38 + 2ba0aea + 63f8c80 + 5777d56 + this. 6/6 plan items now
   on main, unpushed, undeployed.
+
+## 2026-10-02 — CRITICAL FIX: GLB names restored (mode inversion) + brain leaves the homepage + mobile banner layout (Vidya)
+- CEO found on his phone: Photoreal rendered Ghost, Ghost rendered Photoreal. Root cause chain:
+  gltfpack (item 5) strips MESH names (-kn keeps only node names; build_brain.py names meshes) →
+  GLTFLoader emits mesh_0..mesh_31 → nodeMeshes lacks Cortex_L/R → applyMode/split/select lose their
+  name-keyed handles → photoreal showed floating deep bits, regions/lobes showed solid paint.
+  The item-5/6 QA never caught it because profile3's HTTP cache served the ORIGINAL GLBs to the tests —
+  stale-cache lie; the CEO's phone (fresh cache) was the first real client of the compressed file.
+- FIX: re-compressed with gltf-transform optimize --compress meshopt --simplify/join/flatten/
+  instance/palette=false (names preserved by design). brain 2.58 MB + lobes 2.17 MB = 4.75 MB
+  (BETTER than gltfpack's 5.24). All 32+2 names verified in-file and in-engine. All modes verified
+  on emulated phone: photoreal opaque/deep-hidden, ghost 0.15+deep-visible, regions lobar-paint;
+  round-trips clean. Culling re-proven on the REAL files: 61% close-up (264,029 vs 672,118 tris).
+- QA LAW (new, learned the hard way): headless Chrome must launch with --disk-cache-size=1 —
+  python http.server sends Last-Modified, Chrome heuristic-caches ~10%% of asset age, and GLB/model
+  QA will silently test stale bytes. All rig launches updated.
+- Homepage (CEO order): /brain/?embed=1 iframe REMOVED from nanonetes.com — the front page no
+  longer pulls the atlas at all (0 B of brain payload, verified). New enter-brain stage: kicker +
+  "Hold the human brain in your hands." + Enter the brain button -> /brain/ + stats row. The
+  2026-09-26 embed order is superseded by the CEO 2026-10-02 order (comment updated in place).
+- Mobile (CEO order): /brain/ on <=860px is now a scrolling document — canvas banner (52svh,
+  air at top under the header), views strip, analytic tabs, modes/search/index panel, controls —
+  ALL in flow below the model, nothing floating (chrome toggles retired). atlas.js renders into
+  the stage box (not the window) and fitBrainToView() fits the whole brain on aspect < 1.05
+  (1.5x margin, target raised 0.12R for top air); desktop keeps the authored hero; SHOT stays
+  deterministic. Label layer now absolute inside its container (was viewport-fixed).
+- QA: 10/10 layout (homepage 0-iframes/0-payload, banner flow, portrait fit dist 6.0, scroll
+  reach, desktop fullscreen + authored hero 2.86), 6/6 culling, mode matrix clean. Gates:
+  section-gates 165/165; auth-e2e 20/20 ALL GREEN (reset-send assertion recovered after the
+  Firebase cooldown, as predicted in report 007).
+- NOT deployed. main = origin + af8ac38..e53dda7 + these two commits.

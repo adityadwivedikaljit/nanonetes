@@ -79,7 +79,9 @@ body {
   color: #6a7076;
 }
 
-/* ---- small screens: panel + controls become guests, not residents ---- */
+/* ---- small screens (CEO order 2026-10-02): the brain becomes a banner —
+   canvas on top, scaled to fit with air at the top, and EVERY control flows
+   below it. The page scrolls; nothing floats over the model. ---- */
 .chrome-toggle {
   position: fixed; z-index: 26;
   background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px;
@@ -88,25 +90,52 @@ body {
   display: none;
 }
 @media (max-width: 860px) {
+  body.brain-page {
+    overflow-y: auto;          /* atlas.css pins the body — the flow needs a page */
+    overflow-x: hidden;
+    height: auto;
+    min-height: 100svh;
+  }
+  /* canvas banner: sits under the translucent header, air reserved above */
+  #stage {
+    position: relative; inset: auto;
+    height: 52svh; min-height: 300px;
+    padding-top: 44px;         /* the header's air */
+    box-sizing: border-box;
+  }
+  #labels, #vignette {
+    position: absolute; inset: auto; top: 0;
+    width: 100%; height: 52svh; min-height: 300px;
+  }
+  /* the chrome flows beneath, full-width, in reading order */
+  #views {
+    position: static; transform: none;
+    margin: 10px auto 0;
+    width: fit-content; max-width: calc(100vw - 16px);
+  }
   #panel {
-    left: 10px; right: 10px; width: auto; max-width: 340px;
-    top: 104px; bottom: auto; max-height: min(62vh, 520px);
-    transform: translateX(-120%); transition: transform .22s ease;
+    position: static;
+    inset: auto; bottom: auto;
+    width: auto; max-width: none; max-height: none;
+    margin: 12px 10px 0;
+    transform: none; transition: none;
   }
-  #panel.open { transform: none; }
+  .brain-page #panel .tree { max-height: 46vh; }
   #controls {
-    top: auto; bottom: 54px; right: 10px;
-    width: auto; max-width: calc(100vw - 20px);
-    flex-direction: row; flex-wrap: wrap; align-items: center;
+    position: static;
+    inset: auto;
+    width: auto; max-width: none;
+    margin: 12px 10px 24px;
+    flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px;
+    display: flex;
   }
+  #controls:not(.open) { display: flex; }   /* everything is visible below — no guests */
   #controls .ctl { flex-direction: row; align-items: center; gap: 8px; }
-  .chrome-toggle { display: block; }
-  #toggle-index { bottom: 54px; left: 10px; }
-  #toggle-controls { bottom: 54px; right: 10px; }
-  #controls:not(.open) { display: none; }
+  .chrome-toggle { display: none; }         /* no toggles when nothing floats */
   #hint { display: none; }
-  #views { top: 56px; }
+  #views { top: auto; }
   .brain-page .site-nav { display: none; }  /* nav-toggle menu takes over */
+  #info { position: fixed; }                /* region card still pops over */
 }
 @media (max-width: 480px) {
   #views { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); border-radius: 14px; }
@@ -182,4 +211,17 @@ body {
 #clinicClose { position: absolute; top: 10px; right: 10px; background: none; border: 0; color: var(--text-dim); cursor: pointer; font-size: 13px; }
 @media (max-width: 860px) {
   #clinicCard { right: 10px; left: 10px; width: auto; top: 96px; }
+}
+
+/* CEO order 2026-10-02: on phones the analytic-view tabs join the flow below
+   the banner — nothing floats over the model. Must come after the base rule
+   above (same specificity, later wins). */
+@media (max-width: 860px) {
+  #viewTabs {
+    position: static; transform: none;
+    margin: 10px auto 0;
+    width: fit-content; max-width: calc(100vw - 16px);
+    flex-wrap: wrap; justify-content: center;
+    border-radius: 14px;
+  }
 }
