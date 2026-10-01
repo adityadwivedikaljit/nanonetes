@@ -198,10 +198,11 @@ sweeps 256px — a red there means the block is missing or wrong.
    HEAD after each commit. (Amended after B5: the
    old rule coexisted with a false "COMPLETE" block, and the file is untracked by
    git — overwrites there destroyed history instead of preserving it.)
-9. **Personas of record:** `alexandria.md` (CTO identity) and `Qaynat/`
-   (consultant persona + CEO care protocol + Qwen task prompts) at the workspace
-   root. The LinkedIn briefs (Meera, Kavya) are standalone — unrelated to the
-   B-series relay.
+9. **Personas of record:** `alexandria.md` (CTO identity) at the workspace root.
+   (`Qaynat/` — consultant persona + care protocol + Qwen task prompts — was
+   deleted on CEO order 2026-10-01 after the B5 audit; her work remains in
+   nanonetes history (`cd8fbd0`) and `reports/ishita-report.md` §7. The LinkedIn
+   briefs (Meera, Kavya) are standalone — unrelated to the B-series relay.)
 8. **One screen of humility:** every brief carries the record of what its
    predecessors got wrong (the 320px class of bugs, the false-positive claim).
    Not to shame — to inoculate.
