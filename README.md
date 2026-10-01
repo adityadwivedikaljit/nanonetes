@@ -16,6 +16,9 @@ public/
 roster/sites.json       single source of truth: slug ↔ subdomain ↔ name
 roster/contact-test.json  test-contact toggle: ON → every booking link fleet-wide
                           points at the test phone/email; OFF (default) → dormant
+roster/features.json    per-site feature switchboard (B6): disabled features are
+                          removed from the built page + stashed; enabled = authored
+roster/features-stash/  removed spans + reinsertion anchors per site (way back)
 scripts/
   sync-manifest.mjs     regenerates router map + brand roster from sites.json
   deploy.sh             sync + wrangler deploy to Cloudflare Pages
@@ -34,6 +37,7 @@ deno task sync                    # regenerate router map + brand roster
 deno task dev                     # local preview: http://localhost:8770
 deno task deploy                  # → https://nanonetes.pages.dev + custom domains
 deno task contact                 # (re)inject the test-contact layer into all sites
+deno task features                # apply the feature switchboard to all sites
 deno run -A npm:wrangler login    # one-time Cloudflare authorization
 CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task attach          # attach all hostnames
 CF_ACCOUNT_ID=… CF_API_TOKEN=… deno task attach -- anjali aprajita vineeta
@@ -68,6 +72,26 @@ contacts instead of real clinicians. Flip back + re-run when done; per-site
 overrides go under `"sites"`. Verified end-to-end by
 `node tests/contact.e2e.mjs` (19 assertions; needs `deno task dev` + CDP
 Chrome on :9222).
+
+## Feature switchboard (per-site on/off, B6)
+
+`roster/features.json` carries one flag per feature (booking, crisisNote, fees,
+faq, testimonialsSlot, blogLink) with a global default plus per-site overrides
+under `"sites"`. `deno task features` (also run by deploy) applies it:
+**enabled = authored markup — the script writes nothing for a default-config
+site.** A disabled feature's elements are removed from the page (element-level,
+never whole sections — booking forms share sections with crisis cards) and the
+exact removed bytes are stashed in `roster/features-stash/<slug>.json`;
+re-enabling restores them verbatim, byte-identical, proven by test. Sites with
+≥1 live removal carry a marked `<!--NN-FEATURES v1-->` block that redirects
+deep links to removed views. Crisis helplines (Tele-MANAS 14416, Kiran
+1800-599-0019, iCall 9152987821) are never touched by the booking flag. The
+admin console's Feature switchboard card drives this through the local control
+plane (`GET/POST /api/features[/<slug>]`, every flip auto-commits as
+`cp(feature): <slug> — <flag> ON|OFF`). `testContact` is deliberately NOT a
+flag here — the contact toggle belongs to `roster/contact-test.json`; this
+board only links to it. Verified end-to-end by `node tests/features.e2e.mjs`
+(30 assertions; needs `deno task dev` + CDP Chrome on :9222).
 
 The `dns` task reads the Global Key from
 `~/dev/workspace/.cloudflare-secrets.env` (`CF_GLOBAL_KEY`, `CF_EMAIL`) —

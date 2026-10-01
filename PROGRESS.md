@@ -702,3 +702,48 @@ deploy endpoint itself exercised implicitly by these deploys.
 - Open threads: restore covers index.html (cp-added assets are inert orphans, removed
   on sight); auth.nanonetes.com/api/me CORS does not allowlist the dev origin
   (out-of-lane notice, one line per brief); production deploy ships this console.
+
+## 2026-10-01 — B6: per-site feature switchboard (Diya, agent013) — SHIPPED
+
+Item 20 delivered on the same plane as B5: `roster/features.json` (6 features —
+booking, crisisNote, fees, faq, testimonialsSlot, blogLink — global default +
+per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
+`scripts/lib/nn-features.runtime.js` + plane endpoints `GET/POST
+/api/features[/<slug>]` + the admin console's Feature switchboard card.
+- Polarity (decided + documented): enabled (default) = authored markup — the
+  injector writes NOTHING for a default-config site (stronger than the contact
+  precedent, which always stamps a dormant block). Disabled = the feature's
+  ELEMENTS are removed (never whole sections: survey showed booking forms share
+  view-visit with crisis cards in 15/18 sites) and the exact bytes + a unique
+  reinsertion anchor are stashed in roster/features-stash/<slug>.json; re-enable
+  restores verbatim — hide∘show byte-identical by construction, proven on all
+  33 sites with 4 features removed simultaneously.
+- Anchor repair: SPA nav anchors point at VIEW NAMES (#questions), not section
+  ids (view-questions) — data-nav switchers aimed at a removed view are removed,
+  plain anchors rewritten to the removed section's recorded fallback; every fix
+  is captured reversibly (undoAnchorFixes). Sites with live removals carry a
+  stamped NN-FEATURES block that redirects deep links to the fallback view.
+- Crisis safety: booking NEVER touches crisis elements or the fleet helplines
+  (Tele-MANAS 14416, Kiran 1800-599-0019, iCall 9152987821 — denylist + ancestor
+  shield); a helpline inside a shreya FAQ <details> survives booking OFF.
+- testContact is a LINK, not a duplicate: contact-test.json keeps the toggle;
+  the switchboard renders a linked pointer row.
+- Gates: node --check 9/9 · control-plane tests 18/18 (+11) ·
+  feature-endpoints 28/28 (REAL admin token; cp(feature) commits; strict
+  byte-identity vs pre-test blob) · features.e2e 30/30 (dormant zero-write
+  proof fleet-wide, DOM removal, deep-link redirect, helpline safety, overflow
+  320/390/1440, restore identity) · section-gates 165/165 · auth.e2e 20/20 ·
+  section-endpoints 27/27 (untouched contract) · pipeline 4/4 · section-lib
+  11/11 · registry --check clean.
+- Live proof: faq + crisisNote toggled OFF/ON on shreya-tyagi through the real
+  console as admin@test.com in profiled Chrome; 4 screenshots READ
+  (screenshots/diya-b6-*.png); strict byte-identity after revert; commit trail
+  35cb541→585ada5→1bcbf77→6e73827 = cp(feature) law in action. Repeatable
+  harness: tests/b6-live-proof.mjs. deno task features + deploy stamping wired.
+- Deliberate non-goals: anjali's ledger fee-table stays under fees OFF
+  (services+fees combined — B5's per-section editor is the surgical tool);
+  inert flags (testimonialsSlot fleet-wide, blogLink 0/33) stamp nothing;
+  no aside-fleet coupling; no new dependencies.
+- Note: an unexplained external reversion wiped the uncommitted B6 lib section
+  mid-session (file back to HEAD, no git ref of the loss); rebuilt in full and
+  committed immediately after — commit-early discipline re-earned.
