@@ -588,3 +588,237 @@
     say("auth.js never initialized — sign-in state unknown.", "error");
   })();
 })();
+
+// =============================================================================
+// B7 — Tool embed picker (item 21)
+// =============================================================================
+
+(function initEmbedPicker() {
+  const CP = "http://127.0.0.1:8788";
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  // Honest API helper (B5 law): non-2xx THROWS with the server's message.
+  async function api(path, { method = "GET", body } = {}) {
+    const token = await window.NN_AUTH.user.getIdToken();
+    const res = await fetch(CP + path, {
+      method,
+      credentials: "omit",
+      headers: {
+        authorization: "Bearer " + token,
+        ...(body !== undefined ? { "content-type": "application/json" } : {}),
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || "Control-plane request failed."), { status: res.status });
+    return data;
+  }
+
+  function say(message, tone = "ok") {
+    const out = $("embeds-count");
+    if (out) {
+      out.textContent = message;
+      out.dataset.tone = tone;
+    }
+  }
+
+  let catalog = { tools: {} };
+
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  // Same spec the server builds the committed block from — the preview must
+  // never lie about what will land on the page.
+  function buildPreviewEl(tool, token) {
+    const spec = catalog.tools[tool];
+    if (!spec) return null;
+    const src = spec.srcTemplate ? spec.srcTemplate.replace("{token}", encodeURIComponent(token || "")) : spec.src;
+    const div = document.createElement("div");
+    div.className = "nn-embed";
+    div.setAttribute("data-nn-embed", tool);
+    div.setAttribute("data-nn-src", src);
+    div.setAttribute("data-nn-height", spec.height || "560px");
+    if (spec.sandbox) div.setAttribute("data-nn-sandbox", spec.sandbox);
+    div.setAttribute("data-nn-title", `${spec.label} · Nanonetes`);
+    div.textContent = `${spec.label} — a Nanonetes tool. It loads right here (JavaScript required).`;
+    return div;
+  }
+
+  function currentToolNeedsToken() {
+    const spec = catalog.tools[$("embeds-tool-select").value];
+    return Boolean(spec && spec.srcTemplate);
+  }
+
+  async function loadCatalog() {
+    catalog = await api("/api/embeds");
+    const select = $("embeds-tool-select");
+    select.replaceChildren();
+    const groups = new Map();
+    for (const [key, spec] of Object.entries(catalog.tools)) {
+      if (!groups.has(spec.group)) groups.set(spec.group, []);
+      groups.get(spec.group).push([key, spec.label]);
+    }
+    for (const [group, tools] of groups) {
+      const og = document.createElement("optgroup");
+      og.label = group;
+      for (const [key, label] of tools) {
+        const opt = el("option", "", label);
+        opt.value = key;
+        opt.title = catalog.tools[key]._doc || "";
+        og.appendChild(opt);
+      }
+      select.appendChild(og);
+    }
+    syncTokenField();
+  }
+
+  function syncTokenField() {
+    $("embeds-token").hidden = !currentToolNeedsToken();
+  }
+
+  async function loadSiteEmbeds(slug) {
+    const data = await api(`/api/embeds/${slug}`);
+    const list = $("embeds-list");
+    list.replaceChildren();
+    if (!data.embeds.length) list.append(el("li", "admin-empty", "No embeds on this site."));
+    for (const e of data.embeds) {
+      const li = el("li", "admin-row");
+      const name = el("strong", null, catalog.tools[e.tool]?.label || e.tool);
+      li.append(name, el("span", "", ` → ${e.sectionId}${e.title ? " · " + e.title : ""}`));
+      if (e.sectionHidden) li.append(el("span", "admin-tag", "section hidden"));
+      li.append(el("span", "admin-spacer"));
+      const rm = el("button", "btn ghost", "Remove");
+      rm.type = "button";
+      rm.addEventListener("click", async () => {
+        try {
+          await api(`/api/embeds/${slug}/remove`, { method: "POST", body: { tool: e.tool, sectionId: e.sectionId } });
+          say(`Removed ${e.tool} from ${e.sectionId} — page byte-identical to before the apply. Deploy to publish.`);
+        } catch (err) { say(`Remove failed: ${err.message}`, "error"); }
+        loadSiteEmbeds(slug);
+      });
+      li.append(rm);
+      list.append(li);
+    }
+    return data.embeds.length;
+  }
+
+  async function loadSections(slug) {
+    const data = await api(`/api/sections/${slug}`);
+    const select = $("embeds-section-select");
+    select.replaceChildren();
+    for (const sec of data.sections) {
+      const opt = el("option", "", `${sec.order}. ${sec.id}${sec.hidden ? " (hidden)" : ""}${sec.title ? " — " + sec.title : ""}`);
+      opt.value = sec.id;
+      if (sec.hidden) opt.disabled = true; // server enforces this too; the UI just explains
+      select.appendChild(opt);
+    }
+    // the designated default place: the intro section (first in registry order)
+    const firstVisible = data.sections.find((s) => !s.hidden);
+    if (firstVisible) select.value = firstVisible.id;
+  }
+
+  function pickedOp() {
+    const tokenRaw = $("embeds-token").value.trim();
+    const token = tokenRaw.replace(/^https?:\/\/[^/]*\/f\//, ""); // accept a pasted /f/ link
+    return {
+      tool: $("embeds-tool-select").value,
+      sectionId: $("embeds-section-select").value,
+      ...(currentToolNeedsToken() ? { token } : {}),
+    };
+  }
+
+  async function refreshSite(slug) {
+    await loadSections(slug);
+    syncTokenField();
+    const n = await loadSiteEmbeds(slug);
+    say(`${slug}: ${n} embed${n === 1 ? "" : "s"} on page.`);
+  }
+
+  $("embeds-site-select").addEventListener("change", () => {
+    const slug = $("embeds-site-select").value;
+    if (slug) refreshSite(slug).catch((err) => say(err.message, "error"));
+  });
+  $("embeds-tool-select").addEventListener("change", () => {
+    syncTokenField();
+    $("embeds-preview").replaceChildren();
+  });
+  $("embeds-preview-btn").addEventListener("click", () => {
+    const op = pickedOp();
+    if (!op.tool || !op.sectionId) return say("Pick a site, a section and a tool first.", "error");
+    if (currentToolNeedsToken() && !op.token) return say("Paste the form link (…/f/<token>) for this questionnaire.", "error");
+    const preview = $("embeds-preview");
+    preview.replaceChildren();
+    preview.appendChild(buildPreviewEl(op.tool, op.token));
+    // NN_EMBED (nn-embed.js) auto-mounts it via its MutationObserver.
+  });
+  $("embeds-apply-btn").addEventListener("click", () => {
+    const slug = $("embeds-site-select").value;
+    if (!slug) return say("Pick a site first.", "error");
+    const op = pickedOp();
+    if (!op.sectionId || !op.tool) return say("Pick a section and a tool first.", "error");
+    if (currentToolNeedsToken() && !op.token) return say("Paste the form link (…/f/<token>) for this questionnaire.", "error");
+    const spec = catalog.tools[op.tool];
+    const dlg = $("embeds-apply-dialog");
+    $("embeds-apply-note").textContent =
+      `${spec.label} goes at the end of ${op.sectionId} on ${slug}. Auto-commits as cp(embed); removing it later restores the page byte-identical.` +
+      (spec._doc ? ` ${spec._doc}` : "");
+    $("embeds-confirm-apply").onclick = async () => {
+      try {
+        await api(`/api/embeds/${slug}`, { method: "POST", body: op });
+        say(`Applied ${spec.label} to ${slug}#${op.sectionId} — committed. Deploy to publish.`);
+        dlg.close();
+        loadSiteEmbeds(slug);
+      } catch (err) {
+        say(`Apply failed: ${err.message}`, "error");
+        dlg.close();
+      }
+    };
+    $("embeds-cancel-apply").onclick = () => dlg.close();
+    dlg.showModal();
+  });
+
+  let sitesLoaded = false;
+  const onReady = async (user) => {
+    if (!user || !window.NN_AUTH.isAdmin()) return;
+    if (sitesLoaded) return;
+    sitesLoaded = true;
+    try {
+      await loadCatalog();
+      const data = await api("/api/sites");
+      const select = $("embeds-site-select");
+      select.replaceChildren();
+      for (const s of data.sites) {
+        const opt = el("option", "", `${s.name} (${s.slug})`);
+        opt.value = s.slug;
+        select.appendChild(opt);
+      }
+      $("embeds-section").hidden = false;
+      if (select.value) await refreshSite(select.value);
+    } catch (e) {
+      sitesLoaded = false;
+      say("Control plane unreachable — is `node scripts/control-plane.mjs` running?", "error");
+    }
+  };
+  // auth.js initializes asynchronously AND the admin claim can lag the first
+  // onAuth emission on session-restore loads — subscribe, then poll until the
+  // card actually loads (a single onAuth shot once left the card hidden).
+  let waited = 0;
+  (function waitAuth() {
+    if (window.NN_AUTH && typeof window.NN_AUTH.onAuth === "function") {
+      window.NN_AUTH.onAuth(onReady);
+      (function poll() {
+        if (sitesLoaded || (waited += 1000) > 30000) return;
+        onReady(window.NN_AUTH.user);
+        setTimeout(poll, 1000);
+      })();
+      return;
+    }
+    if ((waited += 200) < 15000) return setTimeout(waitAuth, 200);
+    say("auth.js never initialized — sign-in state unknown.", "error");
+  })();
+})();
