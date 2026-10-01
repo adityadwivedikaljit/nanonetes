@@ -6,6 +6,8 @@ import {
   setFeatureFlag, effectiveFlags, validateFeatureOp,
   findFeatureTargets, removeFeatureTarget, restoreFeatureTarget,
   fixAnchorsAfterRemoval, undoAnchorFixes, FEATURE_KEYS,
+  applyEmbed, removeEmbed, embedsOnPage, sectionInnerEnd,
+  validateEmbedOp, buildEmbedBlock, syncEmbedRuntime,
 } from "../scripts/lib/control-plane-lib.mjs";
 
 const BASE = {
@@ -196,4 +198,124 @@ test("restoreFeatureTarget refuses loudly when the anchor is gone", () => {
 
 test("FEATURE_KEYS registry shape", () => {
   assert.deepEqual(FEATURE_KEYS, ["booking", "crisisNote", "fees", "faq", "testimonialsSlot", "blogLink"]);
+});
+
+// =============================================================================
+// B7 — Tool embeds (pure helpers)
+// =============================================================================
+
+const ECAT = {
+  _doc: "catalog",
+  tools: {
+    "brain-atlas": { label: "Brain atlas (3D)", group: "Explore", src: "https://nanonetes.com/brain/?embed=1", height: "clamp(420px, 78svh, 860px)", sandbox: "allow-scripts allow-same-origin", _doc: "d" },
+    "battery-phq9": { label: "PHQ-9", group: "Battery · Self-report scales", src: "https://nanonetes.com/battery/#phq9", height: "clamp(560px, 80svh, 780px)", sandbox: "allow-scripts allow-same-origin", _doc: "d" },
+    "form-link": { label: "Form", group: "Questionnaires & forms", srcTemplate: "https://nanonetes.com/f/{token}", param: "token", height: "clamp(640px, 85svh, 900px)", _doc: "d" },
+  },
+};
+
+const NESTED_PAGE = `<!DOCTYPE html>
+<html><head><title>t</title></head><body><main>
+<section id="view-home" class="intro"><h2>Home</h2>
+  <section id="view-home-inner"><p>nested panel</p></section>
+  <div class="closing">outer close</div>
+</section>
+<section id="view-questions"><details class="faq"><summary>Q</summary></details></section>
+</main>
+<!--NN-CONTACT v1--><script>window.NN_CONTACT={};</script><!--/NN-CONTACT-->
+</body></html>`;
+
+const phq9Block = buildEmbedBlock(ECAT.tools["battery-phq9"], { tool: "battery-phq9", sectionId: "view-home" });
+const formBlock = (token) => buildEmbedBlock(ECAT.tools["form-link"], { tool: "form-link", sectionId: "view-questions", token });
+
+test("embeds: block is built from the catalog spec with escaped attributes", () => {
+  assert.match(phq9Block, /^<!--NN-EMBED v1:battery-phq9@view-home-->/);
+  assert.match(phq9Block, /<!--\/NN-EMBED-->$/);
+  assert.match(phq9Block, /data-nn-src="https:\/\/nanonetes\.com\/battery\/#phq9"/);
+  assert.match(phq9Block, /data-nn-height="clamp\(560px, 80svh, 780px\)"/);
+  assert.match(phq9Block, /data-nn-sandbox="allow-scripts allow-same-origin"/);
+  const snarky = buildEmbedBlock({ ...ECAT.tools["battery-phq9"], label: 'He said "hi" & <left>' }, { tool: "battery-phq9", sectionId: "view-home" });
+  assert.match(snarky, /data-nn-title="He said &quot;hi&quot; &amp; &lt;left&gt; · Nanonetes"/);
+});
+
+test("embeds: templated tool substitutes the token into src", () => {
+  const b = formBlock("aB3xY_99");
+  assert.match(b, /data-nn-src="https:\/\/nanonetes\.com\/f\/aB3xY_99"/);
+});
+
+test("embeds: apply lands at the END of the OUTER section, never inside a nested one", () => {
+  const r = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
+  assert.ok(r && !r.alreadyEmbedded);
+  const at = r.html.indexOf("nn-embed");
+  assert.ok(at > r.html.indexOf("outer close"), "after the outer section's own content");
+  assert.ok(at < r.html.indexOf("</section>\n<section"), "inside the outer section, before its close");
+  assert.ok(r.html.indexOf("nn-embed") > r.html.indexOf("view-home-inner"), "outside the nested section");
+});
+
+test("embeds: apply → remove is byte-identical (strict ===), with contact block and runtime in play", () => {
+  const r1 = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
+  const r2 = syncEmbedRuntime(r1.html, "/*runtime*/");
+  assert.match(r2, /NN-EMBED-RUNTIME v1/);
+  assert.ok(r2.includes("NN-CONTACT v1"), "the contact block is untouched");
+  assert.ok(r2.indexOf("NN-EMBED-RUNTIME") > r2.indexOf("NN-CONTACT"), "runtime lands after the pre-existing contact block — each injector owns only its own block");
+  const r3 = removeEmbed(r2, { tool: "battery-phq9", sectionId: "view-home" });
+  const r4 = syncEmbedRuntime(r3.html, "/*runtime*/");
+  assert.equal(r4, NESTED_PAGE);
+  assert.ok(!r4.includes("NN-EMBED-RUNTIME"), "runtime block gone with the last embed");
+});
+
+test("embeds: runtime block present iff embeds exist; unchanged block skipped byte-identically", () => {
+  const bare = syncEmbedRuntime(NESTED_PAGE, "/*runtime*/");
+  assert.equal(bare, NESTED_PAGE, "no embeds → no runtime block, page untouched");
+  const withEmbed = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
+  const stamped = syncEmbedRuntime(withEmbed.html, "/*runtime*/");
+  assert.ok(stamped.includes("NN-EMBED-RUNTIME"));
+  const again = syncEmbedRuntime(stamped, "/*runtime*/");
+  assert.equal(again, stamped, "second sync is a no-op");
+  const refreshed = syncEmbedRuntime(stamped, "/*runtime v2*/");
+  assert.match(refreshed, /runtime v2/);
+});
+
+test("embeds: idempotent guards — double apply flagged, absent remove null", () => {
+  const once = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
+  const dup = applyEmbed(once.html, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
+  assert.equal(dup.alreadyEmbedded, true);
+  assert.equal(dup.html, once.html);
+  assert.equal(removeEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home" }), null);
+  assert.equal(applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "nope", block: phq9Block }), null);
+});
+
+test("embeds: two embeds on one page — inventory in order, remove of one keeps the other + runtime", () => {
+  const r1 = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
+  const r2 = applyEmbed(r1.html, { tool: "form-link", sectionId: "view-questions", block: formBlock("aB3xY_99") });
+  const r3 = syncEmbedRuntime(r2.html, "/*runtime*/"); // a STRING — syncEmbedRuntime returns html directly
+  assert.deepEqual(embedsOnPage(r3), [
+    { tool: "battery-phq9", sectionId: "view-home" },
+    { tool: "form-link", sectionId: "view-questions" },
+  ]);
+  const r4 = removeEmbed(r3, { tool: "battery-phq9", sectionId: "view-home" });
+  const r5 = syncEmbedRuntime(r4.html, "/*runtime*/");
+  assert.ok(r5.includes("NN-EMBED-RUNTIME"), "still has an embed → runtime stays");
+  assert.deepEqual(embedsOnPage(r5), [{ tool: "form-link", sectionId: "view-questions" }]);
+  const r6 = removeEmbed(r5, { tool: "form-link", sectionId: "view-questions" });
+  assert.equal(syncEmbedRuntime(r6.html, "/*runtime*/"), NESTED_PAGE);
+});
+
+test("embeds: sectionInnerEnd is null for absent sections; validateEmbedOp is honest", () => {
+  assert.equal(sectionInnerEnd(NESTED_PAGE, "nope"), null);
+  assert.match(validateEmbedOp(ECAT, { tool: "banana", sectionId: "view-home" }), /Unknown embed tool/);
+  assert.match(validateEmbedOp(ECAT, { tool: "battery-phq9", sectionId: "bad id!" }), /sectionId/);
+  assert.match(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home" }), /token/);
+  assert.match(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home", token: "ab" }), /token/);
+  assert.equal(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home", token: "aB3xY_99" }), null);
+  assert.equal(validateEmbedOp(ECAT, { tool: "battery-phq9", sectionId: "view-home" }), null);
+});
+
+test("embeds: validateEdit now refuses unbalanced NN-EMBED markers", () => {
+  const half = `<!DOCTYPE html><html><head><title>t</title></head><body>${PAD}
+    <!--NN-EMBED v1:battery-phq9@view-home--><div></div><!--/NN-EMBED--><!--NN-EMBED v1:x@y--></body></html>`;
+  assert.match(validateEdit(half), /Unbalanced NN-EMBED markers \(2 begin \/ 1 end\)/);
+  const whole = `<!DOCTYPE html><html><head><title>t</title></head><body>${PAD}
+    <!--NN-EMBED v1:battery-phq9@view-home--><div></div><!--/NN-EMBED-->
+    <!--NN-EMBED-RUNTIME v1--><script>x</script><!--/NN-EMBED-RUNTIME--></body></html>`;
+  assert.equal(validateEdit(whole), null, "runtime markers don't count as embed pairs");
 });
