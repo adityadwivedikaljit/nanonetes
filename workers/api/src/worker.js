@@ -706,29 +706,96 @@ router.del("/api/admin/test-bots", async (ctx) => {
   return Response.json({ wiped: await db.wipeTestBots(ctx.env.DB) });
 });
 
-// ---- CRM (CEO E4/A6): the whole lead ocean, admin-only ----
-// Lead data (incl. phones) never ships in any public bundle; it is served
-// here behind requireAdmin after the build-crm-data compiler.
+// ---- CRM (CEO E4/A6 → sales-ops rewrite, 2026-10-01): the lead ocean,
+// admin-only. Seed = the compiled dataset (regenerable, phones never public);
+// human edits = D1 overlays in crm_edits merged field-wise by id; tombstones
+// hide rows; ids unknown to the seed are leads created inside the CRM. The
+// first CRM's KV overlays (priority/state/remarks/phone) still merge, mapped
+// forward onto the new fields.
 const CRM_EDIT_PREFIX = "crm-edit:";
-async function crmMerged(env) {
+const CRM_STAGES = ["new", "contacted", "warm", "negotiating", "built", "paying", "lost"];
+
+const CrmEditSchema = object({
+  name: optional(string({ min: 1, max: 140 })),
+  business: optional(string({ max: 140 })),
+  profession: optional(string({ max: 120 })),
+  city: optional(string({ max: 120 })),
+  rating: optional(string({ max: 8 })),
+  phone: optional(string({ max: 24 })),
+  instagram: optional(string({ max: 300 })),
+  website: optional(string({ max: 300 })),
+  facebook: optional(string({ max: 300 })),
+  linkedin: optional(string({ max: 300 })),
+  email: optional(string({ max: 160 })),
+  digitalGap: optional(string({ max: 200 })),
+  pitch: optional(string({ max: 500 })),
+  stage: optional(enumOf(...CRM_STAGES)),
+  priority: optional(enumOf("high", "normal", "low")),
+  notes: optional(string({ max: 4000 })),
+  nextFollowUp: optional(string({ max: 10 })),
+  lastContact: optional(string({ max: 10 })),
+  value: optional(integer({ min: 0, max: 2000000000 })),
+});
+
+// legacy free-text stage → pipeline enum (KV overlays from the first CRM)
+function crmLegacyStage(s) {
+  const v = String(s || "").toLowerCase();
+  if (/built/.test(v)) return "built";
+  if (/warm/.test(v)) return "warm";
+  if (/pitch|contact/.test(v)) return "contacted";
+  if (/pay/.test(v)) return "paying";
+  if (/lost|dead/.test(v)) return "lost";
+  return "new";
+}
+
+async function crmLoadOverlays(env) {
   const overlays = new Map();
-  const list = await env.SESSIONS.list({ prefix: CRM_EDIT_PREFIX });
-  for (const k of (list.keys ?? [])) {
+  const dead = new Set();
+  // legacy KV overlays — lowest precedence, read-only
+  try {
+    const list = await env.SESSIONS.list({ prefix: CRM_EDIT_PREFIX });
+    for (const k of list.keys ?? []) {
+      try {
+        const v = JSON.parse(await env.SESSIONS.get(k.name));
+        overlays.set(v.id, { ...(overlays.get(v.id) || {}), ...v.patch });
+      } catch (e) { /* skip unparsable overlays */ }
+    }
+  } catch (e) { /* KV without the legacy keys */ }
+  // D1 overlays — the law now
+  const { results } = await env.DB.prepare("SELECT id, patch, deleted FROM crm_edits").bind().all();
+  for (const r of results ?? []) {
+    if (r.deleted) { dead.add(r.id); continue; }
     try {
-      const v = JSON.parse(await env.SESSIONS.get(k.name));
-      overlays.set(v.id, v);
-    } catch (e) { /* skip unparsable overlays */ }
+      overlays.set(r.id, { ...(overlays.get(r.id) || {}), ...JSON.parse(r.patch) });
+    } catch (e) { /* skip unparsable patches */ }
   }
-  const leads = CRM_LEADS.leads.map((l) => {
-    const o = overlays.get(l.id);
-    return o ? { ...l, ...o.patch, edited: 1 } : l;
-  });
-  const byPriority = {}, byState = {};
+  return { overlays, dead };
+}
+
+// optional() materializes every declared key as undefined — strip those so a
+// partial patch never clobbers a field it didn't touch (assign keeps undefined).
+const definedOnly = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+
+async function crmMerged(env) {
+  const { overlays, dead } = await crmLoadOverlays(env);
+  const byId = new Map(CRM_LEADS.leads.map((l) => [l.id, { ...l }]));
+  const custom = [];
+  for (const [id, patch] of overlays) {
+    if (dead.has(id)) { byId.delete(id); continue; }
+    const mapped = { ...patch };
+    if (mapped.state !== undefined) { mapped.stage = crmLegacyStage(mapped.state); delete mapped.state; }
+    if (mapped.remarks !== undefined) { mapped.notes = mapped.remarks; delete mapped.remarks; }
+    const base = byId.get(id);
+    if (base) Object.assign(base, definedOnly(mapped), { edited: 1 });
+    else custom.push({ stage: "new", priority: "normal", ...definedOnly(mapped), id, edited: 1 });
+  }
+  const leads = [...byId.values(), ...custom];
+  const byStage = {}, byPriority = {};
   for (const l of leads) {
+    byStage[l.stage] = (byStage[l.stage] || 0) + 1;
     byPriority[l.priority] = (byPriority[l.priority] || 0) + 1;
-    byState[l.state] = (byState[l.state] || 0) + 1;
   }
-  return { generatedAt: CRM_LEADS.generatedAt, summary: { total: leads.length, byPriority, byState }, leads };
+  return { generatedAt: CRM_LEADS.generatedAt, summary: { total: leads.length, byStage, byPriority }, leads };
 }
 
 router.get("/api/admin/crm/leads", async (ctx) => {
@@ -736,26 +803,60 @@ router.get("/api/admin/crm/leads", async (ctx) => {
   return Response.json(await crmMerged(ctx.env));
 });
 
-// Edit one lead (admin): overlay persisted in KV; the compiled dataset stays
-// regenerable — edits survive recompiles because they overlay by id.
-const CrmEditSchema = object({
-  priority: optional(enumOf("highest", "high", "medium", "low")),
-  state: optional(string({ min: 1, max: 40 })),
-  remarks: optional(string({ min: 1, max: 300 })),
-  phone: optional(string({ min: 5, max: 20 })),
-});
-router.put("/api/admin/crm/leads/:id", async (ctx) => {
+// Shared write: merge the validated patch into this lead's crm_edits row.
+async function crmUpsert(ctx, id, patch) {
+  const now = Math.floor(Date.now() / 1000);
+  const prev = await ctx.env.DB.prepare("SELECT patch FROM crm_edits WHERE id = ?1").bind(id).first();
+  const merged = { ...(prev ? JSON.parse(prev.patch) : {}), ...patch };
+  await ctx.env.DB.prepare(
+    `INSERT INTO crm_edits (id, patch, deleted, updated_by, created_at, updated_at)
+     VALUES (?1, ?2, 0, ?3, ?4, ?4)
+     ON CONFLICT(id) DO UPDATE SET patch = ?2, deleted = 0, updated_by = ?3, updated_at = ?4`
+  ).bind(id, JSON.stringify(merged), ctx.state.user?.id || "admin", now).run();
+  return Response.json({ ok: true, id, patch: merged, updatedAt: now });
+}
+
+async function crmKnown(ctx, id) {
+  if (CRM_LEADS.leads.some((l) => l.id === id)) return true;
+  return !!(await ctx.env.DB.prepare("SELECT id FROM crm_edits WHERE id = ?1").bind(id).first());
+}
+
+// Edit one lead (admin). PUT is the first CRM's verb — kept as an alias.
+async function crmEdit(ctx) {
   requireAdmin(ctx);
   const r = validate(CrmEditSchema, ctx.body);
   if (!r.ok) throw validationFailed(r.issues);
+  const patch = definedOnly(r.value);
   const id = ctx.params.id;
-  const existing = CRM_LEADS.leads.find((l) => l.id === id);
-  if (!existing) throw notFound("No such lead.");
-  const prevRaw = await ctx.env.SESSIONS.get(CRM_EDIT_PREFIX + id);
-  const prev = prevRaw ? JSON.parse(prevRaw).patch || {} : {};
-  const patch = { ...prev, ...r.value };
-  await ctx.env.SESSIONS.put(CRM_EDIT_PREFIX + id, JSON.stringify({ id, patch, by: ctx.state.user?.id || "admin", at: Math.floor(Date.now() / 1000) }));
-  return Response.json({ ok: true, id, patch });
+  if (!(await crmKnown(ctx, id))) throw notFound("No such lead.");
+  if (Object.keys(patch).length === 0) throw badRequest("Empty patch.");
+  return crmUpsert(ctx, id, patch);
+}
+router.put("/api/admin/crm/leads/:id", crmEdit);
+router.patch("/api/admin/crm/leads/:id", crmEdit);
+
+// Create a lead inside the CRM (admin): stored whole in crm_edits.
+router.post("/api/admin/crm/leads", async (ctx) => {
+  requireAdmin(ctx);
+  const r = validate(CrmEditSchema, ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  if (!r.value.name) throw validationFailed(["name is required."]);
+  const id = "N" + crypto.randomUUID().replaceAll("-", "").slice(0, 12);
+  return crmUpsert(ctx, id, { stage: "new", priority: "normal", ...definedOnly(r.value) });
+});
+
+// Delete one lead (admin): tombstone — the seed row disappears from merges.
+router.del("/api/admin/crm/leads/:id", async (ctx) => {
+  requireAdmin(ctx);
+  const id = ctx.params.id;
+  if (!(await crmKnown(ctx, id))) throw notFound("No such lead.");
+  const now = Math.floor(Date.now() / 1000);
+  await ctx.env.DB.prepare(
+    `INSERT INTO crm_edits (id, patch, deleted, updated_by, created_at, updated_at)
+     VALUES (?1, '{}', 1, ?2, ?3, ?3)
+     ON CONFLICT(id) DO UPDATE SET deleted = 1, updated_by = ?2, updated_at = ?3`
+  ).bind(id, ctx.state.user?.id || "admin", now).run();
+  return Response.json({ ok: true, id, deleted: true });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----

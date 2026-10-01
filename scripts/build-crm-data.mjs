@@ -1,11 +1,18 @@
-// Compiles the CRM dataset for /api/admin/crm/leads (CEO item E4/A6).
+// Compiles the CRM dataset for /api/admin/crm/leads (CEO item E4/A6 → the
+// 2026-10-01 sales-ops rewrite: one ocean, every source, zero duplicates).
 // Reads: data/master-leads.csv, data/leads-psychologists.csv,
+//        data/ai-studio-code.csv, data/with-instagram-leads.csv,
 //        roster/sites.json (platform-built), aside/aside-subs.json (standalone-built).
 // Writes: workers/api/src/data/leads-crm.js  (regenerable; never in public/ —
 //         lead phones must not ship in any public bundle).
-// Priority law (CEO 2026-09-28): website built (platform) = highest;
-// website built (standalone/aside) = high; verified lead = high;
-// deferred/duplicate = medium; everything else by warmth.
+//
+// Dedupe law: identity = first occurrence (phone last-10, else name key);
+// later rows that match NEVER create a second lead — they enrich the existing
+// one by filling only its empty fields. So the GMap harvest can attach pitch
+// strategy to a lead the master list already owns, and vice versa.
+//
+// Stage enum (the sales pipeline): new → contacted → warm → negotiating →
+// built → paying | lost. Priority enum: high | normal | low.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,17 +21,22 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 function parseCsv(path) {
   const text = readFileSync(path, "utf8").replace(/^\uFEFF/, "");
+  // Pass 1 assembles physical lines, PRESERVING quote chars — quotes toggle
+  // inQ only to decide whether a newline is a row break. Stripping them here
+  // (the old bug) left quoted commas naked to the splitter and shifted fields
+  // ("Greater Kailash 1, New Delhi (recovered)" → city + phone garbage).
   const lines = [];
   let row = "", inQ = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    if (inQ) {
-      if (ch === '"' && text[i + 1] === '"') { row += '"'; i++; }
-      else if (ch === '"') inQ = false;
-      else row += ch;
-    } else if (ch === '"') inQ = true;
-    else if (ch === "\n") { lines.push(row); row = ""; }
-    else if (ch !== "\r") row += ch;
+    if (ch === '"') {
+      row += ch;
+      if (inQ && text[i + 1] === '"') row += ch, i++; // escaped quote, stays
+      else inQ = !inQ;
+    } else if (ch === "\n") {
+      if (inQ) row += " "; // newline inside a quoted value — one value, not two rows
+      else { lines.push(row); row = ""; }
+    } else if (ch !== "\r" || inQ) row += ch;
   }
   if (row) lines.push(row);
   const split = (l) => {
@@ -51,7 +63,8 @@ function parseCsv(path) {
   });
 }
 
-const clean = (s) => (s || "").toString().trim();
+const clean = (s) => (s ?? "").toString().replace(/\s+/g, " ").trim();
+const junk = (s) => (!s || /^%s/.test(s) ? "" : s); // spreadsheet artifacts like "%s1.00"
 const digits = (s) => clean(s).replace(/[^0-9]/g, "");
 const normPhone = (s) => {
   const d = digits(s);
@@ -59,98 +72,170 @@ const normPhone = (s) => {
   if (d.length === 10) return "91" + d;
   return d;
 };
-
-const master = parseCsv(join(root, "data", "master-leads.csv"));
-const psych = parseCsv(join(root, "data", "leads-psychologists.csv"));
-const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
-const asideDoc = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8"));
-const aside = asideDoc.sites || [];
-
-// name-based matcher to link leads → built sites
 const key = (s) => clean(s).toLowerCase().replace(/[^a-z]/g, "");
-const rosterByName = new Map();
-for (const t of roster.therapists) rosterByName.set(key(t.name), t);
 
+// stage normalization — old CRM free-text → the pipeline enum
+function normStage(raw, built) {
+  const s = clean(raw).toLowerCase();
+  if (built) return "built";
+  if (/pay/.test(s)) return "paying";
+  if (/lost|dead|no answer|rejected/.test(s)) return "lost";
+  if (/negotiat|scop|price|quote/.test(s)) return "negotiating";
+  if (/warm|repli/.test(s)) return "warm";
+  if (/contact|pitch|reach|messag|sent/.test(s)) return "contacted";
+  return "new";
+}
+function normPriority(raw) {
+  const s = clean(raw).toLowerCase();
+  if (/^(high|higgest|highest|1)$/.test(s)) return "high";
+  if (/^low|3$/.test(s)) return "low";
+  return "normal";
+}
 
-const leads = [];
 const idOf = (name, phone) => {
   let h = 5381;
   const s = (name + "|" + phone).toLowerCase();
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
   return "L" + h.toString(36);
 };
-const seenPhone = new Set();
-const seenKey = new Set();
 
-const push = (l) => {
-  const k = key(l.name) + "|" + normPhone(l.phone).slice(-10);
-  if (!l.name || seenKey.has(k)) return;
-  if (normPhone(l.phone) && seenPhone.has(normPhone(l.phone))) return;
-  seenKey.add(k);
-  if (normPhone(l.phone)) seenPhone.add(normPhone(l.phone));
-  leads.push(l);
+// ---- the ocean: dedupe + enrichment -------------------------------------
+const leads = [];
+const byPhone = new Map(); // 10-digit → lead
+const byName = new Map();  // name key → lead
+const EMPTY = {
+  business: "", profession: "", city: "", rating: "", phone: "", instagram: "",
+  website: "", facebook: "", linkedin: "", email: "", digitalGap: "", pitch: "", notes: "",
 };
 
-// 1) platform-built sites first (they are leads whose fate is sealed: built)
+// defense in depth: a phone that isn't digits is a parse shift — refuse it,
+// keep the text as a note so nothing is silently lost.
+const safePhone = (s) => (/^[0-9+ ]+$/.test(clean(s)) ? clean(s) : "");
+
+function absorb(l) {
+  if (l.phone && !safePhone(l.phone)) {
+    if (l.phone) l.notes = [l.notes, "unparsed phone text: " + l.phone].filter(Boolean).join(" · ");
+    l.phone = "";
+  }
+  // identity: name + whatever phone we have at this point
+  const p10 = normPhone(l.phone).slice(-10);
+  const hit = (p10 && byPhone.get(p10)) || byName.get(key(l.name));
+  if (hit) {
+    // capture the phone BEFORE the fill loop — the fill would set hit.phone
+    // first and the !hit.phone guard would then never fire (self-clobber)
+    const incomingPhone = l.phone && !hit.phone ? l.phone : "";
+    for (const [f, v] of Object.entries(l)) {
+      if (f === "id" || f === "stage" || f === "priority" || f === "source") continue;
+      if (v && !hit[f]) hit[f] = v;
+    }
+    if (incomingPhone) {
+      const np = normPhone(incomingPhone).slice(-10);
+      if (np && !byPhone.has(np)) { byPhone.set(np, hit); hit.phone = incomingPhone; }
+    }
+    return hit;
+  }
+  const lead = { id: idOf(l.name, normPhone(l.phone)), ...EMPTY, ...l };
+  leads.push(lead);
+  byName.set(key(lead.name), lead);
+  const np = normPhone(lead.phone).slice(-10);
+  if (np) byPhone.set(np, lead);
+  return lead;
+}
+
+// 1) platform-built sites — the fate of these leads is sealed: built
+const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
 for (const t of roster.therapists) {
-  const lead = {
-    id: idOf(t.name || "", normPhone(t.phone || "")),
-    name: t.name, profession: t.specialty || "Psychologist", city: (t.specialty || "").split("·").pop().trim(),
-    phone: "", instagram: "", website: "https://" + t.sub + ".nanonetes.com",
-    source: "roster (platform)", state: "website built", priority: "highest",
-    socials: ["https://" + t.sub + ".nanonetes.com"], siteUrl: "https://" + t.sub + ".nanonetes.com",
-    verification: "site live", remarks: t.tagline || "",
-  };
-  push(lead);
+  absorb({
+    name: t.name, profession: t.specialty || "Psychologist",
+    city: junk((t.specialty || "").split("·").pop().trim()),
+    website: "https://" + t.sub + ".nanonetes.com",
+    source: "roster (platform)", stage: "built", priority: "high",
+    notes: t.tagline || "",
+  });
 }
 
-// 2) standalone/aside sites (cash cows — built, off-platform)
-for (const a of aside) {
-  push({
+// 2) standalone/aside sites — cash cows, built off-platform
+const asideDoc = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8"));
+for (const a of asideDoc.sites || []) {
+  absorb({
     name: clean(a.name || a.slug).replace(/-/g, " "), profession: a.profession || "Non-psych (aside)",
-    city: a.city || "", phone: "", instagram: "", website: "https://" + a.slug + ".nanonetes.com",
-    source: "aside (standalone)", state: "website built (standalone)", priority: "high",
-    socials: ["https://" + a.slug + ".nanonetes.com"], siteUrl: "https://" + a.slug + ".nanonetes.com",
-    verification: "site staged (A13 deploy)", remarks: "",
+    city: junk(a.city || ""), website: "https://" + a.slug + ".nanonetes.com",
+    source: "aside (standalone)", stage: "built", priority: "normal",
   });
 }
 
-// 3) psych pipeline (verified/deferred live here)
-for (const r of psych) {
-  const isBuilt = /verified/.test(clean(r.identity_verification)) &&
-    rosterByName.get(key(r.name)) !== undefined;
-  push({
-    id: idOf(r.name || "", normPhone(r.phone || "")),
-    name: r.name, profession: r.profession, city: r.city, phone: r.phone,
-    instagram: r.instagram, website: r.website, source: "psych pipeline",
-    state: isBuilt ? "website built" : clean(r.identity_verification) || "deferred",
-    priority: isBuilt ? "highest" : /verified/.test(clean(r.identity_verification)) ? "high" : "medium",
-    socials: [r.instagram, r.website].filter(Boolean),
-    verification: clean(r.identity_verification), remarks: clean(r.verification_evidence),
+// 3) psych pipeline (verified clinicians awaiting outreach)
+const rosterByName = new Map(roster.therapists.map((t) => [key(t.name), t]));
+for (const r of parseCsv(join(root, "data", "leads-psychologists.csv"))) {
+  const built = rosterByName.has(key(r.name));
+  const verification = clean(r.identity_verification);
+  absorb({
+    name: r.name, profession: r.profession, city: junk(r.city), phone: clean(r.phone),
+    instagram: clean(r.instagram), website: clean(r.website),
+    source: "psych pipeline",
+    stage: normStage(verification, built),
+    priority: built ? "high" : /verified/.test(verification) ? "high" : "normal",
+    notes: [verification && "verification: " + verification, clean(r.verification_evidence)]
+      .filter(Boolean).join(" · ").slice(0, 500),
   });
 }
 
-// 4) the master list (warm ocean)
-for (const r of master) {
+// 4) the master list — the operational warm ocean (358)
+for (const r of parseCsv(join(root, "data", "master-leads.csv"))) {
   const built = clean(r.stage) === "website built";
-  push({
-    id: idOf(r.name || "", normPhone(r.phone || "")),
-    name: r.name, profession: r.profession, city: r.city, phone: r.phone,
-    instagram: r.instagram, website: r.website, source: clean(r.source) || "master",
-    state: built ? "website built" : clean(r.stage) || "lead",
-    priority: built ? "high" : /warm/.test(clean(r.stage)) ? "medium" : "low",
-    socials: [r.instagram, r.website].filter(Boolean),
-    verification: "", remarks: clean(r.remarks || ""),
+  absorb({
+    name: r.name, profession: r.profession, city: junk(r.city), phone: clean(r.phone),
+    instagram: clean(r.instagram), website: clean(r.website),
+    source: clean(r.source) || "master",
+    stage: normStage(r.stage, built),
+    priority: normPriority(built ? "high" : r.priority),
+    notes: clean(r.remarks).slice(0, 500),
   });
 }
 
-const order = { highest: 0, high: 1, medium: 2, low: 3 };
-leads.sort((a, b) => (order[a.priority] ?? 9) - (order[b.priority] ?? 9) || a.name.localeCompare(b.name));
+// 5) the GMap harvest — curated targets with digital gap + pitch strategy
+for (const r of parseCsv(join(root, "data", "ai-studio-code.csv"))) {
+  absorb({
+    name: r["Target Name"], business: clean(r["Business Name"]), profession: clean(r["Niche"]),
+    city: junk(r["Location"]), rating: clean(r["Rating"]), phone: clean(r["Phone/WhatsApp"]),
+    digitalGap: junk(r["Digital Gap"]), pitch: clean(r["Pitch Strategy"]),
+    source: "gmap harvest", stage: "new", priority: "high",
+  });
+}
+
+// 6) the Instagram harvest — gap-tagged social-first leads
+for (const r of parseCsv(join(root, "data", "with-instagram-leads.csv"))) {
+  absorb({
+    name: r["Name/Business"], profession: clean(r["Niche"]), city: junk(r["City"]),
+    phone: clean(r["WhatsApp Phone"]), instagram: clean(r["Instagram Link"]),
+    digitalGap: junk(r["Digital Gap"]),
+    source: "instagram harvest", stage: "new", priority: "normal",
+  });
+}
+
+const stageOrder = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 };
+const priOrder = { high: 0, normal: 1, low: 2 };
+leads.sort(
+  (a, b) =>
+    (stageOrder[a.stage] ?? 9) - (stageOrder[b.stage] ?? 9) ||
+    (priOrder[a.priority] ?? 9) - (priOrder[b.priority] ?? 9) ||
+    a.name.localeCompare(b.name)
+);
+
+// the no-duplicates gate (CEO: "no duplicates of course") — build fails loudly
+// if any two leads share a phone. Trust nothing; assert the invariant.
+const phoneSeen = new Map();
+for (const l of leads) {
+  const p = normPhone(l.phone).slice(-10);
+  if (!p) continue;
+  if (phoneSeen.has(p)) throw new Error(`duplicate phone ${p}: "${l.name}" vs "${phoneSeen.get(p).name}"`);
+  phoneSeen.set(p, l);
+}
 
 const summary = {
   total: leads.length,
+  byStage: leads.reduce((m, l) => ((m[l.stage] = (m[l.stage] || 0) + 1), m), {}),
   byPriority: leads.reduce((m, l) => ((m[l.priority] = (m[l.priority] || 0) + 1), m), {}),
-  byState: leads.reduce((m, l) => ((m[l.state] = (m[l.state] || 0) + 1), m), {}),
 };
 
 const out = `// GENERATED by scripts/build-crm-data.mjs — do not edit by hand.
@@ -158,4 +243,8 @@ const out = `// GENERATED by scripts/build-crm-data.mjs — do not edit by hand.
 export const CRM_LEADS = ${JSON.stringify({ generatedAt: new Date().toISOString(), summary, leads }, null, 0)};
 `;
 writeFileSync(join(root, "workers", "api", "src", "data", "leads-crm.js"), out);
-console.log("CRM dataset:", summary.total, "leads →", JSON.stringify(summary.byPriority));
+console.log(
+  "CRM dataset:", summary.total, "leads",
+  "\n  byStage:", JSON.stringify(summary.byStage),
+  "\n  byPriority:", JSON.stringify(summary.byPriority)
+);

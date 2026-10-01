@@ -16,7 +16,6 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101014'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%23F5F5F1' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/brand/style.css?v=@@V@@">
-<link rel="stylesheet" href="/assets/brand/account.css?v=@@V@@">
 <link rel="stylesheet" href="/assets/brand/crm.css?v=@@V@@">
 </head>
 <body>
@@ -37,83 +36,124 @@
 
 <main class="crm-main">
 
-  <h1 class="crm-title">Leads</h1>
-  <p class="crm-lede">Every lead we have — platform practices, standalone cash cows, the
-  verified pipeline, and the warm ocean. Websites already built rank highest priority.
-  This view is served only to an administrator.</p>
-
   <section class="crm-gate" id="crm-gate" aria-live="polite">
     <p class="crm-gate-note" id="crm-gate-note">Checking administrator access…</p>
   </section>
 
-  <section class="crm-section" id="crm-section" hidden aria-labelledby="crm-tools-heading">
-    <h2 id="crm-tools-heading" class="visually-hidden">Filters and summary</h2>
+  <section class="crm-shell" id="crm-shell" hidden aria-label="Lead pipeline">
 
-    <dl class="crm-stats" id="crm-stats"></dl>
+    <header class="crm-top">
+      <div class="crm-heading">
+        <h1 class="crm-title">Leads</h1>
+        <p class="crm-lede">The whole ocean — every harvest, every build, one working pipeline.
+        Click anything to edit it; every change saves itself.</p>
+      </div>
+      <output class="crm-savepill" id="save-pill" aria-live="polite">Live</output>
+    </header>
 
-    <div class="crm-tools">
-      <label class="crm-search-label" for="crm-search">Search</label>
-      <input class="crm-search" id="crm-search" type="search" placeholder="name, city, profession, phone…" autocomplete="off">
-      <label class="crm-filter-label" for="crm-priority">Priority</label>
-      <select class="crm-filter" id="crm-priority">
-        <option value="">all</option>
-        <option value="highest">highest</option>
-        <option value="high">high</option>
-        <option value="medium">medium</option>
-        <option value="low">low</option>
+    <div class="crm-toolbar" role="toolbar" aria-label="CRM tools">
+      <div class="crm-views" role="tablist" aria-label="View">
+        <button class="crm-view is-active" id="view-table" type="button" role="tab" aria-selected="true">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 4v16"/></svg>
+          Table
+        </button>
+        <button class="crm-view" id="view-pipeline" type="button" role="tab" aria-selected="false">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5.5" height="16" rx="1.4"/><rect x="9.25" y="4" width="5.5" height="10" rx="1.4"/><rect x="15.5" y="4" width="5.5" height="13" rx="1.4"/></svg>
+          Pipeline
+        </button>
+      </div>
+
+      <label class="crm-searchbox" for="crm-search" aria-label="Search leads">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="crm-search" type="search" placeholder="Search name, city, phone, notes…" autocomplete="off">
+      </label>
+
+      <select class="crm-filter" id="filter-stage" aria-label="Filter by stage"><option value="">All stages</option></select>
+      <select class="crm-filter" id="filter-priority" aria-label="Filter by priority">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="normal">Normal</option>
+        <option value="low">Low</option>
       </select>
-      <label class="crm-filter-label" for="crm-state">State</label>
-      <select class="crm-filter" id="crm-state"><option value="">all</option></select>
+      <select class="crm-filter" id="filter-city" aria-label="Filter by city"><option value="">All cities</option></select>
+      <label class="crm-due" for="filter-due" title="Follow-ups scheduled for today or earlier">
+        <input type="checkbox" id="filter-due"> Due
+      </label>
+      <button class="crm-clear" id="crm-clear" type="button" hidden>Clear</button>
       <output class="crm-count" id="crm-count" for="crm-table"></output>
-      <button class="crm-export" id="crm-export" type="button">Export CSV</button>
+
+      <span class="crm-spring"></span>
+
+      <button class="crm-act" id="btn-columns" type="button" title="Show, hide, reorder and resize columns — your layout is remembered">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16M9 4v16M14 4v10M19 4v16"/></svg>
+        Columns
+      </button>
+      <button class="crm-act" id="btn-density" type="button" title="Switch between compact and comfortable rows">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span id="density-label">Compact</span>
+      </button>
+      <button class="crm-act" id="btn-import" type="button" title="Import leads from a CSV — duplicates merge, never double">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Import
+      </button>
+      <button class="crm-act" id="btn-export" type="button" title="Download the current view as CSV">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 12-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Export
+      </button>
+      <button class="crm-act crm-primary" id="btn-new" type="button">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        New lead
+      </button>
     </div>
 
-    <div class="crm-table-wrap">
+    <dl class="crm-stats" id="stats"></dl>
+
+    <div class="crm-tablewrap" id="table-wrap">
       <table class="crm-table" id="crm-table">
-        <caption class="visually-hidden">All leads, highest priority first</caption>
+        <colgroup id="crm-colgroup"></colgroup>
         <thead>
-          <tr>
-            <th scope="col">Priority</th>
-            <th scope="col">Name</th>
-            <th scope="col">Profession</th>
-            <th scope="col">City</th>
-            <th scope="col">State</th>
-            <th scope="col">Contact</th>
-            <th scope="col">Links</th>
-            <th scope="col">Source</th>
-            <th scope="col">Remarks</th>
-          </tr>
+          <tr id="crm-head-row"></tr>
         </thead>
         <tbody id="crm-body"></tbody>
       </table>
+      <p class="crm-more"><button class="crm-loadmore" id="load-more" type="button" hidden></button></p>
     </div>
-    <p class="crm-more" id="crm-more" hidden></p>
+
+    <div class="crm-pipeline" id="pipeline" hidden></div>
   </section>
 
 </main>
+
+<aside class="crm-drawer" id="drawer" hidden aria-label="Lead detail"></aside>
 
 <footer class="site-foot">
   <span>nanonetes — neurotechnology · psychological technology</span>
   <span>© 2026 · internal operations</span>
 </footer>
 
-<dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
-  <h2 class="auth-title" id="auth-title">Sign in to nanonetes</h2>
-  <p class="auth-sub">Administrator access required for the CRM.</p>
-  <button class="auth-google" type="button" id="auth-google">Continue with Google</button>
-  <p class="auth-or" aria-hidden="true">or with email</p>
-  <form class="auth-email-form" id="auth-email-form" novalidate>
-    <label class="auth-field-label" for="auth-email">Email</label>
-    <input class="auth-field" type="email" id="auth-email" name="email" autocomplete="email" required>
-    <label class="auth-field-label" for="auth-password">Password</label>
-    <input class="auth-field" type="password" id="auth-password" name="password" autocomplete="current-password" minlength="8" required>
-    <output class="auth-error" id="auth-error" role="alert" for="auth-email-form"></output>
-    <button class="auth-submit" type="submit" id="auth-submit">Sign in</button>
-    <button class="auth-altmode" type="button" id="auth-altmode">Create an account instead</button>
-    <button class="auth-forgot" type="button" id="auth-forgot">Forgot password?</button>
-  </form>
-  <button class="auth-close" type="button" id="auth-close" aria-label="Close sign-in">Close</button>
+<dialog class="crm-dialog" id="import-dialog" aria-labelledby="import-title">
+  <h2 class="crm-dialog-title" id="import-title">Import leads</h2>
+  <p class="crm-dialog-sub">Drop in a CSV with a header row. Duplicate phones merge, never double —
+  an existing lead only gains what it's missing.</p>
+  <input class="crm-file" type="file" id="import-file" accept=".csv,text/csv,text/plain">
+  <textarea class="crm-paste" id="import-text" rows="7" placeholder="…or paste CSV rows here" spellcheck="false"></textarea>
+  <div class="crm-import-preview" id="import-preview" aria-live="polite"></div>
+  <div class="crm-dialog-actions">
+    <button class="crm-act crm-primary" id="import-go" type="button" disabled>Import</button>
+    <button class="crm-act" id="import-close" type="button">Close</button>
+  </div>
 </dialog>
+
+<dialog class="crm-dialog crm-dialog--confirm" id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 class="crm-dialog-title" id="confirm-title"></h2>
+  <p class="crm-dialog-sub" id="confirm-body"></p>
+  <div class="crm-dialog-actions">
+    <button class="crm-act crm-danger" id="confirm-yes" type="button">Delete</button>
+    <button class="crm-act" id="confirm-no" type="button">Cancel</button>
+  </div>
+</dialog>
+
+<div class="crm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
 <script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
