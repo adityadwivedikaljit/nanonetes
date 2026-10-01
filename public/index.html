@@ -131,7 +131,6 @@
     .theme-toggle { display: none; }
     .nav-toggle { inline-size: 2.5rem; block-size: 2.5rem; }
     .hero-note { gap: .25rem .9rem; font-size: .72rem; }
-    .roster { gap: .75rem; }
   }
   @media (max-width: 44rem) { /* T2 hand: large phones, small panes */
     .site-nav {
@@ -158,14 +157,12 @@
   }
   @media (max-width: 64rem) { /* T3 tablet: panes, small laptops */
     .manifesto h1 { max-inline-size: 12ch; }
-    .roster { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
   }
   @media (min-width: 64.0625rem) { /* T4 desk: full behavior */
     .site-nav { display: flex; }
   }
   @media (min-width: 90rem) { /* T5 wide: large displays */
     .site-head, main > section, .site-foot { width: min(82.5rem, 100%); }
-    .roster { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
     main > section { padding-block: clamp(4.5rem, 9vw, 9rem); }
   }
 }
@@ -447,7 +444,7 @@
   }
 
   /* ---- battery ---- */
-  .battery-head, .network-head {
+  .battery-head {
     max-inline-size: 52ch;
     margin-block-end: clamp(1.8rem, 4vw, 3rem);
     & h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
@@ -510,32 +507,6 @@
     .battery-table td { padding: .12rem 0; }
   }
 
-  /* ---- network roster ---- */
-  .roster {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 1rem;
-    & li { container-type: inline-size; }
-    & a {
-      display: flex;
-      flex-direction: column;
-      gap: .45rem;
-      block-size: 100%;
-      padding: 1.1rem 1.2rem;
-      background: var(--raise);
-      border: 1px solid var(--rule);
-      border-radius: .9rem;
-      text-decoration: none;
-      &:hover { border-color: var(--ink); }
-      &:hover .r-name { text-decoration: underline; text-underline-offset: 3px; }
-    }
-    & .r-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; }
-    & .r-name { font-weight: 650; font-size: 1.02rem; }
-    & .r-url { font: 400 .78rem/1.5 var(--mono); color: var(--signal); }
-    & .r-sub { color: var(--soft); font-size: .88rem; line-height: 1.5; }
-  }
-
   /* ---- contact ---- */
   .ways {
     display: grid;
@@ -593,7 +564,6 @@
   <nav class="site-nav" id="site-nav" aria-label="Site">
     <a href="#battery">Battery</a>
     <a href="/brain/">Brain</a>
-    <a href="#network">Network</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="auth-slot" id="auth-slot"></div>
@@ -624,7 +594,6 @@
     practice platform that carries both into clinical work.</p>
     <div class="hero-actions">
       <a class="btn solid" href="/battery/">Open the battery</a>
-      <a class="btn ghost" href="#network">See the practices on the network</a>
     </div>
     <p class="hero-note">
       <span>33 instruments, live in the browser</span>
@@ -675,16 +644,6 @@
     <p class="battery-foot">Peripheral signals ride the same sampling timeline: webcam-based
     pupillometry first, OpenBCI-class EEG on the roadmap. Batteries import and export in
     the dialects of the open ecosystems — PsyToolkit, jsPsych, PEBL, lab.js, PCIbex.</p>
-  </section>
-
-  <section class="network-section" id="network" aria-labelledby="network-title">
-    <div class="network-head">
-      <h2 id="network-title">Practices already on the network</h2>
-      <p>Every practice gets its own address — a full site designed, written and hosted for
-      the clinician, at <em>their-name</em>.nanonetes.com. Patients book through the
-      clinician's own line; we handle everything behind it. These are live now:</p>
-    </div>
-    <ul class="roster" id="roster-list"></ul>
   </section>
 
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
@@ -738,7 +697,6 @@
 </dialog>
 
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
-<script src="/assets/brand/roster.js?v=@@V@@"></script>
 <script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 </body>
