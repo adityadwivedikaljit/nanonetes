@@ -218,7 +218,11 @@ document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
         <div class="map-card">
           <iframe title="Map — Sector 36, Noida" src="https://www.google.com/maps?q=Sector%2036%20Noida&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-        </aside>
+        <div class="crisis-card">
+          <h4>If tonight is hard</h4>
+          <p>Tele-MANAS <a href="tel:14416">14416</a> · Kiran <a href="tel:18005990019">1800-599-0019</a> · iCall <a href="tel:9152987821">915-298-7821</a></p>
+        </div>
+      </aside>
     </div>
   </section>
 </main>
@@ -312,34 +316,5 @@ document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
 })();
 </script>
 <!--/NN-CONTACT-->
-<!--NN-FEATURES v1-->
-<script>window.NN_FEATURES={"v":1,"site":"shreya-tyagi","disabled":["crisisNote"],"fallback":{}};</script>
-<script>
-/*
- * NN_FEATURES runtime — per-site feature switchboard (B6, item 20).
- * Inlined verbatim into a therapist site by scripts/inject-features.mjs,
- * ONLY when that site has ≥1 feature disabled (the block never ships on a
- * default-config site — authored markup stays byte-identical).
- *
- * Job: deep links (and stale in-page hashes) that name a removed view/section
- * are redirected to the fallback section recorded at removal time. No
- * listeners beyond hashchange; no DOM writes; no analytics.
- */
-(function () {
-  var cfg = window.NN_FEATURES;
-  if (!cfg || !cfg.fallback) return;
-  function fix() {
-    var id = (location.hash || "").slice(1);
-    var to = id && cfg.fallback[id];
-    if (!to) return;
-    try { history.replaceState(null, "", "#" + to); } catch (e) { return; }
-    // The SPA routers re-route on hashchange; replaceState does not fire it.
-    try { window.dispatchEvent(new HashChangeEvent("hashchange")); } catch (e) {}
-  }
-  window.addEventListener("hashchange", fix);
-  fix();
-})();
-</script>
-<!--/NN-FEATURES-->
 </body>
 </html>
