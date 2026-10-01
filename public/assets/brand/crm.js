@@ -743,12 +743,22 @@ function renderTable() {
   const rows = visibleLeads();
   const slice = rows.slice(0, state.shown);
 
-  // colgroup drives widths (table-layout: fixed = crisp resizing)
+  // colgroup drives widths (table-layout: fixed = crisp resizing). When the
+  // viewport is wider than the columns' set widths, the surplus goes ONLY to
+  // the flexible text columns — icon/chip columns (Nanonetes, HyperLinks,
+  // Stage…) keep their compact set width instead of inflating with the table.
+  const FLEX = new Set(["lead", "profession", "source", "business", "notes", "pitch", "digitalGap", "website", "instagram", "linkedin", "practo", "facebook", "email"]);
   const cg = $("crm-colgroup");
   cg.replaceChildren();
+  const base = new Map(cols.map((c) => [c.id, colWidth(c)]));
+  const wrap = $("table-wrap");
+  const surplus = Math.max(0, (wrap?.clientWidth || 0) - 14 - [...base.values()].reduce((a, b) => a + b, 0));
+  const flexCols = cols.filter((c) => FLEX.has(c.id));
+  const flexTotal = flexCols.reduce((a, c) => a + base.get(c.id), 0) || 1;
+  const renderW = new Map([...base].map(([id, w]) => [id, w + (surplus > 0 ? Math.round(surplus * (base.get(id) / flexTotal)) : 0)]));
   for (const c of cols) {
     const col = el("col");
-    col.style.width = colWidth(c) + "px";
+    col.style.width = renderW.get(c.id) + "px";
     col.dataset.col = c.id;
     cg.appendChild(col);
   }
@@ -1726,6 +1736,8 @@ function setView(v) {
   renderAll();
 }
 $("load-more").addEventListener("click", () => { state.shown += PAGE; renderTable(); });
+let resizeTimer = 0;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (state.admin && state.view === "table") renderTable(); }, 150); });
 $("btn-columns").addEventListener("click", (e) => { e.stopPropagation(); togglePanel(); });
 $("btn-density").addEventListener("click", toggleDensity);
 $("btn-export").addEventListener("click", exportCsv);

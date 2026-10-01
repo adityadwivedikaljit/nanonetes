@@ -1,0 +1,6 @@
+{
+  "_doc": "Known same-lead name pairs across sources — audited by hand, merged unconditionally by the compiler's reconciliation pass. Add a pair ONLY with evidence (shared phone/URL/history). Heuristic fuzzy merging was tried and removed 2026-10-01: it merged Bhavya Makeovers with glamrich and Dr. Geetika with two unrelated clinics.",
+  "pairs": [
+    ["Harshmeet Kaur (PhD)", "Counselling with Harshmeet"]
+  ]
+}

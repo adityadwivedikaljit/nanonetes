@@ -13,7 +13,7 @@
 //
 // Stage enum (the sales pipeline): new → contacted → warm → negotiating →
 // built → paying | lost. Priority enum: high | normal | low.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -63,7 +63,13 @@ function parseCsv(path) {
   });
 }
 
-const clean = (s) => (s ?? "").toString().replace(/\s+/g, " ").trim();
+const clean = (s) => (s ?? "")
+  .toString()
+  .replace(/&#x27;|&#39;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/&amp;/g, "&")
+  .replace(/\s+/g, " ")
+  .trim();
 const junk = (s) => (!s || /^%s/.test(s) ? "" : s); // spreadsheet artifacts like "%s1.00"
 const digits = (s) => clean(s).replace(/[^0-9]/g, "");
 const normPhone = (s) => {
@@ -142,24 +148,59 @@ function absorb(l) {
   return lead;
 }
 
-// 1) platform-built sites — the fate of these leads is sealed: built
+// 1) platform-built sites — the fate of these leads is sealed: built.
+// Their phone lives in the product itself: every site displays the
+// practitioner's own WhatsApp (gate-verified content). Read it from our
+// own built HTML via the canonical sub→folder map — never invent numbers.
 const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
+const { SITES: SUB_TO_FOLDER } = await import("file://" + join(root, "roster", "site-map.js"));
+const sitePhone = (sub) => {
+  const folder = SUB_TO_FOLDER[sub];
+  const file = folder && join(root, "public", "therapists", folder, "index.html");
+  if (!file || !existsSync(file)) return "";
+  const m = readFileSync(file, "utf8").match(/wa\.me\/(\d{10,13})/);
+  if (!m) return "";
+  const d = m[1];
+  return d.length === 12 && d.startsWith("91") ? d.slice(2) : d;
+};
 for (const t of roster.therapists) {
   absorb({
     name: t.name, profession: t.specialty || "Psychologist",
     city: junk((t.specialty || "").split("·").pop().trim()),
+    phone: sitePhone(t.sub),
     website: "https://" + t.sub + ".nanonetes.com",
     source: "roster (platform)", stage: "built", priority: "high",
     notes: t.tagline || "",
   });
 }
 
-// 2) standalone/aside sites — cash cows, built off-platform
+// 2) standalone/aside sites — cash cows, built off-platform.
+// Their phones live in sales/aside-pitches/LEAD-MAP.md (slug-keyed, researched
+// during the pitch wave) — joined here by slug, because the manifests never
+// carried contact data and 19 built sites sat phoneless for no reason.
 const asideDoc = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8"));
+const leadMapRows = (() => {
+  const map = new Map();
+  let inTable = false;
+  for (const raw of readFileSync(join(root, "..", "sales", "aside-pitches", "LEAD-MAP.md"), "utf8").split("\n")) {
+    const line = raw.trim();
+    if (line.startsWith("| slug |")) { inTable = true; continue; }
+    if (!inTable || !line.startsWith("|")) continue;
+    const cells = line.split("|").map((c) => c.trim());
+    if (cells.length < 7 || cells[1] === "slug" || /^-+$/.test(cells[1] || "-")) continue;
+    const dash = (v) => (v === "—" || v === "-" ? "" : v);
+    map.set(cells[1], { slug: cells[1], business: dash(cells[2]), phone: dash(cells[3]), city: dash(cells[4]), instagram: dash(cells[5]), digitalGap: dash(cells[6]) });
+  }
+  return map;
+})();
 for (const a of asideDoc.sites || []) {
+  const lm = leadMapRows.get(a.slug) || {};
   absorb({
-    name: clean(a.name || a.slug).replace(/-/g, " "), profession: a.profession || "Non-psych (aside)",
-    city: junk(a.city || ""), website: "https://" + a.slug + ".nanonetes.com",
+    name: clean(lm.business || a.name || a.slug).replace(/-/g, " "), profession: a.profession || "Non-psych (aside)",
+    city: junk(lm.city || a.city || ""), phone: lm.phone || "",
+    instagram: lm.instagram ? "https://instagram.com/" + lm.instagram.replace(/^@/, "") : "",
+    digitalGap: junk(lm.digitalGap || ""),
+    website: "https://" + a.slug + ".nanonetes.com",
     source: "aside (standalone)", stage: "built", priority: "normal",
   });
 }
@@ -212,6 +253,157 @@ for (const r of parseCsv(join(root, "data", "with-instagram-leads.csv"))) {
     source: "instagram harvest", stage: "new", priority: "normal",
   });
 }
+
+// 7) the gemini research export — per-lead research rows with direct clinic
+// mobiles ("verify on call" flag in the source). Enrichment only: joins by
+// phone/name and fills what earlier sources lack; column 6 is spreadsheet-
+// mangled number soup and is deliberately ignored.
+const geminiText = readFileSync(join(root, "..", "gemini-export-2026-09-07.md"), "utf8");
+const parseCsvText = (text) => {
+  const lines = [];
+  let row = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      row += ch;
+      if (inQ && text[i + 1] === '"') { row += ch; i++; }
+      else inQ = !inQ;
+    } else if (ch === "\n") {
+      if (inQ) row += " ";
+      else { lines.push(row); row = ""; }
+    } else if (ch !== "\r" || inQ) row += ch;
+  }
+  if (row) lines.push(row);
+  const split = (l) => {
+    const out = []; let f = "", q = false;
+    for (let i = 0; i < l.length; i++) {
+      const ch = l[i];
+      if (q) {
+        if (ch === '"' && l[i + 1] === '"') { f += '"'; i++; }
+        else if (ch === '"') q = false;
+        else f += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") { out.push(f); f = ""; }
+      else f += ch;
+    }
+    out.push(f);
+    return out.map((x) => x.trim());
+  };
+  return lines.filter(Boolean).map((l) => {
+    const cells = split(l);
+    const o = {};
+    cells.forEach((c, i) => (o[i] = c));
+    return o;
+  });
+};
+for (const r of parseCsvText(geminiText)) {
+  if (!/^\d+$/.test(clean(r[0]) || "")) continue;   // only the numbered research rows
+  const phone1 = digits(clean(r[5]));
+  if (!clean(r[1]) || phone1.length < 10) continue;
+  absorb({
+    name: clean(r[1]), city: junk(r[3]), profession: clean(r[4]),
+    phone: clean(r[5]),
+    source: "gemini research", stage: "new", priority: "normal",
+  });
+}
+
+// ---- reconciliation pass: reunite leads the sources split ----------------
+// The warm master named people one way ("Bridal Makeup Artist | Delhi
+// (@makeoversbyarzoo)"), the build records another ("Bridal Makeup Artist
+// (Delhi)") — so one twin held the phone and the other the site URL.
+// Merge rules, tightest first:
+//   a. same nanonetes website   → same lead, unconditional (URL = identity)
+//   b. complementary (exactly one has a nn site) AND the shorter name's token
+//      set is contained in the longer's (≥2 significant tokens, honorifics
+//      dropped) → same lead. Fills empties only; never overwrites.
+const HONORIFICS = new Set(["dr", "mr", "mrs", "ms", "md", "prof"]);
+const nameTokens = (name) =>
+  new Set(
+    clean(name)
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((t) => t.length >= 3 && !HONORIFICS.has(t))
+  );
+const GARBAGE = ["&#x27;", "demonstration site", "pending confirmation", " - edit", "– edit"];
+const nameIsGarbage = (n) => GARBAGE.some((g) => clean(n).toLowerCase().includes(g));
+const hasNnSite = (l) => /nanonetes\.com/i.test(l.website || "");
+
+const ALIASES = JSON.parse(readFileSync(join(root, "data", "lead-aliases.json"), "utf8"));
+
+function reconcile() {
+  const parent = new Map(leads.map((l) => [l.id, l.id])); // id → id (never mix id with index)
+  const find = (x) => (parent.get(x) === x ? x : (parent.set(x, find(parent.get(x))), parent.get(x)));
+  const union = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent.set(rb, ra); };
+
+  // a0. declared aliases (data/lead-aliases.json — reviewed pairs, not guesses)
+  for (const [aName, bName] of ALIASES.pairs || []) {
+    const a = leads.find((l) => l.name === aName) || leads.find((l) => l.name.toLowerCase() === aName.toLowerCase());
+    const b = leads.find((l) => l.name === bName) || leads.find((l) => l.name.toLowerCase() === bName.toLowerCase());
+    if (a && b && a !== b) {
+      if (process.env.NN_DEBUG) console.log("  alias:", a.name, "<->", b.name);
+      union(a.id, b.id);
+    }
+  }
+
+  // a. identical nanonetes website
+  const bySite = new Map();
+  for (const l of leads) {
+    if (!hasNnSite(l)) continue;
+    const k = l.website.replace(/\/+$/, "").toLowerCase();
+    if (bySite.has(k)) {
+      const first = bySite.get(k);
+      if (process.env.NN_DEBUG) console.log("  same-site:", first.name, "<->", l.name);
+      union(first.id, l.id);
+    } else bySite.set(k, l);
+  }
+  // b. complementary + token containment. A lone distinctive token also
+  //    merges ("PsychLine" ↔ "PsychLine.in") when it appears in ≤2 leads
+  //    globally — "gupta"/"megha" appear everywhere and stay alone.
+  const info = leads.map((l) => ({ l, t: nameTokens(l.name), site: hasNnSite(l) }));
+  for (let i = 0; i < info.length; i++) {
+    for (let j = i + 1; j < info.length; j++) {
+      const A = info[i], B = info[j];
+      if (A.site === B.site) continue;                    // not complementary
+      const [small, big] = A.t.size <= B.t.size ? [A.t, B.t] : [B.t, A.t];
+      // containment: the shorter name is fully inside the longer (≥2 tokens)
+      let contained = small.size >= 2;
+      for (const t of small) if (contained && !big.has(t)) { contained = false; break; }
+      if (!contained) continue;   // fuzzy token overlap merged wrong people three
+                                  // times today — real aliases live in
+                                  // data/lead-aliases.json instead (auditable)
+      if (process.env.NN_DEBUG) console.log("  reconcile:", A.l.name, "<->", B.l.name, "| contained");
+      union(A.l.id, B.l.id);
+    }
+  }
+
+  const groups = new Map();
+  for (const l of leads) {
+    const r = find(l.id);
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r).push(l);
+  }
+  const out = [];
+  for (const group of groups.values()) {
+    if (group.length === 1) { out.push(group[0]); continue; }
+    // survivor: a clean-named row, preferring one that carries the site
+    const sorted = group.slice().sort((x, y) => (nameIsGarbage(x.name) ? 1 : 0) - (nameIsGarbage(y.name) ? 1 : 0));
+    const survivor = sorted[0];
+    for (const twin of group) {
+      if (twin === survivor) continue;
+      for (const [f, v] of Object.entries(twin)) {
+        if (f === "id" || f === "source" || v === undefined) continue;
+        if (v && !survivor[f]) survivor[f] = v;
+        if (f === "phone" && v && !survivor.phone) survivor.phone = v;
+      }
+      survivor.notes = [survivor.notes, twin.notes].filter(Boolean).join(" · ").slice(0, 500);
+      if (nameIsGarbage(survivor.name) && !nameIsGarbage(twin.name)) survivor.name = twin.name;
+    }
+    out.push(survivor);
+  }
+  leads.length = 0;
+  leads.push(...out);
+}
+reconcile();
 
 const stageOrder = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 };
 const priOrder = { high: 0, normal: 1, low: 2 };
