@@ -26,9 +26,5 @@
       "_doc": "Blog/resources links. OFF removes anchors pointing at /blog or /resources. No current site carries one — the flag is future-proofing for US-board builds."
     }
   },
-  "sites": {
-    "rachna-khanna-singh": {
-      "faq": false
-    }
-  }
+  "sites": {}
 }
