@@ -171,21 +171,12 @@ const so2 = await signOutIfSignedIn(page);
 ok("sign out works", so2 === "signed-out", so2);
 ok("sign-in button restored", await page.evaluate(() => !!document.querySelector(".auth-signin")));
 
-console.log("\n[5] password reset (live send)");
-await waitAuthUi(page); // re-navigation re-runs auth.js init — never assume the button
-await page.evaluate(() => document.getElementById("auth-open").click());
-await sleep(300);
-r = await page.evaluate(async (email) => {
-  const d = document.getElementById("auth-dialog");
-  d.querySelector("#auth-email").value = email;
-  d.querySelector("#auth-forgot").click();
-  await new Promise((res) => setTimeout(res, 6500));
-  return d.querySelector("#auth-error").textContent;
-}, E2E_EMAIL);
-ok("reset email sent message", /reset link sent/i.test(r), r);
-await page.evaluate(() => document.getElementById("auth-close").click());
-
-console.log("\n[6] overflow sweep (standing rule)");
+// [5] password reset — REMOVED 2026-10-02 by CEO order (the quota law): every
+// run burned a real Firebase reset email (RESET_PASSWORD_EXCEED_LIMIT flaked
+// Vidya §16 and Alexandria's 008 report) to re-prove a flow already proven.
+// The #auth-forgot control is still contract-checked in [1]. Restore this
+// section only when paying customers make quota a non-issue.
+console.log("\n[5] overflow sweep (standing rule)");
 let overflows = 0;
 for (const w of [320, 390, 768, 1280, 1920]) {
   await page.setViewport({ width: w, height: 900 });
@@ -199,7 +190,7 @@ for (const w of [320, 390, 768, 1280, 1920]) {
 ok("zero horizontal overflow", overflows === 0);
 await page.setViewport({ width: 1280, height: 900 });
 
-console.log("\n[7] zero JS errors across the run");
+console.log("\n[6] zero JS errors across the run");
 ok("no script errors", jsErrors.length === 0, jsErrors.slice(0, 3).join(" | "));
 
 browser.disconnect();
