@@ -31,12 +31,13 @@ const MIME: Record<string, string> = {
 };
 
 function slugFromHost(host: string): "brand" | "notfound" | string {
-  const h = host.toLowerCase().split(":")[0];
+  const h = host.toLowerCase().split(":")[0] ?? "";
   const suffix = ".nanonetes.com";
   if (!h.endsWith(suffix)) return "brand"; // localhost / 127.0.0.1 → brand site
   const candidate = h.slice(0, -suffix.length);
+  const dir = (SITES as Record<string, string>)[candidate];
   if (candidate === "" || candidate === "www") return "brand";
-  if (!candidate.includes(".") && SITES[candidate]) return candidate;
+  if (!candidate.includes(".") && dir) return candidate;
   return "notfound";
 }
 
@@ -58,14 +59,17 @@ Deno.serve({ port: PORT, hostname: "127.0.0.1" }, async (req) => {
 
   const notFound = async () => {
     const res = await asset("/404.html");
-    return new Response(res!.body, { status: 404, headers: res!.headers });
+    if (!res) return new Response("not found", { status: 404 });
+    return new Response(res.body, { status: 404, headers: res.headers });
   };
 
   if (resolved === "notfound") return await notFound();
 
   const slug = resolved === "brand" ? null : resolved;
   if (slug) {
-    const base = "/therapists/" + SITES[slug];
+    const siteDir = (SITES as Record<string, string>)[slug];
+    if (!siteDir) return await notFound(); // roster slug without a directory — honest 404
+    const base = "/therapists/" + siteDir;
     const target = url.pathname === "/" ? base + "/" : base + url.pathname;
     const candidates = url.pathname.endsWith("/")
       ? [target + "index.html"]

@@ -895,3 +895,34 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   section-gates 165/165; auth-e2e 20/20 ALL GREEN (reset-send assertion recovered after the
   Firebase cooldown, as predicted in report 007).
 - NOT deployed. main = origin + af8ac38..e53dda7 + these two commits.
+
+## 2026-10-02 — TS migration Phase 0 (rails) + quota-law test removal + platform registry §21 (Kritika) — COMMITTED, NOT DEPLOYED
+
+- CEO orders executed: (1) remove Firebase limited-quota tests (already-proven flows), (2) context.md
+  §21 full platform file/symbol registry (editing authorized for that section), (3) TS migration
+  Phase 0. Fleet wire law (context.md §18: agentFeed.md) recorded the same day.
+- Quota law: tests/auth.e2e.mjs [5] "password reset (live send)" REMOVED (20→19 assertions) — each
+  run burned a real Firebase reset email (RESET_PASSWORD_EXCEED_LIMIT flaked Vidya's §16 reruns and
+  Priya's 008 report); #auth-forgot stays contract-checked in [1]. Restores when paying customers
+  make quota a non-issue. Law recorded as standards §11.6. No other quota-burning send found in
+  tests/ (grep: reset|verifyEmail — only this one).
+- Phase 0 rails: deno.jsonc compilerOptions (strict, noUncheckedIndexedAccess,
+  exactOptionalPropertyTypes, noImplicitOverride, noFallthroughCasesInSwitch) + `deno task check` /
+  `deno task lint` (scoped to the TS surface; widens per phase) wired as GATE 0 of
+  pre-deploy-gates.sh (static, before server/Chrome spin-up). Shared vocabulary born:
+  shared/enums.ts (FEATURE_FLAGS, LEAD_STAGES + RANK mirroring stageOrder, INSTRUMENT_MODALITIES
+  scaffold with the CEO's MindLink TODO, assertNever) + shared/mod.ts barrel.
+  engineering-standards.md §11 = the Total Type Safety law (enums-over-strings, unknown at
+  boundaries, no any, exhaustiveness, quota law, generated-.d.ts rule).
+- Strict flags proved themselves on day one: 10 real errors caught in the legacy .ts scripts —
+  dns-cname.ts argv bounds + secrets `?? ""` + exactOptionalPropertyTypes body-spread (the
+  compile-time form of the §17 definedOnly() gotcha); dev-server.ts host-split + SITES record
+  lookup + honest notFound fallback. Behavior-preserving by construction; `deno task check` +
+  `deno task lint` GREEN; node --check + bash -n clean; section-lib + pipeline 15/15.
+- Registry: context.md §21 — every platform file with its top-level symbols and purposes
+  (workers incl. the full route table, scripts incl. control-plane-lib policy engine, tests
+  battery, browser/tools-firebase ops, platform web apps, 33-instrument battery, brain atlas,
+  roster/data schemas). Built from four full-source inventory passes; regenerate an area's lines
+  whenever that area changes (phase gate item). Therapists/aside = tenants, not inventoried.
+- Report: workspace reports/011_kritika_<hash>.md. NOT deployed (deploys are CEO-gated; gate 0
+  typecheck will ride the next routine deploy).

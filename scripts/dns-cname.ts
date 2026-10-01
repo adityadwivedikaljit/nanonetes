@@ -23,8 +23,8 @@ const secrets = Object.fromEntries(
     return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
   }),
 ) as Record<string, string>;
-const KEY = secrets.CF_GLOBAL_KEY;
-const EMAIL = secrets.CF_EMAIL;
+const KEY = secrets.CF_GLOBAL_KEY ?? "";
+const EMAIL = secrets.CF_EMAIL ?? "";
 if (!KEY || !EMAIL) {
   console.error(`Missing CF_GLOBAL_KEY / CF_EMAIL in ${secretsPath}`);
   Deno.exit(1);
@@ -35,7 +35,9 @@ async function api(method: string, path: string, body?: unknown) {
   const res = await fetch(BASE + path, {
     method,
     headers: { "X-Auth-Email": EMAIL, "X-Auth-Key": KEY, "Content-Type": "application/json" },
-    body: body ? JSON.stringify(body) : undefined,
+    // exactOptionalPropertyTypes law: "absent" is expressed by omitting the
+    // key, never by passing explicit undefined.
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
   const data = await res.json();
   if (!data.success) throw new Error(`${method} ${path}: ${JSON.stringify(data.errors)}`);
@@ -48,10 +50,24 @@ const rawArgs = Deno.args.filter((a) => a !== "--");
 let PROJECT = "nanonetes";
 const rest: string[] = [];
 for (let i = 0; i < rawArgs.length; i++) {
-  if (rawArgs[i] === "--project") PROJECT = rawArgs[++i];
-  else if (rawArgs[i].startsWith("--project=")) PROJECT = rawArgs[i].split("=")[1];
-  else if (rawArgs[i] === "--replace") continue; // handled below
-  else rest.push(rawArgs[i]);
+  const arg = rawArgs[i] ?? "";
+  if (arg === "--project") {
+    i += 1;
+    const value = rawArgs[i];
+    if (!value) {
+      console.error("--project requires a value");
+      Deno.exit(1);
+    }
+    PROJECT = value;
+  } else if (arg.startsWith("--project=")) {
+    const value = arg.split("=")[1];
+    if (!value) {
+      console.error("--project= requires a value");
+      Deno.exit(1);
+    }
+    PROJECT = value;
+  } else if (arg === "--replace") continue; // handled below
+  else rest.push(arg);
 }
 const replace = rawArgs.includes("--replace");
 

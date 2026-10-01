@@ -234,3 +234,42 @@ sweeps 256px — a red there means the block is missing or wrong.
 4. Deploy through the gate; live URLs verified; production e2e green.
 5. Nothing unexplained left behind — untracked files committed, ignored, or deleted.
 6. The next agent could start from your report alone.
+
+## 11. Total Type Safety law (CEO order 2026-10-02, Kritika · TS migration Phase 0)
+
+The platform is migrating to Deno-native TypeScript — backend, scripts, and every
+platform frontend (admin, CRM, account, workspace, battery, brain). Therapists (33)
+and the aside fleet (47) are **tenants, not platform** — excluded by CEO ruling
+2026-10-02; their files stay untouched. Phased plan: `ts-migration` charter (see
+reports/011), Phases 0–6, one phase per wave through the gates.
+
+1. **Enums over strings.** Closed vocabularies (flags, stages, modalities, kinds)
+   are union types derived from an `as const` map in `shared/`. A raw string from
+   JSON/network must pass a type guard (`isFeatureFlag(x)`) before it is *used as*
+   the enum. Never widen an enum to `string` to silence the compiler.
+2. **Everything typed, minimal bare variables.** Data gets a model; models are
+   immutable (`readonly`); module state is declared with its type. "Down to a few
+   variables" means: if a value has meaning in the domain, it has a type in
+   `shared/`.
+3. **`unknown` at boundaries.** `JSON.parse`, `Request.json()`, D1 rows, KV reads:
+   `unknown` in → parser/guard → typed model out. Parse, don't assert. This is the
+   compile-time form of the nn-core `optional()`/`definedOnly()` merge law (§17
+   gotcha) — `exactOptionalPropertyTypes` makes absent-vs-undefined a compile
+   error.
+4. **Strict flags are law and are gated:** `strict`, `noUncheckedIndexedAccess`,
+   `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`
+   (deno.jsonc). `deno task check` + `deno task lint` run as **gate 0** of the
+   pre-deploy gates. `any` is banned; `!` non-null assertions require a written
+   justification comment.
+5. **Exhaustiveness.** Switches over an enum end in `assertNever(x)` — adding an
+   enum member becomes a compile error at every site that must handle it.
+6. **Quota law (testing).** No test may consume limited Firebase quota (reset
+   emails, verification sends, SMS) — those flows are proven; they stay removed
+   until paying customers make quota a non-issue (CEO order 2026-10-02; the
+   reset-send section was removed from `tests/auth.e2e.mjs` the same day). Real
+   *sign-in* tokens in endpoint tests remain law (§6) — sign-in quota is not the
+   scarce kind.
+7. **Generated JS is allowed only with generated declarations.** Generators emit
+   `.d.ts` alongside generated `.js` (Phase 3 wires this; until then generated
+   files are inventoried as generated in context.md §19).
+

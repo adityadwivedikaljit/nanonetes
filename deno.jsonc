@@ -1,7 +1,29 @@
 {
   // Deno-first toolchain. Every task gets the narrowest permissions that work —
   // that IS the security model: a script can only touch what it must.
+
+  // Total Type Safety law (engineering-standards §11, CEO order 2026-10-02):
+  // enums over strings, everything typed, `unknown` at boundaries, no `any`.
+  // These flags are the compiler teeth — they fail `deno task check`, which is
+  // gate 0 of the pre-deploy gates. Scope widens as the TS migration phases land
+  // (workers → Phase 2, scripts → Phase 3, web/ → Phase 4).
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true
+  },
+
   "tasks": {
+    // type gate: check every TS file (grows each migration phase) — runs in
+    // pre-deploy-gates.sh BEFORE the server/Chrome machinery spins up.
+    // Phase 0 scope: the three legacy .ts scripts + shared/. Lint stays scoped
+    // to the TS surface so legacy .mjs style noise (B-series files) can't block
+    // a deploy — lint widens as each phase converts its files.
+    "check": "deno check scripts/ shared/",
+    "lint": "deno lint scripts/dev-server.ts scripts/aside-dev.ts scripts/dns-cname.ts shared/",
+
     // regenerate router map + brand roster from roster/sites.json
     "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.mjs",
 

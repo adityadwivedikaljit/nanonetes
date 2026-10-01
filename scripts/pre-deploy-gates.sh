@@ -3,7 +3,8 @@
 #
 # Refuses to let a deploy ship unless BOTH are green:
 #   1. tests/section-gates.mjs  — all roster sites (semantics, overflow, contact dormancy)
-#   2. tests/auth.e2e.mjs       — the live auth contract (sign-in/out/errors/reset)
+#   2. tests/auth.e2e.mjs       — the live auth contract (sign-in/out/errors;
+#      reset-email send removed 2026-10-02 by CEO quota law — see auth.e2e.mjs)
 #
 # Manages its own dependencies: starts the dev server (:8770) and the profiled
 # Chrome (:9222) if they are not already up. SKIP_GATES=1 bypasses — emergency
@@ -16,6 +17,17 @@ SPAWNED_DEV=0
 SPAWNED_CHROME=0
 
 echo "== pre-deploy gates =="
+
+# --- gate 0: type safety (Total Type Safety law, standards §11) ---
+# Static, side-effect-free, fast — fails in seconds BEFORE any server/browser
+# spin-up, so a red type gate never burns the heavier machinery's cost.
+echo "-- gate: typecheck (deno check + deno lint) --"
+if deno task check && deno task lint; then
+  echo "typecheck: GREEN"
+else
+  echo "typecheck: RED — DEPLOY REFUSED"
+  exit 1
+fi
 
 wait_url() { # wait_url <url> <tries>
   for _ in $(seq 1 "${2:-20}"); do
