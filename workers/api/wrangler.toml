@@ -3,7 +3,7 @@
 # Workstream 2 creates the real D1 database + routes + deploys — update
 # database_id there before `npx -y wrangler deploy` from this directory.
 name = "nanonetes-api"
-main = "src/worker.js"
+main = "src/worker.ts"
 compatibility_date = "2026-09-01"
 
 # Shipped browser clients (firebase-config.js) point at the workers.dev URL —

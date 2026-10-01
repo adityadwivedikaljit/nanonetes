@@ -21,11 +21,12 @@ echo "== pre-deploy gates =="
 # --- gate 0: type safety (Total Type Safety law, standards §11) ---
 # Static, side-effect-free, fast — fails in seconds BEFORE any server/browser
 # spin-up, so a red type gate never burns the heavier machinery's cost.
-# check: compile-time laws. lint: style laws. test-models: the shared model
-# battery incl. real-data drift canaries (33 sites / 197 sections / 303 leads
-# / 109 regions / 919 structures).
-echo "-- gate: typecheck (deno check + deno lint + models) --"
-if deno task check && deno task lint && deno task test-models; then
+# check: compile-time laws (incl. workers/ since Phase 2). lint: style laws.
+# test-models: the shared model battery + real-data drift canaries
+# (33 sites / 197 sections / 303 leads / 109 regions / 919 structures).
+# test-worker: the 90-case worker battery — node:sqlite shims, fully offline.
+echo "-- gate: typecheck (deno check + lint + models + worker battery) --"
+if deno task check && deno task lint && deno task test-models && deno task test-worker; then
   echo "typecheck: GREEN"
 else
   echo "typecheck: RED — DEPLOY REFUSED"

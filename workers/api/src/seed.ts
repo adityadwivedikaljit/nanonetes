@@ -6,10 +6,12 @@
  * every bot email lives under test.nanonetes.invalid.
  */
 
+import type { D1Database } from "./env.ts";
+
 const INSTRUMENTS = ["stroop", "n-back", "trail-making", "digit-span", "go-no-go", "phq-9", "gad-7"];
 
 /** mulberry32 — small, seeded, good-enough for demo data (not crypto). */
-function prng(seed) {
+function prng(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -18,17 +20,26 @@ function prng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const pick = (rand, arr) => arr[Math.floor(rand() * arr.length)];
-const between = (rand, lo, hi) => Math.floor(lo + rand() * (hi - lo + 1));
 
-/**
- * @param {D1Database-shaped} db
- * @param {{ seed?: number, count?: number, nowSec?: () => number }} [opts]
- * @returns {Promise<{ bots: { id: string, name: string, results: number, forms: number, responses: number, appointments: number }[] }>}
- */
-export async function seedBots(db, { seed = 20260927, count = 10, nowSec = Math.floor(Date.now() / 1000) } = {}) {
+/** Index is floor(rand() * len) — strictly inside the array by construction. */
+const pick = <T>(rand: () => number, arr: readonly T[]): T => arr[Math.floor(rand() * arr.length)] as T;
+const between = (rand: () => number, lo: number, hi: number) => Math.floor(lo + rand() * (hi - lo + 1));
+
+export interface SeededBot {
+  id: string;
+  name: string;
+  results: number;
+  forms: number;
+  responses: number;
+  appointments: number;
+}
+
+export async function seedBots(
+  db: D1Database,
+  { seed = 20260927, count = 10, nowSec = Math.floor(Date.now() / 1000) }: { seed?: number | undefined; count?: number | undefined; nowSec?: number } = {},
+): Promise<{ bots: SeededBot[] }> {
   const rand = prng(seed);
-  const bots = [];
+  const bots: SeededBot[] = [];
 
   // 1. the bot therapists themselves
   for (let i = 1; i <= count; i++) {
@@ -52,7 +63,7 @@ export async function seedBots(db, { seed = 20260927, count = 10, nowSec = Math.
   }
 
   // 2. their clients (also bots — appointments need two bot users)
-  const clients = [];
+  const clients: string[] = [];
   for (let i = 1; i <= count; i++) {
     const uid = `testclient-${String(i).padStart(2, "0")}`;
     await db

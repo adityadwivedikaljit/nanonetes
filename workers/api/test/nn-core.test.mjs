@@ -4,7 +4,7 @@
 // EXACT contract shape {error:{code,message}}.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Router, withJsonBody, validate, string, integer, email, enumOf, object, required, optional, arrayOf } from "../../nn-core/index.js";
+import { Router, withJsonBody, validate, string, integer, email, enumOf, object, required, optional, arrayOf } from "../../nn-core/index.ts";
 
 const base = () => new Router().use(withJsonBody({ limit: 1024 }));
 const call = (router, method, path, body, headers = {}) =>

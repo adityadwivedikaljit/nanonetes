@@ -1,5 +1,6 @@
 /**
- * nanonetes-api — the platform Worker.
+ * nanonetes-api — the platform Worker. TypeScript since Phase 2 (2026-10-02);
+ * the runtime semantics are the ported .js ones, proven by the same battery.
  * C1 (Alia): auth, profiles, results timeline, admin.
  * C2 (Tamannah WS1): per-result share tokens (/s/<token>), owner-revocable.
  *
@@ -23,49 +24,88 @@
  * resolveAuth upserts the user on a valid bearer. Sessions stay for SSO.
  */
 
-import { Router, withRequestId, withLogger, withJsonBody, validate, validationFailed, forbidden, unauthorized, notFound, conflict, badRequest } from "../../nn-core/index.js";
-import { string, integer, isoDate, email as emailSchema, enumOf, object, required, optional, json as jsonSchema } from "../../nn-core/validate.js";
-import { verifyIdToken } from "./firebase-auth.js";
-import { mintSession, readSession, revokeSession, cookieMap, sessionCookie, SESSION_COOKIE, IMPERSONATION_TTL_SEC, mintImpersonation, readImpersonation, listImpersonations, revokeImpersonation } from "./session.js";
+import {
+  Router,
+  withRequestId,
+  withLogger,
+  withJsonBody,
+  validate,
+  validationFailed,
+  forbidden,
+  unauthorized,
+  notFound,
+  conflict,
+  badRequest,
+  string,
+  integer,
+  isoDate,
+  email as emailSchema,
+  enumOf,
+  object,
+  required,
+  optional,
+  json as jsonSchema,
+  type Ctx,
+} from "../../nn-core/index.ts";
+import type { Middleware, Handler } from "../../nn-core/middleware.ts";
+import type { Env } from "./env.ts";
+import { verifyIdToken, type VerifiedToken } from "./firebase-auth.ts";
+import {
+  mintSession,
+  readSession,
+  revokeSession,
+  cookieMap,
+  sessionCookie,
+  SESSION_COOKIE,
+  IMPERSONATION_TTL_SEC,
+  mintImpersonation,
+  readImpersonation,
+  listImpersonations,
+  revokeImpersonation,
+} from "./session.ts";
 import { CRM_LEADS } from "./data/leads-crm.js";
-import { seedBots, } from "./seed.js";
-import * as db from "./db.js";
+import { seedBots } from "./seed.ts";
+import * as db from "./db.ts";
+import type { UserRow } from "./db.ts";
 
-const router = new Router();
+type WorkerCtx = Ctx<Env>;
+type MW = Middleware<Env> | Handler<Env>;
+
+const router = new Router<Env>();
 
 // ---- CORS: allowlisted browser origins only (bearer-first, no credentials) ----
 const CORS_DEFAULT_ORIGINS = ["https://nanonetes.com", "https://www.nanonetes.com", "https://crm.nanonetes.com", "https://auth.nanonetes.com", "http://localhost:8770", "http://127.0.0.1:8770"];
-function corsOrigins(env) {
+function corsOrigins(env: Env): Set<string> {
   return new Set([...CORS_DEFAULT_ORIGINS, ...String(env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean)]);
 }
-const withCors = () => async (ctx, next) => {
+const withCors = (): Middleware<Env> => async (ctx, next) => {
   const allowed = corsOrigins(ctx.env);
   const origin = ctx.req.headers.get("origin");
-    const ok = origin && allowed.has(origin) ? origin : null;
-    if (ctx.req.method === "OPTIONS") {
-      const preflight = ok
-        ? {
-            "access-control-allow-origin": ok,
-            "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
-            "access-control-allow-headers": "authorization, content-type",
-            // credentials stay enabled ONLY with an exact allowlisted origin —
-            // the admin console holds the view-as session cookie cross-host.
-            "access-control-allow-credentials": "true",
-            "access-control-max-age": "86400",
-            vary: "Origin",
-          }
-        : { vary: "Origin" };
-      return new Response(null, { status: 204, headers: preflight });
-    }
-    const res = await next();
-    if (ok) {
-      const headers = new Headers(res.headers);
-      headers.set("access-control-allow-origin", ok);
-      headers.set("access-control-allow-credentials", "true");
-      headers.append("vary", "Origin");
-      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-    }
-    return res;
+  const ok = origin && allowed.has(origin) ? origin : null;
+  if (ctx.req.method === "OPTIONS") {
+    const preflight = ok
+      ? {
+          "access-control-allow-origin": ok,
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-headers": "authorization, content-type",
+          // credentials stay enabled ONLY with an exact allowlisted origin —
+          // the admin console holds the view-as session cookie cross-host.
+          "access-control-allow-credentials": "true",
+          "access-control-max-age": "86400",
+          vary: "Origin",
+        }
+      : { vary: "Origin" };
+    return new Response(null, { status: 204, headers: preflight });
+  }
+  const res = await next();
+  if (ok && res instanceof Response) {
+    const headers = new Headers(res.headers);
+    headers.set("access-control-allow-origin", ok);
+    headers.set("access-control-allow-credentials", "true");
+    headers.append("vary", "Origin");
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  }
+  return res;
 };
 router.use(withCors(), withRequestId(), withLogger(), withJsonBody());
 // The router matches before middleware runs, so preflights need a routable
@@ -74,31 +114,40 @@ router.use(withCors(), withRequestId(), withLogger(), withJsonBody());
 router.on("OPTIONS", "*", () => new Response(null, { status: 204 }));
 
 // ---- auth resolution: cookie session first; a valid bearer upserts-and-uses ----
-async function resolveAuth(ctx, next) {
-  ctx.state = { user: null, bearer: null };
-  const auth = ctx.req.headers.get("authorization") || "";
-  if (auth.startsWith("Bearer ")) {
+interface AuthState {
+  user: UserRow | null;
+  bearer: VerifiedToken | null;
+}
+
+// state is a broad record on Ctx by design; this wave owns its exact shape.
+const auth = (ctx: WorkerCtx): AuthState => ctx.state as unknown as AuthState;
+
+const resolveAuth: Middleware<Env> = async (ctx, next) => {
+  ctx.state = { user: null, bearer: null } satisfies AuthState;
+  const state = auth(ctx);
+  const header = ctx.req.headers.get("authorization") || "";
+  if (header.startsWith("Bearer ")) {
     try {
-      ctx.state.bearer = await verifyIdToken(auth.slice(7), { projectId: ctx.env.FIREBASE_PROJECT_ID });
+      state.bearer = await verifyIdToken(header.slice(7), { projectId: ctx.env.FIREBASE_PROJECT_ID });
     } catch {
       /* stale/invalid bearer: not fatal for session-authed routes */
     }
   }
   const cookies = cookieMap(ctx.req.headers.get("cookie"));
   const v = cookies[SESSION_COOKIE];
-  let slideCookie = null;
+  let slideCookie: string | null = null;
   if (v) {
     // first: a real session; else: an admin impersonation riding the same cookie
     const sess = await readSession(ctx.env.SESSIONS, v);
     if (sess?.refreshed) slideCookie = sessionCookie(v); // both halves slide together
     const uid = sess ? sess.uid : (await readImpersonation(ctx.env.SESSIONS, v))?.uid;
-    if (uid) ctx.state.user = await db.userById(ctx.env.DB, uid);
+    if (uid) state.user = await db.userById(ctx.env.DB, uid);
   }
-  if (!ctx.state.user && ctx.state.bearer) {
+  if (!state.user && state.bearer) {
     // Browser clients on nanonetes.com cannot carry the .nanonetes.com cookie
     // to this workers.dev origin — a verified bearer IS the session.
-    const t = ctx.state.bearer;
-    ctx.state.user = await db.upsertUser(ctx.env.DB, { uid: t.uid, email: t.email, isAdmin: t.claims.admin === true });
+    const t = state.bearer;
+    state.user = await db.upsertUser(ctx.env.DB, { uid: t.uid, email: t.email, isAdmin: t.claims.admin === true });
   }
   const res = await next(); // middleware contract: the chain's response must flow back up
   if (slideCookie && res instanceof Response) {
@@ -107,33 +156,40 @@ async function resolveAuth(ctx, next) {
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   }
   return res;
-}
+};
 router.use(resolveAuth);
 
-const requireSession = (ctx) => {
-  if (!ctx.state.user) throw unauthorized("Sign in first (POST /api/me with a Firebase ID token).");
-  return ctx.state.user;
+const requireSession = (ctx: WorkerCtx): UserRow => {
+  const { user } = auth(ctx);
+  if (!user) throw unauthorized("Sign in first (POST /api/me with a Firebase ID token).");
+  return user;
 };
 
 // C4: two admin doors, both server-side — a live bearer with the admin claim
 // (machine/CLI path) or a session of a user whose row is is_admin = 1
 // (dashboard path). Never the email, never the client's word.
-const requireAdmin = (ctx) => {
-  const byClaim = ctx.state.bearer && ctx.state.bearer.claims.admin === true;
-  const bySession = ctx.state.user && ctx.state.user.is_admin === 1;
+const requireAdmin = (ctx: WorkerCtx): UserRow => {
+  const { user, bearer } = auth(ctx);
+  const byClaim = bearer !== null && bearer.claims.admin === true;
+  const bySession = user !== null && user.is_admin === 1;
   if (!byClaim && !bySession) throw forbidden("Admin access required.");
-  return ctx.state.user;
+  return user as UserRow;
 };
 
-const publicUser = (u) => ({ id: u.id, email: u.email, isAdmin: u.is_admin === 1, isTest: u.is_test === 1, createdAt: u.created_at });
+/** Router-guaranteed path params; `?? ""` only satisfies record indexing. */
+const param = (ctx: WorkerCtx, k: string): string => ctx.params[k] ?? "";
+
+const publicUser = (u: UserRow) => ({ id: u.id, email: u.email, isAdmin: u.is_admin === 1, isTest: u.is_test === 1, createdAt: u.created_at });
 
 // ---- POST /api/me : token → user + session cookie ----
 const MeSchema = object({ email: optional(emailSchema()) });
 router.post("/api/me", async (ctx) => {
-  if (!ctx.state.bearer) throw unauthorized("Authorization: Bearer <Firebase ID token> required.");
+  const { bearer } = auth(ctx);
+  if (!bearer) throw unauthorized("Authorization: Bearer <Firebase ID token> required.");
   const body = validate(MeSchema, ctx.body);
-  const t = ctx.state.bearer;
-  const user = await db.upsertUser(ctx.env.DB, { uid: t.uid, email: t.email ?? body.value.email, isAdmin: t.claims.admin === true });
+  if (!body.ok) throw validationFailed(body.issues);
+  const t = bearer;
+  const user = await db.upsertUser(ctx.env.DB, { uid: t.uid, email: t.email ?? body.value.email ?? null, isAdmin: t.claims.admin === true });
   const token = await mintSession(ctx.env.SESSIONS, user.id);
   return new Response(JSON.stringify({ user: publicUser(user) }), {
     status: 201,
@@ -172,8 +228,8 @@ router.put("/api/profile", async (ctx) => {
   if (!r.ok) throw validationFailed(r.issues);
   const p = await db.upsertProfile(ctx.env.DB, user.id, r.value);
   return Response.json({ profile: {
-    displayName: p.display_name, role: p.role, timezone: p.timezone,
-    age: p.age ?? null, gender: p.gender ?? null, birthdate: p.birthdate ?? null,
+    displayName: p?.display_name ?? null, role: p?.role ?? null, timezone: p?.timezone ?? null,
+    age: p?.age ?? null, gender: p?.gender ?? null, birthdate: p?.birthdate ?? null,
   } });
 });
 
@@ -200,16 +256,20 @@ router.get("/api/results", async (ctx) => {
 });
 
 // ---- shares (C2): capability links over results ----
-const shareUrl = (ctx, token) => new URL(ctx.req.url).origin + "/s/" + token;
-const publicShare = (ctx, s) => ({
+const shareUrl = (ctx: WorkerCtx, token: string) => new URL(ctx.req.url).origin + "/s/" + token;
+const publicShare = (ctx: WorkerCtx, s: {
+  id: string; token: string; instrument: string; result_id?: string; resultId?: string;
+  expires_at?: number | null; expiresAt?: number | null; revoked_at?: number | null; revokedAt?: number | null;
+  created_at?: number; createdAt?: number;
+}) => ({
   id: s.id,
   token: s.token,
   url: shareUrl(ctx, s.token),
   instrument: s.instrument,
-  resultId: s.result_id,
-  expiresAt: s.expires_at,
-  revokedAt: s.revoked_at,
-  createdAt: s.created_at,
+  resultId: s.resultId ?? s.result_id,
+  expiresAt: s.expiresAt ?? s.expires_at,
+  revokedAt: s.revokedAt ?? s.revoked_at,
+  createdAt: s.createdAt ?? s.created_at,
 });
 
 const ShareSchema = object({ ttlDays: optional(integer({ min: 1, max: 365 })) });
@@ -218,7 +278,7 @@ router.post("/api/results/:id/share", async (ctx) => {
   const r = validate(ShareSchema, ctx.body ?? {});
   if (!r.ok) throw validationFailed(r.issues);
   const created = await db.createShare(ctx.env.DB, user.id, {
-    resultId: ctx.params.id,
+    resultId: param(ctx, "id"),
     ttlSec: r.value.ttlDays ? r.value.ttlDays * 86400 : null,
   });
   if (!created) throw notFound("No result with that id belongs to you.");
@@ -233,14 +293,14 @@ router.get("/api/shares", async (ctx) => {
 
 router.del("/api/shares/:id", async (ctx) => {
   const user = requireSession(ctx);
-  const revoked = await db.revokeShare(ctx.env.DB, user.id, ctx.params.id);
+  const revoked = await db.revokeShare(ctx.env.DB, user.id, param(ctx, "id"));
   if (!revoked) throw notFound("No revocable share with that id belongs to you.");
   return Response.json({ share: revoked });
 });
 
 // ---- PUBLIC capability read: /s/<token> — JSON for programs, HTML for people ----
 router.get("/s/:token", async (ctx) => {
-  const live = await db.liveShareByToken(ctx.env.DB, ctx.params.token);
+  const live = await db.liveShareByToken(ctx.env.DB, param(ctx, "token"));
   if (!live) throw notFound("This link is no longer valid.");
   const body = {
     result: { instrument: live.instrument, batteryRunId: live.batteryRunId, createdAt: live.createdAt, payload: live.payload },
@@ -334,31 +394,36 @@ const SHARE_SHELL = `<!DOCTYPE html>
 // ---- forms (C3): builder schemas, completion links, responses, CSV ----
 // The form definition is user-authored JSON, so it gets its own explicit
 // validator — a shape the generic combinators can't express (per-type rules).
-function validateFormDef(fields) {
+function validateFormDef(fields: unknown): string | null {
   if (!Array.isArray(fields) || fields.length === 0 || fields.length > 40) return "1–40 fields required.";
-  const seen = new Set();
+  const seen = new Set<string>();
   for (const f of fields) {
     if (!f || typeof f !== "object" || Array.isArray(f)) return "each field must be an object.";
-    if (!/^[a-z0-9-]{1,32}$/.test(String(f.id ?? ""))) return "field ids must be slugs (a-z, 0-9, dash, ≤32).";
-    if (seen.has(f.id)) return `duplicate field id "${f.id}".`;
-    seen.add(f.id);
-    if (typeof f.label !== "string" || !f.label.trim() || f.label.length > 200) return "each field needs a label of 1–200 characters.";
-    if (!["text", "likert", "choice"].includes(f.type)) return 'field type must be "text", "likert" or "choice".';
-    if (f.type === "choice" && (!Array.isArray(f.options) || f.options.length < 2 || f.options.length > 12 || !f.options.every((o) => typeof o === "string" && o.trim() && o.length <= 100)))
+    const rec = f as Record<string, unknown>;
+    if (!/^[a-z0-9-]{1,32}$/.test(String(rec.id ?? ""))) return "field ids must be slugs (a-z, 0-9, dash, ≤32).";
+    const id = String(rec.id);
+    if (seen.has(id)) return `duplicate field id "${id}".`;
+    seen.add(id);
+    if (typeof rec.label !== "string" || !rec.label.trim() || rec.label.length > 200) return "each field needs a label of 1–200 characters.";
+    if (!["text", "likert", "choice"].includes(String(rec.type))) return 'field type must be "text", "likert" or "choice".';
+    if (rec.type === "choice" && (!Array.isArray(rec.options) || rec.options.length < 2 || rec.options.length > 12 || !rec.options.every((o) => typeof o === "string" && o.trim() && o.length <= 100)))
       return "choice fields need 2–12 options of 1–100 characters each.";
-    if (f.type === "likert" && f.max !== undefined && (!Number.isInteger(f.max) || f.max < 2 || f.max > 10)) return "likert max must be an integer 2–10.";
-    if (f.required !== undefined && typeof f.required !== "boolean") return "required must be a boolean.";
+    if (rec.type === "likert" && rec.max !== undefined && (typeof rec.max !== "number" || !Number.isInteger(rec.max) || rec.max < 2 || rec.max > 10)) return "likert max must be an integer 2–10.";
+    if (rec.required !== undefined && typeof rec.required !== "boolean") return "required must be a boolean.";
   }
   return null;
 }
 
 /** Submission validation against the owning schema. Returns issues or null. */
-function validateSubmission(fields, payload) {
+function validateSubmission(fields: unknown[], payload: unknown): string[] | null {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) return ["payload object required."];
-  const issues = [];
-  const known = new Set(fields.map((f) => f.id));
-  for (const f of fields) {
-    const v = payload[f.id];
+  const p = payload as Record<string, unknown>;
+  const issues: string[] = [];
+  const known = new Set<string>();
+  for (const fRaw of fields) {
+    const f = fRaw as { id: string; type: string; required?: boolean; max?: number; options?: string[] };
+    known.add(f.id);
+    const v = p[f.id];
     if (v === undefined || v === null || v === "") {
       if (f.required) issues.push(`${f.id} is required.`);
       continue;
@@ -366,11 +431,11 @@ function validateSubmission(fields, payload) {
     if (f.type === "text" && (typeof v !== "string" || v.length > 2000)) issues.push(`${f.id} must be text of at most 2000 characters.`);
     if (f.type === "likert") {
       const max = f.max ?? 5;
-      if (!Number.isInteger(v) || v < 1 || v > max) issues.push(`${f.id} must be an integer from 1 to ${max}.`);
+      if (typeof v !== "number" || !Number.isInteger(v) || v < 1 || v > max) issues.push(`${f.id} must be an integer from 1 to ${max}.`);
     }
-    if (f.type === "choice" && !f.options.includes(v)) issues.push(`${f.id} must be one of the offered options.`);
+    if (f.type === "choice" && !(f.options ?? []).includes(v as string)) issues.push(`${f.id} must be one of the offered options.`);
   }
-  for (const k of Object.keys(payload)) if (!known.has(k)) issues.push(`unknown field "${k}".`);
+  for (const k of Object.keys(p)) if (!known.has(k)) issues.push(`unknown field "${k}".`);
   return issues.length ? issues : null;
 }
 
@@ -378,7 +443,7 @@ const FormSchema = object({
   title: required(string({ min: 1, max: 120 })),
   fields: required(jsonSchema()),
 });
-const publicForm = (f) => ({ id: f.id, title: f.title, fields: f.fields, createdAt: f.createdAt });
+const publicForm = (f: db.FormRow) => ({ id: f.id, title: f.title, fields: f.fields, createdAt: f.createdAt });
 
 router.post("/api/forms", async (ctx) => {
   const user = requireSession(ctx);
@@ -386,7 +451,7 @@ router.post("/api/forms", async (ctx) => {
   if (!r.ok) throw validationFailed(r.issues);
   const problem = validateFormDef(r.value.fields);
   if (problem) throw badRequest(problem);
-  const form = await db.createForm(ctx.env.DB, user.id, { title: r.value.title, fields: r.value.fields });
+  const form = await db.createForm(ctx.env.DB, user.id, { title: r.value.title, fields: r.value.fields as unknown[] });
   return Response.json({ form: publicForm(form) }, { status: 201 });
 });
 
@@ -398,73 +463,85 @@ router.get("/api/forms", async (ctx) => {
 
 router.get("/api/forms/:id", async (ctx) => {
   const user = requireSession(ctx);
-  const form = await db.ownedFormById(ctx.env.DB, user.id, ctx.params.id);
+  const form = await db.ownedFormById(ctx.env.DB, user.id, param(ctx, "id"));
   if (!form) throw notFound("No form with that id belongs to you.");
   return Response.json({ form: publicForm(form) });
 });
 
 router.del("/api/forms/:id", async (ctx) => {
   const user = requireSession(ctx);
-  const revoked = await db.revokeForm(ctx.env.DB, user.id, ctx.params.id);
+  const revoked = await db.revokeForm(ctx.env.DB, user.id, param(ctx, "id"));
   if (!revoked) throw notFound("No form with that id belongs to you.");
   return Response.json({ form: revoked });
 });
 
-const linkUrl = (ctx, token) => new URL(ctx.req.url).origin + "/f/" + token;
-const publicLink = (ctx, l) => ({ id: l.id, token: l.token, url: linkUrl(ctx, l.token), formId: l.form_id, expiresAt: l.expires_at, revokedAt: l.revoked_at, createdAt: l.created_at });
+const linkUrl = (ctx: WorkerCtx, token: string) => new URL(ctx.req.url).origin + "/f/" + token;
+const publicLink = (ctx: WorkerCtx, l: db.FormLinkRow) => ({
+  id: l.id,
+  token: l.token,
+  url: linkUrl(ctx, l.token),
+  formId: l.form_id,
+  expiresAt: l.expires_at,
+  revokedAt: l.revoked_at,
+  createdAt: l.created_at,
+});
 
 router.post("/api/forms/:id/links", async (ctx) => {
   const user = requireSession(ctx);
   const r = validate(ShareSchema, ctx.body ?? {}); // same ttlDays grammar
   if (!r.ok) throw validationFailed(r.issues);
-  const created = await db.createFormLink(ctx.env.DB, user.id, ctx.params.id, { ttlSec: r.value.ttlDays ? r.value.ttlDays * 86400 : null });
+  const created = await db.createFormLink(ctx.env.DB, user.id, param(ctx, "id"), { ttlSec: r.value.ttlDays ? r.value.ttlDays * 86400 : null });
   if (!created) throw notFound("No form with that id belongs to you.");
   return Response.json({ link: publicLink(ctx, created) }, { status: 201 });
 });
 
 router.get("/api/forms/:id/links", async (ctx) => {
   const user = requireSession(ctx);
-  const form = await db.ownedFormById(ctx.env.DB, user.id, ctx.params.id);
+  const form = await db.ownedFormById(ctx.env.DB, user.id, param(ctx, "id"));
   if (!form) throw notFound("No form with that id belongs to you.");
-  const links = await db.listFormLinksByOwner(ctx.env.DB, user.id, ctx.params.id);
+  const links = await db.listFormLinksByOwner(ctx.env.DB, user.id, param(ctx, "id"));
   return Response.json({ links: links.map((l) => publicLink(ctx, l)) });
 });
 
 router.del("/api/links/:id", async (ctx) => {
   const user = requireSession(ctx);
-  const revoked = await db.revokeFormLink(ctx.env.DB, user.id, ctx.params.id);
+  const revoked = await db.revokeFormLink(ctx.env.DB, user.id, param(ctx, "id"));
   if (!revoked) throw notFound("No revocable link with that id belongs to you.");
   return Response.json({ link: revoked });
 });
 
 router.get("/api/forms/:id/responses", async (ctx) => {
   const user = requireSession(ctx);
-  const rows = await db.listFormResponses(ctx.env.DB, user.id, ctx.params.id);
+  const rows = await db.listFormResponses(ctx.env.DB, user.id, param(ctx, "id"));
   if (!rows) throw notFound("No form with that id belongs to you.");
   return Response.json({ responses: rows });
 });
 
 router.get("/api/forms/:id/responses.csv", async (ctx) => {
   const user = requireSession(ctx);
-  const form = await db.ownedFormById(ctx.env.DB, user.id, ctx.params.id);
+  const form = await db.ownedFormById(ctx.env.DB, user.id, param(ctx, "id"));
   if (!form) throw notFound("No form with that id belongs to you.");
-  const rows = await db.listFormResponses(ctx.env.DB, user.id, ctx.params.id);
-  const cols = [...form.fields.map((f) => f.id), "submitted_at", "patient_ref"];
-  const esc = (v) => {
+  const rows = await db.listFormResponses(ctx.env.DB, user.id, param(ctx, "id"));
+  const fields = Array.isArray(form.fields) ? form.fields as { id: string }[] : [];
+  const cols = [...fields.map((f) => f.id), "submitted_at", "patient_ref"];
+  const esc = (v: unknown) => {
     const s = v === null || v === undefined ? "" : String(v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
-  const line = (arr) => arr.map(esc).join(",");
-  const csv = [line(cols), ...(rows ?? []).map((r) => line([...form.fields.map((f) => r.payload[f.id] ?? ""), new Date(r.submittedAt * 1000).toISOString(), r.patientRef ?? ""]))].join("\n");
+  const line = (arr: unknown[]) => arr.map(esc).join(",");
+  const csv = [line(cols), ...(rows ?? []).map((r) => {
+    const payload = r.payload as Record<string, unknown>;
+    return line([...fields.map((f) => payload[f.id] ?? ""), new Date(r.submittedAt * 1000).toISOString(), r.patientRef ?? ""]);
+  })].join("\n");
   return new Response(csv, {
     status: 200,
-    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="form-${ctx.params.id}.csv"`, "cache-control": "no-store" },
+    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="form-${param(ctx, "id")}.csv"`, "cache-control": "no-store" },
   });
 });
 
 // ---- PUBLIC form completion: /f/<token> — GET schema, POST response ----
 router.get("/f/:token", async (ctx) => {
-  const live = await db.liveFormByToken(ctx.env.DB, ctx.params.token);
+  const live = await db.liveFormByToken(ctx.env.DB, param(ctx, "token"));
   if (!live) throw notFound("This link is no longer valid.");
   const body = { form: { title: live.title, fields: live.fields }, link: { expiresAt: live.expiresAt } };
   const wantsHtml = (ctx.req.headers.get("accept") || "").includes("text/html");
@@ -481,12 +558,13 @@ router.get("/f/:token", async (ctx) => {
 });
 
 router.post("/f/:token", async (ctx) => {
-  const live = await db.liveFormByToken(ctx.env.DB, ctx.params.token);
+  const live = await db.liveFormByToken(ctx.env.DB, param(ctx, "token"));
   if (!live) throw notFound("This link is no longer valid.");
-  const payload = ctx.body?.payload;
-  const issues = validateSubmission(live.fields, payload);
-  if (issues) throw validationFailed(Object.fromEntries(issues.map((m) => [m.replace(/^unknown field "([^"]+)".*/, "$1").split(" ")[0], m])));
-  const saved = await db.insertFormResponse(ctx.env.DB, ctx.params.token, { formId: live.formId, payload });
+  const payload = (ctx.body as { payload?: unknown } | undefined)?.payload;
+  const fields = Array.isArray(live.fields) ? live.fields : [];
+  const issues = validateSubmission(fields, payload);
+  if (issues) throw validationFailed(Object.fromEntries(issues.map((m) => [m.replace(/^unknown field "([^"]+)".*/, "$1").split(" ")[0] ?? "body", m])));
+  const saved = await db.insertFormResponse(ctx.env.DB, param(ctx, "token"), { formId: live.formId, payload });
   return Response.json({ ok: true, id: saved.id, submittedAt: saved.submittedAt }, { status: 201 });
 });
 
@@ -629,7 +707,7 @@ router.get("/api/workspace/results", async (ctx) => {
 
 router.del("/api/workspace/results/:id", async (ctx) => {
   const user = requireSession(ctx);
-  const removed = await db.removeResultIntake(ctx.env.DB, user.id, ctx.params.id);
+  const removed = await db.removeResultIntake(ctx.env.DB, user.id, param(ctx, "id"));
   if (!removed) throw notFound("No intake with that id belongs to you.");
   return Response.json({ intake: removed });
 });
@@ -658,7 +736,7 @@ router.patch("/api/appointments/:id", async (ctx) => {
   const user = requireSession(ctx);
   const r = validate(object({ status: required(enumOf("scheduled", "completed", "cancelled", "no_show")) }), ctx.body);
   if (!r.ok) throw validationFailed(r.issues);
-  const updated = await db.updateAppointmentStatus(ctx.env.DB, user.id, ctx.params.id, r.value.status);
+  const updated = await db.updateAppointmentStatus(ctx.env.DB, user.id, param(ctx, "id"), r.value.status);
   if (!updated) throw notFound("No appointment with that id belongs to you.");
   return Response.json({ appointment: updated });
 });
@@ -687,9 +765,9 @@ router.get("/api/admin/impersonations", async (ctx) => {
 
 router.del("/api/admin/impersonations/:sid", async (ctx) => {
   requireAdmin(ctx);
-  const existed = await revokeImpersonation(ctx.env.SESSIONS, ctx.params.sid);
+  const existed = await revokeImpersonation(ctx.env.SESSIONS, param(ctx, "sid"));
   if (!existed) throw notFound("No active impersonation with that sid.");
-  return Response.json({ revoked: true, sid: ctx.params.sid });
+  return Response.json({ revoked: true, sid: param(ctx, "sid") });
 });
 
 router.post("/api/admin/seed-bots", async (ctx) => {
@@ -715,6 +793,14 @@ router.del("/api/admin/test-bots", async (ctx) => {
 const CRM_EDIT_PREFIX = "crm-edit:";
 const CRM_STAGES = ["new", "contacted", "warm", "negotiating", "built", "paying", "lost"];
 
+type LeadPatch = {
+  name?: string; business?: string; profession?: string; city?: string; rating?: string;
+  phone?: string; instagram?: string; website?: string; facebook?: string; linkedin?: string;
+  practo?: string; email?: string; digitalGap?: string; pitch?: string;
+  stage?: string; priority?: string; notes?: string;
+  nextFollowUp?: string; lastContact?: string; value?: number;
+};
+
 const CrmEditSchema = object({
   name: optional(string({ min: 1, max: 140 })),
   business: optional(string({ max: 140 })),
@@ -739,7 +825,7 @@ const CrmEditSchema = object({
 });
 
 // legacy free-text stage → pipeline enum (KV overlays from the first CRM)
-function crmLegacyStage(s) {
+function crmLegacyStage(s: unknown): string {
   const v = String(s || "").toLowerCase();
   if (/built/.test(v)) return "built";
   if (/warm/.test(v)) return "warm";
@@ -749,49 +835,56 @@ function crmLegacyStage(s) {
   return "new";
 }
 
-async function crmLoadOverlays(env) {
-  const overlays = new Map();
-  const dead = new Set();
+async function crmLoadOverlays(env: Env): Promise<{ overlays: Map<string, Record<string, unknown>>; dead: Set<string> }> {
+  const overlays = new Map<string, Record<string, unknown>>();
+  const dead = new Set<string>();
   // legacy KV overlays — lowest precedence, read-only
   try {
     const list = await env.SESSIONS.list({ prefix: CRM_EDIT_PREFIX });
     for (const k of list.keys ?? []) {
       try {
-        const v = JSON.parse(await env.SESSIONS.get(k.name));
+        const v = JSON.parse(await env.SESSIONS.get(k.name) as string) as { id: string; patch: Record<string, unknown> };
         overlays.set(v.id, { ...(overlays.get(v.id) || {}), ...v.patch });
-      } catch (e) { /* skip unparsable overlays */ }
+      } catch { /* skip unparsable overlays */ }
     }
-  } catch (e) { /* KV without the legacy keys */ }
+  } catch { /* KV without the legacy keys */ }
   // D1 overlays — the law now
-  const { results } = await env.DB.prepare("SELECT id, patch, deleted FROM crm_edits").bind().all();
+  const { results } = await env.DB.prepare("SELECT id, patch, deleted FROM crm_edits").bind().all<{ id: string; patch: string; deleted: number }>();
   for (const r of results ?? []) {
     if (r.deleted) { dead.add(r.id); continue; }
     try {
-      overlays.set(r.id, { ...(overlays.get(r.id) || {}), ...JSON.parse(r.patch) });
-    } catch (e) { /* skip unparsable patches */ }
+      overlays.set(r.id, { ...(overlays.get(r.id) || {}), ...(JSON.parse(r.patch) as Record<string, unknown>) });
+    } catch { /* skip unparsable patches */ }
   }
   return { overlays, dead };
 }
 
 // optional() materializes every declared key as undefined — strip those so a
 // partial patch never clobbers a field it didn't touch (assign keeps undefined).
-const definedOnly = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+const definedOnly = (o: Record<string, unknown>): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
-async function crmMerged(env) {
+type MergedLead = Record<string, unknown> & { stage: string; priority: string };
+
+async function crmMerged(env: Env): Promise<{
+  generatedAt: string;
+  summary: { total: number; byStage: Record<string, number>; byPriority: Record<string, number> };
+  leads: MergedLead[];
+}> {
   const { overlays, dead } = await crmLoadOverlays(env);
-  const byId = new Map(CRM_LEADS.leads.map((l) => [l.id, { ...l }]));
-  const custom = [];
+  const byId = new Map<string, MergedLead>(CRM_LEADS.leads.map((l) => [l.id, { ...l }]));
+  const custom: MergedLead[] = [];
   for (const [id, patch] of overlays) {
     if (dead.has(id)) { byId.delete(id); continue; }
-    const mapped = { ...patch };
-    if (mapped.state !== undefined) { mapped.stage = crmLegacyStage(mapped.state); delete mapped.state; }
-    if (mapped.remarks !== undefined) { mapped.notes = mapped.remarks; delete mapped.remarks; }
+    const mapped: Record<string, unknown> = { ...patch };
+    if (mapped["state"] !== undefined) { mapped["stage"] = crmLegacyStage(mapped["state"]); delete mapped["state"]; }
+    if (mapped["remarks"] !== undefined) { mapped["notes"] = mapped["remarks"]; delete mapped["remarks"]; }
     const base = byId.get(id);
     if (base) Object.assign(base, definedOnly(mapped), { edited: 1 });
     else custom.push({ stage: "new", priority: "normal", ...definedOnly(mapped), id, edited: 1 });
   }
   const leads = [...byId.values(), ...custom];
-  const byStage = {}, byPriority = {};
+  const byStage: Record<string, number> = {}, byPriority: Record<string, number> = {};
   for (const l of leads) {
     byStage[l.stage] = (byStage[l.stage] || 0) + 1;
     byPriority[l.priority] = (byPriority[l.priority] || 0) + 1;
@@ -805,30 +898,30 @@ router.get("/api/admin/crm/leads", async (ctx) => {
 });
 
 // Shared write: merge the validated patch into this lead's crm_edits row.
-async function crmUpsert(ctx, id, patch) {
+async function crmUpsert(ctx: WorkerCtx, id: string, patch: Record<string, unknown>): Promise<Response> {
   const now = Math.floor(Date.now() / 1000);
-  const prev = await ctx.env.DB.prepare("SELECT patch FROM crm_edits WHERE id = ?1").bind(id).first();
-  const merged = { ...(prev ? JSON.parse(prev.patch) : {}), ...patch };
+  const prev = await ctx.env.DB.prepare("SELECT patch FROM crm_edits WHERE id = ?1").bind(id).first<{ patch: string }>();
+  const merged = { ...(prev ? JSON.parse(prev.patch) as Record<string, unknown> : {}), ...patch };
   await ctx.env.DB.prepare(
     `INSERT INTO crm_edits (id, patch, deleted, updated_by, created_at, updated_at)
      VALUES (?1, ?2, 0, ?3, ?4, ?4)
      ON CONFLICT(id) DO UPDATE SET patch = ?2, deleted = 0, updated_by = ?3, updated_at = ?4`
-  ).bind(id, JSON.stringify(merged), ctx.state.user?.id || "admin", now).run();
+  ).bind(id, JSON.stringify(merged), auth(ctx).user?.id || "admin", now).run();
   return Response.json({ ok: true, id, patch: merged, updatedAt: now });
 }
 
-async function crmKnown(ctx, id) {
+async function crmKnown(ctx: WorkerCtx, id: string): Promise<boolean> {
   if (CRM_LEADS.leads.some((l) => l.id === id)) return true;
-  return !!(await ctx.env.DB.prepare("SELECT id FROM crm_edits WHERE id = ?1").bind(id).first());
+  return !!(await ctx.env.DB.prepare("SELECT id FROM crm_edits WHERE id = ?1").bind(id).first<{ id: string }>());
 }
 
 // Edit one lead (admin). PUT is the first CRM's verb — kept as an alias.
-async function crmEdit(ctx) {
+async function crmEdit(ctx: WorkerCtx): Promise<Response> {
   requireAdmin(ctx);
   const r = validate(CrmEditSchema, ctx.body);
   if (!r.ok) throw validationFailed(r.issues);
-  const patch = definedOnly(r.value);
-  const id = ctx.params.id;
+  const patch = definedOnly(r.value as Record<string, unknown>);
+  const id = param(ctx, "id");
   if (!(await crmKnown(ctx, id))) throw notFound("No such lead.");
   if (Object.keys(patch).length === 0) throw badRequest("Empty patch.");
   return crmUpsert(ctx, id, patch);
@@ -843,27 +936,28 @@ router.post("/api/admin/crm/leads", async (ctx) => {
   if (!r.ok) throw validationFailed(r.issues);
   if (!r.value.name) throw validationFailed(["name is required."]);
   const id = "N" + crypto.randomUUID().replaceAll("-", "").slice(0, 12);
-  return crmUpsert(ctx, id, { stage: "new", priority: "normal", ...definedOnly(r.value) });
+  return crmUpsert(ctx, id, { stage: "new", priority: "normal", ...definedOnly(r.value as Record<string, unknown>) });
 });
 
 // Delete one lead (admin): tombstone — the seed row disappears from merges.
 router.del("/api/admin/crm/leads/:id", async (ctx) => {
   requireAdmin(ctx);
-  const id = ctx.params.id;
+  const id = param(ctx, "id");
   if (!(await crmKnown(ctx, id))) throw notFound("No such lead.");
   const now = Math.floor(Date.now() / 1000);
   await ctx.env.DB.prepare(
     `INSERT INTO crm_edits (id, patch, deleted, updated_by, created_at, updated_at)
      VALUES (?1, '{}', 1, ?2, ?3, ?3)
      ON CONFLICT(id) DO UPDATE SET deleted = 1, updated_by = ?2, updated_at = ?3`
-  ).bind(id, ctx.state.user?.id || "admin", now).run();
+  ).bind(id, auth(ctx).user?.id || "admin", now).run();
   return Response.json({ ok: true, id, deleted: true });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----
 router.get("/api/admin/users", async (ctx) => {
-  if (!ctx.state.bearer) throw unauthorized("Admin routes require a fresh Bearer ID token.");
-  if (ctx.state.bearer.claims.admin !== true) throw forbidden("Admin claim required.");
+  const { bearer } = auth(ctx);
+  if (!bearer) throw unauthorized("Admin routes require a fresh Bearer ID token.");
+  if (bearer.claims.admin !== true) throw forbidden("Admin claim required.");
   const q = validate(ListQuery, { limit: ctx.query.limit });
   if (!q.ok) throw validationFailed(q.issues);
   const users = await db.listUsers(ctx.env.DB, q.value.limit ?? 100);
@@ -915,6 +1009,5 @@ router.get("/api/health", (ctx) =>
 );
 
 export default {
-  /** @param {Request} request @param {Record<string, unknown>} env @param {unknown} ctx */
-  fetch: (request, env, ctx) => router.handle(request, env, ctx),
+  fetch: (request: Request, env: Env, ctx: unknown): Promise<Response> => router.handle(request, env, ctx),
 };

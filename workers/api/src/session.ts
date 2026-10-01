@@ -5,6 +5,8 @@
  * Domain=.nanonetes.com — one login, every subdomain (backend-and-auth §3).
  */
 
+import type { KVNamespace } from "./env.ts";
+
 export const SESSION_COOKIE = "nn_session";
 // YouTube-grade persistence (CEO rule 2026-09-28, directive item A2): sessions
 // must outlive any absence. 180-day base life + sliding refresh on activity
@@ -13,13 +15,7 @@ export const SESSION_COOKIE = "nn_session";
 export const SESSION_TTL_SEC = 180 * 24 * 3600;
 export const IMPERSONATION_TTL_SEC = 2 * 3600;
 
-/**
- * @param {KVNamespace} kv
- * @param {string} uid
- * @param {{ ttlSec?: number }} [opts]
- * @returns {Promise<string>} the session token
- */
-export async function mintSession(kv, uid, opts = {}) {
+export async function mintSession(kv: KVNamespace, uid: string, opts: { ttlSec?: number } = {}): Promise<string> {
   const ttl = opts.ttlSec ?? SESSION_TTL_SEC;
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
@@ -29,18 +25,20 @@ export async function mintSession(kv, uid, opts = {}) {
   return token;
 }
 
-/**
- * @param {KVNamespace} kv
- * @param {string} token
- * @returns {Promise<{ uid: string, refreshed: boolean } | null>}
- *   refreshed=true when the session passed half-life and was re-put — the
- *   caller should re-issue the cookie so both halves (KV + browser) slide.
- */
-export async function readSession(kv, token) {
+export interface ReadSession {
+  uid: string;
+  /**
+   * True when the session passed half-life and was re-put — the caller should
+   * re-issue the cookie so both halves (KV + browser) slide.
+   */
+  refreshed: boolean;
+}
+
+export async function readSession(kv: KVNamespace, token: string | undefined): Promise<ReadSession | null> {
   if (!token) return null;
   const raw = await kv.get(`session:${token}`);
   if (!raw) return null;
-  const s = JSON.parse(raw);
+  const s = JSON.parse(raw) as { uid: string; exp: number; iat?: number };
   const now = Math.floor(Date.now() / 1000);
   if (s.exp < now) return null;
   const iat = s.iat ?? now;
@@ -52,8 +50,8 @@ export async function readSession(kv, token) {
 }
 
 /** Parse a Cookie header into a map. */
-export function cookieMap(header) {
-  const out = {};
+export function cookieMap(header: string | null): Record<string, string> {
+  const out: Record<string, string> = {};
   for (const part of (header || "").split(";")) {
     const i = part.indexOf("=");
     if (i > 0) out[part.slice(0, i).trim()] = part.slice(i + 1).trim();
@@ -62,7 +60,7 @@ export function cookieMap(header) {
 }
 
 /** Explicit sign-out: kill this token's KV session. */
-export async function revokeSession(kv, token) {
+export async function revokeSession(kv: KVNamespace, token: string | undefined): Promise<boolean> {
   if (!token) return false;
   const existing = await kv.get(`session:${token}`);
   if (!existing) return false;
@@ -71,7 +69,7 @@ export async function revokeSession(kv, token) {
 }
 
 /** The production Set-Cookie string. */
-export function sessionCookie(token, maxAge = SESSION_TTL_SEC) {
+export function sessionCookie(token: string, maxAge = SESSION_TTL_SEC): string {
   return `${SESSION_COOKIE}=${token}; HttpOnly; Secure; SameSite=Lax; Domain=.nanonetes.com; Path=/; Max-Age=${maxAge}`;
 }
 
@@ -80,8 +78,7 @@ export function sessionCookie(token, maxAge = SESSION_TTL_SEC) {
 // without touching real user sessions. They ride the SAME nn_session cookie —
 // the admin's browser literally becomes the user until revoke/expire.
 
-/** @param {KVNamespace} kv @param {string} uid @param {string} adminUid @returns {Promise<string>} sid */
-export async function mintImpersonation(kv, uid, adminUid) {
+export async function mintImpersonation(kv: KVNamespace, uid: string, adminUid: string): Promise<string> {
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
   const sid = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -90,31 +87,46 @@ export async function mintImpersonation(kv, uid, adminUid) {
   return sid;
 }
 
-/** @param {KVNamespace} kv @param {string} sid @returns {Promise<{ uid: string } | null>} */
-export async function readImpersonation(kv, sid) {
+export interface LiveImpersonation {
+  uid: string;
+  adminUid: string;
+}
+
+export async function readImpersonation(kv: KVNamespace, sid: string | undefined): Promise<LiveImpersonation | null> {
   if (!sid) return null;
   const raw = await kv.get(`imp:${sid}`);
   if (!raw) return null;
-  const s = JSON.parse(raw);
+  const s = JSON.parse(raw) as { uid: string; adminUid: string; exp: number };
   if (s.exp < Math.floor(Date.now() / 1000)) return null;
   return { uid: s.uid, adminUid: s.adminUid };
 }
 
+export interface ImpersonationRow {
+  sid: string;
+  uid: string;
+  adminUid: string;
+  exp: number;
+}
+
 /** Active impersonations, newest first. */
-export async function listImpersonations(kv) {
-  const out = [];
+export async function listImpersonations(kv: KVNamespace): Promise<ImpersonationRow[]> {
+  const out: ImpersonationRow[] = [];
   const list = await kv.list({ prefix: "imp:" });
   for (const key of list.keys ?? []) {
     try {
-      const s = JSON.parse(await kv.get(key.name));
+      const raw = await kv.get(key.name);
+      const s = JSON.parse(raw as string) as { uid: string; adminUid: string; exp: number };
       out.push({ sid: key.name.slice(4), uid: s.uid, adminUid: s.adminUid, exp: s.exp });
-    } catch (e) { console.warn("[imp] unparsable entry:", key.name); }
+    } catch {
+      console.warn("[imp] unparsable entry:", key.name);
+    }
   }
   return out.sort((a, b) => b.exp - a.exp);
 }
 
-/** @param {KVNamespace} kv @param {string} sid @returns {Promise<boolean>} whether it existed */
-export async function revokeImpersonation(kv, sid) {
+/** Revoke one impersonation; returns whether it existed. */
+export async function revokeImpersonation(kv: KVNamespace, sid: string | undefined): Promise<boolean> {
+  if (!sid) return false;
   const existing = await kv.get(`imp:${sid}`);
   if (!existing) return false;
   await kv.delete(`imp:${sid}`);

@@ -4,7 +4,7 @@
 // the curl battery (real idToken → real Google keys) in the integration run.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyIdToken } from "../src/firebase-auth.js";
+import { verifyIdToken } from "../src/firebase-auth.ts";
 
 const enc = new TextEncoder();
 const b64url = (buf) =>

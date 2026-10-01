@@ -18,14 +18,19 @@
   "tasks": {
     // type gate: check every TS file (grows each migration phase) — runs in
     // pre-deploy-gates.sh BEFORE the server/Chrome machinery spins up.
-    // Phase 0 scope: the three legacy .ts scripts + shared/. Lint stays scoped
-    // to the TS surface so legacy .mjs style noise (B-series files) can't block
-    // a deploy — lint widens as each phase converts its files.
-    "check": "deno check scripts/ shared/",
-    "lint": "deno lint scripts/dev-server.ts scripts/aside-dev.ts scripts/dns-cname.ts shared/",
+    // Phase 2: workers/ is TS — in check and lint. Lint excludes the
+    // GENERATED ocean (data/) and the .mjs test files (sweep phase owns them);
+    // legacy .mjs scripts stay out of lint so their style noise can't block
+    // a deploy — scope widens as each phase converts its files.
+    "check": "deno check scripts/ shared/ workers/",
+    "lint": "deno lint shared/ workers/",
     // Phase 1 model battery: pure round-trips (zero permissions) + the
     // real-data pass (roster, features, registry, ocean, atlas) as drift canaries
     "test-models": "deno test --allow-read=roster,public/assets/brain/data shared/",
+    // Phase 2: the worker battery (admin/crm/forms/share/profile/workspace/
+    // session/schema/nn-core/firebase-auth) — node:sqlite shims, fully offline.
+    // read public/ too: crm.test proves no lead data leaks into the deploy surface
+    "test-worker": "deno test --allow-read=workers,public workers/api/test/",
 
     // regenerate router map + brand roster from roster/sites.json
     "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.mjs",
@@ -78,5 +83,13 @@
     "aside-dns": "deno run --allow-net=api.cloudflare.com --allow-read=.,/home/kaljit/dev/workspace/.cloudflare-secrets.env --allow-env=CLOUDFLARE_SECRETS scripts/dns-cname.ts --project aside-sites"
   },
   "fmt": { "lineWidth": 100 },
+  "lint": {
+    "exclude": [
+      // generated (has leads-crm.d.ts; Phase 3 regenerates as .ts)
+      "workers/api/src/data/",
+      // .mjs tests under node:test — converted to .ts in the sweep phase
+      "workers/api/test/"
+    ]
+  },
   "nodeModulesDir": "none"
 }

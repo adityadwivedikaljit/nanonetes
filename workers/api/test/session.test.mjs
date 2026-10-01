@@ -4,7 +4,7 @@
 // the clock.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mintSession, readSession, revokeSession, sessionCookie, SESSION_COOKIE, SESSION_TTL_SEC } from "../src/session.js";
+import { mintSession, readSession, revokeSession, sessionCookie, SESSION_COOKIE, SESSION_TTL_SEC } from "../src/session.ts";
 
 function mockKv() {
   const store = new Map();

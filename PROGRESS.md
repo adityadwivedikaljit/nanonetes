@@ -926,3 +926,56 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   whenever that area changes (phase gate item). Therapists/aside = tenants, not inventoried.
 - Report: workspace reports/011_kritika_<hash>.md. NOT deployed (deploys are CEO-gated; gate 0
   typecheck will ride the next routine deploy).
+
+## 2026-10-02 — TS migration Phase 1: the domain model layer (Kritika) — COMMITTED, NOT DEPLOYED
+
+- shared/models/ — 13 entities typed against their PRODUCTION schemas (read from worker.js
+  schemas/mappers, db.js row mappings, the generated seed ocean, engine.js instrument meta,
+  regions/structures.json — not from memory): User, AuthToken, Profile (Role enum),
+  Impersonation, BatteryResult, Share (+ shareState() lifecycle law), Lead (22 merged fields,
+  CrmEditSchema bounds), PractitionerSite/RosterFile, SectionRecord/SectionsRegistry,
+  FeatureConfig (six flags REQUIRED), InstrumentMeta (Mode enum scale|performance),
+  AtlasData (Side/Kind/View enums + Vec3), BrainStructure, FormField/Form/Link/Response
+  (validateFormDef grammar), Appointment (Status enum).
+- Foundations: shared/json.ts (JsonValue deep guard) · shared/parse.ts (value-layer +
+  key-layer parsing toolbox; ParseError names the first lying field) · shared/ids.ts —
+  BRANDED ids (LeadId, CapabilityToken, InstrumentId, SiteSlug, SectionId, UserId): report
+  010 §4's union-find id collapse no longer compiles. Lead.source stays a plain string ON
+  PURPOSE — open compiler vocabulary from CSV free text; faking closure would lie.
+- Tests: deno task test-models (gate 0, with check + lint) — models.test.ts (pure
+  round-trips + rejections, zero permissions) + real-data.test.ts: drift canaries over the
+  REAL files — 33 sites, 197 sections, 303 leads (every lead parses into branded Lead,
+  unique ids), 109 regions / 8 lobes / 7 views, 919 structures. 22/22 GREEN.
+- The canaries caught three real truths on day one: registry titles are explicit JSON null
+  (not absent); structures.json's ROOT is the items array (inventory schema was wrong);
+  atlas meta.cortex outgrew an invented length bound → BOUNDS LAW added to parse.ts +
+  standards: length limits must MIRROR real production validators; curated data files get
+  type checks only. All ParseError now, uniformly.
+- Registry: context.md §21.I updated in place (Phase 1 lines). Zero production wiring —
+  types erase; Phase 2 (workers → TS) consumes the models. NOT deployed (CEO-gated).
+- Report: workspace reports/012_kritika_24f03a5.md.
+
+## 2026-10-02 — TS migration Phase 2: workers/ → TypeScript, 90/90 green (Kritika) — COMMITTED, NOT DEPLOYED
+
+- nn-core (5 files) → TS with real types: Router<E> + Ctx<E>/Middleware/Handler generics;
+  Schema<T> combinators now INFER their output shape (object({name: string()}) → {name: string}),
+  so validate() returns typed values; optional() members materialize key:undefined — the §17
+  gotcha is now VISIBLE in the type system (runtime law unchanged, definedOnly stays).
+- api/src (6 files + env.ts) → TS: typed Env (D1Database/KVNamespace declared in-repo, zero-dep),
+  every db query returns a typed row interface, verifyIdToken → VerifiedToken, AuthState seam,
+  param() helper for router-guaranteed path params. shared/ models used where they map 1:1
+  (publicUser → User shape). Generated ocean ships with leads-crm.d.ts (§11.7); Phase 3
+  regenerates it as .ts.
+- wrangler.toml main → src/worker.ts (wrangler bundles TS natively — no new toolchain).
+- Test battery moved node → deno test (node cannot import .ts; Deno 2.9.6 runs node:test +
+  node:sqlite natively): same .mjs files, only import extensions flipped — assertions untouched.
+  test-worker = deno task (allow-read=workers,public — the CRM leak-proof reads public/).
+  90/90 GREEN first run after permission fix. test-worker joins deploy gate 0 (check + lint +
+  test-models + test-worker, all offline/fast).
+- Faithful-port notes: HttpError.issues is honestly `unknown` (two shapes ship historically:
+  {field:[msgs]} + a bare array from crm create); email fallback gains ?? null (bind-equivalent);
+  everything else byte-for-byte semantics, proven by the untouched assertions.
+- Residual .js in workers/: api/test/*.mjs (runner files — .ts conversion is the sweep phase's,
+  documented) + generated data/. Excluded from lint explicitly.
+- Report: workspace reports/013_kritika_<hash>.md. NOT deployed (CEO-gated; next deploy carries
+  worker TS through wrangler + full gate 0).
