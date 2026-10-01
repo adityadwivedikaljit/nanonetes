@@ -19,7 +19,7 @@
  *         node scripts/inject-features.mjs -- anjali-gupta rachna-khanna-singh
  * (plain ESM — also runs under Deno, like inject-contact-layer)
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, unlinkSync, rmdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { effectiveFlags, findFeatureTargets, removeFeatureTarget, restoreFeatureTarget, fixAnchorsAfterRemoval, undoAnchorFixes, FEATURE_KEYS } from "./lib/control-plane-lib.mjs";
@@ -154,6 +154,7 @@ for (const slug of targets) {
       }, null, 2) + "\n");
     } else if (existsSync(stashFile)) {
       unlinkSync(stashFile);
+      try { rmdirSync(STASH_DIR); } catch { /* not empty — other sites still carry stashes */ }
     }
     changed++;
     const verb = removedNow > 0 ? (restoring > 0 ? "synced " : "off    ") : restoring > 0 ? "restored" : "block  ";
