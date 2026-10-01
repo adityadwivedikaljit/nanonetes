@@ -46,7 +46,6 @@ document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
       <a href="#room" data-nav="room">The room</a>
       <a href="#dmt" data-nav="dmt">What is DMT?</a>
       <a href="#arrive" data-nav="arrive">Arrive (90 sec)</a>
-      <a href="#questions" data-nav="questions">Questions</a>
       <a href="#visit" data-nav="visit">Visit</a>
     </nav>
     <div class="header-tools">
@@ -174,20 +173,6 @@ document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
   </section>
 
   <!-- QUESTIONS -->
-  <section class="view" id="view-questions" data-view="questions" aria-label="Questions">
-    <div class="wrap view-head">
-      <p class="over-line">Questions</p>
-      <h1>Held, answered.</h1>
-    </div>
-    <div class="wrap faq">
-      <details><summary>"I have two left feet and zero rhythm."</summary><p>The single most common sentence in DMT. There is nothing to perform. If you can shift weight from one foot to the other, you have the full prerequisite list.</p></details>
-      <details><summary>Is talking still allowed?</summary><p>Encouraged. Sessions braid movement and conversation; the ratio follows you, not a method.</p></details>
-      <details><summary>Queer-affirmative — what does that mean in practice?</summary><p>Names and pronouns used without ceremony, partners included as naturally as any family member, and zero education-duty on you. The explaining burden stays where it belongs: with the professional.</p></details>
-      <details><summary>Online sessions — does movement work over video?</summary><p>Surprisingly well. The camera sees enough, you see yourself, and the body doesn't care about bandwidth. <span class="sample">confirm availability</span></p></details>
-      <details><summary>If tonight is heavy?</summary><p>Tele-MANAS <a href="tel:14416">14416</a> · Kiran <a href="tel:18005990019">1800-599-0019</a> · iCall <a href="tel:9152987821">915-298-7821</a>.</p></details>
-    </div>
-  </section>
-
   <!-- VISIT -->
   <section class="view" id="view-visit" data-view="visit" aria-label="Visit and book">
     <div class="wrap view-head">
@@ -316,5 +301,34 @@ document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
 })();
 </script>
 <!--/NN-CONTACT-->
+<!--NN-FEATURES v1-->
+<script>window.NN_FEATURES={"v":1,"site":"shreya-tyagi","disabled":["faq"],"fallback":{"view-questions":"visit","questions":"visit"}};</script>
+<script>
+/*
+ * NN_FEATURES runtime — per-site feature switchboard (B6, item 20).
+ * Inlined verbatim into a therapist site by scripts/inject-features.mjs,
+ * ONLY when that site has ≥1 feature disabled (the block never ships on a
+ * default-config site — authored markup stays byte-identical).
+ *
+ * Job: deep links (and stale in-page hashes) that name a removed view/section
+ * are redirected to the fallback section recorded at removal time. No
+ * listeners beyond hashchange; no DOM writes; no analytics.
+ */
+(function () {
+  var cfg = window.NN_FEATURES;
+  if (!cfg || !cfg.fallback) return;
+  function fix() {
+    var id = (location.hash || "").slice(1);
+    var to = id && cfg.fallback[id];
+    if (!to) return;
+    try { history.replaceState(null, "", "#" + to); } catch (e) { return; }
+    // The SPA routers re-route on hashchange; replaceState does not fire it.
+    try { window.dispatchEvent(new HashChangeEvent("hashchange")); } catch (e) {}
+  }
+  window.addEventListener("hashchange", fix);
+  fix();
+})();
+</script>
+<!--/NN-FEATURES-->
 </body>
 </html>
