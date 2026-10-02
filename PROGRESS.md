@@ -1110,3 +1110,19 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   P4e brain (the CEO's Vidya pairing session) — the engines/instruments/atlas are the
   last hand-written JS, fenced deliberately.
 - Report: workspace reports/019_kritika_6559f08.md. NOT deployed.
+
+## 2026-10-02 — PROGRAM CLOSE: standards set for the typed codebase + full-scope audit correction (Kritika) — COMMITTED, NOT DEPLOYED
+
+- CORRECTION OF RECORD: report 019's audit find covered scripts/workers/shared/web —
+  public/assets/brand was outside its scope. Full-scope re-audit executed: the residue is
+  real but FINITE and CLASSIFIED (§12.7): payload templates, generated files, six shared
+  JS runtimes pending bundle-in (consumed typed via globals.d.ts), CEO-gated 4d/4e
+  modules, inline-by-necessity bootstrap scripts, vendored three.js. The app LOGIC is
+  fully typed (backend 100%; five frontend bundles); "zero untyped" holds for the scanned
+  scope and the registry now names every exception in the full scope.
+- engineering-standards.md: §11 updated (migration COMPLETE — the audit is the standing
+  test) + NEW §12 "The typed codebase — standing rules": new backend/frontend/test/data-
+  contract law + the §12.7 residue registry (each exception names its closure condition;
+  registry changes = CEO-authority edits to this section). This is how the standards
+  work cleanly with the new codebase.
+- Report: workspace reports/020_kritika_<hash>.md (program close). NOT deployed.

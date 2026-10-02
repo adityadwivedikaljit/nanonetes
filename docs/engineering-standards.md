@@ -235,13 +235,15 @@ sweeps 256px — a red there means the block is missing or wrong.
 5. Nothing unexplained left behind — untracked files committed, ignored, or deleted.
 6. The next agent could start from your report alone.
 
-## 11. Total Type Safety law (CEO order 2026-10-02, Kritika · TS migration Phase 0)
+## 11. Total Type Safety law (CEO order 2026-10-02, Kritika · TS migration Phases 0–6 COMPLETE)
 
-The platform is migrating to Deno-native TypeScript — backend, scripts, and every
-platform frontend (admin, CRM, account, workspace, battery, brain). Therapists (33)
-and the aside fleet (47) are **tenants, not platform** — excluded by CEO ruling
-2026-10-02; their files stay untouched. Phased plan: `ts-migration` charter (see
-reports/011), Phases 0–6, one phase per wave through the gates.
+The platform migration ran 2026-10-02 (Phases 0–6, reports 011–019): backend, scripts,
+shared models, and the app frontends (account · workspace · crm · admin · control-plane)
+are TypeScript. **THE AUDIT IS THE STANDING TEST** — `find scripts workers shared web
+public/assets -name "*.js" -o -name "*.mjs"` must return ONLY files in the §12 residue
+registry. Tenants (33 therapists + 47 asides) are excluded by CEO ruling 2026-10-02.
+Rules §11.1–11.7 below are PERMANENT law of the typed codebase; §12 defines how ALL new
+code must be written and names every residue exception with its closure condition.
 
 1. **Enums over strings.** Closed vocabularies (flags, stages, modalities, kinds)
    are union types derived from an `as const` map in `shared/`. A raw string from
@@ -273,3 +275,43 @@ reports/011), Phases 0–6, one phase per wave through the gates.
    `.d.ts` alongside generated `.js` (Phase 3 wires this; until then generated
    files are inventoried as generated in context.md §19).
 
+
+## 12. The typed codebase — standing rules (Phase 6 close, 2026-10-02, Kritika)
+
+The migration is done; these rules keep it done. Every new file obeys them; every
+exception lives in the §12.7 residue registry with a named closure condition.
+
+1. **New backend code** is `.ts` under `workers/`: typed `Env`/`Ctx<Env>`, boundary
+   validation via nn-core `Schema<T>` or a `shared/` model parser (`unknown` in → model
+   out), every query returns a declared row interface. Route table changes update
+   context.md §21.A.
+2. **New frontend code** is a discovered bundle: `web/apps/<name>/main.ts` +
+   `<script type="module" src="/assets/app/<name>.js?v=@@V@@">`. No new hand-written
+   `.js` under `public/assets/brand/` — ever. Shared runtimes are consumed via the typed
+   globals of `web/shared/globals.d.ts` until their bundle-in wave (§12.7c).
+3. **New tests** are `.ts`, run by `deno test`, real-token where auth is exercised
+   (§6, §11.6). Style lint does not gate tests; the strict type-check does.
+4. **New data contracts** have ONE definition in `shared/` (enums over strings, §11.1;
+   models parse `unknown`, §11.3). Compiler + worker + frontend import the same file.
+   Generated JS must ship a generated `.d.ts` — new generators should emit `.ts`.
+5. **§12.7 residue registry** (the audit's allowed answers; changing it = editing this
+   section on the CEO's authority):
+   - (a) payload TEMPLATES: `scripts/roster.template.js`, `lib/nn-contact.runtime.js`,
+     `lib/nn-features.runtime.js` — content ships to clients verbatim (data).
+   - (b) GENERATED: `workers/api/src/data/leads-crm.js` (+`.d.ts`),
+     `public/assets/brand/roster.js` — regenerate, never hand-edit.
+   - (c) shared JS runtimes pending bundle-in: `brand/auth.js`, `nn-results.js`,
+     `nn-embed.js`, `nav.js`, `pointer-network.js`, `firebase-config.js` — consumed
+     typed (globals.d.ts); they become `.ts` bundles in the wave that migrates their
+     last dependents (battery/brain/homepage shells).
+   - (d) CEO-GATED modules (4d/4e): `battery/engine.js` + 33 instruments + `_scale.js`;
+     `brain/atlas.js` + `nn-views.js`. 4d waits for the CEO's modality vocabulary
+     (`shared/enums.ts TODO`); 4e waits for the CEO × Vidya pairing session.
+   - (e) INLINE-BY-NECESSITY: per-page theme-bootstrap `<script>` IIFEs (pre-paint, no
+     FOUC — moving them creates a flash) and admin/index.html's inline fleet module
+     (sweep candidate when admin absorbs it). Everything else inline is sweep scope.
+6. **Vendored code** (`brain/vendor/three/**`) is third-party: pinned, meshopt-decoder
+   law applies, never "migrated".
+7. **The audit command is canonical** and runs at every Phase-6-anniversary or on
+   demand: the find in §11 must list only §12.7 entries. A new untyped file appearing
+   anywhere in platform scope is a gate-0-relevant incident: report it, don't absorb it.
