@@ -129,7 +129,7 @@
   @media (max-width: 30rem) { /* T1 compact: phones */
     .site-head { gap: .65rem; }
     .wordmark { font-size: 1.15rem; }
-    .theme-toggle { display: none; }
+    .theme-toggle { inline-size: 2.4rem; justify-content: center; padding-inline: 0; }
     .nav-toggle { inline-size: 2.5rem; block-size: 2.5rem; }
     .hero-note { gap: .25rem .9rem; font-size: .72rem; }
   }
@@ -248,7 +248,7 @@
     .nav-toggle { display: none; }
   }
   @media (max-width: 30rem) {
-    .theme-toggle { display: none; }
+    .theme-toggle { inline-size: 2.4rem; justify-content: center; padding-inline: 0; }
   }
   /* ---- auth slot + dialog (contract: assets/brand/auth.js) ---- */
   .auth-signin {
@@ -538,75 +538,8 @@
   .contact-action { display: inline-flex; }
 }
 
-/* ---- enter-brain stage (2026-10-02, CEO order: the live embed leaves the
-        front page — it pulled the whole 4.75 MB atlas on every visit; the
-        atlas is now one deliberate click away at /brain/) ---- */
-@layer atlas-stage {
-  .atlas-stage {
-    position: relative;
-    min-height: 88svh;
-    padding: 0;
-    overflow: hidden;
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background:
-      radial-gradient(120% 95% at 72% 12%, #1d2334 0%, #12151b 52%, #0d0f13 100%);
-  }
-  .enter-inner {
-    text-align: center;
-    padding: clamp(3rem, 8svh, 6rem) 1.5rem;
-  }
-  .enter-kicker {
-    margin: 0;
-    font: 500 11px/1 var(--mono, ui-monospace, monospace);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #8fafda;
-  }
-  .enter-title {
-    margin: 1.1rem 0 0.7rem;
-    font-family: var(--sans, system-ui);
-    font-size: clamp(2.1rem, 6vw, 3.6rem);
-    line-height: 1.06;
-    font-weight: 700;
-    color: #f5f5f1;
-    letter-spacing: -0.01em;
-  }
-  .enter-sub {
-    margin: 0 auto 2rem;
-    max-width: 34rem;
-    font-size: clamp(0.95rem, 2.4vw, 1.06rem);
-    line-height: 1.6;
-    color: rgba(236, 236, 232, 0.72);
-  }
-  .enter-btn {
-    display: inline-block;
-    font: 600 clamp(1rem, 2.6vw, 1.15rem)/1 var(--sans, system-ui);
-    color: #0d0f13;
-    background: #8fafda;
-    border: 1px solid #8fafda;
-    border-radius: 999px;
-    padding: 1em 2.1em;
-    text-decoration: none;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
-  }
-  .enter-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(143, 175, 218, 0.28); }
-  .enter-btn:focus-visible { outline: 2px solid #f5f5f1; outline-offset: 3px; }
-  .enter-meta {
-    margin: 1.6rem 0 0;
-    display: flex;
-    gap: 0.4rem 1.4rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    font: 400 12px/1.5 var(--mono, ui-monospace, monospace);
-    color: rgba(236, 236, 232, 0.5);
-  }
-  @media (max-width: 720px) {
-    .atlas-stage { min-height: 78svh; }
-  }
-}
+/* hero stage CSS retired 2026-10-02 (hologram + enter-stage removed on CEO review) */
+
 </style>
 </head>
 <body>
@@ -630,35 +563,25 @@
 
 <main>
 
-  <!-- Enter-brain stage (2026-10-02, CEO order: the live atlas embed left the
-       front page — it pulled the full 4.75 MB atlas on every visit and slowed
-       phones; the atlas is now one deliberate click away). This section
-       carries no h1 so the manifesto heading stays the page's first. -->
-  <section class="atlas-stage" id="atlas" aria-label="Enter the interactive 3D brain atlas">
-    <div class="enter-inner">
-      <p class="enter-kicker">Interactive 3D atlas · Mai, Majtanik &amp; Paxinos, 4th ed.</p>
-      <h2 class="enter-title">Hold the human brain<br>in your hands.</h2>
-      <p class="enter-sub">919 structures on a photoreal cortex — rotate it, search it,
-      slice it open, run the regions. Right in your browser. No app, no plugin.</p>
-      <a class="enter-btn" href="/brain/">Enter the brain&nbsp;↗</a>
-      <p class="enter-meta"><span>919 structures</span><span>109 regions</span><span>7 views</span><span>3 modes</span></p>
-    </div>
-  </section>
-
+  <!-- The landing hero (CEO order 2026-10-02; hologram removed same day on
+       his review — the copy carries the hero). The atlas is one click away. -->
   <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
     <h1 id="manifesto-title">Neurotech &amp; psytech,<br>built for the clinic.</h1>
     <p class="lede">Nanonetes builds browser-native instruments for computational
     psychology, an interactive brain atlas for computational neuroscience, and the
     practice platform that carries both into clinical work.</p>
     <div class="hero-actions">
-      <a class="btn solid" href="/battery/">Open the battery</a>
+      <a class="btn solid" href="/brain/">Explore the Brain&nbsp;↗</a>
+      <a class="btn ghost" href="/battery/">Open the battery</a>
     </div>
     <p class="hero-note">
-      <span>33 instruments, live in the browser</span>
-      <span>millisecond trial timing</span>
+      <span>919-structure atlas, live in the browser</span>
+      <span>33 instruments, millisecond timing</span>
       <span>trial-level CSV export</span>
     </p>
   </section>
+
+  
 
   <section class="battery-section" id="battery" aria-labelledby="battery-title">
     <div class="battery-head">
