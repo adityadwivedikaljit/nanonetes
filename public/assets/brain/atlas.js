@@ -49,6 +49,18 @@ $('labels').appendChild(labelRenderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#101216');
 
+// the 3D stage follows the site theme (html[data-theme], nn-chrome.css carries
+// the palette). A MutationObserver keeps on-demand rendering honest: a theme
+// flip with no camera movement still triggers exactly one re-render.
+const THEME_BG = { dark: '#101216', light: '#e9e7e2' };
+function applySceneTheme() {
+  const t = document.documentElement.getAttribute('data-theme');
+  scene.background?.set(THEME_BG[t] || THEME_BG.dark);
+  invalidate();
+}
+new MutationObserver(applySceneTheme)
+  .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
 const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 40);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -619,6 +631,7 @@ function frame() {
 }
 
 function invalidate() {
+  dirty = true;          // the whole point: an invalidation is a promise to repaint
   if (rafId === null) rafId = requestAnimationFrame(frame);
 }
 

@@ -225,3 +225,24 @@ body {
     border-radius: 14px;
   }
 }
+
+/* ---- theme: the atlas follows the site theme (html[data-theme]) ----
+   Dark is the atlas's native look (atlas.css + the rules above); light
+   overrides land here, after every base rule, so they win the cascade. */
+html[data-theme="light"] {
+  --bg: #e9e7e2;
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-line: rgba(0, 0, 0, 0.09);
+  --text: #26282c;
+  --text-dim: #5b6169;
+  --paper: #e9e7e2;   /* nn-chrome hardcodes these two dark above — light must win */
+  --ink: #26282c;
+}
+html[data-theme="light"] body.brain-page { background: var(--bg); }
+html[data-theme="light"] .brain-page .site-head {
+  background: linear-gradient(rgba(236, 232, 226, 0.94), rgba(236, 232, 226, 0));
+}
+html[data-theme="light"] .brain-page .site-nav a { color: #454b52; }
+html[data-theme="light"] #vignette {
+  background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(0, 0, 0, 0.08) 100%);
+}

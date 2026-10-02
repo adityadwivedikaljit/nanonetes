@@ -1126,3 +1126,21 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   registry changes = CEO-authority edits to this section). This is how the standards
   work cleanly with the new codebase.
 - Report: workspace reports/020_kritika_<hash>.md (program close). NOT deployed.
+
+## 2026-10-02 — CEO live-site round: invalidate() repaint fix + theme + nav (Vidya) — DEPLOYED
+He tested live on his phone and reported 5 issues. Diagnosis: the live deploy PREDATES the fix
+commits — live served the nameless GLB (issues 1-3 = deploy lag) — but issues 3-5 also exposed real
+gaps, one of them MINE:
+- Issue 3 (mode change does nothing until brain is moved) — MY BUG, shipped in af8ac38: invalidate()
+  scheduled a frame but never set dirty=true; the scheduled frame rendered only when the camera had
+  moved. EVERY no-motion invalidation (mode, clip, theme) was a silent no-op. Fix: invalidate() sets
+  dirty=true (one line). Proof: mode click renders with ZERO input (frames 38->39, zero pump).
+- Issues 1-2: carried by the deploy (gltf-transform GLBs with names + Enter-Brain homepage).
+- Issue 4 (dark/light): /brain/ now boots the site theme (same head script as every page), header
+  carries the theme-toggle, nn-chrome.css light palette overrides the atlas tokens (bg/panel/text/
+  ink/paper/vignette), and atlas.js scene.background follows data-theme via MutationObserver ->
+  invalidate (renders exactly one frame on flip). Verified dark->light->dark with REAL pixels.
+- Issue 5 (nav gone): 116b0a4 (crm nav law round) had gutted the brain header to wordmark+
+  auth-slot. Restored: nav-toggle + site-nav (Home/Battery/Contact) + theme-toggle, auth-slot kept.
+- QA: theme/nav/mode 4/4, culling 6/6 (52-65% close-up), layout 10/10. Gates: 165/165 + 20/20.
+- DEPLOYED via scripts/deploy.sh (gates green first), live-verified post-deploy.
