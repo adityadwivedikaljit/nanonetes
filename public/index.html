@@ -250,15 +250,6 @@
   @media (max-width: 30rem) {
     .theme-toggle { display: none; }
   }
-  /* ---- pointer constellation (assets/brand/pointer-network.js) ---- */
-  #pointer-net {
-    position: fixed;
-    inset: 0;
-    inline-size: 100dvw;
-    block-size: 100dvh;
-    pointer-events: none;
-    z-index: 5; /* under the header (z-10); over section surfaces */
-  }
   /* ---- auth slot + dialog (contract: assets/brand/auth.js) ---- */
   .auth-signin {
     font: 550 clamp(.9rem, 1.1vw, 1rem)/1 var(--sans);
@@ -854,9 +845,7 @@
   <button class="auth-close" type="button" id="auth-close" aria-label="Close sign-in">Close</button>
 </dialog>
 
-<canvas id="pointer-net" aria-hidden="true"></canvas>
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
-<script src="/assets/brand/pointer-network.js?v=@@V@@"></script>
 <script>
 /* battery groups: show the first three instruments, fade out below the cut,
    "Show N more" reveals the rest (Aditya's order, 2026-10-01). Rows past the
