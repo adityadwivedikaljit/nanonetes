@@ -1144,3 +1144,16 @@ gaps, one of them MINE:
   auth-slot. Restored: nav-toggle + site-nav (Home/Battery/Contact) + theme-toggle, auth-slot kept.
 - QA: theme/nav/mode 4/4, culling 6/6 (52-65% close-up), layout 10/10. Gates: 165/165 + 20/20.
 - DEPLOYED via scripts/deploy.sh (gates green first), live-verified post-deploy.
+
+## 2026-10-02 — THE ATLAS ROUND: ontology + UX consolidation + perf + light theme (Vidya) — DEPLOYED
+- CEO directive filed verbatim: instructions/directive_2026-10-02_atlas_ux.md (context §24.7).
+- shared/brain ontology: Brain aggregate + facets + derived axes + Brodmann + queries (brief 015);
+  parsers facet-aware; MindLink seam `never`. test-models 30/30 incl. real-data battery.
+- Atlas chrome: ONE analytic strip (professional names, ?view= intact), Structure/Display panes,
+  representation pinning. Perf: 338KB LOD boot + background full-cortex stream + hot-swap (655k
+  tris verified), EdgesGeometry cache (hitch killed), shader precompile at idle, zero refetches.
+- Light theme = the printed plate (art-directed, 120 decided values); canvas reads data-theme at
+  construction. Homepage: manifesto hero = landing, Explore the Brain primary (hologram built and
+  removed same day on CEO review — directive amendment).
+- Gates: 165/165 · auth 20/20 · test-models 30/30 · test-worker 90/90 · check/lint clean.
+- DEPLOYED via gated deploy.sh; live-verified (hero, CTA, LOD, strip, panes, ontology in HEAD).
