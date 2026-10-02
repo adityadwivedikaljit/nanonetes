@@ -1044,3 +1044,24 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
 - Deliberate residue: roster.template.js + lib/*.runtime.js = browser-payload templates
   (data); fleet .mjs test runners = Phase 6 sweep.
 - Report: workspace reports/016_kritika_1fe940c.md. NOT deployed (CEO-gated).
+
+## 2026-10-02 — Phase 4a-c: web/ build pipeline + account & workspace as TS bundles (Kritika) — COMMITTED, NOT DEPLOYED
+
+- 4a rails: scripts/build-web.ts (esbuild 0.25.0 via Deno npm:, smoke-tested before use)
+  bundles web/apps/<name>/main.ts → public/assets/app/<name>.js (esm, minified). Output
+  GITIGNORED — sources are the truth; deploy.sh runs `deno task build-web` after the gates,
+  before staging; pages reference ?v=@@V@@ so the deploy stamp busts phone caches.
+- Shared-runtimes seam: auth.js / nn-results.js / firebase-config.js stay page globals;
+  web/shared/globals.d.ts gives apps TYPED access (window.NN_AUTH etc.) — apps migrate
+  without a big-bang auth migration across brain/homepage/crm.
+- 4b account/ + 4c workspace/ ported (379 + 452 LOC, faithful): shared models parse at the
+  boundary (profileFromApi, batteryResultFromApiRow, shareFromApi+shareState, form*/link*/
+  response/appointment); workspace intake timeline has no shared model yet (local interface,
+  noted for Phase 6). Old brand .js assets git-rm'd (rename-tracked); zero stale references.
+- LIVE PROOF (profiled Chrome :9222, dev server :8770): both pages load their bundles with
+  ZERO console errors; signed-out gate renders via the bundle's own showSignedOut();
+  account's auth dialog opens/closes via window.NN_AUTH.open().
+- Gates: check 35 files · lint · models 22/22 · worker 90/90.
+- Phase 4 remainder: 4d battery (typed Instrument contract; 33 instruments batched) + 4e
+  brain (CEO-gated — his Vidya pairing session; brain files fenced until then).
+- Report: workspace reports/017_kritika_37d1622.md. NOT deployed.

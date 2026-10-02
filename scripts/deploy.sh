@@ -32,6 +32,10 @@ else
   bash scripts/pre-deploy-gates.sh
 fi
 
+# Phase 4a: bundle the platform frontends (web/apps → public/assets/app).
+# After the gates, before staging — the bundle is a build artifact, never committed.
+deno task build-web
+
 WRANGLER="npx -y wrangler"
 
 if ! $WRANGLER whoami >/dev/null 2>&1; then

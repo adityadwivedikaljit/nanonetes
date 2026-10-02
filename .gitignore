@@ -3,3 +3,4 @@ node_modules/
 .DS_Store
 aside-sites/
 .video_agent/
+public/assets/app/

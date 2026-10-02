@@ -22,8 +22,8 @@
     // GENERATED ocean (data/) and the .mjs test files (sweep phase owns them);
     // legacy .mjs scripts stay out of lint so their style noise can't block
     // a deploy — scope widens as each phase converts its files.
-    "check": "deno check scripts/ shared/ workers/",
-    "lint": "deno lint shared/ workers/",
+    "check": "deno check scripts/ shared/ workers/ web/",
+    "lint": "deno lint shared/ workers/ web/",
     // Phase 1 model battery: pure round-trips (zero permissions) + the
     // real-data pass (roster, features, registry, ocean, atlas) as drift canaries
     "test-models": "deno test --allow-read=roster,public/assets/brain/data shared/",
@@ -31,6 +31,8 @@
     // session/schema/nn-core/firebase-auth) — node:sqlite shims, fully offline.
     // read public/ too: crm.test proves no lead data leaks into the deploy surface
     "test-worker": "deno test --allow-read=workers,public workers/api/test/",
+    // Phase 4a: bundle web/apps → public/assets/app (gitignored output; deploy.sh builds after gates)
+    "build-web": "deno run --allow-read=. --allow-write=public/assets/app --allow-env --allow-sys --allow-run scripts/build-web.ts",
 
     // regenerate router map + brand roster from roster/sites.json
     "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.ts",
