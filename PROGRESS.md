@@ -1065,3 +1065,27 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
 - Phase 4 remainder: 4d battery (typed Instrument contract; 33 instruments batched) + 4e
   brain (CEO-gated — his Vidya pairing session; brain files fenced until then).
 - Report: workspace reports/017_kritika_37d1622.md. NOT deployed.
+
+## 2026-10-02 — Phase 5: admin, control-plane, CRM frontends → TS bundles (Kritika) — COMMITTED, NOT DEPLOYED
+
+- web/apps/crm/main.ts (1,925 LOC): the 1,759-LOC lead workspace, faithful port under
+  Priya's delivered design (layout/HTML untouched beyond the script tag). STAGES kanban
+  order kept typed as shared LeadStage union; STAGE_RANK → shared LEAD_STAGE_RANK
+  (different numbers, identical induced total order — all uses are comparators);
+  PRIORITIES → LEAD_PRIORITIES union. 350ms debounce, pill states, offline outbox,
+  BroadcastChannel, column registry, CSV map byte-identical. CRASH-FOR-CRASH PRESERVED
+  + FLAGGED TO PRIYA: signed-in non-admin gate throws ReferenceError (silent blank gate)
+  — predates the port; fixing changes what non-admins see, her call.
+- web/apps/admin/main.ts (340) + web/apps/control-plane/main.ts (1,078): the four plane
+  IIFEs (B2/B5/B6/B7) with waitAuth polls + graceful dormant degradation; NN_EMBED added
+  to the typed globals (nn-embed.js stays a page global).
+- build-web.ts: app DISCOVERY (web/apps/*/main.ts) — waves add apps without pipeline edits.
+- LIVE smokes in ISOLATED CDP contexts (CEO's signed-in profile never touched): crm →
+  #auth-panel visible, no dialog, §18 laws hold; admin → gate prompt + plane-down dormant
+  sections; zero unexpected console noise (crm cookieMe CORS pair = pre-existing,
+  byte-identical).
+- Gates: check 38 files · lint clean · build 5 bundles · models 22/22 · worker 90/90.
+- Program state: P0-P3 complete, P4a-c + P5 complete. Remaining: P4d battery (needs CEO
+  modality enum), P4e brain (CEO-gated, Vidya pairing), P6 sweep + total-safety audit
+  (fleet .mjs test runners, inline HTML modules, homepage/battery/brain shells).
+- Report: workspace reports/018_kritika_cb9b0c5.md. NOT deployed.

@@ -12,9 +12,16 @@
  */
 import { build } from "npm:esbuild@0.25.0";
 import { mkdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 
-const APPS = ["account", "workspace"] as const;
+// Discovery, not a list: apps are web/apps/<name>/main.ts dirs. Parallel port
+// waves can add apps without touching this file.
+const APPS: string[] = [];
+for await (const d of Deno.readDir("web/apps")) {
+  if (d.isDirectory && existsSync(join("web", "apps", d.name, "main.ts"))) APPS.push(d.name);
+}
+APPS.sort();
 
 await mkdir("public/assets/app", { recursive: true });
 for (const app of APPS) {
@@ -28,4 +35,4 @@ for (const app of APPS) {
     logLevel: "info",
   });
 }
-console.log(`web bundles: ${APPS.length} apps → public/assets/app/`);
+console.log(`web bundles: ${APPS.join(", ")} → public/assets/app/`);

@@ -34,5 +34,12 @@ declare global {
       clearViewAsFlag(): void;
       VIEWAS_KEY: string;
     };
+    /** nn-embed.js — mounts .nn-embed placeholders (lazy via IntersectionObserver
+        + a MutationObserver that picks up placeholders added after load, e.g. the
+        admin console's embed preview). Stays a page global; never imported. */
+    NN_EMBED: {
+      mount(el: HTMLElement): void;
+      mountAll(root?: ParentNode): void;
+    };
   }
 }

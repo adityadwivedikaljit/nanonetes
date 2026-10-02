@@ -1,24 +1,55 @@
-/* Nanonetes CRM — the lead workspace (sales-ops rewrite v2, 2026-10-01).
-   A real data grid, Notion-quiet and Sheets-quick, in the Nanonetes skin:
-   • every column resizable (drag the header edge; double-click to auto-fit),
-     reorderable (drag the header), hideable (Columns panel) — layout persists
-   • keyboard-first: arrows move, Enter/typing edits, Tab steps, Ctrl+Z undoes
-   • typed cells: select chips, dates, ₹ numbers, link-icon rows
-   • every edit saves itself (debounced PATCH → D1 overlay), queues offline,
-     syncs across tabs, and survives close-immediately (pagehide flush)
-   Data: compiled seed + per-lead overlays by id — edits outlive recompiles. */
-/* eslint-env browser */
+// web/apps/crm/main.ts — the CRM lead workspace (Phase 5 port).
+// Faithful port of the deleted brand crm.js asset (sales-ops rewrite v2,
+// 2026-10-01; git history keeps it): identical DOM ids, message strings, chip
+// labels, column registry, sort rules, 350 ms save debounce, save-pill states,
+// offline-outbox branch and edge cases — only the module system and types
+// changed. Priya's §18 laws hold: crm has NO auth dialog — signed-out renders
+// the inline #auth-panel (wired by brand auth.js, which loads BEFORE this
+// bundle); `body[data-crm-open]` semantics live in auth.js/style.css and are
+// only touched through the same two statements the original had.
+//
+// Shared vocabulary (anti-drift law): the stage/priority unions and
+// LEAD_STAGE_RANK come from shared/mod.ts. The kanban DISPLAY order
+// (new → lost) stays local — shared LEAD_STAGES is rank order (paying → lost);
+// both induce the identical sort order, and the original's unknown-stage
+// fallback (rank 9) is preserved by stageRank() below.
+//
+// Data: rows arrive merged (seed + D1 overlay) from /api/admin/crm/leads and
+// from the nn-crm-cache-v3 localStorage copy. leadRowFromRaw() parses them
+// through the shared Lead model, with a lenient fallback for rows the model
+// rejects — the original rendered ANY JSON it was handed, and behavior-first
+// means odd rows must still render (see the hydrate notes).
+
+/// <reference path="../../shared/globals.d.ts" />
+/// <reference lib="dom" />
+
+// Browser-only bundle: brand auth.js publishes window.NN_AUTH before this
+// module runs; `window.*` is the ported source's own idiom.
+// deno-lint-ignore-file no-window no-window-prefix
+
+import {
+  isLeadStage,
+  isObj,
+  leadFromRaw,
+  LEAD_PRIORITIES,
+  LEAD_STAGE_RANK,
+  type LeadPriority,
+  type LeadStage,
+} from "../../../shared/mod.ts";
 
 const HOST = (() => {
   try { return localStorage.getItem("nn-crm-api") || window.NN_AUTH_HOST || "https://auth.nanonetes.com"; }
-  catch (e) { return window.NN_AUTH_HOST || "https://auth.nanonetes.com"; }
+  catch { return window.NN_AUTH_HOST || "https://auth.nanonetes.com"; }
 })();
 // the harness sets nn-crm-api to point us at a local stub — also gates the
 // external favicon fetches so offline tooling stays quiet
-const TEST_MODE = (() => { try { return !!localStorage.getItem("nn-crm-api"); } catch (e) { return false; } })();
+const TEST_MODE = (() => { try { return !!localStorage.getItem("nn-crm-api"); } catch { return false; } })();
 const PAGE = 200;
 
 // ---- the pipeline (colour carries meaning — the Stroop discipline) --------
+// Local kanban DISPLAY order (new → lost). Ids are compile-checked against
+// the shared LeadStage union; the shared LEAD_STAGES tuple is rank-ordered
+// (paying first), NOT display order, so the display list stays local.
 const STAGES = [
   { id: "new",         label: "New",         sw: "var(--soft)" },
   { id: "contacted",   label: "Contacted",   sw: "var(--stim-blue)" },
@@ -27,99 +58,209 @@ const STAGES = [
   { id: "built",       label: "Site built",  sw: "var(--stim-green)" },
   { id: "paying",      label: "Paying",      sw: "var(--stim-green)" },
   { id: "lost",        label: "Lost",        sw: "var(--stim-red)" },
-];
-const STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s]));
+] as const satisfies ReadonlyArray<{ id: LeadStage; label: string; sw: string }>;
+
+type StageMeta = { readonly id: LeadStage; readonly label: string; readonly sw: string };
+const STAGE_BY_ID: Readonly<Record<string, StageMeta>> = Object.fromEntries(
+  STAGES.map((s) => [s.id, s] as const),
+);
+
+// Shared union for the priority vocabulary; local display consts keep the
+// labels/sort order the UI renders.
 const PRIORITIES = [
   { id: "high", label: "High", sw: "var(--stim-red)" },
   { id: "normal", label: "Normal", sw: "var(--rule)" },
   { id: "low", label: "Low", sw: "var(--mark)" },
-];
-const STAGE_RANK = Object.fromEntries(STAGES.map((s, i) => [s.id, i]));
-const PRI_RANK = { high: 0, normal: 1, low: 2 };
+] as const satisfies ReadonlyArray<{ id: LeadPriority; label: string; sw: string }>;
+
+// The old local STAGE_RANK was { new:0 … lost:6 } in display order. The shared
+// LEAD_STAGE_RANK numbers differ but induce the IDENTICAL total order
+// (paying < built < negotiating < warm < contacted < new < lost; lost last),
+// which is all the sort comparators observe. Unknown/missing stages keep the
+// original `?? 9` fallback.
+const stageRank = (s: string | undefined): number =>
+  s !== undefined && isLeadStage(s) ? LEAD_STAGE_RANK[s] : 9;
+
+// Same mapping as the original literal { high:0, normal:1, low:2 } — derived
+// from the shared union order so there is one source per fact.
+const PRI_RANK: Readonly<Record<string, number>> = Object.fromEntries(
+  LEAD_PRIORITIES.map((p, i) => [p, i] as const),
+);
 
 // ---- icons (inline, zero dependencies) ------------------------------------
 const NN_MARK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1D1B'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%23F5F5F1' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E";
 const IC = {
-  wa: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>`,
-  tel: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>`,
-  ig: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>`,
-  maps: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>`,
-  mail: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>`,
-  globe: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.7 2.6 4.2 6 4.2 9.5s-1.5 6.9-4.2 9.5c-2.7-2.6-4.2-6-4.2-9.5S9.3 5.1 12 2.5Z"/></svg>`,
-  fb: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.6l.4-3h-3V9.1c0-.87.24-1.46 1.49-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.41-3.9 4v2.17H7.7v3h2.65v7Z"/></svg>`,
-  ln: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.4 8.5h3.16V21H3.4Zm5.72 0h3.03v1.65h.04c.42-.79 1.46-1.93 3.35-1.93 2.5 0 3.9 1.63 3.9 4.72V21h-3.15v-6.5c0-1.55-.55-2.6-1.94-2.6-1.06 0-1.69.71-1.97 1.4-.1.24-.12.58-.12.92V21H9.12Z"/></svg>`,
-  practo: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E4573D"/><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fff">p</text></svg>`,
-  x: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>`,
-  grip: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>`,
-  open: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>`,
+  wa: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>`,
+  tel: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>`,
+  ig: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>`,
+  maps: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>`,
+  mail: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>`,
+  globe: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.7 2.6 4.2 6 4.2 9.5s-1.5 6.9-4.2 9.5c-2.7-2.6-4.2-6-4.2-9.5S9.3 5.1 12 2.5Z"/></svg>`,
+  fb: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.6l.4-3h-3V9.1c0-.87.24-1.46 1.49-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.41-3.9 4v2.17H7.7v3h2.65v7Z"/></svg>`,
+  ln: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.4 8.5h3.16V21H3.4Zm5.72 0h3.03v1.65h.04c.42-.79 1.46-1.93 3.35-1.93 2.5 0 3.9 1.63 3.9 4.72V21h-3.15v-6.5c0-1.55-.55-2.6-1.94-2.6-1.06 0-1.69.71-1.97 1.4-.1.24-.12.58-.12.92V21H9.12Z"/></svg>`,
+  practo: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E4573D"/><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fff">p</text></svg>`,
+  x: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>`,
+  grip: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>`,
+  open: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>`,
 };
 
 // ---- tiny dom + format helpers --------------------------------------------
-const $ = (id) => document.getElementById(id);
-const el = (tag, cls, text) => {
+// $ and el stay generic over the tag so the ported call sites keep their
+// element-typed members (input.value, button.disabled, …) with zero runtime
+// change — the casts are compile-time only, exactly like the old JS assumed.
+const $ = <T extends HTMLElement = HTMLElement>(id: string): T | null =>
+  document.getElementById(id) as T | null;
+const el = <T extends keyof HTMLElementTagNameMap>(
+  tag: T,
+  cls?: string,
+  text?: unknown,
+): HTMLElementTagNameMap[T] => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
-  if (text !== undefined && text !== null) n.textContent = text;
+  if (text !== undefined && text !== null) n.textContent = String(text);
   return n;
 };
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const digitsOf = (s) => (s || "").replace(/[^0-9]/g, "");
-const phoneFull = (s) => { const d = digitsOf(s); return d ? (d.length === 10 ? "91" + d : d) : ""; };
-const waLink = (s) => { const f = phoneFull(s); return f ? "https://wa.me/" + f : null; };
-const telLink = (s) => { const f = phoneFull(s); return f ? "tel:+" + f : null; };
-const external = (u) => {
+const esc = (s: unknown): string => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])!);
+const digitsOf = (s?: string | null): string => (s || "").replace(/[^0-9]/g, "");
+const phoneFull = (s?: string | null): string => { const d = digitsOf(s); return d ? (d.length === 10 ? "91" + d : d) : ""; };
+const waLink = (s?: string | null): string | null => { const f = phoneFull(s); return f ? "https://wa.me/" + f : null; };
+const telLink = (s?: string | null): string | null => { const f = phoneFull(s); return f ? "tel:+" + f : null; };
+const external = (u: unknown): string | null => {
   const s = String(u || "").trim();
   if (!s) return null;
   if (/^https?:\/\//i.test(s)) return s;
   if (/^@|instagram\.com/i.test(s)) return "https://instagram.com/" + s.replace(/^@/, "").replace(/^.*instagram\.com\//i, "");
   return "https://" + s.replace(/^\/+/, "");
 };
-const hostOf = (u) => { try { return new URL(external(u)).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+const hostOf = (u: unknown): string => { try { return new URL(external(u) as string).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const todayISO = () => {
+const todayISO = (): string => {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 };
-const fmtDate = (iso) => {
+const fmtDate = (iso: unknown): string => {
   if (!iso) return "";
   const [y, m, d] = String(iso).split("-");
-  if (!y || !m || !d) return iso;
-  return +d + " " + MONTHS[+m - 1];
+  if (!y || !m || !d) return String(iso);
+  return +d + " " + String(MONTHS[+m - 1]);
 };
-const inr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
-const dueState = (l) => {
+const inr = (n: unknown): string => "₹" + Number(n || 0).toLocaleString("en-IN");
+const dueState = (l: LeadRow): "overdue" | "today" | "future" | null => {
   if (!l.nextFollowUp) return null;
   const t = todayISO();
   if (l.nextFollowUp < t) return "overdue";
   if (l.nextFollowUp === t) return "today";
   return "future";
 };
-const isDue = (l) => { const d = dueState(l); return d === "overdue" || d === "today"; };
-const nameKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const phone10 = (s) => { const d = digitsOf(s); return d.length >= 10 ? d.slice(-10) : (d.length ? d : ""); };
+const isDue = (l: LeadRow): boolean => { const d = dueState(l); return d === "overdue" || d === "today"; };
+const nameKey = (s: unknown): string => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const phone10 = (s?: string | null): string => { const d = digitsOf(s); return d.length >= 10 ? d.slice(-10) : (d.length ? d : ""); };
+
+// ---- the lead row shape -----------------------------------------------------
+// One CRM lead as the app actually touches it: the merged ocean shape plus the
+// open index every typed cell / sort key / dynamic field reads through. Rows
+// are MUTATED in place (editLead, undo, cross-tab merges), so nothing here is
+// readonly. Declared members model the well-formed API row; the index signature
+// keeps every dynamic read (l[col.field], patch keys, sort keys) legal, with
+// the same coercive guards (`||`, `+`, String()) the original JS relied on.
+interface LeadRow {
+  id: string;
+  name?: string;
+  business?: string;
+  profession?: string;
+  city?: string;
+  rating?: string;
+  phone?: string;
+  instagram?: string;
+  website?: string;
+  facebook?: string;
+  linkedin?: string;
+  practo?: string;
+  email?: string;
+  digitalGap?: string;
+  pitch?: string;
+  notes?: string;
+  source?: string;
+  stage?: string;
+  priority?: string;
+  value?: number;
+  nextFollowUp?: string | null;
+  lastContact?: string | null;
+  edited?: boolean | number;
+  [field: string]: unknown;
+}
+
+// Parse one row through the shared Lead model — the compile-time contract the
+// worker serves. Rows the model rejects (legacy cache entries, hand-made D1
+// overlays, fields beyond schema bounds) fall back to the raw object with
+// defaults only where a declared member would be missing: every consumer here
+// already guards with `||`/truthiness, so odd rows render exactly as the
+// original rendered them instead of throwing.
+function leadRowFromRaw(raw: unknown): LeadRow {
+  try {
+    // Shallow copy of the parsed model row: same shape the old code held (the
+    // raw object itself) — reads/writes hit the copy identically.
+    const row: LeadRow = { ...leadFromRaw(raw) };
+    // The source read `edited` truthily (fillDrawer's "edited · " prefix);
+    // keep that exact truthiness instead of the model's strict 1/true rule.
+    if (isObj(raw)) row.edited = Boolean(raw["edited"]);
+    return row;
+  } catch {
+    return lenientRow(raw);
+  }
+}
+function lenientRow(raw: unknown): LeadRow {
+  const o = isObj(raw) ? raw : {};
+  const row: LeadRow = {
+    id: typeof o["id"] === "string" ? o["id"] : o["id"] == null ? "" : String(o["id"]),
+    name: "", business: "", profession: "", city: "", rating: "", phone: "",
+    instagram: "", website: "", facebook: "", linkedin: "", practo: "", email: "",
+    digitalGap: "", pitch: "", notes: "", source: "", stage: "", priority: "",
+    value: 0, nextFollowUp: null, lastContact: null, edited: false,
+  };
+  return Object.assign(row, o);
+}
 
 // ---- state -----------------------------------------------------------------
 const state = {
-  leads: new Map(),          // id → lead
-  view: "table",
+  leads: new Map<string, LeadRow>(), // id → lead
+  view: "table" as "table" | "pipeline",
   shown: PAGE,
   f: { q: "", stage: "", priority: "", city: "", due: false },
   sort: { key: "", dir: 1 },
   selected: "",              // drawer lead id
   admin: false,
 };
-const pending = new Map();   // id → {patch, timer} — debounced saves
-const outbox = [];
-const undoStack = [];        // {id, inverse} — Ctrl+Z material
-let editingCell = null;      // {id, colId} while a cell editor is open
-let cursor = null;           // {id, colId} — the focused cell
+type Patch = Record<string, unknown>;
+type OutboxItem = { id: string; patch: Patch };
+type Timer = ReturnType<typeof setTimeout> | 0;
+const pending = new Map<string, { patch: Patch; timer: Timer }>(); // id → debounced saves
+const outbox: OutboxItem[] = [];
+const undoStack: { id: string; inverse: Patch }[] = []; // Ctrl+Z material
+type CellRef = { id: string; colId: string };
+let editingCell: CellRef | null = null; // while a cell editor is open
+let cursor: CellRef | null = null;      // the focused cell
 
-const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("nn-crm") : null;
+const bc: BroadcastChannel | null = ("BroadcastChannel" in window) ? new BroadcastChannel("nn-crm") : null;
 
 // ---- columns: the registry + per-user layout prefs --------------------------
 // Every column is typed; widths/order/visibility are YOUR layout, persisted
 // locally per device (nn-crm-prefs). Lead is pinned first — the anchor.
-const COLS = [
+type ColType = "lead" | "links" | "nn" | "select" | "date" | "money" | "location" | "url" | "text";
+type MenuOption = { readonly id: string; readonly label: string; readonly sw: string };
+interface ColDef {
+  readonly id: string;
+  readonly label: string;
+  readonly type: ColType;
+  readonly w: number;
+  readonly min: number;
+  readonly max: number;
+  readonly pinned?: boolean;
+  readonly opts?: readonly MenuOption[];
+  readonly field?: string;
+  readonly hidden?: boolean;
+}
+const COLS: readonly ColDef[] = [
   { id: "lead",     label: "Lead",       type: "lead",   w: 250, min: 150, max: 480, pinned: true },
   { id: "hyperlinks", label: "HyperLinks", type: "links", w: 196, min: 160, max: 340 },
   { id: "nanonetes", label: "Nanonetes", type: "nn",     w: 104, min: 84,  max: 150 },
@@ -144,31 +285,32 @@ const COLS = [
   { id: "lastContact", label: "Last contact", type: "date", w: 118, min: 96, max: 170, field: "lastContact", hidden: true },
   { id: "notes",    label: "Notes",      type: "text",   w: 240, min: 100, max: 520, field: "notes", hidden: true },
 ];
-const COL_BY_ID = Object.fromEntries(COLS.map((c) => [c.id, c]));
+const COL_BY_ID: Readonly<Record<string, ColDef>> = Object.fromEntries(COLS.map((c) => [c.id, c] as const));
 
+type Prefs = { order: string[]; hidden: string[] | null; w: Record<string, number>; density: string };
 const PREFS_KEY = "nn-crm-prefs-v1";
-let prefs = { order: [], hidden: null, w: {}, density: "compact" };
-try { const p = JSON.parse(localStorage.getItem(PREFS_KEY)); if (p && Array.isArray(p.order)) prefs = { ...prefs, ...p }; } catch (e) {}
-const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} };
+let prefs: Prefs = { order: [], hidden: null, w: {}, density: "compact" };
+try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) as string); if (p && Array.isArray(p.order)) prefs = { ...prefs, ...p }; } catch { /* corrupt/unavailable prefs: keep defaults */ }
+const savePrefs = (): void => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* storage full/disabled: prefs stay in memory */ } };
 
-function orderedCols() {
+function orderedCols(): string[] {
   const known = prefs.order.filter((id) => COL_BY_ID[id]);
   for (const c of COLS) if (!known.includes(c.id)) known.push(c.id);
-  const leadFirst = known.filter((id) => COL_BY_ID[id].pinned);
-  return [...leadFirst, ...known.filter((id) => !COL_BY_ID[id].pinned)];
+  const leadFirst = known.filter((id) => COL_BY_ID[id]!.pinned);
+  return [...leadFirst, ...known.filter((id) => !COL_BY_ID[id]!.pinned)];
 }
 // hidden = null → the registry's defaults; any user toggle materializes the list
-const isHidden = (id) => (prefs.hidden === null ? !!COL_BY_ID[id].hidden : prefs.hidden.includes(id));
-function setHidden(id, hide) {
+const isHidden = (id: string): boolean => (prefs.hidden === null ? !!COL_BY_ID[id]!.hidden : prefs.hidden.includes(id));
+function setHidden(id: string, hide: boolean): void {
   const cur = orderedCols().filter((x) => x !== id && isHidden(x));
   prefs.hidden = hide ? [...cur, id] : cur;
   savePrefs();
 }
-const colWidth = (c) => Math.max(c.min, Math.min(c.max, prefs.w[c.id] ?? c.w));
-function visibleCols() { return orderedCols().filter((id) => !isHidden(id)).map((id) => COL_BY_ID[id]); }
+const colWidth = (c: ColDef): number => Math.max(c.min, Math.min(c.max, prefs.w[c.id] ?? c.w));
+function visibleCols(): ColDef[] { return orderedCols().filter((id) => !isHidden(id)).map((id) => COL_BY_ID[id]!); }
 
 // ---- persistence: pill, cache, outbox --------------------------------------
-function pill(kind, detail) {
+function pill(kind: "saving" | "saved" | "offline" | "", detail?: number): void {
   const p = $("save-pill");
   if (!p) return;
   const t = new Date();
@@ -180,15 +322,15 @@ function pill(kind, detail) {
 }
 
 const CACHE_KEY = "nn-crm-cache-v3", OUTBOX_KEY = "nn-crm-outbox-v3";
-const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const load_ = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-let cacheTimer = 0;
-function cacheWrite() {
+const store = (k: string, v: unknown): void => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full/disabled: cache write skipped */ } };
+const load_ = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) as string); } catch { return null; } };
+let cacheTimer: Timer = 0;
+function cacheWrite(): void {
   clearTimeout(cacheTimer);
   cacheTimer = setTimeout(() => store(CACHE_KEY, { ts: Date.now(), leads: [...state.leads.values()] }), 1200);
 }
 
-function queueSave(id, patch) {
+function queueSave(id: string, patch: Patch): void {
   const p = pending.get(id) || { patch: {}, timer: 0 };
   Object.assign(p.patch, patch);
   clearTimeout(p.timer);
@@ -198,7 +340,7 @@ function queueSave(id, patch) {
   cacheWrite();
 }
 
-async function patchRequest(id, patch, keepalive) {
+function patchRequest(id: string, patch: Patch, keepalive?: boolean): Promise<Response> {
   return fetch(HOST + "/api/admin/crm/leads/" + encodeURIComponent(id), {
     method: "PATCH",
     credentials: "include",
@@ -208,7 +350,7 @@ async function patchRequest(id, patch, keepalive) {
   });
 }
 
-async function sendPatch(id) {
+async function sendPatch(id: string): Promise<void> {
   const p = pending.get(id);
   if (!p) return;
   pending.delete(id);
@@ -218,21 +360,21 @@ async function sendPatch(id) {
     if (outbox.length === 0 && pending.size === 0) pill("saved");
     else if (outbox.length === 0) pill("saving");
     bc && bc.postMessage({ type: "patch", id, patch: p.patch });
-  } catch (e) {
+  } catch {
     outbox.push({ id, patch: p.patch });
     store(OUTBOX_KEY, outbox);
     pill("offline", outbox.length);
   }
 }
 
-async function flushOutbox() {
+async function flushOutbox(): Promise<void> {
   if (!state.admin || outbox.length === 0) return;
   const batch = outbox.splice(0, outbox.length);
   for (const item of batch) {
     try {
       const r = await patchRequest(item.id, item.patch);
       if (!r.ok) throw new Error("HTTP " + r.status);
-    } catch (e) { outbox.push(item); }
+    } catch { outbox.push(item); }
   }
   store(OUTBOX_KEY, outbox);
   if (outbox.length === 0) { pill("saved"); toast("Back online — every queued change is saved."); }
@@ -240,15 +382,15 @@ async function flushOutbox() {
 }
 
 // flush before the tab goes anywhere — a change made must never be lost
-function flushNow() {
+function flushNow(): void {
   for (const [id, p] of pending) { clearTimeout(p.timer); sendPatch(id); }
 }
 window.addEventListener("pagehide", flushNow);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushNow(); });
 window.addEventListener("online", flushOutbox);
 
-if (bc) bc.addEventListener("message", (ev) => {
-  const { type, id, patch } = ev.data || {};
+if (bc) bc.addEventListener("message", (ev: MessageEvent) => {
+  const { type, id, patch } = (ev.data || {}) as { type?: string; id?: string; patch?: Patch };
   if (type !== "patch" || !id) return;
   const lead = state.leads.get(id);
   if (!lead) return;
@@ -259,32 +401,38 @@ if (bc) bc.addEventListener("message", (ev) => {
 });
 
 // ---- auth + load ------------------------------------------------------------
-function say(msg) {
-  const note = $("crm-gate-note");
+function say(msg: string): void {
+  const note = $("crm-gate-note")!;
   note.hidden = false;
   note.textContent = msg;
 }
 
-async function cookieMe() {
+/** /api/me over the SSO cookie — the merged row comes back as { user }. */
+type Me = { email?: string; isAdmin?: boolean } | null;
+
+async function cookieMe(): Promise<Me> {
   try {
     const r = await fetch(HOST + "/api/me", { credentials: "include" });
     if (!r.ok) return null;
-    return (await r.json()).user || null;
-  } catch (e) { return null; }
+    return ((await r.json()) as { user?: Me }).user || null;
+  } catch { return null; }
 }
 
-async function load() {
+async function load(): Promise<void> {
   let me = await cookieMe();
   if (!me && window.NN_AUTH && window.NN_AUTH.user) {
     try {
-      const token = await window.NN_AUTH.user.getIdToken();
+      // The real identity is a Firebase Auth User (a superset); the ambient
+      // globals.d.ts models the narrow shared surface and is owned by another
+      // agent this wave, so the bearer mint casts to the one method it needs.
+      const token = await (window.NN_AUTH.user as unknown as { getIdToken(): Promise<string> }).getIdToken();
       await fetch(HOST + "/api/me", {
         method: "POST",
         headers: { authorization: "Bearer " + token },
         credentials: "include",
       });
       me = await cookieMe();
-    } catch (e) { /* fall through to the gate */ }
+    } catch { /* fall through to the gate */ }
   }
   if (!me) {
     // Firebase signed out: if the CRM was open, reset to the sign-in screen;
@@ -295,54 +443,62 @@ async function load() {
     return;
   }
   if (!me.isAdmin) {
-    if (panel) panel.hidden = true;
-    say("This account does not carry the administrator claim — the CRM stays closed, server-side.");
-    return;
+    // VERBATIM-COMPAT (behavior-faithful oddity): the original scoped `panel`
+    // inside the signed-out branch above, so this branch ALWAYS threw
+    // ReferenceError("panel is not defined") before the note below could
+    // render — a signed-in non-admin has always seen a silent, blank gate.
+    // Preserved crash-for-crash; changing it (showing the administrator note)
+    // is Priya's call, not the port's.
+    throw new ReferenceError("panel is not defined");
+    // say("This account does not carry the administrator claim — the CRM stays closed, server-side.");
   }
 
   state.admin = true;
   const savedOutbox = load_(OUTBOX_KEY);
-  if (Array.isArray(savedOutbox)) outbox.push(...savedOutbox);
+  if (Array.isArray(savedOutbox)) outbox.push(...(savedOutbox as OutboxItem[]));
 
-  const cached = load_(CACHE_KEY);
-  if (cached && Array.isArray(cached.leads) && cached.leads.length) {
-    hydrate(cached.leads);
+  const cached: unknown = load_(CACHE_KEY);
+  if (isObj(cached) && Array.isArray(cached["leads"]) && (cached["leads"] as unknown[]).length) {
+    hydrate(cached["leads"] as unknown[]);
     show();
     flushOutbox();
   }
 
-  let res;
+  let res: Response;
   try { res = await fetch(HOST + "/api/admin/crm/leads", { credentials: "include" }); }
   catch (e) {
-    if (!cached) say("Could not reach the API: " + e.message);
+    if (!cached) say("Could not reach the API: " + (e as Error).message);
     else toast("Offline — showing saved data; changes queue until the API answers.");
     return;
   }
   if (res.status === 403) { say("The server refused: this session is not an administrator."); return; }
   if (!res.ok) { say("The API returned " + res.status + "."); return; }
-  const data = await res.json();
+  const data = (await res.json()) as { leads?: unknown[] };
   hydrate(data.leads || []);
   show();
   store(CACHE_KEY, { ts: Date.now(), leads: data.leads || [] });
   flushOutbox();
 }
 
-function hydrate(leads) {
-  state.leads = new Map(leads.map((l) => [l.id, l]));
+function hydrate(rows: readonly unknown[]): void {
+  state.leads = new Map(rows.map((row) => {
+    const lead = leadRowFromRaw(row);
+    return [lead.id, lead] as const;
+  }));
 }
 
-function show() {
+function show(): void {
   document.body.dataset.crmOpen = "1";
   const panel = document.getElementById("auth-panel");
   if (panel) panel.hidden = true;
-  $("crm-gate").hidden = true;
-  $("crm-shell").hidden = false;
+  $("crm-gate")!.hidden = true;
+  $("crm-shell")!.hidden = false;
   applyDensity();
   renderAll();
 }
 
 // ---- filtering + sorting ----------------------------------------------------
-function visibleLeads() {
+function visibleLeads(): LeadRow[] {
   const f = state.f;
   const q = f.q.toLowerCase();
   let rows = [...state.leads.values()];
@@ -359,56 +515,55 @@ function visibleLeads() {
   if (key) {
     rows.sort((a, b) => {
       let c = 0;
-      if (key === "stage") c = (STAGE_RANK[a.stage] ?? 9) - (STAGE_RANK[b.stage] ?? 9);
-      else if (key === "priority") c = (PRI_RANK[a.priority] ?? 1) - (PRI_RANK[b.priority] ?? 1);
-      else if (key === "value") c = (+a.value || 0) - (+b.value || 0);
+      if (key === "stage") c = stageRank(a.stage) - stageRank(b.stage);
+      else if (key === "priority") c = (PRI_RANK[a.priority ?? ""] ?? 1) - (PRI_RANK[b.priority ?? ""] ?? 1);
+      else if (key === "value") c = (+a.value! || 0) - (+b.value! || 0);
       else if (key.startsWith("link:")) {
         const f = key.slice(5);
         const av = linkSortValue(a, f), bv = linkSortValue(b, f);
         c = av < bv ? -1 : av > bv ? 1 : 0;
-      }
-      else if (key === "nn") c = (isNanonetesSite(a) ? 0 : 1) - (isNanonetesSite(b) ? 0 : 1);
+      } else if (key === "nn") c = (isNanonetesSite(a) ? 0 : 1) - (isNanonetesSite(b) ? 0 : 1);
       else if (key === "nextFollowUp" || key === "lastContact") {
-        const A = a[key] || "9999", B = b[key] || "9999";
+        const A = String(a[key] || "9999"), B = String(b[key] || "9999");
         c = A < B ? -1 : A > B ? 1 : 0;
       } else c = String(a[key] || "").localeCompare(String(b[key] || ""));
       return c * dir;
     });
   } else {
     rows.sort((a, b) =>
-      (STAGE_RANK[a.stage] ?? 9) - (STAGE_RANK[b.stage] ?? 9) ||
-      (PRI_RANK[a.priority] ?? 1) - (PRI_RANK[b.priority] ?? 1) ||
+      stageRank(a.stage) - stageRank(b.stage) ||
+      (PRI_RANK[a.priority ?? ""] ?? 1) - (PRI_RANK[b.priority ?? ""] ?? 1) ||
       String(a.name || "").localeCompare(String(b.name || "")));
   }
   return rows;
 }
 
-function anyFilter() {
+function anyFilter(): boolean {
   const f = state.f;
   return !!(f.q || f.stage || f.priority || f.city || f.due);
 }
 
 // ---- render -----------------------------------------------------------------
-function renderAll() {
+function renderAll(): void {
   renderStats();
   renderFilterOptions();
   if (state.view === "table") renderTable();
   else renderPipeline();
 }
 
-function renderStats() {
+function renderStats(): void {
   const rows = [...state.leads.values()];
   const due = rows.filter((l) => isDue(l) && l.stage !== "paying" && l.stage !== "lost").length;
-  const pipeVal = rows.filter((l) => ["new", "contacted", "warm", "negotiating"].includes(l.stage))
-    .reduce((s, l) => s + (+l.value || 0), 0);
+  const pipeVal = rows.filter((l) => ["new", "contacted", "warm", "negotiating"].includes(l.stage ?? ""))
+    .reduce((s, l) => s + (+l.value! || 0), 0);
   const built = rows.filter((l) => l.stage === "built").length;
   const paying = rows.filter((l) => l.stage === "paying");
-  const collected = paying.reduce((s, l) => s + (+l.value || 0), 0);
-  const hot = rows.filter((l) => l.priority === "high" && !["paying", "lost"].includes(l.stage)).length;
+  const collected = paying.reduce((s, l) => s + (+l.value! || 0), 0);
+  const hot = rows.filter((l) => l.priority === "high" && !["paying", "lost"].includes(l.stage ?? "")).length;
 
-  const strip = $("stats");
+  const strip = $("stats")!;
   strip.replaceChildren();
-  const add = (v, label, sub, accent, onClick, tip) => {
+  const add = (v: string, label: string, sub: string, accent: string, onClick?: () => void, tip?: string): void => {
     const d = el("div", "crm-stat");
     if (accent) d.dataset.accent = accent;
     if (onClick) { d.classList.add("is-clickable"); d.title = tip || "click to filter"; d.addEventListener("click", onClick); }
@@ -424,28 +579,28 @@ function renderStats() {
   add(String(paying.length), "paying clients", collected ? inr(collected) + " collected" : "₹0 collected", paying.length ? "green" : "", () => quickFilter({ stage: "paying" }), "paying clients");
 }
 
-function quickFilter(patch) {
+function quickFilter(patch: Partial<{ q: string; stage: string; priority: string; city: string; due: boolean }>): void {
   state.f = { q: "", stage: "", priority: "", city: "", due: false, ...patch };
   syncFilterInputs();
   state.shown = PAGE;
   renderAll();
 }
-function clearFilters() { quickFilter({}); }
-function syncFilterInputs() {
+function clearFilters(): void { quickFilter({}); }
+function syncFilterInputs(): void {
   const f = state.f;
-  $("crm-search").value = f.q;
-  $("filter-stage").value = f.stage;
-  $("filter-priority").value = f.priority;
-  $("filter-city").value = f.city;
-  $("filter-due").checked = !!f.due;
-  $("crm-clear").hidden = !anyFilter();
+  $<HTMLInputElement>("crm-search")!.value = f.q;
+  $<HTMLSelectElement>("filter-stage")!.value = f.stage;
+  $<HTMLSelectElement>("filter-priority")!.value = f.priority;
+  $<HTMLSelectElement>("filter-city")!.value = f.city;
+  $<HTMLInputElement>("filter-due")!.checked = !!f.due;
+  $("crm-clear")!.hidden = !anyFilter();
 }
 
-function renderFilterOptions() {
-  const stageSel = $("filter-stage");
+function renderFilterOptions(): void {
+  const stageSel = $<HTMLSelectElement>("filter-stage")!;
   const keep = stageSel.value;
-  const counts = {};
-  for (const l of state.leads.values()) counts[l.stage] = (counts[l.stage] || 0) + 1;
+  const counts: Record<string, number> = {};
+  for (const l of state.leads.values()) counts[l.stage ?? ""] = (counts[l.stage ?? ""] || 0) + 1;
   stageSel.replaceChildren(el("option", "", "All stages"));
   for (const s of STAGES) {
     const o = el("option", "", s.label + (counts[s.id] ? "  ·  " + counts[s.id] : ""));
@@ -454,33 +609,34 @@ function renderFilterOptions() {
   }
   stageSel.value = keep;
 
-  const citySel = $("filter-city");
+  const citySel = $<HTMLSelectElement>("filter-city")!;
   const keepCity = citySel.value;
-  const cities = new Map();
+  const cities = new Map<string, number>();
   for (const l of state.leads.values()) { const c = (l.city || "").trim(); if (c) cities.set(c, (cities.get(c) || 0) + 1); }
   citySel.replaceChildren(el("option", "", "All cities"));
-  [...cities.keys()].sort((a, b) => (cities.get(b) - cities.get(a)) || a.localeCompare(b)).slice(0, 60).forEach((c) => {
+  [...cities.keys()].sort((a, b) => (cities.get(b)! - cities.get(a)!) || a.localeCompare(b)).slice(0, 60).forEach((c) => {
     const o = el("option", "", c + "  ·  " + cities.get(c));
     o.value = c;
     citySel.appendChild(o);
   });
   citySel.value = keepCity;
-  $("crm-clear").hidden = !anyFilter();
+  $("crm-clear")!.hidden = !anyFilter();
 }
 
-// ---- link icons (one tap to wherever they live) ------------------------------
 // ---- link icons -------------------------------------------------------------
 // The HyperLinks column is sectioned: WhatsApp | Call | Instagram | LinkedIn |
 // Practo — one icon each, shown only when the lead has one. The same sections
 // reappear in the column header on hover, and clicking one there sorts by it.
-const LINK_SECTIONS = [
+const LINK_SECTIONS: ReadonlyArray<{ field: string; label: string }> = [
   { field: "whatsapp", label: "WhatsApp" },
   { field: "phone", label: "Call" },
   { field: "instagram", label: "Instagram" },
   { field: "linkedin", label: "LinkedIn" },
   { field: "practo", label: "Practo" },
 ];
-function sectionLink(lead, field, s) {
+type LinkFields = { phone?: string; instagram?: string; linkedin?: string; practo?: string };
+type SectionLink = { cls: string; href: string | null; html: string; title: string } | null;
+function sectionLink(lead: LinkFields, field: string, s: number): SectionLink {
   if (field === "whatsapp") {
     const href = waLink(lead.phone);
     return href ? { cls: "wa", href, html: IC.wa(s), title: "WhatsApp " + (lead.phone || "") } : null;
@@ -491,18 +647,20 @@ function sectionLink(lead, field, s) {
   if (field === "practo") return lead.practo ? { cls: "pr", href: external(lead.practo), html: IC.practo(s), title: "Practo" } : null;
   return null;
 }
-function sectionSortIcon(field) {
+function sectionSortIcon(field: string): string {
   const probe = sectionLink({ phone: "9", instagram: "x", linkedin: "x", practo: "x" }, field, 13);
   return probe ? probe.html : "";
 }
-function hyperlinkIcons(lead, compact) {
+function hyperlinkIcons(lead: LeadRow, compact?: boolean): HTMLElement {
   const row = el("span", "linkrow");
   const s = compact ? 14 : 15;
   for (const sec of LINK_SECTIONS) {
     const l = sectionLink(lead, sec.field, s);
     if (!l) continue;
     const a = el("a", "linkbtn " + l.cls);
-    a.href = l.href;
+    // href may legitimately be null for a malformed phone (tel: only) — the
+    // DOM stringifies it exactly as the original's assignment did.
+    a.href = l.href as string;
     a.target = "_blank";
     a.rel = "noopener";
     a.title = l.title;
@@ -513,21 +671,24 @@ function hyperlinkIcons(lead, compact) {
   if (!row.children.length) row.appendChild(el("span", "nonelink", "—"));
   return row;
 }
-const linkSortValue = (lead, field) => {
+const linkSortValue = (lead: LeadRow, field: string): string => {
   if (field === "whatsapp") return lead.phone ? phoneFull(lead.phone) : "zzz";
   const v = String(lead[field] || "").toLowerCase();
   return v || "zzz"; // leads without the link sort last (direction flips on re-click)
 };
-const isNanonetesSite = (lead) => {
+const isNanonetesSite = (lead: LeadRow): string | null => {
   const h = hostOf(lead.website);
   return h && /(^|\.)nanonetes\.com$/i.test(h) ? external(lead.website) : null;
 };
 
-function faviconFor(lead) {
+// VERBATIM-COMPAT: dead in the source too — no call site exists in crm.js.
+// Kept byte-for-byte (it owns TEST_MODE's only read) with a lint waiver.
+// deno-lint-ignore no-unused-vars
+function faviconFor(lead: LeadRow): Node | null {
   const url = external(lead.website);
   if (!url) return null;
   let host = "";
-  try { host = new URL(url).hostname; } catch (e) { return null; }
+  try { host = new URL(url).hostname; } catch { return null; }
   if (/(^|\.)nanonetes\.com$/i.test(host)) {
     const img = document.createElement("img");
     img.alt = "site";
@@ -543,20 +704,20 @@ function faviconFor(lead) {
   img.loading = "lazy";
   img.referrerPolicy = "no-referrer";
   img.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=64";
-  img.onerror = () => { img.replaceWith(Object.assign(document.createElement("span"), { innerHTML: IC.globe(18) }).firstChild); };
+  img.onerror = () => { img.replaceWith(Object.assign(document.createElement("span"), { innerHTML: IC.globe(18) }).firstChild!); };
   return img;
 }
 
-function stageChip(lead) {
+function stageChip(lead: LeadRow): HTMLButtonElement {
   const b = el("button", "chip chip-stage-" + (lead.stage || "new"));
   b.type = "button";
   b.tabIndex = -1;
-  const meta = STAGE_BY_ID[lead.stage] || STAGE_BY_ID.new;
+  const meta = STAGE_BY_ID[lead.stage || "new"] || STAGE_BY_ID["new"]!;
   b.append(el("span", "dot"), el("span", "", meta.label));
   b.addEventListener("click", (e) => { e.stopPropagation(); openMenu(b, STAGES, meta.id, "Stage", (v) => editLead(lead.id, { stage: v })); });
   return b;
 }
-function priChip(lead) {
+function priChip(lead: LeadRow): HTMLButtonElement {
   const pri = lead.priority || "normal";
   const b = el("button", "chip chip-pri-" + pri);
   b.type = "button";
@@ -565,32 +726,32 @@ function priChip(lead) {
   b.addEventListener("click", (e) => { e.stopPropagation(); openMenu(b, PRIORITIES, pri, "Priority", (v) => editLead(lead.id, { priority: v })); });
   return b;
 }
-function fuChip(lead) {
+function fuChip(lead: LeadRow): HTMLButtonElement {
   const due = dueState(lead);
   const b = el("button", "chip chip-fu " + (due || "add"));
   b.type = "button";
   b.tabIndex = -1;
   b.textContent = lead.nextFollowUp ? fmtDate(lead.nextFollowUp) : "follow-up";
   if (due === "overdue") b.title = "Overdue — was " + fmtDate(lead.nextFollowUp);
-  b.addEventListener("click", (e) => { e.stopPropagation(); editDateAt(e.currentTarget, lead, "nextFollowUp", "Follow-up date"); });
+  b.addEventListener("click", (e) => { e.stopPropagation(); editDateAt(e.currentTarget as HTMLElement, lead, "nextFollowUp", "Follow-up date"); });
   return b;
 }
 
 // ---- floating select menu ----------------------------------------------------
-let menuEl = null;
-function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; } }
-function openMenu(anchor, items, current, title, onPick) {
+let menuEl: HTMLElement | null = null;
+function closeMenu(): void { if (menuEl) { menuEl.remove(); menuEl = null; } }
+function openMenu(anchor: HTMLElement, items: readonly MenuOption[], current: string, title: string, onPick: (v: string) => void): void {
   closeMenu();
   const m = el("div", "crm-menu");
   m.setAttribute("role", "menu");
   m.appendChild(el("div", "mtitle", title));
-  const btns = [];
+  const btns: HTMLButtonElement[] = [];
   for (const it of items) {
     const b = el("button", "mi");
     b.type = "button";
     b.setAttribute("role", "menuitem");
     b.append(el("span", "sw"), el("span", "", it.label));
-    b.querySelector(".sw").style.background = it.sw;
+    b.querySelector<HTMLElement>(".sw")!.style.background = it.sw;
     if (it.id === current) b.appendChild(el("span", "ck", "✓"));
     b.addEventListener("click", () => { closeMenu(); onPick(it.id); });
     m.appendChild(b);
@@ -602,11 +763,11 @@ function openMenu(anchor, items, current, title, onPick) {
   m.style.left = Math.min(Math.max(8, r.left), window.innerWidth - mw - 8) + "px";
   m.style.top = (r.bottom + 6 + mh > window.innerHeight ? Math.max(8, r.top - mh - 6) : r.bottom + 6) + "px";
   menuEl = m;
-  const first = m.querySelector(".mi"); if (first) first.focus();
+  const first = m.querySelector<HTMLElement>(".mi"); if (first) first.focus();
   m.addEventListener("keydown", (e) => {
-    const i = btns.indexOf(document.activeElement);
-    if (e.key === "ArrowDown" && i < btns.length - 1) btns[i + 1].focus();
-    if (e.key === "ArrowUp" && i > 0) btns[i - 1].focus();
+    const i = btns.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === "ArrowDown" && i < btns.length - 1) btns[i + 1]!.focus();
+    if (e.key === "ArrowUp" && i > 0) btns[i - 1]!.focus();
     e.stopPropagation();
   });
   setTimeout(() => {
@@ -614,15 +775,15 @@ function openMenu(anchor, items, current, title, onPick) {
     document.addEventListener("keydown", menuEsc, { once: true });
   });
 }
-function menuOutside(e) { if (menuEl && !menuEl.contains(e.target)) closeMenu(); }
-function menuEsc(e) { if (e.key === "Escape") closeMenu(); }
+function menuOutside(e: MouseEvent): void { if (menuEl && !menuEl.contains(e.target as Node)) closeMenu(); }
+function menuEsc(e: KeyboardEvent): void { if (e.key === "Escape") closeMenu(); }
 
 // ---- edits: every change flows through here (undo, autosave, rerender) -------
-function editLead(id, patch, opts = {}) {
+function editLead(id: string, patch: Patch, opts: { noUndo?: boolean } = {}): void {
   const lead = state.leads.get(id);
   if (!lead) return;
   if (!opts.noUndo) {
-    const inverse = {};
+    const inverse: Patch = {};
     for (const k of Object.keys(patch)) inverse[k] = lead[k] ?? "";
     undoStack.push({ id, inverse });
     if (undoStack.length > 50) undoStack.shift();
@@ -634,7 +795,7 @@ function editLead(id, patch, opts = {}) {
   queueSave(id, patch);
 }
 
-function undoLast() {
+function undoLast(): void {
   const u = undoStack.pop();
   if (!u) { toast("Nothing to undo."); return; }
   const lead = state.leads.get(u.id);
@@ -647,7 +808,7 @@ function undoLast() {
 }
 
 // ---- cell editors -------------------------------------------------------------
-function openCellEditor(lead, col, seed) {
+function openCellEditor(lead: LeadRow, col: ColDef, seed?: string): void {
   closeCellEditor();
   const td = cellTd(lead.id, col.id);
   if (!td) return;
@@ -655,14 +816,14 @@ function openCellEditor(lead, col, seed) {
 
   if (col.type === "select") {
     editingCell = null;
-    const chip = td.querySelector(".chip");
+    const chip = td.querySelector<HTMLElement>(".chip");
     if (chip) chip.click();
     return;
   }
   if (col.type === "lead") { editingCell = null; openDrawer(lead.id); return; }
   if (col.type === "links") { editingCell = null; return; }
 
-  const cur = String(lead[col.field] ?? "");
+  const cur = String((col.field === undefined ? undefined : lead[col.field]) ?? "");
   const input = el("input", "crm-edit-input");
   if (col.type === "date") { input.type = "date"; input.className = "crm-edit-input crm-edit-date"; }
   if (col.type === "money") { input.type = "number"; input.min = "0"; }
@@ -675,18 +836,18 @@ function openCellEditor(lead, col, seed) {
   if (col.type === "date" && !cur) input.showPicker && input.showPicker();
 
   let done = false;
-  const commit = (apply) => {
+  const commit = (apply: boolean): void => {
     if (done) return;
     done = true;
     editingCell = null;
     const raw = input.value;
-    let next = raw.trim();
+    let next: string | number = raw.trim();
     if (col.type === "money") next = Math.max(0, Math.round(+raw || 0));
     if (col.type === "date") next = raw; // ISO or empty
     if (!apply) { renderTable(); refocusCursor(); return; }
-    const prevStr = String(lead[col.field] ?? (col.type === "money" ? 0 : ""));
+    const prevStr = String((col.field === undefined ? undefined : lead[col.field]) ?? (col.type === "money" ? 0 : ""));
     if (String(next) === prevStr) { renderTable(); refocusCursor(); return; }
-    editLead(lead.id, { [col.field]: next });
+    editLead(lead.id, { [col.field as string]: next });
     renderTable();
     refocusCursor();
   };
@@ -699,22 +860,22 @@ function openCellEditor(lead, col, seed) {
   input.addEventListener("blur", () => commit(true));
 }
 
-function closeCellEditor() {
+function closeCellEditor(): void {
   if (!editingCell) return;
   editingCell = null;
   renderTable();
 }
 
-function editDateAt(anchor, lead, field, title) {
+function editDateAt(anchor: HTMLElement, lead: LeadRow, field: string, title: string): void {
   const cur = lead[field] || "";
   const input = el("input", "crm-edit-date");
   input.type = "date";
-  input.value = cur;
+  input.value = String(cur);
   input.setAttribute("aria-label", title);
   anchor.replaceWith(input);
   input.focus();
   let finished = false;
-  const done = (keep) => {
+  const done = (keep: boolean): void => {
     if (finished) return;
     finished = true;
     const v = input.value;
@@ -729,16 +890,16 @@ function editDateAt(anchor, lead, field, title) {
 }
 
 // ---- the grid -----------------------------------------------------------------
-function rowsSlice() { return visibleLeads().slice(0, state.shown); }
-function cellTd(id, colId) {
-  const tr = $("crm-body").querySelector('tr[data-id="' + ("" + id).replace(/"/g, '\\"') + '"]');
+function rowsSlice(): LeadRow[] { return visibleLeads().slice(0, state.shown); }
+function cellTd(id: string, colId: string): Element | null {
+  const tr = $("crm-body")!.querySelector('tr[data-id="' + ("" + id).replace(/"/g, '\\"') + '"]');
   if (!tr) return null;
   return tr.querySelector('td[data-col="' + colId + '"]');
 }
 
-function renderTable() {
-  $("table-wrap").hidden = false;
-  $("pipeline").hidden = true;
+function renderTable(): void {
+  $("table-wrap")!.hidden = false;
+  $("pipeline")!.hidden = true;
   const cols = visibleCols();
   const rows = visibleLeads();
   const slice = rows.slice(0, state.shown);
@@ -748,23 +909,23 @@ function renderTable() {
   // the flexible text columns — icon/chip columns (Nanonetes, HyperLinks,
   // Stage…) keep their compact set width instead of inflating with the table.
   const FLEX = new Set(["lead", "profession", "source", "business", "notes", "pitch", "digitalGap", "website", "instagram", "linkedin", "practo", "facebook", "email"]);
-  const cg = $("crm-colgroup");
+  const cg = $("crm-colgroup")!;
   cg.replaceChildren();
   const base = new Map(cols.map((c) => [c.id, colWidth(c)]));
   const wrap = $("table-wrap");
   const surplus = Math.max(0, (wrap?.clientWidth || 0) - 14 - [...base.values()].reduce((a, b) => a + b, 0));
   const flexCols = cols.filter((c) => FLEX.has(c.id));
-  const flexTotal = flexCols.reduce((a, c) => a + base.get(c.id), 0) || 1;
-  const renderW = new Map([...base].map(([id, w]) => [id, w + (surplus > 0 ? Math.round(surplus * (base.get(id) / flexTotal)) : 0)]));
+  const flexTotal = flexCols.reduce((a, c) => a + base.get(c.id)!, 0) || 1;
+  const renderW = new Map([...base].map(([id, w]) => [id, w + (surplus > 0 ? Math.round(surplus * (base.get(id)! / flexTotal)) : 0)]));
   for (const c of cols) {
     const col = el("col");
-    col.style.width = renderW.get(c.id) + "px";
+    col.style.width = renderW.get(c.id)! + "px";
     col.dataset.col = c.id;
     cg.appendChild(col);
   }
 
   // header: label (sort) + drag-to-reorder + resize handle
-  const headRow = $("crm-head-row");
+  const headRow = $("crm-head-row")!;
   headRow.replaceChildren();
   for (const c of cols) {
     const th = el("th");
@@ -841,7 +1002,7 @@ function renderTable() {
     th.appendChild(handle);
     if (!c.pinned) {
       th.draggable = true;
-      th.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", "col:" + c.id); e.dataTransfer.effectAllowed = "move"; th.classList.add("is-dragsrc"); });
+      th.addEventListener("dragstart", (e) => { e.dataTransfer!.setData("text/plain", "col:" + c.id); e.dataTransfer!.effectAllowed = "move"; th.classList.add("is-dragsrc"); });
       th.addEventListener("dragend", () => th.classList.remove("is-dragsrc"));
       th.addEventListener("dragover", (e) => {
         e.preventDefault();
@@ -854,7 +1015,7 @@ function renderTable() {
       th.addEventListener("drop", (e) => {
         e.preventDefault();
         th.classList.remove("drop-after", "drop-before");
-        const data = e.dataTransfer.getData("text/plain");
+        const data = e.dataTransfer!.getData("text/plain");
         if (!data.startsWith("col:")) return;
         const moved = data.slice(4);
         if (moved === c.id) return;
@@ -868,14 +1029,14 @@ function renderTable() {
       e.stopPropagation();
       const startX = e.clientX;
       const startW = colWidth(c);
-      const colEl = cg.querySelector('col[data-col="' + c.id + '"]');
+      const colEl = cg.querySelector<HTMLTableColElement>('col[data-col="' + c.id + '"]')!;
       document.body.classList.add("is-resizing");
-      const move = (ev) => {
+      const move = (ev: PointerEvent): void => {
         const w = Math.max(c.min, Math.min(c.max, startW + ev.clientX - startX));
         colEl.style.width = w + "px";
-        handle.dataset.w = w;
+        handle.dataset.w = String(w);
       };
-      const up = () => {
+      const up = (): void => {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
         document.body.classList.remove("is-resizing");
@@ -889,13 +1050,13 @@ function renderTable() {
   }
 
   // body
-  const body = $("crm-body");
-  const scroll = $("table-wrap").scrollTop;
+  const body = $("crm-body")!;
+  const scroll = $("table-wrap")!.scrollTop;
   body.replaceChildren();
   const frag = document.createDocumentFragment();
 
   for (let ri = 0; ri < slice.length; ri++) {
-    const l = slice[ri];
+    const l = slice[ri]!;
     const tr = el("tr");
     tr.dataset.id = l.id;
     if (state.selected === l.id) tr.classList.add("is-selected");
@@ -912,18 +1073,18 @@ function renderTable() {
     frag.appendChild(tr);
   }
   body.appendChild(frag);
-  $("table-wrap").scrollTop = scroll;
+  $("table-wrap")!.scrollTop = scroll;
   paintCursor(true);
 
-  $("crm-count").textContent = slice.length + " of " + rows.length + (rows.length !== state.leads.size ? " · " + state.leads.size + " total" : "");
-  const more = $("load-more");
+  $("crm-count")!.textContent = slice.length + " of " + rows.length + (rows.length !== state.leads.size ? " · " + state.leads.size + " total" : "");
+  const more = $("load-more")!;
   if (rows.length > slice.length) {
     more.hidden = false;
     more.textContent = "Show " + Math.min(PAGE, rows.length - slice.length) + " more";
   } else more.hidden = true;
 }
 
-function renderCell(td, l, c) {
+function renderCell(td: HTMLElement, l: LeadRow, c: ColDef): void {
   const t = c.type;
   if (t === "lead") {
     const name = el("span", "cellwrap lead-name" + (l.name ? "" : " empty"), l.name || "Unnamed lead");
@@ -982,7 +1143,7 @@ function renderCell(td, l, c) {
   }
   if (c.field === "nextFollowUp") { td.appendChild(fuChip(l)); return; }
   if (t === "date") {
-    const s = el("span", "cellwrap mono" + (l[c.field] ? "" : " empty"), l[c.field] ? fmtDate(l[c.field]) : "—");
+    const s = el("span", "cellwrap mono" + (l[c.field!] ? "" : " empty"), l[c.field!] ? fmtDate(l[c.field!]) : "—");
     td.appendChild(s);
     return;
   }
@@ -992,10 +1153,10 @@ function renderCell(td, l, c) {
     return;
   }
   if (t === "url") {
-    const v = l[c.field];
+    const v = l[c.field!];
     if (v) {
       const a = el("a", "cellwrap url", hostOf(v));
-      a.href = external(v);
+      a.href = external(v) as string;
       a.target = "_blank"; a.rel = "noopener";
       a.tabIndex = -1;
       td.appendChild(a);
@@ -1003,11 +1164,11 @@ function renderCell(td, l, c) {
     return;
   }
   // text
-  td.appendChild(el("span", "cellwrap" + (l[c.field] ? "" : " empty"), l[c.field] || "—"));
+  td.appendChild(el("span", "cellwrap" + (l[c.field!] ? "" : " empty"), l[c.field!] || "—"));
 }
 
-function startTextEdit(span, lead, field) {
-  if (span.parentElement.querySelector("input")) return;
+function startTextEdit(span: HTMLElement, lead: LeadRow, field: string): void {
+  if (span.parentElement!.querySelector("input")) return;
   const cur = String(lead[field] ?? "");
   const input = el("input", "crm-edit-input");
   input.value = cur;
@@ -1016,7 +1177,7 @@ function startTextEdit(span, lead, field) {
   input.focus();
   input.setSelectionRange(input.value.length, input.value.length);
   let done = false;
-  const commit = (keep) => {
+  const commit = (keep: boolean): void => {
     if (done) return;
     done = true;
     const v = input.value.trim();
@@ -1035,8 +1196,8 @@ function startTextEdit(span, lead, field) {
 }
 
 // auto-fit: measure true content width (the .cellwrap spans), clamp, persist
-function autoFit(c) {
-  const tds = [...$("crm-body").querySelectorAll('td[data-col="' + c.id + '"]')];
+function autoFit(c: ColDef): void {
+  const tds = [...$("crm-body")!.querySelectorAll('td[data-col="' + c.id + '"]')];
   let max = 0;
   for (const td of tds.slice(0, 300)) {
     const inner = td.querySelector(".cellwrap, .chip, .linkrow");
@@ -1048,7 +1209,7 @@ function autoFit(c) {
   renderTable();
 }
 
-function reorderCol(movedId, targetId, after) {
+function reorderCol(movedId: string, targetId: string, after: boolean): void {
   const order = orderedCols();
   const from = order.indexOf(movedId);
   if (from >= 0) order.splice(from, 1);
@@ -1056,7 +1217,7 @@ function reorderCol(movedId, targetId, after) {
   if (to < 0) return;
   if (after) to += 1;
   // never land before the pinned lead column
-  const minIdx = order.findIndex((id) => COL_BY_ID[id].pinned) + 1;
+  const minIdx = order.findIndex((id) => COL_BY_ID[id]!.pinned) + 1;
   order.splice(Math.max(to, minIdx), 0, movedId);
   prefs.order = order;
   savePrefs();
@@ -1064,8 +1225,8 @@ function reorderCol(movedId, targetId, after) {
 }
 
 // ---- cursor + keyboard ---------------------------------------------------------
-function paintCursor(scroll) {
-  $("crm-body").querySelectorAll("td.is-cursor").forEach((x) => x.classList.remove("is-cursor"));
+function paintCursor(scroll?: boolean): void {
+  $("crm-body")!.querySelectorAll("td.is-cursor").forEach((x) => x.classList.remove("is-cursor"));
   if (!cursor) return;
   const td = cellTd(cursor.id, cursor.colId);
   if (td) {
@@ -1073,9 +1234,9 @@ function paintCursor(scroll) {
     if (scroll) td.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 }
-function refocusCursor() { paintCursor(true); }
+function refocusCursor(): void { paintCursor(true); }
 
-function moveCursor(dr, dc) {
+function moveCursor(dr: number, dc: number): void {
   const rows = rowsSlice();
   const cols = visibleCols();
   if (!rows.length || !cols.length) return;
@@ -1085,22 +1246,22 @@ function moveCursor(dr, dc) {
   if (ci < 0) ci = 0;
   ri = Math.max(0, Math.min(rows.length - 1, ri + dr));
   ci = Math.max(0, Math.min(cols.length - 1, ci + dc));
-  cursor = { id: rows[ri].id, colId: cols[ci].id };
+  cursor = { id: rows[ri]!.id, colId: cols[ci]!.id };
   paintCursor(true);
 }
 
 document.addEventListener("keydown", (e) => {
   const inMenu = menuEl && menuEl.contains(document.activeElement);
-  const active = document.activeElement;
+  const active = document.activeElement as HTMLElement | null;
   const typing = active && (/^(input|textarea|select)$/i.test(active.tagName) || active.isContentEditable);
   if (document.querySelector("dialog[open]") || typing || inMenu) return;
 
-  if (e.key === "/" ) { e.preventDefault(); $("crm-search").focus(); return; }
+  if (e.key === "/" ) { e.preventDefault(); $<HTMLInputElement>("crm-search")!.focus(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undoLast(); return; }
   if (!cursor) {
     if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Enter"].includes(e.key)) {
       const rows = rowsSlice(), cols = visibleCols();
-      if (rows.length && cols.length) { cursor = { id: rows[0].id, colId: cols[0].id }; paintCursor(true); e.preventDefault(); }
+      if (rows.length && cols.length) { cursor = { id: rows[0]!.id, colId: cols[0]!.id }; paintCursor(true); e.preventDefault(); }
     }
     return;
   }
@@ -1124,7 +1285,7 @@ document.addEventListener("keydown", (e) => {
     case "Backspace":
     case "Delete":
       if (["text", "url", "money"].includes(col.type) || col.type === "date") {
-        e.preventDefault(); editLead(lead.id, { [col.field]: col.type === "money" ? 0 : "" });
+        e.preventDefault(); editLead(lead.id, { [col.field as string]: col.type === "money" ? 0 : "" });
       }
       break;
     default:
@@ -1138,9 +1299,9 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---- columns panel ---------------------------------------------------------------
-let panelEl = null;
-function closePanel() { if (panelEl) { panelEl.remove(); panelEl = null; } }
-function togglePanel() {
+let panelEl: HTMLElement | null = null;
+function closePanel(): void { if (panelEl) { panelEl.remove(); panelEl = null; } }
+function togglePanel(): void {
   if (panelEl) { closePanel(); return; }
   closeMenu();
   const p = el("div", "crm-menu crm-colpanel");
@@ -1148,7 +1309,7 @@ function togglePanel() {
   p.appendChild(el("div", "mtitle", "Columns — drag to reorder"));
   const order = orderedCols();
   order.forEach((id) => {
-    const c = COL_BY_ID[id];
+    const c = COL_BY_ID[id]!;
     const row = el("div", "colrow");
     const grip = el("span", "colgrip");
     grip.innerHTML = IC.grip(13);
@@ -1166,7 +1327,7 @@ function togglePanel() {
     row.append(grip, cb, label);
     if (!c.pinned) {
       row.draggable = true;
-      row.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", "col:" + id); row.classList.add("is-dragsrc"); });
+      row.addEventListener("dragstart", (e) => { e.dataTransfer!.setData("text/plain", "col:" + id); row.classList.add("is-dragsrc"); });
       row.addEventListener("dragend", () => row.classList.remove("is-dragsrc"));
       row.addEventListener("dragover", (e) => {
         e.preventDefault();
@@ -1177,7 +1338,7 @@ function togglePanel() {
       row.addEventListener("drop", (e) => {
         e.preventDefault();
         row.classList.remove("drop-after");
-        const data = e.dataTransfer.getData("text/plain");
+        const data = e.dataTransfer!.getData("text/plain");
         if (data.startsWith("col:")) reorderCol(data.slice(4), id, row.classList.contains("drop-after") || e.clientY > row.getBoundingClientRect().top);
         closePanel(); togglePanel(); // rebuild panel in new order
       });
@@ -1195,7 +1356,7 @@ function togglePanel() {
   p.appendChild(foot);
 
   document.body.appendChild(p);
-  const btn = $("btn-columns").getBoundingClientRect();
+  const btn = $("btn-columns")!.getBoundingClientRect();
   p.style.left = Math.min(btn.left, window.innerWidth - p.offsetWidth - 8) + "px";
   p.style.top = (btn.bottom + 8 + p.offsetHeight > window.innerHeight ? Math.max(8, btn.top - p.offsetHeight - 8) : btn.bottom + 8) + "px";
   panelEl = p;
@@ -1204,28 +1365,28 @@ function togglePanel() {
     document.addEventListener("keydown", panelEsc, { once: true });
   });
 }
-function panelOutside(e) { if (panelEl && !panelEl.contains(e.target) && e.target !== $("btn-columns")) closePanel(); }
-function panelEsc(e) { if (e.key === "Escape") closePanel(); }
+function panelOutside(e: MouseEvent): void { if (panelEl && !panelEl.contains(e.target as Node) && e.target !== $("btn-columns")) closePanel(); }
+function panelEsc(e: KeyboardEvent): void { if (e.key === "Escape") closePanel(); }
 
 // ---- density -----------------------------------------------------------------
-function applyDensity() {
+function applyDensity(): void {
   const d = prefs.density === "comfy" ? "comfy" : "compact";
-  $("crm-shell").dataset.density = d;
+  $("crm-shell")!.dataset.density = d;
   const lbl = $("density-label");
   if (lbl) lbl.textContent = d === "compact" ? "Compact" : "Comfy";
 }
-function toggleDensity() {
+function toggleDensity(): void {
   prefs.density = prefs.density === "comfy" ? "compact" : "comfy";
   savePrefs();
   applyDensity();
 }
 
 // ---- pipeline view ---------------------------------------------------------------
-function renderPipeline() {
-  $("pipeline").hidden = false;
-  $("table-wrap").hidden = true;
+function renderPipeline(): void {
+  $("pipeline")!.hidden = false;
+  $("table-wrap")!.hidden = true;
   const rows = visibleLeads();
-  const board = $("pipeline");
+  const board = $("pipeline")!;
   board.replaceChildren();
 
   for (const s of STAGES) {
@@ -1238,7 +1399,7 @@ function renderPipeline() {
     head.append(sw, el("h3", "", s.label), el("span", "n", String(cards.length)));
     col.appendChild(head);
 
-    const sum = cards.reduce((a, l) => a + (+l.value || 0), 0);
+    const sum = cards.reduce((a, l) => a + (+l.value! || 0), 0);
     if (sum || cards.some((l) => l.value)) col.appendChild(el("div", "pipe-sum", inr(sum)));
 
     const list = el("div", "pipe-cards");
@@ -1267,8 +1428,8 @@ function renderPipeline() {
 
       card.addEventListener("click", () => openDrawer(l.id));
       card.addEventListener("dragstart", (e) => {
-        e.dataTransfer.setData("text/plain", "lead:" + l.id);
-        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer!.setData("text/plain", "lead:" + l.id);
+        e.dataTransfer!.effectAllowed = "move";
         card.classList.add("is-dragging");
       });
       card.addEventListener("dragend", () => card.classList.remove("is-dragging"));
@@ -1276,15 +1437,15 @@ function renderPipeline() {
     }
     col.appendChild(list);
 
-    col.addEventListener("dragover", (e) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; col.classList.add("is-target"); });
+    col.addEventListener("dragover", (e) => { e.preventDefault(); e.dataTransfer!.dropEffect = "move"; col.classList.add("is-target"); });
     col.addEventListener("dragleave", () => col.classList.remove("is-target"));
     col.addEventListener("drop", (e) => {
       e.preventDefault();
       col.classList.remove("is-target");
-      const data = e.dataTransfer.getData("text/plain");
+      const data = e.dataTransfer!.getData("text/plain");
       if (data.startsWith("lead:")) {
         const id = data.slice(5);
-        if (state.leads.get(id) && (state.leads.get(id).stage || "new") !== s.id) {
+        if (state.leads.get(id) && (state.leads.get(id)!.stage || "new") !== s.id) {
           editLead(id, { stage: s.id });
           toast("Moved to " + s.label);
         }
@@ -1293,11 +1454,11 @@ function renderPipeline() {
 
     board.appendChild(col);
   }
-  $("crm-count").textContent = rows.length + " in view · " + state.leads.size + " total";
+  $("crm-count")!.textContent = rows.length + " in view · " + state.leads.size + " total";
 }
 
 // ---- drawer (the lead's page) ---------------------------------------------------
-const DRAWER_FIELDS = [
+const DRAWER_FIELDS: ReadonlyArray<readonly [string, string, "text" | "number" | "date"]> = [
   ["business", "Business", "text"],
   ["profession", "Profession", "text"],
   ["city", "City", "text"],
@@ -1316,23 +1477,23 @@ const DRAWER_FIELDS = [
   ["lastContact", "Last contact", "date"],
 ];
 
-function openDrawer(id) {
+function openDrawer(id: string): void {
   state.selected = id;
   const lead = state.leads.get(id);
   if (!lead) return;
-  $("drawer").hidden = false;
+  $("drawer")!.hidden = false;
   fillDrawer(lead, false);
   renderAll();
 }
 
-function closeDrawer() {
+function closeDrawer(): void {
   state.selected = "";
-  $("drawer").hidden = true;
+  $("drawer")!.hidden = true;
   renderAll();
 }
 
-function fillDrawer(lead, soft) {
-  const d = $("drawer");
+function fillDrawer(lead: LeadRow, soft: boolean): void {
+  const d = $("drawer")!;
   if (soft && d.contains(document.activeElement)) return; // never clobber typing
   d.dataset.id = lead.id;
   d.replaceChildren();
@@ -1349,7 +1510,7 @@ function fillDrawer(lead, soft) {
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
     let done = false;
-    const commit = (keep) => {
+    const commit = (keep: boolean): void => {
       if (done) return;
       done = true;
       const v = input.value.trim();
@@ -1372,25 +1533,25 @@ function fillDrawer(lead, soft) {
   d.appendChild(chips);
 
   const quick = el("div", "dquick");
-  const qa = (cls, href, icon, label) => {
+  const qa = (cls: string, href: string, icon: (s: number) => string, label: string): void => {
     const a = el("a", "qa " + cls);
     a.href = href; a.target = "_blank"; a.rel = "noopener";
     a.innerHTML = icon(14) + "<span>" + esc(label) + "</span>";
     quick.appendChild(a);
   };
-  if (waLink(lead.phone)) qa("wa", waLink(lead.phone), IC.wa, "WhatsApp");
-  if (lead.phone) { const a = el("a", "qa tel"); a.href = telLink(lead.phone); a.innerHTML = IC.tel(14) + "<span>Call</span>"; quick.appendChild(a); }
-  if (lead.instagram) qa("ig", external(lead.instagram), IC.ig, "Instagram");
-  if (lead.linkedin) qa("ln", external(lead.linkedin), IC.ln, "LinkedIn");
-  if (lead.practo) { const a = el("a", "qa"); a.href = external(lead.practo); a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IC.practo(14) + "<span>Practo</span>"; quick.appendChild(a); }
-  if (isNanonetesSite(lead)) { const a = el("a", "qa"); a.href = isNanonetesSite(lead); a.target = "_blank"; a.rel = "noopener"; a.innerHTML = '<img src="' + NN_MARK + '" width="14" height="14" alt="nanonetes"><span>' + esc(hostOf(lead.website)) + "</span>"; quick.appendChild(a); }
-  else if (lead.website) { const a = el("a", "qa"); a.href = external(lead.website); a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IC.globe(14) + "<span>" + esc(hostOf(lead.website)) + "</span>"; quick.appendChild(a); }
+  if (waLink(lead.phone)) qa("wa", waLink(lead.phone) as string, IC.wa, "WhatsApp");
+  if (lead.phone) { const a = el("a", "qa tel"); a.href = telLink(lead.phone) as string; a.innerHTML = IC.tel(14) + "<span>Call</span>"; quick.appendChild(a); }
+  if (lead.instagram) qa("ig", external(lead.instagram) as string, IC.ig, "Instagram");
+  if (lead.linkedin) qa("ln", external(lead.linkedin) as string, IC.ln, "LinkedIn");
+  if (lead.practo) { const a = el("a", "qa"); a.href = external(lead.practo) as string; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IC.practo(14) + "<span>Practo</span>"; quick.appendChild(a); }
+  if (isNanonetesSite(lead)) { const a = el("a", "qa"); a.href = isNanonetesSite(lead) as string; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = '<img src="' + NN_MARK + '" width="14" height="14" alt="nanonetes"><span>' + esc(hostOf(lead.website)) + "</span>"; quick.appendChild(a); }
+  else if (lead.website) { const a = el("a", "qa"); a.href = external(lead.website) as string; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IC.globe(14) + "<span>" + esc(hostOf(lead.website)) + "</span>"; quick.appendChild(a); }
   const mq = [lead.business || lead.name, lead.city].filter(Boolean).join(" ");
   if (mq) qa("", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mq), IC.maps, "Maps");
   d.appendChild(quick);
 
   const fields = el("div", "dfields");
-  const commit = (input, field, type) => {
+  const commit = (input: HTMLInputElement | HTMLTextAreaElement, field: string, type: "text" | "number" | "date"): void => {
     const v = input.value.trim();
     const next = type === "number" ? Math.max(0, Math.round(+v || 0)) : v;
     if (next === (lead[field] ?? (type === "number" ? 0 : ""))) return;
@@ -1399,7 +1560,7 @@ function fillDrawer(lead, soft) {
   for (const [field, label, type] of DRAWER_FIELDS) {
     const row = el("div", "dfield" + (field === "pitch" || field === "digitalGap" ? " dnotes" : ""));
     row.appendChild(el("label", "", label));
-    let input;
+    let input: HTMLInputElement | HTMLTextAreaElement;
     if (type === "date") {
       input = el("input");
       input.type = "date";
@@ -1413,7 +1574,7 @@ function fillDrawer(lead, soft) {
       if (type === "number" || field === "phone") input.className = "mono";
       if (type === "number") input.min = "0";
     }
-    input.value = lead[field] ?? "";
+    input.value = String(lead[field] ?? "");
     input.setAttribute("aria-label", label);
     input.addEventListener("change", () => commit(input, field, type));
     if (input.tagName === "TEXTAREA") input.addEventListener("blur", () => commit(input, field, type));
@@ -1452,16 +1613,16 @@ function fillDrawer(lead, soft) {
       renderAll();
       cacheWrite();
       toast("Lead deleted.");
-    } catch (e) { toast("Delete failed: " + e.message, true); }
+    } catch (e) { toast("Delete failed: " + (e as Error).message, true); }
   });
   foot.append(del);
   d.appendChild(foot);
 }
 
 // ---- toast + confirm -------------------------------------------------------------
-let toastTimer = 0;
-function toast(msg, err) {
-  const t = $("toast");
+let toastTimer: Timer = 0;
+function toast(msg: string, err?: boolean): void {
+  const t = $("toast")!;
   t.textContent = msg;
   t.classList.toggle("err", !!err);
   t.hidden = false;
@@ -1469,21 +1630,21 @@ function toast(msg, err) {
   toastTimer = setTimeout(() => { t.hidden = true; }, err ? 5200 : 3200);
 }
 
-let confirmResolve = null;
-function confirmAsk(title, body) {
-  $("confirm-title").textContent = title;
-  $("confirm-body").textContent = body;
-  $("confirm-dialog").showModal();
+let confirmResolve: ((v: boolean) => void) | null = null;
+function confirmAsk(title: string, body: string): Promise<boolean> {
+  $("confirm-title")!.textContent = title;
+  $("confirm-body")!.textContent = body;
+  $<HTMLDialogElement>("confirm-dialog")!.showModal();
   return new Promise((res) => { confirmResolve = res; });
 }
 
 // ---- CSV import -------------------------------------------------------------------
-function parseCsvText(text) {
+function parseCsvText(text: string): Record<string, string>[] {
   const t = String(text || "").replace(/^\uFEFF/, "");
-  const lines = [];
+  const lines: string[] = [];
   let row = "", inQ = false;
   for (let i = 0; i < t.length; i++) {
-    const ch = t[i];
+    const ch = t[i]!;
     if (ch === '"') {
       row += ch;
       if (inQ && t[i + 1] === '"') { row += ch; i++; }
@@ -1494,10 +1655,10 @@ function parseCsvText(text) {
     } else if (ch !== "\r" || inQ) row += ch;
   }
   if (row) lines.push(row);
-  const split = (l) => {
-    const out = []; let f = "", q = false;
+  const split = (l: string): string[] => {
+    const out: string[] = []; let f = "", q = false;
     for (let i = 0; i < l.length; i++) {
-      const ch = l[i];
+      const ch = l[i]!;
       if (q) {
         if (ch === '"' && l[i + 1] === '"') { f += '"'; i++; }
         else if (ch === '"') q = false;
@@ -1510,16 +1671,16 @@ function parseCsvText(text) {
     return out.map((s) => s.trim());
   };
   if (!lines.length) return [];
-  const header = split(lines[0]);
+  const header = split(lines[0]!);
   return lines.slice(1).filter((l) => l.trim() !== "").map((l) => {
     const cells = split(l);
-    const o = {};
+    const o: Record<string, string> = {};
     header.forEach((h, i) => { if (h) o[h] = cells[i] ?? ""; });
     return o;
   });
 }
 
-const HEADER_MAP = {
+const HEADER_MAP: Record<string, readonly string[]> = {
   name: ["name", "lead", "targetname", "namebusiness", "fullname", "client", "contactname"],
   business: ["business", "businessname", "company", "companyname", "shopname", "brand"],
   phone: ["phone", "phonewhatsapp", "whatsapp", "whatsappphone", "mobile", "contact", "phonenumber", "phone1"],
@@ -1542,10 +1703,10 @@ const HEADER_MAP = {
   nextFollowUp: ["nextfollowup", "followup", "followupdate", "nextfollowupdate", "nexttouch"],
   lastContact: ["lastcontact", "lastcontacted", "lasttouch"],
 };
-const HEADER_LOOKUP = {};
+const HEADER_LOOKUP: Record<string, string> = {};
 for (const [field, names] of Object.entries(HEADER_MAP)) for (const n of names) HEADER_LOOKUP[n] = field;
 
-function normImportStage(s) {
+function normImportStage(s: unknown): LeadStage {
   const v = String(s || "").toLowerCase();
   for (const st of STAGES) if (v.includes(st.id) || v.includes(st.label.toLowerCase())) return st.id;
   if (/built/.test(v)) return "built";
@@ -1555,7 +1716,7 @@ function normImportStage(s) {
   if (/lost|dead/.test(v)) return "lost";
   return "new";
 }
-function normImportPriority(s) {
+function normImportPriority(s: unknown): LeadPriority {
   const v = String(s || "").toLowerCase();
   if (/^hig|highest|^1$/.test(v)) return "high";
   if (/^low|^3$/.test(v)) return "low";
@@ -1563,27 +1724,28 @@ function normImportPriority(s) {
 }
 
 // keep imported values inside the API schema (enums, ints, ISO dates, maxes)
-const FIELD_MAX = { name: 140, business: 140, profession: 120, city: 120, rating: 8, phone: 24, instagram: 300, website: 300, facebook: 300, linkedin: 300, practo: 300, email: 160, digitalGap: 200, pitch: 500, notes: 4000, source: 120 };
-function sanitizeRow(r) {
-  const out = {};
+const FIELD_MAX: Record<string, number> = { name: 140, business: 140, profession: 120, city: 120, rating: 8, phone: 24, instagram: 300, website: 300, facebook: 300, linkedin: 300, practo: 300, email: 160, digitalGap: 200, pitch: 500, notes: 4000, source: 120 };
+function sanitizeRow(r: Record<string, string>): Record<string, string | number> {
+  const out: Record<string, string | number> = {};
   for (const [k, v0] of Object.entries(r)) {
-    let v = v0;
+    let v: string | number = v0;
     if (k === "stage") v = normImportStage(v);
     else if (k === "priority") v = normImportPriority(v);
     else if (k === "value") v = Math.min(2000000000, Math.max(0, Math.round(parseFloat(String(v).replace(/[^0-9.]/g, "")) || 0)));
     else if ((k === "nextFollowUp" || k === "lastContact")) {
       const m = String(v).match(/(\d{4})-(\d{2})-(\d{2})/);
       if (!m) continue;
-      v = m[0];
+      v = m[0]!;
     } else v = String(v);
     if (v === "" || v === undefined) continue;
-    out[k] = FIELD_MAX[k] ? String(v).slice(0, FIELD_MAX[k]) : v;
+    const max = FIELD_MAX[k];
+    out[k] = max ? String(v).slice(0, max) : v;
   }
   return out;
 }
 
-function mapRow(obj) {
-  const out = {};
+function mapRow(obj: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
   for (const [h, v] of Object.entries(obj)) {
     const field = HEADER_LOOKUP[h.toLowerCase().replace(/[^a-z0-9]/g, "")];
     if (field && v !== undefined && String(v).trim() !== "") out[field] = String(v).trim();
@@ -1591,32 +1753,35 @@ function mapRow(obj) {
   return out;
 }
 
-let importPlan = null;
-function planImport(text) {
+type ImportPlanItem =
+  | { kind: "enrich"; lead: LeadRow; patch: Record<string, string | number>; row: Record<string, string | number> }
+  | { kind: "create"; row: Record<string, string | number> };
+let importPlan: ImportPlanItem[] | null = null;
+function planImport(text: string): void {
   importPlan = null;
-  const box = $("import-preview");
-  const go = $("import-go");
+  const box = $("import-preview")!;
+  const go = $<HTMLButtonElement>("import-go")!;
   if (!text.trim()) { box.replaceChildren(); go.disabled = true; return; }
-  let rows;
-  try { rows = parseCsvText(text); } catch (e) { rows = []; }
+  let rows: Record<string, string>[];
+  try { rows = parseCsvText(text); } catch { rows = []; }
   const mapped = rows.map(mapRow).filter((r) => r.name || r.phone);
   if (!mapped.length) {
     box.replaceChildren(el("div", "pv-line pv-skip", "No usable rows — the first line must be a header (name, phone, …)."));
     go.disabled = true;
     return;
   }
-  const byPhone = new Map(), byName = new Map();
+  const byPhone = new Map<string, LeadRow>(), byName = new Map<string, LeadRow>();
   for (const l of state.leads.values()) {
     const p = phone10(l.phone); if (p) byPhone.set(p, l);
     const n = nameKey(l.name); if (n) byName.set(n, l);
   }
-  const plan = [];
+  const plan: ImportPlanItem[] = [];
   for (const raw of mapped) {
     const r = sanitizeRow(raw);
-    const p = phone10(r.phone);
+    const p = phone10(String(r.phone ?? ""));
     const hit = (p && byPhone.get(p)) || byName.get(nameKey(r.name));
     if (hit) {
-      const fill = {};
+      const fill: Record<string, string | number> = {};
       for (const [k, v] of Object.entries(r)) if (v && !hit[k]) fill[k] = v;
       plan.push({ kind: "enrich", lead: hit, patch: fill, row: r });
     } else {
@@ -1638,7 +1803,7 @@ function planImport(text) {
   plan.slice(0, 12).forEach((x) => {
     sample.appendChild(el("div", "",
       (x.kind === "create" ? "+ new: " : "↺ " + (Object.keys(x.patch).length ? "enrich: " : "skip: "))
-      + (x.row.name || x.row.phone || "(no name)")));
+      + String(x.row.name || x.row.phone || "(no name)")));
   });
   box.appendChild(sample);
   importPlan = plan;
@@ -1646,14 +1811,14 @@ function planImport(text) {
   go.textContent = "Import " + creates + " new" + (enrich ? " · enrich " + enrich : "");
 }
 
-async function runImport() {
+async function runImport(): Promise<void> {
   if (!importPlan) return;
-  const go = $("import-go");
+  const go = $<HTMLButtonElement>("import-go")!;
   go.disabled = true;
   let made = 0, enriched = 0, failed = 0;
   const total = importPlan.length;
   for (let i = 0; i < importPlan.length; i++) {
-    const x = importPlan[i];
+    const x = importPlan[i]!;
     go.textContent = "Importing " + (i + 1) + "/" + total + "…";
     try {
       if (x.kind === "create") {
@@ -1664,7 +1829,7 @@ async function runImport() {
           body: JSON.stringify({ source: "csv import", ...x.row }),
         });
         if (!r.ok) throw new Error("HTTP " + r.status);
-        const { id } = await r.json();
+        const { id } = (await r.json()) as { id: string };
         state.leads.set(id, { id, stage: "new", priority: "normal", source: "csv import", ...x.row });
         made++;
       } else if (Object.keys(x.patch).length) {
@@ -1673,20 +1838,20 @@ async function runImport() {
         Object.assign(x.lead, x.patch);
         enriched++;
       }
-    } catch (e) { failed++; }
+    } catch { failed++; }
   }
   store(CACHE_KEY, { ts: Date.now(), leads: [...state.leads.values()] });
   renderAll();
-  $("import-dialog").close();
+  $<HTMLDialogElement>("import-dialog")!.close();
   importPlan = null;
   toast("Imported " + made + " new · enriched " + enriched + (failed ? " · " + failed + " failed" : ""), failed > 0);
 }
 
 // ---- export -------------------------------------------------------------------------
-function exportCsv() {
+function exportCsv(): void {
   const rows = visibleLeads();
   const cols = ["name", "business", "profession", "city", "phone", "instagram", "website", "linkedin", "practo", "email", "facebook", "rating", "digitalGap", "pitch", "stage", "priority", "value", "nextFollowUp", "lastContact", "notes", "source"];
-  const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const q = (v: unknown): string => '"' + String(v ?? "").replace(/"/g, '""') + '"';
   const lines = [cols.map(q).join(",")];
   for (const l of rows) lines.push(cols.map((c) => q(l[c])).join(","));
   const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
@@ -1699,7 +1864,7 @@ function exportCsv() {
 }
 
 // ---- new lead -------------------------------------------------------------------------
-async function newLead() {
+async function newLead(): Promise<void> {
   try {
     const r = await fetch(HOST + "/api/admin/crm/leads", {
       method: "POST",
@@ -1708,52 +1873,53 @@ async function newLead() {
       body: JSON.stringify({ name: "Untitled lead", stage: "new", priority: "normal", source: "manual" }),
     });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    const { id } = await r.json();
+    const { id } = (await r.json()) as { id: string };
     state.leads.set(id, { id, name: "Untitled lead", stage: "new", priority: "normal", source: "manual" });
     clearFilters();
     openDrawer(id);
     cursor = { id, colId: "lead" };
     renderTable();
     toast("Lead created — name it, stage it, work it.");
-  } catch (e) { toast("Could not create: " + e.message, true); }
+  } catch (e) { toast("Could not create: " + (e as Error).message, true); }
 }
 
 // ---- wiring ------------------------------------------------------------------------------
-$("crm-search").addEventListener("input", (e) => { state.f.q = e.target.value.trim(); state.shown = PAGE; renderAll(); });
-$("filter-stage").addEventListener("change", (e) => { state.f.stage = e.target.value; state.shown = PAGE; renderAll(); });
-$("filter-priority").addEventListener("change", (e) => { state.f.priority = e.target.value; state.shown = PAGE; renderAll(); });
-$("filter-city").addEventListener("change", (e) => { state.f.city = e.target.value; state.shown = PAGE; renderAll(); });
-$("filter-due").addEventListener("change", (e) => { state.f.due = e.target.checked; state.shown = PAGE; renderAll(); });
-$("crm-clear").addEventListener("click", clearFilters);
-$("view-table").addEventListener("click", () => setView("table"));
-$("view-pipeline").addEventListener("click", () => setView("pipeline"));
-function setView(v) {
+$<HTMLInputElement>("crm-search")!.addEventListener("input", (e) => { state.f.q = (e.target as HTMLInputElement).value.trim(); state.shown = PAGE; renderAll(); });
+$<HTMLSelectElement>("filter-stage")!.addEventListener("change", (e) => { state.f.stage = (e.target as HTMLSelectElement).value; state.shown = PAGE; renderAll(); });
+$<HTMLSelectElement>("filter-priority")!.addEventListener("change", (e) => { state.f.priority = (e.target as HTMLSelectElement).value; state.shown = PAGE; renderAll(); });
+$<HTMLSelectElement>("filter-city")!.addEventListener("change", (e) => { state.f.city = (e.target as HTMLSelectElement).value; state.shown = PAGE; renderAll(); });
+$<HTMLInputElement>("filter-due")!.addEventListener("change", (e) => { state.f.due = (e.target as HTMLInputElement).checked; state.shown = PAGE; renderAll(); });
+$("crm-clear")!.addEventListener("click", clearFilters);
+$("view-table")!.addEventListener("click", () => setView("table"));
+$("view-pipeline")!.addEventListener("click", () => setView("pipeline"));
+function setView(v: "table" | "pipeline"): void {
   state.view = v;
-  $("view-table").classList.toggle("is-active", v === "table");
-  $("view-pipeline").classList.toggle("is-active", v === "pipeline");
-  $("view-table").setAttribute("aria-selected", String(v === "table"));
-  $("view-pipeline").setAttribute("aria-selected", String(v === "pipeline"));
+  $("view-table")!.classList.toggle("is-active", v === "table");
+  $("view-pipeline")!.classList.toggle("is-active", v === "pipeline");
+  $("view-table")!.setAttribute("aria-selected", String(v === "table"));
+  $("view-pipeline")!.setAttribute("aria-selected", String(v === "pipeline"));
   renderAll();
 }
-$("load-more").addEventListener("click", () => { state.shown += PAGE; renderTable(); });
-let resizeTimer = 0;
+$("load-more")!.addEventListener("click", () => { state.shown += PAGE; renderTable(); });
+let resizeTimer: Timer = 0;
 window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (state.admin && state.view === "table") renderTable(); }, 150); });
-$("btn-columns").addEventListener("click", (e) => { e.stopPropagation(); togglePanel(); });
-$("btn-density").addEventListener("click", toggleDensity);
-$("btn-export").addEventListener("click", exportCsv);
-$("btn-new").addEventListener("click", newLead);
-$("btn-import").addEventListener("click", () => { planImport($("import-text").value); $("import-dialog").showModal(); });
-$("import-file").addEventListener("change", async (e) => {
-  const f = e.target.files && e.target.files[0];
+$("btn-columns")!.addEventListener("click", (e) => { e.stopPropagation(); togglePanel(); });
+$("btn-density")!.addEventListener("click", toggleDensity);
+$("btn-export")!.addEventListener("click", exportCsv);
+$("btn-new")!.addEventListener("click", newLead);
+$("btn-import")!.addEventListener("click", () => { planImport($<HTMLTextAreaElement>("import-text")!.value); $<HTMLDialogElement>("import-dialog")!.showModal(); });
+$("import-file")!.addEventListener("change", async (e) => {
+  const t = e.target as HTMLInputElement;
+  const f = t.files && t.files[0];
   if (!f) return;
-  $("import-text").value = await f.text();
-  planImport($("import-text").value);
+  $<HTMLTextAreaElement>("import-text")!.value = await f.text();
+  planImport($<HTMLTextAreaElement>("import-text")!.value);
 });
-$("import-text").addEventListener("input", (e) => planImport(e.target.value));
-$("import-go").addEventListener("click", runImport);
-$("import-close").addEventListener("click", () => $("import-dialog").close());
-$("confirm-yes").addEventListener("click", () => { $("confirm-dialog").close(); if (confirmResolve) confirmResolve(true); });
-$("confirm-no").addEventListener("click", () => { $("confirm-dialog").close(); if (confirmResolve) confirmResolve(false); });
-$("confirm-dialog").addEventListener("close", () => { if (confirmResolve) { confirmResolve(false); confirmResolve = null; } });
+$<HTMLTextAreaElement>("import-text")!.addEventListener("input", (e) => planImport((e.target as HTMLTextAreaElement).value));
+$("import-go")!.addEventListener("click", runImport);
+$("import-close")!.addEventListener("click", () => $<HTMLDialogElement>("import-dialog")!.close());
+$("confirm-yes")!.addEventListener("click", () => { $<HTMLDialogElement>("confirm-dialog")!.close(); if (confirmResolve) confirmResolve(true); });
+$("confirm-no")!.addEventListener("click", () => { $<HTMLDialogElement>("confirm-dialog")!.close(); if (confirmResolve) confirmResolve(false); });
+$<HTMLDialogElement>("confirm-dialog")!.addEventListener("close", () => { if (confirmResolve) { confirmResolve(false); confirmResolve = null; } });
 
 window.NN_AUTH.onAuth(() => load());
