@@ -11,21 +11,26 @@
 // one by filling only its empty fields. So the GMap harvest can attach pitch
 // strategy to a lead the master list already owns, and vice versa.
 //
-// Stage enum (the sales pipeline): new → contacted → warm → negotiating →
-// built → paying | lost. Priority enum: high | normal | low.
+// Stage + priority enums come from shared/enums.ts (Phase 3: the compiler and
+// the worker now share ONE vocabulary). TypeScript since Phase 3 (2026-10-02);
+// output proven content-identical to the .mjs original (reports/015).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LEAD_STAGE_RANK, type LeadStage } from "../shared/enums.ts";
+import { LEAD_PRIORITIES, type LeadPriority } from "../shared/models/lead.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-function parseCsv(path) {
+type Cell = Record<string, string>;
+
+function parseCsv(path: string): Cell[] {
   const text = readFileSync(path, "utf8").replace(/^\uFEFF/, "");
   // Pass 1 assembles physical lines, PRESERVING quote chars — quotes toggle
   // inQ only to decide whether a newline is a row break. Stripping them here
   // (the old bug) left quoted commas naked to the splitter and shifted fields
   // ("Greater Kailash 1, New Delhi (recovered)" → city + phone garbage).
-  const lines = [];
+  const lines: string[] = [];
   let row = "", inQ = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
@@ -39,8 +44,8 @@ function parseCsv(path) {
     } else if (ch !== "\r" || inQ) row += ch;
   }
   if (row) lines.push(row);
-  const split = (l) => {
-    const out = []; let f = "", q = false;
+  const split = (l: string): string[] => {
+    const out: string[] = []; let f = "", q = false;
     for (let i = 0; i < l.length; i++) {
       const ch = l[i];
       if (q) {
@@ -54,34 +59,34 @@ function parseCsv(path) {
     out.push(f);
     return out.map((s) => s.trim());
   };
-  const header = split(lines[0]);
+  const header = split(lines[0] ?? "");
   return lines.slice(1).filter(Boolean).map((l) => {
     const cells = split(l);
-    const o = {};
+    const o: Cell = {};
     header.forEach((h, i) => (o[h] = cells[i] ?? ""));
     return o;
   });
 }
 
-const clean = (s) => (s ?? "")
+const clean = (s: unknown) => (s ?? "")
   .toString()
   .replace(/&#x27;|&#39;/g, "'")
   .replace(/&quot;/g, '"')
   .replace(/&amp;/g, "&")
   .replace(/\s+/g, " ")
   .trim();
-const junk = (s) => (!s || /^%s/.test(s) ? "" : s); // spreadsheet artifacts like "%s1.00"
-const digits = (s) => clean(s).replace(/[^0-9]/g, "");
-const normPhone = (s) => {
+const junk = (s: unknown) => (!s || /^%s/.test(String(s)) ? "" : String(s)); // spreadsheet artifacts like "%s1.00"
+const digits = (s: unknown) => clean(s).replace(/[^0-9]/g, "");
+const normPhone = (s: unknown) => {
   const d = digits(s);
   if (!d) return "";
   if (d.length === 10) return "91" + d;
   return d;
 };
-const key = (s) => clean(s).toLowerCase().replace(/[^a-z]/g, "");
+const key = (s: unknown) => clean(s).toLowerCase().replace(/[^a-z]/g, "");
 
-// stage normalization — old CRM free-text → the pipeline enum
-function normStage(raw, built) {
+// stage normalization — old CRM free-text → the pipeline enum (typed)
+function normStage(raw: unknown, built: boolean): LeadStage {
   const s = clean(raw).toLowerCase();
   if (built) return "built";
   if (/pay/.test(s)) return "paying";
@@ -91,24 +96,36 @@ function normStage(raw, built) {
   if (/contact|pitch|reach|messag|sent/.test(s)) return "contacted";
   return "new";
 }
-function normPriority(raw) {
+function normPriority(raw: unknown): LeadPriority {
   const s = clean(raw).toLowerCase();
   if (/^(high|higgest|highest|1)$/.test(s)) return "high";
   if (/^low|3$/.test(s)) return "low";
   return "normal";
 }
 
-const idOf = (name, phone) => {
+const idOf = (name: unknown, phone: unknown) => {
   let h = 5381;
-  const s = (name + "|" + phone).toLowerCase();
+  const s = (String(name) + "|" + String(phone)).toLowerCase();
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
   return "L" + h.toString(36);
 };
 
+interface LeadRow {
+  id: string;
+  name: string;
+  stage: LeadStage;
+  priority: LeadPriority;
+  source: string;
+  notes: string;
+  phone: string;
+  website: string;
+  [field: string]: unknown;
+}
+
 // ---- the ocean: dedupe + enrichment -------------------------------------
-const leads = [];
-const byPhone = new Map(); // 10-digit → lead
-const byName = new Map();  // name key → lead
+const leads: LeadRow[] = [];
+const byPhone = new Map<string, LeadRow>(); // 10-digit → lead
+const byName = new Map<string, LeadRow>();  // name key → lead
 const EMPTY = {
   business: "", profession: "", city: "", rating: "", phone: "", instagram: "",
   website: "", facebook: "", linkedin: "", practo: "", email: "", digitalGap: "", pitch: "", notes: "",
@@ -116,9 +133,9 @@ const EMPTY = {
 
 // defense in depth: a phone that isn't digits is a parse shift — refuse it,
 // keep the text as a note so nothing is silently lost.
-const safePhone = (s) => (/^[0-9+ ]+$/.test(clean(s)) ? clean(s) : "");
+const safePhone = (s: unknown) => (/^[0-9+ ]+$/.test(clean(s)) ? clean(s) : "");
 
-function absorb(l) {
+function absorb(l: Record<string, unknown>): LeadRow {
   if (l.phone && !safePhone(l.phone)) {
     if (l.phone) l.notes = [l.notes, "unparsed phone text: " + l.phone].filter(Boolean).join(" · ");
     l.phone = "";
@@ -129,7 +146,7 @@ function absorb(l) {
   if (hit) {
     // capture the phone BEFORE the fill loop — the fill would set hit.phone
     // first and the !hit.phone guard would then never fire (self-clobber)
-    const incomingPhone = l.phone && !hit.phone ? l.phone : "";
+    const incomingPhone = l.phone && !hit.phone ? l.phone as string : "";
     for (const [f, v] of Object.entries(l)) {
       if (f === "id" || f === "stage" || f === "priority" || f === "source") continue;
       if (v && !hit[f]) hit[f] = v;
@@ -140,7 +157,7 @@ function absorb(l) {
     }
     return hit;
   }
-  const lead = { id: idOf(l.name, normPhone(l.phone)), ...EMPTY, ...l };
+  const lead = { id: idOf(l.name, normPhone(l.phone)), ...EMPTY, ...l } as LeadRow;
   leads.push(lead);
   byName.set(key(lead.name), lead);
   const np = normPhone(lead.phone).slice(-10);
@@ -152,21 +169,23 @@ function absorb(l) {
 // Their phone lives in the product itself: every site displays the
 // practitioner's own WhatsApp (gate-verified content). Read it from our
 // own built HTML via the canonical sub→folder map — never invent numbers.
-const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8"));
-const { SITES: SUB_TO_FOLDER } = await import("file://" + join(root, "roster", "site-map.js"));
-const sitePhone = (sub) => {
+const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8")) as {
+  therapists: { name: string; specialty?: string; tagline?: string; sub: string }[];
+};
+const { SITES: SUB_TO_FOLDER } = await import("file://" + join(root, "roster", "site-map.js")) as { SITES: Record<string, string> };
+const sitePhone = (sub: string) => {
   const folder = SUB_TO_FOLDER[sub];
   const file = folder && join(root, "public", "therapists", folder, "index.html");
   if (!file || !existsSync(file)) return "";
   const m = readFileSync(file, "utf8").match(/wa\.me\/(\d{10,13})/);
   if (!m) return "";
-  const d = m[1];
+  const d = m[1] ?? "";
   return d.length === 12 && d.startsWith("91") ? d.slice(2) : d;
 };
 for (const t of roster.therapists) {
   absorb({
     name: t.name, profession: t.specialty || "Psychologist",
-    city: junk((t.specialty || "").split("·").pop().trim()),
+    city: junk((t.specialty || "").split("·").pop()?.trim()),
     phone: sitePhone(t.sub),
     website: "https://" + t.sub + ".nanonetes.com",
     source: "roster (platform)", stage: "built", priority: "high",
@@ -178,9 +197,11 @@ for (const t of roster.therapists) {
 // Their phones live in sales/aside-pitches/LEAD-MAP.md (slug-keyed, researched
 // during the pitch wave) — joined here by slug, because the manifests never
 // carried contact data and 19 built sites sat phoneless for no reason.
-const asideDoc = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8"));
+const asideDoc = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8")) as {
+  sites?: { slug: string; name?: string; profession?: string; city?: string }[];
+};
 const leadMapRows = (() => {
-  const map = new Map();
+  const map = new Map<string, { slug: string; business: string; phone: string; city: string; instagram: string; digitalGap: string }>();
   let inTable = false;
   for (const raw of readFileSync(join(root, "..", "sales", "aside-pitches", "LEAD-MAP.md"), "utf8").split("\n")) {
     const line = raw.trim();
@@ -188,13 +209,13 @@ const leadMapRows = (() => {
     if (!inTable || !line.startsWith("|")) continue;
     const cells = line.split("|").map((c) => c.trim());
     if (cells.length < 7 || cells[1] === "slug" || /^-+$/.test(cells[1] || "-")) continue;
-    const dash = (v) => (v === "—" || v === "-" ? "" : v);
-    map.set(cells[1], { slug: cells[1], business: dash(cells[2]), phone: dash(cells[3]), city: dash(cells[4]), instagram: dash(cells[5]), digitalGap: dash(cells[6]) });
+    const dash = (v: string | undefined) => (v === "—" || v === "-" ? "" : v ?? "");
+    map.set(cells[1] ?? "", { slug: cells[1] ?? "", business: dash(cells[2]), phone: dash(cells[3]), city: dash(cells[4]), instagram: dash(cells[5]), digitalGap: dash(cells[6]) });
   }
   return map;
 })();
 for (const a of asideDoc.sites || []) {
-  const lm = leadMapRows.get(a.slug) || {};
+  const lm = leadMapRows.get(a.slug) || { slug: a.slug, business: "", phone: "", city: "", instagram: "", digitalGap: "" };
   absorb({
     name: clean(lm.business || a.name || a.slug).replace(/-/g, " "), profession: a.profession || "Non-psych (aside)",
     city: junk(lm.city || a.city || ""), phone: lm.phone || "",
@@ -259,8 +280,8 @@ for (const r of parseCsv(join(root, "data", "with-instagram-leads.csv"))) {
 // phone/name and fills what earlier sources lack; column 6 is spreadsheet-
 // mangled number soup and is deliberately ignored.
 const geminiText = readFileSync(join(root, "..", "gemini-export-2026-09-07.md"), "utf8");
-const parseCsvText = (text) => {
-  const lines = [];
+const parseCsvText = (text: string): Record<string, string>[] => {
+  const lines: string[] = [];
   let row = "", inQ = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
@@ -274,8 +295,8 @@ const parseCsvText = (text) => {
     } else if (ch !== "\r" || inQ) row += ch;
   }
   if (row) lines.push(row);
-  const split = (l) => {
-    const out = []; let f = "", q = false;
+  const split = (l: string): string[] => {
+    const out: string[] = []; let f = "", q = false;
     for (let i = 0; i < l.length; i++) {
       const ch = l[i];
       if (q) {
@@ -291,7 +312,7 @@ const parseCsvText = (text) => {
   };
   return lines.filter(Boolean).map((l) => {
     const cells = split(l);
-    const o = {};
+    const o: Record<string, string> = {};
     cells.forEach((c, i) => (o[i] = c));
     return o;
   });
@@ -317,7 +338,7 @@ for (const r of parseCsvText(geminiText)) {
 //      set is contained in the longer's (≥2 significant tokens, honorifics
 //      dropped) → same lead. Fills empties only; never overwrites.
 const HONORIFICS = new Set(["dr", "mr", "mrs", "ms", "md", "prof"]);
-const nameTokens = (name) =>
+const nameTokens = (name: unknown) =>
   new Set(
     clean(name)
       .toLowerCase()
@@ -325,15 +346,15 @@ const nameTokens = (name) =>
       .filter((t) => t.length >= 3 && !HONORIFICS.has(t))
   );
 const GARBAGE = ["&#x27;", "demonstration site", "pending confirmation", " - edit", "– edit"];
-const nameIsGarbage = (n) => GARBAGE.some((g) => clean(n).toLowerCase().includes(g));
-const hasNnSite = (l) => /nanonetes\.com/i.test(l.website || "");
+const nameIsGarbage = (n: unknown) => GARBAGE.some((g) => clean(n).toLowerCase().includes(g));
+const hasNnSite = (l: LeadRow) => /nanonetes\.com/i.test(l.website || "");
 
-const ALIASES = JSON.parse(readFileSync(join(root, "data", "lead-aliases.json"), "utf8"));
+const ALIASES = JSON.parse(readFileSync(join(root, "data", "lead-aliases.json"), "utf8")) as { pairs?: [string, string][] };
 
-function reconcile() {
+function reconcile(): void {
   const parent = new Map(leads.map((l) => [l.id, l.id])); // id → id (never mix id with index)
-  const find = (x) => (parent.get(x) === x ? x : (parent.set(x, find(parent.get(x))), parent.get(x)));
-  const union = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent.set(rb, ra); };
+  const find = (x: string): string => (parent.get(x) === x ? x : (parent.set(x, find(parent.get(x) as string)), parent.get(x) as string));
+  const union = (a: string, b: string) => { const ra = find(a), rb = find(b); if (ra !== rb) parent.set(rb, ra); };
 
   // a0. declared aliases (data/lead-aliases.json — reviewed pairs, not guesses)
   for (const [aName, bName] of ALIASES.pairs || []) {
@@ -346,12 +367,12 @@ function reconcile() {
   }
 
   // a. identical nanonetes website
-  const bySite = new Map();
+  const bySite = new Map<string, LeadRow>();
   for (const l of leads) {
     if (!hasNnSite(l)) continue;
     const k = l.website.replace(/\/+$/, "").toLowerCase();
     if (bySite.has(k)) {
-      const first = bySite.get(k);
+      const first = bySite.get(k) as LeadRow;
       if (process.env.NN_DEBUG) console.log("  same-site:", first.name, "<->", l.name);
       union(first.id, l.id);
     } else bySite.set(k, l);
@@ -376,18 +397,18 @@ function reconcile() {
     }
   }
 
-  const groups = new Map();
+  const groups = new Map<string, LeadRow[]>();
   for (const l of leads) {
     const r = find(l.id);
     if (!groups.has(r)) groups.set(r, []);
-    groups.get(r).push(l);
+    groups.get(r)?.push(l);
   }
-  const out = [];
+  const out: LeadRow[] = [];
   for (const group of groups.values()) {
     if (group.length === 1) { out.push(group[0]); continue; }
     // survivor: a clean-named row, preferring one that carries the site
     const sorted = group.slice().sort((x, y) => (nameIsGarbage(x.name) ? 1 : 0) - (nameIsGarbage(y.name) ? 1 : 0));
-    const survivor = sorted[0];
+    const survivor = sorted[0] as LeadRow;
     for (const twin of group) {
       if (twin === survivor) continue;
       for (const [f, v] of Object.entries(twin)) {
@@ -405,32 +426,31 @@ function reconcile() {
 }
 reconcile();
 
-const stageOrder = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 };
-const priOrder = { high: 0, normal: 1, low: 2 };
+// rank orders live in shared/enums.ts — one vocabulary, compiler and consumer
 leads.sort(
   (a, b) =>
-    (stageOrder[a.stage] ?? 9) - (stageOrder[b.stage] ?? 9) ||
-    (priOrder[a.priority] ?? 9) - (priOrder[b.priority] ?? 9) ||
+    (LEAD_STAGE_RANK[a.stage] ?? 9) - (LEAD_STAGE_RANK[b.stage] ?? 9) ||
+    (LEAD_PRIORITIES.indexOf(a.priority) - LEAD_PRIORITIES.indexOf(b.priority)) ||
     a.name.localeCompare(b.name)
 );
 
 // the no-duplicates gate (CEO: "no duplicates of course") — build fails loudly
 // if any two leads share a phone. Trust nothing; assert the invariant.
-const phoneSeen = new Map();
+const phoneSeen = new Map<string, LeadRow>();
 for (const l of leads) {
   const p = normPhone(l.phone).slice(-10);
   if (!p) continue;
-  if (phoneSeen.has(p)) throw new Error(`duplicate phone ${p}: "${l.name}" vs "${phoneSeen.get(p).name}"`);
+  if (phoneSeen.has(p)) throw new Error(`duplicate phone ${p}: "${l.name}" vs "${phoneSeen.get(p)?.name}"`);
   phoneSeen.set(p, l);
 }
 
 const summary = {
   total: leads.length,
-  byStage: leads.reduce((m, l) => ((m[l.stage] = (m[l.stage] || 0) + 1), m), {}),
-  byPriority: leads.reduce((m, l) => ((m[l.priority] = (m[l.priority] || 0) + 1), m), {}),
+  byStage: leads.reduce<Record<string, number>>((m, l) => ((m[l.stage] = (m[l.stage] || 0) + 1), m), {}),
+  byPriority: leads.reduce<Record<string, number>>((m, l) => ((m[l.priority] = (m[l.priority] || 0) + 1), m), {}),
 };
 
-const out = `// GENERATED by scripts/build-crm-data.mjs — do not edit by hand.
+const out = `// GENERATED by scripts/build-crm-data.ts — do not edit by hand.
 // Served ONLY through /api/admin/crm/leads (admin-claim gated). Never public.
 export const CRM_LEADS = ${JSON.stringify({ generatedAt: new Date().toISOString(), summary, leads }, null, 0)};
 `;

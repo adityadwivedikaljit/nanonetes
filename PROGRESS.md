@@ -1000,3 +1000,23 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   cast at that boundary, documented in-file.
 - Gates: check 32 files · lint · models 22/22 · worker 90/90 · feature-endpoints 28/28.
 - Report: workspace reports/014_kritika_70bdb49.md. NOT deployed.
+
+## 2026-10-02 — Phase 3b progress: CRM compiler landed + proven; control-plane risk retired; remainder documented (Kritika) — COMMITTED, NOT DEPLOYED
+
+- build-crm-data.ts LANDED (ca79bb4): normStage/normPriority return shared LeadStage/
+  LeadPriority; sort ranks from LEAD_STAGE_RANK — compiler + worker share one vocabulary.
+  PROVEN content-identical: 303→303 leads, byStage/byPriority deep-equal (excl. generatedAt
+  + generator comment). Committed ocean restored after the proof run.
+- control-plane deno-feasibility RETIRED: firebase-admin loads under Deno via
+  createRequire(workspace/tools-firebase/package.json) + `--node-modules-dir=manual`
+  (the repo's nodeModulesDir:"none" was the blocker; smoke-tested, not assumed).
+  Spawn formula for tests: deno run --node-modules-dir=manual --allow-read=/home/kaljit/dev/workspace
+  --allow-write=/home/kaljit/dev/workspace --allow-run --allow-env --allow-net=127.0.0.1:8788
+  scripts/control-plane.ts.
+- HONEST STOP: the plane port (control-plane.mjs 505 + control-plane-lib.mjs 812) is
+  all-or-nothing with its test spawn flips — it did not fit this session's remaining runway,
+  and a half-port would violate the no-fake-completion law. Remaining for Phase 3c:
+  control-plane(+lib) port + spawn flips; seed-bots/add-therapist/attach-domains/
+  section-audit/aside-build; tools-firebase + browser/cdp; then the Phase 6 sweep owns
+  the .mjs test runners.
+- Gates at close: check · lint · models 22/22 · worker 90/90 (all green; tree clean).
