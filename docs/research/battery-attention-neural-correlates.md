@@ -150,5 +150,5 @@ image the user.
 
 ---
 
-*Compiled 2026-10-01 by Alexandria (CTA session) for Aditya — every link fetched
+*Compiled 2026-10-01 by designer (CEO site round; named Alexandria at the time — CEO naming ruling 2026-10-02) for Aditya — every link fetched
 and title-verified same day. Next section on request: Working memory & speed.*
