@@ -25,14 +25,14 @@ const now = () => Math.floor(Date.now() / 1000);
 
 test("migration applies cleanly; all seven tables + indexes exist", () => {
   const db = freshDb();
-  const tables = db
+  const tables = (db
     .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")
-    .all()
+    .all() as { name: string }[]) // the SELECT names the name column
     .map((r) => r.name);
   for (const t of ["users", "profiles", "results", "shares", "appointments", "forms", "form_responses"]) {
     assert.ok(tables.includes(t), `missing table ${t}`);
   }
-  const indexes = db.prepare("SELECT name FROM sqlite_master WHERE type='index'").all().map((r) => r.name);
+  const indexes = (db.prepare("SELECT name FROM sqlite_master WHERE type='index'").all() as { name: string }[]).map((r) => r.name); // the SELECT names the name column
   assert.ok(indexes.includes("idx_results_user_created"));
   assert.ok(indexes.includes("idx_shares_result"));
 });
@@ -56,7 +56,7 @@ test("representative flow inserts across all seven tables", () => {
     .run("f1", "u1", "Intake", JSON.stringify({ fields: [] }), t, t);
   db.prepare("INSERT INTO form_responses (id, form_id, patient_ref, payload, submitted_at) VALUES (?,?,?,?,?)")
     .run("fr1", "f1", "tok-abc", JSON.stringify({ q1: "yes" }), t);
-  const count = db.prepare("SELECT COUNT(*) c FROM form_responses").get();
+  const count = db.prepare("SELECT COUNT(*) c FROM form_responses").get() as { c: number }; // COUNT(*) always yields c
   assert.equal(count.c, 1);
 });
 
@@ -102,6 +102,6 @@ test("results timeline query pattern works (user's results newest-first)", () =>
   ins.run("r3", "u2", "stroop", "{}", t - 200);
   const rows = db.prepare(
     "SELECT id FROM results WHERE user_id=? ORDER BY created_at DESC"
-  ).all("u1");
+  ).all("u1") as { id: string }[]; // the SELECT names the id column
   assert.deepEqual(rows.map((r) => r.id), ["r2", "r1"]);
 });

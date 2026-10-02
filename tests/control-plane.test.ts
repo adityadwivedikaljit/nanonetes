@@ -8,9 +8,12 @@ import {
   fixAnchorsAfterRemoval, undoAnchorFixes, FEATURE_KEYS,
   applyEmbed, removeEmbed, embedsOnPage, sectionInnerEnd,
   validateEmbedOp, buildEmbedBlock, syncEmbedRuntime,
+  // types for the test fixtures (faithful typing — no behavior change)
+  type ContactConfig, type FeatureConfig, type EmbedCatalog,
+  type FeatureRemovalRecord, type RemovedElementInfo,
 } from "../scripts/lib/control-plane-lib.ts";
 
-const BASE = {
+const BASE: ContactConfig = {
   _doc: "keep me",
   testMode: false,
   testWhatsapp: "919236180780",
@@ -19,17 +22,17 @@ const BASE = {
 
 test("flip: per-site test mode sets an override, globals untouched", () => {
   const next = flipContact(BASE, { mode: "test", site: "anjali-gupta" });
-  assert.equal(next.sites["anjali-gupta"].testMode, true);
+  assert.equal(next.sites!["anjali-gupta"]!.testMode, true); // flip just wrote this key
   assert.equal(next.testMode, false, "global stays dormant");
   assert.equal(next._doc, "keep me", "doc key preserved");
-  assert.equal(BASE.sites["anjali-gupta"], undefined, "input not mutated");
+  assert.equal(BASE.sites!["anjali-gupta"], undefined, "input not mutated");
 });
 
 test("flip: per-site dormant removes only that override", () => {
   const withTwo = { ...BASE, sites: { a: { testMode: true }, b: { testMode: true } } };
   const next = flipContact(withTwo, { mode: "dormant", site: "a" });
-  assert.equal(next.sites.a, undefined);
-  assert.equal(next.sites.b.testMode, true, "other override survives");
+  assert.equal(next.sites!.a, undefined);
+  assert.equal(next.sites!.b!.testMode, true, "other override survives"); // b survived the removal
 });
 
 test("flip: dormant-all clears global and every override", () => {
@@ -44,7 +47,7 @@ test("flip: global test mode is refused by design (real numbers stay one click a
 });
 
 test("flip: unknown modes and missing site throw", () => {
-  assert.throws(() => flipContact(BASE, { mode: "banana" }));
+  assert.throws(() => flipContact(BASE, { mode: "banana" as unknown as "test" | "dormant" })); // deliberately invalid input — the throw is the assertion
   assert.throws(() => flipContact(BASE, { mode: "test", site: undefined }));
 });
 
@@ -60,45 +63,47 @@ test("edit validation: good page passes", () => {
   assert.equal(validateEdit(GOOD), null);
 });
 
+// assert.match demands a string — these validate* calls return the problem string by contract (null is the accept case)
 test("edit validation rejects: short, truncated, template tokens, non-text", () => {
-  assert.match(validateEdit("<p>tiny</p>"), /too short/);
-  assert.match(validateEdit(OPEN), /not closed/);
-  assert.match(validateEdit(GOOD.replace("</body>", "@@V@@</body>")), /@@V@@/);
-  assert.match(validateEdit(GOOD.replace("<!DOCTYPE html>", "")), /DOCTYPE/);
-  assert.match(validateEdit(12345), /must be text/);
-  assert.match(validateEdit("x".repeat(700_000)), /too large/);
+  assert.match(validateEdit("<p>tiny</p>") as string, /too short/);
+  assert.match(validateEdit(OPEN) as string, /not closed/);
+  assert.match(validateEdit(GOOD.replace("</body>", "@@V@@</body>")) as string, /@@V@@/);
+  assert.match(validateEdit(GOOD.replace("<!DOCTYPE html>", "")) as string, /DOCTYPE/);
+  assert.match(validateEdit(12345) as string, /must be text/);
+  assert.match(validateEdit("x".repeat(700_000)) as string, /too large/);
 });
 
 // =============================================================================
 // B6 — Feature switchboard (pure helpers)
 // =============================================================================
 
-const FBASE = {
+const FBASE: FeatureConfig = {
   _doc: "keep me",
+  // `as` — the real roster/features.json carries _doc keys the narrow flag-value type doesn't name
   features: {
     booking: { enabled: true, _doc: "b" },
     faq: { enabled: true, _doc: "f" },
     testimonialsSlot: { enabled: false, _doc: "t" },
-  },
+  } as FeatureConfig["features"],
   sites: {},
 };
 
 test("setFeatureFlag: site override written when value differs from global", () => {
   const next = setFeatureFlag(FBASE, { feature: "faq", value: false, site: "anjali-gupta" });
-  assert.equal(next.sites["anjali-gupta"].faq, false);
-  assert.equal(next.features.faq.enabled, true, "global untouched");
-  assert.equal(FBASE.sites["anjali-gupta"], undefined, "input not mutated");
+  assert.equal(next.sites!["anjali-gupta"]!.faq, false); // override just written
+  assert.equal(next.features!.faq!.enabled, true, "global untouched"); // faq is a FEATURE_KEYS member
+  assert.equal(FBASE.sites!["anjali-gupta"], undefined, "input not mutated");
 });
 
 test("setFeatureFlag: override removed when value equals global default (config stays minimal)", () => {
   const withOverride = { ...FBASE, sites: { a: { faq: false } } };
   const next = setFeatureFlag(withOverride, { feature: "faq", value: true, site: "a" });
-  assert.equal(next.sites.a, undefined, "override cleared");
+  assert.equal(next.sites!.a, undefined, "override cleared");
 });
 
 test("setFeatureFlag: global flip sets the default and clears nothing per-site", () => {
   const next = setFeatureFlag(FBASE, { feature: "testimonialsSlot", value: true });
-  assert.equal(next.features.testimonialsSlot.enabled, true);
+  assert.equal(next.features!.testimonialsSlot!.enabled, true); // FEATURE_KEYS member
   assert.deepEqual(next.sites, {});
 });
 
@@ -110,17 +115,17 @@ test("setFeatureFlag: unknown feature / non-boolean value throw", () => {
 test("effectiveFlags: site beats global; missing keys default true", () => {
   const cfg = { features: { booking: { enabled: true }, faq: { enabled: true } }, sites: { s: { booking: false } } };
   const f = effectiveFlags(cfg, "s");
-  assert.equal(f.booking.enabled, false);
-  assert.equal(f.booking.source, "site");
-  assert.equal(f.faq.enabled, true);
-  assert.equal(f.faq.source, "global");
-  assert.equal(f.testimonialsSlot.enabled, true, "unlisted feature defaults enabled");
+  assert.equal(f.booking!.enabled, false); // every FEATURE_KEYS member gets an entry
+  assert.equal(f.booking!.source, "site");
+  assert.equal(f.faq!.enabled, true);
+  assert.equal(f.faq!.source, "global");
+  assert.equal(f.testimonialsSlot!.enabled, true, "unlisted feature defaults enabled");
 });
 
 test("validateFeatureOp rejects: unknown feature, non-bool, empty site", () => {
-  assert.match(validateFeatureOp({ feature: "nope", value: true }), /Unknown feature/);
-  assert.match(validateFeatureOp({ feature: "faq", value: 1 }), /boolean/);
-  assert.match(validateFeatureOp({ feature: "faq", value: true, site: "" }), /slug/);
+  assert.match(validateFeatureOp({ feature: "nope", value: true }) as string, /Unknown feature/); // rejects return the problem string by contract
+  assert.match(validateFeatureOp({ feature: "faq", value: 1 }) as string, /boolean/);
+  assert.match(validateFeatureOp({ feature: "faq", value: true, site: "" }) as string, /slug/);
   assert.equal(validateFeatureOp({ feature: "faq", value: true }), null);
 });
 
@@ -156,15 +161,15 @@ test("matchers: booking finds form + cta + own tel, NEVER helplines", () => {
 test("matchers: crisisNote finds the card; faq finds the section and skips nested details", () => {
   const crisis = findFeatureTargets(PAGE, "crisisNote");
   assert.equal(crisis.length, 1);
-  assert.ok(PAGE.slice(crisis[0].start, crisis[0].end).includes("crisis-card"));
+  assert.ok(PAGE.slice(crisis[0]!.start, crisis[0]!.end).includes("crisis-card")); // length 1 asserted above
   const faq = findFeatureTargets(PAGE, "faq");
   assert.equal(faq.length, 1, "section matched; nested .faq-body/.details skipped");
-  assert.ok(PAGE.slice(faq[0].start, faq[0].end).includes('id="view-questions"'));
+  assert.ok(PAGE.slice(faq[0]!.start, faq[0]!.end).includes('id="view-questions"'));
 });
 
 test("remove → restore round trip is byte-identical (strict ===)", () => {
   let html = PAGE;
-  const records = [], removed = [];
+  const records: FeatureRemovalRecord[] = [], removed: RemovedElementInfo[] = [];
   for (const feature of ["faq", "booking"]) {
     let guard = 0;
     while (guard++ < 30) {
@@ -204,7 +209,7 @@ test("FEATURE_KEYS registry shape", () => {
 // B7 — Tool embeds (pure helpers)
 // =============================================================================
 
-const ECAT = {
+const ECAT: EmbedCatalog = {
   _doc: "catalog",
   tools: {
     "brain-atlas": { label: "Brain atlas (3D)", group: "Explore", src: "https://nanonetes.com/brain/?embed=1", height: "clamp(420px, 78svh, 860px)", sandbox: "allow-scripts allow-same-origin", _doc: "d" },
@@ -224,8 +229,8 @@ const NESTED_PAGE = `<!DOCTYPE html>
 <!--NN-CONTACT v1--><script>window.NN_CONTACT={};</script><!--/NN-CONTACT-->
 </body></html>`;
 
-const phq9Block = buildEmbedBlock(ECAT.tools["battery-phq9"], { tool: "battery-phq9", sectionId: "view-home" });
-const formBlock = (token) => buildEmbedBlock(ECAT.tools["form-link"], { tool: "form-link", sectionId: "view-questions", token });
+const phq9Block = buildEmbedBlock(ECAT.tools!["battery-phq9"]!, { tool: "battery-phq9", sectionId: "view-home" }); // catalog keys asserted by the tests below
+const formBlock = (token: string) => buildEmbedBlock(ECAT.tools!["form-link"]!, { tool: "form-link", sectionId: "view-questions", token });
 
 test("embeds: block is built from the catalog spec with escaped attributes", () => {
   assert.match(phq9Block, /^<!--NN-EMBED v1:battery-phq9@view-home-->/);
@@ -233,7 +238,7 @@ test("embeds: block is built from the catalog spec with escaped attributes", () 
   assert.match(phq9Block, /data-nn-src="https:\/\/nanonetes\.com\/battery\/#phq9"/);
   assert.match(phq9Block, /data-nn-height="clamp\(560px, 80svh, 780px\)"/);
   assert.match(phq9Block, /data-nn-sandbox="allow-scripts allow-same-origin"/);
-  const snarky = buildEmbedBlock({ ...ECAT.tools["battery-phq9"], label: 'He said "hi" & <left>' }, { tool: "battery-phq9", sectionId: "view-home" });
+  const snarky = buildEmbedBlock({ ...ECAT.tools!["battery-phq9"]!, label: 'He said "hi" & <left>' }, { tool: "battery-phq9", sectionId: "view-home" });
   assert.match(snarky, /data-nn-title="He said &quot;hi&quot; &amp; &lt;left&gt; · Nanonetes"/);
 });
 
@@ -253,12 +258,12 @@ test("embeds: apply lands at the END of the OUTER section, never inside a nested
 
 test("embeds: apply → remove is byte-identical (strict ===), with contact block and runtime in play", () => {
   const r1 = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
-  const r2 = syncEmbedRuntime(r1.html, "/*runtime*/");
+  const r2 = syncEmbedRuntime(r1!.html, "/*runtime*/"); // apply on a live section returns the block, never null
   assert.match(r2, /NN-EMBED-RUNTIME v1/);
   assert.ok(r2.includes("NN-CONTACT v1"), "the contact block is untouched");
   assert.ok(r2.indexOf("NN-EMBED-RUNTIME") > r2.indexOf("NN-CONTACT"), "runtime lands after the pre-existing contact block — each injector owns only its own block");
   const r3 = removeEmbed(r2, { tool: "battery-phq9", sectionId: "view-home" });
-  const r4 = syncEmbedRuntime(r3.html, "/*runtime*/");
+  const r4 = syncEmbedRuntime(r3!.html, "/*runtime*/"); // the embed was just applied, remove can't miss
   assert.equal(r4, NESTED_PAGE);
   assert.ok(!r4.includes("NN-EMBED-RUNTIME"), "runtime block gone with the last embed");
 });
@@ -267,7 +272,7 @@ test("embeds: runtime block present iff embeds exist; unchanged block skipped by
   const bare = syncEmbedRuntime(NESTED_PAGE, "/*runtime*/");
   assert.equal(bare, NESTED_PAGE, "no embeds → no runtime block, page untouched");
   const withEmbed = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
-  const stamped = syncEmbedRuntime(withEmbed.html, "/*runtime*/");
+  const stamped = syncEmbedRuntime(withEmbed!.html, "/*runtime*/"); // apply on a live section returns the block
   assert.ok(stamped.includes("NN-EMBED-RUNTIME"));
   const again = syncEmbedRuntime(stamped, "/*runtime*/");
   assert.equal(again, stamped, "second sync is a no-op");
@@ -277,35 +282,35 @@ test("embeds: runtime block present iff embeds exist; unchanged block skipped by
 
 test("embeds: idempotent guards — double apply flagged, absent remove null", () => {
   const once = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
-  const dup = applyEmbed(once.html, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
-  assert.equal(dup.alreadyEmbedded, true);
-  assert.equal(dup.html, once.html);
+  const dup = applyEmbed(once!.html, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
+  assert.equal(dup!.alreadyEmbedded, true); // idempotent apply returns the flagged block, not null
+  assert.equal(dup!.html, once!.html);
   assert.equal(removeEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home" }), null);
   assert.equal(applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "nope", block: phq9Block }), null);
 });
 
 test("embeds: two embeds on one page — inventory in order, remove of one keeps the other + runtime", () => {
   const r1 = applyEmbed(NESTED_PAGE, { tool: "battery-phq9", sectionId: "view-home", block: phq9Block });
-  const r2 = applyEmbed(r1.html, { tool: "form-link", sectionId: "view-questions", block: formBlock("aB3xY_99") });
-  const r3 = syncEmbedRuntime(r2.html, "/*runtime*/"); // a STRING — syncEmbedRuntime returns html directly
+  const r2 = applyEmbed(r1!.html, { tool: "form-link", sectionId: "view-questions", block: formBlock("aB3xY_99") });
+  const r3 = syncEmbedRuntime(r2!.html, "/*runtime*/"); // a STRING — syncEmbedRuntime returns html directly
   assert.deepEqual(embedsOnPage(r3), [
     { tool: "battery-phq9", sectionId: "view-home" },
     { tool: "form-link", sectionId: "view-questions" },
   ]);
   const r4 = removeEmbed(r3, { tool: "battery-phq9", sectionId: "view-home" });
-  const r5 = syncEmbedRuntime(r4.html, "/*runtime*/");
+  const r5 = syncEmbedRuntime(r4!.html, "/*runtime*/"); // remove of a present embed returns the page
   assert.ok(r5.includes("NN-EMBED-RUNTIME"), "still has an embed → runtime stays");
   assert.deepEqual(embedsOnPage(r5), [{ tool: "form-link", sectionId: "view-questions" }]);
   const r6 = removeEmbed(r5, { tool: "form-link", sectionId: "view-questions" });
-  assert.equal(syncEmbedRuntime(r6.html, "/*runtime*/"), NESTED_PAGE);
+  assert.equal(syncEmbedRuntime(r6!.html, "/*runtime*/"), NESTED_PAGE);
 });
 
 test("embeds: sectionInnerEnd is null for absent sections; validateEmbedOp is honest", () => {
   assert.equal(sectionInnerEnd(NESTED_PAGE, "nope"), null);
-  assert.match(validateEmbedOp(ECAT, { tool: "banana", sectionId: "view-home" }), /Unknown embed tool/);
-  assert.match(validateEmbedOp(ECAT, { tool: "battery-phq9", sectionId: "bad id!" }), /sectionId/);
-  assert.match(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home" }), /token/);
-  assert.match(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home", token: "ab" }), /token/);
+  assert.match(validateEmbedOp(ECAT, { tool: "banana", sectionId: "view-home" }) as string, /Unknown embed tool/); // rejects return the problem string by contract
+  assert.match(validateEmbedOp(ECAT, { tool: "battery-phq9", sectionId: "bad id!" }) as string, /sectionId/);
+  assert.match(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home" }) as string, /token/);
+  assert.match(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home", token: "ab" }) as string, /token/);
   assert.equal(validateEmbedOp(ECAT, { tool: "form-link", sectionId: "view-home", token: "aB3xY_99" }), null);
   assert.equal(validateEmbedOp(ECAT, { tool: "battery-phq9", sectionId: "view-home" }), null);
 });
@@ -313,7 +318,7 @@ test("embeds: sectionInnerEnd is null for absent sections; validateEmbedOp is ho
 test("embeds: validateEdit now refuses unbalanced NN-EMBED markers", () => {
   const half = `<!DOCTYPE html><html><head><title>t</title></head><body>${PAD}
     <!--NN-EMBED v1:battery-phq9@view-home--><div></div><!--/NN-EMBED--><!--NN-EMBED v1:x@y--></body></html>`;
-  assert.match(validateEdit(half), /Unbalanced NN-EMBED markers \(2 begin \/ 1 end\)/);
+  assert.match(validateEdit(half) as string, /Unbalanced NN-EMBED markers \(2 begin \/ 1 end\)/);
   const whole = `<!DOCTYPE html><html><head><title>t</title></head><body>${PAD}
     <!--NN-EMBED v1:battery-phq9@view-home--><div></div><!--/NN-EMBED-->
     <!--NN-EMBED-RUNTIME v1--><script>x</script><!--/NN-EMBED-RUNTIME--></body></html>`;

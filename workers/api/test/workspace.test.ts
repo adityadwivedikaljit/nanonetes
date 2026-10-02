@@ -10,18 +10,22 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../src/worker.ts";
 import { mintSession } from "../src/session.ts";
+import type { D1Database, KVNamespace, Env } from "../src/env.ts";
 
 const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql", "0003_workspace.sql", "0004_profile_fields.sql"].map((f) =>
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "migrations", f), "utf8")
 );
 
-let sqlite;
-const kv = new Map();
+/** node:sqlite bind values (everything these migrations/queries take). */
+type SqlParam = string | number | bigint | Uint8Array | null;
+
+let sqlite!: DatabaseSync; // assigned in before(), which node:test runs before any test callback
+const kv = new Map<string, string>();
 const d1 = {
-  prepare(sql) {
+  prepare(sql: string) {
     const stmt = sqlite.prepare(sql);
     return {
-      bind: (...params) => ({
+      bind: (...params: SqlParam[]) => ({
         run: async () => ({ success: true, meta: stmt.run(...params) }),
         first: async () => stmt.get(...params) ?? null,
         all: async () => ({ results: stmt.all(...params) }),
@@ -29,21 +33,24 @@ const d1 = {
     };
   },
 };
-const kvShim = { put: async (k, v) => void kv.set(k, v), get: async (k) => kv.get(k) ?? null };
-const ENV = () => ({ DB: d1, SESSIONS: kvShim, FIREBASE_PROJECT_ID: "nanonetes" });
+const kvShim = {
+  put: async (k: string, v: string) => void kv.set(k, v),
+  get: async (k: string) => kv.get(k) ?? null,
+} as KVNamespace; // cast: sessions only ever get/put here — KV's other methods are never exercised
+const ENV = (): Env => ({ DB: d1 as unknown as D1Database, SESSIONS: kvShim, FIREBASE_PROJECT_ID: "nanonetes" }); // cast: shim exposes only prepare().bind()
 
-async function call(method, path, { body, cookie } = {}) {
-  const headers = {};
+async function call(method: string, path: string, { body, cookie }: { body?: unknown; cookie?: string } = {}): Promise<Response> {
+  const headers: Record<string, string> = {};
   if (cookie) headers.cookie = cookie;
   if (body !== undefined) headers["content-type"] = "application/json";
   return worker.fetch(
-    new Request("https://api.nanonetes.com" + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined }),
+    new Request("https://api.nanonetes.com" + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined } as RequestInit), // cast: exactOptionalPropertyTypes — an undefined body is dropped identically by Request
     ENV(),
     undefined,
   );
 }
 
-const ERROR_SHAPE = async (res, code) => {
+const ERROR_SHAPE = async (res: Response, code?: string) => {
   const body = await res.json();
   assert.deepEqual(Object.keys(body), ["error"]);
   const keys = Object.keys(body.error).sort();
@@ -52,7 +59,7 @@ const ERROR_SHAPE = async (res, code) => {
   return body;
 };
 
-let tCookie, pCookie, shareToken, shareId;
+let tCookie!: string, pCookie!: string, shareToken!: string, shareId!: string; // minted in before() — node:test runs it before any test
 
 before(async () => {
   sqlite = new DatabaseSync(":memory:");
@@ -96,7 +103,7 @@ test("patient revokes their link later → intake snapshot survives (clinical re
   const extra = await (await call("POST", "/api/results/r-pt/share", { body: {}, cookie: pCookie })).json();
   await call("POST", "/api/workspace/results", { body: { token: extra.share.token }, cookie: tCookie });
   await call("DELETE", `/api/shares/${extra.share.id}`, { cookie: pCookie });
-  const { intakes } = await (await call("GET", "/api/workspace/results", { cookie: tCookie })).json();
+  const { intakes } = (await (await call("GET", "/api/workspace/results", { cookie: tCookie })).json()) as { intakes: { payload: { dprime: number; mean_rt: number } }[] }; // intake row shape (JSON boundary)
   assert.equal(intakes.length, 2, "already-received copies stay");
   assert.ok(intakes.every((i) => i.payload.dprime === 2.4 || i.payload.mean_rt === 701));
 });

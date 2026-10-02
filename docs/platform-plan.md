@@ -9,7 +9,7 @@ Companions: `backend-and-auth.md` (backend/auth decisions), `engineering-standar
 > computed-style fingerprints) and the test-contact layer live-but-dormant in all
 > 23 sites (toggle: `roster/contact-test.json`; `deno task contact`; deploy
 > re-stamps). Standing enforcement now exists: `scripts/section-audit.mjs` (exit 0
-> = conformant) and `tests/section-gates.mjs` — future site edits must keep both
+> = conformant) and `tests/section-gates.ts` — future site edits must keep both
 > green. Execution order below ran C0 ahead of A/B-builds by Aditya's call; the
 > phase CONTENTS are unchanged.
 

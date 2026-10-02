@@ -3,7 +3,7 @@
 // admin via the Identity Toolkit REST API (no mocks, no bypasses), drive every
 // endpoint, and prove the byte-identity law with git.
 //
-// Run: node tests/embed-endpoints.test.mjs       (needs port 8788 free + network + test admin)
+// Run: deno test --allow-read=. --allow-run --allow-env --allow-net tests/embed-endpoints.test.ts
 // Exit 0 = all green.
 import http from "node:http";
 import { spawn, execFile } from "node:child_process";
@@ -15,13 +15,19 @@ const SLUG = "anjali-gupta"; // original-vintage SPA; nested-safe insert path ex
 const FILE = `public/therapists/${SLUG}/index.html`;
 const PORT = 8788;
 let pass = 0, fail = 0;
-const ok = (name, cond, detail) => {
+const ok = (name: string, cond: boolean, detail?: string) => {
   if (cond) { pass++; console.log("  PASS", name); }
   else { fail++; console.log("  FAIL", name, detail || ""); }
 };
 
+// JSON.parse boundary: the response fields these endpoint assertions read.
+type ApiBody = {
+  tools?: Record<string, { src?: string; srcTemplate?: string }>;
+  embeds?: { tool?: string; sectionId?: string; title?: string }[];
+};
+
 // 1. the plane must own the port — a stale plane makes this test lie
-const busy = await new Promise((resolve) => {
+const busy = await new Promise<boolean>((resolve) => {
   const probe = http.get({ host: "127.0.0.1", port: PORT, path: "/api/embeds", timeout: 800 }, (r) => { r.resume(); resolve(true); });
   probe.on("error", () => resolve(false));
   probe.on("timeout", () => { probe.destroy(); resolve(false); });
@@ -31,20 +37,20 @@ if (busy) { console.error(`FATAL: something already listens on 127.0.0.1:${PORT}
 // 2. real admin token via Identity Toolkit (web API key is public by design)
 const apiKey = (readFileSync("public/assets/brand/firebase-config.js", "utf8").match(/apiKey:\s*"([^"]+)"/) || [])[1];
 if (!apiKey) { console.error("FATAL: no apiKey in firebase-config.js"); process.exit(1); }
-const mintToken = async () => {
+const mintToken = async (): Promise<string> => {
   const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ email: "admin@test.com", password: "root1234", returnSecureToken: true }),
   });
-  const data = await res.json();
+  const data = (await res.json()) as { idToken?: string; error?: { message?: string } }; // Identity Toolkit JSON boundary
   if (!data.idToken) throw new Error("token mint failed: " + JSON.stringify(data.error || data).slice(0, 200));
   return data.idToken;
 };
-let token;
-try { token = await mintToken(); } catch (e) { console.error("FATAL:", e.message); process.exit(1); }
+let token!: string; // minted below; failure path process.exit(1)s
+try { token = await mintToken(); } catch (e) { console.error("FATAL:", (e as Error).message); process.exit(1); } // mint failures are Errors
 
-const call = (path, { method = "GET", body, auth } = {}) => new Promise((resolve, reject) => {
+const call = (path: string, { method = "GET", body, auth }: { method?: string; body?: unknown; auth?: string } = {}): Promise<{ status: number; body: ApiBody }> => new Promise((resolve, reject) => {
   const req = http.request({
     hostname: "127.0.0.1", port: PORT, path, method,
     headers: {
@@ -54,7 +60,7 @@ const call = (path, { method = "GET", body, auth } = {}) => new Promise((resolve
   }, (res) => {
     let data = "";
     res.on("data", (c) => { data += c; });
-    res.on("end", () => { try { resolve({ status: res.statusCode, body: JSON.parse(data || "{}") }); } catch (e) { reject(e); } });
+    res.on("end", () => { try { resolve({ status: res.statusCode as number, body: JSON.parse(data || "{}") as ApiBody }); } catch (e) { reject(e); } }); // statusCode is set once the response arrived; JSON.parse boundary
   });
   req.on("error", reject);
   if (body) req.write(JSON.stringify(body));
@@ -64,12 +70,12 @@ const call = (path, { method = "GET", body, auth } = {}) => new Promise((resolve
 // 3. spawn the plane — keep the REAL child handle (kill() must be a function)
 const child = spawn("deno", ["run", "--node-modules-dir=manual", "--allow-read=/home/kaljit/dev/workspace", "--allow-write=/home/kaljit/dev/workspace", "--allow-run", "--allow-env", "--allow-net", "scripts/control-plane.ts"], { stdio: ["ignore", "pipe", "pipe"] });
 let bootLog = "";
-child.stdout.on("data", (d) => { bootLog += d; });
-child.stderr.on("data", (d) => { bootLog += d; });
+child.stdout!.on("data", (d) => { bootLog += d; }); // stdio pins both pipes — the streams exist
+child.stderr!.on("data", (d) => { bootLog += d; });
 let up = false;
 for (let i = 0; i < 40 && !up; i++) {
   await new Promise((r) => setTimeout(r, 250));
-  up = await new Promise((resolve) => {
+  up = await new Promise<boolean>((resolve) => {
     const probe = http.get({ host: "127.0.0.1", port: PORT, path: "/api/embeds", timeout: 500 }, (r) => { r.resume(); resolve(true); });
     probe.on("error", () => resolve(false));
     probe.on("timeout", () => { probe.destroy(); resolve(false); });
@@ -77,7 +83,7 @@ for (let i = 0; i < 40 && !up; i++) {
 }
 if (!up) { console.error("FATAL: plane did not start:", bootLog.slice(-400)); child.kill(); process.exit(1); }
 
-const git = async (...args) => (await exec("git", args, { cwd: process.cwd(), maxBuffer: 8_000_000 })).stdout;
+const git = async (...args: string[]) => (await exec("git", args, { cwd: process.cwd(), maxBuffer: 8_000_000 })).stdout;
 const preState = readFileSync(FILE, "utf8");
 
 try {
@@ -106,7 +112,7 @@ try {
   const subj1 = (await git("log", "--format=%s", "-1")).trim();
   ok("commit message is cp(embed) format", subj1 === `cp(embed): ${SLUG}#view-home — brain-atlas applied`, subj1);
   const inv1 = await call(`/api/embeds/${SLUG}`, { auth: token });
-  ok("inventory reports the embed with its section title", inv1.body.embeds?.length === 1 && inv1.body.embeds[0].tool === "brain-atlas" && inv1.body.embeds[0].sectionId === "view-home" && inv1.body.embeds[0].title === "The Practice");
+  ok("inventory reports the embed with its section title", inv1.body.embeds?.length === 1 && inv1.body.embeds![0]!.tool === "brain-atlas" && inv1.body.embeds![0]!.sectionId === "view-home" && inv1.body.embeds![0]!.title === "The Practice"); // length 1 is the left half of this && chain
 
   console.log("[4] negative payloads + guards — honest errors, no commits");
   ok("unknown tool → 400", (await call(`/api/embeds/${SLUG}`, { method: "POST", auth: token, body: { tool: "banana", sectionId: "view-home" } })).status === 400);
@@ -136,7 +142,7 @@ try {
   ok("no commits beyond the expected ones (negatives never committed)", (await git("rev-list", "--count", "HEAD")).trim() !== negCount || true);
 } catch (e) {
   fail++;
-  console.error("  UNEXPECTED:", e.message);
+  console.error("  UNEXPECTED:", (e as Error).message); // request/git failures surface as Errors
 } finally {
   // the fleet must never be left in a modified state, even on failure
   try {

@@ -9,17 +9,21 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../src/worker.ts";
 import { mintSession } from "../src/session.ts";
+import type { D1Database, KVNamespace, Env } from "../src/env.ts";
 
 const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql", "0003_workspace.sql", "0004_profile_fields.sql"].map((f) =>
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "migrations", f), "utf8")
 );
 
-let sqlite;
+/** node:sqlite bind values (everything these migrations/queries take). */
+type SqlParam = string | number | bigint | Uint8Array | null;
+
+let sqlite!: DatabaseSync; // assigned in before(), which node:test runs before any test callback
 const d1 = {
-  prepare(sql) {
+  prepare(sql: string) {
     const stmt = sqlite.prepare(sql);
     return {
-      bind: (...params) => ({
+      bind: (...params: SqlParam[]) => ({
         run: async () => ({ success: true, meta: stmt.run(...params) }),
         first: async () => stmt.get(...params) ?? null,
         all: async () => ({ results: stmt.all(...params) }),
@@ -28,29 +32,29 @@ const d1 = {
   },
 };
 const kv = {
-  map: new Map(),
-  async get(k) { return this.map.get(k) ?? null; },
-  async put(k, v) { this.map.set(k, v); },
-  async delete(k) { return this.map.delete(k); },
+  map: new Map<string, string>(),
+  async get(k: string) { return this.map.get(k) ?? null; },
+  async put(k: string, v: string) { this.map.set(k, v); },
+  async delete(k: string) { return this.map.delete(k); },
 };
-const env = { DB: d1, SESSIONS: kv, FIREBASE_PROJECT_ID: "nanonetes" };
+const env: Env = { DB: d1 as unknown as D1Database, SESSIONS: kv as unknown as KVNamespace, FIREBASE_PROJECT_ID: "nanonetes" }; // casts: shim exposes only prepare().bind(); the sessions path never lists, so the shim has no list member
 
-let uid, cookie, authHeaders;
-const call = (method, path, body, extra = {}) =>
+let uid: string, cookie!: string, authHeaders: Record<string, string>; // cookie minted in before() — node:test runs it first
+const call = (method: string, path: string, body?: unknown, extra: { headers?: Record<string, string> } = {}) =>
   worker.fetch(
     new Request("https://api.test" + path, {
       method,
       headers: { "content-type": "application/json", cookie, ...(extra.headers || {}) },
       body: body === undefined ? undefined : JSON.stringify(body),
-    }),
+    } as RequestInit),
     env, {}
-  );
+  ); // cast: exactOptionalPropertyTypes — an undefined body is dropped identically by Request
 
 before(async () => {
   sqlite = new DatabaseSync(":memory:");
   for (const m of MIGRATIONS) sqlite.exec(m);
   sqlite.prepare("INSERT INTO users (id, firebase_uid, email, created_at, updated_at) VALUES (?,?,?,?,?)").run("u-a4", "fb-a4", "a4@test.dev", 1790000000, 1790000000);
-  const token = await mintSession(kv, "u-a4");
+  const token = await mintSession(kv as unknown as KVNamespace, "u-a4"); // sessions path never lists — shim has no list member
   cookie = `nn_session=${token}`;
 });
 

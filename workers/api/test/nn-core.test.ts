@@ -1,18 +1,19 @@
-// nn-core framework tests — run with: node --test workers/api/test/
+// nn-core framework tests — run with: deno test workers/api/test/
 // The router is a pure function (Request → Response): no server, no mocks
 // of our own code, no dependencies. Every failure mode must produce the
 // EXACT contract shape {error:{code,message}}.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Router, withJsonBody, validate, string, integer, email, enumOf, object, required, optional, arrayOf } from "../../nn-core/index.ts";
+import type { Issues } from "../../nn-core/validate.ts";
 
 const base = () => new Router().use(withJsonBody({ limit: 1024 }));
-const call = (router, method, path, body, headers = {}) =>
+const call = (router: Router, method: string, path: string, body?: unknown, headers: Record<string, string> = {}) =>
   router.handle(new Request(`https://api.nanonetes.com${path}`, {
     method,
     headers: body !== undefined ? { "content-type": "application/json", ...headers } : headers,
     body: body !== undefined ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined,
-  }), {}, undefined);
+  } as RequestInit), {}, undefined); // cast: exactOptionalPropertyTypes — an undefined body is dropped identically by Request
 
 test("route matches exact method + path", async () => {
   const r = base();
@@ -50,7 +51,7 @@ test("405 wrong method → error shape + Allow header", async () => {
 
 test("middleware runs in declaration order, can post-process", async () => {
   const r = new Router();
-  const trace = [];
+  const trace: string[] = [];
   r.use(async (ctx, next) => { trace.push("a:before"); const res = await next(); trace.push("a:after"); return res; });
   r.use(async (ctx, next) => { trace.push("b:before"); return next(); });
   r.get("/x", () => { trace.push("handler"); return Response.json({ ok: 1 }); });
@@ -112,19 +113,19 @@ const LeadSchema = object({
 });
 
 test("validate: good data passes, cleaned value returned", () => {
-  const r = validate(LeadSchema, { name: "  Dr. A  ", email: "A@B.CO", role: "therapist", junk: "dropped" });
+  const r = validate(LeadSchema, { name: "  Dr. A  ", email: "A@B.CO", role: "therapist", junk: "dropped" }) as { ok: boolean; value: Record<string, unknown> }; // flat view of the Validated union — assert.equal below pins the arm
   assert.equal(r.ok, true);
   assert.deepEqual(r.value, { name: "Dr. A", email: "a@b.co", role: "therapist", slots: undefined });
 });
 
 test("validate: field issues collected, unknown keys dropped", () => {
-  const r = validate(LeadSchema, { email: "nope", role: "admin" });
+  const r = validate(LeadSchema, { email: "nope", role: "admin" }) as { ok: boolean; issues: Issues }; // flat view of the Validated union — assert.equal below pins the arm
   assert.equal(r.ok, false);
   assert.ok(r.issues.name && r.issues.email && r.issues.role);
 });
 
 test("validate: bounds enforced inside arrays", () => {
-  const r = validate(LeadSchema, { name: "A", email: "a@b.co", role: "patient", slots: [3, 99] });
+  const r = validate(LeadSchema, { name: "A", email: "a@b.co", role: "patient", slots: [3, 99] }) as { ok: boolean; issues: Issues }; // flat view of the Validated union — assert.equal below pins the arm
   assert.equal(r.ok, false);
   assert.ok(r.issues["slots[1]"]);
 });

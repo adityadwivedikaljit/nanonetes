@@ -1089,3 +1089,24 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   modality enum), P4e brain (CEO-gated, Vidya pairing), P6 sweep + total-safety audit
   (fleet .mjs test runners, inline HTML modules, homepage/battery/brain shells).
 - Report: workspace reports/018_kritika_cb9b0c5.md. NOT deployed.
+
+## 2026-10-02 — Phase 6 COMPLETE: the sweep (27 test runners → TS) + THE AUDIT (Kritika) — COMMITTED, NOT DEPLOYED
+
+- tests/ (17) + workers/api/test/ (10) .mjs → .ts by two scoped agents; structural
+  faithfulness audited (assertion strings, numeric literals, waits, spawns, cleanups
+  identical); zero assertion changes. node:test + puppeteer-core run natively under
+  deno test (--node-modules-dir=manual for node_modules resolution).
+- Suite proofs on the CONVERTED runners: auth-e2e 19 · section-gates 165/165 ·
+  control-plane 27 · pipeline 4 · section-lib 11 · section-endpoints 27 ·
+  feature-endpoints 28 · embed-endpoints 29 · test-worker 90/90 · models 22/22.
+- pre-deploy-gates.sh: section-gates + auth-e2e gates now `deno test`; gate 0 adds the
+  test-source check (cd tests && deno check --node-modules-dir=manual *.ts).
+- THE AUDIT (the program's exit test): hand-written untyped JS in platform scope = ZERO.
+  Documented exceptions: roster.template.js + lib/nn-contact.runtime.js +
+  lib/nn-features.runtime.js (browser-payload TEMPLATES — data); generated
+  leads-crm.js (has .d.ts). Test .mjs runners: 0 remain. Tenants excluded by ruling.
+- PROGRAM STATE: P0-P3 ✔, P4a-c ✔, P5 ✔, P6 ✔. Remaining (CEO-gated by his own orders):
+  P4d battery (needs the CEO's MindLink modality vocabulary in shared/enums.ts) and
+  P4e brain (the CEO's Vidya pairing session) — the engines/instruments/atlas are the
+  last hand-written JS, fenced deliberately.
+- Report: workspace reports/019_kritika_6559f08.md. NOT deployed.

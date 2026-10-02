@@ -7,15 +7,15 @@ import assert from "node:assert/strict";
 import { verifyIdToken } from "../src/firebase-auth.ts";
 
 const enc = new TextEncoder();
-const b64url = (buf) =>
+const b64url = (buf: ArrayBuffer | Uint8Array) =>
   btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
 const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
 const publicJwk = await crypto.subtle.exportKey("jwk", kp.publicKey);
-const fakeJwks = Promise.resolve({ ok: true, json: async () => ({ keys: [{ kid: "test-key", ...publicJwk }] }) });
+const fakeJwks = Promise.resolve({ ok: true, json: async () => ({ keys: [{ kid: "test-key", ...publicJwk }] }) }) as unknown as Promise<Response>; // verifyIdToken consumes only .ok/.json of the JWKS reply
 const fetchImpl = async () => fakeJwks;
 
-async function makeToken(overrides = {}, { alg = "RS256", sign = true } = {}) {
+async function makeToken(overrides: Record<string, unknown> = {}, { alg = "RS256", sign = true }: { alg?: string; sign?: boolean } = {}): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const header = { alg, kid: "test-key" };
   const payload = {
@@ -72,7 +72,7 @@ test("non-admin token simply lacks the claim (no throw)", async () => {
 test("unknown kid rejected", async () => {
   const tok = await makeToken();
   const parts = tok.split(".");
-  const header = JSON.parse(atob(parts[0].replace(/-/g, "+").replace(/_/g, "/")));
+  const header = JSON.parse(atob(parts[0]!.replace(/-/g, "+").replace(/_/g, "/"))) as Record<string, unknown>; // the token we just built has a header segment; JSON.parse boundary
   header.kid = "unknown";
   const h = b64url(enc.encode(JSON.stringify(header)));
   const data = enc.encode(`${h}.${parts[1]}`);

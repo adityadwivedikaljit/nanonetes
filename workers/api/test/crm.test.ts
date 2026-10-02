@@ -10,17 +10,21 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../src/worker.ts";
 import { mintSession } from "../src/session.ts";
+import type { D1Database, KVNamespace, Env } from "../src/env.ts";
 
 const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql", "0003_workspace.sql", "0004_profile_fields.sql", "0005_crm_edits.sql"].map((f) =>
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "migrations", f), "utf8")
 );
 
-let sqlite;
+/** node:sqlite bind values (everything these migrations/queries take). */
+type SqlParam = string | number | bigint | Uint8Array | null;
+
+let sqlite!: DatabaseSync; // assigned in before(), which node:test runs before any test callback
 const d1 = {
-  prepare(sql) {
+  prepare(sql: string) {
     const stmt = sqlite.prepare(sql);
     return {
-      bind: (...params) => ({
+      bind: (...params: SqlParam[]) => ({
         run: async () => ({ success: true, meta: stmt.run(...params) }),
         first: async () => stmt.get(...params) ?? null,
         all: async () => ({ results: stmt.all(...params) }),
@@ -28,23 +32,23 @@ const d1 = {
     };
   },
 };
-const kv = { m: new Map(),
-  async get(k) { return this.m.get(k) ?? null; },
-  async put(k, v) { this.m.set(k, v); },
-  async delete(k) { return this.m.delete(k); },
-  async list({ prefix }) {
-    const out = { keys: [] };
-    for (const k of this.m.keys()) if (k.startsWith(prefix)) out.keys.push({ name: k });
+const kv = { m: new Map<string, string>(),
+  async get(k: string) { return this.m.get(k) ?? null; },
+  async put(k: string, v: string) { this.m.set(k, v); },
+  async delete(k: string) { return this.m.delete(k); },
+  async list({ prefix }: { prefix?: string }) {
+    const out = { keys: [] as { name: string }[] };
+    for (const k of this.m.keys()) if (k.startsWith(prefix!)) out.keys.push({ name: k }); // the worker always lists with a prefix
     return out;
   } };
-const env = { DB: d1, SESSIONS: kv, FIREBASE_PROJECT_ID: "nanonetes" };
+const env: Env = { DB: d1 as unknown as D1Database, SESSIONS: kv as unknown as KVNamespace, FIREBASE_PROJECT_ID: "nanonetes" }; // casts: shim exposes only prepare().bind(); delete's boolean resolves into KV's void (never read) void
 
-const call = (cookie, path = "/api/admin/crm/leads", method = "GET", body) =>
+const call = (cookie: string | null, path = "/api/admin/crm/leads", method = "GET", body?: unknown) =>
   worker.fetch(new Request("https://api.test" + path, {
     method,
     headers: { ...(cookie ? { cookie } : {}), ...(body ? { "content-type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
-  }), env, {});
+  } as RequestInit), env, {}); // cast: exactOptionalPropertyTypes — an undefined body is dropped identically by Request
 
 before(async () => {
   sqlite = new DatabaseSync(":memory:");
@@ -54,11 +58,11 @@ before(async () => {
   sqlite.prepare("INSERT INTO users (id, firebase_uid, email, is_admin, created_at, updated_at) VALUES (?,?,?,?,?,?)").run("usr", "fb-usr", "user@x.dev", 0, t, t);
 });
 
-const adminCookie = async () => "nn_session=" + await mintSession(kv, "adm");
+const adminCookie = async () => "nn_session=" + await mintSession(kv as unknown as KVNamespace, "adm"); // shim delete resolves boolean into KV's void (never read)
 
 test("unauthenticated and non-admin both rejected at the admin door (house convention: 403)", async () => {
   assert.equal((await call(null)).status, 403);
-  const uc = "nn_session=" + await mintSession(kv, "usr");
+  const uc = "nn_session=" + await mintSession(kv as unknown as KVNamespace, "usr");
   assert.equal((await call(uc)).status, 403);
 });
 
@@ -71,15 +75,15 @@ test("admin session → 200 with the compiled ocean, stage enum intact", async (
   assert.ok(j.summary && j.summary.total === j.leads.length);
   const STAGES = ["new", "contacted", "warm", "negotiating", "built", "paying", "lost"];
   for (const l of j.leads) assert.ok(STAGES.includes(l.stage), "stage is a pipeline stage: " + l.stage);
-  const withSites = j.leads.filter((l) => l.stage === "built" && /\.nanonetes\.com/.test(l.website || ""));
+  const withSites = j.leads.filter((l: { stage: string; website?: string | undefined }) => l.stage === "built" && /\.nanonetes\.com/.test(l.website || ""));
   assert.ok(withSites.length >= 30, "built leads carry their nanonetes sites (" + withSites.length + ")");
 });
 
 test("ordering: pipeline stage rank, then priority rank, then name", async () => {
   const ac = await adminCookie();
   const j = await (await call(ac)).json();
-  const stage = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 };
-  const pri = { high: 0, normal: 1, low: 2 };
+  const stage: Record<string, number> = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 }; // Records: the keys index them with any-typed lead fields
+  const pri: Record<string, number> = { high: 0, normal: 1, low: 2 };
   for (let i = 1; i < j.leads.length; i++) {
     const a = j.leads[i - 1], b = j.leads[i];
     const ka = (stage[a.stage] ?? 9) * 10 + (pri[a.priority] ?? 9);
@@ -97,14 +101,14 @@ test("no lead phone leaks into a state that implies public data files", async ()
 test("PATCH edits one field; a second PATCH merges field-wise; the seed stays untouched", async () => {
   const ac = await adminCookie();
   const all = await (await call(ac)).json();
-  const lead = all.leads.find((l) => l.stage === "new");
+  const lead = all.leads.find((l: { id: string; stage: string }) => l.stage === "new");
   assert.ok(lead, "a new-stage lead exists");
   const p1 = await call(ac, "/api/admin/crm/leads/" + lead.id, "PATCH", { stage: "contacted" });
   assert.equal(p1.status, 200);
   const p2 = await call(ac, "/api/admin/crm/leads/" + lead.id, "PATCH", { notes: "called — wants Mon", value: 5000 });
   assert.equal(p2.status, 200);
   const merged = await (await call(ac)).json();
-  const edited = merged.leads.find((l) => l.id === lead.id);
+  const edited = merged.leads.find((l: { id: string; stage?: unknown; notes?: unknown; value?: unknown; edited?: unknown }) => l.id === lead.id);
   assert.equal(edited.stage, "contacted", "first patch held");
   assert.equal(edited.notes, "called — wants Mon", "second patch applied");
   assert.equal(edited.value, 5000, "value is an integer overlay");
@@ -114,7 +118,7 @@ test("PATCH edits one field; a second PATCH merges field-wise; the seed stays un
 test("PUT still works (first CRM alias) and unknown fields are stripped, not stored", async () => {
   const ac = await adminCookie();
   const all = await (await call(ac)).json();
-  const lead = all.leads.find((l) => !l.edited);
+  const lead = all.leads.find((l: { id: string; edited?: unknown }) => !l.edited);
   const put = await call(ac, "/api/admin/crm/leads/" + lead.id, "PUT", { phone: "9810011223", evil: '{"x":1}' });
   assert.equal(put.status, 200);
   const body = await put.json();
@@ -133,7 +137,7 @@ test("POST creates a lead; it rides the merge; name is required", async () => {
   const { id } = await created.json();
   assert.ok(id.startsWith("N"), "custom leads get N-ids");
   const merged = await (await call(ac)).json();
-  const lead = merged.leads.find((l) => l.id === id);
+  const lead = merged.leads.find((l: { id: string; name?: unknown; stage?: unknown; value?: unknown; practo?: unknown }) => l.id === id);
   assert.ok(lead, "custom lead served in the ocean");
   assert.equal(lead.name, "Test Salon New Delhi");
   assert.equal(lead.stage, "warm");
@@ -149,11 +153,11 @@ test("DELETE tombstones; the row vanishes; PATCH restores it (undo law)", async 
   const del = await call(ac, "/api/admin/crm/leads/" + id, "DELETE");
   assert.equal(del.status, 200);
   let merged = await (await call(ac)).json();
-  assert.ok(!merged.leads.some((l) => l.id === id), "tombstoned lead hidden");
+  assert.ok(!merged.leads.some((l: { id: string }) => l.id === id), "tombstoned lead hidden");
   const back = await call(ac, "/api/admin/crm/leads/" + id, "PATCH", { notes: "revived" });
   assert.equal(back.status, 200);
   merged = await (await call(ac)).json();
-  assert.ok(merged.leads.some((l) => l.id === id), "PATCH on a tombstone restores the lead");
+  assert.ok(merged.leads.some((l: { id: string }) => l.id === id), "PATCH on a tombstone restores the lead");
 });
 
 test("bad stage and empty patch both rejected (400)", async () => {
@@ -168,10 +172,10 @@ test("bad stage and empty patch both rejected (400)", async () => {
 test("legacy KV overlays still merge — state/remarks map onto stage/notes", async () => {
   const ac = await adminCookie();
   const all = await (await call(ac)).json();
-  const lead = all.leads.find((l) => !l.edited && l.stage === "new");
+  const lead = all.leads.find((l: { id: string; edited?: unknown; stage: string }) => !l.edited && l.stage === "new");
   await kv.put("crm-edit:" + lead.id, JSON.stringify({ id: lead.id, patch: { state: "warm", remarks: "kv era note" } }));
   const merged = await (await call(ac)).json();
-  const row = merged.leads.find((l) => l.id === lead.id);
+  const row = merged.leads.find((l: { id: string; stage?: unknown; notes?: unknown }) => l.id === lead.id);
   assert.equal(row.stage, "warm", "legacy state → stage");
   assert.equal(row.notes, "kv era note", "legacy remarks → notes");
 });

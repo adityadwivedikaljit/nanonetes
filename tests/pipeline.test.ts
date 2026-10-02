@@ -1,27 +1,27 @@
 // B3 pipeline policy tests — retire/reactivate plans and log entries (pure).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { retirePlan, applyRetirement, reactivatePlan, logEntry } from "../scripts/lib/control-plane-lib.ts";
+import { retirePlan, applyRetirement, reactivatePlan, logEntry, type Roster, type ContactConfig } from "../scripts/lib/control-plane-lib.ts";
 
-const ROSTER = { therapists: [
+const ROSTER: Roster = { therapists: [
   { slug: "anjali-gupta", sub: "anjali", name: "Dr. A" },
   { slug: "megha-psych", sub: "megha", name: "Dr. M" },
 ]};
-const CONTACT = { sites: { "megha-psych": { testMode: true } } };
+const CONTACT: ContactConfig = { sites: { "megha-psych": { testMode: true } } };
 
 test("retire plan: drops the roster entry and its contact override, keeps others", () => {
   const plan = retirePlan(ROSTER, CONTACT, "megha-psych");
   assert.equal(plan.roster.therapists.length, 1);
-  assert.equal(plan.roster.therapists[0].slug, "anjali-gupta");
-  assert.equal(plan.contactConfig.sites["megha-psych"], undefined);
+  assert.equal(plan.roster.therapists[0]!.slug, "anjali-gupta"); // the one survivor
+  assert.equal(plan.contactConfig.sites!["megha-psych"], undefined);
   assert.equal(plan.entry.name, "Dr. M");
   assert.equal(ROSTER.therapists.length, 2, "input not mutated");
-  assert.equal(CONTACT.sites["megha-psych"].testMode, true, "input not mutated");
+  assert.equal(CONTACT.sites!["megha-psych"]!.testMode, true, "input not mutated"); // the untouched override
 });
 
 test("retire plan: unknown slug and shared-subdomain guards", () => {
   assert.throws(() => retirePlan(ROSTER, CONTACT, "ghost"), /nothing to retire/);
-  const shared = { therapists: [
+  const shared: Roster = { therapists: [
     { slug: "a", sub: "same", name: "A" },
     { slug: "b", sub: "same", name: "B" },
   ]};

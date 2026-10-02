@@ -25,8 +25,9 @@ echo "== pre-deploy gates =="
 # test-models: the shared model battery + real-data drift canaries
 # (33 sites / 197 sections / 303 leads / 109 regions / 919 structures).
 # test-worker: the 90-case worker battery — node:sqlite shims, fully offline.
-echo "-- gate: typecheck (deno check + lint + models + worker battery) --"
-if deno task check && deno task lint && deno task test-models && deno task test-worker; then
+echo "-- gate: typecheck (deno check + lint + models + worker battery + test sources) --"
+if deno task check && deno task lint && deno task test-models && deno task test-worker \
+   && (cd tests && deno check --node-modules-dir=manual *.ts); then
   echo "typecheck: GREEN"
 else
   echo "typecheck: RED — DEPLOY REFUSED"
@@ -68,17 +69,17 @@ else
 fi
 
 # --- gate 1: section gates (semantics, overflow, contact dormancy, ids) ---
-echo "-- gate: section-gates (every roster site) --"
-if node tests/section-gates.mjs; then
+echo "-- gate: section-gates (every roster site, TS) --"
+if (cd tests && deno test --allow-read=.. --allow-run --allow-env --allow-net section-gates.ts); then
   echo "section-gates: GREEN"
 else
   echo "section-gates: RED"
   FAILURES=$((FAILURES + 1))
 fi
 
-# --- gate 2: auth e2e (live Firebase round-trips) ---
+# --- gate 2: auth e2e (live Firebase round-trips, TS) ---
 echo "-- gate: auth-e2e (live) --"
-if node tests/auth.e2e.mjs http://127.0.0.1:8770; then
+if (cd tests && deno test --allow-read=.. --allow-run --allow-env --allow-net auth.e2e.ts); then
   echo "auth-e2e: GREEN"
 else
   echo "auth-e2e: RED"

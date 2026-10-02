@@ -10,16 +10,20 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../src/worker.ts";
 import { mintSession } from "../src/session.ts";
+import type { D1Database, KVNamespace, Env } from "../src/env.ts";
 
 const MIGRATION = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "migrations", "0001_init.sql"), "utf8");
 
-let sqlite, d1, kv, now0;
+/** node:sqlite bind values (everything these migrations/queries take). */
+type SqlParam = string | number | bigint | Uint8Array | null;
+
+let sqlite!: DatabaseSync, d1!: D1Database, kv!: Map<string, string>, now0: unknown; // assigned in before(), which node:test runs before any test callback
 
 const d1Shim = {
-  prepare(sql) {
+  prepare(sql: string) {
     const stmt = sqlite.prepare(sql);
     return {
-      bind: (...params) => ({
+      bind: (...params: SqlParam[]) => ({
         run: async () => ({ success: true, meta: stmt.run(...params) }),
         first: async () => stmt.get(...params) ?? null,
         all: async () => ({ results: stmt.all(...params) }),
@@ -29,14 +33,14 @@ const d1Shim = {
 };
 
 const kvShim = {
-  put: async (k, v) => void kv.set(k, v),
-  get: async (k) => kv.get(k) ?? null,
-};
+  put: async (k: string, v: string) => void kv.set(k, v),
+  get: async (k: string) => kv.get(k) ?? null,
+} as KVNamespace; // cast: sessions only ever get/put here — KV's other methods are never exercised
 
-const ENV = () => ({ DB: d1, SESSIONS: kvShim, FIREBASE_PROJECT_ID: "nanonetes" });
+const ENV = (): Env => ({ DB: d1, SESSIONS: kvShim, FIREBASE_PROJECT_ID: "nanonetes" });
 
-async function call(method, path, { body, cookie, origin, accept } = {}) {
-  const headers = {};
+async function call(method: string, path: string, { body, cookie, origin, accept }: { body?: unknown; cookie?: string; origin?: string; accept?: string | undefined } = {}): Promise<Response> { // accept takes undefined: the revoke loop passes it explicitly
+  const headers: Record<string, string> = {};
   if (cookie) headers.cookie = cookie;
   if (origin) headers.origin = origin;
   if (accept) headers.accept = accept;
@@ -46,19 +50,19 @@ async function call(method, path, { body, cookie, origin, accept } = {}) {
       method,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
-    }),
+    } as RequestInit), // cast: exactOptionalPropertyTypes — an undefined body is dropped identically by Request
     ENV(),
     undefined,
   );
 }
 
-let u1cookie, u2cookie, rid;
+let u1cookie!: string, u2cookie!: string, rid!: string; // minted in before() — node:test runs it before any test
 
 before(async () => {
   sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON");
   sqlite.exec(MIGRATION);
-  d1 = d1Shim;
+  d1 = d1Shim as unknown as D1Database; // cast: shim exposes only prepare().bind() — D1's other statement methods are never called here
   kv = new Map();
   const t = Math.floor(Date.now() / 1000);
   sqlite.prepare("INSERT INTO users (id, firebase_uid, email, created_at, updated_at) VALUES (?,?,?,?,?)").run("u1", "fb-1", "owner@example.com", t, t);
@@ -70,7 +74,7 @@ before(async () => {
   u2cookie = "nn_session=" + (await mintSession(kvShim, "u2"));
 });
 
-const ERROR_SHAPE = (body) => {
+const ERROR_SHAPE = (body: { error: Record<string, unknown> }) => {
   assert.deepEqual(Object.keys(body), ["error"]);
   assert.deepEqual(Object.keys(body.error).sort(), ["code", "message"]);
 };
@@ -169,7 +173,7 @@ test("unknown token → 404 contract shape", async () => {
 test("owner's share list shows instrument + revocation state, newest first", async () => {
   const res = await call("GET", "/api/shares", { cookie: u1cookie });
   assert.equal(res.status, 200);
-  const { shares } = await res.json();
+  const { shares } = (await res.json()) as { shares: { instrument: string | null; revokedAt: number | null; expiresAt: number | null; createdAt: number }[] }; // share-list row shape (JSON boundary)
   assert.ok(shares.length >= 4);
   assert.ok(shares.every((s) => s.instrument === "stroop" || s.instrument === null));
   assert.ok(shares.some((s) => s.revokedAt));

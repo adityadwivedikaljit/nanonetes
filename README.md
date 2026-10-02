@@ -118,7 +118,7 @@ curl -s -H "Host: anjali.nanonetes.com" http://localhost:8770/ | head -3
 
 ```bash
 deno run --allow-read=. scripts/section-audit.mjs        # exit 0 = sectioning conformant (item 20)
-node tests/section-gates.mjs [slug …]                    # browser battery: errors, 320/390/1440
+deno test --allow-read=.. --allow-run --allow-env --allow-net tests/section-gates.ts [slug …]                    # browser battery: errors, 320/390/1440
                                                          # overflow, NN_CONTACT dormant, booking
                                                          # hrefs byte-identical, section ids
 ```

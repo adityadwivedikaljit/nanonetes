@@ -9,17 +9,21 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../src/worker.ts";
 import { mintSession } from "../src/session.ts";
+import type { D1Database, KVNamespace, Env } from "../src/env.ts";
 
 const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql"].map((f) =>
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "migrations", f), "utf8")
 );
 
-let sqlite, kv;
+/** node:sqlite bind values (everything these migrations/queries take). */
+type SqlParam = string | number | bigint | Uint8Array | null;
+
+let sqlite!: DatabaseSync, kv!: Map<string, string>; // assigned in before(), which node:test runs before any test callback
 const d1 = {
-  prepare(sql) {
+  prepare(sql: string) {
     const stmt = sqlite.prepare(sql);
     return {
-      bind: (...params) => ({
+      bind: (...params: SqlParam[]) => ({
         run: async () => ({ success: true, meta: stmt.run(...params) }),
         first: async () => stmt.get(...params) ?? null,
         all: async () => ({ results: stmt.all(...params) }),
@@ -28,19 +32,19 @@ const d1 = {
   },
 };
 const kvShim = {
-  put: async (k, v) => void kv.set(k, v),
-  get: async (k) => kv.get(k) ?? null,
-};
-const ENV = () => ({ DB: d1, SESSIONS: kvShim, FIREBASE_PROJECT_ID: "nanonetes" });
+  put: async (k: string, v: string) => void kv.set(k, v),
+  get: async (k: string) => kv.get(k) ?? null,
+} as KVNamespace; // cast: sessions only ever get/put here — KV's other methods are never exercised
+const ENV = (): Env => ({ DB: d1 as unknown as D1Database, SESSIONS: kvShim, FIREBASE_PROJECT_ID: "nanonetes" }); // cast: shim exposes only prepare().bind()
 
-async function call(method, path, { body, cookie, origin, accept } = {}) {
-  const headers = {};
+async function call(method: string, path: string, { body, cookie, origin, accept }: { body?: unknown; cookie?: string; origin?: string; accept?: string } = {}): Promise<Response> {
+  const headers: Record<string, string> = {};
   if (cookie) headers.cookie = cookie;
   if (origin) headers.origin = origin;
   if (accept) headers.accept = accept;
   if (body !== undefined) headers["content-type"] = "application/json";
   return worker.fetch(
-    new Request("https://api.nanonetes.com" + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined }),
+    new Request("https://api.nanonetes.com" + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined } as RequestInit), // cast: exactOptionalPropertyTypes — an undefined body is dropped identically by Request
     ENV(),
     undefined,
   );
@@ -52,7 +56,7 @@ const FIELDS = [
   { id: "focus", label: "Best word for your focus?", type: "choice", options: ["sharp", "foggy", "oscillating"], required: true },
 ];
 
-let tCookie, oCookie, formId, linkToken, linkId;
+let tCookie!: string, oCookie!: string, formId!: string, linkToken!: string, linkId!: string; // set across before()/tests — node:test runs them in order
 
 before(async () => {
   sqlite = new DatabaseSync(":memory:");
@@ -66,7 +70,7 @@ before(async () => {
   oCookie = "nn_session=" + (await mintSession(kvShim, "t2"));
 });
 
-const ERROR_SHAPE = async (res, code) => {
+const ERROR_SHAPE = async (res: Response, code?: string) => {
   const body = await res.json();
   assert.deepEqual(Object.keys(body), ["error"]);
   // contract: {error:{code,message}} + issues on validation_failed
@@ -92,6 +96,7 @@ test("create form: 201 with round-tripped definition", async () => {
 });
 
 test("bad definitions rejected at the boundary: empty, dup ids, bad type, short options", async () => {
+  // `as` — fields is the raw definition payload under test; why is its label
   for (const [fields, why] of [
     [[], "empty"],
     [{ id: "a", label: "A", type: "text" }, "not-array"],
@@ -99,7 +104,7 @@ test("bad definitions rejected at the boundary: empty, dup ids, bad type, short 
     [[{ id: "a", label: "A", type: "telepathy" }], "bad type"],
     [[{ id: "a", label: "A", type: "choice", options: ["only-one"] }], "one option"],
     [[{ id: "A_UPPER", label: "A", type: "text" }], "non-slug id"],
-  ]) {
+  ] as [unknown, string][]) {
     const res = await call("POST", "/api/forms", { body: { title: "X", fields }, cookie: tCookie });
     assert.equal(res.status, 400, why);
     await ERROR_SHAPE(res, "bad_request");
@@ -136,10 +141,10 @@ test("public GET /f/<token>: full schema for the patient, ZERO owner identity", 
   assert.equal(res.headers.get("cache-control"), "no-store");
   const text = await res.text();
   assert.ok(!text.includes("therapist@example.com"), "owner email must never reach a patient");
-  const { form, link } = JSON.parse(text);
+  const { form, link } = JSON.parse(text) as { form: { title: string; fields: { id: string; required?: boolean }[] }; link: { expiresAt: number } }; // public /f reply shape (JSON boundary)
   assert.equal(form.title, "Weekly check-in");
   assert.equal(form.fields.length, 3);
-  assert.ok(form.fields.find((f) => f.id === "mood").required);
+  assert.ok(form.fields.find((f) => f.id === "mood")!.required); // mood is in the round-tripped FIELDS by construction
   assert.ok(link.expiresAt > Math.floor(Date.now() / 1000));
 });
 
@@ -152,6 +157,7 @@ test("public HTML shell ships no schema data", async () => {
 });
 
 test("submission: valid payload → 201; required/likert/choice/unknown violations → 400 with issues", async () => {
+  // `as` — payload is the raw submission under test; why is its label
   const ok = await call("POST", `/f/${linkToken}`, { body: { payload: { mood: 5, focus: "sharp", "sleep-note": "light sleep" } } });
   assert.equal(ok.status, 201);
   const saved = await ok.json();
@@ -162,7 +168,7 @@ test("submission: valid payload → 201; required/likert/choice/unknown violatio
     [{ mood: 9, focus: "sharp" }, "likert out of range"],
     [{ mood: 5, focus: "telepathic" }, "choice not offered"],
     [{ mood: 5, focus: "sharp", hacker: "hi" }, "unknown field"],
-  ]) {
+  ] as [Record<string, unknown>, string][]) {
     const bad = await call("POST", `/f/${linkToken}`, { body: { payload } });
     assert.equal(bad.status, 400, why);
     const body = await ERROR_SHAPE(bad, "validation_failed");
@@ -193,9 +199,9 @@ test("CSV export: header from schema, escaped row per response", async () => {
   const csv = await res.text();
   const lines = csv.split("\n");
   assert.equal(lines[0], "mood,sleep-note,focus,submitted_at,patient_ref");
-  assert.equal(lines[1].split(",")[0], "5", "mood value present");
-  assert.ok(lines[1].includes("light sleep"));
-  assert.ok(lines[1].endsWith(linkToken), "patient_ref is the link token");
+  assert.equal(lines[1]!.split(",")[0], "5", "mood value present"); // the data row just asserted to exist
+  assert.ok(lines[1]!.includes("light sleep"));
+  assert.ok(lines[1]!.endsWith(linkToken), "patient_ref is the link token");
   const alien = await call("GET", `/api/forms/${formId}/responses.csv`, { cookie: oCookie });
   assert.equal(alien.status, 404);
 });

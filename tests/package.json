@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "description": "E2E tests — dev tooling only, never deployed. Run against the profiled Chrome (CDP :9222).",
-  "scripts": { "auth": "node auth.e2e.mjs", "auth:prod": "node auth.e2e.mjs https://nanonetes.com" },
+  "scripts": { "auth": "deno test --allow-read=.. --allow-run --allow-env --allow-net auth.e2e.ts", "auth:prod": "deno test --allow-read=.. --allow-run --allow-env --allow-net auth.e2e.ts https://nanonetes.com" },
   "dependencies": { "puppeteer-core": "^24.0.0" }
 }
