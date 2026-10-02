@@ -1,7 +1,7 @@
 // B3 pipeline policy tests — retire/reactivate plans and log entries (pure).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { retirePlan, applyRetirement, reactivatePlan, logEntry } from "../scripts/lib/control-plane-lib.mjs";
+import { retirePlan, applyRetirement, reactivatePlan, logEntry } from "../scripts/lib/control-plane-lib.ts";
 
 const ROSTER = { therapists: [
   { slug: "anjali-gupta", sub: "anjali", name: "Dr. A" },

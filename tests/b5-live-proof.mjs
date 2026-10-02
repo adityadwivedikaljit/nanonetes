@@ -2,7 +2,7 @@
 // in the REAL profiled Chrome (CDP :9222): signs in as the test admin, then
 // edit → hide → show → restore on anjali-gupta entirely through the console,
 // screenshotting every stage to screenshots/ishita-b5-*.png. Requires:
-//   deno task dev &  node scripts/control-plane.mjs &  browser/nn-chrome.sh &
+//   deno task dev &  deno run --node-modules-dir=manual --allow-read=/home/kaljit/dev/workspace --allow-write=/home/kaljit/dev/workspace --allow-run --allow-env --allow-net scripts/control-plane.ts (unscoped: firebase-admin fetches Google JWKS) &  browser/nn-chrome.sh &
 // Run from repo root: node tests/b5-live-proof.mjs
 // (Also: disable browser cache — the dev server sends no cache headers.)
 // restore anjali-gupta entirely through the console. Screenshots: screenshots/ishita-*.png

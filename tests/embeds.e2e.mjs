@@ -64,7 +64,7 @@ const api = (path, opts = {}) => new Promise((resolve, reject) => {
   req.end();
 });
 
-const child = spawn("node", ["scripts/control-plane.mjs"], { stdio: "ignore" });
+const child = spawn("deno", ["run", "--node-modules-dir=manual", "--allow-read=/home/kaljit/dev/workspace", "--allow-write=/home/kaljit/dev/workspace", "--allow-run", "--allow-env", "--allow-net", "scripts/control-plane.ts"], { stdio: "ignore" });
 let up = false;
 for (let i = 0; i < 40 && !up; i++) {
   await sleep(250);

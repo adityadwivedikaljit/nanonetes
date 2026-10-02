@@ -4,7 +4,7 @@
 // through the confirm dialog, verifies the committed file, views the live
 // headerless frame on the site, REMOVES through the card, and proves
 // byte-identity at file level. Screenshots: screenshots/nisha-b7-*.png.
-// Requires: deno task dev &  node scripts/control-plane.mjs &  browser/nn-chrome.sh &
+// Requires: deno task dev &  deno run --node-modules-dir=manual --allow-read=/home/kaljit/dev/workspace --allow-write=/home/kaljit/dev/workspace --allow-run --allow-env --allow-net scripts/control-plane.ts (unscoped: firebase-admin fetches Google JWKS) &  browser/nn-chrome.sh &
 // Run from repo root: node tests/b7-live-proof.mjs
 import { connect } from "puppeteer-core";
 import { readFileSync } from "node:fs";

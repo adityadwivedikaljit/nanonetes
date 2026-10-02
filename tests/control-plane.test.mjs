@@ -8,7 +8,7 @@ import {
   fixAnchorsAfterRemoval, undoAnchorFixes, FEATURE_KEYS,
   applyEmbed, removeEmbed, embedsOnPage, sectionInnerEnd,
   validateEmbedOp, buildEmbedBlock, syncEmbedRuntime,
-} from "../scripts/lib/control-plane-lib.mjs";
+} from "../scripts/lib/control-plane-lib.ts";
 
 const BASE = {
   _doc: "keep me",

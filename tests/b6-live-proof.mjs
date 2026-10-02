@@ -3,7 +3,7 @@
 // then faq OFF → crisisNote OFF → both back ON on shreya-tyagi entirely through
 // the Feature switchboard card, screenshotting every stage to
 // screenshots/diya-b6-*.png and proving byte-identity at file level.
-// Requires: deno task dev &  node scripts/control-plane.mjs &  browser/nn-chrome.sh &
+// Requires: deno task dev &  deno run --node-modules-dir=manual --allow-read=/home/kaljit/dev/workspace --allow-write=/home/kaljit/dev/workspace --allow-run --allow-env --allow-net scripts/control-plane.ts (unscoped: firebase-admin fetches Google JWKS) &  browser/nn-chrome.sh &
 // Run from repo root: node tests/b6-live-proof.mjs
 import { connect } from "puppeteer-core";
 import { readFileSync } from "node:fs";

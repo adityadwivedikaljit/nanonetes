@@ -157,7 +157,8 @@ function absorb(l: Record<string, unknown>): LeadRow {
     }
     return hit;
   }
-  const lead = { id: idOf(l.name, normPhone(l.phone)), ...EMPTY, ...l } as LeadRow;
+  // rows are assembled from loose CSV fields; the shape contract is the seed schema
+  const lead = { id: idOf(l.name, normPhone(l.phone)), ...EMPTY, ...l } as unknown as LeadRow;
   leads.push(lead);
   byName.set(key(lead.name), lead);
   const np = normPhone(lead.phone).slice(-10);
@@ -383,7 +384,7 @@ function reconcile(): void {
   const info = leads.map((l) => ({ l, t: nameTokens(l.name), site: hasNnSite(l) }));
   for (let i = 0; i < info.length; i++) {
     for (let j = i + 1; j < info.length; j++) {
-      const A = info[i], B = info[j];
+      const A = info[i] as (typeof info)[number], B = info[j] as (typeof info)[number]; // i,j < info.length by loop bounds
       if (A.site === B.site) continue;                    // not complementary
       const [small, big] = A.t.size <= B.t.size ? [A.t, B.t] : [B.t, A.t];
       // containment: the shorter name is fully inside the longer (≥2 tokens)
@@ -405,7 +406,7 @@ function reconcile(): void {
   }
   const out: LeadRow[] = [];
   for (const group of groups.values()) {
-    if (group.length === 1) { out.push(group[0]); continue; }
+    if (group.length === 1) { out.push(group[0] as LeadRow); continue; }
     // survivor: a clean-named row, preferring one that carries the site
     const sorted = group.slice().sort((x, y) => (nameIsGarbage(x.name) ? 1 : 0) - (nameIsGarbage(y.name) ? 1 : 0));
     const survivor = sorted[0] as LeadRow;
@@ -414,7 +415,7 @@ function reconcile(): void {
       for (const [f, v] of Object.entries(twin)) {
         if (f === "id" || f === "source" || v === undefined) continue;
         if (v && !survivor[f]) survivor[f] = v;
-        if (f === "phone" && v && !survivor.phone) survivor.phone = v;
+        if (f === "phone" && v && !survivor.phone) survivor.phone = v as string;
       }
       survivor.notes = [survivor.notes, twin.notes].filter(Boolean).join(" · ").slice(0, 500);
       if (nameIsGarbage(survivor.name) && !nameIsGarbage(twin.name)) survivor.name = twin.name;

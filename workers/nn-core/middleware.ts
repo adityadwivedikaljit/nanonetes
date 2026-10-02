@@ -32,14 +32,14 @@ export async function runChain<E>(chain: ReadonlyArray<Middleware<E> | Handler<E
     if (i <= cursor) throw new Error("next() called more than once");
     cursor = i;
     if (i === chain.length) return undefined;
-    return (chain[i] as Middleware<E>)(ctx, () => dispatch(i + 1));
+    return await (chain[i] as Middleware<E>)(ctx, () => dispatch(i + 1));
   }
-  return dispatch(0);
+  return await dispatch(0);
 }
 
 /** Attaches a request id (also minted by the router; kept for parity). */
 export function withRequestId<E>(): Middleware<E> {
-  return async (ctx, next) => {
+  return (ctx, next) => {
     if (!ctx.rid) ctx.rid = crypto.randomUUID();
     return next();
   };

@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import {
   findSectionSpan, hiddenSectionIds, hideSection, showSection, editSectionText,
   swapSectionImage, validateSectionText, validateImageUpload, decodeImageData, MAX_IMAGE_BYTES,
-} from "../scripts/lib/control-plane-lib.mjs";
+} from "../scripts/lib/control-plane-lib.ts";
 
 const site = (slug) => readFileSync(`public/therapists/${slug}/index.html`, "utf8");
 

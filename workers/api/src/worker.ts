@@ -930,7 +930,7 @@ router.put("/api/admin/crm/leads/:id", crmEdit);
 router.patch("/api/admin/crm/leads/:id", crmEdit);
 
 // Create a lead inside the CRM (admin): stored whole in crm_edits.
-router.post("/api/admin/crm/leads", async (ctx) => {
+router.post("/api/admin/crm/leads", (ctx) => {
   requireAdmin(ctx);
   const r = validate(CrmEditSchema, ctx.body);
   if (!r.ok) throw validationFailed(r.issues);

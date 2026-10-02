@@ -64,7 +64,7 @@ const call = (path, { method = "GET", body, auth } = {}) => new Promise((resolve
 });
 
 // 3. spawn the plane — keep the REAL child handle (kill() must be a function)
-const child = spawn("node", ["scripts/control-plane.mjs"], { stdio: ["ignore", "pipe", "pipe"] });
+const child = spawn("deno", ["run", "--node-modules-dir=manual", "--allow-read=/home/kaljit/dev/workspace", "--allow-write=/home/kaljit/dev/workspace", "--allow-run", "--allow-env", "--allow-net", "scripts/control-plane.ts"], { stdio: ["ignore", "pipe", "pipe"] });
 let bootLog = "";
 child.stdout.on("data", (d) => { bootLog += d; });
 child.stderr.on("data", (d) => { bootLog += d; });

@@ -128,15 +128,15 @@ export async function upsertUser(
   return user;
 }
 
-export async function userByUid(db: D1Database, uid: string): Promise<UserRow | null> {
+export function userByUid(db: D1Database, uid: string): Promise<UserRow | null> {
   return db.prepare("SELECT id, email, is_admin, is_test, created_at FROM users WHERE firebase_uid = ?1").bind(uid).first<UserRow>();
 }
 
-export async function userById(db: D1Database, id: string): Promise<UserRow | null> {
+export function userById(db: D1Database, id: string): Promise<UserRow | null> {
   return db.prepare("SELECT id, email, is_admin, is_test, created_at FROM users WHERE id = ?1").bind(id).first<UserRow>();
 }
 
-export async function getProfile(db: D1Database, userId: string): Promise<ProfileRow | null> {
+export function getProfile(db: D1Database, userId: string): Promise<ProfileRow | null> {
   return db
     .prepare("SELECT id, display_name, role, timezone, age, gender, birthdate, created_at, updated_at FROM profiles WHERE user_id = ?1")
     .bind(userId)

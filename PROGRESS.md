@@ -1020,3 +1020,27 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   section-audit/aside-build; tools-firebase + browser/cdp; then the Phase 6 sweep owns
   the .mjs test runners.
 - Gates at close: check · lint · models 22/22 · worker 90/90 (all green; tree clean).
+
+## 2026-10-02 — Phase 3 COMPLETE: control plane + all scripts → TypeScript, 223 assertions green (Kritika) — COMMITTED, NOT DEPLOYED
+
+- control-plane.ts (518) + lib/control-plane-lib.ts (912): faithful port (throw shapes,
+  messages, routes byte-identical; 39 exports preserved). Runs on Deno via
+  --node-modules-dir=manual with createRequire(tools-firebase) — risk retired in 015.
+- 5 tools: seed-bots / add-therapist / attach-domains / section-audit / aside-build → TS.
+  aside-build staging-tree hash PROVEN identical (b2f6c698… before/after); section-audit
+  live 33/33 clean exit 0; the three outward-facing tools: check-only, never executed.
+- tools-firebase (4) + browser/cdp (3) → TS (workspace-level; per-file deno check PASS;
+  law headers added to cdp/send-wa where the .js carried none; run invocations documented
+  in each header).
+- Port executed by three scoped sub-agents (no commits); integrated + verified here.
+- RED-GATE DEBTS PAID (mine — caught by the agents' baseline verification):
+  build-crm-data 15 strict-index errors; 7 require-await in workers (db/middleware/worker).
+  Gates genuinely green now: check · lint · models 22/22 · worker 90/90 · control-plane
+  27/27 · section-endpoints 27/27 · feature-endpoints 28/28 · embed-endpoints 29/29 —
+  223 assertions, all through TypeScript.
+- --allow-net in plane spawn lines is unscoped BY DESIGN (firebase-admin fetches Google's
+  JWKS to verify real admin tokens; node was unsandboxed before — strictly wider surface,
+  narrower process). Suite runs auto-commit their own restorative cp() cycles — recorded.
+- Deliberate residue: roster.template.js + lib/*.runtime.js = browser-payload templates
+  (data); fleet .mjs test runners = Phase 6 sweep.
+- Report: workspace reports/016_kritika_1fe940c.md. NOT deployed (CEO-gated).

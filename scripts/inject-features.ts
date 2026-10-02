@@ -18,13 +18,13 @@
  * Usage:  deno run -A scripts/inject-features.ts            # all sites
  *         deno run -A scripts/inject-features.ts -- anjali-gupta rachna-khanna-singh
  * TypeScript since Phase 3 (2026-10-02); at dormant defaults it is a byte-
- * identical no-op (proof in reports/014). control-plane-lib stays .mjs until
- * wave 3b — the boundary is loosely typed there by necessity.
+ * identical no-op (proof in reports/014). control-plane-lib is TypeScript too
+ * since the Phase 3 plane port — the boundary is loosely typed by necessity.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, unlinkSync, rmdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { effectiveFlags, findFeatureTargets, removeFeatureTarget, restoreFeatureTarget, fixAnchorsAfterRemoval, undoAnchorFixes, FEATURE_KEYS } from "./lib/control-plane-lib.mjs";
+import { effectiveFlags, findFeatureTargets, removeFeatureTarget, restoreFeatureTarget, fixAnchorsAfterRemoval, undoAnchorFixes, FEATURE_KEYS } from "./lib/control-plane-lib.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BEGIN = "<!--NN-FEATURES v1-->";
@@ -109,7 +109,7 @@ for (const slug of targets) {
       if (removals.some((r) => r.feature === feature)) continue; // already removed
       let guard = 0;
       while (guard++ < 120) {
-        // lib is .mjs until wave 3b — its loose types meet strict TS here.
+        // lib boundary is loosely typed (dynamic stash records) — its loose types meet strict TS here.
         const targets2 = findFeatureTargets(next, feature) as unknown as RemovalRecord[];
         if (!targets2.length) break;
         const r = removeFeatureTarget(next, targets2[0], feature) as { html: string; record: RemovalRecord } | null;
