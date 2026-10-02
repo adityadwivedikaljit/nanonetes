@@ -133,7 +133,7 @@ Deno.test("instrument: mode is an enum; brief must be strings; regions default e
 Deno.test("brain: region enums + vec3 triples; structures parse", () => {
   const r = brainRegionFromRaw({
     id: "caudate_nucleus_L", name: "Caudate nucleus", abbr: "Cd", side: "L", kind: "internal",
-    lobe: "subcortical", node: "Caudate_L", pos: [1, 2, 3], normal: [0, 0, 1], mni: [-10, 8, 12],
+    lobe: "frontal", node: "Caudate_L", pos: [1, 2, 3], normal: [0, 0, 1], mni: [-10, 8, 12],
     pages: "p. 214", desc: "d",
   });
   deepStrictEqual(vec3ToJson(r.mni), [-10, 8, 12]);

@@ -11,3 +11,5 @@ export * from "./parse.ts";
 export * from "./ids.ts";
 // Domain models (Phase 1) — each also re-exports its own parsers.
 export * from "./models/mod.ts";
+// The brain ontology (brief 015): the Brain aggregate + facets + queries.
+export * from "./brain/mod.ts";

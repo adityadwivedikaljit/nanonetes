@@ -21,6 +21,8 @@ import {
   reqString,
   stringOf,
 } from "../parse.ts";
+import { isLobeKey, type LobeKey } from "../brain/lobes.ts";
+import { axisPosition, type AxisPosition } from "../brain/axes.ts";
 
 export const BRAIN_SIDES = ["M", "L", "R"] as const;
 export type BrainSide = (typeof BRAIN_SIDES)[number];
@@ -74,8 +76,12 @@ export interface BrainRegion {
   readonly abbr: string;
   readonly side: BrainSide;
   readonly kind: BrainRegionKind;
-  /** Lobe key (lobes[].key). */
+  /** Lobe key as the data spells it (see lobeKey for the enum'd facet). */
   readonly lobe: string;
+  /** The lobe facet, enum-checked at the boundary (ontology brief §3.1). */
+  readonly lobeKey: LobeKey;
+  /** Directional facets, DERIVED from mni at parse (ontology brief §3.1). */
+  readonly axes: AxisPosition;
   /** GLB mesh name, or a functional note when the region has no mesh. */
   readonly node: string;
   readonly pos: Vec3;
@@ -118,7 +124,7 @@ export interface AtlasData {
 
 export function brainRegionFromRaw(x: unknown): BrainRegion {
   const o = reqObj(x, "region");
-  return {
+  const wire = {
     id: reqString(o, "id"),
     name: reqString(o, "name"),
     abbr: reqString(o, "abbr"),
@@ -132,6 +138,10 @@ export function brainRegionFromRaw(x: unknown): BrainRegion {
     pages: nullString(o, "pages") ?? "",
     desc: nullString(o, "desc") ?? "",
   };
+  if (!isLobeKey(wire.lobe)) {
+    throw new ParseError(`region ${wire.id}: unknown lobe key "${wire.lobe}"`);
+  }
+  return { ...wire, lobeKey: wire.lobe, axes: axisPosition(wire.mni) };
 }
 
 /** Parse the whole regions.json document. */
