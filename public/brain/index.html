@@ -69,21 +69,9 @@
 <div id="vignette" aria-hidden="true"></div>
 <div id="labels" aria-hidden="true"></div>
 
-<nav id="views" aria-label="Camera views">
-  <button data-view="hero" class="active" title="Hero angle">Hero</button>
-  <button data-view="front" title="Anterior view">Front</button>
-  <button data-view="left" title="Left lateral">Left</button>
-  <button data-view="right" title="Right lateral">Right</button>
-  <button data-view="top" title="Superior view">Top</button>
-  <button data-view="back" title="Posterior view">Back</button>
-</nav>
-
-<aside id="panel" aria-label="Atlas index and search">
-  <div class="modes" id="modes">
-    <button data-mode="photoreal" class="active">Photoreal</button>
-    <button data-mode="regions">Regions</button>
-    <button data-mode="ghost">Ghost</button>
-  </div>
+<!-- LEFT PANE — Structure: navigate the anatomy (search, hierarchy, plates) -->
+<aside id="panel" aria-label="Atlas structure and search">
+  <p class="pane-title">Structure</p>
   <div id="modeNote" class="note">Photoreal — full cortex with natural folding. Hover a marker, or pick a region from the index.</div>
   <div id="lobeLegend" class="legend hidden"></div>
   <input id="search" type="search" placeholder="Search 900+ structures or regions…" autocomplete="off" spellcheck="false">
@@ -96,7 +84,14 @@
   <p class="atlas-cite">Mai, Majtanik &amp; Paxinos, <em>Atlas of the Human Brain</em>, 4th ed. · fsaverage cortical surface</p>
 </aside>
 
-<div id="controls">
+<!-- RIGHT PANE — Display: how the anatomy is rendered -->
+<aside id="controls" aria-label="Display controls">
+  <p class="pane-title">Display</p>
+  <div class="modes" id="modes">
+    <button data-mode="photoreal" class="active">Photoreal</button>
+    <button data-mode="regions">Regions</button>
+    <button data-mode="ghost">Ghost</button>
+  </div>
   <div class="ctl">
     <label>Labels</label>
     <div class="seg" id="labelDensity">
@@ -120,10 +115,21 @@
     <input id="ghostOpacity" type="range" min="0.04" max="0.6" step="0.01" value="0.15">
   </div>
   <div class="ctl">
-    <label>View</label>
-    <button id="resetCam" class="toggle" title="Reset camera">⌂</button>
+    <label>Orientation</label>
+    <div class="seg wrap" id="views">
+      <button data-view="hero" class="active" title="Hero angle">Hero</button>
+      <button data-view="front" title="Anterior view">Front</button>
+      <button data-view="left" title="Left lateral">Left</button>
+      <button data-view="right" title="Right lateral">Right</button>
+      <button data-view="top" title="Superior view">Top</button>
+      <button data-view="back" title="Posterior view">Back</button>
+    </div>
   </div>
-</div>
+  <div class="ctl">
+    <label>View</label>
+    <button id="resetCam" class="toggle" title="Reset camera">⌂ Reset</button>
+  </div>
+</aside>
 
 <button id="toggle-index" class="chrome-toggle" type="button" aria-expanded="false">Index</button>
 <button id="toggle-controls" class="chrome-toggle" type="button" aria-expanded="false">Tools</button>

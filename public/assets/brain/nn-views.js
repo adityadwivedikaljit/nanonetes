@@ -15,6 +15,20 @@
 
 const E = window.NN_ENGINE;
 const VIEWS = ["explore", "atlas", "boundaries", "graph", "slices", "pathways", "clinic"];
+/* The lens names professionals expect (URL ids unchanged — ?view= contract).
+   "Connectome" says what the graph view IS; "Systems" says what pathways traces. */
+const TAB_LABELS = { explore: "Explore", atlas: "Anatomy", boundaries: "Boundaries",
+  graph: "Connectome", slices: "Slices", pathways: "Systems", clinic: "Clinic" };
+/* Views that OWN the representation: the Display pane disables the control
+   and shows "set by view" — honest UI instead of a silent override. */
+const PINNED_MODE = { atlas: "regions", boundaries: "regions", slices: "regions",
+  graph: "ghost", pathways: "ghost", clinic: "ghost" };
+function syncModePane(view) {
+  const modes = document.getElementById("modes");
+  const pinned = view !== "explore" ? PINNED_MODE[view] : null;
+  modes.classList.toggle("pinned", pinned !== null);
+  modes.querySelectorAll("button").forEach((b) => { b.disabled = pinned !== null; });
+}
 const qs = new URLSearchParams(location.search);
 
 /* ---------- shared helpers ---------- */
@@ -100,7 +114,7 @@ function enterAtlas() {
   step.innerHTML = `<label>Plates <span class="hint">coronal · rostral → caudal</span></label>
     <input type="range" min="0" max="${cor.length - 1}" step="1" value="0">
     <div class="plateLbl mono"></div>`;
-  document.getElementById("clipCtl").before(step);
+  document.getElementById("search").before(step);   // Structure pane: plates are navigation
   const input = step.querySelector("input");
   const lbl = step.querySelector(".plateLbl");
   const showPlate = () => {
@@ -125,6 +139,9 @@ function enterAtlas() {
 function enterBoundaries() {
   setMode("regions");
   const outlines = [];
+  // EdgesGeometry is O(triangles) synchronous work — the old code recomputed
+  // it on EVERY entry (the view-switch hitch). Compute once per mesh, keep.
+  const edgesGeoCache = (window.__NN_EDGES ??= new Map());
   for (const r of E.regions) {
     const mesh = regionMeshOf(r);
     if (!mesh) continue;
@@ -136,13 +153,12 @@ function enterBoundaries() {
     mat.color.copy(new E.THREE.Color(lobeColor(r.lobe || "frontal")));
     mat.needsUpdate = true;
 
-    const edges = new E.THREE.LineSegments(
-      new E.THREE.EdgesGeometry(mesh.geometry, 24),
-      new E.THREE.LineBasicMaterial({ color: regionDistinctColor(r, r._i || 0, 8), transparent: true, opacity: 0.55 })
-    );
+    let geo = edgesGeoCache.get(mesh);
+    if (!geo) edgesGeoCache.set(mesh, geo = new E.THREE.EdgesGeometry(mesh.geometry, 24));
+    const edges = new E.THREE.LineSegments(geo, new E.THREE.LineBasicMaterial({ color: regionDistinctColor(r, r._i || 0, 8), transparent: true, opacity: 0.55 }));
     mesh.add(edges);
     outlines.push({ mesh, edges, mat });
-    onLeave(() => { mesh.remove(edges); edges.geometry.dispose(); edges.material.dispose(); });
+    onLeave(() => { mesh.remove(edges); edges.material.dispose(); });
   }
 
   let hovered = null;
@@ -359,7 +375,7 @@ function enterPathways() {
     b.addEventListener("click", () => apply(b.classList.contains("active") ? null : sys));
     chips.append(b);
   }
-  document.querySelector("#modes").after(strip);
+  document.getElementById("search").before(strip);  // Structure pane: tracing target is navigation
   apply(systems[0]);
   onLeave(() => {
     strip.remove();
@@ -502,7 +518,8 @@ function activate(name, { push = true } = {}) {
     history.replaceState(null, "", u);
   }
   if (ENTER[name]) ENTER[name]();
-  else note("Explore — Aditya's atlas: photoreal, regions, ghost. Hover a marker or pick from the index.");
+  else note("Explore — photoreal, regions, ghost. Hover a marker or pick from the index.");
+  syncModePane(name);
   E.invalidate();   // view enter/leave mutates state outside the engine's own paths
 }
 
@@ -513,11 +530,11 @@ function buildTabs() {
   for (const v of VIEWS) {
     const b = document.createElement("button");
     b.dataset.v = v;
-    b.textContent = v === "explore" ? "Explore" : v[0].toUpperCase() + v.slice(1);
+    b.textContent = TAB_LABELS[v];
     b.addEventListener("click", () => activate(b.dataset.v));
     tabs.append(b);
   }
-  document.getElementById("views").after(tabs);
+  document.getElementById("stage").after(tabs);   // the strip flows directly under the banner (mobile) and floats fixed on desktop
 }
 
 (async () => {

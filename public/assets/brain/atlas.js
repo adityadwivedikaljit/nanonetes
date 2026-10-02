@@ -47,15 +47,22 @@ Object.assign(labelRenderer.domElement.style, { position: 'absolute', top: '0', 
 $('labels').appendChild(labelRenderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#101216');
+// the stage follows the site theme from the FIRST frame — the boot script
+// sets data-theme before this module runs, so read it, don't wait for a change
+const initialLight = document.documentElement.getAttribute('data-theme') === 'light';
+scene.background = new THREE.Color(initialLight ? '#ece9e2' : '#101216');
+renderer.toneMappingExposure = initialLight ? 1.14 : 1.08;
 
 // the 3D stage follows the site theme (html[data-theme], nn-chrome.css carries
 // the palette). A MutationObserver keeps on-demand rendering honest: a theme
 // flip with no camera movement still triggers exactly one re-render.
-const THEME_BG = { dark: '#101216', light: '#e9e7e2' };
+const THEME_BG = { dark: '#101216', light: '#ece9e2' };   // light = the plate paper
 function applySceneTheme() {
-  const t = document.documentElement.getAttribute('data-theme');
-  scene.background?.set(THEME_BG[t] || THEME_BG.dark);
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  scene.background?.set(light ? THEME_BG.light : THEME_BG.dark);
+  // the photoreal shading was tuned for the night stage; the plate needs
+  // slightly more exposure so the cortex reads as the colored object on paper
+  renderer.toneMappingExposure = light ? 1.14 : 1.08;
   invalidate();
 }
 new MutationObserver(applySceneTheme)
@@ -137,13 +144,40 @@ function upgradeMaterial(src, { vertexColors = false } = {}) {
   return m;
 }
 
-async function loadModel(url) {
-  return new Promise((res, rej) => {
-    const loader = new GLTFLoader();
-    loader.setMeshoptDecoder(MeshoptDecoder);   // models are meshopt-compressed (EXT_meshopt_compression)
-    loader.load(url, (g) => res(g.scene), undefined, rej);
-  });
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);   // models are meshopt-compressed (EXT_meshopt_compression)
+
+/** fetch → GLTFLoader.parse with byte-true progress (Content-Length is sent
+    for the uncompressed .glb payloads). onProgress(loaded, total|null). */
+async function loadModel(url, onProgress) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  const total = +r.headers.get('Content-Length') || null;
+  if (!r.body || !onProgress) {
+    const buf = await r.arrayBuffer();
+    if (onProgress) onProgress(buf.byteLength, total);
+    return await parseGlb(buf);
+  }
+  const reader = r.body.getReader();
+  const chunks = [];
+  let loaded = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); loaded += value.byteLength;
+    onProgress(loaded, total);
+  }
+  const buf = new Uint8Array(loaded);
+  let o = 0;
+  for (const c of chunks) { buf.set(c, o); o += c.byteLength; }
+  return await parseGlb(buf.buffer);
 }
+
+function parseGlb(buffer) {
+  return new Promise((res, rej) => loader.parse(buffer, '', (g) => res(g.scene), rej));
+}
+
+const fmtMB = (b) => (b / 1048576).toFixed(1);
 
 function collectMeshes(root, map) {
   root.traverse((o) => { if (o.isMesh) map.set(o.name, o); });
@@ -669,27 +703,6 @@ function fitBrainToView(recenter = true) {
   invalidate();
 }
 
-// ------------------------------------------------------------------ main ---
-async function main() {
-  setMsg('Loading atlas data…');
-  DATA = await fetchJSON('/assets/brain/data/regions.json');
-  STRUCTURES = await fetchJSON('/assets/brain/data/structures.json');
-
-  setMsg('Loading cortical surface (655k triangles)…');
-  const brain = await loadModel('/assets/brain/models/brain.glb');
-  collectMeshes(brain, nodeMeshes);
-
-  setMsg('Loading deep structures…');
-  lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
-  scene.add(lobesGlb);
-  lobesGlb.traverse((o) => {
-    if (o.isMesh) {
-      o.material = upgradeMaterial(o.material, { vertexColors: true });
-      o.material.clippingPlanes = clipPlanes;
-      o.visible = false;
-    }
-  });
-
 // ------------------------------------------------- partial rendering -------
 // The two photoreal hemispheres are single ~655k-triangle meshes, so the
 // renderer's frustum cull is all-or-nothing per hemisphere. Split each into a
@@ -764,6 +777,103 @@ function splitHemisphere(mesh) {
   return group;
 }
 
+/** Wire the lobar-paint model (regions mode). Shared by the SHOT path and
+    the background stream. */
+function mountLobes(glb) {
+  scene.add(glb);
+  glb.traverse((o) => {
+    if (o.isMesh) {
+      o.material = upgradeMaterial(o.material, { vertexColors: true });
+      o.material.clippingPlanes = clipPlanes;
+      o.visible = false;
+    }
+  });
+}
+
+/** Background upgrade after first paint (non-SHOT): lobar paint + the full
+    photoreal cortex stream in; the cortex hot-swaps into the chunk groups
+    with materials/clipping re-applied. The atlas was already interactive. */
+async function streamFullCortex() {
+  try {
+    lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
+    mountLobes(lobesGlb);
+    applyMode();
+
+    const full = await loadModel('/assets/brain/models/brain.glb');
+    const fullMeshes = new Map();
+    full.traverse((o) => { if (o.isMesh) fullMeshes.set(o.name, o); });
+    for (const name of ['Cortex_L', 'Cortex_R']) {
+      const old = nodeMeshes.get(name);
+      const fm = fullMeshes.get(name);
+      if (!old || !fm) continue;
+      fm.material = upgradeMaterial(fm.material, { vertexColors: true });
+      fm.material.clippingPlanes = clipPlanes;
+      const group = splitHemisphere(fm);
+      scene.remove(old);
+      old.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });   // LOD indices + its attrs
+      scene.add(group);
+      nodeMeshes.set(name, group);
+    }
+    computeFit();
+    applyMode();
+    applyClip();
+    applyLabelDensity();
+    variantsCompiled = false;   // the swapped-in materials are NEW objects —
+    precompileVariants();       // their ghost/regions variants compile now
+    invalidate();
+  } catch (e) {
+    console.error('background upgrade failed (LOD stays active)', e);
+  }
+}
+
+/** Build the ghost + regions shader variants once, at idle, so the first
+    user toggle doesn't pay the compile stall (the mode-switch hitch). */
+let variantsCompiled = false;
+function precompileVariants() {
+  if (variantsCompiled || SHOT) return;
+  variantsCompiled = true;
+  const run = () => {
+    const surface = [];
+    for (const [name, mesh] of nodeMeshes) {
+      const isSurface = name.startsWith('Cortex') || name === 'Cerebellum' || name === 'Brainstem';
+      if (isSurface) surface.push(mesh);
+    }
+    // ghost variant: translucent surface
+    for (const m of surface) { const mat = m.material; mat.transparent = true; mat.opacity = 0.15; mat.depthWrite = false; mat.needsUpdate = true; }
+    renderer.compile(scene, camera);
+    // regions variant: lobes visible, cortex hidden
+    if (lobesGlb) lobesGlb.traverse((o) => { if (o.isMesh) o.visible = true; });
+    for (const n of ['Cortex_L', 'Cortex_R']) { const g = nodeMeshes.get(n); if (g) g.visible = false; }
+    renderer.compile(scene, camera);
+    applyMode();   // restore the live state exactly
+    invalidate();
+  };
+  ('requestIdleCallback' in window) ? requestIdleCallback(run, { timeout: 2500 }) : setTimeout(run, 1200);
+}
+
+// ------------------------------------------------------------------ main ---
+async function main() {
+  setMsg('Loading atlas data…');
+  DATA = await fetchJSON('/assets/brain/data/regions.json');
+  STRUCTURES = await fetchJSON('/assets/brain/data/structures.json');
+
+  // CEO order 2026-10-02 — fast first paint: the 338 KB LOD (all 32 meshes,
+  // names intact) makes the atlas interactive on a 100 kbps 3G link in
+  // seconds; the full photoreal cortex + lobar paint stream in behind it and
+  // hot-swap in. ?shot=1 loads the FULL model directly — captures stay
+  // byte-deterministic.
+  const brain = await loadModel(SHOT ? '/assets/brain/models/brain.glb'
+                                     : '/assets/brain/models/brain-lod.glb',
+    (l, t) => setMsg(`Loading brain… ${fmtMB(l)}${t ? ' / ' + fmtMB(t) : ''} MB`));
+  collectMeshes(brain, nodeMeshes);
+
+  if (SHOT) {
+    setMsg('Loading deep structures…');
+    lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
+    mountLobes(lobesGlb);
+  }
+
+
   for (const [name, mesh] of nodeMeshes) {
     mesh.material = upgradeMaterial(mesh.material, {
       vertexColors: name.startsWith('Cortex'),
@@ -824,6 +934,10 @@ function splitHemisphere(mesh) {
 
   $('loading').remove();
   invalidate();          // first frame renders here; the loop sleeps after it
+  if (!SHOT) {
+    streamFullCortex();  // background: full cortex + lobar paint; no await —
+    precompileVariants();
+  }
 }
 
 const ready = main().catch((e) => {
