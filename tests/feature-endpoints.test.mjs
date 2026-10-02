@@ -155,7 +155,7 @@ try {
       const { writeFileSync } = await import("node:fs");
       writeFileSync(CONFIG, JSON.stringify(cfg, null, 2) + "\n");
       const { execSync } = await import("node:child_process");
-      execSync("node scripts/inject-features.mjs", { cwd: process.cwd(), stdio: "pipe" });
+      execSync("deno run --allow-read=. --allow-write=public/therapists,roster/features-stash scripts/inject-features.ts", { cwd: process.cwd(), stdio: "pipe" });
       execSync("git add roster/features.json roster/features-stash public/therapists && git commit -q -m 'cp(feature): test cleanup — flags to defaults' || true", { cwd: process.cwd(), shell: "/bin/bash", stdio: "pipe" });
     }
   } catch {}

@@ -42,8 +42,8 @@ const sha = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
 const siteHtml = (slug) => readFileSync(join(ROOT, "public", "therapists", slug, "index.html"), "utf8");
 
 function inject(...slugs) {
-  const args = ["scripts/inject-features.mjs", ...slugs];
-  const r = spawnSync("node", args, { cwd: ROOT, encoding: "utf8" });
+  const args = ["run", "--allow-read=.", "--allow-write=public/therapists,roster/features-stash", "scripts/inject-features.ts", ...slugs];
+  const r = spawnSync("deno", args, { cwd: ROOT, encoding: "utf8" });
   return { code: r.status, out: (r.stdout + r.stderr).trim() };
 }
 function readConfig() { return JSON.parse(readFileSync(CONFIG, "utf8")); }

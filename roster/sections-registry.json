@@ -1,7 +1,7 @@
 {
   "_doc": "section-registry-v1 — inventory of <section id> under <main>, nested-safe; hidden state lives in site-file markers, not here",
   "_version": 2,
-  "generatedAt": "2026-10-01T01:57:01.781Z",
+  "generatedAt": "2026-10-01T23:56:47.967Z",
   "sites": {
     "anjali-gupta": {
       "site": "anjali-gupta.nanonetes.com",

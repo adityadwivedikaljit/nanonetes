@@ -15,7 +15,7 @@
 import { accessSync, constants, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { run as syncManifest } from "./sync-manifest.mjs";
+import { run as syncManifest } from "./sync-manifest.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const [slug, sub, name, tagline, specialty] = process.argv.slice(2);

@@ -33,7 +33,7 @@
     "test-worker": "deno test --allow-read=workers,public workers/api/test/",
 
     // regenerate router map + brand roster from roster/sites.json
-    "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.mjs",
+    "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.ts",
 
     // A8: pre-deploy quality gates (section-gates + auth-e2e). deploy.sh runs
     // these automatically; SKIP_GATES=1 bypasses in emergencies.
@@ -55,11 +55,11 @@
 
     // bake the test-contact layer (roster/contact-test.json) into every
     // therapist site — dormant while config testMode is false
-    "contact": "deno run --allow-read=. --allow-write=public/therapists scripts/inject-contact-layer.mjs",
+    "contact": "deno run --allow-read=. --allow-write=public/therapists scripts/inject-contact-layer.ts",
 
     // apply the feature switchboard (roster/features.json): disabled features
     // are removed + stashed; enabled = authored, byte-identical (B6)
-    "features": "deno run --allow-read=. --allow-write=public/therapists,roster/features-stash scripts/inject-features.mjs",
+    "features": "deno run --allow-read=. --allow-write=public/therapists,roster/features-stash scripts/inject-features.ts",
 
     // create the CNAME for a subdomain: deno task dns -- anjali
     // (uses the Global Key from the secrets file — never commit that file)

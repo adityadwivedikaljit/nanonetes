@@ -116,8 +116,8 @@ const server = http.createServer(async (req, res) => {
       if (body.site && !roster.therapists.some((t) => t.slug === body.site)) throw { status: 400, message: "Unknown slug." };
       const next = flipContact(config, { mode: body.mode, site: body.site });
       writeFileSync(CONTACT, JSON.stringify(next, null, 2) + "\n");
-      const args = ["scripts/inject-contact-layer.mjs", ...(body.site ? [body.site] : [])];
-      const out = await run("node", args);
+      const args = ["run", "--allow-read=.", "--allow-write=public/therapists", "scripts/inject-contact-layer.ts", ...(body.site ? [body.site] : [])];
+      const out = await run("deno", args);
       const changed = (out.match(/repl|inj/g) || []).length;
       if (changed > 0) {
         await run("git", ["add", "roster/contact-test.json", "public/therapists"]);
@@ -149,7 +149,7 @@ const server = http.createServer(async (req, res) => {
       const config = JSON.parse(readFileSync(CONTACT, "utf8"));
       const next = flipContact(config, { mode: "dormant" });
       writeFileSync(CONTACT, JSON.stringify(next, null, 2) + "\n");
-      const out = await run("node", ["scripts/inject-contact-layer.mjs"]);
+      const out = await run("deno", ["run", "--allow-read=.", "--allow-write=public/therapists", "scripts/inject-contact-layer.ts"]);
       await run("git", ["add", "roster/contact-test.json", "public/therapists"]);
       await run("git", ["commit", "-q", "-m", "chore(contact): fleet reverted to dormant baseline (control plane)"]).catch(() => {});
       return send(res, 200, { ok: true, output: out.split("\n").slice(-4) });
@@ -178,7 +178,7 @@ const server = http.createServer(async (req, res) => {
       await run("git", ["mv", join("public", "therapists", body.slug), join("aside", body.slug)]);
       writeFileSync(join(root, "roster", "sites.json"), JSON.stringify(plan.roster, null, 2) + "\n");
       writeFileSync(CONTACT, JSON.stringify(plan.contactConfig, null, 2) + "\n");
-      await run("node", ["scripts/sync-manifest.mjs"]);
+      await run("deno", ["run", "--allow-read=.", "--allow-write=roster,public/assets/brand", "scripts/sync-manifest.ts"]);
       const log = readLog(join(root, "data", "reassignments.json"));
       log.push(logEntry({ slug: body.slug, sub: plan.entry.sub, action: "retired", client: plan.entry.name, reason: body.reason || null, by: body.by || "founder" }));
       writeFileSync(join(root, "data", "reassignments.json"), JSON.stringify(log, null, 2) + "\n");
@@ -196,7 +196,7 @@ const server = http.createServer(async (req, res) => {
       await run("git", ["mv", asideDir, join("public", "therapists", body.slug)]);
       writeFileSync(join(root, "roster", "sites.json"), JSON.stringify(plan.roster, null, 2) + "\n");
       writeFileSync(CONTACT, JSON.stringify(applyRetirement(config, body.slug), null, 2) + "\n");
-      await run("node", ["scripts/sync-manifest.mjs"]);
+      await run("deno", ["run", "--allow-read=.", "--allow-write=roster,public/assets/brand", "scripts/sync-manifest.ts"]);
       const log = readLog(join(root, "data", "reassignments.json"));
       log.push(logEntry({ slug: body.slug, sub: body.sub, action: "reactivated", client: body.name, by: body.by || "founder" }));
       writeFileSync(join(root, "data", "reassignments.json"), JSON.stringify(log, null, 2) + "\n");
@@ -226,7 +226,7 @@ const server = http.createServer(async (req, res) => {
 
       const registry = JSON.parse(readFileSync(join(root, "roster", "sections-registry.json"), "utf8"));
       const siteData = registry.sites[slug];
-      if (!siteData) throw { status: 404, message: "Section registry not found for slug — run scripts/section-registry.mjs." };
+      if (!siteData) throw { status: 404, message: "Section registry not found for slug — run scripts/section-registry.ts." };
 
       const html = readFileSync(join(root, "public", "therapists", slug, "index.html"), "utf8");
       const hidden = new Set(hiddenSectionIds(html));
@@ -385,7 +385,7 @@ const server = http.createServer(async (req, res) => {
       const config = JSON.parse(readFileSync(FEATURES, "utf8"));
       const next = setFeatureFlag(config, { feature: body.feature, value: body.value });
       writeFileSync(FEATURES, JSON.stringify(next, null, 2) + "\n");
-      const out = await run("node", ["scripts/inject-features.mjs"]);
+      const out = await run("deno", ["run", "--allow-read=.", "--allow-write=public/therapists,roster/features-stash", "scripts/inject-features.ts"]);
       await gitAdd("roster/features.json", "roster/features-stash", "public/therapists");
       await run("git", ["commit", "-q", "-m", `cp(feature): global — ${body.feature} ${body.value ? "ON" : "OFF"}`]).catch(() => {});
       return send(res, 200, { ok: true, scope: "global", output: out.split("\n").slice(-4) });
@@ -414,7 +414,7 @@ const server = http.createServer(async (req, res) => {
       const config = JSON.parse(readFileSync(FEATURES, "utf8"));
       const next = setFeatureFlag(config, { feature: body.feature, value: body.value, site: slug });
       writeFileSync(FEATURES, JSON.stringify(next, null, 2) + "\n");
-      const out = await run("node", ["scripts/inject-features.mjs", slug]);
+      const out = await run("deno", ["run", "--allow-read=.", "--allow-write=public/therapists,roster/features-stash", "scripts/inject-features.ts", slug]);
       if (out.includes("FAIL")) throw { status: 500, message: "injector failed: " + out.split("\n").filter((l) => l.includes("FAIL"))[0] };
       await gitAdd("roster/features.json", "roster/features-stash", `public/therapists/${slug}`);
       await run("git", ["commit", "-q", "-m", `cp(feature): ${slug} — ${body.feature} ${body.value ? "ON" : "OFF"}`]).catch(() => {});

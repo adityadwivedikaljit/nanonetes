@@ -1,6 +1,6 @@
 // shared/models/section.ts — the section registry inventory.
 // Source of truth: roster/sections-registry.json (GENERATED, _version 2) and
-// its generator scripts/section-registry.mjs.
+// its generator scripts/section-registry.ts.
 // Inventory only: hidden state lives in the site files' NN_SECTION_HIDDEN_*
 // markers — one source per fact (context.md §13.7).
 

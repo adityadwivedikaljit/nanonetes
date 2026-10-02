@@ -5,32 +5,25 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Deno runs everything we own (manifest sync). The deploy itself invokes
-# wrangler under Node: wrangler's Pages bundler trips over Deno's
-# node-compat polyfills (unenv resolution), while Node runs it clean.
-# Credentials (~/.config/.wrangler) are shared between both runtimes.
-if command -v deno >/dev/null 2>&1; then
-  deno task sync
-else
-  node scripts/sync-manifest.mjs
+# Deno runs everything we own (manifest sync — TypeScript since Phase 3:
+# node can no longer run these scripts, so deno is a hard prerequisite).
+# The deploy itself invokes wrangler under Node: wrangler's Pages bundler
+# trips over Deno's node-compat polyfills (unenv resolution), while Node
+# runs it clean. Credentials (~/.config/.wrangler) are shared.
+if ! command -v deno >/dev/null 2>&1; then
+  echo "deno is required (the generators are TypeScript since Phase 3)." >&2
+  exit 1
 fi
+deno task sync
 
 # Stamp the test-contact layer (roster/contact-test.json) into every
 # therapist site. Dormant while that config has testMode=false — but the
 # block must always be present so a later flip needs no markup surgery.
-if command -v deno >/dev/null 2>&1; then
-  deno task contact
-else
-  node scripts/inject-contact-layer.mjs
-fi
+deno task contact
 # Stamp the feature switchboard (roster/features.json). Sites at default
 # config are untouched (byte-identical to authored); disabled features are
 # removed + stashed so the flip back is byte-exact (B6).
-if command -v deno >/dev/null 2>&1; then
-  deno task features
-else
-  node scripts/inject-features.mjs
-fi
+deno task features
 # A8 deploy gate (CEO rule): quality gates must be green before shipping.
 # SKIP_GATES=1 bypasses — emergency only, logged loudly.
 if [ "${SKIP_GATES:-0}" = "1" ]; then

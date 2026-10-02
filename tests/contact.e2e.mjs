@@ -43,7 +43,7 @@ function sourceHrefs(slug) {
   return out;
 }
 function inject(expectSummary) {
-  const r = spawnSync("node", ["scripts/inject-contact-layer.mjs"], { cwd: ROOT, encoding: "utf8" });
+  const r = spawnSync("deno", ["run", "--allow-read=.", "--allow-write=public/therapists", "scripts/inject-contact-layer.ts"], { cwd: ROOT, encoding: "utf8" });
   return { code: r.status, out: (r.stdout + r.stderr).trim() };
 }
 function setTestMode(mode) {

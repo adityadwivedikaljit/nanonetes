@@ -979,3 +979,24 @@ per-site overrides; `_doc` per feature) + `scripts/inject-features.mjs` +
   documented) + generated data/. Excluded from lint explicitly.
 - Report: workspace reports/013_kritika_<hash>.md. NOT deployed (CEO-gated; next deploy carries
   worker TS through wrangler + full gate 0).
+
+## 2026-10-02 — TS migration Phase 3a: fleet generators → TypeScript, byte-identity proven (Kritika) — COMMITTED, NOT DEPLOYED
+
+- Four generators ported: sync-manifest.ts · section-registry.ts · inject-contact-layer.ts ·
+  inject-features.ts. Proofs (§13.4 law, executed): site-map.js + roster.js md5-IDENTICAL;
+  registry drift-check CLEAN (content identical — only generatedAt moves, by design);
+  both injectors at dormant defaults = 33 unchanged, zero writes, tree clean.
+- Every spawn site moved node → deno (node cannot run .ts): deno.jsonc tasks, deploy.sh
+  (deno is now a hard deploy prerequisite — honest about it in the script), control-plane.mjs
+  (6 spawn sites), contact.e2e + features.e2e + feature-endpoints, add-therapist import.
+- End-to-end proof: feature-endpoints 28/28 through the REAL control plane — real token,
+  faq OFF via the deno-spawned injector, cp(feature) commit, byte-identical restore.
+  A 16h47m-old control-plane zombie (pre-law, unclaimed, node-spawn wiring this phase
+  replaces) was killed to free :8788 — recorded here.
+- Truthful post-proof state: the stale B6-era features-stash for rachna-khanna-singh is
+  DELETED (site byte-identical to authored, features.json at defaults — no live removals,
+  so no stash). The registry's regenerated stamp committed.
+- Fence honored: control-plane-lib.mjs + control-plane.mjs stay .mjs (wave 3b); injectors
+  cast at that boundary, documented in-file.
+- Gates: check 32 files · lint · models 22/22 · worker 90/90 · feature-endpoints 28/28.
+- Report: workspace reports/014_kritika_70bdb49.md. NOT deployed.
