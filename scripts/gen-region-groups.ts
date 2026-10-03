@@ -16,7 +16,7 @@
  */
 import { atlasDataFromRaw, type BrainRegion } from "../shared/models/brain.ts";
 
-const regions: BrainRegion[] =
+const regions: readonly BrainRegion[] =
   atlasDataFromRaw(JSON.parse(await Deno.readTextFile("public/assets/brain/data/regions.json"))).regions;
 
 type Group = { id: string; label: string; relation: "anatomical" | "functional" | "system"; members: string[]; cite: string };
@@ -24,7 +24,7 @@ const groups: Group[] = [];
 const push = (g: Group): void => { groups.push(g); };
 
 // ── 1. lateralized families: every abbr with both -l and -r instances ──
-const byAbbr = new Map<string, BrainRegionTyped[]>();
+const byAbbr = new Map<string, BrainRegion[]>();
 for (const r of regions) {
   const list = byAbbr.get(r.abbr) ?? [];
   byAbbr.set(r.abbr, [...list, r]);
