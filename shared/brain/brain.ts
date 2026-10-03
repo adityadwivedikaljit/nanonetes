@@ -32,7 +32,7 @@ import {
   type GroupResolution,
   type RegionGroup,
 } from "./groups.ts";
-import { STRUCTURE_CATEGORY_VALUES, type StructureCategoryKey } from "./categories.ts";
+import { STRUCTURE_CATEGORY_VALUES } from "./categories.ts";
 
 /** CEO-deferred: the MindLink modality vocabulary lands here as an enum in
     shared/enums.ts; tools attach to BrainRegion through this seam. */

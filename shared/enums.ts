@@ -1,6 +1,6 @@
 // shared/enums.ts — the platform's closed vocabularies (standards §11.1).
 //
-// THE PATTERN (every enum in Nanonetes follows this shape):
+// THE PATTERN (every enum in NanoNetes follows this shape):
 //   1. `as const` map  — the single source of truth, runtime values included
 //   2. derived union   — the compile-time type, never widened to string
 //   3. is* guard       — the ONLY door a raw JSON/network string may enter through
