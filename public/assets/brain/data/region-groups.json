@@ -1,0 +1,494 @@
+{
+  "generatedBy": "scripts/gen-region-groups.ts",
+  "dataLimitations": [
+    "The atlas build (fsaverage extraction) is LEFT-DOMINANT: most cortical regions have a left instance only. Right-hemisphere twins exist for BA1/4/6, precentral, inferior colliculus and superior colliculus; everything else is a build-pipeline gap (build_brain.py), not an ontology gap — the BrainRegion type carries side for the moment the pipeline adds them.",
+    "IFG parts (opercularis/triangularis/orbitalis) exist LEFT-only, so VLPFC resolves to 3 left members; DLPFC = BA9 left. Do not 'fix' by inventing right coordinates."
+  ],
+  "groups": [
+    {
+      "id": "prg",
+      "label": "Precentral gyrus — both hemispheres",
+      "relation": "anatomical",
+      "members": [
+        "prg-l",
+        "prg-r"
+      ],
+      "cite": "derived from regions.json (L/R twins of record)"
+    },
+    {
+      "id": "lobe-frontal",
+      "label": "Frontal lobe",
+      "relation": "anatomical",
+      "members": [
+        "fp-m",
+        "sfg-l",
+        "mfg-l",
+        "ifgop-l",
+        "prg-l",
+        "prg-r",
+        "pcl-m",
+        "sma-m",
+        "ofg-l",
+        "sg-l",
+        "fmg-l",
+        "olfs-l",
+        "sfs-l",
+        "ifs-l",
+        "ce-l",
+        "ba4-r",
+        "ba6-l",
+        "ba8-l",
+        "ba9-l",
+        "ba10-l",
+        "ba11-l",
+        "ba44-l",
+        "ba45-l",
+        "cd-l",
+        "pu-l",
+        "egp-l",
+        "th-l",
+        "lv-l",
+        "3v-m",
+        "cc-m",
+        "ob-l"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "lobe-parietal",
+      "label": "Parietal lobe",
+      "relation": "anatomical",
+      "members": [
+        "pog-l",
+        "spl-l",
+        "pcun-m",
+        "smg-l",
+        "ang-l",
+        "ipocs-l",
+        "ips-l",
+        "ba1-r",
+        "ba39-l",
+        "ba40-l"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "lobe-temporal",
+      "label": "Temporal lobe",
+      "relation": "anatomical",
+      "members": [
+        "ifgtr-l",
+        "ifgor-l",
+        "tp-l",
+        "stg-l",
+        "sts-l",
+        "mtg-l",
+        "itg-l",
+        "ttg-l",
+        "pte-l",
+        "ppo-l",
+        "fug-l",
+        "its-l",
+        "cos-l",
+        "rhs-l",
+        "scg-m",
+        "lf-l",
+        "cis-l",
+        "ba20-l",
+        "ba21-l",
+        "ba22-l",
+        "ba37-l",
+        "ba41-l",
+        "ba25-m",
+        "mb-mes-m"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "lobe-occipital",
+      "label": "Occipital lobe",
+      "relation": "anatomical",
+      "members": [
+        "pos-m",
+        "ocp-m",
+        "cun-m",
+        "lgg-m",
+        "sog-l",
+        "mog-l",
+        "iog-l",
+        "cs-m",
+        "tos-l",
+        "ba17-m",
+        "ba18-m",
+        "och-m"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "lobe-insula",
+      "label": "Insula",
+      "relation": "anatomical",
+      "members": [
+        "ins-l",
+        "cl-l"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "lobe-limbic",
+      "label": "Limbic lobe & medial ring",
+      "relation": "anatomical",
+      "members": [
+        "phg-l",
+        "ec-l",
+        "un-l",
+        "cg-m",
+        "cg-m-2",
+        "icg-m",
+        "ptg-m",
+        "pcg-m",
+        "hf-l",
+        "ba24-m",
+        "ba28-l",
+        "ba23-m",
+        "hi-l",
+        "amg-l",
+        "fx-m",
+        "mb-l",
+        "pit-m",
+        "ep-m"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "lobe-cerebellum",
+      "label": "Cerebellum",
+      "relation": "anatomical",
+      "members": [
+        "dt-l",
+        "ch-l",
+        "to-l"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "lobe-brainstem",
+      "label": "Brainstem",
+      "relation": "anatomical",
+      "members": [
+        "rn-l",
+        "sn-l",
+        "aq-m",
+        "4v-m",
+        "ver-m",
+        "pons-m",
+        "md-m",
+        "sc-r",
+        "ic-r"
+      ],
+      "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
+    },
+    {
+      "id": "ifg",
+      "label": "Inferior frontal gyrus",
+      "relation": "anatomical",
+      "members": [
+        "ifgop-l",
+        "ifgtr-l",
+        "ifgor-l"
+      ],
+      "cite": "opercular + triangular + orbital parts (Mai 4th ed.)"
+    },
+    {
+      "id": "vlpfc",
+      "label": "Ventrolateral prefrontal cortex",
+      "relation": "functional",
+      "members": [
+        "ifgop-l",
+        "ifgtr-l",
+        "ifgor-l"
+      ],
+      "cite": "BA44/45/47 territory — the inferior frontal parts"
+    },
+    {
+      "id": "dlpfc",
+      "label": "Dorsolateral prefrontal cortex",
+      "relation": "functional",
+      "members": [
+        "ba9-l"
+      ],
+      "cite": "BA9 dorsolateral territory (BA46 absent from this build)"
+    },
+    {
+      "id": "pfc",
+      "label": "Prefrontal cortex",
+      "relation": "anatomical",
+      "members": [
+        "fp-m",
+        "sfg-l",
+        "mfg-l",
+        "ifgop-l",
+        "ifgtr-l",
+        "ifgor-l",
+        "ba9-l",
+        "ba10-l",
+        "ba11-l",
+        "vlpfc",
+        "dlpfc"
+      ],
+      "cite": "frontal pole + superior/middle/inferior frontal gyri + BA9/10/11 + the vl/dl territories nested below"
+    },
+    {
+      "id": "motor",
+      "label": "Motor execution system",
+      "relation": "functional",
+      "members": [
+        "ba4-r",
+        "ba6-l",
+        "prg-l",
+        "prg-r",
+        "sma-m",
+        "pcl-m"
+      ],
+      "cite": "primary motor strip (BA4), premotor (BA6), SMA, paracentral lobule"
+    },
+    {
+      "id": "somatosensory",
+      "label": "Somatosensory system",
+      "relation": "functional",
+      "members": [
+        "pog-l",
+        "ba1-r"
+      ],
+      "cite": "postcentral gyrus + BA1"
+    },
+    {
+      "id": "striatum",
+      "label": "Striatum",
+      "relation": "anatomical",
+      "members": [
+        "cd-l",
+        "pu-l"
+      ],
+      "cite": "caudate + putamen"
+    },
+    {
+      "id": "lentiform",
+      "label": "Lentiform nucleus",
+      "relation": "anatomical",
+      "members": [
+        "pu-l",
+        "egp-l"
+      ],
+      "cite": "putamen + external globus pallidus"
+    },
+    {
+      "id": "medial-temporal",
+      "label": "Medial temporal complex",
+      "relation": "anatomical",
+      "members": [
+        "hi-l",
+        "amg-l",
+        "ec-l",
+        "phg-l"
+      ],
+      "cite": "hippocampus, amygdala, entorhinal & parahippocampal cortex"
+    },
+    {
+      "id": "language",
+      "label": "Language network (classic)",
+      "relation": "functional",
+      "members": [
+        "ifgop-l",
+        "ba22-l",
+        "smg-l",
+        "ang-l",
+        "stg-l"
+      ],
+      "cite": "Broca (IFGOp/BA44-45) — Wernicke (STG/BA22) axis + SMG/ANG"
+    },
+    {
+      "id": "visual",
+      "label": "Visual cortex",
+      "relation": "anatomical",
+      "members": [
+        "ba17-m",
+        "ba18-m",
+        "cun-m",
+        "lgg-m",
+        "ocp-m"
+      ],
+      "cite": "primary (BA17) + association (BA18) + cuneus + lingual gyrus"
+    },
+    {
+      "id": "occipital-gyri",
+      "label": "Occipital gyri",
+      "relation": "anatomical",
+      "members": [
+        "sog-l",
+        "mog-l",
+        "iog-l"
+      ],
+      "cite": "superior/middle/inferior occipital gyri"
+    },
+    {
+      "id": "temporal-gyri",
+      "label": "Temporal gyri",
+      "relation": "anatomical",
+      "members": [
+        "stg-l",
+        "mtg-l",
+        "itg-l",
+        "fug-l",
+        "pte-l"
+      ],
+      "cite": "superior/middle/inferior temporal, fusiform, inferior temporal area BA37"
+    },
+    {
+      "id": "cingulate",
+      "label": "Cingulate cortex",
+      "relation": "anatomical",
+      "members": [
+        "cg-m",
+        "cg-m-2",
+        "icg-m"
+      ],
+      "cite": "anterior + posterior cingulate"
+    },
+    {
+      "id": "ventricles",
+      "label": "Ventricular system",
+      "relation": "anatomical",
+      "members": [
+        "lv-l",
+        "3v-m",
+        "4v-m",
+        "aq-m"
+      ],
+      "cite": "lateral ventricle, 3rd, 4th, aqueduct"
+    },
+    {
+      "id": "brainstem-core",
+      "label": "Brainstem core",
+      "relation": "anatomical",
+      "members": [
+        "mb-mes-m",
+        "pons-m",
+        "md-m",
+        "rn-l",
+        "sn-l",
+        "sc-r"
+      ],
+      "cite": "midbrain, pons, medulla, red nucleus, substantia nigra, superior colliculus"
+    },
+    {
+      "id": "diencephalon-endocrine",
+      "label": "Diencephalon & endocrine",
+      "relation": "anatomical",
+      "members": [
+        "th-l",
+        "pit-m",
+        "och-m"
+      ],
+      "cite": "thalamus, pituitary, optic chiasm"
+    },
+    {
+      "id": "olfactory",
+      "label": "Olfactory system",
+      "relation": "anatomical",
+      "members": [
+        "ob-l",
+        "olfs-l"
+      ],
+      "cite": "olfactory bulb + sulcus"
+    },
+    {
+      "id": "insular",
+      "label": "Insula & circular sulcus",
+      "relation": "anatomical",
+      "members": [
+        "ins-l",
+        "cis-l"
+      ],
+      "cite": "insula proper with its surrounding sulcus"
+    },
+    {
+      "id": "sylvian",
+      "label": "Sylvian fissure (lateral sulcus)",
+      "relation": "anatomical",
+      "members": [
+        "lf-l"
+      ],
+      "cite": "the lateral sulcus separating frontal/temporal opercula"
+    },
+    {
+      "id": "midcingulate-anterior",
+      "label": "Anterior midcingulate cortex (BA24/32)",
+      "relation": "anatomical",
+      "members": [
+        "ba24-m",
+        "cg-m"
+      ],
+      "cite": "BA 24/32 — anterior cingulate (midcingulate in the Vogt nomenclature)"
+    },
+    {
+      "id": "subgenual",
+      "label": "Subgenual cingulate cortex (BA25)",
+      "relation": "anatomical",
+      "members": [
+        "ba25-m"
+      ],
+      "cite": "BA 25 — subgenual cingulate (posterior-subgenual territory)"
+    },
+    {
+      "id": "cingulate-posterior",
+      "label": "Posterior cingulate cortex",
+      "relation": "anatomical",
+      "members": [
+        "cg-m-2"
+      ],
+      "cite": "cingulate gyrus, posterior division (MNI y −40)"
+    },
+    {
+      "id": "precuneus",
+      "label": "Precuneus",
+      "relation": "anatomical",
+      "members": [
+        "pcun-m"
+      ],
+      "cite": "precuneus — medial parietal"
+    },
+    {
+      "id": "temporal-pole",
+      "label": "Temporal pole",
+      "relation": "anatomical",
+      "members": [
+        "tp-l"
+      ],
+      "cite": "anterior temporal pole (left instance of record)"
+    },
+    {
+      "id": "caudate",
+      "label": "Caudate nucleus",
+      "relation": "anatomical",
+      "members": [
+        "cd-l"
+      ],
+      "cite": "caudate nucleus (left instance of record)"
+    },
+    {
+      "id": "dmn",
+      "label": "Default mode network",
+      "relation": "system",
+      "members": [
+        "fp-m",
+        "ba10-l",
+        "cg-m-2",
+        "pcun-m",
+        "ang-l",
+        "hi-l"
+      ],
+      "cite": "medial prefrontal + posterior cingulate/precuneus + angular + hippocampus (Raichle & Snyder 2007, Nat Rev Neurosci)"
+    }
+  ]
+}
