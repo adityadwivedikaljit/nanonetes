@@ -23,6 +23,7 @@ import {
 } from "../parse.ts";
 import { isLobeKey, type LobeKey } from "../brain/lobes.ts";
 import { axisPosition, type AxisPosition } from "../brain/axes.ts";
+import { isStructureCategory, type StructureCategoryKey } from "../brain/categories.ts";
 
 export const BRAIN_SIDES = ["M", "L", "R"] as const;
 export type BrainSide = (typeof BRAIN_SIDES)[number];
@@ -191,21 +192,65 @@ export function atlasDataFromRaw(x: unknown): AtlasData {
 // ---- structures.json — the 919-entry full index (root IS the array) ----
 
 export interface BrainStructure {
+  /** Derived stable address: slug of abbr (else name), deduped `-2`-style —
+      the same convention the atlas build uses for node ids. */
+  readonly id: string;
   readonly name: string;
   readonly abbr: string;
   readonly category: string;
+  /** The category facet, enum-checked at the boundary. */
+  readonly categoryKey: StructureCategoryKey;
   /** Atlas page refs, often "". */
   readonly pages: string;
 }
 
+const slug = (s: string): string =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+/** Parse one structure (id derived from its own abbr/name — for index
+    parsing use structuresFromRaw, which dedupes across the whole index). */
 export function brainStructureFromRaw(x: unknown): BrainStructure {
   const o = reqObj(x, "structure");
-  return {
-    name: reqString(o, "name"),
-    abbr: nullString(o, "abbr") ?? "",
-    category: reqString(o, "category"),
-    pages: nullString(o, "pages") ?? "",
-  };
+  const name = reqString(o, "name");
+  const abbr = nullString(o, "abbr") ?? "";
+  const category = reqString(o, "category");
+  if (!isStructureCategory(category)) {
+    throw new ParseError(`structure "${name}": unknown category "${category}"`);
+  }
+  return { id: slug(abbr || name), name, abbr, category, categoryKey: category, pages: nullString(o, "pages") ?? "" };
+}
+
+/** Parse the full 919 index: ids are derived and deduped ACROSS the index
+    (two entries with the same abbr/name slug get -2, -3 — the atlas build's
+    own cg-m / cg-m-2 convention). Category must be a known facet. */
+export function structuresFromRaw(x: unknown): BrainStructure[] {
+  const items = arrayOf(x, "structures.json");
+  const used = new Set<string>();
+  return items.map((raw, index) => {
+    const o = reqObj(raw, `structures[${index}]`);
+    const name = reqString(o, "name");
+    const abbr = nullString(o, "abbr") ?? "";
+    const category = reqString(o, "category");
+    if (!isStructureCategory(category)) {
+      throw new ParseError(`structures[${index}] "${name}": unknown category "${category}"`);
+    }
+    let id = slug(abbr || name);
+    let n = 2;
+    while (used.has(id)) id = `${slug(abbr || name)}-${n++}`;
+    used.add(id);
+    return {
+      id,
+      name,
+      abbr,
+      category,
+      categoryKey: category,
+      pages: nullString(o, "pages") ?? "",
+    };
+  });
+}
+
+export interface StructureIndex {
+  readonly items: readonly BrainStructure[];
 }
 
 export interface StructureIndex {
@@ -213,5 +258,5 @@ export interface StructureIndex {
 }
 
 export function structureIndexFromRaw(x: unknown): StructureIndex {
-  return { items: arrayOf(x, "structures.json").map(brainStructureFromRaw) };
+  return { items: structuresFromRaw(x) };
 }

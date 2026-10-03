@@ -6,14 +6,11 @@ import { brainFromData } from "./brain.ts";
 import { axisPosition } from "./axes.ts";
 import { isLobeKey } from "./lobes.ts";
 
-const regionsJson = JSON.parse(
-  await Deno.readTextFile("public/assets/brain/data/regions.json"),
-);
-const structuresJson = JSON.parse(
-  await Deno.readTextFile("public/assets/brain/data/structures.json"),
-);
+import regionsJson from "../../public/assets/brain/data/regions.json" with { type: "json" };
+import structuresJson from "../../public/assets/brain/data/structures.json" with { type: "json" };
+import groupsJson from "./region-groups.json" with { type: "json" };
 
-const brain = brainFromData(regionsJson, structuresJson);
+const brain = brainFromData(regionsJson, structuresJson, groupsJson);
 
 Deno.test("counts of record: 109 regions · 8 lobes · 32 nodes · 919 structures", () => {
   deepStrictEqual(brain.regions.length, 109);
@@ -97,6 +94,73 @@ Deno.test("categories partition all 919 structures", () => {
 
 Deno.test("parse, don't assert: unknown lobe key is a loud refusal", () => {
   const bad = structuredClone(regionsJson);
-  bad.regions[0].lobe = "not-a-lobe";
+  const r0 = bad.regions[0];
+  ok(r0);
+  r0.lobe = "not-a-lobe";
   throws(() => brainFromData(bad, structuresJson));
+});
+
+Deno.test("groups: whole-brain coverage — every region belongs to at least one group", () => {
+  const covered = new Set([...brain.groups.values()].flatMap((g) => g.members));
+  for (const r of brain.regions) ok(covered.has(r.id), `${r.id} uncovered`);
+});
+
+Deno.test("groups: VLPFC resolves to its left-of-record members", () => {
+  // DATA LIMITATION of record (region-groups.json): the build is left-dominant —
+  // right-hemisphere IFG parts don't exist yet; the ontology must NOT invent them.
+  const all = brain.groupMembers("vlpfc", { recursive: true });
+  deepStrictEqual(all.regions.length, 3);
+  ok(all.regions.every((m) => m.via.includes("vlpfc")));
+  ok(all.regions.every((m) => m.region.side === "L"));
+  // "variable side": the side query is a facet filter over the SAME group
+  const left = brain.groupMembers("vlpfc", { recursive: true, side: "L" });
+  deepStrictEqual(left.regions.length, 3);
+  ok(left.regions.every((m) => m.region.side === "L"));
+});
+
+Deno.test("groups: PFC nests VLPFC + DLPFC (hierarchy by walk, deduped)", () => {
+  const res = brain.groupMembers("pfc", { recursive: true });
+  ok(res.groups.includes("vlpfc"), JSON.stringify(res.groups));
+  ok(res.groups.includes("dlpfc"), JSON.stringify(res.groups));
+  // dedup: BA9 is BOTH a direct member and inside DLPFC — appears ONCE
+  const ids = res.regions.map((m) => m.region.id);
+  deepStrictEqual(new Set(ids).size, ids.length);
+  const ba9 = ids.filter((id) => id === "ba9-l");
+  deepStrictEqual(ba9.length, 1);
+});
+
+Deno.test("hierarchy: every region and structure walks to Brain", () => {
+  // multi-parented entities yield multiple branches — the law is CONTAINMENT:
+  // every ancestor chain reaches the Brain root, no orphans anywhere.
+  for (const r of brain.regions) {
+    const chain = brain.hierarchyOf(r.id);
+    ok(chain.length > 0, `${r.id} has no ancestors`);
+    ok(chain.includes("Brain"), `${r.id}: ${JSON.stringify(chain)}`);
+  }
+  for (const s of brain.structures) {
+    const chain = brain.hierarchyOf(s.id);
+    ok(chain.length > 0, `${s.id} has no ancestors`);
+    ok(chain.includes("Brain"), `${s.id}: ${JSON.stringify(chain)}`);
+  }
+});
+
+Deno.test("structureById: the 919 are addressed objects", () => {
+  const first = brain.structures[0];
+  ok(first);
+  deepStrictEqual(brain.structureById(first.id)?.name, first.name);
+  deepStrictEqual(brain.structureById("no-such-structure"), undefined);
+});
+
+Deno.test("groups: unknown members and cycles are loud refusals", () => {
+  throws(() => brain.groupMembers("no-such-group"));
+  // member id that resolves to neither a region nor a group: the group graph
+  // strands every region → the no-orphan law refuses at construction
+  const bad = { groups: [{ id: "x", label: "X", relation: "anatomical", members: ["ghost-id"] }] };
+  throws(() => brainFromData(regionsJson, structuresJson, bad));
+  // cycle: a → b → a strands all regions the same way — refused at construction
+  const cyclic = { groups: [
+    { id: "a", label: "A", relation: "anatomical", members: ["b"] },
+    { id: "b", label: "B", relation: "anatomical", members: ["a"] },
+  ] };
+  throws(() => brainFromData(regionsJson, structuresJson, cyclic));
 });

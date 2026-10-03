@@ -138,9 +138,9 @@ Deno.test("brain: region enums + vec3 triples; structures parse", () => {
   });
   deepStrictEqual(vec3ToJson(r.mni), [-10, 8, 12]);
   throws(() => brainRegionFromRaw({ ...{ side: "X" }, id: "i", name: "n", abbr: "a", kind: "surface", lobe: "l", node: "nd", pos: [0, 0, 0], normal: [0, 0, 0], mni: [0, 0, 0] }), ParseError);
-  const idx = structureIndexFromRaw([{ name: "Nucleus accumbens", abbr: "NAc", category: "Basal ganglia", pages: "" }]);
+  const idx = structureIndexFromRaw([{ name: "Nucleus accumbens", abbr: "NAc", category: "Nuclei and Subcortical Brain Areas", pages: "" }]);
   deepStrictEqual(idx.items[0]?.abbr, "NAc");
-  deepStrictEqual(brainStructureFromRaw({ name: "X", category: "c" }).abbr, "");
+  deepStrictEqual(brainStructureFromRaw({ name: "X", category: "Nuclei and Subcortical Brain Areas" }).abbr, "");
 });
 
 Deno.test("forms: field grammar mirrors validateFormDef", () => {
