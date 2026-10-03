@@ -1157,3 +1157,24 @@ gaps, one of them MINE:
   removed same day on CEO review — directive amendment).
 - Gates: 165/165 · auth 20/20 · test-models 30/30 · test-worker 90/90 · check/lint clean.
 - DEPLOYED via gated deploy.sh; live-verified (hero, CTA, LOD, strip, panes, ontology in HEAD).
+
+## 2026-10-04 — MindLink v0.1: the brain as CLASSES (Vidya) — COMMITTED, NOT DEPLOYED
+- CEO ruling (the design decision of record): the 109 regions and 919 structures are not
+  instances of two fat classes — EVERY brain entity is its own class, classified by lobe,
+  system, network, cytoarchitecture simultaneously (a lattice, not a tree).
+- packages/mindlink/ — the library:
+  • core.ts: BrainEntity → BrainRegionClass/BrainStructureClass spine; RegionClassType
+    (systems/networks hold region CLASSES); RegionInstance; classification interfaces.
+  • lobes.ts: 8 lobe classes. regions.generated.ts: 109 generated region classes with
+    per-side singleton instances (verified MNI152). structures.generated.ts: 919
+    Mai-index structure classes. systems.generated.ts: Auditory/Visual/Somatosensory/
+    Motor/Olfactory (curated + cited). networks.generated.ts: DMN (Raichle & Snyder
+    2007), CEN (Menon 2011), Salience (Menon & Uddin 2010). taxonomy.ts: runtime
+    classification queries. mod.ts: namespaced public API.
+- Generators: gen-mindlink-classes.ts + gen-mindlink-systems-networks.ts — regenerate
+  from the data of record; committed output, never hand-edit (§11.7).
+- Verification: test-models 36/36 (MindLink tests included), test-worker 90/90,
+  check + lint clean. The MindLink seam (RegionToolSeam) stays `never` until the CEO
+  names the modality vocabulary.
+- NOT deployed. main = origin + af8ac38 → 1f97b46 → 2ba0aea → 63f8c80 → 5777d56 →
+  e53dda7 + MindLink chain.
