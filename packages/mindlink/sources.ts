@@ -1,0 +1,43 @@
+// packages/mindlink/sources.ts — the scholarly sources of record for
+// MindLink descriptions and quantitative records. A citation must resolve
+// to an entry here (or carry its own full provenance) before it ships.
+export const SOURCES = {
+  maiAtlas: {
+    source: "Mai, Majtanik & Paxinos",
+    work: "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+    kind: "atlas",
+  } as const,
+  kandel: {
+    source: "Kandel, Koester, Mack & Siegelbaum",
+    work: "Principles of Neural Science, 6th ed., McGraw Hill",
+    kind: "textbook",
+  } as const,
+  nolte: {
+    source: "Nolte",
+    work: "The Human Brain: An Introduction to Its Functional Anatomy, 7th ed., Elsevier",
+    kind: "textbook",
+  } as const,
+  craig: {
+    source: "A.D. Craig",
+    work: "How Do You Feel? An Interoceptive Moment with Your Neurobiological Self, Princeton UP, 2015",
+    kind: "textbook",
+  } as const,
+  raichle: {
+    source: "Raichle & Snyder",
+    work: "A default mode of brain function, Nat Rev Neurosci 2007",
+    locator: "8:95–105",
+    kind: "paper",
+  } as const,
+  menon: {
+    source: "Menon",
+    work: "Large-scale brain networks and psychopathology, Annu Rev Neurosci 2011",
+    locator: "34:25–42",
+    kind: "paper",
+  } as const,
+  menonUddin: {
+    source: "Menon & Uddin",
+    work: "Saliency, switching, attention and control, Brain Struct Funct 2010",
+    locator: "214:655–667",
+    kind: "paper",
+  } as const,
+} as const;

@@ -1,4 +1,4 @@
-// packages/mindlink/mod.ts — MindLink v0.1 public API.
+// packages/mindlink/mod.ts — MindLink v0.2 public API.
 // THE BRAIN AS CLASSES (CEO law 2026-10-02): every region, structure,
 // system and network is a class; classification is a lattice of
 // interfaces + the taxonomy registry. Substrate: shared/brain instance
@@ -12,3 +12,9 @@ export * from "./taxonomy.ts";
 // spine names by design (e.g. Amygdala the structure class) — namespace them
 export * as Regions from "./regions.generated.ts";
 export * as Structures from "./structures.generated.ts";
+// deep-anatomy layers (2026-10-04, CEO round)
+export * from "./descriptions.ts";
+export * from "./quantitative.ts";
+export * from "./connectivity.ts";
+export * from "./partonomy.ts";
+export * from "./regions.ts";

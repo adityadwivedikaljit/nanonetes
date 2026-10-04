@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nanonetes — Brain Ontology · typed ER diagram</title>
+<style>
+  :root { --bg:#14161a; --card:#1c1f26; --line:#2a2e37; --ink:#e8e6e3; --dim:#9aa3ad;
+          --amber:#D99C15; --teal:#7fb2d9; --blue:#8FAFDA; --purple:#b39ddb; --violet:#d97fa6; --green:#7fc98f; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.45 "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace; overflow:hidden; }
+  header { position:fixed; top:0; left:0; right:0; z-index:50; display:flex; gap:18px; align-items:baseline;
+           padding:10px 18px; background:linear-gradient(rgba(20,22,26,.96), rgba(20,22,26,.75)); border-bottom:1px solid var(--line); }
+  header h1 { font:650 15px/1 "Barlow", sans-serif; letter-spacing:.2px; }
+  header .sub { color:var(--dim); font-size:11px; }
+  header .legend { margin-left:auto; display:flex; gap:14px; font-size:10.5px; }
+  header .legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
+  #viewport { position:fixed; inset:0; cursor:grab; }
+  #viewport.drag { cursor:grabbing; }
+  #world { position:absolute; top:0; left:0; transform-origin:0 0; }
+  .card { position:absolute; background:var(--card); border:1px solid var(--line); border-radius:8px;
+          box-shadow:0 14px 34px -18px rgba(0,0,0,.8); overflow:hidden; }
+  .card .head { display:flex; align-items:center; gap:8px; padding:7px 12px; font:650 13px/1 "Barlow", sans-serif;
+                letter-spacing:.3px; border-bottom:1px solid var(--line); }
+  .card .head i { width:8px; height:8px; border-radius:2px; }
+  .card .rows { padding:6px 0; }
+  .row { display:flex; justify-content:space-between; gap:14px; padding:2.5px 12px; font-size:11.5px; }
+  .row .n { color:var(--ink); display:flex; align-items:center; gap:7px; }
+  .row .n::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--line); }
+  .row.pk .n::before { background:var(--amber); }
+  .row .t { color:var(--dim); font-size:11px; }
+  .row .t a { color:var(--blue); text-decoration:none; }
+  .card.enum .row .n { color:var(--amber); }
+  .card.enum .row .n::before { background:rgba(217,156,21,.5); }
+  .note { padding:6px 12px 8px; color:var(--dim); font-size:10.5px; line-height:1.5; }
+  .databox { position:absolute; border:1.5px dashed var(--green); border-radius:12px; }
+  .databox .head { color:var(--green); font:650 12.5px/1 "Barlow", sans-serif; letter-spacing:.4px; padding:10px 16px 4px; }
+  .databox .sub2 { color:var(--dim); font-size:10.5px; padding:0 16px 6px; }
+  svg { position:absolute; top:0; left:0; pointer-events:none; }
+  svg .edge { fill:none; stroke:#5b87c7; stroke-width:1.4; }
+  svg .edge.derived { stroke-dasharray:5 4; stroke:#8b8b83; }
+  svg .edge.data { stroke:var(--green); stroke-width:1.6; }
+  svg .edge.self { stroke:#b39ddb; }
+  svg text { fill:#7d94b8; font:10.5px "Spline Sans Mono", monospace; }
+  svg .arr { fill:#5b87c7; } svg .arr.d { fill:#8b8b83; } svg .arr.g { fill:var(--green); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nanonetes · Brain Ontology</h1>
+  <span class="sub">shared/brain + shared/models/brain.ts — typed ER diagram · drag to pan · wheel to zoom</span>
+  <span style="display:flex;gap:6px;align-items:center">
+      <button id="zin"  style="font:650 14px/1 monospace;color:#e8e6e3;background:#1c1f26;border:1px solid #2a2e37;border-radius:6px;padding:4px 10px;cursor:pointer">＋</button>
+      <button id="zout" style="font:650 14px/1 monospace;color:#e8e6e3;background:#1c1f26;border:1px solid #2a2e37;border-radius:6px;padding:4px 10px;cursor:pointer">－</button>
+      <button id="zfit" style="font:600 11px/1 Barlow,sans-serif;color:#9aa3ad;background:#1c1f26;border:1px solid #2a2e37;border-radius:6px;padding:5px 10px;cursor:pointer">fit</button>
+    </span>
+    <span class="legend">
+    <span><i style="background:#D99C15"></i>enums</span>
+    <span><i style="background:#7fb2d9"></i>scalars/facets</span>
+    <span><i style="background:#8FAFDA"></i>models</span>
+    <span><i style="background:#b39ddb"></i>aggregate</span>
+    <span><i style="background:#d97fa6"></i>groups</span>
+    <span><i style="background:#7fc98f"></i>data of record</span>
+  </span>
+</header>
+<div id="viewport"><div id="world"><svg id="edges"></svg></div></div>
+<script>
+const C = { enum:"#D99C15", scalar:"#7fb2d9", model:"#8FAFDA", agg:"#b39ddb", grp:"#d97fa6" };
+// ── cards: [id, title, color, x, y, w, rows] — row: [name, type, pk?] or enum value
+const cards = [
+  ["side","BrainSide",C.enum,150,140,230,[["M","midline"],["L","left"],["R","right"]],"enum"],
+  ["kind","BrainRegionKind",C.enum,150,330,230,[["surface"],["area","cytoarchitectonic"],["sulcus"],["internal"]],"enum"],
+  ["lobekey","LobeKey",C.enum,150,560,230,[["frontal"],["parietal"],["temporal"],["occipital"],["insula"],["limbic"],["cerebellum"],["brainstem"]],"enum"],
+  ["scat","StructureCategoryKey",C.enum,150,860,270,["Gyri, Surface Morphology","Fibers","Nuclei and Subcortical Brain Areas","Cortex regions","Ventricular system, CSF","Bones, joints & soft tissue","Muscles"].map(v=>[v]),"enum"],
+  ["grel","GroupRelation",C.enum,150,1310,230,[["anatomical","whole = Σ parts"],["functional","territory"],["system","network"]],"enum"],
+  ["vec3","Vec3",C.scalar,500,140,220,[["x","float"],["y","float"],["z","float"]]],
+  ["axes","AxisPosition",C.scalar,500,330,240,[["lateral","left|right|midline"],["vertical","superior|inferior"],["frontBack","anterior|posterior"],["","⟵ derived from mni (MNI152)"],"d"]],
+  ["node","BrainNode",C.model,500,580,250,[["name","string · mesh id ◆"],["color","string"],["opacity","float"],["roughness","float"],["ghost","bool"],["desc","string"]]],
+  ["pose","AtlasPose",C.model,500,860,230,[["pos","Vec3"],["target","Vec3"]]],
+  ["meta","AtlasMeta",C.model,500,1020,230,[["scale","float"],["cortex","string"],["structures","string"],["axis","string"]]],
+  ["region","BrainRegion",C.model,840,140,300,[["id","string",1],["name","string"],["abbr","string"],["side","BrainSide"],["kind","BrainRegionKind"],["lobe","string"],["lobeKey","LobeKey"],["node","BrainNode · mesh"],["pos","Vec3"],["normal","Vec3"],["mni","Vec3 · MNI152"],["axes","AxisPosition · derived"],["pages","string · Mai pp."],["desc","string"]]],
+  ["structure","BrainStructure",C.model,840,760,280,[["id","string · slug",1],["name","string"],["abbr","string"],["category","StructureCategoryKey"],["pages","string · Mai pp."]]],
+  ["ba","BrodmannArea",C.model,840,980,270,[["designation","string · BA<n>",1],["regions","BrainRegion[]"]]],
+  ["hemi","Hemisphere",C.model,840,1160,260,[["side","L | R",1],["regions","BrainRegion[]"],["· midline ∈ both"]]],
+  ["lobe","Lobe",C.model,840,1330,270,[["key","LobeKey",1],["label","string"],["color","string"],["desc","string"],["regions","BrainRegion[]"]]],
+  ["rgroup","RegionGroup",C.grp,1230,700,290,[["id","string",1],["label","string"],["relation","GroupRelation"],["members","(BrainRegion | RegionGroup)[]"],["cite","string"]]],
+  ["grelc","GroupRelation",C.enum,1230,1010,230,[["anatomical"],["functional"],["system"]],"enum"],
+  ["scat2","StructureCategory",C.model,1230,1180,270,[["name","StructureCategoryKey",1],["structures","BrainStructure[]"]]],
+  ["brain","Brain — the aggregate",C.agg,1640,140,340,[["meta","AtlasMeta"],["lobes","Map<LobeKey, Lobe> · 8"],["hemispheres","Map<L|R, Hemisphere>"],["regions","BrainRegion[] · 109"],["structures","BrainStructure[] · 919"],["categories","Map<key, StructureCategory> · 7"],["nodes","BrainNode[] · 32"],["views","Map<name, AtlasPose> · 7"],["brodmann","Map<BA, BrodmannArea>"],["groups","Map<id, RegionGroup> · 36"],["─ queries ─",""],["regionById(id)","BrainRegion"],["regionsInLobe(key)","BrainRegion[]"],["regionsAlong(axis, v)","BrainRegion[]"],["regionsOfKind(kind)","BrainRegion[]"],["structuresInCategory(cat)","BrainStructure[]"],["groupMembers(id, {side})","GroupResolution"],["groupsOf(regionId)","RegionGroup[]"],["hierarchyOf(id)","chain → Brain"],["structureById(id)","BrainStructure"],["hemisphereOf(region)","Hemisphere[]"]]],
+];
+const db = [
+  ["regionsjson","regions.json","109 regions · 8 lobes · 32 nodes · 7 views","2060,140","atlasDataFromRaw() → AtlasData → brainFromData()"],
+  ["structuresjson","structures.json","919 structures · 7 categories","2060,700","structuresFromRaw()"],
+  ["groupsjson","region-groups.json","36 groups · 100% coverage of 109","2060,1040","groupRegistryFromRaw()"],
+];
+const world = document.getElementById("world");
+const svg = document.getElementById("edges");
+const rowY = {}; // "cardId:rowIndex" → absolute y center
+
+for (const [id, title, color, x, y, w, rows, kind] of cards) {
+  const el = document.createElement("div");
+  el.className = "card" + (kind === "enum" ? " enum" : "");
+  el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px";
+  const head = `<div class="head"><i style="background:${color}"></i>${title}</div>`;
+  let body = '<div class="rows">';
+  rows.forEach((r, i) => {
+    if (r[0] === "" && r[1]?.startsWith("⟵")) { body += `<div class="row" style="color:#8b8b83">${r[1]}</div>`; }
+    else if (kind === "enum") { body += `<div class="row"><span class="n">${r[0]}</span>${r[1] ? `<span class="t">${r[1]}</span>` : ""}</div>`; }
+    else { body += `<div class="row${r[2] ? " pk" : ""}"><span class="n">${r[0]}</span><span class="t">${r[1] ?? ""}</span></div>`; }
+    rowY[id + ":" + i] = y + 34 + i * 22 + 11;
+  });
+  body += "</div>";
+  el.innerHTML = head + body;
+  world.appendChild(el);
+  rowY[id + ":__head"] = y + 18;
+  rowY[id + ":__x"] = x; rowY[id + ":__w"] = w;
+}
+for (const [id, title, sub, coords, parser] of db) {
+  const box = document.createElement("div");
+  box.className = "databox"; box.id = "db-" + id;
+  const [dx, dy] = coords.split(",").map(Number);
+  box.style.left = dx + "px"; box.style.top = dy + "px";
+  box.innerHTML = `<div class="head">▤ ${title}</div><div class="sub2">${sub}</div><div class="sub2 mono">${parser.split(" → ")[0]}</div>`;
+  world.appendChild(box);
+}
+
+// ── edges: [fromCard, fromRow, toCard, toRow, kind, label] ──
+const E = [
+  ["region","side","side","__head","","enum"],
+  ["region","kind","kind","__head","","enum"],
+  ["region","lobeKey","lobekey","__head","","enum"],
+  ["region","pos","vec3","__head","","","×3 (pos · normal · mni)"],
+  ["region","axes","axes","__head"],
+  ["vec3","__head","axes","__head","","derived"],
+  ["region","node","node","__head","","render mesh"],
+  ["brain","regions","region","__head",""],["brain","regions","region","__head","","109"],
+  ["brain","structures","structure","__head","","919"],
+  ["brain","lobes","lobe","__head","","8"],
+  ["brain","hemispheres","hemi","__head"],["brain","categories","scat2","__head"],
+  ["brain","nodes","node","__head","","32"],["brain","views","pose","__head"],
+  ["brain","brodmann","ba","__head","","derived"],
+  ["brain","groups","rgroup","__head","","36"],
+  ["structure","category","scat","__head","","enum"],
+  ["scat2","structures","structure","__head","","919 partition"],
+  ["ba","regions","region","__head","","derived BA<n>"],
+  ["rgroup","relation","grelc","__head","","enum"],
+  ["rgroup","members","region","__head","","ids · nestable"],
+  ["lobe","regions","region","__head","","facet groups"],
+  ["hemi","regions","region","__head","","M ∈ both"],
+];
+// data-of-record arrows (drawn after layout, anchored to databox heads)
+requestAnimationFrame(() => {
+  svg.setAttribute("width", 2600); svg.setAttribute("height", 1900);
+  const defs = `<defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" class="arr"/></marker>
+    <marker id="ad" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" class="arr d"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" class="arr g"/></marker>
+  </defs>`;
+  let paths = defs;
+  const yOf = (c, r) => rowY[c + ":" + r];
+  const xRight = (c) => rowY[c + ":__x"] + rowY[c + ":__w"];
+  const xLeft = (c) => rowY[c + ":__x"];
+  for (const [fc, fr, tc, tr, kind, label] of E) {
+    const y1 = yOf(fc + ":" + fr) ?? rowY[fc + ":__head"];
+    const y2 = yOf(tc + ":" + tr) ?? rowY[tc + ":__head"];
+    const x1 = xRight(fc), x2 = xLeft(tc);
+    const mx = (x1 + x2) / 2;
+    const cls = kind === "derived" ? "edge derived" : kind === "enum" ? "edge" : "edge";
+    const arr = kind === "derived" ? "ad" : "a";
+    paths += `<path class="${cls}" marker-end="url(#${arr})" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 4},${y2}"/>`;
+    if (label) paths += `<text x="${mx - label.length * 3.1}" y="${(y1 + y2) / 2 - 5}">${label}</text>`;
+  }
+  // data-of-record arrows (green, into the aggregate / models)
+  const dbBox = (id) => { const el = document.getElementById("db-" + id); const r = el.getBoundingClientRect();
+    return { x: r.left - world.getBoundingClientRect().left, y: r.top - world.getBoundingClientRect().top, w: r.width }; };
+  const b = dbBox("regionsjson"), s = dbBox("structuresjson"), g = dbBox("groupsjson");
+  const brainX = 1560, brainY = 300;
+  paths += `<path class="edge data" marker-end="url(#ag)" d="M${b.x + b.w},${b.y + 40} C${b.x + b.w + 90},${b.y} ${brainX - 90},${brainY} ${brainX - 6},${brainY + 40}"/>`;
+  paths += `<text x="${b.x + b.w + 8}" y="${b.y + 30}" style="fill:#7fc98f">atlasDataFromRaw()</text>`;
+  paths += `<path class="edge data" marker-end="url(#ag)" d="M${s.x + s.w},${s.y + 40} C${s.x + s.w + 80},${s.y} ${1560 - 80},${620} ${brainX - 6},${620}"/>`;
+  paths += `<text x="${s.x + s.w + 8}" y="${s.y + 30}" style="fill:#7fc98f">structuresFromRaw()</text>`;
+  paths += `<path class="edge data" marker-end="url(#ag)" d="M${g.x},${g.y + 40} C${g.x - 80},${g.y} ${1150 + 320},${1010} ${1440 - 4},${1010}"/>`;
+  svg.innerHTML = paths;
+});
+// ── pan + zoom ──
+let vx = 10, vy = 10, scale = 0.8;
+const apply = () => world.style.transform = `translate(${vx}px,${vy}px) scale(${scale})`;
+apply();
+const zoomAt = (cx, cy, f) => {
+  const wx = (cx - vx) / scale, wy = (cy - vy) / scale;
+  scale = Math.min(3, Math.max(0.15, scale * f));
+  vx = cx - wx * scale; vy = cy - wy * scale;
+  apply();
+};
+viewport.onwheel = (e) => { e.preventDefault();
+  zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.12 : 0.89);
+};
+const zbtn = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, f); };
+setTimeout(() => { zbtn("zin", 1.25); zbtn("zout", 0.8);
+  const fit = document.getElementById("zfit"); if (fit) fit.onclick = () => { vx = 10; vy = 10; scale = 0.8; apply(); };
+}, 0);
+// pinch zoom (two pointers)
+const pts = new Map();
+let pinch0 = null, vscale0 = 0;
+viewport.addEventListener("pointerdown", (e) => {
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2) { const [a, b2] = [...pts.values()]; pinch0 = Math.hypot(a.x - b2.x, a.y - b2.y); vscale0 = scale; }
+});
+viewport.addEventListener("pointermove", (e) => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2 && pinch0) {
+    const [a, b2] = [...pts.values()];
+    const d = Math.hypot(a.x - b2.x, a.y - b2.y);
+    scale = Math.min(3, Math.max(0.15, vscale0 * d / pinch0));
+    apply();
+  }
+});
+const endPinch = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; };
+viewport.addEventListener("pointerup", endPinch);
+viewport.addEventListener("pointercancel", endPinch);
+let drag = null;
+viewport.onpointerdown = (e) => { drag = { x: e.clientX, y: e.clientY, vx, vy }; viewport.classList.add("drag"); };
+addEventListener("pointermove", (e) => { if (!drag) return; vx = drag.vx + e.clientX - drag.x; vy = drag.vy + e.clientY - drag.y; apply(); });
+addEventListener("pointerup", () => { drag = null; viewport.classList.remove("drag"); });
+</script>
+</body>
+</html>
