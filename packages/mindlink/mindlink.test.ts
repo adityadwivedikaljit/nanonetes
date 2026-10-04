@@ -5,7 +5,7 @@ import { deepStrictEqual, ok } from "node:assert";
 import { BrainEntity, RegionClassType } from "./core.ts";
 import { FrontalLobe, InsulaLobe, LOBES } from "./lobes.ts";
 import {
-  BA9DorsolateralPrefrontalLInstance, BA44BrocaOpercularLInstance, BA25SubgenualCingulateMInstance,
+  DorsolateralPrefrontalLInstance, BrocaOpercularLInstance, SubgenualCingulateMInstance,
   HippocampusLInstance, PrecuneusMInstance, TransverseTemporalGyrusHeschlLInstance,
 } from "./regions.generated.ts";
 import { AgranularInsularCortexClaustrocortexInsularis, AccumbensNucleus } from "./structures.generated.ts";
@@ -22,9 +22,9 @@ Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
 
 Deno.test("109 region classes: every region of record exists as a class", () => {
   // spot the classes the CEO named + the generated registry
-  ok(BA9DorsolateralPrefrontalLInstance);   // DLPFC
-  ok(BA44BrocaOpercularLInstance);          // Broca
-  ok(BA25SubgenualCingulateMInstance);      // subgenual
+  ok(DorsolateralPrefrontalLInstance);   // DLPFC
+  ok(BrocaOpercularLInstance);          // Broca
+  ok(SubgenualCingulateMInstance);      // subgenual
   ok(PrecuneusMInstance);                   // precuneus
   ok(HippocampusLInstance);                 // hippocampus
   ok(TransverseTemporalGyrusHeschlLInstance); // Heschl's gyri
@@ -69,9 +69,9 @@ Deno.test("structures: 919 classes, Mai categories typed", () => {
 });
 
 Deno.test("lateralization: side singletons carry their own verified coordinates", () => {
-  deepStrictEqual(BA9DorsolateralPrefrontalLInstance.side, "L");
-  deepStrictEqual(BA25SubgenualCingulateMInstance.side, "M");
-  ok(BA9DorsolateralPrefrontalLInstance.mni.x < 0); // left of record
+  deepStrictEqual(DorsolateralPrefrontalLInstance.side, "L");
+  deepStrictEqual(SubgenualCingulateMInstance.side, "M");
+  ok(DorsolateralPrefrontalLInstance.mni.x < 0); // left of record
 });
 
 Deno.test("RegionClassType: every member of a system is a region CLASS", () => {

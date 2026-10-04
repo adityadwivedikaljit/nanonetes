@@ -66,6 +66,9 @@ export abstract class BrainRegionClass extends BrainEntity {
   abstract readonly pos: Vec3;
   readonly pages: string = "";
   readonly desc: string = "";
+  /** Brodmann Area code when the region is cytoarchitectonically mapped
+      (attribute of the region — never part of its class identity). */
+  readonly brodmannArea?: string;
   axes(): AxisPosition {
     return {
       lateral: this.mni.x < 0 ? "left" : this.mni.x > 0 ? "right" : "midline",

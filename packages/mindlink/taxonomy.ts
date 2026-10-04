@@ -4,7 +4,8 @@
 import { SYSTEMS } from "./systems.generated.ts";
 import { NETWORKS } from "./networks.generated.ts";
 import { LOBES } from "./lobes.ts";
-import type { FunctionalSystem, CognitiveNetwork, RegionClassType, Lobe, BrainRegionClass } from "./core.ts";
+import type { FunctionalSystem, CognitiveNetwork, RegionClassType, BrainRegionClass } from "./core.ts";
+import type { Lobe } from "./lobes.ts";
 
 export const taxonomySystems: readonly FunctionalSystem[] = SYSTEMS;
 export const taxonomyNetworks: readonly CognitiveNetwork[] = NETWORKS;

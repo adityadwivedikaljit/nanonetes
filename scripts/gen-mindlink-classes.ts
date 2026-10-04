@@ -30,23 +30,27 @@ const sideTag = (side: string): string => side === "L" ? "L" : side === "R" ? "R
 const instanceCls = new Map<string, {
   id: string; name: string; abbr: string; side: "L" | "R" | "M"; lobe: string;
   pos: { x: number; y: number; z: number }; mni: { x: number; y: number; z: number };
-  pages: string; desc: string;
+  pages: string; desc: string; brodmannArea?: string;
 }>();
 const pairs = new Map<string, { label: string; refs: string[]; keys: string[] }>();
 
+// CEO law 2026-10-04: the Brodmann code is an ATTRIBUTE (brodmannArea),
+// never part of the class identity. Class names come from the anatomy.
+const BA_RE = /^BA(\d{1,2})$/;
 for (const r of regions) {
-  let base = pascal(r.name);
-  if (/^BA\d/i.test(r.abbr)) base = pascal(r.abbr + " " + r.name.replace(/^BA\s*\d+\s*[-–—]?\s*/i, ""));
+  let anatomical = r.name.replace(/^BA\s*\d+(?:[-–—/]\d+)*\s*[-–—]?\s*/i, "");
+  let base = pascal(anatomical);
   if (base.length < 3) base = pascal(r.abbr) + "Region";
   const tag = sideTag(r.side);
   let cls = base + tag;
   let tries = 0;
   while (instanceCls.has(cls) || pairs.has(cls)) cls = base + tag + "V" + (tries++);
+  const ba = BA_RE.test(r.abbr) ? r.abbr : undefined;
   instanceCls.set(cls, {
     id: r.id, name: r.name, abbr: r.abbr, side: r.side, lobe: r.lobe,
     pos: { x: r.pos.x, y: r.pos.y, z: r.pos.z },
     mni: { x: r.mni.x, y: r.mni.y, z: r.mni.z },
-    pages: r.pages, desc: r.desc,
+    pages: r.pages, desc: r.desc, ...(ba ? { brodmannArea: ba } : {}),
   });
   const fam = pairs.get(base) ?? { label: r.name, refs: [], keys: [] };
   fam.refs.push(cls);
@@ -73,6 +77,7 @@ for (const [cls, e] of instanceCls) {
   out += `  override readonly pos = { x: ${e.pos.x}, y: ${e.pos.y}, z: ${e.pos.z} };\n`;
   out += `  override readonly mni = { x: ${e.mni.x}, y: ${e.mni.y}, z: ${e.mni.z} };\n`;
   out += `  override readonly pages = ${JSON.stringify(e.pages)};\n`;
+  if (e.brodmannArea) out += `  override readonly brodmannArea = ${JSON.stringify(e.brodmannArea)};\n`;
   out += `  override readonly desc = ${JSON.stringify(e.desc)};\n`;
   out += `}\n`;
   out += `export const ${cls}Instance = new ${cls}();\n\n`;

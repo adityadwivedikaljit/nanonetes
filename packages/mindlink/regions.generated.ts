@@ -760,7 +760,7 @@ export class CircularInsularSulcusL extends BrainRegionClass {
 }
 export const CircularInsularSulcusLInstance = new CircularInsularSulcusL();
 
-export class BA4PrimaryMotorR extends BrainRegionClass {
+export class PrimaryMotorR extends BrainRegionClass {
   readonly id = "ba4-r";
   override readonly name = "BA 4 - primary motor";
   readonly abbr = "BA4";
@@ -769,11 +769,12 @@ export class BA4PrimaryMotorR extends BrainRegionClass {
   override readonly pos = { x: 0.4429, y: 0.6258, z: 0.2174 };
   override readonly mni = { x: 40, y: -20, z: 56 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA4";
   override readonly desc = "";
 }
-export const BA4PrimaryMotorRInstance = new BA4PrimaryMotorR();
+export const PrimaryMotorRInstance = new PrimaryMotorR();
 
-export class BA6PremotorSMAL extends BrainRegionClass {
+export class PremotorSMAL extends BrainRegionClass {
   readonly id = "ba6-l";
   override readonly name = "BA 6 - premotor/SMA";
   readonly abbr = "BA6";
@@ -782,11 +783,12 @@ export class BA6PremotorSMAL extends BrainRegionClass {
   override readonly pos = { x: -0.3395, y: 0.6472, z: 0.12 };
   override readonly mni = { x: -30, y: -8, z: 58 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA6";
   override readonly desc = "";
 }
-export const BA6PremotorSMALInstance = new BA6PremotorSMAL();
+export const PremotorSMALInstance = new PremotorSMAL();
 
-export class BA8FrontalEyeFieldL extends BrainRegionClass {
+export class FrontalEyeFieldL extends BrainRegionClass {
   readonly id = "ba8-l";
   override readonly name = "BA 8 - frontal eye field";
   readonly abbr = "BA8";
@@ -795,11 +797,12 @@ export class BA8FrontalEyeFieldL extends BrainRegionClass {
   override readonly pos = { x: -0.3109, y: 0.5607, z: -0.1265 };
   override readonly mni = { x: -28, y: 8, z: 50 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA8";
   override readonly desc = "";
 }
-export const BA8FrontalEyeFieldLInstance = new BA8FrontalEyeFieldL();
+export const FrontalEyeFieldLInstance = new FrontalEyeFieldL();
 
-export class BA9DorsolateralPrefrontalL extends BrainRegionClass {
+export class DorsolateralPrefrontalL extends BrainRegionClass {
   readonly id = "ba9-l";
   override readonly name = "BA 9 - dorsolateral prefrontal";
   readonly abbr = "BA9";
@@ -808,11 +811,12 @@ export class BA9DorsolateralPrefrontalL extends BrainRegionClass {
   override readonly pos = { x: -0.4441, y: 0.401, z: -0.33 };
   override readonly mni = { x: -40, y: 30, z: 36 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA9";
   override readonly desc = "";
 }
-export const BA9DorsolateralPrefrontalLInstance = new BA9DorsolateralPrefrontalL();
+export const DorsolateralPrefrontalLInstance = new DorsolateralPrefrontalL();
 
-export class BA10FrontopolarL extends BrainRegionClass {
+export class FrontopolarL extends BrainRegionClass {
   readonly id = "ba10-l";
   override readonly name = "BA 10 - frontopolar";
   readonly abbr = "BA10";
@@ -821,11 +825,12 @@ export class BA10FrontopolarL extends BrainRegionClass {
   override readonly pos = { x: -0.3812, y: 0.153, z: -0.5915 };
   override readonly mni = { x: -32, y: 56, z: 14 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA10";
   override readonly desc = "";
 }
-export const BA10FrontopolarLInstance = new BA10FrontopolarL();
+export const FrontopolarLInstance = new FrontopolarL();
 
-export class BA11OrbitofrontalL extends BrainRegionClass {
+export class OrbitofrontalL extends BrainRegionClass {
   readonly id = "ba11-l";
   override readonly name = "BA 11 - orbitofrontal";
   readonly abbr = "BA11";
@@ -834,11 +839,12 @@ export class BA11OrbitofrontalL extends BrainRegionClass {
   override readonly pos = { x: -0.2689, y: -0.1933, z: -0.4541 };
   override readonly mni = { x: -28, y: 42, z: -22 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA11";
   override readonly desc = "";
 }
-export const BA11OrbitofrontalLInstance = new BA11OrbitofrontalL();
+export const OrbitofrontalLInstance = new OrbitofrontalL();
 
-export class BA44BrocaOpercularL extends BrainRegionClass {
+export class BrocaOpercularL extends BrainRegionClass {
   readonly id = "ba44-l";
   override readonly name = "BA 44 - Broca (opercular)";
   readonly abbr = "BA44";
@@ -847,11 +853,12 @@ export class BA44BrocaOpercularL extends BrainRegionClass {
   override readonly pos = { x: -0.5792, y: 0.2029, z: -0.1394 };
   override readonly mni = { x: -52, y: 12, z: 18 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA44";
   override readonly desc = "";
 }
-export const BA44BrocaOpercularLInstance = new BA44BrocaOpercularL();
+export const BrocaOpercularLInstance = new BrocaOpercularL();
 
-export class BA45BrocaTriangularL extends BrainRegionClass {
+export class BrocaTriangularL extends BrainRegionClass {
   readonly id = "ba45-l";
   override readonly name = "BA 45 - Broca (triangular)";
   readonly abbr = "BA45";
@@ -860,11 +867,12 @@ export class BA45BrocaTriangularL extends BrainRegionClass {
   override readonly pos = { x: -0.5657, y: 0.1322, z: -0.3089 };
   override readonly mni = { x: -50, y: 24, z: 10 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA45";
   override readonly desc = "";
 }
-export const BA45BrocaTriangularLInstance = new BA45BrocaTriangularL();
+export const BrocaTriangularLInstance = new BrocaTriangularL();
 
-export class BA13PrimarySomatosensoryR extends BrainRegionClass {
+export class PrimarySomatosensoryR extends BrainRegionClass {
   readonly id = "ba1-r";
   override readonly name = "BA 1-3 - primary somatosensory";
   readonly abbr = "BA1";
@@ -873,11 +881,12 @@ export class BA13PrimarySomatosensoryR extends BrainRegionClass {
   override readonly pos = { x: 0.4285, y: 0.6533, z: 0.3031 };
   override readonly mni = { x: 42, y: -30, z: 58 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA1";
   override readonly desc = "";
 }
-export const BA13PrimarySomatosensoryRInstance = new BA13PrimarySomatosensoryR();
+export const PrimarySomatosensoryRInstance = new PrimarySomatosensoryR();
 
-export class BA17PrimaryVisualV1M extends BrainRegionClass {
+export class PrimaryVisualV1M extends BrainRegionClass {
   readonly id = "ba17-m";
   override readonly name = "BA 17 - primary visual (V1)";
   readonly abbr = "BA17";
@@ -886,11 +895,12 @@ export class BA17PrimaryVisualV1M extends BrainRegionClass {
   override readonly pos = { x: -0.1352, y: 0.0671, z: 0.8871 };
   override readonly mni = { x: -12, y: -80, z: 6 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA17";
   override readonly desc = "";
 }
-export const BA17PrimaryVisualV1MInstance = new BA17PrimaryVisualV1M();
+export const PrimaryVisualV1MInstance = new PrimaryVisualV1M();
 
-export class BA1819VisualAssociationM extends BrainRegionClass {
+export class VisualAssociationM extends BrainRegionClass {
   readonly id = "ba18-m";
   override readonly name = "BA 18/19 - visual association";
   readonly abbr = "BA18";
@@ -899,11 +909,12 @@ export class BA1819VisualAssociationM extends BrainRegionClass {
   override readonly pos = { x: -0.1638, y: 0.2634, z: 0.8368 };
   override readonly mni = { x: -14, y: -74, z: 24 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA18";
   override readonly desc = "";
 }
-export const BA1819VisualAssociationMInstance = new BA1819VisualAssociationM();
+export const VisualAssociationMInstance = new VisualAssociationM();
 
-export class BA20InferiorTemporalL extends BrainRegionClass {
+export class InferiorTemporalL extends BrainRegionClass {
   readonly id = "ba20-l";
   override readonly name = "BA 20 - inferior temporal";
   readonly abbr = "BA20";
@@ -912,11 +923,12 @@ export class BA20InferiorTemporalL extends BrainRegionClass {
   override readonly pos = { x: -0.5269, y: -0.306, z: 0.3975 };
   override readonly mni = { x: -50, y: -36, z: -24 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA20";
   override readonly desc = "";
 }
-export const BA20InferiorTemporalLInstance = new BA20InferiorTemporalL();
+export const InferiorTemporalLInstance = new InferiorTemporalL();
 
-export class BA21MiddleTemporalL extends BrainRegionClass {
+export class MiddleTemporalL extends BrainRegionClass {
   readonly id = "ba21-l";
   override readonly name = "BA 21 - middle temporal";
   readonly abbr = "BA21";
@@ -925,11 +937,12 @@ export class BA21MiddleTemporalL extends BrainRegionClass {
   override readonly pos = { x: -0.6385, y: 0.0106, z: 0.4091 };
   override readonly mni = { x: -58, y: -38, z: 0 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA21";
   override readonly desc = "";
 }
-export const BA21MiddleTemporalLInstance = new BA21MiddleTemporalL();
+export const MiddleTemporalLInstance = new MiddleTemporalL();
 
-export class BA22WernickeL extends BrainRegionClass {
+export class WernickeL extends BrainRegionClass {
   readonly id = "ba22-l";
   override readonly name = "BA 22 - Wernicke";
   readonly abbr = "BA22";
@@ -938,11 +951,12 @@ export class BA22WernickeL extends BrainRegionClass {
   override readonly pos = { x: -0.6393, y: 0.1225, z: 0.3645 };
   override readonly mni = { x: -58, y: -34, z: 10 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA22";
   override readonly desc = "";
 }
-export const BA22WernickeLInstance = new BA22WernickeL();
+export const WernickeLInstance = new WernickeL();
 
-export class BA37OccipitotemporalL extends BrainRegionClass {
+export class OccipitotemporalL extends BrainRegionClass {
   readonly id = "ba37-l";
   override readonly name = "BA 37 - occipitotemporal";
   readonly abbr = "BA37";
@@ -951,11 +965,12 @@ export class BA37OccipitotemporalL extends BrainRegionClass {
   override readonly pos = { x: -0.5226, y: -0.1653, z: 0.5976 };
   override readonly mni = { x: -46, y: -54, z: -16 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA37";
   override readonly desc = "";
 }
-export const BA37OccipitotemporalLInstance = new BA37OccipitotemporalL();
+export const OccipitotemporalLInstance = new OccipitotemporalL();
 
-export class BA39AngularL extends BrainRegionClass {
+export class AngularL extends BrainRegionClass {
   readonly id = "ba39-l";
   override readonly name = "BA 39 - angular";
   readonly abbr = "BA39";
@@ -964,11 +979,12 @@ export class BA39AngularL extends BrainRegionClass {
   override readonly pos = { x: -0.5065, y: 0.4259, z: 0.7345 };
   override readonly mni = { x: -46, y: -62, z: 40 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA39";
   override readonly desc = "";
 }
-export const BA39AngularLInstance = new BA39AngularL();
+export const AngularLInstance = new AngularL();
 
-export class BA40SupramarginalL extends BrainRegionClass {
+export class SupramarginalL extends BrainRegionClass {
   readonly id = "ba40-l";
   override readonly name = "BA 40 - supramarginal";
   readonly abbr = "BA40";
@@ -977,11 +993,12 @@ export class BA40SupramarginalL extends BrainRegionClass {
   override readonly pos = { x: -0.6698, y: 0.4144, z: 0.4918 };
   override readonly mni = { x: -58, y: -44, z: 36 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA40";
   override readonly desc = "";
 }
-export const BA40SupramarginalLInstance = new BA40SupramarginalL();
+export const SupramarginalLInstance = new SupramarginalL();
 
-export class BA4142AuditoryCoreBeltL extends BrainRegionClass {
+export class AuditoryCoreBeltL extends BrainRegionClass {
   readonly id = "ba41-l";
   override readonly name = "BA 41/42 - auditory core+belt";
   readonly abbr = "BA41";
@@ -990,11 +1007,12 @@ export class BA4142AuditoryCoreBeltL extends BrainRegionClass {
   override readonly pos = { x: -0.5059, y: 0.1132, z: 0.2445 };
   override readonly mni = { x: -46, y: -22, z: 10 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA41";
   override readonly desc = "";
 }
-export const BA4142AuditoryCoreBeltLInstance = new BA4142AuditoryCoreBeltL();
+export const AuditoryCoreBeltLInstance = new AuditoryCoreBeltL();
 
-export class BA2432AnteriorCingulateM extends BrainRegionClass {
+export class AnteriorCingulateM extends BrainRegionClass {
   readonly id = "ba24-m";
   override readonly name = "BA 24/32 - anterior cingulate";
   readonly abbr = "BA24";
@@ -1003,11 +1021,12 @@ export class BA2432AnteriorCingulateM extends BrainRegionClass {
   override readonly pos = { x: 0.0287, y: 0.3691, z: -0.1951 };
   override readonly mni = { x: 0, y: 18, z: 34 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA24";
   override readonly desc = "";
 }
-export const BA2432AnteriorCingulateMInstance = new BA2432AnteriorCingulateM();
+export const AnteriorCingulateMInstance = new AnteriorCingulateM();
 
-export class BA25SubgenualCingulateM extends BrainRegionClass {
+export class SubgenualCingulateM extends BrainRegionClass {
   readonly id = "ba25-m";
   override readonly name = "BA 25 - subgenual cingulate";
   readonly abbr = "BA25";
@@ -1016,11 +1035,12 @@ export class BA25SubgenualCingulateM extends BrainRegionClass {
   override readonly pos = { x: 0.0104, y: 0.0015, z: -0.1951 };
   override readonly mni = { x: 0, y: 18, z: 0 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA25";
   override readonly desc = "";
 }
-export const BA25SubgenualCingulateMInstance = new BA25SubgenualCingulateM();
+export const SubgenualCingulateMInstance = new SubgenualCingulateM();
 
-export class BA28EntorhinalL extends BrainRegionClass {
+export class EntorhinalL extends BrainRegionClass {
   readonly id = "ba28-l";
   override readonly name = "BA 28 - entorhinal";
   readonly abbr = "BA28";
@@ -1029,11 +1049,12 @@ export class BA28EntorhinalL extends BrainRegionClass {
   override readonly pos = { x: -0.2616, y: -0.28, z: 0.1054 };
   override readonly mni = { x: -24, y: -8, z: -24 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA28";
   override readonly desc = "";
 }
-export const BA28EntorhinalLInstance = new BA28EntorhinalL();
+export const EntorhinalLInstance = new EntorhinalL();
 
-export class BA2331PosteriorCingulateM extends BrainRegionClass {
+export class PosteriorCingulateM extends BrainRegionClass {
   readonly id = "ba23-m";
   override readonly name = "BA 23/31 - posterior cingulate";
   readonly abbr = "BA23";
@@ -1042,9 +1063,10 @@ export class BA2331PosteriorCingulateM extends BrainRegionClass {
   override readonly pos = { x: -0.0185, y: 0.3596, z: 0.4872 };
   override readonly mni = { x: 0, y: -44, z: 34 };
   override readonly pages = "";
+  override readonly brodmannArea = "BA23";
   override readonly desc = "";
 }
-export const BA2331PosteriorCingulateMInstance = new BA2331PosteriorCingulateM();
+export const PosteriorCingulateMInstance = new PosteriorCingulateM();
 
 export class CaudateNucleusL extends BrainRegionClass {
   readonly id = "cd-l";
@@ -1481,28 +1503,28 @@ export const HippocampalFissure = HippocampalFissureL;
 export const InsularCortex = InsularCortexL;
 export const LateralSylvianFissure = LateralSylvianFissureL;
 export const CircularInsularSulcus = CircularInsularSulcusL;
-export const BA4PrimaryMotor = BA4PrimaryMotorR;
-export const BA6PremotorSMA = BA6PremotorSMAL;
-export const BA8FrontalEyeField = BA8FrontalEyeFieldL;
-export const BA9DorsolateralPrefrontal = BA9DorsolateralPrefrontalL;
-export const BA10Frontopolar = BA10FrontopolarL;
-export const BA11Orbitofrontal = BA11OrbitofrontalL;
-export const BA44BrocaOpercular = BA44BrocaOpercularL;
-export const BA45BrocaTriangular = BA45BrocaTriangularL;
-export const BA13PrimarySomatosensory = BA13PrimarySomatosensoryR;
-export const BA17PrimaryVisualV1 = BA17PrimaryVisualV1M;
-export const BA1819VisualAssociation = BA1819VisualAssociationM;
-export const BA20InferiorTemporal = BA20InferiorTemporalL;
-export const BA21MiddleTemporal = BA21MiddleTemporalL;
-export const BA22Wernicke = BA22WernickeL;
-export const BA37Occipitotemporal = BA37OccipitotemporalL;
-export const BA39Angular = BA39AngularL;
-export const BA40Supramarginal = BA40SupramarginalL;
-export const BA4142AuditoryCoreBelt = BA4142AuditoryCoreBeltL;
-export const BA2432AnteriorCingulate = BA2432AnteriorCingulateM;
-export const BA25SubgenualCingulate = BA25SubgenualCingulateM;
-export const BA28Entorhinal = BA28EntorhinalL;
-export const BA2331PosteriorCingulate = BA2331PosteriorCingulateM;
+export const PrimaryMotor = PrimaryMotorR;
+export const PremotorSMA = PremotorSMAL;
+export const FrontalEyeField = FrontalEyeFieldL;
+export const DorsolateralPrefrontal = DorsolateralPrefrontalL;
+export const Frontopolar = FrontopolarL;
+export const Orbitofrontal = OrbitofrontalL;
+export const BrocaOpercular = BrocaOpercularL;
+export const BrocaTriangular = BrocaTriangularL;
+export const PrimarySomatosensory = PrimarySomatosensoryR;
+export const PrimaryVisualV1 = PrimaryVisualV1M;
+export const VisualAssociation = VisualAssociationM;
+export const InferiorTemporal = InferiorTemporalL;
+export const MiddleTemporal = MiddleTemporalL;
+export const Wernicke = WernickeL;
+export const Occipitotemporal = OccipitotemporalL;
+export const Angular = AngularL;
+export const Supramarginal = SupramarginalL;
+export const AuditoryCoreBelt = AuditoryCoreBeltL;
+export const AnteriorCingulate = AnteriorCingulateM;
+export const SubgenualCingulate = SubgenualCingulateM;
+export const Entorhinal = EntorhinalL;
+export const PosteriorCingulate = PosteriorCingulateM;
 export const CaudateNucleus = CaudateNucleusL;
 export const Putamen = PutamenL;
 export const GlobusPallidusExternalSegment = GlobusPallidusExternalSegmentL;

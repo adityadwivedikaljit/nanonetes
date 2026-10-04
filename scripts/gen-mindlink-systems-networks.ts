@@ -17,8 +17,7 @@ const pascal = (s: string): string =>
 const idToClass = new Map<string, string>();
 const used = new Set<string>();
 for (const r of data.regions) {
-  let base = pascal(r.name);
-  if (/^BA\d/i.test(r.abbr)) base = pascal(r.abbr + " " + r.name.replace(/^BA\s*\d+\s*[-–—]?\s*/i, ""));
+  let base = pascal(r.name.replace(/^BA\s*\d+(?:[-–—/]\d+)*\s*[-–—]?\s*/i, ""));
   if (base.length < 3) base = pascal(r.abbr) + "Region";
   const tag = r.side === "L" ? "L" : r.side === "R" ? "R" : "M";
   let cls = base + tag;
