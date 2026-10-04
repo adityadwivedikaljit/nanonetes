@@ -1178,3 +1178,14 @@ gaps, one of them MINE:
   names the modality vocabulary.
 - NOT deployed. main = origin + af8ac38 → 1f97b46 → 2ba0aea → 63f8c80 → 5777d56 →
   e53dda7 + MindLink chain.
+
+## 2026-10-04 — MindLink naming law: anatomy is identity, BA code is an attribute (Vidya)
+- CEO ruling: the Brodmann code is an ATTRIBUTE of regions, never part of the class name.
+  BA9DorsolateralPrefrontalL → DorsolateralPrefrontalL with override readonly brodmannArea = "BA9";
+  brodmannArea?: string declared optional on BrainRegionClass (absent where the atlas has no mapping).
+- BA-strip regex now consumes compound designations (BA 1-3, BA 18/19) in BOTH generators;
+  systems-networks name derivation unified with the classes generator (anatomy-only names).
+- En-route fixes: duplicate 'let base' in systems-networks generator removed; extensionless
+  relative imports re-normalized across packages/mindlink (external hand touched the files —
+  noted, restored to Deno strict law).
+- Gates: check 0 · lint 0 · test-models 36/36 · test-worker 90/90. NOT deployed.
