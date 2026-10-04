@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nanonetes — Brain Ontology Explorer</title>
+<title>MindLink — Brain Ontology Explorer</title>
 <style>
   :root {
     --bg:#101216; --bg2:#17171B; --card:#1c1f26; --line:#2a2e37; --ink:#e8e6e3; --dim:#9aa3ad;
@@ -78,7 +78,7 @@
 </head>
 <body>
 <header>
-  <h1>nanonetes · Brain Ontology</h1>
+  <h1>nanonetes · MindLink</h1>
   <div class="tabs">
     <button id="tab-schema" class="active">TYPE SCHEMA</button>
     <button id="tab-map">BRAIN MAP — 109 + 919</button>
@@ -143,7 +143,23 @@ const cards = [
   ["rgroup","RegionGroup",C.grp,1230,860,280,[["id","string",1],["label","string"],["relation","GroupRelation"],["members","(region | group)[]"],["cite","string"]]],
   ["grelc","GroupRelation",C.enum,1230,1180,220,[["anatomical"],["functional"],["system"]],"enum"],
   ["scat2","StructureCategory",C.model,1230,1330,270,[["name","StructureCategoryKey",1],["structures","BrainStructure[]"]]],
-  ["brain","Brain — the aggregate",C.agg,1620,140,340,[["meta","AtlasMeta"],["lobes","Map<LobeKey, Lobe> · 8"],["hemispheres","Map<L|R, Hemisphere>"],["regions","BrainRegion[] · 109"],["structures","BrainStructure[] · 919"],["categories","Map<key, StructureCategory> · 7"],["nodes","BrainNode[] · 32"],["views","Map<name, AtlasPose> · 7"],["brodmann","Map<BA, BrodmannArea>"],["groups","Map<id, RegionGroup> · 36"],["─ queries ─",""],["regionById(id)","BrainRegion"],["regionsInLobe(key)","BrainRegion[]"],["regionsAlong(axis, v)","BrainRegion[]"],["regionsOfKind(kind)","BrainRegion[]"],["structuresInCategory(cat)","BrainStructure[]"],["groupMembers(id, {side})","GroupResolution"],["groupsOf(regionId)","RegionGroup[]"],["hierarchyOf(id)","chain → Brain"],["structureById(id)","BrainStructure"],["hemisphereOf(region)","Hemisphere[]"]],
+  ["brain","Brain — the aggregate",C.agg,1620,140,340,[["meta","AtlasMeta"],["lobes","Map<LobeKey, Lobe> · 8"],["hemispheres","Map<L|R, Hemisphere>"],["regions","BrainRegion[] · 109"],["structures","BrainStructure[] · 919"],["categories","Map<key, StructureCategory> · 7"],["nodes","BrainNode[] · 32"],["views","Map<name, AtlasPose> · 7"],["brodmann","Map<BA, BrodmannArea>"],["groups","Map<id, RegionGroup> · 36"],["─ queries ─",""],["regionById(id)","BrainRegion"],["regionsInLobe(key)","BrainRegion[]"],["regionsAlong(axis, v)","BrainRegion[]"],["regionsOfKind(kind)","BrainRegion[]"],["structuresInCategory(cat)","BrainStructure[]"],["groupMembers(id, {side})","GroupResolution"],["groupsOf(regionId)","RegionGroup[]"],["hierarchyOf(id)","chain → Brain"],["structureById(id)","BrainStructure"],["hemisphereOf(region)","Hemisphere[]"]]],
+  ["cite","Citation","#7fc98f",2060,140,270,[["source","string"],["work","string"],["locator","string"],["kind","atlas|textbook|paper|db"]]],
+  ["anat","AnatomicalDescription","#7fc98f",2060,320,300,[["kind","'anatomical'"],["text","string"],["citations","Citation[]"]]],
+  ["func","FunctionalDescription","#7fc98f",2060,480,300,[["kind","'functional'"],["text","string"],["citations","Citation[]"]]],
+  ["descset","DescriptionSet","#7fc98f",2060,660,290,[["anatomical","AnatomicalDescription?"],["functional","FunctionalDescription?"],["pending","explicit worklist — never fabricated"]]],
+  ["qv","QuantitativeValue","#7fb2d9",2060,880,300,[["value","number"],["unit","string"],["dispersion","sd|range|ci95"],["sex","male|female|combined"],["ageRange","[a, b] years"],["citation","Citation"],["n","number"]]],
+  ["morph","Morphometrics","#7fb2d9",2060,1120,300,[["volumeCm3","QV[]"],["massG","QV[]"],["extentMm","QV[]"],["thicknessMm","QV[]"],["surfaceAreaCm2","QV[]"],["neuronCountM","QV[]"]]],
+  ["ephys","Electrophysiology","#7fb2d9",2060,1400,300,[["firingRateHz","QV[]"],["restingPotentialMv","QV[]"],["oscillations","bands + peakHz"]]],
+  ["chem","Neurochemistry","#7fb2d9",2060,1660,300,[["principalTransmitter","string"],["modulators","string[]"],["receptorDensities","{receptor, QV}[]"]]],
+  ["conn","Connection","#d97fa6",2060,1940,300,[["to","region id"],["modality","structural|tracing|fMRI|e-phys"],["tract","named tract?"],["direction","efferent|afferent|reciprocal"],["strength","{metric, value, n, citation}"]]],
+  ["connc","Connectome","#d97fa6",2060,2240,300,[["edges","Connection[]"],["efferents()","Connection[]"],["afferents()","Connection[]"],["strongest(n)","Connection[]"],["connectedTo(id)","Connection[]"]]],
+  ["partref","PartRef","#8FAFDA",1230,1500,240,[["id","string"],["level","entity|group|lobe|hemisphere|brain"],["label","string"]]],
+  ["partrel","PartonomyRelations","#8FAFDA",1230,1660,290,[["partOf","PartRef[] — broadest last"],["hasParts","PartRef[]"],["level","entity|group|lobe|hemisphere|brain"]]],
+  ["fsys","FunctionalSystem","#b39ddb",1600,1900,300,[["id","system-*"],["name","string"],["cite","Citation text"],["members","RegionClassType[] — region CLASSES"]]],
+  ["fnet","CognitiveNetwork","#b39ddb",1600,2200,300,[["id","network-*"],["name","string"],["cite","Citation text"],["members","RegionClassType[]"]]],
+  ["rinst","RegionInstance","#8FAFDA",1950,1900,280,[["id","string"],["name","string"],["side","L|R|M"],["pos","Vec3"],["mni","Vec3"]]],
+  ["tax","Taxonomy","#b39ddb",1950,2140,300,[["regionsOfSystem(name)","RegionClassType[]"],["regionsOfNetwork(name)","RegionClassType[]"],["systemsOf(region)","FunctionalSystem[]"],["networksOf(region)","CognitiveNetwork[]"]]],
 ];
 const rowY = {};
 for (const [id, title, color, x, y, w, rows, kind] of cards) {
@@ -184,7 +200,29 @@ const E = [
   ["rgroup","relation","grelc","__head","enum",""],
   ["rgroup","members","region","__head","","","ids · nestable"],
   ["lobe","regions","region","__head","","","facet groups"],
-  ["hemi","regions","region","__head","","","M ∈ both"],
+  ["hemi","regions","region","__head","","M ∈ both"],
+  ["region","__head","descset","__head","","","descriptions: anatomical + functional"],
+  ["descset","anatomical","anat","__head","",""],
+  ["descset","functional","func","__head","",""],
+  ["anat","citations","cite","__head","","","every claim cited"],
+  ["func","citations","cite","__head","",""],
+  ["region","__head","quant","__head","","","morphometry · e-phys · chemistry"],
+  ["quant","morph","morph","__head","",""],
+  ["quant","ephys","ephys","__head","",""],
+  ["quant","chem","chem","__head","",""],
+  ["morph","volumeCm3","qv","__head","","","value · unit · sex · age · n · citation"],
+  ["qv","citation","cite","__head","","","every value carries its evidence"],
+  ["region","__head","partrel","__head","","","partOf · hasParts · level"],
+  ["partrel","partOf","partref","__head","","","group → lobe → hemisphere → Brain"],
+  ["partrel","hasParts","partref","__head","","","subparts · members"],
+  ["rgroup","members","partref","__head","","","groups nest regions + subgroups"],
+  ["region","__head","rinst","__head","","","left · right · midline singletons"],
+  ["brain","groups","rgroup","__head","","","36"],
+  ["brain","__head","fsys","__head","","","5 systems"],
+  ["brain","__head","fnet","__head","","","3 networks"],
+  ["fsys","members","region","__head","","","region CLASSES — the CEO law"],
+  ["fnet","members","region","__head","",""],
+  ["brain","__head","tax","__head","","","the classification registry"],
 ];
 function drawSchema() {
   const edges = E.map(([fc, fr, tc, tr, kind, label]) => {
