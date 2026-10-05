@@ -24,14 +24,20 @@ export const SOURCES = {
   } as const,
   raichle: {
     source: "Raichle & Snyder",
-    work: "A default mode of brain function, Nat Rev Neurosci 2007",
-    locator: "8:95–105",
+    work: "A default mode of brain function: a brief history of an evolving idea, NeuroImage 2007",
+    locator: "37(4):1083–1090",
+    kind: "paper",
+  } as const,
+  raichle2001: {
+    source: "Raichle, MacLeod, Snyder, Powers, Gusnard & Shulman",
+    work: "A default mode of brain function, Proc Natl Acad Sci U S A 2001",
+    locator: "98(2):676–682",
     kind: "paper",
   } as const,
   menon: {
     source: "Menon",
-    work: "Large-scale brain networks and psychopathology, Annu Rev Neurosci 2011",
-    locator: "34:25–42",
+    work: "Large-scale brain networks and psychopathology: a unifying triple network model, Trends in Cognitive Sciences 2011",
+    locator: "15(10):483–506",
     kind: "paper",
   } as const,
   menonUddin: {
