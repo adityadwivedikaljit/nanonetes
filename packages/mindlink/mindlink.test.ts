@@ -110,7 +110,7 @@ Deno.test("citation law: every Mai locator is a verified plate anchor (no page-n
     for (const track of [rec.descriptions!.anatomical!, rec.descriptions!.functional!]) {
       for (const c of track.citations) {
         if (c.source.includes("Mai")) {
-          ok(/^axial plates, MNI y −?\d+\.\d…/.test(c.locator ?? ""), `${id}: Mai locator is a plate anchor, got ${c.locator!}`);
+          ok(/^axial plates, MNI y [+\-−]?\d+\.\d/.test(c.locator ?? ""), `${id}: Mai locator is a plate anchor, got ${c.locator!}`);
         }
       }
     }

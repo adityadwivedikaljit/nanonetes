@@ -20,7 +20,8 @@ import {
   InferiorTemporalGyrusLInstance,
   PrecuneusMInstance,
 } from "./regions.generated.ts";
-import { SOURCES } from "./sources.ts";
+import { SOURCES, maiLocator } from "./sources.ts";
+export { maiLocator };
 import type { DescriptionSet } from "./descriptions.ts";
 import type { RegionInstance } from "./core.ts";
 import type { QuantitativeProfile } from "./quantitative.ts";
@@ -32,11 +33,6 @@ export interface RegionRecord {
   readonly descriptions?: DescriptionSet;
   readonly quantitative?: QuantitativeProfile;
   readonly connectome?: Connectome;
-}
-
-/** A verified Mai plate-anchor locator, e.g. "axial plates, MNI y −43.7…+1.4 mm, 19 plates (labels Ins)". */
-export function maiLocator(yRange: string, nPlates: number, labels: string) {
-  return `axial plates, MNI ${yRange}, ${nPlates} plates (labels ${labels})`;
 }
 
 // ── Insula — fully authored exemplar (the schema's proof of shape) ──
@@ -193,7 +189,23 @@ const precuneusRecord: RegionRecord = {
   },
 };
 
-// ── the registry ──
+// ── the registry — Wave A aggregation (brief 025) ──
+import { frontalRecords } from "./records/frontal.ts";
+import { parietalRecords } from "./records/parietal.ts";
+import { temporalRecords } from "./records/temporal.ts";
+import { occipitalRecords } from "./records/occipital.ts";
+import { limbicRecords } from "./records/limbic.ts";
+import { deepRecords } from "./records/deep.ts";
+import { ventricularBrainstemRecords } from "./records/ventricular-brainstem.ts";
+import { cerebellumRecords } from "./records/cerebellum.ts";
+import { brodmannRecords } from "./records/brodmann.ts";
+
+const familyRecords = [
+  ...frontalRecords, ...parietalRecords, ...temporalRecords, ...occipitalRecords,
+  ...limbicRecords, ...deepRecords, ...ventricularBrainstemRecords,
+  ...cerebellumRecords, ...brodmannRecords,
+];
+
 const records = new Map<string, RegionRecord>([
   ["ins-l", insulaRecord],
   ["sfg-l", superiorFrontalRecord],
@@ -203,6 +215,7 @@ const records = new Map<string, RegionRecord>([
   ["stg-l", superiorTemporalRecord],
   ["itg-l", inferiorTemporalRecord],
   ["pcun-m", precuneusRecord],
+  ...familyRecords.map((r) => [r.instance.id, r] as const),
 ]);
 
 export function recordFor(instanceId: string): RegionRecord | undefined {

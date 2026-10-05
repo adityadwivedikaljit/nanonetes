@@ -62,4 +62,22 @@ export const SOURCES = {
     work: "Rhythms of the Brain, Oxford University Press, 2006",
     kind: "textbook",
   } as const,
+  duvernoy: {
+    source: "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+    work: "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+    kind: "atlas",
+  } as const,
+  moore: {
+    source: "Josephine C. Moore",
+    work: "Brain Atlas and Functional Systems",
+    kind: "atlas",
+  } as const,
 } as const;
+
+/** A verified Mai plate-anchor locator, e.g.
+    "axial plates, MNI y −43.7…+1.4 mm, 19 plates (labels Ins)".
+    Anchors are machine-derived from the extracted atlas
+    (resources/extraction-mai/anchors_109.json) — never from memory. */
+export function maiLocator(yRange: string, nPlates: number, labels: string) {
+  return `axial plates, MNI ${yRange}, ${nPlates} plates (labels ${labels})`;
+}
