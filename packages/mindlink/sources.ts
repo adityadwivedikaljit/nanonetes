@@ -83,6 +83,16 @@ export const SOURCES = {
     locator: "31(44):15775–15786 (full text held: resources/papers/)",
     kind: "paper",
   } as const,
+  brainAtlas: {
+    source: "The Brain Atlas",
+    work: "The Brain Atlas (held full text: resources/The Brain Atlas.pdf; title verified from PDF metadata)",
+    kind: "atlas",
+  } as const,
+  paus: {
+    source: "Tomas Paus",
+    work: "Population Neuroscience, Springer (held full text: resources/)",
+    kind: "textbook",
+  } as const,
 } as const;
 
 /** A verified Mai plate-anchor locator, e.g.

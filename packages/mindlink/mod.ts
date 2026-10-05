@@ -15,6 +15,7 @@ export * as Structures from "./structures.generated.ts";
 // deep-anatomy layers (2026-10-04, CEO round)
 export * from "./descriptions.ts";
 export * from "./quantitative.ts";
+export * from "./quantitative.authored.ts";
 export * from "./connectivity.ts";
 export * from "./connectome.ts";
 export * from "./partonomy.ts";

@@ -15,6 +15,7 @@ import { REGION_INSTANCES, REGION_INSTANCE_IDS, ROW_ALIASES } from "./regions.ge
 import { authoredRecords, recordFor } from "./regions.ts";
 import { authoredStructureRecords } from "./structures.authored.ts";
 import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./connectome.ts";
+import { authoredQuantIds, allQuantitativeValues, quantitativeFor } from "./quantitative.authored.ts";
 import * as Structures from "./structures.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./records/gyri-temporo-occipital-limbic.ts";
 import { structuresGyriFrontoparietal } from "./records/gyri-frontoparietal.ts";
@@ -376,4 +377,39 @@ Deno.test("B3 reverse index: afferentsOf/degree/between resolve both directions"
   );
   ok(cortical[0]!.id === "pcun-m", `highest-degree cortical node: ${cortical[0]!.id}`);
   ok(pcunTotal >= 12, `precuneus degree of record: in ${pcun.in}, out ${pcun.out}`);
+});
+
+// ── Wave C1: the morphometrics of record (roadmap 027, Phase C) ──
+Deno.test("C1 evidence law: every value is conditioned — unit, sex, n, dispersion, citation", () => {
+  const values = allQuantitativeValues();
+  ok(values.length >= 13, `authored quantitative values: ${values.length}`);
+  for (const v of values) {
+    ok(v.unit.length > 0, "unit of record");
+    ok(v.sex === "male" || v.sex === "female" || v.sex === "combined", "sex of record");
+    ok(v.n >= 0, "n of record");
+    if (v.n === 0) {
+      ok(v.citation.locator?.includes("n not stated"), `n === 0 must be marked in the locator: ${v.citation.locator}`);
+    } else {
+      ok(!v.citation.locator?.includes("n not stated"), "a stated n must not be marked not-stated");
+    }
+    ok(v.citation.source.length > 0 && v.citation.work.length > 0, "citation carries provenance");
+    if (v.dispersion) {
+      ok(v.dispersion.value > 0 && ["sd", "range", "ci95"].includes(v.dispersion.kind), "dispersion of record");
+    }
+    if (v.ageRange) ok(v.ageRange[0] <= v.ageRange[1], "age window ordered");
+  }
+});
+
+Deno.test("C1 addressing + reads: values hang off entities; the counts of record stand", () => {
+  deepStrictEqual(authoredQuantIds.length, 4); // brain (root) · spinal · ac-2 · pc
+  deepStrictEqual(allQuantitativeValues().length, 13);
+  const brain = quantitativeFor("brain")!;
+  deepStrictEqual(brain.morphometrics!.massG![0]!.value, 1350); // midpoint of the stated 1250–1450 g range, flagged in the locator
+  deepStrictEqual(brain.morphometrics!.volumeCm3!.length, 2, "two held sources state whole-brain volume — both recorded");
+  ok(brain.morphometrics!.neuronCountMillions![0]!.value === 100000, "100 billion neurons = 100,000 millions");
+  const ac = quantitativeFor("ac-2")!;
+  const acVals = ac.morphometrics!.extentMm!;
+  ok(acVals.some((v) => v.sex === "male") && acVals.some((v) => v.sex === "female"), "the AC-PC line carries its sex-conditioned pair");
+  ok(acVals.every((v) => v.n === 272 || v.n === 136 || v.n === 55), "every Duvernoy value carries its stated n");
+  ok(quantitativeFor("pcun-m") === undefined, "no fabricated region volumetry — unmeasured ≠ mis-measured");
 });
