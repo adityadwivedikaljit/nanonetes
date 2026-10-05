@@ -402,7 +402,7 @@ Deno.test("C1 evidence law: every value is conditioned — unit, sex, n, dispers
 });
 
 Deno.test("C1 addressing + reads: values hang off entities; the counts of record stand", () => {
-  deepStrictEqual(authoredQuantIds.length, 7); // brain (root) · spinal · ac-2 · pc · hi-l · vta · lc
+  deepStrictEqual(authoredQuantIds.length, 14); // brain · spinal · ac-2 · pc · hi-l · vta · lc · dr · tmc · pi-2 · ms · sn-l · ba9-l · amg-l
   deepStrictEqual(allQuantitativeValues().length, 13);
   const brain = quantitativeFor("brain")!;
   deepStrictEqual(brain.morphometrics!.massG![0]!.value, 1350); // midpoint of the stated 1250–1450 g range, flagged in the locator
@@ -421,7 +421,7 @@ Deno.test("aggregate: buildMindLink validates the counts of record and reads thr
   deepStrictEqual(ml.coverage.regionRows, 109);
   deepStrictEqual(ml.coverage.structureDescriptions, 917);
   ok(ml.coverage.regionDescriptions >= 99 && ml.coverage.connectomes >= 99);
-  deepStrictEqual(ml.coverage.quantitativeAddresses, 7);
+  deepStrictEqual(ml.coverage.quantitativeAddresses, 14);
   ok(ml.recordFor("ba44-l") !== undefined, "aliased rows resolve through the aggregate");
   ok(ml.connectomeFor("prg-l") !== undefined);
   ok(ml.quantitativeFor("ac-2") !== undefined);
@@ -463,4 +463,27 @@ Deno.test("C2 chemistry law: transmitter assignments cite inline; the species la
   ok(hi.neurochemistry!.modulators!.every((m) => m.includes("Buzsáki")), "modulator claims carry their inline source");
   const brain = quantitativeFor("brain")!;
   deepStrictEqual(brain.electrophysiology!.oscillations!.length, 7, "the band taxonomy of record: seven classes");
+});
+
+// ── Wave C3: neurochemistry of record (roadmap 027) ──
+Deno.test("C3 chemistry law: every assignment carries its inline source; the map of record stands", () => {
+  const chemistry: readonly [string, string][] = [
+    ["dr", "serotonin"], ["tmc", "histamine"], ["pi-2", "melatonin"],
+    ["ms", "acetylcholine"], ["sn-l", "dopamine"], ["vta", "dopamine"],
+    ["lc", "norepinephrine"], ["hi-l", "glutamate"], ["ba9-l", "glutamate"], ["amg-l", "glutamate"],
+  ];
+  for (const [id, transmitter] of chemistry) {
+    const p = quantitativeFor(id)!;
+    const claim = p.neurochemistry!.principalTransmitter!;
+    ok(claim.toLowerCase().includes(transmitter), `${id}: principal transmitter is ${transmitter}, got: ${claim}`);
+    ok(/PDF pp?\.|NBK\d+|Fig\. 5\.2\.5/.test(claim), `${id}: the inline-source convention — locator present`);
+  }
+  // the neuromodulator map of record (Cambridge Fig. 5.2.5) cited where it is the source
+  for (const id of ["dr", "tmc", "pi-2", "ms", "lc"]) {
+    ok(quantitativeFor(id)!.neurochemistry!.principalTransmitter!.includes("5.2.5"), `${id}: the Fig. 5.2.5 map is its source of record`);
+  }
+  const vta = quantitativeFor("vta")!;
+  ok(vta.neurochemistry!.modulators!.some((m) => m.includes("GABA")), "VTA carries its GABA/glutamate populations of record");
+  const amg = quantitativeFor("amg-l")!;
+  ok(amg.neurochemistry!.modulators!.some((m) => m.includes("NBK27965")), "amygdala estrogen-receptor fact cites the Bookshelf section");
 });

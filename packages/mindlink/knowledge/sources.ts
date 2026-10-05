@@ -93,6 +93,11 @@ export const SOURCES = {
     work: "Population Neuroscience, Springer (held full text: resources/)",
     kind: "textbook",
   } as const,
+  basicNeurochemistry: {
+    source: "Siegel, Agranoff, Albers et al. (eds.)",
+    work: "Basic Neurochemistry: Molecular, Cellular and Medical Aspects, 6th ed., Lippincott-Raven 1999 — NCBI Bookshelf NBK27964 (public domain; searchable, not browsable)",
+    kind: "textbook",
+  } as const,
 } as const;
 
 /** A verified Mai plate-anchor locator, e.g.

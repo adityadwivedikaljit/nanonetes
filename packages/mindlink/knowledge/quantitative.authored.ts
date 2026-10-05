@@ -85,6 +85,7 @@ export const quantitativeRecords: readonly QuantRecord[] = [
         ],
       },
       neurochemistry: {
+        principalTransmitter: "glutamate — 'glutamate is the main excitatory neurotransmitter in the brain', the transmitter of the NMDA-dependent long-term potentiation the hippocampus is the classic substrate of (Cambridge Textbook of Neuroscience for Psychiatrists, PDF p. 46)",
         modulators: [
           "acetylcholine, medial septal cholinergic input — permissive for the theta oscillator (Buzsáki, PDF p. 326)",
           "GABA — GABA_A receptor kinetics set the gamma frequency of hippocampal interneuron networks (Buzsáki, PDF p. 92)",
@@ -97,6 +98,10 @@ export const quantitativeRecords: readonly QuantRecord[] = [
     profile: {
       neurochemistry: {
         principalTransmitter: "dopamine — the VTA dopamine systems of the SEEKING circuitry (Panksepp, Affective Neuroscience, PDF pp. 268, 389; comparative mammalian)",
+        modulators: [
+          "GABA and glutamate populations are also present in the VTA (Cambridge Textbook of Neuroscience for Psychiatrists, Fig. 5.2.5, PDF p. 148)",
+          "endogenous opioids modulate VTA dopamine — opiate inhibition of dopamine (Panksepp, PDF p. 280)",
+        ],
       },
     },
   },
@@ -104,7 +109,72 @@ export const quantitativeRecords: readonly QuantRecord[] = [
     id: "lc",
     profile: {
       neurochemistry: {
-        principalTransmitter: "norepinephrine — the locus coeruleus, 'the large norepinephrine cell group' of the brainstem, central to arousal (Panksepp, Affective Neuroscience, PDF p. 148; comparative mammalian)",
+        principalTransmitter: "norepinephrine — the locus coeruleus, 'the large norepinephrine cell group' of the brainstem, central to arousal (Panksepp, Affective Neuroscience, PDF p. 148; comparative mammalian); 'locus coeruleus (LC): noradrenaline' (Cambridge Textbook of Neuroscience for Psychiatrists, Fig. 5.2.5, PDF p. 148)",
+      },
+    },
+  },
+  {
+    id: "dr",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "serotonin — 'raphe nucleus (RN): serotonin' (Cambridge Textbook of Neuroscience for Psychiatrists, Fig. 5.2.5, PDF p. 148; comparative mammalian)",
+      },
+    },
+  },
+  {
+    id: "tmc",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "histamine — 'tuberomammillary nucleus (TMN): histamine' (Cambridge Textbook of Neuroscience for Psychiatrists, Fig. 5.2.5, PDF p. 148; comparative mammalian)",
+      },
+    },
+  },
+  {
+    id: "pi-2",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "melatonin — 'pineal gland: melatonin' (Cambridge Textbook of Neuroscience for Psychiatrists, Fig. 5.2.5, PDF p. 148; comparative mammalian)",
+      },
+    },
+  },
+  {
+    id: "ms",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "acetylcholine — the medial septum within the basal forebrain's cholinergic system: 'basal forebrain (BF): gamma-aminobutyric acid (GABA), acetylcholine, glutamate' (Cambridge Textbook of Neuroscience for Psychiatrists, Fig. 5.2.5, PDF p. 148)",
+        modulators: [
+          "the cholinergic medial septum is the classical candidate pacemaker of hippocampal theta (Buzsáki, Rhythms of the Brain, PDF p. 326)",
+        ],
+      },
+    },
+  },
+  {
+    id: "sn-l",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "dopamine — substantia nigra pars compacta dopamine neurons (tyrosine hydroxylase = the dopamine-synthesizing enzyme), part of the mesocorticolimbic dopamine system (Cambridge Textbook of Neuroscience for Psychiatrists, PDF p. 165: 'SNc, substantia nigra pars compacta; TH, tyrosine hydroxylase (dopamine synthetase)'; comparative — the sex-difference table is rodent)",
+      },
+    },
+  },
+  {
+    id: "ba9-l",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "glutamate — cortical pyramidal projection neurons are glutamatergic; 'glutamate is the principal excitatory amino acid transmitter' (Uysal, Functional Neuroanatomy and Clinical Neuroscience, PDF p. 57) and 'glutamate is the main excitatory neurotransmitter' (Cambridge Textbook of Neuroscience for Psychiatrists, PDF p. 46)",
+        modulators: [
+          "mesocortical dopaminergic innervation of prefrontal cortex (Cambridge Textbook of Neuroscience for Psychiatrists, PDF p. 165: 'Mesocortical dopaminergic')",
+        ],
+      },
+    },
+  },
+  {
+    id: "amg-l",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "glutamate — 'glutamate is the principal excitatory amino acid transmitter' (Uysal, PDF p. 57); 'glutamate is the main excitatory neurotransmitter' (Cambridge Textbook of Neuroscience for Psychiatrists, PDF p. 46)",
+        modulators: [
+          "estrogen receptors are found in the adult amygdala (Basic Neurochemistry 6th ed., NCBI Bookshelf NBK27965, 'Intracellular Steroid Receptors', McEwen)",
+        ],
       },
     },
   },
