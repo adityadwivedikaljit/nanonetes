@@ -40,7 +40,6 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
   ] },
   { id: "cg-m-2", connections: [
     FC("mtg-l", "Middle temporal gyrus", [yeo("default network: posterior cingulate with lateral temporal cortex")]),
-    FC("hi-l", "Hippocampus", [yeo("default network: posterior cingulate with hippocampal coupling")]),
   ] },
   { id: "ang-l", connections: [
     FC("ba10-l", "BA 10 - frontopolar", [yeo("default network: angular with medial prefrontal cortex"), schaefer("default-network parcels estimated from local FC gradients; within-network coupling")]),
@@ -59,12 +58,8 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
   { id: "phg-l", connections: [
     FC("sg-l", "Straight gyrus", [yeo("default network: parahippocampal with ventromedial prefrontal")]),
   ] },
-  { id: "ec-l", connections: [
-    FC("pcun-m", "Precuneus", [yeo("default network: parahippocampal-entorhinal with posterior midline")]),
-  ] },
   { id: "fp-m", connections: [
     FC("sg-l", "Straight gyrus", [yeo("default network: medial prefrontal band")]),
-    FC("pcun-m", "Precuneus", [raichle01("anterior and posterior midline default coupling")]),
   ] },
   { id: "sg-l", connections: [
     FC("ba25-m", "BA 25 - subgenual cingulate", [yeo("default/limbic medial wall coupling")]),
@@ -72,9 +67,6 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
   ] },
   { id: "scg-m", connections: [
     FC("pcun-m", "Precuneus", [raichle01("medial wall default contributors")]),
-  ] },
-  { id: "pcg-m", connections: [
-    FC("pcun-m", "Precuneus", [yeo("default network: paracingulate with posterior midline")]),
   ] },
   { id: "ba10-l", connections: [
     FC("mfg-l", "Middle frontal gyrus", [yeo("frontoparietal control network: frontopolar with middle frontal")]),
@@ -106,9 +98,6 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
     FC("sog-l", "Superior occipital gyrus", [yeo("dorsal attention network: IPS with superior occipital cortex")]),
     FC("mfg-l", "Middle frontal gyrus", [yeo("frontoparietal control-dorsal attention adjacency at the anterior IPS")]),
   ] },
-  { id: "spl-l", connections: [
-    FC("ips-l", "Intraparietal sulcus", [yeo("dorsal attention network: superior parietal with IPS")]),
-  ] },
   { id: "ba8-l", connections: [
     FC("tos-l", "Transverse occipital sulcus", [yeo("dorsal attention network: frontal eye field with transverse occipital cortex")]),
   ] },
@@ -123,14 +112,8 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
   { id: "ifgtr-l", connections: [
     FC("sts-l", "Superior temporal sulcus", [yeo("ventral attention network: inferior frontal with superior temporal sulcus")]),
   ] },
-  { id: "sts-l", connections: [
-    FC("ang-l", "Angular gyrus", [yeo("ventral attention/default boundary: STS with temporoparietal junction")]),
-  ] },
   { id: "pte-l", connections: [
     FC("ifgop-l", "Inferior frontal gyrus, opercular part", [schaefer("language-band parcels of the posterior temporal plane with inferior frontal cortex"), yeo("superior temporal plane intrinsic coupling")]),
-  ] },
-  { id: "ba22-l", connections: [
-    FC("ifgtr-l", "Inferior frontal gyrus, triangular part", [schaefer("language-band parcel coupling of posterior superior temporal with inferior frontal cortex")]),
   ] },
   // ── Frontoparietal control (Yeo 2011; Menon 2011 CEN) ──
   { id: "sfg-l", connections: [
@@ -150,9 +133,6 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
     FC("cun-m", "Cuneus", [yeo("visual network: striate with cuneal cortex")]),
     FC("lgg-m", "Lingual gyrus", [yeo("visual network: striate with lingual cortex")]),
   ] },
-  { id: "ba18-m", connections: [
-    FC("mog-l", "Middle occipital gyrus", [yeo("visual network: association visual with lateral occipital")]),
-  ] },
   { id: "cun-m", connections: [
     FC("ocp-m", "Occipital pole", [yeo("visual network: cuneal with occipital pole")]),
   ] },
@@ -168,9 +148,6 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
   { id: "iog-l", connections: [
     FC("fug-l", "Fusiform gyrus", [yeo("visual network: inferior occipital with fusiform"), schaefer("visual parcels estimated from intrinsic FC; within-network coupling")]),
   ] },
-  { id: "ocp-m", connections: [
-    FC("mog-l", "Middle occipital gyrus", [yeo("visual network: occipital pole band")]),
-  ] },
   { id: "fug-l", connections: [
     FC("itg-l", "Inferior temporal gyrus", [yeo("visual network: fusiform with ventral temporal cortex")]),
   ] },
@@ -182,7 +159,7 @@ export const connectomeFunctional: readonly RegionConnectomeRecord[] = [
     FC("sg-l", "Straight gyrus", [yeo("limbic network: orbital and medial frontal surface")]),
   ] },
   { id: "ba11-l", connections: [
-    FC("amg-l", "Amygdala", [yeo("limbic network: orbitofrontal with amygdala")]),
+    FC("tp-l", "Temporal pole", [yeo("limbic network: orbitofrontal cortex with the temporal pole")]),
   ] },
   { id: "un-l", connections: [
     FC("amg-l", "Amygdala", [yeo("limbic network: uncal-amygdaloid intrinsic coupling")]),

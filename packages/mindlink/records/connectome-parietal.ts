@@ -56,7 +56,7 @@ export const connectomeParietal: readonly RegionConnectomeRecord[] = [
       C("prg-l", "Precentral gyrus", "superior longitudinal fasciculus I", "reciprocal", [mori("SLF I")]),
       C("sfg-l", "Superior frontal gyrus", "superior longitudinal fasciculus I", "reciprocal", [mori("SLF I, parietal origin")]),
       C("cun-m", "Cuneus", "parieto-occipital association fibers", "reciprocal", [mai("parieto-occipital association plates")]),
-      C("spl-l", "Superior parietal lobule", "rich-club structural backbone", "reciprocal", [rich("superior parietal cortex among the rich-club hubs")]),
+      C("pcun-m", "Precuneus", "rich-club structural backbone (superior parietal-precuneus)", "reciprocal", [rich("superior parietal cortex among the rich-club hubs; the backbone interconnects them")]),
       FC("ips-l", "Intraparietal sulcus", [yeo("dorsal attention network: superior parietal with intraparietal cortex")]),
     ],
   },
@@ -65,7 +65,7 @@ export const connectomeParietal: readonly RegionConnectomeRecord[] = [
     connections: [
       C("cg-m-2", "Cingulate gyrus, posterior", "cingulum bundle", "reciprocal", [mori("cingulum bundle, parietal arm")]),
       C("spl-l", "Superior parietal lobule", "short association fibers of the precuneus", "reciprocal", [mori("short association fibers, medial parietal")]),
-      C("pcun-m", "Precuneus", "rich-club structural backbone", "reciprocal", [rich("precuneus: the principal cortical rich-club hub")]),
+      C("th-l", "Thalamus", "rich-club structural backbone (precuneus-thalamic)", "reciprocal", [rich("precuneus: the principal cortical rich-club hub; the backbone interconnects them")]),
       FC("ba10-l", "BA 10 - frontopolar", [raichle01("posterior midline with anterior midline default-mode coupling"), yeo("default network: precuneus with medial prefrontal cortex")]),
       FC("ang-l", "Angular gyrus", [yeo("default network: precuneus with angular gyrus")]),
     ],

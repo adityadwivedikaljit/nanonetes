@@ -58,7 +58,7 @@ export const connectomeLimbic: readonly RegionConnectomeRecord[] = [
     connections: [
       C("pcun-m", "Precuneus", "cingulum bundle, parietal arm", "reciprocal", [mori("cingulum bundle")]),
       C("hi-l", "Hippocampus", "cingulum bundle, temporal arm", "reciprocal", [mori("cingulum bundle")]),
-      C("cg-m-2", "Cingulate gyrus, posterior", "rich-club structural backbone", "reciprocal", [rich("posterior cingulate cortex: a principal rich-club hub")]),
+      C("th-l", "Thalamus", "rich-club structural backbone (posterior cingulate-thalamic)", "reciprocal", [rich("posterior cingulate cortex: a principal rich-club hub; the backbone interconnects them")]),
       FC("pcun-m", "Precuneus", [raichle01("posterior cingulate and precuneus: the default mode's metabolic core")]),
       FC("hi-l", "Hippocampus", [yeo("default network: posterior cingulate with hippocampal coupling")]),
     ],

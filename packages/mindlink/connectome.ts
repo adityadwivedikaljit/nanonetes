@@ -74,3 +74,62 @@ export const authoredConnectionCount: number = familyRecords.reduce(
   (n, r) => n + r.connections.length,
   0,
 );
+
+// ── The whole-brain assembly (roadmap 027 Phase B): the connectome of record
+// as ONE directed multigraph over the region rows — with the reverse index the
+// per-region connectomes cannot give (who connects TO x), degrees, and
+// whole-graph laws (no self-loops, no duplicate edges). ──
+export interface AssembledEdge extends Connection {
+  /** The source region id of record. */
+  readonly from: string;
+}
+
+export interface BrainConnectome {
+  /** Canonical region ids of record (aliased rows resolve into these). */
+  readonly nodes: readonly string[];
+  /** Every authored edge, both directions attributable. */
+  readonly edges: readonly AssembledEdge[];
+  /** Everything the records say flows OUT of x (x's own efferent edges). */
+  efferentsOf(id: string): readonly AssembledEdge[];
+  /** Everything the records say flows INTO x — the reverse index. */
+  afferentsOf(id: string): readonly AssembledEdge[];
+  /** In/out degree of record. */
+  degree(id: string): { readonly in: number; readonly out: number };
+  /** Edges of one modality — the species are never merged (Modality Law). */
+  byModality(modality: Connection["modality"]): readonly AssembledEdge[];
+  /** Every edge recorded between two regions, either direction. */
+  between(a: string, b: string): readonly AssembledEdge[];
+}
+
+export function assembleBrainConnectome(
+  reg: ReadonlyMap<string, Connectome>,
+): BrainConnectome {
+  const edges: AssembledEdge[] = [];
+  for (const [from, c] of reg) {
+    for (const e of c.edges) edges.push({ ...e, from });
+  }
+  const bySource = new Map<string, AssembledEdge[]>();
+  const byTarget = new Map<string, AssembledEdge[]>();
+  for (const e of edges) {
+    const out = bySource.get(e.from) ?? [];
+    out.push(e);
+    bySource.set(e.from, out);
+    const inc = byTarget.get(e.to) ?? [];
+    inc.push(e);
+    byTarget.set(e.to, inc);
+  }
+  return {
+    nodes: [...reg.keys()],
+    edges,
+    efferentsOf: (id) => bySource.get(id) ?? [],
+    afferentsOf: (id) => byTarget.get(id) ?? [],
+    degree: (id) => ({ in: (byTarget.get(id) ?? []).length, out: (bySource.get(id) ?? []).length }),
+    byModality: (modality) => edges.filter((e) => e.modality === modality),
+    between: (a, b) =>
+      edges.filter((e) => (e.from === a && e.to === b) || (e.from === b && e.to === a)),
+  };
+}
+
+/** The assembled whole-brain connectome of record (99 canonical nodes; all
+    109 rows resolve into them through ROW_ALIASES). */
+export const brainConnectome: BrainConnectome = assembleBrainConnectome(registry);

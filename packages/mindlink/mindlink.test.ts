@@ -14,7 +14,7 @@ import { DmnNetwork, CenNetwork, SalienceNetwork, NETWORKS } from "./networks.ge
 import { REGION_INSTANCES, REGION_INSTANCE_IDS, ROW_ALIASES } from "./regions.generated.ts";
 import { authoredRecords, recordFor } from "./regions.ts";
 import { authoredStructureRecords } from "./structures.authored.ts";
-import { authoredConnectomes, connectomeFor, pendingConnectomes } from "./connectome.ts";
+import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./connectome.ts";
 import * as Structures from "./structures.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./records/gyri-temporo-occipital-limbic.ts";
 import { structuresGyriFrontoparietal } from "./records/gyri-frontoparietal.ts";
@@ -309,7 +309,7 @@ Deno.test("B2 FC law: functional edges are labeled FC — no tract name — and 
     }
   }
   ok(fc >= 100, `authored FC edges: ${fc}`);
-  ok(structural >= 280, `structural edges preserved: ${structural}`);
+  ok(structural >= 279, `structural edges of record: ${structural}`);
 });
 
 Deno.test("B2 merge law: supplements concat onto tract connectomes, never replace them", () => {
@@ -327,4 +327,53 @@ Deno.test("B2 merge law: supplements concat onto tract connectomes, never replac
     precuneus.edges.every((e) => e.modality === "structural" || e.modality === "functional"),
     "only modalities of record",
   );
+});
+
+// ── Wave B3: the whole-brain connectome assembly (roadmap 027, Phase B) ──
+Deno.test("B3 assembly: valid for 109/109 rows of record over 99 canonical nodes", () => {
+  const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
+  const uncovered = REGION_INSTANCE_IDS.filter(
+    (row) => !brainConnectome.nodes.includes(aliases[row] ?? row),
+  );
+  deepStrictEqual(uncovered, [], `rows missing from the assembly: ${uncovered}`);
+  deepStrictEqual(brainConnectome.nodes.length, 99);
+  // edge-count of record: 279 structural + 115 FC (B1's duplicated ce-l pair
+  // removed; rich-club self-loops became hub pairs; the whole-brain graph laws
+  // deduplicated 10 FC edges B2 had restated from B1 — the record is unique)
+  deepStrictEqual(brainConnectome.edges.length, 394);
+  deepStrictEqual(brainConnectome.byModality("structural").length, 279);
+  deepStrictEqual(brainConnectome.byModality("functional").length, 115);
+});
+
+Deno.test("B3 graph laws: no self-loops, no duplicate edges, the citation law holds whole-brain", () => {
+  const seen = new Set<string>();
+  for (const e of brainConnectome.edges) {
+    ok(e.from !== e.to, `${e.from}: no self-loops — a region is not its own target`);
+    const key = `${e.from}|${e.to}|${e.modality}|${e.tract ?? ""}`;
+    ok(!seen.has(key), `duplicate edge of record: ${key}`);
+    seen.add(key);
+    ok(e.citations.length > 0, `${e.from}->${e.to}: the citation law binds every edge`);
+  }
+});
+
+Deno.test("B3 reverse index: afferentsOf/degree/between resolve both directions", () => {
+  // the Wernicke–Broca pair reads from both sides
+  ok(brainConnectome.between("ifgop-l", "ba22-l").length >= 2);
+  ok(brainConnectome.afferentsOf("th-l").some((e) => e.from === "hi-l"),
+    "the thalamus's reverse index sees the hippocampal afferent");
+  ok(brainConnectome.efferentsOf("prg-l").some((e) => e.to === "spinal"));
+  // the hub law of record: the thalamus — the great relay — carries the most
+  // recorded edges; the precuneus is the highest-degree CORTICAL node
+  const degrees = brainConnectome.nodes
+    .map((id) => ({ id, total: brainConnectome.degree(id).in + brainConnectome.degree(id).out }))
+    .sort((a, b) => b.total - a.total);
+  const top = degrees[0]!;
+  ok(top.id === "th-l", `highest-degree node of record: ${top.id}`);
+  const pcun = brainConnectome.degree("pcun-m");
+  const pcunTotal = pcun.in + pcun.out;
+  const cortical = degrees.filter(
+    (d) => !["th-l", "hi-l", "amg-l", "cd-l", "pu-l", "egp-l", "sn-l", "rn-l", "dt-l", "mb-l", "cl-l"].includes(d.id),
+  );
+  ok(cortical[0]!.id === "pcun-m", `highest-degree cortical node: ${cortical[0]!.id}`);
+  ok(pcunTotal >= 12, `precuneus degree of record: in ${pcun.in}, out ${pcun.out}`);
 });
