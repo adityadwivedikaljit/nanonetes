@@ -114,13 +114,6 @@ export const connectomeParietal: readonly RegionConnectomeRecord[] = [
     ],
   },
   {
-    id: "ce-l",
-    connections: [
-      C("prg-l", "Precentral gyrus", "U-fibers of the central region", "reciprocal", [mori("short association fibers around the central sulcus")]),
-      C("pog-l", "Postcentral gyrus", "U-fibers of the central region", "reciprocal", [mori("short association fibers around the central sulcus")]),
-    ],
-  },
-  {
     id: "ipocs-l",
     connections: [
       C("pog-l", "Postcentral gyrus", "U-fibers of the postcentral territory", "reciprocal", [mori("short association fibers")]),

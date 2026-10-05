@@ -290,3 +290,41 @@ Deno.test("connectome reads through the entity: efferents/afferents/connectedTo/
   ok(wernicke.connectedTo("ifgop-l").length > 0, "Wernicke connects to Broca of record");
   deepStrictEqual(connectomeFor("pcun-m")!.strongest(1).length, 1, "strongest() resolves");
 });
+
+// ── Wave B2: the functional-connectivity long tail (roadmap 027, Phase B) ──
+Deno.test("B2 FC law: functional edges are labeled FC — no tract name — and cite held papers", () => {
+  const heldPapers = /Yeo|Raichle|Menon|Schaefer|van den Heuvel/;
+  let fc = 0, structural = 0;
+  for (const id of authoredConnectomes) {
+    for (const e of connectomeFor(id)!.edges) {
+      if (e.modality === "functional") {
+        fc++;
+        ok(e.tract === undefined, `${id}->${e.to}: FC is labeled FC — a functional edge may not carry a tract name`);
+        ok(
+          e.citations.some((c) => heldPapers.test(c.source)),
+          `${id}->${e.to}: FC edge cites a held paper`,
+        );
+      }
+      if (e.modality === "structural") structural++;
+    }
+  }
+  ok(fc >= 100, `authored FC edges: ${fc}`);
+  ok(structural >= 280, `structural edges preserved: ${structural}`);
+});
+
+Deno.test("B2 merge law: supplements concat onto tract connectomes, never replace them", () => {
+  const precuneus = connectomeFor("pcun-m")!;
+  ok(
+    precuneus.edges.some((e) => e.modality === "structural"),
+    "precuneus keeps its B1 structural edges",
+  );
+  ok(
+    precuneus.edges.some((e) => e.modality === "functional"),
+    "precuneus gains B2 FC edges",
+  );
+  // the modality law at the entity level: both species coexist, unmixed
+  ok(
+    precuneus.edges.every((e) => e.modality === "structural" || e.modality === "functional"),
+    "only modalities of record",
+  );
+});

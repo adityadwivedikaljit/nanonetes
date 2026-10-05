@@ -20,6 +20,7 @@ import { connectomeLimbic } from "./records/connectome-limbic.ts";
 import { connectomeDeep } from "./records/connectome-deep.ts";
 import { connectomeBrainstem } from "./records/connectome-brainstem.ts";
 import { connectomeCerebellum } from "./records/connectome-cerebellum.ts";
+import { connectomeFunctional } from "./records/connectome-functional.ts";
 
 interface IdKeyedConnectomeRecord {
   /** The region instance id of record this connectome hangs from. */
@@ -30,20 +31,27 @@ interface IdKeyedConnectomeRecord {
 const familyRecords: readonly IdKeyedConnectomeRecord[] = [
   ...connectomeFrontal, ...connectomeParietal, ...connectomeTemporal,
   ...connectomeOccipital, ...connectomeLimbic, ...connectomeDeep,
-  ...connectomeBrainstem, ...connectomeCerebellum,
+  ...connectomeBrainstem, ...connectomeCerebellum, ...connectomeFunctional,
 ];
 
 const instancesById = new Map<string, RegionInstance>(
   REGION_INSTANCES.map((i) => [i.id, i]),
 );
 
-// first-wins by id of record (duplicated region names share one instance)
-const registry = new Map<string, Connectome>();
+// merge by id of record: B2's FC supplements CONCAT onto B1's tract edges
+// (duplicated ids are families of one entity, not conflicts)
+const edgesById = new Map<string, Connection[]>();
 for (const r of familyRecords) {
-  if (registry.has(r.id)) continue;
-  const c = connectomeOf(r.connections);
-  registry.set(r.id, c);
-  const instance = instancesById.get(r.id);
+  const edges = edgesById.get(r.id) ?? [];
+  edges.push(...r.connections);
+  edgesById.set(r.id, edges);
+}
+
+const registry = new Map<string, Connectome>();
+for (const [id, edges] of edgesById) {
+  const c = connectomeOf(edges);
+  registry.set(id, c);
+  const instance = instancesById.get(id);
   if (instance) bindKnowledge(instance, c); // the entity itself now carries its wiring
 }
 
