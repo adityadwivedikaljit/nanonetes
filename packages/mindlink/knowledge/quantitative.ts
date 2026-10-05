@@ -11,7 +11,56 @@ import type { Citation } from "./descriptions.ts";
 
 export type { Citation } from "./descriptions.ts";
 
-export type Sex = "male" | "female" | "combined";
+// THE VOCABULARY LAW (shared/enums.ts style): closed const-map vocabularies +
+// derived unions + guards — special keywords are never bare string unions.
+
+export const SEX = {
+  male: "male sample",
+  female: "female sample",
+  combined: "both sexes, or the source does not sex-split",
+} as const;
+
+export type Sex = keyof typeof SEX;
+
+export const SEX_VALUES: readonly Sex[] = Object.keys(SEX) as readonly Sex[];
+
+export function isSex(x: unknown): x is Sex {
+  return typeof x === "string" && x in SEX;
+}
+
+export const SPECIES = {
+  human: "human data",
+  rodent: "rodent (animal-model) data",
+  comparative: "comparative mammalian data",
+} as const;
+
+export type Species = keyof typeof SPECIES;
+
+export const SPECIES_VALUES: readonly Species[] = Object.keys(SPECIES) as readonly Species[];
+
+export function isSpecies(x: unknown): x is Species {
+  return typeof x === "string" && x in SPECIES;
+}
+
+export const OSCILLATION_BANDS = {
+  delta: "slow-wave band",
+  theta: "hippocampal/limbic theta band",
+  alpha: "conventional human-EEG alpha band",
+  beta: "beta band",
+  gamma: "gamma band (GABA_A-kinetic)",
+  fast: "fast/ripple band",
+  ultrafast: "ultra-fast band",
+  hfo: "high-frequency oscillations",
+} as const;
+
+export type OscillationBand = keyof typeof OSCILLATION_BANDS;
+
+export const OSCILLATION_BAND_VALUES: readonly OscillationBand[] =
+  Object.keys(OSCILLATION_BANDS) as readonly OscillationBand[];
+
+export function isOscillationBand(x: unknown): x is OscillationBand {
+  return typeof x === "string" && x in OSCILLATION_BANDS;
+}
 
 export interface QuantitativeValue {
   readonly value: number;
@@ -23,7 +72,7 @@ export interface QuantitativeValue {
   readonly ageRange?: readonly [number, number];
   /** Species the measurement was made in (the species law: animal-model
       values are labeled; omitted = the source states human/general). */
-  readonly species?: "human" | "rodent" | "comparative";
+  readonly species?: Species;
   readonly citation: Citation;
   readonly n: number;
 }
@@ -52,10 +101,10 @@ export interface Electrophysiology {
       window is the source's statement; peakHz only where an observed peak is
       stated. The citation law binds bands: every item cites its source. */
   readonly oscillations?: readonly {
-    readonly band: "delta" | "theta" | "alpha" | "beta" | "gamma" | "fast" | "ultrafast" | "hfo";
+    readonly band: OscillationBand;
     readonly bandHz: readonly [number, number];
     readonly peakHz?: number;
-    readonly species?: "human" | "rodent" | "comparative";
+    readonly species?: Species;
     readonly citations: readonly Citation[];
   }[];
 }

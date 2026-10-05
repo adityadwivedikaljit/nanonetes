@@ -32,7 +32,7 @@ const buzsaki = (t: string) =>
 
 const NS = "n not stated";
 const age = (from: number, to: number): readonly [number, number] => [from, to];
-const combined = "combined" as Sex;
+const combined: Sex = "combined";
 
 export const quantitativeRecords: readonly QuantRecord[] = [
   {

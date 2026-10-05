@@ -9,11 +9,24 @@ import type { Citation } from "./descriptions.ts";
 
 export type { Citation } from "./descriptions.ts";
 
-export type ConnectionModality =
-  | "structural"        // diffusion MRI tractography (streamlines)
-  | "tract-tracing"     // histological tracer studies (non-human primate comparative)
-  | "functional"        // task/rest fMRI coactivation
-  | "electrophysiologic"; // invasive recording, CCEP
+// THE VOCABULARY LAW (shared/enums.ts style): modalities are a closed
+// const-map vocabulary + derived union + guard — the Modality Law's species
+// of evidence, never free-text.
+export const CONNECTION_MODALITIES = {
+  structural: "diffusion MRI tractography (streamlines)",
+  "tract-tracing": "histological tracer studies (non-human primate comparative)",
+  functional: "task/rest fMRI coactivation",
+  electrophysiologic: "invasive recording, CCEP",
+} as const;
+
+export type ConnectionModality = keyof typeof CONNECTION_MODALITIES;
+
+export const CONNECTION_MODALITY_VALUES: readonly ConnectionModality[] =
+  Object.keys(CONNECTION_MODALITIES) as readonly ConnectionModality[];
+
+export function isConnectionModality(x: unknown): x is ConnectionModality {
+  return typeof x === "string" && x in CONNECTION_MODALITIES;
+}
 
 export interface ConnectionStrength {
   /** Modality-native metric, e.g. streamline count ×10³, correlation r,

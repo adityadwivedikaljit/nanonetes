@@ -16,7 +16,12 @@ import { authoredRecords, recordFor } from "./regions/registry.ts";
 import { authoredStructureRecords } from "./knowledge/structures.ts";
 import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./knowledge/connectome/registry.ts";
 import { authoredQuantIds, allQuantitativeValues, allOscillationBands, quantitativeFor } from "./knowledge/quantitative.authored.ts";
+import { authoredQualitativeIds, qualitativeFor } from "./knowledge/qualitative.authored.ts";
+import { layerAudit } from "./core/aggregate.ts";
 import { buildMindLink, entityAddress, BRAIN_ROOT, type EntityAddress } from "./core/aggregate.ts";
+import { QUALITATIVE_KINDS, isQualitativeKind } from "./knowledge/qualitative.ts";
+import { SEX, SEX_VALUES, SPECIES, SPECIES_VALUES, OSCILLATION_BANDS, isOscillationBand, isSex, isSpecies } from "./knowledge/quantitative.ts";
+import { CONNECTION_MODALITIES, CONNECTION_MODALITY_VALUES, isConnectionModality } from "./knowledge/connectivity.ts";
 import * as Structures from "./structures.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
 import { structuresGyriFrontoparietal } from "./knowledge/structures/gyri-frontoparietal.ts";
@@ -486,4 +491,71 @@ Deno.test("C3 chemistry law: every assignment carries its inline source; the map
   ok(vta.neurochemistry!.modulators!.some((m) => m.includes("GABA")), "VTA carries its GABA/glutamate populations of record");
   const amg = quantitativeFor("amg-l")!;
   ok(amg.neurochemistry!.modulators!.some((m) => m.includes("NBK27965")), "amygdala estrogen-receptor fact cites the Bookshelf section");
+});
+
+// ── the vocabulary law (CEO correction 2026-10-06): special keywords are
+// closed const-map vocabularies + guards — never bare string unions ──
+Deno.test("vocabulary law: every special keyword lives in a closed const-map with a guard", () => {
+  // the modality species of evidence
+  deepStrictEqual(CONNECTION_MODALITY_VALUES.length, 4);
+  ok(isConnectionModality("structural") && !isConnectionModality("vibes"));
+  // sex + species
+  deepStrictEqual(SEX_VALUES.length, 3);
+  deepStrictEqual(SPECIES_VALUES.length, 3);
+  ok(isSex("combined") && !isSex("both"));
+  ok(isSpecies("rodent") && !isSpecies("rat"));
+  // oscillation bands
+  deepStrictEqual(Object.keys(OSCILLATION_BANDS).length, 8);
+  ok(isOscillationBand("gamma") && !isOscillationBand("mu"));
+  // qualitative kinds
+  deepStrictEqual(Object.keys(QUALITATIVE_KINDS).length, 4);
+  ok(isQualitativeKind("system-role") && !isQualitativeKind("vibe-role"));
+  // the authored data conforms through the guards, not just the types
+  for (const b of allOscillationBands()) {
+    ok(isOscillationBand(b.band));
+    ok(b.species === undefined || isSpecies(b.species));
+  }
+  for (const e of brainConnectome.edges) ok(CONNECTION_MODALITIES[e.modality] !== undefined);
+});
+
+// ── Wave C4: the qualitative layer + the full quantitative gates (027) ──
+Deno.test("C4 qualitative law: assertions are kind-enum'd, species-labeled, and cited", () => {
+  ok(authoredQualitativeIds.length >= 8, `qualitative addresses: ${authoredQualitativeIds.length}`);
+  for (const id of authoredQualitativeIds) {
+    const p = qualitativeFor(id)!;
+    for (const a of p.assertions) {
+      ok(isQualitativeKind(a.kind), `${id}: kind of record`);
+      ok(/PDF pp?\./.test(a.text), `${id}: inline locator present`);
+      ok(a.citations.length > 0, `${id}: cited`);
+      if (a.species !== undefined) ok(isSpecies(a.species));
+    }
+  }
+  ok(qualitativeFor("lc")!.assertions[0]!.kind === "system-role", "the wake-promoting nuclei carry their system role");
+});
+
+Deno.test("C4 THE CLOSE-OUT AUDIT: entity x layer matrix, zero hidden states", () => {
+  const audit = layerAudit();
+  // THE MATRIX OF RECORD, computed by the audit itself (C4's finding):
+  // 109 region rows + 919 structure ids share 14 id strings -> 1015 unique
+  // entities of record; descriptions cover 999 unique entities (the 16
+  // pending = the 2 flagged index defects + 14 first-wins name-collapse
+  // victims — the audit NAMES them for the build-pipeline wave);
+  // connectomes are the region layer (99 canonical / 109 rows covered);
+  // quantitative covers 13 entity addresses (+ the root, the count itself);
+  // qualitative opens with 8.
+  deepStrictEqual(audit.entityCount, 1015);
+  deepStrictEqual(audit.descriptions.covered, 999);
+  deepStrictEqual(audit.descriptions.pending.length, 16);
+  deepStrictEqual(audit.connectomes.covered, 99);
+  deepStrictEqual(audit.connectomes.pending.length, 916);
+  deepStrictEqual(audit.quantitative.covered, 13);
+  deepStrictEqual(audit.quantitative.pending.length, 1002);
+  deepStrictEqual(audit.qualitative.covered, 8);
+  deepStrictEqual(audit.qualitative.pending.length, 1007);
+  // the partition law: covered ∪ pending = all, disjoint, per layer
+  const layers = [audit.descriptions, audit.connectomes, audit.quantitative, audit.qualitative] as const;
+  for (const layer of layers) {
+    deepStrictEqual(new Set([...layer.pending]).size, layer.pending.length, "no duplicate pendings");
+    ok(layer.covered + layer.pending.length === audit.entityCount, "covered + pending = the entity count");
+  }
 });

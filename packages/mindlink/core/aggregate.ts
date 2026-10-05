@@ -9,6 +9,7 @@ import { authoredRecords, recordFor } from "../regions/registry.ts";
 import { authoredStructureRecords } from "../knowledge/structures.ts";
 import { authoredConnectomes, connectomeFor } from "../knowledge/connectome/registry.ts";
 import { authoredQuantIds, quantitativeFor } from "../knowledge/quantitative.authored.ts";
+import { authoredQualitativeIds, qualitativeFor } from "../knowledge/qualitative.authored.ts";
 import { STRUCTURES_BY_ID } from "./universe.ts";
 
 /** The root aggregate of the ontology — the no-orphan law terminates here. */
@@ -83,4 +84,69 @@ export function buildMindLink(): MindLinkAggregate {
     },
   };
   return cached;
+}
+
+// ── The close-out audit (roadmap 027 Phase C): the entity × layer matrix.
+// Every entity of record is either COVERED by a knowledge layer or EXPLICITLY
+// pending — a computed partition, never a silent gap. "Zero or
+// explicit-pending" is a checked property, not a claim. ──
+export interface LayerAuditRow {
+  /** Entities of record this layer covers. */
+  readonly covered: number;
+  /** The explicit pending complement — computed, never hardcoded. */
+  readonly pending: readonly string[];
+}
+
+export interface LayerAudit {
+  /** 109 region rows + 919 structures. The root "brain" address is the count,
+      not a member. */
+  readonly entityCount: number;
+  readonly descriptions: LayerAuditRow;
+  readonly connectomes: LayerAuditRow;
+  readonly quantitative: LayerAuditRow;
+  readonly qualitative: LayerAuditRow;
+}
+
+export function layerAudit(): LayerAudit {
+  const rows = new Set(REGION_INSTANCE_IDS);
+  const structureIds = new Set(STRUCTURES_BY_ID.keys());
+  const all = new Set<string>([...rows, ...structureIds]);
+
+  const describedStructures = new Set(
+    authoredStructureRecords.map((r) => new (r.structure as { new (): { readonly id: string } })().id),
+  );
+  const described = (id: string) => rows.has(id) || describedStructures.has(id);
+  const quantCovered = new Set(authoredQuantIds.filter((id) => id !== BRAIN_ROOT));
+  const qualCovered = new Set(authoredQualitativeIds);
+  const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
+  const connectomeCanonical = new Set(authoredConnectomes);
+  const connectomesCovered = (id: string) => {
+    const canonical = aliases[id] ?? id;
+    return rows.has(id) && connectomeCanonical.has(canonical);
+  };
+
+  const rowOf = (covered: (id: string) => boolean): LayerAuditRow => ({
+    covered: [...all].filter(covered).length,
+    pending: pendingOf(all, covered),
+  });
+
+  return {
+    entityCount: all.size,
+    descriptions: rowOf(described),
+    connectomes: rowOf(connectomesCovered),
+    quantitative: rowOf((id) => quantCovered.has(id)),
+    qualitative: rowOf((id) => qualCovered.has(id)),
+  };
+}
+
+function pendingOf(all: ReadonlySet<string>, covered: (id: string) => boolean): readonly string[] {
+  const p: string[] = [];
+  for (const id of all) if (!covered(id)) p.push(id);
+  return p;
+}
+
+/** The qualitative profile of record, read through the aggregate. */
+export function qualitativeOf(id: string): ReturnType<typeof qualitativeFor> {
+  const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
+  return qualitativeFor(aliases[id] ?? id);
 }
