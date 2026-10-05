@@ -23,6 +23,7 @@ import { QUALITATIVE_KINDS, isQualitativeKind } from "./knowledge/qualitative.ts
 import { SEX, SEX_VALUES, SPECIES, SPECIES_VALUES, OSCILLATION_BANDS, isOscillationBand, isSex, isSpecies } from "./knowledge/quantitative.ts";
 import { CONNECTION_MODALITIES, CONNECTION_MODALITY_VALUES, isConnectionModality } from "./knowledge/connectivity.ts";
 import * as Structures from "./structures.generated.ts";
+import { GLASSER_AREAS, GLASSER_CROSSWALK, glasserCitation, GLASSER_TIER_META } from "./glasser.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
 import { structuresGyriFrontoparietal } from "./knowledge/structures/gyri-frontoparietal.ts";
 import { structuresCortexRegions } from "./knowledge/structures/cortex-regions.ts";
@@ -609,5 +610,35 @@ Deno.test("D2 systems: language · limbic · reward, curated + cited, members = 
   // every member is a region CLASS (the CEO law — structure-space systems stay out)
   for (const sys of [lang, limbic, reward]) {
     ok(sys.members.every((m) => typeof m === "function"));
+  }
+});
+
+// ── Wave D3: the Glasser tier — the paper's named areas + the curated crosswalk ──
+Deno.test("D3 Glasser tier: the named-area lattice of record, cited to the held JATS", () => {
+  ok(GLASSER_AREAS.length >= 12, `named Glasser areas: ${GLASSER_AREAS.length}`);
+  const abbrs = new Set(GLASSER_AREAS.map((a) => a.abbr));
+  // the paper's headline area of record
+  ok(abbrs.has("55b"), "55b — the paper's own discovery narrative");
+  for (const a of GLASSER_AREAS) {
+    ok(a.mentions >= 1 && a.sample.length > 20, `${a.abbr}: mention count + verbatim sample`);
+  }
+  // the tier states its own honest boundary
+  ok(GLASSER_TIER_META.fullSupplementaryTableInFile === false, "the 360-table verdict of record");
+  const cite = glasserCitation("55b");
+  ok((cite.source + cite.work).includes("Glasser") && (cite.source + cite.work).includes("JATS"), "the citation resolves to the held JATS");
+});
+
+Deno.test("D3 crosswalk: every established pair resolves to an id of record; coarse pairs flag themselves", () => {
+  const universe = new Set([...REGION_INSTANCE_IDS, ...Object.values(Structures).filter((v) => typeof v === "function").map((C) => new (C as new () => { readonly id: string })().id)]);
+  ok(GLASSER_CROSSWALK.length >= 6, `crosswalk pairs of record: ${GLASSER_CROSSWALK.length}`);
+  for (const c of GLASSER_CROSSWALK) {
+    ok(abbrsSet().has(c.area), `crosswalk area ${c.area} is a named Glasser area`);
+    ok(universe.has(c.target), `crosswalk target ${c.target} resolves to an id of record`);
+  }
+  const v1 = GLASSER_CROSSWALK.find((c) => c.area === "V1")!;
+  deepStrictEqual(v1.target, "ba17-m");
+  ok(GLASSER_CROSSWALK.find((c) => c.area === "MT")!.coarse === true, "the MT pairing is honestly coarse");
+  function abbrsSet() {
+    return new Set(GLASSER_AREAS.map((a) => a.abbr));
   }
 });
