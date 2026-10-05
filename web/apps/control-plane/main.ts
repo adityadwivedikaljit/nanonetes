@@ -1107,7 +1107,9 @@ type EmbedSpec = {
   let previewTimer: ReturnType<typeof setTimeout> | undefined;
 
   async function cpFetch<T>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
-    const token = await (window.NN_AUTH.user as unknown as IdTokenSource).getIdToken();
+    // force-refresh: a FRESH sign-in's first token is identitytoolkit-signed
+    // (kid outside the JWKS the plane verifies) — the forced re-mint is not
+    const token = await (window.NN_AUTH.user as unknown as IdTokenSource).getIdToken(true);
     const res = await fetch("http://127.0.0.1:8788" + path, {
       method: opts.method || "GET",
       credentials: "omit",
