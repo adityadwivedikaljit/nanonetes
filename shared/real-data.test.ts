@@ -68,3 +68,15 @@ Deno.test("structures.json — parses; 919 structures of record", () => {
   const idx = structureIndexFromRaw(readJson("public/assets/brain/data/structures.json"));
   if (idx.items.length !== 919) throw new Error(`expected 919 structures, got ${idx.items.length}`);
 });
+
+Deno.test("regions.json — the normals law: every region normal is unit (E1 repair of record)", () => {
+  const data = JSON.parse(Deno.readTextFileSync("public/assets/brain/data/regions.json"));
+  const regions = data.regions as Array<{ id: string; normal: number[] }>;
+  deepStrictEqual(regions.length, 109);
+  const nonUnit: string[] = [];
+  for (const r of regions) {
+    const m = Math.hypot(r.normal[0]!, r.normal[1]!, r.normal[2]!);
+    if (Math.abs(m - 1) > 1e-6) nonUnit.push(`${r.id}(|${m.toFixed(4)}|)`);
+  }
+  deepStrictEqual(nonUnit, [], `non-unit normals of record: ${nonUnit.join(", ")}`);
+});
