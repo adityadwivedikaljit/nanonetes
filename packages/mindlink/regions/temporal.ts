@@ -1,7 +1,7 @@
 // packages/mindlink/records/temporal.ts — Wave A: the temporal family
 // (incl. Sylvian-fissure landmarks and the uncus).
 import type { RegionRecord } from "./registry.ts";
-import { CircularInsularSulcus, CollateralSulcus, FusiformGyrus, InferiorTemporalSulcus, LateralFissure, MiddleTemporalGyrus, PlanumPolare, PlanumTemporale, RhinalSulcus, SuperiorTemporalSulcus, TemporalPole, TransverseTemporalGyrus, Uncus } from "./generated.ts";
+import { CircularInsularSulcus, CollateralSulcus, FusiformGyrus, InferiorTemporalGyrus, InferiorTemporalSulcus, LateralFissure, MiddleTemporalGyrus, PlanumPolare, PlanumTemporale, RhinalSulcus, SuperiorTemporalGyrus, SuperiorTemporalSulcus, TemporalPole, TransverseTemporalGyrus, Uncus } from "./generated.ts";
 import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const temporalRecords: readonly RegionRecord[] = [
@@ -96,4 +96,38 @@ export const temporalRecords: readonly RegionRecord[] = [
       functional: { kind: "functional", text: "Olfactory-amygdalar pivot: the primary olfactory cortex's caudal reach lies here (the 'uncinate' smell-brain bridge), and uncal herniation — its medial displacement through the tentorial notch — compresses the oculomotor nerve as the classic rising-pressure sign.", citations: [{ ...SOURCES.gazzaniga, locator: "ch. 10, Emotion" }] },
     },
   },
+{
+  instance: SuperiorTemporalGyrus.left,
+  descriptions: {
+    anatomical: {
+      kind: "anatomical",
+      text: "The superior temporal gyrus forms the superior bank of the temporal lobe, bordered above by the lateral (Sylvian) fissure and below by the superior temporal sulcus. Its dorsal surface conceals the transverse temporal gyri (primary auditory cortex); its posterior part deepens into the planum temporale, which is markedly asymmetric in the language-dominant hemisphere.",
+      citations: [{ ...SOURCES.maiAtlas, locator: maiLocator("y −74.6…+13.0 mm", 42, "STG") }],
+    },
+    functional: {
+      kind: "functional",
+      text: "Auditory association cortex: phonemic and speech-sound analysis, environmental sound recognition, and — in the dominant hemisphere's posterior territory (Wernicke's region) — the comprehension lexis of language. Posterior damage in the dominant hemisphere yields sensory (fluent) aphasia with impaired comprehension; the region is also a core of the auditory intrinsic network.",
+      citations: [{ ...SOURCES.gazzaniga, locator: "ch. 11, Language" }],
+    },
+  },
+},
+{
+  instance: InferiorTemporalGyrus.left,
+  descriptions: {
+    anatomical: {
+      kind: "anatomical",
+      text: "The inferior temporal gyrus runs along the ventrolateral aspect of the hemisphere between the inferior temporal sulcus above and the occipitotemporal (fusiform) sulcus below, extending from the temporal pole into the ventral occipital region. It is six-layer association cortex whose connectivity ties lateral occipital visual areas to the anterior temporal lobe and to limbic structures.",
+      citations: [{ ...SOURCES.maiAtlas, locator: maiLocator("y −85.1…+17.1 mm", 60, "ITG") }],
+    },
+    functional: {
+      kind: "functional",
+      text: "High-order ventral visual stream ('what' pathway): invariant object, face and letter-string recognition, feeding semantic memory. An inferior temporal seed was among the regions defining the default network in intrinsic-connectivity work, consistent with its role in semantic and memory-guided representation.",
+      citations: [
+        { ...SOURCES.gazzaniga, locator: "ch. 6, Object Recognition" },
+        { ...SOURCES.yeo2011, locator: "ITG among the default-network seeds" },
+      ],
+    },
+  },
+},
+
 ];

@@ -1,6 +1,6 @@
 // packages/mindlink/records/parietal.ts — Wave A: the parietal family.
 import type { RegionRecord } from "./registry.ts";
-import { AngularGyrus, IntraparietalSulcus, ParacentralLobule, PostcentralSulcus, SuperiorParietalLobule, SupramarginalGyrus } from "./generated.ts";
+import { AngularGyrus, IntraparietalSulcus, ParacentralLobule, PostcentralGyrus, PostcentralSulcus, Precuneus, SuperiorParietalLobule, SupramarginalGyrus } from "./generated.ts";
 import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const parietalRecords: readonly RegionRecord[] = [
@@ -46,4 +46,41 @@ export const parietalRecords: readonly RegionRecord[] = [
       functional: { kind: "functional", text: "Cortical control of the contralateral lower limb and continence machinery: its damage (classically parasagittal meningioma or anterior cerebral artery stroke) yields leg-predominant weakness with urinary urgency — the homunculus' lower half lives here.", citations: [{ ...SOURCES.gazzaniga, locator: "ch. 8, Action" }] },
     },
   },
+{
+  instance: PostcentralGyrus.left,
+  descriptions: {
+    anatomical: {
+      kind: "anatomical",
+      text: "The postcentral gyrus lies immediately behind the central sulcus, bounded behind by the postcentral sulcus and continuous medially with the paracentral lobule. Cytologically it is primary somatosensory cortex — Brodmann areas 3, 1 and 2, with the granular layer IV (internal granular layer) densely developed.",
+      citations: [{ ...SOURCES.maiAtlas, locator: maiLocator("y −50.7…−8.4 mm", 29, "PoG") }],
+    },
+    functional: {
+      kind: "functional",
+      text: "Primary somatosensory cortex (S1): the first cortical map of touch, pressure, limb position and fine vibration, arranged somatotopically as the sensory homunculus. It grounds tactile discrimination and feeds the parietal association cortex for spatial body sense; its intrinsic connectivity forms the sensory half of the somatomotor network.",
+      citations: [
+        { ...SOURCES.gazzaniga, locator: "ch. 5, Sensation and Perception" },
+        { ...SOURCES.yeo2011, locator: "somatomotor network (fcMRI topography within motor and somatosensory cortex)" },
+      ],
+    },
+  },
+},
+{
+  instance: Precuneus,
+  descriptions: {
+    anatomical: {
+      kind: "anatomical",
+      text: "The precuneus is the large medial surface of the parietal lobe, wedged between the marginal branch of the cingulate sulcus (in front), the parieto-occipital sulcus (behind) and the subparietal sulcus (below). It is one of the largest single medial cortical masses, heteromodal association in structure, with among the highest resting metabolic rates in the brain.",
+      citations: [{ ...SOURCES.maiAtlas, locator: maiLocator("y −82.3…−38.0 mm", 28, "PCu") }],
+    },
+    functional: {
+      kind: "functional",
+      text: "Posterior hub of the default mode network: the midline posterior cingulate–precuneus band is a principal node of the brain's baseline activity, first mapped as a 'default mode' in Raichle's 2001 analysis. Cognitively it supports episodic memory retrieval, visuospatial imagery, first-person perspective and self-referential thought; its metabolic activity drops during goaldirected external tasks.",
+      citations: [
+        { ...SOURCES.raichle2001, locator: "midline areas within the posterior cingulate and precuneus" },
+        { ...SOURCES.yeo2011, locator: "pCun among the default-network seeds" },
+      ],
+    },
+  },
+},
+
 ];

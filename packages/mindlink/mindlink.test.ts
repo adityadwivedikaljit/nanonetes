@@ -16,6 +16,7 @@ import { authoredRecords, recordFor } from "./regions/registry.ts";
 import { authoredStructureRecords } from "./knowledge/structures.ts";
 import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./knowledge/connectome/registry.ts";
 import { authoredQuantIds, allQuantitativeValues, quantitativeFor } from "./knowledge/quantitative.authored.ts";
+import { buildMindLink, entityAddress, BRAIN_ROOT, type EntityAddress } from "./core/aggregate.ts";
 import * as Structures from "./structures.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
 import { structuresGyriFrontoparietal } from "./knowledge/structures/gyri-frontoparietal.ts";
@@ -412,4 +413,30 @@ Deno.test("C1 addressing + reads: values hang off entities; the counts of record
   ok(acVals.some((v) => v.sex === "male") && acVals.some((v) => v.sex === "female"), "the AC-PC line carries its sex-conditioned pair");
   ok(acVals.every((v) => v.n === 272 || v.n === 136 || v.n === 55), "every Duvernoy value carries its stated n");
   ok(quantitativeFor("pcun-m") === undefined, "no fabricated region volumetry — unmeasured ≠ mis-measured");
+});
+
+// ── the aggregate (charter §7): one construction, validated invariants ──
+Deno.test("aggregate: buildMindLink validates the counts of record and reads through the root", () => {
+  const ml = buildMindLink();
+  deepStrictEqual(ml.coverage.regionRows, 109);
+  deepStrictEqual(ml.coverage.structureDescriptions, 917);
+  ok(ml.coverage.regionDescriptions >= 99 && ml.coverage.connectomes >= 99);
+  deepStrictEqual(ml.coverage.quantitativeAddresses, 4);
+  ok(ml.recordFor("ba44-l") !== undefined, "aliased rows resolve through the aggregate");
+  ok(ml.connectomeFor("prg-l") !== undefined);
+  ok(ml.quantitativeFor("ac-2") !== undefined);
+  ok(ml.quantitativeFor("brain") !== undefined, "the root aggregate is addressable");
+});
+
+Deno.test("aggregate: the branded address seam refuses what is not of record", () => {
+  deepStrictEqual(entityAddress("ac-2"), "ac-2" as EntityAddress);
+  deepStrictEqual(entityAddress("spinal"), "spinal" as EntityAddress);
+  deepStrictEqual(entityAddress(BRAIN_ROOT), "brain" as EntityAddress);
+  let threw = false;
+  try {
+    entityAddress("not-a-structure");
+  } catch {
+    threw = true;
+  }
+  ok(threw, "the no-orphan law refuses invented addresses");
 });

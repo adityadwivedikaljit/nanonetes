@@ -57,3 +57,15 @@ not architecture.
 ## 6. The process law
 Waves (A1, B1, …) are the CEO's run-control. Files never carry wave names.
 Construction artifacts live in git history, not in the architecture.
+
+## 7. The aggregate & the store (decision of record, 2026-10-06)
+MindLink is a **read-only knowledge base**. The generated files are the store
+of record — regeneration IS persistence, so there is **no repository seam**:
+data access and the domain are deliberately one layer. The registries are
+**immutable aggregates**: their invariants (coverage through aliases, the
+917/919 authored count with its two flagged index defects, addressability of
+every record) are validated once at first construction by `buildMindLink()`
+(`core/aggregate.ts`), never as import-order side effects of new code. Entity
+addresses are **branded at the API seam** (`EntityAddress` — a region row, a
+structure id, or the root `brain`; the no-orphan law terminates at Brain).
+Future authored layers (C2 onward) enter through the aggregate, not beside it.

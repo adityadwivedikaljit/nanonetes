@@ -2,7 +2,7 @@
 // Citation law: Mai locators are machine-verified plate anchors; book cites
 // resolve to held works (Gazzaniga 4th ed., chapters verified from its TOC).
 import type { RegionRecord } from "./registry.ts";
-import { CentralSulcus, FrontalPole, FrontomarginalGyrus, InferiorFrontalGyrusOpercularPart, InferiorFrontalGyrusOrbitalPart, InferiorFrontalGyrusTriangularPart, InferiorFrontalSulcus, OlfactorySulcus, OrbitofrontalGyri, PrecentralGyrus, StraightGyrus, SuperiorFrontalSulcus, SupplementaryMotorArea } from "./generated.ts";
+import { CentralSulcus, FrontalPole, FrontomarginalGyrus, InferiorFrontalGyrusOpercularPart, InferiorFrontalGyrusOrbitalPart, InferiorFrontalGyrusTriangularPart, InferiorFrontalSulcus, MiddleFrontalGyrus, OlfactorySulcus, OrbitofrontalGyri, PrecentralGyrus, StraightGyrus, SuperiorFrontalGyrus, SuperiorFrontalSulcus, SupplementaryMotorArea } from "./generated.ts";
 import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const frontalRecords: readonly RegionRecord[] = [
@@ -97,4 +97,56 @@ export const frontalRecords: readonly RegionRecord[] = [
       functional: { kind: "functional", text: "The brain's single most important surface landmark: the hand knob ('omega sign') within it marks the hand motor area; it is the border between the somatomotor network's frontal (execution) and parietal (sensory) banks.", citations: [{ ...SOURCES.gazzaniga, locator: "ch. 8, Action" }] },
     },
   },
+{
+  instance: SuperiorFrontalGyrus.left,
+  descriptions: {
+    anatomical: {
+      kind: "anatomical",
+      text: "The largest and most medial of the three longitudinal frontal convolutions. Laterally it runs from the frontopolar region back to the precentral sulcus, bounded below by the superior frontal sulcus (with its accessory parts); medially it is continuous with its medial part around the superior margin of the hemisphere. Its rostral two-thirds are heteromodal association cortex; its most posterior dorsal bend approaches the supplementary motor and frontal-eye-field region.",
+      citations: [{ ...SOURCES.maiAtlas, locator: maiLocator("y −19.7…+63.5 mm", 47, "SFG/SFGL/SFGM") }],
+    },
+    functional: {
+      kind: "functional",
+      text: "Rostral (prefrontal) territory: working memory, task-set maintenance and executive control — the dorsolateral prefrontal band. The caudal-dorsal portion participates in oculomotor control (frontal eye field) and in the frontoparietal control network identified by intrinsic connectivity, which bridges external-attention and default-mode systems.",
+      citations: [
+        { ...SOURCES.gazzaniga, locator: "ch. 12, Cognitive Control" },
+        { ...SOURCES.yeo2011, locator: "frontoparietal control network among the seven intrinsic networks" },
+      ],
+    },
+  },
+},
+{
+  instance: MiddleFrontalGyrus.left,
+  descriptions: {
+    anatomical: {
+      kind: "anatomical",
+      text: "The middle frontal gyrus stretches between the superior and inferior frontal sulci along the dorsolateral convexity, from the frontal pole nearly to the precentral sulcus. Its posterior bank houses area 8 (frontal eye field); its mid-rostral expanse corresponds to the granular dorsolateral prefrontal areas (9/46 in the Brodmann-derived nomenclature) that thicken toward the pole.",
+      citations: [{ ...SOURCES.maiAtlas, locator: maiLocator("y −9.7…+63.5 mm", 39, "MFG") }],
+    },
+    functional: {
+      kind: "functional",
+      text: "Core dorsolateral prefrontal cortex: the active-maintenance and manipulation store of working memory, top-down attentional selection, and decision forming. Its posterior margin executes voluntary saccades through the frontal eye field. Damage here impairs executive control rather than sensory capacity.",
+      citations: [{ ...SOURCES.gazzaniga, locator: "ch. 12, Cognitive Control" }],
+    },
+  },
+},
+{
+  instance: PrecentralGyrus.left,
+  descriptions: {
+    anatomical: {
+      kind: "anatomical",
+      text: "The precentral gyrus runs parallel to and immediately in front of the central sulcus, from the medial surface (continuous with the paracentral lobule) down toward the Sylvian fissure, bordered behind by the central sulcus and before by the precentral sulcus. Its layer V contains the giant Betz pyramidal cells; together with the posterior bank of the precentral sulcus it forms the primary motor area (Brodmann area 4), anterior to area 6.",
+      citations: [{ ...SOURCES.maiAtlas, locator: maiLocator("y −35.1…+10.1 mm", 37, "PrG") }],
+    },
+    functional: {
+      kind: "functional",
+      text: "Primary motor cortex: the final somatotopically organized cortical stage for voluntary movement execution, projecting through the corticospinal tract. Intrinsic-connectivity parcellations place it at the core of the somatomotor network; stimulation evokes focal movements ordered as the motor homunculus. Lesion produces contralateral paresis of the represented body part.",
+      citations: [
+        { ...SOURCES.gazzaniga, locator: "ch. 8, Action" },
+        { ...SOURCES.yeo2011, locator: "somatomotor network (fcMRI topography within motor and somatosensory cortex)" },
+      ],
+    },
+  },
+},
+
 ];
