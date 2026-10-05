@@ -10,13 +10,13 @@
 // Every paper citation resolves to full text held in resources/papers/.
 // Chapter citations (Gazzaniga 4th ed.) are verified against the held PDF's
 // table of contents.
-import { InferiorTemporalGyrus, InsularCortex, MiddleFrontalGyrus, PostcentralGyrus, PrecentralGyrus, Precuneus, SuperiorFrontalGyrus, SuperiorTemporalGyrus } from "./regions.generated.ts";
-import { SOURCES, maiLocator } from "./sources.ts";
+import { InferiorTemporalGyrus, InsularCortex, MiddleFrontalGyrus, PostcentralGyrus, PrecentralGyrus, Precuneus, SuperiorFrontalGyrus, SuperiorTemporalGyrus } from "./generated.ts";
+import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 export { maiLocator };
-import type { DescriptionSet } from "./descriptions.ts";
-import type { RegionInstance } from "./core.ts";
-import type { QuantitativeProfile } from "./quantitative.ts";
-import type { Connectome } from "./connectivity.ts";
+import type { DescriptionSet } from "../knowledge/descriptions.ts";
+import type { RegionInstance } from "../core/mod.ts";
+import type { QuantitativeProfile } from "../knowledge/quantitative.ts";
+import type { Connectome } from "../knowledge/connectivity.ts";
 
 export interface RegionRecord {
   /** The lateralized instance this record describes. */
@@ -181,15 +181,15 @@ const precuneusRecord: RegionRecord = {
 };
 
 // ── the registry — Wave A aggregation (brief 025) ──
-import { frontalRecords } from "./records/regions-frontal.ts";
-import { parietalRecords } from "./records/regions-parietal.ts";
-import { temporalRecords } from "./records/regions-temporal.ts";
-import { occipitalRecords } from "./records/regions-occipital.ts";
-import { limbicRecords } from "./records/regions-limbic.ts";
-import { deepRecords } from "./records/regions-deep.ts";
-import { ventricularBrainstemRecords } from "./records/regions-brainstem.ts";
-import { cerebellumRecords } from "./records/regions-cerebellum.ts";
-import { brodmannRecords } from "./records/regions-brodmann.ts";
+import { frontalRecords } from "./frontal.ts";
+import { parietalRecords } from "./parietal.ts";
+import { temporalRecords } from "./temporal.ts";
+import { occipitalRecords } from "./occipital.ts";
+import { limbicRecords } from "./limbic.ts";
+import { deepRecords } from "./deep-gray.ts";
+import { ventricularBrainstemRecords } from "./brainstem-ventricular.ts";
+import { cerebellumRecords } from "./cerebellum.ts";
+import { brodmannRecords } from "./brodmann.ts";
 
 const familyRecords = [
   ...frontalRecords, ...parietalRecords, ...temporalRecords, ...occipitalRecords,

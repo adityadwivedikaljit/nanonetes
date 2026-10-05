@@ -1,8 +1,8 @@
 // packages/mindlink/records/limbic.ts — Wave A: the limbic family
 // (medial temporal memory band, cingulate band, diencephalic endocrine pivots).
-import type { RegionRecord } from "../regions.ts";
-import { AnteriorCingulateGyrus, EntorhinalCortex, Fornix, HippocampalFissure, Hippocampus, IsthmusOfCingulateGyrus, MammillaryBody, ParacingulateGyrus, ParahippocampalGyrus, ParaterminalGyrus, PinealGland, PituitaryGlandInfundibulum, PosteriorCingulateGyrus, SubcallosalGyrus } from "../regions.generated.ts";
-import { SOURCES, maiLocator } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { AnteriorCingulateGyrus, EntorhinalCortex, Fornix, HippocampalFissure, Hippocampus, IsthmusOfCingulateGyrus, MammillaryBody, ParacingulateGyrus, ParahippocampalGyrus, ParaterminalGyrus, PinealGland, PituitaryGlandInfundibulum, PosteriorCingulateGyrus, SubcallosalGyrus } from "./generated.ts";
+import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const limbicRecords: readonly RegionRecord[] = [
   {

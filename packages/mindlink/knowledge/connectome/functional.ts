@@ -1,5 +1,5 @@
-// packages/mindlink/records/connectome-functional.ts — Wave B2: the
-// functional-connectivity long tail (roadmap 027 Phase B). Within-network
+// packages/mindlink/records/connectome-functional.ts — the
+// functional-connectivity long tail . Within-network
 // couplings ONLY where a held full text states them — labeled FC (modality
 // "functional", no tract name: the FC-vs-tract label law), each edge cited to
 // the stating paper. Sources: Yeo 2011 (seven-network intrinsic map),

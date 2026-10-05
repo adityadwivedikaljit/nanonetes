@@ -5,22 +5,22 @@
 //
 // THE MODALITY LAW (connectivity.ts): structural, tract-tracing, functional
 // and electrophysiological edges are different species — recorded separately,
-// never merged. Wave B1 carries named-tract structural anatomy (Mori, Mai,
+// never merged. carries named-tract structural anatomy (Mori, Mai,
 // Duvernoy, Kandel) plus the canonical functional couplings stated by the
 // held papers (Raichle 2001, Yeo 2011, Menon 2011, Menon & Uddin 2010,
 // van den Heuvel & Sporns 2011).
-import { REGION_INSTANCES } from "./regions.generated.ts";
-import { bindKnowledge, type RegionInstance } from "./core.ts";
-import { connectomeOf, type Connectome, type Connection } from "./connectivity.ts";
-import { connectomeFrontal } from "./records/connectome-frontal.ts";
-import { connectomeParietal } from "./records/connectome-parietal.ts";
-import { connectomeTemporal } from "./records/connectome-temporal.ts";
-import { connectomeOccipital } from "./records/connectome-occipital.ts";
-import { connectomeLimbic } from "./records/connectome-limbic.ts";
-import { connectomeDeep } from "./records/connectome-deep.ts";
-import { connectomeBrainstem } from "./records/connectome-brainstem.ts";
-import { connectomeCerebellum } from "./records/connectome-cerebellum.ts";
-import { connectomeFunctional } from "./records/connectome-functional.ts";
+import { REGION_INSTANCES } from "../../regions/generated.ts";
+import { bindKnowledge, type RegionInstance } from "../../core/mod.ts";
+import { connectomeOf, type Connectome, type Connection } from "../connectivity.ts";
+import { connectomeFrontal } from "./frontal.ts";
+import { connectomeParietal } from "./parietal.ts";
+import { connectomeTemporal } from "./temporal.ts";
+import { connectomeOccipital } from "./occipital.ts";
+import { connectomeLimbic } from "./limbic.ts";
+import { connectomeDeep } from "./deep-gray.ts";
+import { connectomeBrainstem } from "./brainstem.ts";
+import { connectomeCerebellum } from "./cerebellum.ts";
+import { connectomeFunctional } from "./functional.ts";
 
 interface IdKeyedConnectomeRecord {
   /** The region instance id of record this connectome hangs from. */
@@ -75,7 +75,7 @@ export const authoredConnectionCount: number = familyRecords.reduce(
   0,
 );
 
-// ── The whole-brain assembly (roadmap 027 Phase B): the connectome of record
+// ── The whole-brain assembly : the connectome of record
 // as ONE directed multigraph over the region rows — with the reverse index the
 // per-region connectomes cannot give (who connects TO x), degrees, and
 // whole-graph laws (no self-loops, no duplicate edges). ──

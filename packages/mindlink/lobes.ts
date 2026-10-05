@@ -1,6 +1,6 @@
 // packages/mindlink/lobes.ts — the lobe classes (structural spine level 1).
-import { BrainEntity } from "./core.ts";
-import type { LobeRef } from "./core.ts";
+import { BrainEntity } from "./core/mod.ts";
+import type { LobeRef } from "./core/mod.ts";
 
 export class Lobe extends BrainEntity implements LobeRef {
   override readonly kind = "lobe";

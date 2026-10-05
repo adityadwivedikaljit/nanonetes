@@ -3,9 +3,9 @@
 // class names carry the functional designation. Chapter cites resolve to the
 // held Gazzaniga 4th ed.; network cites to the held Yeo/Raichle/Menon-Uddin
 // full texts (sentence-verified in resources/papers/).
-import type { RegionRecord } from "../regions.ts";
-import { AngularGyrus, AnteriorCingulateGyrus, AuditoryCortex, PrimarySomatosensoryCortex, DorsolateralPrefrontalCortex, EntorhinalCortex, FrontalEyeField, FrontopolarCortex, FusiformGyrus, InferiorFrontalGyrusOpercularPart, InferiorFrontalGyrusTriangularPart, InferiorTemporalGyrus, MiddleTemporalGyrus, OrbitofrontalCortex, PosteriorCingulateGyrus, PremotorCortex, PrimaryMotorCortex, PrimaryVisualCortex, SubgenualCingulateCortex, SupramarginalGyrus, VisualAssociationCortex, WernickeArea } from "../regions.generated.ts";
-import { SOURCES } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { AngularGyrus, AnteriorCingulateGyrus, AuditoryCortex, PrimarySomatosensoryCortex, DorsolateralPrefrontalCortex, EntorhinalCortex, FrontalEyeField, FrontopolarCortex, FusiformGyrus, InferiorFrontalGyrusOpercularPart, InferiorFrontalGyrusTriangularPart, InferiorTemporalGyrus, MiddleTemporalGyrus, OrbitofrontalCortex, PosteriorCingulateGyrus, PremotorCortex, PrimaryMotorCortex, PrimaryVisualCortex, SubgenualCingulateCortex, SupramarginalGyrus, VisualAssociationCortex, WernickeArea } from "./generated.ts";
+import { SOURCES } from "../knowledge/sources.ts";
 
 export const brodmannRecords: readonly RegionRecord[] = [
   {

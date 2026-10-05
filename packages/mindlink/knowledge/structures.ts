@@ -2,17 +2,17 @@
 // structures of record (architecture charter §5): records are BOUND to their
 // structure classes (typed), and readable through the class itself.
 import type { Citation } from "./descriptions.ts";
-import { bindKnowledge } from "./core.ts";
-import type { StructureClassType } from "./core.ts";
-import { structuresGyriFrontoparietal } from "./records/gyri-frontoparietal.ts";
-import { structuresGyriTemporoOccipitalLimbic } from "./records/gyri-temporo-occipital-limbic.ts";
-import { structuresCortexRegions } from "./records/cortex-regions.ts";
-import { structuresFibersNeurovascularI } from "./records/fibers-neurovascular-i.ts";
-import { structuresFibersNeurovascularII } from "./records/fibers-neurovascular-ii.ts";
-import { structuresNucleiDeepI } from "./records/nuclei-deep-i.ts";
-import { structuresNucleiDeepII } from "./records/nuclei-deep-ii.ts";
-import { structuresVentricularSystem } from "./records/ventricular-system.ts";
-import { structuresCranialOsteology } from "./records/cranial-osteology.ts";
+import { bindKnowledge } from "../core/mod.ts";
+import type { StructureClassType } from "../core/mod.ts";
+import { structuresGyriFrontoparietal } from "./structures/gyri-frontoparietal.ts";
+import { structuresGyriTemporoOccipitalLimbic } from "./structures/gyri-temporo-occipital-limbic.ts";
+import { structuresCortexRegions } from "./structures/cortex-regions.ts";
+import { structuresFibersNeurovascularI } from "./structures/fibers-neurovascular-i.ts";
+import { structuresFibersNeurovascularII } from "./structures/fibers-neurovascular-ii.ts";
+import { structuresNucleiDeepI } from "./structures/nuclei-deep-i.ts";
+import { structuresNucleiDeepII } from "./structures/nuclei-deep-ii.ts";
+import { structuresVentricularSystem } from "./structures/ventricular-system.ts";
+import { structuresCranialOsteology } from "./structures/cranial-osteology.ts";
 
 export interface StructureDescriptionRecord {
   /** The Mai-index structure CLASS this record describes (typed binding). */

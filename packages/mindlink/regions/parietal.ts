@@ -1,7 +1,7 @@
 // packages/mindlink/records/parietal.ts — Wave A: the parietal family.
-import type { RegionRecord } from "../regions.ts";
-import { AngularGyrus, IntraparietalSulcus, ParacentralLobule, PostcentralSulcus, SuperiorParietalLobule, SupramarginalGyrus } from "../regions.generated.ts";
-import { SOURCES, maiLocator } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { AngularGyrus, IntraparietalSulcus, ParacentralLobule, PostcentralSulcus, SuperiorParietalLobule, SupramarginalGyrus } from "./generated.ts";
+import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const parietalRecords: readonly RegionRecord[] = [
   {

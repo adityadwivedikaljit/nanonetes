@@ -1,8 +1,8 @@
 // packages/mindlink/records/occipital.ts — Wave A: the occipital family
 // (incl. the parieto-occipital and calcarine landmarks on the medial surface).
-import type { RegionRecord } from "../regions.ts";
-import { CalcarineSulcus, Cuneus, InferiorOccipitalGyrus, LingualGyrus, MiddleOccipitalGyrus, OccipitalPole, ParietoOccipitalSulcus, SuperiorOccipitalGyrus, TransverseOccipitalSulcus } from "../regions.generated.ts";
-import { SOURCES, maiLocator } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { CalcarineSulcus, Cuneus, InferiorOccipitalGyrus, LingualGyrus, MiddleOccipitalGyrus, OccipitalPole, ParietoOccipitalSulcus, SuperiorOccipitalGyrus, TransverseOccipitalSulcus } from "./generated.ts";
+import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const occipitalRecords: readonly RegionRecord[] = [
   {

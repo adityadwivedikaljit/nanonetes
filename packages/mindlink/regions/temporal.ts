@@ -1,8 +1,8 @@
 // packages/mindlink/records/temporal.ts — Wave A: the temporal family
 // (incl. Sylvian-fissure landmarks and the uncus).
-import type { RegionRecord } from "../regions.ts";
-import { CircularInsularSulcus, CollateralSulcus, FusiformGyrus, InferiorTemporalSulcus, LateralFissure, MiddleTemporalGyrus, PlanumPolare, PlanumTemporale, RhinalSulcus, SuperiorTemporalSulcus, TemporalPole, TransverseTemporalGyrus, Uncus } from "../regions.generated.ts";
-import { SOURCES, maiLocator } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { CircularInsularSulcus, CollateralSulcus, FusiformGyrus, InferiorTemporalSulcus, LateralFissure, MiddleTemporalGyrus, PlanumPolare, PlanumTemporale, RhinalSulcus, SuperiorTemporalSulcus, TemporalPole, TransverseTemporalGyrus, Uncus } from "./generated.ts";
+import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const temporalRecords: readonly RegionRecord[] = [
   {

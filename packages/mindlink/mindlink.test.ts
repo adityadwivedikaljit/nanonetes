@@ -2,30 +2,30 @@
 // every brain entity is a CLASS; the classification lattice resolves;
 // the generated layer covers the data of record exactly.
 import { deepStrictEqual, ok } from "node:assert";
-import { BrainEntity } from "./core.ts";
+import { BrainEntity } from "./core/mod.ts";
 import { FrontalLobe, InsulaLobe, LOBES } from "./lobes.ts";
 import {
   DorsolateralPrefrontalCortex, InferiorFrontalGyrusOpercularPart, SubgenualCingulateCortex,
   Hippocampus, Precuneus, TransverseTemporalGyrus,
-} from "./regions.generated.ts";
+} from "./regions/generated.ts";
 import { AgranularInsularCortex, AccumbensNucleus } from "./structures.generated.ts";
-import { SYSTEMS } from "./systems.generated.ts";
-import { DmnNetwork, CenNetwork, SalienceNetwork, NETWORKS } from "./networks.generated.ts";
-import { REGION_INSTANCES, REGION_INSTANCE_IDS, ROW_ALIASES } from "./regions.generated.ts";
-import { authoredRecords, recordFor } from "./regions.ts";
-import { authoredStructureRecords } from "./structures.authored.ts";
-import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./connectome.ts";
-import { authoredQuantIds, allQuantitativeValues, quantitativeFor } from "./quantitative.authored.ts";
+import { SYSTEMS } from "./systems/generated.ts";
+import { DmnNetwork, CenNetwork, SalienceNetwork, NETWORKS } from "./systems/networks.generated.ts";
+import { REGION_INSTANCES, REGION_INSTANCE_IDS, ROW_ALIASES } from "./regions/generated.ts";
+import { authoredRecords, recordFor } from "./regions/registry.ts";
+import { authoredStructureRecords } from "./knowledge/structures.ts";
+import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./knowledge/connectome/registry.ts";
+import { authoredQuantIds, allQuantitativeValues, quantitativeFor } from "./knowledge/quantitative.authored.ts";
 import * as Structures from "./structures.generated.ts";
-import { structuresGyriTemporoOccipitalLimbic } from "./records/gyri-temporo-occipital-limbic.ts";
-import { structuresGyriFrontoparietal } from "./records/gyri-frontoparietal.ts";
-import { structuresCortexRegions } from "./records/cortex-regions.ts";
-import { structuresFibersNeurovascularI } from "./records/fibers-neurovascular-i.ts";
-import { structuresFibersNeurovascularII } from "./records/fibers-neurovascular-ii.ts";
-import { structuresNucleiDeepI } from "./records/nuclei-deep-i.ts";
-import { structuresNucleiDeepII } from "./records/nuclei-deep-ii.ts";
-import { structuresVentricularSystem } from "./records/ventricular-system.ts";
-import { structuresCranialOsteology } from "./records/cranial-osteology.ts";
+import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
+import { structuresGyriFrontoparietal } from "./knowledge/structures/gyri-frontoparietal.ts";
+import { structuresCortexRegions } from "./knowledge/structures/cortex-regions.ts";
+import { structuresFibersNeurovascularI } from "./knowledge/structures/fibers-neurovascular-i.ts";
+import { structuresFibersNeurovascularII } from "./knowledge/structures/fibers-neurovascular-ii.ts";
+import { structuresNucleiDeepI } from "./knowledge/structures/nuclei-deep-i.ts";
+import { structuresNucleiDeepII } from "./knowledge/structures/nuclei-deep-ii.ts";
+import { structuresVentricularSystem } from "./knowledge/structures/ventricular-system.ts";
+import { structuresCranialOsteology } from "./knowledge/structures/cranial-osteology.ts";
 import * as Taxonomy from "./taxonomy.ts";
 
 Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
@@ -80,7 +80,7 @@ Deno.test("taxonomy queries: systems/networks resolve by name", () => {
   deepStrictEqual(Taxonomy.taxonomyNetworks.length, 8);
 });
 
-Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions", () => {
+Deno.test("the 77 frontal+parietal gyri/sulci carry cited descriptions", () => {
   deepStrictEqual(structuresGyriFrontoparietal.length, 77);
   // 919 rows of record − 2 leaked index section-headers (data defects, A11 audit)
   deepStrictEqual(authoredStructureRecords.length, 917);
@@ -96,7 +96,7 @@ Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions"
   ok(seen.size >= 500, `unique names of record: ${seen.size}`);
 });
 
-Deno.test("Wave A3: the 165 temporal/occipital/limbic gyri+sulci carry cited descriptions", () => {
+Deno.test("the 165 temporal/occipital/limbic gyri+sulci carry cited descriptions", () => {
   deepStrictEqual(structuresGyriTemporoOccipitalLimbic.length, 165);
   for (const r of structuresGyriTemporoOccipitalLimbic) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -104,7 +104,7 @@ Deno.test("Wave A3: the 165 temporal/occipital/limbic gyri+sulci carry cited des
   }
 });
 
-Deno.test("Wave A4: the 66 cortex regions carry cited descriptions", () => {
+Deno.test("the 66 cortex regions carry cited descriptions", () => {
   deepStrictEqual(structuresCortexRegions.length, 66);
   for (const r of structuresCortexRegions) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -112,7 +112,7 @@ Deno.test("Wave A4: the 66 cortex regions carry cited descriptions", () => {
   }
 });
 
-Deno.test("Wave A5: the 111 fibers/nerves/vessels carry cited descriptions", () => {
+Deno.test("the 111 fibers/nerves/vessels carry cited descriptions", () => {
   deepStrictEqual(structuresFibersNeurovascularI.length, 111);
   for (const r of structuresFibersNeurovascularI) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -120,7 +120,7 @@ Deno.test("Wave A5: the 111 fibers/nerves/vessels carry cited descriptions", () 
   }
 });
 
-Deno.test("Wave A6: the 110 fibers-II records carry cited descriptions", () => {
+Deno.test("the 110 fibers-II records carry cited descriptions", () => {
   deepStrictEqual(structuresFibersNeurovascularII.length, 108); // 110 − 2 index-defect rows
   for (const r of structuresFibersNeurovascularII) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -128,7 +128,7 @@ Deno.test("Wave A6: the 110 fibers-II records carry cited descriptions", () => {
   }
 });
 
-Deno.test("Wave A7: the 102 nuclei/subcortical records carry cited descriptions", () => {
+Deno.test("the 102 nuclei/subcortical records carry cited descriptions", () => {
   deepStrictEqual(structuresNucleiDeepI.length, 102);
   for (const r of structuresNucleiDeepI) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -136,7 +136,7 @@ Deno.test("Wave A7: the 102 nuclei/subcortical records carry cited descriptions"
   }
 });
 
-Deno.test("Wave A8: the 101 nuclei-II records carry cited descriptions", () => {
+Deno.test("the 101 nuclei-II records carry cited descriptions", () => {
   deepStrictEqual(structuresNucleiDeepII.length, 101);
   for (const r of structuresNucleiDeepII) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -144,7 +144,7 @@ Deno.test("Wave A8: the 101 nuclei-II records carry cited descriptions", () => {
   }
 });
 
-Deno.test("Wave A9: the 27 ventricular/CSF records carry cited descriptions", () => {
+Deno.test("the 27 ventricular/CSF records carry cited descriptions", () => {
   deepStrictEqual(structuresVentricularSystem.length, 27);
   for (const r of structuresVentricularSystem) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -152,7 +152,7 @@ Deno.test("Wave A9: the 27 ventricular/CSF records carry cited descriptions", ()
   }
 });
 
-Deno.test("Wave A10: the 160 bones/muscles records carry cited descriptions", () => {
+Deno.test("the 160 bones/muscles records carry cited descriptions", () => {
   deepStrictEqual(structuresCranialOsteology.length, 160);
   for (const r of structuresCranialOsteology) {
     ok(r.anatomical.text.length >= 60, `${r.structure.name}: anatomical depth`);
@@ -232,7 +232,7 @@ Deno.test("pending law: every row of record resolves, through aliases, to an aut
   ok(authoredRecords.length >= 99, `authored region records: ${authoredRecords.length}`);
 });
 
-// ── Wave B1: the tract-level connectome (roadmap 027, Phase B) ──
+// ── the tract-level connectome  ──
 Deno.test("connectome coverage: every row of record resolves, through aliases, to an authored connectome", () => {
   deepStrictEqual(REGION_INSTANCE_IDS.length, 109);
   const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
@@ -292,7 +292,7 @@ Deno.test("connectome reads through the entity: efferents/afferents/connectedTo/
   deepStrictEqual(connectomeFor("pcun-m")!.strongest(1).length, 1, "strongest() resolves");
 });
 
-// ── Wave B2: the functional-connectivity long tail (roadmap 027, Phase B) ──
+// ── the functional-connectivity long tail  ──
 Deno.test("B2 FC law: functional edges are labeled FC — no tract name — and cite held papers", () => {
   const heldPapers = /Yeo|Raichle|Menon|Schaefer|van den Heuvel/;
   let fc = 0, structural = 0;
@@ -330,7 +330,7 @@ Deno.test("B2 merge law: supplements concat onto tract connectomes, never replac
   );
 });
 
-// ── Wave B3: the whole-brain connectome assembly (roadmap 027, Phase B) ──
+// ── the whole-brain connectome assembly  ──
 Deno.test("B3 assembly: valid for 109/109 rows of record over 99 canonical nodes", () => {
   const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
   const uncovered = REGION_INSTANCE_IDS.filter(
@@ -379,7 +379,7 @@ Deno.test("B3 reverse index: afferentsOf/degree/between resolve both directions"
   ok(pcunTotal >= 12, `precuneus degree of record: in ${pcun.in}, out ${pcun.out}`);
 });
 
-// ── Wave C1: the morphometrics of record (roadmap 027, Phase C) ──
+// ── the morphometrics of record  ──
 Deno.test("C1 evidence law: every value is conditioned — unit, sex, n, dispersion, citation", () => {
   const values = allQuantitativeValues();
   ok(values.length >= 13, `authored quantitative values: ${values.length}`);

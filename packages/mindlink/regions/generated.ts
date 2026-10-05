@@ -3,8 +3,8 @@
 // 109 rows of record (duplicated BA rows merged, codes as
 // attributes). Public handles: `DorsolateralPrefrontalCortex.left`,
 // `Precuneus` — no Instance suffixes (architecture charter §4).
-import { BrainRegionClass, type RegionInstance, type Side } from "./core.ts";
-import { LOBES } from "./lobes.ts";
+import { BrainRegionClass, type RegionInstance, type Side } from "../core/mod.ts";
+import { LOBES } from "../lobes.ts";
 
 const lobeOf = (key: string) => LOBES.find((l) => l.key === key)!;
 export class FrontalPoleMid extends BrainRegionClass {

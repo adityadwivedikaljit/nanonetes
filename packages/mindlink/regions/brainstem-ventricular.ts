@@ -1,9 +1,9 @@
 // packages/mindlink/records/ventricular-brainstem.ts — Wave A: the ventricular
 // system and the brainstem's three divisions + tectal pair. Anatomy cited to
 // the held Duvernoy atlas; systems claims to Moore/Gazzaniga.
-import type { RegionRecord } from "../regions.ts";
-import { CerebralAqueduct, FourthVentricle, InferiorColliculus, LateralVentricle, MedullaOblongata, Midbrain, Pons, SuperiorColliculus, ThirdVentricle } from "../regions.generated.ts";
-import { SOURCES } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { CerebralAqueduct, FourthVentricle, InferiorColliculus, LateralVentricle, MedullaOblongata, Midbrain, Pons, SuperiorColliculus, ThirdVentricle } from "./generated.ts";
+import { SOURCES } from "../knowledge/sources.ts";
 
 export const ventricularBrainstemRecords: readonly RegionRecord[] = [
   {

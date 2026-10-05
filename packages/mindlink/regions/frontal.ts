@@ -1,9 +1,9 @@
 // packages/mindlink/records/frontal.ts — Wave A: the frontal family.
 // Citation law: Mai locators are machine-verified plate anchors; book cites
 // resolve to held works (Gazzaniga 4th ed., chapters verified from its TOC).
-import type { RegionRecord } from "../regions.ts";
-import { CentralSulcus, FrontalPole, FrontomarginalGyrus, InferiorFrontalGyrusOpercularPart, InferiorFrontalGyrusOrbitalPart, InferiorFrontalGyrusTriangularPart, InferiorFrontalSulcus, OlfactorySulcus, OrbitofrontalGyri, PrecentralGyrus, StraightGyrus, SuperiorFrontalSulcus, SupplementaryMotorArea } from "../regions.generated.ts";
-import { SOURCES, maiLocator } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { CentralSulcus, FrontalPole, FrontomarginalGyrus, InferiorFrontalGyrusOpercularPart, InferiorFrontalGyrusOrbitalPart, InferiorFrontalGyrusTriangularPart, InferiorFrontalSulcus, OlfactorySulcus, OrbitofrontalGyri, PrecentralGyrus, StraightGyrus, SuperiorFrontalSulcus, SupplementaryMotorArea } from "./generated.ts";
+import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const frontalRecords: readonly RegionRecord[] = [
   {

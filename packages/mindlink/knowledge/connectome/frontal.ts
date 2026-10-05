@@ -1,5 +1,5 @@
 // packages/mindlink/records/connectome-frontal.ts — B1: the tract-level
-// connectomes of the frontal family (roadmap 027 Phase B). Every edge names
+// connectomes of the frontal family . Every edge names
 // its tract, target id of record, direction and modality; every edge cites.
 // Sources of record: Mori (white-matter tract anatomy), Mai atlas plates,
 // Kandel (canonical pathways), Duvernoy (brainstem relay), held papers for

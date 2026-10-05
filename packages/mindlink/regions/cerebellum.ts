@@ -1,7 +1,7 @@
 // packages/mindlink/records/cerebellum.ts — Wave A: the cerebellar family.
-import type { RegionRecord } from "../regions.ts";
-import { CerebellarHemisphere, CerebellarTonsil, VermisOfCerebellum } from "../regions.generated.ts";
-import { SOURCES } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { CerebellarHemisphere, CerebellarTonsil, VermisOfCerebellum } from "./generated.ts";
+import { SOURCES } from "../knowledge/sources.ts";
 
 export const cerebellumRecords: readonly RegionRecord[] = [
   {

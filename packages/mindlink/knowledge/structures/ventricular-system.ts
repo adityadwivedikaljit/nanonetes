@@ -1,9 +1,9 @@
-// packages/mindlink/records/structures-a9.ts — Wave A9: the ventricular
+// packages/mindlink/records/structures-a9.ts — the ventricular
 // system + CSF spaces of the Mai 919-index (27 records) — ventricles, horns,
 // cisterns, choroid structures and teniae. Bhashya citation law as in A2.
 import type { Citation } from "../descriptions.ts";
-import type { StructureClassType } from "../core.ts";
-import { ArachnoidGranulations, CalcarAvis, CavityOfSeptumPellucidum, CentralPartOfLateralVentricle, CerebralAqueduct, ChoroidPlexus, Cistern, FourthVentricle, FrontalHornOfLateralVentricle, GreatCistern, InterpeduncularCistern, InterpeduncularFossa, InterventricularForamen, LateralVentricle, OccipitalHornOfLateralVentricle, PontineCistern, PreopticRecessOfTheThirdVentricle, SubarachnoidSpace, TelaChoroideaOfTheLateralVentricle, TemporalHornOfLateralVentricle, TeniaOfFimbria, TeniaOfFornix, TeniaOfThalamus, TeniaSemicircularis, ThirdVentricle, TrigoneOfLateralVentricle, VelumTerminale } from "../structures.generated.ts";
+import type { StructureClassType } from "../../core/mod.ts";
+import { ArachnoidGranulations, CalcarAvis, CavityOfSeptumPellucidum, CentralPartOfLateralVentricle, CerebralAqueduct, ChoroidPlexus, Cistern, FourthVentricle, FrontalHornOfLateralVentricle, GreatCistern, InterpeduncularCistern, InterpeduncularFossa, InterventricularForamen, LateralVentricle, OccipitalHornOfLateralVentricle, PontineCistern, PreopticRecessOfTheThirdVentricle, SubarachnoidSpace, TelaChoroideaOfTheLateralVentricle, TemporalHornOfLateralVentricle, TeniaOfFimbria, TeniaOfFornix, TeniaOfThalamus, TeniaSemicircularis, ThirdVentricle, TrigoneOfLateralVentricle, VelumTerminale } from "../../structures.generated.ts";
 import { SOURCES } from "../sources.ts";
 
 export interface StructureDescriptionRecord {

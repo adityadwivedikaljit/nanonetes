@@ -1,5 +1,5 @@
-// packages/mindlink/quantitative.authored.ts — Wave C1: the morphometrics of
-// record (roadmap 027 Phase C). Every value is EXTRACTED from a held full
+// packages/mindlink/quantitative.authored.ts — the morphometrics of
+// record . Every value is EXTRACTED from a held full
 // text (resources/extraction-quantitative/ is the extraction of record) and
 // carries the evidence law's full conditioning: unit, dispersion where the
 // source gives one, sex, age window where stated, n, citation.
@@ -14,9 +14,9 @@
 import type { QuantitativeProfile, QuantitativeValue, Sex } from "./quantitative.ts";
 import type { Citation } from "./descriptions.ts";
 import { SOURCES } from "./sources.ts";
-import { REGION_INSTANCES } from "./regions.generated.ts";
-import { bindKnowledge, type StructureClassType } from "./core.ts";
-import * as Structures from "./structures.generated.ts";
+import { REGION_INSTANCES } from "../regions/generated.ts";
+import { bindKnowledge, type StructureClassType } from "../core/mod.ts";
+import * as Structures from "../structures.generated.ts";
 
 export interface QuantRecord {
   /** Id of record: a region row, a structure id, or the "brain" root. */

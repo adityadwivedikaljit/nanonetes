@@ -1,9 +1,9 @@
 // packages/mindlink/records/deep.ts — Wave A: deep gray nuclei, white-matter
 // commissure, olfactory and optic trunks. Anatomy for the unanchored deep
 // structures is cited to the held Duvernoy/Gazzaniga/Moore corpus.
-import type { RegionRecord } from "../regions.ts";
-import { Amygdala, CaudateNucleus, Claustrum, CorpusCallosum, DentateNucleus, GlobusPallidusExternalSegment, OlfactoryBulbAndTract, OpticChiasm, Putamen, RedNucleus, SubstantiaNigra, Thalamus } from "../regions.generated.ts";
-import { SOURCES, maiLocator } from "../sources.ts";
+import type { RegionRecord } from "./registry.ts";
+import { Amygdala, CaudateNucleus, Claustrum, CorpusCallosum, DentateNucleus, GlobusPallidusExternalSegment, OlfactoryBulbAndTract, OpticChiasm, Putamen, RedNucleus, SubstantiaNigra, Thalamus } from "./generated.ts";
+import { SOURCES, maiLocator } from "../knowledge/sources.ts";
 
 export const deepRecords: readonly RegionRecord[] = [
   {
