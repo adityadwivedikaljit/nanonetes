@@ -31,7 +31,7 @@ export const SOURCES = {
   raichle2001: {
     source: "Raichle, MacLeod, Snyder, Powers, Gusnard & Shulman",
     work: "A default mode of brain function, Proc Natl Acad Sci U S A 2001",
-    locator: "98(2):676–682",
+    locator: "98(2):676–682 · PMC14647 (full text held: resources/papers/)",
     kind: "paper",
   } as const,
   menon: {
@@ -45,5 +45,21 @@ export const SOURCES = {
     work: "Saliency, switching, attention and control, Brain Struct Funct 2010",
     locator: "214:655–667",
     kind: "paper",
+  } as const,
+  yeo2011: {
+    source: "Yeo, Krienen, Sepulcre et al.",
+    work: "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+    locator: "106(3):1125–1165 · PMC3174820 (full text held: resources/papers/)",
+    kind: "paper",
+  } as const,
+  gazzaniga: {
+    source: "Gazzaniga, Ivry & Mangun",
+    work: "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+    kind: "textbook", // chapter titles verified against the held PDF's TOC
+  } as const,
+  buzsaki2006: {
+    source: "György Buzsáki",
+    work: "Rhythms of the Brain, Oxford University Press, 2006",
+    kind: "textbook",
   } as const,
 } as const;

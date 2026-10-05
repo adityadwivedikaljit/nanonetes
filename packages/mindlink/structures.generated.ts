@@ -14,7 +14,7 @@ export class AmygdalohippocampalArea extends BrainStructureClass {
   readonly id = "ahi";
   override readonly name = "amygdalohippocampal area";
   override readonly kind = "structure";
-  readonly abbr = "AHi";Pulled to PC as a PDF
+  readonly abbr = "AHi";
   readonly category = "Cortex regions";
   readonly pages = "221, 435";
 }

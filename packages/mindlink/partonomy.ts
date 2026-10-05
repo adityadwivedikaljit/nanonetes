@@ -99,6 +99,8 @@ export function partonomyForGroup(
   memberIds: readonly string[],
   regionLobe: ReadonlyMap<string, string>,
 ): PartonomyRelations {
+  void groupId;
+  void label;
   const partOf: PartRef[] = [];
   const lobeSet = new Set<string>();
   for (const id of memberIds) {
@@ -108,10 +110,6 @@ export function partonomyForGroup(
   partOf.push({ id: "brain", level: "brain", label: "Brain" });
   const hasParts: PartRef[] = memberIds.map((id) => ({ id, level: "entity" as const, label: id }));
   return { partOf, hasParts, level: "group" };
-}
-
-function ok(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
 }
 
 function lobeRefFor(lobeKey: string): PartRef {

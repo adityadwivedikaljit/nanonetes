@@ -22,11 +22,11 @@
     // the GENERATED ocean (data/, ships with .d.ts) and test files (verified by
     // RUNNING under deno test's strict type-checks — style noise in tests never
     // blocks a deploy). All phases converted; this scope is final.
-    "check": "deno check scripts/ shared/ workers/ web/",
-    "lint": "deno lint shared/ workers/ web/",
+    "check": "deno check scripts/ shared/ workers/ web/ packages/",
+    "lint": "deno lint shared/ workers/ web/ packages/",
     // Phase 1 model battery: pure round-trips (zero permissions) + the
     // real-data pass (roster, features, registry, ocean, atlas) as drift canaries
-    "test-models": "deno test --allow-read=roster,public/assets/brain/data shared/",
+    "test-models": "deno test --allow-read=roster,public/assets/brain/data shared/ packages/mindlink/",
     // Phase 2: the worker battery (admin/crm/forms/share/profile/workspace/
     // session/schema/nn-core/firebase-auth) — node:sqlite shims, fully offline.
     // read public/ too: crm.test proves no lead data leaks into the deploy surface

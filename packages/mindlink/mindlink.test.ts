@@ -2,15 +2,17 @@
 // every brain entity is a CLASS; the classification lattice resolves;
 // the generated layer covers the data of record exactly.
 import { deepStrictEqual, ok } from "node:assert";
-import { BrainEntity, RegionClassType } from "./core.ts";
+import { BrainEntity } from "./core.ts";
 import { FrontalLobe, InsulaLobe, LOBES } from "./lobes.ts";
 import {
   DorsolateralPrefrontalLInstance, BrocaOpercularLInstance, SubgenualCingulateMInstance,
   HippocampusLInstance, PrecuneusMInstance, TransverseTemporalGyrusHeschlLInstance,
 } from "./regions.generated.ts";
 import { AgranularInsularCortexClaustrocortexInsularis, AccumbensNucleus } from "./structures.generated.ts";
-import { AuditorySystem, SYSTEMS } from "./systems.generated.ts";
+import { SYSTEMS } from "./systems.generated.ts";
 import { DmnNetwork, CenNetwork, SalienceNetwork, NETWORKS } from "./networks.generated.ts";
+import { REGION_INSTANCES, REGION_INSTANCE_IDS } from "./regions.generated.ts";
+import { authoredRecords, recordFor, pendingRegions } from "./regions.ts";
 import * as Taxonomy from "./taxonomy.ts";
 
 Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
@@ -47,11 +49,15 @@ Deno.test("networks: DMN + CEN + Salience are CognitiveNetwork classes", () => {
 
 Deno.test("DMN membership: PCC/precuneus/hippocampus/medial PFC per Raichle", () => {
   const dmn = NETWORKS[0] as DmnNetwork;
-  const ids = dmn.members.map((m) => (m as unknown as { prototype: { id?: unknown } }).prototype);
-  void ids;
-  const region = dmn.members.find((m) => m instanceof BrainEntity) as BrainEntity | undefined;
-  ok(region !== undefined);
-  void region;
+  // members are region CLASSES (the CEO law) — resolve them through the
+  // generated instance registry to read their ids of record
+  ok(dmn.members.length >= 3);
+  ok(dmn.members.every((m) => typeof m === "function"));
+  const ids = REGION_INSTANCE_IDS.filter((_, i) =>
+    dmn.members.some((m) => REGION_INSTANCES[i] instanceof (m as never))
+  );
+  deepStrictEqual(ids.length, dmn.members.length);
+  ok(ids.some((id) => id.startsWith("pcun") || id.startsWith("ba23")), `precuneus/PCC in DMN, got: ${ids}`);
 });
 
 Deno.test("taxonomy queries: systems/networks resolve by name", () => {
@@ -80,4 +86,41 @@ Deno.test("RegionClassType: every member of a system is a region CLASS", () => {
     // assignability probe: a RegionClassType must be constructible
     ok(typeof m === "function");
   }
+});
+
+// ── Wave A: the authored layer (brief 025) ──
+Deno.test("region registry: every authored record carries BOTH description tracks, cited", () => {
+  ok(authoredRecords.length >= 8); // insula exemplar + wave-A batch 1
+  for (const id of authoredRecords) {
+    const rec = recordFor(id)!;
+    deepStrictEqual(rec.instance.id, id, "registry key matches the instance's own id");
+    ok(rec.descriptions?.anatomical, `${id}: anatomical track present`);
+    ok(rec.descriptions?.functional, `${id}: functional track present`);
+    const a = rec.descriptions.anatomical!;
+    const f = rec.descriptions.functional!;
+    ok(a.text.length > 120, `${id}: anatomical text has depth`);
+    ok(f.text.length > 120, `${id}: functional text has depth`);
+    ok(a.citations.length > 0 && f.citations.length > 0, `${id}: both tracks cited`);
+  }
+});
+
+Deno.test("citation law: every Mai locator is a verified plate anchor (no page-number lore)", () => {
+  for (const id of authoredRecords) {
+    const rec = recordFor(id)!;
+    for (const track of [rec.descriptions!.anatomical!, rec.descriptions!.functional!]) {
+      for (const c of track.citations) {
+        if (c.source.includes("Mai")) {
+          ok(/^axial plates, MNI y −?\d+\.\d…/.test(c.locator ?? ""), `${id}: Mai locator is a plate anchor, got ${c.locator!}`);
+        }
+      }
+    }
+  }
+});
+
+Deno.test("pending law: the pending worklist is explicit and shrinks as records land", () => {
+  deepStrictEqual(REGION_INSTANCE_IDS.length, 109);
+  const pending = pendingRegions(REGION_INSTANCE_IDS);
+  deepStrictEqual(pending.length, 109 - authoredRecords.length);
+  // nothing authored may appear in pending, and vice versa
+  for (const id of authoredRecords) ok(!pending.includes(id));
 });
