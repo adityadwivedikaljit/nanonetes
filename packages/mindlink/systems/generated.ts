@@ -2,7 +2,7 @@
 // CURATED + CITED membership over MindLink region classes — systems
 // neuroanatomy per Mai 4th ed. + standard references in each cite.
 import { FunctionalSystem } from "../core/mod.ts";
-import { AuditoryCortexLeft, CuneusMid, InferiorOccipitalGyrusLeft, LingualGyrusMid, MiddleOccipitalGyrusLeft, OccipitalPoleMid, OlfactoryBulbAndTractLeft, OlfactorySulcusLeft, ParacentralLobuleMid, PostcentralGyrusLeft, PrecentralGyrusLeft, PrecentralGyrusRight, PremotorCortexLeft, PrimaryMotorCortexRight, PrimarySomatosensoryCortexRight, PrimaryVisualCortexMid, SuperiorOccipitalGyrusLeft, SuperiorTemporalGyrusLeft, SupplementaryMotorAreaMid, TransverseTemporalGyrusLeft, VisualAssociationCortexMid } from "../regions/generated.ts";
+import { AmygdalaLeft, AngularGyrusLeft, AnteriorCingulateGyrusMid, AuditoryCortexLeft, CaudateNucleusLeft, CuneusMid, DorsolateralPrefrontalCortexLeft, EntorhinalCortexLeft, HippocampusLeft, InferiorFrontalGyrusOpercularPartLeft, InferiorFrontalGyrusTriangularPartLeft, InferiorOccipitalGyrusLeft, LingualGyrusMid, MammillaryBodyLeft, MiddleOccipitalGyrusLeft, OccipitalPoleMid, OlfactoryBulbAndTractLeft, OlfactorySulcusLeft, ParacentralLobuleMid, ParahippocampalGyrusLeft, PlanumTemporaleLeft, PostcentralGyrusLeft, PosteriorCingulateGyrusMid, PrecentralGyrusLeft, PrecentralGyrusRight, PremotorCortexLeft, PrimaryMotorCortexRight, PrimarySomatosensoryCortexRight, PrimaryVisualCortexMid, PutamenLeft, SubcallosalGyrusMid, SubgenualCingulateCortexMid, SubstantiaNigraLeft, SuperiorOccipitalGyrusLeft, SuperiorTemporalGyrusLeft, SupplementaryMotorAreaMid, TransverseTemporalGyrusLeft, UncusLeft, VisualAssociationCortexMid, WernickeAreaLeft } from "../regions/generated.ts";
 
 export class AuditorySystem extends FunctionalSystem {
   readonly id = "system-auditory";
@@ -39,10 +39,34 @@ export class OlfactorySystem extends FunctionalSystem {
   readonly members = [OlfactoryBulbAndTractLeft, OlfactorySulcusLeft];
 }
 
+export class LanguageSystem extends FunctionalSystem {
+  readonly id = "system-language";
+  readonly name = "Language system";
+  readonly cite = "Gazzaniga, Ivry & Mangun, Cognitive Neuroscience 4th ed. (held; ch. 11, Language) — Broca's region (opercular + triangular IFG), Wernicke's territory (BA22, planum temporale), the superior temporal plane and the angular gyrus of the semantic arm; Schaefer 2018 (held full text) language-band parcels";
+  readonly members = [InferiorFrontalGyrusOpercularPartLeft, InferiorFrontalGyrusTriangularPartLeft, WernickeAreaLeft, PlanumTemporaleLeft, SuperiorTemporalGyrusLeft, TransverseTemporalGyrusLeft, AngularGyrusLeft];
+}
+
+export class LimbicSystem extends FunctionalSystem {
+  readonly id = "system-limbic";
+  readonly name = "Limbic system";
+  readonly cite = "the classical limbic circuit of record — hippocampal formation, parahippocampal/entorhinal cortex, uncus, amygdala, cingulate gyri, subcallosal/subgenual wall, mammillary body (Papez circuit) — Kandel, Principles of Neural Science 6th ed. (ch. 66, Hippocampus: Papez circuit) + Panksepp, Affective Neuroscience (held full text)";
+  readonly members = [HippocampusLeft, ParahippocampalGyrusLeft, EntorhinalCortexLeft, UncusLeft, AmygdalaLeft, AnteriorCingulateGyrusMid, PosteriorCingulateGyrusMid, SubcallosalGyrusMid, SubgenualCingulateCortexMid, MammillaryBodyLeft];
+}
+
+export class RewardSystem extends FunctionalSystem {
+  readonly id = "system-reward";
+  readonly name = "Reward system (mesocorticolimbic)";
+  readonly cite = "Filbey, The Neuroscience of Addiction, Cambridge (held full text, ch. 4, PDF pp. 68–79: 'dopamine is the primary neurotransmitter in the reward-signaling pathway', the mesocorticolimbic final common pathway) + Panksepp, Affective Neuroscience (held) — the SEEKING circuitry";
+  readonly members = [SubstantiaNigraLeft, AmygdalaLeft, CaudateNucleusLeft, PutamenLeft, DorsolateralPrefrontalCortexLeft];
+}
+
 export const SYSTEMS: readonly FunctionalSystem[] = [
   new AuditorySystem(),
   new VisualSystem(),
   new SomatosensorySystem(),
   new MotorSystem(),
   new OlfactorySystem(),
+  new LanguageSystem(),
+  new LimbicSystem(),
+  new RewardSystem(),
 ];

@@ -54,6 +54,21 @@ const SYSTEMS: Array<{ key: string; name: string; cite: string; ids: string[] }>
     cite: "olfactory bulb/tract + olfactory sulcus — Mai 4th ed.",
     ids: ["ob-l", "olfs-l"],
   },
+  {
+    key: "language", name: "Language system",
+    cite: "Gazzaniga, Ivry & Mangun, Cognitive Neuroscience 4th ed. (held; ch. 11, Language) — Broca's region (opercular + triangular IFG), Wernicke's territory (BA22, planum temporale), the superior temporal plane and the angular gyrus of the semantic arm; Schaefer 2018 (held full text) language-band parcels",
+    ids: ["ifgop-l", "ifgtr-l", "ba22-l", "pte-l", "stg-l", "ttg-l", "ang-l"],
+  },
+  {
+    key: "limbic", name: "Limbic system",
+    cite: "the classical limbic circuit of record — hippocampal formation, parahippocampal/entorhinal cortex, uncus, amygdala, cingulate gyri, subcallosal/subgenual wall, mammillary body (Papez circuit) — Kandel, Principles of Neural Science 6th ed. (ch. 66, Hippocampus: Papez circuit) + Panksepp, Affective Neuroscience (held full text)",
+    ids: ["hi-l", "phg-l", "ec-l", "un-l", "amg-l", "cg-m", "cg-m-2", "scg-m", "ba25-m", "mb-l"],
+  },
+  {
+    key: "reward", name: "Reward system (mesocorticolimbic)",
+    cite: "Filbey, The Neuroscience of Addiction, Cambridge (held full text, ch. 4, PDF pp. 68–79: 'dopamine is the primary neurotransmitter in the reward-signaling pathway', the mesocorticolimbic final common pathway) + Panksepp, Affective Neuroscience (held) — the SEEKING circuitry",
+    ids: ["sn-l", "amg-l", "cd-l", "pu-l", "ba9-l"],
+  },
 ];
 
 const NETWORKS: Array<{ key: string; name: string; cite: string; ids: string[] }> = [

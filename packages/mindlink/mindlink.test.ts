@@ -82,7 +82,8 @@ Deno.test("DMN membership: PCC/precuneus/hippocampus/medial PFC per Raichle", ()
 Deno.test("taxonomy queries: systems/networks resolve by name", () => {
   ok(Taxonomy.regionsOfSystem("Auditory system").length > 0);
   ok(Taxonomy.regionsOfNetwork("Default mode network").length > 0);
-  deepStrictEqual(Taxonomy.taxonomySystems.length, 5);
+  // 5 sensory/motor systems of the base + language · limbic · reward (D2)
+  deepStrictEqual(Taxonomy.taxonomySystems.length, 8);
   deepStrictEqual(Taxonomy.taxonomyNetworks.length, 8);
 });
 
@@ -578,5 +579,35 @@ Deno.test("D1 networks audit: DMN/CEN/Salience memberships against the held full
   // citations current: every network's cite names its held source of record
   for (const n of NETWORKS) {
     ok(n.cite.includes("held full text") || n.cite.includes("held"), `${n.id}: cite current`);
+  }
+});
+
+// ── Wave D2: functional systems beyond the five (roadmap 027 Phase D) ──
+Deno.test("D2 systems: language · limbic · reward, curated + cited, members = region classes", () => {
+  const lang = Taxonomy.taxonomySystems.find((x) => x.id === "system-language")!;
+  const limbic = Taxonomy.taxonomySystems.find((x) => x.id === "system-limbic")!;
+  const reward = Taxonomy.taxonomySystems.find((x) => x.id === "system-reward")!;
+  ok(lang && limbic && reward, "the three new systems of record exist");
+  // language: Broca + Wernicke + the arcuate band, per the held Gazzaniga ch. 11
+  const langIds = REGION_INSTANCE_IDS.filter((_, i) => lang.members.some((m) => REGION_INSTANCES[i] instanceof (m as never)));
+  for (const id of ["ifgop-l", "ba22-l", "pte-l", "stg-l", "ang-l"]) {
+    ok(langIds.includes(id), `language carries ${id}`);
+  }
+  ok(lang.cite.includes("ch. 11, Language"), "language cites the held Gazzaniga chapter");
+  // limbic: the Papez ring + amygdala, per Kandel + Panksepp
+  const limbicIds = REGION_INSTANCE_IDS.filter((_, i) => limbic.members.some((m) => REGION_INSTANCES[i] instanceof (m as never)));
+  for (const id of ["hi-l", "phg-l", "amg-l", "mb-l", "cg-m-2"]) {
+    ok(limbicIds.includes(id), `limbic carries ${id}`);
+  }
+  ok(limbic.cite.includes("Papez"), "limbic cites the Papez circuit of record");
+  // reward: the mesocorticolimbic arm, per Filbey ch. 4 + Panksepp
+  const rewardIds = REGION_INSTANCE_IDS.filter((_, i) => reward.members.some((m) => REGION_INSTANCES[i] instanceof (m as never)));
+  for (const id of ["sn-l", "amg-l", "cd-l", "pu-l", "ba9-l"]) {
+    ok(rewardIds.includes(id), `reward carries ${id}`);
+  }
+  ok(reward.cite.includes("reward-signaling pathway"), "reward cites the held Filbey statement");
+  // every member is a region CLASS (the CEO law — structure-space systems stay out)
+  for (const sys of [lang, limbic, reward]) {
+    ok(sys.members.every((m) => typeof m === "function"));
   }
 });
