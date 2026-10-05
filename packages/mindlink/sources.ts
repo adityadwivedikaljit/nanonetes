@@ -72,6 +72,17 @@ export const SOURCES = {
     work: "Brain Atlas and Functional Systems",
     kind: "atlas",
   } as const,
+  mori: {
+    source: "Mori, Wakana, van Zijl & Nagae-Poetscher",
+    work: "MRI Atlas of Human White Matter, Elsevier Academic Press",
+    kind: "atlas",
+  } as const,
+  vhs2011: {
+    source: "van den Heuvel & Sporns",
+    work: "Rich-club organization of the human connectome, Journal of Neuroscience 2011",
+    locator: "31(44):15775–15786 (full text held: resources/papers/)",
+    kind: "paper",
+  } as const,
 } as const;
 
 /** A verified Mai plate-anchor locator, e.g.

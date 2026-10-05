@@ -14,6 +14,8 @@ import { DmnNetwork, CenNetwork, SalienceNetwork, NETWORKS } from "./networks.ge
 import { REGION_INSTANCES, REGION_INSTANCE_IDS, ROW_ALIASES } from "./regions.generated.ts";
 import { authoredRecords, recordFor } from "./regions.ts";
 import { authoredStructureRecords } from "./structures.authored.ts";
+import { authoredConnectomes, connectomeFor, pendingConnectomes } from "./connectome.ts";
+import * as Structures from "./structures.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./records/gyri-temporo-occipital-limbic.ts";
 import { structuresGyriFrontoparietal } from "./records/gyri-frontoparietal.ts";
 import { structuresCortexRegions } from "./records/cortex-regions.ts";
@@ -227,4 +229,64 @@ Deno.test("pending law: every row of record resolves, through aliases, to an aut
   });
   deepStrictEqual(uncovered, [], `uncovered rows: ${uncovered}`);
   ok(authoredRecords.length >= 99, `authored region records: ${authoredRecords.length}`);
+});
+
+// ── Wave B1: the tract-level connectome (roadmap 027, Phase B) ──
+Deno.test("connectome coverage: every row of record resolves, through aliases, to an authored connectome", () => {
+  deepStrictEqual(REGION_INSTANCE_IDS.length, 109);
+  const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
+  const uncovered = REGION_INSTANCE_IDS.filter((id) => {
+    const canonical = aliases[id] ?? id;
+    return connectomeFor(canonical) === undefined;
+  });
+  deepStrictEqual(uncovered, [], `rows without connectomes: ${uncovered}`);
+  // the pending law, exercised: nothing is pending while the wave stands
+  deepStrictEqual(pendingConnectomes(REGION_INSTANCE_IDS), []);
+  ok(authoredConnectomes.length >= 99, `authored connectomes: ${authoredConnectomes.length}`);
+});
+
+Deno.test("connectome law: every edge is modality-tagged, cited, and targets an id of record", () => {
+  // the target universe: region rows of record + the 919 structure ids
+  const structureIds = new Set(
+    Object.values(Structures)
+      .filter((v) => typeof v === "function")
+      .map((C) => new (C as new () => { readonly id: string })().id),
+  );
+  deepStrictEqual(structureIds.size, 919);
+  const regionIds = new Set(REGION_INSTANCE_IDS);
+  let edges = 0;
+  for (const id of authoredConnectomes) {
+    const c = connectomeFor(id)!;
+    ok(c.edges.length >= 2, `${id}: at least two edges of record`);
+    for (const e of c.edges) {
+      edges++;
+      ok(
+        e.modality === "structural" || e.modality === "functional" ||
+          e.modality === "tract-tracing" || e.modality === "electrophysiologic",
+        `${id}->${e.to}: modality of record`,
+      );
+      ok(e.citations.length > 0, `${id}->${e.to}: the citation law binds edges`);
+      ok(regionIds.has(e.to) || structureIds.has(e.to), `${id}->${e.to}: target resolves to an id of record`);
+      ok(
+        e.direction === undefined || e.direction === "efferent" ||
+          e.direction === "afferent" || e.direction === "reciprocal",
+        `${id}->${e.to}: direction of record`,
+      );
+      if (e.modality === "structural") {
+        ok(!!e.tract && e.tract.length > 3, `${id}->${e.to}: a structural edge names its tract`);
+      }
+    }
+  }
+  ok(edges >= 280, `authored edges of record: ${edges}`);
+});
+
+Deno.test("connectome reads through the entity: efferents/afferents/connectedTo/strongest resolve", () => {
+  const broca = connectomeFor("ifgop-l")!;
+  const arc = [...broca.efferents(), ...broca.afferents()].find((e) => e.tract?.includes("arcuate"));
+  ok(arc !== undefined, "Broca carries an arcuate-fasciculus edge");
+  const m1 = connectomeFor("prg-l")!;
+  ok(m1.efferents().some((e) => e.to === "spinal"), "M1 efferent reaches the spinal cord");
+  const wernicke = connectomeFor("ba22-l")!;
+  ok(wernicke.connectedTo("ifgop-l").length > 0, "Wernicke connects to Broca of record");
+  deepStrictEqual(connectomeFor("pcun-m")!.strongest(1).length, 1, "strongest() resolves");
 });

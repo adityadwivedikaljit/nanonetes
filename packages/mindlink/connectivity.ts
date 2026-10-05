@@ -37,6 +37,9 @@ export interface Connection {
   /** Directionality where established: efferent (outgoing), afferent (incoming),
       reciprocal. Unmarked = bidirectional/undirected evidence. */
   readonly direction?: "efferent" | "afferent" | "reciprocal";
+  /** The citation law binds edges too: every connection cites its source of
+      record (Mori tract anatomy, Duvernoy, Kandel, held papers). */
+  readonly citations: readonly Citation[];
 }
 
 export interface Connectome {

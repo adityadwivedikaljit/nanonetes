@@ -16,5 +16,6 @@ export * as Structures from "./structures.generated.ts";
 export * from "./descriptions.ts";
 export * from "./quantitative.ts";
 export * from "./connectivity.ts";
+export * from "./connectome.ts";
 export * from "./partonomy.ts";
 export * from "./regions.ts";
