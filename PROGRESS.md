@@ -1189,3 +1189,13 @@ gaps, one of them MINE:
   relative imports re-normalized across packages/mindlink (external hand touched the files —
   noted, restored to Deno strict law).
 - Gates: check 0 · lint 0 · test-models 36/36 · test-worker 90/90. NOT deployed.
+
+## 2026-10-05 · Priya — CRM W1+W2 (brief 016, §25 step 2) · nanonetes fd93012
+Multi-select suite (click/Ctrl/Shift + selection bar: bulk stage/priority/export/delete)
++ the Interaction entity (shared/models/interaction.ts, branded InteractionId, D1
+migration 0006 crm_interactions, 4 admin-gated routes, drawer Timeline card with
+per-event notes + planned-touch semantics) + drawer-site-slot (W3 mount) + the
+report-018 §3 non-admin blank-gate crash FIXED. BPA research of record: report 030 §2.
+Gates: check 79 clean · lint clean · test-worker 96/96 · test-models 55/55 ·
+build-web green. NOT deployed (CEO merge order; D1 0006 remote pending). Report:
+reports/030_priya_fd93012.md · context §32.
