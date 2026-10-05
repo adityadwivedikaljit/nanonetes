@@ -12,7 +12,7 @@ import worker from "../src/worker.ts";
 import { mintSession } from "../src/session.ts";
 import type { D1Database, KVNamespace, Env } from "../src/env.ts";
 
-const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql", "0003_workspace.sql", "0004_profile_fields.sql", "0005_crm_edits.sql"].map((f) =>
+const MIGRATIONS = ["0001_init.sql", "0002_form_links.sql", "0003_workspace.sql", "0004_profile_fields.sql", "0005_crm_edits.sql", "0006_crm_interactions.sql"].map((f) =>
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "migrations", f), "utf8")
 );
 

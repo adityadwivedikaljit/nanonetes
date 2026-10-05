@@ -28,11 +28,16 @@
 // deno-lint-ignore-file no-window no-window-prefix
 
 import {
+  interactionFromRaw,
+  INTERACTION_PLATFORMS,
+  INTERACTION_PLATFORM_LABELS,
   isLeadStage,
   isObj,
   leadFromRaw,
   LEAD_PRIORITIES,
   LEAD_STAGE_RANK,
+  type Interaction,
+  type InteractionPlatform,
   type LeadPriority,
   type LeadStage,
 } from "../../../shared/mod.ts";
@@ -231,6 +236,13 @@ const state = {
   selected: "",              // drawer lead id
   admin: false,
 };
+// ---- W1 multi-select (Notion/GitHub-Projects model) -----------------------
+// plain click = select this row alone · Ctrl/Cmd+click = toggle · Shift+click =
+// range from the anchor. The bar offers bulk stage/priority/export/delete.
+const sel = new Set<string>();
+let selAnchor: string | null = null;
+// ---- W2 interaction timeline cache ----------------------------------------
+const interactions = new Map<string, Interaction[]>();
 type Patch = Record<string, unknown>;
 type OutboxItem = { id: string; patch: Patch };
 type Timer = ReturnType<typeof setTimeout> | 0;
@@ -443,14 +455,15 @@ async function load(): Promise<void> {
     return;
   }
   if (!me.isAdmin) {
-    // VERBATIM-COMPAT (behavior-faithful oddity): the original scoped `panel`
-    // inside the signed-out branch above, so this branch ALWAYS threw
-    // ReferenceError("panel is not defined") before the note below could
-    // render — a signed-in non-admin has always seen a silent, blank gate.
-    // Preserved crash-for-crash; changing it (showing the administrator note)
-    // is Priya's call, not the port's.
-    throw new ReferenceError("panel is not defined");
-    // say("This account does not carry the administrator claim — the CRM stays closed, server-side.");
+    // Product decision (Priya, 2026-10-05 — closes the crash-for-crash flag in
+    // report 018 §3): a signed-in non-admin sees the refusal wall. The original
+    // threw ReferenceError("panel is not defined") here, leaving non-admins a
+    // silent blank gate; the port preserved that byte-for-byte until now.
+    delete document.body.dataset.crmOpen;
+    const panel = document.getElementById("auth-panel");
+    if (panel) panel.hidden = true;
+    say("This account does not carry the administrator claim — the CRM stays closed, server-side.");
+    return;
   }
 
   state.admin = true;
@@ -1070,6 +1083,9 @@ function renderTable(): void {
       td.addEventListener("dblclick", () => { cursor = { id: l.id, colId: c.id }; openCellEditor(l, c); });
       tr.appendChild(td);
     }
+    // W1 selection: plain click selects alone, Ctrl/Cmd toggles, Shift ranges.
+    tr.classList.toggle("is-selected", sel.has(l.id));
+    tr.addEventListener("click", (e) => selectClick(l.id, e.ctrlKey || e.metaKey, e.shiftKey));
     frag.appendChild(tr);
   }
   body.appendChild(frag);
@@ -1295,7 +1311,10 @@ document.addEventListener("keydown", (e) => {
         }
       }
   }
-  if (e.key === "Escape" && state.selected) closeDrawer();
+  if (e.key === "Escape") {
+    if (sel.size > 0) { clearSelection(); return; }
+    if (state.selected) closeDrawer();
+  }
 });
 
 // ---- columns panel ---------------------------------------------------------------
@@ -1477,6 +1496,282 @@ const DRAWER_FIELDS: ReadonlyArray<readonly [string, string, "text" | "number" |
   ["lastContact", "Last contact", "date"],
 ];
 
+// ---- W1 selection engine + bar ---------------------------------------------
+function selectClick(id: string, additive: boolean, rangeMode: boolean): void {
+  if (rangeMode && selAnchor) {
+    const rows = rowsSlice().map((l) => l.id);
+    const a = rows.indexOf(selAnchor), b = rows.indexOf(id);
+    if (a >= 0 && b >= 0) {
+      sel.clear();
+      for (let i = Math.min(a, b); i <= Math.max(a, b); i++) sel.add(rows[i]!);
+    } else sel.add(id);
+  } else if (additive) {
+    if (sel.has(id)) sel.delete(id); else sel.add(id);
+    selAnchor = id;
+  } else {
+    sel.clear();
+    sel.add(id);
+    selAnchor = id;
+  }
+  updateSelectionUI();
+}
+
+function updateSelectionUI(): void {
+  // prune ids that no longer exist (bulk delete, recompile)
+  for (const id of [...sel]) if (!state.leads.has(id)) sel.delete(id);
+  document.querySelectorAll("#crm-body tr").forEach((tr) => {
+    tr.classList.toggle("is-selected", sel.has((tr as HTMLElement).dataset.id || ""));
+  });
+  let bar = document.getElementById("sel-bar");
+  if (sel.size === 0) { bar?.remove(); return; }
+  if (!bar) {
+    bar = el("div", "sel-bar");
+    bar.id = "sel-bar";
+    bar.setAttribute("role", "toolbar");
+    bar.setAttribute("aria-label", "Bulk actions");
+    document.body.appendChild(bar);
+  }
+  bar.replaceChildren(el("strong", "", String(sel.size)), el("span", "", "selected"));
+
+  const stageBtn = el("button", "selb");
+  stageBtn.type = "button";
+  stageBtn.textContent = "Stage →";
+  stageBtn.addEventListener("click", () => openMenu(stageBtn, STAGES, "", "Set stage for " + sel.size, (v) => bulkEdit({ stage: v })));
+  const priBtn = el("button", "selb");
+  priBtn.type = "button";
+  priBtn.textContent = "Priority →";
+  priBtn.addEventListener("click", () => openMenu(priBtn, PRIORITIES, "", "Set priority for " + sel.size, (v) => bulkEdit({ priority: v })));
+  const exp = el("button", "selb", "Export");
+  exp.type = "button";
+  exp.addEventListener("click", exportSelected);
+  const del = el("button", "selb selb-danger", "Delete");
+  del.type = "button";
+  del.addEventListener("click", async () => {
+    const ok = await confirmAsk("Delete " + sel.size + " leads?!", "Each disappears from the CRM (seed copies return on recompile only if they exist there).");
+    if (!ok) return;
+    let n = 0;
+    for (const id of [...sel]) {
+      try {
+        const r = await fetch(HOST + "/api/admin/crm/leads/" + encodeURIComponent(id), { method: "DELETE", credentials: "include" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        state.leads.delete(id);
+        sel.delete(id);
+        n++;
+      } catch (e) { toast("Delete failed for one lead: " + (e as Error).message, true); }
+    }
+    cacheWrite();
+    updateSelectionUI();
+    renderAll();
+    toast(n + " leads deleted.");
+  });
+  const clear = el("button", "selb selb-clear");
+  clear.type = "button";
+  clear.setAttribute("aria-label", "Clear selection");
+  clear.innerHTML = IC.x(13);
+  clear.addEventListener("click", clearSelection);
+  bar.append(stageBtn, priBtn, exp, del, clear);
+}
+
+function clearSelection(): void {
+  sel.clear();
+  selAnchor = null;
+  updateSelectionUI();
+}
+
+function bulkEdit(patch: { stage?: string; priority?: string }): void {
+  for (const id of sel) editLead(id, patch);
+  toast(sel.size + " leads updated.");
+}
+
+function exportSelected(): void {
+  const rows = visibleLeads().filter((l) => sel.has(l.id));
+  const cols = ["name", "business", "profession", "city", "phone", "instagram", "website", "linkedin", "practo", "email", "facebook", "rating", "digitalGap", "pitch", "stage", "priority", "value", "nextFollowUp", "lastContact", "notes", "source"];
+  const q = (v: unknown) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const lines = [cols.map(q).join(",")];
+  for (const l of rows) lines.push(cols.map((c) => q((l as unknown as Record<string, unknown>)[c])).join(","));
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nanonetes-selection-" + todayISO() + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast(rows.length + " selected leads exported.");
+}
+
+// ---- W2 interaction timeline ----------------------------------------------
+type InteractionRow = Interaction;
+
+const PLATFORM_GLYPH: Record<InteractionPlatform, (s: number) => string> = {
+  whatsapp: IC.wa, call: IC.tel, instagram: IC.ig, linkedin: IC.ln,
+  practo: IC.practo, email: IC.mail, meet: (s) =>
+    `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>`,
+  inperson: IC.maps, other: IC.globe,
+};
+
+async function loadInteractions(leadId: string): Promise<void> {
+  try {
+    const r = await fetch(HOST + "/api/admin/crm/leads/" + encodeURIComponent(leadId) + "/interactions", { credentials: "include" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = (await r.json()) as { interactions: unknown[] };
+    interactions.set(leadId, j.interactions.map((x) => interactionFromRaw(x)));
+  } catch {
+    interactions.set(leadId, []); // an empty timeline beats a broken drawer
+  }
+}
+
+function renderTimeline(body: HTMLElement, lead: LeadRow): void {
+  const rows = interactions.get(lead.id) ?? [];
+  body.replaceChildren();
+  if (!rows.length) {
+    body.appendChild(el("div", "tl-empty", "No touches logged yet. The first one is usually the pitch."));
+    return;
+  }
+  for (const it of rows) {
+    const item = el("div", "tl-item" + (it.done ? "" : " tl-planned"));
+    const top = el("div", "tl-top");
+    const glyph = el("span", "tl-glyph tl-p-" + it.platform);
+    glyph.innerHTML = (PLATFORM_GLYPH[it.platform] ?? IC.globe)(13);
+    top.appendChild(glyph);
+    top.appendChild(el("span", "tl-platform", INTERACTION_PLATFORM_LABELS[it.platform] ?? it.platform));
+    top.appendChild(el("span", "tl-dir", it.direction === "in" ? "← they wrote" : "→ we reached out"));
+    top.appendChild(el("span", "tl-date", fmtDate(it.occurredAt)));
+    const done = el("input", "tl-done");
+    done.type = "checkbox";
+    done.checked = it.done;
+    done.title = it.done ? "Happened" : "Planned — tick when it happens";
+    done.addEventListener("change", () => void patchInteraction(lead.id, it.id, { done: done.checked }));
+    top.appendChild(done);
+    item.appendChild(top);
+    if (it.subject) item.appendChild(el("div", "tl-subject", it.subject));
+    const notes = el("div", "tl-notes" + (it.notes ? "" : " empty"), it.notes || "no notes");
+    notes.title = "Click to edit notes";
+    notes.addEventListener("click", () => {
+      if (item.querySelector("textarea")) return;
+      const ta = el("textarea", "tl-notes-edit");
+      ta.rows = 2;
+      ta.value = it.notes;
+      notes.replaceWith(ta);
+      ta.focus();
+      const commit = (keep: boolean): void => {
+        const v = ta.value.trim();
+        if (!keep || v === it.notes) { renderTimeline(body, lead); return; }
+        void patchInteraction(lead.id, it.id, { notes: v });
+      };
+      ta.addEventListener("blur", () => commit(true));
+      ta.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) commit(true); if (ev.key === "Escape") commit(false); });
+    });
+    item.appendChild(notes);
+    const del = el("button", "tl-del");
+    del.type = "button";
+    del.title = "Delete this touch";
+    del.setAttribute("aria-label", "Delete interaction");
+    del.innerHTML = IC.x(11);
+    del.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const ok = await confirmAsk("Delete this touch?", "The " + (INTERACTION_PLATFORM_LABELS[it.platform] ?? it.platform) + " entry and its notes disappear for good.");
+      if (!ok) return;
+      try {
+        const r = await fetch(HOST + "/api/admin/crm/interactions/" + encodeURIComponent(it.id), { method: "DELETE", credentials: "include" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const rows2 = interactions.get(lead.id) ?? [];
+        interactions.set(lead.id, rows2.filter((x) => x.id !== it.id));
+        renderTimeline(body, lead);
+      } catch (err) { toast("Delete failed: " + (err as Error).message, true); }
+    });
+    item.appendChild(del);
+    body.appendChild(item);
+  }
+}
+
+function buildInteractionForm(lead: LeadRow, onSaved: () => void): HTMLElement {
+  const form = el("form", "tl-form");
+  const sel = el("select", "tlf-platform");
+  sel.setAttribute("aria-label", "Platform");
+  for (const p of INTERACTION_PLATFORMS) {
+    const o = el("option", "", INTERACTION_PLATFORM_LABELS[p]);
+    o.value = p;
+    if (p === "whatsapp") o.selected = true;
+    sel.appendChild(o);
+  }
+  const dir = el("select", "tlf-dir");
+  dir.setAttribute("aria-label", "Direction");
+  for (const [v, label] of [["out", "We reached out"], ["in", "They contacted us"]] as const) {
+    const o = el("option", "", label);
+    o.value = v;
+    dir.appendChild(o);
+  }
+  const date = el("input", "tlf-date") as HTMLInputElement;
+  date.type = "date";
+  date.value = todayISO();
+  const subject = el("input", "tlf-subject") as HTMLInputElement;
+  subject.placeholder = "Subject — e.g. M1 sent, price call…";
+  subject.maxLength = 140;
+  const notes = el("textarea", "tlf-notes");
+  notes.rows = 2;
+  notes.placeholder = "Notes for THIS touch — what was said, what happens next…";
+  const err = el("output", "tlf-error");
+  const save = el("button", "tlf-save", "Log it");
+  save.type = "submit";
+  const cancel = el("button", "tlf-cancel", "Cancel");
+  cancel.type = "button";
+  const rowA = el("div", "tlf-row");
+  rowA.append(sel, dir, date);
+  const rowB = el("div", "tlf-row");
+  rowB.append(subject);
+  form.append(rowA, rowB, notes, err, save, cancel);
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    err.textContent = "";
+    save.disabled = true;
+    try {
+      const r = await fetch(HOST + "/api/admin/crm/leads/" + encodeURIComponent(lead.id) + "/interactions", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          platform: sel.value,
+          direction: dir.value,
+          subject: subject.value.trim(),
+          notes: notes.value.trim(),
+          occurredAt: date.value || todayISO(),
+          done: true,
+        }),
+      });
+      if (!r.ok) {
+        const j = (await r.json().catch(() => ({}))) as { error?: { message?: string } };
+        throw new Error(j.error?.message || "HTTP " + r.status);
+      }
+      const row = interactionFromRaw(await r.json());
+      const list = interactions.get(lead.id) ?? [];
+      list.unshift(row);
+      interactions.set(lead.id, list);
+      onSaved();
+    } catch (e) { err.textContent = (e as Error).message; }
+    finally { save.disabled = false; }
+  });
+  cancel.addEventListener("click", () => form.remove());
+  return form;
+}
+
+async function patchInteraction(leadId: string, id: string, patch: { done?: boolean; notes?: string }): Promise<void> {
+  try {
+    const r = await fetch(HOST + "/api/admin/crm/interactions/" + encodeURIComponent(id), {
+      method: "PATCH",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(patch),
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const row = interactionFromRaw(await r.json());
+    const list = interactions.get(leadId) ?? [];
+    interactions.set(leadId, list.map((x) => (x.id === id ? row : x)));
+    const body = document.getElementById("drawer-timeline")?.querySelector(".tl-body");
+    const lead = state.leads.get(leadId);
+    if (body && lead) renderTimeline(body as HTMLElement, lead);
+  } catch (e) { toast("Save failed: " + (e as Error).message, true); }
+}
+
 function openDrawer(id: string): void {
   state.selected = id;
   const lead = state.leads.get(id);
@@ -1549,6 +1844,40 @@ function fillDrawer(lead: LeadRow, soft: boolean): void {
   const mq = [lead.business || lead.name, lead.city].filter(Boolean).join(" ");
   if (mq) qa("", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mq), IC.maps, "Maps");
   d.appendChild(quick);
+
+  // ---- W3 mount point: drawer site-editing (Ishita sections / Diya features /
+  // Nisha embeds) mounts its SAVE-gated cards HERE, below quick actions and
+  // above the record fields. Lead fields autosave; site changes are
+  // SAVE-button-gated — the two semantics must never share a state path.
+  const siteSlot = el("div", "drawer-site-slot");
+  siteSlot.id = "drawer-site-slot";
+  d.appendChild(siteSlot);
+
+  // ---- W2 timeline: every touch, with its own notes -----------------------
+  const tl = el("div", "d-timeline");
+  tl.id = "drawer-timeline";
+  const tlHead = el("div", "tl-head");
+  tlHead.append(el("h3", "", "Timeline"));
+  const logBtn = el("button", "tl-add", "+ Log touch");
+  logBtn.type = "button";
+  tlHead.appendChild(logBtn);
+  tl.appendChild(tlHead);
+  const tlBody = el("div", "tl-body");
+  tlBody.appendChild(el("div", "tl-loading", "Loading…"));
+  tl.appendChild(tlBody);
+  d.appendChild(tl);
+  logBtn.addEventListener("click", () => {
+    const existing = tl.querySelector(".tl-form");
+    if (existing) { existing.remove(); return; }
+    const form = buildInteractionForm(lead, () => renderTimeline(tlBody, lead));
+    tl.insertBefore(form, tlBody);
+    (form.querySelector("select") as HTMLSelectElement | null)?.focus();
+  });
+  void loadInteractions(lead.id).then(() => {
+    // only render into the timeline that is still on screen (drawer may have
+    // moved to another lead while the fetch was in flight)
+    if (state.selected === lead.id) renderTimeline(tlBody, lead);
+  });
 
   const fields = el("div", "dfields");
   const commit = (input: HTMLInputElement | HTMLTextAreaElement, field: string, type: "text" | "number" | "date"): void => {

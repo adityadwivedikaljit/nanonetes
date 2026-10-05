@@ -31,6 +31,13 @@ export function leadId(x: unknown): LeadId {
   return branded(LEAD_ID, x) as LeadId;
 }
 
+/** CRM interaction id — `I` + 12 hex (worker.ts POST /api/admin/crm/interactions). */
+export type InteractionId = Brand<string, "InteractionId">;
+const INTERACTION_ID: BrandSpec = { pattern: /^I[A-Za-z0-9]{4,16}$/, what: "interaction id" };
+export function interactionId(x: unknown): InteractionId {
+  return branded(INTERACTION_ID, x) as InteractionId;
+}
+
 /** Capability token — 22 chars base64url, 128 bits (db.js mintShareToken). */
 export type CapabilityToken = Brand<string, "CapabilityToken">;
 const TOKEN: BrandSpec = { pattern: /^[A-Za-z0-9_-]{22}$/, what: "capability token" };

@@ -41,6 +41,7 @@ import {
   isoDate,
   email as emailSchema,
   enumOf,
+  bool,
   object,
   required,
   optional,
@@ -64,6 +65,11 @@ import {
   revokeImpersonation,
 } from "./session.ts";
 import { CRM_LEADS } from "./data/leads-crm.js";
+import {
+  INTERACTION_PLATFORMS,
+  INTERACTION_DIRECTIONS,
+  interactionFromRaw,
+} from "../../../shared/models/interaction.ts";
 import { seedBots } from "./seed.ts";
 import * as db from "./db.ts";
 import type { UserRow } from "./db.ts";
@@ -950,6 +956,121 @@ router.del("/api/admin/crm/leads/:id", async (ctx) => {
      VALUES (?1, '{}', 1, ?2, ?3, ?3)
      ON CONFLICT(id) DO UPDATE SET deleted = 1, updated_by = ?2, updated_at = ?3`
   ).bind(id, auth(ctx).user?.id || "admin", now).run();
+  return Response.json({ ok: true, id, deleted: true });
+});
+
+// ---- CRM interactions (W2, brief 016): per-event touchpoints -------------
+// One row = one touchpoint with a lead (WhatsApp/call/IG/meeting/…) with its
+// own notes. First-class D1 records — the seed never contains interactions,
+// so DELETE is a hard delete (the crm_edits tombstone law does not apply).
+// Shape authority: shared/models/interaction.ts (parsed on the way out, so
+// worker and web cannot drift).
+const InteractionCreateSchema = object({
+  platform: required(enumOf(...INTERACTION_PLATFORMS)),
+  direction: optional(enumOf(...INTERACTION_DIRECTIONS)),
+  subject: optional(string({ max: 140 })),
+  notes: optional(string({ max: 4000 })),
+  occurredAt: optional(string({ max: 10, pattern: /^\d{4}-\d{2}-\d{2}$/ })),
+  done: optional(bool()),
+});
+const InteractionPatchSchema = object({
+  platform: optional(enumOf(...INTERACTION_PLATFORMS)),
+  direction: optional(enumOf(...INTERACTION_DIRECTIONS)),
+  subject: optional(string({ max: 140 })),
+  notes: optional(string({ max: 4000 })),
+  occurredAt: optional(string({ max: 10, pattern: /^\d{4}-\d{2}-\d{2}$/ })),
+  done: optional(bool()),
+});
+
+function interactionRowJson(row: Record<string, unknown>) {
+  return interactionFromRaw({
+    id: row.id,
+    leadId: row.lead_id,
+    platform: row.platform,
+    direction: row.direction,
+    subject: row.subject,
+    notes: row.notes,
+    occurredAt: row.occurred_at,
+    done: row.done === 1 || row.done === true, // D1 INTEGER → boolean at the row→model edge
+    createdBy: row.created_by,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  });
+}
+
+// Timeline for one lead — newest touch first.
+router.get("/api/admin/crm/leads/:id/interactions", async (ctx) => {
+  requireAdmin(ctx);
+  const leadId = param(ctx, "id");
+  const { results } = await ctx.env.DB.prepare(
+    "SELECT * FROM crm_interactions WHERE lead_id = ?1 ORDER BY occurred_at DESC, created_at DESC LIMIT 500"
+  ).bind(leadId).all<Record<string, unknown>>();
+  return Response.json({ interactions: (results ?? []).map(interactionRowJson) });
+});
+
+// Log a touch. The lead must exist (seed, overlay-merged, or CRM-native).
+router.post("/api/admin/crm/leads/:id/interactions", async (ctx) => {
+  requireAdmin(ctx);
+  const leadId = param(ctx, "id");
+  if (!(await crmKnown(ctx, leadId))) throw notFound("No such lead.");
+  const r = validate(InteractionCreateSchema, ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const v = definedOnly(r.value as Record<string, unknown>);
+  const id = "I" + crypto.randomUUID().replaceAll("-", "").slice(0, 12);
+  const now = Math.floor(Date.now() / 1000);
+  await ctx.env.DB.prepare(
+    `INSERT INTO crm_interactions (id, lead_id, platform, direction, subject, notes, occurred_at, done, created_by, created_at, updated_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?10)`
+  ).bind(
+    id,
+    leadId,
+    v["platform"],
+    v["direction"] ?? "out",
+    v["subject"] ?? "",
+    v["notes"] ?? "",
+    v["occurredAt"] ?? new Date().toISOString().slice(0, 10),
+    v["done"] === false ? 0 : 1,
+    auth(ctx).user?.id || "admin",
+    now,
+  ).run();
+  const row = await ctx.env.DB.prepare("SELECT * FROM crm_interactions WHERE id = ?1").bind(id).first<Record<string, unknown>>();
+  if (!row) throw notFound("Interaction vanished after insert.");
+  return Response.json(interactionRowJson(row), { status: 201 });
+});
+
+// Edit a touch (notes corrections, marking a planned call done, …).
+router.patch("/api/admin/crm/interactions/:id", async (ctx) => {
+  requireAdmin(ctx);
+  const id = param(ctx, "id");
+  const r = validate(InteractionPatchSchema, ctx.body);
+  if (!r.ok) throw validationFailed(r.issues);
+  const patch = definedOnly(r.value as Record<string, unknown>);
+  if (Object.keys(patch).length === 0) throw badRequest("Empty patch.");
+  const prev = await ctx.env.DB.prepare("SELECT * FROM crm_interactions WHERE id = ?1").bind(id).first<Record<string, unknown>>();
+  if (!prev) throw notFound("No such interaction.");
+  const now = Math.floor(Date.now() / 1000);
+  const cols: string[] = [];
+  const vals: unknown[] = [];
+  for (const [k, v] of Object.entries(patch)) {
+    const col = k === "occurredAt" ? "occurred_at" : k;
+    cols.push(`${col} = ?`);
+    vals.push(k === "done" ? (v === false ? 0 : 1) : v);
+  }
+  cols.push("updated_at = ?");
+  vals.push(now, id);
+  await ctx.env.DB.prepare(`UPDATE crm_interactions SET ${cols.join(", ")} WHERE id = ?`).bind(...vals).run();
+  const row = await ctx.env.DB.prepare("SELECT * FROM crm_interactions WHERE id = ?1").bind(id).first<Record<string, unknown>>();
+  if (!row) throw notFound("No such interaction.");
+  return Response.json(interactionRowJson(row));
+});
+
+// Remove a touch (hard delete — interactions are not seed overlays).
+router.del("/api/admin/crm/interactions/:id", async (ctx) => {
+  requireAdmin(ctx);
+  const id = param(ctx, "id");
+  const prev = await ctx.env.DB.prepare("SELECT id FROM crm_interactions WHERE id = ?1").bind(id).first();
+  if (!prev) throw notFound("No such interaction.");
+  await ctx.env.DB.prepare("DELETE FROM crm_interactions WHERE id = ?1").bind(id).run();
   return Response.json({ ok: true, id, deleted: true });
 });
 
