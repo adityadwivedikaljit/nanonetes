@@ -99,6 +99,7 @@ function copyTree(from: string, to: string): void {
   for (const e of readdirSync(from, { withFileTypes: true })) {
     const a = join(from, e.name);
     const b = join(to, e.name);
+    if (e.name === "instagram") continue; // lead-intel stays internal — never staged
     if (e.isDirectory()) copyTree(a, b);
     else writeFileSync(b, readFileSync(a));
   }

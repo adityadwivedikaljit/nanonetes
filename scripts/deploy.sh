@@ -51,6 +51,8 @@ STAGE=/tmp/nanonetes-stage
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 cp -r public "$STAGE/public"
+# Lead-intel dirs (instagram/) are internal — stripped from staging, never deployed.
+find "$STAGE/public" -depth -type d -name instagram -exec rm -rf {} +
 cp -r roster "$STAGE/roster"
 grep -rl "@@V@@" "$STAGE/public" | xargs sed -i "s/@@V@@/$STAMP/g"
 

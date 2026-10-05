@@ -13,18 +13,17 @@ const pascal = (s: string): string =>
   s.replace(/[^A-Za-z0-9]+/g, " ").trim().split(/\s+/)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 
-// region id → generated class name (mirrors gen-mindlink-classes.ts)
+// region id → generated class name (via the shared naming module — charter §1)
+import { standardName, baseKey, pascal, MERGES } from "./gen-mindlink-naming.ts";
 const idToClass = new Map<string, string>();
-const used = new Set<string>();
+const sideWord = (s: string) => s === "L" ? "Left" : s === "R" ? "Right" : "Mid";
 for (const r of data.regions) {
-  let base = pascal(r.name.replace(/^BA\s*\d+(?:[-–—/]\d+)*\s*[-–—]?\s*/i, ""));
-  if (base.length < 3) base = pascal(r.abbr) + "Region";
-  const tag = r.side === "L" ? "L" : r.side === "R" ? "R" : "M";
-  let cls = base + tag;
-  let tries = 0;
-  while (used.has(cls)) cls = base + tag + "V" + (tries++);
-  used.add(cls);
-  idToClass.set(r.id, cls);
+  if (MERGES[r.id]) continue; // merged rows live on the canonical class
+  const std = standardName(r.id, r.name);
+  idToClass.set(r.id, pascal(baseKey(r.id, std)) + sideWord(r.side));
+}
+for (const [mergedId, m] of Object.entries(MERGES)) {
+  if (!idToClass.has(mergedId) && idToClass.has(m.into)) idToClass.set(mergedId, idToClass.get(m.into)!);
 }
 const idOf = (abbr: string, side: string): string => {
   const r = data.regions.find((x) => x.abbr === abbr && x.side === side);
@@ -75,6 +74,34 @@ const NETWORKS: Array<{ key: string; name: string; cite: string; ids: string[] }
     key: "salience", name: "Salience network",
     cite: "Menon & Uddin, Brain Struct Funct 2010 — anterior cingulate + fronto-insula",
     ids: ["ins-l", "ba24-m"],
+  },
+  // ── Yeo 2011 seven-network completion (Wave D): the five remaining intrinsic
+  // networks. Membership is a CURATED coarse mapping of Yeo's network
+  // characterizations onto our Mai-derived region classes — each cite states it.
+  {
+    key: "visual", name: "Visual network",
+    cite: "Yeo 2011, J Neurophysiol (held full text) — occipital visual cortex; coarse Mai-mapping",
+    ids: ["ba17-m", "ba18-m", "cun-m", "lgg-m", "sog-l", "mog-l", "iog-l", "ocp-m", "fug-l"],
+  },
+  {
+    key: "somatomotor", name: "Somatomotor network",
+    cite: "Yeo 2011 (held full text) — central band of motor/sensory cortex; coarse Mai-mapping",
+    ids: ["prg-l", "pog-l", "pcl-m", "sma-m", "ba6-l"],
+  },
+  {
+    key: "dorsalattention", name: "Dorsal attention network",
+    cite: "Yeo 2011 (held full text) — intraparietal + frontal eye field; coarse Mai-mapping",
+    ids: ["ips-l", "spl-l", "ba8-l"],
+  },
+  {
+    key: "ventralattention", name: "Ventral attention network",
+    cite: "Yeo 2011 (held full text) — TPJ + ventral frontal cortex; coarse Mai-mapping",
+    ids: ["smg-l", "ifgtr-l"],
+  },
+  {
+    key: "limbicnetwork", name: "Limbic network",
+    cite: "Yeo 2011 (held full text) — amygdala/hippocampus/parahippocampal/orbitofrontal ring; coarse Mai-mapping",
+    ids: ["amg-l", "hi-l", "phg-l", "ec-l", "ofg-l"],
   },
 ];
 

@@ -2,41 +2,41 @@
 // CURATED + CITED membership over MindLink region classes — systems
 // neuroanatomy per Mai 4th ed. + standard references in each cite.
 import { FunctionalSystem } from "./core.ts";
-import { AuditoryCoreBeltL, CuneusM, InferiorOccipitalGyrusL, LingualGyrusM, MiddleOccipitalGyrusL, OccipitalPoleM, OlfactoryBulbTractL, OlfactorySulcusL, ParacentralLobuleM, PostcentralGyrusL, PrecentralGyrusFaceTongueRegionR, PrecentralGyrusL, PremotorSMAL, PrimaryMotorR, PrimarySomatosensoryR, PrimaryVisualV1M, SuperiorOccipitalGyrusL, SuperiorTemporalGyrusL, SupplementaryMotorAreaM, TransverseTemporalGyrusHeschlL, VisualAssociationM } from "./regions.generated.ts";
+import { AuditoryCortexLeft, CuneusMid, InferiorOccipitalGyrusLeft, LingualGyrusMid, MiddleOccipitalGyrusLeft, OccipitalPoleMid, OlfactoryBulbAndTractLeft, OlfactorySulcusLeft, ParacentralLobuleMid, PostcentralGyrusLeft, PrecentralGyrusLeft, PrecentralGyrusRight, PremotorCortexLeft, PrimaryMotorCortexRight, PrimarySomatosensoryCortexRight, PrimaryVisualCortexMid, SuperiorOccipitalGyrusLeft, SuperiorTemporalGyrusLeft, SupplementaryMotorAreaMid, TransverseTemporalGyrusLeft, VisualAssociationCortexMid } from "./regions.generated.ts";
 
 export class AuditorySystem extends FunctionalSystem {
   readonly id = "system-auditory";
   readonly name = "Auditory system";
   readonly cite = "Heschl's gyri (BA41/42 core-belt) + superior temporal plane — Mai 4th ed.; Kandel, Principles of Neural Science";
-  readonly members = [TransverseTemporalGyrusHeschlL, AuditoryCoreBeltL, SuperiorTemporalGyrusL];
+  readonly members = [TransverseTemporalGyrusLeft, AuditoryCortexLeft, SuperiorTemporalGyrusLeft];
 }
 
 export class VisualSystem extends FunctionalSystem {
   readonly id = "system-visual";
   readonly name = "Visual system";
   readonly cite = "BA17 primary + BA18/19 association, cuneus, lingual, occipital gyri — Mai 4th ed.";
-  readonly members = [PrimaryVisualV1M, VisualAssociationM, CuneusM, LingualGyrusM, OccipitalPoleM, SuperiorOccipitalGyrusL, MiddleOccipitalGyrusL, InferiorOccipitalGyrusL];
+  readonly members = [PrimaryVisualCortexMid, VisualAssociationCortexMid, CuneusMid, LingualGyrusMid, OccipitalPoleMid, SuperiorOccipitalGyrusLeft, MiddleOccipitalGyrusLeft, InferiorOccipitalGyrusLeft];
 }
 
 export class SomatosensorySystem extends FunctionalSystem {
   readonly id = "system-somatosensory";
   readonly name = "Somatosensory system";
   readonly cite = "postcentral gyrus (BA1/2/3) + paracentral lobule — Mai 4th ed.";
-  readonly members = [PrimarySomatosensoryR, PostcentralGyrusL, ParacentralLobuleM];
+  readonly members = [PrimarySomatosensoryCortexRight, PostcentralGyrusLeft, ParacentralLobuleMid];
 }
 
 export class MotorSystem extends FunctionalSystem {
   readonly id = "system-motor";
   readonly name = "Motor system";
   readonly cite = "precentral gyrus (BA4), premotor (BA6), SMA, paracentral lobule — Mai 4th ed.";
-  readonly members = [PrimaryMotorR, PremotorSMAL, PrecentralGyrusL, PrecentralGyrusFaceTongueRegionR, SupplementaryMotorAreaM, ParacentralLobuleM];
+  readonly members = [PrimaryMotorCortexRight, PremotorCortexLeft, PrecentralGyrusLeft, PrecentralGyrusRight, SupplementaryMotorAreaMid, ParacentralLobuleMid];
 }
 
 export class OlfactorySystem extends FunctionalSystem {
   readonly id = "system-olfactory";
   readonly name = "Olfactory system";
   readonly cite = "olfactory bulb/tract + olfactory sulcus — Mai 4th ed.";
-  readonly members = [OlfactoryBulbTractL, OlfactorySulcusL];
+  readonly members = [OlfactoryBulbAndTractLeft, OlfactorySulcusLeft];
 }
 
 export const SYSTEMS: readonly FunctionalSystem[] = [

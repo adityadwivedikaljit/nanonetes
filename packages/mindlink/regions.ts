@@ -10,16 +10,7 @@
 // Every paper citation resolves to full text held in resources/papers/.
 // Chapter citations (Gazzaniga 4th ed.) are verified against the held PDF's
 // table of contents.
-import {
-  InsularCortexLInstance,
-  SuperiorFrontalGyrusLInstance,
-  MiddleFrontalGyrusLInstance,
-  PrecentralGyrusLInstance,
-  PostcentralGyrusLInstance,
-  SuperiorTemporalGyrusLInstance,
-  InferiorTemporalGyrusLInstance,
-  PrecuneusMInstance,
-} from "./regions.generated.ts";
+import { InferiorTemporalGyrus, InsularCortex, MiddleFrontalGyrus, PostcentralGyrus, PrecentralGyrus, Precuneus, SuperiorFrontalGyrus, SuperiorTemporalGyrus } from "./regions.generated.ts";
 import { SOURCES, maiLocator } from "./sources.ts";
 export { maiLocator };
 import type { DescriptionSet } from "./descriptions.ts";
@@ -37,7 +28,7 @@ export interface RegionRecord {
 
 // ── Insula — fully authored exemplar (the schema's proof of shape) ──
 const insulaRecord: RegionRecord = {
-  instance: InsularCortexLInstance,
+  instance: InsularCortex.left,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -63,7 +54,7 @@ const insulaRecord: RegionRecord = {
 // paper claims verified sentence-level against the held full texts.
 
 const superiorFrontalRecord: RegionRecord = {
-  instance: SuperiorFrontalGyrusLInstance,
+  instance: SuperiorFrontalGyrus.left,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -82,7 +73,7 @@ const superiorFrontalRecord: RegionRecord = {
 };
 
 const middleFrontalRecord: RegionRecord = {
-  instance: MiddleFrontalGyrusLInstance,
+  instance: MiddleFrontalGyrus.left,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -98,7 +89,7 @@ const middleFrontalRecord: RegionRecord = {
 };
 
 const precentralRecord: RegionRecord = {
-  instance: PrecentralGyrusLInstance,
+  instance: PrecentralGyrus.left,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -117,7 +108,7 @@ const precentralRecord: RegionRecord = {
 };
 
 const postcentralRecord: RegionRecord = {
-  instance: PostcentralGyrusLInstance,
+  instance: PostcentralGyrus.left,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -136,7 +127,7 @@ const postcentralRecord: RegionRecord = {
 };
 
 const superiorTemporalRecord: RegionRecord = {
-  instance: SuperiorTemporalGyrusLInstance,
+  instance: SuperiorTemporalGyrus.left,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -152,7 +143,7 @@ const superiorTemporalRecord: RegionRecord = {
 };
 
 const inferiorTemporalRecord: RegionRecord = {
-  instance: InferiorTemporalGyrusLInstance,
+  instance: InferiorTemporalGyrus.left,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -171,7 +162,7 @@ const inferiorTemporalRecord: RegionRecord = {
 };
 
 const precuneusRecord: RegionRecord = {
-  instance: PrecuneusMInstance,
+  instance: Precuneus,
   descriptions: {
     anatomical: {
       kind: "anatomical",
@@ -190,15 +181,15 @@ const precuneusRecord: RegionRecord = {
 };
 
 // ── the registry — Wave A aggregation (brief 025) ──
-import { frontalRecords } from "./records/frontal.ts";
-import { parietalRecords } from "./records/parietal.ts";
-import { temporalRecords } from "./records/temporal.ts";
-import { occipitalRecords } from "./records/occipital.ts";
-import { limbicRecords } from "./records/limbic.ts";
-import { deepRecords } from "./records/deep.ts";
-import { ventricularBrainstemRecords } from "./records/ventricular-brainstem.ts";
-import { cerebellumRecords } from "./records/cerebellum.ts";
-import { brodmannRecords } from "./records/brodmann.ts";
+import { frontalRecords } from "./records/regions-frontal.ts";
+import { parietalRecords } from "./records/regions-parietal.ts";
+import { temporalRecords } from "./records/regions-temporal.ts";
+import { occipitalRecords } from "./records/regions-occipital.ts";
+import { limbicRecords } from "./records/regions-limbic.ts";
+import { deepRecords } from "./records/regions-deep.ts";
+import { ventricularBrainstemRecords } from "./records/regions-brainstem.ts";
+import { cerebellumRecords } from "./records/regions-cerebellum.ts";
+import { brodmannRecords } from "./records/regions-brodmann.ts";
 
 const familyRecords = [
   ...frontalRecords, ...parietalRecords, ...temporalRecords, ...occipitalRecords,

@@ -56,15 +56,23 @@ export interface LobeRef {
   readonly color: string;
 }
 
-/** Base class for every region: anatomy on the spine, facets alongside. */
-export abstract class BrainRegionClass extends BrainEntity {
-  override readonly kind = "region";
+/** Base class for the 919 Mai-index structures — the anatomical base of the
+    whole taxonomy (the CEO law: a region IS a structure). */
+export abstract class BrainStructureClass extends BrainEntity {
+  override readonly kind: string = "structure";
   abstract readonly abbr: string;
+  abstract readonly category: string;
+  abstract readonly pages: string;
+}
+
+/** Base class for every region — a structure with lateralized anatomical
+    facets (the taxonomy law: one hierarchy, regions ARE structures). */
+export abstract class BrainRegionClass extends BrainStructureClass {
+  override readonly kind = "region";
   abstract readonly side: Side;
   abstract readonly lobe: LobeRef;
   abstract readonly mni: Vec3;
   abstract readonly pos: Vec3;
-  readonly pages: string = "";
   readonly desc: string = "";
   /** Brodmann Area code when the region is cytoarchitectonically mapped
       (attribute of the region — never part of its class identity). */
@@ -76,14 +84,6 @@ export abstract class BrainRegionClass extends BrainEntity {
       frontBack: this.mni.z >= 0 ? "anterior" : "posterior",
     };
   }
-}
-
-/** Base class for the 919 Mai-index structures. */
-export abstract class BrainStructureClass extends BrainEntity {
-  override readonly kind = "structure";
-  abstract readonly abbr: string;
-  abstract readonly category: string;
-  abstract readonly pages: string;
 }
 
 /** A lateralized instance of a named region — one per existing side. */
@@ -104,6 +104,25 @@ export interface AxisPosition {
 /** A class that extends BrainRegionClass — a region TYPE (the CEO law:
     regions are classes; systems and networks hold the classes themselves). */
 export type RegionClassType = new (...args: never[]) => BrainRegionClass;
+
+/** A class that extends BrainStructureClass — a structure TYPE. */
+export type StructureClassType = new (...args: never[]) => BrainStructureClass;
+
+// ── The knowledge registry: descriptions bound to ENTITIES, not strings ──
+// (the DDD law: knowledge hangs off the domain object). The knowledge layer
+// populates; any consumer reads through the entity itself.
+const knowledge = new WeakMap<object, unknown>();
+
+/** Bind a knowledge record to a domain object — an entity instance or the
+    entity's CLASS itself (classes are first-class domain objects here). */
+export function bindKnowledge<K>(domainObject: object, record: K): void {
+  knowledge.set(domainObject, record);
+}
+
+/** Read a domain object's bound knowledge record, if authored. */
+export function knowledgeOf<K>(domainObject: object): K | undefined {
+  return knowledge.get(domainObject) as K | undefined;
+}
 
 /** Base class for curated functional systems (sensory/motor anatomy). */
 export abstract class FunctionalSystem extends BrainEntity {

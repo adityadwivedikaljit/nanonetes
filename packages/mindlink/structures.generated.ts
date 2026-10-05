@@ -2,7 +2,7 @@
 // One class per Mai-index structure (919 of record).
 import { BrainStructureClass } from "./core.ts";
 
-export class AgranularInsularCortexClaustrocortexInsularis extends BrainStructureClass {
+export class AgranularInsularCortex extends BrainStructureClass {
   readonly id = "ain";
   override readonly name = "agranular insular cortex (claustrocortex insularis)";
   override readonly kind = "structure";
@@ -18,7 +18,7 @@ export class AmygdalohippocampalArea extends BrainStructureClass {
   readonly category = "Cortex regions";
   readonly pages = "221, 435";
 }
-export class AnteriorCingulateCortexBVogt extends BrainStructureClass {
+export class AnteriorCingulateCortex extends BrainStructureClass {
   readonly id = "acc";
   override readonly name = "anterior cingulate cortex (B.Vogt)";
   override readonly kind = "structure";
@@ -26,7 +26,7 @@ export class AnteriorCingulateCortexBVogt extends BrainStructureClass {
   readonly category = "Cortex regions";
   readonly pages = "";
 }
-export class AnteriorMidcingulateCortexBVogt extends BrainStructureClass {
+export class AnteriorMidcingulateCortex extends BrainStructureClass {
   readonly id = "amcc";
   override readonly name = "anterior midcingulate cortex (B.Vogt)";
   override readonly kind = "structure";
@@ -226,7 +226,7 @@ export class FrontalLimbicArea extends BrainStructureClass {
   readonly category = "Cortex regions";
   readonly pages = "48-56";
 }
-export class FrontopolarCortexOrGyrus extends BrainStructureClass {
+export class FrontopolarCortex extends BrainStructureClass {
   readonly id = "frp";
   override readonly name = "frontopolar cortex (or gyrus)";
   override readonly kind = "structure";
@@ -410,7 +410,7 @@ export class PerirhinalCortexBA36 extends BrainStructureClass {
   readonly category = "Cortex regions";
   readonly pages = "36 169~255";
 }
-export class PerisplenialCortexBVogt extends BrainStructureClass {
+export class PerisplenialCortex extends BrainStructureClass {
   readonly id = "psc";
   override readonly name = "perisplenial cortex(B.Vogt )";
   override readonly kind = "structure";
@@ -450,7 +450,7 @@ export class PostcentralInsularCortex extends BrainStructureClass {
   readonly category = "Cortex regions";
   readonly pages = "222~244";
 }
-export class PosteriorCingulateCortexBVogt extends BrainStructureClass {
+export class PosteriorCingulateCortex extends BrainStructureClass {
   readonly id = "pcc";
   override readonly name = "posterior cingulate cortex (B.Vogt)";
   override readonly kind = "structure";
@@ -458,7 +458,7 @@ export class PosteriorCingulateCortexBVogt extends BrainStructureClass {
   readonly category = "Cortex regions";
   readonly pages = "";
 }
-export class PosteriorMidcingulateCortexBVogt extends BrainStructureClass {
+export class PosteriorMidcingulateCortex extends BrainStructureClass {
   readonly id = "pmcc";
   override readonly name = "posterior midcingulate cortex (B.Vogt)";
   override readonly kind = "structure";
@@ -562,7 +562,7 @@ export class AngularGyrusAnteriorDivision extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "1-52 101~399 410, 420~423";
 }
-export class AnteriorIntermediateOrbitalGyrus extends BrainStructureClass {
+export class AnteriorOrbitalGyrus extends BrainStructureClass {
   readonly id = "aorg";
   override readonly name = "anterior (intermediate) orbital gyrus";
   override readonly kind = "structure";
@@ -570,7 +570,7 @@ export class AnteriorIntermediateOrbitalGyrus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "313";
 }
-export class AnteriorIntermediateOrbitalGyrusLateralPart extends BrainStructureClass {
+export class AnteriorOrbitalGyrusLateralPart extends BrainStructureClass {
   readonly id = "aorgl";
   override readonly name = "anterior (intermediate) orbital gyrus, lateral part";
   override readonly kind = "structure";
@@ -578,7 +578,7 @@ export class AnteriorIntermediateOrbitalGyrusLateralPart extends BrainStructureC
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "";
 }
-export class AnteriorIntermediateOrbitalGyrusMedialPart extends BrainStructureClass {
+export class AnteriorOrbitalGyrusMedialPart extends BrainStructureClass {
   readonly id = "aorgm";
   override readonly name = "anterior (intermediate) orbital gyrus, medial part";
   override readonly kind = "structure";
@@ -594,7 +594,7 @@ export class AnteriorCentralOperculum extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "214, 216~244, 405, 406, 413";
 }
-export class AnteriorOrbitalGyrusLateralPart extends BrainStructureClass {
+export class AnteriorOrbitalGyrusLateralPart2 extends BrainStructureClass {
   readonly id = "aorg-l";
   override readonly name = "anterior orbital gyrus, lateral part";
   override readonly kind = "structure";
@@ -602,7 +602,7 @@ export class AnteriorOrbitalGyrusLateralPart extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "97, 144~317";
 }
-export class AnteriorOrbitalGyrusMedialPart extends BrainStructureClass {
+export class AnteriorOrbitalGyrusMedialPart2 extends BrainStructureClass {
   readonly id = "aorg-m";
   override readonly name = "anterior orbital gyrus, medial part";
   override readonly kind = "structure";
@@ -658,7 +658,7 @@ export class Brainstem extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "";
 }
-export class CentralOperculumRolandi extends BrainStructureClass {
+export class CentralOperculum extends BrainStructureClass {
   readonly id = "cop";
   override readonly name = "central operculum (Rolandi)";
   override readonly kind = "structure";
@@ -698,7 +698,7 @@ export class CunealPoint extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "25";
 }
-export class CuneolingualGyrusInDepth extends BrainStructureClass {
+export class CuneolingualGyrus extends BrainStructureClass {
   readonly id = "x";
   override readonly name = "cuneolingual gyrus (in depth)";
   override readonly kind = "structure";
@@ -1098,7 +1098,7 @@ export class MiddleTemporalGyrus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "408, 412-414";
 }
-export class OccipitalGyrusGyri extends BrainStructureClass {
+export class OccipitalGyrus extends BrainStructureClass {
   readonly id = "ocg";
   override readonly name = "occipital gyrus (gyri)";
   override readonly kind = "structure";
@@ -1226,7 +1226,7 @@ export class ParietoOccipitalArcPosteriorPart extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "";
 }
-export class PerisplenialGyriVonEconomo extends BrainStructureClass {
+export class PerisplenialGyri extends BrainStructureClass {
   readonly id = "psg";
   override readonly name = "perisplenial gyri (von Economo)";
   override readonly kind = "structure";
@@ -1386,7 +1386,7 @@ export class StraightGyrus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "";
 }
-export class StriateAreaBrodmannArea17 extends BrainStructureClass {
+export class StriateArea extends BrainStructureClass {
   readonly id = "17";
   override readonly name = "striate area (Brodmann area 17)";
   override readonly kind = "structure";
@@ -1610,7 +1610,7 @@ export class AnteriorOccipitalSulcusSuperiorRamus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "78-80";
 }
-export class AnteriorParietalSulcusVogtPrecunealLimitingSulcus extends BrainStructureClass {
+export class AnteriorParietalSulcus extends BrainStructureClass {
   readonly id = "apa";
   override readonly name = "anterior parietal sulcus (Vogt), (precuneal limiting sulcus)";
   override readonly kind = "structure";
@@ -1746,7 +1746,7 @@ export class CircularInsularSulcus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "150~287";
 }
-export class CollateralSulcusMedialOccipitotemporalSulcus extends BrainStructureClass {
+export class CollateralSulcus extends BrainStructureClass {
   readonly id = "cos";
   override readonly name = "collateral sulcus (medial occipitotemporal sulcus)";
   override readonly kind = "structure";
@@ -1906,7 +1906,7 @@ export class InferiorPrecentralSulcus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "95, 96, 168~209";
 }
-export class InferiorSagittalSulcusSLimitansSuperior extends BrainStructureClass {
+export class InferiorSagittalSulcus extends BrainStructureClass {
   readonly id = "iss";
   override readonly name = "inferior sagittal sulcus (S. limitans superior)";
   override readonly kind = "structure";
@@ -1986,7 +1986,7 @@ export class IntrarhinalSulcus2 extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "217, 233";
 }
-export class LateralSylvianFissure extends BrainStructureClass {
+export class LateralFissure extends BrainStructureClass {
   readonly id = "lf";
   override readonly name = "lateral (Sylvian) fissure";
   override readonly kind = "structure";
@@ -2130,7 +2130,7 @@ export class MidfusiformSulcus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "97, 305";
 }
-export class OccipitopolarSulcusExtremeFissureOfSeitz extends BrainStructureClass {
+export class OccipitopolarSulcus extends BrainStructureClass {
   readonly id = "ops";
   override readonly name = "occipitopolar sulcus (extreme fissure of Seitz)";
   override readonly kind = "structure";
@@ -2226,7 +2226,7 @@ export class PosteriorParamidlineSulcus extends BrainStructureClass {
   readonly category = "Gyri, Surface Morphology";
   readonly pages = "96, 276~335 185, 187, 191, 193";
 }
-export class PosteriorParietalSulcusVogt extends BrainStructureClass {
+export class PosteriorParietalSulcus extends BrainStructureClass {
   readonly id = "ppa";
   override readonly name = "posterior parietal sulcus (Vogt)";
   override readonly kind = "structure";
@@ -2498,7 +2498,7 @@ export class CentralPartOfLateralVentricle extends BrainStructureClass {
   readonly category = "Ventricular system, CSF";
   readonly pages = "54, 56, 57";
 }
-export class CerebralAqueductSylvius extends BrainStructureClass {
+export class CerebralAqueduct extends BrainStructureClass {
   readonly id = "aq";
   override readonly name = "cerebral aqueduct (Sylvius)";
   override readonly kind = "structure";
@@ -2538,7 +2538,7 @@ export class FrontalHornOfLateralVentricle extends BrainStructureClass {
   readonly category = "Ventricular system, CSF";
   readonly pages = "187~199";
 }
-export class GreatCerebellomedullaryCistern extends BrainStructureClass {
+export class GreatCistern extends BrainStructureClass {
   readonly id = "grci";
   override readonly name = "great (cerebellomedullary) cistern";
   override readonly kind = "structure";
@@ -2730,7 +2730,7 @@ export class Amygdala extends BrainStructureClass {
   readonly category = "Nuclei and Subcortical Brain Areas";
   readonly pages = "26, 27, 54-57, 78-80, 239~251, 407, 435 197, 199, 435";
 }
-export class AmygdaloidIslandExtendedAmygdala extends BrainStructureClass {
+export class AmygdaloidIsland extends BrainStructureClass {
   readonly id = "ai";
   override readonly name = "amygdaloid island (extended amygdala)";
   override readonly kind = "structure";
@@ -2738,7 +2738,7 @@ export class AmygdaloidIslandExtendedAmygdala extends BrainStructureClass {
   readonly category = "Nuclei and Subcortical Brain Areas";
   readonly pages = "";
 }
-export class AnteriorOralPulvinarNucleus extends BrainStructureClass {
+export class AnteriorPulvinarNucleus extends BrainStructureClass {
   readonly id = "apul";
   override readonly name = "anterior (oral) pulvinar nucleus";
   override readonly kind = "structure";
@@ -2810,7 +2810,7 @@ export class TheAnteriorCommissure extends BrainStructureClass {
   readonly category = "Nuclei and Subcortical Brain Areas";
   readonly pages = "";
 }
-export class AnteriorOlfactoryNucleusRetrobulbarRegion extends BrainStructureClass {
+export class AnteriorOlfactoryNucleus extends BrainStructureClass {
   readonly id = "ao";
   override readonly name = "anterior olfactory nucleus (retrobulbar region)";
   override readonly kind = "structure";
@@ -3658,7 +3658,7 @@ export class MedialVentroanteriorThalamicNucleus extends BrainStructureClass {
   readonly category = "Nuclei and Subcortical Brain Areas";
   readonly pages = "";
 }
-export class VentralAnteriorNucleus extends BrainStructureClass {
+export class Unnamed extends BrainStructureClass {
   readonly id = "va";
   override readonly name = "(ventral anterior nucleus)";
   override readonly kind = "structure";
@@ -4354,7 +4354,7 @@ export class AnteriorCommissure extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "97, 162~268";
 }
-export class AnteriorCommissureAnteriorOlfactoryLimb extends BrainStructureClass {
+export class AnteriorCommissureAnteriorLimb extends BrainStructureClass {
   readonly id = "aco-2";
   override readonly name = "anterior commissure, anterior (olfactory) limb";
   override readonly kind = "structure";
@@ -4482,7 +4482,7 @@ export class CentralTegmentalTract extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "264, ~271, 424, 425";
 }
-export class CerebelloRubroThalamicFibersDentatoThalamicTract extends BrainStructureClass {
+export class CerebelloRubroThalamicFibers extends BrainStructureClass {
   readonly id = "crt";
   override readonly name = "cerebello-rubro thalamic fibers (dentato-thalamic tract)";
   override readonly kind = "structure";
@@ -4570,7 +4570,7 @@ export class DecussationOfTheSuperiorCerebellarPeduncles extends BrainStructureC
   readonly category = "Fibers";
   readonly pages = "";
 }
-export class DiagonalBandBandelettaDiagonalisBroca extends BrainStructureClass {
+export class DiagonalBand extends BrainStructureClass {
   readonly id = "db-2";
   override readonly name = "diagonal band (Bandeletta diagonalis, Broca)";
   override readonly kind = "structure";
@@ -4634,7 +4634,7 @@ export class FasciculusMammillarisPrinceps extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "";
 }
-export class FasciculusRetroflexusHabenuloInterpeduncularTract extends BrainStructureClass {
+export class FasciculusRetroflexus extends BrainStructureClass {
   readonly id = "fr";
   override readonly name = "fasciculus retroflexus (habenulo-interpeduncular tract)";
   override readonly kind = "structure";
@@ -5122,7 +5122,7 @@ export class ThalamicFasciculus extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "232~252, 418~422 406~414";
 }
-export class ThalamicRadiationCoronaRadiata extends BrainStructureClass {
+export class ThalamicRadiation extends BrainStructureClass {
   readonly id = "thr";
   override readonly name = "thalamic radiation (corona radiata)";
   override readonly kind = "structure";
@@ -5130,7 +5130,7 @@ export class ThalamicRadiationCoronaRadiata extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "79";
 }
-export class TriangularAreaWernicke extends BrainStructureClass {
+export class TriangularArea extends BrainStructureClass {
   readonly id = "tra";
   override readonly name = "triangular area (Wernicke)";
   override readonly kind = "structure";
@@ -5146,7 +5146,7 @@ export class UncinateFasciculus extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "120~232";
 }
-export class VentralAmygdalofugalFibersPathway extends BrainStructureClass {
+export class VentralAmygdalofugalFibers extends BrainStructureClass {
   readonly id = "vaf";
   override readonly name = "ventral amygdalofugal fibers (pathway)";
   override readonly kind = "structure";
@@ -5426,7 +5426,7 @@ export class ArteriesVeinsAnd extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "";
 }
-export class AnteriorChoroidalArtery extends BrainStructureClass {
+export class ChoroidalArtery extends BrainStructureClass {
   readonly id = "cha";
   override readonly name = "(anterior) choroidal artery";
   override readonly kind = "structure";
@@ -5610,7 +5610,7 @@ export class ExternalJugularVein extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "55, 73";
 }
-export class FacialArteryGlandularBranches extends BrainStructureClass {
+export class FacialArtery extends BrainStructureClass {
   readonly id = "fac";
   override readonly name = "facial artery (glandular branches)";
   override readonly kind = "structure";
@@ -5722,7 +5722,7 @@ export class InternalCerebralVein extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "59";
 }
-export class InternalJugularVeinSigmoidSinusJugularBulb extends BrainStructureClass {
+export class InternalJugularVein extends BrainStructureClass {
   readonly id = "ijugv";
   override readonly name = "internal jugular vein (sigmoid sinus/jugular bulb)";
   override readonly kind = "structure";
@@ -5834,7 +5834,7 @@ export class MiddleMeningealArteryParietalBranch extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "55, 59";
 }
-export class NasopalatineArterySphenopalatineArtery extends BrainStructureClass {
+export class NasopalatineArtery extends BrainStructureClass {
   readonly id = "npal";
   override readonly name = "nasopalatine artery (sphenopalatine artery)";
   override readonly kind = "structure";
@@ -5850,7 +5850,7 @@ export class OccipitalArtery extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "25, 30-37, 53~67, 74, 76-78";
 }
-export class OccipitalArteryVeinAndGreaterOccipitalNerve extends BrainStructureClass {
+export class OccipitalArteryVeinAndNerve extends BrainStructureClass {
   readonly id = "occ";
   override readonly name = "occipital artery, vein and (greater occipital) nerve";
   override readonly kind = "structure";
@@ -5962,7 +5962,7 @@ export class PterygoidPlexus extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "";
 }
-export class RetroarticularVenousPlexus extends BrainStructureClass {
+export class RetroarticularPlexus extends BrainStructureClass {
   readonly id = "rapx";
   override readonly name = "retroarticular (venous) plexus";
   override readonly kind = "structure";
@@ -6018,7 +6018,7 @@ export class SupratrochlearVein extends BrainStructureClass {
   readonly category = "Fibers";
   readonly pages = "26";
 }
-export class TemporalVeinS extends BrainStructureClass {
+export class TemporalVein extends BrainStructureClass {
   readonly id = "tv";
   override readonly name = "temporal vein(s)";
   override readonly kind = "structure";
@@ -6226,7 +6226,7 @@ export class InferiorObliqueCapitisMuscle extends BrainStructureClass {
   readonly category = "Muscles";
   readonly pages = "34, 57, 59, 61, 76-84";
 }
-export class InferiorObliqueMuscleTendon extends BrainStructureClass {
+export class InferiorObliqueMuscle extends BrainStructureClass {
   readonly id = "iob";
   override readonly name = "inferior oblique muscle (tendon)";
   override readonly kind = "structure";
@@ -6650,7 +6650,7 @@ export class TrapeziusMuscle extends BrainStructureClass {
   readonly category = "Muscles";
   readonly pages = "31-40, 65, 67, 76-81";
 }
-export class ZygomaticMuscleS extends BrainStructureClass {
+export class ZygomaticMuscle extends BrainStructureClass {
   readonly id = "zygm";
   override readonly name = "zygomatic muscle(s)";
   override readonly kind = "structure";
@@ -6706,7 +6706,7 @@ export class AtlantooccipitalMembrane extends BrainStructureClass {
   readonly category = "Bones, joints & soft tissue";
   readonly pages = "";
 }
-export class AtlasC1Vertebra extends BrainStructureClass {
+export class Atlas extends BrainStructureClass {
   readonly id = "atlas";
   override readonly name = "atlas (C1 vertebra)";
   override readonly kind = "structure";
@@ -6722,7 +6722,7 @@ export class AuditoryTube extends BrainStructureClass {
   readonly category = "Bones, joints & soft tissue";
   readonly pages = "";
 }
-export class AxisC2Vertebra extends BrainStructureClass {
+export class Axis extends BrainStructureClass {
   readonly id = "axis";
   override readonly name = "axis (C2 vertebra)";
   override readonly kind = "structure";
@@ -6834,7 +6834,7 @@ export class Epiglottis extends BrainStructureClass {
   readonly category = "Bones, joints & soft tissue";
   readonly pages = "51, 81, 82, 84";
 }
-export class EthmoidalCellS extends BrainStructureClass {
+export class EthmoidalCell extends BrainStructureClass {
   readonly id = "ethc";
   override readonly name = "ethmoidal cell(s)";
   override readonly kind = "structure";
@@ -6914,7 +6914,7 @@ export class FrontalSinus extends BrainStructureClass {
   readonly category = "Bones, joints & soft tissue";
   readonly pages = "25, 28, 45, 47";
 }
-export class GaleaAponeuroticaEpicranialAponeurosis extends BrainStructureClass {
+export class GaleaAponeurotica extends BrainStructureClass {
   readonly id = "gapo";
   override readonly name = "galea aponeurotica (epicranial aponeurosis)";
   override readonly kind = "structure";
@@ -7258,7 +7258,7 @@ export class PalatineBone extends BrainStructureClass {
   readonly category = "Bones, joints & soft tissue";
   readonly pages = "";
 }
-export class PalatineGlandS extends BrainStructureClass {
+export class PalatineGland extends BrainStructureClass {
   readonly id = "palg";
   override readonly name = "palatine gland(s)";
   override readonly kind = "structure";
