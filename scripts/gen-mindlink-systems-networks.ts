@@ -59,18 +59,18 @@ const SYSTEMS: Array<{ key: string; name: string; cite: string; ids: string[] }>
 const NETWORKS: Array<{ key: string; name: string; cite: string; ids: string[] }> = [
   {
     key: "dmn", name: "Default mode network",
-    cite: "Raichle & Snyder, NeuroImage 2007 — medial PFC, PCC/precuneus, angular, hippocampus",
-    ids: ["fp-m", "ba10-l", "ba25-m", "ba23-m", "pcun-m", "ang-l", "hi-l"],
+    cite: "Raichle et al., PNAS 2001 (held full text) — midline core: posterior cingulate/precuneus + medial prefrontal cortex, ventral MPFC named; Yeo 2011, J Neurophysiol (held full text) — the full intrinsic map incl. lateral temporal and parahippocampal cortex; coarse Mai-mapping",
+    ids: ["pcun-m", "ba23-m", "ba10-l", "ba25-m", "scg-m", "sg-l", "ba11-l", "fp-m", "ang-l", "mtg-l", "itg-l", "phg-l", "hi-l"],
   },
   {
     key: "cen", name: "Central executive network",
-    cite: "Menon, Trends Cogn Sci 2011 — dorsolateral PFC + posterior parietal coupling",
-    ids: ["ba9-l", "ang-l"],
+    cite: "Menon & Uddin, Brain Struct Funct 2010 (held full text) — CEN anchored in right DLPFC and right posterior parietal cortex (rDLPFC/rPPC); Menon, Trends Cogn Sci 2011 — the triple-network model; coarse Mai-mapping",
+    ids: ["ba9-l", "mfg-l", "ang-l", "smg-l"],
   },
   {
     key: "salience", name: "Salience network",
-    cite: "Menon & Uddin, Brain Struct Funct 2010 — anterior cingulate + fronto-insula",
-    ids: ["ins-l", "ba24-m"],
+    cite: "Menon & Uddin, Brain Struct Funct 2010 (held full text) — anchored in anterior insular and anterior cingulate cortices, with extensive connectivity to subcortical and limbic structures involved in reward and motivation (amygdala, thalamus of record)",
+    ids: ["ins-l", "ba24-m", "amg-l", "th-l"],
   },
   // ── Yeo 2011 seven-network completion (Wave D): the five remaining intrinsic
   // networks. Membership is a CURATED coarse mapping of Yeo's network

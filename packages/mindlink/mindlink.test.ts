@@ -559,3 +559,24 @@ Deno.test("C4 THE CLOSE-OUT AUDIT: entity x layer matrix, zero hidden states", (
     ok(layer.covered + layer.pending.length === audit.entityCount, "covered + pending = the entity count");
   }
 });
+
+// ── Wave D1: the networks audit — memberships of record per the held full texts ──
+Deno.test("D1 networks audit: DMN/CEN/Salience memberships against the held full texts", () => {
+  const idsOf = (n: { members: readonly { new (): unknown }[] }) =>
+    REGION_INSTANCE_IDS.filter((_, i) => n.members.some((m) => REGION_INSTANCES[i] instanceof (m as never)));
+  // DMN — Raichle 2001 midline core + Yeo 2011 extensions (both held full texts)
+  const dmnIds = idsOf(NETWORKS.find((n) => n.id === "network-dmn")!);
+  for (const id of ["pcun-m", "cg-m-2"]) ok(dmnIds.includes(id), `DMN: the 2001 midline core carries ${id}`);
+  ok(dmnIds.includes("ba10-l") || dmnIds.includes("sg-l"), "DMN: MPFC of record");
+  for (const id of ["mtg-l", "phg-l", "hi-l", "ang-l"]) ok(dmnIds.includes(id), `DMN: Yeo 2011 extension ${id}`);
+  // CEN — anchored in rDLPFC + rPPC (Menon & Uddin 2010, held)
+  const cenIds = idsOf(NETWORKS.find((n) => n.id === "network-cen")!);
+  for (const id of ["ba9-l", "mfg-l", "ang-l", "smg-l"]) ok(cenIds.includes(id), `CEN carries ${id} (rDLPFC/rPPC of record)`);
+  // Salience — AI + ACC anchors, subcortical/limbic coupling (Menon & Uddin 2010, held)
+  const salIds = idsOf(NETWORKS.find((n) => n.id === "network-salience")!);
+  for (const id of ["ins-l", "cg-m", "amg-l", "th-l"]) ok(salIds.includes(id), `salience carries ${id}`);
+  // citations current: every network's cite names its held source of record
+  for (const n of NETWORKS) {
+    ok(n.cite.includes("held full text") || n.cite.includes("held"), `${n.id}: cite current`);
+  }
+});
