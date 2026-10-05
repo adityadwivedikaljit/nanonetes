@@ -30,7 +30,7 @@
     needs the ID token, so it is reached through one cast instead of widening
     web/shared/globals.d.ts. The NON-null cast keeps the original's
     TypeError-on-null behavior byte-for-byte. */
-type IdTokenSource = { getIdToken(): Promise<string> };
+type IdTokenSource = { getIdToken(force?: boolean): Promise<string> };
 
 /** The `data-armed` two-click confirm flag; `delete` needs an optional prop. */
 type Armed = { armed?: string };
