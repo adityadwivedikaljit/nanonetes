@@ -8,8 +8,9 @@ import { structuresA4 } from "./records/structures-a4.ts";
 import { structuresA5 } from "./records/structures-a5.ts";
 import { structuresA6 } from "./records/structures-a6.ts";
 import { structuresA7 } from "./records/structures-a7.ts";
+import { structuresA8 } from "./records/structures-a8.ts";
 
-const all: readonly StructureDescriptionRecord[] = [...structuresA2, ...structuresA3, ...structuresA4, ...structuresA5, ...structuresA6, ...structuresA7];
+const all: readonly StructureDescriptionRecord[] = [...structuresA2, ...structuresA3, ...structuresA4, ...structuresA5, ...structuresA6, ...structuresA7, ...structuresA8];
 
 // first-wins: duplicated names of record (e.g. two "field of hippocampus" rows
 // for CA1 and CA2) keep their first authored record in the name index, while

@@ -16,7 +16,6 @@ export interface StructureDescriptionRecord {
 const mai = (pages: string) => ({ ...SOURCES.maiAtlas, locator: `pp. ${pages}` } as Citation);
 const maiNom = (abbr: string) => ({ ...SOURCES.maiAtlas, locator: `4th ed., plate nomenclature legends (abbr ${abbr})` } as Citation);
 const gaz = (ch: string) => ({ ...SOURCES.gazzaniga, locator: ch } as Citation);
-const _duv = (where: string) => ({ ...SOURCES.duvernoy, locator: where } as Citation);
 
 export const structuresA7: readonly StructureDescriptionRecord[] = [
   {
