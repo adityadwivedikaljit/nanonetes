@@ -47,6 +47,9 @@ const waGreeting = (name: string): string =>
   "%20%E2%80%94%20I%20found%20your%20page%20and%20would%20like%20to%20book%20a%20time.";
 
 class WebnetesError extends Error {}
+/** The aside templates encode ONLY spaces in the WhatsApp greeting. */
+const minimalHrefEncode = (s: string): string => s.replaceAll(" ", "%20");
+
 function fail(detail: string): never {
   throw new WebnetesError(detail);
 }
@@ -103,7 +106,37 @@ export function extractSections(html: string, slug: string): SectionSpan[] {
 }
 
 // ---------------------------------------------------------------------------
-// extract / apply — pure inverses (the round-trip law)
+// Adapters — the 47 asides are 12+ hand-designed template families. An
+// adapter CLAIMS a site (fast structural probe), extracts its content, and
+// applies content back under the round-trip law. Sites no adapter claims are
+// bespoke designs: reported, never force-parsed (the Vidya lesson — a
+// universal parser over heterogeneous art drowns in special cases).
+// ---------------------------------------------------------------------------
+
+export interface WebnetesAdapter {
+  readonly family: string;
+  claims(html: string): boolean;
+  extract(html: string, slug: string): WebnetesStorefront;
+  apply(html: string, content: WebnetesStorefront, slug: string): string;
+}
+
+const anushkaAdapter: WebnetesAdapter = {
+  family: "anushka",
+  claims: (html) => html.includes('class="brand-mark"') && html.includes('class="kicker"') && html.includes('<section class="band"'),
+  extract: (html, slug) => extractStorefront(html, slug),
+  apply: (html, content, slug) => applyStorefront(html, content, slug),
+};
+
+// Adapter registry. NEW template families register here; the round-trip test
+// gates every one of them across their family's sites.
+const ADAPTERS: WebnetesAdapter[] = [anushkaAdapter];
+
+export function discoverAdapter(html: string): WebnetesAdapter | null {
+  return ADAPTERS.find((a) => a.claims(html)) ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// extract / apply — adapter-dispatching entry points
 // ---------------------------------------------------------------------------
 
 /** The derived presentation, computed from the business's own fields. */
@@ -146,17 +179,15 @@ export function extractStorefront(html: string, slug: string): WebnetesStorefron
   const kicker = identityValues.get("kicker")!; // `${craft} · ${city}` — craft recovered from it
   const craftFromKicker = kicker.includes(" · ") ? decode(kicker.split(" · ")[0]!) : craft;
 
-    description,
-  };
-  if (Deno.env.get("NN_DEBUG")) console.log("PROBE story:", JSON.stringify(__probe.story));
-  return webnetesStorefrontFromRaw(__probe);
-}
+  const content = {
+    slug,
+    identity: {
       name,
       craft: craftFromKicker,
       city: identityValues.get("kicker")!.includes(" · ")
         ? decode(identityValues.get("kicker")!.split(" · ").slice(1).join(" · "))
         : "",
-      mark: identityValues.get("brandMark"),
+      mark: identityValues.get("brandMark")!,
     },
     channel: {
       routes: [{ kind: "whatsapp" as WebnetesRouteKind, value: waNumber, ...(greeting ? { greeting } : {}) }],
@@ -166,11 +197,10 @@ export function extractStorefront(html: string, slug: string): WebnetesStorefron
       headline: identityValues.get("headline")!,
       lede: identityValues.get("lede")!,
     },
-    story: sections.map((s) => ({ id: s.id, heading: s.heading, lines: s.lines })),
+    story: sections.map((s) => ({ id: s.id, heading: s.heading, lines: [...s.lines] })),
     description,
   };
-  if (Deno.env.get("NN_DEBUG")) console.log("PROBE story:", JSON.stringify(__probe.story));
-  return webnetesStorefrontFromRaw(__probe);
+  return webnetesStorefrontFromRaw(content);
 }
 
 /**
@@ -219,7 +249,9 @@ export function applyStorefront(html: string, content: WebnetesStorefront, slug:
   const waRoute = content.channel.routes.find((r) => r.kind === "whatsapp");
   if (!waRoute) fail(`apply: ${slug}'s template renders a WhatsApp route, but the content has none — add a whatsapp route or upgrade the template`);
   const number = waRoute.value.replace(/\D/g, "");
-  const greeting = waRoute.greeting ? encodeURIComponent(waRoute.greeting) : waGreeting(content.identity.name);
+  // the template's greeting idiom: spaces %20-encoded, everything else raw —
+  // strict encodeURIComponent would break the round-trip law on the em-dash
+  const greeting = minimalHrefEncode(waRoute.greeting ?? waGreeting(content.identity.name));
   let waCount = 0;
   out = out.replace(/wa\.me\/\d{10,13}(\?text=[^"]*)?/g, (full) => {
     waCount++;
@@ -305,7 +337,9 @@ function cliClone(args: string[]): void {
   const templateFile = join(ASIDE_DIR, templateSlug, "index.html");
   if (!existsSync(templateFile)) fail(`clone: template "${templateSlug}" has no index.html`);
   const sourceHtml = readFileSync(templateFile, "utf8");
-  const tpl = extractStorefront(sourceHtml, templateSlug);
+  const adapter = discoverAdapter(sourceHtml);
+  if (!adapter) fail(`clone: template "${templateSlug}" is bespoke — no adapter claims it. Pick a claimed template (deno task webnetes lists them via check).`);
+  const tpl = adapter.extract(sourceHtml, templateSlug);
 
   const routes: { kind: WebnetesRouteKind; value: string; greeting?: string }[] = [
     { kind: "whatsapp", value: whatsapp.length === 10 ? "91" + whatsapp : whatsapp, greeting: `Namaste! I found your page and would like to book a time.` },
@@ -334,13 +368,13 @@ function cliClone(args: string[]): void {
       .replace(tpl.identity.city, city),
   });
 
-  const newHtml = applyStorefront(sourceHtml, content, newSlug);
+  const newHtml = adapter.apply(sourceHtml, content, newSlug);
   const dir = join(ASIDE_DIR, newSlug);
   if (existsSync(dir)) fail(`clone: aside/${newSlug}/ already exists — refusing to touch it`);
   Deno.mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), newHtml);
   registerAside(newSlug);
-  console.log(`clone: aside/${newSlug}/ created from ${template} — new practitioner: ${content.identity.name} (${content.identity.craft}, ${content.identity.city})`);
+  console.log(`clone: aside/${newSlug}/ created from ${templateSlug} — new practitioner: ${content.identity.name} (${content.identity.craft}, ${content.identity.city})`);
   console.log(`next: deno task aside-build, then aside-deploy when you say so`);
 }
 
@@ -353,18 +387,21 @@ function main(): void {
     const manifest = JSON.parse(readFileSync(MANIFEST, "utf8")) as { sites: { slug: string }[] };
     let pass = 0;
     const fails: string[] = [];
+    let unclaimed = 0;
     for (const { slug } of manifest.sites) {
       const file = join(ASIDE_DIR, slug, "index.html");
       if (!existsSync(file)) { fails.push(`${slug}: no index.html`); continue; }
+      const html = readFileSync(file, "utf8");
+      const adapter = discoverAdapter(html);
+      if (!adapter) { fails.push(`${slug}: bespoke template — no adapter claims it (Webnetes renders NEW sites; this one stays as designed)`); unclaimed++; continue; }
       try {
-        const html = readFileSync(file, "utf8");
-        const content = extractStorefront(html, slug);
-        const round = applyStorefront(html, content, slug);
+        const content = adapter.extract(html, slug);
+        const round = adapter.apply(html, content, slug);
         if (round !== html) throw new WebnetesError("round-trip is not byte-identical");
         pass++;
       } catch (e) { fails.push(`${slug}: ${(e as Error).message}`); }
     }
-    console.log(`webnetes round-trip: ${pass}/${manifest.sites.length} asides byte-identical`);
+    console.log(`webnetes round-trip: ${pass}/${manifest.sites.length} asides byte-identical (${unclaimed} bespoke, unclaimed by design)`);
     for (const f of fails) console.log("  ✗ " + f);
     if (fails.length) Deno.exit(1);
     return;
@@ -372,7 +409,9 @@ function main(): void {
   if (cmd === "extract") {
     const slug = args[0]!;
     const html = readFileSync(join(ASIDE_DIR, slug, "index.html"), "utf8");
-    const content = extractStorefront(html, slug);
+    const adapter = discoverAdapter(html);
+    if (!adapter) fail(`${slug}: bespoke template — no adapter claims it`);
+    const content = adapter.extract(html, slug);
     const outIdx = args.indexOf("--out");
     const json = JSON.stringify(content, null, 2) + "\n";
     if (outIdx >= 0) { writeFileSync(args[outIdx + 1]!, json); console.log(`extract: ${slug} → ${args[outIdx + 1]}`); }
@@ -380,10 +419,12 @@ function main(): void {
     return;
   }
   if (cmd === "apply") {
-    const [slug, contentFile] = args;
+    const [slug, contentFile] = args as [string, string];
     const html = readFileSync(join(ASIDE_DIR, slug, "index.html"), "utf8");
+    const adapter = discoverAdapter(html);
+    if (!adapter) fail(`${slug}: bespoke template — no adapter claims it`);
     const content = webnetesStorefrontFromRaw(JSON.parse(readFileSync(contentFile!, "utf8")));
-    const out = applyStorefront(html, content, slug);
+    const out = adapter.apply(html, content, slug);
     if (args.includes("--in-place")) {
       const before = readFileSync(join(ASIDE_DIR, slug, "index.html"), "utf8");
       writeFileSync(join(ASIDE_DIR, slug, "index.html"), out);
