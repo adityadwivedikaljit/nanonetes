@@ -21,6 +21,9 @@ export interface QuantitativeValue {
   readonly sex: Sex;
   /** Age window in years, e.g. [20, 30]. Omitted = lifespan average. */
   readonly ageRange?: readonly [number, number];
+  /** Species the measurement was made in (the species law: animal-model
+      values are labeled; omitted = the source states human/general). */
+  readonly species?: "human" | "rodent" | "comparative";
   readonly citation: Citation;
   readonly n: number;
 }
@@ -45,12 +48,23 @@ export interface Electrophysiology {
   readonly firingRateHz?: readonly QuantitativeValue[];
   /** Resting membrane potential, mV. */
   readonly restingPotentialMv?: readonly QuantitativeValue[];
-  /** Dominant oscillation bands observed in/over this structure. */
-  readonly oscillations?: readonly { readonly band: "delta" | "theta" | "alpha" | "beta" | "gamma" | "hfo"; readonly peakHz: number }[];
+  /** Dominant oscillation bands observed in/over this structure. The band
+      window is the source's statement; peakHz only where an observed peak is
+      stated. The citation law binds bands: every item cites its source. */
+  readonly oscillations?: readonly {
+    readonly band: "delta" | "theta" | "alpha" | "beta" | "gamma" | "fast" | "ultrafast" | "hfo";
+    readonly bandHz: readonly [number, number];
+    readonly peakHz?: number;
+    readonly species?: "human" | "rodent" | "comparative";
+    readonly citations: readonly Citation[];
+  }[];
 }
 
 export interface Neurochemistry {
-  /** Principal neurotransmitter of the projection neurons, e.g. "glutamate". */
+  /** Principal neurotransmitter of the projection neurons, e.g. "glutamate".
+      THE INLINE-SOURCE CONVENTION: string chemistry fields carry their source
+      pointer inline (work + locator) — a chemistry claim without a pointer
+      does not ship. */
   readonly principalTransmitter?: string;
   /** Notable neuromodulatory inputs, e.g. ["dopamine (VTA/SNc)", "norepinephrine (LC)"]. */
   readonly modulators?: readonly string[];

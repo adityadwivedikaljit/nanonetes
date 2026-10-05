@@ -15,7 +15,7 @@ import { REGION_INSTANCES, REGION_INSTANCE_IDS, ROW_ALIASES } from "./regions/ge
 import { authoredRecords, recordFor } from "./regions/registry.ts";
 import { authoredStructureRecords } from "./knowledge/structures.ts";
 import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./knowledge/connectome/registry.ts";
-import { authoredQuantIds, allQuantitativeValues, quantitativeFor } from "./knowledge/quantitative.authored.ts";
+import { authoredQuantIds, allQuantitativeValues, allOscillationBands, quantitativeFor } from "./knowledge/quantitative.authored.ts";
 import { buildMindLink, entityAddress, BRAIN_ROOT, type EntityAddress } from "./core/aggregate.ts";
 import * as Structures from "./structures.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
@@ -402,7 +402,7 @@ Deno.test("C1 evidence law: every value is conditioned — unit, sex, n, dispers
 });
 
 Deno.test("C1 addressing + reads: values hang off entities; the counts of record stand", () => {
-  deepStrictEqual(authoredQuantIds.length, 4); // brain (root) · spinal · ac-2 · pc
+  deepStrictEqual(authoredQuantIds.length, 7); // brain (root) · spinal · ac-2 · pc · hi-l · vta · lc
   deepStrictEqual(allQuantitativeValues().length, 13);
   const brain = quantitativeFor("brain")!;
   deepStrictEqual(brain.morphometrics!.massG![0]!.value, 1350); // midpoint of the stated 1250–1450 g range, flagged in the locator
@@ -421,7 +421,7 @@ Deno.test("aggregate: buildMindLink validates the counts of record and reads thr
   deepStrictEqual(ml.coverage.regionRows, 109);
   deepStrictEqual(ml.coverage.structureDescriptions, 917);
   ok(ml.coverage.regionDescriptions >= 99 && ml.coverage.connectomes >= 99);
-  deepStrictEqual(ml.coverage.quantitativeAddresses, 4);
+  deepStrictEqual(ml.coverage.quantitativeAddresses, 7);
   ok(ml.recordFor("ba44-l") !== undefined, "aliased rows resolve through the aggregate");
   ok(ml.connectomeFor("prg-l") !== undefined);
   ok(ml.quantitativeFor("ac-2") !== undefined);
@@ -439,4 +439,28 @@ Deno.test("aggregate: the branded address seam refuses what is not of record", (
     threw = true;
   }
   ok(threw, "the no-orphan law refuses invented addresses");
+});
+
+// ── Wave C2: electrophysiology + neurochemistry, species-labeled (roadmap 027) ──
+Deno.test("C2 evidence law: every oscillation band is windowed, species-labeled, and cited", () => {
+  const bands = allOscillationBands();
+  ok(bands.length >= 10, `authored oscillation bands: ${bands.length}`);
+  for (const b of bands) {
+    ok(b.bandHz[0]! > 0 && b.bandHz[0]! <= b.bandHz[1]!, "band window ordered, above zero");
+    if (b.peakHz !== undefined) ok(b.peakHz >= b.bandHz[0]! && b.peakHz <= b.bandHz[1]!, "an observed peak sits inside its window");
+    ok(b.citations.length > 0, "the citation law binds bands");
+    ok(b.species === "human" || b.species === "rodent" || b.species === "comparative", "species of record");
+  }
+});
+
+Deno.test("C2 chemistry law: transmitter assignments cite inline; the species law labels animal data", () => {
+  const vta = quantitativeFor("vta")!;
+  ok(vta.neurochemistry!.principalTransmitter!.includes("dopamine") && vta.neurochemistry!.principalTransmitter!.includes("Panksepp"), "VTA dopamine cites Panksepp inline");
+  const lc = quantitativeFor("lc")!;
+  ok(lc.neurochemistry!.principalTransmitter!.includes("norepinephrine") && lc.neurochemistry!.principalTransmitter!.includes("Panksepp"));
+  const hi = quantitativeFor("hi-l")!;
+  ok(hi.electrophysiology!.oscillations!.every((o) => o.species === "rodent"), "rodent hippocampal bands are species-labeled");
+  ok(hi.neurochemistry!.modulators!.every((m) => m.includes("Buzsáki")), "modulator claims carry their inline source");
+  const brain = quantitativeFor("brain")!;
+  deepStrictEqual(brain.electrophysiology!.oscillations!.length, 7, "the band taxonomy of record: seven classes");
 });

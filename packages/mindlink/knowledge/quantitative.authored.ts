@@ -27,6 +27,8 @@ export interface QuantRecord {
 const duv = (t: string) => ({ ...SOURCES.duvernoy, locator: t } as Citation);
 const felten = (t: string) => ({ ...SOURCES.brainAtlas, locator: t } as Citation);
 const pausC = (t: string) => ({ ...SOURCES.paus, locator: t } as Citation);
+const buzsaki = (t: string) =>
+  ({ source: "György Buzsáki", work: "Rhythms of the Brain, Oxford University Press (held full text: resources/)", locator: t, kind: "textbook" } as Citation);
 
 const NS = "n not stated";
 const age = (from: number, to: number): readonly [number, number] => [from, to];
@@ -55,6 +57,54 @@ export const quantitativeRecords: readonly QuantRecord[] = [
           value: 100000, unit: "millions", sex: combined, n: 0,
           citation: pausC(`"100 billion neurons" (PDF p. 5); ${NS}`),
         }],
+      },
+      electrophysiology: {
+        // THE BAND TAXONOMY OF RECORD (Buzsáki, PDF pp. 129–131): the classic
+        // five (delta/theta/alpha/beta/gamma) "evenly and arbitrarily drawn",
+        // plus the ln-integer classification of the fast and ultra-fast classes.
+        oscillations: [
+          { band: "delta", bandHz: [1.5, 4], species: "comparative", citations: [buzsaki("PDF p. 131, the classification figure (1.5–4 Hz); the conventional border 0.5–4 Hz is 'arbitrarily drawn' — PDF p. 129")] },
+          { band: "theta", bandHz: [4, 10], species: "comparative", citations: [buzsaki("PDF pp. 129–131: conventional theta 4–8 Hz, rodent hippocampal theta 4–10 Hz; 'borders ... arbitrarily drawn'")] },
+          { band: "alpha", bandHz: [8, 12], species: "human", citations: [buzsaki("PDF p. 129: alpha 8–12 Hz, the conventional human-EEG band")] },
+          { band: "beta", bandHz: [10, 30], species: "comparative", citations: [buzsaki("PDF p. 131: beta 10–30 Hz in the classification figure")] },
+          { band: "gamma", bandHz: [30, 80], species: "comparative", citations: [buzsaki("PDF pp. 130–131: gamma 30–80 Hz in the rat hippocampus and the classification figure; frequency tied to GABA_A kinetics (p. 92)")] },
+          { band: "fast", bandHz: [80, 200], species: "rodent", citations: [buzsaki("PDF p. 130–131: fast oscillation 140–200 Hz in the rat hippocampus; 80–200 Hz class in the figure")] },
+          { band: "ultrafast", bandHz: [200, 600], species: "rodent", citations: [buzsaki("PDF p. 131: 200–600 Hz, the ultra-fast class")] },
+        ],
+      },
+    },
+  },
+  {
+    id: "hi-l",
+    profile: {
+      electrophysiology: {
+        oscillations: [
+          { band: "theta", bandHz: [4, 10], species: "rodent", citations: [buzsaki("PDF p. 36: hippocampal 'theta' oscillation (4–10 hertz in rodents)"), buzsaki("PDF p. 130: theta (4–10 hertz) in the rat, independently generated with gamma and the fast oscillation")] },
+          { band: "gamma", bandHz: [30, 80], species: "rodent", citations: [buzsaki("PDF p. 130: gamma (30–80 hertz) rhythm of the rat hippocampus")] },
+          { band: "fast", bandHz: [140, 200], species: "rodent", citations: [buzsaki("PDF p. 130: a fast oscillation (140–200 hertz) of the rat hippocampus — the ripple band")] },
+        ],
+      },
+      neurochemistry: {
+        modulators: [
+          "acetylcholine, medial septal cholinergic input — permissive for the theta oscillator (Buzsáki, PDF p. 326)",
+          "GABA — GABA_A receptor kinetics set the gamma frequency of hippocampal interneuron networks (Buzsáki, PDF p. 92)",
+        ],
+      },
+    },
+  },
+  {
+    id: "vta",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "dopamine — the VTA dopamine systems of the SEEKING circuitry (Panksepp, Affective Neuroscience, PDF pp. 268, 389; comparative mammalian)",
+      },
+    },
+  },
+  {
+    id: "lc",
+    profile: {
+      neurochemistry: {
+        principalTransmitter: "norepinephrine — the locus coeruleus, 'the large norepinephrine cell group' of the brainstem, central to arousal (Panksepp, Affective Neuroscience, PDF p. 148; comparative mammalian)",
       },
     },
   },
@@ -158,6 +208,17 @@ export function allQuantitativeValues(): readonly QuantitativeValue[] {
     for (const list of [m.volumeCm3, m.massG, m.extentMm, m.thicknessMm, m.surfaceAreaCm2, m.neuronCountMillions]) {
       if (list) out.push(...list);
     }
+  }
+  return out;
+}
+
+/** Every authored oscillation band — for the C2 evidence-law battery. */
+export function allOscillationBands(): readonly NonNullable<
+  import("./quantitative.ts").Electrophysiology["oscillations"]
+>[number][] {
+  const out: NonNullable<import("./quantitative.ts").Electrophysiology["oscillations"]>[number][] = [];
+  for (const p of registry.values()) {
+    if (p.electrophysiology?.oscillations) out.push(...p.electrophysiology.oscillations);
   }
   return out;
 }
