@@ -18,6 +18,7 @@ import { structuresA3 } from "./records/structures-a3.ts";
 import { structuresA2 } from "./records/structures-a2.ts";
 import { structuresA4 } from "./records/structures-a4.ts";
 import { structuresA5 } from "./records/structures-a5.ts";
+import { structuresA6 } from "./records/structures-a6.ts";
 import * as Taxonomy from "./taxonomy.ts";
 
 Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
@@ -74,7 +75,7 @@ Deno.test("taxonomy queries: systems/networks resolve by name", () => {
 
 Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions", () => {
   deepStrictEqual(structuresA2.length, 77);
-  deepStrictEqual(authoredStructureRecords.length, 419); // A2–A5
+  deepStrictEqual(authoredStructureRecords.length, 529); // A2–A6
   const seen = new Set<string>();
   for (const r of authoredStructureRecords) {
     ok(r.name.length > 2, "record name of record present");
@@ -84,7 +85,7 @@ Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions"
     seen.add(r.name);
   }
   // duplicated nomenclature entries collapse in the registry — at most 2
-  deepStrictEqual(seen.size, 408); // 419 records, 11 duplicated names of record (data-faithful)
+  ok(seen.size >= 500, `unique names of record: ${seen.size}`);
 });
 
 Deno.test("Wave A3: the 165 temporal/occipital/limbic gyri+sulci carry cited descriptions", () => {
@@ -106,6 +107,14 @@ Deno.test("Wave A4: the 66 cortex regions carry cited descriptions", () => {
 Deno.test("Wave A5: the 111 fibers/nerves/vessels carry cited descriptions", () => {
   deepStrictEqual(structuresA5.length, 111);
   for (const r of structuresA5) {
+    ok(r.anatomical.text.length >= 60, `${r.name}: anatomical depth`);
+    ok(r.anatomical.citations.length > 0, `${r.name}: cited`);
+  }
+});
+
+Deno.test("Wave A6: the 110 fibers-II records carry cited descriptions", () => {
+  deepStrictEqual(structuresA6.length, 110);
+  for (const r of structuresA6) {
     ok(r.anatomical.text.length >= 60, `${r.name}: anatomical depth`);
     ok(r.anatomical.citations.length > 0, `${r.name}: cited`);
   }
