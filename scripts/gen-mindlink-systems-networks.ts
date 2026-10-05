@@ -7,14 +7,11 @@
  *   deno run -A scripts/gen-mindlink-systems-networks.ts
  */
 import { atlasDataFromRaw } from "../shared/models/brain.ts";
+import { standardName, baseKey, pascal, MERGES } from "./gen-mindlink-naming.ts";
 
 const data = atlasDataFromRaw(JSON.parse(await Deno.readTextFile("public/assets/brain/data/regions.json")));
-const pascal = (s: string): string =>
-  s.replace(/[^A-Za-z0-9]+/g, " ").trim().split(/\s+/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 
 // region id → generated class name (via the shared naming module — charter §1)
-import { standardName, baseKey, pascal, MERGES } from "./gen-mindlink-naming.ts";
 const idToClass = new Map<string, string>();
 const sideWord = (s: string) => s === "L" ? "Left" : s === "R" ? "Right" : "Mid";
 for (const r of data.regions) {
