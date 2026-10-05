@@ -1128,11 +1128,12 @@ type EmbedSpec = {
     out.style.color = tone === "error" ? "var(--stim-red, #C6392E)" : "";
   }
 
-  function field(label: string, value: string, oninput: (v: string) => void, max = 200): HTMLElement {
+  function field(id: string, label: string, value: string, oninput: (v: string) => void, max = 200): HTMLElement {
     const row = el("div", "wn-field");
     row.appendChild(el("label", null, label));
     const input = el("input") as HTMLInputElement;
     input.type = "text";
+    input.id = id; // collectDraft reads by these ids — the two must stay in lockstep
     input.value = value;
     input.maxLength = max;
     input.addEventListener("input", () => { oninput(input.value); schedulePreview(); });
@@ -1205,16 +1206,17 @@ type EmbedSpec = {
     const box = $id("wn-fields");
     box.replaceChildren();
     box.append(
-      field("Name", draft.identity.name, (v) => { draft!.identity.name = v; }),
-      field("Craft", draft.identity.craft, (v) => { draft!.identity.craft = v; }),
-      field("City", draft.identity.city, (v) => { draft!.identity.city = v; }),
-      field("Mark (initials)", draft.identity.mark, (v) => { draft!.identity.mark = v; }, 4),
-      field("WhatsApp number", draft.channel.routes[0]?.value ?? "", (v) => { draft!.channel.routes[0]!.value = v; }, 16),
-      field("Headline", draft.pitch.headline, (v) => { draft!.pitch.headline = v; }),
+      field("wn-name", "Name", draft.identity.name, (v) => { draft!.identity.name = v; }),
+      field("wn-craft", "Craft", draft.identity.craft, (v) => { draft!.identity.craft = v; }),
+      field("wn-city", "City", draft.identity.city, (v) => { draft!.identity.city = v; }),
+      field("wn-mark", "Mark (initials)", draft.identity.mark, (v) => { draft!.identity.mark = v; }, 4),
+      field("wn-whatsapp", "WhatsApp number", draft.channel.routes[0]?.value ?? "", (v) => { draft!.channel.routes[0]!.value = v; }, 16),
+      field("wn-headline", "Headline", draft.pitch.headline, (v) => { draft!.pitch.headline = v; }),
     );
     const lede = el("div", "wn-field");
     lede.appendChild(el("label", null, "Lede"));
     const ledeTa = el("textarea") as HTMLTextAreaElement;
+    ledeTa.id = "wn-lede";
     ledeTa.rows = 3;
     ledeTa.value = draft.pitch.lede;
     ledeTa.addEventListener("input", () => { draft!.pitch.lede = ledeTa.value; schedulePreview(); });
@@ -1223,6 +1225,7 @@ type EmbedSpec = {
     const desc = el("div", "wn-field");
     desc.appendChild(el("label", null, "Description"));
     const descTa = el("textarea") as HTMLTextAreaElement;
+    descTa.id = "wn-description";
     descTa.rows = 2;
     descTa.value = draft.description;
     descTa.addEventListener("input", () => { draft!.description = descTa.value; schedulePreview(); });
@@ -1234,6 +1237,7 @@ type EmbedSpec = {
       h.appendChild(el("label", null, "Heading"));
       const hIn = el("input") as HTMLInputElement;
       hIn.type = "text";
+      hIn.id = `wn-story-h-${i}`;
       hIn.value = s.heading;
       hIn.addEventListener("input", () => { draft!.story[i]!.heading = hIn.value; schedulePreview(); });
       h.appendChild(hIn);
@@ -1241,6 +1245,7 @@ type EmbedSpec = {
       const lines = el("div", "wn-field");
       lines.appendChild(el("label", null, "Lines (one per paragraph)"));
       const lTa = el("textarea") as HTMLTextAreaElement;
+      lTa.id = `wn-story-l-${i}`;
       lTa.rows = Math.max(2, s.lines.length);
       lTa.value = s.lines.join("\n");
       lTa.addEventListener("input", () => {
