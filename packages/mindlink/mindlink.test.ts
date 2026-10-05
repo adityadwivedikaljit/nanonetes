@@ -22,6 +22,7 @@ import { structuresA6 } from "./records/structures-a6.ts";
 import { structuresA7 } from "./records/structures-a7.ts";
 import { structuresA8 } from "./records/structures-a8.ts";
 import { structuresA9 } from "./records/structures-a9.ts";
+import { structuresA10 } from "./records/structures-a10.ts";
 import * as Taxonomy from "./taxonomy.ts";
 
 Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
@@ -78,7 +79,7 @@ Deno.test("taxonomy queries: systems/networks resolve by name", () => {
 
 Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions", () => {
   deepStrictEqual(structuresA2.length, 77);
-  deepStrictEqual(authoredStructureRecords.length, 759); // A2–A9
+  deepStrictEqual(authoredStructureRecords.length, 919); // A2–A10: THE FULL 919
   const seen = new Set<string>();
   for (const r of authoredStructureRecords) {
     ok(r.name.length > 2, "record name of record present");
@@ -142,6 +143,14 @@ Deno.test("Wave A8: the 101 nuclei-II records carry cited descriptions", () => {
 Deno.test("Wave A9: the 27 ventricular/CSF records carry cited descriptions", () => {
   deepStrictEqual(structuresA9.length, 27);
   for (const r of structuresA9) {
+    ok(r.anatomical.text.length >= 60, `${r.name}: anatomical depth`);
+    ok(r.anatomical.citations.length > 0, `${r.name}: cited`);
+  }
+});
+
+Deno.test("Wave A10: the 160 bones/muscles records carry cited descriptions", () => {
+  deepStrictEqual(structuresA10.length, 160);
+  for (const r of structuresA10) {
     ok(r.anatomical.text.length >= 60, `${r.name}: anatomical depth`);
     ok(r.anatomical.citations.length > 0, `${r.name}: cited`);
   }
