@@ -9,7 +9,7 @@ import {
   applyStorefront,
   discoverAdapter,
   extractStorefront,
-} from "./webnetes.ts";
+} from "../shared/webnetes.ts";
 
 const ROOT = join(import.meta.dirname!, "..");
 const MANIFEST = join(ROOT, "aside", "aside-subs.json");
@@ -38,7 +38,7 @@ test("extraction returns business-truthful content", () => {
   const c = extractStorefront(html, "the-cake-boutique");
   assert.equal(c.identity.name, "The Cake Boutique");
   assert.ok(c.story.length >= 2, "story sections present");
-  for (const s of c.story) assert.ok(s.lines.every((l) => typeof l === "string"), "story lines are strings");
+  for (const s of c.story) assert.ok(s.lines.every((l: string) => typeof l === "string"), "story lines are strings");
 });
 
 test("the freeze law: a no-op apply never drifts, not even twice", () => {
@@ -89,3 +89,4 @@ test("clone isolation: full re-identity, source frozen, manifest restored", () =
     // belt and suspenders: the test writes no files at all — nothing to restore
   }
 });
+

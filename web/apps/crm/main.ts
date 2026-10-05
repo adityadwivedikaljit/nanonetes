@@ -1851,6 +1851,19 @@ function fillDrawer(lead: LeadRow, soft: boolean): void {
   // SAVE-button-gated — the two semantics must never share a state path.
   const siteSlot = el("div", "drawer-site-slot");
   siteSlot.id = "drawer-site-slot";
+  // Webnetes deep-link: aside leads edit their storefront in the dashboard
+  // editor (same engine — shared/webnetes.ts on both surfaces)
+  const asideHost = (lead.website || "").match(/([a-z0-9-]+)\.nanonetes\.com/i);
+  if (asideHost) {
+    const wnBtn = el("button", "wn-open", "Edit storefront (Webnetes)");
+    wnBtn.type = "button";
+    wnBtn.title = "Opens the storefront editor in the dashboard";
+    wnBtn.addEventListener("click", () => {
+      try { sessionStorage.setItem("wn-slug", asideHost[1]!); } catch { /* private mode */ }
+      window.open("https://nanonetes.com/admin/#webnetes-section", "_blank", "noopener");
+    });
+    siteSlot.appendChild(wnBtn);
+  }
   d.appendChild(siteSlot);
 
   // ---- W2 timeline: every touch, with its own notes -----------------------

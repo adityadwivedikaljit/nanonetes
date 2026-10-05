@@ -162,3 +162,35 @@
     color: inherit;
     box-sizing: border-box;
   }
+
+/* ---------- Webnetes — storefront editor ---------- */
+
+.webnetes-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.1fr);
+  gap: 22px;
+  align-items: start;
+}
+.wn-fields-col { display: flex; flex-direction: column; gap: 8px; }
+.wn-field { display: flex; flex-direction: column; gap: 3px; }
+.wn-field label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--soft); }
+.wn-field input, .wn-field textarea {
+  font: inherit; font-size: 13.5px; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 7px;
+  padding: 6px 9px; outline: none; width: 100%;
+}
+.wn-field input:focus, .wn-field textarea:focus { border-color: var(--stim-blue, #2D5DA8); }
+.wn-field textarea { resize: vertical; }
+.wn-story-id {
+  margin-top: 10px; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--mark);
+  border-top: 1px dashed var(--rule); padding-top: 10px;
+}
+.wn-preview-col { position: sticky; top: 12px; }
+.wn-preview-label { margin-top: 0; }
+#wn-preview {
+  width: 100%; height: 68vh;
+  border: 1px solid var(--rule); border-radius: 10px;
+  background: var(--paper);
+}
+@media (max-width: 980px) { .webnetes-grid { grid-template-columns: 1fr; } #wn-preview { height: 50vh; } }

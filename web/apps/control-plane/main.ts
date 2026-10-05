@@ -1076,3 +1076,230 @@ type EmbedSpec = {
     say("auth.js never initialized — sign-in state unknown.", "error");
   })();
 })();
+
+// ---------------------------------------------------------------------------
+// Webnetes — storefront content editor (site-content package, brief 016).
+// Fields on the left, the REAL site live in the preview iframe — every
+// keystroke re-applies the draft content in memory. "Save to site" is the
+// explicit gate: it POSTs the content (plane auto-commits cp(webnetes)).
+// ---------------------------------------------------------------------------
+(function initWebnetes() {
+  const CP = "http://127.0.0.1:8788";
+  const $id = (id: string): HTMLElement => document.getElementById(id) as HTMLElement;
+  const el = <T extends keyof HTMLElementTagNameMap>(tag: T, cls?: string | null, text?: string): HTMLElementTagNameMap[T] => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  interface Draft {
+    identity: { name: string; craft: string; city: string; mark: string };
+    channel: { routes: { kind: string; value: string; greeting?: string }[]; primary: string };
+    pitch: { headline: string; lede: string };
+    story: { id: string; heading: string; lines: string[] }[];
+    description: string;
+  }
+
+  let originalHtml = "";
+  let draft: Draft | null = null;
+  let slug = "";
+  let previewTimer: ReturnType<typeof setTimeout> | undefined;
+
+  async function cpFetch<T>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
+    const token = await (window.NN_AUTH.user as unknown as IdTokenSource).getIdToken();
+    const res = await fetch("http://127.0.0.1:8788" + path, {
+      method: opts.method || "GET",
+      credentials: "omit",
+      headers: {
+        authorization: "Bearer " + token,
+        ...(opts.body !== undefined ? { "content-type": "application/json" } : {}),
+      },
+      ...(opts.body !== undefined ? { body: JSON.stringify(opts.body) } : {}),
+    });
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+    if (!res.ok) throw Object.assign(new Error(data.error || "Control-plane request failed."), { status: res.status });
+    return data as T;
+  }
+
+  function status(message: string, tone: "ok" | "error" = "ok"): void {
+    const out = $id("wn-status");
+    out.textContent = message;
+    out.style.color = tone === "error" ? "var(--stim-red, #C6392E)" : "";
+  }
+
+  function field(label: string, value: string, oninput: (v: string) => void, max = 200): HTMLElement {
+    const row = el("div", "wn-field");
+    row.appendChild(el("label", null, label));
+    const input = el("input") as HTMLInputElement;
+    input.type = "text";
+    input.value = value;
+    input.maxLength = max;
+    input.addEventListener("input", () => { oninput(input.value); schedulePreview(); });
+    row.appendChild(input);
+    return row;
+  }
+
+  function schedulePreview(): void {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(rebuildPreview, 150);
+  }
+
+  function collectDraft(): Draft | null {
+    if (!draft) return null;
+    const read = (id: string): string => ($id(id) as HTMLInputElement).value;
+    return {
+      identity: { name: read("wn-name"), craft: read("wn-craft"), city: read("wn-city"), mark: read("wn-mark") },
+      channel: draft.channel,
+      pitch: { headline: read("wn-headline"), lede: read("wn-lede") },
+      story: draft.story.map((s, i) => ({
+        id: s.id,
+        heading: read(`wn-story-h-${i}`),
+        lines: read(`wn-story-l-${i}`).split("\n").map((l) => l.trim()).filter((l) => l.length > 0),
+      })),
+      description: read("wn-description"),
+    };
+  }
+
+  function rebuildPreview(): void {
+    if (!draft) return;
+    const frame = $id("wn-preview") as HTMLIFrameElement;
+    try {
+      const candidate = collectDraft();
+      if (!candidate) return;
+      frame.srcdoc = applyStorefront(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      status("Preview updated in memory — not saved.", "ok");
+    } catch (e) {
+      status((e as Error).message, "error");
+    }
+  }
+
+  async function save(): Promise<void> {
+    if (!draft) return;
+    try {
+      const candidate = collectDraft();
+      if (!candidate) return;
+      const r = await cpFetch<{ ok: boolean; html: string }>(`/api/webnetes/${encodeURIComponent(slug)}/apply`, {
+        method: "POST",
+        body: { content: candidate },
+      });
+      originalHtml = r.html;
+      status("Saved to the site (auto-committed). Deploy above ships it.");
+    } catch (e) { status((e as Error).message, "error"); }
+  }
+
+  async function loadStorefront(picked: string): Promise<void> {
+    status("Loading…");
+    const r = await cpFetch<{ slug: string; content: Draft; html: string }>(`/api/webnetes/${encodeURIComponent(picked)}`);
+    slug = r.slug;
+    originalHtml = r.html;
+    draft = r.content;
+    $id("wn-editor")!.hidden = false;
+    renderFields();
+    rebuildPreview();
+    status("Loaded.");
+  }
+
+  function renderFields(): void {
+    if (!draft) return;
+    const box = $id("wn-fields");
+    box.replaceChildren();
+    box.append(
+      field("Name", draft.identity.name, (v) => { draft!.identity.name = v; }),
+      field("Craft", draft.identity.craft, (v) => { draft!.identity.craft = v; }),
+      field("City", draft.identity.city, (v) => { draft!.identity.city = v; }),
+      field("Mark (initials)", draft.identity.mark, (v) => { draft!.identity.mark = v; }, 4),
+      field("WhatsApp number", draft.channel.routes[0]?.value ?? "", (v) => { draft!.channel.routes[0]!.value = v; }, 16),
+      field("Headline", draft.pitch.headline, (v) => { draft!.pitch.headline = v; }),
+    );
+    const lede = el("div", "wn-field");
+    lede.appendChild(el("label", null, "Lede"));
+    const ledeTa = el("textarea") as HTMLTextAreaElement;
+    ledeTa.rows = 3;
+    ledeTa.value = draft.pitch.lede;
+    ledeTa.addEventListener("input", () => { draft!.pitch.lede = ledeTa.value; schedulePreview(); });
+    lede.appendChild(ledeTa);
+    box.appendChild(lede);
+    const desc = el("div", "wn-field");
+    desc.appendChild(el("label", null, "Description"));
+    const descTa = el("textarea") as HTMLTextAreaElement;
+    descTa.rows = 2;
+    descTa.value = draft.description;
+    descTa.addEventListener("input", () => { draft!.description = descTa.value; schedulePreview(); });
+    desc.appendChild(descTa);
+    box.appendChild(desc);
+    draft.story.forEach((s, i) => {
+      box.appendChild(el("div", "wn-story-id", `Section — ${s.id}`));
+      const h = el("div", "wn-field");
+      h.appendChild(el("label", null, "Heading"));
+      const hIn = el("input") as HTMLInputElement;
+      hIn.type = "text";
+      hIn.value = s.heading;
+      hIn.addEventListener("input", () => { draft!.story[i]!.heading = hIn.value; schedulePreview(); });
+      h.appendChild(hIn);
+      box.appendChild(h);
+      const lines = el("div", "wn-field");
+      lines.appendChild(el("label", null, "Lines (one per paragraph)"));
+      const lTa = el("textarea") as HTMLTextAreaElement;
+      lTa.rows = Math.max(2, s.lines.length);
+      lTa.value = s.lines.join("\n");
+      lTa.addEventListener("input", () => {
+        draft!.story[i]!.lines = lTa.value.split("\n").filter((l) => l.trim().length > 0);
+        schedulePreview();
+      });
+      lines.appendChild(lTa);
+      box.appendChild(lines);
+    });
+  }
+
+  async function loadSiteList(): Promise<void> {
+    const sel = $id("wn-site-select") as HTMLSelectElement;
+    const { sites } = await cpFetch<{ sites: { slug: string; claimed: boolean }[] }>("/api/webnetes/sites");
+    sel.replaceChildren();
+    const placeholder = el("option", null, "Pick a storefront…");
+    placeholder.value = "";
+    sel.appendChild(placeholder);
+    for (const s of sites) {
+      const o = el("option", null, s.slug + (s.claimed ? "" : "  (bespoke — preview/save unavailable)"));
+      o.value = s.slug;
+      if (!s.claimed) o.disabled = true;
+      sel.appendChild(o);
+    }
+    sel.addEventListener("change", async () => {
+      if (!sel.value) return;
+      try { await loadStorefront(sel.value); }
+      catch (e) { status((e as Error).message, "error"); }
+    });
+  }
+
+  const waitAuth = (): Promise<boolean> => new Promise((resolve) => {
+    let tries = 0;
+    const t = setInterval(() => {
+      tries++;
+      if (window.NN_AUTH?.user) { clearInterval(t); resolve(true); }
+      else if (tries > 40) { clearInterval(t); resolve(false); }
+    }, 250);
+  });
+
+  (async function boot(): Promise<void> {
+    if (!(await waitAuth())) return;
+    const sectionEl = $id("webnetes-section");
+    sectionEl.hidden = !window.NN_AUTH.isAdmin();
+    if (!window.NN_AUTH.isAdmin()) return;
+    await loadSiteList();
+    const saveBtn = $id("wn-save");
+    saveBtn.addEventListener("click", () => void save());
+    // deep link: /admin/#webnetes-section:slug
+    // deep link: the CRM drawer sets sessionStorage wn-slug, or #webnetes-section:slug
+    let wanted = "";
+    try { wanted = sessionStorage.getItem("wn-slug") || ""; } catch { /* private mode */ }
+    const hm = location.hash.match(/webnetes-section:([a-z0-9-]+)/i);
+    if (hm) wanted = hm[1]!;
+    if (wanted) {
+      const sel = $id("wn-site-select") as HTMLSelectElement;
+      const target = [...sel.options].find((o) => o.value === wanted && !o.disabled);
+      if (target) { sel.value = wanted; sel.dispatchEvent(new Event("change")); }
+    }
+  })();
+})();
+import { applyStorefront, type WebnetesStorefront } from "../../../shared/webnetes.ts";

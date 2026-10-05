@@ -160,6 +160,22 @@
     <div id="b5-section-list" class="admin-grid"></div>
   </section>
 
+  <section class="admin-section" id="webnetes-section" hidden aria-labelledby="webnetes-heading">
+    <h2 id="webnetes-heading">Webnetes — storefront editor</h2>
+    <p class="admin-note">Pick a storefront, edit the words, and watch the <strong>real site</strong> update live in the preview. Every touch is in memory until <strong>Save to site</strong> (auto-committed); the Deploy card above ships it (gates on).</p>
+    <div class="admin-inline-form">
+      <select class="admin-field" id="wn-site-select" aria-label="Select storefront"></select>
+      <output class="admin-empty" id="wn-status" aria-live="polite"></output>
+    </div>
+    <div class="webnetes-grid" id="wn-editor" hidden>
+      <div class="wn-fields-col" id="wn-fields"></div>
+      <div class="wn-preview-col">
+        <p class="admin-note wn-preview-label">Live preview — the real site with your edits applied in memory</p>
+        <iframe id="wn-preview" title="Storefront live preview"></iframe>
+      </div>
+    </div>
+  </section>
+
   <dialog class="auth-dialog" id="b5-edit-dialog" aria-labelledby="b5-edit-title">
     <h2 class="auth-title" id="b5-edit-title">Edit section</h2>
     <label for="b5-find-text" class="auth-field-label">Find text</label>

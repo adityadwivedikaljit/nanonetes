@@ -25,6 +25,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS, embedsOnPage, applyEmbed, removeEmbed, validateEmbedOp, buildEmbedBlock, syncEmbedRuntime, sectionInnerEnd } from "./lib/control-plane-lib.ts";
+import { discoverAdapter, extractStorefront, applyStorefront } from "../shared/webnetes.ts";
+import { webnetesStorefrontFromRaw } from "../shared/models/webnetes.ts";
 
 /** The shape every handler throws: bare { status, message } literals, preserved exactly. */
 interface HttpError {
@@ -506,6 +508,70 @@ const server = http.createServer(async (req, res) => {
       await run("git", ["add", `public/therapists/${slug}/index.html`]);
       await run("git", ["commit", "-q", "-m", `cp(embed): ${slug}#${body.sectionId} — ${body.tool} removed`]);
       return send(res, 200, { ok: true, tool: body.tool, sectionId: body.sectionId });
+    }
+
+    // ---- Webnetes (site-content package): storefronts as editable data ----
+    if (req.method === "GET" && url.pathname === "/api/webnetes/sites") {
+      const manifest = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8")) as { sites: { slug: string }[] };
+      const sites = manifest.sites.map((s: { slug: string }) => {
+        const file = join(root, "aside", s.slug, "index.html");
+        const claimed = existsSync(file) && !!discoverAdapter(readFileSync(file, "utf8"));
+        return { slug: s.slug, claimed };
+      });
+      return send(res, 200, { sites });
+    }
+
+    if (req.method === "GET" && url.pathname.startsWith("/api/webnetes/") && url.pathname.split("/").length === 4) {
+      const slug = url.pathname.split("/")[3]!;
+      const file = join(root, "aside", slug, "index.html");
+      if (!existsSync(file)) throw { status: 404, message: "Unknown slug." };
+      const html = readFileSync(file, "utf8");
+      const adapter = discoverAdapter(html);
+      if (!adapter) throw { status: 400, message: "Bespoke template — no adapter claims it. Webnetes renders claimed templates and NEW clones." };
+      return send(res, 200, { slug, content: adapter.extract(html, slug), html });
+    }
+
+    if (req.method === "POST" && url.pathname.startsWith("/api/webnetes/") && url.pathname.endsWith("/apply")) {
+      const slug = url.pathname.split("/")[3]!;
+      const { content } = await json<{ content?: unknown }>(req);
+      const storefront = webnetesStorefrontFromRaw(content); // parse = validation
+      const file = join(root, "aside", slug, "index.html");
+      if (!existsSync(file)) throw { status: 404, message: "Unknown slug." };
+      const html = readFileSync(file, "utf8");
+      const adapter = discoverAdapter(html);
+      if (!adapter) throw { status: 400, message: "Bespoke template — no adapter claims it." };
+      const out = adapter.apply(html, storefront, slug);
+      writeFileSync(file, out);
+      await run("git", ["add", `aside/${slug}/index.html`]);
+      await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} storefront content applied (control plane)`]);
+      return send(res, 200, { ok: true, slug, html: out });
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/webnetes/clone") {
+      const body = await json<Record<string, unknown>>(req);
+      const template = String(body["template"] || "");
+      const newSlug = String(body["slug"] || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      const contentRaw = body["content"];
+      if (!template || !newSlug || !contentRaw) throw { status: 400, message: "template, slug and content are required." };
+      const storefront = webnetesStorefrontFromRaw({ ...(contentRaw as Record<string, unknown>), slug: newSlug });
+      const templateFile = join(root, "aside", template, "index.html");
+      if (!existsSync(templateFile)) throw { status: 404, message: "Unknown template." };
+      const sourceHtml = readFileSync(templateFile, "utf8");
+      const adapter = discoverAdapter(sourceHtml);
+      if (!adapter) throw { status: 400, message: "Bespoke template — no adapter claims it." };
+      const out = adapter.apply(sourceHtml, storefront, newSlug);
+      const dir = join(root, "aside", newSlug);
+      if (existsSync(dir)) throw { status: 409, message: "That slug already exists." };
+      Deno.mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, "index.html"), out);
+      const manifest = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8")) as { sites: { sub: string; slug: string }[] };
+      if (!manifest.sites.some((s: { slug: string }) => s.slug === newSlug)) {
+        manifest.sites.push({ sub: newSlug, slug: newSlug });
+        writeFileSync(join(root, "aside", "aside-subs.json"), JSON.stringify(manifest, null, 2) + "\n");
+      }
+      await run("git", ["add", `aside/${newSlug}`, "aside/aside-subs.json"]);
+      await run("git", ["commit", "-q", "-m", `chore(webnetes): ${newSlug} cloned from ${template} (control plane)`]);
+      return send(res, 201, { ok: true, slug: newSlug });
     }
 
     return send(res, 404, { error: "unknown control-plane route" });
