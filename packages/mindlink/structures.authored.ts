@@ -4,10 +4,15 @@
 import type { StructureDescriptionRecord } from "./records/structures-a2.ts";
 import { structuresA2 } from "./records/structures-a2.ts";
 import { structuresA3 } from "./records/structures-a3.ts";
+import { structuresA4 } from "./records/structures-a4.ts";
 
-const all: readonly StructureDescriptionRecord[] = [...structuresA2, ...structuresA3];
+const all: readonly StructureDescriptionRecord[] = [...structuresA2, ...structuresA3, ...structuresA4];
 
-const index = new Map<string, StructureDescriptionRecord>(all.map((r) => [r.name, r]));
+// first-wins: duplicated names of record (e.g. two "field of hippocampus" rows
+// for CA1 and CA2) keep their first authored record in the name index, while
+// all records remain in `all` for per-wave coverage tests.
+const index = new Map<string, StructureDescriptionRecord>();
+for (const r of all) if (!index.has(r.name)) index.set(r.name, r);
 
 export function structureDescriptionFor(name: string): StructureDescriptionRecord | undefined {
   return index.get(name);

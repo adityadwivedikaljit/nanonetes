@@ -16,6 +16,7 @@ import { authoredRecords, recordFor, pendingRegions } from "./regions.ts";
 import { authoredStructureRecords } from "./structures.authored.ts";
 import { structuresA3 } from "./records/structures-a3.ts";
 import { structuresA2 } from "./records/structures-a2.ts";
+import { structuresA4 } from "./records/structures-a4.ts";
 import * as Taxonomy from "./taxonomy.ts";
 
 Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
@@ -72,7 +73,7 @@ Deno.test("taxonomy queries: systems/networks resolve by name", () => {
 
 Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions", () => {
   deepStrictEqual(structuresA2.length, 77);
-  deepStrictEqual(authoredStructureRecords.length, 242); // A2 + A3 so far
+  deepStrictEqual(authoredStructureRecords.length, 308); // A2 + A3 + A4
   const seen = new Set<string>();
   for (const r of authoredStructureRecords) {
     ok(r.name.length > 2, "record name of record present");
@@ -82,12 +83,20 @@ Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions"
     seen.add(r.name);
   }
   // duplicated nomenclature entries collapse in the registry — at most 2
-  ok(seen.size >= 220, `unique names of record: ${seen.size}`);
+  deepStrictEqual(seen.size, 298); // 308 records, 10 duplicated names of record (data-faithful)
 });
 
 Deno.test("Wave A3: the 165 temporal/occipital/limbic gyri+sulci carry cited descriptions", () => {
   deepStrictEqual(structuresA3.length, 165);
   for (const r of structuresA3) {
+    ok(r.anatomical.text.length >= 60, `${r.name}: anatomical depth`);
+    ok(r.anatomical.citations.length > 0, `${r.name}: cited`);
+  }
+});
+
+Deno.test("Wave A4: the 66 cortex regions carry cited descriptions", () => {
+  deepStrictEqual(structuresA4.length, 66);
+  for (const r of structuresA4) {
     ok(r.anatomical.text.length >= 60, `${r.name}: anatomical depth`);
     ok(r.anatomical.citations.length > 0, `${r.name}: cited`);
   }
