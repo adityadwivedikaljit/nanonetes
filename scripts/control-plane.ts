@@ -108,7 +108,17 @@ const server = http.createServer(async (req, res) => {
   // calling this loopback plane is a public→local request — Chrome only
   // allows it when the preflight answers this header. Without it every
   // local-plane card fails with "Failed to fetch" from production.
-  if (req.method === "OPTIONS") return send(res, 204, {}, { "Access-Control-Allow-Private-Network": "true" });
+  // Local/Private Network Access: the PRODUCTION console (https://nanonetes.com)
+  // calling this loopback plane is a public→local request. Chrome gates it on
+  // the preflight: BOTH spellings — the newer "Local-Network" and the legacy
+  // "Private-Network" — are answered; without them every local-plane card
+  // fails with "Failed to fetch" from the production dashboard.
+  if (req.method === "OPTIONS") {
+    return send(res, 204, {}, {
+      "Access-Control-Allow-Local-Network": "true",
+      "Access-Control-Allow-Private-Network": "true",
+    });
+  }
   const url = new URL(req.url as string, "http://127.0.0.1"); // req.url is always set on server requests
   try {
     const uid = await requireAdmin(req); // every endpoint below is admin-only
