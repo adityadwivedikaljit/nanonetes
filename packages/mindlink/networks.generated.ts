@@ -2,7 +2,7 @@
 // Canonical cognitive networks — curated + cited (Raichle & Snyder, NeuroImage
 // 2007; Menon, Trends Cogn Sci 2011; Menon & Uddin 2010).
 import { CognitiveNetwork } from "./core.ts";
-import { AngularGyrusL, AnteriorCingulateM, DorsolateralPrefrontalL, FrontalPoleM, FrontopolarL, HippocampusL, InsularCortexL, PosteriorCingulateM, PrecuneusM, SubgenualCingulateM } from "./regions.generated.ts";
+import { AmygdalaL, AngularGyrusL, AnteriorCingulateM, CuneusM, DorsolateralPrefrontalL, EntorhinalCortexL, FrontalEyeFieldL, FrontalPoleM, FrontopolarL, FusiformGyrusL, HippocampusL, InferiorFrontalGyrusTriangularPartL, InferiorOccipitalGyrusL, InsularCortexL, IntraparietalSulcusL, LingualGyrusM, MiddleOccipitalGyrusL, OccipitalPoleM, OrbitofrontalGyriL, ParacentralLobuleM, ParahippocampalGyrusL, PostcentralGyrusL, PosteriorCingulateM, PrecentralGyrusL, PrecuneusM, PremotorSMAL, PrimaryVisualV1M, SubgenualCingulateM, SuperiorOccipitalGyrusL, SuperiorParietalLobuleL, SupplementaryMotorAreaM, SupramarginalGyrusL, VisualAssociationM } from "./regions.generated.ts";
 
 export class DmnNetwork extends CognitiveNetwork {
   readonly id = "network-dmn";
@@ -25,8 +25,48 @@ export class SalienceNetwork extends CognitiveNetwork {
   readonly members = [InsularCortexL, AnteriorCingulateM];
 }
 
+export class VisualNetwork extends CognitiveNetwork {
+  readonly id = "network-visual";
+  readonly name = "Visual network";
+  readonly cite = "Yeo 2011, J Neurophysiol (held full text) — occipital visual cortex; coarse Mai-mapping";
+  readonly members = [PrimaryVisualV1M, VisualAssociationM, CuneusM, LingualGyrusM, SuperiorOccipitalGyrusL, MiddleOccipitalGyrusL, InferiorOccipitalGyrusL, OccipitalPoleM, FusiformGyrusL];
+}
+
+export class SomatomotorNetwork extends CognitiveNetwork {
+  readonly id = "network-somatomotor";
+  readonly name = "Somatomotor network";
+  readonly cite = "Yeo 2011 (held full text) — central band of motor/sensory cortex; coarse Mai-mapping";
+  readonly members = [PrecentralGyrusL, PostcentralGyrusL, ParacentralLobuleM, SupplementaryMotorAreaM, PremotorSMAL];
+}
+
+export class DorsalattentionNetwork extends CognitiveNetwork {
+  readonly id = "network-dorsalattention";
+  readonly name = "Dorsal attention network";
+  readonly cite = "Yeo 2011 (held full text) — intraparietal + frontal eye field; coarse Mai-mapping";
+  readonly members = [IntraparietalSulcusL, SuperiorParietalLobuleL, FrontalEyeFieldL];
+}
+
+export class VentralattentionNetwork extends CognitiveNetwork {
+  readonly id = "network-ventralattention";
+  readonly name = "Ventral attention network";
+  readonly cite = "Yeo 2011 (held full text) — TPJ + ventral frontal cortex; coarse Mai-mapping";
+  readonly members = [SupramarginalGyrusL, InferiorFrontalGyrusTriangularPartL];
+}
+
+export class LimbicnetworkNetwork extends CognitiveNetwork {
+  readonly id = "network-limbicnetwork";
+  readonly name = "Limbic network";
+  readonly cite = "Yeo 2011 (held full text) — amygdala/hippocampus/parahippocampal/orbitofrontal ring; coarse Mai-mapping";
+  readonly members = [AmygdalaL, HippocampusL, ParahippocampalGyrusL, EntorhinalCortexL, OrbitofrontalGyriL];
+}
+
 export const NETWORKS: readonly CognitiveNetwork[] = [
   new DmnNetwork(),
   new CenNetwork(),
   new SalienceNetwork(),
+  new VisualNetwork(),
+  new SomatomotorNetwork(),
+  new DorsalattentionNetwork(),
+  new VentralattentionNetwork(),
+  new LimbicnetworkNetwork(),
 ];

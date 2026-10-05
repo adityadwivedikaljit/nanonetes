@@ -13,6 +13,7 @@ import { SYSTEMS } from "./systems.generated.ts";
 import { DmnNetwork, CenNetwork, SalienceNetwork, NETWORKS } from "./networks.generated.ts";
 import { REGION_INSTANCES, REGION_INSTANCE_IDS } from "./regions.generated.ts";
 import { authoredRecords, recordFor, pendingRegions } from "./regions.ts";
+import { authoredStructureRecords } from "./structures.authored.ts";
 import * as Taxonomy from "./taxonomy.ts";
 
 Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
@@ -40,8 +41,8 @@ Deno.test("systems hold region CLASSES (the CEO law)", () => {
   deepStrictEqual(vis.members.length, 8);
 });
 
-Deno.test("networks: DMN + CEN + Salience are CognitiveNetwork classes", () => {
-  deepStrictEqual(NETWORKS.length, 3);
+Deno.test("networks: DMN + CEN + Salience + Yeo-5 are CognitiveNetwork classes", () => {
+  deepStrictEqual(NETWORKS.length, 8); // 3 canon + Yeo-7 completion (Wave D)
   ok(NETWORKS[0] instanceof DmnNetwork);
   ok(NETWORKS[1] instanceof CenNetwork);
   ok(NETWORKS[2] instanceof SalienceNetwork);
@@ -64,7 +65,32 @@ Deno.test("taxonomy queries: systems/networks resolve by name", () => {
   ok(Taxonomy.regionsOfSystem("Auditory system").length > 0);
   ok(Taxonomy.regionsOfNetwork("Default mode network").length > 0);
   deepStrictEqual(Taxonomy.taxonomySystems.length, 5);
-  deepStrictEqual(Taxonomy.taxonomyNetworks.length, 3);
+  deepStrictEqual(Taxonomy.taxonomyNetworks.length, 8);
+});
+
+Deno.test("Wave A2: the 77 frontal+parietal gyri/sulci carry cited descriptions", () => {
+  deepStrictEqual(authoredStructureRecords.length, 77);
+  const seen = new Set<string>();
+  for (const r of authoredStructureRecords) {
+    ok(r.name.length > 2, "record name of record present");
+    ok(r.anatomical.text.length >= 60, `${r.name}: anatomical text has depth`);
+    ok(r.anatomical.citations.length > 0, `${r.name}: cited`);
+    if (r.functional) ok(r.functional.citations.length > 0, `${r.name}: functional cited`);
+    seen.add(r.name);
+  }
+  // duplicated nomenclature entries collapse in the registry — at most 2
+  ok(seen.size >= 75, `unique names of record: ${seen.size}`);
+});
+
+Deno.test("Yeo 2011 seven-network completion: the five new intrinsic networks exist with members", () => {
+  const names = NETWORKS.map((n) => n.id);
+  for (const y of ["network-visual", "network-somatomotor", "network-dorsalattention",
+    "network-ventralattention", "network-limbicnetwork"]) {
+    const net = NETWORKS.find((n) => n.id === y)!;
+    ok(net.members.length >= 2, `${y} carries members`);
+    ok(net.cite.includes("Yeo 2011"), `${y} cites Yeo`);
+  }
+  ok(names.includes("network-dmn") && names.includes("network-cen"), "canon trio intact");
 });
 
 Deno.test("structures: 919 classes, Mai categories typed", () => {
