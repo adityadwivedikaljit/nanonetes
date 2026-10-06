@@ -1,6 +1,8 @@
-// Human Brain — 3D Photorealistic Atlas
-// data: Mai, Majtanik & Paxinos, Atlas of the Human Brain 4th ed. + fsaverage surface
-import * as THREE from 'three';
+// web/apps/atlas/main.ts — the 3D Photorealistic Atlas engine, TypeScript
+// (wave E3: the 4e conversion, part I — atlas core). Data of record: Mai,
+// Majtanik & Paxinos, Atlas of the Human Brain 4th ed. + fsaverage surface,
+// parsed at the boundary through shared/models (the one-species law).
+import * as THREE from "three";
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
@@ -10,7 +12,11 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 const qs = new URLSearchParams(location.search);
 const SHOT = qs.get('shot') === '1';
 
-const $ = (id) => document.getElementById(id);
+const $ = <T extends HTMLElement>(id: string): T => {
+  const el = document.getElementById(id);
+  if (!el) throw new Error(`atlas: element #${id} missing`);
+  return el as T;
+};
 const stage = $('stage');
 
 // ---------------------------------------------------------------- scene ----
@@ -91,23 +97,53 @@ scene.add(rimLight);
 scene.add(new THREE.AmbientLight('#3a3f46', 0.5));
 
 // ---------------------------------------------------------------- state ----
-let DATA = null;            // regions.json
-let STRUCTURES = null;      // structures.json
-const nodeMeshes = new Map();   // name -> Mesh
-const regions = [];             // {..json, marker, labelObj, labelEl, mesh?}
-let mode = qs.get('mode') || 'photoreal';
-let labelDensity = qs.get('labels') || 'key';
-let selected = null;
-let lobesGlb = null;        // lobes.glb root (regions mode)
+type Mode = 'photoreal' | 'regions' | 'ghost';
+type LabelDensity = 'none' | 'key' | 'all';
+type ClipAxisName = 'none' | 'x' | 'y' | 'z';
+
+/** An anchored part of record augmented with its 3D presence (the engine's
+    working shape — one species, per shared/models). */
+interface EnginePart {
+  id: string; name: string; abbr: string; side: 'L' | 'R' | 'M';
+  kind: 'surface' | 'area' | 'sulcus' | 'internal';
+  lobe: string; node: string;
+  pos: [number, number, number]; normal: [number, number, number]; mni: [number, number, number];
+  pages: string; desc: string;
+  marker?: THREE.Mesh; labelObj?: CSS2DObject; labelEl?: HTMLDivElement;
+}
+
+interface StructureEntry { name: string; abbr: string; category: string; pages: string; }
+interface NodeEntry { name: string; color: string; opacity: number; roughness: number; ghost: boolean; desc: string; }
+interface LobeEntry { key: string; label: string; color: string; desc: string; }
+interface ViewPose { pos: [number, number, number]; target: [number, number, number]; }
+
+/** The engine's data of record (validated at the boundary via shared/models,
+    surfaced in the wire shape the NN_ENGINE contract exposes). */
+interface AtlasDoc {
+  meta: { scale: number; cortex: string; structures: string; axis: string };
+  lobes: LobeEntry[];
+  regions: EnginePart[];
+  nodes: NodeEntry[];
+  views: Record<string, ViewPose>;
+}
+
+let DATA: AtlasDoc | null = null;
+let STRUCTURES: StructureEntry[] | null = null;
+const nodeMeshes = new Map<string, THREE.Object3D & { material: THREE.MeshPhysicalMaterial }>();
+const regions: EnginePart[] = [];
+let mode: Mode = (qs.get('mode') as Mode) || 'photoreal';
+let labelDensity: LabelDensity = (qs.get('labels') as LabelDensity) || 'key';
+let selected: EnginePart | null = null;
+let lobesGlb: THREE.Object3D | null = null;
 const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
-let clipAxis = 'none';
+let clipAxis: ClipAxisName = 'none';
 
 const MAJOR = new Set(['FP','SFG','MFG','PrG','PoG','SPL','PCun','AnG','SMG','TP','STG',
   'MTG','ITG','FuG','PHG','TTG','OcP','Cun','LgG','CG','EC','Ins','ce','lf','cs',
   'CH','Ver','Pons','Md','Mb-Mes','To']);
 
 // lobe colors mirror build_brain.py LOBE_COLORS (+ fixed extra chips)
-const LOBE_HEX = {
+const LOBE_HEX: Record<string, string> = {
   frontal: '#6f9fc9', parietal: '#c9b96f', temporal: '#c98a6f',
   occipital: '#9a7fc9', limbic: '#7fc9a6', insula: '#d97fa6',
   cerebellum: '#c9a06a', brainstem: '#a8b8a0',
@@ -117,13 +153,14 @@ const LOBE_HEX = {
 const loadMsg = $('loadMsg');
 function setMsg(t) { loadMsg.textContent = t; }
 
-async function fetchJSON(url) {
+async function fetchJSON<T>(url: string): Promise<T> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return r.json();
+  return await r.json() as T;
 }
 
-function upgradeMaterial(src, { vertexColors = false } = {}) {
+interface MatSource { color?: THREE.Color; roughness?: number; transparent?: boolean; opacity?: number; }
+function upgradeMaterial(src: MatSource, { vertexColors = false } = {}) {
   const m = new THREE.MeshPhysicalMaterial({
     color: src.color ? src.color.clone() : new THREE.Color('#c99a88'),
     roughness: src.roughness ?? 0.5,
@@ -149,10 +186,10 @@ loader.setMeshoptDecoder(MeshoptDecoder);   // models are meshopt-compressed (EX
 
 /** fetch → GLTFLoader.parse with byte-true progress (Content-Length is sent
     for the uncompressed .glb payloads). onProgress(loaded, total|null). */
-async function loadModel(url, onProgress) {
+async function loadModel(url: string, onProgress?: (loaded: number, total: number | null) => void): Promise<THREE.Object3D> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  const total = +r.headers.get('Content-Length') || null;
+  const total = Number(r.headers.get('Content-Length')) || null;
   if (!r.body || !onProgress) {
     const buf = await r.arrayBuffer();
     if (onProgress) onProgress(buf.byteLength, total);
@@ -173,14 +210,14 @@ async function loadModel(url, onProgress) {
   return await parseGlb(buf.buffer);
 }
 
-function parseGlb(buffer) {
+function parseGlb(buffer: ArrayBuffer): Promise<THREE.Object3D> {
   return new Promise((res, rej) => loader.parse(buffer, '', (g) => res(g.scene), rej));
 }
 
-const fmtMB = (b) => (b / 1048576).toFixed(1);
+const fmtMB = (b: number) => (b / 1048576).toFixed(1);
 
-function collectMeshes(root, map) {
-  root.traverse((o) => { if (o.isMesh) map.set(o.name, o); });
+function collectMeshes(root: THREE.Object3D, map: Map<string, THREE.Object3D & { material: THREE.MeshPhysicalMaterial }>): void {
+  root.traverse((o: THREE.Object3D) => { if (o.isMesh) map.set(o.name, o); });
 }
 
 // ---------------------------------------------------------------- modes ----
@@ -192,7 +229,7 @@ function applyMode() {
     const mat = mesh.material;
     if (isSurface) {
       mat.transparent = ghost;
-      mat.opacity = ghost ? parseFloat($('ghostOpacity').value) : 1.0;
+      mat.opacity = ghost ? parseFloat(($('ghostOpacity') as HTMLInputElement).value) : 1.0;
       mat.depthWrite = !ghost;
     } else {
       mesh.visible = ghost;
@@ -201,14 +238,14 @@ function applyMode() {
     if (mesh.userData.labelGroup) mesh.userData.labelGroup = mesh.userData.labelGroup; // noop
   }
   if (lobesGlb) {
-    lobesGlb.traverse((o) => { if (o.isMesh) o.visible = regions_; });
+    lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = regions_; });
     for (const n of ['Cortex_L', 'Cortex_R']) {
       if (nodeMeshes.has(n)) nodeMeshes.get(n).visible = !regions_;
     }
   }
   $('ghostCtl').classList.toggle('hidden', !ghost);
   $('lobeLegend').classList.toggle('hidden', !regions_);
-  document.querySelectorAll('#modes button').forEach((b) =>
+  document.querySelectorAll<HTMLButtonElement>('#modes button').forEach((b) =>
     b.classList.toggle('active', b.dataset.mode === mode));
   $('modeNote').textContent = {
     photoreal: 'Photoreal — natural cortical folding with sulcal shading. Hover a marker or pick from the index.',
@@ -225,7 +262,7 @@ function applyClip() {
   if (axis === 'none') {
     p.normal.set(0, 0, 1); p.constant = 10; // fully outside
   } else {
-    const v = parseFloat($('clipPos').value);
+    const v = parseFloat(($('clipPos') as HTMLInputElement).value);
     if (axis === 'x') { p.normal.set(1, 0, 0); p.constant = -v; }
     if (axis === 'y') { p.normal.set(0, 1, 0); p.constant = -v; }
     if (axis === 'z') { p.normal.set(0, 0, 1); p.constant = -v; }
@@ -238,15 +275,15 @@ const markerGeo = new THREE.SphereGeometry(0.0085, 12, 10);
 const markerRoot = new THREE.Group();
 scene.add(markerRoot);
 
-function hexToCss(hexNum) { return '#' + hexNum.toString(16).padStart(6, '0'); }
+function hexToCss(hexNum: number): string { return '#' + hexNum.toString(16).padStart(6, '0'); }
 
-function regionColor(r) {
+function regionColor(r: EnginePart): string {
   if (r.lobe && LOBE_HEX[r.lobe]) return LOBE_HEX[r.lobe];
-  const n = r.node && DATA.nodes.find((x) => x.name === r.node);
+  const n = r.node && DATA!.nodes.find((x) => x.name === r.node);
   return n ? n.color : '#cccccc';
 }
 
-function groupOf(r) {
+function groupOf(r: EnginePart): string {
   if (r.kind === 'area') return 'Brodmann areas';
   if (r.kind === 'internal') {
     if (/Ventricle|Aqueduct/.test(r.node)) return 'Ventricles & CSF';
@@ -264,7 +301,7 @@ function groupOf(r) {
 
 function buildMarkers() {
   const byId = new Map();
-  for (const r of DATA.regions) {
+  for (const r of DATA!.regions) {
     const color = regionColor(r);
     const mesh = new THREE.Mesh(markerGeo, new THREE.MeshBasicMaterial({ color }));
     mesh.position.set(...r.pos);
@@ -327,24 +364,24 @@ function updateLabelFade() {
       op = 0.15 + 0.85 * op;
     }
     const s = op.toFixed(2);
-    if (r.labelEl.style.opacity !== s) r.labelEl.style.opacity = s;   // skip unchanged: no style churn
+    if (r.labelEl!.style.opacity !== s) r.labelEl!.style.opacity = s;   // skip unchanged: no style churn
   }
 }
 
 // -------------------------------------------------------------- picking ----
 const ray = new THREE.Raycaster();
 ray.params.Points = { threshold: 0.02 };
-let hovered = null;
+let hovered: EnginePart | null = null;
 const tooltip = $('tooltip');
 
-function pick(ev) {
+function pick(ev: PointerEvent | MouseEvent): EnginePart | null {
   const mouse = new THREE.Vector2((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(mouse, camera);
   const hits = ray.intersectObjects(markerRoot.children, false);
   return hits.length ? hits[0].object.userData.region : null;
 }
 
-renderer.domElement.addEventListener('pointermove', (ev) => {
+renderer.domElement.addEventListener('pointermove', (ev: PointerEvent) => {
   const r = pick(ev);
   if (r !== hovered) {
     if (hovered && hovered !== selected) hovered.marker.scale.setScalar(1);
@@ -368,23 +405,23 @@ renderer.domElement.addEventListener('pointermove', (ev) => {
 renderer.domElement.addEventListener('pointerdown', () => invalidate());
 renderer.domElement.addEventListener('wheel', () => invalidate(), { passive: true });
 
-renderer.domElement.addEventListener('click', (ev) => {
+renderer.domElement.addEventListener('click', (ev: MouseEvent) => {
   const r = pick(ev);
   if (r) select(r, { fly: false });
 });
 
 // -------------------------------------------------------------- selection --
-function select(r, { fly = true } = {}) {
+function select(r: EnginePart, { fly = true } = {}): void {
   if (selected) {
     selected.marker.scale.setScalar(1);
-    selected.labelEl.classList.remove('sel');
+    selected.labelEl!.classList.remove('sel');
     const nm = selected.node && nodeMeshes.get(selected.node);
     if (nm) nm.material.emissive.setHex(0x000000);
     document.querySelectorAll('.tree .item.selected').forEach((e) => e.classList.remove('selected'));
   }
   selected = r;
   r.marker.scale.setScalar(1.7);
-  r.labelEl.classList.add('sel');
+  r.labelEl!.classList.add('sel');
   const nm = r.node && nodeMeshes.get(r.node);
   if (nm) nm.material.emissive.set(nm.material.color).multiplyScalar(0.35);
 
@@ -395,7 +432,7 @@ function select(r, { fly = true } = {}) {
   lobeChip.textContent = r.lobe || '';
   lobeChip.style.background = (LOBE_HEX[r.lobe] || '#666') + '55';
   $('infoName').textContent = r.name;
-  $('infoCat').textContent = `atlas category: ${r.cat || catOf(r)}`;
+  $('infoCat').textContent = `atlas category: ${catOf(r)}`;
   $('infoDesc').textContent = r.desc || '';
   $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
   $('info').dataset.id = r.id;
@@ -404,7 +441,7 @@ function select(r, { fly = true } = {}) {
   if (fly) flyToRegion(r);
 }
 
-function catOf(r) {
+function catOf(r: EnginePart): string {
   const g = groupOf(r);
   return g + (r.kind === 'area' ? ' (cytoarchitectonic area)' : r.kind === 'sulcus' ? ' (sulcus)' : '');
 }
@@ -413,8 +450,9 @@ $('infoClose').addEventListener('click', () => { $('info').classList.add('hidden
 $('infoFly').addEventListener('click', () => { if (selected) flyToRegion(selected); });
 
 // ---------------------------------------------------------------- camera ---
-let flyAnim = null;
-function flyTo(pos, target, ms = 850) {
+interface FlyAnim { t0: number; ms: number; p0: THREE.Vector3; p1: THREE.Vector3; t0v: THREE.Vector3; t1: THREE.Vector3; }
+let flyAnim: FlyAnim | null = null;
+function flyTo(pos: readonly number[], target: readonly number[], ms = 850): void {
   flyAnim = {
     t0: performance.now(), ms,
     p0: camera.position.clone(), p1: new THREE.Vector3(...pos),
@@ -422,7 +460,7 @@ function flyTo(pos, target, ms = 850) {
   };
   invalidate();
 }
-function flyToRegion(r) {
+function flyToRegion(r: EnginePart): void {
   const tgt = r.marker.getWorldPosition(new THREE.Vector3());
   const dir = r.kind === 'internal'
     ? new THREE.Vector3(...r.pos).normalize()
@@ -431,22 +469,22 @@ function flyToRegion(r) {
   flyTo(tgt.clone().add(dir.multiplyScalar(dist)).toArray(), tgt.toArray(), 900);
 }
 
-function applyView(name) {
-  const v = DATA.views[name];
+function applyView(name: string): void {
+  const v = DATA?.views[name];
   if (!v) return;
   flyTo(v.pos, v.target, 700);
-  document.querySelectorAll('#views button').forEach((b) =>
+  document.querySelectorAll<HTMLButtonElement>('#views button').forEach((b) =>
     b.classList.toggle('active', b.dataset.view === name));
 }
 
-document.querySelectorAll('#views button').forEach((b) =>
+document.querySelectorAll<HTMLButtonElement>('#views button').forEach((b) =>
   b.addEventListener('click', () => applyView(b.dataset.view)));
 
 // -------------------------------------------------------------------- ui ---
 function buildLegend() {
   const el = $('lobeLegend');
   el.innerHTML = '';
-  for (const l of DATA.lobes) {
+  for (const l of DATA!.lobes) {
     if (l.key === 'insula') continue; // painted in ghost mode, not in lobar paint
     const row = document.createElement('div');
     row.className = 'chip-row';
@@ -510,15 +548,15 @@ function buildTree() {
 }
 
 function buildIndex() {
-  $('idxCount').textContent = `· ${STRUCTURES.length} structures`;
+  $('idxCount').textContent = `· ${STRUCTURES!.length} structures`;
   const box = $('indexTree');
   box.innerHTML = '';
   const cats = new Map();
-  for (const s of STRUCTURES) {
+  for (const s of STRUCTURES!) {
     if (!cats.has(s.category)) cats.set(s.category, []);
     cats.get(s.category).push(s);
   }
-  for (const [cat, items] of [...cats.entries()].sort((a, b) => b[1].length - a[1].length)) {
+  for (const [cat, items] of [...cats.entries()].sort((a: [string, StructureEntry[]], b: [string, StructureEntry[]]) => b[1].length - a[1].length)) {
     const det = document.createElement('details');
     const sum = document.createElement('summary');
     sum.textContent = `${cat} `;
@@ -546,7 +584,7 @@ function buildIndex() {
   }
 }
 
-function selectStructure(s) {
+function selectStructure(s: StructureEntry): void {
   const matches = regions.filter((r) => r.abbr === s.abbr);
   if (matches.length) {
     select(matches[0], { fly: true });
@@ -564,8 +602,8 @@ function selectStructure(s) {
 }
 
 // search
-const searchBox = $('search');
-searchBox.addEventListener('input', () => {
+const searchBox = $('search') as HTMLInputElement;
+searchBox.addEventListener('input', (): void => {
   const q = searchBox.value.trim().toLowerCase();
   const box = $('searchResults');
   if (q.length < 2) { box.classList.add('hidden'); return; }
@@ -592,7 +630,7 @@ searchBox.addEventListener('input', () => {
       count++;
     }
   }
-  for (const s of STRUCTURES) {
+  for (const s of STRUCTURES!) {
     if (count >= 14) break;
     if (s.name.toLowerCase().includes(q) || s.abbr.toLowerCase().includes(q)) {
       const dup = regions.some((r) => r.abbr === s.abbr);
@@ -603,20 +641,20 @@ searchBox.addEventListener('input', () => {
 });
 
 // controls wiring
-document.querySelectorAll('#modes button').forEach((b) =>
+document.querySelectorAll<HTMLButtonElement>('#modes button').forEach((b) =>
   b.addEventListener('click', () => { mode = b.dataset.mode; applyMode(); applyLabelDensity(); }));
 
-document.querySelectorAll('#labelDensity button').forEach((b) =>
+document.querySelectorAll<HTMLButtonElement>('#labelDensity button').forEach((b) =>
   b.addEventListener('click', () => {
     labelDensity = b.dataset.d;
-    document.querySelectorAll('#labelDensity button').forEach((x) => x.classList.toggle('active', x === b));
+    document.querySelectorAll<HTMLButtonElement>('#labelDensity button').forEach((x) => x.classList.toggle('active', x === b));
     applyLabelDensity();
   }));
 
-document.querySelectorAll('#clipAxis button').forEach((b) =>
+document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((b) =>
   b.addEventListener('click', () => {
     clipAxis = b.dataset.a;
-    document.querySelectorAll('#clipAxis button').forEach((x) => x.classList.toggle('active', x === b));
+    document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((x) => x.classList.toggle('active', x === b));
     $('clipPos').disabled = clipAxis === 'none';
     applyClip();
   }));
@@ -781,7 +819,7 @@ function splitHemisphere(mesh) {
     the background stream. */
 function mountLobes(glb) {
   scene.add(glb);
-  glb.traverse((o) => {
+  glb.traverse((o: THREE.Object3D) => {
     if (o.isMesh) {
       o.material = upgradeMaterial(o.material, { vertexColors: true });
       o.material.clippingPlanes = clipPlanes;
@@ -801,7 +839,7 @@ async function streamFullCortex() {
 
     const full = await loadModel('/assets/brain/models/brain.glb');
     const fullMeshes = new Map();
-    full.traverse((o) => { if (o.isMesh) fullMeshes.set(o.name, o); });
+    full.traverse((o: THREE.Object3D) => { if (o.isMesh) fullMeshes.set(o.name, o); });
     for (const name of ['Cortex_L', 'Cortex_R']) {
       const old = nodeMeshes.get(name);
       const fm = fullMeshes.get(name);
@@ -810,7 +848,7 @@ async function streamFullCortex() {
       fm.material.clippingPlanes = clipPlanes;
       const group = splitHemisphere(fm);
       scene.remove(old);
-      old.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });   // LOD indices + its attrs
+      old.traverse((o: THREE.Object3D) => { if (o.isMesh) o.geometry.dispose(); });   // LOD indices + its attrs
       scene.add(group);
       nodeMeshes.set(name, group);
     }
@@ -842,7 +880,7 @@ function precompileVariants() {
     for (const m of surface) { const mat = m.material; mat.transparent = true; mat.opacity = 0.15; mat.depthWrite = false; mat.needsUpdate = true; }
     renderer.compile(scene, camera);
     // regions variant: lobes visible, cortex hidden
-    if (lobesGlb) lobesGlb.traverse((o) => { if (o.isMesh) o.visible = true; });
+    if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = true; });
     for (const n of ['Cortex_L', 'Cortex_R']) { const g = nodeMeshes.get(n); if (g) g.visible = false; }
     renderer.compile(scene, camera);
     applyMode();   // restore the live state exactly
@@ -854,8 +892,13 @@ function precompileVariants() {
 // ------------------------------------------------------------------ main ---
 async function main() {
   setMsg('Loading atlas data…');
-  DATA = await fetchJSON('/assets/brain/data/regions.json');
-  STRUCTURES = await fetchJSON('/assets/brain/data/structures.json');
+  DATA = await fetchJSON<AtlasDoc>('/assets/brain/data/regions.json');
+  STRUCTURES = await fetchJSON<StructureEntry[]>('/assets/brain/data/structures.json');
+  // Parse, don't assert (the boundary law): both documents of record are
+  // PROVEN by the one-species parsers before the engine trusts them.
+  const { atlasDataFromRaw, partIndexFromRaw } = await import('../../../shared/models/brain.ts');
+  atlasDataFromRaw(DATA);          // throws on any shape drift
+  partIndexFromRaw(STRUCTURES);    // 919 index parts, id law enforced
 
   // CEO order 2026-10-02 — fast first paint: the 338 KB LOD (all 32 meshes,
   // names intact) makes the atlas interactive on a 100 kbps 3G link in
@@ -902,11 +945,11 @@ async function main() {
 
   // URL overrides for deterministic screenshots
   const pose = qs.get('pose');
-  if (pose && DATA.views[pose]) {
-    camera.position.set(...DATA.views[pose].pos);
-    controls.target.set(...DATA.views[pose].target);
+  if (pose && DATA!.views[pose]) {
+    camera.position.set(...DATA!.views[pose]!.pos);
+    controls.target.set(...DATA!.views[pose]!.target);
   } else {
-    const v = DATA.views.hero;
+    const v = DATA!.views['hero']!;
     camera.position.set(...v.pos);
     controls.target.set(...v.target);
   }
@@ -926,8 +969,8 @@ async function main() {
   if (clip) {
     const [a, p] = clip.split(':');
     clipAxis = a;
-    $('clipPos').value = p ?? 0;
-    document.querySelectorAll('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === a));
+    ($('clipPos') as HTMLInputElement).value = String(p ?? 0);
+    document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === a));
     $('clipPos').disabled = a === 'none';
     applyClip();
   }
@@ -959,8 +1002,8 @@ window.NN_ENGINE = {
   setMode(m) { mode = m; applyMode(); applyLabelDensity(); },
   setClip(axis, pos) {
     clipAxis = axis;
-    if (pos !== undefined) $('clipPos').value = pos;
-    document.querySelectorAll('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === axis));
+    if (pos !== undefined) ($('clipPos') as HTMLInputElement).value = String(pos);
+    document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === axis));
     $('clipPos').disabled = axis === 'none';
     applyClip();
   },

@@ -32,6 +32,9 @@ for (const app of APPS) {
     target: ["es2022"],
     minify: true,
     outfile: join("public", "assets", "app", `${app}.js`),
+    // three resolves through the PAGE's importmap (vendored files) — the
+    // bundle keeps the bare specifier; no 600 KB duplication per app.
+    external: ["three", "three/addons/*"],
     logLevel: "info",
   });
 }
