@@ -3,13 +3,13 @@
 // fields, entorhinal subfields, perirhinal, piriform-olfactory, insular
 // transitions, Vogt's cingulate subdivisions). Bhashya citation law as in A2.
 import type { Citation } from "../descriptions.ts";
-import type { StructureClassType } from "../../core/mod.ts";
+import type { PartClassType } from "../../core/mod.ts";
 import { AgranularInsularCortex, AmygdalohippocampalArea, AnteriorCingulateCortex, AnteriorMidcingulateCortex, AreaOrbitoinsularis, AreaPiriformisInsulae, BrodmannAreas152, CA3FieldOfHippocampus, CorticoAmygdaloidTransitionArea, DorsalPresubiculum, DorsalTemporopolarRegion, EntorhinalCortex2, EntorhinalCortexCaudalLimitingSubfield, EntorhinalCortexCaudalSubfield, EntorhinalCortexIntermediateSubfield, EntorhinalCortexLateralCaudalSubfield, EntorhinalCortexLateralRostralSubfield, EntorhinalCortexMedialIntermediateSubfield, EntorhinalCortexOlfactorySubfield, EntorhinalCortexRostralSubfield, FasciaDentata, FieldOfHippocampus2, FieldsOfHippocampus, FimbriaOfTheHippocampus, FrontalLimbicArea, FrontopolarCortex, Gratiolet, HippocampalHead, HippocampoAmygdaloidTransitionalArea, Hippocampus, Insula, LateralTemporopolarCortex, LingualParahippocampalTransitionArea, MargoDenticulatus, MedialTemporopolarCortex, OlfactoryArea, ParahippocampalAmygdaloidTransitionArea, ParahippocampalAreaTF, ParahippocampalAreaTH, ParainsularRegion, ParastriateArea, Parasubiculum, ParietooccipitalTransitionZone, PeriamygdalarArea, PeriamygdaloidCortex2, PerirhinalCortex, PerirhinalCortexBA35, PerirhinalCortexBA36, PerisplenialCortex, PiriformCortex, PiriformCortexFrontalPart, PiriformCortexTemporalPart, PostcentralInsularCortex, PosteriorCingulateCortex, PosteriorMidcingulateCortex, PrecommissuralArchicortex, PrecuneiformArea, Precuneus, Presubiculum, RetrosplenialCortex, RetrosplenialLimbicGyri, SubcallosalArea, Subiculum } from "../../structures.generated.ts";
 import { SOURCES } from "../sources.ts";
 
 export interface StructureDescriptionRecord {
   /** The Mai-index structure CLASS this record describes (typed binding). */
-  readonly structure: StructureClassType;
+  readonly structure: PartClassType;
   readonly anatomical: { readonly text: string; readonly citations: readonly Citation[] };
   readonly functional?: { readonly text: string; readonly citations: readonly Citation[] };
 }

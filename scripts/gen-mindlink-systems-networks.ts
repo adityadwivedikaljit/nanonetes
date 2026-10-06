@@ -14,7 +14,7 @@ const data = atlasDataFromRaw(JSON.parse(await Deno.readTextFile("public/assets/
 // region id → generated class name (via the shared naming module — charter §1)
 const idToClass = new Map<string, string>();
 const sideWord = (s: string) => s === "L" ? "Left" : s === "R" ? "Right" : "Mid";
-for (const r of data.regions) {
+for (const r of data.parts) {
   if (MERGES[r.id]) continue; // merged rows live on the canonical class
   const std = standardName(r.id, r.name);
   idToClass.set(r.id, pascal(baseKey(r.id, std)) + sideWord(r.side));
@@ -23,7 +23,7 @@ for (const [mergedId, m] of Object.entries(MERGES)) {
   if (!idToClass.has(mergedId) && idToClass.has(m.into)) idToClass.set(mergedId, idToClass.get(m.into)!);
 }
 const idOf = (abbr: string, side: string): string => {
-  const r = data.regions.find((x) => x.abbr === abbr && x.side === side);
+  const r = data.parts.find((x) => x.abbr === abbr && x.side === side);
   if (!r) throw new Error(`no region ${abbr} ${side}`);
   return idToClass.get(r.id)!;
 };

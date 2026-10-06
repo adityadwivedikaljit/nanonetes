@@ -1,14 +1,14 @@
-// shared/models/brain.ts — the atlas domain: regions, structures, views.
-// Sources of truth: public/assets/brain/data/regions.json (Mai et al. 4th ed.
-// mapping) and structures.json (the 919-entry index; the file's ROOT is the
-// items array). Bounds law: these are curated data files with no production
-// validator, so the model type-checks and enum-checks but invents NO length
-// limits — a limit that doesn't mirror a real validator is a lie that real
-// data will break (meta.cortex proved it on day one).
-// Known data law of record: 87/109 regions.json normals are near-zero
-// (Vidya, context §14-of-record) — the model types the field; the FIX belongs
-// in the Python build pipeline, not here.
-
+// shared/models/brain.ts — THE BRAIN AS ITS PARTS (one species, CEO law).
+//
+// There is ONE anatomical entity: the BrainPart — a named part of the brain.
+// A gyrus, a nucleus, a tract, a sulcus: all parts. The 919-entry Mai index
+// and the lateralized rows of regions.json are the SAME species at different
+// resolution: index parts carry category metadata; anchored parts additionally
+// carry coordinates, laterality and morphology. AnchoredPart is a narrowing
+// VIEW of BrainPart (required fields), never a second species.
+//
+// Wire law: these parsers adapt to the file shapes of record (regions.json,
+// structures.json); the domain never splits to match a file.
 import {
   ParseError,
   finiteOf,
@@ -21,15 +21,14 @@ import {
   reqString,
   stringOf,
 } from "../parse.ts";
-import { isLobeKey, type LobeKey } from "../brain/lobes.ts";
-import { axisPosition, type AxisPosition } from "../brain/axes.ts";
-import { isStructureCategory, type StructureCategoryKey } from "../brain/categories.ts";
+import { isStructureCategory } from "../brain/categories.ts";
 
 export const BRAIN_SIDES = ["M", "L", "R"] as const;
 export type BrainSide = (typeof BRAIN_SIDES)[number];
 
-export const BRAIN_REGION_KINDS = ["surface", "area", "sulcus", "internal"] as const;
-export type BrainRegionKind = (typeof BRAIN_REGION_KINDS)[number];
+/** Surface morphology of an anchored part (the wire field is "kind"). */
+export const PART_MORPHOLOGIES = ["surface", "area", "sulcus", "internal"] as const;
+export type PartMorphology = (typeof PART_MORPHOLOGIES)[number];
 
 export const ATLAS_VIEW_NAMES = [
   "hero",
@@ -71,26 +70,48 @@ export interface BrainLobe {
   readonly desc: string;
 }
 
-export interface BrainRegion {
+/** THE domain entity: one part of the brain. Coordinate/laterality fields
+    exist only on anchored parts (narrowed via AnchoredPart / anchored()). */
+export interface BrainPart {
   readonly id: string;
   readonly name: string;
   readonly abbr: string;
+  /** Family in the index of record ("Gyri, Surface Morphology", …);
+      "Regions of record" for lateralized rows. */
+  readonly category: string;
+  /** Atlas page references (Mai et al.), often "". */
+  readonly pages: string;
+  readonly desc: string;
+  // — anchored-part fields (guaranteed via AnchoredPart) —
+  readonly side?: BrainSide;
+  readonly morphology?: PartMorphology;
+  readonly lobe?: string;
+  /** 3D mesh binding, or a functional note when the part has no mesh. */
+  readonly node?: string;
+  readonly pos?: Vec3;
+  readonly normal?: Vec3;
+  readonly mni?: Vec3;
+}
+
+/** A BrainPart whose coordinates, laterality and morphology are guaranteed —
+    the lateralized rows of record. A narrowing view, not a second species. */
+export interface AnchoredPart extends BrainPart {
   readonly side: BrainSide;
-  readonly kind: BrainRegionKind;
-  /** Lobe key as the data spells it (see lobeKey for the enum'd facet). */
+  readonly morphology: PartMorphology;
   readonly lobe: string;
-  /** The lobe facet, enum-checked at the boundary (ontology brief §3.1). */
-  readonly lobeKey: LobeKey;
-  /** Directional facets, DERIVED from mni at parse (ontology brief §3.1). */
-  readonly axes: AxisPosition;
-  /** GLB mesh name, or a functional note when the region has no mesh. */
   readonly node: string;
   readonly pos: Vec3;
   readonly normal: Vec3;
   readonly mni: Vec3;
-  /** Atlas page references (Mai et al.). */
-  readonly pages: string;
-  readonly desc: string;
+}
+
+/** Narrow an arbitrary part to its anchored view, or undefined. */
+export function anchored(part: BrainPart): AnchoredPart | undefined {
+  return part.side !== undefined && part.pos !== undefined && part.mni !== undefined &&
+      part.normal !== undefined && part.morphology !== undefined && part.lobe !== undefined &&
+      part.node !== undefined
+    ? (part as AnchoredPart)
+    : undefined;
 }
 
 export interface BrainNode {
@@ -118,19 +139,22 @@ export interface AtlasMeta {
 export interface AtlasData {
   readonly meta: AtlasMeta;
   readonly lobes: readonly BrainLobe[];
-  readonly regions: readonly BrainRegion[];
+  /** The anchored parts of record (regions.json rows). */
+  readonly parts: readonly AnchoredPart[];
   readonly nodes: readonly BrainNode[];
   readonly views: ReadonlyMap<AtlasViewName, AtlasPose>;
 }
 
-export function brainRegionFromRaw(x: unknown): BrainRegion {
-  const o = reqObj(x, "region");
-  const wire = {
+/** Parse one lateralized row of regions.json → an anchored part. */
+export function anchoredPartFromRaw(x: unknown): AnchoredPart {
+  const o = reqObj(x, "part");
+  return {
     id: reqString(o, "id"),
     name: reqString(o, "name"),
     abbr: reqString(o, "abbr"),
+    category: nullString(o, "category") ?? "Regions of record",
     side: reqEnumOf(o, "side", BRAIN_SIDES),
-    kind: reqEnumOf(o, "kind", BRAIN_REGION_KINDS),
+    morphology: reqEnumOf(o, "kind", PART_MORPHOLOGIES),
     lobe: reqString(o, "lobe"),
     node: reqString(o, "node"),
     pos: vec3(o["pos"], "pos"),
@@ -139,10 +163,6 @@ export function brainRegionFromRaw(x: unknown): BrainRegion {
     pages: nullString(o, "pages") ?? "",
     desc: nullString(o, "desc") ?? "",
   };
-  if (!isLobeKey(wire.lobe)) {
-    throw new ParseError(`region ${wire.id}: unknown lobe key "${wire.lobe}"`);
-  }
-  return { ...wire, lobeKey: wire.lobe, axes: axisPosition(wire.mni) };
 }
 
 /** Parse the whole regions.json document. */
@@ -173,7 +193,7 @@ export function atlasDataFromRaw(x: unknown): AtlasData {
         desc: reqString(lo, "desc"),
       };
     }),
-    regions: reqArray(o, "regions").map(brainRegionFromRaw),
+    parts: reqArray(o, "regions").map(anchoredPartFromRaw),
     nodes: reqArray(o, "nodes").map((n) => {
       const no = reqObj(n, "node");
       return {
@@ -191,43 +211,36 @@ export function atlasDataFromRaw(x: unknown): AtlasData {
 
 // ---- structures.json — the 919-entry full index (root IS the array) ----
 
-export interface BrainStructure {
-  /** Derived stable address: slug of abbr (else name), deduped `-2`-style —
-      the same convention the atlas build uses for node ids. */
-  readonly id: string;
-  readonly name: string;
-  readonly abbr: string;
-  readonly category: string;
-  /** The category facet, enum-checked at the boundary. */
-  readonly categoryKey: StructureCategoryKey;
-  /** Atlas page refs, often "". */
-  readonly pages: string;
+/** Parse one index entry → a part (category metadata; id supplied by the
+    caller's id-of-record derivation). */
+export function indexPartFromRaw(x: unknown): BrainPart {
+  const o = reqObj(x, "part");
+  return {
+    id: reqString(o, "id"),
+    name: reqString(o, "name"),
+    abbr: nullString(o, "abbr") ?? "",
+    category: reqString(o, "category"),
+    pages: nullString(o, "pages") ?? "",
+    desc: "",
+  };
+}
+
+export interface PartIndex {
+  readonly items: readonly BrainPart[];
 }
 
 const slug = (s: string): string =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-/** Parse one structure (id derived from its own abbr/name — for index
-    parsing use structuresFromRaw, which dedupes across the whole index). */
-export function brainStructureFromRaw(x: unknown): BrainStructure {
-  const o = reqObj(x, "structure");
-  const name = reqString(o, "name");
-  const abbr = nullString(o, "abbr") ?? "";
-  const category = reqString(o, "category");
-  if (!isStructureCategory(category)) {
-    throw new ParseError(`structure "${name}": unknown category "${category}"`);
-  }
-  return { id: slug(abbr || name), name, abbr, category, categoryKey: category, pages: nullString(o, "pages") ?? "" };
-}
-
-/** Parse the full 919 index: ids are derived and deduped ACROSS the index
-    (two entries with the same abbr/name slug get -2, -3 — the atlas build's
-    own cg-m / cg-m-2 convention). Category must be a known facet. */
-export function structuresFromRaw(x: unknown): BrainStructure[] {
-  const items = arrayOf(x, "structures.json");
+/** Parse the full 919 index into parts. THE ID LAW of record: id = slug of
+    abbr (else name), deduped "-2"-style across the index — the same
+    convention the atlas build itself uses (cg-m / cg-m-2). Category must be
+    a known facet of record (enum-checked at the boundary). */
+export function partIndexFromRaw(x: unknown): PartIndex {
+  const raw = arrayOf(x, "structures.json");
   const used = new Set<string>();
-  return items.map((raw, index) => {
-    const o = reqObj(raw, `structures[${index}]`);
+  const items = raw.map((entry, index) => {
+    const o = reqObj(entry, `structures[${index}]`);
     const name = reqString(o, "name");
     const abbr = nullString(o, "abbr") ?? "";
     const category = reqString(o, "category");
@@ -238,25 +251,7 @@ export function structuresFromRaw(x: unknown): BrainStructure[] {
     let n = 2;
     while (used.has(id)) id = `${slug(abbr || name)}-${n++}`;
     used.add(id);
-    return {
-      id,
-      name,
-      abbr,
-      category,
-      categoryKey: category,
-      pages: nullString(o, "pages") ?? "",
-    };
+    return { id, name, abbr, category, pages: nullString(o, "pages") ?? "", desc: "" } satisfies BrainPart;
   });
-}
-
-export interface StructureIndex {
-  readonly items: readonly BrainStructure[];
-}
-
-export interface StructureIndex {
-  readonly items: readonly BrainStructure[];
-}
-
-export function structureIndexFromRaw(x: unknown): StructureIndex {
-  return { items: structuresFromRaw(x) };
+  return { items };
 }

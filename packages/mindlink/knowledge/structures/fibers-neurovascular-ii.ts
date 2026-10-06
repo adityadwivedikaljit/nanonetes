@@ -2,13 +2,13 @@
 // 919-index (110 records) — the remaining tracts, nerves/ganglia and vessels
 // of the atlas's fiber family. Bhashya citation law as in A2.
 import type { Citation } from "../descriptions.ts";
-import type { StructureClassType } from "../../core/mod.ts";
+import type { PartClassType } from "../../core/mod.ts";
 import { AccessoryNerve, AngularArtery, AngularBundle, AngularVein, AnsaLenticularis, AnteriorCerebralArtery, AnteriorCommissure, AnteriorCoronaRadiata, AnteriorLongitudinalLigament, AnteriorThalamicRadiation, ArcuateFasciculus, AscendingPalatineArtery, BandOfGiacomini, BasilarArtery, BodyOfFornix, BrachiumOfTheSuperiorColliculus, BuccalNerve, CavernousSinus, CentralTegmentalTract, CerebralPeduncle, CervicalNerve, ChordaTympani, ColumnOfFornix, CommissureOfTheInferiorColliculi, CommonCarotidArtery, CorpusCallosum, CrusOfFornix, DeepCervicalArteryAndVein, DeepTemporalArtery, DiagonalBand, DiploicVein, DorsalTegmentalDecussation, ExternalCapsule, ExternalCarotidArtery, ExtremeCapsule, FacialArtery, FasciculusRetroflexus, ForcepsMinorOfTheCorpusCallosum, FornixLongus, FrontalNerve, GreaterOccipitalNerve, GreaterPalatineArtery, GreaterPalatineVein, InferiorAlveolarNerve, InferiorAlveolarVein, InferiorPetrosalSinus, InferiorTemporalArtery, InternalCarotidArtery, InternalJugularVein, InternalVertebralVenousPlexus, LacrimalArtery, LacrimalNerve, LenticularFasciculus2, LingualArtery, LongitudinalStria, MammillothalamicTract, MandibularNerve, MaxillaryArtery, MedialLemniscus, MedialLongitudinalStria, MedialOlfactoryRadiation, MiddleCerebralArtery, MiddleLongitudinalFasciculus, MiddleMeningealArteryFrontalBranch, NasopalatineArtery, OccipitalArteryVeinAndNerve, OlfactoryRadiation, OphthalmicArtery, OpticChiasma, OrbitofrontalFibers, PallidosubthalamicFibers, PosteriorAuricularArtery, PosteriorAuricularVein, PosteriorCommissure, PosteriorCommunicatingArtery, PosteriorLimbOfTheInternalCapsule, PosteriorNasalArtery, PosteriorSuperiorAlveolarNerve, PrecommissuralFornix, PyramidalTract, RetroarticularPlexus, Root4, RostrumOfCorpusCallosum, SeptalVein, SpinothalamicTract, StriaMedullarisOfThalamus, SubcallosalFasciculus, SubependymalStratum, SublenticularStria, SuperiorCerebellarPeduncle, SuperiorCervicalGanglion, SuperiorFrontoOccipitalFasciculus, SuperiorLongitudinalFasciculusIDorsalComponent, SuperiorLongitudinalFasciculusIIIVentralComponent, SuperiorThalamicStria, SupraopticCommissure, SupraorbitalArtery, SupratrochlearNerve, SupratrochlearVein, ThalamicFasciculus, ThalamostriateVein, TransverseFacialVein, TriangularArea, TrigeminalGanglion, Vein, VentralAmygdalofugalFibers, VentralRoot } from "../../structures.generated.ts";
 import { SOURCES } from "../sources.ts";
 
 export interface StructureDescriptionRecord {
   /** The Mai-index structure CLASS this record describes (typed binding). */
-  readonly structure: StructureClassType;
+  readonly structure: PartClassType;
   readonly anatomical: { readonly text: string; readonly citations: readonly Citation[] };
   readonly functional?: { readonly text: string; readonly citations: readonly Citation[] };
 }

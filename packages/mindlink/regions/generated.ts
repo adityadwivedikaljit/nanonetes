@@ -3,17 +3,17 @@
 // 120 rows of record (duplicated BA rows merged, codes as
 // attributes). Public handles: `DorsolateralPrefrontalCortex.left`,
 // `Precuneus` — no Instance suffixes (architecture charter §4).
-import { BrainRegionClass, type RegionInstance, type Side } from "../core/mod.ts";
+import { BrainPartClass, type Side } from "../core/mod.ts";
 import { LOBES } from "../lobes.ts";
 
 const lobeOf = (key: string) => LOBES.find((l) => l.key === key)!;
-export class FrontalPoleMid extends BrainRegionClass {
+export class FrontalPoleMid extends BrainPartClass {
   readonly id = "fp-m";
   override readonly name = "Frontal pole";
   readonly abbr = "FP";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.0602, y: 0.1064, z: -0.725 };
   override readonly mni = { x: 0, y: 66, z: 12 };
   override readonly pages = "96";
@@ -23,13 +23,13 @@ const frontalPoleMidInst = new FrontalPoleMid();
 
 export const FrontalPole = frontalPoleMidInst;
 
-export class SuperiorFrontalGyrusLeft extends BrainRegionClass {
+export class SuperiorFrontalGyrusLeft extends BrainPartClass {
   readonly id = "sfg-l";
   override readonly name = "Superior frontal gyrus";
   readonly abbr = "SFG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.2126, y: 0.5952, z: -0.3408 };
   override readonly mni = { x: -20, y: 30, z: 52 };
   override readonly pages = "";
@@ -39,13 +39,13 @@ const superiorFrontalGyrusLeftInst = new SuperiorFrontalGyrusLeft();
 
 export const SuperiorFrontalGyrus = { left: superiorFrontalGyrusLeftInst };
 
-export class MiddleFrontalGyrusLeft extends BrainRegionClass {
+export class MiddleFrontalGyrusLeft extends BrainPartClass {
   readonly id = "mfg-l";
   override readonly name = "Middle frontal gyrus";
   readonly abbr = "MFG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.4285, y: 0.3557, z: -0.3819 };
   override readonly mni = { x: -38, y: 34, z: 34 };
   override readonly pages = "";
@@ -55,13 +55,13 @@ const middleFrontalGyrusLeftInst = new MiddleFrontalGyrusLeft();
 
 export const MiddleFrontalGyrus = { left: middleFrontalGyrusLeftInst };
 
-export class InferiorFrontalGyrusOpercularPartLeft extends BrainRegionClass {
+export class InferiorFrontalGyrusOpercularPartLeft extends BrainPartClass {
   readonly id = "ifgop-l";
   override readonly name = "Inferior frontal gyrus, opercular part";
   readonly abbr = "IFGOp";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.5688, y: 0.1901, z: -0.1329 };
   override readonly mni = { x: -50, y: 14, z: 16 };
   override readonly pages = "";
@@ -72,13 +72,13 @@ const inferiorFrontalGyrusOpercularPartLeftInst = new InferiorFrontalGyrusOpercu
 
 export const InferiorFrontalGyrusOpercularPart = { left: inferiorFrontalGyrusOpercularPartLeftInst };
 
-export class InferiorFrontalGyrusTriangularPartLeft extends BrainRegionClass {
+export class InferiorFrontalGyrusTriangularPartLeft extends BrainPartClass {
   readonly id = "ifgtr-l";
   override readonly name = "Inferior frontal gyrus, triangular part";
   readonly abbr = "IFGTr";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.5283, y: 0.0466, z: -0.2667 };
   override readonly mni = { x: -48, y: 26, z: 8 };
   override readonly pages = "";
@@ -89,13 +89,13 @@ const inferiorFrontalGyrusTriangularPartLeftInst = new InferiorFrontalGyrusTrian
 
 export const InferiorFrontalGyrusTriangularPart = { left: inferiorFrontalGyrusTriangularPartLeftInst };
 
-export class InferiorFrontalGyrusOrbitalPartLeft extends BrainRegionClass {
+export class InferiorFrontalGyrusOrbitalPartLeft extends BrainPartClass {
   readonly id = "ifgor-l";
   override readonly name = "Inferior frontal gyrus, orbital part";
   readonly abbr = "IFGOr";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.4718, y: -0.085, z: -0.3323 };
   override readonly mni = { x: -42, y: 30, z: -8 };
   override readonly pages = "20-23, 95-97, 112~160, 406~413";
@@ -105,13 +105,13 @@ const inferiorFrontalGyrusOrbitalPartLeftInst = new InferiorFrontalGyrusOrbitalP
 
 export const InferiorFrontalGyrusOrbitalPart = { left: inferiorFrontalGyrusOrbitalPartLeftInst };
 
-export class PrecentralGyrusLeft extends BrainRegionClass {
+export class PrecentralGyrusLeft extends BrainPartClass {
   readonly id = "prg-l";
   override readonly name = "Precentral gyrus";
   readonly abbr = "PrG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.4633, y: 0.5741, z: 0.147 };
   override readonly mni = { x: -42, y: -14, z: 52 };
   override readonly pages = "";
@@ -119,13 +119,13 @@ export class PrecentralGyrusLeft extends BrainRegionClass {
 }
 const precentralGyrusLeftInst = new PrecentralGyrusLeft();
 
-export class PrecentralGyrusRight extends BrainRegionClass {
+export class PrecentralGyrusRight extends BrainPartClass {
   readonly id = "prg-r";
   override readonly name = "Precentral gyrus";
   readonly abbr = "PrG";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0.6379, y: 0.3076, z: 0.0396 };
   override readonly mni = { x: 56, y: -2, z: 28 };
   override readonly pages = "";
@@ -135,13 +135,13 @@ const precentralGyrusRightInst = new PrecentralGyrusRight();
 
 export const PrecentralGyrus = { left: precentralGyrusLeftInst, right: precentralGyrusRightInst };
 
-export class ParacentralLobuleMid extends BrainRegionClass {
+export class ParacentralLobuleMid extends BrainPartClass {
   readonly id = "pcl-m";
   override readonly name = "Paracentral lobule";
   readonly abbr = "PCL";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0.0317, y: 0.7595, z: 0.2523 };
   override readonly mni = { x: 0, y: -22, z: 68 };
   override readonly pages = "14, 16, 17, 59-65, 97, 208~310, 402-404, 409, 30, 31";
@@ -151,13 +151,13 @@ const paracentralLobuleMidInst = new ParacentralLobuleMid();
 
 export const ParacentralLobule = paracentralLobuleMidInst;
 
-export class SupplementaryMotorAreaMid extends BrainRegionClass {
+export class SupplementaryMotorAreaMid extends BrainPartClass {
   readonly id = "sma-m";
   override readonly name = "Supplementary motor area";
   readonly abbr = "SMA";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.0386, y: 0.6826, z: 0.0511 };
   override readonly mni = { x: 0, y: -8, z: 62 };
   override readonly pages = "";
@@ -167,13 +167,13 @@ const supplementaryMotorAreaMidInst = new SupplementaryMotorAreaMid();
 
 export const SupplementaryMotorArea = supplementaryMotorAreaMidInst;
 
-export class OrbitofrontalGyriLeft extends BrainRegionClass {
+export class OrbitofrontalGyriLeft extends BrainPartClass {
   readonly id = "ofg-l";
   override readonly name = "Orbitofrontal gyri";
   readonly abbr = "OFG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.2654, y: -0.1985, z: -0.4254 };
   override readonly mni = { x: -24, y: 38, z: -18 };
   override readonly pages = "45-51, 76-84";
@@ -183,13 +183,13 @@ const orbitofrontalGyriLeftInst = new OrbitofrontalGyriLeft();
 
 export const OrbitofrontalGyri = { left: orbitofrontalGyriLeftInst };
 
-export class StraightGyrusLeft extends BrainRegionClass {
+export class StraightGyrusLeft extends BrainPartClass {
   readonly id = "sg-l";
   override readonly name = "Straight gyrus";
   readonly abbr = "SG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.104, y: -0.2669, z: -0.491 };
   override readonly mni = { x: -10, y: 45, z: -22 };
   override readonly pages = "";
@@ -199,13 +199,13 @@ const straightGyrusLeftInst = new StraightGyrusLeft();
 
 export const StraightGyrus = { left: straightGyrusLeftInst };
 
-export class FrontomarginalGyrusLeft extends BrainRegionClass {
+export class FrontomarginalGyrusLeft extends BrainPartClass {
   readonly id = "fmg-l";
   override readonly name = "Frontomarginal gyrus";
   readonly abbr = "FMG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.3382, y: -0.0718, z: -0.6547 };
   override readonly mni = { x: -30, y: 58, z: -8 };
   override readonly pages = "95-97, 102~118, 406~411";
@@ -215,13 +215,13 @@ const frontomarginalGyrusLeftInst = new FrontomarginalGyrusLeft();
 
 export const FrontomarginalGyrus = { left: frontomarginalGyrusLeftInst };
 
-export class OlfactorySulcusLeft extends BrainRegionClass {
+export class OlfactorySulcusLeft extends BrainPartClass {
   readonly id = "olfs-l";
   override readonly name = "Olfactory sulcus";
   readonly abbr = "olfs";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.1297, y: -0.2513, z: -0.4138 };
   override readonly mni = { x: -12, y: 38, z: -20 };
   override readonly pages = "97, 112~169 238, 240, 252";
@@ -231,13 +231,13 @@ const olfactorySulcusLeftInst = new OlfactorySulcusLeft();
 
 export const OlfactorySulcus = { left: olfactorySulcusLeftInst };
 
-export class SuperiorFrontalSulcusLeft extends BrainRegionClass {
+export class SuperiorFrontalSulcusLeft extends BrainPartClass {
   readonly id = "sfs-l";
   override readonly name = "Superior frontal sulcus";
   readonly abbr = "sfs";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.2599, y: 0.4703, z: -0.2424 };
   override readonly mni = { x: -24, y: 22, z: 42 };
   override readonly pages = "95, 96, 108~223";
@@ -247,13 +247,13 @@ const superiorFrontalSulcusLeftInst = new SuperiorFrontalSulcusLeft();
 
 export const SuperiorFrontalSulcus = { left: superiorFrontalSulcusLeftInst };
 
-export class InferiorFrontalSulcusLeft extends BrainRegionClass {
+export class InferiorFrontalSulcusLeft extends BrainPartClass {
   readonly id = "ifs-l";
   override readonly name = "Inferior frontal sulcus";
   readonly abbr = "ifs";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.4705, y: 0.2393, z: -0.307 };
   override readonly mni = { x: -42, y: 28, z: 22 };
   override readonly pages = "95, 96, 112~167";
@@ -263,13 +263,13 @@ const inferiorFrontalSulcusLeftInst = new InferiorFrontalSulcusLeft();
 
 export const InferiorFrontalSulcus = { left: inferiorFrontalSulcusLeftInst };
 
-export class CentralSulcusLeft extends BrainRegionClass {
+export class CentralSulcusLeft extends BrainPartClass {
   readonly id = "ce-l";
   override readonly name = "Central sulcus";
   readonly abbr = "ce";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.5158, y: 0.4926, z: 0.1575 };
   override readonly mni = { x: -46, y: -14, z: 44 };
   override readonly pages = "55, 95-97, 214~299";
@@ -279,13 +279,13 @@ const centralSulcusLeftInst = new CentralSulcusLeft();
 
 export const CentralSulcus = { left: centralSulcusLeftInst };
 
-export class PostcentralGyrusLeft extends BrainRegionClass {
+export class PostcentralGyrusLeft extends BrainPartClass {
   readonly id = "pog-l";
   override readonly name = "Postcentral gyrus";
   readonly abbr = "PoG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: -0.4571, y: 0.6216, z: 0.283 };
   override readonly mni = { x: -44, y: -28, z: 56 };
   override readonly pages = "11-23, 55-66, 73-84, 95-97, 220~309, 402~414";
@@ -295,13 +295,13 @@ const postcentralGyrusLeftInst = new PostcentralGyrusLeft();
 
 export const PostcentralGyrus = { left: postcentralGyrusLeftInst };
 
-export class SuperiorParietalLobuleLeft extends BrainRegionClass {
+export class SuperiorParietalLobuleLeft extends BrainPartClass {
   readonly id = "spl-l";
   override readonly name = "Superior parietal lobule";
   readonly abbr = "SPL";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: -0.2577, y: 0.6833, z: 0.5707 };
   override readonly mni = { x: -26, y: -52, z: 58 };
   override readonly pages = "404, 409-413";
@@ -311,13 +311,13 @@ const superiorParietalLobuleLeftInst = new SuperiorParietalLobuleLeft();
 
 export const SuperiorParietalLobule = { left: superiorParietalLobuleLeftInst };
 
-export class PrecuneusMid extends BrainRegionClass {
+export class PrecuneusMid extends BrainPartClass {
   readonly id = "pcun-m";
   override readonly name = "Precuneus";
   readonly abbr = "PCun";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: 0.036, y: 0.5734, z: 0.6545 };
   override readonly mni = { x: 0, y: -58, z: 52 };
   override readonly pages = "";
@@ -327,13 +327,13 @@ const precuneusMidInst = new PrecuneusMid();
 
 export const Precuneus = precuneusMidInst;
 
-export class SupramarginalGyrusLeft extends BrainRegionClass {
+export class SupramarginalGyrusLeft extends BrainPartClass {
   readonly id = "smg-l";
   override readonly name = "Supramarginal gyrus";
   readonly abbr = "SMG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: -0.6328, y: 0.3548, z: 0.4602 };
   override readonly mni = { x: -56, y: -42, z: 34 };
   override readonly pages = "15-21, 60-65, 73-75, 95, 96, 228~327, 402- 25, 29, 55, 57 405, 411-414";
@@ -343,13 +343,13 @@ const supramarginalGyrusLeftInst = new SupramarginalGyrusLeft();
 
 export const SupramarginalGyrus = { left: supramarginalGyrusLeftInst };
 
-export class AngularGyrusLeft extends BrainRegionClass {
+export class AngularGyrusLeft extends BrainPartClass {
   readonly id = "ang-l";
   override readonly name = "Angular gyrus";
   readonly abbr = "AnG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: -0.5059, y: 0.412, z: 0.7292 };
   override readonly mni = { x: -46, y: -62, z: 38 };
   override readonly pages = "34-40, 45, 47, 76-79";
@@ -359,13 +359,13 @@ const angularGyrusLeftInst = new AngularGyrusLeft();
 
 export const AngularGyrus = { left: angularGyrusLeftInst };
 
-export class PostcentralSulcusLeft extends BrainRegionClass {
+export class PostcentralSulcusLeft extends BrainPartClass {
   readonly id = "ipocs-l";
   override readonly name = "Postcentral sulcus";
   readonly abbr = "ipocs";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: -0.4524, y: 0.5281, z: 0.389 };
   override readonly mni = { x: -40, y: -34, z: 48 };
   override readonly pages = "232~239, 264~287";
@@ -375,13 +375,13 @@ const postcentralSulcusLeftInst = new PostcentralSulcusLeft();
 
 export const PostcentralSulcus = { left: postcentralSulcusLeftInst };
 
-export class IntraparietalSulcusLeft extends BrainRegionClass {
+export class IntraparietalSulcusLeft extends BrainPartClass {
   readonly id = "ips-l";
   override readonly name = "Intraparietal sulcus";
   readonly abbr = "ips";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: -0.3607, y: 0.5082, z: 0.5616 };
   override readonly mni = { x: -32, y: -50, z: 46 };
   override readonly pages = "95, 96, 298~341";
@@ -391,13 +391,13 @@ const intraparietalSulcusLeftInst = new IntraparietalSulcusLeft();
 
 export const IntraparietalSulcus = { left: intraparietalSulcusLeftInst };
 
-export class ParietoOccipitalSulcusMid extends BrainRegionClass {
+export class ParietoOccipitalSulcusMid extends BrainPartClass {
   readonly id = "pos-m";
   override readonly name = "Parieto-occipital sulcus";
   readonly abbr = "pos";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: 0.029, y: 0.3214, z: 0.876 };
   override readonly mni = { x: 0, y: -78, z: 30 };
   override readonly pages = "";
@@ -407,13 +407,13 @@ const parietoOccipitalSulcusMidInst = new ParietoOccipitalSulcusMid();
 
 export const ParietoOccipitalSulcus = parietoOccipitalSulcusMidInst;
 
-export class TemporalPoleLeft extends BrainRegionClass {
+export class TemporalPoleLeft extends BrainPartClass {
   readonly id = "tp-l";
   override readonly name = "Temporal pole";
   readonly abbr = "TP";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.4702, y: -0.2842, z: -0.2034 };
   override readonly mni = { x: -42, y: 22, z: -24 };
   override readonly pages = "26, 27, 49, 50, 51, 96, 407, 408, 410-412";
@@ -423,13 +423,13 @@ const temporalPoleLeftInst = new TemporalPoleLeft();
 
 export const TemporalPole = { left: temporalPoleLeftInst };
 
-export class SuperiorTemporalGyrusLeft extends BrainRegionClass {
+export class SuperiorTemporalGyrusLeft extends BrainPartClass {
   readonly id = "stg-l";
   override readonly name = "Superior temporal gyrus";
   readonly abbr = "STG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.6213, y: 0.0656, z: 0.1565 };
   override readonly mni = { x: -56, y: -14, z: 6 };
   override readonly pages = "";
@@ -439,13 +439,13 @@ const superiorTemporalGyrusLeftInst = new SuperiorTemporalGyrusLeft();
 
 export const SuperiorTemporalGyrus = { left: superiorTemporalGyrusLeftInst };
 
-export class SuperiorTemporalSulcusLeft extends BrainRegionClass {
+export class SuperiorTemporalSulcusLeft extends BrainPartClass {
   readonly id = "sts-l";
   override readonly name = "Superior temporal sulcus";
   readonly abbr = "sts";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.5807, y: 0.0525, z: 0.3004 };
   override readonly mni = { x: -54, y: -30, z: 2 };
   override readonly pages = "95, 96, 151~307, 354~371";
@@ -455,13 +455,13 @@ const superiorTemporalSulcusLeftInst = new SuperiorTemporalSulcusLeft();
 
 export const SuperiorTemporalSulcus = { left: superiorTemporalSulcusLeftInst };
 
-export class MiddleTemporalGyrusLeft extends BrainRegionClass {
+export class MiddleTemporalGyrusLeft extends BrainPartClass {
   readonly id = "mtg-l";
   override readonly name = "Middle temporal gyrus";
   readonly abbr = "MTG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.6377, y: 0.0409, z: 0.4436 };
   override readonly mni = { x: -58, y: -40, z: 2 };
   override readonly pages = "408, 412-414";
@@ -471,13 +471,13 @@ const middleTemporalGyrusLeftInst = new MiddleTemporalGyrusLeft();
 
 export const MiddleTemporalGyrus = { left: middleTemporalGyrusLeftInst };
 
-export class InferiorTemporalGyrusLeft extends BrainRegionClass {
+export class InferiorTemporalGyrusLeft extends BrainPartClass {
   readonly id = "itg-l";
   override readonly name = "Inferior temporal gyrus";
   readonly abbr = "ITG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.6155, y: -0.232, z: 0.4381 };
   override readonly mni = { x: -52, y: -40, z: -22 };
   override readonly pages = "22-27, 49-64, 73-79, 95-97, 156~375, 425";
@@ -487,13 +487,13 @@ const inferiorTemporalGyrusLeftInst = new InferiorTemporalGyrusLeft();
 
 export const InferiorTemporalGyrus = { left: inferiorTemporalGyrusLeftInst };
 
-export class TransverseTemporalGyrusLeft extends BrainRegionClass {
+export class TransverseTemporalGyrusLeft extends BrainPartClass {
   readonly id = "ttg-l";
   override readonly name = "Transverse temporal gyrus";
   readonly abbr = "TTG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.5082, y: 0.1011, z: 0.2251 };
   override readonly mni = { x: -46, y: -20, z: 10 };
   override readonly pages = "";
@@ -503,13 +503,13 @@ const transverseTemporalGyrusLeftInst = new TransverseTemporalGyrusLeft();
 
 export const TransverseTemporalGyrus = { left: transverseTemporalGyrusLeftInst };
 
-export class PlanumTemporaleLeft extends BrainRegionClass {
+export class PlanumTemporaleLeft extends BrainPartClass {
   readonly id = "pte-l";
   override readonly name = "Planum temporale";
   readonly abbr = "PTe";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.5565, y: 0.1225, z: 0.3831 };
   override readonly mni = { x: -50, y: -34, z: 12 };
   override readonly pages = "";
@@ -519,13 +519,13 @@ const planumTemporaleLeftInst = new PlanumTemporaleLeft();
 
 export const PlanumTemporale = { left: planumTemporaleLeftInst };
 
-export class PlanumPolareLeft extends BrainRegionClass {
+export class PlanumPolareLeft extends BrainPartClass {
   readonly id = "ppo-l";
   override readonly name = "Planum polare";
   readonly abbr = "PPo";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.4729, y: -0.0867, z: -0.0663 };
   override readonly mni = { x: -44, y: 6, z: -8 };
   override readonly pages = "55, 56, 148~249, 406-408, 412-414";
@@ -535,13 +535,13 @@ const planumPolareLeftInst = new PlanumPolareLeft();
 
 export const PlanumPolare = { left: planumPolareLeftInst };
 
-export class FusiformGyrusLeft extends BrainRegionClass {
+export class FusiformGyrusLeft extends BrainPartClass {
   readonly id = "fug-l";
   override readonly name = "Fusiform gyrus";
   readonly abbr = "FuG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.3647, y: -0.1931, z: 0.4233 };
   override readonly mni = { x: -34, y: -40, z: -20 };
   override readonly pages = "23, 49-64, 75-80, 95-97, 166~375, 406-408, 410- 215 412";
@@ -551,13 +551,13 @@ const fusiformGyrusLeftInst = new FusiformGyrusLeft();
 
 export const FusiformGyrus = { left: fusiformGyrusLeftInst };
 
-export class ParahippocampalGyrusLeft extends BrainRegionClass {
+export class ParahippocampalGyrusLeft extends BrainPartClass {
   readonly id = "phg-l";
   override readonly name = "Parahippocampal gyrus";
   readonly abbr = "PHG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.2897, y: -0.1913, z: 0.2564 };
   override readonly mni = { x: -26, y: -24, z: -18 };
   override readonly pages = "";
@@ -567,13 +567,13 @@ const parahippocampalGyrusLeftInst = new ParahippocampalGyrusLeft();
 
 export const ParahippocampalGyrus = { left: parahippocampalGyrusLeftInst };
 
-export class EntorhinalCortexLeft extends BrainRegionClass {
+export class EntorhinalCortexLeft extends BrainPartClass {
   readonly id = "ec-l";
   override readonly name = "Entorhinal cortex";
   readonly abbr = "EC";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.2832, y: -0.233, z: 0.0791 };
   override readonly mni = { x: -24, y: -8, z: -22 };
   override readonly pages = "179, 181-183";
@@ -583,13 +583,13 @@ const entorhinalCortexLeftInst = new EntorhinalCortexLeft();
 
 export const EntorhinalCortex = { left: entorhinalCortexLeftInst };
 
-export class UncusLeft extends BrainRegionClass {
+export class UncusLeft extends BrainPartClass {
   readonly id = "un-l";
   override readonly name = "Uncus";
   readonly abbr = "Un";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.2817, y: -0.2109, z: 0.0206 };
   override readonly mni = { x: -24, y: 0, z: -20 };
   override readonly pages = "";
@@ -599,13 +599,13 @@ const uncusLeftInst = new UncusLeft();
 
 export const Uncus = { left: uncusLeftInst };
 
-export class InferiorTemporalSulcusLeft extends BrainRegionClass {
+export class InferiorTemporalSulcusLeft extends BrainPartClass {
   readonly id = "its-l";
   override readonly name = "Inferior temporal sulcus";
   readonly abbr = "its";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.5714, y: -0.0762, z: 0.3879 };
   override readonly mni = { x: -50, y: -38, z: -12 };
   override readonly pages = "96, 97, 156~371";
@@ -615,13 +615,13 @@ const inferiorTemporalSulcusLeftInst = new InferiorTemporalSulcusLeft();
 
 export const InferiorTemporalSulcus = { left: inferiorTemporalSulcusLeftInst };
 
-export class CollateralSulcusLeft extends BrainRegionClass {
+export class CollateralSulcusLeft extends BrainPartClass {
   readonly id = "cos-l";
   override readonly name = "Collateral sulcus";
   readonly abbr = "cos";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.3128, y: -0.1432, z: 0.3272 };
   override readonly mni = { x: -28, y: -30, z: -14 };
   override readonly pages = "97, 268~385";
@@ -631,13 +631,13 @@ const collateralSulcusLeftInst = new CollateralSulcusLeft();
 
 export const CollateralSulcus = { left: collateralSulcusLeftInst };
 
-export class RhinalSulcusLeft extends BrainRegionClass {
+export class RhinalSulcusLeft extends BrainPartClass {
   readonly id = "rhs-l";
   override readonly name = "Rhinal sulcus";
   readonly abbr = "rhs";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.312, y: -0.189, z: -0.0101 };
   override readonly mni = { x: -26, y: 2, z: -18 };
   override readonly pages = "";
@@ -647,13 +647,13 @@ const rhinalSulcusLeftInst = new RhinalSulcusLeft();
 
 export const RhinalSulcus = { left: rhinalSulcusLeftInst };
 
-export class OccipitalPoleMid extends BrainRegionClass {
+export class OccipitalPoleMid extends BrainPartClass {
   readonly id = "ocp-m";
   override readonly name = "Occipital pole";
   readonly abbr = "OcP";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.0392, y: 0.0963, z: 1.0797 };
   override readonly mni = { x: 0, y: -98, z: 8 };
   override readonly pages = "96, 97";
@@ -663,13 +663,13 @@ const occipitalPoleMidInst = new OccipitalPoleMid();
 
 export const OccipitalPole = occipitalPoleMidInst;
 
-export class CuneusMid extends BrainRegionClass {
+export class CuneusMid extends BrainPartClass {
   readonly id = "cun-m";
   override readonly name = "Cuneus";
   readonly abbr = "Cun";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.0219, y: 0.3116, z: 0.8989 };
   override readonly mni = { x: 0, y: -80, z: 28 };
   override readonly pages = "20, 63-68, 80, 81, 82, 84, 97";
@@ -679,13 +679,13 @@ const cuneusMidInst = new CuneusMid();
 
 export const Cuneus = cuneusMidInst;
 
-export class LingualGyrusMid extends BrainRegionClass {
+export class LingualGyrusMid extends BrainPartClass {
   readonly id = "lgg-m";
   override readonly name = "Lingual gyrus";
   readonly abbr = "LgG";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.0752, y: -0.0868, z: 0.8165 };
   override readonly mni = { x: 0, y: -72, z: -8 };
   override readonly pages = "";
@@ -695,13 +695,13 @@ const lingualGyrusMidInst = new LingualGyrusMid();
 
 export const LingualGyrus = lingualGyrusMidInst;
 
-export class SuperiorOccipitalGyrusLeft extends BrainRegionClass {
+export class SuperiorOccipitalGyrusLeft extends BrainPartClass {
   readonly id = "sog-l";
   override readonly name = "Superior occipital gyrus";
   readonly abbr = "SOG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.2913, y: 0.2784, z: 0.8715 };
   override readonly mni = { x: -28, y: -78, z: 26 };
   override readonly pages = "95-97, 394, 399, 404-406, 410-412";
@@ -711,13 +711,13 @@ const superiorOccipitalGyrusLeftInst = new SuperiorOccipitalGyrusLeft();
 
 export const SuperiorOccipitalGyrus = { left: superiorOccipitalGyrusLeftInst };
 
-export class MiddleOccipitalGyrusLeft extends BrainRegionClass {
+export class MiddleOccipitalGyrusLeft extends BrainPartClass {
   readonly id = "mog-l";
   override readonly name = "Middle occipital gyrus";
   readonly abbr = "MOG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.4465, y: 0.1122, z: 0.8775 };
   override readonly mni = { x: -40, y: -76, z: 8 };
   override readonly pages = "95, 96, 370~388, 404-406, 411-413 97, 172~181, 407, 409";
@@ -727,13 +727,13 @@ const middleOccipitalGyrusLeftInst = new MiddleOccipitalGyrusLeft();
 
 export const MiddleOccipitalGyrus = { left: middleOccipitalGyrusLeftInst };
 
-export class InferiorOccipitalGyrusLeft extends BrainRegionClass {
+export class InferiorOccipitalGyrusLeft extends BrainPartClass {
   readonly id = "iog-l";
   override readonly name = "Inferior occipital gyrus";
   readonly abbr = "IOG";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.4649, y: -0.132, z: 0.8148 };
   override readonly mni = { x: -38, y: -74, z: -12 };
   override readonly pages = "95-97, 342~399, 405-407, 410-413";
@@ -743,13 +743,13 @@ const inferiorOccipitalGyrusLeftInst = new InferiorOccipitalGyrusLeft();
 
 export const InferiorOccipitalGyrus = { left: inferiorOccipitalGyrusLeftInst };
 
-export class CalcarineSulcusMid extends BrainRegionClass {
+export class CalcarineSulcusMid extends BrainPartClass {
   readonly id = "cs-m";
   override readonly name = "Calcarine sulcus";
   readonly abbr = "cs";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: 0.0326, y: 0.1095, z: 0.8938 };
   override readonly mni = { x: 0, y: -80, z: 8 };
   override readonly pages = "";
@@ -759,13 +759,13 @@ const calcarineSulcusMidInst = new CalcarineSulcusMid();
 
 export const CalcarineSulcus = calcarineSulcusMidInst;
 
-export class TransverseOccipitalSulcusLeft extends BrainRegionClass {
+export class TransverseOccipitalSulcusLeft extends BrainPartClass {
   readonly id = "tos-l";
   override readonly name = "Transverse occipital sulcus";
   readonly abbr = "tos";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.4751, y: 0.1662, z: 0.8937 };
   override readonly mni = { x: -40, y: -80, z: 18 };
   override readonly pages = "95, 96, 382-385";
@@ -775,13 +775,13 @@ const transverseOccipitalSulcusLeftInst = new TransverseOccipitalSulcusLeft();
 
 export const TransverseOccipitalSulcus = { left: transverseOccipitalSulcusLeftInst };
 
-export class AnteriorCingulateGyrusMid extends BrainRegionClass {
+export class AnteriorCingulateGyrusMid extends BrainPartClass {
   readonly id = "cg-m";
   override readonly name = "Cingulate gyrus, anterior";
   readonly abbr = "CG";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0.0228, y: 0.4088, z: -0.1246 };
   override readonly mni = { x: 0, y: 12, z: 38 };
   override readonly pages = "16-25, 49-63, 80-84, 97, 118~322, 403-410";
@@ -792,13 +792,13 @@ const anteriorCingulateGyrusMidInst = new AnteriorCingulateGyrusMid();
 
 export const AnteriorCingulateGyrus = anteriorCingulateGyrusMidInst;
 
-export class PosteriorCingulateGyrusMid extends BrainRegionClass {
+export class PosteriorCingulateGyrusMid extends BrainPartClass {
   readonly id = "cg-m-2";
   override readonly name = "Cingulate gyrus, posterior";
   readonly abbr = "CG";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.0347, y: 0.434, z: 0.4275 };
   override readonly mni = { x: 0, y: -40, z: 38 };
   override readonly pages = "16-25, 49-63, 80-84, 97, 118~322, 403-410";
@@ -809,13 +809,13 @@ const posteriorCingulateGyrusMidInst = new PosteriorCingulateGyrusMid();
 
 export const PosteriorCingulateGyrus = posteriorCingulateGyrusMidInst;
 
-export class IsthmusOfCingulateGyrusMid extends BrainRegionClass {
+export class IsthmusOfCingulateGyrusMid extends BrainPartClass {
   readonly id = "icg-m";
   override readonly name = "Isthmus of cingulate gyrus";
   readonly abbr = "ICG";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0.0155, y: 0.2226, z: 0.6499 };
   override readonly mni = { x: 0, y: -58, z: 20 };
   override readonly pages = "298~333";
@@ -825,13 +825,13 @@ const isthmusOfCingulateGyrusMidInst = new IsthmusOfCingulateGyrusMid();
 
 export const IsthmusOfCingulateGyrus = isthmusOfCingulateGyrusMidInst;
 
-export class ParaterminalGyrusMid extends BrainRegionClass {
+export class ParaterminalGyrusMid extends BrainPartClass {
   readonly id = "ptg-m";
   override readonly name = "Paraterminal gyrus";
   readonly abbr = "PTG";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0.0038, y: 0.0873, z: -0.1339 };
   override readonly mni = { x: 0, y: 12, z: 8 };
   override readonly pages = "52, 53, 97, 168, 171~180, 407";
@@ -841,13 +841,13 @@ const paraterminalGyrusMidInst = new ParaterminalGyrusMid();
 
 export const ParaterminalGyrus = paraterminalGyrusMidInst;
 
-export class SubcallosalGyrusMid extends BrainRegionClass {
+export class SubcallosalGyrusMid extends BrainPartClass {
   readonly id = "scg-m";
   override readonly name = "Subcallosal gyrus";
   readonly abbr = "SCG";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.0081, y: -0.037, z: -0.1805 };
   override readonly mni = { x: 0, y: 16, z: -4 };
   override readonly pages = "149, 166";
@@ -857,13 +857,13 @@ const subcallosalGyrusMidInst = new SubcallosalGyrusMid();
 
 export const SubcallosalGyrus = subcallosalGyrusMidInst;
 
-export class ParacingulateGyrusMid extends BrainRegionClass {
+export class ParacingulateGyrusMid extends BrainPartClass {
   readonly id = "pcg-m";
   override readonly name = "Paracingulate gyrus";
   readonly abbr = "PCg";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.042, y: 0.4485, z: -0.3123 };
   override readonly mni = { x: 0, y: 30, z: 40 };
   override readonly pages = "";
@@ -873,13 +873,13 @@ const paracingulateGyrusMidInst = new ParacingulateGyrusMid();
 
 export const ParacingulateGyrus = paracingulateGyrusMidInst;
 
-export class HippocampalFissureLeft extends BrainRegionClass {
+export class HippocampalFissureLeft extends BrainPartClass {
   readonly id = "hf-l";
   override readonly name = "Hippocampal fissure";
   readonly abbr = "hf";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.2909, y: -0.1296, z: 0.2474 };
   override readonly mni = { x: -26, y: -22, z: -12 };
   override readonly pages = "";
@@ -889,13 +889,13 @@ const hippocampalFissureLeftInst = new HippocampalFissureLeft();
 
 export const HippocampalFissure = { left: hippocampalFissureLeftInst };
 
-export class InsularCortexLeft extends BrainRegionClass {
+export class InsularCortexLeft extends BrainPartClass {
   readonly id = "ins-l";
   override readonly name = "Insular cortex";
   readonly abbr = "Ins";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("insula");
+  override readonly lobe = lobeOf("insula");
   override readonly pos = { x: -0.4, y: 0.0444, z: 0.0222 };
   override readonly mni = { x: -36, y: -2, z: 4 };
   override readonly pages = "";
@@ -903,13 +903,13 @@ export class InsularCortexLeft extends BrainRegionClass {
 }
 const insularCortexLeftInst = new InsularCortexLeft();
 
-export class InsularCortexRight extends BrainRegionClass {
+export class InsularCortexRight extends BrainPartClass {
   readonly id = "ins-r";
   override readonly name = "Insular cortex";
   readonly abbr = "Ins";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("insula");
+  override readonly lobe = lobeOf("insula");
   override readonly pos = { x: 0.4, y: 0.0444, z: 0.0222 };
   override readonly mni = { x: 36, y: -2, z: 4 };
   override readonly pages = "";
@@ -919,13 +919,13 @@ const insularCortexRightInst = new InsularCortexRight();
 
 export const InsularCortex = { left: insularCortexLeftInst, right: insularCortexRightInst };
 
-export class LateralFissureLeft extends BrainRegionClass {
+export class LateralFissureLeft extends BrainPartClass {
   readonly id = "lf-l";
   override readonly name = "Lateral fissure";
   readonly abbr = "lf";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.496, y: 0.0672, z: -0.0205 };
   override readonly mni = { x: -46, y: 4, z: 8 };
   override readonly pages = "";
@@ -935,13 +935,13 @@ const lateralFissureLeftInst = new LateralFissureLeft();
 
 export const LateralFissure = { left: lateralFissureLeftInst };
 
-export class CircularInsularSulcusLeft extends BrainRegionClass {
+export class CircularInsularSulcusLeft extends BrainPartClass {
   readonly id = "cis-l";
   override readonly name = "Circular insular sulcus";
   readonly abbr = "cis";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.4439, y: 0.0512, z: 0.0787 };
   override readonly mni = { x: -34, y: -4, z: 4 };
   override readonly pages = "150~287";
@@ -951,13 +951,13 @@ const circularInsularSulcusLeftInst = new CircularInsularSulcusLeft();
 
 export const CircularInsularSulcus = { left: circularInsularSulcusLeftInst };
 
-export class PrimaryMotorCortexRight extends BrainRegionClass {
+export class PrimaryMotorCortexRight extends BrainPartClass {
   readonly id = "ba4-r";
   override readonly name = "BA 4 - primary motor";
   readonly abbr = "BA4";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0.4429, y: 0.6258, z: 0.2174 };
   override readonly mni = { x: 40, y: -20, z: 56 };
   override readonly pages = "";
@@ -968,13 +968,13 @@ const primaryMotorCortexRightInst = new PrimaryMotorCortexRight();
 
 export const PrimaryMotorCortex = { right: primaryMotorCortexRightInst };
 
-export class PremotorCortexLeft extends BrainRegionClass {
+export class PremotorCortexLeft extends BrainPartClass {
   readonly id = "ba6-l";
   override readonly name = "BA 6 - premotor/SMA";
   readonly abbr = "BA6";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.3395, y: 0.6472, z: 0.12 };
   override readonly mni = { x: -30, y: -8, z: 58 };
   override readonly pages = "";
@@ -985,13 +985,13 @@ const premotorCortexLeftInst = new PremotorCortexLeft();
 
 export const PremotorCortex = { left: premotorCortexLeftInst };
 
-export class FrontalEyeFieldLeft extends BrainRegionClass {
+export class FrontalEyeFieldLeft extends BrainPartClass {
   readonly id = "ba8-l";
   override readonly name = "BA 8 - frontal eye field";
   readonly abbr = "BA8";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.3109, y: 0.5607, z: -0.1265 };
   override readonly mni = { x: -28, y: 8, z: 50 };
   override readonly pages = "";
@@ -1002,13 +1002,13 @@ const frontalEyeFieldLeftInst = new FrontalEyeFieldLeft();
 
 export const FrontalEyeField = { left: frontalEyeFieldLeftInst };
 
-export class DorsolateralPrefrontalCortexLeft extends BrainRegionClass {
+export class DorsolateralPrefrontalCortexLeft extends BrainPartClass {
   readonly id = "ba9-l";
   override readonly name = "BA 9 - dorsolateral prefrontal";
   readonly abbr = "BA9";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.4441, y: 0.401, z: -0.33 };
   override readonly mni = { x: -40, y: 30, z: 36 };
   override readonly pages = "";
@@ -1019,13 +1019,13 @@ const dorsolateralPrefrontalCortexLeftInst = new DorsolateralPrefrontalCortexLef
 
 export const DorsolateralPrefrontalCortex = { left: dorsolateralPrefrontalCortexLeftInst };
 
-export class FrontopolarCortexLeft extends BrainRegionClass {
+export class FrontopolarCortexLeft extends BrainPartClass {
   readonly id = "ba10-l";
   override readonly name = "BA 10 - frontopolar";
   readonly abbr = "BA10";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.3812, y: 0.153, z: -0.5915 };
   override readonly mni = { x: -32, y: 56, z: 14 };
   override readonly pages = "";
@@ -1036,13 +1036,13 @@ const frontopolarCortexLeftInst = new FrontopolarCortexLeft();
 
 export const FrontopolarCortex = { left: frontopolarCortexLeftInst };
 
-export class OrbitofrontalCortexLeft extends BrainRegionClass {
+export class OrbitofrontalCortexLeft extends BrainPartClass {
   readonly id = "ba11-l";
   override readonly name = "BA 11 - orbitofrontal";
   readonly abbr = "BA11";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.2689, y: -0.1933, z: -0.4541 };
   override readonly mni = { x: -28, y: 42, z: -22 };
   override readonly pages = "";
@@ -1053,13 +1053,13 @@ const orbitofrontalCortexLeftInst = new OrbitofrontalCortexLeft();
 
 export const OrbitofrontalCortex = { left: orbitofrontalCortexLeftInst };
 
-export class PrimarySomatosensoryCortexRight extends BrainRegionClass {
+export class PrimarySomatosensoryCortexRight extends BrainPartClass {
   readonly id = "ba1-r";
   override readonly name = "BA 1-3 - primary somatosensory";
   readonly abbr = "BA1";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("parietal");
+  override readonly lobe = lobeOf("parietal");
   override readonly pos = { x: 0.4285, y: 0.6533, z: 0.3031 };
   override readonly mni = { x: 42, y: -30, z: 58 };
   override readonly pages = "";
@@ -1070,13 +1070,13 @@ const primarySomatosensoryCortexRightInst = new PrimarySomatosensoryCortexRight(
 
 export const PrimarySomatosensoryCortex = { right: primarySomatosensoryCortexRightInst };
 
-export class PrimaryVisualCortexMid extends BrainRegionClass {
+export class PrimaryVisualCortexMid extends BrainPartClass {
   readonly id = "ba17-m";
   override readonly name = "BA 17 - primary visual";
   readonly abbr = "BA17";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.1352, y: 0.0671, z: 0.8871 };
   override readonly mni = { x: -12, y: -80, z: 6 };
   override readonly pages = "";
@@ -1087,13 +1087,13 @@ const primaryVisualCortexMidInst = new PrimaryVisualCortexMid();
 
 export const PrimaryVisualCortex = primaryVisualCortexMidInst;
 
-export class VisualAssociationCortexMid extends BrainRegionClass {
+export class VisualAssociationCortexMid extends BrainPartClass {
   readonly id = "ba18-m";
   override readonly name = "BA 18/19 - visual association";
   readonly abbr = "BA18";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: -0.1638, y: 0.2634, z: 0.8368 };
   override readonly mni = { x: -14, y: -74, z: 24 };
   override readonly pages = "";
@@ -1104,13 +1104,13 @@ const visualAssociationCortexMidInst = new VisualAssociationCortexMid();
 
 export const VisualAssociationCortex = visualAssociationCortexMidInst;
 
-export class WernickeAreaLeft extends BrainRegionClass {
+export class WernickeAreaLeft extends BrainPartClass {
   readonly id = "ba22-l";
   override readonly name = "BA 22 - Wernicke";
   readonly abbr = "BA22";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.6393, y: 0.1225, z: 0.3645 };
   override readonly mni = { x: -58, y: -34, z: 10 };
   override readonly pages = "";
@@ -1121,13 +1121,13 @@ const wernickeAreaLeftInst = new WernickeAreaLeft();
 
 export const WernickeArea = { left: wernickeAreaLeftInst };
 
-export class AuditoryCortexLeft extends BrainRegionClass {
+export class AuditoryCortexLeft extends BrainPartClass {
   readonly id = "ba41-l";
   override readonly name = "BA 41/42 - auditory core+belt";
   readonly abbr = "BA41";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: -0.5059, y: 0.1132, z: 0.2445 };
   override readonly mni = { x: -46, y: -22, z: 10 };
   override readonly pages = "";
@@ -1138,13 +1138,13 @@ const auditoryCortexLeftInst = new AuditoryCortexLeft();
 
 export const AuditoryCortex = { left: auditoryCortexLeftInst };
 
-export class SubgenualCingulateCortexMid extends BrainRegionClass {
+export class SubgenualCingulateCortexMid extends BrainPartClass {
   readonly id = "ba25-m";
   override readonly name = "BA 25 - subgenual cingulate";
   readonly abbr = "BA25";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: 0.0104, y: 0.0015, z: -0.1951 };
   override readonly mni = { x: 0, y: 18, z: 0 };
   override readonly pages = "";
@@ -1155,13 +1155,13 @@ const subgenualCingulateCortexMidInst = new SubgenualCingulateCortexMid();
 
 export const SubgenualCingulateCortex = subgenualCingulateCortexMidInst;
 
-export class CaudateNucleusLeft extends BrainRegionClass {
+export class CaudateNucleusLeft extends BrainPartClass {
   readonly id = "cd-l";
   override readonly name = "Caudate nucleus";
   readonly abbr = "Cd";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.1556, y: 0.1333, z: -0.1556 };
   override readonly mni = { x: -14, y: 14, z: 12 };
   override readonly pages = "";
@@ -1169,13 +1169,13 @@ export class CaudateNucleusLeft extends BrainRegionClass {
 }
 const caudateNucleusLeftInst = new CaudateNucleusLeft();
 
-export class CaudateNucleusRight extends BrainRegionClass {
+export class CaudateNucleusRight extends BrainPartClass {
   readonly id = "cd-r";
   override readonly name = "Caudate nucleus";
   readonly abbr = "Cd";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0.1556, y: 0.1333, z: -0.1556 };
   override readonly mni = { x: 14, y: 14, z: 12 };
   override readonly pages = "";
@@ -1185,13 +1185,13 @@ const caudateNucleusRightInst = new CaudateNucleusRight();
 
 export const CaudateNucleus = { left: caudateNucleusLeftInst, right: caudateNucleusRightInst };
 
-export class PutamenLeft extends BrainRegionClass {
+export class PutamenLeft extends BrainPartClass {
   readonly id = "pu-l";
   override readonly name = "Putamen";
   readonly abbr = "Pu";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.2889, y: 0.0444, z: 0.0222 };
   override readonly mni = { x: -26, y: -2, z: 4 };
   override readonly pages = "23, 52-57, 78-80, 151~277, 405-407, 411, 436";
@@ -1199,13 +1199,13 @@ export class PutamenLeft extends BrainRegionClass {
 }
 const putamenLeftInst = new PutamenLeft();
 
-export class PutamenRight extends BrainRegionClass {
+export class PutamenRight extends BrainPartClass {
   readonly id = "pu-r";
   override readonly name = "Putamen";
   readonly abbr = "Pu";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0.2889, y: 0.0444, z: 0.0222 };
   override readonly mni = { x: 26, y: -2, z: 4 };
   override readonly pages = "23, 52-57, 78-80, 151~277, 405-407, 411, 436";
@@ -1215,13 +1215,13 @@ const putamenRightInst = new PutamenRight();
 
 export const Putamen = { left: putamenLeftInst, right: putamenRightInst };
 
-export class GlobusPallidusExternalSegmentLeft extends BrainRegionClass {
+export class GlobusPallidusExternalSegmentLeft extends BrainPartClass {
   readonly id = "egp-l";
   override readonly name = "Globus pallidus, external segment";
   readonly abbr = "EGP";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.2222, y: 0.0222, z: 0.0667 };
   override readonly mni = { x: -20, y: -6, z: 2 };
   override readonly pages = "54, 55, 179~251, 406, 410, 411 223 95, 96, 97, 127~151";
@@ -1229,13 +1229,13 @@ export class GlobusPallidusExternalSegmentLeft extends BrainRegionClass {
 }
 const globusPallidusExternalSegmentLeftInst = new GlobusPallidusExternalSegmentLeft();
 
-export class GlobusPallidusExternalSegmentRight extends BrainRegionClass {
+export class GlobusPallidusExternalSegmentRight extends BrainPartClass {
   readonly id = "egp-r";
   override readonly name = "Globus pallidus, external segment";
   readonly abbr = "EGP";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0.2222, y: 0.0222, z: 0.0667 };
   override readonly mni = { x: 20, y: -6, z: 2 };
   override readonly pages = "54, 55, 179~251, 406, 410, 411 223 95, 96, 97, 127~151";
@@ -1245,13 +1245,13 @@ const globusPallidusExternalSegmentRightInst = new GlobusPallidusExternalSegment
 
 export const GlobusPallidusExternalSegment = { left: globusPallidusExternalSegmentLeftInst, right: globusPallidusExternalSegmentRightInst };
 
-export class ThalamusLeft extends BrainRegionClass {
+export class ThalamusLeft extends BrainPartClass {
   readonly id = "th-l";
   override readonly name = "Thalamus";
   readonly abbr = "Th";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.1222, y: 0.0889, z: 0.1778 };
   override readonly mni = { x: -11, y: -16, z: 8 };
   override readonly pages = "20-23, 81, 83, 84, 436";
@@ -1259,13 +1259,13 @@ export class ThalamusLeft extends BrainRegionClass {
 }
 const thalamusLeftInst = new ThalamusLeft();
 
-export class ThalamusRight extends BrainRegionClass {
+export class ThalamusRight extends BrainPartClass {
   readonly id = "th-r";
   override readonly name = "Thalamus";
   readonly abbr = "Th";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0.1222, y: 0.0889, z: 0.1778 };
   override readonly mni = { x: 11, y: -16, z: 8 };
   override readonly pages = "20-23, 81, 83, 84, 436";
@@ -1275,13 +1275,13 @@ const thalamusRightInst = new ThalamusRight();
 
 export const Thalamus = { left: thalamusLeftInst, right: thalamusRightInst };
 
-export class HippocampusLeft extends BrainRegionClass {
+export class HippocampusLeft extends BrainPartClass {
   readonly id = "hi-l";
   override readonly name = "Hippocampus";
   readonly abbr = "Hi";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.2889, y: -0.1444, z: 0.2222 };
   override readonly mni = { x: -26, y: -20, z: -13 };
   override readonly pages = "";
@@ -1289,13 +1289,13 @@ export class HippocampusLeft extends BrainRegionClass {
 }
 const hippocampusLeftInst = new HippocampusLeft();
 
-export class HippocampusRight extends BrainRegionClass {
+export class HippocampusRight extends BrainPartClass {
   readonly id = "hi-r";
   override readonly name = "Hippocampus";
   readonly abbr = "Hi";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0.2889, y: -0.1444, z: 0.2222 };
   override readonly mni = { x: 26, y: -20, z: -13 };
   override readonly pages = "";
@@ -1305,13 +1305,13 @@ const hippocampusRightInst = new HippocampusRight();
 
 export const Hippocampus = { left: hippocampusLeftInst, right: hippocampusRightInst };
 
-export class AmygdalaLeft extends BrainRegionClass {
+export class AmygdalaLeft extends BrainPartClass {
   readonly id = "amg-l";
   override readonly name = "Amygdala";
   readonly abbr = "Amg";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.2333, y: -0.1556, z: 0.0667 };
   override readonly mni = { x: -21, y: -6, z: -14 };
   override readonly pages = "26, 27, 54-57, 78-80, 239~251, 407, 435 197, 199, 435";
@@ -1319,13 +1319,13 @@ export class AmygdalaLeft extends BrainRegionClass {
 }
 const amygdalaLeftInst = new AmygdalaLeft();
 
-export class AmygdalaRight extends BrainRegionClass {
+export class AmygdalaRight extends BrainPartClass {
   readonly id = "amg-r";
   override readonly name = "Amygdala";
   readonly abbr = "Amg";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0.2333, y: -0.1556, z: 0.0667 };
   override readonly mni = { x: 21, y: -6, z: -14 };
   override readonly pages = "26, 27, 54-57, 78-80, 239~251, 407, 435 197, 199, 435";
@@ -1335,13 +1335,13 @@ const amygdalaRightInst = new AmygdalaRight();
 
 export const Amygdala = { left: amygdalaLeftInst, right: amygdalaRightInst };
 
-export class ClaustrumLeft extends BrainRegionClass {
+export class ClaustrumLeft extends BrainPartClass {
   readonly id = "cl-l";
   override readonly name = "Claustrum";
   readonly abbr = "Cl";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("insula");
+  override readonly lobe = lobeOf("insula");
   override readonly pos = { x: -0.3333, y: 0.0667, z: 0.0222 };
   override readonly mni = { x: -30, y: -2, z: 6 };
   override readonly pages = "";
@@ -1349,13 +1349,13 @@ export class ClaustrumLeft extends BrainRegionClass {
 }
 const claustrumLeftInst = new ClaustrumLeft();
 
-export class ClaustrumRight extends BrainRegionClass {
+export class ClaustrumRight extends BrainPartClass {
   readonly id = "cl-r";
   override readonly name = "Claustrum";
   readonly abbr = "Cl";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("insula");
+  override readonly lobe = lobeOf("insula");
   override readonly pos = { x: 0.3333, y: 0.0667, z: 0.0222 };
   override readonly mni = { x: 30, y: -2, z: 6 };
   override readonly pages = "";
@@ -1365,13 +1365,13 @@ const claustrumRightInst = new ClaustrumRight();
 
 export const Claustrum = { left: claustrumLeftInst, right: claustrumRightInst };
 
-export class RedNucleusLeft extends BrainRegionClass {
+export class RedNucleusLeft extends BrainPartClass {
   readonly id = "rn-l";
   override readonly name = "Red nucleus";
   readonly abbr = "RN";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: -0.0778, y: -0.0889, z: 0.2 };
   override readonly mni = { x: -7, y: -18, z: -8 };
   override readonly pages = "";
@@ -1379,13 +1379,13 @@ export class RedNucleusLeft extends BrainRegionClass {
 }
 const redNucleusLeftInst = new RedNucleusLeft();
 
-export class RedNucleusRight extends BrainRegionClass {
+export class RedNucleusRight extends BrainPartClass {
   readonly id = "rn-r";
   override readonly name = "Red nucleus";
   readonly abbr = "RN";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0.0778, y: -0.0889, z: 0.2 };
   override readonly mni = { x: 7, y: -18, z: -8 };
   override readonly pages = "";
@@ -1395,13 +1395,13 @@ const redNucleusRightInst = new RedNucleusRight();
 
 export const RedNucleus = { left: redNucleusLeftInst, right: redNucleusRightInst };
 
-export class SubstantiaNigraLeft extends BrainRegionClass {
+export class SubstantiaNigraLeft extends BrainPartClass {
   readonly id = "sn-l";
   override readonly name = "Substantia nigra";
   readonly abbr = "SN";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: -0.0778, y: -0.1333, z: 0.2222 };
   override readonly mni = { x: -7, y: -20, z: -12 };
   override readonly pages = "";
@@ -1409,13 +1409,13 @@ export class SubstantiaNigraLeft extends BrainRegionClass {
 }
 const substantiaNigraLeftInst = new SubstantiaNigraLeft();
 
-export class SubstantiaNigraRight extends BrainRegionClass {
+export class SubstantiaNigraRight extends BrainPartClass {
   readonly id = "sn-r";
   override readonly name = "Substantia nigra";
   readonly abbr = "SN";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0.0778, y: -0.1333, z: 0.2222 };
   override readonly mni = { x: 7, y: -20, z: -12 };
   override readonly pages = "";
@@ -1425,13 +1425,13 @@ const substantiaNigraRightInst = new SubstantiaNigraRight();
 
 export const SubstantiaNigra = { left: substantiaNigraLeftInst, right: substantiaNigraRightInst };
 
-export class DentateNucleusLeft extends BrainRegionClass {
+export class DentateNucleusLeft extends BrainPartClass {
   readonly id = "dt-l";
   override readonly name = "Dentate nucleus";
   readonly abbr = "Dt";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("cerebellum");
+  override readonly lobe = lobeOf("cerebellum");
   override readonly pos = { x: -0.2, y: -0.4222, z: 0.6222 };
   override readonly mni = { x: -18, y: -56, z: -38 };
   override readonly pages = "60";
@@ -1439,13 +1439,13 @@ export class DentateNucleusLeft extends BrainRegionClass {
 }
 const dentateNucleusLeftInst = new DentateNucleusLeft();
 
-export class DentateNucleusRight extends BrainRegionClass {
+export class DentateNucleusRight extends BrainPartClass {
   readonly id = "dt-r";
   override readonly name = "Dentate nucleus";
   readonly abbr = "Dt";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("cerebellum");
+  override readonly lobe = lobeOf("cerebellum");
   override readonly pos = { x: 0.2, y: -0.4222, z: 0.6222 };
   override readonly mni = { x: 18, y: -56, z: -38 };
   override readonly pages = "60";
@@ -1455,13 +1455,13 @@ const dentateNucleusRightInst = new DentateNucleusRight();
 
 export const DentateNucleus = { left: dentateNucleusLeftInst, right: dentateNucleusRightInst };
 
-export class LateralVentricleLeft extends BrainRegionClass {
+export class LateralVentricleLeft extends BrainPartClass {
   readonly id = "lv-l";
   override readonly name = "Lateral ventricle";
   readonly abbr = "LV";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.1778, y: 0.2, z: 0.0889 };
   override readonly mni = { x: -16, y: -8, z: 18 };
   override readonly pages = "18~26, 53, 58, 59, 203~211, 229~287";
@@ -1471,13 +1471,13 @@ const lateralVentricleLeftInst = new LateralVentricleLeft();
 
 export const LateralVentricle = { left: lateralVentricleLeftInst };
 
-export class ThirdVentricleMid extends BrainRegionClass {
+export class ThirdVentricleMid extends BrainPartClass {
   readonly id = "3v-m";
   override readonly name = "Third ventricle";
   readonly abbr = "3V";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0, y: 0.0778, z: 0.1333 };
   override readonly mni = { x: 0, y: -12, z: 7 };
   override readonly pages = "95, 96, 108~119, 139";
@@ -1487,13 +1487,13 @@ const thirdVentricleMidInst = new ThirdVentricleMid();
 
 export const ThirdVentricle = thirdVentricleMidInst;
 
-export class CerebralAqueductMid extends BrainRegionClass {
+export class CerebralAqueductMid extends BrainPartClass {
   readonly id = "aq-m";
   override readonly name = "Cerebral aqueduct";
   readonly abbr = "Aq";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0, y: -0.0444, z: 0.2889 };
   override readonly mni = { x: 0, y: -26, z: -4 };
   override readonly pages = "";
@@ -1503,13 +1503,13 @@ const cerebralAqueductMidInst = new CerebralAqueductMid();
 
 export const CerebralAqueduct = cerebralAqueductMidInst;
 
-export class FourthVentricleMid extends BrainRegionClass {
+export class FourthVentricleMid extends BrainPartClass {
   readonly id = "4v-m";
   override readonly name = "Fourth ventricle";
   readonly abbr = "4V";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0, y: -0.1778, z: 0.4667 };
   override readonly mni = { x: 0, y: -42, z: -16 };
   override readonly pages = "120~136";
@@ -1519,13 +1519,13 @@ const fourthVentricleMidInst = new FourthVentricleMid();
 
 export const FourthVentricle = fourthVentricleMidInst;
 
-export class CorpusCallosumMid extends BrainRegionClass {
+export class CorpusCallosumMid extends BrainPartClass {
   readonly id = "cc-m";
   override readonly name = "Corpus callosum";
   readonly abbr = "CC";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: 0, y: 0.1556, z: 0 };
   override readonly mni = { x: 0, y: 0, z: 14 };
   override readonly pages = "";
@@ -1535,13 +1535,13 @@ const corpusCallosumMidInst = new CorpusCallosumMid();
 
 export const CorpusCallosum = corpusCallosumMidInst;
 
-export class FornixMid extends BrainRegionClass {
+export class FornixMid extends BrainPartClass {
   readonly id = "fx-m";
   override readonly name = "Fornix";
   readonly abbr = "fx";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0, y: 0.1333, z: 0.1333 };
   override readonly mni = { x: 0, y: -12, z: 12 };
   override readonly pages = "21, 23, 54, 55, 59, 84, 193~223, 406, 407, 409, 417~431";
@@ -1551,13 +1551,13 @@ const fornixMidInst = new FornixMid();
 
 export const Fornix = fornixMidInst;
 
-export class MammillaryBodyLeft extends BrainRegionClass {
+export class MammillaryBodyLeft extends BrainPartClass {
   readonly id = "mb-l";
   override readonly name = "Mammillary body";
   readonly abbr = "Mb";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: -0.0667, y: -0.1333, z: 0.1667 };
   override readonly mni = { x: -6, y: -15, z: -12 };
   override readonly pages = "";
@@ -1567,13 +1567,13 @@ const mammillaryBodyLeftInst = new MammillaryBodyLeft();
 
 export const MammillaryBody = { left: mammillaryBodyLeftInst };
 
-export class OlfactoryBulbAndTractLeft extends BrainRegionClass {
+export class OlfactoryBulbAndTractLeft extends BrainPartClass {
   readonly id = "ob-l";
   override readonly name = "Olfactory bulb & tract";
   readonly abbr = "OB";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("frontal");
+  override readonly lobe = lobeOf("frontal");
   override readonly pos = { x: -0.1, y: -0.2667, z: -0.4667 };
   override readonly mni = { x: -9, y: 42, z: -24 };
   override readonly pages = "47 174~209, 407";
@@ -1583,13 +1583,13 @@ const olfactoryBulbAndTractLeftInst = new OlfactoryBulbAndTractLeft();
 
 export const OlfactoryBulbAndTract = { left: olfactoryBulbAndTractLeftInst };
 
-export class OpticChiasmMid extends BrainRegionClass {
+export class OpticChiasmMid extends BrainPartClass {
   readonly id = "och-m";
   override readonly name = "Optic chiasm";
   readonly abbr = "OCh";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("occipital");
+  override readonly lobe = lobeOf("occipital");
   override readonly pos = { x: 0, y: -0.1556, z: -0.0222 };
   override readonly mni = { x: 0, y: 2, z: -14 };
   override readonly pages = "";
@@ -1599,13 +1599,13 @@ const opticChiasmMidInst = new OpticChiasmMid();
 
 export const OpticChiasm = opticChiasmMidInst;
 
-export class PituitaryGlandInfundibulumMid extends BrainRegionClass {
+export class PituitaryGlandInfundibulumMid extends BrainPartClass {
   readonly id = "pit-m";
   override readonly name = "Pituitary gland & infundibulum";
   readonly abbr = "Pit";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0, y: -0.2889, z: 0.0333 };
   override readonly mni = { x: 0, y: -3, z: -26 };
   override readonly pages = "";
@@ -1615,13 +1615,13 @@ const pituitaryGlandInfundibulumMidInst = new PituitaryGlandInfundibulumMid();
 
 export const PituitaryGlandInfundibulum = pituitaryGlandInfundibulumMidInst;
 
-export class PinealGlandMid extends BrainRegionClass {
+export class PinealGlandMid extends BrainPartClass {
   readonly id = "ep-m";
   override readonly name = "Pineal gland";
   readonly abbr = "Ep";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("limbic");
+  override readonly lobe = lobeOf("limbic");
   override readonly pos = { x: 0, y: 0.0889, z: 0.2889 };
   override readonly mni = { x: 0, y: -26, z: 8 };
   override readonly pages = "";
@@ -1631,13 +1631,13 @@ const pinealGlandMidInst = new PinealGlandMid();
 
 export const PinealGland = pinealGlandMidInst;
 
-export class CerebellarHemisphereLeft extends BrainRegionClass {
+export class CerebellarHemisphereLeft extends BrainPartClass {
   readonly id = "ch-l";
   override readonly name = "Cerebellar hemisphere";
   readonly abbr = "CH";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("cerebellum");
+  override readonly lobe = lobeOf("cerebellum");
   override readonly pos = { x: -0.4683, y: -0.5266, z: 0.7346 };
   override readonly mni = { x: -34, y: -62, z: -44 };
   override readonly pages = "57-60";
@@ -1647,13 +1647,13 @@ const cerebellarHemisphereLeftInst = new CerebellarHemisphereLeft();
 
 export const CerebellarHemisphere = { left: cerebellarHemisphereLeftInst };
 
-export class VermisOfCerebellumMid extends BrainRegionClass {
+export class VermisOfCerebellumMid extends BrainPartClass {
   readonly id = "ver-m";
   override readonly name = "Vermis of cerebellum";
   readonly abbr = "Ver";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0, y: -0.4056, z: 0.6778 };
   override readonly mni = { x: 0, y: -60, z: -38 };
   override readonly pages = "";
@@ -1663,13 +1663,13 @@ const vermisOfCerebellumMidInst = new VermisOfCerebellumMid();
 
 export const VermisOfCerebellum = vermisOfCerebellumMidInst;
 
-export class CerebellarTonsilLeft extends BrainRegionClass {
+export class CerebellarTonsilLeft extends BrainPartClass {
   readonly id = "to-l";
   override readonly name = "Cerebellar tonsil";
   readonly abbr = "To";
   override readonly category = "Regions of record";
   override readonly side: Side = "L";
-  readonly lobe = lobeOf("cerebellum");
+  override readonly lobe = lobeOf("cerebellum");
   override readonly pos = { x: -0.2065, y: -0.6289, z: 0.5857 };
   override readonly mni = { x: -20, y: -52, z: -56 };
   override readonly pages = "";
@@ -1679,13 +1679,13 @@ const cerebellarTonsilLeftInst = new CerebellarTonsilLeft();
 
 export const CerebellarTonsil = { left: cerebellarTonsilLeftInst };
 
-export class MidbrainMid extends BrainRegionClass {
+export class MidbrainMid extends BrainPartClass {
   readonly id = "mb-mes-m";
   override readonly name = "Midbrain";
   readonly abbr = "Mb-Mes";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("temporal");
+  override readonly lobe = lobeOf("temporal");
   override readonly pos = { x: 0.0023, y: -0.1122, z: 0.241 };
   override readonly mni = { x: 0, y: -22, z: -10 };
   override readonly pages = "";
@@ -1695,13 +1695,13 @@ const midbrainMidInst = new MidbrainMid();
 
 export const Midbrain = midbrainMidInst;
 
-export class PonsMid extends BrainRegionClass {
+export class PonsMid extends BrainPartClass {
   readonly id = "pons-m";
   override readonly name = "Pons";
   readonly abbr = "Pons";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0, y: -0.2896, z: 0.2936 };
   override readonly mni = { x: 0, y: -28, z: -24 };
   override readonly pages = "27, 29, 55-57, 82, 84, 235~263";
@@ -1711,13 +1711,13 @@ const ponsMidInst = new PonsMid();
 
 export const Pons = ponsMidInst;
 
-export class MedullaOblongataMid extends BrainRegionClass {
+export class MedullaOblongataMid extends BrainPartClass {
   readonly id = "md-m";
   override readonly name = "Medulla oblongata";
   readonly abbr = "Md";
   override readonly category = "Regions of record";
   override readonly side: Side = "M";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0, y: -0.3426, z: 0.4757 };
   override readonly mni = { x: 0, y: -48, z: -28 };
   override readonly pages = "31";
@@ -1727,13 +1727,13 @@ const medullaOblongataMidInst = new MedullaOblongataMid();
 
 export const MedullaOblongata = medullaOblongataMidInst;
 
-export class SuperiorColliculusRight extends BrainRegionClass {
+export class SuperiorColliculusRight extends BrainPartClass {
   readonly id = "sc-r";
   override readonly name = "Superior colliculus";
   readonly abbr = "SC";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0.0566, y: -0.1444, z: 0.305 };
   override readonly mni = { x: 5, y: -26, z: -13 };
   override readonly pages = "";
@@ -1743,13 +1743,13 @@ const superiorColliculusRightInst = new SuperiorColliculusRight();
 
 export const SuperiorColliculus = { right: superiorColliculusRightInst };
 
-export class InferiorColliculusRight extends BrainRegionClass {
+export class InferiorColliculusRight extends BrainPartClass {
   readonly id = "ic-r";
   override readonly name = "Inferior colliculus";
   readonly abbr = "IC";
   override readonly category = "Regions of record";
   override readonly side: Side = "R";
-  readonly lobe = lobeOf("brainstem");
+  override readonly lobe = lobeOf("brainstem");
   override readonly pos = { x: 0.055, y: -0.1706, z: 0.3635 };
   override readonly mni = { x: 5, y: -32, z: -16 };
   override readonly pages = "275, 280, 281, 283, 287, 426";
@@ -1774,7 +1774,7 @@ export const ROW_ALIASES: Readonly<Record<string, string>> = {
   "ba23-m": "cg-m-2",
 };
 
-export const REGION_INSTANCES: readonly RegionInstance[] = [
+export const REGION_INSTANCES: readonly BrainPartClass[] = [
   frontalPoleMidInst,
   superiorFrontalGyrusLeftInst,
   middleFrontalGyrusLeftInst,

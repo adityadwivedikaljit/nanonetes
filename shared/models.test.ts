@@ -8,9 +8,8 @@ import { capabilityToken, instrumentId, leadId, sectionId, siteSlug, userId } fr
 import { ParseError } from "./parse.ts";
 import { appointmentFromApi } from "./models/appointment.ts";
 import {
-  brainRegionFromRaw,
-  brainStructureFromRaw,
-  structureIndexFromRaw,
+  anchoredPartFromRaw,
+  partIndexFromRaw,
   vec3ToJson,
 } from "./models/brain.ts";
 import { featureConfigFromRaw } from "./models/feature.ts";
@@ -130,17 +129,18 @@ Deno.test("instrument: mode is an enum; brief must be strings; regions default e
   );
 });
 
-Deno.test("brain: region enums + vec3 triples; structures parse", () => {
-  const r = brainRegionFromRaw({
+Deno.test("brain: ONE species — anchored parts parse with vec3 triples; index parts parse", () => {
+  const r = anchoredPartFromRaw({
     id: "caudate_nucleus_L", name: "Caudate nucleus", abbr: "Cd", side: "L", kind: "internal",
     lobe: "frontal", node: "Caudate_L", pos: [1, 2, 3], normal: [0, 0, 1], mni: [-10, 8, 12],
     pages: "p. 214", desc: "d",
   });
   deepStrictEqual(vec3ToJson(r.mni), [-10, 8, 12]);
-  throws(() => brainRegionFromRaw({ ...{ side: "X" }, id: "i", name: "n", abbr: "a", kind: "surface", lobe: "l", node: "nd", pos: [0, 0, 0], normal: [0, 0, 0], mni: [0, 0, 0] }), ParseError);
-  const idx = structureIndexFromRaw([{ name: "Nucleus accumbens", abbr: "NAc", category: "Nuclei and Subcortical Brain Areas", pages: "" }]);
+  deepStrictEqual(r.category, "Regions of record");
+  throws(() => anchoredPartFromRaw({ ...{ side: "X" }, id: "i", name: "n", abbr: "a", kind: "surface", lobe: "l", node: "nd", pos: [0, 0, 0], normal: [0, 0, 0], mni: [0, 0, 0] }), ParseError);
+  const idx = partIndexFromRaw([{ name: "Nucleus accumbens", abbr: "NAc", category: "Nuclei and Subcortical Brain Areas", pages: "" }]);
   deepStrictEqual(idx.items[0]?.abbr, "NAc");
-  deepStrictEqual(brainStructureFromRaw({ name: "X", category: "Nuclei and Subcortical Brain Areas" }).abbr, "");
+  deepStrictEqual(idx.items[0]?.category, "Nuclei and Subcortical Brain Areas");
 });
 
 Deno.test("forms: field grammar mirrors validateFormDef", () => {

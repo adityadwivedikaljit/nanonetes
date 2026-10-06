@@ -1,19 +1,20 @@
-// packages/mindlink/core.ts — MindLink v0.1 · the class spine (phase 1).
+// packages/mindlink/core/mod.ts — MindLink · the class spine.
 //
-// DESIGN LAW (CEO ruling 2026-10-02): every brain entity is a CLASS.
-//   • The structural spine is single-inheritance:
-//       BrainEntity → BrainRegionClass / BrainStructureClass → concrete classes.
+// DESIGN LAW (CEO rulings 2026-10-02 → 2026-10-06): every brain entity is a
+// CLASS, and there is ONE species: the part of the brain.
+//   • Single spine: BrainEntity → BrainPartClass → every concrete class.
+//     There are no "region classes" and "structure classes" as kinds — the
+//     120 lateralized rows and the 919 index entries are the SAME species at
+//     two resolutions (anchored rows carry side/lobe/coordinates; index
+//     entries carry their category), exactly as in shared/models.
 //   • Multiple classification (lobe + system + network + group at once) is
 //     expressed the TypeScript way: classification INTERFACES implemented by
 //     the concrete classes + the Taxonomy registry as the runtime graph.
-//     (Dart analogy: `class BA41 extends Cortex implements AuditorySystem` —
-//      same shape here.)
-//   • Lateralization: a named region is ONE class exposing `left` / `right` /
-//     `midline` singletons — the class is side-agnostic, each side is a
-//     singleton instance with its own verified coordinates.
-//   • Generated code law (§11.7): the 109 region classes and 919 structure
-//     classes are GENERATED from the data of record by
-//     scripts/gen-mindlink-classes.ts — never hand-edited.
+//   • Lateralization: a named part is ONE class exposing `left` / `right` /
+//     `midline` handles — side-agnostic class, one singleton per side with
+//     its own verified coordinates.
+//   • Generated code law (§11.7): the part classes are GENERATED from the
+//     data of record — never hand-edited.
 
 export type Side = "L" | "R" | "M";
 
@@ -27,7 +28,7 @@ export interface Vec3 {
 export abstract class BrainEntity {
   abstract readonly id: string;
   abstract readonly name: string;
-  /** Discriminant — subclasses override ("region" | "structure" | "system" | "network" | "lobe"). */
+  /** Discriminant — subclasses override ("part" | "system" | "network" | "lobe"). */
   readonly kind: string = "entity";
 
   eq(other: BrainEntity): boolean {
@@ -56,28 +57,32 @@ export interface LobeRef {
   readonly color: string;
 }
 
-/** Base class for the 919 Mai-index structures — the anatomical base of the
-    whole taxonomy (the CEO law: a region IS a structure). */
-export abstract class BrainStructureClass extends BrainEntity {
-  override readonly kind: string = "structure";
+/** THE base class of every part of the brain — the 919 index entries and the
+    120 anchored (lateralized-row) parts alike. Anchored fields (side, lobe,
+    coordinates) exist only on anchored parts; `anchored()` narrows at runtime,
+    `axes()` returns undefined when the part carries no coordinates. */
+export abstract class BrainPartClass extends BrainEntity {
+  override readonly kind: string = "part";
   abstract readonly abbr: string;
   abstract readonly category: string;
   abstract readonly pages: string;
-}
-
-/** Base class for every region — a structure with lateralized anatomical
-    facets (the taxonomy law: one hierarchy, regions ARE structures). */
-export abstract class BrainRegionClass extends BrainStructureClass {
-  override readonly kind = "region";
-  abstract readonly side: Side;
-  abstract readonly lobe: LobeRef;
-  abstract readonly mni: Vec3;
-  abstract readonly pos: Vec3;
   readonly desc: string = "";
-  /** Brodmann Area code when the region is cytoarchitectonically mapped
-      (attribute of the region — never part of its class identity). */
+  // — anchored-part fields (set by the anchored concrete classes) —
+  readonly side?: Side;
+  readonly lobe?: LobeRef;
+  readonly pos?: Vec3;
+  readonly mni?: Vec3;
+  /** Brodmann Area code when the part is cytoarchitectonically mapped
+      (attribute of the part — never part of its class identity). */
   readonly brodmannArea?: string;
-  axes(): AxisPosition {
+
+  /** True when this part instance carries its coordinates of record. */
+  get anchored(): boolean {
+    return this.mni !== undefined && this.pos !== undefined && this.side !== undefined;
+  }
+
+  axes(): AxisPosition | undefined {
+    if (this.mni === undefined) return undefined;
     return {
       lateral: this.mni.x < 0 ? "left" : this.mni.x > 0 ? "right" : "midline",
       vertical: this.mni.y >= 0 ? "superior" : "inferior",
@@ -86,31 +91,19 @@ export abstract class BrainRegionClass extends BrainStructureClass {
   }
 }
 
-/** A lateralized instance of a named region — one per existing side. */
-export interface RegionInstance {
-  readonly id: string;
-  readonly name: string;
-  readonly side: Side;
-  readonly pos: Vec3;
-  readonly mni: Vec3;
-}
-
 export interface AxisPosition {
   readonly lateral: "left" | "right" | "midline";
   readonly vertical: "superior" | "inferior";
   readonly frontBack: "anterior" | "posterior";
 }
 
-/** A class that extends BrainRegionClass — a region TYPE (the CEO law:
-    regions are classes; systems and networks hold the classes themselves). */
-export type RegionClassType = new (...args: never[]) => BrainRegionClass;
+/** A class that extends BrainPartClass — a part TYPE (the CEO law: parts are
+    classes; systems and networks hold the classes themselves). */
+export type PartClassType = new (...args: never[]) => BrainPartClass;
 
-/** A class that extends BrainStructureClass — a structure TYPE. */
-export type StructureClassType = new (...args: never[]) => BrainStructureClass;
-
-// ── The knowledge registry: descriptions bound to ENTITIES, not strings ──
+// ── The knowledge registry: knowledge bound to ENTITIES, not strings ──
 // (the DDD law: knowledge hangs off the domain object). The knowledge layer
-// populates; any consumer reads through the entity itself.
+// populates; any consumer reads through the domain object itself.
 const knowledge = new WeakMap<object, unknown>();
 
 /** Bind a knowledge record to a domain object — an entity instance or the
@@ -128,12 +121,12 @@ export function knowledgeOf<K>(domainObject: object): K | undefined {
 export abstract class FunctionalSystem extends BrainEntity {
   override readonly kind = "system";
   abstract readonly cite: string;
-  abstract readonly members: readonly RegionClassType[];
+  abstract readonly members: readonly PartClassType[];
 }
 
 /** Base class for cognitive networks (DMN, CEN, Salience, …). */
 export abstract class CognitiveNetwork extends BrainEntity {
   override readonly kind = "network";
   abstract readonly cite: string;
-  abstract readonly members: readonly RegionClassType[];
+  abstract readonly members: readonly PartClassType[];
 }

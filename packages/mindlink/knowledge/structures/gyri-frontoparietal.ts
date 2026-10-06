@@ -4,13 +4,13 @@
 // and pages of record (Mai page refs are the atlas's own, A1-verified);
 // Gazzaniga 4th-ed. chapters verified from the held PDF's TOC.
 import type { Citation } from "../descriptions.ts";
-import type { StructureClassType } from "../../core/mod.ts";
+import type { PartClassType } from "../../core/mod.ts";
 import { AnteriorOrbitalGyrus, AnteriorOrbitalGyrusLateralPart, AnteriorOrbitalGyrusLateralPart2, AnteriorOrbitalGyrusMedialPart, AnteriorOrbitalGyrusMedialPart2, AnteriorParietalSulcus, AnteriorParolfactorySulcus, AnteriorParolfactorySulcusInferiorBranch, AnteriorParolfactorySulcusSuperiorBranch, CingulateGyrus, CingulateSulcus, CingulateSulcusAnteriorP, CingulateSulcusPosteriorP, FrontalDimple, FrontalLobe, FrontalOperculum, FrontalParamidlineSulcus2, FrontalPole, FrontoOrbitalSulcus, InferiorCingulateSulcus, InferiorFrontalGyrus, InferiorFrontalGyrusAscendingPart, InferiorFrontalGyrusBasilarPart, InferiorFrontalGyrusOpercularPart, InferiorFrontalGyrusOrbitalPart, InferiorFrontalGyrusTriangularPart, InferiorFrontalSulcus, InferiorParietalLobule, InferiorPostcentralSulcus, InferiorPrecentralSulcus, IntermediateFrontalSulcus, IntermediateOrbitalGyrus, IntermediateOrbitalSulcus2, IntraparietalSulcus, IntraparietalSulcusHorizontalSegment, IsthmusOfCingulateGyrus, LateralOrbitalGyrus, LateralOrbitalSulcus, MarginalPrecentralSulcus, MiddleFrontalGyrus, MiddleOrbitalSulcus, OrbitalGyrusGyri, OrbitalSulcus, OrbitofrontalGyri, ParacentralFossa, ParacentralLobule, ParacentralSulcus, ParacingulateGyrus, ParacingulateSulcus, ParahippocampalGyrus, ParaterminalGyrus, ParaterminalSulcus, ParietalOperculum, PostcentralGyrus, PostcentralSulcus, PosteriorOrbitalGyrus, PosteriorOrbitalSulcus, PosteriorOrbitalSulcusMiddleBranch, PosteriorParamidlineSulcus, PosteriorParietalSulcus, PosteriorParolfactorySulcus, PosteromedialOrbitalLobule, PrecentralGyrus, SubparietalSulcus, SuperiorFrontalGyrus, SuperiorFrontalGyrusLateralPart, SuperiorFrontalGyrusMedialPart, SuperiorFrontalSulcus, SuperiorParietalLobule, SuperiorParietalSulcus, SuperiorPostcentralSulcus, SuperiorPrecentralSulcus, SupraorbitalSulcus, ThirdIntermediateParietalSulcus, TransverseOrbitalSulcus } from "../../structures.generated.ts";
 import { SOURCES } from "../sources.ts";
 
 export interface StructureDescriptionRecord {
   /** The Mai-index structure CLASS this record describes (typed binding). */
-  readonly structure: StructureClassType;
+  readonly structure: PartClassType;
   readonly anatomical: { readonly text: string; readonly citations: readonly Citation[] };
   readonly functional?: { readonly text: string; readonly citations: readonly Citation[] };
 }

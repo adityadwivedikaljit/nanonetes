@@ -192,10 +192,10 @@ Deno.test("lateralization: side singletons carry their own verified coordinates"
   ok(DorsolateralPrefrontalCortex.left.mni.x < 0); // left of record
 });
 
-Deno.test("RegionClassType: every member of a system is a region CLASS", () => {
+Deno.test("PartClassType: every member of a system is a region CLASS", () => {
   const vis = SYSTEMS.find((s) => s.id === "system-visual")!;
   for (const m of vis.members) {
-    // assignability probe: a RegionClassType must be constructible
+    // assignability probe: a PartClassType must be constructible
     ok(typeof m === "function");
   }
 });

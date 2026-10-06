@@ -15,7 +15,7 @@ import type { QuantitativeProfile, QuantitativeValue, Sex } from "./quantitative
 import type { Citation } from "./descriptions.ts";
 import { SOURCES } from "./sources.ts";
 import { REGION_INSTANCES } from "../regions/generated.ts";
-import { bindKnowledge, type StructureClassType } from "../core/mod.ts";
+import { bindKnowledge, type PartClassType } from "../core/mod.ts";
 import * as Structures from "../structures.generated.ts";
 
 export interface QuantRecord {
@@ -244,10 +244,10 @@ export const quantitativeRecords: readonly QuantRecord[] = [
 // ── addressing: instances (109) + structures (919) + the "brain" root ──
 const ROOT_ID = "brain";
 const instanceById = new Map(REGION_INSTANCES.map((r) => [r.id, r]));
-const structureById = new Map<string, StructureClassType>();
+const structureById = new Map<string, PartClassType>();
 for (const C of Object.values(Structures)) {
   if (typeof C !== "function") continue;
-  const cls = C as StructureClassType;
+  const cls = C as PartClassType;
   structureById.set(new cls().id, cls);
 }
 

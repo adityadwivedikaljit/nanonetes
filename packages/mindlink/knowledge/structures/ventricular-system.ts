@@ -2,13 +2,13 @@
 // system + CSF spaces of the Mai 919-index (27 records) — ventricles, horns,
 // cisterns, choroid structures and teniae. Bhashya citation law as in A2.
 import type { Citation } from "../descriptions.ts";
-import type { StructureClassType } from "../../core/mod.ts";
+import type { PartClassType } from "../../core/mod.ts";
 import { ArachnoidGranulations, CalcarAvis, CavityOfSeptumPellucidum, CentralPartOfLateralVentricle, CerebralAqueduct, ChoroidPlexus, Cistern, FourthVentricle, FrontalHornOfLateralVentricle, GreatCistern, InterpeduncularCistern, InterpeduncularFossa, InterventricularForamen, LateralVentricle, OccipitalHornOfLateralVentricle, PontineCistern, PreopticRecessOfTheThirdVentricle, SubarachnoidSpace, TelaChoroideaOfTheLateralVentricle, TemporalHornOfLateralVentricle, TeniaOfFimbria, TeniaOfFornix, TeniaOfThalamus, TeniaSemicircularis, ThirdVentricle, TrigoneOfLateralVentricle, VelumTerminale } from "../../structures.generated.ts";
 import { SOURCES } from "../sources.ts";
 
 export interface StructureDescriptionRecord {
   /** The Mai-index structure CLASS this record describes (typed binding). */
-  readonly structure: StructureClassType;
+  readonly structure: PartClassType;
   readonly anatomical: { readonly text: string; readonly citations: readonly Citation[] };
   readonly functional?: { readonly text: string; readonly citations: readonly Citation[] };
 }

@@ -11,7 +11,7 @@
 // Chapter citations (Gazzaniga 4th ed.) are verified against the held PDF's
 // table of contents.
 import type { DescriptionSet } from "../knowledge/descriptions.ts";
-import type { RegionInstance } from "../core/mod.ts";
+import type { BrainPartClass } from "../core/mod.ts";
 import type { QuantitativeProfile } from "../knowledge/quantitative.ts";
 import type { Connectome } from "../knowledge/connectivity.ts";
 import { maiLocator } from "../knowledge/sources.ts";
@@ -20,7 +20,7 @@ import { insularRecords } from "./insular.ts";
 
 export interface RegionRecord {
   /** The lateralized instance this record describes. */
-  readonly instance: RegionInstance;
+  readonly instance: BrainPartClass;
   readonly descriptions?: DescriptionSet;
   readonly quantitative?: QuantitativeProfile;
   readonly connectome?: Connectome;

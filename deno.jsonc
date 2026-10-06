@@ -1,4 +1,7 @@
 {
+  "imports": {
+    "three": "npm:three@0.186.0"
+  },
   // Deno-first toolchain. Every task gets the narrowest permissions that work —
   // that IS the security model: a script can only touch what it must.
 

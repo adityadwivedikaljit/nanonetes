@@ -14,18 +14,18 @@
  *      cited. Neuroanatomy here is standard teaching anatomy; anything not
  *      in the data stays out.
  */
-import { atlasDataFromRaw, type BrainRegion } from "../shared/models/brain.ts";
+import { atlasDataFromRaw, type AnchoredPart } from "../shared/models/brain.ts";
 
-const regions: readonly BrainRegion[] =
-  atlasDataFromRaw(JSON.parse(await Deno.readTextFile("public/assets/brain/data/regions.json"))).regions;
+const parts: readonly AnchoredPart[] =
+  atlasDataFromRaw(JSON.parse(await Deno.readTextFile("public/assets/brain/data/parts.json"))).parts;
 
 type Group = { id: string; label: string; relation: "anatomical" | "functional" | "system"; members: string[]; cite: string };
 const groups: Group[] = [];
 const push = (g: Group): void => { groups.push(g); };
 
 // ── 1. lateralized families: every abbr with both -l and -r instances ──
-const byAbbr = new Map<string, BrainRegion[]>();
-for (const r of regions) {
+const byAbbr = new Map<string, AnchoredPart[]>();
+for (const r of parts) {
   const list = byAbbr.get(r.abbr) ?? [];
   byAbbr.set(r.abbr, [...list, r]);
 }
@@ -37,7 +37,7 @@ for (const [abbr, list] of byAbbr) {
     label: `${list[0]!.name.replace(/ \(L\)| \(R\)/g, "")} — both hemispheres`,
     relation: "anatomical",
     members: list.map((r) => r.id),
-    cite: "derived from regions.json (L/R twins of record)",
+    cite: "derived from parts.json (L/R twins of record)",
   });
 }
 
@@ -50,8 +50,8 @@ for (const key of ["frontal", "parietal", "temporal", "occipital", "insula", "li
     id: `lobe-${key}`,
     label: label!,
     relation: "anatomical",
-    members: regions.filter((r) => r.lobeKey === key).map((r) => r.id),
-    cite: "regions.json lobe facet (Mai 4th ed. mapping)",
+    members: parts.filter((r) => r.lobe === key).map((r) => r.id),
+    cite: "parts.json lobe facet (Mai 4th ed. mapping)",
   });
 }
 
@@ -59,7 +59,7 @@ for (const key of ["frontal", "parietal", "temporal", "occipital", "insula", "li
 const F = (id: string, label: string, relation: Group["relation"], cite: string, members: string[]): void => {
   // members may be region ids OR previously-defined group ids (nesting)
   const unknown = members.filter((m) =>
-    !regions.some((r) => r.id === m) && !groups.some((g) => g.id === m)
+    !parts.some((r) => r.id === m) && !groups.some((g) => g.id === m)
   );
   if (unknown.length) throw new Error(`family ${id}: unknown region ids ${unknown.join(", ")}`);
   push({ id, label, relation, members, cite });
@@ -152,15 +152,15 @@ F("dmn", "Default mode network", "system",
 
 // ── coverage law: every region is a member of at least one group ──
 const covered = new Set(groups.flatMap((g) => g.members));
-const uncovered = regions.filter((r) => !covered.has(r.id));
+const uncovered = parts.filter((r) => !covered.has(r.id));
 if (uncovered.length) {
-  throw new Error(`coverage law violated — regions without a group: ${uncovered.map((r) => r.id).join(", ")}`);
+  throw new Error(`coverage law violated — parts without a group: ${uncovered.map((r) => r.id).join(", ")}`);
 }
 
 const out = {
   generatedBy: "scripts/gen-region-groups.ts",
   dataLimitations: [
-    "The atlas build (fsaverage extraction) is LEFT-DOMINANT: most cortical regions have a left instance only. Right-hemisphere twins exist for BA1/4/6, precentral, inferior colliculus and superior colliculus; everything else is a build-pipeline gap (build_brain.py), not an ontology gap — the BrainRegion type carries side for the moment the pipeline adds them.",
+    "The atlas build (fsaverage extraction) is LEFT-DOMINANT: most cortical parts have a left instance only. Right-hemisphere twins exist for BA1/4/6, precentral, inferior colliculus and superior colliculus; everything else is a build-pipeline gap (build_brain.py), not an ontology gap — the AnchoredPart type carries side for the moment the pipeline adds them.",
     "IFG parts (opercularis/triangularis/orbitalis) exist LEFT-only, so VLPFC resolves to 3 left members; DLPFC = BA9 left. Do not 'fix' by inventing right coordinates.",
   ],
   groups,
@@ -169,4 +169,4 @@ await Deno.writeTextFile(
   new URL("../shared/brain/region-groups.json", import.meta.url),
   JSON.stringify(out, null, 2) + "\n",
 );
-console.log(`region-groups.json: ${groups.length} groups · coverage ${covered.size}/${regions.length} · all regions addressed`);
+console.log(`region-groups.json: ${groups.length} groups · coverage ${covered.size}/${parts.length} · all parts addressed`);

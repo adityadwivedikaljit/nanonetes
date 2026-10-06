@@ -1,111 +1,123 @@
-// shared/brain/brain.ts — Level 0: THE AGGREGATE (brief §3.2).
-// brainFromData(regions, structures) objectifies the data of record into the
-// typed Brain: every region carries ALL facets simultaneously (side, kind,
-// lobe key, derived MNI axes), the 919 index is grouped into categories, and
-// queries are pure functions over immutable maps.
+// shared/brain/brain.ts — Level 0: THE AGGREGATE over the ONE species.
+// brainFromData(regionsRaw, structuresRaw, groups?) objectifies the data of
+// record into the typed Brain: every part carries its facets (side, lobe key,
+// morphology, derived MNI axes where anchored), the index is grouped into
+// categories, and queries are pure functions over immutable maps. There are
+// no "regions" and "structures" as kinds — only PARTS at two resolutions
+// (anchored rows; index entries), one collection.
 //
-// THE MINDLINK SEAM (brief §3.3 — OPEN, deliberately): per-region
-// inhibit/stimulate/measure tools hang from BrainRegion. The CEO defers the
-// modality vocabulary; the seam is typed `never` until he names it. When the
-// enum lands in shared/enums.ts, every exhaustive switch lights up by
-// compiler force (assertNever) — no new code required.
-import { atlasDataFromRaw, structureIndexFromRaw } from "../models/brain.ts";
+// THE MINDLINK SEAM (OPEN, deliberately): per-part inhibit/stimulate/measure
+// tools hang from BrainPart. The CEO defers the modality vocabulary; the seam
+// is typed `never` until he names it.
+import { atlasDataFromRaw, partIndexFromRaw, type BrainPart } from "../models/brain.ts";
 import type {
-  AtlasData,
   AtlasMeta,
   AtlasViewName,
   AtlasPose,
   BrainLobe,
   BrainNode,
-  BrainRegion,
-  BrainRegionKind,
   BrainSide,
-  BrainStructure,
+  PartMorphology,
 } from "../models/brain.ts";
 import { isLobeKey, type LobeKey } from "./lobes.ts";
 import { axisPosition, type AxisPosition } from "./axes.ts";
 import { brodmannIndex, type BrodmannArea } from "./brodmann.ts";
 import {
   resolveGroup,
-  groupsOfRegion,
+  groupsOfPart,
   groupRegistryFromRaw,
   type GroupResolution,
-  type RegionGroup,
+  type PartGroup,
 } from "./groups.ts";
 import { STRUCTURE_CATEGORY_VALUES } from "./categories.ts";
 
 /** CEO-deferred: the MindLink modality vocabulary lands here as an enum in
-    shared/enums.ts; tools attach to BrainRegion through this seam. */
-export type RegionToolSeam = never;
+    shared/enums.ts; tools attach to BrainPart through this seam. */
+export type PartToolSeam = never;
 
-/** BrainRegion = the Phase-1 wire model + derived facets + the open seam. */
-export interface BrainRegionTyped extends BrainRegion {
+/** A part with its derived facets (anchored rows carry lobeKey/axes). */
+export interface PartTyped extends BrainPart {
+  readonly lobeKey?: LobeKey;
+  readonly axes?: AxisPosition;
+}
+
+/** The anchored (lateralized-row) view of a typed part — required fields
+    re-declared to win over the optional base declarations. */
+export interface AnchoredPartTyped extends PartTyped {
+  readonly side: BrainSide;
+  readonly morphology: PartMorphology;
+  readonly lobe: string;
+  readonly node: string;
+  readonly pos: import("../models/brain.ts").Vec3;
+  readonly normal: import("../models/brain.ts").Vec3;
+  readonly mni: import("../models/brain.ts").Vec3;
   readonly lobeKey: LobeKey;
   readonly axes: AxisPosition;
 }
 
 export interface Hemisphere {
   readonly side: BrainSide;
-  readonly regions: readonly BrainRegionTyped[];
+  readonly parts: readonly AnchoredPartTyped[];
 }
 
 export interface Lobe extends BrainLobe {
   readonly key: LobeKey;
-  readonly regions: readonly BrainRegionTyped[];
+  readonly parts: readonly AnchoredPartTyped[];
 }
 
-export interface StructureCategory {
+export interface PartCategory {
   /** The category string, exactly as structures.json spells it. */
   readonly name: string;
-  readonly structures: readonly BrainStructure[];
+  readonly parts: readonly BrainPart[];
 }
 
 export interface Brain {
   readonly meta: AtlasMeta;
   readonly lobes: ReadonlyMap<LobeKey, Lobe>;
-  /** L + R hemispheres; midline (M) regions attach to BOTH sides' midline sets. */
+  /** L + R hemispheres; midline (M) parts attach to BOTH sides' midline sets. */
   readonly hemispheres: ReadonlyMap<"L" | "R", Hemisphere>;
-  readonly regions: readonly BrainRegionTyped[];
-  readonly structures: readonly BrainStructure[];
-  readonly categories: ReadonlyMap<string, StructureCategory>;
+  /** THE collection: every part of record in one list — the 120 anchored rows
+      (E2) plus the 919 index entries, deduplicated by id (anchored rows win
+      the shared ids; the union count is asserted by the canaries). */
+  readonly parts: readonly PartTyped[];
+  /** The anchored subset (lateralized rows with coordinates). */
+  readonly anchoredParts: readonly AnchoredPartTyped[];
+  /** The index subset (the 919 Mai-index entries). */
+  readonly indexParts: readonly BrainPart[];
+  readonly categories: ReadonlyMap<string, PartCategory>;
   readonly nodes: readonly BrainNode[];
   readonly views: ReadonlyMap<AtlasViewName, AtlasPose>;
   readonly brodmann: ReadonlyMap<string, BrodmannArea>;
   /** The whole-brain group graph: lateralized families, lobe families,
-      curated anatomical/functional wholes. Side-agnostic — members carry
-      the hemisphere facet. */
-  readonly groups: ReadonlyMap<string, RegionGroup>;
-  /** Resolve a group (recursing subgroups) to member regions.
-      opts.side answers "VLPFC with left/right" in one call. */
+      curated anatomical/functional wholes. */
+  readonly groups: ReadonlyMap<string, PartGroup>;
+  /** Resolve a group (recursing subgroups) to member parts. */
   readonly groupMembers: (
     groupId: string,
     opts?: { recursive?: boolean; side?: "L" | "R" | "M" },
   ) => GroupResolution;
-  /** Reverse index: groups a region belongs to. */
-  readonly groupsOf: (regionId: string) => readonly RegionGroup[];
-  /** THE STRUCTURAL HIERARCHY: walk from any addressed object up to Brain.
-      Returns ancestors nearest-first; the last element is always "Brain".
-      A walk that cannot reach Brain means an orphan — refused at parse. */
+  /** Reverse index: groups a part belongs to. */
+  readonly groupsOf: (partId: string) => readonly PartGroup[];
+  /** THE STRUCTURAL HIERARCHY: walk from any addressed object up to Brain. */
   readonly hierarchyOf: (id: string) => readonly string[];
-  readonly structureById: (id: string) => BrainStructure | undefined;
-  readonly regionById: (id: string) => BrainRegionTyped | undefined;
-  readonly regionsInLobe: (key: LobeKey) => readonly BrainRegionTyped[];
-  readonly regionsAlong: (
+  readonly partById: (id: string) => PartTyped | undefined;
+  readonly partsInLobe: (key: LobeKey) => readonly AnchoredPartTyped[];
+  readonly partsAlong: (
     axis: keyof AxisPosition,
     value: AxisPosition[keyof AxisPosition],
-  ) => readonly BrainRegionTyped[];
-  readonly regionsOfKind: (kind: BrainRegionKind) => readonly BrainRegionTyped[];
-  readonly structuresInCategory: (name: string) => readonly BrainStructure[];
-  readonly hemisphereOf: (region: BrainRegionTyped) => readonly Hemisphere[];
+  ) => readonly AnchoredPartTyped[];
+  readonly partsOfMorphology: (m: PartMorphology) => readonly AnchoredPartTyped[];
+  readonly partsInCategory: (name: string) => readonly BrainPart[];
+  readonly hemisphereOf: (part: AnchoredPartTyped) => readonly Hemisphere[];
 }
 
-export function brainFromData(regions: unknown, structures: unknown, groups?: unknown): Brain {
-  const atlas: AtlasData = atlasDataFromRaw(regions);
-  const index = structureIndexFromRaw(structures);
+export function brainFromData(regionsRaw: unknown, structuresRaw: unknown, groups?: unknown): Brain {
+  const atlas = atlasDataFromRaw(regionsRaw);
+  const index = partIndexFromRaw(structuresRaw);
 
-  const typed: BrainRegionTyped[] = atlas.regions.map((r) => {
+  const anchoredTyped: AnchoredPartTyped[] = atlas.parts.map((r) => {
     if (!isLobeKey(r.lobe)) {
-      throw new Error(`region ${r.id}: unknown lobe key "${r.lobe}"`);
+      throw new Error(`part ${r.id}: unknown lobe key "${r.lobe}"`);
     }
     return { ...r, lobeKey: r.lobe, axes: axisPosition(r.mni) };
   });
@@ -115,33 +127,40 @@ export function brainFromData(regions: unknown, structures: unknown, groups?: un
     if (!isLobeKey(lobe.key)) {
       throw new Error(`lobe "${lobe.key}": unknown lobe key`);
     }
-    lobes.set(lobe.key, { ...lobe, key: lobe.key, regions: typed.filter((r) => r.lobeKey === lobe.key) });
+    lobes.set(lobe.key, {
+      ...lobe,
+      key: lobe.key,
+      parts: anchoredTyped.filter((r) => r.lobeKey === lobe.key),
+    });
   }
 
   const hemis = new Map<"L" | "R", Hemisphere>();
   for (const side of ["L", "R"] as const) {
-    const midline = typed.filter((r) => r.side === "M");
-    hemis.set(side, { side, regions: [...typed.filter((r) => r.side === side), ...midline] });
+    const midline = anchoredTyped.filter((r) => r.side === "M");
+    hemis.set(side, { side, parts: [...anchoredTyped.filter((r) => r.side === side), ...midline] });
   }
 
-  const byId = new Map(typed.map((r) => [r.id, r] as const));
+  // THE one collection: anchored rows first (they win shared ids), index
+  // entries appended where their id is not already present.
+  const byId = new Map<string, PartTyped>(anchoredTyped.map((r) => [r.id, r] as const));
+  for (const s of index.items) if (!byId.has(s.id)) byId.set(s.id, s);
+  const parts: readonly PartTyped[] = [...byId.values()];
+
   const lobeIndex = new Map(lobes);
-  const groupMap: ReadonlyMap<string, RegionGroup> = groups === undefined
+  const groupMap: ReadonlyMap<string, PartGroup> = groups === undefined
     ? new Map()
     : groupRegistryFromRaw(groups);
-  const regionMap: ReadonlyMap<string, BrainRegionTyped> = new Map(typed.map((r) => [r.id, r] as const));
-  const structureById = new Map(index.items.map((s) => [s.id, s] as const));
 
   // ── the structural containment graph: child → parent edges ──
-  // regions → groups they belong to · groups → parent groups ·
-  // regions → lobes · structures → category facets · facets → Brain.
   const parents = new Map<string, string[]>();
   const add = (child: string, parent: string): void => {
     parents.set(child, [...(parents.get(child) ?? []), parent]);
   };
   for (const g of groupMap.values()) {
     for (const m of g.members) add(m, g.id);
-    if (g.relation !== "system") add(g.id, `lobe-${typed.find((r) => r.id === g.members[0])?.lobeKey ?? "frontal"}`);
+    if (g.relation !== "system") {
+      add(g.id, `lobe-${anchoredTyped.find((r) => r.id === g.members[0])?.lobeKey ?? "frontal"}`);
+    }
   }
   for (const key of [...lobeIndex.keys()]) add(`lobe-${key}`, "Brain");
   for (const key of STRUCTURE_CATEGORY_VALUES as readonly string[]) add(`category:${key}`, "Brain");
@@ -168,26 +187,22 @@ export function brainFromData(regions: unknown, structures: unknown, groups?: un
     return chain;
   };
 
-
-  const categories = new Map<string, StructureCategory>();
+  const categories = new Map<string, PartCategory>();
   for (const s of index.items) {
-    const list: BrainStructure[] = [...(categories.get(s.category)?.structures ?? [])];
+    const list: BrainPart[] = [...(categories.get(s.category)?.parts ?? [])];
     list.push(s);
-    categories.set(s.category, { name: s.category, structures: list });
+    categories.set(s.category, { name: s.category, parts: list });
   }
-  // structures are addressed into the containment graph via their category
+  // index parts are addressed into the containment graph via their category
   for (const s of index.items) {
     const ps = parents.get(s.id) ?? [];
     parents.set(s.id, [...ps, `category:${s.category}`]);
   }
 
-
-
-  // every region and structure must reach Brain — the no-orphan law, refused
-  // at parse rather than discovered in a review.
-  for (const r of typed) {
-    const seen = new Set<string>([r.id]);
-    const stack = [...(parents.get(r.id) ?? [])];
+  // every part must reach Brain — the no-orphan law, refused at parse.
+  for (const p of parts) {
+    const seen = new Set<string>([p.id]);
+    const stack = [...(parents.get(p.id) ?? [])];
     let reached = false;
     while (stack.length) {
       const n = stack.pop()!;
@@ -196,33 +211,35 @@ export function brainFromData(regions: unknown, structures: unknown, groups?: un
       seen.add(n);
       stack.push(...(parents.get(n) ?? []));
     }
-    if (!reached) throw new Error(`brainFromData: region ${r.id} is an orphan — it reaches no Brain root`);
+    if (!reached) throw new Error(`brainFromData: part ${p.id} is an orphan — it reaches no Brain root`);
   }
 
+  const anchoredMap = new Map(anchoredTyped.map((r) => [r.id, r] as const));
   return {
     meta: atlas.meta,
     lobes: lobeIndex,
     hemispheres: hemis,
-    regions: typed,
-    structures: index.items,
+    parts,
+    anchoredParts: anchoredTyped,
+    indexParts: index.items,
     categories,
     nodes: atlas.nodes,
     views: atlas.views,
-    brodmann: brodmannIndex(typed),
+    brodmann: brodmannIndex(anchoredTyped),
     hierarchyOf,
-    structureById: (id) => structureById.get(id),
+    partById: (id) => byId.get(id),
     groups: groupMap,
     groupMembers: (groupId, opts) =>
-      resolveGroup(groupMap, regionMap, groupId, opts ?? {}),
-    groupsOf: (regionId) => groupsOfRegion(groupMap, regionId),
-    regionById: (id) => byId.get(id),
-    regionsInLobe: (key) => lobeIndex.get(key)?.regions ?? [],
-    regionsAlong: (axis, value) => typed.filter((r) => r.axes[axis] === value),
-    regionsOfKind: (kind) => typed.filter((r) => r.kind === kind),
-    structuresInCategory: (name) => categories.get(name)?.structures ?? [],
-    hemisphereOf: (region) =>
-      region.side === "M"
+      resolveGroup(groupMap, anchoredMap, groupId, opts ?? {}),
+    groupsOf: (partId) => groupsOfPart(groupMap, partId),
+    partsInLobe: (key) => lobeIndex.get(key)?.parts ?? [],
+    partsAlong: (axis, value) => anchoredTyped.filter((r) => r.axes[axis] === value),
+    partsOfMorphology: (m) => anchoredTyped.filter((r) => r.morphology === m),
+    partsInCategory: (name) => categories.get(name)?.parts ?? [],
+    hemisphereOf: (part) =>
+      part.side === "M"
         ? [hemis.get("L")!, hemis.get("R")!]
-        : [hemis.get(region.side as "L" | "R")!],
+        : [hemis.get(part.side as "L" | "R")!],
   };
 }
+

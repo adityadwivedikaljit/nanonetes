@@ -1,6 +1,6 @@
 // packages/mindlink/connectome.ts — the connectome registry (roadmap 027,
 // Phase B): tract-level Connection records for the 109 region rows of record,
-// resolved to their RegionInstance domain objects and BOUND as knowledge
+// resolved to their BrainPartClass domain objects and BOUND as knowledge
 // (architecture charter §5: knowledge hangs off the entity).
 //
 // THE MODALITY LAW (connectivity.ts): structural, tract-tracing, functional
@@ -10,7 +10,7 @@
 // held papers (Raichle 2001, Yeo 2011, Menon 2011, Menon & Uddin 2010,
 // van den Heuvel & Sporns 2011).
 import { REGION_INSTANCES } from "../../regions/generated.ts";
-import { bindKnowledge, type RegionInstance } from "../../core/mod.ts";
+import { bindKnowledge, type BrainPartClass } from "../../core/mod.ts";
 import { connectomeOf, type Connectome, type Connection } from "../connectivity.ts";
 import { connectomeFrontal } from "./frontal.ts";
 import { connectomeParietal } from "./parietal.ts";
@@ -34,7 +34,7 @@ const familyRecords: readonly IdKeyedConnectomeRecord[] = [
   ...connectomeBrainstem, ...connectomeCerebellum, ...connectomeFunctional,
 ];
 
-const instancesById = new Map<string, RegionInstance>(
+const instancesById = new Map<string, BrainPartClass>(
   REGION_INSTANCES.map((i) => [i.id, i]),
 );
 
