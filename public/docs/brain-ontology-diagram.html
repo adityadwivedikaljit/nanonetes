@@ -81,7 +81,7 @@
   <h1>nanonetes · MindLink</h1>
   <div class="tabs">
     <button id="tab-schema" class="active">TYPE SCHEMA</button>
-    <button id="tab-map">BRAIN MAP — 109 + 919</button>
+    <button id="tab-map">BRAIN MAP — 120 + 919</button>
   </div>
   <input id="search" placeholder="search regions, structures…" autocomplete="off">
   <div class="zooom">
@@ -126,7 +126,7 @@ ins.querySelector(".close").onclick = () => ins.classList.remove("on");
 const C = { enum:"#D99C15", scalar:"#7fb2d9", model:"#8FAFDA", agg:"#b39ddb", grp:"#d97fa6" };
 const cards = [
   ["side","BrainSide",C.enum,60,140,210,[["M","midline"],["L","left"],["R","right"]],"enum"],
-  ["kind","BrainRegionKind",C.enum,60,330,230,[["surface"],["area","cytoarch."],["sulcus"],["internal"]],"enum"],
+  ["morphology","PartMorphology",C.enum,60,330,230,[["surface"],["area","cytoarch."],["sulcus"],["internal"]],"enum"],
   ["lobekey","LobeKey",C.enum,60,550,220,[["frontal"],["parietal"],["temporal"],["occipital"],["insula"],["limbic"],["cerebellum"],["brainstem"]],"enum"],
   ["scat","StructureCategoryKey",C.enum,60,880,290,["Gyri, Surface Morphology","Fibers","Nuclei and Subcortical Brain Areas","Cortex regions","Ventricular system, CSF","Bones, joints & soft tissue","Muscles"].map(v=>[v]),"enum"],
   ["grel","GroupRelation",C.enum,60,1330,230,[["anatomical","whole = Σ parts"],["functional","territory"],["system","network"]],"enum"],
@@ -135,7 +135,7 @@ const cards = [
   ["node","BrainNode",C.model,430,580,250,[["name","string · mesh ◆"],["color","string"],["opacity","float"],["roughness","float"],["ghost","bool"],["desc","string"]]],
   ["pose","AtlasPose",C.model,430,860,220,[["pos","Vec3"],["target","Vec3"]]],
   ["meta","AtlasMeta",C.model,430,1010,220,[["scale","float"],["cortex","string"],["structures","string"],["axis","string"]]],
-  ["region","BrainRegion",C.model,830,140,300,[["id","string",1],["name","string"],["abbr","string"],["side","BrainSide"],["kind","BrainRegionKind"],["lobe","string"],["lobeKey","LobeKey"],["node","BrainNode · mesh"],["pos","Vec3"],["normal","Vec3"],["mni","Vec3 · MNI152"],["axes","AxisPosition · derived"],["pages","string · Mai pp."],["desc","string"]]],
+  ["part","BrainPart",C.model,830,140,300,[["id","string",1],["name","string"],["abbr","string"],["side","BrainSide"],["kind","BrainRegionKind"],["lobe","string"],["lobeKey","LobeKey"],["node","BrainNode · mesh"],["pos","Vec3"],["normal","Vec3"],["mni","Vec3 · MNI152"],["axes","AxisPosition · derived"],["pages","string · Mai pp."],["desc","string"]]],
   ["structure","BrainStructure",C.model,830,860,280,[["id","string · slug",1],["name","string"],["abbr","string"],["category","StructureCategoryKey"],["pages","string · Mai pp."]]],
   ["ba","BrodmannArea",C.model,830,1080,260,[["designation","string · BA<n>",1],["regions","BrainRegion[]"]]],
   ["hemi","Hemisphere",C.model,830,1280,250,[["side","L | R",1],["regions","BrainRegion[]"],["· midline ∈ both"]]],
@@ -143,7 +143,7 @@ const cards = [
   ["rgroup","RegionGroup",C.grp,1230,860,280,[["id","string",1],["label","string"],["relation","GroupRelation"],["members","(region | group)[]"],["cite","string"]]],
   ["grelc","GroupRelation",C.enum,1230,1180,220,[["anatomical"],["functional"],["system"]],"enum"],
   ["scat2","StructureCategory",C.model,1230,1330,270,[["name","StructureCategoryKey",1],["structures","BrainStructure[]"]]],
-  ["brain","Brain — the aggregate",C.agg,1620,140,340,[["meta","AtlasMeta"],["lobes","Map<LobeKey, Lobe> · 8"],["hemispheres","Map<L|R, Hemisphere>"],["regions","BrainRegion[] · 109"],["structures","BrainStructure[] · 919"],["categories","Map<key, StructureCategory> · 7"],["nodes","BrainNode[] · 32"],["views","Map<name, AtlasPose> · 7"],["brodmann","Map<BA, BrodmannArea>"],["groups","Map<id, RegionGroup> · 36"],["─ queries ─",""],["regionById(id)","BrainRegion"],["regionsInLobe(key)","BrainRegion[]"],["regionsAlong(axis, v)","BrainRegion[]"],["regionsOfKind(kind)","BrainRegion[]"],["structuresInCategory(cat)","BrainStructure[]"],["groupMembers(id, {side})","GroupResolution"],["groupsOf(regionId)","RegionGroup[]"],["hierarchyOf(id)","chain → Brain"],["structureById(id)","BrainStructure"],["hemisphereOf(region)","Hemisphere[]"]]],
+  ["brain","Brain — the aggregate",C.agg,1620,140,340,[["meta","AtlasMeta"],["lobes","Map<LobeKey, Lobe> · 8"],["hemispheres","Map<L|R, Hemisphere>"],["parts","BrainPart[] · 1036 (anchored 120 + index 919 − 3 shared)"],["anchoredParts","AnchoredPart[] · 120"],["indexParts","BrainPart[] · 919"],["categories","Map<key, StructureCategory> · 7"],["nodes","BrainNode[] · 32"],["views","Map<name, AtlasPose> · 7"],["brodmann","Map<BA, BrodmannArea>"],["groups","Map<id, RegionGroup> · 36"],["─ queries ─",""],["partById(id)","BrainPart"],["partsInLobe(key)","AnchoredPartTyped[]"],["partsAlong(axis, v)","AnchoredPartTyped[]"],["partsOfMorphology(m)","AnchoredPartTyped[]"],["partsInCategory(cat)","BrainPart[]"],["groupMembers(id, {side})","GroupResolution"],["groupsOf(partId)","PartGroup[]"],["hierarchyOf(id)","chain → Brain"],["partById(id) · index","BrainPart"],["hemisphereOf(part)","Hemisphere[]"]]],
   ["cite","Citation","#7fc98f",2060,140,270,[["source","string"],["work","string"],["locator","string"],["kind","atlas|textbook|paper|db"]]],
   ["anat","AnatomicalDescription","#7fc98f",2060,320,300,[["kind","'anatomical'"],["text","string"],["citations","Citation[]"]]],
   ["func","FunctionalDescription","#7fc98f",2060,480,300,[["kind","'functional'"],["text","string"],["citations","Citation[]"]]],
