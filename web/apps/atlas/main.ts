@@ -104,13 +104,15 @@ type ClipAxisName = 'none' | 'x' | 'y' | 'z';
 
 /** An anchored part of record augmented with its 3D presence (the engine's
     working shape — one species, per shared/models). */
-interface EnginePart {
+export interface EnginePart {
   id: string; name: string; abbr: string; side: 'L' | 'R' | 'M';
   kind: 'surface' | 'area' | 'sulcus' | 'internal';
   lobe: string; node: string;
   pos: [number, number, number]; normal: [number, number, number]; mni: [number, number, number];
   pages: string; desc: string;
   marker?: THREE.Mesh; labelObj?: CSS2DObject; labelEl?: HTMLDivElement;
+  /** view-layer runtime fields (atlas/boundaries views) */
+  _distinct?: string; _i?: number; _pre?: THREE.Color;
 }
 
 interface StructureEntry { name: string; abbr: string; category: string; pages: string; }
@@ -1108,6 +1110,7 @@ async function main(): Promise<void> {
   }
 }
 
+import { initViews } from "./views.ts";
 const ready = main().catch((e) => {
   setMsg('Failed: ' + e.message);
   console.error(e);
@@ -1160,3 +1163,4 @@ const ready = main().catch((e) => {
     applyClip();
   },
 };
+initViews(globalThis.NN_ENGINE as never);

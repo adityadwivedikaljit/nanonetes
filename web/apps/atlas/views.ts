@@ -1,8 +1,8 @@
 /* ==========================================================================
-   nn-views.js — the six analytic views (Brain v2 WS2, items 3–8), built ON
-   Aditya's atlas engine via the NN_ENGINE seam. The engine's render loop,
-   modes and picking are untouched; each view is a configuration + extension
-   that restores the engine state when it leaves.
+   web/apps/atlas/views.ts — the six analytic views, TypeScript (wave E4:
+   4e conversion, part II — the views/UI glue). Built ON the typed engine
+   through an explicit init handle (no global-timing dependency). Each view
+   is a configuration + extension that restores engine state on leave.
 
    Views (URL-addressable and shareable via ?view=…):
      atlas      per-region convention colors + legend + plate browsing
@@ -12,27 +12,52 @@
      pathways   pick a system — everything else dims to wireframe
      clinic     region → functions → battery instruments → lesion effects
    ========================================================================== */
+import type { EnginePart } from "./main.ts";
 
-const E = window.NN_ENGINE;
-const VIEWS = ["explore", "atlas", "boundaries", "graph", "slices", "pathways", "clinic"];
+/** The typed engine handle main.ts hands us at init. */
+export interface EngineHandle {
+  THREE: typeof THREE;
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
+  controls: { target: THREE.Vector3 };
+  renderer: THREE.WebGLRenderer;
+  regions: EnginePart[];
+  nodeMeshes: Map<string, THREE.Object3D & { material: THREE.MeshPhysicalMaterial }>;
+  markerRoot: THREE.Group;
+  clipPlanes: THREE.Plane[];
+  DATA: { lobes: { key: string; label: string; color: string; desc: string }[] };
+  lobesGlb: THREE.Object3D | null;
+  ready: Promise<void>;
+  select: (r: EnginePart, opts?: { fly?: boolean }) => void;
+  applyView: (name: string) => void;
+  applyMode: () => void;
+  applyClip: () => void;
+  applyLabelDensity: () => void;
+  invalidate: () => void;
+  setMode: (m: 'photoreal' | 'regions' | 'ghost') => void;
+  setClip: (axis: 'none' | 'x' | 'y' | 'z', pos?: number | string) => void;
+}
+
+import * as THREE from "three";
+
+let E!: EngineHandle;
+const VIEWS: string[] = ["explore", "atlas", "boundaries", "graph", "slices", "pathways", "clinic"];
 /* The lens names professionals expect (URL ids unchanged — ?view= contract).
    "Connectome" says what the graph view IS; "Systems" says what pathways traces. */
-const TAB_LABELS = { explore: "Explore", atlas: "Anatomy", boundaries: "Boundaries",
+const TAB_LABELS: Record<string, string> = { explore: "Explore", atlas: "Anatomy", boundaries: "Boundaries",
   graph: "Connectome", slices: "Slices", pathways: "Systems", clinic: "Clinic" };
 /* Views that OWN the representation: the Display pane disables the control
    and shows "set by view" — honest UI instead of a silent override. */
-const PINNED_MODE = { atlas: "regions", boundaries: "regions", slices: "regions",
+const PINNED_MODE: Record<string, string> = { atlas: "regions", boundaries: "regions", slices: "regions",
   graph: "ghost", pathways: "ghost", clinic: "ghost" };
-function syncModePane(view) {
-  const modes = document.getElementById("modes");
-  const pinned = view !== "explore" ? PINNED_MODE[view] : null;
+function syncModePane(view: string): void {
+  const modes = document.getElementById("modes") as HTMLElement;
+  const pinned = view !== "explore" ? PINNED_MODE[view]! : null;
   modes.classList.toggle("pinned", pinned !== null);
-  modes.querySelectorAll("button").forEach((b) => { b.disabled = pinned !== null; });
+  modes.querySelectorAll("button").forEach((b: HTMLButtonElement) => { b.disabled = pinned !== null; });
 }
-const qs = new URLSearchParams(location.search);
-
 /* ---------- shared helpers ---------- */
-const lobeColor = (lobe) => (E.DATA.lobes.find((l) => l.key === lobe) || {}).color || "#cccccc";
+const lobeColor = (lobe: string): string => (E.DATA.lobes.find((l: { key: string; color: string }) => l.key === lobe) || {}).color || "#cccccc";
 
 function regionsByLobe() {
   const m = new Map();
@@ -45,42 +70,44 @@ function regionsByLobe() {
 
 /** Per-region distinct color: hue locked to lobe (the documented convention,
     which Aditya's build already encodes), lightness stepped within the lobe. */
-function regionDistinctColor(r, i, n) {
+function regionDistinctColor(r: EnginePart, i: number, n: number): THREE.Color {
   const c = new E.THREE.Color(lobeColor(r.lobe || "frontal"));
-  const hsl = {};
+  const hsl: { h: number; s: number; l: number } = { h: 0, s: 0, l: 0 };
   c.getHSL(hsl);
   c.setHSL(hsl.h, Math.min(1, hsl.s * 1.05), 0.34 + 0.42 * (n <= 1 ? 0.5 : i / (n - 1)));
   return c;
 }
 
-function regionMeshOf(r) {
+function regionMeshOf(r: EnginePart): THREE.Mesh | null {
   if (!E.lobesGlb || !r.node) return null;
-  let mesh = null;
-  E.lobesGlb.traverse((o) => { if (o.isMesh && o.name === r.node) mesh = o; });
-  return mesh;
+  let found: THREE.Mesh | null = null;
+  E.lobesGlb.traverse((o: THREE.Object3D) => {
+    if ((o as THREE.Mesh).isMesh && o.name === r.node) found = o as THREE.Mesh;
+  });
+  return found;
 }
 
 /* ---------- view state + restore ---------- */
 let activeView = "explore";
-const restoreFns = [];
-function onLeave(fn) { restoreFns.push(fn); }
-function leaveView() { while (restoreFns.length) restoreFns.pop()(); }
+const restoreFns: (() => void)[] = [];
+function onLeave(fn: () => void): void { restoreFns.push(fn); }
+function leaveView(): void { while (restoreFns.length) restoreFns.pop()!(); }
 
-function setMode(m) { E.setMode(m); }
-function note(t) { document.getElementById("modeNote").textContent = t; }
+function setMode(m: 'photoreal' | 'regions' | 'ghost'): void { E.setMode(m); }
+function note(t: string): void { (document.getElementById("modeNote") as HTMLElement).textContent = t; }
 
 /* ---------- mesh picking (atlas/boundaries views raycast region meshes) --- */
 const ray = new E.THREE.Raycaster();
-function pickRegionMesh(ev) {
+function pickRegionMesh(ev: PointerEvent | MouseEvent): EnginePart | null {
   const el = E.renderer.domElement;
   const b = el.getBoundingClientRect();
   const m = new E.THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
   ray.setFromCamera(m, E.camera);
   if (!E.lobesGlb) return null;
-  const hits = ray.intersectObjects(E.lobesGlb.children, true).filter((h) => h.object.isMesh);
+  const hits = ray.intersectObjects(E.lobesGlb!.children, true).filter((h: { object: { isMesh?: boolean } }) => h.object.isMesh);
   if (!hits.length) return null;
-  const name = hits[0].object.name;
-  return E.regions.find((r) => r.node === name) || null;
+  const name = hits[0]!.object.name;
+  return E.regions.find((r: EnginePart) => r.node === name) || null;
 }
 
 /* =========================================================== atlas view === */
@@ -88,7 +115,7 @@ function enterAtlas() {
   setMode("regions");
   const byLobe = regionsByLobe();
   for (const [, list] of byLobe) {
-    list.forEach((r, i) => {
+    list.forEach((r: EnginePart, i: number) => {
       const mesh = regionMeshOf(r);
       if (!mesh) return;
       const mat = mesh.material;
@@ -99,7 +126,7 @@ function enterAtlas() {
     });
   }
   // legend gains the convention note
-  const legend = document.getElementById("lobeLegend");
+  const legend = document.getElementById("lobeLegend") as HTMLElement;
   const conv = document.createElement("div");
   conv.className = "desc";
   conv.textContent = "Atlas convention: hue locked to lobe; shade distinguishes regions within it. Click any region.";
@@ -108,26 +135,26 @@ function enterAtlas() {
 
   // plate browsing: coronal levels ordered rostral→caudal, labelled with the
   // atlas pages of the regions nearest the cut (Mai & Paxinos order)
-  const cor = E.regions.filter((r) => r.kind !== "internal" && r.pages).sort((a, b) => b.pos[2] - a.pos[2]);
+  const cor = E.regions.filter((r: EnginePart) => r.kind !== "internal" && r.pages).sort((a: EnginePart, b: EnginePart) => b.pos[2] - a.pos[2]);
   const step = document.createElement("div");
   step.id = "plateStep";
   step.innerHTML = `<label>Plates <span class="hint">coronal · rostral → caudal</span></label>
     <input type="range" min="0" max="${cor.length - 1}" step="1" value="0">
     <div class="plateLbl mono"></div>`;
-  document.getElementById("search").before(step);   // Structure pane: plates are navigation
-  const input = step.querySelector("input");
-  const lbl = step.querySelector(".plateLbl");
+  (document.getElementById("search") as HTMLElement).before(step);   // Structure pane: plates are navigation
+  const input = step.querySelector("input") as HTMLInputElement;
+  const lbl = step.querySelector(".plateLbl") as HTMLElement;
   const showPlate = () => {
-    const r = cor[+input.value];
-    lbl.textContent = `${r.abbr} — atlas pp. ${r.pages}`;
-    E.setClip("z", (-r.pos[2]).toFixed(3));
+    const r = cor[+input.value] as EnginePart;
+    lbl.textContent = `${r!.abbr} — atlas pp. ${r!.pages}`;
+    E.setClip("z", -(r!.pos[2] as number));
   };
   input.addEventListener("input", showPlate);
   showPlate();
   onLeave(() => { step.remove(); E.setClip("none"); });
 
-  const move = (ev) => { const r = pickRegionMesh(ev); E.renderer.domElement.style.cursor = r ? "pointer" : ""; };
-  const click = (ev) => { const r = pickRegionMesh(ev); if (r) E.select(r, { fly: true }); };
+  const move = (ev: PointerEvent | MouseEvent) => { const r = pickRegionMesh(ev); E.renderer.domElement.style.cursor = r ? "pointer" : ""; };
+  const click = (ev: PointerEvent | MouseEvent) => { const r = pickRegionMesh(ev); if (r) E.select(r, { fly: true }); };
   E.renderer.domElement.addEventListener("pointermove", move);
   E.renderer.domElement.addEventListener("click", click);
   onLeave(() => { E.renderer.domElement.removeEventListener("pointermove", move); E.renderer.domElement.removeEventListener("click", click); });
@@ -138,10 +165,10 @@ function enterAtlas() {
 /* ====================================================== boundaries view === */
 function enterBoundaries() {
   setMode("regions");
-  const outlines = [];
+  const outlines: { mesh: THREE.Mesh; edges: THREE.LineSegments; mat: THREE.MeshPhysicalMaterial }[] = [];
   // EdgesGeometry is O(triangles) synchronous work — the old code recomputed
   // it on EVERY entry (the view-switch hitch). Compute once per mesh, keep.
-  const edgesGeoCache = (window.__NN_EDGES ??= new Map());
+  const edgesGeoCache = ((globalThis as { __NN_EDGES?: Map<THREE.Mesh, THREE.EdgesGeometry> }).__NN_EDGES ??= new Map());
   for (const r of E.regions) {
     const mesh = regionMeshOf(r);
     if (!mesh) continue;
@@ -158,11 +185,11 @@ function enterBoundaries() {
     const edges = new E.THREE.LineSegments(geo, new E.THREE.LineBasicMaterial({ color: regionDistinctColor(r, r._i || 0, 8), transparent: true, opacity: 0.55 }));
     mesh.add(edges);
     outlines.push({ mesh, edges, mat });
-    onLeave(() => { mesh.remove(edges); edges.material.dispose(); });
+    onLeave(() => { mesh.remove(edges); (edges.material as THREE.Material).dispose(); });
   }
 
-  let hovered = null;
-  const isolate = (r) => {
+  let hovered: EnginePart | null = null;
+  const isolate = (r: EnginePart | null) => {
     for (const o of outlines) {
       const mine = r && o.mesh.name === r.node;
       o.mat.opacity = !r ? 0.16 : mine ? 0.5 : 0.04;
@@ -171,11 +198,11 @@ function enterBoundaries() {
     }
     E.invalidate();
   };
-  const move = (ev) => {
+  const move = (ev: PointerEvent | MouseEvent) => {
     const r = pickRegionMesh(ev);
     if (r !== hovered) { hovered = r; isolate(r); E.renderer.domElement.style.cursor = r ? "pointer" : ""; }
   };
-  const click = (ev) => { const r = pickRegionMesh(ev); if (r) E.select(r, { fly: true }); };
+  const click = (ev: PointerEvent | MouseEvent) => { const r = pickRegionMesh(ev); if (r) E.select(r, { fly: true }); };
   E.renderer.domElement.addEventListener("pointermove", move);
   E.renderer.domElement.addEventListener("click", click);
   onLeave(() => {
@@ -188,7 +215,7 @@ function enterBoundaries() {
 }
 
 /* =========================================================== graph view === */
-let graphRoot = null;
+let graphRoot: THREE.Group | null = null;
 function enterGraph() {
   setMode("ghost");
   E.nodeMeshes.forEach((mesh, name) => { if (!name.startsWith("Cortex")) mesh.visible = false; });
@@ -204,9 +231,9 @@ function enterGraph() {
   // light 3-D relaxation: pulled toward the lobe centroid, pushed apart
   for (const [, list] of byLobe) {
     const c = new E.THREE.Vector3();
-    list.forEach((r) => c.add(new E.THREE.Vector3(...r.pos)));
+    list.forEach((r: EnginePart) => c.add(new E.THREE.Vector3(...r.pos)));
     c.divideScalar(list.length);
-    list.forEach((r, i) => {
+    list.forEach((r: EnginePart, i: number) => {
       const p = new E.THREE.Vector3(...r.pos);
       p.lerp(c, 0.45);
       p.y += (i % 2 ? 1 : -1) * 0.012 * (1 + (i % 3));
@@ -236,9 +263,9 @@ function enterGraph() {
     nodeMeshes.set(r.id, m);
     // arcs within each lobe (nearest-neighbour chain) — the lobe-family network
   }
-  const arcMat = {};
+  const arcMat: Record<string, THREE.LineBasicMaterial> = {};
   for (const [lobe, list] of byLobe) {
-    const ordered = [...list].sort((a, b) => positions.get(a.id).x - positions.get(b.id).x);
+    const ordered = [...list].sort((a: EnginePart, b: EnginePart) => positions.get(a.id).x - positions.get(b.id).x);
     arcMat[lobe] = new E.THREE.LineBasicMaterial({ color: new E.THREE.Color(lobeColor(lobe)), transparent: true, opacity: 0.38 });
     for (let i = 1; i < ordered.length; i++) {
       const a = positions.get(ordered[i - 1].id), b = positions.get(ordered[i].id);
@@ -250,14 +277,14 @@ function enterGraph() {
   }
 
   const gRay = new E.THREE.Raycaster();
-  const move = (ev) => {
+  const move = (ev: PointerEvent | MouseEvent) => {
     const el = E.renderer.domElement;
     const b = el.getBoundingClientRect();
     gRay.setFromCamera(new E.THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1), E.camera);
     const hit = gRay.intersectObjects(graphRoot.children, false)[0];
     E.renderer.domElement.style.cursor = hit ? "pointer" : "";
   };
-  const click = (ev) => {
+  const click = (ev: PointerEvent | MouseEvent) => {
     const el = E.renderer.domElement;
     const b = el.getBoundingClientRect();
     gRay.setFromCamera(new E.THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1), E.camera);
@@ -293,19 +320,19 @@ function enterSlices() {
     onLeave(() => { mat.side = E.THREE.FrontSide; });
   }
   E.setClip("z", 0);
-  const controls = document.getElementById("clipCtl");
-  controls.querySelector("label").innerHTML = `Cut <span class="hint">sagittal · axial · coronal</span>`;
+  const controls = document.getElementById("clipCtl") as HTMLElement;
+  (controls.querySelector("label") as HTMLElement).innerHTML = `Cut <span class="hint">sagittal · axial · coronal</span>`;
   // plate-style labels near the cut plane
   const tick = () => {
-    const v = parseFloat(document.getElementById("clipPos").value);
+    parseFloat((document.getElementById("clipPos") as HTMLInputElement).value);
     const n = E.clipPlanes[0].constant === 10 ? null : E.clipPlanes[0].normal;
     let changed = false;
     for (const r of E.regions) {
       if (!r.labelObj) continue;
       const near = n && Math.abs(new E.THREE.Vector3(...r.pos).dot(n) + E.clipPlanes[0].constant) < 0.16;
-      const had = r.labelEl.classList.contains("plate");
-      r.labelEl.classList.toggle("plate", !!near && (r.kind !== "internal"));
-      if (r.labelEl.classList.contains("plate") !== had) changed = true;
+      const had = r.labelEl!.classList.contains("plate");
+      r.labelEl!.classList.toggle("plate", !!near && (r.kind !== "internal"));
+      if (r.labelEl!.classList.contains("plate") !== had) changed = true;
       if (near && !r.labelObj.visible) { r.labelObj.visible = true; changed = true; }
     }
     if (changed) E.invalidate();   // labels only repaint when one newly brightens
@@ -314,8 +341,8 @@ function enterSlices() {
   onLeave(() => {
     clearInterval(iv);
     E.setClip("none");
-    controls.querySelector("label").innerHTML = `Cut <span class="hint">reveal slices</span>`;
-    document.querySelectorAll(".lbl.plate").forEach((e) => e.classList.remove("plate"));
+    (controls.querySelector("label") as HTMLElement).innerHTML = `Cut <span class="hint">reveal slices</span>`;
+    document.querySelectorAll<HTMLElement>(".lbl.plate").forEach((e) => e.classList.remove("plate"));
     E.applyLabelDensity();
   });
   note("Slices — paint the section, sweep the plane; labels brighten where the cut passes them.");
@@ -325,14 +352,14 @@ function enterSlices() {
 function enterPathways() {
   setMode("ghost");
   const systems = [
-    { key: "wm", label: "White-matter highways", match: (r) => /CorpusCallosum|Fornix|Ventricles|Aqueduct/.test(r.node || "") },
-    { key: "deep", label: "Deep gray nuclei", match: (r) => r.kind === "internal" && !/Ventricle|Aqueduct|CorpusCallosum|Fornix/.test(r.node || "") },
-    { key: "frontal", label: "Frontal system", match: (r) => r.lobe === "frontal" },
-    { key: "parietal", label: "Parietal system", match: (r) => r.lobe === "parietal" },
-    { key: "temporal", label: "Temporal system", match: (r) => r.lobe === "temporal" },
-    { key: "occipital", label: "Occipital system", match: (r) => r.lobe === "occipital" },
-    { key: "limbic", label: "Limbic system", match: (r) => r.lobe === "limbic" || r.lobe === "insula" },
-    { key: "cer", label: "Cerebellum & stem", match: (r) => r.lobe === "cerebellum" || r.lobe === "brainstem" },
+    { key: "wm", label: "White-matter highways", match: (r: EnginePart) => /CorpusCallosum|Fornix|Ventricles|Aqueduct/.test(r.node || "") },
+    { key: "deep", label: "Deep gray nuclei", match: (r: EnginePart) => r.kind === "internal" && !/Ventricle|Aqueduct|CorpusCallosum|Fornix/.test(r.node || "") },
+    { key: "frontal", label: "Frontal system", match: (r: EnginePart) => r.lobe === "frontal" },
+    { key: "parietal", label: "Parietal system", match: (r: EnginePart) => r.lobe === "parietal" },
+    { key: "temporal", label: "Temporal system", match: (r: EnginePart) => r.lobe === "temporal" },
+    { key: "occipital", label: "Occipital system", match: (r: EnginePart) => r.lobe === "occipital" },
+    { key: "limbic", label: "Limbic system", match: (r: EnginePart) => r.lobe === "limbic" || r.lobe === "insula" },
+    { key: "cer", label: "Cerebellum & stem", match: (r: EnginePart) => r.lobe === "cerebellum" || r.lobe === "brainstem" },
   ];
 
   // dim the cortex to a wireframe ghost so the chosen system is the story
@@ -349,9 +376,9 @@ function enterPathways() {
   const strip = document.createElement("div");
   strip.id = "pathwayPicker";
   strip.innerHTML = `<p class="picker-label">Trace a system</p><div class="chips"></div>`;
-  const chips = strip.querySelector(".chips");
-  const apply = (sys) => {
-    strip.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.sys === (sys && sys.key)));
+  const chips = strip.querySelector(".chips") as HTMLElement;
+  const apply = (sys: { key: string; label: string; match: (r: EnginePart) => boolean } | null) => {
+    strip.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.classList.toggle("active", b.dataset.sys === (sys && sys.key)));
     for (const r of E.regions) {
       const inSys = sys && sys.match(r);
       const mesh = regionMeshOf(r);
@@ -372,11 +399,11 @@ function enterPathways() {
     const b = document.createElement("button");
     b.dataset.sys = sys.key;
     b.textContent = sys.label;
-    b.addEventListener("click", () => apply(b.classList.contains("active") ? null : sys));
+    b.addEventListener("click", () => apply(b.classList.contains("active") ? null : (sys as { key: string; label: string; match: (r: EnginePart) => boolean })));
     chips.append(b);
   }
-  document.getElementById("search").before(strip);  // Structure pane: tracing target is navigation
-  apply(systems[0]);
+  (document.getElementById("search") as HTMLElement).before(strip);  // Structure pane: tracing target is navigation
+  apply(systems[0] ?? null);
   onLeave(() => {
     strip.remove();
     for (const r of E.regions) {
@@ -391,7 +418,7 @@ function enterPathways() {
 /* ========================================================== clinic view === */
 /* Battery keys → atlas regions (documented anatomical equivalences; the join
    is editorial — instruments declare keys, the atlas names structures). */
-const KEY_MAP = {
+const KEY_MAP: Record<string, { abbrs?: string[]; names?: RegExp[] }> = {
   dlpfc: { abbrs: ["MFG"] }, acc: { abbrs: ["CG"] }, acn: { abbrs: ["CG"] },
   vmpfc: { abbrs: ["FP", "IFGOr"] }, vlpfcR: { abbrs: ["IFGOr"] }, ofc: { abbrs: ["IFGOr"] },
   fpc: { abbrs: ["FP"] }, broca: { abbrs: ["IFGOp", "IFGTr"] }, sma: { abbrs: ["SFG", "PrG"] },
@@ -405,7 +432,7 @@ const KEY_MAP = {
 };
 /* Lesion one-liners — standard teaching neuroanatomy, majors only; the card
    carries an explicit reflection-not-diagnosis disclaimer. */
-const LESIONS = {
+const LESIONS: Record<string, string> = {
   MFG: "Dysexecutive syndrome — planning, working memory and self-monitoring falter.",
   IFGOp: "Broca's aphasia — effortful, non-fluent speech; comprehension largely spared.",
   IFGTr: "Broca's-area contribution loss — syntax and speech planning degrade.",
@@ -426,7 +453,7 @@ const LESIONS = {
   OcP: "Visual association loss — sight without recognition in the affected field.",
 };
 
-let batteryIndex = null; // [{id,name,group,regions:[keys]}] — loaded once
+let batteryIndex: { id: string; name: string }[] | null = null; // [{id,name,group,regions:[keys]}] — loaded once
 async function loadBatteryIndex() {
   if (batteryIndex) return batteryIndex;
   batteryIndex = [];
@@ -436,12 +463,13 @@ async function loadBatteryIndex() {
   for (const row of doc.querySelectorAll("tr")) {
     const link = row.querySelector("a[href^='/battery/#']");
     if (!link) continue;
-    batteryIndex.push({ id: link.getAttribute("href").split("#")[1], name: row.querySelector(".instrument-name")?.textContent?.trim() || link.textContent });
+    const bid = link.getAttribute("href")?.split("#")[1] ?? "";
+        batteryIndex.push({ id: bid, name: row.querySelector(".instrument-name")?.textContent?.trim() || (link.textContent ?? "") });
   }
   return batteryIndex;
 }
 
-function instrumentsFor(region, batteryRows, keyUsage) {
+function instrumentsFor(region: EnginePart, batteryRows: { id: string; name: string }[], keyUsage: Record<string, string[]>) {
   const keys = Object.entries(KEY_MAP)
     .filter(([, cand]) => {
       const byAbbr = cand.abbrs?.includes(region.abbr);
@@ -449,24 +477,26 @@ function instrumentsFor(region, batteryRows, keyUsage) {
       return byAbbr || byName;
     })
     .map(([k]) => k);
-  return batteryRows.filter((b) => keys.some((k) => keyUsage[b.id]?.includes(k)));
+  return batteryRows.filter((b: { id: string; name: string }) => keys.some((k) => keyUsage[b.id]?.includes(k)));
 }
 
 function enterClinic() {
   setMode("ghost");
   loadBatteryIndex().then(async (rows) => {
     // pull each instrument's declared region keys
-    const keyUsage = {};
+    const keyUsage: Record<string, string[]> = {};
     for (const b of rows) {
       try {
         // read SOURCE, never execute: importing test modules transitively
         // boots the battery engine, which expects its own page DOM
         const src = await (await fetch(`/assets/battery/tests/${b.id}.js`)).text();
         const m = /regions:\s*\[([^\]]*)\]/.exec(src);
-        keyUsage[b.id] = m ? m[1].split(",").map((k) => k.trim().replace(/^['"]|['"]$/g, "")).filter(Boolean) : [];
+        keyUsage[b.id] = m
+            ? (m[1]!.split(",").map((k: string) => k.trim().replace(/^['"]|['"]$/g, "")).filter((k: string) => k) as string[])
+            : [];
       } catch { /* instruments that fail to read simply don't join */ }
     }
-    E._clinicJoin = { rows, keyUsage };
+(E as EngineHandle & { _clinicJoin?: unknown })._clinicJoin = { rows, keyUsage };
 
     const card = document.createElement("div");
     card.id = "clinicCard";
@@ -479,23 +509,23 @@ function enterClinic() {
       <div class="clinic-block"><label>Battery instruments that engage it</label><div id="clinicInstruments"></div></div>
       <div class="clinic-block"><label>What lesions here tend to do</label><p id="clinicLesion"></p></div>
       <p class="clinic-note">Teaching neuroanatomy, not diagnosis — a clinician maps lesions to the person, never the reverse.</p>`;
-    document.getElementById("info").after(card);
+    (document.getElementById("info") as HTMLElement).after(card);
     onLeave(() => card.remove());
 
-    document.getElementById("clinicClose").addEventListener("click", () => card.classList.add("hidden"));
+    (document.getElementById("clinicClose") as HTMLElement).addEventListener("click", () => card.classList.add("hidden"));
     const refresh = () => {
-      const sel = document.querySelector("#info[data-id]:not(.hidden)");
-      const r = sel ? E.regions.find((x) => x.id === sel.dataset.id) : null;
+      const sel = document.querySelector("#info[data-id]:not(.hidden)") as HTMLElement;
+      const r = sel ? E.regions.find((x: EnginePart) => x.id === (sel as HTMLElement).dataset.id) : null;
       if (!r) { card.classList.add("hidden"); return; }
       card.classList.remove("hidden");
-      document.getElementById("clinicChip").textContent = r.abbr + " · " + (r.lobe || "deep");
-      document.getElementById("clinicName").textContent = r.name;
-      document.getElementById("clinicFn").textContent = r.desc || "";
+      (document.getElementById("clinicChip") as HTMLElement).textContent = r.abbr + " · " + (r.lobe || "deep");
+      (document.getElementById("clinicName") as HTMLElement).textContent = r.name;
+      (document.getElementById("clinicFn") as HTMLElement).textContent = r.desc || "";
       const list = instrumentsFor(r, rows, keyUsage);
-      document.getElementById("clinicInstruments").innerHTML = list.length
-        ? list.map((b) => `<a href="/battery/#${b.id}">${b.name}</a>`).join("")
+      (document.getElementById("clinicInstruments") as HTMLElement).innerHTML = list.length
+        ? list.map((b: { id: string; name: string }) => `<a href="/battery/#${b.id}">${b.name}</a>`).join("")
         : `<span class="none">No instrument singles this region out yet — see the full battery.</span>`;
-      document.getElementById("clinicLesion").textContent = LESIONS[r.abbr] || "—";
+      (document.getElementById("clinicLesion") as HTMLElement).textContent = LESIONS[r.abbr] || "—";
     };
     const iv = setInterval(refresh, 400);
     onLeave(() => clearInterval(iv));
@@ -505,19 +535,19 @@ function enterClinic() {
 }
 
 /* ============================================================== router === */
-const ENTER = { atlas: enterAtlas, boundaries: enterBoundaries, graph: enterGraph, slices: enterSlices, pathways: enterPathways, clinic: enterClinic };
+const ENTER: Record<string, (() => void) | undefined> = { atlas: enterAtlas, boundaries: enterBoundaries, graph: enterGraph, slices: enterSlices, pathways: enterPathways, clinic: enterClinic };
 
-function activate(name, { push = true } = {}) {
+function activate(name: string, { push = true } = {}): void {
   if (!VIEWS.includes(name) || name === activeView) return;
   leaveView();
   activeView = name;
-  document.querySelectorAll("#viewTabs button").forEach((b) => b.classList.toggle("active", b.dataset.v === name));
+  document.querySelectorAll<HTMLButtonElement>("#viewTabs button").forEach((b) => b.classList.toggle("active", b.dataset.v === name));
   if (push) {
     const u = new URL(location.href);
     if (name === "explore") u.searchParams.delete("view"); else u.searchParams.set("view", name);
     history.replaceState(null, "", u);
   }
-  if (ENTER[name]) ENTER[name]();
+  if (ENTER[name]) ENTER[name]!();
   else note("Explore — photoreal, regions, ghost. Hover a marker or pick from the index.");
   syncModePane(name);
   E.invalidate();   // view enter/leave mutates state outside the engine's own paths
@@ -530,16 +560,19 @@ function buildTabs() {
   for (const v of VIEWS) {
     const b = document.createElement("button");
     b.dataset.v = v;
-    b.textContent = TAB_LABELS[v];
-    b.addEventListener("click", () => activate(b.dataset.v));
+    b.textContent = TAB_LABELS[v] ?? v;
+    b.addEventListener("click", () => activate(b.dataset.v ?? ""));
     tabs.append(b);
   }
-  document.getElementById("stage").after(tabs);   // the strip flows directly under the banner (mobile) and floats fixed on desktop
+  (document.getElementById("stage") as HTMLElement).after(tabs);   // the strip flows directly under the banner (mobile) and floats fixed on desktop
 }
 
-(async () => {
-  await E.ready;
-  buildTabs();
-  const v = qs.get("view");
-  if (v && VIEWS.includes(v)) activate(v, { push: false });
-})();
+/** Init from main.ts after the engine is constructed; views boot on ready. */
+export function initViews(engine: EngineHandle): void {
+  E = engine;
+  void E.ready.then(() => {
+    buildTabs();
+    const v = new URLSearchParams(location.search).get("view");
+    if (v && VIEWS.includes(v)) activate(v, { push: false });
+  });
+}
