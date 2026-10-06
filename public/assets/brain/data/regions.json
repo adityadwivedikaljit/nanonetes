@@ -2889,6 +2889,292 @@
    ],
    "pages": "275, 280, 281, 283, 287, 426",
    "desc": ""
+  },
+  {
+   "id": "th-r",
+   "name": "Thalamus",
+   "abbr": "Th",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Thalamus_R",
+   "pos": [
+    0.1222,
+    0.0889,
+    0.1778
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    11,
+    -16,
+    8
+   ],
+   "pages": "20-23, 81, 83, 84, 436",
+   "desc": "The brain's grand relay - gates sensory, motor and limbic traffic to cortex; pulvinar faces the occipital lobe."
+  },
+  {
+   "id": "cd-r",
+   "name": "Caudate nucleus",
+   "abbr": "Cd",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Caudate_R",
+   "pos": [
+    0.1556,
+    0.1333,
+    -0.1556
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    14,
+    14,
+    12
+   ],
+   "pages": "",
+   "desc": "C-shaped striatal head-body-tail arcing over the ventricle; initiation and habit gating of action."
+  },
+  {
+   "id": "pu-r",
+   "name": "Putamen",
+   "abbr": "Pu",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Putamen_R",
+   "pos": [
+    0.2889,
+    0.0444,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    26,
+    -2,
+    4
+   ],
+   "pages": "23, 52-57, 78-80, 151~277, 405-407, 411, 436",
+   "desc": "Lateral striatal vault; motor habit learning - most affected by dopamine loss in Parkinson's disease."
+  },
+  {
+   "id": "egp-r",
+   "name": "Globus pallidus, external segment",
+   "abbr": "EGP",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Pallidum_R",
+   "pos": [
+    0.2222,
+    0.0222,
+    0.0667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    20,
+    -6,
+    2
+   ],
+   "pages": "54, 55, 179~251, 406, 410, 411 223 95, 96, 97, 127~151",
+   "desc": "Outer pallidal segment - the basal ganglia's main inhibitory relay in motor loops."
+  },
+  {
+   "id": "hi-r",
+   "name": "Hippocampus",
+   "abbr": "Hi",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Hippocampus_R",
+   "pos": [
+    0.2889,
+    -0.1444,
+    0.2222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    26,
+    -20,
+    -13
+   ],
+   "pages": "",
+   "desc": "Seahorse-shaped memory encoder; converts short-term experience into long-term episodic memory (HM's famous lesion)."
+  },
+  {
+   "id": "amg-r",
+   "name": "Amygdala",
+   "abbr": "Amg",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Amygdala_R",
+   "pos": [
+    0.2333,
+    -0.1556,
+    0.0667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    21,
+    -6,
+    -14
+   ],
+   "pages": "26, 27, 54-57, 78-80, 239~251, 407, 435 197, 199, 435",
+   "desc": "Almond-shaped threat and salience detector wiring fear conditioning and emotional memory."
+  },
+  {
+   "id": "rn-r",
+   "name": "Red nucleus",
+   "abbr": "RN",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "RedNucleus_R",
+   "pos": [
+    0.0778,
+    -0.0889,
+    0.2
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    7,
+    -18,
+    -8
+   ],
+   "pages": "",
+   "desc": "Ruber midbrain nucleus of the rubrospinal motor pathway; iron-rich, reddish in fresh cuts."
+  },
+  {
+   "id": "sn-r",
+   "name": "Substantia nigra",
+   "abbr": "SN",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "SubstantiaNigra_R",
+   "pos": [
+    0.0778,
+    -0.1333,
+    0.2222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    7,
+    -20,
+    -12
+   ],
+   "pages": "",
+   "desc": "Dopamine factory of the midbrain; its pars compacta degenerates in Parkinson's disease."
+  },
+  {
+   "id": "dt-r",
+   "name": "Dentate nucleus",
+   "abbr": "Dt",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "cerebellum",
+   "node": "Dentate_R",
+   "pos": [
+    0.2,
+    -0.4222,
+    0.6222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    18,
+    -56,
+    -38
+   ],
+   "pages": "60",
+   "desc": "Toothed lateral cerebellar nucleus - output gateway for coordinated, planned movement."
+  },
+  {
+   "id": "ins-r",
+   "name": "Insular cortex",
+   "abbr": "Ins",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "insula",
+   "node": "Insula_R",
+   "pos": [
+    0.4,
+    0.0444,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    36,
+    -2,
+    4
+   ],
+   "pages": "",
+   "desc": "Fifth/sixth lobe hidden in the Sylvian fissure: interoception, taste, pain, emotion and salience network hub."
+  },
+  {
+   "id": "cl-r",
+   "name": "Claustrum",
+   "abbr": "Cl",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "insula",
+   "node": "Insula_R",
+   "pos": [
+    0.3333,
+    0.0667,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    30,
+    -2,
+    6
+   ],
+   "pages": "",
+   "desc": "Thin gray sheet between putamen and insula; proposed to bind consciousness and attention."
   }
  ],
  "nodes": [

@@ -12,8 +12,10 @@ import groupsJson from "./region-groups.json" with { type: "json" };
 
 const brain = brainFromData(regionsJson, structuresJson, groupsJson);
 
-Deno.test("counts of record: 109 regions · 8 lobes · 32 nodes · 919 structures", () => {
-  deepStrictEqual(brain.regions.length, 109);
+Deno.test("counts of record: 120 regions (E2 right hemisphere) · 8 lobes · 32 nodes · 919 structures", () => {
+  // E2 (2026-10-06): the pipeline emitted the 11 mirrored right-hemisphere rows
+  // — the count of record evolves THROUGH build_brain.py, never by hand-edit.
+  deepStrictEqual(brain.regions.length, 120);
   deepStrictEqual(brain.lobes.size, 8);
   deepStrictEqual(brain.nodes.length, 32);
   deepStrictEqual(brain.structures.length, 919);

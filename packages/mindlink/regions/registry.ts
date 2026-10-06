@@ -62,9 +62,21 @@ const records = new Map<string, RegionRecord>([
 ]);
 
 export function recordFor(instanceId: string): RegionRecord | undefined {
-  return records.get(instanceId);
+  const own = records.get(instanceId);
+  if (own) return own;
+  // THE ENTITY LAW (charter §5, wave E2): an anatomical description is a truth
+  // about the ENTITY — the right instance is served by its entity's record
+  // until side-divergent evidence is authored. The served set is explicit and
+  // asserted in the pending-law test (never a silent fallback).
+  if (instanceId.endsWith("-r")) {
+    return records.get(instanceId.slice(0, -2) + "-l");
+  }
+  return undefined;
 }
 export const authoredRecords: readonly string[] = [...records.keys()];
+/** Rows covered through the entity law rather than their own record. */
+export const entityServedRows = (allIds: readonly string[]): readonly string[] =>
+  allIds.filter((id) => id.endsWith("-r") && !records.has(id) && recordFor(id) !== undefined);
 
 /** Regions whose records are not yet authored — the explicit pending worklist
     (no-fabrication law: an absent record is pending, never invented). */

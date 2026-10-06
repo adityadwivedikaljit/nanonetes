@@ -41,7 +41,7 @@ export interface MindLinkAggregate {
   quantitativeFor(id: string): ReturnType<typeof quantitativeFor>;
   /** Coverage of record, asserted at build. */
   readonly coverage: {
-    readonly regionRows: 109;
+    readonly regionRows: 120;
     readonly regionDescriptions: number;
     readonly structureDescriptions: number;
     readonly connectomes: number;
@@ -76,7 +76,7 @@ export function buildMindLink(): MindLinkAggregate {
     connectomeFor: (id) => connectomeFor(aliases[id] ?? id),
     quantitativeFor: (id) => quantitativeFor(aliases[id] ?? id),
     coverage: {
-      regionRows: 109,
+      regionRows: 120,
       regionDescriptions: authoredRecords.length,
       structureDescriptions: authoredStructureRecords.length,
       connectomes: authoredConnectomes.length,

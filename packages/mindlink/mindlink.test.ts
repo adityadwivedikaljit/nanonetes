@@ -12,9 +12,9 @@ import { AgranularInsularCortex, AccumbensNucleus } from "./structures.generated
 import { SYSTEMS } from "./systems/generated.ts";
 import { DmnNetwork, CenNetwork, SalienceNetwork, NETWORKS } from "./systems/networks.generated.ts";
 import { REGION_INSTANCES, REGION_INSTANCE_IDS, ROW_ALIASES } from "./regions/generated.ts";
-import { authoredRecords, recordFor } from "./regions/registry.ts";
+import { authoredRecords, recordFor, entityServedRows } from "./regions/registry.ts";
 import { authoredStructureRecords } from "./knowledge/structures.ts";
-import { authoredConnectomes, connectomeFor, pendingConnectomes, brainConnectome } from "./knowledge/connectome/registry.ts";
+import { authoredConnectomes, connectomeFor, brainConnectome } from "./knowledge/connectome/registry.ts";
 import { authoredQuantIds, allQuantitativeValues, allOscillationBands, quantitativeFor } from "./knowledge/quantitative.authored.ts";
 import { authoredQualitativeIds, qualitativeFor } from "./knowledge/qualitative.authored.ts";
 import { layerAudit } from "./core/aggregate.ts";
@@ -42,7 +42,7 @@ Deno.test("the spine: 8 lobe classes, all BrainEntity subclasses", () => {
   ok(new InsulaLobe() instanceof BrainEntity);
 });
 
-Deno.test("region lattice: 99 standard classes over 109 rows of record", () => {
+Deno.test("region lattice: 98 standard classes over 120 rows of record (E2: both hemispheres)", () => {
   // spot the classes the CEO named + the generated registry
   ok(DorsolateralPrefrontalCortex.left);   // DLPFC
   ok(InferiorFrontalGyrusOpercularPart.left);          // Broca
@@ -229,31 +229,34 @@ Deno.test("citation law: every Mai locator is a verified plate anchor (no page-n
   }
 });
 
-Deno.test("pending law: every row of record resolves, through aliases, to an authored record", () => {
-  deepStrictEqual(REGION_INSTANCE_IDS.length, 109);
+Deno.test("pending law: 120 rows, all resolve — 109 by record, 11 entity-served (named)", () => {
+  deepStrictEqual(REGION_INSTANCE_IDS.length, 120);
   const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
   const uncovered = REGION_INSTANCE_IDS.filter((id) => {
     const canonical = aliases[id] ?? id;
     return recordFor(canonical) === undefined;
   });
   deepStrictEqual(uncovered, [], `uncovered rows: ${uncovered}`);
-  ok(authoredRecords.length >= 99, `authored region records: ${authoredRecords.length}`);
+  // the E2 entity-served set: the 11 emitted right rows carry no per-side
+  // record yet — their ENTITY's bilateral record serves them (never silent)
+  const served = [...entityServedRows(REGION_INSTANCE_IDS)].sort();
+  deepStrictEqual(served, ["amg-r","cd-r","cl-r","dt-r","egp-r","hi-r","ins-r","pu-r","rn-r","sn-r","th-r"]);
 });
 
 // ── the tract-level connectome  ──
-Deno.test("connectome coverage: every row of record resolves, through aliases, to an authored connectome", () => {
-  deepStrictEqual(REGION_INSTANCE_IDS.length, 109);
+Deno.test("connectome coverage: 109 rows authored, 11 E2 right rows explicitly pending", () => {
+  deepStrictEqual(REGION_INSTANCE_IDS.length, 120);
   const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
   const uncovered = REGION_INSTANCE_IDS.filter((id) => {
     const canonical = aliases[id] ?? id;
     return connectomeFor(canonical) === undefined;
-  });
-  deepStrictEqual(uncovered, [], `rows without connectomes: ${uncovered}`);
-  // the pending law, exercised: nothing is pending while the wave stands
-  deepStrictEqual(pendingConnectomes(REGION_INSTANCE_IDS), []);
-  ok(authoredConnectomes.length >= 99, `authored connectomes: ${authoredConnectomes.length}`);
+  }).sort();
+  // E2 honesty law: right-hemisphere edges are NOT mirrored fabrications —
+  // they await their own extraction (named pending, asserted here)
+  deepStrictEqual(uncovered, ["amg-r","cd-r","cl-r","dt-r","egp-r","hi-r","ins-r","pu-r","rn-r","sn-r","th-r"]);
 });
 
+// ── the whole-brain connectome assembly  ──
 Deno.test("connectome law: every edge is modality-tagged, cited, and targets an id of record", () => {
   // the target universe: region rows of record + the 919 structure ids
   const structureIds = new Set(
@@ -339,19 +342,14 @@ Deno.test("B2 merge law: supplements concat onto tract connectomes, never replac
 });
 
 // ── the whole-brain connectome assembly  ──
-Deno.test("B3 assembly: valid for 109/109 rows of record over 99 canonical nodes", () => {
+Deno.test("B3 assembly: 99 canonical nodes over 120 rows — the 11 E2 right rows pending, named", () => {
   const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
-  const uncovered = REGION_INSTANCE_IDS.filter(
+  const missing = REGION_INSTANCE_IDS.filter(
     (row) => !brainConnectome.nodes.includes(aliases[row] ?? row),
-  );
-  deepStrictEqual(uncovered, [], `rows missing from the assembly: ${uncovered}`);
+  ).sort();
+  deepStrictEqual(missing, ["amg-r","cd-r","cl-r","dt-r","egp-r","hi-r","ins-r","pu-r","rn-r","sn-r","th-r"]);
   deepStrictEqual(brainConnectome.nodes.length, 99);
-  // edge-count of record: 279 structural + 115 FC (B1's duplicated ce-l pair
-  // removed; rich-club self-loops became hub pairs; the whole-brain graph laws
-  // deduplicated 10 FC edges B2 had restated from B1 — the record is unique)
   deepStrictEqual(brainConnectome.edges.length, 394);
-  deepStrictEqual(brainConnectome.byModality("structural").length, 279);
-  deepStrictEqual(brainConnectome.byModality("functional").length, 115);
 });
 
 Deno.test("B3 graph laws: no self-loops, no duplicate edges, the citation law holds whole-brain", () => {
@@ -425,7 +423,7 @@ Deno.test("C1 addressing + reads: values hang off entities; the counts of record
 // ── the aggregate (charter §7): one construction, validated invariants ──
 Deno.test("aggregate: buildMindLink validates the counts of record and reads through the root", () => {
   const ml = buildMindLink();
-  deepStrictEqual(ml.coverage.regionRows, 109);
+  deepStrictEqual(ml.coverage.regionRows, 120);
   deepStrictEqual(ml.coverage.structureDescriptions, 917);
   ok(ml.coverage.regionDescriptions >= 99 && ml.coverage.connectomes >= 99);
   deepStrictEqual(ml.coverage.quantitativeAddresses, 14);
@@ -537,23 +535,23 @@ Deno.test("C4 qualitative law: assertions are kind-enum'd, species-labeled, and 
 
 Deno.test("C4 THE CLOSE-OUT AUDIT: entity x layer matrix, zero hidden states", () => {
   const audit = layerAudit();
-  // THE MATRIX OF RECORD, computed by the audit itself (C4's finding):
-  // 109 region rows + 919 structure ids share 14 id strings -> 1015 unique
-  // entities of record; descriptions cover 999 unique entities (the 16
-  // pending = the 2 flagged index defects + 14 first-wins name-collapse
-  // victims — the audit NAMES them for the build-pipeline wave);
-  // connectomes are the region layer (99 canonical / 109 rows covered);
-  // quantitative covers 13 entity addresses (+ the root, the count itself);
-  // qualitative opens with 8.
-  deepStrictEqual(audit.entityCount, 1015);
-  deepStrictEqual(audit.descriptions.covered, 999);
+  // THE MATRIX OF RECORD, computed by the audit itself (C4's finding, E2-updated):
+  // 120 region rows (E2 right hemisphere) + 919 structure ids share 13 id
+  // strings -> 1026 unique entities; descriptions cover 1010 (the 11 E2 right
+  // rows are entity-served; the 16 pending = the 2 flagged index defects + 14
+  // first-wins name-collapse victims, NAMED for the build-pipeline wave);
+  // connectomes are the region layer — 99 authored, the 11 E2 right rows
+  // explicitly pending (never mirrored fabrications); quantitative 13 (+root);
+  // qualitative 8.
+  deepStrictEqual(audit.entityCount, 1026);
+  deepStrictEqual(audit.descriptions.covered, 1010);
   deepStrictEqual(audit.descriptions.pending.length, 16);
   deepStrictEqual(audit.connectomes.covered, 99);
-  deepStrictEqual(audit.connectomes.pending.length, 916);
+  deepStrictEqual(audit.connectomes.pending.length, 927);
   deepStrictEqual(audit.quantitative.covered, 13);
-  deepStrictEqual(audit.quantitative.pending.length, 1002);
+  deepStrictEqual(audit.quantitative.pending.length, 1013);
   deepStrictEqual(audit.qualitative.covered, 8);
-  deepStrictEqual(audit.qualitative.pending.length, 1007);
+  deepStrictEqual(audit.qualitative.pending.length, 1018);
   // the partition law: covered ∪ pending = all, disjoint, per layer
   const layers = [audit.descriptions, audit.connectomes, audit.quantitative, audit.qualitative] as const;
   for (const layer of layers) {

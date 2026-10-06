@@ -1,7 +1,7 @@
 // shared/real-data.test.ts — the models against PRODUCTION data, not fixtures.
 // The roster, the feature switchboard, the section registry, the generated
 // lead ocean, and the atlas JSONs are parsed in full; the counts of record
-// (33 sites · 197 sections · 303 leads · 109 regions · 8 lobes · 919
+// (33 sites · 197 sections · 303 leads · 120 regions (E2) · 8 lobes · 919
 // structures) are asserted as drift canaries — when one of these numbers
 // changes for a real reason, the test failure IS the review prompt.
 
@@ -57,9 +57,9 @@ Deno.test("generated lead ocean — every one of the 303 leads parses into Lead"
   }
 });
 
-Deno.test("regions.json — parses; 109 regions, 8 lobes, 7 views of record", () => {
+Deno.test("regions.json — parses; 120 regions (E2), 8 lobes, 7 views of record", () => {
   const atlas = atlasDataFromRaw(readJson("public/assets/brain/data/regions.json"));
-  if (atlas.regions.length !== 109) throw new Error(`expected 109 regions, got ${atlas.regions.length}`);
+  if (atlas.regions.length !== 120) throw new Error(`expected 120 regions (E2 count of record), got ${atlas.regions.length}`);
   if (atlas.lobes.length !== 8) throw new Error(`expected 8 lobes, got ${atlas.lobes.length}`);
   if (atlas.views.size !== 7) throw new Error(`expected 7 named views, got ${atlas.views.size}`);
 });
@@ -72,7 +72,9 @@ Deno.test("structures.json — parses; 919 structures of record", () => {
 Deno.test("regions.json — the normals law: every region normal is unit (E1 repair of record)", () => {
   const data = JSON.parse(Deno.readTextFileSync("public/assets/brain/data/regions.json"));
   const regions = data.regions as Array<{ id: string; normal: number[] }>;
-  deepStrictEqual(regions.length, 109);
+  // E2 (2026-10-06): 120 = the legacy 109 (32 M + 72 L + 5 R) + the 11 mirrored
+  // right-hemisphere rows, emitted by build_brain.py (the pipeline of record).
+  deepStrictEqual(regions.length, 120);
   const nonUnit: string[] = [];
   for (const r of regions) {
     const m = Math.hypot(r.normal[0]!, r.normal[1]!, r.normal[2]!);
