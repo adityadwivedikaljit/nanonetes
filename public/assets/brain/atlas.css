@@ -223,3 +223,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin-top: 7px;
 ::-webkit-scrollbar { width: 9px; }
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* E5: MindLink knowledge block (typography-only, matches the card) */
+#infoKnowledge { border-top: 1px solid rgba(255,255,255,.08); margin-top: .6rem; padding-top: .55rem; }
+#infoKnowledge.hidden { display: none; }
+#infoKnowledge .kn label { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
+#infoKnowledge .kn p { margin: .15rem 0 .5rem; font-size: .78rem; line-height: 1.45; opacity: .92; }
+#infoKnowledge .cite { display: inline-block; font-size: .6rem; opacity: .55; margin: 0 .35rem .25rem 0; font-style: italic; }
+html[data-theme="light"] #infoKnowledge { border-top-color: rgba(0,0,0,.12); }

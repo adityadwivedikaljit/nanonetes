@@ -97,8 +97,10 @@ function setMode(m: 'photoreal' | 'regions' | 'ghost'): void { E.setMode(m); }
 function note(t: string): void { (document.getElementById("modeNote") as HTMLElement).textContent = t; }
 
 /* ---------- mesh picking (atlas/boundaries views raycast region meshes) --- */
-const ray = new E.THREE.Raycaster();
+let ray: THREE.Raycaster | null = null; // created lazily — the bundle's module
+// body runs BEFORE initViews assigns E (the old two-file layout never hit this)
 function pickRegionMesh(ev: PointerEvent | MouseEvent): EnginePart | null {
+  ray ??= new THREE.Raycaster();
   const el = E.renderer.domElement;
   const b = el.getBoundingClientRect();
   const m = new E.THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);

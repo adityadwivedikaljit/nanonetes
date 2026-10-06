@@ -536,6 +536,31 @@ function restoreAssembly(): void {
 
 $('infoBack').addEventListener('click', restoreAssembly);
 
+// ── E5: MindLink knowledge in the card (generated sidecar of record) ──
+interface KnowledgeCite { source: string; work: string; locator?: string }
+interface KnowledgeEntry { name?: string; anatomical?: { text: string; citations: KnowledgeCite[] } | null; functional?: { text: string; citations: KnowledgeCite[] } | null }
+let KNOWLEDGE: Record<string, KnowledgeEntry> | null = null;
+async function renderKnowledge(id: string): Promise<void> {
+  if (KNOWLEDGE === null) {
+    try {
+      KNOWLEDGE = (await (await fetch('/assets/brain/data/knowledge.json')).json()).parts as Record<string, KnowledgeEntry>;
+    } catch { KNOWLEDGE = {}; }
+  }
+  const k = KNOWLEDGE[id];
+  const box = document.getElementById('infoKnowledge');
+  if (!box) return;
+  if (!k) { box.classList.add('hidden'); return; }
+  const set = (pid: string, v?: string) => { (document.getElementById(pid) as HTMLElement).textContent = v ?? ''; };
+  set('knAnat', k.anatomical?.text);
+  set('knFunc', k.functional?.text);
+  const cites = [...(k.anatomical?.citations ?? []), ...(k.functional?.citations ?? [])];
+  (document.getElementById('knCites') as HTMLElement).innerHTML = cites
+    .slice(0, 4).map((c) => `<span class="cite">${c.source}${c.locator ? ' · ' + c.locator : ''}</span>`).join('');
+  box.classList.remove('hidden');
+}
+
+// ── E5 end ──
+
 // -------------------------------------------------------------- selection --
 function select(r: EnginePart, { fly = true } = {}): void {
   if (selected) {
@@ -562,6 +587,7 @@ function select(r: EnginePart, { fly = true } = {}): void {
   $('infoDesc').textContent = r.desc || '';
   $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
   $('info').dataset.id = r.id;
+  void renderKnowledge(r.id);
   document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
   invalidate();
   if (fly || isolated) flyToRegion(r);
@@ -1163,4 +1189,4 @@ const ready = main().catch((e) => {
     applyClip();
   },
 };
-initViews(globalThis.NN_ENGINE as never);
+initViews((globalThis as unknown as { NN_ENGINE: Parameters<typeof initViews>[0] }).NN_ENGINE);

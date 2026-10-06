@@ -1,0 +1,3035 @@
+{
+ "generated": "gen-mindlink-knowledge.ts (E5)",
+ "parts": {
+  "fp-m": {
+   "name": "Frontal pole",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The most anterior region of the frontal lobe, where the superior, middle and inferior frontal gyri merge into a single polar mass frontopolar cortex — rostral to the frontomarginal sulcus. It is granular heteromodal association cortex, the cortical territory farthest from sensory input in connectional terms.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The apex of executive hierarchy: prospection — imagining future scenarios and multi-step plans — and the integration of one's current goals into a coherent behavioural policy. Polar lesions classically blunt planning and initiative while leaving perception, movement and language intact.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "sfg-l": {
+   "name": "Superior frontal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The largest and most medial of the three longitudinal frontal convolutions. Laterally it runs from the frontopolar region back to the precentral sulcus, bounded below by the superior frontal sulcus (with its accessory parts); medially it is continuous with its medial part around the superior margin of the hemisphere. Its rostral two-thirds are heteromodal association cortex; its most posterior dorsal bend approaches the supplementary motor and frontal-eye-field region.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −19.7…+63.5 mm, 47 plates (labels SFG/SFGL/SFGM)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Rostral (prefrontal) territory: working memory, task-set maintenance and executive control — the dorsolateral prefrontal band. The caudal-dorsal portion participates in oculomotor control (frontal eye field) and in the frontoparietal control network identified by intrinsic connectivity, which bridges external-attention and default-mode systems.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     },
+     {
+      "source": "Yeo, Krienen, Sepulcre et al.",
+      "work": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+      "locator": "frontoparietal control network among the seven intrinsic networks",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "mfg-l": {
+   "name": "Middle frontal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The middle frontal gyrus stretches between the superior and inferior frontal sulci along the dorsolateral convexity, from the frontal pole nearly to the precentral sulcus. Its posterior bank houses area 8 (frontal eye field); its mid-rostral expanse corresponds to the granular dorsolateral prefrontal areas (9/46 in the Brodmann-derived nomenclature) that thicken toward the pole.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −9.7…+63.5 mm, 39 plates (labels MFG)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Core dorsolateral prefrontal cortex: the active-maintenance and manipulation store of working memory, top-down attentional selection, and decision forming. Its posterior margin executes voluntary saccades through the frontal eye field. Damage here impairs executive control rather than sensory capacity.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "ifgop-l": {
+   "name": "Inferior frontal gyrus, opercular part",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 44: pars opercularis — dysgranular premotor-type cortex of the frontal operculum, the posterior division of Broca's region, abutting the orofacial motor strip across the precentral sulcus.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Syntactic-phonological assembly: hierarchical structure building in speech and (some argue) action; with area 45 it constitutes the dominant-hemisphere expressive pole whose lesion is Broca's aphasia.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "ifgtr-l": {
+   "name": "Inferior frontal gyrus, triangular part",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 45: pars triangularis — granular prefrontal cortex between the ascending and anterior rami of the lateral fissure, the anterior division of Broca's region.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Semantic-selection and syntactic-workbench pole of Broca's region: lexical competition resolution and controlled retrieval feed the opercular articulatory assembly; its right homologue hosts response-inhibition (the stop-signal frontier).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "ifgor-l": {
+   "name": "Inferior frontal gyrus, orbital part",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The orbital part of the inferior frontal gyrus, basalmost of the three divisions, curving onto the orbital surface anterior to the anterior ramus of the lateral fissure, lateral to the orbitofrontal gyri.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Ventrolateral prefrontal cortex: response inhibition and reappraisal — the brake side of limbic regulation, working with orbitofrontal and anterior cingulate territory. In the language hemisphere it participates in lexical retrieval at the semantics-to-speech boundary.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "prg-l": {
+   "name": "Precentral gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The precentral gyrus runs parallel to and immediately in front of the central sulcus, from the medial surface (continuous with the paracentral lobule) down toward the Sylvian fissure, bordered behind by the central sulcus and before by the precentral sulcus. Its layer V contains the giant Betz pyramidal cells; together with the posterior bank of the precentral sulcus it forms the primary motor area (Brodmann area 4), anterior to area 6.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −35.1…+10.1 mm, 37 plates (labels PrG)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Primary motor cortex: the final somatotopically organized cortical stage for voluntary movement execution, projecting through the corticospinal tract. Intrinsic-connectivity parcellations place it at the core of the somatomotor network; stimulation evokes focal movements ordered as the motor homunculus. Lesion produces contralateral paresis of the represented body part.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     },
+     {
+      "source": "Yeo, Krienen, Sepulcre et al.",
+      "work": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+      "locator": "somatomotor network (fcMRI topography within motor and somatosensory cortex)",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "prg-r": {
+   "name": "Precentral gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The inferior (face/tongue) sector of the right precentral gyrus — the homunculus' ventral extremity adjacent to the Sylvian fissure and operculum, where orofacial musculature is represented; contiguous with Broca's homologue across the fissure.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Voluntary orofacial movement: speech articulation, chewing and facial expression on the contralateral lower face and tongue; in the right hemisphere, the motor side of prosody and emotional facial expression.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "pcl-m": {
+   "name": "Paracentral lobule",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The paracentral lobule is the medial-surface continuation of pre- and postcentral gyri, bounded by the cingulate sulcus below and extending to the hemisphere's superior margin; it contains the medial (leg/foot) motor and sensory cortex and the supplementary motor area's posterior edge.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −35.1…+14.2 mm, 20 plates (labels PCL)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Cortical control of the contralateral lower limb and continence machinery: its damage (classically parasagittal meningioma or anterior cerebral artery stroke) yields leg-predominant weakness with urinary urgency — the homunculus' lower half lives here.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "sma-m": {
+   "name": "Supplementary motor area",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The supplementary motor area occupies the medial surface of the frontal lobe anterior to the paracentral lobule (mostly on the superior frontal gyrus, area 6 medial). It sits above the cingulate sulcus and extends toward the vertex, continuous laterally with premotor cortex.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Internally generated action: sequencing movements from memory rather than sensory cueing, bimanual coordination, and the 'urge to move' precedes its discharge. Lesions yield difficulties initiating movement sequences despite preserved strength — the medial counterpart of lateral premotor cortex.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "ofg-l": {
+   "name": "Orbitofrontal gyri",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The orbitofrontal gyri form the inferior (orbital) surface of the frontal lobe, an H-shaped or zigzag complex of gyri framed by the olfactory sulcus medially and the orbital sulcus, above the orbit. Cytologically granular dysgranular areas 11/13/47; heavily connected with amygdala, insula and taste/visceral afferents.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Value computation: encoding reward and punishment magnitude, reversing learned stimulus–reward associations, and decision-making flavoured by emotion. Famous sequelae of bilateral damage (classically orbitofrontal) are disinhibition, social-ethical lapses and reversal-learning failure with otherwise normal IQ.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "sg-l": {
+   "name": "Straight gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The straight gyrus (gyrus rectus) is the most medial orbital convolution, a narrow strip between the olfactory sulcus laterally and the medial orbital margin, running from the frontal pole back to the subcallosal area; the olfactory bulb and tract ride upon it.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y +13.0…+57.9 mm, 15 plates (labels SG)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Ventromedial prefrontal/parolfactory territory: participates in the medial orbitofrontal value network and in olfactory processing as the tract's substrate; its posterior reach joins the subcallosal cingulate in mood regulation circuitry.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   }
+  },
+  "fmg-l": {
+   "name": "Frontomarginal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The frontomarginal gyrus is a short orbital-surface convolution at the frontal pole, bordered by the frontomarginal sulcus — a supranumerary gyrus well-developed in humans, marking the pole's transition to the orbital surface.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y +50.7…+66.2 mm, 8 plates (labels FMG)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Frontopolar-orbital transition cortex: shares the pole's prospection and value-integration roles at their ventral edge; a landmark of human frontal expansion rather than a functionally isolated module.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "olfs-l": {
+   "name": "Olfactory sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The olfactory sulcus runs anteroposteriorly along the orbital surface, between the gyrus rectus medially and the orbital gyri laterally; it lodges the olfactory bulb and tract along its whole length.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y +7.2…+52.2 mm, 14 plates (labels olfs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The sulcus is the groove that carries primary olfactory axons from bulb toward piriform/entorhinal targets — a purely structural landmark whose sides delimit olfactory from orbital value cortex.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "sfs-l": {
+   "name": "Superior frontal sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The superior frontal sulcus separates the superior from the middle frontal gyrus along the dorsolateral convexity, running roughly parallel to the interhemispheric margin; accessory supranumerary sulci often flank it.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −19.7…+57.9 mm, 34 plates (labels sfs/asfs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "A landmark sulcus: its anterior segment borders the rostral prefrontal (working-memory) territory, its posterior end approaches the frontal eye field — surgeons and imaging parcellations use it as the SFG/MFG boundary of record.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "ifs-l": {
+   "name": "Inferior frontal sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The inferior frontal sulcus separates the middle from the inferior frontal gyrus, running anteroposteriorly above the lateral fissure's rami and ending near the precentral sulcus.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −19.7…+46.5 mm, 22 plates (labels ifs/imfs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Landmark sulcus delimiting ventrolateral prefrontal cortex; its depth carries short association fibres joining the executive (MFG) and language/orofacial (IFG) banks.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "ce-l": {
+   "name": "Central sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The central sulcus (of Rolando) runs obliquely from the interhemispheric margin (its upper end lies behind the midpoint of the frontal lobe) down toward the Sylvian fissure, separating the precentral (motor) from the postcentral (sensory) gyrus — the frontal–parietal boundary of record.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…+10.1 mm, 30 plates (labels cs/ce)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The brain's single most important surface landmark: the hand knob ('omega sign') within it marks the hand motor area; it is the border between the somatomotor network's frontal (execution) and parietal (sensory) banks.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "pog-l": {
+   "name": "Postcentral gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The postcentral gyrus lies immediately behind the central sulcus, bounded behind by the postcentral sulcus and continuous medially with the paracentral lobule. Cytologically it is primary somatosensory cortex — Brodmann areas 3, 1 and 2, with the granular layer IV (internal granular layer) densely developed.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…−8.4 mm, 29 plates (labels PoG)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Primary somatosensory cortex (S1): the first cortical map of touch, pressure, limb position and fine vibration, arranged somatotopically as the sensory homunculus. It grounds tactile discrimination and feeds the parietal association cortex for spatial body sense; its intrinsic connectivity forms the sensory half of the somatomotor network.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     },
+     {
+      "source": "Yeo, Krienen, Sepulcre et al.",
+      "work": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+      "locator": "somatomotor network (fcMRI topography within motor and somatosensory cortex)",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "spl-l": {
+   "name": "Superior parietal lobule",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The superior parietal lobule lies between the postcentral sulcus (in front) and the transverse occipital sulcus (behind), above the intraparietal sulcus; its medial continuation is the precuneus. It is somatosensory association cortex (areas 5/7), one synapse beyond S1.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Somatosensory integration into spatial action: stereognosis (recognising objects by touch), the body schema's metric map, and visuospatial reaching. Damage to the dominant-side lobule yields contralateral neglect of tactile and positional sense with intact primary sensation.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "pcun-m": {
+   "name": "Precuneus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The precuneus is the large medial surface of the parietal lobe, wedged between the marginal branch of the cingulate sulcus (in front), the parieto-occipital sulcus (behind) and the subparietal sulcus (below). It is one of the largest single medial cortical masses, heteromodal association in structure, with among the highest resting metabolic rates in the brain.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −82.3…−38.0 mm, 28 plates (labels PCu)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Posterior hub of the default mode network: the midline posterior cingulate–precuneus band is a principal node of the brain's baseline activity, first mapped as a 'default mode' in Raichle's 2001 analysis. Cognitively it supports episodic memory retrieval, visuospatial imagery, first-person perspective and self-referential thought; its metabolic activity drops during goaldirected external tasks.",
+    "citations": [
+     {
+      "source": "Raichle, MacLeod, Snyder, Powers, Gusnard & Shulman",
+      "work": "A default mode of brain function, Proc Natl Acad Sci U S A 2001",
+      "locator": "midline areas within the posterior cingulate and precuneus",
+      "kind": "paper"
+     },
+     {
+      "source": "Yeo, Krienen, Sepulcre et al.",
+      "work": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+      "locator": "pCun among the default-network seeds",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "smg-l": {
+   "name": "Supramarginal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 40: the supramarginal gyrus — the inferior parietal lobule's anterior division arching the Sylvian fissure's end.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Phonological storage and body-schema construction: the classic conduction-aphasia substrate (arcuate-fascicle territory), praxis representation for learned skilled action, and right-side emotional-context reading.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "ang-l": {
+   "name": "Angular gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 39: the angular gyrus proper — the inferior parietal lobule's posterior heteromodal cap over the superior temporal sulcus' end. Cytologically granular (area 39), it is one of the last regions to mature myelinationally and sits at the convergence of the dorsal and ventral streamways.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Cross-modal symbols: reading, calculation and semantic combination converge here; the dominant-hemisphere Gerstmann syndrome (agraphia, acalculia, left-right confusion, finger agnosia) and the angular contribution to the default network's retrieval traffic both live in this patch.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   }
+  },
+  "ipocs-l": {
+   "name": "Postcentral sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The postcentral sulcus runs behind (and roughly parallel to) the central sulcus, bounding the postcentral gyrus posteriorly and separating it from the superior parietal lobule above and supramarginal gyrus below; its upper end often reaches the midline.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…−2.0 mm, 22 plates (labels pocs/ipocs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Landmark sulcus: the S1/parietal-association boundary; its depth transmits short U-fibres linking primary somatosensory cortex to areas 5/40.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "ips-l": {
+   "name": "Intraparietal sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The intraparietal sulcus divides the parietal lobe's lateral surface into superior and inferior parietal lobules, running from the postcentral sulcus toward the occipital lobe; its banks (areas 5/7 above, 39/40 below) form a continuous intraparietal cortex.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The dorsal-stream's computational hub: visually guided reaching and grasping (parietal reach region), saccade targets (lateral bank with frontal eye field), numerosity, and attention shifting — a node of the dorsal-attention network in intrinsic-connectivity maps.",
+    "citations": [
+     {
+      "source": "Yeo, Krienen, Sepulcre et al.",
+      "work": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+      "locator": "dorsal attention among the seven intrinsic networks",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "pos-m": {
+   "name": "Parieto-occipital sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The parieto-occipital sulcus is the deep medial-surface groove separating the parietal precuneus from the occipital cuneus; it runs obliquely from the calcarine sulcus up to the hemisphere's superior margin, where it notches the surface (the parieto-occipital incisure).",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −85.1…−19.7 mm, 16 plates (labels pos)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The occipital–parietal boundary of record: its posterior bank is V2/V3 transition cortex of the dorsal stream's origin; the sulcus is the standard imaging landmark dividing parietal attention cortex from visual cortex.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "tp-l": {
+   "name": "Temporal pole",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The temporal pole is the most anterior tip of the temporal lobe, where superior, middle and inferior temporal gyri coalesce in front of the temporal sulci's definite pattern. Polar cortex is dysgranular-to-granular association tissue bridging neocortex to limbic temporopolar areas.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Semantic and personal-affective convergence: naming unique entities (people, places — temporal-pole lesions classically impair proper-name and unique-entity semantics) and endowing perception with emotional-social colouring; anterior temporal damage (e.g. frontotemporal dementia) yields semantic breakdown.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "stg-l": {
+   "name": "Superior temporal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The superior temporal gyrus forms the superior bank of the temporal lobe, bordered above by the lateral (Sylvian) fissure and below by the superior temporal sulcus. Its dorsal surface conceals the transverse temporal gyri (primary auditory cortex); its posterior part deepens into the planum temporale, which is markedly asymmetric in the language-dominant hemisphere.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −74.6…+13.0 mm, 42 plates (labels STG)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Auditory association cortex: phonemic and speech-sound analysis, environmental sound recognition, and — in the dominant hemisphere's posterior territory (Wernicke's region) — the comprehension lexis of language. Posterior damage in the dominant hemisphere yields sensory (fluent) aphasia with impaired comprehension; the region is also a core of the auditory intrinsic network.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "sts-l": {
+   "name": "Superior temporal sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The superior temporal sulcus runs beneath the superior temporal gyrus along the whole temporal lobe, separating it from the middle temporal gyrus; its posterior arm (the angular-sulcus continuation) is deeply convoluted and asymmetric between hemispheres.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −74.6…+21.3 mm, 40 plates (labels sts)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The social-perception sulcus: biological-motion processing, gaze direction, mouth movement and voice — the STS band integrates human-form signals; posterior STG/STS is also a phoneme-to-lexicon waystation in the language network.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 13, Social Cognition"
+     }
+    ]
+   }
+  },
+  "mtg-l": {
+   "name": "Middle temporal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 21: middle temporal gyrus association cortex, spanning the lateral temporal lobe between STS and ITG with auditory-visual polysensory character.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Lexical-semantic and multimodal integration: middle-temporal lesions (left) contribute to word-meaning access deficits; the region bridges the temporal semantic store with phonological systems above.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "itg-l": {
+   "name": "Inferior temporal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 20: inferior temporal gyrus cortex — the ventral stream's high-order inferotemporal stretch with category-selective columns.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Invariant object identity: IT neurons fire for an object across size/position/illumination — the macaque IT is the canonical object-recognition cortex, mirrored in human ventral temporal categorisation maps; an IT seed defined the default network's original anatomy.",
+    "citations": [
+     {
+      "source": "Yeo, Krienen, Sepulcre et al.",
+      "work": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+      "locator": "ITG among the default-network seeds",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "ttg-l": {
+   "name": "Transverse temporal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Heschl's gyri are one to two transverse convolutions lying on the superior temporal plane's upper surface, buried inside the lateral fissure, running mediodiaterally from the temporal lobe's insular edge; they carry the primary auditory cortex (areas 41/42 core-and-belt).",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −43.7…−4.2 mm, 42 plates (labels TIG/TTG)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Primary auditory cortex: tonotopic frequency maps (low-to-high along the gyrus), the first cortical stage of pitch, timbre and sound-source segregation. Right-hemisphere Heschl's is relatively larger for spectral resolution; damage gives cortical deafness only when bilateral.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "pte-l": {
+   "name": "Planum temporale",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The planum temporale is the flat cortical plane on the superior temporal plane behind Heschl's gyrus, ending at the Sylvian fissure's posterior end; it is markedly larger in the left (language-dominant) hemisphere in most brains — the classic human asymmetry.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −43.7…−4.2 mm, 30 plates (labels T1/PT)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Auditory-association 'what-where' for complex sound: speech-sound categorisation, species-specific communication sounds, and audiomotor integration for imitation; its asymmetry is an anatomical signature of the dominant hemisphere's language specialisation.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "ppo-l": {
+   "name": "Planum polare",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The planum polare is the flat superior temporal surface ANTERIOR to Heschl's gyrus, running toward the temporal pole along the insula's lateral edge — the auditory belt/parabelt's anteroventral field.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −4.2…+24.1 mm, 16 plates (labels pp)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Anterior auditory stream: complex-sound pattern and melody-horizon processing, feeding anterior superior temporal semantics; part of the 'what' auditory pathway toward pole and orbitofrontal value systems.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "fug-l": {
+   "name": "Fusiform gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 37: the occipitotemporal (fusiform/posterior parahippocampal) transition cortex at the ventral stream's temporal terminus.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The visual word form area lives at its left lateral-fusiform edge (letter-string expertise), alongside colour and object/face transitions; its damage produces alexia without agraphia and visual object anomia.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "phg-l": {
+   "name": "Parahippocampal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The parahippocampal gyrus is the medial temporal cortical band between the collateral/rhinal sulci (laterally) and the hippocampal fissure (medially), running from the uncus forward to the isthmus behind; its anterior reach is entorhinal cortex, its posterior surface parahippocampal proper (areas TF/TH).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Scene-and-context memory: parahippocampal cortex encodes places, backgrounds and spatial layouts (the parahippocampal place area) and funnels neocortical experience into the hippocampus via entorhinal entry; medial resections across it cost memory encoding before they cost recognition.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   }
+  },
+  "ec-l": {
+   "name": "Entorhinal cortex",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 28: entorhinal cortex of the anterior parahippocampal gyrus — multilaminar cortex with layer-II cell islands issuing the perforant path.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Memory's gate and the brain's spatial metric: all declarative input enters hippocampus through it; grid-cell hexadirectional coding and Alzheimer tau's first cortical beachhead are both entorhinal facts.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   }
+  },
+  "un-l": {
+   "name": "Uncus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The uncus is the hooked anterior tip of the parahippocampal gyrus, folded back on itself at the temporal lobe's medial edge, overlying the amygdala; it is separable into band (surface) and gymnocortex with entorhinal territory behind.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −13.0…+7.2 mm, 10 plates (labels un)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Olfactory-amygdalar pivot: the primary olfactory cortex's caudal reach lies here (the 'uncinate' smell-brain bridge), and uncal herniation — its medial displacement through the tentorial notch — compresses the oculomotor nerve as the classic rising-pressure sign.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   }
+  },
+  "its-l": {
+   "name": "Inferior temporal sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The inferior temporal sulcus separates the middle from the inferior temporal gyrus, running the temporal lobe's length and continuing into the occipital transition behind the pole.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −85.1…+17.1 mm, 36 plates (labels its)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Landmark sulcus of the ventral stream's midsection: its banks carry object-category fields feeding inferior temporal and fusiform recognition stages.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   }
+  },
+  "cos-l": {
+   "name": "Collateral sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The collateral sulcus runs anteroposteriorly on the basal surface between the fusiform/parahippocampal complex laterally and the entorhinal/lingual cortex medially — the deep groove guarding the medial temporal limbic band.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −85.1…+7.2 mm, 24 plates (labels cos)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Boundary landmark of the medial temporal lobe: its medial bank is entorhinal/parahippocampal memory cortex (the 'collateral sulcus' is the surgeon's guide to the memory-critical resection margin), laterally it frames scene- and place-responsive parahippocampal cortex.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   }
+  },
+  "rhs-l": {
+   "name": "Rhinal sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The rhinal sulcus is the short anterior continuation of the collateral complex separating the entorhinal cortex (medial) from the fusiform/neocortical temporal bank (lateral) at the temporal pole's base.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y +7.2…+24.1 mm, 8 plates (labels rhs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The neocortex–allocortex boundary line of the anterior temporal base: across it lie the memory-encoding fields (entorhinal) from high-order visual association; a critical landmark in epilepsy surgery for sparing vs. entering the memory band.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   }
+  },
+  "ocp-m": {
+   "name": "Occipital pole",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The occipital pole is the most posterior tip of the hemisphere, where superior, middle and inferior occipital gyri converge; medially it is flanked by the cuneus above and lingual gyrus below the calcarine axis. Striate cortex wraps onto its medial and lateral surfaces.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −107.6…−50.7 mm, 22 plates (labels OcP)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The cortical representation of central vision: the pole carries the macular (foveal) end of the V1 map — which is why bilateral pole infarcts give central scotomas while sparing peripheral fields, and why the pole survives posterior-circulation strokes supplied by the middle-cerebral collaterals.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "cun-m": {
+   "name": "Cuneus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The cuneus is the wedge of medial occipital cortex between the calcarine sulcus (below) and parieto-occipital sulcus (above), its apex at the occipital pole; striate cortex lines its calcarine bank, with V2/V3 association above.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −106.2…−35.1 mm, 14 plates (labels cun)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Upper-field visual cortex: the cuneal bank of V1 represents the contralateral LOWER visual quadrant (retinotopy inverts across the calcarine axis); cuneal damage yields inferior quadrantanopia.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "lgg-m": {
+   "name": "Lingual gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The lingual gyrus is the medial-occipital convolution below the calcarine sulcus, continuous forward with the parahippocampal gyrus beneath the anterior calcarine (the 'lingula' of early anatomists); its banks are visual association (V2/V3/VP) with striate cortex along the sulcus itself.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −107.6…−28.0 mm, 16 plates (labels lig/ligg)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Ventral visual cortex of the lower visual field: colour processing (the lingual/fusiform colour complex), word-form adjacency, and visual dream/hallucination substrate — posterior lingual lesions yield homonymous hemianopia with colour-name disturbances.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   }
+  },
+  "sog-l": {
+   "name": "Superior occipital gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The superior occipital gyrus caps the dorsal occipital convexity between the transverse occipital sulcus (anteriorly, where it meets parietal cortex) and the yoked middle occipital sulcus; it is dorsal-stream visual association (V3/V3A/LOC adjacency).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Dorsal visual association: motion-and-position integration feeding the parietal reach/saccade machinery; lesions here contribute to the dorsal-stream syndromes of misreaching and motion-insensitivity rather than object-recognition loss.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   }
+  },
+  "mog-l": {
+   "name": "Middle occipital gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The middle occipital gyrus is the largest lateral occipital convolution, between the superior and inferior occipital sulci; its lateral surface hosts the lateral occipital complex (object-sensitive) and borders V5/MT+ anteriorly.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −107.6…−46.4 mm, 18 plates (labels OcG/mog)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Object-identity waystation: the lateral occipital complex responds to shape and object category regardless of cue; damage gives visual agnosias and apperceptive failures, and its anterior edge (MT+) is the motion-analysis hub.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   }
+  },
+  "iog-l": {
+   "name": "Inferior occipital gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The inferior occipital gyrus is the ventralmost lateral occipital convolution, below the inferior occipital sulcus, continuous over the occipitotemporal margin with the fusiform gyrus.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Early ventral-stream categorisation: its occipital face patch feeds the fusiform face area, and letter-string responses at its posterior bank seed the visual word form system; lesions contribute to apperceptive agnosia and alexia-adjacent deficits.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   }
+  },
+  "cs-m": {
+   "name": "Calcarine sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The calcarine sulcus runs horizontally along the medial occipital surface, from near the parieto-occipital sulcus to the pole, sometimes notching the medial wall deeply; primary visual cortex (V1/area 17) lines its banks as the 'striate' stripe.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −107.6…−35.1 mm, 14 plates (labels cal)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The cortex's visual retina-of-record: a strict retinotopic map lies along it (periphery posterior/central anterior; upper field below the sulcus, lower above). Total unilateral destruction produces contralateral homonymous hemianopia with macular sparing when the pole's collaterals survive.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "tos-l": {
+   "name": "Transverse occipital sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The transverse occipital sulcus crosses the dorsal occipital convexity near the lobe's anterior border, marking the parieto-occipital transition on the lateral surface; V3A/V6-adjacent cortex borders it.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Landmark of the lateral occipito-parietal border: imaging parcellations use it as the dorsal-stream's gateway between parietal spatial maps and occipital feature maps.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "cg-m": {
+   "name": "Cingulate gyrus, anterior",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann areas 24/32: anterior cingulate cortex — agranular limen cortex around the genu with its famous spindle-shaped von Economo neurons at the granular transition.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Conflict, pain affect and motivational drive: error-likelihood monitoring (the ERN generator), the emotional dimension of pain, and effort-based choice; the salience network's dorsal pole toggling default-mode and executive systems — Menon & Uddin's switching model runs through it.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   }
+  },
+  "cg-m-2": {
+   "name": "Cingulate gyrus, posterior",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann areas 23/31: posterior cingulate cortex beneath the precuneus around the splenium — granular retrosplenial-adjacent belt of the posteromedial cortex.",
+    "citations": [
+     {
+      "source": "Raichle, MacLeod, Snyder, Powers, Gusnard & Shulman",
+      "work": "A default mode of brain function, Proc Natl Acad Sci U S A 2001",
+      "locator": "midline areas within the posterior cingulate and precuneus",
+      "kind": "paper"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The default mode's metabolic maximum: self-referential and episodic retrieval traffic, hippocampal-cortical consolidation dialogue, and the earliest-hypometabolic cortical zone in Alzheimer's disease.",
+    "citations": [
+     {
+      "source": "Raichle, MacLeod, Snyder, Powers, Gusnard & Shulman",
+      "work": "A default mode of brain function, Proc Natl Acad Sci U S A 2001",
+      "locator": "posterior cingulate as a principal default-mode node",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "icg-m": {
+   "name": "Isthmus of cingulate gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The isthmus of the cingulate gyrus is the narrow bridge where the cingulate band narrows around the splenium, continuous behind with the parahippocampal gyrus — the cingulum bundle's cingulo-temporal junction.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…−19.7 mm, 8 plates (labels ist)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Cingulo-medial-temporal crossover: the fibre route by which cingulate (limbic-cingulum) traffic descends into entorhinal/hippocampal memory machinery — the Papez circuit's limbic return path.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   }
+  },
+  "ptg-m": {
+   "name": "Paraterminal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The paraterminal gyrus is a thin strip hugging the corpus callosum's rostrum and anterior commissure's underside, between the callosal sulcus and the subcallosal area — periterminal allocortex of the septal region's cortical rim.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −28.0…+17.1 mm, 8 plates (labels ptg)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Septal-cortical rim: part of the periterminal septal cortex tied to reward/approach circuitry and autonomic regulation through septal and hypothalamic connections.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   }
+  },
+  "scg-m": {
+   "name": "Subcallosal gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The subcallosal gyrus (parolfactory area, area 25's subgenual territory) sits below the rostrum of the corpus callosum between the anterior commissure and the optic chiasm region, medial to the olfactory sulcus' posterior end.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −28.0…+17.1 mm, 12 plates (labels scg)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The subgenual cingulate — mood regulation's cortical choke point: its activity marks depression states and responds to deep-brain stimulation for treatment-resistant depression; it couples limbic affect with autonomic and motivational outflow.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   }
+  },
+  "pcg-m": {
+   "name": "Paracingulate gyrus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The paracingulate gyrus is a supranumerary medial-frontal convolution running above the cingulate gyrus, separated from it by the paracingulate sulcus — present variably in humans (more often leftward), a signature of medial prefrontal convolution expansion.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −9.7…+35.3 mm, 10 plates (labels pcgs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Higher cingulate cognition: mentalising, self-other distinction and error monitoring recruit paracingulate (dorsal anterior cingulate) territory more than the gyral bank; its leftward prevalence is debated as a language/social-cognition correlate.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 13, Social Cognition"
+     }
+    ]
+   }
+  },
+  "hf-l": {
+   "name": "Hippocampal fissure",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The hippocampal fissure is the transverse groove between the dentate gyrus/fimbria below and the parahippocampal gyrus' gyrus dentatus shoulder above — the vestige of the hippocampal sulcus along which the archicortical fold invaginated.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…−13.0 mm, 8 plates (labels hf/hs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The archicortical fold-line: a purely anatomical landmark marking where memory-allocortex is rolled into the temporal lobe — the surgeon's plane along the medial temporal memory structures.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   }
+  },
+  "ins-l": {
+   "name": "Insular cortex",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The insula is a pyramidal hidden lobe folded deep within the lateral (Sylvian) fissure, capped by the frontal, parietal and temporal opercula. Its surface divides into an anterior part — three short gyri — and a posterior part with two long gyri, separated by the central sulcus of the insula, and ringed by the circular sulcus, which separates it from the opercula. Cytoarchitectonically it is agranular/dysgranular allocortex-adjacent: a three-to-five-layer cortex unlike the six-layer neocortex of the lobes.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −43.7…+1.4 mm, 19 plates (labels Ins)"
+     },
+     {
+      "source": "Nolte",
+      "work": "The Human Brain: An Introduction to Its Functional Anatomy, 7th ed., Elsevier",
+      "kind": "textbook",
+      "locator": "ch. 34"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Interoceptive cortex: the insula maps the body's internal state — pain, temperature, visceral sensation, taste — integrating it with emotion and salience assignment. Anterior insula couples interoception with executive control and awareness; posterior insula carries primary interosensory representation. It is a hub of the salience network, toggling between the default-mode and central-executive networks.",
+    "citations": [
+     {
+      "source": "Craig",
+      "work": "How Do You Feel? An Interoceptive Moment with Your Neurobiological Self, Princeton, 2015",
+      "locator": "ch. 2–8",
+      "kind": "textbook"
+     },
+     {
+      "source": "Menon & Uddin",
+      "work": "Saliency, switching, attention and control: a network model of insula function, Brain Struct Funct 2010",
+      "locator": "214:655–667 · PMC2899886 (full text held)",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "lf-l": {
+   "name": "Lateral fissure",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The lateral (Sylvian) fissure is the brain's deepest and most constant sulcus, separating frontal/parietal above from temporal below and hiding the insula on its floor; it divides into a main stem and three rami (anterior horizontal, anterior ascending, posterior) that shape the opercula.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…+24.1 mm, 34 plates (labels lf)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The hemisphere's master landmark: its perisylvian crown contains the language network (Broca above-front, Wernicke behind-below), the middle cerebral artery's trunk courses within it, and its depth carries the insula and the transverse temporal gyri.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "cis-l": {
+   "name": "Circular insular sulcus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The circular sulcus of the insula rings the insular lobe on all sides, separating it from the frontal, parietal and temporal opercula that overlie it; opening the lateral fissure reveals this annular groove enclosing the insular surface.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −43.7…+7.2 mm, 12 plates (labels cis)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The insula's surgical boundary: it is the dissection plane between interoceptive insular cortex and opercular sensorimotor/language banks rather than a functional territory itself.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "ba4-r": {
+   "name": "BA 4 - primary motor",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 4: the agranular strip of precentral cortex with giant Betz cells in layer V — the primary motor cortex's cytological signature, somatotopically ordered (leg medial, face lateral).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Voluntary movement's final common cortical path: lowest-threshold stimulation evokes discrete contralateral movements; it launches the corticospinal volley that the basal ganglia and cerebellum shape in advance.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "ba6-l": {
+   "name": "BA 6 - premotor/SMA",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 6: premotor cortex laterally and the supplementary motor area medially — agranular cortex rostral to area 4 without Betz giants, divided by intrinsic-connectivity evidence into distinct lateral (PMC) and medial (SMA/pre-SMA) fields.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Movement planning's cortical belt: external-cue-guided action laterally (mirror-neuron territory), internally sequenced action medially; area 6 readies the motor set that area 4 executes.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "ba8-l": {
+   "name": "BA 8 - frontal eye field",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 8: the frontal eye field in the posterior middle frontal gyrus — dysgranular cortex at the premotor belt's anterior edge, distinct from SMA on functional grounds.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 7, Attention"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Voluntary gaze: stimulation evokes CONTRALATERAL conjugate saccades; damage yields gaze palsy toward the lesion with deviation away — the cortex's saccade command post, working with the superior colliculus and parietal eye field.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 7, Attention"
+     }
+    ]
+   }
+  },
+  "ba9-l": {
+   "name": "BA 9 - dorsolateral prefrontal",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 9: granular heteromodal dorsolateral prefrontal cortex on the superior frontal/middle frontal gyri's middle stretch — the classic working-memory substrate of Goldman-Rakic's delay units.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Working memory and rule maintenance: delay-period activity holds 'what/where' online for action; it anchors the frontoparietal control network, and its lesions flatten planning, set-shifting and strategy (frontal-lobe syndrome's executive half).",
+    "citations": [
+     {
+      "source": "Yeo, Krienen, Sepulcre et al.",
+      "work": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity, J Neurophysiol 2011",
+      "locator": "frontoparietal control network among the seven intrinsic networks",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "ba10-l": {
+   "name": "BA 10 - frontopolar",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 10: the largest granular prefrontal field in humans — the frontopolar mass rostral to area 9/46, disproportionately expanded in our species.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Branch-point cognition: holding one goal while pursuing another (secondary-task interleaving), episodic future simulation, and meta-level integration of subgoals — the pole's activation signature is 'thought about thought's targets'.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 12, Cognitive Control"
+     }
+    ]
+   }
+  },
+  "ba11-l": {
+   "name": "BA 11 - orbitofrontal",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 11: orbitofrontal granulo-dysgranular cortex of the frontal lobe's orbital surface, within the olfactory-sulcus-bounded medial orbital complex; dense amygdala, insular and taste/visceral connectivity.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Reward value and reversal: secondary-taste/odour value coding, rapid reversal when contingencies flip, and the somatic-marker modulation of decisions — its damage leaves IQ intact and judgement impaired.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   }
+  },
+  "ba1-r": {
+   "name": "BA 1-3 - primary somatosensory",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann areas 1–3: the postcentral gyrus' granular koniocortex — area 3b receives the thalamic VP core input, areas 3a/1/2 integrate muscle-spindle and cutaneous maps; a strict somatotopy runs medial (foot) to lateral (face).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Primary body-sense map: touch, vibration, position — the first cortical somatosensory stage whose local damage yields contralateral astereognosis and tactile extinction with intact primary detection thresholds.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "ba17-m": {
+   "name": "BA 17 - primary visual",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 17: striate cortex along the calcarine sulcus — the geniculostriate terminus with its line-of-Gennari stria, a strict retinotopic map occupying ~1.5–2 cm of medial occipital wall per hemisphere.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The first cortical image: orientation, ocular dominance and spatial-frequency columns decompose the retinal scene for every downstream stream; its destruction gives contralateral homonymous hemianopia (macular sparing with pole-sparing infarcts).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "ba18-m": {
+   "name": "BA 18/19 - visual association",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann areas 18/19: extrastriate visual association belts surrounding V1 — V2/V3/VP/V4 bands on the medial and lateral occipital surfaces where feature streams segregate into dorsal and ventral routes.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Feature binding's second stage: contour, colour-constancy and motion segmentation complete here before the dorsal (where/how) and ventral (what) streams diverge; bilateral extrastriate damage yields cortical blindness with preserved pupillary reflexes.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 6, Object Recognition"
+     }
+    ]
+   }
+  },
+  "ba22-l": {
+   "name": "BA 22 - Wernicke",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 22: posterior superior temporal cortex — the planum temporale and posterior STG belt classically called Wernicke's region, at the auditory-association crown of the dominant hemisphere.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Speech comprehension's waystation: phoneme-to-lexicon conversion and auditory word recognition; its destruction (posterior MCA territory) yields fluent, phonemic-paraphasic speech lacking meaning — Wernicke's aphasia — with intact articulation and grammar-shaped output.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 11, Language"
+     }
+    ]
+   }
+  },
+  "ba41-l": {
+   "name": "BA 41/42 - auditory core+belt",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann areas 41/42: the auditory core (koniocortex of Heschl's gyrus) and its belt — the thalamocortical reception field of the medial geniculate body.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Primary and belt auditory analysis: tonotopy in the core, sound-object patterns in the belt; bilateral loss is cortical deafness, unilateral loss is clinically silent.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "ba25-m": {
+   "name": "BA 25 - subgenual cingulate",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Brodmann area 25: subgenual cingulate cortex beneath the genu's rostrum — a small autonomic-visceral limen zone with dense hypothalamic and brainstem projections.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Depression's subgenual hub: metabolic hyperactivity marks treatment-resistant depression, and deep-brain stimulation at area 25 produces remission in a subset — the smallest cortex with a psychiatric neurosurgical target.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   }
+  },
+  "cd-l": {
+   "name": "Caudate nucleus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The caudate nucleus arches alongside the lateral ventricle — a large head bulging into the frontal horn, a body along the floor of the body of the ventricle, and a tapering tail ending at the amygdala in the temporal lobe. Its lateral face fuses with the putamen as the striatum's neostriatal mass, interrupted only by the internal capsule's anterior limb fibres.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "basal ganglia, internal structure"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The striatum's associative division: it gathers cortical glutamate from prefrontal and limbic cortex, and its dopamine-gated output selects actions and goals through the direct/indirect pathways. Caudate degeneration is Huntington's chorea's signature; its caudal-putaminal mates parkinsonism's motor side.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "pu-l": {
+   "name": "Putamen",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The putamen is the striatum's large lateral egg, lying between the external capsule (laterally) and the globus pallidus (medially), fused to the caudate head anteriorly; together they form the lentiform complex's outer dark mass — the neostriatum's motor-dominant division.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "basal ganglia, internal structure"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Skeletal-motor selection's somatotopic hub: cortical sensorimotor loops converge here and return through pallidum-thalamus to premotor machinery; dopamine loss in the posterior putamen IS Parkinson's motor signature, and its lateral-edge lesions underlie hemiballism's violent contralateral flinging when the subthalamic loop breaks.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "egp-l": {
+   "name": "Globus pallidus, external segment",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The external segment of the globus pallidus is the lentiform complex's pale medial companion plate, split from the internal segment by the medial medullary lamina; it is the indirect pathway's central relay, linked to the subthalamic nucleus by the subthalamic fascicle.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "basal ganglia, internal structure"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The brake-amplifier of action selection: GABAergic pallidosubthalamic inhibition lets the subthalamic nucleus excite output nuclei — the indirect path's tonic-suppression loop. Its disinhibition (lesion or stimulation) quiets the ballism/dystonic overflow that loss of subthalamic control produces.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "th-l": {
+   "name": "Thalamus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The thalamus is the paired ovoid nuclear mass flanking the third ventricle — a shell of myelinated laminae around a dozen major nuclei (relay: VPL/VPM, LGN, MGN, VL, pulvinar; association: mediodorsal, anterior; intralaminar/midline; reticular shell), sandwiched between internal capsule and ventricular walls; interthalamic adhesion may bridge the pair.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "diencephalon, thalamus"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The obligatory relay-and-gate of cortex: every sensory stream (except olfaction) and every cerebellar/basal-ganglia loop passes thalamic nuclei that also gate cortical arousal and attention. Thalamic strokes yield contralateral sensory loss with burning central pain (Déjerine–Roussy); the reticular shell paces the cortex's sleep-wake rhythms.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "thalamus, functional systems"
+     }
+    ]
+   }
+  },
+  "hi-l": {
+   "name": "Hippocampus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The hippocampus is the sea-horse-shaped allocortical structure folded into the medial temporal lobe beneath the parahippocampal gyrus: the dentate gyrus, the Cornu Ammonis fields (CA3, CA2, CA1) and subiculum, rolling ventrally as the hippocampus' body, tail and alveus-fimbria efferent sheet. Its trisynaptic circuit runs entorhinal cortex → dentate → CA3 → CA1 → subiculum → back to entorhinal.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Declarative memory's encoder: rapid binding of episodes into cortically stored traces (the patient H.M. — bilateral medial temporal resection — could not form new conscious memories), spatial mapping through place cells, and pattern separation/completion via dentate-CA3 dynamics. Theta rhythms organize its traffic (Buzsáki's two-stage memory program: encoding during theta, replay-consolidation during sharp-wave ripples in sleep).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     },
+     {
+      "source": "György Buzsáki",
+      "work": "Rhythms of the Brain, Oxford University Press, 2006",
+      "kind": "textbook",
+      "locator": "hippocampal theta and sharp-wave ripples"
+     }
+    ]
+   }
+  },
+  "amg-l": {
+   "name": "Amygdala",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The amygdala is the almond-shaped nuclear complex in the anterior temporal lobe's medial pole, beneath the uncus and ahead of the hippocampus — a dozen nuclei grouped as basolateral (cortical-input), centromedial (output to hypothalamus/brainstem) and cortical-medial (olfactory-chemosensory) divisions; it fuses caudally with the claustrum's tail.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "medial temporal lobe, amygdala"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Threat-and-significance evaluation: fear conditioning's essential substrate (lesion cases like S.M. lose fear recognition and conditioning), emotional salience tagging of memories via hippocampal dialogue, and autonomic/endocrine orchestration of the alarm response; bilateral calcification (Urbach–Wiethe) renders fearlessness.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   }
+  },
+  "cl-l": {
+   "name": "Claustrum",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The claustrum is a thin grey sheet between the putamen and the insular cortex, split off the lentiform complex by the external capsule's fibres; its inputs and outputs span nearly the whole cortical mantle — the brain's widest-spread cortical connectivity for its size.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "deep nuclei"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "A proposed coordinator of consciousness-scale binding: its near-universal connectivity has inspired theories of global-state coordination, and stimulation provokes abrupt impairment of consciousness; its precise role remains an open research frontier rather than settled doctrine.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 14, Consciousness and Free Will"
+     }
+    ]
+   }
+  },
+  "rn-l": {
+   "name": "Red nucleus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The red nucleus is the round pink-tinted (iron-rich) nuclear egg in the midbrain's tegmentum at the level of the third-nerve nucleus, divided into a caudal magnocellular (large-neuron) and rostral parvocellular part; superior cerebellar peduncle fibres decussate through and around it.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain, tegmentum"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The rubrospinal origin: in humans the magnocellular rubrospinal projection is vestigial relative to corticospinal dominance, while the parvocellular part feeds the inferior-olive–cerebellar loop — red-nucleus lesions contribute to tremor and ataxic syndromes (Benedikt's syndrome when third-nerve fibres are caught).",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "motor systems, brainstem"
+     }
+    ]
+   }
+  },
+  "sn-l": {
+   "name": "Substantia nigra",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The substantia nigra is the midbrain's pigmented plate between tegmentum and cerebral peduncle — the compacta's dark dopaminergic neurons (neuromelanin) face the peduncle, the reticulata's GABAergic sheet faces the striatum; it arches the whole midbrain length.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain, substantia nigra"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Dopamine's motor gate: nigrostriatal compacta neurons tonically license striatal action selection — their loss IS Parkinson's disease (rigidity, tremor, bradykinesia), while reticulata output mirrors pallidal suppression. The same neurons die in Parkinson-plus syndromes and are the substrate of dopaminergic therapy.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "dt-l": {
+   "name": "Dentate nucleus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The dentate nucleus is the cerebellum's largest deep nucleus — a crumpled band of grey matter folded like a purse within each hemisphere's white core, its hilum opening medially toward the superior cerebellar peduncle, which it seeds.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "cerebellum, deep nuclei"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The neocerebellum's output station: it receives Purkinje inhibition from the lateral (cognitive/planning) hemisphere, times and refines complex movements, and feeds the thalamus-prefrontal loop; dentate lesions give intention tremor, dysmetria and the 'cerebellar cognitive' flatness of planning.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "cerebellum, functional systems"
+     }
+    ]
+   }
+  },
+  "lv-l": {
+   "name": "Lateral ventricle",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The lateral ventricle is the C-shaped CSF cavity inside each hemisphere — frontal horn in the frontal lobe, body along the parietal lobe's medial floor, atrium (trigone) with its choroid plexus glomus, occipital horn, and the temporal horn curving into the medial lobe toward the hippocampus; the septum pellucidum hangs between the paired frontal horns.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "ventricular system"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "CSF's hemispheric cistern: its choroid plexus secretes most cerebrospinal fluid, which cushions the brain, clears metabolites along the glymphatic outflow, and whose obstruction (at the foramina of Monro especially) builds the obstructive hydrocephalus of colloid cysts.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "ventricular system and CSF"
+     }
+    ]
+   }
+  },
+  "3v-m": {
+   "name": "Third ventricle",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The third ventricle is the narrow midline slit between the paired thalami, roofed by choroid plexus and tela, floored by hypothalamus (optic chiasm, tuber, mammillary bodies), walled by the thalamic/Hypothalamic surfaces and entered in front through the foramina of Monro, behind through the cerebral aqueduct.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "ventricular system, diencephalon"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The diencephalic CSF channel ringing the hypothalamic-thalamic core: colloid cysts at its inlet cause abrupt obstructive hydrocephalus; its floor is the hypothalamus' endocrine/autonomic seat.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "ventricular system and CSF"
+     }
+    ]
+   }
+  },
+  "aq-m": {
+   "name": "Cerebral aqueduct",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The cerebral aqueduct (of Sylvius) is the narrow channel through the midbrain's tegmentum, running from the third ventricle's posterior end beneath the periaqueductal grey to the fourth ventricle — about 1.5 cm long, the ventricular system's narrowest point.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain, aqueduct"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The system's bottleneck: aqueductal stenosis (congenital, post-haemorrhagic, tumour) dams the third and lateral ventricles while sparing the fourth — the classic non-communicating hydrocephalus; the surrounding periaqueductal grey is the central pain-modulation field (stimulation analgesia lives here).",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "ventricular system and CSF"
+     }
+    ]
+   }
+  },
+  "4v-m": {
+   "name": "Fourth ventricle",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The fourth ventricle is the tent-shaped cavity between the cerebellum (roof) and the pons/medulla (floor — the rhomboid fossa), opening downward through the median (Magendie) and lateral (Luschka) foramina into the subarachnoid space; its floor carries the facial colliculus, hypoglossal triangle and area postrema.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "fourth ventricle, rhomboid fossa"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "CSF's exit hall to the subarachnoid space — its foramina are the system's outflow gates, whose blockage is posterior-fossa hydrocephalus; the floor's area postrema is the brain's vomiting trigger zone, and the facial colliculus betrays sixth-nerve fascicles looping around the seventh's nucleus.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "ventricular system and CSF"
+     }
+    ]
+   }
+  },
+  "cc-m": {
+   "name": "Corpus callosum",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The corpus callosum is the brain's great commissural cable — roughly 200 million axons arched as rostrum, genu, body and splenium above the ventricles, each fibre joining mirror-image (and heterotopic) cortical zones; the genu's forceps minor fronts the frontal lobes, the splenium's forceps major reaches occipital cortex.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…+43.7 mm, 30 plates (labels cc)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The hemispheres' dialogue: callosal transfer integrates split-field perception (its surgical section — split-brain — isolates each hemisphere's awareness), paces bimanual coordination, and its developmental absence (agenesis) reveals each hemisphere's partial autonomy.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 4, Hemispheric Specialization"
+     }
+    ]
+   }
+  },
+  "fx-m": {
+   "name": "Fornix",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The fornix is the hippocampus' efferent cable: fimbriae gather along each hippocampus' medial edge, arch upward as the crura, join as the body beneath the septum, split as columns descending before the interventricular foramina, and terminate in the mammillary bodies — the Papez circuit's link.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −50.7…+3.1 mm, 12 plates (labels fx/fo)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Memory's limbic cable: it carries hippocampo-mammillary traffic (with direct hippocampo-thalamic fibres alongside); its damage (classically colloid cysts at the foramen of Monro) yields prominent anterograde amnesia despite an intact hippocampus.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   }
+  },
+  "mb-l": {
+   "name": "Mammillary body",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The mammillary bodies are the paired round bulges at the hypothalamus' posterior-inferior floor between the cerebral peduncles, each shell of cortex-like nuclei around a medial core; they receive the fornix columns and project via the mammillothalamic tract to the anterior thalamic nuclei.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −28.0…−2.0 mm, 6 plates (labels mb/mbodies)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Diencephalic relay of the limbic memory loop: the Papez circuit's hypothalamic station. Their flagship pathology is Wernicke–Korsakoff disease — thiamine deficiency haemorrhages the mammillary bodies and periaqueductal grey, leaving dense anterograde amnesia with confabulation.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "limbic system, functional systems"
+     }
+    ]
+   }
+  },
+  "ob-l": {
+   "name": "Olfactory bulb & tract",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The olfactory bulb is the flattened ovoid telencephalic outgrowth riding the cribriform plate, where olfactory-nerve axons synapse in glomeruli onto mitral/tufted cells; its axons continue as the olfactory tract along the olfactory sulcus to the piriform cortex, amygdala and entorhinal area.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y +7.2…+52.2 mm, 10 plates (labels OB/olfs)"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The first relay of smell: glomerular convergence gives odour quality its map, and the tract's direct cortical projection makes olfaction the only sense that reaches cortex without a thalamic gate — smell's intimacy with memory and emotion is anatomical fact. Bulb/tract transection (shearing at the cribriform plate) is the anatomy of post-traumatic anosmia.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "och-m": {
+   "name": "Optic chiasm",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The optic chiasm is the X-shaped crossing at the hypothalamus' anterior floor where the two optic tracts meet: nasal-retinal fibres decussate (each hemisphere ends up with the OPPOSITE visual field), macular fibres posteriorly, with the infundibulum behind and the internal carotids on either side.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "ventral diencephalon, optic pathways"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The visual hemifields' crossing point: its Mid-saggital compression (pituitary adenoma from below, craniopharyngioma from above) slices the decussating nasal fibres into the classic bitemporal hemianopia — half of each eye's field, both eyes.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "pit-m": {
+   "name": "Pituitary gland & infundibulum",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The pituitary gland sits in the sella turcica beneath the optic chiasm, joined to the hypothalamic tuber cinereum by the infundibular stalk; anterior (glandular, adenohypophysis) and posterior (neural, neurohypophysis) lobes are embryologically and functionally distinct.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "sellar region, endocrine systems"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The neuroendocrine transducer: hypothalamic releasing factors reach the anterior lobe through the portal system (corticotroph, thyrotroph, gonadotroph, somatotroph, lactotroph axes); the posterior lobe releases hypothalamic oxytocin and vasopressin directly. The chiasm sits above — pituitary tumours classically press it from below (bitemporal hemianopia).",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "autonomic-endocrine systems"
+     }
+    ]
+   }
+  },
+  "ep-m": {
+   "name": "Pineal gland",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The pineal gland is a small conical endocrine outgrowth from the diencephalon's posterior roof, lying between the thalami above the superior colliculi, attached by stalks to the habenular and posterior commissures; it calcifies progressively from childhood — the skull X-ray's midline landmark.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "quadrigeminal region, endocrine systems"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The circadian endocrine clock: retinal-hypothalamic (SCN–paraventricular–sympathetic) darkness signals drive pineal serotonin→melatonin synthesis, whose rising evening levels gate sleep propensity; pineal tumours compress the superior colliculi and aqueduct (Parinaud's upgaze palsy, hydrocephalus).",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "autonomic-endocrine systems"
+     }
+    ]
+   }
+  },
+  "ch-l": {
+   "name": "Cerebellar hemisphere",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "Each cerebellar hemisphere is the lateral, massively foliated cerebellar mass — a thin cortex (three layers: molecular, Purkinje, granular) corrugated into folia and lobules (I–X) over a white core holding the four deep nuclei; it attaches to the brainstem by the inferior, middle and superior peduncles and sits in the posterior fossa beneath the tentorium.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "cerebellum, hemispheres"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The brain's calibration engine: the lateral (neocerebellar) hemispheres plan and time skilled movements and participate in language/working-memory loops through pontine-thalamic connections with prefrontal cortex. Hemispheric lesions give ipsilateral limb ataxia — dysmetria, intention tremor, dysdiadochokinesia — 'mistakes in the metrics of movement'.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "cerebellum, functional systems"
+     }
+    ]
+   }
+  },
+  "ver-m": {
+   "name": "Vermis of cerebellum",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The vermis is the cerebellum's midline worm — the unpaired cortical strip linking the hemispheres across the midline from lingula to nodule (lobules I–X), with the anterior vermis in the anterior lobe, the posterior vermis (pyramid, uvula) and the flocculonodular arch behind.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "cerebellum, vermis"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Axial posture and gaze-holding: the vermis (with flocculonodulus) governs trunk/proximal equilibrium, saccade accuracy and the vestibulo-ocular reflex — vermian lesions produce truncal ataxia (the drunk sway), nystagmus and gait instability while limbs may test cleanly.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "cerebellum, functional systems"
+     }
+    ]
+   }
+  },
+  "to-l": {
+   "name": "Cerebellar tonsil",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The cerebellar tonsils are the paired rounded lobules at the posterior vermis' inferolateral aspect (lobule H IX), straddling the foramen magnum's rim — the lowest paramedian cerebellar structures, directly above the medulla.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "cerebellum, inferior surface"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The foramen magnum's sentinels: their descent (Chiari I malformation, or herniation under pressure) compresses the medulla's vital centres and dams CSF — tonsillar herniation is the terminal event of posterior-fossa pressure; their position also gates the classic Chiari headache and syrinx mechanisms.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "cerebellum, functional systems"
+     }
+    ]
+   }
+  },
+  "mb-mes-m": {
+   "name": "Midbrain",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The midbrain is the brainstem's shortest division — cerebral peduncles ventrally, substantia nigra, tegmentum with red nuclei and third/fourth-nerve nuclei, the aqueduct ringed by periaqueductal grey, and the tectal colliculi dorsally; it spans from the diencephalon's base to the pons' isthmus.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The eye-movement and arousal pivot: vertical gaze and pupillary reflexes live here (third/fourth nuclei, pretectum), dopaminergic nigral modulation, descending pain control from the PAG, and the peduncles carry every corticospinal fibre downward — uncal herniation's third-nerve palsy is midbrain compression's calling card.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "brainstem, functional systems"
+     }
+    ]
+   }
+  },
+  "pons-m": {
+   "name": "Pons",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The pons is the brainstem's bulging middle segment — a ventral basis of transverse pontocerebellar fibres and longitudinal corticospinal bundles, and a dorsal tegmentum carrying fifth through eighth nerve nuclei around the fourth ventricle's floor; the middle cerebellar peduncles sprout from its sides.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "pons"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The cerebellum's cortical relay and the face's nuclear home: pontine nuclei broadcast cortex-to-cerebellum traffic (the largest pathway in the brain), while trigeminal, abducens, facial and vestibulocochlear nuclei run its tegmentum; paramedian pontine reticular formation drives horizontal gaze, and ventral pontine stroke with sparing of tegmentum is the locked-in syndrome's anatomy.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "brainstem, functional systems"
+     }
+    ]
+   }
+  },
+  "md-m": {
+   "name": "Medulla oblongata",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The medulla is the brainstem's lower segment from the pons' caudal edge to the cervical cord — ventral pyramids (corticospinal tracts decussating at its base), olives (inferior olivary nuclei) beside them, and the floor of the fourth ventricle dorsally carrying ninth through twelfth nerve nuclei; the gracile and cuneate nuclei roof its closed part.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "medulla oblongata"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The vital-programme floor: respiratory rhythm (pre-Bötzinger complex), cardiovascular vasomotor control, swallowing and vomiting centres live here — 'brain death' is in effect medullary arrest; the pyramidal decussation at its base is the anatomy of contralateral body control, and lateral medullary (Wallenberg) stroke claims hoarseness, dysphagia and crossed sensory loss.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "brainstem, functional systems"
+     }
+    ]
+   }
+  },
+  "sc-r": {
+   "name": "Superior colliculus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The superior colliculus is the rostral pair of the midbrain tectum's four hillocks — layered (seven-strata) sensory-motor integrative domes receiving retinal and cortical input, discharging through tectospinal and tecto-bulbar routes, with the pretectum just rostral.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain, tectum"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The saccade map: a retinotopic canvas on which gaze targets are chosen and launched (express saccades without cortical blessing), plus multimodal salience capture — its depth-electrode bursts precede every reflexive glance.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 7, Attention"
+     }
+    ]
+   }
+  },
+  "ic-r": {
+   "name": "Inferior colliculus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The inferior colliculus is the caudal tectal pair — the auditory system's large midbrain integration nucleus, receiving lateral lemniscus fibres from both ears and dispatching through the brachium to the medial geniculate body.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain, tectum"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The auditory system's obligatory midbrain hub: sound localization (binaural timing/level comparisons converge here), startle-integration with the superior colliculus, and the last pre-thalamic station every auditory fibre passes — unilateral lesions leave subtle localization deficits because both ears are already represented bilaterally.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 5, Sensation and Perception"
+     }
+    ]
+   }
+  },
+  "th-r": {
+   "name": "Thalamus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The thalamus is the paired ovoid nuclear mass flanking the third ventricle — a shell of myelinated laminae around a dozen major nuclei (relay: VPL/VPM, LGN, MGN, VL, pulvinar; association: mediodorsal, anterior; intralaminar/midline; reticular shell), sandwiched between internal capsule and ventricular walls; interthalamic adhesion may bridge the pair.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "diencephalon, thalamus"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The obligatory relay-and-gate of cortex: every sensory stream (except olfaction) and every cerebellar/basal-ganglia loop passes thalamic nuclei that also gate cortical arousal and attention. Thalamic strokes yield contralateral sensory loss with burning central pain (Déjerine–Roussy); the reticular shell paces the cortex's sleep-wake rhythms.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "thalamus, functional systems"
+     }
+    ]
+   }
+  },
+  "cd-r": {
+   "name": "Caudate nucleus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The caudate nucleus arches alongside the lateral ventricle — a large head bulging into the frontal horn, a body along the floor of the body of the ventricle, and a tapering tail ending at the amygdala in the temporal lobe. Its lateral face fuses with the putamen as the striatum's neostriatal mass, interrupted only by the internal capsule's anterior limb fibres.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "basal ganglia, internal structure"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The striatum's associative division: it gathers cortical glutamate from prefrontal and limbic cortex, and its dopamine-gated output selects actions and goals through the direct/indirect pathways. Caudate degeneration is Huntington's chorea's signature; its caudal-putaminal mates parkinsonism's motor side.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "pu-r": {
+   "name": "Putamen",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The putamen is the striatum's large lateral egg, lying between the external capsule (laterally) and the globus pallidus (medially), fused to the caudate head anteriorly; together they form the lentiform complex's outer dark mass — the neostriatum's motor-dominant division.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "basal ganglia, internal structure"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Skeletal-motor selection's somatotopic hub: cortical sensorimotor loops converge here and return through pallidum-thalamus to premotor machinery; dopamine loss in the posterior putamen IS Parkinson's motor signature, and its lateral-edge lesions underlie hemiballism's violent contralateral flinging when the subthalamic loop breaks.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "egp-r": {
+   "name": "Globus pallidus, external segment",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The external segment of the globus pallidus is the lentiform complex's pale medial companion plate, split from the internal segment by the medial medullary lamina; it is the indirect pathway's central relay, linked to the subthalamic nucleus by the subthalamic fascicle.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "basal ganglia, internal structure"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The brake-amplifier of action selection: GABAergic pallidosubthalamic inhibition lets the subthalamic nucleus excite output nuclei — the indirect path's tonic-suppression loop. Its disinhibition (lesion or stimulation) quiets the ballism/dystonic overflow that loss of subthalamic control produces.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "hi-r": {
+   "name": "Hippocampus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The hippocampus is the sea-horse-shaped allocortical structure folded into the medial temporal lobe beneath the parahippocampal gyrus: the dentate gyrus, the Cornu Ammonis fields (CA3, CA2, CA1) and subiculum, rolling ventrally as the hippocampus' body, tail and alveus-fimbria efferent sheet. Its trisynaptic circuit runs entorhinal cortex → dentate → CA3 → CA1 → subiculum → back to entorhinal.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Declarative memory's encoder: rapid binding of episodes into cortically stored traces (the patient H.M. — bilateral medial temporal resection — could not form new conscious memories), spatial mapping through place cells, and pattern separation/completion via dentate-CA3 dynamics. Theta rhythms organize its traffic (Buzsáki's two-stage memory program: encoding during theta, replay-consolidation during sharp-wave ripples in sleep).",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 9, Memory"
+     },
+     {
+      "source": "György Buzsáki",
+      "work": "Rhythms of the Brain, Oxford University Press, 2006",
+      "kind": "textbook",
+      "locator": "hippocampal theta and sharp-wave ripples"
+     }
+    ]
+   }
+  },
+  "amg-r": {
+   "name": "Amygdala",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The amygdala is the almond-shaped nuclear complex in the anterior temporal lobe's medial pole, beneath the uncus and ahead of the hippocampus — a dozen nuclei grouped as basolateral (cortical-input), centromedial (output to hypothalamus/brainstem) and cortical-medial (olfactory-chemosensory) divisions; it fuses caudally with the claustrum's tail.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "medial temporal lobe, amygdala"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Threat-and-significance evaluation: fear conditioning's essential substrate (lesion cases like S.M. lose fear recognition and conditioning), emotional salience tagging of memories via hippocampal dialogue, and autonomic/endocrine orchestration of the alarm response; bilateral calcification (Urbach–Wiethe) renders fearlessness.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 10, Emotion"
+     }
+    ]
+   }
+  },
+  "rn-r": {
+   "name": "Red nucleus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The red nucleus is the round pink-tinted (iron-rich) nuclear egg in the midbrain's tegmentum at the level of the third-nerve nucleus, divided into a caudal magnocellular (large-neuron) and rostral parvocellular part; superior cerebellar peduncle fibres decussate through and around it.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain, tegmentum"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The rubrospinal origin: in humans the magnocellular rubrospinal projection is vestigial relative to corticospinal dominance, while the parvocellular part feeds the inferior-olive–cerebellar loop — red-nucleus lesions contribute to tremor and ataxic syndromes (Benedikt's syndrome when third-nerve fibres are caught).",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "motor systems, brainstem"
+     }
+    ]
+   }
+  },
+  "sn-r": {
+   "name": "Substantia nigra",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The substantia nigra is the midbrain's pigmented plate between tegmentum and cerebral peduncle — the compacta's dark dopaminergic neurons (neuromelanin) face the peduncle, the reticulata's GABAergic sheet faces the striatum; it arches the whole midbrain length.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "midbrain, substantia nigra"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Dopamine's motor gate: nigrostriatal compacta neurons tonically license striatal action selection — their loss IS Parkinson's disease (rigidity, tremor, bradykinesia), while reticulata output mirrors pallidal suppression. The same neurons die in Parkinson-plus syndromes and are the substrate of dopaminergic therapy.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 8, Action"
+     }
+    ]
+   }
+  },
+  "dt-r": {
+   "name": "Dentate nucleus",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The dentate nucleus is the cerebellum's largest deep nucleus — a crumpled band of grey matter folded like a purse within each hemisphere's white core, its hilum opening medially toward the superior cerebellar peduncle, which it seeds.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "cerebellum, deep nuclei"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "The neocerebellum's output station: it receives Purkinje inhibition from the lateral (cognitive/planning) hemisphere, times and refines complex movements, and feeds the thalamus-prefrontal loop; dentate lesions give intention tremor, dysmetria and the 'cerebellar cognitive' flatness of planning.",
+    "citations": [
+     {
+      "source": "Josephine C. Moore",
+      "work": "Brain Atlas and Functional Systems",
+      "kind": "atlas",
+      "locator": "cerebellum, functional systems"
+     }
+    ]
+   }
+  },
+  "ins-r": {
+   "name": "Insular cortex",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The insula is a pyramidal hidden lobe folded deep within the lateral (Sylvian) fissure, capped by the frontal, parietal and temporal opercula. Its surface divides into an anterior part — three short gyri — and a posterior part with two long gyri, separated by the central sulcus of the insula, and ringed by the circular sulcus, which separates it from the opercula. Cytoarchitectonically it is agranular/dysgranular allocortex-adjacent: a three-to-five-layer cortex unlike the six-layer neocortex of the lobes.",
+    "citations": [
+     {
+      "source": "Mai, Majtanik & Paxinos",
+      "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+      "kind": "atlas",
+      "locator": "axial plates, MNI y −43.7…+1.4 mm, 19 plates (labels Ins)"
+     },
+     {
+      "source": "Nolte",
+      "work": "The Human Brain: An Introduction to Its Functional Anatomy, 7th ed., Elsevier",
+      "kind": "textbook",
+      "locator": "ch. 34"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "Interoceptive cortex: the insula maps the body's internal state — pain, temperature, visceral sensation, taste — integrating it with emotion and salience assignment. Anterior insula couples interoception with executive control and awareness; posterior insula carries primary interosensory representation. It is a hub of the salience network, toggling between the default-mode and central-executive networks.",
+    "citations": [
+     {
+      "source": "Craig",
+      "work": "How Do You Feel? An Interoceptive Moment with Your Neurobiological Self, Princeton, 2015",
+      "locator": "ch. 2–8",
+      "kind": "textbook"
+     },
+     {
+      "source": "Menon & Uddin",
+      "work": "Saliency, switching, attention and control: a network model of insula function, Brain Struct Funct 2010",
+      "locator": "214:655–667 · PMC2899886 (full text held)",
+      "kind": "paper"
+     }
+    ]
+   }
+  },
+  "cl-r": {
+   "name": "Claustrum",
+   "anatomical": {
+    "kind": "anatomical",
+    "text": "The claustrum is a thin grey sheet between the putamen and the insular cortex, split off the lentiform complex by the external capsule's fibres; its inputs and outputs span nearly the whole cortical mantle — the brain's widest-spread cortical connectivity for its size.",
+    "citations": [
+     {
+      "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+      "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+      "kind": "atlas",
+      "locator": "deep nuclei"
+     }
+    ]
+   },
+   "functional": {
+    "kind": "functional",
+    "text": "A proposed coordinator of consciousness-scale binding: its near-universal connectivity has inspired theories of global-state coordination, and stimulation provokes abrupt impairment of consciousness; its precise role remains an open research frontier rather than settled doctrine.",
+    "citations": [
+     {
+      "source": "Gazzaniga, Ivry & Mangun",
+      "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+      "kind": "textbook",
+      "locator": "ch. 14, Consciousness and Free Will"
+     }
+    ]
+   }
+  }
+ }
+}
