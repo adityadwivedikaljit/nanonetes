@@ -8,6 +8,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { extractPatch, angularRadius } from "./parts.ts";
 
 const qs = new URLSearchParams(location.search);
 const SHOT = qs.get('shot') === '1';
@@ -32,7 +33,7 @@ const applyDPR = () => renderer.setPixelRatio(Math.min(devicePixelRatio, DPR_CAP
 // Render into the STAGE's box, not the window — on phones the stage is a
 // 52svh banner and the chrome flows beneath it (nn-chrome.css). Defined
 // before renderer/camera exist; first invoked after both are constructed.
-function sizeToStage() {
+function sizeToStage(): void {
   const w = stage.clientWidth || innerWidth;
   const h = stage.clientHeight || innerHeight;
   camera.aspect = w / h;
@@ -63,7 +64,7 @@ renderer.toneMappingExposure = initialLight ? 1.14 : 1.08;
 // the palette). A MutationObserver keeps on-demand rendering honest: a theme
 // flip with no camera movement still triggers exactly one re-render.
 const THEME_BG = { dark: '#101216', light: '#ece9e2' };   // light = the plate paper
-function applySceneTheme() {
+function applySceneTheme(): void {
   const light = document.documentElement.getAttribute('data-theme') === 'light';
   scene.background?.set(light ? THEME_BG.light : THEME_BG.dark);
   // the photoreal shading was tuned for the night stage; the plate needs
@@ -131,8 +132,8 @@ let DATA: AtlasDoc | null = null;
 let STRUCTURES: StructureEntry[] | null = null;
 const nodeMeshes = new Map<string, THREE.Object3D & { material: THREE.MeshPhysicalMaterial }>();
 const regions: EnginePart[] = [];
-let mode: Mode = (qs.get('mode') as Mode) || 'photoreal';
-let labelDensity: LabelDensity = (qs.get('labels') as LabelDensity) || 'key';
+let mode: Mode = (qs.get('mode') as Mode | null) ?? 'photoreal';
+let labelDensity: LabelDensity = (qs.get('labels') as LabelDensity | null) ?? 'key';
 let selected: EnginePart | null = null;
 let lobesGlb: THREE.Object3D | null = null;
 const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
@@ -151,7 +152,7 @@ const LOBE_HEX: Record<string, string> = {
 
 // -------------------------------------------------------------- loading ----
 const loadMsg = $('loadMsg');
-function setMsg(t) { loadMsg.textContent = t; }
+function setMsg(t: string): void { loadMsg.textContent = t; }
 
 async function fetchJSON<T>(url: string): Promise<T> {
   const r = await fetch(url);
@@ -211,7 +212,7 @@ async function loadModel(url: string, onProgress?: (loaded: number, total: numbe
 }
 
 function parseGlb(buffer: ArrayBuffer): Promise<THREE.Object3D> {
-  return new Promise((res, rej) => loader.parse(buffer, '', (g) => res(g.scene), rej));
+  return new Promise((res, rej) => loader.parse(buffer, '', (g: { scene: THREE.Object3D }) => res(g.scene), rej));
 }
 
 const fmtMB = (b: number) => (b / 1048576).toFixed(1);
@@ -221,7 +222,7 @@ function collectMeshes(root: THREE.Object3D, map: Map<string, THREE.Object3D & {
 }
 
 // ---------------------------------------------------------------- modes ----
-function applyMode() {
+function applyMode(): void {
   const ghost = mode === 'ghost';
   const regions_ = mode === 'regions';
   for (const [name, mesh] of nodeMeshes) {
@@ -235,7 +236,6 @@ function applyMode() {
       mesh.visible = ghost;
     }
     mat.needsUpdate = true;
-    if (mesh.userData.labelGroup) mesh.userData.labelGroup = mesh.userData.labelGroup; // noop
   }
   if (lobesGlb) {
     lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = regions_; });
@@ -256,7 +256,7 @@ function applyMode() {
 }
 
 // ----------------------------------------------------------------- clip ----
-function applyClip() {
+function applyClip(): void {
   const axis = clipAxis;
   const p = clipPlanes[0];
   if (axis === 'none') {
@@ -275,10 +275,9 @@ const markerGeo = new THREE.SphereGeometry(0.0085, 12, 10);
 const markerRoot = new THREE.Group();
 scene.add(markerRoot);
 
-function hexToCss(hexNum: number): string { return '#' + hexNum.toString(16).padStart(6, '0'); }
 
 function regionColor(r: EnginePart): string {
-  if (r.lobe && LOBE_HEX[r.lobe]) return LOBE_HEX[r.lobe];
+  if (r.lobe && LOBE_HEX[r.lobe]) return LOBE_HEX[r.lobe]!;
   const n = r.node && DATA!.nodes.find((x) => x.name === r.node);
   return n ? n.color : '#cccccc';
 }
@@ -299,7 +298,7 @@ function groupOf(r: EnginePart): string {
            occipital: 'Occipital lobe', limbic: 'Limbic & medial surfaces' }[r.lobe] || 'Other';
 }
 
-function buildMarkers() {
+function buildMarkers(): void {
   const byId = new Map();
   for (const r of DATA!.regions) {
     const color = regionColor(r);
@@ -328,7 +327,7 @@ function buildMarkers() {
   applyLabelDensity();
 }
 
-function applyLabelDensity() {
+function applyLabelDensity(): void {
   for (const r of regions) {
     let show;
     if (labelDensity === 'none') show = false;
@@ -350,7 +349,7 @@ const _labelN = new THREE.Vector3();
 const _labelV = new THREE.Vector3();
 const _labelW = new THREE.Vector3();
 
-function updateLabelFade() {
+function updateLabelFade(): void {
   const camPos = camera.position;
   for (const r of regions) {
     if (!r.labelObj.visible) continue;
@@ -410,6 +409,87 @@ renderer.domElement.addEventListener('click', (ev: MouseEvent) => {
   if (r) select(r, { fly: false });
 });
 
+// --------------------------------------------- the part-isolation law (CEO) --
+// Every part of the brain is its own 3D anatomical structure; the parts fit
+// together to build one brain. SELECTING a part shows THAT part's 3D alone —
+// its real mesh where the GLB of record binds one, its true cortical patch
+// (extracted on demand from the live hemisphere geometry) for surface parts,
+// its anchor marker while no model exists. Fitted together = full brain.
+const patchCache = new Map<string, THREE.Object3D>();
+let isolated: EnginePart | null = null;
+
+function partObject3d(r: EnginePart): THREE.Object3D | null {
+  // 1. a real anatomical mesh of record
+  const nm = nodeMeshes.get(r.node);
+  if (nm && !r.node.startsWith('(')) return nm;
+  // 2. the part's true cortical patch (lazy — extracted from the CURRENT
+  //    hemisphere geometry, so the LOD→full hot-swap is honored)
+  if (r.kind !== 'internal' && r.mni[0] !== 0) {
+    let p = patchCache.get(r.id) ?? null;
+    if (!p) {
+      const hemiObj = nodeMeshes.get(r.mni[0] < 0 ? 'Cortex_L' : 'Cortex_R');
+      // Cortex entries are chunk GROUPS after splitHemisphere — the chunks
+      // share the source geometry; extract from the underlying mesh.
+      const hemi = hemiObj && (hemiObj as THREE.Mesh).isMesh
+        ? hemiObj as THREE.Mesh
+        : hemiObj?.children.find((c: THREE.Object3D): c is THREE.Mesh => (c as THREE.Mesh).isMesh);
+      if (hemi) {
+        p = extractPatch(hemi, { x: r.mni[0], y: r.mni[1], z: r.mni[2] }, angularRadius(r.kind),
+          new THREE.MeshPhysicalMaterial({
+            color: new THREE.Color(regionColor(r)), roughness: 0.55, metalness: 0,
+            clearcoat: 0.1, sheen: 0.4, sheenColor: new THREE.Color('#ff9d8c'),
+          }));
+        if (p) { p.visible = false; scene.add(p); patchCache.set(r.id, p); }
+      }
+    }
+    return p;
+  }
+  return null; // pending — the anchor marker stands in
+}
+
+function setWorldVisible(v: boolean): void {
+  for (const obj of nodeMeshes.values()) obj.visible = v;
+  if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if ((o as THREE.Mesh).isMesh) o.visible = v; });
+  markerRoot.visible = v;
+  for (const p of patchCache.values()) p.visible = false;
+}
+
+function isolatePart(r: EnginePart): void {
+  isolated = r;
+  setWorldVisible(false);
+  const obj = partObject3d(r);
+  if (obj) {
+    obj.visible = true;
+    const box = new THREE.Box3().setFromObject(obj);
+    const s = new THREE.Sphere(); box.getBoundingSphere(s);
+    controls.target.copy(s.center);
+    const dir = new THREE.Vector3().subVectors(camera.position, s.center).normalize();
+    if (dir.lengthSq() < 1e-9) dir.set(0.4, 0.3, 1).normalize();
+    camera.position.copy(s.center).addScaledVector(dir, s.radius * 3.2);
+  } else {
+    // pending: the part's marker + label alone in the void
+    markerRoot.visible = true;
+    for (const q of regions) { q.marker!.visible = q === r; q.labelObj!.visible = q === r; }
+    flyToRegion(r);
+  }
+  $('infoBack').classList.remove('hidden');
+  $('modeNote').textContent = `Isolated: ${r.name} — its own 3D of record. ← Full brain returns the assembly.`;
+  invalidate();
+}
+
+function restoreAssembly(): void {
+  isolated = null;
+  patchCache.clear();   // re-extracted from live geometry next time
+  for (const q of regions) { if (q.marker) q.marker.visible = true; if (q.labelObj) q.labelObj.visible = true; }
+  applyMode();
+  applyClip();
+  applyLabelDensity();
+  $('infoBack').classList.add('hidden');
+  invalidate();
+}
+
+$('infoBack').addEventListener('click', restoreAssembly);
+
 // -------------------------------------------------------------- selection --
 function select(r: EnginePart, { fly = true } = {}): void {
   if (selected) {
@@ -438,7 +518,8 @@ function select(r: EnginePart, { fly = true } = {}): void {
   $('info').dataset.id = r.id;
   document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
   invalidate();
-  if (fly) flyToRegion(r);
+  if (fly || isolated) flyToRegion(r);
+  isolatePart(r);
 }
 
 function catOf(r: EnginePart): string {
@@ -478,10 +559,10 @@ function applyView(name: string): void {
 }
 
 document.querySelectorAll<HTMLButtonElement>('#views button').forEach((b) =>
-  b.addEventListener('click', () => applyView(b.dataset.view)));
+  b.addEventListener('click', () => applyView(b.dataset.view ?? 'hero')));
 
 // -------------------------------------------------------------------- ui ---
-function buildLegend() {
+function buildLegend(): void {
   const el = $('lobeLegend');
   el.innerHTML = '';
   for (const l of DATA!.lobes) {
@@ -500,14 +581,14 @@ function buildLegend() {
   el.append(d);
 }
 
-function buildTree() {
+function buildTree(): void {
   const tree = $('tree');
   tree.innerHTML = '';
-  const groups = new Map();
+  const groups = new Map<string, EnginePart[]>();
   for (const r of regions) {
     const g = groupOf(r);
     if (!groups.has(g)) groups.set(g, []);
-    groups.get(g).push(r);
+    groups.get(g)?.push(r);
   }
   const order = ['Frontal lobe', 'Parietal lobe', 'Temporal lobe', 'Occipital lobe',
     'Limbic & medial surfaces', 'Insula & opercula', 'Brodmann areas',
@@ -522,7 +603,7 @@ function buildTree() {
     sum.textContent = `${g} `;
     const n = document.createElement('span');
     n.className = 'count';
-    n.textContent = items.length;
+    n.textContent = String(items.length);
     sum.append(n);
     const box = document.createElement('div');
     box.className = 'items';
@@ -547,14 +628,14 @@ function buildTree() {
   }
 }
 
-function buildIndex() {
+function buildIndex(): void {
   $('idxCount').textContent = `· ${STRUCTURES!.length} structures`;
   const box = $('indexTree');
   box.innerHTML = '';
-  const cats = new Map();
+  const cats = new Map<string, StructureEntry[]>();
   for (const s of STRUCTURES!) {
-    if (!cats.has(s.category)) cats.set(s.category, []);
-    cats.get(s.category).push(s);
+    if (!cats.has(s.category)) cats.set(s.category, [] as StructureEntry[]);
+    cats.get(s.category)?.push(s);
   }
   for (const [cat, items] of [...cats.entries()].sort((a: [string, StructureEntry[]], b: [string, StructureEntry[]]) => b[1].length - a[1].length)) {
     const det = document.createElement('details');
@@ -562,7 +643,7 @@ function buildIndex() {
     sum.textContent = `${cat} `;
     const n = document.createElement('span');
     n.className = 'count';
-    n.textContent = items.length;
+    n.textContent = String(items.length);
     sum.append(n);
     const box2 = document.createElement('div');
     box2.className = 'items';
@@ -586,7 +667,7 @@ function buildIndex() {
 
 function selectStructure(s: StructureEntry): void {
   const matches = regions.filter((r) => r.abbr === s.abbr);
-  if (matches.length) {
+  if (matches.length && matches[0]) {
     select(matches[0], { fly: true });
     return;
   }
@@ -608,13 +689,13 @@ searchBox.addEventListener('input', (): void => {
   const box = $('searchResults');
   if (q.length < 2) { box.classList.add('hidden'); return; }
   box.innerHTML = '';
-  const add = (hit) => {
+  const add = (hit: { abbr: string; name: string; extra?: string | undefined; go: () => void }) => {
     const el = document.createElement('div');
     el.className = 'hit';
     el.innerHTML = `<span class="a"></span><span class="n"></span><span class="c"></span>`;
-    el.querySelector('.a').textContent = hit.abbr;
-    el.querySelector('.n').textContent = hit.name;
-    el.querySelector('.c').textContent = hit.extra || '';
+    (el.querySelector('.a') as HTMLElement).textContent = hit.abbr;
+    (el.querySelector('.n') as HTMLElement).textContent = hit.name;
+    (el.querySelector('.c') as HTMLElement).textContent = hit.extra ?? '';
     el.addEventListener('click', () => {
       box.classList.add('hidden');
       searchBox.value = '';
@@ -642,20 +723,20 @@ searchBox.addEventListener('input', (): void => {
 
 // controls wiring
 document.querySelectorAll<HTMLButtonElement>('#modes button').forEach((b) =>
-  b.addEventListener('click', () => { mode = b.dataset.mode; applyMode(); applyLabelDensity(); }));
+  b.addEventListener('click', () => { mode = (b.dataset.mode as Mode); applyMode(); applyLabelDensity(); }));
 
 document.querySelectorAll<HTMLButtonElement>('#labelDensity button').forEach((b) =>
   b.addEventListener('click', () => {
-    labelDensity = b.dataset.d;
+    labelDensity = b.dataset.d as LabelDensity;
     document.querySelectorAll<HTMLButtonElement>('#labelDensity button').forEach((x) => x.classList.toggle('active', x === b));
     applyLabelDensity();
   }));
 
 document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((b) =>
   b.addEventListener('click', () => {
-    clipAxis = b.dataset.a;
+    clipAxis = b.dataset.a as ClipAxisName;
     document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((x) => x.classList.toggle('active', x === b));
-    $('clipPos').disabled = clipAxis === 'none';
+    ($('clipPos') as HTMLInputElement).disabled = clipAxis === 'none';
     applyClip();
   }));
 $('clipPos').addEventListener('input', applyClip);
@@ -678,11 +759,11 @@ addEventListener('resize', () => {
 // frames — no heat, no battery drain, phones especially. controls.update()
 // returns true exactly while the camera is still moving, which is what keeps
 // the loop alive through drag + inertia and lets it die on the first still frame.
-let rafId = null;
+let rafId: number | null = null;
 let dirty = true;          // a mutation is waiting to be shown
 let shotFrames = 0;        // ?shot=1 contract: __READY after 3 rendered frames
 
-function frame() {
+function frame(): void {
   rafId = null;
   if (flyAnim) {
     const t = Math.min(1, (performance.now() - flyAnim.t0) / flyAnim.ms);
@@ -697,12 +778,12 @@ function frame() {
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
     dirty = false;
-    if (SHOT && ++shotFrames === 3) window.__READY = true;
+    if (SHOT && ++shotFrames === 3) (globalThis as { __READY?: boolean }).__READY = true;
   }
   if (moved || flyAnim || (SHOT && shotFrames < 3)) invalidate();
 }
 
-function invalidate() {
+function invalidate(): void {
   dirty = true;          // the whole point: an invalidation is a promise to repaint
   if (rafId === null) rafId = requestAnimationFrame(frame);
 }
@@ -716,7 +797,7 @@ let fitRadius = 1.0;
 const fitCenter = new THREE.Vector3();
 let fitReady = false;
 
-function computeFit() {
+function computeFit(): void {
   const box = new THREE.Box3();
   for (const name of ['Cortex_L', 'Cortex_R']) {
     const g = nodeMeshes.get(name);
@@ -730,7 +811,7 @@ function computeFit() {
   fitReady = true;
 }
 
-function fitBrainToView(recenter = true) {
+function fitBrainToView(recenter = true): void {
   const halfY = THREE.MathUtils.degToRad(camera.fov * 0.5);
   const halfX = Math.atan(Math.tan(halfY) * camera.aspect);
   const dist = (fitRadius * 1.5) / Math.sin(Math.min(halfY, halfX));
@@ -754,12 +835,12 @@ function fitBrainToView(recenter = true) {
 // Grid resolution: 4³ ≈ 60 chunks/hemisphere (cheap, ~3% culled at close-up);
 // finer grids cull more but add draw calls at wide views. ?chunks=N overrides
 // for measurement.
-const CHUNK_GRID = Math.min(10, Math.max(1, parseInt(qs.get('chunks'), 10) || 4));
+const CHUNK_GRID = Math.min(10, Math.max(1, parseInt(qs.get('chunks') ?? '4', 10) || 4));
 const _cv = new THREE.Vector3();
 const _cbox = new THREE.Box3();
 const _csph = new THREE.Sphere();
 
-function splitHemisphere(mesh) {
+function splitHemisphere(mesh: THREE.Mesh): THREE.Object3D {
   const geo = mesh.geometry, index = geo.index, pos = geo.attributes.position;
   if (!index) return mesh;
   geo.computeBoundingBox();
@@ -817,7 +898,7 @@ function splitHemisphere(mesh) {
 
 /** Wire the lobar-paint model (regions mode). Shared by the SHOT path and
     the background stream. */
-function mountLobes(glb) {
+function mountLobes(glb: THREE.Object3D): void {
   scene.add(glb);
   glb.traverse((o: THREE.Object3D) => {
     if (o.isMesh) {
@@ -831,7 +912,7 @@ function mountLobes(glb) {
 /** Background upgrade after first paint (non-SHOT): lobar paint + the full
     photoreal cortex stream in; the cortex hot-swaps into the chunk groups
     with materials/clipping re-applied. The atlas was already interactive. */
-async function streamFullCortex() {
+async function streamFullCortex(): Promise<void> {
   try {
     lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
     mountLobes(lobesGlb);
@@ -867,7 +948,7 @@ async function streamFullCortex() {
 /** Build the ghost + regions shader variants once, at idle, so the first
     user toggle doesn't pay the compile stall (the mode-switch hitch). */
 let variantsCompiled = false;
-function precompileVariants() {
+function precompileVariants(): void {
   if (variantsCompiled || SHOT) return;
   variantsCompiled = true;
   const run = () => {
@@ -890,7 +971,7 @@ function precompileVariants() {
 }
 
 // ------------------------------------------------------------------ main ---
-async function main() {
+async function main(): Promise<void> {
   setMsg('Loading atlas data…');
   DATA = await fetchJSON<AtlasDoc>('/assets/brain/data/regions.json');
   STRUCTURES = await fetchJSON<StructureEntry[]>('/assets/brain/data/structures.json');
@@ -961,17 +1042,17 @@ async function main() {
     if (r) { mode = 'ghost'; applyMode(); select(r, { fly: false }); }
   }
   if (qs.get('index') === '1') {
-    const d = $('fullIndex');
+    const d = $('fullIndex') as HTMLDetailsElement;
     d.open = true;
     d.querySelectorAll('details').forEach((x, i) => { if (i < 3) x.open = true; });
   }
   const clip = qs.get('clip');
   if (clip) {
-    const [a, p] = clip.split(':');
+    const [a = 'none', p] = (clip ?? 'none:none').split(':') as [ClipAxisName, string?];
     clipAxis = a;
     ($('clipPos') as HTMLInputElement).value = String(p ?? 0);
     document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === a));
-    $('clipPos').disabled = a === 'none';
+    ($('clipPos') as HTMLInputElement).disabled = a === 'none';
     applyClip();
   }
 
@@ -991,7 +1072,7 @@ const ready = main().catch((e) => {
 // ---- WS2 extension seam (consumed by nn-views.js) --------------------------
 // The engine above is unchanged; this exposes live handles for the six
 // analytic views. Getters keep the `let`-bound state honest as main() loads.
-window.NN_ENGINE = {
+(globalThis as Record<string, unknown>).NN_ENGINE = {
   THREE, scene, camera, controls, renderer, labelRenderer,
   regions, nodeMeshes, markerRoot, clipPlanes, STRUCTURES_REF: null,
   get DATA() { return DATA; },
@@ -999,12 +1080,12 @@ window.NN_ENGINE = {
   get lobesGlb() { return lobesGlb; },
   get ready() { return ready; },
   select, flyTo, applyView, applyMode, applyClip, applyLabelDensity, invalidate,
-  setMode(m) { mode = m; applyMode(); applyLabelDensity(); },
-  setClip(axis, pos) {
+  setMode(m: Mode) { mode = m; applyMode(); applyLabelDensity(); },
+  setClip(axis: ClipAxisName, pos?: number) {
     clipAxis = axis;
     if (pos !== undefined) ($('clipPos') as HTMLInputElement).value = String(pos);
     document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((x) => x.classList.toggle('active', x.dataset.a === axis));
-    $('clipPos').disabled = axis === 'none';
+    ($('clipPos') as HTMLInputElement).disabled = axis === 'none';
     applyClip();
   },
 };

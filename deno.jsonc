@@ -1,5 +1,6 @@
 {
   "imports": {
+    "esbuild": "npm:esbuild@0.25.0",
     "three": "npm:three@0.186.0"
   },
   // Deno-first toolchain. Every task gets the narrowest permissions that work —
@@ -11,6 +12,7 @@
   // gate 0 of the pre-deploy gates. Scope widens as the TS migration phases land
   // (workers → Phase 2, scripts → Phase 3, web/ → Phase 4).
   "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "dom.asynciterable", "deno.ns"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,

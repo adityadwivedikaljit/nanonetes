@@ -10,10 +10,10 @@
  * by the pages as globals; apps consume them through the typed ambient
  * declarations in web/shared/globals.d.ts until their own migration waves.
  */
-import { build } from "npm:esbuild@0.25.0";
+import { build } from "esbuild";
 import { mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join } from "node:path";
 
 // Discovery, not a list: apps are web/apps/<name>/main.ts dirs. Parallel port
 // waves can add apps without touching this file.
