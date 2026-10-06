@@ -88,7 +88,10 @@ async function requireAdmin(req: http.IncomingMessage): Promise<string> {
   let decoded;
   try {
     decoded = await getAuth().verifyIdToken(auth.slice(7));
-  } catch {
+  } catch (e) {
+    // silent 401s cost hours today — the verify failure reason goes to the
+    // plane log; the client still gets a clean 401
+    console.error(`[control-plane] verify failed: ${(e as { code?: string; message?: string }).code || ""} ${(e as Error).message?.slice(0, 200)}`);
     throw { status: 401, message: "Invalid or expired token." }; // malformed/forged tokens are 401, never a 500
   }
   if (decoded.admin !== true) throw { status: 403, message: "Administrator claim required." };

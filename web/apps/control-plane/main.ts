@@ -1156,7 +1156,10 @@ type EmbedSpec = {
       story: draft.story.map((s, i) => ({
         id: s.id,
         heading: read(`wn-story-h-${i}`),
-        lines: read(`wn-story-l-${i}`).split("\n").map((l) => l.trim()).filter((l) => l.length > 0),
+        // paragraphs separate on a BLANK line (\n\n); single newlines inside a
+        // paragraph are the template's source formatting and must survive —
+        // splitting on \n multiplied one paragraph into three (the empty preview)
+        lines: read(`wn-story-l-${i}`).split("\n\n").map((l) => l.trim()).filter((l) => l.length > 0),
       })),
       description: read("wn-description"),
     };
@@ -1247,7 +1250,7 @@ type EmbedSpec = {
       const lTa = el("textarea") as HTMLTextAreaElement;
       lTa.id = `wn-story-l-${i}`;
       lTa.rows = Math.max(2, s.lines.length);
-      lTa.value = s.lines.join("\n");
+      lTa.value = s.lines.join("\n\n"); // blank line = paragraph break (see collectDraft)
       lTa.addEventListener("input", () => {
         draft!.story[i]!.lines = lTa.value.split("\n").filter((l) => l.trim().length > 0);
         schedulePreview();
