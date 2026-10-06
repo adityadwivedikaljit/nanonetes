@@ -700,3 +700,50 @@ td.col-location { white-space: nowrap; }
 .tlf-save { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
 .tlf-cancel { background: transparent; color: var(--soft); border: 1px solid var(--rule); }
 .tlf-cancel:hover { color: var(--ink); border-color: var(--ink); }
+
+
+/* ---------- Webnetes in the drawer (site editing) ---------- */
+
+.crm-drawer.site-editing { width: min(780px, 96vw); }
+.wnm { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
+.wnm-head { display: flex; align-items: center; gap: 8px; }
+.wnm-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--soft); }
+.wnm-toggle {
+  margin-left: auto;
+  font: inherit; font-size: 12px; font-weight: 500;
+  color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 7px;
+  padding: 3px 10px; cursor: pointer;
+}
+.wnm-toggle:hover { border-color: var(--ink); }
+.wnm-status { font-size: 12px; color: var(--soft); min-height: 1.1em; margin: 6px 0 2px; }
+.wnm-fields { display: flex; flex-direction: column; gap: 6px; }
+.wnm-field { display: flex; flex-direction: column; gap: 2px; }
+.wnm-field label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mark); }
+.wnm-field input, .wnm-field textarea {
+  font: inherit; font-size: 13px; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 5px 8px; outline: none; width: 100%;
+}
+.wnm-field input:focus, .wnm-field textarea:focus { border-color: var(--stim-blue, #2D5DA8); }
+.wnm-field textarea { resize: vertical; }
+.wnm-section-id {
+  margin-top: 8px; font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--mark);
+  border-top: 1px dashed var(--rule); padding-top: 8px;
+}
+.wnm-actions { display: flex; gap: 7px; margin: 10px 0 2px; }
+.wnm-save, .wnm-dash {
+  font: inherit; font-size: 12.5px; font-weight: 500;
+  border-radius: 7px; padding: 5px 12px; cursor: pointer;
+}
+.wnm-save { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+.wnm-save:hover { opacity: .9; }
+.wnm-dash { background: transparent; color: var(--soft); border: 1px solid var(--rule); }
+.wnm-dash:hover { color: var(--ink); border-color: var(--ink); }
+.wnm-preview-label { font-size: 11px; color: var(--mark); margin: 10px 0 6px; }
+.wnm-preview {
+  width: 100%; height: 460px;
+  border: 1px solid var(--rule); border-radius: 10px;
+  background: var(--paper);
+}

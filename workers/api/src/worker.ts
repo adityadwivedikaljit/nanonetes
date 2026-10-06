@@ -70,6 +70,7 @@ import {
   INTERACTION_DIRECTIONS,
   interactionFromRaw,
 } from "../../../shared/models/interaction.ts";
+import { discoverAdapter, extractStorefront } from "../../../shared/webnetes.ts";
 import { seedBots } from "./seed.ts";
 import * as db from "./db.ts";
 import type { UserRow } from "./db.ts";
@@ -1072,6 +1073,27 @@ router.del("/api/admin/crm/interactions/:id", async (ctx) => {
   if (!prev) throw notFound("No such interaction.");
   await ctx.env.DB.prepare("DELETE FROM crm_interactions WHERE id = ?1").bind(id).run();
   return Response.json({ ok: true, id, deleted: true });
+});
+
+// ---- Webnetes read API (worker side): the CRM drawer's site editor -------
+// The plane owns WRITES (it commits to git on this machine); the worker owns
+// READS from anywhere: it fetches the live site server-side (no CORS from
+// the browser) and extracts through the shared engine — one vocabulary.
+router.get("/api/admin/webnetes/:slug", async (ctx) => {
+  requireAdmin(ctx);
+  const slug = param(ctx, "slug");
+  if (!/^[a-z0-9-]{1,60}$/.test(slug)) throw badRequest("Bad slug.");
+  let siteRes: Response;
+  try {
+    siteRes = await fetch(`https://${slug}.nanonetes.com/`, { redirect: "follow" });
+  } catch {
+    throw notFound("Could not reach the site.");
+  }
+  if (!siteRes.ok) throw notFound("Site not live: HTTP " + siteRes.status);
+  const html = await siteRes.text();
+  const adapter = discoverAdapter(html);
+  if (!adapter) throw badRequest("Bespoke template — no adapter claims it yet.");
+  return Response.json({ slug, content: extractStorefront(html, slug), html });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----

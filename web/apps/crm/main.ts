@@ -41,6 +41,11 @@ import {
   type LeadPriority,
   type LeadStage,
 } from "../../../shared/mod.ts";
+import {
+  applyStorefront as wnApply,
+  type WebnetesStorefront,
+  webnetesStorefrontFromRaw,
+} from "../../../shared/webnetes.ts";
 
 const HOST = (() => {
   try { return localStorage.getItem("nn-crm-api") || window.NN_AUTH_HOST || "https://auth.nanonetes.com"; }
@@ -1598,6 +1603,176 @@ function exportSelected(): void {
   toast(rows.length + " selected leads exported.");
 }
 
+// ---- Webnetes site editor (in the CRM drawer) ------------------------------
+type WnDraft = Omit<WebnetesStorefront, "slug">; // the storefront minus the slug (it IS the slug)
+
+function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): void {
+  const box = el("div", "wnm");
+  const head = el("div", "wnm-head");
+  head.append(el("span", "wnm-title", "Site content — Webnetes"));
+  const editBtn = el("button", "wnm-toggle", "Edit");
+  editBtn.type = "button";
+  head.appendChild(editBtn);
+  box.appendChild(head);
+
+  let originalHtml = "";
+  let draft: WnDraft | null = null;
+  let expanded = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const status = (msg: string, err = false): void => {
+    const s = box.querySelector(".wnm-status") as HTMLElement | null;
+    if (s) { s.textContent = msg; s.style.color = err ? "var(--stim-red, #C6392E)" : ""; }
+  };
+
+  const schedulePreview = (): void => {
+    clearTimeout(timer);
+    timer = setTimeout(rebuildPreview, 300);
+  };
+
+  const rebuildPreview = (): void => {
+    if (!draft) return;
+    const frame = box.querySelector(".wnm-preview") as HTMLIFrameElement | null;
+    if (!frame) return;
+    try {
+      frame.srcdoc = wnApply(originalHtml, draft as unknown as WebnetesStorefront, slug);
+      status("Preview in memory — not saved.");
+    } catch (e) { status((e as Error).message, true); }
+  };
+
+  const collect = (): WnDraft | null => {
+    if (!draft) return null;
+    const read = (sel: string): string => (box.querySelector(sel) as HTMLInputElement | HTMLTextAreaElement)?.value ?? "";
+    return {
+      identity: { name: read(".wnm-f-name"), craft: read(".wnm-f-craft"), city: read(".wnm-f-city"), mark: read(".wnm-f-mark") },
+      channel: draft.channel,
+      pitch: { headline: read(".wnm-f-headline"), lede: read(".wnm-f-lede") },
+      story: draft.story.map((s, i) => ({
+        id: s.id,
+        heading: read(`.wnm-f-sh-${i}`),
+        lines: read(`.wnm-f-sl-${i}`).split("\n\n").map((l) => l.trim()).filter((l) => l.length > 0), // blank line = paragraph break
+      })),
+      description: read(".wnm-f-description"),
+    };
+  };
+
+  const save = async (): Promise<void> => {
+    const candidate = collect();
+    if (!candidate) return;
+    status("Saving…");
+    try {
+      const r = await fetch("http://127.0.0.1:8788/api/webnetes/" + encodeURIComponent(slug) + "/apply", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ content: candidate }),
+      });
+      if (!r.ok) {
+        const j = (await r.json().catch(() => ({}))) as { error?: string };
+        throw new Error(j.error || "HTTP " + r.status);
+      }
+      const j = (await r.json()) as { html: string };
+      originalHtml = j.html;
+      status("Saved to the site (committed). Ship it from the dashboard's Deploy.");
+    } catch {
+      status("Save needs the control plane on this machine — open the CRM at 127.0.0.1:8770/crm/ and save there (Chrome blocks production pages from reaching the local plane).", true);
+    }
+  };
+
+  const renderFields = (): void => {
+    if (!draft) return;
+    const grid = box.querySelector(".wnm-fields") as HTMLElement;
+    grid.replaceChildren();
+    const field = (cls: string, label: string, value: string, max = 200): HTMLElement => {
+      const row = el("div", "wnm-field");
+      row.appendChild(el("label", undefined, label));
+      const input = el("input") as HTMLInputElement;
+      input.className = cls;
+      input.value = value;
+      input.maxLength = max;
+      input.addEventListener("input", () => schedulePreview());
+      row.appendChild(input);
+      return row;
+    };
+    const area = (cls: string, label: string, value: string, rows: number): HTMLElement => {
+      const row = el("div", "wnm-field");
+      row.appendChild(el("label", undefined, label));
+      const ta = el("textarea") as HTMLTextAreaElement;
+      ta.className = cls;
+      ta.rows = rows;
+      ta.value = value;
+      ta.addEventListener("input", () => schedulePreview());
+      row.appendChild(ta);
+      return row;
+    };
+    grid.append(
+      field("wnm-f-name", "Name", draft.identity.name),
+      field("wnm-f-craft", "Craft", draft.identity.craft),
+      field("wnm-f-city", "City", draft.identity.city),
+      field("wnm-f-mark", "Mark (initials)", draft.identity.mark, 4),
+      field("wnm-f-whatsapp", "WhatsApp number", draft.channel.routes[0]?.value ?? "", 16),
+      field("wnm-f-headline", "Headline", draft.pitch.headline),
+    );
+    grid.appendChild(area("wnm-f-lede", "Lede", draft.pitch.lede, 3));
+    grid.appendChild(area("wnm-f-description", "Description", draft.description, 2));
+    draft.story.forEach((sec, i) => {
+      grid.appendChild(el("div", "wnm-section-id", `Section — ${sec.id}`));
+      grid.appendChild(field(`wnm-f-sh-${i}`, "Heading", sec.heading));
+      grid.appendChild(area(`wnm-f-sl-${i}`, "Lines (blank line = new paragraph)", sec.lines.join("\n\n"), Math.max(2, sec.lines.length)));
+    });
+  };
+
+  const expand = async (): Promise<void> => {
+    if (expanded) {
+      expanded = false;
+      $("drawer")!.classList.remove("site-editing");
+      (box.querySelector(".wnm-body") as HTMLElement).hidden = true;
+      editBtn.textContent = "Edit";
+      return;
+    }
+    editBtn.disabled = true;
+    status("Loading the storefront…");
+    try {
+      const r = await fetch(HOST + "/api/admin/webnetes/" + encodeURIComponent(slug), { credentials: "include" });
+      const j = (await r.json()) as { content?: unknown; html?: string; error?: { message?: string } };
+      if (!r.ok) throw new Error(j.error?.message || "HTTP " + r.status);
+      draft = webnetesStorefrontFromRaw(j.content);
+      originalHtml = j.html!;
+      expanded = true;
+      $("drawer")!.classList.add("site-editing");
+      (box.querySelector(".wnm-body") as HTMLElement).hidden = false;
+      renderFields();
+      editBtn.textContent = "Close";
+      rebuildPreview();
+    } catch (e) { status((e as Error).message, true); }
+    finally { editBtn.disabled = false; }
+  };
+
+  editBtn.addEventListener("click", () => void expand());
+
+  const body = el("div", "wnm-body") as HTMLElement;
+  body.hidden = true;
+  const statusLine = el("div", "wnm-status");
+  statusLine.textContent = "";
+  const fields = el("div", "wnm-fields");
+  const actions = el("div", "wnm-actions");
+  const saveBtn = el("button", "wnm-save", "Save to site");
+  saveBtn.type = "button";
+  saveBtn.addEventListener("click", () => void save());
+  const dashBtn = el("button", "wnm-dash", "Open in dashboard");
+  dashBtn.type = "button";
+  dashBtn.addEventListener("click", () => {
+    try { sessionStorage.setItem("wn-slug", slug); } catch { /* private mode */ }
+    window.open("https://nanonetes.com/admin/#webnetes-section", "_blank", "noopener");
+  });
+  actions.append(saveBtn, dashBtn);
+  const previewLabel = el("div", "wnm-preview-label", "Live preview — the real site with your edits, in memory");
+  const frame = el("iframe", "wnm-preview");
+  frame.setAttribute("title", "Storefront live preview");
+  body.append(statusLine, fields, actions, previewLabel, frame);
+  box.appendChild(body);
+  container.appendChild(box);
+}
+
 // ---- W2 interaction timeline ----------------------------------------------
 type InteractionRow = Interaction;
 
@@ -1783,6 +1958,7 @@ function openDrawer(id: string): void {
 
 function closeDrawer(): void {
   state.selected = "";
+  $("drawer")!.classList.remove("site-editing");
   $("drawer")!.hidden = true;
   renderAll();
 }
@@ -1790,6 +1966,7 @@ function closeDrawer(): void {
 function fillDrawer(lead: LeadRow, soft: boolean): void {
   const d = $("drawer")!;
   if (soft && d.contains(document.activeElement)) return; // never clobber typing
+  d.classList.remove("site-editing");
   d.dataset.id = lead.id;
   d.replaceChildren();
 
@@ -1851,19 +2028,12 @@ function fillDrawer(lead: LeadRow, soft: boolean): void {
   // SAVE-button-gated — the two semantics must never share a state path.
   const siteSlot = el("div", "drawer-site-slot");
   siteSlot.id = "drawer-site-slot";
-  // Webnetes deep-link: aside leads edit their storefront in the dashboard
-  // editor (same engine — shared/webnetes.ts on both surfaces)
+  // Webnetes IN the CRM (brief 016: the right panel carries site editing):
+  // the lead's storefront, extracted live, edited here, previewed live.
+  // Save goes to the control plane (git-committed) when this machine has it;
+  // the dashboard editor stays one click away for the wide view.
   const asideHost = (lead.website || "").match(/([a-z0-9-]+)\.nanonetes\.com/i);
-  if (asideHost) {
-    const wnBtn = el("button", "wn-open", "Edit storefront (Webnetes)");
-    wnBtn.type = "button";
-    wnBtn.title = "Opens the storefront editor in the dashboard";
-    wnBtn.addEventListener("click", () => {
-      try { sessionStorage.setItem("wn-slug", asideHost[1]!); } catch { /* private mode */ }
-      window.open("https://nanonetes.com/admin/#webnetes-section", "_blank", "noopener");
-    });
-    siteSlot.appendChild(wnBtn);
-  }
+  if (asideHost) buildSiteEditor(siteSlot, lead, asideHost[1]!);
   d.appendChild(siteSlot);
 
   // ---- W2 timeline: every touch, with its own notes -----------------------
