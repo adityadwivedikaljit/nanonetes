@@ -57,7 +57,7 @@ const SHARED_MESH: Readonly<Record<string, string>> = {
 };
 
 export const angularRadius = (morphology: string): number =>
-  morphology === "sulcus" ? 0.15 : morphology === "area" ? 0.2 : 0.24;
+  morphology === "sulcus" ? 0.5 : morphology === "area" ? 0.62 : 0.7;
 
 /** Extract a part's cortical patch: the triangles of the hemisphere geometry
     whose centroid lies within the part's angular radius of its anchor — real
@@ -72,9 +72,20 @@ export function extractPatch(
   const index = geo.index;
   const pos = geo.attributes.position;
   if (!index) return null;
-  geo.computeBoundingSphere();
-  const center = geo.boundingSphere!.center;
-  const dir = new THREE.Vector3(anchor.x, anchor.y, anchor.z).sub(center);
+  // THE FRAME LAW (measured, not assumed): the GLB stores POSITION as
+  // normalized INT16 — decoded attribute space ≠ marker space, and chunk
+  // groups drop the Cortex node's translation. The one frame that makes
+  // anchor and face centroids comparable is the CHUNK'S LOCAL space:
+  //   • the anchor arrives in SCENE units → worldToLocal maps it through
+  //     every ancestor transform;
+  //   • the direction origin is the hemisphere center in the SAME local
+  //     frame — freshly computed from the bounding box (the bounding SPHERE
+  //     is pre-assigned per chunk for frustum culling and would lie).
+  mesh.updateWorldMatrix(true, false);
+  const localAnchor = mesh.worldToLocal(new THREE.Vector3(anchor.x, anchor.y, anchor.z));
+  geo.computeBoundingBox();
+  const center = geo.boundingBox!.getCenter(new THREE.Vector3());
+  const dir = localAnchor.sub(center);
   if (dir.lengthSq() < 1e-9) return null;
   dir.normalize();
   const cosLimit = Math.cos(radiusRad);
@@ -90,6 +101,9 @@ export function extractPatch(
       keep.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
     }
   }
+  const dbg = (globalThis as { __PART_DEBUG?: unknown[] }).__PART_DEBUG ?? [];
+  dbg.push({ step: "A-kept", kept: keep.length / 3, trisInChunk: index.count / 3 });
+  (globalThis as { __PART_DEBUG?: unknown[] }).__PART_DEBUG = dbg;
   if (keep.length < 9) return null; // fewer than 3 triangles — not a part
   const g = new THREE.BufferGeometry();
   for (const name of Object.keys(geo.attributes)) {
@@ -102,6 +116,7 @@ export function extractPatch(
   let minX = Infinity, minY = Infinity, minZ = Infinity;
   let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
   for (let j = 0; j < keep.length; j++) {
+    // (bisect point B: before bbox walk)
     v.fromBufferAttribute(pos, keep[j]!);
     if (v.x < minX) minX = v.x; else if (v.x > maxX) maxX = v.x;
     if (v.y < minY) minY = v.y; else if (v.y > maxY) maxY = v.y;
@@ -116,6 +131,9 @@ export function extractPatch(
   g.boundingSphere = sphere;
   const group = new THREE.Group();
   group.add(new THREE.Mesh(g, material));
+  const dbg2 = (globalThis as { __PART_DEBUG?: unknown[] }).__PART_DEBUG ?? [];
+  dbg2.push({ step: "D-returning", kids: group.children.length });
+  (globalThis as { __PART_DEBUG?: unknown[] }).__PART_DEBUG = dbg2;
   return group;
 }
 
