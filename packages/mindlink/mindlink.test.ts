@@ -20,7 +20,7 @@ import { authoredQualitativeIds, qualitativeFor } from "./knowledge/qualitative.
 import { layerAudit } from "./core/aggregate.ts";
 import { buildMindLink, entityAddress, BRAIN_ROOT, type EntityAddress } from "./core/aggregate.ts";
 import { QUALITATIVE_KINDS, isQualitativeKind } from "./knowledge/qualitative.ts";
-import { SEX, SEX_VALUES, SPECIES, SPECIES_VALUES, OSCILLATION_BANDS, isOscillationBand, isSex, isSpecies } from "./knowledge/quantitative.ts";
+import { SEX_VALUES, SPECIES_VALUES, OSCILLATION_BANDS, isOscillationBand, isSex, isSpecies } from "./knowledge/quantitative.ts";
 import { CONNECTION_MODALITIES, CONNECTION_MODALITY_VALUES, isConnectionModality } from "./knowledge/connectivity.ts";
 import * as Structures from "./structures.generated.ts";
 import { GLASSER_AREAS, GLASSER_CROSSWALK, glasserCitation, GLASSER_TIER_META } from "./glasser.generated.ts";

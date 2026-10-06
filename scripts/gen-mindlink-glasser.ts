@@ -22,6 +22,7 @@ const HARVEST = /areas?\s+((?:\d+[A-Za-z]{0,2}|[A-Z][A-Za-z0-9]{1,7}))(?![a-z])/
 const mentions = new Map<string, { count: number; sample: string }>();
 for (const m of plain.matchAll(HARVEST)) {
   const token = m[1];
+  if (!token) continue; // noUncheckedIndexedAccess: the group may not participate
   if (
     /^(on|of|the|in|and|to|is|are|at|by|for|its|with|from|between|has|have|that|this|these|those|which|where|when|showed|show|studies|study|his|her|an|as|it|was|were|be|been|each|both|all|such|their|there|here|no|not|only|also|one|two|six|ten)/i.test(token)
   ) continue;
