@@ -19,6 +19,7 @@ import { authoredQuantIds, allQuantitativeValues, allOscillationBands, quantitat
 import { authoredQualitativeIds, qualitativeFor } from "./knowledge/qualitative.authored.ts";
 import { layerAudit } from "./core/aggregate.ts";
 import { buildMindLink, entityAddress, BRAIN_ROOT, type EntityAddress } from "./core/aggregate.ts";
+import { STRUCTURES_BY_ID } from "./core/universe.ts";
 import { QUALITATIVE_KINDS, isQualitativeKind } from "./knowledge/qualitative.ts";
 import { SEX_VALUES, SPECIES_VALUES, OSCILLATION_BANDS, isOscillationBand, isSex, isSpecies } from "./knowledge/quantitative.ts";
 import { CONNECTION_MODALITIES, CONNECTION_MODALITY_VALUES, isConnectionModality } from "./knowledge/connectivity.ts";
@@ -26,6 +27,8 @@ import { MODALITY_KIND_VALUES, isModality, modalityPolarity } from "./knowledge/
 import { allModalityProfiles, validateModalityVocab } from "./knowledge/modality.authored.ts";
 import { VALIDITY_KIND_VALUES, RELIABILITY_KIND_VALUES, isValidityKind, isReliabilityKind, claimDomain, FURR_CITE, type InstrumentProfile } from "./knowledge/psychometrics.ts";
 import { isInstrumentGroup, BATTERY_KEY_TARGETS } from "./knowledge/instruments.ts";
+import { correlatesFor, ceoSeedCorrelates, uncoveredPairs, seededInstruments } from "./knowledge/correlates.authored.ts";
+import { roleVerb, isCorrelateVia } from "./knowledge/correlates.ts";
 import { experienceRegistry } from "./knowledge/experiences.authored.ts";
 import { isExperienceFormat, isExperienceAction } from "./knowledge/experiences.ts";
 import * as Structures from "./structures.generated.ts";
@@ -400,6 +403,78 @@ Deno.test("G3 the law in action: isolating sfg-l + the memory builder + the wind
       ok(REGION_INSTANCE_IDS.includes(t) || typeof t === "string", `${x.id}: ${t} resolves`);
     }
   }
+});
+
+// ── G4: THE NEURAL CORRELATE MATRIX (the CEO architecture) ──
+Deno.test("G4 pair-key law: the Stroop grades differently per region — and per modality within a region", () => {
+  // Primary Stimulator (Highly Credible) of aMCC — the CEO's exact verdict
+  const stim = correlatesFor("cg-m").find((c) => c.instrument === "stroop" && c.role === "stimulator")!;
+  deepStrictEqual(stim.tier, "primary");
+  deepStrictEqual(stim.credibility, "highly-credible");
+  // Primary Assessor via fMRI + Secondary Assessor via behavioral — the
+  // fidelity law as TWO records (behavioral indexes the network, not aMCC)
+  const assessors = correlatesFor("cg-m").filter((c) => c.instrument === "stroop" && c.role === "assessor");
+  deepStrictEqual(assessors.length, 2);
+  deepStrictEqual(assessors.map((a) => a.via).sort(), ["behavioral", "fMRI"]);
+  deepStrictEqual(assessors.find((a) => a.via === "fMRI")!.tier, "primary");
+  deepStrictEqual(assessors.find((a) => a.via === "behavioral")!.tier, "secondary");
+  // Secondary Stimulator of dlPFC (HC) — same instrument, different part, different grade
+  const dl = correlatesFor("ba9-l").find((c) => c.instrument === "stroop" && c.role === "stimulator")!;
+  deepStrictEqual(dl.tier, "secondary");
+  deepStrictEqual(dl.credibility, "highly-credible");
+});
+
+Deno.test("G4 inhibitor law: the Stroop suppresses the DMN midline (task-induced deactivation)", () => {
+  for (const target of ["cg-m-2", "pcun-m", "fp-m", "ang-l"]) {
+    const inh = correlatesFor(target).find((c) => c.instrument === "stroop" && c.role === "inhibitor");
+    ok(inh !== undefined, `stroop inhibits ${target}`);
+    deepStrictEqual(inh!.credibility, "highly-credible");
+    ok(inh!.observedEffect.includes("deactivation"));
+  }
+});
+
+Deno.test("G4 credibility law: contested findings are HELD, never inflated", () => {
+  const flagged = ceoSeedCorrelates.filter((c) => c.flagged?.length);
+  ok(flagged.length >= 2, `flagged correlates of record: ${flagged.length}`);
+  for (const c of flagged) {
+    ok(c.credibility !== "highly-credible", `${c.instrument}×${c.target}: a flagged debate may not claim high credibility`);
+  }
+  // the ANT/locus-coeruleus downgrade: inferred source ≠ directly-assayed primary
+  const lc = ceoSeedCorrelates.find((c) => c.instrument === "ant" && c.target === "lc");
+  ok(lc !== undefined && lc.tier === "modulatory", "the LC sits at modulatory/inferred, by law");
+  ok(lc!.flagged?.length, "the LC carries its inferred-source flag");
+});
+
+Deno.test("G4 evidence law: every correlate is via-typed, effect-stated, and lands on the ontology", () => {
+  for (const c of ceoSeedCorrelates) {
+    ok(isCorrelateVia(c.via), `${c.instrument}×${c.target}: via of record`);
+    ok(c.observedEffect.length > 20, `${c.instrument}×${c.target}: effect stated`);
+    // the ONE universe: anchored rows ∪ the 919 structure ids (lc, ifgop are
+    // structure addresses of record)
+    ok(REGION_INSTANCE_IDS.includes(c.target) || STRUCTURES_BY_ID.has(c.target),
+      `${c.instrument}×${c.target}: address of record`);
+  }
+});
+
+Deno.test("G4 THE WORKLIST: the uncovered (instrument × part) pairs are computed, never hidden", () => {
+  const uniqueRows = new Set(REGION_INSTANCE_IDS).size;
+  const uncovered = uncoveredPairs();
+  // the law: every seeded instrument is graded against every unique row —
+  // coveredKeys (row-addressed correlate keys) + uncovered = 22 × 110 exactly.
+  // (Structure-addressed seed pairs — ifgop, lc — sit outside this anchored-
+  // row partition by design; they grade the 919, not the rows.)
+  const coveredRowKeys = new Set(
+    ceoSeedCorrelates
+      .filter((c: { target: string }) => REGION_INSTANCE_IDS.includes(c.target))
+      .map((c: { instrument: string; target: string }) => `${c.instrument}×${c.target}`),
+  );
+  deepStrictEqual(uncovered.length + coveredRowKeys.size, seededInstruments.length * uniqueRows);
+});
+
+Deno.test("G4 role verb law: the exhaustive switch speaks all three roles", () => {
+  deepStrictEqual(roleVerb("stimulator"), "stimulates");
+  deepStrictEqual(roleVerb("assessor"), "assesses");
+  deepStrictEqual(roleVerb("inhibitor"), "inhibits");
 });
 
 // ── the tract-level connectome  ──
