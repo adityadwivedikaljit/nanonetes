@@ -69,3 +69,20 @@ every record) are validated once at first construction by `buildMindLink()`
 addresses are **branded at the API seam** (`EntityAddress` — a region row, a
 structure id, or the root `brain`; the no-orphan law terminates at Brain).
 Future authored layers (C2 onward) enter through the aggregate, not beside it.
+
+
+## §0 · THE PRODUCT STATEMENT (CEO, verbatim — the pitch IS the type signature)
+
+> "MindLink provides you digital ways to stimulate, inhibit, assess the
+> activity of all your brain regions. And you can see it if you use our app
+> inside a neuroimaging scanner of your choice."
+
+Every clause is a built structure:
+  "digital ways to stimulate, inhibit, assess" → the three role axes of the
+    NeuralCorrelate record (stimulator / inhibitor / assessor tiers);
+  "of ALL your brain regions" → the one collection: 1036 parts, measure-
+    universal over the 120 anchored rows;
+  "see it in a neuroimaging scanner" → modalityOfAssessment (fMRI vs
+    behavioral — the tier distinction) + quant.coordinates (the MNI peaks of
+    record): the app is the paradigm, the scanner is the readout, and the
+    schema already stores what the scanner would show.
