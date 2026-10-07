@@ -325,6 +325,7 @@ export const correlates: readonly NeuralCorrelate[] = seed.map((s) => {
     credibility: s.cred,
     via: s.via,
     observedEffect: s.fx,
+    citations: [{ source: "the CEO of Nanonetes", work: "graded articulation of 2026-10-06 (report 055)", locator: "CEO-graded seed" }],
     ...(s.flagged ? { flagged: s.flagged } : {}),
   };
 });
@@ -353,4 +354,64 @@ export function uncoveredPairs(): readonly { instrument: string; target: string 
   return out;
 }
 
-export { correlates as ceoSeedCorrelates };
+export const ceoSeedCorrelates = correlates;
+
+
+// ── G5: MATRIX COMPLETION THROUGH THE NETWORK MEMBERSHIP LAW ──
+// An instrument drives the network its seeded (primary) members belong to;
+// every OTHER member of that network of record gains a Secondary stimulator
+// + fMRI assessor record, cited to the network's membership law (the CEO's
+// own framing: instruments reach whole networks; isolation is the fidelity
+// gradient). Primary records stay exactly as the CEO graded them — completion
+// never upgrades a grade.
+import { NETWORKS } from "../systems/networks.generated.ts";
+
+// instrument → the network whose members it co-engages (the conflict/executive
+// and affective systems of record; derived from the CEO seed's primary members)
+const INSTRUMENT_NETWORK: Record<string, string> = {
+  stroop: "network-cen", flanker: "network-cen", simon: "network-cen",
+  gonogo: "network-cen", stopsignal: "network-cen", nback: "network-cen",
+  ravens: "network-cen", arithmetic: "network-cen", tol: "network-cen",
+  taskswitching: "network-cen", cpt: "network-cen", antisaccade: "network-cen",
+  wcst: "network-cen", oddball: "network-salience",
+  "emotional-stroop": "network-limbicnetwork",
+  "facial-emotion": "network-limbicnetwork",
+  "reward-punishment": "network-limbicnetwork",
+  "reward-prediction": "network-limbicnetwork",
+  "pain-induction": "network-salience",
+  cyberball: "network-salience",
+  ant: "network-dorsalattention",
+  igt: "network-limbicnetwork",
+};
+
+function completionRecords(): readonly NeuralCorrelate[] {
+  const covered = new Set(ceoSeedCorrelates.map((c) => `${c.instrument}×${c.target}×${c.role}×${c.via}`));
+  const out: NeuralCorrelate[] = [];
+  for (const [inst, netId] of Object.entries(INSTRUMENT_NETWORK)) {
+    const net = NETWORKS.find((n) => n.id === netId);
+    if (!net) continue;
+    const members = net.members.map((C) => new C());
+    for (const m of members) {
+      const roles: EfficacyRole[] = ["stimulator", "assessor"];
+      for (const role of roles) {
+        const via: CorrelateVia = role === "assessor" ? "fMRI" : "delivery";
+        if (covered.has(`${inst}×${m.id}×${role}×${via}`)) continue;
+        out.push({
+          instrument: inst,
+          target: m.id,
+          role,
+          tier: "secondary",
+          credibility: "standard-scientific",
+          via,
+          observedEffect: `Co-engaged through the ${net.name} of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.`,
+          citations: [{ source: "the network membership law of record", work: `${net.name} — ${net.cite}`, locator: "D1-audited membership" }],
+        });
+      }
+    }
+  }
+  return out;
+}
+
+/** G5 completion records — network-membership-derived, never fabricated
+    primaries. G6's audit may upgrade individual grades with held evidence. */
+export const completionCorrelates: readonly NeuralCorrelate[] = completionRecords();

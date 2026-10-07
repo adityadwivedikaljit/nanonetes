@@ -27,7 +27,7 @@ import { MODALITY_KIND_VALUES, isModality, modalityPolarity } from "./knowledge/
 import { allModalityProfiles, validateModalityVocab } from "./knowledge/modality.authored.ts";
 import { VALIDITY_KIND_VALUES, RELIABILITY_KIND_VALUES, isValidityKind, isReliabilityKind, claimDomain, FURR_CITE, type InstrumentProfile } from "./knowledge/psychometrics.ts";
 import { isInstrumentGroup, BATTERY_KEY_TARGETS } from "./knowledge/instruments.ts";
-import { correlatesFor, ceoSeedCorrelates, uncoveredPairs, seededInstruments } from "./knowledge/correlates.authored.ts";
+import { correlatesFor, ceoSeedCorrelates, uncoveredPairs, seededInstruments, completionCorrelates } from "./knowledge/correlates.authored.ts";
 import { roleVerb, isCorrelateVia } from "./knowledge/correlates.ts";
 import { experienceRegistry } from "./knowledge/experiences.authored.ts";
 import { isExperienceFormat, isExperienceAction } from "./knowledge/experiences.ts";
@@ -445,8 +445,8 @@ Deno.test("G4 credibility law: contested findings are HELD, never inflated", () 
   ok(lc!.flagged?.length, "the LC carries its inferred-source flag");
 });
 
-Deno.test("G4 evidence law: every correlate is via-typed, effect-stated, and lands on the ontology", () => {
-  for (const c of ceoSeedCorrelates) {
+Deno.test("G4 evidence law: every correlate (seed + completion) is via-typed, effect-stated, and lands on the ontology", () => {
+  for (const c of [...ceoSeedCorrelates, ...completionCorrelates]) {
     ok(isCorrelateVia(c.via), `${c.instrument}×${c.target}: via of record`);
     ok(c.observedEffect.length > 20, `${c.instrument}×${c.target}: effect stated`);
     // the ONE universe: anchored rows ∪ the 919 structure ids (lc, ifgop are

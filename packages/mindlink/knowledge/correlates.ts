@@ -110,6 +110,8 @@ export interface NeuralCorrelate {
   readonly via: CorrelateVia;
   /** The stated finding, in one sentence. */
   readonly observedEffect: string;
+  /** The citations of record (the citation law binds correlates too). */
+  readonly citations?: readonly { source: string; work: string; locator: string }[];
   /** Open scientific debates — the credibility law holds flagged records at
       "standard-scientific" until adjudicated. */
   readonly flagged?: readonly string[];
