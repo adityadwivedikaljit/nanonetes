@@ -25,6 +25,7 @@ import { CONNECTION_MODALITIES, CONNECTION_MODALITY_VALUES, isConnectionModality
 import { MODALITY_KIND_VALUES, isModality, modalityPolarity } from "./knowledge/modality.ts";
 import { allModalityProfiles, validateModalityVocab } from "./knowledge/modality.authored.ts";
 import { VALIDITY_KIND_VALUES, RELIABILITY_KIND_VALUES, isValidityKind, isReliabilityKind, claimDomain, FURR_CITE, type InstrumentProfile } from "./knowledge/psychometrics.ts";
+import { isInstrumentGroup, BATTERY_KEY_TARGETS } from "./knowledge/instruments.ts";
 import * as Structures from "./structures.generated.ts";
 import { GLASSER_AREAS, GLASSER_CROSSWALK, glasserCitation, GLASSER_TIER_META } from "./glasser.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
@@ -303,6 +304,44 @@ Deno.test("F3 law: the 8 networks of record carry cited modality profiles", () =
     ok(profiles.length >= 1, `network-${n}: profiled`);
     for (const p of profiles) ok(p.citations.length > 0, `network-${n}: cited`);
   }
+});
+
+Deno.test("G1 battery law: 33 instruments, 4 groups of record, every target on the ontology", () => {
+  const ml = buildMindLink();
+  deepStrictEqual(ml.battery.instruments.length, 33);
+  deepStrictEqual(ml.coverage.batteryInstruments, 33);
+  ok(ml.battery.totalMinutes > 60, `total minutes of record: ${ml.battery.totalMinutes}`);
+  deepStrictEqual(ml.battery.groups.length, 4);
+  for (const inst of ml.battery.instruments) {
+    ok(inst.targets.length > 0, `${inst.id}: has brain targets`);
+    ok(inst.modalities.every((m: string) => isModality(m)), `${inst.id}: modalities guard-checked`);
+  }
+  // the group vocabulary is closed
+  ok(isInstrumentGroup("attention") && !isInstrumentGroup("vibes"));
+});
+
+Deno.test("G1 address law: instrument targets are brain addresses; the key crosswalk resolves", () => {
+  const ml = buildMindLink();
+  const nback = ml.instrumentFor("nback")!;
+  ok(nback.targets.includes("ba9-l"), "nback reaches the DLPFC of record");
+  ok(nback.targets.includes("hi-l") === false, "nback does not claim the hippocampus");
+  ok(ml.instrumentFor("stroop") !== undefined, "Stroop of record");
+  ok(ml.instrumentFor("nonexistent-instrument") === undefined);
+  // the crosswalk of record: broca → the two Broca rows
+  deepStrictEqual(BATTERY_KEY_TARGETS["broca"], ["ifgop-l", "ifgtr-l"]);
+});
+
+Deno.test("G1 Furr bridge: claims arrive typed with evidence (the G2 seam)", () => {
+  const ml = buildMindLink();
+  for (const inst of ml.battery.instruments) {
+    for (const c of inst.claims) {
+      ok(isValidityKind(c.kind) || isReliabilityKind(c.kind), `${inst.id}: claim kinds guard-checked`);
+      ok(c.evidence.length > 0, `${inst.id}: no bare adjectives`);
+    }
+  }
+  // G1 seeds carry no claims yet — G2 authors the psychometric depth
+  const withClaims = ml.battery.instruments.filter((i) => i.claims.length > 0).length;
+  ok(withClaims === 0, `G1 seeds: ${withClaims} with claims (G2's work)`);
 });
 
 Deno.test("F3 Furr scaffold law: validity/reliability taxonomies are closed, cited, and the claim discriminator is exhaustive", () => {

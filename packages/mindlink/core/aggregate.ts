@@ -11,6 +11,7 @@ import { authoredConnectomes, connectomeFor } from "../knowledge/connectome/regi
 import { authoredQuantIds, quantitativeFor } from "../knowledge/quantitative.authored.ts";
 import { authoredQualitativeIds, qualitativeFor } from "../knowledge/qualitative.authored.ts";
 import { authoredModalityTargets, modalityProfilesFor, validateModalityVocab } from "../knowledge/modality.authored.ts";
+import { MINDLINK_BATTERY, instrumentFor, batteryInstrumentIds, batteryTargetAddresses } from "../knowledge/instruments.ts";
 import { STRUCTURES_BY_ID } from "./universe.ts";
 
 /** The root aggregate of the ontology — the no-orphan law terminates here. */
@@ -41,6 +42,8 @@ export interface MindLinkAggregate {
   connectomeFor(instanceId: string): ReturnType<typeof connectomeFor>;
   quantitativeFor(id: string): ReturnType<typeof quantitativeFor>;
   modalityProfilesFor(id: string): ReturnType<typeof modalityProfilesFor>;
+  instrumentFor(id: string): ReturnType<typeof instrumentFor>;
+  readonly battery: typeof MINDLINK_BATTERY;
   /** Coverage of record, asserted at build. */
   readonly coverage: {
     readonly regionRows: 120;
@@ -49,6 +52,8 @@ export interface MindLinkAggregate {
     readonly connectomes: number;
     readonly quantitativeAddresses: number;
     readonly modalityTargets: number;
+    readonly batteryInstruments: 33;
+    readonly batteryMinutes: number;
   };
 }
 
@@ -80,12 +85,20 @@ export function buildMindLink(): MindLinkAggregate {
     if (!id.startsWith("network-")) entityAddress(id);
   }
 
+  // G1: the battery of record — 33 instruments, every target on the ontology
+  if (MINDLINK_BATTERY.instruments.length !== 33) {
+    throw new Error(`aggregate: the battery of record must be 33 instruments, got ${MINDLINK_BATTERY.instruments.length}`);
+  }
+  for (const t of batteryTargetAddresses) entityAddress(t);
+
   cached = {
     nodes: REGION_INSTANCE_IDS,
     recordFor: (id) => recordFor(aliases[id] ?? id),
     connectomeFor: (id) => connectomeFor(aliases[id] ?? id),
     quantitativeFor: (id) => quantitativeFor(aliases[id] ?? id),
     modalityProfilesFor: (id) => modalityProfilesFor(aliases[id] ?? id),
+    instrumentFor: (id) => instrumentFor(id),
+    battery: MINDLINK_BATTERY,
     coverage: {
       regionRows: 120,
       regionDescriptions: authoredRecords.length,
@@ -93,6 +106,8 @@ export function buildMindLink(): MindLinkAggregate {
       connectomes: authoredConnectomes.length,
       quantitativeAddresses: authoredQuantIds.length,
       modalityTargets: authoredModalityTargets.length,
+      batteryInstruments: MINDLINK_BATTERY.instruments.length,
+      batteryMinutes: MINDLINK_BATTERY.totalMinutes,
     },
   };
   return cached;
