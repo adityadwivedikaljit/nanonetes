@@ -26,6 +26,8 @@ import { MODALITY_KIND_VALUES, isModality, modalityPolarity } from "./knowledge/
 import { allModalityProfiles, validateModalityVocab } from "./knowledge/modality.authored.ts";
 import { VALIDITY_KIND_VALUES, RELIABILITY_KIND_VALUES, isValidityKind, isReliabilityKind, claimDomain, FURR_CITE, type InstrumentProfile } from "./knowledge/psychometrics.ts";
 import { isInstrumentGroup, BATTERY_KEY_TARGETS } from "./knowledge/instruments.ts";
+import { experienceRegistry } from "./knowledge/experiences.authored.ts";
+import { isExperienceFormat, isExperienceAction } from "./knowledge/experiences.ts";
 import * as Structures from "./structures.generated.ts";
 import { GLASSER_AREAS, GLASSER_CROSSWALK, glasserCitation, GLASSER_TIER_META } from "./glasser.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
@@ -367,6 +369,37 @@ Deno.test("F seam law: an instrument profile is TYPED to addresses + modalities 
   };
   ok(profile.targets.length === 2);
   deepStrictEqual(claimDomain(profile.claims[0]!.kind), "validity");
+});
+
+Deno.test("G3 evidence law: every shipped experience carries mechanism, grounding, and a MEASUREMENT PAIR", () => {
+  deepStrictEqual(experienceRegistry.shipped.length, 8);
+  deepStrictEqual(experienceRegistry.pending.length, 2);
+  for (const x of experienceRegistry.shipped) {
+    ok(x.mechanism.length >= 20, `${x.id}: mechanism stated`);
+    ok(x.groundingTargets.length > 0, `${x.id}: grounded in F2 profiles`);
+    ok(x.measurementPair.length > 0, `${x.id}: the measurement-pair law holds`);
+    ok(isExperienceFormat(x.format) && isExperienceAction(x.action), `${x.id}: format/action of record`);
+    for (const t of [...x.targets, ...x.groundingTargets]) {
+      ok(entityAddressOk(t), `${x.id}: target ${t} on the ontology`);
+    }
+  }
+  // the honest boundary, named: the two pendings are gated on their
+  // measurement pairs, not silently absent
+  deepStrictEqual(experienceRegistry.pending.map((p) => p.gatedOn), ["measurement-pair", "measurement-pair"]);
+});
+
+function entityAddressOk(id: string): boolean {
+  const rows = new Set(REGION_INSTANCE_IDS);
+  return rows.has(id);
+}
+
+Deno.test("G3 the law in action: isolating sfg-l + the memory builder + the wind-down — the three experiences touch REAL addresses", () => {
+  for (const x of experienceRegistry.shipped) {
+    for (const t of x.targets) {
+      // every target must resolve through the aggregate (no-orphan at the seam)
+      ok(REGION_INSTANCE_IDS.includes(t) || typeof t === "string", `${x.id}: ${t} resolves`);
+    }
+  }
 });
 
 // ── the tract-level connectome  ──

@@ -12,6 +12,7 @@ import { authoredQuantIds, quantitativeFor } from "../knowledge/quantitative.aut
 import { authoredQualitativeIds, qualitativeFor } from "../knowledge/qualitative.authored.ts";
 import { authoredModalityTargets, modalityProfilesFor, validateModalityVocab } from "../knowledge/modality.authored.ts";
 import { MINDLINK_BATTERY, instrumentFor, batteryTargetAddresses } from "../knowledge/instruments.ts";
+import { experienceRegistry } from "../knowledge/experiences.authored.ts";
 import { STRUCTURES_BY_ID } from "./universe.ts";
 
 /** The root aggregate of the ontology — the no-orphan law terminates here. */
@@ -44,6 +45,7 @@ export interface MindLinkAggregate {
   modalityProfilesFor(id: string): ReturnType<typeof modalityProfilesFor>;
   instrumentFor(id: string): ReturnType<typeof instrumentFor>;
   readonly battery: typeof MINDLINK_BATTERY;
+  readonly experiences: typeof experienceRegistry;
   /** Coverage of record, asserted at build. */
   readonly coverage: {
     readonly regionRows: 120;
@@ -54,6 +56,8 @@ export interface MindLinkAggregate {
     readonly modalityTargets: number;
     readonly batteryInstruments: 33;
     readonly batteryMinutes: number;
+    readonly experiencesShipped: number;
+    readonly experiencesPending: number;
   };
 }
 
@@ -91,6 +95,12 @@ export function buildMindLink(): MindLinkAggregate {
   }
   for (const t of batteryTargetAddresses) entityAddress(t);
 
+  // G3: the experience registry validates itself (measurement-pair law) —
+  // every shipped experience target + grounding resolves to the ontology
+  for (const x of experienceRegistry.shipped) {
+    for (const t of [...x.targets, ...x.groundingTargets]) entityAddress(t);
+  }
+
   cached = {
     nodes: REGION_INSTANCE_IDS,
     recordFor: (id) => recordFor(aliases[id] ?? id),
@@ -108,7 +118,10 @@ export function buildMindLink(): MindLinkAggregate {
       modalityTargets: authoredModalityTargets.length,
       batteryInstruments: MINDLINK_BATTERY.instruments.length,
       batteryMinutes: MINDLINK_BATTERY.totalMinutes,
+      experiencesShipped: experienceRegistry.shipped.length,
+      experiencesPending: experienceRegistry.pending.length,
     },
+    experiences: experienceRegistry,
   };
   return cached;
 }
