@@ -94,7 +94,7 @@ const withCors = (): Middleware<Env> => async (ctx, next) => {
     const preflight = ok
       ? {
           "access-control-allow-origin": ok,
-          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
           "access-control-allow-headers": "authorization, content-type",
           // credentials stay enabled ONLY with an exact allowlisted origin —
           // the admin console holds the view-as session cookie cross-host.

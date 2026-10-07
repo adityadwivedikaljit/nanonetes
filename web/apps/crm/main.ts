@@ -377,7 +377,13 @@ async function sendPatch(id: string): Promise<void> {
     if (outbox.length === 0 && pending.size === 0) pill("saved");
     else if (outbox.length === 0) pill("saving");
     bc && bc.postMessage({ type: "patch", id, patch: p.patch });
-  } catch {
+  } catch (e) {
+    // A 4xx (minus timeouts/limits) is permanent — the server rejected THIS
+    // patch. Re-queueing it would poison the outbox and flip the badge to
+    // "Offline" on every load (the Ld413wi lesson). Network/5xx still queues.
+    const msg = (e as Error).message || "";
+    const m = msg.match(/^HTTP (4\d\d)$/);
+    if (m && m[1] !== "408" && m[1] !== "429") { toast("Change rejected by the server (" + m[1] + ") — not queued."); pill("saved"); return; }
     outbox.push({ id, patch: p.patch });
     store(OUTBOX_KEY, outbox);
     pill("offline", outbox.length);
@@ -390,7 +396,12 @@ async function flushOutbox(): Promise<void> {
   for (const item of batch) {
     try {
       const r = await patchRequest(item.id, item.patch);
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!r.ok) {
+        // same poison-pill guard: permanent 4xx drops the item instead of
+        // retrying it on every load forever
+        if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) continue;
+        throw new Error("HTTP " + r.status);
+      }
     } catch { outbox.push(item); }
   }
   store(OUTBOX_KEY, outbox);
