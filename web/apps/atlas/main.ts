@@ -486,13 +486,6 @@ function partObject3d(r: EnginePart): THREE.Object3D | null {
   return null; // pending — the anchor marker stands in
 }
 
-function setWorldVisible(v: boolean): void {
-  for (const obj of nodeMeshes.values()) obj.visible = v;
-  if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if ((o as THREE.Mesh).isMesh) o.visible = v; });
-  markerRoot.visible = v;
-  for (const p of patchCache.values()) p.visible = false;
-}
-
 /** THE ISOLATION STATE: re-asserted EVERY FRAME while a part is isolated —
     boot-time stragglers (idle callbacks, late fetches) may re-show meshes,
     but the frame loop re-applies the part's solo visibility before each
