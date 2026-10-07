@@ -27,7 +27,7 @@ import { MODALITY_KIND_VALUES, isModality, modalityPolarity } from "./knowledge/
 import { allModalityProfiles, validateModalityVocab } from "./knowledge/modality.authored.ts";
 import { VALIDITY_KIND_VALUES, RELIABILITY_KIND_VALUES, isValidityKind, isReliabilityKind, claimDomain, FURR_CITE, type InstrumentProfile } from "./knowledge/psychometrics.ts";
 import { isInstrumentGroup, BATTERY_KEY_TARGETS } from "./knowledge/instruments.ts";
-import { correlatesFor, ceoSeedCorrelates, uncoveredPairs, seededInstruments, completionCorrelates } from "./knowledge/correlates.authored.ts";
+import { correlatesFor, ceoSeedCorrelates, uncoveredPairs, seededInstruments, matrixCorrelates } from "./knowledge/correlates.authored.ts";
 import { roleVerb, isCorrelateVia } from "./knowledge/correlates.ts";
 import { experienceRegistry } from "./knowledge/experiences.authored.ts";
 import { isExperienceFormat, isExperienceAction } from "./knowledge/experiences.ts";
@@ -446,7 +446,7 @@ Deno.test("G4 credibility law: contested findings are HELD, never inflated", () 
 });
 
 Deno.test("G4 evidence law: every correlate (seed + completion) is via-typed, effect-stated, and lands on the ontology", () => {
-  for (const c of [...ceoSeedCorrelates, ...completionCorrelates]) {
+  for (const c of matrixCorrelates) {
     ok(isCorrelateVia(c.via), `${c.instrument}×${c.target}: via of record`);
     ok(c.observedEffect.length > 20, `${c.instrument}×${c.target}: effect stated`);
     // the ONE universe: anchored rows ∪ the 919 structure ids (lc, ifgop are
@@ -459,12 +459,12 @@ Deno.test("G4 evidence law: every correlate (seed + completion) is via-typed, ef
 Deno.test("G4 THE WORKLIST: the uncovered (instrument × part) pairs are computed, never hidden", () => {
   const uniqueRows = new Set(REGION_INSTANCE_IDS).size;
   const uncovered = uncoveredPairs();
-  // the law: every seeded instrument is graded against every unique row —
-  // coveredKeys (row-addressed correlate keys) + uncovered = 22 × 110 exactly.
-  // (Structure-addressed seed pairs — ifgop, lc — sit outside this anchored-
-  // row partition by design; they grade the 919, not the rows.)
+  // the law: every instrument of record is graded against every unique row —
+  // coveredKeys (row-addressed matrix keys) + uncovered = instruments × 110
+  // exactly. (Structure-addressed pairs — ifgop, lc — sit outside this
+  // anchored-row partition by design; they grade the 919, not the rows.)
   const coveredRowKeys = new Set(
-    ceoSeedCorrelates
+    matrixCorrelates
       .filter((c: { target: string }) => REGION_INSTANCE_IDS.includes(c.target))
       .map((c: { instrument: string; target: string }) => `${c.instrument}×${c.target}`),
   );
@@ -891,7 +891,7 @@ Deno.test("D3 crosswalk: every established pair resolves to an id of record; coa
 Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pair", async () => {
   const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
   const authored = new Set(
-    [...ceoSeedCorrelates, ...completionCorrelates].map((c) => [c.instrument, c.target, c.role, c.via].join("|")),
+    matrixCorrelates.map((c) => [c.instrument, c.target, c.role, c.via].join("|")),
   );
   const emitted = new Set<string>();
   let jsonPairs = 0;
@@ -901,8 +901,8 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
       jsonPairs++;
     }
   }
-  deepStrictEqual(jsonPairs, 526, "the json pair count of record (seed + G5 network + system-membership + task-deactivation laws)");
-  deepStrictEqual(Object.keys(j.parts).length, 38, "the json part count of record");
+  deepStrictEqual(jsonPairs, 911, "the json pair count of record (seed + families + the membership laws)");
+  deepStrictEqual(Object.keys(j.parts).length, 59, "the json part count of record");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });
 
@@ -914,8 +914,8 @@ Deno.test("G7 THE AUDIT: the coverage partition — 29 parts with graded instrum
   const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
   const covered = Object.keys(j.parts);
   for (const id of covered) ok(universe.has(id), `correlate part ${id} is on the ontology (no-orphan)`);
-  deepStrictEqual(covered.length, 38);
-  deepStrictEqual(universe.size - covered.length, 988, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden`);
+  deepStrictEqual(covered.length, 59);
+  deepStrictEqual(universe.size - covered.length, 967, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden`);
 });
 
 Deno.test("G7 THE AUDIT: the experience surface carries the registry exactly, pairs hosted-or-honest", async () => {
@@ -955,8 +955,17 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   deepStrictEqual(full, 3, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
   ok(readiness["ang-l"]!.s >= bar && readiness["ang-l"]!.a >= bar && readiness["ang-l"]!.i >= bar, "ang-l meets 5×3");
   ok(readiness["hi-l"]!.i >= bar && readiness["phg-l"]!.i >= bar, "the DMN/limbic members carry the executive set's deactivation inhibitors");
+  // the family laws: language, motor, visual, auditory and somatosensory
+  // members clear the stimulator + assessor bars (the inhibitor bar stays
+  // the honest frontier — adaptation/masking/deactivation grade where they
+  // canonically exist)
+  ok(readiness["ttg-l"]!.s >= bar && readiness["ttg-l"]!.a >= bar, "the auditory plane carries the family instruments");
+  ok(readiness["ba17-m"]!.s >= bar && readiness["ba17-m"]!.a >= bar, "V1 carries the visual family");
+  ok(readiness["prg-l"]!.s >= bar && readiness["prg-l"]!.a >= bar, "M1 carries the motor family");
+  ok(readiness["pog-l"]!.s >= bar && readiness["pog-l"]!.a >= bar, "S1 carries the somatosensory family");
+  ok(readiness["ifgtr-l"]!.s >= bar && readiness["ifgtr-l"]!.a >= bar, "Broca's triangular region carries the language family");
   // every short cell is short by a COMPUTED count — the gate re-derives the
   // worklist size so the frontier stays exact as laws grow
   const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
-  deepStrictEqual(shortCells.length, 35, "the named shortfall list (38 covered − 3 full)");
+  deepStrictEqual(shortCells.length, 56, "the named shortfall list (59 covered − 3 full)");
 });

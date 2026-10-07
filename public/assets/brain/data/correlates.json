@@ -1,6 +1,6 @@
 {
  "generated": "gen-correlates-index.ts (G6)",
- "pairs": 526,
+ "pairs": 911,
  "parts": {
   "fp-m": [
    {
@@ -466,6 +466,846 @@
     "hosted": null
    }
   ],
+  "ifgop-l": [
+   {
+    "instrument": "picture-naming",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Confrontation naming drives Broca's opercular region through articulatory planning.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Phonological judgment engages the opercular phonological-output region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ifgtr-l": [
+   {
+    "instrument": "verb-generation",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Producing verbs to noun cues — the canonical frontal-language activation, replicated across imaging generations.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "Frontal language activation reads directly under imaging — the classic presurgical language-mapping contrast.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Deciding meaning (abstract/concrete) engages inferior frontal semantic control.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Frontal decision load in lexical judgment.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Phonemic fluency is the classic frontal engagement — lesion and imaging literatures converge.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Frontal engagement tracks sentence-level working memory and reanalysis.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression: repeated words elicit REDUCED frontal-language response — the canonical priming physiology.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "prg-l": [
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "Contralateral primary motor cortex reads directly under imaging during finger response.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Selecting among alternatives adds premotor recruitment beyond simple response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Primary motor engagement grows with sequence practice.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "M1 reads graded force output under imaging.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "prg-r": [
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "pcl-m": [
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Medial sensorimotor cortex co-activates with the response hand.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Medial sensorimotor cortex reads bimanual control.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Medial S1 representation reads leg-region stimulation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "joint-position-match",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Proprioceptive matching engages medial S1 and its parietal loop.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "two-point-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "two-point-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "texture-roughness",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "texture-roughness",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "joint-position-match",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
   "sma-m": [
    {
     "instrument": "flanker",
@@ -534,6 +1374,126 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Pre-SMA error correction on direction errors.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Releasing a prepared movement engages the supplementary motor complex.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The SMA complex reads response-selection load.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Sequence learning is the SMA's defining engagement — the canonical motor-learning finding.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Imagined movement engages the SMA without peripheral output — the imagery literature's most replicated site.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Coordinating both hands is the SMA's signature demand — medial motor recruitment.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
    }
@@ -780,6 +1740,116 @@
     "credibility": "highly-credible",
     "via": "delivery",
     "observedEffect": "Primary somatosensory cortex encodes the pain's sensory-discriminative dimension.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Cutaneous vibration drives contralateral S1 — the textbook somatosensory activation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "two-point-discrimination",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Acuity judgment engages S1's fingertip representation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "texture-roughness",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "S1 postcentral engagement during haptic exploration.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "joint-position-match",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Postcentral reads under proprioceptive judgment.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Sustained vibration REDUCES S1 response — the canonical somatosensory adaptation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "two-point-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "texture-roughness",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "joint-position-match",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
    }
@@ -1292,6 +2362,36 @@
     "hosted": null
    },
    {
+    "instrument": "verb-generation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The semantic arm of the language lattice co-activates during meaning retrieval.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The angular gyrus of the semantic arm reads under semantic decision.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Search through phonological-semantic space co-activates the angular semantic arm.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
     "instrument": "stroop",
     "role": "stimulator",
     "tier": "secondary",
@@ -1538,6 +2638,156 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
    },
@@ -1730,6 +2980,308 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "stg-l": [
+   {
+    "instrument": "picture-naming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Superior temporal word-form engagement during naming.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "Superior temporal cortex reads speech-sound structure directly.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pitch-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Superior temporal pitch-complex engagement beyond primary fields.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stream-segregation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Auditory scene analysis engages superior temporal streams.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phoneme-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Phonetic categories engage superior temporal speech cortex.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pitch-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stream-segregation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phoneme-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "melody-deviant",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "melody-deviant",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sound-localization",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sound-localization",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
    }
@@ -2010,6 +3562,500 @@
     "hosted": null
    }
   ],
+  "ttg-l": [
+   {
+    "instrument": "picture-naming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Heschl-plane neighbors co-activate in auditory-phonological output monitoring.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Phonological code access reads at the auditory-language cortex.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Passive speech perception drives the transverse temporal plane — the auditory-language cortex of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pitch-discrimination",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Pitch processing drives Heschl's gyri and the transverse plane — the auditory cortex of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stream-segregation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Primary-plane engagement in stream formation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phoneme-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Primary-plane reads under phonetic contrast.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "melody-deviant",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The mismatch negativity generator: deviant tones drive superior temporal response automatically.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sound-localization",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Spatial-stream processing reads at the transverse plane.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Forward masking SUPPRESSES auditory-cortex response to the masked tone — the canonical auditory suppressive phenomenon.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pitch-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stream-segregation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phoneme-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "melody-deviant",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sound-localization",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "pte-l": [
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Planum temporale co-activates in auditory-semantic access.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Planum temporale reads during syntactic-semantic integration.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
   "fug-l": [
    {
     "instrument": "facial-emotion",
@@ -2018,6 +4064,16 @@
     "credibility": "highly-credible",
     "via": "delivery",
     "observedEffect": "The fusiform face area drives structural face encoding.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "The fusiform face area — Kanwisher's canonical FFA paradigm: faces drive fusiform more than any matched category.",
     "flagged": null,
     "hosted": null
    }
@@ -2594,6 +4650,858 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ocp-m": [
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "cun-m": [
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Superior retinotopic cortex (cuneus) engages with full-field stimulation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "lgg-m": [
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Lingual (ventral retinotopic) cortex reads the lower-field stimulation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "sog-l": [
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Conjunction search drives superior parietal orienting of attention.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Shepard–Metzler rotation is the canonical superior-parietal engagement — response time grows with angle.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "mog-l": [
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Middle occipital engagement in motion integration.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Occipital engagement tracks search displays.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Occipital engagement tracks rotated imagery.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "iog-l": [
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Lateral occipito-temporal motion-complex territory reads random-dot motion.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Occipital face-patch territory co-activates with the fusiform response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
    }
@@ -3430,6 +6338,250 @@
     "hosted": null
    }
   ],
+  "ba4-r": [
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba6-l": [
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Lateral premotor cortex reads action selection under imaging.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Premotor engagement tracks sequence-specific learning.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Visuomotor force control recruits lateral premotor circuits.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motor-imagery",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
   "ba8-l": [
    {
     "instrument": "ravens",
@@ -4084,6 +7236,746 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba1-r": [
+   {
+    "instrument": "two-point-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Right-hemisphere S1 (BA1) reads the measured hand's representation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "texture-roughness",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Roughness exploration engages area-1 texture channels.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Adaptation suppresses the right-hemisphere S1 representation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "two-point-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "texture-roughness",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "joint-position-match",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "joint-position-match",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba17-m": [
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "The reversing checkerboard is THE canonical V1 stimulus — the field's calibration activation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Contrast-varying gratings drive V1 in the field's foundational response function.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "V1 feeds the motion stream — early activation under RDK stimulation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI adaptation: prolonged grating exposure REDUCES V1 response — the canonical suppressive psychophysics.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba18-m": [
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "Early extrastriate cortex reads retinotopic stimulation directly.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Adaptation suppresses early extrastriate response to the adapted orientation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "checkerboard-reversal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "visual-search",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grating-adaptation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba22-l": [
+   {
+    "instrument": "verb-generation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Posterior temporal engagement during lexical retrieval — Wernicke's territory co-activates with frontal production.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Posterior temporal lexical access reads under word/nonword decision.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Comprehending sentences drives Wernicke's territory — the comprehension pole of the lattice.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Posterior temporal word-form processing under passive listening.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression of posterior-temporal word-form response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "verb-generation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phonemic-fluency",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba41-l": [
+   {
+    "instrument": "pitch-discrimination",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "Primary auditory cortex (BA41) reads tonal stimulation directly.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "melody-deviant",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Primary fields engage in automatic deviance detection.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Masker-induced suppression of primary-field response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pitch-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stream-segregation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stream-segregation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phoneme-discrimination",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "phoneme-discrimination",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "melody-deviant",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sound-localization",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sound-localization",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "forward-masking",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
    }

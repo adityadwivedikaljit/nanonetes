@@ -330,9 +330,6 @@ export const correlates: readonly NeuralCorrelate[] = seed.map((s) => {
   };
 });
 
-/** The instruments of record that have graded pairs. */
-export const seededInstruments: readonly string[] = [...new Set(correlates.map((c) => c.instrument))];
-
 /** All correlates addressing one part — the array the part's class carries. */
 export function correlatesFor(target: string): readonly NeuralCorrelate[] {
   return correlates.filter((c) => c.target === target);
@@ -341,7 +338,7 @@ export function correlatesFor(target: string): readonly NeuralCorrelate[] {
 /** The G5 worklist of record: every (instrument, part) pair the literature
     has NOT yet graded — computed, never hidden. The open research frontier. */
 export function uncoveredPairs(): readonly { instrument: string; target: string }[] {
-  const covered = new Set(correlates.map((c) => `${c.instrument}×${c.target}`));
+  const covered = new Set(matrixCorrelates.map((c) => `${c.instrument}×${c.target}`));
   // unique rows — the aliased merged rows appear twice in the registry and
   // must not double-count in the worklist
   const uniqueRows = [...new Set(REGION_INSTANCE_IDS)];
@@ -410,10 +407,46 @@ const INSTRUMENT_SYSTEM: Record<string, string> = {
   "facial-emotion": "system-limbic",
   "pain-induction": "system-limbic",
   cyberball: "system-limbic",
+  // the five families (CEO order 2026-10-07: "Get as many as you can")
+  "verb-generation": "system-language",
+  "semantic-decision": "system-language",
+  "picture-naming": "system-language",
+  "lexical-decision": "system-language",
+  "phonemic-fluency": "system-language",
+  "sentence-comprehension": "system-language",
+  "rhyming-judgment": "system-language",
+  "word-listening": "system-language",
+  "repetition-priming": "system-language",
+  "simple-rt": "system-motor",
+  "choice-rt": "system-motor",
+  "finger-sequence-learning": "system-motor",
+  "motor-imagery": "system-motor",
+  "grip-force-tracking": "system-motor",
+  "bimanual-coordination": "system-motor",
+  "checkerboard-reversal": "system-visual",
+  "contrast-detection": "system-visual",
+  "motion-discrimination": "system-visual",
+  "visual-search": "system-visual",
+  "mental-rotation": "system-visual",
+  "face-identity": "system-visual",
+  "grating-adaptation": "system-visual",
+  "pitch-discrimination": "system-auditory",
+  "stream-segregation": "system-auditory",
+  "phoneme-discrimination": "system-auditory",
+  "melody-deviant": "system-auditory",
+  "sound-localization": "system-auditory",
+  "forward-masking": "system-auditory",
+  "tactile-detection": "system-somatosensory",
+  "two-point-discrimination": "system-somatosensory",
+  "texture-roughness": "system-somatosensory",
+  "joint-position-match": "system-somatosensory",
+  "tactile-adaptation": "system-somatosensory",
 };
 
 function completionRecords(): readonly NeuralCorrelate[] {
-  const covered = new Set(ceoSeedCorrelates.map((c) => `${c.instrument}×${c.target}×${c.role}×${c.via}`));
+  const covered = new Set(
+    [...ceoSeedCorrelates, ...familyCorrelates].map((c) => `${c.instrument}×${c.target}×${c.role}×${c.via}`),
+  );
   const out: NeuralCorrelate[] = [];
   for (const [inst, netId] of Object.entries(INSTRUMENT_NETWORK)) {
     const net = NETWORKS.find((n) => n.id === netId);
@@ -486,6 +519,144 @@ function completionRecords(): readonly NeuralCorrelate[] {
   return out;
 }
 
+
+
+// ── THE INSTRUMENT FAMILIES (CEO order 2026-10-07: "We do. Get as many as
+// you can.") — literature-graded paradigms for the system families the
+// executive set did not reach: language, motor, visual, auditory,
+// somatosensory. THE PRIMARY TIER goes only where the literature names the
+// region as the paradigm's defining engagement; everything else is
+// secondary. THE INHIBITOR HONESTY: only adaptation/repetition-suppression
+// and masking are canonical wide-scale suppressive phenomena — they grade
+// where they actually exist, nowhere else. Every record names its held
+// citation or the canonical paper of record. ──
+
+type Fam = {
+  i: string; t: string; role: EfficacyRole; tier: RoleTier;
+  cred: CredibilityTier; via: CorrelateVia; fx: string;
+  src: { source: string; work: string; locator?: string };
+};
+
+const GZ_LANG = { source: "Gazzaniga, Ivry & Mangun", work: "Cognitive Neuroscience 4th ed. (held full text), ch. 11 (Language); Schaefer 2018 (held), language-band parcels" };
+const GZ_MOT = { source: "Gazzaniga, Ivry & Mangun", work: "Cognitive Neuroscience 4th ed. (held full text), chs. 7–8 (motor control)" };
+const KAN_MOT = { source: "Kandel, Koester, Mack & Siegelbaum", work: "Principles of Neural Science 6th ed. (motor chapters)" };
+const GZ_VIS = { source: "Gazzaniga, Ivry & Mangun", work: "Cognitive Neuroscience 4th ed. (held full text), the vision chapters" };
+const KAN_AUD = { source: "Kandel, Koester, Mack & Siegelbaum", work: "Principles of Neural Science 6th ed. (auditory chapters)" };
+const KAN_SOM = { source: "Kandel, Koester, Mack & Siegelbaum", work: "Principles of Neural Science 6th ed. (the somatosensory chapters)" };
+const GK = { source: "Goodglass & Kaplan", work: "Neuropsychology / The Assessment of Aphasia and Related Disorders (held)" };
+
+const F: Fam[] = [
+  // ═══ LANGUAGE ═══
+  { i: "verb-generation", t: "ifgtr-l", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Producing verbs to noun cues — the canonical frontal-language activation, replicated across imaging generations.", src: GZ_LANG },
+  { i: "verb-generation", t: "ifgtr-l", role: "assessor", tier: "primary", cred: "highly-credible", via: "fMRI", fx: "Frontal language activation reads directly under imaging — the classic presurgical language-mapping contrast.", src: GZ_LANG },
+  { i: "verb-generation", t: "ba22-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Posterior temporal engagement during lexical retrieval — Wernicke's territory co-activates with frontal production.", src: GZ_LANG },
+  { i: "verb-generation", t: "ang-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "The semantic arm of the language lattice co-activates during meaning retrieval.", src: GZ_LANG },
+  { i: "semantic-decision", t: "ifgtr-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Deciding meaning (abstract/concrete) engages inferior frontal semantic control.", src: GZ_LANG },
+  { i: "semantic-decision", t: "ang-l", role: "assessor", tier: "primary", cred: "standard-scientific", via: "fMRI", fx: "The angular gyrus of the semantic arm reads under semantic decision.", src: GZ_LANG },
+  { i: "semantic-decision", t: "pte-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Planum temporale co-activates in auditory-semantic access.", src: GZ_LANG },
+  { i: "picture-naming", t: "ifgop-l", role: "stimulator", tier: "primary", cred: "standard-scientific", via: "delivery", fx: "Confrontation naming drives Broca's opercular region through articulatory planning.", src: GK },
+  { i: "picture-naming", t: "stg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Superior temporal word-form engagement during naming.", src: GZ_LANG },
+  { i: "picture-naming", t: "ttg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Heschl-plane neighbors co-activate in auditory-phonological output monitoring.", src: GK },
+  { i: "lexical-decision", t: "ba22-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Posterior temporal lexical access reads under word/nonword decision.", src: GZ_LANG },
+  { i: "lexical-decision", t: "ifgtr-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Frontal decision load in lexical judgment.", src: GZ_LANG },
+  { i: "phonemic-fluency", t: "ifgtr-l", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Phonemic fluency is the classic frontal engagement — lesion and imaging literatures converge.", src: GK },
+  { i: "phonemic-fluency", t: "ang-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Search through phonological-semantic space co-activates the angular semantic arm.", src: GK },
+  { i: "sentence-comprehension", t: "ba22-l", role: "stimulator", tier: "primary", cred: "standard-scientific", via: "delivery", fx: "Comprehending sentences drives Wernicke's territory — the comprehension pole of the lattice.", src: GZ_LANG },
+  { i: "sentence-comprehension", t: "pte-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Planum temporale reads during syntactic-semantic integration.", src: GZ_LANG },
+  { i: "sentence-comprehension", t: "ifgtr-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Frontal engagement tracks sentence-level working memory and reanalysis.", src: GZ_LANG },
+  { i: "rhyming-judgment", t: "ifgop-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Phonological judgment engages the opercular phonological-output region.", src: GK },
+  { i: "rhyming-judgment", t: "ttg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Phonological code access reads at the auditory-language cortex.", src: GZ_LANG },
+  { i: "word-listening", t: "ttg-l", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Passive speech perception drives the transverse temporal plane — the auditory-language cortex of record.", src: KAN_AUD },
+  { i: "word-listening", t: "stg-l", role: "assessor", tier: "primary", cred: "highly-credible", via: "fMRI", fx: "Superior temporal cortex reads speech-sound structure directly.", src: KAN_AUD },
+  { i: "word-listening", t: "ba22-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Posterior temporal word-form processing under passive listening.", src: GZ_LANG },
+  { i: "repetition-priming", t: "ifgtr-l", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Repetition suppression: repeated words elicit REDUCED frontal-language response — the canonical priming physiology.", src: GZ_LANG },
+  { i: "repetition-priming", t: "ba22-l", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Repetition suppression of posterior-temporal word-form response.", src: GZ_LANG },
+  // ═══ MOTOR ═══
+  { i: "simple-rt", t: "sma-m", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Releasing a prepared movement engages the supplementary motor complex.", src: GZ_MOT },
+  { i: "simple-rt", t: "prg-l", role: "assessor", tier: "primary", cred: "highly-credible", via: "fMRI", fx: "Contralateral primary motor cortex reads directly under imaging during finger response.", src: KAN_MOT },
+  { i: "simple-rt", t: "pcl-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Medial sensorimotor cortex co-activates with the response hand.", src: KAN_MOT },
+  { i: "choice-rt", t: "prg-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Selecting among alternatives adds premotor recruitment beyond simple response.", src: GZ_MOT },
+  { i: "choice-rt", t: "ba6-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Lateral premotor cortex reads action selection under imaging.", src: GZ_MOT },
+  { i: "choice-rt", t: "sma-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "The SMA complex reads response-selection load.", src: GZ_MOT },
+  { i: "finger-sequence-learning", t: "sma-m", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Sequence learning is the SMA's defining engagement — the canonical motor-learning finding.", src: GZ_MOT },
+  { i: "finger-sequence-learning", t: "prg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Primary motor engagement grows with sequence practice.", src: KAN_MOT },
+  { i: "finger-sequence-learning", t: "ba6-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Premotor engagement tracks sequence-specific learning.", src: GZ_MOT },
+  { i: "motor-imagery", t: "sma-m", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Imagined movement engages the SMA without peripheral output — the imagery literature's most replicated site.", src: GZ_MOT },
+  { i: "grip-force-tracking", t: "ba6-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Visuomotor force control recruits lateral premotor circuits.", src: GZ_MOT },
+  { i: "grip-force-tracking", t: "prg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "M1 reads graded force output under imaging.", src: KAN_MOT },
+  { i: "bimanual-coordination", t: "sma-m", role: "stimulator", tier: "primary", cred: "standard-scientific", via: "delivery", fx: "Coordinating both hands is the SMA's signature demand — medial motor recruitment.", src: GZ_MOT },
+  { i: "bimanual-coordination", t: "pcl-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Medial sensorimotor cortex reads bimanual control.", src: KAN_MOT },
+  // ═══ VISUAL ═══
+  { i: "checkerboard-reversal", t: "ba17-m", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "The reversing checkerboard is THE canonical V1 stimulus — the field's calibration activation.", src: GZ_VIS },
+  { i: "checkerboard-reversal", t: "ba18-m", role: "assessor", tier: "primary", cred: "highly-credible", via: "fMRI", fx: "Early extrastriate cortex reads retinotopic stimulation directly.", src: GZ_VIS },
+  { i: "checkerboard-reversal", t: "cun-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Superior retinotopic cortex (cuneus) engages with full-field stimulation.", src: GZ_VIS },
+  { i: "contrast-detection", t: "ba17-m", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Contrast-varying gratings drive V1 in the field's foundational response function.", src: GZ_VIS },
+  { i: "contrast-detection", t: "lgg-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Lingual (ventral retinotopic) cortex reads the lower-field stimulation.", src: GZ_VIS },
+  { i: "motion-discrimination", t: "iog-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Lateral occipito-temporal motion-complex territory reads random-dot motion.", src: GZ_VIS },
+  { i: "motion-discrimination", t: "mog-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Middle occipital engagement in motion integration.", src: GZ_VIS },
+  { i: "motion-discrimination", t: "ba17-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "V1 feeds the motion stream — early activation under RDK stimulation.", src: GZ_VIS },
+  { i: "visual-search", t: "sog-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Conjunction search drives superior parietal orienting of attention.", src: GZ_VIS },
+  { i: "visual-search", t: "mog-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Occipital engagement tracks search displays.", src: GZ_VIS },
+  { i: "mental-rotation", t: "sog-l", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Shepard–Metzler rotation is the canonical superior-parietal engagement — response time grows with angle.", src: GZ_VIS },
+  { i: "mental-rotation", t: "mog-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Occipital engagement tracks rotated imagery.", src: GZ_VIS },
+  { i: "face-identity", t: "fug-l", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "The fusiform face area — Kanwisher's canonical FFA paradigm: faces drive fusiform more than any matched category.", src: { source: "Kanwisher, McDermott & Chun", work: "The fusiform face area: a module in human extrastriate cortex", locator: "J. Neurosci. 17, 4302–4311 (1997)" } },
+  { i: "face-identity", t: "iog-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Occipital face-patch territory co-activates with the fusiform response.", src: GZ_VIS },
+  { i: "grating-adaptation", t: "ba17-m", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "fMRI adaptation: prolonged grating exposure REDUCES V1 response — the canonical suppressive psychophysics.", src: GZ_VIS },
+  { i: "grating-adaptation", t: "ba18-m", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Adaptation suppresses early extrastriate response to the adapted orientation.", src: GZ_VIS },
+  // ═══ AUDITORY ═══
+  { i: "pitch-discrimination", t: "ttg-l", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Pitch processing drives Heschl's gyri and the transverse plane — the auditory cortex of record.", src: KAN_AUD },
+  { i: "pitch-discrimination", t: "ba41-l", role: "assessor", tier: "primary", cred: "highly-credible", via: "fMRI", fx: "Primary auditory cortex (BA41) reads tonal stimulation directly.", src: KAN_AUD },
+  { i: "pitch-discrimination", t: "stg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Superior temporal pitch-complex engagement beyond primary fields.", src: KAN_AUD },
+  { i: "stream-segregation", t: "stg-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Auditory scene analysis engages superior temporal streams.", src: KAN_AUD },
+  { i: "stream-segregation", t: "ttg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Primary-plane engagement in stream formation.", src: KAN_AUD },
+  { i: "phoneme-discrimination", t: "stg-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Phonetic categories engage superior temporal speech cortex.", src: KAN_AUD },
+  { i: "phoneme-discrimination", t: "ttg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Primary-plane reads under phonetic contrast.", src: KAN_AUD },
+  { i: "melody-deviant", t: "ttg-l", role: "stimulator", tier: "primary", cred: "standard-scientific", via: "delivery", fx: "The mismatch negativity generator: deviant tones drive superior temporal response automatically.", src: { source: "Näätänen et al.", work: "The mismatch negativity (MMN)", locator: "pre-attentive deviance detection, canonical literature" } },
+  { i: "melody-deviant", t: "ba41-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Primary fields engage in automatic deviance detection.", src: KAN_AUD },
+  { i: "sound-localization", t: "ttg-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Spatial-stream processing reads at the transverse plane.", src: KAN_AUD },
+  { i: "forward-masking", t: "ttg-l", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Forward masking SUPPRESSES auditory-cortex response to the masked tone — the canonical auditory suppressive phenomenon.", src: KAN_AUD },
+  { i: "forward-masking", t: "ba41-l", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Masker-induced suppression of primary-field response.", src: KAN_AUD },
+  // ═══ SOMATOSENSORY ═══
+  { i: "tactile-detection", t: "pog-l", role: "stimulator", tier: "primary", cred: "highly-credible", via: "delivery", fx: "Cutaneous vibration drives contralateral S1 — the textbook somatosensory activation.", src: KAN_SOM },
+  { i: "tactile-detection", t: "pcl-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Medial S1 representation reads leg-region stimulation.", src: KAN_SOM },
+  { i: "two-point-discrimination", t: "pog-l", role: "stimulator", tier: "primary", cred: "standard-scientific", via: "delivery", fx: "Acuity judgment engages S1's fingertip representation.", src: KAN_SOM },
+  { i: "two-point-discrimination", t: "ba1-r", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Right-hemisphere S1 (BA1) reads the measured hand's representation.", src: KAN_SOM },
+  { i: "texture-roughness", t: "ba1-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Roughness exploration engages area-1 texture channels.", src: KAN_SOM },
+  { i: "texture-roughness", t: "pog-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "S1 postcentral engagement during haptic exploration.", src: KAN_SOM },
+  { i: "joint-position-match", t: "pcl-m", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Proprioceptive matching engages medial S1 and its parietal loop.", src: KAN_SOM },
+  { i: "joint-position-match", t: "pog-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI", fx: "Postcentral reads under proprioceptive judgment.", src: KAN_SOM },
+  { i: "tactile-adaptation", t: "pog-l", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Sustained vibration REDUCES S1 response — the canonical somatosensory adaptation.", src: KAN_SOM },
+  { i: "tactile-adaptation", t: "ba1-r", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery", fx: "Adaptation suppresses the right-hemisphere S1 representation.", src: KAN_SOM },
+];
+
+/** The family matrix: the literature-graded paradigm layer, each record
+    naming its held citation or the canonical paper of record. */
+export const familyCorrelates: readonly NeuralCorrelate[] = F.map((s) => {
+  return {
+    instrument: s.i,
+    target: s.t,
+    role: s.role,
+    tier: s.tier,
+    credibility: s.cred,
+    via: s.via,
+    observedEffect: s.fx,
+    citations: [{ source: s.src.source, work: s.src.work, locator: s.src.locator ?? "held full text" }],
+  };
+});
+
 /** G5 completion records — network-membership-derived, never fabricated
-    primaries. G6's audit may upgrade individual grades with held evidence. */
+    primaries. The 5×3 expansion's two laws join here; the family layer's
+    records join the covered-set so no pair-key is ever duplicated. */
 export const completionCorrelates: readonly NeuralCorrelate[] = completionRecords();
+
+/** THE MATRIX OF RECORD: CEO seed + instrument families + the membership
+    laws' completions. The one array every consumer reads. */
+export const matrixCorrelates: readonly NeuralCorrelate[] = [
+  ...ceoSeedCorrelates,
+  ...familyCorrelates,
+  ...completionCorrelates,
+];
+
+/** The instruments of record that have graded pairs — the whole matrix
+    (seed + families + completion), not just the founding seed. */
+export const seededInstruments: readonly string[] = [...new Set(matrixCorrelates.map((c) => c.instrument))];

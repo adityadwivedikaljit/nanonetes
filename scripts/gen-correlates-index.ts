@@ -4,11 +4,11 @@
 // from the correlate matrix of record (G4 CEO seed + G5 network completion).
 //
 // Run: deno run --allow-read --allow-write scripts/gen-correlates-index.ts
-import { ceoSeedCorrelates, completionCorrelates } from "../packages/mindlink/knowledge/correlates.authored.ts";
+import { matrixCorrelates } from "../packages/mindlink/knowledge/correlates.authored.ts";
 import { REGION_INSTANCE_IDS } from "../packages/mindlink/regions/generated.ts";
 import { STRUCTURES_BY_ID } from "../packages/mindlink/core/universe.ts";
 
-const allCorrelates = [...ceoSeedCorrelates, ...completionCorrelates];
+const allCorrelates = matrixCorrelates;
 
 // THE G7 AUDIT FIX: the index universe is the FULL ontology — anchored region
 // rows AND the structure index. The G6 emission iterated region rows only,
@@ -29,6 +29,7 @@ const HOSTED: Record<string, string> = {
   nback: "nback",
   igt: "igt",
   taskswitching: "switching",
+  "simple-rt": "rt",
 };
 
 const index: Record<string, unknown> = {};
