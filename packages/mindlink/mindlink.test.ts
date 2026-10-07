@@ -22,6 +22,9 @@ import { buildMindLink, entityAddress, BRAIN_ROOT, type EntityAddress } from "./
 import { QUALITATIVE_KINDS, isQualitativeKind } from "./knowledge/qualitative.ts";
 import { SEX_VALUES, SPECIES_VALUES, OSCILLATION_BANDS, isOscillationBand, isSex, isSpecies } from "./knowledge/quantitative.ts";
 import { CONNECTION_MODALITIES, CONNECTION_MODALITY_VALUES, isConnectionModality } from "./knowledge/connectivity.ts";
+import { MODALITY_KIND_VALUES, isModality, modalityPolarity } from "./knowledge/modality.ts";
+import { allModalityProfiles, validateModalityVocab } from "./knowledge/modality.authored.ts";
+import { VALIDITY_KIND_VALUES, RELIABILITY_KIND_VALUES, isValidityKind, isReliabilityKind, claimDomain, FURR_CITE, type InstrumentProfile } from "./knowledge/psychometrics.ts";
 import * as Structures from "./structures.generated.ts";
 import { GLASSER_AREAS, GLASSER_CROSSWALK, glasserCitation, GLASSER_TIER_META } from "./glasser.generated.ts";
 import { structuresGyriTemporoOccipitalLimbic } from "./knowledge/structures/gyri-temporo-occipital-limbic.ts";
@@ -243,6 +246,88 @@ Deno.test("pending law: 120 rows, all resolve — 109 by record, 11 entity-serve
   deepStrictEqual(served, ["amg-r","cd-r","cl-r","dt-r","egp-r","hi-r","ins-r","pu-r","rn-r","sn-r","th-r"]);
 });
 
+
+// ── Phase F: THE MEASURED BRAIN (F1 vocabulary · F2 region mapping · F3 networks + Furr) ──
+Deno.test("F1 vocabulary law: the modality kinds are a CLOSED map with guards and polarity", () => {
+  deepStrictEqual(MODALITY_KIND_VALUES.length, 7);
+  for (const k of MODALITY_KIND_VALUES) ok(isModality(k));
+  ok(!isModality("beam"));
+  // the assertNever switch of record, exercised across the whole vocabulary
+  deepStrictEqual(modalityPolarity("measure"), "observational");
+  deepStrictEqual(modalityPolarity("stimulate"), "excitatory");
+  deepStrictEqual(modalityPolarity("increase"), "excitatory");
+  deepStrictEqual(modalityPolarity("production"), "excitatory");
+  deepStrictEqual(modalityPolarity("flow"), "excitatory");
+  deepStrictEqual(modalityPolarity("inhibit"), "inhibitory");
+  deepStrictEqual(modalityPolarity("decrease"), "inhibitory");
+});
+
+Deno.test("F2 evidence law: every modality profile is cited, species-labeled, and lands on the ontology", () => {
+  validateModalityVocab();
+  ok(allModalityProfiles.length >= 130, `profiles of record: ${allModalityProfiles.length}`);
+  for (const p of allModalityProfiles) {
+    ok(p.citations.length > 0, `${p.target}/${p.kind}: the citation law binds modalities`);
+    ok(p.effect.length > 20, `${p.target}/${p.kind}: the effect is stated`);
+    ok(["human", "rodent", "comparative", "human+rodent"].includes(p.species), `${p.target}/${p.kind}: species law`);
+  }
+});
+
+Deno.test("F2 coverage law: MEASURE is universal over the anchored rows — 120/120", () => {
+  const ml = buildMindLink();
+  let measured = 0;
+  for (const id of REGION_INSTANCE_IDS) {
+    const canonical = (ROW_ALIASES as Record<string, string>)[id] ?? id;
+    const profiles = ml.modalityProfilesFor(canonical);
+    ok(profiles.some((p: { kind: string }) => p.kind === "measure"), `${id}: measure is universal`);
+    if (profiles.some((p: { kind: string }) => p.kind === "measure")) measured++;
+  }
+  deepStrictEqual(measured, REGION_INSTANCE_IDS.length);
+});
+
+Deno.test("F2 active law: active modalities are EVIDENCE-GATED — the chemically-known systems carry them", () => {
+  const ml = buildMindLink();
+  // the neuromodulator map of record (Cambridge Fig. 5.2.5) — production profiles
+  for (const id of ["vta", "lc", "dr", "tmc", "ms", "ep"]) {
+    const profiles = ml.modalityProfilesFor(id);
+    ok(profiles.some((p: { kind: string }) => p.kind === "production"), `${id}: the manufacturer of record`);
+  }
+  // the motor law (Gazzaniga ch. 8): M1 stimulation evokes movement
+  ok(ml.modalityProfilesFor("prg-l").some((p: { kind: string }) => p.kind === "stimulate"));
+});
+
+Deno.test("F3 law: the 8 networks of record carry cited modality profiles", () => {
+  const ml = buildMindLink();
+  const nets = ["dmn", "cen", "salience", "visual", "somatomotor", "dorsalattention", "ventralattention", "limbicnetwork"];
+  for (const n of nets) {
+    const profiles = ml.modalityProfilesFor(`network-${n}`);
+    ok(profiles.length >= 1, `network-${n}: profiled`);
+    for (const p of profiles) ok(p.citations.length > 0, `network-${n}: cited`);
+  }
+});
+
+Deno.test("F3 Furr scaffold law: validity/reliability taxonomies are closed, cited, and the claim discriminator is exhaustive", () => {
+  deepStrictEqual(VALIDITY_KIND_VALUES.length, 6);
+  deepStrictEqual(RELIABILITY_KIND_VALUES.length, 4);
+  for (const k of VALIDITY_KIND_VALUES) deepStrictEqual(claimDomain(k), "validity");
+  for (const k of RELIABILITY_KIND_VALUES) deepStrictEqual(claimDomain(k), "reliability");
+  ok(isValidityKind("construct") && !isValidityKind("vibes"));
+  ok(isReliabilityKind("test-retest") && !isReliabilityKind("guesswork"));
+  ok(FURR_CITE.work.includes("Psychometrics"));
+});
+
+Deno.test("F seam law: an instrument profile is TYPED to addresses + modalities + claims", () => {
+  // the seam Phase G populates — exercised with a minimal lawful profile
+  const profile: InstrumentProfile = {
+    id: "nback-demo",
+    name: "N-back (working memory)",
+    targets: [entityAddress("mfg-l"), entityAddress("ba9-l")],
+    modalities: [isModality("measure") ? "measure" : "measure", isModality("increase") ? "increase" : "increase"],
+    claims: [{ kind: "construct", evidence: "construct: working-memory load manipulations", citations: [FURR_CITE] }],
+  };
+  ok(profile.targets.length === 2);
+  deepStrictEqual(claimDomain(profile.claims[0]!.kind), "validity");
+});
+
 // ── the tract-level connectome  ──
 Deno.test("connectome coverage: 109 rows authored, 11 E2 right rows explicitly pending", () => {
   deepStrictEqual(REGION_INSTANCE_IDS.length, 120);
@@ -426,6 +511,7 @@ Deno.test("aggregate: buildMindLink validates the counts of record and reads thr
   deepStrictEqual(ml.coverage.regionRows, 120);
   deepStrictEqual(ml.coverage.structureDescriptions, 917);
   ok(ml.coverage.regionDescriptions >= 99 && ml.coverage.connectomes >= 99);
+  ok(ml.coverage.modalityTargets >= 120, `modality targets of record: ${ml.coverage.modalityTargets}`);
   deepStrictEqual(ml.coverage.quantitativeAddresses, 14);
   ok(ml.recordFor("ba44-l") !== undefined, "aliased rows resolve through the aggregate");
   ok(ml.connectomeFor("prg-l") !== undefined);
@@ -552,8 +638,12 @@ Deno.test("C4 THE CLOSE-OUT AUDIT: entity x layer matrix, zero hidden states", (
   deepStrictEqual(audit.quantitative.pending.length, 1013);
   deepStrictEqual(audit.qualitative.covered, 8);
   deepStrictEqual(audit.qualitative.pending.length, 1018);
+  // F2: the modality layer — measure-universal over the anchored rows (110
+  // unique ids: the 10 merged BA rows alias) + 6 active structure targets
+  deepStrictEqual(audit.modality.covered, 116);
+  deepStrictEqual(audit.modality.pending.length, 910);
   // the partition law: covered ∪ pending = all, disjoint, per layer
-  const layers = [audit.descriptions, audit.connectomes, audit.quantitative, audit.qualitative] as const;
+  const layers = [audit.descriptions, audit.connectomes, audit.quantitative, audit.qualitative, audit.modality] as const;
   for (const layer of layers) {
     deepStrictEqual(new Set([...layer.pending]).size, layer.pending.length, "no duplicate pendings");
     ok(layer.covered + layer.pending.length === audit.entityCount, "covered + pending = the entity count");

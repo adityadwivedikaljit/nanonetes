@@ -10,6 +10,7 @@ import { authoredStructureRecords } from "../knowledge/structures.ts";
 import { authoredConnectomes, connectomeFor } from "../knowledge/connectome/registry.ts";
 import { authoredQuantIds, quantitativeFor } from "../knowledge/quantitative.authored.ts";
 import { authoredQualitativeIds, qualitativeFor } from "../knowledge/qualitative.authored.ts";
+import { authoredModalityTargets, modalityProfilesFor, validateModalityVocab } from "../knowledge/modality.authored.ts";
 import { STRUCTURES_BY_ID } from "./universe.ts";
 
 /** The root aggregate of the ontology — the no-orphan law terminates here. */
@@ -39,6 +40,7 @@ export interface MindLinkAggregate {
   recordFor(instanceId: string): ReturnType<typeof recordFor>;
   connectomeFor(instanceId: string): ReturnType<typeof connectomeFor>;
   quantitativeFor(id: string): ReturnType<typeof quantitativeFor>;
+  modalityProfilesFor(id: string): ReturnType<typeof modalityProfilesFor>;
   /** Coverage of record, asserted at build. */
   readonly coverage: {
     readonly regionRows: 120;
@@ -46,6 +48,7 @@ export interface MindLinkAggregate {
     readonly structureDescriptions: number;
     readonly connectomes: number;
     readonly quantitativeAddresses: number;
+    readonly modalityTargets: number;
   };
 }
 
@@ -70,17 +73,26 @@ export function buildMindLink(): MindLinkAggregate {
   // every authored quantitative address must resolve to the ontology
   for (const id of authoredQuantIds) entityAddress(id);
 
+  // F1: the modality vocabulary validates itself (closed map + guards)
+  validateModalityVocab();
+  // F2: every modality target must resolve to the ontology (or be a network)
+  for (const id of authoredModalityTargets) {
+    if (!id.startsWith("network-")) entityAddress(id);
+  }
+
   cached = {
     nodes: REGION_INSTANCE_IDS,
     recordFor: (id) => recordFor(aliases[id] ?? id),
     connectomeFor: (id) => connectomeFor(aliases[id] ?? id),
     quantitativeFor: (id) => quantitativeFor(aliases[id] ?? id),
+    modalityProfilesFor: (id) => modalityProfilesFor(aliases[id] ?? id),
     coverage: {
       regionRows: 120,
       regionDescriptions: authoredRecords.length,
       structureDescriptions: authoredStructureRecords.length,
       connectomes: authoredConnectomes.length,
       quantitativeAddresses: authoredQuantIds.length,
+      modalityTargets: authoredModalityTargets.length,
     },
   };
   return cached;
@@ -105,6 +117,7 @@ export interface LayerAudit {
   readonly connectomes: LayerAuditRow;
   readonly quantitative: LayerAuditRow;
   readonly qualitative: LayerAuditRow;
+  readonly modality: LayerAuditRow;
 }
 
 export function layerAudit(): LayerAudit {
@@ -118,6 +131,9 @@ export function layerAudit(): LayerAudit {
   const described = (id: string) => rows.has(id) || describedStructures.has(id);
   const quantCovered = new Set(authoredQuantIds.filter((id) => id !== BRAIN_ROOT));
   const qualCovered = new Set(authoredQualitativeIds);
+  // the modality layer: measure-universal over the anchored rows + the
+  // active-profile structure targets (networks are outside the entity universe)
+  const modalityCovered = new Set(authoredModalityTargets.filter((id) => !id.startsWith("network-")));
   const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
   const connectomeCanonical = new Set(authoredConnectomes);
   const connectomesCovered = (id: string) => {
@@ -136,6 +152,7 @@ export function layerAudit(): LayerAudit {
     connectomes: rowOf(connectomesCovered),
     quantitative: rowOf((id) => quantCovered.has(id)),
     qualitative: rowOf((id) => qualCovered.has(id)),
+    modality: rowOf((id) => modalityCovered.has(id)),
   };
 }
 
