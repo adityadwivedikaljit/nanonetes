@@ -339,9 +339,11 @@ Deno.test("G1 Furr bridge: claims arrive typed with evidence (the G2 seam)", () 
       ok(c.evidence.length > 0, `${inst.id}: no bare adjectives`);
     }
   }
-  // G1 seeds carry no claims yet — G2 authors the psychometric depth
-  const withClaims = ml.battery.instruments.filter((i) => i.claims.length > 0).length;
-  ok(withClaims === 0, `G1 seeds: ${withClaims} with claims (G2's work)`);
+  // G2 flipped the pin: every instrument now carries its claim of record
+  const withClaims = ml.battery.instruments.filter(
+    (i: { claims: readonly unknown[] }) => i.claims.length > 0,
+  ).length;
+  deepStrictEqual(withClaims, 33); // G2 flipped the pin — all 33 carry claims
 });
 
 Deno.test("F3 Furr scaffold law: validity/reliability taxonomies are closed, cited, and the claim discriminator is exhaustive", () => {
