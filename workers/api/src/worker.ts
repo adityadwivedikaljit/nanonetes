@@ -36,6 +36,7 @@ import {
   notFound,
   conflict,
   badRequest,
+  toErrorResponse,
   string,
   integer,
   isoDate,
@@ -104,7 +105,13 @@ const withCors = (): Middleware<Env> => async (ctx, next) => {
       : { vary: "Origin" };
     return new Response(null, { status: 204, headers: preflight });
   }
-  const res = await next();
+  const res = await next().catch((err: unknown) => {
+    // Thrown errors bypass runChain (Router.handle catches outside the chain),
+    // so an undecorated error response would be CORS-dead for the browser —
+    // surfacing as an opaque "Failed to fetch" instead of the real status.
+    // Convert here, inside the wrapper, so errors carry the same headers.
+    return toErrorResponse(err, ctx.rid);
+  });
   if (ok && res instanceof Response) {
     const headers = new Headers(res.headers);
     headers.set("access-control-allow-origin", ok);
