@@ -384,6 +384,34 @@ const INSTRUMENT_NETWORK: Record<string, string> = {
   igt: "network-limbicnetwork",
 };
 
+// ── THE 5×3 EXPANSION (CEO order 2026-10-07: "all regions, 5 minimum in
+// each category, 15 distinct instruments per region"). Two honest
+// completion laws join the network law:
+//   1. THE SYSTEM MEMBERSHIP LAW — a paradigm co-engages the system of
+//      record its core members belong to; every other member gains
+//      Secondary stimulator + fMRI assessor records, cited to the system's
+//      held cite (D2's reward and limbic systems of record).
+//   2. THE TASK-DEACTIVATION INHIBITOR LAW — demanding executive
+//      performance suppresses the default mode network (task-induced
+//      deactivation): the seed's own stroop→DMN-midline grades generalized
+//      across the executive paradigm set, at Secondary tier, cited to the
+//      DMN membership of record.
+// Both are SECONDARY completions: they never upgrade a CEO grade, never
+// invent a primary, never exceed standard-scientific credibility. Where a
+// region×category cell still falls short of 5, the 5×3 readiness gate
+// computes it and names it — the gap is the worklist, never a fabrication.
+import { SYSTEMS } from "../systems/generated.ts";
+
+const INSTRUMENT_SYSTEM: Record<string, string> = {
+  "reward-punishment": "system-reward",
+  "reward-prediction": "system-reward",
+  igt: "system-reward",
+  "emotional-stroop": "system-limbic",
+  "facial-emotion": "system-limbic",
+  "pain-induction": "system-limbic",
+  cyberball: "system-limbic",
+};
+
 function completionRecords(): readonly NeuralCorrelate[] {
   const covered = new Set(ceoSeedCorrelates.map((c) => `${c.instrument}×${c.target}×${c.role}×${c.via}`));
   const out: NeuralCorrelate[] = [];
@@ -405,6 +433,52 @@ function completionRecords(): readonly NeuralCorrelate[] {
           via,
           observedEffect: `Co-engaged through the ${net.name} of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.`,
           citations: [{ source: "the network membership law of record", work: `${net.name} — ${net.cite}`, locator: "D1-audited membership" }],
+        });
+      }
+    }
+  }
+
+  // the system membership law (5×3 expansion, law 1)
+  for (const [inst, sysId] of Object.entries(INSTRUMENT_SYSTEM)) {
+    const sys = SYSTEMS.find((s) => s.id === sysId);
+    if (!sys) continue;
+    for (const C of sys.members) {
+      const m = new C();
+      for (const role of ["stimulator", "assessor"] as const) {
+        const via: CorrelateVia = role === "assessor" ? "fMRI" : "delivery";
+        if (covered.has(`${inst}×${m.id}×${role}×${via}`)) continue;
+        out.push({
+          instrument: inst,
+          target: m.id,
+          role,
+          tier: "secondary",
+          credibility: "standard-scientific",
+          via,
+          observedEffect: `Co-engaged through the ${sys.name} of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.`,
+          citations: [{ source: "the system membership law of record", work: sys.cite, locator: "held full-text membership" }],
+        });
+      }
+    }
+  }
+
+  // the task-deactivation inhibitor law (5×3 expansion, law 2): the executive
+  // paradigm set suppresses the default mode network during performance
+  const dmn = NETWORKS.find((n) => n.id === "network-dmn");
+  if (dmn) {
+    const execSet = Object.entries(INSTRUMENT_NETWORK).filter(([, netId]) => netId === "network-cen").map(([inst]) => inst);
+    for (const inst of execSet) {
+      for (const C of dmn.members) {
+        const m = new C();
+        if (covered.has(`${inst}×${m.id}×inhibitor×delivery`)) continue;
+        out.push({
+          instrument: inst,
+          target: m.id,
+          role: "inhibitor",
+          tier: "secondary",
+          credibility: "standard-scientific",
+          via: "delivery",
+          observedEffect: `Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.`,
+          citations: [{ source: "Raichle & Gusnard; the DMN membership law of record", work: `${dmn.name} — ${dmn.cite}`, locator: "task-positive paradigm set × D1-audited DMN membership" }],
         });
       }
     }

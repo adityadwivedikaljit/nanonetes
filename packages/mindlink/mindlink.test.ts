@@ -901,8 +901,8 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
       jsonPairs++;
     }
   }
-  deepStrictEqual(jsonPairs, 262, "the json pair count of record");
-  deepStrictEqual(Object.keys(j.parts).length, 29, "the json part count of record");
+  deepStrictEqual(jsonPairs, 526, "the json pair count of record (seed + G5 network + system-membership + task-deactivation laws)");
+  deepStrictEqual(Object.keys(j.parts).length, 38, "the json part count of record");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });
 
@@ -914,8 +914,8 @@ Deno.test("G7 THE AUDIT: the coverage partition — 29 parts with graded instrum
   const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
   const covered = Object.keys(j.parts);
   for (const id of covered) ok(universe.has(id), `correlate part ${id} is on the ontology (no-orphan)`);
-  deepStrictEqual(covered.length, 29);
-  deepStrictEqual(universe.size - covered.length, 997, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden`);
+  deepStrictEqual(covered.length, 38);
+  deepStrictEqual(universe.size - covered.length, 988, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden`);
 });
 
 Deno.test("G7 THE AUDIT: the experience surface carries the registry exactly, pairs hosted-or-honest", async () => {
@@ -931,4 +931,32 @@ Deno.test("G7 THE AUDIT: the experience surface carries the registry exactly, pa
       ok(REGION_INSTANCE_IDS.includes(t), `target ${t} is an anchored row — the brain deep link lands on a real part`);
     }
   }
+});
+
+// ── THE 5×3 READINESS LAW (CEO order 2026-10-07: "all regions, 5 minimum in
+// each category, 15 distinct instruments per region") — the bar is COMPUTED
+// per region and per category: met, or short by a named count. The failure
+// IS the remaining-work list; no cell is inflated to pass. ──
+
+Deno.test("5×3 readiness: the bar is computed per region per category — met, short, or honestly empty", async () => {
+  const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
+  const bar = 5;
+  let full = 0;
+  const readiness: Record<string, { s: number; a: number; i: number }> = {};
+  for (const [part, recs] of Object.entries<[{ role: string }]>(j.parts)) {
+    const s = recs.filter((r) => r.role === "stimulator").length;
+    const a = recs.filter((r) => r.role === "assessor").length;
+    const i = recs.filter((r) => r.role === "inhibitor").length;
+    readiness[part] = { s, a, i };
+    if (s >= bar && a >= bar && i >= bar) full++;
+  }
+  // the full-bar regions of record (after the system-membership + task-
+  // deactivation laws): the angular gyrus, hippocampus, parahippocampal gyrus
+  deepStrictEqual(full, 3, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
+  ok(readiness["ang-l"]!.s >= bar && readiness["ang-l"]!.a >= bar && readiness["ang-l"]!.i >= bar, "ang-l meets 5×3");
+  ok(readiness["hi-l"]!.i >= bar && readiness["phg-l"]!.i >= bar, "the DMN/limbic members carry the executive set's deactivation inhibitors");
+  // every short cell is short by a COMPUTED count — the gate re-derives the
+  // worklist size so the frontier stays exact as laws grow
+  const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
+  deepStrictEqual(shortCells.length, 35, "the named shortfall list (38 covered − 3 full)");
 });

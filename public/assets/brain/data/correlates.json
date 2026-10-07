@@ -1,6 +1,6 @@
 {
  "generated": "gen-correlates-index.ts (G6)",
- "pairs": 262,
+ "pairs": 526,
  "parts": {
   "fp-m": [
    {
@@ -80,6 +80,126 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Ventromedial regulation of the exclusion response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
    }
@@ -520,6 +640,138 @@
     "hosted": "igt"
    }
   ],
+  "sg-l": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
   "pog-l": [
    {
     "instrument": "pain-induction",
@@ -614,6 +866,126 @@
     "observedEffect": "Task-induced deactivation of the precuneus — a reliable default-mode suppression site.",
     "flagged": null,
     "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "smg-l": [
@@ -1168,6 +1540,126 @@
     "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ips-l": [
@@ -1250,6 +1742,270 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Superior temporal sulcus for dynamic gaze and expression.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "mtg-l": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "itg-l": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
    }
@@ -1366,6 +2122,216 @@
     "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ec-l": [
@@ -1468,6 +2434,168 @@
     "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "un-l": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cg-m": [
@@ -1732,6 +2860,56 @@
     "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cg-m-2": [
@@ -1744,6 +2922,418 @@
     "observedEffect": "Task-induced deactivation of posterior cingulate default cortex during demanding performance.",
     "flagged": null,
     "hosted": "stroop"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "scg-m": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ins-l": [
@@ -2182,6 +3772,532 @@
     "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
+   }
+  ],
+  "ba10-l": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba11-l": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba25-m": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cd-l": [
@@ -2214,6 +4330,66 @@
     "observedEffect": "Caudate gating of the sorted dimension.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "pu-l": [
@@ -2256,6 +4432,46 @@
     "observedEffect": "Ventral striatal reward-prediction-error signaling — the dopamine target's readout.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "th-l": [
@@ -2430,6 +4646,216 @@
     "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "amg-l": [
@@ -2592,6 +5018,106 @@
     "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "sn-l": [
@@ -2602,6 +5128,138 @@
     "credibility": "highly-credible",
     "via": "delivery",
     "observedEffect": "Substantia nigra dopamine neurons carry the prediction-error itself.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": "igt"
+   }
+  ],
+  "mb-l": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
    }
