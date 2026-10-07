@@ -438,3 +438,15 @@ html.embed .site-foot,
 html.embed .crumb,
 html.embed a[href="/battery/"] { display: none; }
 html.embed body { padding: 0; }
+
+/* ---------- digital experiences (G7) ---------- */
+
+.battery-exp { margin-top: 64px; padding-top: 30px; border-top: 1px solid var(--rule); }
+.battery-exp h2 { font-size: 24px; font-weight: 700; margin: 0 0 10px; }
+.exp-lede { font-size: 15px; line-height: 1.6; color: var(--soft); max-width: 68ch; margin: 0 0 26px; }
+
+.exp-card { grid-template-columns: 1fr auto; }
+.exp-links { grid-column: 1 / -1; font-size: 13px; color: var(--soft); }
+.exp-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.exp-links a:hover { text-decoration-color: var(--ink); }
+.exp-links a.exp-unhosted { color: var(--soft); text-decoration-style: dashed; cursor: default; }

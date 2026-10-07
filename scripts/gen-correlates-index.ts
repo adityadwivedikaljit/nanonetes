@@ -6,8 +6,16 @@
 // Run: deno run --allow-read --allow-write scripts/gen-correlates-index.ts
 import { ceoSeedCorrelates, completionCorrelates } from "../packages/mindlink/knowledge/correlates.authored.ts";
 import { REGION_INSTANCE_IDS } from "../packages/mindlink/regions/generated.ts";
+import { STRUCTURES_BY_ID } from "../packages/mindlink/core/universe.ts";
 
 const allCorrelates = [...ceoSeedCorrelates, ...completionCorrelates];
+
+// THE G7 AUDIT FIX: the index universe is the FULL ontology — anchored region
+// rows AND the structure index. The G6 emission iterated region rows only,
+// which silently dropped the 5 delivery-role intervention pairs targeting
+// structure addresses (ifgop ×4, lc) — coverage the data of record carried
+// but the browser never saw. "Every part shows its correlate coverage" is
+// enforced by the audit gate: json pairs === authored pairs, exactly.
 
 /** Correlate instrument id → the battery module that hosts it (open id
     space: correlates without a battery module cite their literature on the
@@ -25,7 +33,7 @@ const HOSTED: Record<string, string> = {
 
 const index: Record<string, unknown> = {};
 let pairs = 0;
-for (const target of [...new Set(REGION_INSTANCE_IDS)]) {
+for (const target of [...new Set([...REGION_INSTANCE_IDS, ...STRUCTURES_BY_ID.keys()])]) {
   const list = allCorrelates.filter((c) => c.target === target).map((c) => ({
     instrument: c.instrument,
     role: c.role,

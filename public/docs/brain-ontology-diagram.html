@@ -160,6 +160,13 @@ const cards = [
   ["fnet","CognitiveNetwork","#b39ddb",1600,2200,300,[["id","network-*"],["name","string"],["cite","Citation text"],["members","RegionClassType[]"]]],
   ["rinst","RegionInstance","#8FAFDA",1950,1900,280,[["id","string"],["name","string"],["side","L|R|M"],["pos","Vec3"],["mni","Vec3"]]],
   ["tax","Taxonomy","#b39ddb",1950,2140,300,[["regionsOfSystem(name)","RegionClassType[]"],["regionsOfNetwork(name)","RegionClassType[]"],["systemsOf(region)","FunctionalSystem[]"],["networksOf(region)","CognitiveNetwork[]"]]],
+  /* ═══ Phase F + G — the instrument & correlate layer (G7 refresh) ═══ */
+  ["modk","ModalityKind",C.enum,2420,140,220,[["measure"],["stimulate"],["inhibit"],["increase"],["decrease"],["production"],["flow"]],"enum"],
+  ["pclaim","PsychometricClaim","#7fc98f",2420,460,300,[["kind","6 validity · 4 reliability"],["validity","content · construct · criterion · convergent · discriminant · ecological"],["reliability","test-retest · inter-rater · internal-consistency · parallel-forms"],["evidence","Citation + study design"],["· never a bare adjective"]]],
+  ["inst","InstrumentProfile",C.model,2420,880,290,[["id","string",1],["name","string"],["group","attention|decision|selfreport|workingmemory"],["measures","string"],["minutes","number"],["source","Citation"],["targets","EntityAddress[]"],["modalities","ModalityKind[]"],["claims","PsychometricClaim[]"]]],
+  ["batt","MINDLINK_BATTERY",C.agg,2420,1330,300,[["instruments","InstrumentProfile[] · 33"],["groups","4 · the battery's own order"],["minutes","sum ≥ 90 · validated at build"],["laws","no-orphan targets · duplicate-refuse · the claims law (G2)"]]],
+  ["corr","NeuralCorrelate","#d97fa6",2420,1690,310,[["instrument","string",1],["target","EntityAddress",1],["role","stimulator|assessor|inhibitor"],["tier","primary|secondary|tertiary|modulatory"],["credibility","highly-credible|standard-scientific|newly-researched"],["via","behavioral|fMRI|EEG|MEG|iEEG|delivery"],["observedEffect","the quant, stated"],["flagged","open debate?"],["citations","Citation[]"],["pair-key","(instrument, target, role, via)"]]],
+  ["exp","Experience",C.model,2420,2180,300,[["id","string",1],["format","applet|game|protocol"],["action","activate|attenuate|train"],["modality","ModalityKind"],["targets","EntityAddress[]"],["mechanism","one sentence, grounded"],["groundingTargets","F2 traceability"],["measurementPair","instrument[]"],["THE LAW","ships only with its measurement pair — else a named pending"]]],
 ];
 const rowY = {};
 for (const [id, title, color, x, y, w, rows, kind] of cards) {

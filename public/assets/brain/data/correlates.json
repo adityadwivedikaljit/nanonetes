@@ -1,6 +1,6 @@
 {
  "generated": "gen-correlates-index.ts (G6)",
- "pairs": 257,
+ "pairs": 262,
  "parts": {
   "fp-m": [
    {
@@ -2627,6 +2627,62 @@
     "via": "delivery",
     "observedEffect": "Periaqueductal grey — the descending analgesia trigger.",
     "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ifgop": [
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Right IFG recruitment is task-parameter dependent — reliably engaged mainly under high-demand inhibition (Simmonds et al. 2007 meta-analysis).",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "rIFG is primary and robust here — the stopping-signal's cortical trigger (unlike Go/No-Go, where it is parameter-dependent).",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Right IFG inhibitory contribution to reflex suppression.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Right-frontal sustained-attention maintenance over long runs.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "lc": [
+   {
+    "instrument": "ant",
+    "role": "stimulator",
+    "tier": "modulatory",
+    "credibility": "newly-researched",
+    "via": "delivery",
+    "observedEffect": "Locus coeruleus as the inferred upstream noradrenergic source of alerting — too small for direct standard fMRI assay; treat as inferred, not a directly assessed primary.",
+    "flagged": [
+     "inferred-source — not directly assayed by standard fMRI"
+    ],
     "hosted": null
    }
   ]

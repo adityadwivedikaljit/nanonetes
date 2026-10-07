@@ -879,3 +879,56 @@ Deno.test("D3 crosswalk: every established pair resolves to an id of record; coa
     return new Set(GLASSER_AREAS.map((a) => a.abbr));
   }
 });
+
+// ── Wave G7: THE PHASE G CLOSE-OUT AUDIT (roadmap 027) ──
+// "Every part shows its correlate coverage": the browser data of record
+// (public/assets/brain/data/correlates.json) must equal the authored matrix
+// pair for pair — the G6 emission iterated region rows only and silently
+// dropped the 5 delivery-role pairs targeting structure addresses (ifgop ×4,
+// lc). The audit gate below locks the fix; the experience surface must carry
+// the registry exactly; the coverage partition is computed, never silent.
+
+Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pair", async () => {
+  const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
+  const authored = new Set(
+    [...ceoSeedCorrelates, ...completionCorrelates].map((c) => [c.instrument, c.target, c.role, c.via].join("|")),
+  );
+  const emitted = new Set<string>();
+  let jsonPairs = 0;
+  for (const part of Object.keys(j.parts)) {
+    for (const p of j.parts[part]) {
+      emitted.add([p.instrument, part, p.role, p.via].join("|"));
+      jsonPairs++;
+    }
+  }
+  deepStrictEqual(jsonPairs, 262, "the json pair count of record");
+  deepStrictEqual(Object.keys(j.parts).length, 29, "the json part count of record");
+  deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
+});
+
+Deno.test("G7 THE AUDIT: the coverage partition — 29 parts with graded instruments, the rest computed pending", async () => {
+  // 120 rows of record include 10 alias rows → 110 unique region instance
+  // ids; + 919 structures − 3 shared ids = 1026 unique addresses.
+  const universe = new Set([...REGION_INSTANCE_IDS, ...STRUCTURES_BY_ID.keys()]);
+  deepStrictEqual(universe.size, 1026, "the unique-address universe of record (110 rows + 919 structures − 3 shared)");
+  const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
+  const covered = Object.keys(j.parts);
+  for (const id of covered) ok(universe.has(id), `correlate part ${id} is on the ontology (no-orphan)`);
+  deepStrictEqual(covered.length, 29);
+  deepStrictEqual(universe.size - covered.length, 997, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden`);
+});
+
+Deno.test("G7 THE AUDIT: the experience surface carries the registry exactly, pairs hosted-or-honest", async () => {
+  const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/experiences.json"));
+  deepStrictEqual(j.shipped.map((e: { id: string }) => e.id), experienceRegistry.shipped.map((e) => e.id), "shipped ids of record, in order");
+  deepStrictEqual(j.pending.map((p: { id: string }) => p.id), experienceRegistry.pending.map((p) => p.id), "the named pendings of record");
+  for (const e of j.shipped) {
+    ok(e.measurementPair.length >= 1, `experience ${e.id} carries its measurement pair`);
+    for (const m of e.measurementPair) {
+      ok(m.hosted === null || typeof m.hosted === "string", `pair ${m.instrument} is hosted-or-null — never a fake link`);
+    }
+    for (const t of e.targets) {
+      ok(REGION_INSTANCE_IDS.includes(t), `target ${t} is an anchored row — the brain deep link lands on a real part`);
+    }
+  }
+});

@@ -1,0 +1,219 @@
+{
+ "generated": "gen-experiences-index.ts (G7)",
+ "shipped": [
+  {
+   "id": "nback-working-memory",
+   "name": "Working-memory ladder (N-back trainer)",
+   "format": "game",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "mfg-l",
+    "ba9-l"
+   ],
+   "mechanism": "Repeated N-back engagement increases dorsolateral prefrontal working-memory demand — training the maintenance-and-manipulation loop the F2 profiles identify with executive control.",
+   "minutes": 6,
+   "sessions": 12,
+   "measurementPair": [
+    {
+     "instrument": "nback",
+     "hosted": "nback"
+    },
+    {
+     "instrument": "digitspan",
+     "hosted": "digitspan"
+    }
+   ]
+  },
+  {
+   "id": "go-nogo-inhibition",
+   "name": "Go/No-Go impulse brake",
+   "format": "applet",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "ifgor-l",
+    "cg-m"
+   ],
+   "mechanism": "Prepotent-response inhibition recruits the ventrolateral prefrontal brake and anterior cingulate conflict monitoring — practicing restraint circuits at speed.",
+   "minutes": 5,
+   "sessions": 10,
+   "measurementPair": [
+    {
+     "instrument": "gonogo",
+     "hosted": "gonogo"
+    },
+    {
+     "instrument": "flanker",
+     "hosted": "flanker"
+    }
+   ]
+  },
+  {
+   "id": "motor-sequence-tap",
+   "name": "Sequence-tap motor trainer",
+   "format": "game",
+   "action": "train",
+   "modality": "stimulate",
+   "targets": [
+    "prg-l",
+    "ba4-r"
+   ],
+   "mechanism": "Repeated sequence production drives M1's somatotopic maps through the stimulation law: low-threshold, discrete, contralateral — practice shapes the map.",
+   "minutes": 4,
+   "sessions": 8,
+   "measurementPair": [
+    {
+     "instrument": "rt",
+     "hosted": "rt"
+    },
+    {
+     "instrument": "sdmt",
+     "hosted": "sdmt"
+    }
+   ]
+  },
+  {
+   "id": "attention-network-sweep",
+   "name": "Attention network sweep",
+   "format": "applet",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "ips-l",
+    "ba8-l",
+    "smg-l"
+   ],
+   "mechanism": "Cued target discrimination exercises dorsal (top-down selection) and ventral (reorienting) attention systems in alternation.",
+   "minutes": 6,
+   "sessions": 10,
+   "measurementPair": [
+    {
+     "instrument": "flanker",
+     "hosted": "flanker"
+    },
+    {
+     "instrument": "sdmt",
+     "hosted": "sdmt"
+    }
+   ]
+  },
+  {
+   "id": "risk-balloon-decision",
+   "name": "Balloon risk calibration",
+   "format": "game",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "ofg-l",
+    "ifgor-l"
+   ],
+   "mechanism": "Escalating-risk pumps exercise orbitofrontal value-and-reversal computation — reward magnitude learning with real consequences.",
+   "minutes": 5,
+   "sessions": 8,
+   "measurementPair": [
+    {
+     "instrument": "bart",
+     "hosted": "bart"
+    },
+    {
+     "instrument": "igt",
+     "hosted": "igt"
+    }
+   ]
+  },
+  {
+   "id": "memory-palace-pairs",
+   "name": "Paired-associates memory builder",
+   "format": "game",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "hi-l",
+    "phg-l",
+    "ec-l"
+   ],
+   "mechanism": "Cued recall engages the medial temporal encoding loop — entorhinal entry, hippocampal binding, parahippocampal context.",
+   "minutes": 6,
+   "sessions": 12,
+   "measurementPair": [
+    {
+     "instrument": "corsi",
+     "hosted": "corsi"
+    },
+    {
+     "instrument": "digitspan",
+     "hosted": "digitspan"
+    }
+   ]
+  },
+  {
+   "id": "mindful-breath-inhibit",
+   "name": "Breath-anchor down-regulation",
+   "format": "protocol",
+   "action": "attenuate",
+   "modality": "inhibit",
+   "targets": [
+    "amg-l",
+    "cg-m"
+   ],
+   "mechanism": "Attention-to-breath down-regulates amygdalar threat response and anterior-cingulate arousal — the inhibition side of the salience toggle.",
+   "minutes": 10,
+   "sessions": 14,
+   "measurementPair": [
+    {
+     "instrument": "stai6",
+     "hosted": "stai6"
+    },
+    {
+     "instrument": "pss4",
+     "hosted": null
+    }
+   ]
+  },
+  {
+   "id": "wind-down-protocol",
+   "name": "Evening wind-down protocol",
+   "format": "protocol",
+   "action": "attenuate",
+   "modality": "decrease",
+   "targets": [
+    "ep-m",
+    "scg-m"
+   ],
+   "mechanism": "Evening light reduction and wind-down cadence let melatonin rise and subgenual arousal fall — the circadian gate's natural direction.",
+   "minutes": 15,
+   "sessions": 21,
+   "measurementPair": [
+    {
+     "instrument": "isi",
+     "hosted": "isi"
+    },
+    {
+     "instrument": "who5",
+     "hosted": "who5"
+    }
+   ]
+  }
+ ],
+ "pending": [
+  {
+   "id": "vta-dopamine-protocol",
+   "name": "Reward-timing dopaminergic protocol",
+   "modality": "increase",
+   "targets": [
+    "vta"
+   ],
+   "gatedOn": "measurement-pair"
+  },
+  {
+   "id": "theta-neurofeedback",
+   "name": "Hippocampal-theta neurofeedback loop",
+   "modality": "increase",
+   "targets": [
+    "hi-l"
+   ],
+   "gatedOn": "measurement-pair"
+  }
+ ]
+}
