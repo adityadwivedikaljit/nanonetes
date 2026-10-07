@@ -231,3 +231,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin-top: 7px;
 #infoKnowledge .kn p { margin: .15rem 0 .5rem; font-size: .78rem; line-height: 1.45; opacity: .92; }
 #infoKnowledge .cite { display: inline-block; font-size: .6rem; opacity: .55; margin: 0 .35rem .25rem 0; font-style: italic; }
 html[data-theme="light"] #infoKnowledge { border-top-color: rgba(0,0,0,.12); }
+
+#infoKnowledge .inst-list { list-style: none; margin: .15rem 0 0; padding: 0; }
+#infoKnowledge .inst-list li.inst { margin: 0 0 .45rem; font-size: .74rem; line-height: 1.4; }
+#infoKnowledge .inst-list li.inst.none { opacity: .55; font-style: italic; }
+#infoKnowledge .inst-list .inst-role { display: block; font-size: .62rem; opacity: .6; letter-spacing: .04em; }
+#infoKnowledge .inst-list .inst-fx { opacity: .85; }
+#infoKnowledge .inst-list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

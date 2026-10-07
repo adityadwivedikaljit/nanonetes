@@ -418,7 +418,6 @@ renderer.domElement.addEventListener('click', (ev: MouseEvent) => {
 // (extracted on demand from the live hemisphere geometry) for surface parts,
 // its anchor marker while no model exists. Fitted together = full brain.
 const patchCache = new Map<string, THREE.Object3D>();
-let isolated: EnginePart | null = null;
 
 const partsIndex = new Map<string, { file: string; name?: string; tris?: number }>();
 fetch('/assets/brain/parts/parts-index.json').then(r2 => r2.json()).then((j: { parts: Record<string, { file: string }> }) => {
@@ -494,35 +493,56 @@ function setWorldVisible(v: boolean): void {
   for (const p of patchCache.values()) p.visible = false;
 }
 
+/** THE ISOLATION STATE: re-asserted EVERY FRAME while a part is isolated —
+    boot-time stragglers (idle callbacks, late fetches) may re-show meshes,
+    but the frame loop re-applies the part's solo visibility before each
+    render. One-time writes lose that race; per-frame assertion wins it. */
+let isolated: EnginePart | null = null;
+let isolatedObj: THREE.Object3D | null = null;
+
+function applyIsolation(): void {
+  if (!isolated) return;
+  for (const obj of nodeMeshes.values()) obj.visible = obj === isolatedObj;
+  if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if ((o as THREE.Mesh).isMesh) o.visible = false; });
+  for (const p of patchCache.values()) p.visible = p === isolatedObj;
+  for (const q of regions) {
+    if (q.marker) q.marker.visible = q === isolated;
+    if (q.labelObj) q.labelObj.visible = q === isolated;
+  }
+}
+
 function isolatePart(r: EnginePart): void {
   isolated = r;
-  setWorldVisible(false);
+  isolatedObj = partObject3d(r);
+  applyIsolation();
   void (async () => {
-  let obj = await partGlb(r);
-  if (!obj) obj = partObject3d(r);
-  if (obj) {
-    obj.visible = true;
-    const box = new THREE.Box3().setFromObject(obj);
-    const s = new THREE.Sphere(); box.getBoundingSphere(s);
-    controls.target.copy(s.center);
-    const dir = new THREE.Vector3().subVectors(camera.position, s.center).normalize();
-    if (dir.lengthSq() < 1e-9) dir.set(0.4, 0.3, 1).normalize();
-    camera.position.copy(s.center).addScaledVector(dir, Math.max(s.radius * 2.6, 0.35));
+    const obj = await partGlb(r);
+    if (obj && obj !== isolatedObj) {
+      isolatedObj = obj;
+      applyIsolation();
+    }
+    // frame the part (async upgrade may swap the object — re-frame if so)
+    const target = isolatedObj ?? obj;
+    if (target) {
+      const box = new THREE.Box3().setFromObject(target);
+      const s = new THREE.Sphere(); box.getBoundingSphere(s);
+      controls.target.copy(s.center);
+      const dir = new THREE.Vector3().subVectors(camera.position, s.center).normalize();
+      if (dir.lengthSq() < 1e-9) dir.set(0.4, 0.3, 1).normalize();
+      camera.position.copy(s.center).addScaledVector(dir, Math.max(s.radius * 2.6, 0.35));
+    } else {
+      flyToRegion(r);   // pending part — fly to its anchor
+    }
     flyAnim = null;   // the isolation framing IS the pose — no marker flight overrides it
-  } else {
-    // pending: the part's marker + label alone in the void
-    markerRoot.visible = true;
-    for (const q of regions) { if (q.marker) q.marker.visible = q === r; if (q.labelObj) q.labelObj.visible = q === r; }
-    flyToRegion(r);
-  }
-  $('infoBack').classList.remove('hidden');
-  $('modeNote').textContent = `Isolated: ${r.name} — its own 3D of record. ← Full brain returns the assembly.`;
-  invalidate();
+    $('infoBack').classList.remove('hidden');
+    $('modeNote').textContent = `Isolated: ${r.name} — its own 3D of record. ← Full brain returns the assembly.`;
+    invalidate();
   })();
 }
 
 function restoreAssembly(): void {
   isolated = null;
+  isolatedObj = null;
   for (const obj of remoteParts.values()) { scene.remove(obj); }
   remoteParts.clear();
   patchCache.clear();   // re-extracted from live geometry next time
@@ -556,7 +576,53 @@ async function renderKnowledge(id: string): Promise<void> {
   const cites = [...(k.anatomical?.citations ?? []), ...(k.functional?.citations ?? [])];
   (document.getElementById('knCites') as HTMLElement).innerHTML = cites
     .slice(0, 4).map((c) => `<span class="cite">${c.source}${c.locator ? ' · ' + c.locator : ''}</span>`).join('');
+  void renderInstruments(id, box);
   box.classList.remove('hidden');
+}
+
+// ── G6 THE INTERLINK: the part's instruments, linked to the battery ──
+interface CorrelateEntry {
+  instrument: string; role: string; tier: string; credibility: string; via: string;
+  observedEffect: string; flagged: string[] | null; hosted: string | null;
+}
+let CORRELATES: Record<string, CorrelateEntry[]> | null = null;
+async function renderInstruments(id: string, box: HTMLElement): Promise<void> {
+  if (CORRELATES === null) {
+    try {
+      CORRELATES = (await (await fetch('/assets/brain/data/correlates.json')).json()).parts as Record<string, CorrelateEntry[]>;
+    } catch { CORRELATES = {}; }
+  }
+  let host = box.querySelector('#knInstruments') as HTMLElement | null;
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'knInstruments';
+    host.className = 'kn';
+    host.innerHTML = '<label>Instruments that touch this part</label><ul class="inst-list" id="knInstList"></ul>';
+    box.append(host);
+  }
+  const list = host.querySelector('#knInstList') as HTMLElement;
+  list.replaceChildren();
+  const mine = (CORRELATES[id] ?? []).slice().sort((a, b) => {
+    const rank = (e: CorrelateEntry) => (e.role === "stimulator" ? 0 : e.role === "assessor" ? 1 : 2);
+    const tr = (e: CorrelateEntry) => (e.tier === "primary" ? 0 : e.tier === "secondary" ? 1 : e.tier === "tertiary" ? 2 : 3);
+    return rank(a) - rank(b) || tr(a) - tr(b);
+  });
+  for (const c of mine) {
+    const li = document.createElement('li');
+    li.className = `inst ${c.role} ${c.tier}`;
+    const flag = c.flagged?.length ? ' ⚑' : '';
+    const link = c.hosted
+      ? `<a href="/battery/#${c.hosted}"><strong>${c.instrument}</strong></a>`
+      : `<strong>${c.instrument}</strong>`;
+    li.innerHTML = `${link} <span class="inst-role">${c.role} · ${c.tier} · ${c.credibility}${flag}</span><br><span class="inst-fx">${c.observedEffect}</span>`;
+    list.append(li);
+  }
+  if (!mine.length) {
+    const li = document.createElement('li');
+    li.className = 'inst none';
+    li.textContent = 'No graded instruments touch this part yet — the matrix records it as open.';
+    list.append(li);
+  }
 }
 
 // ── E5 end ──
@@ -845,6 +911,7 @@ function frame(): void {
     if (t >= 1) flyAnim = null;
   }
   const moved = controls.update();
+  if (isolated) applyIsolation();   // THE ISOLATION STATE: per-frame assertion wins any race
   if (moved || dirty || (SHOT && shotFrames < 3)) {
     updateLabelFade();
     renderer.render(scene, camera);
@@ -1108,10 +1175,11 @@ async function main(): Promise<void> {
   }
   computeFit();
   if (!SHOT && camera.aspect < 1.05 && fitReady) fitBrainToView();
-  const sel = qs.get('sel');
+  const sel = qs.get('sel') ?? qs.get('region');   // ?region= — THE INTERLINK:
+  // the battery's region chips link here with the part id of record
   if (sel) {
     const r = regions.find((x) => x.id === sel || x.abbr.toLowerCase() === sel.toLowerCase());
-    if (r) { mode = 'ghost'; applyMode(); select(r, { fly: false }); }
+    if (r) { mode = 'ghost'; applyMode(); select(r, { fly: false }); isolatePart(r); }
   }
   if (qs.get('index') === '1') {
     const d = $('fullIndex') as HTMLDetailsElement;
@@ -1172,6 +1240,11 @@ const ready = main().catch((e) => {
       } catch (e) { return `ERROR: ${String(e)}`; }
     },
     cachedPatches() { return [...patchCache.keys()]; },
+    debugVis() {
+      const out: Record<string, boolean> = {};
+      for (const [n, o] of nodeMeshes) out[n] = o.visible;
+      return out;
+    },
   },
   THREE, scene, camera, controls, renderer, labelRenderer,
   regions, nodeMeshes, markerRoot, clipPlanes, STRUCTURES_REF: null,

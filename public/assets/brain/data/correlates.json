@@ -1,0 +1,2634 @@
+{
+ "generated": "gen-correlates-index.ts (G6)",
+ "pairs": 257,
+ "parts": {
+  "fp-m": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Ventromedial prefrontal deactivation during cognitive demand.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "vmPFC is the lesion-derived discriminator — vmPFC damage abolishes advantageous deck selection (the somatic-marker finding).",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "As a pure behavioral assessor of vmPFC it is Secondary: performance is multiply determined by memory and reversal learning (Buelow & Suhr 2009).",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Ventromedial evaluation of the emotional content.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Ventromedial value tag on the emotional face.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Ventromedial reward-value encoding.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Ventromedial expected-value representation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Ventromedial regulation of the exclusion response.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "mfg-l": [
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "flanker",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "simon",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ravens",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "sma-m": [
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Pre-SMA recruitment for response selection under flanker conflict.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Spatial–motor incongruence drives pre-SMA response re-mapping as the Simon effect's core.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "The most reliable recruitment across difficulty levels — pre-SMA drives response cancellation.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Pre-SMA amplifies and executes the cancel.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "SMA-complex sequencing support.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Supplementary eye field (SEF) coordination of the volitional saccade plan.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Pre-SMA error correction on direction errors.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ofg-l": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   }
+  ],
+  "pog-l": [
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Primary somatosensory cortex encodes the pain's sensory-discriminative dimension.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "spl-l": [
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Parietal contribution to the spatial compatibility computation.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Parietal support for the attentional set.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "tol",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Parietal spatial planning of goal states.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Parietal sustained-attention vigilance network.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Parietal contribution to the visual matching set.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "pcun-m": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation of the precuneus — a reliable default-mode suppression site.",
+    "flagged": null,
+    "hosted": "stroop"
+   }
+  ],
+  "smg-l": [
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Temporoparietal orientation to the novel event — the SMG/TPJ bank (angular gyrus adjoining).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Temporoparietal reorienting contribution in the orienting contrast.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "flanker",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "simon",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ravens",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ang-l": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Angular-gyrus deactivation accompanies demanding incongruent performance.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Angular-gyrus retrieval of learned facts.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "flanker",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "simon",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ravens",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ips-l": [
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Intraparietal engagement for order and item maintenance.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Visuospatial pattern manipulation engages the intraparietal bank.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "The intraparietal sulcus is the number-magnitude core — calculation's primary cortical engine.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Intraparietal task-file retrieval and stimulus–response re-mapping.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Parietal target specification for the correct saccade.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Orienting subtest drives the intraparietal spatial-selection site.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "sts-l": [
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Superior temporal sulcus for dynamic gaze and expression.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "fug-l": [
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "The fusiform face area drives structural face encoding.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "phg-l": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   }
+  ],
+  "ec-l": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   }
+  ],
+  "cg-m": [
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "The most heavily activated region during incongruent conflict — the Stroop's defining engagement.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "Conflict-monitoring activation reads aMCC directly under imaging — and this same peak is the dACC finding: the most replicated Stroop activation in the literature, with aMCC the more specific subregion where it sits.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Behavioral interference scores alone index a frontoparietal network, not aMCC in isolation.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Demanding incongruent performance task-induces deactivation of cingulate default territory.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Incongruent flanker conflict engages aMCC as its principal cortical driver.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "flanker",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Conflict-related activation reads aMCC function under imaging.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Conflict-monitoring engagement on Simon-incongruent trials.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Error-monitoring and effort engagement alongside cancellation.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Monitoring the stop process alongside cancellation.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Effort and monitoring engagement as load rises.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Effort and monitoring during hard items.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Effort monitoring across the planning staircase.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Switch-cost monitoring through the cingulate bank.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Deviance detection engages the cingulate conflict bank (with the anterior insula).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "P300-linked monitoring reads through the cingulate.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Conflict monitoring of the emotion–color interference.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Effort-and-monitoring engagement across the run.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "The executive subtest's conflict contrast — aMCC/dACC is its primary cortical site.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "assessor",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "Executive-network efficiency read directly from the conflict activation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Feedback-driven error monitoring through the cingulate.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Effort-cost integration of the reward stake.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "highly-credible",
+    "via": "fMRI",
+    "observedEffect": "The pain-affect integration site — how much it hurts, not where.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Action-value updating contribution.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "dACC engagement during social exclusion — interpretation actively debated: the signal may index expectancy violation/salience rather than social pain per se (Eisenberger vs. Iannetti & Mouraux).",
+    "flagged": [
+     "interpretation actively debated (Eisenberger vs. Iannetti & Mouraux) — held at standard-scientific until adjudicated"
+    ],
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "cg-m-2": [
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation of posterior cingulate default cortex during demanding performance.",
+    "flagged": null,
+    "hosted": "stroop"
+   }
+  ],
+  "ins-l": [
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Insular risk-signal processing accompanies deck selection.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Anterior insular salience for the unexpected stimulus.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Insular feeling-state resonance with the expression.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Insular signal for punishment and risk.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Posterior insula — the pain intensity map.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Anterior insular distress signal during exclusion — same adjudication caveat as dACC.",
+    "flagged": [
+     "interpretation debated — held at standard-scientific"
+    ],
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba8-l": [
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Frontal eye-field contribution to matrix scanning.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Frontal eye fields suppress the reflexive saccade and launch the voluntary one.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Frontal eye field in the orienting cascade.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "ant",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ba9-l": [
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Robust, mostly left-lateralized recruitment tied to task-set maintenance and control implementation — not conflict detection.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Valid but non-primary: interference scores index the network, not dlPFC in isolation.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Dorsolateral control implementation during incongruent displays.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Control implementation supporting the re-mapping.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Indirect contextual control contribution.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Contextual control contribution under strategic stopping.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Load-dependent dorsolateral recruitment — the working-memory updating probe of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Dorsolateral application of contingency knowledge.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Rule induction and relational integration load the dorsolateral cortex — the g-spike probe.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Working-memory support for multi-step operations.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Planning-ahead loads the dorsolateral cortex — the tower's canonical finding.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Set-updating loads the dorsolateral cortex on switch trials.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Context maintenance for the deviance comparison.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "modulatory",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Modulatory control over the emotional distractor's pull.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Strategy maintenance contribution in mixed blocks.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Strategy-level control contribution.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Category-set shifting under ambiguous feedback — the WCST's canonical dlPFC dependence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tol",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "cd-l": [
+   {
+    "instrument": "stopsignal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Basal-ganglia fronto-subthalamic loop carries the brake downstream.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "tol",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Caudate gating of the planned move sequence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "wcst",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Caudate gating of the sorted dimension.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "pu-l": [
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Basal-ganglia gating of updating.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Basal-ganglia support of task-set gating.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Ventral striatal activation to reward receipt and anticipation — the incentive core.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Ventral striatal reward-prediction-error signaling — the dopamine target's readout.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "th-l": [
+   {
+    "instrument": "ant",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Alerting subtest: the thalamus as the primary cortical relay of the alerting signal.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Thalamic relay of nociceptive traffic.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "hi-l": [
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   }
+  ],
+  "amg-l": [
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Amygdalar valuation contribution to deck preference.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional distractors drive amygdalar engagement — the effect's affective core.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Amygdalar emotional significance extraction from the face.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Amygdalar Punishment salience tagging.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-engaged through the Limbic network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": "igt"
+   }
+  ],
+  "sn-l": [
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "primary",
+    "credibility": "highly-credible",
+    "via": "delivery",
+    "observedEffect": "Substantia nigra dopamine neurons carry the prediction-error itself.",
+    "flagged": null,
+    "hosted": null
+   }
+  ],
+  "ch-l": [
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Cerebellar contributions to articulatory rehearsal.",
+    "flagged": null,
+    "hosted": "nback"
+   }
+  ],
+  "mb-mes-m": [
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "tertiary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Periaqueductal grey — the descending analgesia trigger.",
+    "flagged": null,
+    "hosted": null
+   }
+  ]
+ }
+}
