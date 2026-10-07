@@ -145,7 +145,7 @@ export function validateBattery(battery: BatteryProfile): void {
 
 // ── the registry of record: the 33-instrument battery, built + validated ──
 import { batteryInstruments } from "./instruments.authored.ts";
-import { REGION_INSTANCE_IDS, ROW_ALIASES } from "../regions/generated.ts";
+import { REGION_INSTANCE_IDS } from "../regions/generated.ts";
 import { STRUCTURES_BY_ID } from "../core/universe.ts";
 
 const universe: ReadonlySet<string> = (() => {

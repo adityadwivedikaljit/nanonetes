@@ -11,7 +11,7 @@ import { authoredConnectomes, connectomeFor } from "../knowledge/connectome/regi
 import { authoredQuantIds, quantitativeFor } from "../knowledge/quantitative.authored.ts";
 import { authoredQualitativeIds, qualitativeFor } from "../knowledge/qualitative.authored.ts";
 import { authoredModalityTargets, modalityProfilesFor, validateModalityVocab } from "../knowledge/modality.authored.ts";
-import { MINDLINK_BATTERY, instrumentFor, batteryInstrumentIds, batteryTargetAddresses } from "../knowledge/instruments.ts";
+import { MINDLINK_BATTERY, instrumentFor, batteryTargetAddresses } from "../knowledge/instruments.ts";
 import { STRUCTURES_BY_ID } from "./universe.ts";
 
 /** The root aggregate of the ontology — the no-orphan law terminates here. */
