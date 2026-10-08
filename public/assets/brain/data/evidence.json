@@ -1,0 +1,6720 @@
+{
+ "generated": "fetch_region_evidence.py (CEO order 2026-10-08 \u2014 THE DOWNLOAD, alphabetical campaign)",
+ "corpus": {
+  "neurosynth": "v7 \u2014 14,371 studies, all reported peaks, terms+LDA200 features",
+  "neuroquery": "v1 \u2014 140k studies"
+ },
+ "roiLaw": "\u22651 reported MNI peak within 10 mm of the region coordinate of record",
+ "regions": [
+  {
+   "id": "amg-l",
+   "name": "Amygdala",
+   "folder": "AmygdalaLeft",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1781,
+   "peaks": 3312,
+   "neuroqueryStudies": 1681,
+   "coactivatingRegions": 109,
+   "candidateModulators": 88,
+   "topTerms": [
+    {
+     "term": "amygdala",
+     "association": 0.044
+    },
+    {
+     "term": "emotional",
+     "association": 0.0246
+    },
+    {
+     "term": "faces",
+     "association": 0.0169
+    },
+    {
+     "term": "emotion",
+     "association": 0.0155
+    },
+    {
+     "term": "neutral",
+     "association": 0.0133
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0096
+    },
+    {
+     "term": "fear",
+     "association": 0.0095
+    },
+    {
+     "term": "reward",
+     "association": 0.0091
+    },
+    {
+     "term": "social",
+     "association": 0.0089
+    },
+    {
+     "term": "negative",
+     "association": 0.0086
+    },
+    {
+     "term": "face",
+     "association": 0.0086
+    },
+    {
+     "term": "pictures",
+     "association": 0.0083
+    }
+   ]
+  },
+  {
+   "id": "amg-r",
+   "name": "Amygdala",
+   "folder": "AmygdalaRight",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1623,
+   "peaks": 2948,
+   "neuroqueryStudies": 1552,
+   "coactivatingRegions": 109,
+   "candidateModulators": 92,
+   "topTerms": [
+    {
+     "term": "amygdala",
+     "association": 0.0435
+    },
+    {
+     "term": "emotional",
+     "association": 0.0255
+    },
+    {
+     "term": "faces",
+     "association": 0.0193
+    },
+    {
+     "term": "emotion",
+     "association": 0.0142
+    },
+    {
+     "term": "neutral",
+     "association": 0.0127
+    },
+    {
+     "term": "face",
+     "association": 0.0121
+    },
+    {
+     "term": "fear",
+     "association": 0.0104
+    },
+    {
+     "term": "reward",
+     "association": 0.0093
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0092
+    },
+    {
+     "term": "facial",
+     "association": 0.0089
+    },
+    {
+     "term": "negative",
+     "association": 0.0079
+    },
+    {
+     "term": "fearful",
+     "association": 0.0075
+    }
+   ]
+  },
+  {
+   "id": "ang-l",
+   "name": "Angular gyrus",
+   "folder": "AngularGyrusLeft",
+   "lobe": "Parietal lobe",
+   "studies": 1176,
+   "peaks": 1696,
+   "neuroqueryStudies": 1155,
+   "coactivatingRegions": 109,
+   "candidateModulators": 360,
+   "topTerms": [
+    {
+     "term": "network",
+     "association": 0.0132
+    },
+    {
+     "term": "networks",
+     "association": 0.0106
+    },
+    {
+     "term": "dmn",
+     "association": 0.0104
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0092
+    },
+    {
+     "term": "memory",
+     "association": 0.0091
+    },
+    {
+     "term": "default",
+     "association": 0.0084
+    },
+    {
+     "term": "connectivity",
+     "association": 0.008
+    },
+    {
+     "term": "angular",
+     "association": 0.0063
+    },
+    {
+     "term": "self",
+     "association": 0.006
+    },
+    {
+     "term": "parietal",
+     "association": 0.0055
+    },
+    {
+     "term": "angular gyrus",
+     "association": 0.0055
+    },
+    {
+     "term": "default mode",
+     "association": 0.0053
+    }
+   ]
+  },
+  {
+   "id": "ba1-r",
+   "name": "BA 1-3 - primary somatosensory",
+   "folder": "BA13PrimarySomatosensoryRight",
+   "lobe": "Parietal lobe",
+   "studies": 849,
+   "peaks": 1406,
+   "neuroqueryStudies": 765,
+   "coactivatingRegions": 109,
+   "candidateModulators": 145,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0284
+    },
+    {
+     "term": "hand",
+     "association": 0.0135
+    },
+    {
+     "term": "movement",
+     "association": 0.0115
+    },
+    {
+     "term": "movements",
+     "association": 0.0112
+    },
+    {
+     "term": "m1",
+     "association": 0.0096
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.009
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0082
+    },
+    {
+     "term": "finger",
+     "association": 0.0074
+    },
+    {
+     "term": "pain",
+     "association": 0.0071
+    },
+    {
+     "term": "stimulation",
+     "association": 0.007
+    },
+    {
+     "term": "premotor",
+     "association": 0.0068
+    },
+    {
+     "term": "tactile",
+     "association": 0.0066
+    }
+   ]
+  },
+  {
+   "id": "ba10-l",
+   "name": "BA 10 - frontopolar",
+   "folder": "BA10FrontopolarLeft",
+   "lobe": "Frontal lobe",
+   "studies": 843,
+   "peaks": 1168,
+   "neuroqueryStudies": 859,
+   "coactivatingRegions": 109,
+   "candidateModulators": 410,
+   "topTerms": [
+    {
+     "term": "memory",
+     "association": 0.0132
+    },
+    {
+     "term": "prefrontal",
+     "association": 0.012
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0083
+    },
+    {
+     "term": "working memory",
+     "association": 0.008
+    },
+    {
+     "term": "working",
+     "association": 0.008
+    },
+    {
+     "term": "prefrontal cortex",
+     "association": 0.0078
+    },
+    {
+     "term": "task",
+     "association": 0.0075
+    },
+    {
+     "term": "episodic",
+     "association": 0.0074
+    },
+    {
+     "term": "network",
+     "association": 0.0069
+    },
+    {
+     "term": "dorsolateral",
+     "association": 0.006
+    },
+    {
+     "term": "older",
+     "association": 0.006
+    },
+    {
+     "term": "encoding",
+     "association": 0.0056
+    }
+   ]
+  },
+  {
+   "id": "ba11-l",
+   "name": "BA 11 - orbitofrontal",
+   "folder": "BA11OrbitofrontalLeft",
+   "lobe": "Frontal lobe",
+   "studies": 204,
+   "peaks": 269,
+   "neuroqueryStudies": 216,
+   "coactivatingRegions": 109,
+   "candidateModulators": 662,
+   "topTerms": [
+    {
+     "term": "ofc",
+     "association": 0.0146
+    },
+    {
+     "term": "orbitofrontal",
+     "association": 0.0132
+    },
+    {
+     "term": "orbitofrontal cortex",
+     "association": 0.0105
+    },
+    {
+     "term": "olfactory",
+     "association": 0.0093
+    },
+    {
+     "term": "matter",
+     "association": 0.0093
+    },
+    {
+     "term": "gray matter",
+     "association": 0.0092
+    },
+    {
+     "term": "adults",
+     "association": 0.0089
+    },
+    {
+     "term": "semantic",
+     "association": 0.0088
+    },
+    {
+     "term": "older",
+     "association": 0.0088
+    },
+    {
+     "term": "gray",
+     "association": 0.0082
+    },
+    {
+     "term": "group",
+     "association": 0.008
+    },
+    {
+     "term": "regulation",
+     "association": 0.0079
+    }
+   ]
+  },
+  {
+   "id": "ba17-m",
+   "name": "BA 17 - primary visual",
+   "folder": "BA17PrimaryVisualMid",
+   "lobe": "Occipital lobe",
+   "studies": 859,
+   "peaks": 1209,
+   "neuroqueryStudies": 790,
+   "coactivatingRegions": 109,
+   "candidateModulators": 227,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0195
+    },
+    {
+     "term": "occipital",
+     "association": 0.0059
+    },
+    {
+     "term": "eye",
+     "association": 0.0058
+    },
+    {
+     "term": "tasks",
+     "association": 0.0051
+    },
+    {
+     "term": "schizophrenia",
+     "association": 0.005
+    },
+    {
+     "term": "visual cortex",
+     "association": 0.0049
+    },
+    {
+     "term": "v1",
+     "association": 0.0048
+    },
+    {
+     "term": "networks",
+     "association": 0.0047
+    },
+    {
+     "term": "network",
+     "association": 0.0046
+    },
+    {
+     "term": "task",
+     "association": 0.0045
+    },
+    {
+     "term": "blind",
+     "association": 0.0041
+    },
+    {
+     "term": "spatial",
+     "association": 0.0038
+    }
+   ]
+  },
+  {
+   "id": "ba18-m",
+   "name": "BA 18/19 - visual association",
+   "folder": "BA1819VisualAssociationMid",
+   "lobe": "Occipital lobe",
+   "studies": 641,
+   "peaks": 855,
+   "neuroqueryStudies": 633,
+   "coactivatingRegions": 109,
+   "candidateModulators": 680,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.009
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0071
+    },
+    {
+     "term": "episodic",
+     "association": 0.006
+    },
+    {
+     "term": "occipital",
+     "association": 0.0058
+    },
+    {
+     "term": "attention",
+     "association": 0.0057
+    },
+    {
+     "term": "words",
+     "association": 0.0049
+    },
+    {
+     "term": "parietal",
+     "association": 0.0046
+    },
+    {
+     "term": "encoding",
+     "association": 0.0044
+    },
+    {
+     "term": "memory",
+     "association": 0.004
+    },
+    {
+     "term": "cuneus",
+     "association": 0.0039
+    },
+    {
+     "term": "blind",
+     "association": 0.0038
+    },
+    {
+     "term": "perspective",
+     "association": 0.0038
+    }
+   ]
+  },
+  {
+   "id": "ba22-l",
+   "name": "BA 22 - Wernicke",
+   "folder": "BA22WernickeLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1312,
+   "peaks": 2215,
+   "neuroqueryStudies": 1210,
+   "coactivatingRegions": 109,
+   "candidateModulators": 141,
+   "topTerms": [
+    {
+     "term": "auditory",
+     "association": 0.0298
+    },
+    {
+     "term": "speech",
+     "association": 0.0265
+    },
+    {
+     "term": "language",
+     "association": 0.015
+    },
+    {
+     "term": "temporal",
+     "association": 0.0145
+    },
+    {
+     "term": "reading",
+     "association": 0.0119
+    },
+    {
+     "term": "sounds",
+     "association": 0.0102
+    },
+    {
+     "term": "superior temporal",
+     "association": 0.0101
+    },
+    {
+     "term": "words",
+     "association": 0.0098
+    },
+    {
+     "term": "sound",
+     "association": 0.0086
+    },
+    {
+     "term": "auditory cortex",
+     "association": 0.0076
+    },
+    {
+     "term": "semantic",
+     "association": 0.0074
+    },
+    {
+     "term": "pitch",
+     "association": 0.0074
+    }
+   ]
+  },
+  {
+   "id": "ba25-m",
+   "name": "BA 25 - subgenual cingulate",
+   "folder": "BA25SubgenualCingulateMid",
+   "lobe": "Temporal lobe",
+   "studies": 750,
+   "peaks": 1114,
+   "neuroqueryStudies": 740,
+   "coactivatingRegions": 109,
+   "candidateModulators": 250,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0204
+    },
+    {
+     "term": "striatum",
+     "association": 0.0124
+    },
+    {
+     "term": "cingulate",
+     "association": 0.0081
+    },
+    {
+     "term": "ventral striatum",
+     "association": 0.0076
+    },
+    {
+     "term": "social",
+     "association": 0.0072
+    },
+    {
+     "term": "anterior cingulate",
+     "association": 0.0067
+    },
+    {
+     "term": "caudate",
+     "association": 0.0065
+    },
+    {
+     "term": "pictures",
+     "association": 0.0065
+    },
+    {
+     "term": "feedback",
+     "association": 0.0062
+    },
+    {
+     "term": "anticipation",
+     "association": 0.006
+    },
+    {
+     "term": "ventral",
+     "association": 0.006
+    },
+    {
+     "term": "threat",
+     "association": 0.0057
+    }
+   ]
+  },
+  {
+   "id": "ba4-r",
+   "name": "BA 4 - primary motor",
+   "folder": "BA4PrimaryMotorRight",
+   "lobe": "Frontal lobe",
+   "studies": 914,
+   "peaks": 1698,
+   "neuroqueryStudies": 862,
+   "coactivatingRegions": 109,
+   "candidateModulators": 115,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0326
+    },
+    {
+     "term": "hand",
+     "association": 0.0169
+    },
+    {
+     "term": "movement",
+     "association": 0.0139
+    },
+    {
+     "term": "movements",
+     "association": 0.0126
+    },
+    {
+     "term": "m1",
+     "association": 0.0102
+    },
+    {
+     "term": "finger",
+     "association": 0.0096
+    },
+    {
+     "term": "premotor",
+     "association": 0.0088
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0083
+    },
+    {
+     "term": "ipsilateral",
+     "association": 0.0078
+    },
+    {
+     "term": "motor cortex",
+     "association": 0.0076
+    },
+    {
+     "term": "primary",
+     "association": 0.0075
+    },
+    {
+     "term": "contralateral",
+     "association": 0.0068
+    }
+   ]
+  },
+  {
+   "id": "ba41-l",
+   "name": "BA 41/42 - auditory core+belt",
+   "folder": "BA4142AuditoryCoreBeltLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1316,
+   "peaks": 2433,
+   "neuroqueryStudies": 1171,
+   "coactivatingRegions": 109,
+   "candidateModulators": 100,
+   "topTerms": [
+    {
+     "term": "auditory",
+     "association": 0.0354
+    },
+    {
+     "term": "speech",
+     "association": 0.0186
+    },
+    {
+     "term": "sounds",
+     "association": 0.0114
+    },
+    {
+     "term": "sound",
+     "association": 0.0106
+    },
+    {
+     "term": "auditory cortex",
+     "association": 0.0104
+    },
+    {
+     "term": "motor",
+     "association": 0.0086
+    },
+    {
+     "term": "temporal",
+     "association": 0.0085
+    },
+    {
+     "term": "sensory",
+     "association": 0.0081
+    },
+    {
+     "term": "superior temporal",
+     "association": 0.0078
+    },
+    {
+     "term": "pain",
+     "association": 0.0075
+    },
+    {
+     "term": "pitch",
+     "association": 0.0075
+    },
+    {
+     "term": "stimulation",
+     "association": 0.0067
+    }
+   ]
+  },
+  {
+   "id": "ba6-l",
+   "name": "BA 6 - premotor/SMA",
+   "folder": "BA6PremotorSMALeft",
+   "lobe": "Frontal lobe",
+   "studies": 1632,
+   "peaks": 2802,
+   "neuroqueryStudies": 1390,
+   "coactivatingRegions": 109,
+   "candidateModulators": 207,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0226
+    },
+    {
+     "term": "movements",
+     "association": 0.0117
+    },
+    {
+     "term": "task",
+     "association": 0.0112
+    },
+    {
+     "term": "action",
+     "association": 0.0111
+    },
+    {
+     "term": "hand",
+     "association": 0.0108
+    },
+    {
+     "term": "premotor",
+     "association": 0.0107
+    },
+    {
+     "term": "movement",
+     "association": 0.01
+    },
+    {
+     "term": "parietal",
+     "association": 0.0096
+    },
+    {
+     "term": "imagery",
+     "association": 0.0081
+    },
+    {
+     "term": "spatial",
+     "association": 0.0079
+    },
+    {
+     "term": "actions",
+     "association": 0.0071
+    },
+    {
+     "term": "eye",
+     "association": 0.0068
+    }
+   ]
+  },
+  {
+   "id": "ba8-l",
+   "name": "BA 8 - frontal eye field",
+   "folder": "BA8FrontalEyeFieldLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1011,
+   "peaks": 1471,
+   "neuroqueryStudies": 916,
+   "coactivatingRegions": 109,
+   "candidateModulators": 540,
+   "topTerms": [
+    {
+     "term": "tasks",
+     "association": 0.0097
+    },
+    {
+     "term": "memory",
+     "association": 0.0096
+    },
+    {
+     "term": "task",
+     "association": 0.0094
+    },
+    {
+     "term": "parietal",
+     "association": 0.0083
+    },
+    {
+     "term": "wm",
+     "association": 0.0081
+    },
+    {
+     "term": "working",
+     "association": 0.0081
+    },
+    {
+     "term": "working memory",
+     "association": 0.008
+    },
+    {
+     "term": "semantic",
+     "association": 0.0069
+    },
+    {
+     "term": "frontal",
+     "association": 0.0059
+    },
+    {
+     "term": "pfc",
+     "association": 0.0053
+    },
+    {
+     "term": "load",
+     "association": 0.0052
+    },
+    {
+     "term": "premotor",
+     "association": 0.0049
+    }
+   ]
+  },
+  {
+   "id": "ba9-l",
+   "name": "BA 9 - dorsolateral prefrontal",
+   "folder": "BA9DorsolateralPrefrontalLeft",
+   "lobe": "Frontal lobe",
+   "studies": 975,
+   "peaks": 1404,
+   "neuroqueryStudies": 931,
+   "coactivatingRegions": 109,
+   "candidateModulators": 457,
+   "topTerms": [
+    {
+     "term": "dlpfc",
+     "association": 0.0111
+    },
+    {
+     "term": "task",
+     "association": 0.0107
+    },
+    {
+     "term": "memory",
+     "association": 0.0104
+    },
+    {
+     "term": "wm",
+     "association": 0.0085
+    },
+    {
+     "term": "working memory",
+     "association": 0.0084
+    },
+    {
+     "term": "working",
+     "association": 0.0083
+    },
+    {
+     "term": "prefrontal",
+     "association": 0.0071
+    },
+    {
+     "term": "control",
+     "association": 0.007
+    },
+    {
+     "term": "dorsolateral",
+     "association": 0.0066
+    },
+    {
+     "term": "executive",
+     "association": 0.0064
+    },
+    {
+     "term": "parietal",
+     "association": 0.0063
+    },
+    {
+     "term": "dorsolateral prefrontal",
+     "association": 0.006
+    }
+   ]
+  },
+  {
+   "id": "cs-m",
+   "name": "Calcarine sulcus",
+   "folder": "CalcarineSulcusMid",
+   "lobe": "Occipital lobe",
+   "studies": 847,
+   "peaks": 1346,
+   "neuroqueryStudies": 838,
+   "coactivatingRegions": 109,
+   "candidateModulators": 243,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0174
+    },
+    {
+     "term": "blind",
+     "association": 0.0072
+    },
+    {
+     "term": "imagery",
+     "association": 0.0058
+    },
+    {
+     "term": "occipital",
+     "association": 0.0057
+    },
+    {
+     "term": "tasks",
+     "association": 0.0056
+    },
+    {
+     "term": "networks",
+     "association": 0.0054
+    },
+    {
+     "term": "visual cortex",
+     "association": 0.0044
+    },
+    {
+     "term": "reading",
+     "association": 0.0043
+    },
+    {
+     "term": "stimulus",
+     "association": 0.0042
+    },
+    {
+     "term": "eye",
+     "association": 0.004
+    },
+    {
+     "term": "v1",
+     "association": 0.0037
+    },
+    {
+     "term": "sighted",
+     "association": 0.0037
+    }
+   ]
+  },
+  {
+   "id": "cd-l",
+   "name": "Caudate nucleus",
+   "folder": "CaudateNucleusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 958,
+   "peaks": 1298,
+   "neuroqueryStudies": 913,
+   "coactivatingRegions": 109,
+   "candidateModulators": 334,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0153
+    },
+    {
+     "term": "caudate",
+     "association": 0.0138
+    },
+    {
+     "term": "striatal",
+     "association": 0.0107
+    },
+    {
+     "term": "striatum",
+     "association": 0.0102
+    },
+    {
+     "term": "learning",
+     "association": 0.0083
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0064
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0064
+    },
+    {
+     "term": "basal",
+     "association": 0.0063
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0062
+    },
+    {
+     "term": "caudate nucleus",
+     "association": 0.0056
+    },
+    {
+     "term": "feedback",
+     "association": 0.005
+    },
+    {
+     "term": "memory",
+     "association": 0.0049
+    }
+   ]
+  },
+  {
+   "id": "cd-r",
+   "name": "Caudate nucleus",
+   "folder": "CaudateNucleusRight",
+   "lobe": "Frontal lobe",
+   "studies": 1189,
+   "peaks": 1882,
+   "neuroqueryStudies": 1037,
+   "coactivatingRegions": 109,
+   "candidateModulators": 335,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0131
+    },
+    {
+     "term": "caudate",
+     "association": 0.0123
+    },
+    {
+     "term": "striatal",
+     "association": 0.0082
+    },
+    {
+     "term": "striatum",
+     "association": 0.008
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0066
+    },
+    {
+     "term": "caudate nucleus",
+     "association": 0.0063
+    },
+    {
+     "term": "learning",
+     "association": 0.0061
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0059
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0059
+    },
+    {
+     "term": "basal",
+     "association": 0.0057
+    },
+    {
+     "term": "age",
+     "association": 0.005
+    },
+    {
+     "term": "pain",
+     "association": 0.0045
+    }
+   ]
+  },
+  {
+   "id": "ce-l",
+   "name": "Central sulcus",
+   "folder": "CentralSulcusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1097,
+   "peaks": 1838,
+   "neuroqueryStudies": 1009,
+   "coactivatingRegions": 109,
+   "candidateModulators": 153,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0255
+    },
+    {
+     "term": "speech",
+     "association": 0.0102
+    },
+    {
+     "term": "movement",
+     "association": 0.0102
+    },
+    {
+     "term": "premotor",
+     "association": 0.0094
+    },
+    {
+     "term": "movements",
+     "association": 0.0084
+    },
+    {
+     "term": "language",
+     "association": 0.0071
+    },
+    {
+     "term": "hand",
+     "association": 0.0069
+    },
+    {
+     "term": "production",
+     "association": 0.0066
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0064
+    },
+    {
+     "term": "eye",
+     "association": 0.0063
+    },
+    {
+     "term": "reading",
+     "association": 0.0062
+    },
+    {
+     "term": "imagery",
+     "association": 0.0059
+    }
+   ]
+  },
+  {
+   "id": "ch-l",
+   "name": "Cerebellar hemisphere",
+   "folder": "CerebellarHemisphereLeft",
+   "lobe": "Cerebellum",
+   "studies": 304,
+   "peaks": 426,
+   "neuroqueryStudies": 285,
+   "coactivatingRegions": 109,
+   "candidateModulators": 343,
+   "topTerms": [
+    {
+     "term": "cerebellar",
+     "association": 0.0233
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0185
+    },
+    {
+     "term": "motor",
+     "association": 0.0099
+    },
+    {
+     "term": "networks",
+     "association": 0.0084
+    },
+    {
+     "term": "crus",
+     "association": 0.0071
+    },
+    {
+     "term": "imagined",
+     "association": 0.0071
+    },
+    {
+     "term": "connectivity",
+     "association": 0.0068
+    },
+    {
+     "term": "stimulation",
+     "association": 0.0065
+    },
+    {
+     "term": "network",
+     "association": 0.0064
+    },
+    {
+     "term": "conditioning",
+     "association": 0.0064
+    },
+    {
+     "term": "arousal",
+     "association": 0.0063
+    },
+    {
+     "term": "vi",
+     "association": 0.0062
+    }
+   ]
+  },
+  {
+   "id": "to-l",
+   "name": "Cerebellar tonsil",
+   "folder": "CerebellarTonsilLeft",
+   "lobe": "Cerebellum",
+   "studies": 98,
+   "peaks": 154,
+   "neuroqueryStudies": 109,
+   "coactivatingRegions": 108,
+   "candidateModulators": 220,
+   "topTerms": [
+    {
+     "term": "cerebellar",
+     "association": 0.0562
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0293
+    },
+    {
+     "term": "motor",
+     "association": 0.0258
+    },
+    {
+     "term": "pain",
+     "association": 0.0177
+    },
+    {
+     "term": "movements",
+     "association": 0.0163
+    },
+    {
+     "term": "coordination",
+     "association": 0.0157
+    },
+    {
+     "term": "resting state",
+     "association": 0.0156
+    },
+    {
+     "term": "networks",
+     "association": 0.0155
+    },
+    {
+     "term": "connectivity",
+     "association": 0.0151
+    },
+    {
+     "term": "resting",
+     "association": 0.0149
+    },
+    {
+     "term": "movement",
+     "association": 0.0147
+    },
+    {
+     "term": "state",
+     "association": 0.014
+    }
+   ]
+  },
+  {
+   "id": "aq-m",
+   "name": "Cerebral aqueduct",
+   "folder": "CerebralAqueductMid",
+   "lobe": "Brainstem",
+   "studies": 933,
+   "peaks": 1625,
+   "neuroqueryStudies": 883,
+   "coactivatingRegions": 109,
+   "candidateModulators": 379,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0143
+    },
+    {
+     "term": "reward",
+     "association": 0.0113
+    },
+    {
+     "term": "fear",
+     "association": 0.0105
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0084
+    },
+    {
+     "term": "emotional",
+     "association": 0.0077
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0063
+    },
+    {
+     "term": "threat",
+     "association": 0.0063
+    },
+    {
+     "term": "emotion",
+     "association": 0.0061
+    },
+    {
+     "term": "response",
+     "association": 0.0056
+    },
+    {
+     "term": "anticipation",
+     "association": 0.0054
+    },
+    {
+     "term": "periaqueductal",
+     "association": 0.0054
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0053
+    }
+   ]
+  },
+  {
+   "id": "cg-m",
+   "name": "Cingulate gyrus, anterior",
+   "folder": "CingulateGyrusAnteriorMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1943,
+   "peaks": 3465,
+   "neuroqueryStudies": 1751,
+   "coactivatingRegions": 109,
+   "candidateModulators": 198,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0173
+    },
+    {
+     "term": "task",
+     "association": 0.0077
+    },
+    {
+     "term": "cingulate",
+     "association": 0.0077
+    },
+    {
+     "term": "motor",
+     "association": 0.0074
+    },
+    {
+     "term": "anterior",
+     "association": 0.0067
+    },
+    {
+     "term": "anterior cingulate",
+     "association": 0.0061
+    },
+    {
+     "term": "conflict",
+     "association": 0.0058
+    },
+    {
+     "term": "acc",
+     "association": 0.005
+    },
+    {
+     "term": "error",
+     "association": 0.0046
+    },
+    {
+     "term": "insula",
+     "association": 0.0045
+    },
+    {
+     "term": "tasks",
+     "association": 0.0045
+    },
+    {
+     "term": "stimulus",
+     "association": 0.0041
+    }
+   ]
+  },
+  {
+   "id": "cg-m-2",
+   "name": "Cingulate gyrus, posterior",
+   "folder": "CingulateGyrusPosteriorMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 966,
+   "peaks": 1283,
+   "neuroqueryStudies": 986,
+   "coactivatingRegions": 109,
+   "candidateModulators": 461,
+   "topTerms": [
+    {
+     "term": "network",
+     "association": 0.0112
+    },
+    {
+     "term": "memory",
+     "association": 0.0103
+    },
+    {
+     "term": "default",
+     "association": 0.0097
+    },
+    {
+     "term": "posterior cingulate",
+     "association": 0.0091
+    },
+    {
+     "term": "dmn",
+     "association": 0.009
+    },
+    {
+     "term": "cingulate",
+     "association": 0.0081
+    },
+    {
+     "term": "episodic",
+     "association": 0.008
+    },
+    {
+     "term": "connectivity",
+     "association": 0.0079
+    },
+    {
+     "term": "posterior",
+     "association": 0.0072
+    },
+    {
+     "term": "networks",
+     "association": 0.0071
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0067
+    },
+    {
+     "term": "default mode",
+     "association": 0.0067
+    }
+   ]
+  },
+  {
+   "id": "cis-l",
+   "name": "Circular insular sulcus",
+   "folder": "CircularInsularSulcusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1118,
+   "peaks": 1724,
+   "neuroqueryStudies": 1098,
+   "coactivatingRegions": 109,
+   "candidateModulators": 194,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0208
+    },
+    {
+     "term": "insula",
+     "association": 0.0127
+    },
+    {
+     "term": "motor",
+     "association": 0.0123
+    },
+    {
+     "term": "insular",
+     "association": 0.0069
+    },
+    {
+     "term": "stimulation",
+     "association": 0.0059
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.0057
+    },
+    {
+     "term": "putamen",
+     "association": 0.0053
+    },
+    {
+     "term": "striatum",
+     "association": 0.0049
+    },
+    {
+     "term": "food",
+     "association": 0.0049
+    },
+    {
+     "term": "primary",
+     "association": 0.0041
+    },
+    {
+     "term": "striatal",
+     "association": 0.004
+    },
+    {
+     "term": "movements",
+     "association": 0.0039
+    }
+   ]
+  },
+  {
+   "id": "cl-l",
+   "name": "Claustrum",
+   "folder": "ClaustrumLeft",
+   "lobe": "Insula",
+   "studies": 1175,
+   "peaks": 1890,
+   "neuroqueryStudies": 1105,
+   "coactivatingRegions": 109,
+   "candidateModulators": 211,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0195
+    },
+    {
+     "term": "pain",
+     "association": 0.0172
+    },
+    {
+     "term": "putamen",
+     "association": 0.0105
+    },
+    {
+     "term": "insula",
+     "association": 0.0088
+    },
+    {
+     "term": "movements",
+     "association": 0.0076
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.007
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0069
+    },
+    {
+     "term": "learning",
+     "association": 0.0069
+    },
+    {
+     "term": "basal",
+     "association": 0.0069
+    },
+    {
+     "term": "movement",
+     "association": 0.0065
+    },
+    {
+     "term": "striatum",
+     "association": 0.0061
+    },
+    {
+     "term": "striatal",
+     "association": 0.0059
+    }
+   ]
+  },
+  {
+   "id": "cl-r",
+   "name": "Claustrum",
+   "folder": "ClaustrumRight",
+   "lobe": "Insula",
+   "studies": 1005,
+   "peaks": 1579,
+   "neuroqueryStudies": 971,
+   "coactivatingRegions": 109,
+   "candidateModulators": 221,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.02
+    },
+    {
+     "term": "motor",
+     "association": 0.0189
+    },
+    {
+     "term": "putamen",
+     "association": 0.0119
+    },
+    {
+     "term": "insula",
+     "association": 0.0108
+    },
+    {
+     "term": "movements",
+     "association": 0.0089
+    },
+    {
+     "term": "movement",
+     "association": 0.0085
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0074
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0074
+    },
+    {
+     "term": "basal",
+     "association": 0.007
+    },
+    {
+     "term": "reward",
+     "association": 0.0067
+    },
+    {
+     "term": "feedback",
+     "association": 0.0066
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0056
+    }
+   ]
+  },
+  {
+   "id": "cos-l",
+   "name": "Collateral sulcus",
+   "folder": "CollateralSulcusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1138,
+   "peaks": 1796,
+   "neuroqueryStudies": 1142,
+   "coactivatingRegions": 109,
+   "candidateModulators": 208,
+   "topTerms": [
+    {
+     "term": "memory",
+     "association": 0.0208
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0165
+    },
+    {
+     "term": "encoding",
+     "association": 0.0121
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0113
+    },
+    {
+     "term": "hippocampal",
+     "association": 0.0113
+    },
+    {
+     "term": "mtl",
+     "association": 0.0103
+    },
+    {
+     "term": "episodic",
+     "association": 0.0096
+    },
+    {
+     "term": "semantic",
+     "association": 0.0089
+    },
+    {
+     "term": "medial temporal",
+     "association": 0.0079
+    },
+    {
+     "term": "parahippocampal",
+     "association": 0.0077
+    },
+    {
+     "term": "recollection",
+     "association": 0.0071
+    },
+    {
+     "term": "context",
+     "association": 0.0069
+    }
+   ]
+  },
+  {
+   "id": "cc-m",
+   "name": "Corpus callosum",
+   "folder": "CorpusCallosumMid",
+   "lobe": "Frontal lobe",
+   "studies": 643,
+   "peaks": 1152,
+   "neuroqueryStudies": 535,
+   "coactivatingRegions": 109,
+   "candidateModulators": 723,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0083
+    },
+    {
+     "term": "caudate",
+     "association": 0.0083
+    },
+    {
+     "term": "anticipation",
+     "association": 0.006
+    },
+    {
+     "term": "striatal",
+     "association": 0.0052
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0049
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0045
+    },
+    {
+     "term": "adults",
+     "association": 0.004
+    },
+    {
+     "term": "cingulate",
+     "association": 0.0038
+    },
+    {
+     "term": "monetary",
+     "association": 0.0037
+    },
+    {
+     "term": "schizophrenia",
+     "association": 0.0034
+    },
+    {
+     "term": "white",
+     "association": 0.0031
+    },
+    {
+     "term": "white matter",
+     "association": 0.0031
+    }
+   ]
+  },
+  {
+   "id": "cun-m",
+   "name": "Cuneus",
+   "folder": "CuneusMid",
+   "lobe": "Occipital lobe",
+   "studies": 614,
+   "peaks": 795,
+   "neuroqueryStudies": 600,
+   "coactivatingRegions": 109,
+   "candidateModulators": 554,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0122
+    },
+    {
+     "term": "connectivity",
+     "association": 0.011
+    },
+    {
+     "term": "networks",
+     "association": 0.0091
+    },
+    {
+     "term": "memory",
+     "association": 0.0068
+    },
+    {
+     "term": "functional connectivity",
+     "association": 0.0064
+    },
+    {
+     "term": "network",
+     "association": 0.0062
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0056
+    },
+    {
+     "term": "episodic",
+     "association": 0.0047
+    },
+    {
+     "term": "cuneus",
+     "association": 0.0043
+    },
+    {
+     "term": "blind",
+     "association": 0.0042
+    },
+    {
+     "term": "default",
+     "association": 0.0042
+    },
+    {
+     "term": "hubs",
+     "association": 0.004
+    }
+   ]
+  },
+  {
+   "id": "dt-l",
+   "name": "Dentate nucleus",
+   "folder": "DentateNucleusLeft",
+   "lobe": "Cerebellum",
+   "studies": 263,
+   "peaks": 412,
+   "neuroqueryStudies": 252,
+   "coactivatingRegions": 109,
+   "candidateModulators": 310,
+   "topTerms": [
+    {
+     "term": "cerebellar",
+     "association": 0.0265
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0194
+    },
+    {
+     "term": "motor",
+     "association": 0.0191
+    },
+    {
+     "term": "movement",
+     "association": 0.0099
+    },
+    {
+     "term": "nuclei",
+     "association": 0.0095
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0091
+    },
+    {
+     "term": "timing",
+     "association": 0.008
+    },
+    {
+     "term": "force",
+     "association": 0.0063
+    },
+    {
+     "term": "dual",
+     "association": 0.0063
+    },
+    {
+     "term": "wm",
+     "association": 0.0063
+    },
+    {
+     "term": "networks",
+     "association": 0.0061
+    },
+    {
+     "term": "age",
+     "association": 0.006
+    }
+   ]
+  },
+  {
+   "id": "dt-r",
+   "name": "Dentate nucleus",
+   "folder": "DentateNucleusRight",
+   "lobe": "Cerebellum",
+   "studies": 277,
+   "peaks": 458,
+   "neuroqueryStudies": 267,
+   "coactivatingRegions": 109,
+   "candidateModulators": 275,
+   "topTerms": [
+    {
+     "term": "cerebellar",
+     "association": 0.0297
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0226
+    },
+    {
+     "term": "motor",
+     "association": 0.0197
+    },
+    {
+     "term": "movements",
+     "association": 0.0083
+    },
+    {
+     "term": "nuclei",
+     "association": 0.0079
+    },
+    {
+     "term": "wm",
+     "association": 0.007
+    },
+    {
+     "term": "verbal",
+     "association": 0.0063
+    },
+    {
+     "term": "stroke",
+     "association": 0.0061
+    },
+    {
+     "term": "movement",
+     "association": 0.006
+    },
+    {
+     "term": "nucleus",
+     "association": 0.006
+    },
+    {
+     "term": "finger",
+     "association": 0.0059
+    },
+    {
+     "term": "white matter",
+     "association": 0.0057
+    }
+   ]
+  },
+  {
+   "id": "ec-l",
+   "name": "Entorhinal cortex",
+   "folder": "EntorhinalCortexLeft",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1481,
+   "peaks": 2737,
+   "neuroqueryStudies": 1437,
+   "coactivatingRegions": 109,
+   "candidateModulators": 99,
+   "topTerms": [
+    {
+     "term": "amygdala",
+     "association": 0.0412
+    },
+    {
+     "term": "emotional",
+     "association": 0.0201
+    },
+    {
+     "term": "faces",
+     "association": 0.0157
+    },
+    {
+     "term": "memory",
+     "association": 0.014
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0124
+    },
+    {
+     "term": "emotion",
+     "association": 0.0124
+    },
+    {
+     "term": "neutral",
+     "association": 0.0117
+    },
+    {
+     "term": "social",
+     "association": 0.0092
+    },
+    {
+     "term": "hippocampal",
+     "association": 0.0091
+    },
+    {
+     "term": "fear",
+     "association": 0.0084
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0084
+    },
+    {
+     "term": "face",
+     "association": 0.0079
+    }
+   ]
+  },
+  {
+   "id": "fx-m",
+   "name": "Fornix",
+   "folder": "FornixMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1100,
+   "peaks": 1629,
+   "neuroqueryStudies": 1061,
+   "coactivatingRegions": 109,
+   "candidateModulators": 373,
+   "topTerms": [
+    {
+     "term": "thalamus",
+     "association": 0.0122
+    },
+    {
+     "term": "pain",
+     "association": 0.0096
+    },
+    {
+     "term": "reward",
+     "association": 0.0086
+    },
+    {
+     "term": "anticipation",
+     "association": 0.0054
+    },
+    {
+     "term": "sleep",
+     "association": 0.0047
+    },
+    {
+     "term": "thalamic",
+     "association": 0.0047
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0046
+    },
+    {
+     "term": "sexual",
+     "association": 0.0043
+    },
+    {
+     "term": "feedback",
+     "association": 0.0043
+    },
+    {
+     "term": "autobiographical",
+     "association": 0.0042
+    },
+    {
+     "term": "network",
+     "association": 0.0041
+    },
+    {
+     "term": "anterior",
+     "association": 0.0037
+    }
+   ]
+  },
+  {
+   "id": "4v-m",
+   "name": "Fourth ventricle",
+   "folder": "FourthVentricleMid",
+   "lobe": "Brainstem",
+   "studies": 432,
+   "peaks": 639,
+   "neuroqueryStudies": 432,
+   "coactivatingRegions": 109,
+   "candidateModulators": 509,
+   "topTerms": [
+    {
+     "term": "cerebellar",
+     "association": 0.0152
+    },
+    {
+     "term": "pain",
+     "association": 0.0136
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0117
+    },
+    {
+     "term": "motor",
+     "association": 0.0076
+    },
+    {
+     "term": "learning",
+     "association": 0.0072
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0071
+    },
+    {
+     "term": "stress",
+     "association": 0.0068
+    },
+    {
+     "term": "controls",
+     "association": 0.0049
+    },
+    {
+     "term": "movement",
+     "association": 0.0049
+    },
+    {
+     "term": "age",
+     "association": 0.0048
+    },
+    {
+     "term": "memory",
+     "association": 0.0047
+    },
+    {
+     "term": "fear",
+     "association": 0.0045
+    }
+   ]
+  },
+  {
+   "id": "fp-m",
+   "name": "Frontal pole",
+   "folder": "FrontalPoleMid",
+   "lobe": "Frontal lobe",
+   "studies": 552,
+   "peaks": 716,
+   "neuroqueryStudies": 568,
+   "coactivatingRegions": 109,
+   "candidateModulators": 558,
+   "topTerms": [
+    {
+     "term": "social",
+     "association": 0.0126
+    },
+    {
+     "term": "self",
+     "association": 0.0125
+    },
+    {
+     "term": "emotional",
+     "association": 0.0115
+    },
+    {
+     "term": "mpfc",
+     "association": 0.011
+    },
+    {
+     "term": "medial",
+     "association": 0.0101
+    },
+    {
+     "term": "dmn",
+     "association": 0.0095
+    },
+    {
+     "term": "negative",
+     "association": 0.009
+    },
+    {
+     "term": "prefrontal",
+     "association": 0.0081
+    },
+    {
+     "term": "medial prefrontal",
+     "association": 0.008
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0076
+    },
+    {
+     "term": "valence",
+     "association": 0.0074
+    },
+    {
+     "term": "positive",
+     "association": 0.0071
+    }
+   ]
+  },
+  {
+   "id": "fmg-l",
+   "name": "Frontomarginal gyrus",
+   "folder": "FrontomarginalGyrusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 373,
+   "peaks": 508,
+   "neuroqueryStudies": 384,
+   "coactivatingRegions": 109,
+   "candidateModulators": 716,
+   "topTerms": [
+    {
+     "term": "retrieval",
+     "association": 0.0113
+    },
+    {
+     "term": "pfc",
+     "association": 0.0095
+    },
+    {
+     "term": "lateral",
+     "association": 0.0093
+    },
+    {
+     "term": "asd",
+     "association": 0.0084
+    },
+    {
+     "term": "orbitofrontal",
+     "association": 0.0081
+    },
+    {
+     "term": "ofc",
+     "association": 0.0076
+    },
+    {
+     "term": "prefrontal",
+     "association": 0.0072
+    },
+    {
+     "term": "relational",
+     "association": 0.0071
+    },
+    {
+     "term": "memory",
+     "association": 0.007
+    },
+    {
+     "term": "orbitofrontal cortex",
+     "association": 0.0067
+    },
+    {
+     "term": "ptsd",
+     "association": 0.0062
+    },
+    {
+     "term": "networks",
+     "association": 0.0062
+    }
+   ]
+  },
+  {
+   "id": "fug-l",
+   "name": "Fusiform gyrus",
+   "folder": "FusiformGyrusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1131,
+   "peaks": 1767,
+   "neuroqueryStudies": 1046,
+   "coactivatingRegions": 109,
+   "candidateModulators": 294,
+   "topTerms": [
+    {
+     "term": "face",
+     "association": 0.0168
+    },
+    {
+     "term": "reading",
+     "association": 0.0124
+    },
+    {
+     "term": "semantic",
+     "association": 0.0122
+    },
+    {
+     "term": "words",
+     "association": 0.0119
+    },
+    {
+     "term": "fusiform",
+     "association": 0.0118
+    },
+    {
+     "term": "objects",
+     "association": 0.0115
+    },
+    {
+     "term": "object",
+     "association": 0.0114
+    },
+    {
+     "term": "visual",
+     "association": 0.0113
+    },
+    {
+     "term": "faces",
+     "association": 0.0111
+    },
+    {
+     "term": "memory",
+     "association": 0.0095
+    },
+    {
+     "term": "word",
+     "association": 0.0089
+    },
+    {
+     "term": "encoding",
+     "association": 0.0085
+    }
+   ]
+  },
+  {
+   "id": "egp-l",
+   "name": "Globus pallidus, external segment",
+   "folder": "GlobusPallidusExternalSegmentLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1173,
+   "peaks": 1861,
+   "neuroqueryStudies": 1094,
+   "coactivatingRegions": 109,
+   "candidateModulators": 153,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0216
+    },
+    {
+     "term": "movement",
+     "association": 0.0097
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.009
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0089
+    },
+    {
+     "term": "basal",
+     "association": 0.0088
+    },
+    {
+     "term": "movements",
+     "association": 0.0085
+    },
+    {
+     "term": "putamen",
+     "association": 0.0077
+    },
+    {
+     "term": "pain",
+     "association": 0.0069
+    },
+    {
+     "term": "reward",
+     "association": 0.0069
+    },
+    {
+     "term": "imagery",
+     "association": 0.0068
+    },
+    {
+     "term": "striatum",
+     "association": 0.0068
+    },
+    {
+     "term": "learning",
+     "association": 0.0059
+    }
+   ]
+  },
+  {
+   "id": "egp-r",
+   "name": "Globus pallidus, external segment",
+   "folder": "GlobusPallidusExternalSegmentRight",
+   "lobe": "Frontal lobe",
+   "studies": 1054,
+   "peaks": 1638,
+   "neuroqueryStudies": 1000,
+   "coactivatingRegions": 109,
+   "candidateModulators": 342,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0128
+    },
+    {
+     "term": "pain",
+     "association": 0.0106
+    },
+    {
+     "term": "putamen",
+     "association": 0.009
+    },
+    {
+     "term": "reward",
+     "association": 0.0083
+    },
+    {
+     "term": "movements",
+     "association": 0.0079
+    },
+    {
+     "term": "basal",
+     "association": 0.0078
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0076
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0076
+    },
+    {
+     "term": "movement",
+     "association": 0.0069
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0068
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0058
+    },
+    {
+     "term": "inhibition",
+     "association": 0.005
+    }
+   ]
+  },
+  {
+   "id": "hf-l",
+   "name": "Hippocampal fissure",
+   "folder": "HippocampalFissureLeft",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1155,
+   "peaks": 1843,
+   "neuroqueryStudies": 1174,
+   "coactivatingRegions": 109,
+   "candidateModulators": 192,
+   "topTerms": [
+    {
+     "term": "memory",
+     "association": 0.0217
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0208
+    },
+    {
+     "term": "hippocampal",
+     "association": 0.0162
+    },
+    {
+     "term": "encoding",
+     "association": 0.0139
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0137
+    },
+    {
+     "term": "episodic",
+     "association": 0.0102
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0086
+    },
+    {
+     "term": "mtl",
+     "association": 0.0085
+    },
+    {
+     "term": "recollection",
+     "association": 0.0084
+    },
+    {
+     "term": "autobiographical",
+     "association": 0.0078
+    },
+    {
+     "term": "extinction",
+     "association": 0.0072
+    },
+    {
+     "term": "recall",
+     "association": 0.0069
+    }
+   ]
+  },
+  {
+   "id": "hi-l",
+   "name": "Hippocampus",
+   "folder": "HippocampusLeft",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1182,
+   "peaks": 1866,
+   "neuroqueryStudies": 1211,
+   "coactivatingRegions": 109,
+   "candidateModulators": 167,
+   "topTerms": [
+    {
+     "term": "memory",
+     "association": 0.0241
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0209
+    },
+    {
+     "term": "hippocampal",
+     "association": 0.0178
+    },
+    {
+     "term": "encoding",
+     "association": 0.0151
+    },
+    {
+     "term": "retrieval",
+     "association": 0.015
+    },
+    {
+     "term": "episodic",
+     "association": 0.011
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0093
+    },
+    {
+     "term": "mtl",
+     "association": 0.0086
+    },
+    {
+     "term": "learning",
+     "association": 0.0084
+    },
+    {
+     "term": "recollection",
+     "association": 0.0079
+    },
+    {
+     "term": "autobiographical",
+     "association": 0.0073
+    },
+    {
+     "term": "extinction",
+     "association": 0.0069
+    }
+   ]
+  },
+  {
+   "id": "hi-r",
+   "name": "Hippocampus",
+   "folder": "HippocampusRight",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1080,
+   "peaks": 1683,
+   "neuroqueryStudies": 1072,
+   "coactivatingRegions": 109,
+   "candidateModulators": 182,
+   "topTerms": [
+    {
+     "term": "memory",
+     "association": 0.0219
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0205
+    },
+    {
+     "term": "hippocampal",
+     "association": 0.0181
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0159
+    },
+    {
+     "term": "encoding",
+     "association": 0.0137
+    },
+    {
+     "term": "episodic",
+     "association": 0.012
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0097
+    },
+    {
+     "term": "emotional",
+     "association": 0.0074
+    },
+    {
+     "term": "learning",
+     "association": 0.0073
+    },
+    {
+     "term": "episodic memory",
+     "association": 0.0072
+    },
+    {
+     "term": "mtl",
+     "association": 0.0071
+    },
+    {
+     "term": "medial temporal",
+     "association": 0.0069
+    }
+   ]
+  },
+  {
+   "id": "ic-r",
+   "name": "Inferior colliculus",
+   "folder": "InferiorColliculusRight",
+   "lobe": "Brainstem",
+   "studies": 527,
+   "peaks": 761,
+   "neuroqueryStudies": 555,
+   "coactivatingRegions": 109,
+   "candidateModulators": 206,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0259
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0122
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0109
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0091
+    },
+    {
+     "term": "cerebellar",
+     "association": 0.0072
+    },
+    {
+     "term": "threat",
+     "association": 0.0067
+    },
+    {
+     "term": "periaqueductal",
+     "association": 0.0066
+    },
+    {
+     "term": "reward",
+     "association": 0.006
+    },
+    {
+     "term": "responses",
+     "association": 0.0059
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0056
+    },
+    {
+     "term": "emotion",
+     "association": 0.0055
+    },
+    {
+     "term": "encoding",
+     "association": 0.0052
+    }
+   ]
+  },
+  {
+   "id": "ifgop-l",
+   "name": "Inferior frontal gyrus, opercular part",
+   "folder": "InferiorFrontalGyrusOpercularPartLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1794,
+   "peaks": 3074,
+   "neuroqueryStudies": 1688,
+   "coactivatingRegions": 109,
+   "candidateModulators": 256,
+   "topTerms": [
+    {
+     "term": "language",
+     "association": 0.0164
+    },
+    {
+     "term": "semantic",
+     "association": 0.0148
+    },
+    {
+     "term": "speech",
+     "association": 0.0104
+    },
+    {
+     "term": "words",
+     "association": 0.0104
+    },
+    {
+     "term": "reading",
+     "association": 0.0093
+    },
+    {
+     "term": "sentences",
+     "association": 0.0091
+    },
+    {
+     "term": "inferior",
+     "association": 0.009
+    },
+    {
+     "term": "word",
+     "association": 0.0086
+    },
+    {
+     "term": "comprehension",
+     "association": 0.0086
+    },
+    {
+     "term": "inferior frontal",
+     "association": 0.0085
+    },
+    {
+     "term": "frontal",
+     "association": 0.0085
+    },
+    {
+     "term": "phonological",
+     "association": 0.0079
+    }
+   ]
+  },
+  {
+   "id": "ifgor-l",
+   "name": "Inferior frontal gyrus, orbital part",
+   "folder": "InferiorFrontalGyrusOrbitalPartLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1483,
+   "peaks": 2319,
+   "neuroqueryStudies": 1426,
+   "coactivatingRegions": 109,
+   "candidateModulators": 371,
+   "topTerms": [
+    {
+     "term": "semantic",
+     "association": 0.0128
+    },
+    {
+     "term": "language",
+     "association": 0.0123
+    },
+    {
+     "term": "words",
+     "association": 0.0111
+    },
+    {
+     "term": "sentences",
+     "association": 0.0075
+    },
+    {
+     "term": "comprehension",
+     "association": 0.0069
+    },
+    {
+     "term": "encoding",
+     "association": 0.0069
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0067
+    },
+    {
+     "term": "frontal",
+     "association": 0.0067
+    },
+    {
+     "term": "word",
+     "association": 0.0066
+    },
+    {
+     "term": "inferior frontal",
+     "association": 0.0066
+    },
+    {
+     "term": "inferior",
+     "association": 0.0059
+    },
+    {
+     "term": "sentence",
+     "association": 0.0056
+    }
+   ]
+  },
+  {
+   "id": "ifgtr-l",
+   "name": "Inferior frontal gyrus, triangular part",
+   "folder": "InferiorFrontalGyrusTriangularPartLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1572,
+   "peaks": 2634,
+   "neuroqueryStudies": 1545,
+   "coactivatingRegions": 109,
+   "candidateModulators": 227,
+   "topTerms": [
+    {
+     "term": "semantic",
+     "association": 0.0184
+    },
+    {
+     "term": "language",
+     "association": 0.0166
+    },
+    {
+     "term": "words",
+     "association": 0.0118
+    },
+    {
+     "term": "word",
+     "association": 0.0101
+    },
+    {
+     "term": "comprehension",
+     "association": 0.0098
+    },
+    {
+     "term": "sentences",
+     "association": 0.0098
+    },
+    {
+     "term": "inferior",
+     "association": 0.0095
+    },
+    {
+     "term": "reading",
+     "association": 0.0092
+    },
+    {
+     "term": "inferior frontal",
+     "association": 0.0092
+    },
+    {
+     "term": "sentence",
+     "association": 0.0087
+    },
+    {
+     "term": "gyrus",
+     "association": 0.0075
+    },
+    {
+     "term": "speech",
+     "association": 0.0074
+    }
+   ]
+  },
+  {
+   "id": "ifs-l",
+   "name": "Inferior frontal sulcus",
+   "folder": "InferiorFrontalSulcusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1736,
+   "peaks": 2743,
+   "neuroqueryStudies": 1564,
+   "coactivatingRegions": 109,
+   "candidateModulators": 338,
+   "topTerms": [
+    {
+     "term": "memory",
+     "association": 0.0135
+    },
+    {
+     "term": "semantic",
+     "association": 0.0134
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0103
+    },
+    {
+     "term": "task",
+     "association": 0.0096
+    },
+    {
+     "term": "wm",
+     "association": 0.0095
+    },
+    {
+     "term": "language",
+     "association": 0.009
+    },
+    {
+     "term": "frontal",
+     "association": 0.0084
+    },
+    {
+     "term": "tasks",
+     "association": 0.0082
+    },
+    {
+     "term": "words",
+     "association": 0.0074
+    },
+    {
+     "term": "word",
+     "association": 0.0073
+    },
+    {
+     "term": "working memory",
+     "association": 0.0068
+    },
+    {
+     "term": "working",
+     "association": 0.0067
+    }
+   ]
+  },
+  {
+   "id": "iog-l",
+   "name": "Inferior occipital gyrus",
+   "folder": "InferiorOccipitalGyrusLeft",
+   "lobe": "Occipital lobe",
+   "studies": 1411,
+   "peaks": 2294,
+   "neuroqueryStudies": 1287,
+   "coactivatingRegions": 109,
+   "candidateModulators": 213,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0191
+    },
+    {
+     "term": "face",
+     "association": 0.0161
+    },
+    {
+     "term": "faces",
+     "association": 0.0117
+    },
+    {
+     "term": "reading",
+     "association": 0.0115
+    },
+    {
+     "term": "object",
+     "association": 0.0115
+    },
+    {
+     "term": "fusiform",
+     "association": 0.0094
+    },
+    {
+     "term": "occipital",
+     "association": 0.0088
+    },
+    {
+     "term": "objects",
+     "association": 0.0078
+    },
+    {
+     "term": "motion",
+     "association": 0.0075
+    },
+    {
+     "term": "task",
+     "association": 0.0062
+    },
+    {
+     "term": "words",
+     "association": 0.006
+    },
+    {
+     "term": "fusiform gyrus",
+     "association": 0.0057
+    }
+   ]
+  },
+  {
+   "id": "itg-l",
+   "name": "Inferior temporal gyrus",
+   "folder": "InferiorTemporalGyrusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 330,
+   "peaks": 440,
+   "neuroqueryStudies": 341,
+   "coactivatingRegions": 109,
+   "candidateModulators": 458,
+   "topTerms": [
+    {
+     "term": "words",
+     "association": 0.0169
+    },
+    {
+     "term": "word",
+     "association": 0.0086
+    },
+    {
+     "term": "reading",
+     "association": 0.0072
+    },
+    {
+     "term": "temporal",
+     "association": 0.0066
+    },
+    {
+     "term": "fusiform",
+     "association": 0.0065
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0065
+    },
+    {
+     "term": "craving",
+     "association": 0.0058
+    },
+    {
+     "term": "semantic",
+     "association": 0.0056
+    },
+    {
+     "term": "lexical",
+     "association": 0.0053
+    },
+    {
+     "term": "gm",
+     "association": 0.005
+    },
+    {
+     "term": "group",
+     "association": 0.0049
+    },
+    {
+     "term": "language",
+     "association": 0.0048
+    }
+   ]
+  },
+  {
+   "id": "its-l",
+   "name": "Inferior temporal sulcus",
+   "folder": "InferiorTemporalSulcusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 690,
+   "peaks": 925,
+   "neuroqueryStudies": 685,
+   "coactivatingRegions": 109,
+   "candidateModulators": 316,
+   "topTerms": [
+    {
+     "term": "words",
+     "association": 0.0166
+    },
+    {
+     "term": "semantic",
+     "association": 0.0147
+    },
+    {
+     "term": "word",
+     "association": 0.0139
+    },
+    {
+     "term": "language",
+     "association": 0.0131
+    },
+    {
+     "term": "sentences",
+     "association": 0.0104
+    },
+    {
+     "term": "reading",
+     "association": 0.0093
+    },
+    {
+     "term": "temporal",
+     "association": 0.0086
+    },
+    {
+     "term": "lexical",
+     "association": 0.0081
+    },
+    {
+     "term": "encoding",
+     "association": 0.0068
+    },
+    {
+     "term": "sentence",
+     "association": 0.0057
+    },
+    {
+     "term": "speech",
+     "association": 0.0056
+    },
+    {
+     "term": "comprehension",
+     "association": 0.0048
+    }
+   ]
+  },
+  {
+   "id": "ins-l",
+   "name": "Insular cortex",
+   "folder": "InsularCortexLeft",
+   "lobe": "Insula",
+   "studies": 1164,
+   "peaks": 1858,
+   "neuroqueryStudies": 1160,
+   "coactivatingRegions": 109,
+   "candidateModulators": 145,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0259
+    },
+    {
+     "term": "insula",
+     "association": 0.0147
+    },
+    {
+     "term": "motor",
+     "association": 0.0097
+    },
+    {
+     "term": "insular",
+     "association": 0.0075
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.0056
+    },
+    {
+     "term": "stimulation",
+     "association": 0.0053
+    },
+    {
+     "term": "painful",
+     "association": 0.0051
+    },
+    {
+     "term": "anterior",
+     "association": 0.005
+    },
+    {
+     "term": "food",
+     "association": 0.0048
+    },
+    {
+     "term": "reward",
+     "association": 0.0046
+    },
+    {
+     "term": "striatum",
+     "association": 0.0045
+    },
+    {
+     "term": "primary",
+     "association": 0.004
+    }
+   ]
+  },
+  {
+   "id": "ins-r",
+   "name": "Insular cortex",
+   "folder": "InsularCortexRight",
+   "lobe": "Insula",
+   "studies": 1032,
+   "peaks": 1510,
+   "neuroqueryStudies": 1030,
+   "coactivatingRegions": 109,
+   "candidateModulators": 123,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0299
+    },
+    {
+     "term": "insula",
+     "association": 0.0188
+    },
+    {
+     "term": "motor",
+     "association": 0.0087
+    },
+    {
+     "term": "connectivity",
+     "association": 0.0077
+    },
+    {
+     "term": "insular",
+     "association": 0.0071
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.006
+    },
+    {
+     "term": "putamen",
+     "association": 0.0059
+    },
+    {
+     "term": "intensity",
+     "association": 0.0055
+    },
+    {
+     "term": "functional connectivity",
+     "association": 0.0055
+    },
+    {
+     "term": "anterior",
+     "association": 0.0053
+    },
+    {
+     "term": "painful",
+     "association": 0.0052
+    },
+    {
+     "term": "primary",
+     "association": 0.0051
+    }
+   ]
+  },
+  {
+   "id": "ips-l",
+   "name": "Intraparietal sulcus",
+   "folder": "IntraparietalSulcusLeft",
+   "lobe": "Parietal lobe",
+   "studies": 2081,
+   "peaks": 3608,
+   "neuroqueryStudies": 1802,
+   "coactivatingRegions": 109,
+   "candidateModulators": 396,
+   "topTerms": [
+    {
+     "term": "task",
+     "association": 0.013
+    },
+    {
+     "term": "parietal",
+     "association": 0.0115
+    },
+    {
+     "term": "attention",
+     "association": 0.0081
+    },
+    {
+     "term": "tasks",
+     "association": 0.0079
+    },
+    {
+     "term": "working memory",
+     "association": 0.0072
+    },
+    {
+     "term": "working",
+     "association": 0.0072
+    },
+    {
+     "term": "ips",
+     "association": 0.0066
+    },
+    {
+     "term": "intraparietal",
+     "association": 0.0065
+    },
+    {
+     "term": "wm",
+     "association": 0.0064
+    },
+    {
+     "term": "memory",
+     "association": 0.0061
+    },
+    {
+     "term": "intraparietal sulcus",
+     "association": 0.0053
+    },
+    {
+     "term": "visual",
+     "association": 0.0052
+    }
+   ]
+  },
+  {
+   "id": "icg-m",
+   "name": "Isthmus of cingulate gyrus",
+   "folder": "IsthmusOfCingulateGyrusMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1218,
+   "peaks": 1890,
+   "neuroqueryStudies": 1197,
+   "coactivatingRegions": 109,
+   "candidateModulators": 318,
+   "topTerms": [
+    {
+     "term": "dmn",
+     "association": 0.0152
+    },
+    {
+     "term": "self",
+     "association": 0.0128
+    },
+    {
+     "term": "network",
+     "association": 0.0113
+    },
+    {
+     "term": "default",
+     "association": 0.0101
+    },
+    {
+     "term": "networks",
+     "association": 0.0096
+    },
+    {
+     "term": "episodic",
+     "association": 0.0089
+    },
+    {
+     "term": "connectivity",
+     "association": 0.0088
+    },
+    {
+     "term": "posterior cingulate",
+     "association": 0.0086
+    },
+    {
+     "term": "default mode",
+     "association": 0.0074
+    },
+    {
+     "term": "social",
+     "association": 0.0073
+    },
+    {
+     "term": "mode",
+     "association": 0.0072
+    },
+    {
+     "term": "memory",
+     "association": 0.0069
+    }
+   ]
+  },
+  {
+   "id": "lf-l",
+   "name": "Lateral fissure",
+   "folder": "LateralFissureLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1486,
+   "peaks": 2448,
+   "neuroqueryStudies": 1387,
+   "coactivatingRegions": 109,
+   "candidateModulators": 299,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0143
+    },
+    {
+     "term": "motor",
+     "association": 0.0119
+    },
+    {
+     "term": "insula",
+     "association": 0.0085
+    },
+    {
+     "term": "movement",
+     "association": 0.0072
+    },
+    {
+     "term": "language",
+     "association": 0.0068
+    },
+    {
+     "term": "action",
+     "association": 0.0056
+    },
+    {
+     "term": "speech",
+     "association": 0.0054
+    },
+    {
+     "term": "premotor",
+     "association": 0.0046
+    },
+    {
+     "term": "frontal",
+     "association": 0.0045
+    },
+    {
+     "term": "production",
+     "association": 0.0042
+    },
+    {
+     "term": "tasks",
+     "association": 0.0041
+    },
+    {
+     "term": "reading",
+     "association": 0.004
+    }
+   ]
+  },
+  {
+   "id": "lv-l",
+   "name": "Lateral ventricle",
+   "folder": "LateralVentricleLeft",
+   "lobe": "Frontal lobe",
+   "studies": 899,
+   "peaks": 1381,
+   "neuroqueryStudies": 883,
+   "coactivatingRegions": 109,
+   "candidateModulators": 544,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0091
+    },
+    {
+     "term": "reward",
+     "association": 0.0077
+    },
+    {
+     "term": "task",
+     "association": 0.0075
+    },
+    {
+     "term": "caudate",
+     "association": 0.0073
+    },
+    {
+     "term": "motor",
+     "association": 0.0065
+    },
+    {
+     "term": "semantic",
+     "association": 0.0059
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0056
+    },
+    {
+     "term": "wm",
+     "association": 0.0055
+    },
+    {
+     "term": "inhibition",
+     "association": 0.0052
+    },
+    {
+     "term": "striatal",
+     "association": 0.0051
+    },
+    {
+     "term": "tasks",
+     "association": 0.0048
+    },
+    {
+     "term": "learning",
+     "association": 0.0048
+    }
+   ]
+  },
+  {
+   "id": "lgg-m",
+   "name": "Lingual gyrus",
+   "folder": "LingualGyrusMid",
+   "lobe": "Occipital lobe",
+   "studies": 623,
+   "peaks": 873,
+   "neuroqueryStudies": 601,
+   "coactivatingRegions": 109,
+   "candidateModulators": 628,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0097
+    },
+    {
+     "term": "cerebellar",
+     "association": 0.0085
+    },
+    {
+     "term": "wm",
+     "association": 0.0072
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0066
+    },
+    {
+     "term": "motor",
+     "association": 0.0066
+    },
+    {
+     "term": "encoding",
+     "association": 0.0055
+    },
+    {
+     "term": "movement",
+     "association": 0.005
+    },
+    {
+     "term": "memory",
+     "association": 0.0048
+    },
+    {
+     "term": "tasks",
+     "association": 0.0045
+    },
+    {
+     "term": "activations",
+     "association": 0.0043
+    },
+    {
+     "term": "task",
+     "association": 0.0041
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.004
+    }
+   ]
+  },
+  {
+   "id": "mb-l",
+   "name": "Mammillary body",
+   "folder": "MammillaryBodyLeft",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 709,
+   "peaks": 1061,
+   "neuroqueryStudies": 640,
+   "coactivatingRegions": 109,
+   "candidateModulators": 237,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0237
+    },
+    {
+     "term": "pain",
+     "association": 0.0126
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0125
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0085
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0067
+    },
+    {
+     "term": "striatum",
+     "association": 0.0067
+    },
+    {
+     "term": "responses",
+     "association": 0.0066
+    },
+    {
+     "term": "dopaminergic",
+     "association": 0.0063
+    },
+    {
+     "term": "ventral",
+     "association": 0.0062
+    },
+    {
+     "term": "thalamus",
+     "association": 0.006
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0058
+    },
+    {
+     "term": "anticipation",
+     "association": 0.0055
+    }
+   ]
+  },
+  {
+   "id": "md-m",
+   "name": "Medulla oblongata",
+   "folder": "MedullaOblongataMid",
+   "lobe": "Brainstem",
+   "studies": 347,
+   "peaks": 528,
+   "neuroqueryStudies": 376,
+   "coactivatingRegions": 109,
+   "candidateModulators": 252,
+   "topTerms": [
+    {
+     "term": "cerebellar",
+     "association": 0.0259
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0162
+    },
+    {
+     "term": "events",
+     "association": 0.0066
+    },
+    {
+     "term": "nuclei",
+     "association": 0.0064
+    },
+    {
+     "term": "motor",
+     "association": 0.0063
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0059
+    },
+    {
+     "term": "phase",
+     "association": 0.0058
+    },
+    {
+     "term": "timing",
+     "association": 0.0058
+    },
+    {
+     "term": "intensity",
+     "association": 0.0057
+    },
+    {
+     "term": "vi",
+     "association": 0.0056
+    },
+    {
+     "term": "episodic",
+     "association": 0.0054
+    },
+    {
+     "term": "memory",
+     "association": 0.0052
+    }
+   ]
+  },
+  {
+   "id": "mb-mes-m",
+   "name": "Midbrain",
+   "folder": "MidbrainMid",
+   "lobe": "Temporal lobe",
+   "studies": 892,
+   "peaks": 1497,
+   "neuroqueryStudies": 826,
+   "coactivatingRegions": 109,
+   "candidateModulators": 271,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0188
+    },
+    {
+     "term": "pain",
+     "association": 0.0164
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0129
+    },
+    {
+     "term": "fear",
+     "association": 0.0082
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0075
+    },
+    {
+     "term": "threat",
+     "association": 0.0073
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0067
+    },
+    {
+     "term": "striatum",
+     "association": 0.0062
+    },
+    {
+     "term": "response",
+     "association": 0.006
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0059
+    },
+    {
+     "term": "periaqueductal",
+     "association": 0.0057
+    },
+    {
+     "term": "responses",
+     "association": 0.0053
+    }
+   ]
+  },
+  {
+   "id": "mfg-l",
+   "name": "Middle frontal gyrus",
+   "folder": "MiddleFrontalGyrusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 951,
+   "peaks": 1387,
+   "neuroqueryStudies": 917,
+   "coactivatingRegions": 109,
+   "candidateModulators": 523,
+   "topTerms": [
+    {
+     "term": "task",
+     "association": 0.0107
+    },
+    {
+     "term": "prefrontal",
+     "association": 0.0088
+    },
+    {
+     "term": "memory",
+     "association": 0.0082
+    },
+    {
+     "term": "dlpfc",
+     "association": 0.0079
+    },
+    {
+     "term": "working",
+     "association": 0.007
+    },
+    {
+     "term": "parietal",
+     "association": 0.0069
+    },
+    {
+     "term": "working memory",
+     "association": 0.0069
+    },
+    {
+     "term": "control",
+     "association": 0.0069
+    },
+    {
+     "term": "dorsolateral",
+     "association": 0.0067
+    },
+    {
+     "term": "tasks",
+     "association": 0.0065
+    },
+    {
+     "term": "frontal",
+     "association": 0.0063
+    },
+    {
+     "term": "performance",
+     "association": 0.0061
+    }
+   ]
+  },
+  {
+   "id": "mog-l",
+   "name": "Middle occipital gyrus",
+   "folder": "MiddleOccipitalGyrusLeft",
+   "lobe": "Occipital lobe",
+   "studies": 1092,
+   "peaks": 1701,
+   "neuroqueryStudies": 965,
+   "coactivatingRegions": 109,
+   "candidateModulators": 197,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0228
+    },
+    {
+     "term": "motion",
+     "association": 0.021
+    },
+    {
+     "term": "occipital",
+     "association": 0.0107
+    },
+    {
+     "term": "object",
+     "association": 0.0084
+    },
+    {
+     "term": "action",
+     "association": 0.0078
+    },
+    {
+     "term": "objects",
+     "association": 0.0077
+    },
+    {
+     "term": "actions",
+     "association": 0.0074
+    },
+    {
+     "term": "observation",
+     "association": 0.0069
+    },
+    {
+     "term": "body",
+     "association": 0.0068
+    },
+    {
+     "term": "stimuli",
+     "association": 0.0068
+    },
+    {
+     "term": "face",
+     "association": 0.0065
+    },
+    {
+     "term": "v5",
+     "association": 0.0064
+    }
+   ]
+  },
+  {
+   "id": "mtg-l",
+   "name": "Middle temporal gyrus",
+   "folder": "MiddleTemporalGyrusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1379,
+   "peaks": 2263,
+   "neuroqueryStudies": 1320,
+   "coactivatingRegions": 109,
+   "candidateModulators": 245,
+   "topTerms": [
+    {
+     "term": "speech",
+     "association": 0.0204
+    },
+    {
+     "term": "language",
+     "association": 0.0203
+    },
+    {
+     "term": "semantic",
+     "association": 0.0174
+    },
+    {
+     "term": "temporal",
+     "association": 0.0159
+    },
+    {
+     "term": "words",
+     "association": 0.0138
+    },
+    {
+     "term": "reading",
+     "association": 0.0135
+    },
+    {
+     "term": "auditory",
+     "association": 0.0127
+    },
+    {
+     "term": "word",
+     "association": 0.012
+    },
+    {
+     "term": "sentences",
+     "association": 0.0113
+    },
+    {
+     "term": "comprehension",
+     "association": 0.0112
+    },
+    {
+     "term": "sentence",
+     "association": 0.0094
+    },
+    {
+     "term": "gyrus",
+     "association": 0.0092
+    }
+   ]
+  },
+  {
+   "id": "ocp-m",
+   "name": "Occipital pole",
+   "folder": "OccipitalPoleMid",
+   "lobe": "Occipital lobe",
+   "studies": 389,
+   "peaks": 524,
+   "neuroqueryStudies": 457,
+   "coactivatingRegions": 109,
+   "candidateModulators": 472,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0149
+    },
+    {
+     "term": "social",
+     "association": 0.0097
+    },
+    {
+     "term": "blind",
+     "association": 0.0082
+    },
+    {
+     "term": "occipital",
+     "association": 0.0079
+    },
+    {
+     "term": "motion",
+     "association": 0.0076
+    },
+    {
+     "term": "age",
+     "association": 0.0064
+    },
+    {
+     "term": "gaze",
+     "association": 0.0063
+    },
+    {
+     "term": "object",
+     "association": 0.0058
+    },
+    {
+     "term": "asd",
+     "association": 0.0057
+    },
+    {
+     "term": "adults",
+     "association": 0.0046
+    },
+    {
+     "term": "mtl",
+     "association": 0.0046
+    },
+    {
+     "term": "visual cortex",
+     "association": 0.0044
+    }
+   ]
+  },
+  {
+   "id": "ob-l",
+   "name": "Olfactory bulb & tract",
+   "folder": "OlfactoryBulbTractLeft",
+   "lobe": "Frontal lobe",
+   "studies": 291,
+   "peaks": 385,
+   "neuroqueryStudies": 311,
+   "coactivatingRegions": 109,
+   "candidateModulators": 387,
+   "topTerms": [
+    {
+     "term": "ofc",
+     "association": 0.0221
+    },
+    {
+     "term": "social",
+     "association": 0.0177
+    },
+    {
+     "term": "orbitofrontal",
+     "association": 0.0139
+    },
+    {
+     "term": "orbitofrontal cortex",
+     "association": 0.0114
+    },
+    {
+     "term": "emotional",
+     "association": 0.0112
+    },
+    {
+     "term": "asd",
+     "association": 0.0095
+    },
+    {
+     "term": "medial",
+     "association": 0.0092
+    },
+    {
+     "term": "vmpfc",
+     "association": 0.0092
+    },
+    {
+     "term": "connectivity",
+     "association": 0.0082
+    },
+    {
+     "term": "events",
+     "association": 0.0081
+    },
+    {
+     "term": "impulsivity",
+     "association": 0.0079
+    },
+    {
+     "term": "reward",
+     "association": 0.0078
+    }
+   ]
+  },
+  {
+   "id": "olfs-l",
+   "name": "Olfactory sulcus",
+   "folder": "OlfactorySulcusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 375,
+   "peaks": 518,
+   "neuroqueryStudies": 404,
+   "coactivatingRegions": 109,
+   "candidateModulators": 434,
+   "topTerms": [
+    {
+     "term": "ofc",
+     "association": 0.0199
+    },
+    {
+     "term": "vmpfc",
+     "association": 0.0136
+    },
+    {
+     "term": "orbitofrontal",
+     "association": 0.0135
+    },
+    {
+     "term": "reward",
+     "association": 0.0126
+    },
+    {
+     "term": "orbitofrontal cortex",
+     "association": 0.0097
+    },
+    {
+     "term": "social",
+     "association": 0.0087
+    },
+    {
+     "term": "olfactory",
+     "association": 0.0082
+    },
+    {
+     "term": "medial",
+     "association": 0.0082
+    },
+    {
+     "term": "impulsivity",
+     "association": 0.0076
+    },
+    {
+     "term": "ventromedial",
+     "association": 0.0072
+    },
+    {
+     "term": "placebo",
+     "association": 0.0072
+    },
+    {
+     "term": "value",
+     "association": 0.007
+    }
+   ]
+  },
+  {
+   "id": "och-m",
+   "name": "Optic chiasm",
+   "folder": "OpticChiasmMid",
+   "lobe": "Occipital lobe",
+   "studies": 368,
+   "peaks": 576,
+   "neuroqueryStudies": 356,
+   "coactivatingRegions": 109,
+   "candidateModulators": 316,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0254
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0167
+    },
+    {
+     "term": "hypothalamus",
+     "association": 0.0154
+    },
+    {
+     "term": "striatum",
+     "association": 0.0147
+    },
+    {
+     "term": "emotional",
+     "association": 0.0111
+    },
+    {
+     "term": "ventral striatum",
+     "association": 0.0104
+    },
+    {
+     "term": "sexual",
+     "association": 0.0098
+    },
+    {
+     "term": "ventral",
+     "association": 0.0088
+    },
+    {
+     "term": "risk",
+     "association": 0.0084
+    },
+    {
+     "term": "ofc",
+     "association": 0.0081
+    },
+    {
+     "term": "pain",
+     "association": 0.0081
+    },
+    {
+     "term": "social",
+     "association": 0.0077
+    }
+   ]
+  },
+  {
+   "id": "ofg-l",
+   "name": "Orbitofrontal gyri",
+   "folder": "OrbitofrontalGyriLeft",
+   "lobe": "Frontal lobe",
+   "studies": 457,
+   "peaks": 641,
+   "neuroqueryStudies": 460,
+   "coactivatingRegions": 109,
+   "candidateModulators": 470,
+   "topTerms": [
+    {
+     "term": "food",
+     "association": 0.0145
+    },
+    {
+     "term": "orbitofrontal",
+     "association": 0.0143
+    },
+    {
+     "term": "ofc",
+     "association": 0.0142
+    },
+    {
+     "term": "olfactory",
+     "association": 0.0125
+    },
+    {
+     "term": "reward",
+     "association": 0.012
+    },
+    {
+     "term": "orbitofrontal cortex",
+     "association": 0.0116
+    },
+    {
+     "term": "pictures",
+     "association": 0.0083
+    },
+    {
+     "term": "disgust",
+     "association": 0.0078
+    },
+    {
+     "term": "value",
+     "association": 0.0075
+    },
+    {
+     "term": "emotional",
+     "association": 0.007
+    },
+    {
+     "term": "taste",
+     "association": 0.0068
+    },
+    {
+     "term": "negative",
+     "association": 0.0068
+    }
+   ]
+  },
+  {
+   "id": "pcl-m",
+   "name": "Paracentral lobule",
+   "folder": "ParacentralLobuleMid",
+   "lobe": "Frontal lobe",
+   "studies": 423,
+   "peaks": 684,
+   "neuroqueryStudies": 419,
+   "coactivatingRegions": 109,
+   "candidateModulators": 156,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0336
+    },
+    {
+     "term": "movements",
+     "association": 0.0134
+    },
+    {
+     "term": "foot",
+     "association": 0.0133
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0114
+    },
+    {
+     "term": "movement",
+     "association": 0.0106
+    },
+    {
+     "term": "primary",
+     "association": 0.0095
+    },
+    {
+     "term": "motor cortex",
+     "association": 0.0093
+    },
+    {
+     "term": "connectivity",
+     "association": 0.009
+    },
+    {
+     "term": "stimulation",
+     "association": 0.0089
+    },
+    {
+     "term": "limb",
+     "association": 0.0085
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.0079
+    },
+    {
+     "term": "m1",
+     "association": 0.0076
+    }
+   ]
+  },
+  {
+   "id": "pcg-m",
+   "name": "Paracingulate gyrus",
+   "folder": "ParacingulateGyrusMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1730,
+   "peaks": 2807,
+   "neuroqueryStudies": 1621,
+   "coactivatingRegions": 109,
+   "candidateModulators": 439,
+   "topTerms": [
+    {
+     "term": "task",
+     "association": 0.0096
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0079
+    },
+    {
+     "term": "memory",
+     "association": 0.0069
+    },
+    {
+     "term": "decision",
+     "association": 0.0063
+    },
+    {
+     "term": "acc",
+     "association": 0.006
+    },
+    {
+     "term": "pain",
+     "association": 0.0059
+    },
+    {
+     "term": "prefrontal",
+     "association": 0.0054
+    },
+    {
+     "term": "frontal",
+     "association": 0.0048
+    },
+    {
+     "term": "anterior",
+     "association": 0.0047
+    },
+    {
+     "term": "conflict",
+     "association": 0.0046
+    },
+    {
+     "term": "error",
+     "association": 0.0046
+    },
+    {
+     "term": "semantic",
+     "association": 0.0045
+    }
+   ]
+  },
+  {
+   "id": "phg-l",
+   "name": "Parahippocampal gyrus",
+   "folder": "ParahippocampalGyrusLeft",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1073,
+   "peaks": 1714,
+   "neuroqueryStudies": 1098,
+   "coactivatingRegions": 109,
+   "candidateModulators": 188,
+   "topTerms": [
+    {
+     "term": "memory",
+     "association": 0.0232
+    },
+    {
+     "term": "hippocampus",
+     "association": 0.0192
+    },
+    {
+     "term": "hippocampal",
+     "association": 0.0155
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0131
+    },
+    {
+     "term": "encoding",
+     "association": 0.0124
+    },
+    {
+     "term": "episodic",
+     "association": 0.0112
+    },
+    {
+     "term": "mtl",
+     "association": 0.0109
+    },
+    {
+     "term": "recollection",
+     "association": 0.0087
+    },
+    {
+     "term": "parahippocampal",
+     "association": 0.0081
+    },
+    {
+     "term": "semantic",
+     "association": 0.0078
+    },
+    {
+     "term": "autobiographical",
+     "association": 0.0078
+    },
+    {
+     "term": "medial temporal",
+     "association": 0.0077
+    }
+   ]
+  },
+  {
+   "id": "ptg-m",
+   "name": "Paraterminal gyrus",
+   "folder": "ParaterminalGyrusMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 801,
+   "peaks": 2031,
+   "neuroqueryStudies": 621,
+   "coactivatingRegions": 109,
+   "candidateModulators": 469,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0116
+    },
+    {
+     "term": "caudate",
+     "association": 0.0084
+    },
+    {
+     "term": "striatum",
+     "association": 0.0063
+    },
+    {
+     "term": "value",
+     "association": 0.0057
+    },
+    {
+     "term": "cortical",
+     "association": 0.0038
+    },
+    {
+     "term": "adults",
+     "association": 0.0037
+    },
+    {
+     "term": "risky",
+     "association": 0.0036
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0034
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0034
+    },
+    {
+     "term": "eeg",
+     "association": 0.0032
+    },
+    {
+     "term": "pd",
+     "association": 0.0031
+    },
+    {
+     "term": "normal",
+     "association": 0.0031
+    }
+   ]
+  },
+  {
+   "id": "pos-m",
+   "name": "Parieto-occipital sulcus",
+   "folder": "ParietoOccipitalSulcusMid",
+   "lobe": "Occipital lobe",
+   "studies": 644,
+   "peaks": 839,
+   "neuroqueryStudies": 624,
+   "coactivatingRegions": 109,
+   "candidateModulators": 606,
+   "topTerms": [
+    {
+     "term": "connectivity",
+     "association": 0.0108
+    },
+    {
+     "term": "networks",
+     "association": 0.0105
+    },
+    {
+     "term": "visual",
+     "association": 0.0094
+    },
+    {
+     "term": "retrieval",
+     "association": 0.0084
+    },
+    {
+     "term": "network",
+     "association": 0.0065
+    },
+    {
+     "term": "memory",
+     "association": 0.0064
+    },
+    {
+     "term": "functional connectivity",
+     "association": 0.0062
+    },
+    {
+     "term": "episodic",
+     "association": 0.0057
+    },
+    {
+     "term": "recognition",
+     "association": 0.0051
+    },
+    {
+     "term": "semantic",
+     "association": 0.0046
+    },
+    {
+     "term": "default",
+     "association": 0.0042
+    },
+    {
+     "term": "tom",
+     "association": 0.0041
+    }
+   ]
+  },
+  {
+   "id": "ep-m",
+   "name": "Pineal gland",
+   "folder": "PinealGlandMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 710,
+   "peaks": 1025,
+   "neuroqueryStudies": 681,
+   "coactivatingRegions": 109,
+   "candidateModulators": 344,
+   "topTerms": [
+    {
+     "term": "thalamus",
+     "association": 0.0143
+    },
+    {
+     "term": "pain",
+     "association": 0.0096
+    },
+    {
+     "term": "sleep",
+     "association": 0.009
+    },
+    {
+     "term": "cingulate",
+     "association": 0.0058
+    },
+    {
+     "term": "insula",
+     "association": 0.0057
+    },
+    {
+     "term": "thalamic",
+     "association": 0.0056
+    },
+    {
+     "term": "anterior",
+     "association": 0.0056
+    },
+    {
+     "term": "reward",
+     "association": 0.0053
+    },
+    {
+     "term": "anticipation",
+     "association": 0.0049
+    },
+    {
+     "term": "sexual",
+     "association": 0.0046
+    },
+    {
+     "term": "subcortical",
+     "association": 0.0043
+    },
+    {
+     "term": "anterior cingulate",
+     "association": 0.0041
+    }
+   ]
+  },
+  {
+   "id": "pit-m",
+   "name": "Pituitary gland & infundibulum",
+   "folder": "PituitaryGlandInfundibulumMid",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 42,
+   "peaks": 66,
+   "neuroqueryStudies": 51,
+   "coactivatingRegions": 108,
+   "candidateModulators": 260,
+   "topTerms": [
+    {
+     "term": "amygdala",
+     "association": 0.069
+    },
+    {
+     "term": "light",
+     "association": 0.0313
+    },
+    {
+     "term": "emotional",
+     "association": 0.0251
+    },
+    {
+     "term": "group",
+     "association": 0.0245
+    },
+    {
+     "term": "ofc",
+     "association": 0.0209
+    },
+    {
+     "term": "stress",
+     "association": 0.0206
+    },
+    {
+     "term": "sad",
+     "association": 0.0198
+    },
+    {
+     "term": "disorders",
+     "association": 0.0188
+    },
+    {
+     "term": "errors",
+     "association": 0.0173
+    },
+    {
+     "term": "core",
+     "association": 0.0156
+    },
+    {
+     "term": "regulation",
+     "association": 0.0154
+    },
+    {
+     "term": "neutral",
+     "association": 0.0149
+    }
+   ]
+  },
+  {
+   "id": "ppo-l",
+   "name": "Planum polare",
+   "folder": "PlanumPolareLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1110,
+   "peaks": 1672,
+   "neuroqueryStudies": 1079,
+   "coactivatingRegions": 109,
+   "candidateModulators": 160,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0205
+    },
+    {
+     "term": "insula",
+     "association": 0.0116
+    },
+    {
+     "term": "empathy",
+     "association": 0.0061
+    },
+    {
+     "term": "networks",
+     "association": 0.0052
+    },
+    {
+     "term": "music",
+     "association": 0.0047
+    },
+    {
+     "term": "insular",
+     "association": 0.0046
+    },
+    {
+     "term": "anterior",
+     "association": 0.0046
+    },
+    {
+     "term": "anterior insula",
+     "association": 0.0042
+    },
+    {
+     "term": "food",
+     "association": 0.0042
+    },
+    {
+     "term": "fear",
+     "association": 0.0041
+    },
+    {
+     "term": "painful",
+     "association": 0.0038
+    },
+    {
+     "term": "taste",
+     "association": 0.0036
+    }
+   ]
+  },
+  {
+   "id": "pte-l",
+   "name": "Planum temporale",
+   "folder": "PlanumTemporaleLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1288,
+   "peaks": 2234,
+   "neuroqueryStudies": 1155,
+   "coactivatingRegions": 109,
+   "candidateModulators": 137,
+   "topTerms": [
+    {
+     "term": "auditory",
+     "association": 0.0281
+    },
+    {
+     "term": "speech",
+     "association": 0.021
+    },
+    {
+     "term": "temporal",
+     "association": 0.0121
+    },
+    {
+     "term": "language",
+     "association": 0.0102
+    },
+    {
+     "term": "sound",
+     "association": 0.0098
+    },
+    {
+     "term": "sounds",
+     "association": 0.0095
+    },
+    {
+     "term": "superior temporal",
+     "association": 0.0089
+    },
+    {
+     "term": "reading",
+     "association": 0.0072
+    },
+    {
+     "term": "auditory cortex",
+     "association": 0.0071
+    },
+    {
+     "term": "motor",
+     "association": 0.0069
+    },
+    {
+     "term": "superior",
+     "association": 0.0062
+    },
+    {
+     "term": "sensory",
+     "association": 0.0061
+    }
+   ]
+  },
+  {
+   "id": "pons-m",
+   "name": "Pons",
+   "folder": "PonsMid",
+   "lobe": "Brainstem",
+   "studies": 397,
+   "peaks": 598,
+   "neuroqueryStudies": 407,
+   "coactivatingRegions": 109,
+   "candidateModulators": 159,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0378
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0168
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0109
+    },
+    {
+     "term": "women",
+     "association": 0.0089
+    },
+    {
+     "term": "insula",
+     "association": 0.0072
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0064
+    },
+    {
+     "term": "reward",
+     "association": 0.0062
+    },
+    {
+     "term": "men",
+     "association": 0.0059
+    },
+    {
+     "term": "periaqueductal",
+     "association": 0.0059
+    },
+    {
+     "term": "food",
+     "association": 0.0058
+    },
+    {
+     "term": "cingulate",
+     "association": 0.0057
+    },
+    {
+     "term": "empathy",
+     "association": 0.0057
+    }
+   ]
+  },
+  {
+   "id": "pog-l",
+   "name": "Postcentral gyrus",
+   "folder": "PostcentralGyrusLeft",
+   "lobe": "Parietal lobe",
+   "studies": 1202,
+   "peaks": 2126,
+   "neuroqueryStudies": 1032,
+   "coactivatingRegions": 109,
+   "candidateModulators": 123,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0316
+    },
+    {
+     "term": "hand",
+     "association": 0.0164
+    },
+    {
+     "term": "movement",
+     "association": 0.0123
+    },
+    {
+     "term": "finger",
+     "association": 0.0117
+    },
+    {
+     "term": "movements",
+     "association": 0.0114
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.0095
+    },
+    {
+     "term": "primary",
+     "association": 0.0091
+    },
+    {
+     "term": "premotor",
+     "association": 0.0086
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0085
+    },
+    {
+     "term": "task",
+     "association": 0.0082
+    },
+    {
+     "term": "m1",
+     "association": 0.0082
+    },
+    {
+     "term": "motor cortex",
+     "association": 0.0073
+    }
+   ]
+  },
+  {
+   "id": "ipocs-l",
+   "name": "Postcentral sulcus",
+   "folder": "PostcentralSulcusLeft",
+   "lobe": "Parietal lobe",
+   "studies": 1582,
+   "peaks": 2695,
+   "neuroqueryStudies": 1358,
+   "coactivatingRegions": 109,
+   "candidateModulators": 238,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0179
+    },
+    {
+     "term": "hand",
+     "association": 0.0102
+    },
+    {
+     "term": "action",
+     "association": 0.0096
+    },
+    {
+     "term": "task",
+     "association": 0.0095
+    },
+    {
+     "term": "parietal",
+     "association": 0.0095
+    },
+    {
+     "term": "movement",
+     "association": 0.0081
+    },
+    {
+     "term": "movements",
+     "association": 0.0076
+    },
+    {
+     "term": "premotor",
+     "association": 0.0075
+    },
+    {
+     "term": "finger",
+     "association": 0.0063
+    },
+    {
+     "term": "tasks",
+     "association": 0.0062
+    },
+    {
+     "term": "spatial",
+     "association": 0.006
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.0057
+    }
+   ]
+  },
+  {
+   "id": "prg-l",
+   "name": "Precentral gyrus",
+   "folder": "PrecentralGyrusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1250,
+   "peaks": 2240,
+   "neuroqueryStudies": 1084,
+   "coactivatingRegions": 109,
+   "candidateModulators": 108,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0325
+    },
+    {
+     "term": "movement",
+     "association": 0.0155
+    },
+    {
+     "term": "movements",
+     "association": 0.0134
+    },
+    {
+     "term": "hand",
+     "association": 0.0128
+    },
+    {
+     "term": "premotor",
+     "association": 0.0102
+    },
+    {
+     "term": "finger",
+     "association": 0.0088
+    },
+    {
+     "term": "m1",
+     "association": 0.0084
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0078
+    },
+    {
+     "term": "action",
+     "association": 0.0075
+    },
+    {
+     "term": "motor cortex",
+     "association": 0.0071
+    },
+    {
+     "term": "eye",
+     "association": 0.0066
+    },
+    {
+     "term": "task",
+     "association": 0.0062
+    }
+   ]
+  },
+  {
+   "id": "prg-r",
+   "name": "Precentral gyrus",
+   "folder": "PrecentralGyrusRight",
+   "lobe": "Frontal lobe",
+   "studies": 829,
+   "peaks": 1335,
+   "neuroqueryStudies": 791,
+   "coactivatingRegions": 109,
+   "candidateModulators": 238,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0195
+    },
+    {
+     "term": "speech",
+     "association": 0.0095
+    },
+    {
+     "term": "movement",
+     "association": 0.0077
+    },
+    {
+     "term": "premotor",
+     "association": 0.0073
+    },
+    {
+     "term": "production",
+     "association": 0.0063
+    },
+    {
+     "term": "hand",
+     "association": 0.0058
+    },
+    {
+     "term": "movements",
+     "association": 0.0053
+    },
+    {
+     "term": "premotor cortex",
+     "association": 0.0052
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0048
+    },
+    {
+     "term": "imitation",
+     "association": 0.0046
+    },
+    {
+     "term": "naming",
+     "association": 0.0043
+    },
+    {
+     "term": "reading",
+     "association": 0.0043
+    }
+   ]
+  },
+  {
+   "id": "pcun-m",
+   "name": "Precuneus",
+   "folder": "PrecuneusMid",
+   "lobe": "Parietal lobe",
+   "studies": 797,
+   "peaks": 1156,
+   "neuroqueryStudies": 762,
+   "coactivatingRegions": 109,
+   "candidateModulators": 618,
+   "topTerms": [
+    {
+     "term": "precuneus",
+     "association": 0.0099
+    },
+    {
+     "term": "network",
+     "association": 0.0096
+    },
+    {
+     "term": "spatial",
+     "association": 0.009
+    },
+    {
+     "term": "attention",
+     "association": 0.0088
+    },
+    {
+     "term": "networks",
+     "association": 0.0068
+    },
+    {
+     "term": "parietal",
+     "association": 0.0067
+    },
+    {
+     "term": "task",
+     "association": 0.0052
+    },
+    {
+     "term": "default",
+     "association": 0.0049
+    },
+    {
+     "term": "navigation",
+     "association": 0.0047
+    },
+    {
+     "term": "mentalizing",
+     "association": 0.0047
+    },
+    {
+     "term": "trials",
+     "association": 0.0042
+    },
+    {
+     "term": "attentional",
+     "association": 0.004
+    }
+   ]
+  },
+  {
+   "id": "pu-l",
+   "name": "Putamen",
+   "folder": "PutamenLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1198,
+   "peaks": 2029,
+   "neuroqueryStudies": 1102,
+   "coactivatingRegions": 109,
+   "candidateModulators": 145,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0235
+    },
+    {
+     "term": "putamen",
+     "association": 0.0116
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0096
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0096
+    },
+    {
+     "term": "movements",
+     "association": 0.0093
+    },
+    {
+     "term": "basal",
+     "association": 0.0092
+    },
+    {
+     "term": "movement",
+     "association": 0.009
+    },
+    {
+     "term": "learning",
+     "association": 0.0084
+    },
+    {
+     "term": "reward",
+     "association": 0.0074
+    },
+    {
+     "term": "striatal",
+     "association": 0.007
+    },
+    {
+     "term": "pain",
+     "association": 0.007
+    },
+    {
+     "term": "striatum",
+     "association": 0.0069
+    }
+   ]
+  },
+  {
+   "id": "pu-r",
+   "name": "Putamen",
+   "folder": "PutamenRight",
+   "lobe": "Frontal lobe",
+   "studies": 1067,
+   "peaks": 1715,
+   "neuroqueryStudies": 1003,
+   "coactivatingRegions": 109,
+   "candidateModulators": 165,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0235
+    },
+    {
+     "term": "putamen",
+     "association": 0.0127
+    },
+    {
+     "term": "movement",
+     "association": 0.011
+    },
+    {
+     "term": "movements",
+     "association": 0.0108
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0097
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0097
+    },
+    {
+     "term": "basal",
+     "association": 0.0092
+    },
+    {
+     "term": "reward",
+     "association": 0.0085
+    },
+    {
+     "term": "learning",
+     "association": 0.0073
+    },
+    {
+     "term": "hand",
+     "association": 0.0073
+    },
+    {
+     "term": "imagery",
+     "association": 0.007
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0064
+    }
+   ]
+  },
+  {
+   "id": "rn-l",
+   "name": "Red nucleus",
+   "folder": "RedNucleusLeft",
+   "lobe": "Brainstem",
+   "studies": 915,
+   "peaks": 1419,
+   "neuroqueryStudies": 829,
+   "coactivatingRegions": 109,
+   "candidateModulators": 301,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0172
+    },
+    {
+     "term": "pain",
+     "association": 0.0129
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0106
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0081
+    },
+    {
+     "term": "motor",
+     "association": 0.0072
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0068
+    },
+    {
+     "term": "anticipation",
+     "association": 0.0063
+    },
+    {
+     "term": "fear",
+     "association": 0.0062
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0057
+    },
+    {
+     "term": "striatum",
+     "association": 0.0056
+    },
+    {
+     "term": "responses",
+     "association": 0.0053
+    },
+    {
+     "term": "rewards",
+     "association": 0.005
+    }
+   ]
+  },
+  {
+   "id": "rn-r",
+   "name": "Red nucleus",
+   "folder": "RedNucleusRight",
+   "lobe": "Brainstem",
+   "studies": 892,
+   "peaks": 1420,
+   "neuroqueryStudies": 800,
+   "coactivatingRegions": 109,
+   "candidateModulators": 289,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0178
+    },
+    {
+     "term": "pain",
+     "association": 0.0123
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0107
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0071
+    },
+    {
+     "term": "striatum",
+     "association": 0.007
+    },
+    {
+     "term": "responses",
+     "association": 0.0066
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0059
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0055
+    },
+    {
+     "term": "dopaminergic",
+     "association": 0.0054
+    },
+    {
+     "term": "dopamine",
+     "association": 0.0053
+    },
+    {
+     "term": "fear",
+     "association": 0.0052
+    },
+    {
+     "term": "threat",
+     "association": 0.0052
+    }
+   ]
+  },
+  {
+   "id": "rhs-l",
+   "name": "Rhinal sulcus",
+   "folder": "RhinalSulcusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1290,
+   "peaks": 2289,
+   "neuroqueryStudies": 1258,
+   "coactivatingRegions": 109,
+   "candidateModulators": 84,
+   "topTerms": [
+    {
+     "term": "amygdala",
+     "association": 0.0484
+    },
+    {
+     "term": "emotional",
+     "association": 0.0246
+    },
+    {
+     "term": "emotion",
+     "association": 0.0177
+    },
+    {
+     "term": "faces",
+     "association": 0.0143
+    },
+    {
+     "term": "neutral",
+     "association": 0.0131
+    },
+    {
+     "term": "fear",
+     "association": 0.0111
+    },
+    {
+     "term": "negative",
+     "association": 0.0094
+    },
+    {
+     "term": "social",
+     "association": 0.009
+    },
+    {
+     "term": "regulation",
+     "association": 0.0088
+    },
+    {
+     "term": "pictures",
+     "association": 0.0087
+    },
+    {
+     "term": "threat",
+     "association": 0.0082
+    },
+    {
+     "term": "facial",
+     "association": 0.0081
+    }
+   ]
+  },
+  {
+   "id": "sg-l",
+   "name": "Straight gyrus",
+   "folder": "StraightGyrusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 327,
+   "peaks": 447,
+   "neuroqueryStudies": 348,
+   "coactivatingRegions": 109,
+   "candidateModulators": 422,
+   "topTerms": [
+    {
+     "term": "ofc",
+     "association": 0.0192
+    },
+    {
+     "term": "social",
+     "association": 0.0134
+    },
+    {
+     "term": "orbitofrontal",
+     "association": 0.0124
+    },
+    {
+     "term": "emotional",
+     "association": 0.0107
+    },
+    {
+     "term": "orbitofrontal cortex",
+     "association": 0.0099
+    },
+    {
+     "term": "medial",
+     "association": 0.0087
+    },
+    {
+     "term": "choices",
+     "association": 0.0084
+    },
+    {
+     "term": "events",
+     "association": 0.0082
+    },
+    {
+     "term": "self",
+     "association": 0.0081
+    },
+    {
+     "term": "affective",
+     "association": 0.0079
+    },
+    {
+     "term": "mdd",
+     "association": 0.0079
+    },
+    {
+     "term": "mentalizing",
+     "association": 0.0078
+    }
+   ]
+  },
+  {
+   "id": "scg-m",
+   "name": "Subcallosal gyrus",
+   "folder": "SubcallosalGyrusMid",
+   "lobe": "Temporal lobe",
+   "studies": 842,
+   "peaks": 1340,
+   "neuroqueryStudies": 797,
+   "coactivatingRegions": 109,
+   "candidateModulators": 170,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0278
+    },
+    {
+     "term": "striatum",
+     "association": 0.0128
+    },
+    {
+     "term": "ventral striatum",
+     "association": 0.0082
+    },
+    {
+     "term": "cingulate",
+     "association": 0.0075
+    },
+    {
+     "term": "ventral",
+     "association": 0.0071
+    },
+    {
+     "term": "anticipation",
+     "association": 0.007
+    },
+    {
+     "term": "feedback",
+     "association": 0.0068
+    },
+    {
+     "term": "self",
+     "association": 0.0067
+    },
+    {
+     "term": "anterior cingulate",
+     "association": 0.0066
+    },
+    {
+     "term": "emotional",
+     "association": 0.0064
+    },
+    {
+     "term": "social",
+     "association": 0.0064
+    },
+    {
+     "term": "striatal",
+     "association": 0.0063
+    }
+   ]
+  },
+  {
+   "id": "sn-l",
+   "name": "Substantia nigra",
+   "folder": "SubstantiaNigraLeft",
+   "lobe": "Brainstem",
+   "studies": 792,
+   "peaks": 1210,
+   "neuroqueryStudies": 740,
+   "coactivatingRegions": 109,
+   "candidateModulators": 298,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0188
+    },
+    {
+     "term": "pain",
+     "association": 0.0155
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0127
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0079
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0074
+    },
+    {
+     "term": "nucleus",
+     "association": 0.007
+    },
+    {
+     "term": "anticipation",
+     "association": 0.0063
+    },
+    {
+     "term": "striatum",
+     "association": 0.0061
+    },
+    {
+     "term": "fear",
+     "association": 0.0059
+    },
+    {
+     "term": "responses",
+     "association": 0.0058
+    },
+    {
+     "term": "ventral",
+     "association": 0.0056
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0056
+    }
+   ]
+  },
+  {
+   "id": "sn-r",
+   "name": "Substantia nigra",
+   "folder": "SubstantiaNigraRight",
+   "lobe": "Brainstem",
+   "studies": 775,
+   "peaks": 1191,
+   "neuroqueryStudies": 712,
+   "coactivatingRegions": 109,
+   "candidateModulators": 225,
+   "topTerms": [
+    {
+     "term": "reward",
+     "association": 0.0221
+    },
+    {
+     "term": "pain",
+     "association": 0.0147
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0134
+    },
+    {
+     "term": "brainstem",
+     "association": 0.0086
+    },
+    {
+     "term": "dopaminergic",
+     "association": 0.0074
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0072
+    },
+    {
+     "term": "striatum",
+     "association": 0.0065
+    },
+    {
+     "term": "responses",
+     "association": 0.0064
+    },
+    {
+     "term": "threat",
+     "association": 0.0062
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0059
+    },
+    {
+     "term": "dopamine",
+     "association": 0.0057
+    },
+    {
+     "term": "inhibition",
+     "association": 0.0056
+    }
+   ]
+  },
+  {
+   "id": "sc-r",
+   "name": "Superior colliculus",
+   "folder": "SuperiorColliculusRight",
+   "lobe": "Brainstem",
+   "studies": 790,
+   "peaks": 1244,
+   "neuroqueryStudies": 745,
+   "coactivatingRegions": 109,
+   "candidateModulators": 211,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0213
+    },
+    {
+     "term": "reward",
+     "association": 0.0179
+    },
+    {
+     "term": "midbrain",
+     "association": 0.0138
+    },
+    {
+     "term": "brainstem",
+     "association": 0.009
+    },
+    {
+     "term": "response",
+     "association": 0.0071
+    },
+    {
+     "term": "striatum",
+     "association": 0.0067
+    },
+    {
+     "term": "responses",
+     "association": 0.0063
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0063
+    },
+    {
+     "term": "periaqueductal",
+     "association": 0.0061
+    },
+    {
+     "term": "nucleus",
+     "association": 0.006
+    },
+    {
+     "term": "fear",
+     "association": 0.0055
+    },
+    {
+     "term": "threat",
+     "association": 0.0055
+    }
+   ]
+  },
+  {
+   "id": "sfg-l",
+   "name": "Superior frontal gyrus",
+   "folder": "SuperiorFrontalGyrusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 665,
+   "peaks": 885,
+   "neuroqueryStudies": 688,
+   "coactivatingRegions": 109,
+   "candidateModulators": 519,
+   "topTerms": [
+    {
+     "term": "network",
+     "association": 0.0117
+    },
+    {
+     "term": "self",
+     "association": 0.0099
+    },
+    {
+     "term": "default",
+     "association": 0.0083
+    },
+    {
+     "term": "memory",
+     "association": 0.0073
+    },
+    {
+     "term": "reward",
+     "association": 0.0069
+    },
+    {
+     "term": "networks",
+     "association": 0.0068
+    },
+    {
+     "term": "events",
+     "association": 0.0067
+    },
+    {
+     "term": "negative",
+     "association": 0.0066
+    },
+    {
+     "term": "episodic",
+     "association": 0.0063
+    },
+    {
+     "term": "dmn",
+     "association": 0.0063
+    },
+    {
+     "term": "medial",
+     "association": 0.0057
+    },
+    {
+     "term": "positive",
+     "association": 0.0054
+    }
+   ]
+  },
+  {
+   "id": "sfs-l",
+   "name": "Superior frontal sulcus",
+   "folder": "SuperiorFrontalSulcusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 706,
+   "peaks": 902,
+   "neuroqueryStudies": 723,
+   "coactivatingRegions": 109,
+   "candidateModulators": 702,
+   "topTerms": [
+    {
+     "term": "networks",
+     "association": 0.0081
+    },
+    {
+     "term": "network",
+     "association": 0.0081
+    },
+    {
+     "term": "self",
+     "association": 0.0075
+    },
+    {
+     "term": "memory",
+     "association": 0.0072
+    },
+    {
+     "term": "episodic",
+     "association": 0.0069
+    },
+    {
+     "term": "default",
+     "association": 0.0067
+    },
+    {
+     "term": "connectivity",
+     "association": 0.0065
+    },
+    {
+     "term": "feedback",
+     "association": 0.0055
+    },
+    {
+     "term": "events",
+     "association": 0.0054
+    },
+    {
+     "term": "prefrontal",
+     "association": 0.0053
+    },
+    {
+     "term": "autobiographical",
+     "association": 0.0052
+    },
+    {
+     "term": "older",
+     "association": 0.0052
+    }
+   ]
+  },
+  {
+   "id": "sog-l",
+   "name": "Superior occipital gyrus",
+   "folder": "SuperiorOccipitalGyrusLeft",
+   "lobe": "Occipital lobe",
+   "studies": 1132,
+   "peaks": 1675,
+   "neuroqueryStudies": 979,
+   "coactivatingRegions": 109,
+   "candidateModulators": 283,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0179
+    },
+    {
+     "term": "spatial",
+     "association": 0.0101
+    },
+    {
+     "term": "attention",
+     "association": 0.0094
+    },
+    {
+     "term": "parietal",
+     "association": 0.0084
+    },
+    {
+     "term": "object",
+     "association": 0.0073
+    },
+    {
+     "term": "occipital",
+     "association": 0.0064
+    },
+    {
+     "term": "memory",
+     "association": 0.0062
+    },
+    {
+     "term": "ips",
+     "association": 0.006
+    },
+    {
+     "term": "encoding",
+     "association": 0.0057
+    },
+    {
+     "term": "tasks",
+     "association": 0.0056
+    },
+    {
+     "term": "target",
+     "association": 0.0056
+    },
+    {
+     "term": "motion",
+     "association": 0.0055
+    }
+   ]
+  },
+  {
+   "id": "spl-l",
+   "name": "Superior parietal lobule",
+   "folder": "SuperiorParietalLobuleLeft",
+   "lobe": "Parietal lobe",
+   "studies": 1218,
+   "peaks": 1990,
+   "neuroqueryStudies": 1048,
+   "coactivatingRegions": 109,
+   "candidateModulators": 317,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0157
+    },
+    {
+     "term": "parietal",
+     "association": 0.0137
+    },
+    {
+     "term": "movements",
+     "association": 0.0105
+    },
+    {
+     "term": "visual",
+     "association": 0.0084
+    },
+    {
+     "term": "premotor",
+     "association": 0.0083
+    },
+    {
+     "term": "action",
+     "association": 0.0083
+    },
+    {
+     "term": "attention",
+     "association": 0.0078
+    },
+    {
+     "term": "spatial",
+     "association": 0.0075
+    },
+    {
+     "term": "hand",
+     "association": 0.0073
+    },
+    {
+     "term": "eye",
+     "association": 0.0073
+    },
+    {
+     "term": "movement",
+     "association": 0.0071
+    },
+    {
+     "term": "superior parietal",
+     "association": 0.0065
+    }
+   ]
+  },
+  {
+   "id": "stg-l",
+   "name": "Superior temporal gyrus",
+   "folder": "SuperiorTemporalGyrusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1237,
+   "peaks": 2299,
+   "neuroqueryStudies": 1116,
+   "coactivatingRegions": 109,
+   "candidateModulators": 106,
+   "topTerms": [
+    {
+     "term": "auditory",
+     "association": 0.0337
+    },
+    {
+     "term": "speech",
+     "association": 0.0281
+    },
+    {
+     "term": "sounds",
+     "association": 0.0165
+    },
+    {
+     "term": "temporal",
+     "association": 0.0133
+    },
+    {
+     "term": "superior temporal",
+     "association": 0.0117
+    },
+    {
+     "term": "pitch",
+     "association": 0.0104
+    },
+    {
+     "term": "auditory cortex",
+     "association": 0.0102
+    },
+    {
+     "term": "language",
+     "association": 0.01
+    },
+    {
+     "term": "superior",
+     "association": 0.0093
+    },
+    {
+     "term": "voice",
+     "association": 0.0087
+    },
+    {
+     "term": "sound",
+     "association": 0.0078
+    },
+    {
+     "term": "music",
+     "association": 0.0076
+    }
+   ]
+  },
+  {
+   "id": "sts-l",
+   "name": "Superior temporal sulcus",
+   "folder": "SuperiorTemporalSulcusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1424,
+   "peaks": 2355,
+   "neuroqueryStudies": 1338,
+   "coactivatingRegions": 109,
+   "candidateModulators": 155,
+   "topTerms": [
+    {
+     "term": "auditory",
+     "association": 0.0251
+    },
+    {
+     "term": "speech",
+     "association": 0.0246
+    },
+    {
+     "term": "temporal",
+     "association": 0.0166
+    },
+    {
+     "term": "language",
+     "association": 0.0166
+    },
+    {
+     "term": "reading",
+     "association": 0.0127
+    },
+    {
+     "term": "superior temporal",
+     "association": 0.0107
+    },
+    {
+     "term": "sentences",
+     "association": 0.0102
+    },
+    {
+     "term": "words",
+     "association": 0.01
+    },
+    {
+     "term": "semantic",
+     "association": 0.0098
+    },
+    {
+     "term": "sounds",
+     "association": 0.0095
+    },
+    {
+     "term": "sentence",
+     "association": 0.0085
+    },
+    {
+     "term": "gyrus",
+     "association": 0.0083
+    }
+   ]
+  },
+  {
+   "id": "sma-m",
+   "name": "Supplementary motor area",
+   "folder": "SupplementaryMotorAreaMid",
+   "lobe": "Frontal lobe",
+   "studies": 1220,
+   "peaks": 2399,
+   "neuroqueryStudies": 1080,
+   "coactivatingRegions": 109,
+   "candidateModulators": 101,
+   "topTerms": [
+    {
+     "term": "motor",
+     "association": 0.0403
+    },
+    {
+     "term": "movements",
+     "association": 0.0202
+    },
+    {
+     "term": "movement",
+     "association": 0.0163
+    },
+    {
+     "term": "hand",
+     "association": 0.0138
+    },
+    {
+     "term": "sma",
+     "association": 0.0124
+    },
+    {
+     "term": "premotor",
+     "association": 0.0104
+    },
+    {
+     "term": "sensorimotor",
+     "association": 0.0102
+    },
+    {
+     "term": "supplementary",
+     "association": 0.0098
+    },
+    {
+     "term": "imagery",
+     "association": 0.009
+    },
+    {
+     "term": "supplementary motor",
+     "association": 0.0089
+    },
+    {
+     "term": "finger",
+     "association": 0.0083
+    },
+    {
+     "term": "motor cortex",
+     "association": 0.0079
+    }
+   ]
+  },
+  {
+   "id": "smg-l",
+   "name": "Supramarginal gyrus",
+   "folder": "SupramarginalGyrusLeft",
+   "lobe": "Parietal lobe",
+   "studies": 1127,
+   "peaks": 1599,
+   "neuroqueryStudies": 1045,
+   "coactivatingRegions": 109,
+   "candidateModulators": 749,
+   "topTerms": [
+    {
+     "term": "action",
+     "association": 0.0065
+    },
+    {
+     "term": "parietal",
+     "association": 0.0065
+    },
+    {
+     "term": "pain",
+     "association": 0.0058
+    },
+    {
+     "term": "inferior parietal",
+     "association": 0.0049
+    },
+    {
+     "term": "stop",
+     "association": 0.0048
+    },
+    {
+     "term": "inferior",
+     "association": 0.0047
+    },
+    {
+     "term": "network",
+     "association": 0.0047
+    },
+    {
+     "term": "inhibition",
+     "association": 0.0046
+    },
+    {
+     "term": "ipl",
+     "association": 0.0045
+    },
+    {
+     "term": "imagery",
+     "association": 0.0044
+    },
+    {
+     "term": "error",
+     "association": 0.0043
+    },
+    {
+     "term": "networks",
+     "association": 0.0042
+    }
+   ]
+  },
+  {
+   "id": "tp-l",
+   "name": "Temporal pole",
+   "folder": "TemporalPoleLeft",
+   "lobe": "Temporal lobe",
+   "studies": 509,
+   "peaks": 676,
+   "neuroqueryStudies": 513,
+   "coactivatingRegions": 109,
+   "candidateModulators": 435,
+   "topTerms": [
+    {
+     "term": "social",
+     "association": 0.0172
+    },
+    {
+     "term": "emotional",
+     "association": 0.0125
+    },
+    {
+     "term": "self",
+     "association": 0.0098
+    },
+    {
+     "term": "semantic",
+     "association": 0.0084
+    },
+    {
+     "term": "word",
+     "association": 0.0075
+    },
+    {
+     "term": "amygdala",
+     "association": 0.0073
+    },
+    {
+     "term": "temporal",
+     "association": 0.0072
+    },
+    {
+     "term": "sentences",
+     "association": 0.0069
+    },
+    {
+     "term": "mentalizing",
+     "association": 0.0068
+    },
+    {
+     "term": "negative",
+     "association": 0.0065
+    },
+    {
+     "term": "person",
+     "association": 0.0061
+    },
+    {
+     "term": "affective",
+     "association": 0.006
+    }
+   ]
+  },
+  {
+   "id": "th-l",
+   "name": "Thalamus",
+   "folder": "ThalamusLeft",
+   "lobe": "Frontal lobe",
+   "studies": 1730,
+   "peaks": 2844,
+   "neuroqueryStudies": 1651,
+   "coactivatingRegions": 109,
+   "candidateModulators": 215,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0164
+    },
+    {
+     "term": "motor",
+     "association": 0.0133
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0119
+    },
+    {
+     "term": "task",
+     "association": 0.0062
+    },
+    {
+     "term": "thalamic",
+     "association": 0.0048
+    },
+    {
+     "term": "tasks",
+     "association": 0.0045
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0041
+    },
+    {
+     "term": "feedback",
+     "association": 0.0038
+    },
+    {
+     "term": "sleep",
+     "association": 0.0038
+    },
+    {
+     "term": "movement",
+     "association": 0.0037
+    },
+    {
+     "term": "subcortical",
+     "association": 0.0036
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0035
+    }
+   ]
+  },
+  {
+   "id": "th-r",
+   "name": "Thalamus",
+   "folder": "ThalamusRight",
+   "lobe": "Frontal lobe",
+   "studies": 1615,
+   "peaks": 2555,
+   "neuroqueryStudies": 1523,
+   "coactivatingRegions": 109,
+   "candidateModulators": 179,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0196
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0115
+    },
+    {
+     "term": "motor",
+     "association": 0.0087
+    },
+    {
+     "term": "thalamic",
+     "association": 0.0053
+    },
+    {
+     "term": "movement",
+     "association": 0.0045
+    },
+    {
+     "term": "sleep",
+     "association": 0.0044
+    },
+    {
+     "term": "subcortical",
+     "association": 0.0041
+    },
+    {
+     "term": "reward",
+     "association": 0.0039
+    },
+    {
+     "term": "basal ganglia",
+     "association": 0.0039
+    },
+    {
+     "term": "ganglia",
+     "association": 0.0039
+    },
+    {
+     "term": "basal",
+     "association": 0.0037
+    },
+    {
+     "term": "insula",
+     "association": 0.0037
+    }
+   ]
+  },
+  {
+   "id": "3v-m",
+   "name": "Third ventricle",
+   "folder": "ThirdVentricleMid",
+   "lobe": "Frontal lobe",
+   "studies": 1303,
+   "peaks": 2096,
+   "neuroqueryStudies": 1244,
+   "coactivatingRegions": 109,
+   "candidateModulators": 277,
+   "topTerms": [
+    {
+     "term": "pain",
+     "association": 0.0143
+    },
+    {
+     "term": "thalamus",
+     "association": 0.0127
+    },
+    {
+     "term": "reward",
+     "association": 0.0087
+    },
+    {
+     "term": "anticipation",
+     "association": 0.0057
+    },
+    {
+     "term": "feedback",
+     "association": 0.0051
+    },
+    {
+     "term": "network",
+     "association": 0.0047
+    },
+    {
+     "term": "thalamic",
+     "association": 0.0045
+    },
+    {
+     "term": "sleep",
+     "association": 0.0043
+    },
+    {
+     "term": "nucleus",
+     "association": 0.0041
+    },
+    {
+     "term": "sexual",
+     "association": 0.0037
+    },
+    {
+     "term": "fear",
+     "association": 0.0034
+    },
+    {
+     "term": "anterior",
+     "association": 0.0034
+    }
+   ]
+  },
+  {
+   "id": "tos-l",
+   "name": "Transverse occipital sulcus",
+   "folder": "TransverseOccipitalSulcusLeft",
+   "lobe": "Occipital lobe",
+   "studies": 751,
+   "peaks": 1005,
+   "neuroqueryStudies": 706,
+   "coactivatingRegions": 109,
+   "candidateModulators": 381,
+   "topTerms": [
+    {
+     "term": "visual",
+     "association": 0.0154
+    },
+    {
+     "term": "motion",
+     "association": 0.0104
+    },
+    {
+     "term": "memory",
+     "association": 0.0065
+    },
+    {
+     "term": "objects",
+     "association": 0.0064
+    },
+    {
+     "term": "occipital",
+     "association": 0.0062
+    },
+    {
+     "term": "object",
+     "association": 0.0058
+    },
+    {
+     "term": "spatial",
+     "association": 0.0055
+    },
+    {
+     "term": "scenes",
+     "association": 0.0048
+    },
+    {
+     "term": "episodic",
+     "association": 0.0046
+    },
+    {
+     "term": "stimuli",
+     "association": 0.0043
+    },
+    {
+     "term": "autobiographical",
+     "association": 0.0042
+    },
+    {
+     "term": "attention",
+     "association": 0.0041
+    }
+   ]
+  },
+  {
+   "id": "ttg-l",
+   "name": "Transverse temporal gyrus",
+   "folder": "TransverseTemporalGyrusLeft",
+   "lobe": "Temporal lobe",
+   "studies": 1295,
+   "peaks": 2324,
+   "neuroqueryStudies": 1159,
+   "coactivatingRegions": 109,
+   "candidateModulators": 103,
+   "topTerms": [
+    {
+     "term": "auditory",
+     "association": 0.0348
+    },
+    {
+     "term": "speech",
+     "association": 0.0187
+    },
+    {
+     "term": "auditory cortex",
+     "association": 0.0106
+    },
+    {
+     "term": "sounds",
+     "association": 0.0104
+    },
+    {
+     "term": "sound",
+     "association": 0.0102
+    },
+    {
+     "term": "motor",
+     "association": 0.009
+    },
+    {
+     "term": "pain",
+     "association": 0.0085
+    },
+    {
+     "term": "sensory",
+     "association": 0.0084
+    },
+    {
+     "term": "temporal",
+     "association": 0.0082
+    },
+    {
+     "term": "stimulation",
+     "association": 0.0072
+    },
+    {
+     "term": "superior temporal",
+     "association": 0.0071
+    },
+    {
+     "term": "somatosensory",
+     "association": 0.0068
+    }
+   ]
+  },
+  {
+   "id": "un-l",
+   "name": "Uncus",
+   "folder": "UncusLeft",
+   "lobe": "Limbic lobe & medial ring",
+   "studies": 1444,
+   "peaks": 2737,
+   "neuroqueryStudies": 1408,
+   "coactivatingRegions": 109,
+   "candidateModulators": 88,
+   "topTerms": [
+    {
+     "term": "amygdala",
+     "association": 0.0498
+    },
+    {
+     "term": "emotional",
+     "association": 0.0259
+    },
+    {
+     "term": "emotion",
+     "association": 0.0172
+    },
+    {
+     "term": "faces",
+     "association": 0.0165
+    },
+    {
+     "term": "neutral",
+     "association": 0.0144
+    },
+    {
+     "term": "fear",
+     "association": 0.0121
+    },
+    {
+     "term": "facial",
+     "association": 0.0096
+    },
+    {
+     "term": "negative",
+     "association": 0.0095
+    },
+    {
+     "term": "pictures",
+     "association": 0.0095
+    },
+    {
+     "term": "face",
+     "association": 0.009
+    },
+    {
+     "term": "social",
+     "association": 0.0089
+    },
+    {
+     "term": "threat",
+     "association": 0.0085
+    }
+   ]
+  },
+  {
+   "id": "ver-m",
+   "name": "Vermis of cerebellum",
+   "folder": "VermisOfCerebellumMid",
+   "lobe": "Brainstem",
+   "studies": 373,
+   "peaks": 567,
+   "neuroqueryStudies": 374,
+   "coactivatingRegions": 109,
+   "candidateModulators": 248,
+   "topTerms": [
+    {
+     "term": "cerebellar",
+     "association": 0.0269
+    },
+    {
+     "term": "cerebellum",
+     "association": 0.0169
+    },
+    {
+     "term": "memory",
+     "association": 0.0088
+    },
+    {
+     "term": "pain",
+     "association": 0.0072
+    },
+    {
+     "term": "vi",
+     "association": 0.0069
+    },
+    {
+     "term": "events",
+     "association": 0.0063
+    },
+    {
+     "term": "motor",
+     "association": 0.0059
+    },
+    {
+     "term": "episodic",
+     "association": 0.0058
+    },
+    {
+     "term": "crus",
+     "association": 0.0051
+    },
+    {
+     "term": "lobules",
+     "association": 0.0046
+    },
+    {
+     "term": "memories",
+     "association": 0.0046
+    },
+    {
+     "term": "associative",
+     "association": 0.0045
+    }
+   ]
+  }
+ ]
+}

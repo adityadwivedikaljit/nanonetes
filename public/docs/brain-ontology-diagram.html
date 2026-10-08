@@ -74,6 +74,10 @@
                    border-bottom:1px solid rgba(255,255,255,.04); }
   #inspector .kv .k { color:var(--dim); }
   #inspector .close { position:absolute; top:8px; right:8px; background:none; border:0; color:var(--dim); font-size:14px; cursor:pointer; }
+
+.ev { font-size: 10.5px; color: var(--soft, #8b8b83); margin-top: 3px; font-family: var(--mono, monospace); }
+.kvm { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(128,128,128,.18); font-size: 12px; }
+.kvm .k { min-width: 130px; color: var(--soft, #8b8b83); }
 </style>
 </head>
 <body>
@@ -99,6 +103,8 @@
 import regionsJson  from "/assets/brain/data/regions.json"  with { type: "json" };
 import structuresJson from "/assets/brain/data/structures.json" with { type: "json" };
 import groupsJson from "/assets/brain/data/region-groups.json" with { type: "json" };
+import evidenceJson from "/assets/brain/data/evidence.json" with { type: "json" };
+const EVIDENCE = Object.fromEntries(evidenceJson.regions.map(e => [e.id, e]));
 
 const regions = regionsJson.regions;
 const structures = structuresJson;
@@ -283,7 +289,9 @@ function buildMap() {
     for (const r of list) {
       const card = document.createElement("div"); card.className = "region";
       card.style.setProperty("--lobe", LOBE_COLOR[r.lobe] || "#888");
-      card.innerHTML = `<span class="a">${r.abbr}</span> <span class="s">${r.side}</span><div class="nm">${r.name}</div>`;
+      const ev = EVIDENCE[r.id];
+      card.innerHTML = `<span class="a">${r.abbr}</span> <span class="s">${r.side}</span><div class="nm">${r.name}</div>` +
+        (ev ? `<div class="ev">${ev.studies.toLocaleString()} studies · ${ev.candidateModulators} modulators · ${ev.coactivatingRegions} coactive</div>` : "");
       card.dataset.id = r.id; card.dataset.search = (r.name + " " + r.abbr).toLowerCase();
       card.onclick = () => inspectRegion(r);
       body.append(card);
@@ -354,6 +362,17 @@ function inspectRegion(r) {
     <div class="kv"><span class="k">axes</span><span>${Object.values(ax).join(" · ")}</span></div>
     <div class="kv"><span class="k">atlas pages</span><span>${r.pages || "—"}</span></div>
     <div class="kv" style="border:0"><span class="k">groups</span><span>${memberOf.join(", ") || "—"}</span></div>`;
+  const ev = EVIDENCE[r.id];
+  if (ev) {
+    insbody.innerHTML += `
+    <div class="kind">the download · Neurosynth v7 + NeuroQuery v1</div>
+    <div class="kv"><span class="k">studies touching</span><span>${ev.studies.toLocaleString()} (+${ev.neuroqueryStudies.toLocaleString()} NQ)</span></div>
+    <div class="kv"><span class="k">peaks inside</span><span>${ev.peaks.toLocaleString()}</span></div>
+    <div class="kv"><span class="k">co-active regions</span><span>${ev.coactivatingRegions}</span></div>
+    <div class="kv"><span class="k">candidate modulators</span><span>${ev.candidateModulators} · folder owns the full data</span></div>
+    <div class="kvm"><span class="k">decoded profile</span><span>${ev.topTerms.slice(0, 10).map(t => t.term).join(" · ")}</span></div>
+    <div class="kv" style="border:0"><span class="k">evidence folder</span><span>packages/mindlink/regions/${ev.folder}/</span></div>`;
+  }
 }
 function inspectStructure(s) {
   ins.classList.add("on");

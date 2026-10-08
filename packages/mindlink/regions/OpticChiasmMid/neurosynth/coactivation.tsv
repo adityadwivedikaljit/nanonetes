@@ -1,0 +1,110 @@
+region	region_name	coactivations
+amg-l	Amygdala (amg-l)	314
+scg-m	Subcallosal gyrus (scg-m)	294
+amg-r	Amygdala (amg-r)	253
+un-l	Uncus (un-l)	231
+ec-l	Entorhinal cortex (ec-l)	195
+3v-m	Third ventricle (3v-m)	190
+rhs-l	Rhinal sulcus (rhs-l)	184
+ba25-m	BA 25 - subgenual cingulate (ba25-m)	166
+rn-r	Red nucleus (rn-r)	148
+ptg-m	Paraterminal gyrus (ptg-m)	145
+mb-mes-m	Midbrain (mb-mes-m)	144
+fx-m	Fornix (fx-m)	142
+sn-r	Substantia nigra (sn-r)	135
+rn-l	Red nucleus (rn-l)	132
+hi-l	Hippocampus (hi-l)	129
+hi-r	Hippocampus (hi-r)	127
+mb-l	Mammillary body (mb-l)	122
+sn-l	Substantia nigra (sn-l)	120
+th-r	Thalamus (th-r)	115
+aq-m	Cerebral aqueduct (aq-m)	111
+icg-m	Isthmus of cingulate gyrus (icg-m)	110
+hf-l	Hippocampal fissure (hf-l)	109
+ins-l	Insular cortex (ins-l)	108
+ifgor-l	Inferior frontal gyrus, orbital part (ifgor-l)	107
+sc-r	Superior colliculus (sc-r)	107
+cos-l	Collateral sulcus (cos-l)	104
+th-l	Thalamus (th-l)	102
+fug-l	Fusiform gyrus (fug-l)	99
+phg-l	Parahippocampal gyrus (phg-l)	97
+ttg-l	Transverse temporal gyrus (ttg-l)	95
+ifgtr-l	Inferior frontal gyrus, triangular part (ifgtr-l)	94
+ba41-l	BA 41/42 - auditory core+belt (ba41-l)	93
+sts-l	Superior temporal sulcus (sts-l)	92
+cis-l	Circular insular sulcus (cis-l)	91
+stg-l	Superior temporal gyrus (stg-l)	89
+ifgop-l	Inferior frontal gyrus, opercular part (ifgop-l)	87
+egp-r	Globus pallidus, external segment (egp-r)	83
+ipocs-l	Postcentral sulcus (ipocs-l)	82
+pcg-m	Paracingulate gyrus (pcg-m)	82
+cl-l	Claustrum (cl-l)	81
+ips-l	Intraparietal sulcus (ips-l)	81
+cg-m	Cingulate gyrus, anterior (cg-m)	80
+ifs-l	Inferior frontal sulcus (ifs-l)	79
+cc-m	Corpus callosum (cc-m)	78
+iog-l	Inferior occipital gyrus (iog-l)	78
+ppo-l	Planum polare (ppo-l)	77
+pu-l	Putamen (pu-l)	76
+lf-l	Lateral fissure (lf-l)	75
+pu-r	Putamen (pu-r)	74
+cd-r	Caudate nucleus (cd-r)	73
+cg-m-2	Cingulate gyrus, posterior (cg-m-2)	73
+ins-r	Insular cortex (ins-r)	72
+ep-m	Pineal gland (ep-m)	70
+egp-l	Globus pallidus, external segment (egp-l)	70
+prg-r	Precentral gyrus (prg-r)	70
+cl-r	Claustrum (cl-r)	70
+mtg-l	Middle temporal gyrus (mtg-l)	67
+ang-l	Angular gyrus (ang-l)	66
+cd-l	Caudate nucleus (cd-l)	65
+ba4-r	BA 4 - primary motor (ba4-r)	65
+ic-r	Inferior colliculus (ic-r)	62
+lv-l	Lateral ventricle (lv-l)	61
+pog-l	Postcentral gyrus (pog-l)	60
+ba18-m	BA 18/19 - visual association (ba18-m)	60
+pte-l	Planum temporale (pte-l)	59
+sfg-l	Superior frontal gyrus (sfg-l)	59
+prg-l	Precentral gyrus (prg-l)	58
+ba22-l	BA 22 - Wernicke (ba22-l)	57
+ba6-l	BA 6 - premotor/SMA (ba6-l)	57
+sma-m	Supplementary motor area (sma-m)	57
+md-m	Medulla oblongata (md-m)	56
+smg-l	Supramarginal gyrus (smg-l)	56
+pons-m	Pons (pons-m)	55
+spl-l	Superior parietal lobule (spl-l)	54
+olfs-l	Olfactory sulcus (olfs-l)	54
+ba1-r	BA 1-3 - primary somatosensory (ba1-r)	53
+ce-l	Central sulcus (ce-l)	53
+ofg-l	Orbitofrontal gyri (ofg-l)	52
+ba9-l	BA 9 - dorsolateral prefrontal (ba9-l)	52
+its-l	Inferior temporal sulcus (its-l)	51
+mfg-l	Middle frontal gyrus (mfg-l)	48
+sfs-l	Superior frontal sulcus (sfs-l)	48
+ba10-l	BA 10 - frontopolar (ba10-l)	47
+mog-l	Middle occipital gyrus (mog-l)	45
+ver-m	Vermis of cerebellum (ver-m)	44
+sg-l	Straight gyrus (sg-l)	43
+ba17-m	BA 17 - primary visual (ba17-m)	43
+fp-m	Frontal pole (fp-m)	40
+4v-m	Fourth ventricle (4v-m)	40
+sog-l	Superior occipital gyrus (sog-l)	40
+ba8-l	BA 8 - frontal eye field (ba8-l)	39
+ob-l	Olfactory bulb & tract (ob-l)	38
+cs-m	Calcarine sulcus (cs-m)	38
+lgg-m	Lingual gyrus (lgg-m)	36
+tos-l	Transverse occipital sulcus (tos-l)	34
+tp-l	Temporal pole (tp-l)	33
+pcun-m	Precuneus (pcun-m)	33
+pos-m	Parieto-occipital sulcus (pos-m)	30
+itg-l	Inferior temporal gyrus (itg-l)	29
+cun-m	Cuneus (cun-m)	28
+dt-r	Dentate nucleus (dt-r)	28
+fmg-l	Frontomarginal gyrus (fmg-l)	28
+ch-l	Cerebellar hemisphere (ch-l)	22
+pit-m	Pituitary gland & infundibulum (pit-m)	21
+ocp-m	Occipital pole (ocp-m)	21
+to-l	Cerebellar tonsil (to-l)	19
+ba11-l	BA 11 - orbitofrontal (ba11-l)	17
+dt-l	Dentate nucleus (dt-l)	17
+pcl-m	Paracentral lobule (pcl-m)	17

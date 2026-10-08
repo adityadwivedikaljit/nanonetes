@@ -1,0 +1,110 @@
+region	region_name	coactivations
+dt-l	Dentate nucleus (dt-l)	153
+th-r	Thalamus (th-r)	140
+ipocs-l	Postcentral sulcus (ipocs-l)	136
+th-l	Thalamus (th-l)	135
+ver-m	Vermis of cerebellum (ver-m)	130
+cg-m	Cingulate gyrus, anterior (cg-m)	114
+ba6-l	BA 6 - premotor/SMA (ba6-l)	110
+pu-l	Putamen (pu-l)	108
+prg-l	Precentral gyrus (prg-l)	103
+ips-l	Intraparietal sulcus (ips-l)	102
+lf-l	Lateral fissure (lf-l)	99
+egp-l	Globus pallidus, external segment (egp-l)	98
+pog-l	Postcentral gyrus (pog-l)	96
+ba4-r	BA 4 - primary motor (ba4-r)	95
+lgg-m	Lingual gyrus (lgg-m)	89
+cl-l	Claustrum (cl-l)	88
+hf-l	Hippocampal fissure (hf-l)	87
+cis-l	Circular insular sulcus (cis-l)	86
+3v-m	Third ventricle (3v-m)	86
+md-m	Medulla oblongata (md-m)	83
+sma-m	Supplementary motor area (sma-m)	82
+cos-l	Collateral sulcus (cos-l)	80
+amg-l	Amygdala (amg-l)	79
+ppo-l	Planum polare (ppo-l)	79
+ifs-l	Inferior frontal sulcus (ifs-l)	78
+pu-r	Putamen (pu-r)	77
+egp-r	Globus pallidus, external segment (egp-r)	77
+ifgop-l	Inferior frontal gyrus, opercular part (ifgop-l)	77
+pcg-m	Paracingulate gyrus (pcg-m)	76
+rn-l	Red nucleus (rn-l)	75
+rn-r	Red nucleus (rn-r)	74
+cl-r	Claustrum (cl-r)	73
+cd-r	Caudate nucleus (cd-r)	73
+fug-l	Fusiform gyrus (fug-l)	72
+ttg-l	Transverse temporal gyrus (ttg-l)	71
+aq-m	Cerebral aqueduct (aq-m)	70
+ba41-l	BA 41/42 - auditory core+belt (ba41-l)	70
+4v-m	Fourth ventricle (4v-m)	70
+spl-l	Superior parietal lobule (spl-l)	69
+ins-l	Insular cortex (ins-l)	69
+phg-l	Parahippocampal gyrus (phg-l)	69
+mb-mes-m	Midbrain (mb-mes-m)	68
+fx-m	Fornix (fx-m)	68
+hi-l	Hippocampus (hi-l)	68
+sn-r	Substantia nigra (sn-r)	67
+ins-r	Insular cortex (ins-r)	67
+stg-l	Superior temporal gyrus (stg-l)	67
+ec-l	Entorhinal cortex (ec-l)	64
+un-l	Uncus (un-l)	64
+sn-l	Substantia nigra (sn-l)	64
+amg-r	Amygdala (amg-r)	64
+ce-l	Central sulcus (ce-l)	63
+pte-l	Planum temporale (pte-l)	62
+sts-l	Superior temporal sulcus (sts-l)	61
+ch-l	Cerebellar hemisphere (ch-l)	61
+sc-r	Superior colliculus (sc-r)	59
+icg-m	Isthmus of cingulate gyrus (icg-m)	59
+ifgtr-l	Inferior frontal gyrus, triangular part (ifgtr-l)	58
+rhs-l	Rhinal sulcus (rhs-l)	58
+ifgor-l	Inferior frontal gyrus, orbital part (ifgor-l)	57
+ic-r	Inferior colliculus (ic-r)	56
+smg-l	Supramarginal gyrus (smg-l)	54
+mb-l	Mammillary body (mb-l)	54
+hi-r	Hippocampus (hi-r)	54
+ba22-l	BA 22 - Wernicke (ba22-l)	53
+scg-m	Subcallosal gyrus (scg-m)	51
+ep-m	Pineal gland (ep-m)	50
+sog-l	Superior occipital gyrus (sog-l)	50
+ba1-r	BA 1-3 - primary somatosensory (ba1-r)	48
+lv-l	Lateral ventricle (lv-l)	48
+prg-r	Precentral gyrus (prg-r)	47
+ang-l	Angular gyrus (ang-l)	47
+ba8-l	BA 8 - frontal eye field (ba8-l)	47
+cd-l	Caudate nucleus (cd-l)	47
+ba25-m	BA 25 - subgenual cingulate (ba25-m)	44
+pcun-m	Precuneus (pcun-m)	44
+cs-m	Calcarine sulcus (cs-m)	43
+mtg-l	Middle temporal gyrus (mtg-l)	42
+iog-l	Inferior occipital gyrus (iog-l)	42
+pons-m	Pons (pons-m)	42
+its-l	Inferior temporal sulcus (its-l)	40
+sfs-l	Superior frontal sulcus (sfs-l)	39
+ptg-m	Paraterminal gyrus (ptg-m)	39
+mfg-l	Middle frontal gyrus (mfg-l)	38
+sfg-l	Superior frontal gyrus (sfg-l)	38
+ba9-l	BA 9 - dorsolateral prefrontal (ba9-l)	36
+cg-m-2	Cingulate gyrus, posterior (cg-m-2)	34
+ba17-m	BA 17 - primary visual (ba17-m)	34
+to-l	Cerebellar tonsil (to-l)	31
+mog-l	Middle occipital gyrus (mog-l)	30
+pcl-m	Paracentral lobule (pcl-m)	29
+pos-m	Parieto-occipital sulcus (pos-m)	26
+fp-m	Frontal pole (fp-m)	24
+ba10-l	BA 10 - frontopolar (ba10-l)	24
+fmg-l	Frontomarginal gyrus (fmg-l)	23
+ofg-l	Orbitofrontal gyri (ofg-l)	23
+cun-m	Cuneus (cun-m)	22
+tos-l	Transverse occipital sulcus (tos-l)	22
+och-m	Optic chiasm (och-m)	22
+olfs-l	Olfactory sulcus (olfs-l)	21
+ba11-l	BA 11 - orbitofrontal (ba11-l)	20
+ocp-m	Occipital pole (ocp-m)	17
+itg-l	Inferior temporal gyrus (itg-l)	17
+cc-m	Corpus callosum (cc-m)	16
+ba18-m	BA 18/19 - visual association (ba18-m)	16
+sg-l	Straight gyrus (sg-l)	15
+ob-l	Olfactory bulb & tract (ob-l)	13
+tp-l	Temporal pole (tp-l)	13
+pit-m	Pituitary gland & infundibulum (pit-m)	3

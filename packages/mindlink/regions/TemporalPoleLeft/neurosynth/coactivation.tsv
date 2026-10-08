@@ -1,0 +1,110 @@
+region	region_name	coactivations
+ifgor-l	Inferior frontal gyrus, orbital part (ifgor-l)	288
+amg-l	Amygdala (amg-l)	272
+ec-l	Entorhinal cortex (ec-l)	271
+amg-r	Amygdala (amg-r)	237
+un-l	Uncus (un-l)	231
+ifgtr-l	Inferior frontal gyrus, triangular part (ifgtr-l)	227
+mtg-l	Middle temporal gyrus (mtg-l)	204
+icg-m	Isthmus of cingulate gyrus (icg-m)	196
+hi-l	Hippocampus (hi-l)	189
+rhs-l	Rhinal sulcus (rhs-l)	186
+sts-l	Superior temporal sulcus (sts-l)	186
+hf-l	Hippocampal fissure (hf-l)	182
+ifgop-l	Inferior frontal gyrus, opercular part (ifgop-l)	173
+ppo-l	Planum polare (ppo-l)	173
+pcg-m	Paracingulate gyrus (pcg-m)	171
+phg-l	Parahippocampal gyrus (phg-l)	170
+cos-l	Collateral sulcus (cos-l)	168
+hi-r	Hippocampus (hi-r)	152
+ang-l	Angular gyrus (ang-l)	152
+ba22-l	BA 22 - Wernicke (ba22-l)	149
+lf-l	Lateral fissure (lf-l)	144
+cg-m	Cingulate gyrus, anterior (cg-m)	144
+fug-l	Fusiform gyrus (fug-l)	142
+ifs-l	Inferior frontal sulcus (ifs-l)	136
+th-l	Thalamus (th-l)	131
+3v-m	Third ventricle (3v-m)	129
+stg-l	Superior temporal gyrus (stg-l)	122
+fx-m	Fornix (fx-m)	120
+ips-l	Intraparietal sulcus (ips-l)	118
+iog-l	Inferior occipital gyrus (iog-l)	118
+ttg-l	Transverse temporal gyrus (ttg-l)	116
+ins-l	Insular cortex (ins-l)	115
+ba41-l	BA 41/42 - auditory core+belt (ba41-l)	113
+th-r	Thalamus (th-r)	113
+cd-r	Caudate nucleus (cd-r)	107
+aq-m	Cerebral aqueduct (aq-m)	106
+smg-l	Supramarginal gyrus (smg-l)	106
+pte-l	Planum temporale (pte-l)	100
+scg-m	Subcallosal gyrus (scg-m)	99
+ipocs-l	Postcentral sulcus (ipocs-l)	93
+cl-l	Claustrum (cl-l)	93
+prg-r	Precentral gyrus (prg-r)	91
+pog-l	Postcentral gyrus (pog-l)	90
+pu-l	Putamen (pu-l)	90
+sfg-l	Superior frontal gyrus (sfg-l)	89
+ba9-l	BA 9 - dorsolateral prefrontal (ba9-l)	87
+cd-l	Caudate nucleus (cd-l)	87
+ce-l	Central sulcus (ce-l)	82
+egp-r	Globus pallidus, external segment (egp-r)	82
+its-l	Inferior temporal sulcus (its-l)	82
+mb-mes-m	Midbrain (mb-mes-m)	82
+cis-l	Circular insular sulcus (cis-l)	79
+egp-l	Globus pallidus, external segment (egp-l)	79
+ba6-l	BA 6 - premotor/SMA (ba6-l)	78
+ba10-l	BA 10 - frontopolar (ba10-l)	78
+mfg-l	Middle frontal gyrus (mfg-l)	78
+mog-l	Middle occipital gyrus (mog-l)	78
+ep-m	Pineal gland (ep-m)	76
+fp-m	Frontal pole (fp-m)	76
+ba25-m	BA 25 - subgenual cingulate (ba25-m)	76
+ba17-m	BA 17 - primary visual (ba17-m)	75
+cg-m-2	Cingulate gyrus, posterior (cg-m-2)	75
+rn-l	Red nucleus (rn-l)	73
+sog-l	Superior occipital gyrus (sog-l)	73
+sc-r	Superior colliculus (sc-r)	73
+mb-l	Mammillary body (mb-l)	71
+prg-l	Precentral gyrus (prg-l)	71
+sn-l	Substantia nigra (sn-l)	70
+ins-r	Insular cortex (ins-r)	70
+ofg-l	Orbitofrontal gyri (ofg-l)	70
+cs-m	Calcarine sulcus (cs-m)	68
+spl-l	Superior parietal lobule (spl-l)	67
+olfs-l	Olfactory sulcus (olfs-l)	64
+tos-l	Transverse occipital sulcus (tos-l)	63
+sma-m	Supplementary motor area (sma-m)	62
+pcun-m	Precuneus (pcun-m)	62
+ba8-l	BA 8 - frontal eye field (ba8-l)	61
+sn-r	Substantia nigra (sn-r)	60
+pu-r	Putamen (pu-r)	59
+lv-l	Lateral ventricle (lv-l)	58
+ba4-r	BA 4 - primary motor (ba4-r)	58
+ver-m	Vermis of cerebellum (ver-m)	57
+rn-r	Red nucleus (rn-r)	57
+cl-r	Claustrum (cl-r)	56
+sg-l	Straight gyrus (sg-l)	56
+fmg-l	Frontomarginal gyrus (fmg-l)	55
+sfs-l	Superior frontal sulcus (sfs-l)	53
+ptg-m	Paraterminal gyrus (ptg-m)	52
+ob-l	Olfactory bulb & tract (ob-l)	51
+cc-m	Corpus callosum (cc-m)	49
+lgg-m	Lingual gyrus (lgg-m)	49
+och-m	Optic chiasm (och-m)	48
+ic-r	Inferior colliculus (ic-r)	48
+pos-m	Parieto-occipital sulcus (pos-m)	48
+ba1-r	BA 1-3 - primary somatosensory (ba1-r)	45
+ba18-m	BA 18/19 - visual association (ba18-m)	44
+4v-m	Fourth ventricle (4v-m)	42
+cun-m	Cuneus (cun-m)	42
+pons-m	Pons (pons-m)	34
+pcl-m	Paracentral lobule (pcl-m)	33
+md-m	Medulla oblongata (md-m)	27
+ocp-m	Occipital pole (ocp-m)	26
+ba11-l	BA 11 - orbitofrontal (ba11-l)	22
+ch-l	Cerebellar hemisphere (ch-l)	22
+itg-l	Inferior temporal gyrus (itg-l)	21
+dt-r	Dentate nucleus (dt-r)	13
+dt-l	Dentate nucleus (dt-l)	10
+to-l	Cerebellar tonsil (to-l)	9
+pit-m	Pituitary gland & infundibulum (pit-m)	4

@@ -4,3 +4,9 @@ node_modules/
 aside-sites/
 .video_agent/
 public/assets/app/
+
+# THE DOWNLOAD (CEO order 2026-10-08): the raw corpora stay on disk, not in git
+corpus/
+# per-region binary feature matrices — regenerate with:
+#   corpus/.venv/bin/python scripts/fetch_region_evidence.py
+packages/mindlink/regions/*/nimare/*.npz

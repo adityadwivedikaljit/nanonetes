@@ -1,0 +1,110 @@
+region	region_name	coactivations
+sc-r	Superior colliculus (sc-r)	424
+ic-r	Inferior colliculus (ic-r)	356
+mb-mes-m	Midbrain (mb-mes-m)	355
+sn-l	Substantia nigra (sn-l)	297
+sn-r	Substantia nigra (sn-r)	276
+aq-m	Cerebral aqueduct (aq-m)	228
+th-l	Thalamus (th-l)	218
+th-r	Thalamus (th-r)	217
+rn-l	Red nucleus (rn-l)	204
+rn-r	Red nucleus (rn-r)	202
+mb-l	Mammillary body (mb-l)	201
+3v-m	Third ventricle (3v-m)	191
+cg-m	Cingulate gyrus, anterior (cg-m)	191
+amg-l	Amygdala (amg-l)	183
+ec-l	Entorhinal cortex (ec-l)	166
+amg-r	Amygdala (amg-r)	158
+un-l	Uncus (un-l)	153
+pcg-m	Paracingulate gyrus (pcg-m)	149
+fx-m	Fornix (fx-m)	139
+hi-r	Hippocampus (hi-r)	128
+rhs-l	Rhinal sulcus (rhs-l)	127
+egp-l	Globus pallidus, external segment (egp-l)	117
+lf-l	Lateral fissure (lf-l)	108
+ips-l	Intraparietal sulcus (ips-l)	108
+ifgop-l	Inferior frontal gyrus, opercular part (ifgop-l)	107
+pu-l	Putamen (pu-l)	106
+egp-r	Globus pallidus, external segment (egp-r)	101
+hi-l	Hippocampus (hi-l)	98
+cl-r	Claustrum (cl-r)	98
+pu-r	Putamen (pu-r)	97
+prg-r	Precentral gyrus (prg-r)	96
+hf-l	Hippocampal fissure (hf-l)	94
+ppo-l	Planum polare (ppo-l)	94
+4v-m	Fourth ventricle (4v-m)	93
+lv-l	Lateral ventricle (lv-l)	92
+cos-l	Collateral sulcus (cos-l)	91
+cd-r	Caudate nucleus (cd-r)	91
+cl-l	Claustrum (cl-l)	90
+phg-l	Parahippocampal gyrus (phg-l)	90
+ipocs-l	Postcentral sulcus (ipocs-l)	89
+ifs-l	Inferior frontal sulcus (ifs-l)	86
+ins-r	Insular cortex (ins-r)	84
+ifgor-l	Inferior frontal gyrus, orbital part (ifgor-l)	83
+iog-l	Inferior occipital gyrus (iog-l)	83
+smg-l	Supramarginal gyrus (smg-l)	82
+sts-l	Superior temporal sulcus (sts-l)	80
+icg-m	Isthmus of cingulate gyrus (icg-m)	78
+ins-l	Insular cortex (ins-l)	76
+mtg-l	Middle temporal gyrus (mtg-l)	76
+scg-m	Subcallosal gyrus (scg-m)	76
+ep-m	Pineal gland (ep-m)	76
+cis-l	Circular insular sulcus (cis-l)	75
+sma-m	Supplementary motor area (sma-m)	73
+ba22-l	BA 22 - Wernicke (ba22-l)	73
+spl-l	Superior parietal lobule (spl-l)	72
+cd-l	Caudate nucleus (cd-l)	71
+ver-m	Vermis of cerebellum (ver-m)	70
+ba6-l	BA 6 - premotor/SMA (ba6-l)	70
+ce-l	Central sulcus (ce-l)	70
+ba25-m	BA 25 - subgenual cingulate (ba25-m)	66
+pte-l	Planum temporale (pte-l)	65
+md-m	Medulla oblongata (md-m)	65
+ifgtr-l	Inferior frontal gyrus, triangular part (ifgtr-l)	64
+ttg-l	Transverse temporal gyrus (ttg-l)	64
+fug-l	Fusiform gyrus (fug-l)	63
+stg-l	Superior temporal gyrus (stg-l)	62
+ba41-l	BA 41/42 - auditory core+belt (ba41-l)	62
+ba10-l	BA 10 - frontopolar (ba10-l)	62
+ba8-l	BA 8 - frontal eye field (ba8-l)	62
+pcun-m	Precuneus (pcun-m)	62
+ba17-m	BA 17 - primary visual (ba17-m)	60
+mog-l	Middle occipital gyrus (mog-l)	60
+ba1-r	BA 1-3 - primary somatosensory (ba1-r)	59
+cc-m	Corpus callosum (cc-m)	58
+sog-l	Superior occipital gyrus (sog-l)	58
+lgg-m	Lingual gyrus (lgg-m)	57
+ptg-m	Paraterminal gyrus (ptg-m)	53
+its-l	Inferior temporal sulcus (its-l)	52
+cg-m-2	Cingulate gyrus, posterior (cg-m-2)	51
+ang-l	Angular gyrus (ang-l)	49
+cs-m	Calcarine sulcus (cs-m)	48
+ba9-l	BA 9 - dorsolateral prefrontal (ba9-l)	48
+prg-l	Precentral gyrus (prg-l)	47
+mfg-l	Middle frontal gyrus (mfg-l)	46
+och-m	Optic chiasm (och-m)	46
+ch-l	Cerebellar hemisphere (ch-l)	46
+ba4-r	BA 4 - primary motor (ba4-r)	46
+ba18-m	BA 18/19 - visual association (ba18-m)	44
+pog-l	Postcentral gyrus (pog-l)	43
+dt-r	Dentate nucleus (dt-r)	41
+pos-m	Parieto-occipital sulcus (pos-m)	41
+tos-l	Transverse occipital sulcus (tos-l)	39
+dt-l	Dentate nucleus (dt-l)	36
+tp-l	Temporal pole (tp-l)	36
+sfg-l	Superior frontal gyrus (sfg-l)	34
+ofg-l	Orbitofrontal gyri (ofg-l)	32
+cun-m	Cuneus (cun-m)	31
+itg-l	Inferior temporal gyrus (itg-l)	28
+fp-m	Frontal pole (fp-m)	26
+sfs-l	Superior frontal sulcus (sfs-l)	24
+pcl-m	Paracentral lobule (pcl-m)	22
+olfs-l	Olfactory sulcus (olfs-l)	19
+ocp-m	Occipital pole (ocp-m)	16
+fmg-l	Frontomarginal gyrus (fmg-l)	16
+sg-l	Straight gyrus (sg-l)	16
+ob-l	Olfactory bulb & tract (ob-l)	15
+to-l	Cerebellar tonsil (to-l)	11
+pit-m	Pituitary gland & infundibulum (pit-m)	10
+ba11-l	BA 11 - orbitofrontal (ba11-l)	9

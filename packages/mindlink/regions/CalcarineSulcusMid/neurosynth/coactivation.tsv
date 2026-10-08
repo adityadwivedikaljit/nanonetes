@@ -1,0 +1,110 @@
+region	region_name	coactivations
+ba17-m	BA 17 - primary visual (ba17-m)	559
+ips-l	Intraparietal sulcus (ips-l)	396
+th-l	Thalamus (th-l)	368
+ifgop-l	Inferior frontal gyrus, opercular part (ifgop-l)	344
+cg-m	Cingulate gyrus, anterior (cg-m)	342
+th-r	Thalamus (th-r)	316
+ifs-l	Inferior frontal sulcus (ifs-l)	302
+ba6-l	BA 6 - premotor/SMA (ba6-l)	298
+ipocs-l	Postcentral sulcus (ipocs-l)	286
+iog-l	Inferior occipital gyrus (iog-l)	279
+pcg-m	Paracingulate gyrus (pcg-m)	268
+amg-l	Amygdala (amg-l)	267
+ttg-l	Transverse temporal gyrus (ttg-l)	260
+sog-l	Superior occipital gyrus (sog-l)	256
+ba41-l	BA 41/42 - auditory core+belt (ba41-l)	250
+mog-l	Middle occipital gyrus (mog-l)	247
+ec-l	Entorhinal cortex (ec-l)	239
+ifgtr-l	Inferior frontal gyrus, triangular part (ifgtr-l)	238
+icg-m	Isthmus of cingulate gyrus (icg-m)	235
+pte-l	Planum temporale (pte-l)	235
+sts-l	Superior temporal sulcus (sts-l)	232
+amg-r	Amygdala (amg-r)	232
+pog-l	Postcentral gyrus (pog-l)	226
+spl-l	Superior parietal lobule (spl-l)	226
+mtg-l	Middle temporal gyrus (mtg-l)	223
+stg-l	Superior temporal gyrus (stg-l)	220
+3v-m	Third ventricle (3v-m)	216
+ba22-l	BA 22 - Wernicke (ba22-l)	216
+prg-l	Precentral gyrus (prg-l)	215
+sma-m	Supplementary motor area (sma-m)	210
+lf-l	Lateral fissure (lf-l)	209
+aq-m	Cerebral aqueduct (aq-m)	197
+fx-m	Fornix (fx-m)	194
+fug-l	Fusiform gyrus (fug-l)	191
+hi-l	Hippocampus (hi-l)	188
+un-l	Uncus (un-l)	186
+phg-l	Parahippocampal gyrus (phg-l)	183
+ins-l	Insular cortex (ins-l)	181
+lgg-m	Lingual gyrus (lgg-m)	179
+cos-l	Collateral sulcus (cos-l)	178
+pu-l	Putamen (pu-l)	178
+ifgor-l	Inferior frontal gyrus, orbital part (ifgor-l)	177
+ce-l	Central sulcus (ce-l)	176
+pos-m	Parieto-occipital sulcus (pos-m)	175
+cun-m	Cuneus (cun-m)	174
+hf-l	Hippocampal fissure (hf-l)	173
+cl-l	Claustrum (cl-l)	171
+rhs-l	Rhinal sulcus (rhs-l)	170
+hi-r	Hippocampus (hi-r)	168
+cis-l	Circular insular sulcus (cis-l)	167
+egp-l	Globus pallidus, external segment (egp-l)	161
+ang-l	Angular gyrus (ang-l)	159
+tos-l	Transverse occipital sulcus (tos-l)	157
+ba8-l	BA 8 - frontal eye field (ba8-l)	154
+mb-mes-m	Midbrain (mb-mes-m)	152
+pu-r	Putamen (pu-r)	152
+ppo-l	Planum polare (ppo-l)	151
+ba4-r	BA 4 - primary motor (ba4-r)	150
+ba9-l	BA 9 - dorsolateral prefrontal (ba9-l)	148
+mfg-l	Middle frontal gyrus (mfg-l)	147
+pcun-m	Precuneus (pcun-m)	147
+ba18-m	BA 18/19 - visual association (ba18-m)	146
+rn-r	Red nucleus (rn-r)	144
+cl-r	Claustrum (cl-r)	143
+smg-l	Supramarginal gyrus (smg-l)	141
+lv-l	Lateral ventricle (lv-l)	136
+rn-l	Red nucleus (rn-l)	136
+egp-r	Globus pallidus, external segment (egp-r)	131
+cg-m-2	Cingulate gyrus, posterior (cg-m-2)	130
+cd-r	Caudate nucleus (cd-r)	128
+ba1-r	BA 1-3 - primary somatosensory (ba1-r)	128
+ptg-m	Paraterminal gyrus (ptg-m)	126
+sc-r	Superior colliculus (sc-r)	123
+scg-m	Subcallosal gyrus (scg-m)	122
+ocp-m	Occipital pole (ocp-m)	121
+ins-r	Insular cortex (ins-r)	121
+sn-r	Substantia nigra (sn-r)	119
+prg-r	Precentral gyrus (prg-r)	117
+ep-m	Pineal gland (ep-m)	115
+ba25-m	BA 25 - subgenual cingulate (ba25-m)	113
+sn-l	Substantia nigra (sn-l)	113
+cd-l	Caudate nucleus (cd-l)	104
+its-l	Inferior temporal sulcus (its-l)	92
+ba10-l	BA 10 - frontopolar (ba10-l)	92
+sfg-l	Superior frontal gyrus (sfg-l)	85
+md-m	Medulla oblongata (md-m)	81
+sfs-l	Superior frontal sulcus (sfs-l)	80
+ver-m	Vermis of cerebellum (ver-m)	79
+ic-r	Inferior colliculus (ic-r)	77
+cc-m	Corpus callosum (cc-m)	74
+mb-l	Mammillary body (mb-l)	74
+4v-m	Fourth ventricle (4v-m)	73
+pcl-m	Paracentral lobule (pcl-m)	70
+fp-m	Frontal pole (fp-m)	59
+pons-m	Pons (pons-m)	48
+tp-l	Temporal pole (tp-l)	48
+olfs-l	Olfactory sulcus (olfs-l)	46
+itg-l	Inferior temporal gyrus (itg-l)	45
+och-m	Optic chiasm (och-m)	43
+dt-r	Dentate nucleus (dt-r)	40
+ob-l	Olfactory bulb & tract (ob-l)	37
+fmg-l	Frontomarginal gyrus (fmg-l)	36
+dt-l	Dentate nucleus (dt-l)	35
+sg-l	Straight gyrus (sg-l)	34
+ofg-l	Orbitofrontal gyri (ofg-l)	33
+ch-l	Cerebellar hemisphere (ch-l)	19
+ba11-l	BA 11 - orbitofrontal (ba11-l)	16
+to-l	Cerebellar tonsil (to-l)	12
+pit-m	Pituitary gland & infundibulum (pit-m)	3

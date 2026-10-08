@@ -1,0 +1,110 @@
+region	region_name	coactivations
+mtg-l	Middle temporal gyrus (mtg-l)	447
+ifgop-l	Inferior frontal gyrus, opercular part (ifgop-l)	440
+ifgtr-l	Inferior frontal gyrus, triangular part (ifgtr-l)	415
+ifgor-l	Inferior frontal gyrus, orbital part (ifgor-l)	323
+ifs-l	Inferior frontal sulcus (ifs-l)	306
+sts-l	Superior temporal sulcus (sts-l)	304
+itg-l	Inferior temporal gyrus (itg-l)	270
+pcg-m	Paracingulate gyrus (pcg-m)	261
+amg-l	Amygdala (amg-l)	240
+fug-l	Fusiform gyrus (fug-l)	236
+iog-l	Inferior occipital gyrus (iog-l)	226
+ips-l	Intraparietal sulcus (ips-l)	226
+cg-m	Cingulate gyrus, anterior (cg-m)	217
+lf-l	Lateral fissure (lf-l)	215
+th-l	Thalamus (th-l)	213
+amg-r	Amygdala (amg-r)	210
+ba22-l	BA 22 - Wernicke (ba22-l)	199
+un-l	Uncus (un-l)	195
+ec-l	Entorhinal cortex (ec-l)	188
+3v-m	Third ventricle (3v-m)	182
+smg-l	Supramarginal gyrus (smg-l)	178
+th-r	Thalamus (th-r)	177
+ipocs-l	Postcentral sulcus (ipocs-l)	177
+rhs-l	Rhinal sulcus (rhs-l)	177
+ang-l	Angular gyrus (ang-l)	174
+hi-l	Hippocampus (hi-l)	174
+cos-l	Collateral sulcus (cos-l)	167
+ba41-l	BA 41/42 - auditory core+belt (ba41-l)	163
+stg-l	Superior temporal gyrus (stg-l)	162
+hf-l	Hippocampal fissure (hf-l)	161
+ttg-l	Transverse temporal gyrus (ttg-l)	161
+pte-l	Planum temporale (pte-l)	160
+cd-r	Caudate nucleus (cd-r)	150
+ppo-l	Planum polare (ppo-l)	147
+phg-l	Parahippocampal gyrus (phg-l)	145
+fx-m	Fornix (fx-m)	143
+ba8-l	BA 8 - frontal eye field (ba8-l)	141
+ba6-l	BA 6 - premotor/SMA (ba6-l)	141
+mog-l	Middle occipital gyrus (mog-l)	138
+lv-l	Lateral ventricle (lv-l)	137
+sog-l	Superior occipital gyrus (sog-l)	135
+cl-l	Claustrum (cl-l)	130
+cs-m	Calcarine sulcus (cs-m)	127
+ins-l	Insular cortex (ins-l)	127
+icg-m	Isthmus of cingulate gyrus (icg-m)	125
+cis-l	Circular insular sulcus (cis-l)	124
+egp-l	Globus pallidus, external segment (egp-l)	123
+pu-l	Putamen (pu-l)	123
+aq-m	Cerebral aqueduct (aq-m)	120
+cd-l	Caudate nucleus (cd-l)	119
+cg-m-2	Cingulate gyrus, posterior (cg-m-2)	118
+ba17-m	BA 17 - primary visual (ba17-m)	117
+ce-l	Central sulcus (ce-l)	116
+hi-r	Hippocampus (hi-r)	113
+sma-m	Supplementary motor area (sma-m)	110
+pog-l	Postcentral gyrus (pog-l)	106
+prg-l	Precentral gyrus (prg-l)	103
+mfg-l	Middle frontal gyrus (mfg-l)	98
+spl-l	Superior parietal lobule (spl-l)	98
+ptg-m	Paraterminal gyrus (ptg-m)	98
+rn-r	Red nucleus (rn-r)	97
+ba9-l	BA 9 - dorsolateral prefrontal (ba9-l)	96
+tos-l	Transverse occipital sulcus (tos-l)	96
+mb-mes-m	Midbrain (mb-mes-m)	95
+egp-r	Globus pallidus, external segment (egp-r)	94
+sn-r	Substantia nigra (sn-r)	94
+sfg-l	Superior frontal gyrus (sfg-l)	94
+prg-r	Precentral gyrus (prg-r)	94
+ba10-l	BA 10 - frontopolar (ba10-l)	88
+pcun-m	Precuneus (pcun-m)	88
+sfs-l	Superior frontal sulcus (sfs-l)	88
+tp-l	Temporal pole (tp-l)	84
+scg-m	Subcallosal gyrus (scg-m)	84
+pos-m	Parieto-occipital sulcus (pos-m)	84
+rn-l	Red nucleus (rn-l)	83
+ba18-m	BA 18/19 - visual association (ba18-m)	83
+ba4-r	BA 4 - primary motor (ba4-r)	83
+ep-m	Pineal gland (ep-m)	83
+pu-r	Putamen (pu-r)	81
+sc-r	Superior colliculus (sc-r)	80
+cl-r	Claustrum (cl-r)	80
+sn-l	Substantia nigra (sn-l)	79
+ins-r	Insular cortex (ins-r)	76
+ba25-m	BA 25 - subgenual cingulate (ba25-m)	75
+fmg-l	Frontomarginal gyrus (fmg-l)	74
+lgg-m	Lingual gyrus (lgg-m)	73
+mb-l	Mammillary body (mb-l)	68
+ba1-r	BA 1-3 - primary somatosensory (ba1-r)	67
+fp-m	Frontal pole (fp-m)	62
+cun-m	Cuneus (cun-m)	61
+ofg-l	Orbitofrontal gyri (ofg-l)	59
+4v-m	Fourth ventricle (4v-m)	54
+ic-r	Inferior colliculus (ic-r)	54
+cc-m	Corpus callosum (cc-m)	52
+och-m	Optic chiasm (och-m)	50
+pons-m	Pons (pons-m)	50
+md-m	Medulla oblongata (md-m)	47
+dt-r	Dentate nucleus (dt-r)	47
+ver-m	Vermis of cerebellum (ver-m)	46
+ocp-m	Occipital pole (ocp-m)	45
+pcl-m	Paracentral lobule (pcl-m)	44
+olfs-l	Olfactory sulcus (olfs-l)	37
+ch-l	Cerebellar hemisphere (ch-l)	37
+sg-l	Straight gyrus (sg-l)	32
+dt-l	Dentate nucleus (dt-l)	31
+ba11-l	BA 11 - orbitofrontal (ba11-l)	22
+ob-l	Olfactory bulb & tract (ob-l)	21
+to-l	Cerebellar tonsil (to-l)	17
+pit-m	Pituitary gland & infundibulum (pit-m)	5
