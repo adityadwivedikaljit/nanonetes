@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The paper download — Nanonetes</title>
 <style>
-:root { --ink: #111110; --soft: #6f6f68; --hair: rgba(0,0,0,.14); --accent: #1d4ed8; }
+:root { --ink: #111110; --soft: #6f6f68; --hair: rgba(0,0,0,.14); --accent: #1d4ed8; --bg: #f7f7f4; }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #e8e8e2; --soft: #8b8b83; --hair: rgba(255,255,255,.16); }
-  body { background: #0c0c0e; }
+  :root { --ink: #e8e8e2; --soft: #8b8b83; --hair: rgba(255,255,255,.16); --bg: #0c0c0e; }
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 40px clamp(20px, 6vw, 80px); background: #f7f7f4; color: var(--ink);
+body { margin: 0; padding: 40px clamp(20px, 6vw, 80px); background: var(--bg); color: var(--ink);
        font: 15px/1.55 system-ui, -apple-system, sans-serif; }
 h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
 .sub { color: var(--soft); font-size: 13px; margin-bottom: 28px; }
