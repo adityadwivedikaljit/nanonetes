@@ -27,6 +27,7 @@ import { createRequire } from "node:module";
 import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS, embedsOnPage, applyEmbed, removeEmbed, validateEmbedOp, buildEmbedBlock, syncEmbedRuntime, sectionInnerEnd } from "./lib/control-plane-lib.ts";
 import { discoverAdapter, extractStorefront, applyStorefront } from "../shared/webnetes.ts";
 import { webnetesStorefrontFromRaw } from "../shared/models/webnetes.ts";
+import { createDeployRunner } from "./deploy-runner.ts";
 
 /** The shape every handler throws: bare { status, message } literals, preserved exactly. */
 interface HttpError {
@@ -49,6 +50,21 @@ const FEATURES = join(root, "roster", "features.json");
 const EMBEDS = join(root, "roster", "embeds.json");
 const EMBED_RUNTIME = join(root, "public", "assets", "brand", "nn-embed.js");
 const exec = promisify(execFile);
+
+// W6 — every webnetes apply ships live (CEO verbatim: "deployed real time
+// live as soon as I change them in dashboard or crm"). Webnetes edits the
+// aside/ SOURCE tree; aside sites serve from the SEPARATE `aside-sites`
+// Pages project — `deno task aside-deploy` = aside-build (aside/ →
+// aside-sites/public/) + wrangler deploy of that project. deploy.sh (the
+// main site) does NOT carry asides and is the wrong pipeline here. Deploys
+// run DETACHED: saves return instantly, saves landing mid-deploy coalesce
+// into one follow-up (last-wins — each deploy builds from disk).
+const ship = createDeployRunner(() =>
+  exec("deno", ["task", "aside-deploy"], {
+    cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
+    env: { ...process.env },
+  }).then((o) => o.stdout),
+);
 
 const send = (res: http.ServerResponse, status: number, body: unknown, extra: http.OutgoingHttpHeaders = {}) => {
   // Origin allowlist: the production console + the local dev server's console
@@ -237,8 +253,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && url.pathname === "/api/deploy") {
-      const { stdout } = await exec("bash", ["scripts/deploy.sh"], { cwd: root, timeout: 900_000, maxBuffer: 4_000_000 });
-      return send(res, 200, { ok: true, tail: stdout.split("\n").slice(-5) });
+      const tail = await ship.runNow();
+      return send(res, 200, { ok: true, tail: tail.split("\n").slice(-5) });
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/deploy/status") {
+      return send(res, 200, ship.status());
     }
 
     if (req.method === "GET" && url.pathname === "/api/status") {
@@ -561,7 +581,8 @@ const server = http.createServer(async (req, res) => {
       writeFileSync(file, out);
       await run("git", ["add", `aside/${slug}/index.html`]);
       await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} storefront content applied (control plane)`]);
-      return send(res, 200, { ok: true, slug, html: out });
+      ship.request(); // W6: the save ships live — detached, coalesced, never blocks the save
+      return send(res, 200, { ok: true, slug, html: out, deploying: true });
     }
 
     if (req.method === "POST" && url.pathname === "/api/webnetes/clone") {

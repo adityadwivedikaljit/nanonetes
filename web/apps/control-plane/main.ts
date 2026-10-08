@@ -1183,12 +1183,12 @@ type EmbedSpec = {
     try {
       const candidate = collectDraft();
       if (!candidate) return;
-      const r = await cpFetch<{ ok: boolean; html: string }>(`/api/webnetes/${encodeURIComponent(slug)}/apply`, {
+      const r = await cpFetch<{ ok: boolean; html: string; deploying?: boolean }>(`/api/webnetes/${encodeURIComponent(slug)}/apply`, {
         method: "POST",
         body: { content: candidate },
       });
       originalHtml = r.html;
-      status("Saved to the site (auto-committed). Deploy above ships it.");
+      status(r.deploying ? "Saved — shipping live now (a few minutes)." : "Saved to the site (auto-committed).");
     } catch (e) { status((e as Error).message, "error"); }
   }
 

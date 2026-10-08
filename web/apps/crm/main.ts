@@ -1672,20 +1672,27 @@ function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): v
     if (!candidate) return;
     status("Saving…");
     try {
+      // the plane verifies an admin Bearer (same token class as the worker) —
+      // without it the save 401s and looks like a missing control plane
+      const auth = (window as unknown as { NN_AUTH?: { user?: { getIdToken(): Promise<string> } } }).NN_AUTH;
+      const token = auth?.user ? await auth.user.getIdToken() : null;
       const r = await fetch("http://127.0.0.1:8788/api/webnetes/" + encodeURIComponent(slug) + "/apply", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", ...(token ? { authorization: "Bearer " + token } : {}) },
         body: JSON.stringify({ content: candidate }),
       });
       if (!r.ok) {
         const j = (await r.json().catch(() => ({}))) as { error?: string };
         throw new Error(j.error || "HTTP " + r.status);
       }
-      const j = (await r.json()) as { html: string };
+      const j = (await r.json()) as { html: string; deploying?: boolean };
       originalHtml = j.html;
-      status("Saved to the site (committed). Ship it from the dashboard's Deploy.");
-    } catch {
-      status("Save needs the control plane on this machine — open the CRM at 127.0.0.1:8770/crm/ and save there (Chrome blocks production pages from reaching the local plane).", true);
+      status(j.deploying ? "Saved — shipping live now (a few minutes)." : "Saved to the site (committed).");
+    } catch (e) {
+      const msg = (e as Error).message || "";
+      status(/401|token|Administrator/i.test(msg)
+        ? "Sign in as admin in this browser first — the plane verifies your admin token before it touches a site."
+        : "Save needs the control plane on this machine — open the CRM at 127.0.0.1:8770/crm/ and save there (Chrome blocks production pages from reaching the local plane).", true);
     }
   };
 
