@@ -176,6 +176,18 @@ def main():
         i += 1
     dedup = list(dict.fromkeys(work))
     work = dedup
+    # --errors-only: retry the DOIs whose latest journal status is "error" —
+    # rate-limit collateral from over-parallel passes is not absence
+    if "--errors-only" in sys_argv:
+        last = {}
+        for line in JOURNAL.read_text().splitlines():
+            try:
+                j = json.loads(line)
+                last[j["doi"].lower()] = j.get("status", "")
+            except Exception:
+                pass
+        work = sorted(d for d, st in last.items() if st == "error" and d in dois)
+        log(f"errors-only retry: {len(work)} DOI attempts ended in error")
     log(f"worklist: {len(work)} of {len(dois)} unique DOIs (fetched {len(have)}) — {WORKERS} workers")
     if not work:
         return
