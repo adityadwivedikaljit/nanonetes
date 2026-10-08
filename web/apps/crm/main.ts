@@ -1645,8 +1645,10 @@ function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): v
     if (!draft) return;
     const frame = box.querySelector(".wnm-preview") as HTMLIFrameElement | null;
     if (!frame) return;
+    const candidate = collect(); // the FIELDS are the truth — a preview of the
+    if (!candidate) return;      // untouched draft would be decorative, not live
     try {
-      frame.srcdoc = wnApply(originalHtml, draft as unknown as WebnetesStorefront, slug);
+      frame.srcdoc = wnApply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
       status("Preview in memory — not saved.");
     } catch (e) { status((e as Error).message, true); }
   };
