@@ -62,19 +62,26 @@ def status() -> dict:
     if _stats_cache["payload"] and now - _stats_cache["ts"] < 3:
         return _stats_cache["payload"]
     regions = [region_stats(r["folder"]) for r in _manifest]
-    # UNIQUE-paper totals from the cache manifest of record (region rows
-    # overlap — the shared cache is what makes the union exact)
-    attempted, pdf, xml, nf = 0, 0, 0, 0
+    # UNIQUE-paper totals: the JOURNAL is the per-paper source of truth
+    # (the cache manifest only saves at region boundaries); merge both by DOI
+    states = {}
     cm = CACHE / "manifest.tsv"
     if cm.exists():
         for line in cm.read_text().splitlines()[1:]:
             parts = line.split("\t")
-            if len(parts) >= 2:
-                attempted += 1
-                st = parts[1]
-                if st == "pdf": pdf += 1
-                elif st == "xml": xml += 1
-                elif st == "not-found": nf += 1
+            if len(parts) >= 2 and parts[0].strip():
+                states[parts[0].lower()] = parts[1]
+    if JOURNAL.exists():
+        for line in JOURNAL.open():
+            try:
+                j = json.loads(line)
+                states[str(j.get("doi", "")).lower()] = j.get("status", "")
+            except Exception:
+                pass
+    pdf = sum(1 for st in states.values() if st == "pdf")
+    xml = sum(1 for st in states.values() if st == "xml")
+    nf = sum(1 for st in states.values() if st == "not-found")
+    attempted = len(states)
     totals = {
         "dois": len(_unique_dois),
         "attempted": max(attempted, pdf + xml + nf),
