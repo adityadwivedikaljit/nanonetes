@@ -10,3 +10,7 @@ corpus/
 # per-region binary feature matrices — regenerate with:
 #   corpus/.venv/bin/python scripts/fetch_region_evidence.py
 packages/mindlink/regions/*/nimare/*.npz
+
+# Lead-intel (internal only — stripped from deploys by aside-build.ts/deploy.sh; CEO placement law)
+aside/*/instagram/
+public/therapists/*/instagram/
