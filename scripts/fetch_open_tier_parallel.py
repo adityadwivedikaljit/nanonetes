@@ -10,6 +10,7 @@
 #
 # Run: corpus/.venv/bin/python scripts/fetch_open_tier_parallel.py [workers]
 import json
+import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -76,6 +77,34 @@ def fetch_paper(doi: str):
                 if r2.ok and r2.content[:4] == b"%PDF" and len(r2.content) > 20000:
                     (CACHE / f"{key}.pdf").write_bytes(r2.content)
                     return "pdf", "semantic-scholar", f"{key}.pdf"
+        # 4. OpenAlex — every known location of the work (repository copies
+        #    Unpaywall misses), no captcha, no key
+        r = get(f"https://api.openalex.org/works/doi:{doi}")
+        if r.ok:
+            w = r.json()
+            locs = [loc.get("pdf_url") for loc in w.get("locations", []) if loc.get("pdf_url")]
+            best = (w.get("best_oa_location") or {}).get("pdf_url")
+            if best and best not in locs:
+                locs.insert(0, best)
+            for url in locs[:3]:
+                r2 = get(url.replace("&amp;", "&"), timeout=40)
+                if r2.ok and r2.content[:4] == b"%PDF" and len(r2.content) > 20000:
+                    (CACHE / f"{key}.pdf").write_bytes(r2.content)
+                    return "pdf", "openalex", f"{key}.pdf"
+        # 5. citation_pdf_url — the publisher's own declared PDF (Nature/PLoS/
+        #    Frontiers/MDPI expose it on the landing page)
+        try:
+            r = get(f"https://doi.org/{doi}", timeout=30)
+            if r.ok:
+                metas = re.findall(r'<meta[^>]*(?:name|property)="citation_pdf_url"[^>]*content="([^"]+)"', r.text) + \
+                        re.findall(r'<meta[^>]*content="([^"]+)"[^>]*(?:name|property)="citation_pdf_url"', r.text)
+                if metas:
+                    r2 = get(metas[0].replace("&amp;", "&"), timeout=40)
+                    if r2.ok and r2.content[:4] == b"%PDF" and len(r2.content) > 20000:
+                        (CACHE / f"{key}.pdf").write_bytes(r2.content)
+                        return "pdf", "citation-pdf-url", f"{key}.pdf"
+        except Exception:
+            pass
     except Exception:
         return "error", "", ""
     return "not-found", "", ""
@@ -120,7 +149,33 @@ def main():
                     doi = p[5].strip().lower()
                     dois.add(doi)
                     doi_regions.setdefault(doi, []).append(r["folder"])
-    work = sorted(dois - have)
+    # round-robin by region: every region climbs together (the per-region
+    # target is 100, not alphabetical exhaustion)
+    by_region = []
+    for r in manifest:
+        st = REGIONS / r["folder"] / "neurosynth" / "studies.tsv"
+        if st.exists():
+            rl = []
+            for line in st.read_text().splitlines()[1:]:
+                p2 = line.split("\t")
+                if len(p2) >= 6 and p2[5].strip():
+                    d = p2[5].strip().lower()
+                    if d not in have:
+                        rl.append(d)
+            by_region.append(rl)
+    work = []
+    i = 0
+    while True:
+        added = False
+        for rl in by_region:
+            if i < len(rl):
+                work.append(rl[i])
+                added = True
+        if not added:
+            break
+        i += 1
+    dedup = list(dict.fromkeys(work))
+    work = dedup
     log(f"worklist: {len(work)} of {len(dois)} unique DOIs (fetched {len(have)}) — {WORKERS} workers")
     if not work:
         return
