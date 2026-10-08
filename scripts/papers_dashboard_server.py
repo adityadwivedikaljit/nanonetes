@@ -42,16 +42,20 @@ def region_stats(folder: str) -> dict:
     if studies.exists():
         with studies.open() as f:
             dois = sum(1 for line in f) - 1
+    # the FILES ON DISK are the truth (manifests lag); not-found from the manifest
+    pdf = xml = 0
+    pdir = rdir / "papers"
+    if pdir.exists():
+        for f in pdir.iterdir():
+            if f.name.endswith(".pdf"): pdf += 1
+            elif f.name.endswith(".xml"): xml += 1
+    nf = 0
     mfile = rdir / "papers" / "manifest.tsv"
-    pdf = xml = nf = 0
     if mfile.exists():
         for line in mfile.read_text().splitlines()[1:]:
             parts = line.split("\t")
-            if len(parts) >= 2:
-                st = parts[1]
-                if st == "pdf": pdf += 1
-                elif st == "xml": xml += 1
-                elif st == "not-found": nf += 1
+            if len(parts) >= 2 and parts[1] == "not-found":
+                nf += 1
     full = pdf + xml
     return {"folder": folder, "dois": dois, "pdf": pdf, "xml": xml, "full": full,
             "notFound": nf, "pending": max(0, dois - pdf - xml - nf),
@@ -90,22 +94,25 @@ def status() -> dict:
         "notFound": nf,
     }
     totals["pending"] = max(0, totals["dois"] - totals["attempted"])
-    # speed: papers completed in the last 10 minutes per the journal
+    # speed: FULL TEXTS landed in the last 30 minutes per the journal —
+    # attempts are not papers (the old metric counted not-found lookups and
+    # reported 8.7/min while the true download rate was ~0.5/min — never again)
     speed = 0.0
     journal_alive = False
     if JOURNAL.exists():
         age = now - JOURNAL.stat().st_mtime
         journal_alive = age < 180
-        cut = now - 600
+        cut = now - 1800
         recent = 0
         with JOURNAL.open() as jf:
             for line in jf:
                 try:
-                    if json.loads(line).get("ts", 0) >= cut:
+                    j = json.loads(line)
+                    if j.get("ts", 0) >= cut and j.get("status") in ("pdf", "xml"):
                         recent += 1
                 except Exception:
                     pass
-        speed = recent / 10.0
+        speed = recent / 30.0
     eta_min = (totals["pending"] / speed) if speed > 0 else None
     payload = {
         "generated": time.strftime("%H:%M:%S"),
