@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "corpus" / "papers-cache"
 CACHE.mkdir(exist_ok=True)
 CACHE_MANIFEST = CACHE / "manifest.tsv"
+JOURNAL = CACHE / "journal.jsonl"
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; contact: dwikaljit@gmail.com)"}
 UNPAYWALL_EMAIL = "dwikaljit@gmail.com"
 
@@ -67,6 +68,8 @@ def fetch_paper(doi: str, cache: dict) -> dict:
         return cache[doi]
     def done(entry: dict) -> dict:
         cache[doi] = entry
+        with JOURNAL.open("a") as jf:
+            jf.write(json.dumps({"ts": time.time(), "doi": doi, **entry}) + "\n")
         return entry
     entry = {"status": "error", "source": "", "file": ""}
     # 1. Europe PMC: PMCID → OA PDF render → full-text XML

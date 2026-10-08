@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The paper download — Nanonetes</title>
+<style>
+:root { --ink: #111110; --soft: #6f6f68; --hair: rgba(0,0,0,.14); --accent: #1d4ed8; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8e8e2; --soft: #8b8b83; --hair: rgba(255,255,255,.16); }
+  body { background: #0c0c0e; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 40px clamp(20px, 6vw, 80px); background: #f7f7f4; color: var(--ink);
+       font: 15px/1.55 system-ui, -apple-system, sans-serif; }
+h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--soft); font-size: 13px; margin-bottom: 28px; }
+.statusline { font-family: ui-monospace, monospace; font-size: 12.5px; color: var(--soft); margin-bottom: 20px; }
+.statusline .live { color: #0a7d33; } .statusline .dead { color: #b42318; }
+.totals { display: flex; flex-wrap: wrap; gap: 0 48px; padding: 16px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-bottom: 30px; }
+.tot { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.tot small { display: block; font-size: 11px; font-weight: 400; color: var(--soft); letter-spacing: 0.06em; text-transform: uppercase; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-weight: 500; color: var(--soft); font-size: 11px; text-transform: uppercase;
+     letter-spacing: 0.07em; padding: 8px 10px; border-bottom: 1px solid var(--hair); }
+td { padding: 7px 10px; border-bottom: 1px solid var(--hair); }
+tr.region-row { cursor: pointer; }
+tr.region-row:hover td { background: rgba(29,78,216,.045); }
+tr.region-row.sel td { background: rgba(29,78,216,.08); }
+.bar { position: relative; height: 2px; background: var(--hair); min-width: 90px; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.num { font-family: ui-monospace, monospace; font-size: 12.5px; text-align: right; }
+#detail { margin-top: 34px; display: none; }
+#detail h2 { font-size: 16px; margin: 0 0 6px; }
+#detail .crumb { color: var(--soft); font-size: 12.5px; margin-bottom: 14px; cursor: pointer; }
+#detail .crumb:hover { color: var(--accent); }
+.papers td:first-child { font-family: ui-monospace, monospace; font-size: 12px; }
+a { color: inherit; text-underline-offset: 3px; }
+a.read { color: var(--accent); }
+.st-xml, .st-pdf { color: #0a7d33; } .st-notfound { color: var(--soft); }
+</style>
+</head>
+<body>
+<h1>The paper download</h1>
+<p class="sub">Neurosynth corpus of record · 110 brain regions · one folder per region · papers hardlinked from the shared cache</p>
+<div class="statusline" id="statusline">…</div>
+<div class="totals" id="totals"></div>
+<table id="regions">
+  <thead><tr>
+    <th>Region</th><th class="num">DOIs</th><th class="num">Full text</th><th class="num">XML</th>
+    <th class="num">PDF</th><th class="num">Pending</th><th>Downloaded</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div id="detail">
+  <div class="crumb" id="close-detail">← all regions</div>
+  <h2 id="detail-title"></h2>
+  <table class="papers"><thead><tr>
+    <th>DOI</th><th>Title</th><th class="num">Year</th><th>Status</th><th>Source</th><th></th>
+  </tr></thead><tbody id="paper-rows"></tbody></table>
+</div>
+<script>
+let selected = null;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString();
+
+async function refresh() {
+  const s = await (await fetch("/api/status")).json();
+  $("statusline").innerHTML = s.alive
+    ? `<span class="live">● RUNNING</span> · ${s.speedPerMin} papers/min · ETA ${s.etaMinutes ? fmt(Math.round(s.etaMinutes/60)) + " h " + (Math.round(s.etaMinutes%60)) + " min" : "—"} · polled ${s.generated}`
+    : `<span class="dead">○ STOPPED</span> · journal idle > 3 min · polled ${s.generated}`;
+  const t = s.totals;
+  $("totals").innerHTML = [
+    [fmt(t.dois), "papers of record"],
+    [fmt(t.attempted), "attempted"],
+    [fmt(t.full), "full text"],
+    [fmt(t.xml), "as xml"],
+    [fmt(t.pdf), "as pdf"],
+    [fmt(t.pending), "pending"],
+    [s.yieldPct + "%", "open-tier yield"],
+  ].map(([v, l]) => `<div class="tot">${v}<small>${l}</small></div>`).join("");
+  const tbody = $("rows");
+  if (!selected) {
+    tbody.innerHTML = s.regions.map((r) => `
+      <tr class="region-row" data-f="${r.folder}">
+        <td>${r.folder.replace(/([a-z0-9])([A-Z])/g, "$1 $2")}</td>
+        <td class="num">${fmt(r.dois)}</td>
+        <td class="num">${fmt(r.full)}</td>
+        <td class="num">${fmt(r.xml)}</td>
+        <td class="num">${fmt(r.pdf)}</td>
+        <td class="num">${fmt(r.pending)}</td>
+        <td><div class="bar"><i style="width:${r.pct}%"></i></div></td>
+      </tr>`).join("");
+    tbody.querySelectorAll("tr").forEach((tr) =>
+      tr.onclick = () => openRegion(tr.dataset.f));
+  } else {
+    const r = s.regions.find((x) => x.folder === selected);
+    if (r) loadPapers(r);
+  }
+}
+
+async function loadPapers(r) {
+  $("detail-title").textContent = `${r.folder} — ${fmt(r.full)} full text of ${fmt(r.dois)} (${r.pct}%)`;
+  const papers = await (await fetch("/api/region/" + r.folder)).json();
+  $("paper-rows").innerHTML = papers.map((p) => `
+    <tr>
+      <td>${p.doi}</td>
+      <td>${(p.title || "").slice(0, 90)}</td>
+      <td class="num">${p.year || ""}</td>
+      <td class="st-${p.status}">${p.status}</td>
+      <td>${p.source || ""}</td>
+      <td>${p.file ? `<a class="read" href="/papers/${r.folder}/${p.file}" target="_blank">read →</a>` : ""}</td>
+    </tr>`).join("");
+}
+
+async function openRegion(folder) {
+  selected = folder;
+  document.querySelectorAll("tr.region-row").forEach((tr) =>
+    tr.classList.toggle("sel", tr.dataset.f === folder));
+  const s = await (await fetch("/api/status")).json();
+  const r = s.regions.find((x) => x.folder === folder);
+  $("detail").style.display = "block";
+  loadPapers(r);
+  $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("close-detail").onclick = () => {
+  selected = null;
+  $("detail").style.display = "none";
+  refresh();
+};
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
