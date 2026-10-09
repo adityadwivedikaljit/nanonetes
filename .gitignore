@@ -14,3 +14,10 @@ packages/mindlink/regions/*/nimare/*.npz
 # Lead-intel (internal only — stripped from deploys by aside-build.ts/deploy.sh; CEO placement law)
 aside/*/instagram/
 public/therapists/*/instagram/
+
+# THE HARVEST (2026-10-09): region papers + master dossiers are DERIVED —
+# rebuilt by scripts/fetch_region_papers.py + scripts/harvest_openalex_regions.py
+# + scripts/expand_neuroquery.py + scripts/build_region_master.py from the
+# committed corpus metadata. The bytes live on disk; git carries the recipe.
+packages/mindlink/regions/*/papers/
+packages/mindlink/regions/*/master.json
