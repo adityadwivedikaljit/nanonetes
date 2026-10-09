@@ -76,6 +76,38 @@ export interface WebnetesStorySection {
   readonly lines: readonly string[];
 }
 
+export const WEBNETES_GALLERY_LAYOUTS = ["grid", "masonry", "carousel"] as const;
+export type WebnetesGalleryLayout = (typeof WEBNETES_GALLERY_LAYOUTS)[number];
+
+export interface WebnetesGalleryImage {
+  /** Site-relative path ("assets/gallery/1.jpg") — the file rides the repo. */
+  readonly src: string;
+  /** What the image shows; doubles as the alt text and the caption. */
+  readonly alt: string;
+}
+
+/**
+ * The landing-page gallery (brief 016 W4): the practitioner's proof-in-pictures.
+ * Position is expressed in the page's own grammar — the story section it
+ * follows ("" = end of page). Layout is one of the three vocabularies the CEO
+ * named: grid (with columns), masonry, carousel.
+ */
+export interface WebnetesGallery {
+  readonly enabled: boolean;
+  readonly heading: string;
+  /** The story section id the gallery follows; "" = end of page. */
+  readonly afterSection: string;
+  readonly layout: WebnetesGalleryLayout;
+  /** Grid columns, 1–4. Masonry uses columns too; carousel ignores it. */
+  readonly cols: number;
+  readonly images: readonly WebnetesGalleryImage[];
+}
+
+/** A storefront without a gallery (every pre-W4 site) parses to this. */
+export const GALLERY_OFF: WebnetesGallery = {
+  enabled: false, heading: "Gallery", afterSection: "", layout: "grid", cols: 3, images: [],
+};
+
 export interface WebnetesStorefront {
   readonly slug: string;
   readonly identity: WebnetesIdentity;
@@ -84,6 +116,8 @@ export interface WebnetesStorefront {
   readonly story: readonly WebnetesStorySection[];
   /** Search-engine description (authored, not derived — it sells). */
   readonly description: string;
+  /** The proof-in-pictures (optional — absent means the section never renders). */
+  readonly gallery: WebnetesGallery;
 }
 
 function parseChannel(o: Record<string, unknown>): WebnetesChannel {
@@ -137,5 +171,29 @@ export function webnetesStorefrontFromRaw(x: unknown): WebnetesStorefront {
     },
     story,
     description: reqString(o, "description", { max: 400 }),
+    gallery: parseGallery(o["gallery"]),
+  };
+}
+
+/** Parse the gallery sub-object alone (the extractor reads just this slice). */
+export function parseGallery(x: unknown): WebnetesGallery {
+  if (x === undefined || x === null) return GALLERY_OFF; // pre-W4 content
+  const o = reqObj(x, "gallery");
+  const rawImages = Array.isArray(o["images"]) ? o["images"] : [];
+  const layoutName = optString(o, "layout", { max: 12 }) ?? "grid";
+  const layout = WEBNETES_GALLERY_LAYOUTS.find((l) => l === layoutName);
+  if (!layout) throw new TypeError(`gallery.layout: "${layoutName}" is not a known layout`);
+  const colsRaw = o["cols"];
+  const cols = typeof colsRaw === "number" && Number.isFinite(colsRaw) ? Math.min(4, Math.max(1, Math.round(colsRaw))) : 3;
+  return {
+    enabled: o["enabled"] === true,
+    heading: optString(o, "heading", { max: 80 }) ?? "Gallery",
+    afterSection: optString(o, "afterSection", { max: 40 }) ?? "",
+    layout,
+    cols,
+    images: rawImages.map((raw, i) => {
+      const img = reqObj(raw, `gallery.images[${i}]`);
+      return { src: reqString(img, "src", { max: 300 }), alt: reqString(img, "alt", { max: 300 }) };
+    }),
   };
 }

@@ -90,3 +90,80 @@ test("clone isolation: full re-identity, source frozen, manifest restored", () =
   }
 });
 
+
+// ---- W4: the gallery (brief 016) -------------------------------------------
+const GALLERY_SITE = "the-burrow-interior";
+
+test("gallery: OFF + absent is byte-identical (the law extends to every gallery-less site)", () => {
+  for (const slug of claimed) {
+    const html = readFileSync(join(ROOT, "aside", slug, "index.html"), "utf8");
+    const sf = extractStorefront(html, slug);
+    assert.equal(sf.gallery.enabled, false, `${slug}: no gallery expected`);
+    assert.equal(applyStorefront(html, sf, slug), html, `${slug}: gallery-off apply must be byte-identical`);
+  }
+});
+
+test("gallery: ON renders one deterministic section at its named position", () => {
+  const html = readFileSync(join(ROOT, "aside", GALLERY_SITE, "index.html"), "utf8");
+  const sf = extractStorefront(html, GALLERY_SITE);
+  const withGallery = {
+    ...sf,
+    gallery: {
+      enabled: true, heading: "The space", afterSection: "approach", layout: "grid" as const, cols: 2,
+      images: [{ src: "assets/gallery/1.jpg", alt: "The reading corner" }],
+    },
+  };
+  const out1 = applyStorefront(html, withGallery, GALLERY_SITE);
+  const out2 = applyStorefront(html, withGallery, GALLERY_SITE);
+  assert.equal(out1, out2, "apply is deterministic");
+  assert.ok(out1 !== html, "the gallery changes the page");
+  // one gallery section, after the approach section, before visit
+  const gal = out1.indexOf('data-webnetes-gallery');
+  const approachEnd = out1.indexOf('</section>', out1.indexOf('<section class="band" id="approach"'));
+  const visitStart = out1.indexOf('<section class="band" id="visit"');
+  assert.ok(gal > approachEnd && gal < visitStart, "gallery sits between approach and visit");
+  assert.equal((out1.match(/data-webnetes-gallery/g) ?? []).length, 1, "exactly one gallery");
+  assert.ok(out1.includes('data-layout="grid"') && out1.includes('data-cols="2"'), "layout vocabulary carried");
+  assert.ok(out1.includes('alt="The reading corner"'), "image + alt carried");
+  // the story extractor stays blind to the gallery (figure/figcaption, never <p>)
+  const reExtracted = extractStorefront(out1, GALLERY_SITE);
+  assert.deepEqual(reExtracted.story.map((s) => s.lines), sf.story.map((s) => s.lines), "story lines untouched by the gallery");
+});
+
+test("gallery: idempotent round-trip WITH a gallery (extract → apply → same bytes)", () => {
+  const html = readFileSync(join(ROOT, "aside", GALLERY_SITE, "index.html"), "utf8");
+  const sf = extractStorefront(html, GALLERY_SITE);
+  const withGallery = {
+    ...sf,
+    gallery: {
+      enabled: true, heading: "The space", afterSection: "visit", layout: "masonry" as const, cols: 3,
+      images: [
+        { src: "assets/gallery/1.jpg", alt: "The reading corner" },
+        { src: "assets/gallery/2.jpg", alt: "Textiles on the wall" },
+      ],
+    },
+  };
+  const once = applyStorefront(html, withGallery, GALLERY_SITE);
+  const re = extractStorefront(once, GALLERY_SITE);
+  assert.equal(re.gallery.enabled, true, "gallery survives the round-trip");
+  assert.equal(re.gallery.layout, "masonry");
+  assert.equal(re.gallery.images.length, 2);
+  assert.equal(re.gallery.heading, "The space");
+  assert.equal(re.gallery.afterSection, "visit");
+  const twice = applyStorefront(once, re, GALLERY_SITE);
+  assert.equal(twice, once, "second apply is byte-identical (idempotence)");
+});
+
+test("gallery: disabling removes the section deterministically", () => {
+  const html = readFileSync(join(ROOT, "aside", GALLERY_SITE, "index.html"), "utf8");
+  const sf = extractStorefront(html, GALLERY_SITE);
+  const withGallery = {
+    ...sf,
+    gallery: { enabled: true, heading: "G", afterSection: "", layout: "carousel" as const, cols: 3, images: [{ src: "assets/gallery/1.jpg", alt: "x" }] },
+  };
+  const on = applyStorefront(html, withGallery, GALLERY_SITE);
+  const off = { ...withGallery, gallery: { ...withGallery.gallery, enabled: false } };
+  const out = applyStorefront(on, off, GALLERY_SITE);
+  assert.ok(!out.includes("data-webnetes-gallery"), "gallery removed");
+  assert.equal(applyStorefront(out, sf, GALLERY_SITE), out, "back to the byte-identical baseline");
+});

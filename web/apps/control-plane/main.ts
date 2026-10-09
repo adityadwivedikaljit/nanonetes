@@ -1099,6 +1099,7 @@ type EmbedSpec = {
     pitch: { headline: string; lede: string };
     story: { id: string; heading: string; lines: string[] }[];
     description: string;
+    gallery: WebnetesGallery;
   }
 
   let originalHtml = "";
@@ -1162,6 +1163,7 @@ type EmbedSpec = {
         lines: read(`wn-story-l-${i}`).split("\n\n").map((l) => l.trim()).filter((l) => l.length > 0),
       })),
       description: read("wn-description"),
+      gallery: draft.gallery,
     };
   }
 
@@ -1258,6 +1260,95 @@ type EmbedSpec = {
       lines.appendChild(lTa);
       box.appendChild(lines);
     });
+
+    // ---- W4: the gallery card (photos, layouts, section order) ----
+    {
+      const setG = (patch: Partial<WebnetesGallery>): void => {
+        draft!.gallery = { ...draft!.gallery, ...patch };
+        schedulePreview();
+      };
+      box.appendChild(el("div", "wn-story-id", "Gallery"));
+      const on = el("input") as HTMLInputElement;
+      on.type = "checkbox";
+      on.id = "wn-gallery-on";
+      on.checked = draft.gallery.enabled;
+      on.addEventListener("change", () => setG({ enabled: on.checked }));
+      const onRow = el("div", "wn-field");
+      onRow.appendChild(el("label", null, "Show gallery"));
+      onRow.appendChild(on);
+      box.appendChild(onRow);
+      box.appendChild(field("wn-gallery-heading", "Gallery heading", draft.gallery.heading, (v) => setG({ heading: v }), 80));
+      const after = el("select") as HTMLSelectElement;
+      after.id = "wn-gallery-after";
+      for (const [value, label] of [["", "End of page"], ...draft.story.map((sec) => [sec.id, `After ${sec.heading}`])] as const) {
+        const o = el("option", null, label) as HTMLOptionElement;
+        o.value = value;
+        after.appendChild(o);
+      }
+      after.value = draft.gallery.afterSection;
+      after.addEventListener("change", () => setG({ afterSection: after.value }));
+      const afterRow = el("div", "wn-field");
+      afterRow.appendChild(el("label", null, "Position"));
+      afterRow.appendChild(after);
+      box.appendChild(afterRow);
+      const layoutSel = el("select") as HTMLSelectElement;
+      layoutSel.id = "wn-gallery-layout";
+      for (const l of WEBNETES_GALLERY_LAYOUTS) {
+        const o = el("option", null, l) as HTMLOptionElement;
+        o.value = l;
+        layoutSel.appendChild(o);
+      }
+      layoutSel.value = draft.gallery.layout;
+      layoutSel.addEventListener("change", () => setG({ layout: layoutSel.value as WebnetesGallery["layout"] }));
+      const layoutRow = el("div", "wn-field");
+      layoutRow.appendChild(el("label", null, "Layout (grid · masonry · carousel)"));
+      layoutRow.appendChild(layoutSel);
+      box.appendChild(layoutRow);
+      box.appendChild(field("wn-gallery-cols", "Columns (1–4)", String(draft.gallery.cols), (v) => setG({ cols: Math.min(4, Math.max(1, Math.round(+v) || 3)) }), 1));
+      box.appendChild(el("div", "wn-story-id", "Gallery images (site folder paths)"));
+      const rowsBox = el("div", "wn-gallery-rows");
+      const renderRows = (): void => {
+        rowsBox.replaceChildren();
+        draft!.gallery.images.forEach((im, gi) => {
+          const row = el("div", "wn-gallery-row");
+          const srcIn = el("input") as HTMLInputElement;
+          srcIn.type = "text";
+          srcIn.value = im.src;
+          srcIn.placeholder = "assets/gallery/photo.jpg";
+          srcIn.addEventListener("input", () => {
+            draft!.gallery = { ...draft!.gallery, images: draft!.gallery.images.map((im, k) => (k === gi ? { ...im, src: srcIn.value } : im)) };
+            schedulePreview();
+          });
+          const altIn = el("input") as HTMLInputElement;
+          altIn.type = "text";
+          altIn.value = im.alt;
+          altIn.placeholder = "What it shows (also the alt text)";
+          altIn.addEventListener("input", () => {
+            draft!.gallery = { ...draft!.gallery, images: draft!.gallery.images.map((im, k) => (k === gi ? { ...im, alt: altIn.value } : im)) };
+            schedulePreview();
+          });
+          const rm = el("button", "wn-g-rm", "✕") as HTMLButtonElement;
+          rm.type = "button";
+          rm.addEventListener("click", () => {
+            draft!.gallery = { ...draft!.gallery, images: draft!.gallery.images.filter((_, k) => k !== gi) };
+            renderRows();
+            schedulePreview();
+          });
+          row.append(srcIn, altIn, rm);
+          rowsBox.appendChild(row);
+        });
+      };
+      renderRows();
+      box.appendChild(rowsBox);
+      const add = el("button", "wn-g-add", "+ Add image") as HTMLButtonElement;
+      add.type = "button";
+      add.addEventListener("click", () => {
+        draft!.gallery = { ...draft!.gallery, images: [...draft!.gallery.images, { src: "assets/gallery/", alt: "" }] };
+        renderRows();
+        schedulePreview();
+      });
+      box.appendChild(add);
+    }
   }
 
   async function loadSiteList(): Promise<void> {
@@ -1311,3 +1402,4 @@ type EmbedSpec = {
   })();
 })();
 import { applyStorefront, type WebnetesStorefront } from "../../../shared/webnetes.ts";
+import { WEBNETES_GALLERY_LAYOUTS, type WebnetesGallery } from "../../../shared/models/webnetes.ts";

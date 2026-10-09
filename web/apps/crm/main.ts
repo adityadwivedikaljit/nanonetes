@@ -46,6 +46,10 @@ import {
   type WebnetesStorefront,
   webnetesStorefrontFromRaw,
 } from "../../../shared/webnetes.ts";
+import {
+  WEBNETES_GALLERY_LAYOUTS,
+  type WebnetesGalleryLayout,
+} from "../../../shared/models/webnetes.ts";
 
 const HOST = (() => {
   try { return localStorage.getItem("nn-crm-api") || window.NN_AUTH_HOST || "https://auth.nanonetes.com"; }
@@ -1666,6 +1670,17 @@ function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): v
         lines: read(`.wnm-f-sl-${i}`).split("\n\n").map((l) => l.trim()).filter((l) => l.length > 0), // blank line = paragraph break
       })),
       description: read(".wnm-f-description"),
+      gallery: {
+        enabled: (box.querySelector(".wnm-f-gallery-on") as HTMLInputElement | null)?.checked ?? false,
+        heading: read(".wnm-f-gallery-heading") || "Gallery",
+        afterSection: read(".wnm-f-gallery-after"),
+        layout: (read(".wnm-f-gallery-layout") || "grid") as WebnetesGalleryLayout,
+        cols: Math.min(4, Math.max(1, Math.round(+(read(".wnm-f-gallery-cols")) || 3))),
+        images: [...box.querySelectorAll(".wnm-gallery-row")].map((row) => ({
+          src: (row.querySelector(".wnm-g-src") as HTMLInputElement).value.trim(),
+          alt: (row.querySelector(".wnm-g-alt") as HTMLInputElement).value.trim(),
+        })).filter((im) => im.src.length > 0),
+      },
     };
   };
 
@@ -1739,6 +1754,76 @@ function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): v
       grid.appendChild(field(`wnm-f-sh-${i}`, "Heading", sec.heading));
       grid.appendChild(area(`wnm-f-sl-${i}`, "Lines (blank line = new paragraph)", sec.lines.join("\n\n"), Math.max(2, sec.lines.length)));
     });
+
+    // ---- W4: the gallery card (brief 016: photos, layouts, section order) ----
+    const g = draft.gallery;
+    grid.appendChild(el("div", "wnm-section-id", "Gallery"));
+    const on = el("input") as HTMLInputElement;
+    on.type = "checkbox";
+    on.className = "wnm-f-gallery-on";
+    on.checked = g.enabled;
+    on.addEventListener("change", () => schedulePreview());
+    const onRow = el("div", "wnm-field");
+    onRow.appendChild(el("label", undefined, "Show gallery"));
+    onRow.appendChild(on);
+    grid.appendChild(onRow);
+    grid.appendChild(field("wnm-f-gallery-heading", "Gallery heading", g.heading, 80));
+    const after = el("select") as HTMLSelectElement;
+    after.className = "wnm-f-gallery-after";
+    for (const [value, label] of [["", "End of page"], ...draft.story.map((sec) => [sec.id, `After ${sec.heading}`])] as const) {
+      const o = el("option", "", label) as HTMLOptionElement;
+      o.value = value;
+      after.appendChild(o);
+    }
+    after.value = g.afterSection;
+    after.addEventListener("change", () => schedulePreview());
+    const afterRow = el("div", "wnm-field");
+    afterRow.appendChild(el("label", undefined, "Position"));
+    afterRow.appendChild(after);
+    grid.appendChild(afterRow);
+    const layoutSel = el("select") as HTMLSelectElement;
+    layoutSel.className = "wnm-f-gallery-layout";
+    for (const l of WEBNETES_GALLERY_LAYOUTS) {
+      const o = el("option", "", l) as HTMLOptionElement;
+      o.value = l;
+      layoutSel.appendChild(o);
+    }
+    layoutSel.value = g.layout;
+    layoutSel.addEventListener("change", () => schedulePreview());
+    const layoutRow = el("div", "wnm-field");
+    layoutRow.appendChild(el("label", undefined, "Layout (grid · masonry · carousel)"));
+    layoutRow.appendChild(layoutSel);
+    grid.appendChild(layoutRow);
+    grid.appendChild(field("wnm-f-gallery-cols", "Columns (1–4)", String(g.cols), 1));
+    grid.appendChild(el("div", "wnm-section-id", "Gallery images (site folder paths)"));
+    const rows = el("div", "wnm-gallery-rows");
+    const addRow = (src: string, alt: string): void => {
+      const row = el("div", "wnm-gallery-row");
+      const srcIn = el("input") as HTMLInputElement;
+      srcIn.className = "wnm-g-src";
+      srcIn.value = src;
+      srcIn.placeholder = "assets/gallery/photo.jpg";
+      srcIn.maxLength = 300;
+      srcIn.addEventListener("input", () => schedulePreview());
+      const altIn = el("input") as HTMLInputElement;
+      altIn.className = "wnm-g-alt";
+      altIn.value = alt;
+      altIn.placeholder = "What it shows (also the alt text)";
+      altIn.maxLength = 300;
+      altIn.addEventListener("input", () => schedulePreview());
+      const rm = el("button", "wnm-g-rm", "✕");
+      rm.type = "button";
+      rm.title = "Remove this image";
+      rm.addEventListener("click", () => { row.remove(); schedulePreview(); });
+      row.append(srcIn, altIn, rm);
+      rows.appendChild(row);
+    };
+    g.images.forEach((im) => addRow(im.src, im.alt));
+    grid.appendChild(rows);
+    const add = el("button", "wnm-g-add", "+ Add image");
+    add.type = "button";
+    add.addEventListener("click", () => { addRow("assets/gallery/", ""); schedulePreview(); });
+    grid.appendChild(add);
   };
 
   const expand = async (): Promise<void> => {
