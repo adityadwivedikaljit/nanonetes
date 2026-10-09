@@ -21,6 +21,7 @@ CACHE = ROOT / "corpus" / "papers-cache"
 JOURNAL = CACHE / "journal.jsonl"
 REGIONS = ROOT / "packages" / "mindlink" / "regions"
 SEEN = CACHE / "epmc-seen.json"
+FIELD = "ABSTRACT" if "--abstract" in sys.argv else "TITLE"  # second sweep: search abstracts too
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
 TARGET = 100
 WORKERS = 6
@@ -60,7 +61,7 @@ def harvest_region(reg, cap, seen):
             if already + got >= cap:
                 break
             r = get("https://www.ebi.ac.uk/europepmc/webservices/rest/search",
-                    params={"query": f"TITLE:{query} AND OPEN_ACCESS:Y",
+                    params={"query": f"{FIELD}:{query} AND OPEN_ACCESS:Y",
                             "format": "json", "pageSize": 100, "page": page,
                             "sort": "CITED desc"})
             if r.status_code == 429:
@@ -107,8 +108,11 @@ def main():
         seen = set(json.loads(SEEN.read_text()))
     manifest = json.loads((ROOT / "corpus" / "regions_manifest.json").read_text())["regions"]
     cap = int(sys.argv[1]) if len(sys.argv) > 1 else TARGET + 50
-    log(f"EPMC REGION LANE — cap {cap}, {len(manifest)} regions, seen {len(seen)}")
+    thin_only = "--thin-only" in sys.argv
+    log(f"EPMC REGION LANE — cap {cap}, field {FIELD}, thin-only {thin_only}, seen {len(seen)}")
     pending = []
+    if thin_only:
+        manifest = [r for r in manifest if (len([f for f in (REGIONS / r['folder'] / 'papers').glob('*.p*')] if (REGIONS / r['folder'] / 'papers').exists() else [])) < TARGET]
     for r in manifest:
         pdir = REGIONS / r["folder"] / "papers"
         have = len([f for f in pdir.iterdir() if f.suffix in (".pdf", ".xml")]) if pdir.exists() else 0
