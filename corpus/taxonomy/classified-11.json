@@ -1,0 +1,722 @@
+[
+ {
+  "term": "lateral orbitofrontal",
+  "domain": "anatomy-reference",
+  "subcategory": "orbitofrontal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "lateral parietal",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "lateral prefrontal",
+  "domain": "anatomy-reference",
+  "subcategory": "prefrontal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "lateral temporal",
+  "domain": "anatomy-reference",
+  "subcategory": "temporal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "laterality",
+  "domain": "anatomy-reference",
+  "subcategory": "hemispheric asymmetry",
+  "taskLike": false
+ },
+ {
+  "term": "lateralization",
+  "domain": "anatomy-reference",
+  "subcategory": "hemispheric asymmetry",
+  "taskLike": false
+ },
+ {
+  "term": "lateralized",
+  "domain": "anatomy-reference",
+  "subcategory": "hemispheric asymmetry",
+  "taskLike": false
+ },
+ {
+  "term": "leading",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "learn",
+  "domain": "cognition",
+  "subcategory": "learning",
+  "taskLike": true
+ },
+ {
+  "term": "learned",
+  "domain": "cognition",
+  "subcategory": "learned associations",
+  "taskLike": true
+ },
+ {
+  "term": "learning",
+  "domain": "cognition",
+  "subcategory": "learning",
+  "taskLike": true
+ },
+ {
+  "term": "learning task",
+  "domain": "cognition",
+  "subcategory": "learning paradigm",
+  "taskLike": true
+ },
+ {
+  "term": "led",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "length",
+  "domain": "method-other",
+  "subcategory": "stimulus dimension",
+  "taskLike": false
+ },
+ {
+  "term": "lesion",
+  "domain": "anatomy-reference",
+  "subcategory": "brain lesion",
+  "taskLike": false
+ },
+ {
+  "term": "lesions",
+  "domain": "anatomy-reference",
+  "subcategory": "focal lesions",
+  "taskLike": false
+ },
+ {
+  "term": "letter",
+  "domain": "language",
+  "subcategory": "letter stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "letters",
+  "domain": "language",
+  "subcategory": "letter stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "level bold",
+  "domain": "method-other",
+  "subcategory": "hemodynamic signal",
+  "taskLike": false
+ },
+ {
+  "term": "levels",
+  "domain": "method-other",
+  "subcategory": "analysis level",
+  "taskLike": false
+ },
+ {
+  "term": "lexical",
+  "domain": "language",
+  "subcategory": "lexical processing",
+  "taskLike": true
+ },
+ {
+  "term": "lexical decision",
+  "domain": "language",
+  "subcategory": "lexical decision",
+  "taskLike": true
+ },
+ {
+  "term": "life",
+  "domain": "method-other",
+  "subcategory": "everyday context",
+  "taskLike": false
+ },
+ {
+  "term": "light",
+  "domain": "perception",
+  "subcategory": "visual stimulation",
+  "taskLike": true
+ },
+ {
+  "term": "like",
+  "domain": "method-other",
+  "subcategory": "discourse filler",
+  "taskLike": false
+ },
+ {
+  "term": "likelihood",
+  "domain": "method-other",
+  "subcategory": "statistical likelihood",
+  "taskLike": false
+ },
+ {
+  "term": "likely",
+  "domain": "method-other",
+  "subcategory": "discourse adverb",
+  "taskLike": false
+ },
+ {
+  "term": "limb",
+  "domain": "action-motor",
+  "subcategory": "limb movement",
+  "taskLike": true
+ },
+ {
+  "term": "limbic",
+  "domain": "anatomy-reference",
+  "subcategory": "limbic system",
+  "taskLike": false
+ },
+ {
+  "term": "limited",
+  "domain": "method-other",
+  "subcategory": "discourse adjective",
+  "taskLike": false
+ },
+ {
+  "term": "line",
+  "domain": "perception",
+  "subcategory": "line orientation",
+  "taskLike": true
+ },
+ {
+  "term": "linear",
+  "domain": "method-other",
+  "subcategory": "linear analysis",
+  "taskLike": false
+ },
+ {
+  "term": "linear model",
+  "domain": "method-other",
+  "subcategory": "general linear model",
+  "taskLike": false
+ },
+ {
+  "term": "lingual",
+  "domain": "anatomy-reference",
+  "subcategory": "lingual gyrus",
+  "taskLike": false
+ },
+ {
+  "term": "lingual gyrus",
+  "domain": "anatomy-reference",
+  "subcategory": "occipital cortex",
+  "taskLike": false
+ },
+ {
+  "term": "linguistic",
+  "domain": "language",
+  "subcategory": "linguistic processing",
+  "taskLike": true
+ },
+ {
+  "term": "link",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "linked",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "linking",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "list",
+  "domain": "cognition",
+  "subcategory": "list learning",
+  "taskLike": true
+ },
+ {
+  "term": "listened",
+  "domain": "perception",
+  "subcategory": "auditory listening",
+  "taskLike": true
+ },
+ {
+  "term": "listening",
+  "domain": "perception",
+  "subcategory": "auditory listening",
+  "taskLike": true
+ },
+ {
+  "term": "literature",
+  "domain": "method-other",
+  "subcategory": "literature review",
+  "taskLike": false
+ },
+ {
+  "term": "little",
+  "domain": "method-other",
+  "subcategory": "discourse adjective",
+  "taskLike": false
+ },
+ {
+  "term": "little known",
+  "domain": "method-other",
+  "subcategory": "discourse phrase",
+  "taskLike": false
+ },
+ {
+  "term": "load",
+  "domain": "cognition",
+  "subcategory": "cognitive load",
+  "taskLike": true
+ },
+ {
+  "term": "lobe",
+  "domain": "anatomy-reference",
+  "subcategory": "cortical lobe",
+  "taskLike": false
+ },
+ {
+  "term": "lobe mtl",
+  "domain": "anatomy-reference",
+  "subcategory": "medial temporal",
+  "taskLike": false
+ },
+ {
+  "term": "lobes",
+  "domain": "anatomy-reference",
+  "subcategory": "cortical lobes",
+  "taskLike": false
+ },
+ {
+  "term": "lobule",
+  "domain": "anatomy-reference",
+  "subcategory": "cerebellar lobule",
+  "taskLike": false
+ },
+ {
+  "term": "lobule ipl",
+  "domain": "anatomy-reference",
+  "subcategory": "inferior parietal",
+  "taskLike": false
+ },
+ {
+  "term": "lobules",
+  "domain": "anatomy-reference",
+  "subcategory": "cerebellar lobules",
+  "taskLike": false
+ },
+ {
+  "term": "local",
+  "domain": "method-other",
+  "subcategory": "local activity",
+  "taskLike": false
+ },
+ {
+  "term": "localization",
+  "domain": "method-other",
+  "subcategory": "source localization",
+  "taskLike": false
+ },
+ {
+  "term": "localize",
+  "domain": "method-other",
+  "subcategory": "activation localization",
+  "taskLike": false
+ },
+ {
+  "term": "located",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "location",
+  "domain": "cognition",
+  "subcategory": "spatial location",
+  "taskLike": true
+ },
+ {
+  "term": "locations",
+  "domain": "cognition",
+  "subcategory": "spatial location",
+  "taskLike": true
+ },
+ {
+  "term": "locus",
+  "domain": "anatomy-reference",
+  "subcategory": "locus coeruleus",
+  "taskLike": false
+ },
+ {
+  "term": "long",
+  "domain": "method-other",
+  "subcategory": "duration descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "long term",
+  "domain": "cognition",
+  "subcategory": "long-term memory",
+  "taskLike": true
+ },
+ {
+  "term": "longer",
+  "domain": "method-other",
+  "subcategory": "duration descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "longitudinal",
+  "domain": "method-other",
+  "subcategory": "longitudinal design",
+  "taskLike": false
+ },
+ {
+  "term": "loop",
+  "domain": "cognition",
+  "subcategory": "phonological loop",
+  "taskLike": true
+ },
+ {
+  "term": "loss",
+  "domain": "emotion",
+  "subcategory": "loss aversion",
+  "taskLike": true
+ },
+ {
+  "term": "losses",
+  "domain": "emotion",
+  "subcategory": "monetary losses",
+  "taskLike": true
+ },
+ {
+  "term": "low",
+  "domain": "method-other",
+  "subcategory": "intensity level",
+  "taskLike": false
+ },
+ {
+  "term": "low frequency",
+  "domain": "method-other",
+  "subcategory": "low-frequency signal",
+  "taskLike": false
+ },
+ {
+  "term": "low high",
+  "domain": "method-other",
+  "subcategory": "level contrast",
+  "taskLike": false
+ },
+ {
+  "term": "low level",
+  "domain": "perception",
+  "subcategory": "low-level features",
+  "taskLike": true
+ },
+ {
+  "term": "lower",
+  "domain": "method-other",
+  "subcategory": "comparative descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "m1",
+  "domain": "anatomy-reference",
+  "subcategory": "primary motor",
+  "taskLike": false
+ },
+ {
+  "term": "machine",
+  "domain": "method-other",
+  "subcategory": "machine learning",
+  "taskLike": false
+ },
+ {
+  "term": "magnetic",
+  "domain": "method-other",
+  "subcategory": "MRI imaging",
+  "taskLike": false
+ },
+ {
+  "term": "magnetic resonance",
+  "domain": "method-other",
+  "subcategory": "MRI imaging",
+  "taskLike": false
+ },
+ {
+  "term": "magnetic stimulation",
+  "domain": "method-other",
+  "subcategory": "TMS method",
+  "taskLike": false
+ },
+ {
+  "term": "magnitude",
+  "domain": "cognition",
+  "subcategory": "magnitude processing",
+  "taskLike": true
+ },
+ {
+  "term": "main",
+  "domain": "method-other",
+  "subcategory": "discourse adjective",
+  "taskLike": false
+ },
+ {
+  "term": "main effect",
+  "domain": "method-other",
+  "subcategory": "statistical effect",
+  "taskLike": false
+ },
+ {
+  "term": "mainly",
+  "domain": "method-other",
+  "subcategory": "discourse adverb",
+  "taskLike": false
+ },
+ {
+  "term": "maintain",
+  "domain": "cognition",
+  "subcategory": "information maintenance",
+  "taskLike": true
+ },
+ {
+  "term": "maintained",
+  "domain": "cognition",
+  "subcategory": "information maintenance",
+  "taskLike": true
+ },
+ {
+  "term": "maintenance",
+  "domain": "cognition",
+  "subcategory": "working memory maintenance",
+  "taskLike": true
+ },
+ {
+  "term": "major",
+  "domain": "method-other",
+  "subcategory": "discourse adjective",
+  "taskLike": false
+ },
+ {
+  "term": "major depression",
+  "domain": "emotion",
+  "subcategory": "depression",
+  "taskLike": false
+ },
+ {
+  "term": "major depressive",
+  "domain": "emotion",
+  "subcategory": "depressive symptoms",
+  "taskLike": false
+ },
+ {
+  "term": "make",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "making",
+  "domain": "cognition",
+  "subcategory": "decision making",
+  "taskLike": true
+ },
+ {
+  "term": "male",
+  "domain": "method-other",
+  "subcategory": "participant sex",
+  "taskLike": false
+ },
+ {
+  "term": "males",
+  "domain": "method-other",
+  "subcategory": "participant sex",
+  "taskLike": false
+ },
+ {
+  "term": "manipulated",
+  "domain": "method-other",
+  "subcategory": "experimental manipulation",
+  "taskLike": false
+ },
+ {
+  "term": "manipulating",
+  "domain": "method-other",
+  "subcategory": "experimental manipulation",
+  "taskLike": false
+ },
+ {
+  "term": "manipulation",
+  "domain": "method-other",
+  "subcategory": "experimental manipulation",
+  "taskLike": false
+ },
+ {
+  "term": "manner",
+  "domain": "method-other",
+  "subcategory": "discourse noun",
+  "taskLike": false
+ },
+ {
+  "term": "manual",
+  "domain": "action-motor",
+  "subcategory": "manual response",
+  "taskLike": true
+ },
+ {
+  "term": "map",
+  "domain": "method-other",
+  "subcategory": "statistical map",
+  "taskLike": false
+ },
+ {
+  "term": "mapp",
+  "domain": "method-other",
+  "subcategory": "activation map",
+  "taskLike": false
+ },
+ {
+  "term": "mapping",
+  "domain": "method-other",
+  "subcategory": "brain mapping",
+  "taskLike": false
+ },
+ {
+  "term": "maps",
+  "domain": "method-other",
+  "subcategory": "statistical maps",
+  "taskLike": false
+ },
+ {
+  "term": "masked",
+  "domain": "perception",
+  "subcategory": "visual masking",
+  "taskLike": true
+ },
+ {
+  "term": "match",
+  "domain": "cognition",
+  "subcategory": "match-to-sample",
+  "taskLike": true
+ },
+ {
+  "term": "matching",
+  "domain": "cognition",
+  "subcategory": "matching task",
+  "taskLike": true
+ },
+ {
+  "term": "matching task",
+  "domain": "cognition",
+  "subcategory": "matching paradigm",
+  "taskLike": true
+ },
+ {
+  "term": "material",
+  "domain": "method-other",
+  "subcategory": "stimulus material",
+  "taskLike": false
+ },
+ {
+  "term": "matrix",
+  "domain": "method-other",
+  "subcategory": "data matrix",
+  "taskLike": false
+ },
+ {
+  "term": "matter",
+  "domain": "anatomy-reference",
+  "subcategory": "gray matter",
+  "taskLike": false
+ },
+ {
+  "term": "matter density",
+  "domain": "anatomy-reference",
+  "subcategory": "gray matter density",
+  "taskLike": false
+ },
+ {
+  "term": "matter gm",
+  "domain": "anatomy-reference",
+  "subcategory": "gray matter",
+  "taskLike": false
+ },
+ {
+  "term": "matter volume",
+  "domain": "anatomy-reference",
+  "subcategory": "gray matter volume",
+  "taskLike": false
+ },
+ {
+  "term": "matter volumes",
+  "domain": "anatomy-reference",
+  "subcategory": "gray matter volumes",
+  "taskLike": false
+ },
+ {
+  "term": "maturation",
+  "domain": "anatomy-reference",
+  "subcategory": "brain maturation",
+  "taskLike": false
+ },
+ {
+  "term": "maximum",
+  "domain": "method-other",
+  "subcategory": "statistical descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "mci",
+  "domain": "cognition",
+  "subcategory": "cognitive impairment",
+  "taskLike": false
+ },
+ {
+  "term": "mdd",
+  "domain": "emotion",
+  "subcategory": "depressive disorder",
+  "taskLike": false
+ },
+ {
+  "term": "mean",
+  "domain": "method-other",
+  "subcategory": "statistical mean",
+  "taskLike": false
+ },
+ {
+  "term": "meaning",
+  "domain": "language",
+  "subcategory": "semantic meaning",
+  "taskLike": true
+ },
+ {
+  "term": "meaningful",
+  "domain": "language",
+  "subcategory": "semantic processing",
+  "taskLike": true
+ },
+ {
+  "term": "measures",
+  "domain": "method-other",
+  "subcategory": "outcome measures",
+  "taskLike": false
+ },
+ {
+  "term": "mechanism",
+  "domain": "method-other",
+  "subcategory": "mechanistic explanation",
+  "taskLike": false
+ },
+ {
+  "term": "mechanisms",
+  "domain": "method-other",
+  "subcategory": "mechanistic explanation",
+  "taskLike": false
+ }
+]

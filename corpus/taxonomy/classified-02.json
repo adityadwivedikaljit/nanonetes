@@ -1,0 +1,722 @@
+[
+  {
+    "term": "amygdala response",
+    "domain": "anatomy-reference",
+    "subcategory": "regional activation",
+    "taskLike": false
+  },
+  {
+    "term": "amygdala responses",
+    "domain": "anatomy-reference",
+    "subcategory": "regional activation",
+    "taskLike": false
+  },
+  {
+    "term": "analyses",
+    "domain": "method-other",
+    "subcategory": "data analysis",
+    "taskLike": false
+  },
+  {
+    "term": "analyzed",
+    "domain": "method-other",
+    "subcategory": "data analysis",
+    "taskLike": false
+  },
+  {
+    "term": "anatomical",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical structure",
+    "taskLike": false
+  },
+  {
+    "term": "anatomy",
+    "domain": "anatomy-reference",
+    "subcategory": "brain anatomy",
+    "taskLike": false
+  },
+  {
+    "term": "anger",
+    "domain": "emotion",
+    "subcategory": "anger",
+    "taskLike": true
+  },
+  {
+    "term": "angry",
+    "domain": "emotion",
+    "subcategory": "angry faces",
+    "taskLike": true
+  },
+  {
+    "term": "angular",
+    "domain": "anatomy-reference",
+    "subcategory": "angular gyrus",
+    "taskLike": false
+  },
+  {
+    "term": "angular gyrus",
+    "domain": "anatomy-reference",
+    "subcategory": "inferior parietal",
+    "taskLike": false
+  },
+  {
+    "term": "animal",
+    "domain": "method-other",
+    "subcategory": "animal subjects",
+    "taskLike": false
+  },
+  {
+    "term": "animals",
+    "domain": "method-other",
+    "subcategory": "animal models",
+    "taskLike": false
+  },
+  {
+    "term": "anterior",
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "anterior cingulate",
+    "domain": "anatomy-reference",
+    "subcategory": "cingulate cortex",
+    "taskLike": false
+  },
+  {
+    "term": "anterior hippocampus",
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+  },
+  {
+    "term": "anterior insula",
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+  },
+  {
+    "term": "anterior insular",
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+  },
+  {
+    "term": "anterior intraparietal",
+    "domain": "anatomy-reference",
+    "subcategory": "intraparietal sulcus",
+    "taskLike": false
+  },
+  {
+    "term": "anterior medial",
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "anterior posterior",
+    "domain": "anatomy-reference",
+    "subcategory": "anterior-posterior axis",
+    "taskLike": false
+  },
+  {
+    "term": "anterior prefrontal",
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "anterior superior",
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "anterior temporal",
+    "domain": "anatomy-reference",
+    "subcategory": "temporal lobe",
+    "taskLike": false
+  },
+  {
+    "term": "anti",
+    "domain": "method-other",
+    "subcategory": "prefix fragment",
+    "taskLike": false
+  },
+  {
+    "term": "anticipation",
+    "domain": "cognition",
+    "subcategory": "reward anticipation",
+    "taskLike": true
+  },
+  {
+    "term": "anticipatory",
+    "domain": "cognition",
+    "subcategory": "anticipation",
+    "taskLike": true
+  },
+  {
+    "term": "anxiety",
+    "domain": "emotion",
+    "subcategory": "anxiety",
+    "taskLike": true
+  },
+  {
+    "term": "anxiety disorders",
+    "domain": "emotion",
+    "subcategory": "anxiety disorders",
+    "taskLike": true
+  },
+  {
+    "term": "aphasia",
+    "domain": "language",
+    "subcategory": "aphasia",
+    "taskLike": true
+  },
+  {
+    "term": "apparent",
+    "domain": "method-other",
+    "subcategory": "rhetorical qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "appeared",
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+  },
+  {
+    "term": "application",
+    "domain": "method-other",
+    "subcategory": "applied use",
+    "taskLike": false
+  },
+  {
+    "term": "applied",
+    "domain": "method-other",
+    "subcategory": "applied methods",
+    "taskLike": false
+  },
+  {
+    "term": "apply",
+    "domain": "method-other",
+    "subcategory": "method application",
+    "taskLike": false
+  },
+  {
+    "term": "appraisal",
+    "domain": "emotion",
+    "subcategory": "cognitive appraisal",
+    "taskLike": true
+  },
+  {
+    "term": "approach",
+    "domain": "method-other",
+    "subcategory": "methodological approach",
+    "taskLike": false
+  },
+  {
+    "term": "approaches",
+    "domain": "method-other",
+    "subcategory": "methodological approaches",
+    "taskLike": false
+  },
+  {
+    "term": "appropriate",
+    "domain": "method-other",
+    "subcategory": "rhetorical qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "approximately",
+    "domain": "method-other",
+    "subcategory": "numerical estimate",
+    "taskLike": false
+  },
+  {
+    "term": "argue",
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+  },
+  {
+    "term": "arithmetic",
+    "domain": "cognition",
+    "subcategory": "mental arithmetic",
+    "taskLike": true
+  },
+  {
+    "term": "arm",
+    "domain": "action-motor",
+    "subcategory": "arm movement",
+    "taskLike": true
+  },
+  {
+    "term": "arousal",
+    "domain": "emotion",
+    "subcategory": "emotional arousal",
+    "taskLike": true
+  },
+  {
+    "term": "articulatory",
+    "domain": "language",
+    "subcategory": "articulation",
+    "taskLike": true
+  },
+  {
+    "term": "asd",
+    "domain": "social",
+    "subcategory": "autism spectrum",
+    "taskLike": true
+  },
+  {
+    "term": "asked",
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+  },
+  {
+    "term": "aspects",
+    "domain": "method-other",
+    "subcategory": "discourse noun",
+    "taskLike": false
+  },
+  {
+    "term": "assess",
+    "domain": "method-other",
+    "subcategory": "assessment",
+    "taskLike": false
+  },
+  {
+    "term": "assessed",
+    "domain": "method-other",
+    "subcategory": "assessment",
+    "taskLike": false
+  },
+  {
+    "term": "assessment",
+    "domain": "method-other",
+    "subcategory": "assessment",
+    "taskLike": false
+  },
+  {
+    "term": "association",
+    "domain": "method-other",
+    "subcategory": "statistical association",
+    "taskLike": false
+  },
+  {
+    "term": "associations",
+    "domain": "method-other",
+    "subcategory": "statistical association",
+    "taskLike": false
+  },
+  {
+    "term": "associative",
+    "domain": "cognition",
+    "subcategory": "associative memory",
+    "taskLike": true
+  },
+  {
+    "term": "asymmetry",
+    "domain": "anatomy-reference",
+    "subcategory": "hemispheric asymmetry",
+    "taskLike": false
+  },
+  {
+    "term": "atrophy",
+    "domain": "anatomy-reference",
+    "subcategory": "tissue atrophy",
+    "taskLike": false
+  },
+  {
+    "term": "attempt",
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+  },
+  {
+    "term": "attempted",
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+  },
+  {
+    "term": "attend",
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+  },
+  {
+    "term": "attended",
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+  },
+  {
+    "term": "attending",
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+  },
+  {
+    "term": "attention",
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+  },
+  {
+    "term": "attention deficit",
+    "domain": "cognition",
+    "subcategory": "attention deficit",
+    "taskLike": true
+  },
+  {
+    "term": "attention network",
+    "domain": "cognition",
+    "subcategory": "attention networks",
+    "taskLike": true
+  },
+  {
+    "term": "attention task",
+    "domain": "cognition",
+    "subcategory": "attention task",
+    "taskLike": true
+  },
+  {
+    "term": "attentional",
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+  },
+  {
+    "term": "attentional control",
+    "domain": "cognition",
+    "subcategory": "executive control",
+    "taskLike": true
+  },
+  {
+    "term": "attenuated",
+    "domain": "method-other",
+    "subcategory": "signal reduction",
+    "taskLike": false
+  },
+  {
+    "term": "attenuation",
+    "domain": "method-other",
+    "subcategory": "signal attenuation",
+    "taskLike": false
+  },
+  {
+    "term": "attributed",
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+  },
+  {
+    "term": "attributes",
+    "domain": "method-other",
+    "subcategory": "discourse noun",
+    "taskLike": false
+  },
+  {
+    "term": "attribution",
+    "domain": "social",
+    "subcategory": "attribution bias",
+    "taskLike": true
+  },
+  {
+    "term": "atypical",
+    "domain": "method-other",
+    "subcategory": "deviation descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "audiovisual",
+    "domain": "perception",
+    "subcategory": "audiovisual integration",
+    "taskLike": true
+  },
+  {
+    "term": "auditory",
+    "domain": "perception",
+    "subcategory": "hearing",
+    "taskLike": true
+  },
+  {
+    "term": "auditory cortex",
+    "domain": "anatomy-reference",
+    "subcategory": "superior temporal",
+    "taskLike": false
+  },
+  {
+    "term": "auditory stimuli",
+    "domain": "perception",
+    "subcategory": "sound stimuli",
+    "taskLike": true
+  },
+  {
+    "term": "auditory visual",
+    "domain": "perception",
+    "subcategory": "audiovisual integration",
+    "taskLike": true
+  },
+  {
+    "term": "autism",
+    "domain": "social",
+    "subcategory": "autism spectrum",
+    "taskLike": true
+  },
+  {
+    "term": "autism spectrum",
+    "domain": "social",
+    "subcategory": "autism spectrum disorder",
+    "taskLike": true
+  },
+  {
+    "term": "autobiographical",
+    "domain": "cognition",
+    "subcategory": "autobiographical memory",
+    "taskLike": true
+  },
+  {
+    "term": "autobiographical memory",
+    "domain": "cognition",
+    "subcategory": "personal episodic memory",
+    "taskLike": true
+  },
+  {
+    "term": "automated",
+    "domain": "method-other",
+    "subcategory": "automated analysis",
+    "taskLike": false
+  },
+  {
+    "term": "automatic",
+    "domain": "cognition",
+    "subcategory": "automatic processing",
+    "taskLike": true
+  },
+  {
+    "term": "automatically",
+    "domain": "method-other",
+    "subcategory": "discourse adverb",
+    "taskLike": false
+  },
+  {
+    "term": "autonomic",
+    "domain": "interoception",
+    "subcategory": "autonomic arousal",
+    "taskLike": true
+  },
+  {
+    "term": "available",
+    "domain": "method-other",
+    "subcategory": "rhetorical qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "average",
+    "domain": "method-other",
+    "subcategory": "averaging",
+    "taskLike": false
+  },
+  {
+    "term": "aversive",
+    "domain": "emotion",
+    "subcategory": "aversive stimuli",
+    "taskLike": true
+  },
+  {
+    "term": "avoidance",
+    "domain": "emotion",
+    "subcategory": "avoidance behavior",
+    "taskLike": true
+  },
+  {
+    "term": "awareness",
+    "domain": "consciousness",
+    "subcategory": "conscious awareness",
+    "taskLike": true
+  },
+  {
+    "term": "away",
+    "domain": "method-other",
+    "subcategory": "discourse adverb",
+    "taskLike": false
+  },
+  {
+    "term": "axis",
+    "domain": "method-other",
+    "subcategory": "coordinate axis",
+    "taskLike": false
+  },
+  {
+    "term": "ba",
+    "domain": "anatomy-reference",
+    "subcategory": "brodmann area",
+    "taskLike": false
+  },
+  {
+    "term": "ba 44",
+    "domain": "anatomy-reference",
+    "subcategory": "brodmann area 44",
+    "taskLike": false
+  },
+  {
+    "term": "background",
+    "domain": "method-other",
+    "subcategory": "context",
+    "taskLike": false
+  },
+  {
+    "term": "balance",
+    "domain": "action-motor",
+    "subcategory": "postural balance",
+    "taskLike": true
+  },
+  {
+    "term": "bands",
+    "domain": "method-other",
+    "subcategory": "frequency bands",
+    "taskLike": false
+  },
+  {
+    "term": "basal",
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+  },
+  {
+    "term": "basal ganglia",
+    "domain": "anatomy-reference",
+    "subcategory": "subcortical nuclei",
+    "taskLike": false
+  },
+  {
+    "term": "baseline",
+    "domain": "method-other",
+    "subcategory": "baseline condition",
+    "taskLike": false
+  },
+  {
+    "term": "bases",
+    "domain": "method-other",
+    "subcategory": "neural bases",
+    "taskLike": false
+  },
+  {
+    "term": "basic",
+    "domain": "method-other",
+    "subcategory": "rhetorical qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "basis",
+    "domain": "method-other",
+    "subcategory": "neural basis",
+    "taskLike": false
+  },
+  {
+    "term": "beginning",
+    "domain": "method-other",
+    "subcategory": "discourse noun",
+    "taskLike": false
+  },
+  {
+    "term": "behavior",
+    "domain": "method-other",
+    "subcategory": "behavioral output",
+    "taskLike": false
+  },
+  {
+    "term": "behavioral",
+    "domain": "method-other",
+    "subcategory": "behavioral measures",
+    "taskLike": false
+  },
+  {
+    "term": "behavioral evidence",
+    "domain": "method-other",
+    "subcategory": "task evidence",
+    "taskLike": false
+  },
+  {
+    "term": "behavioral performance",
+    "domain": "method-other",
+    "subcategory": "task performance",
+    "taskLike": false
+  },
+  {
+    "term": "behaviorally",
+    "domain": "method-other",
+    "subcategory": "discourse adverb",
+    "taskLike": false
+  },
+  {
+    "term": "behaviors",
+    "domain": "method-other",
+    "subcategory": "behavioral output",
+    "taskLike": false
+  },
+  {
+    "term": "behaviour",
+    "domain": "method-other",
+    "subcategory": "behavioral output",
+    "taskLike": false
+  },
+  {
+    "term": "behavioural",
+    "domain": "method-other",
+    "subcategory": "behavioral measures",
+    "taskLike": false
+  },
+  {
+    "term": "belief",
+    "domain": "social",
+    "subcategory": "belief attribution",
+    "taskLike": true
+  },
+  {
+    "term": "beliefs",
+    "domain": "social",
+    "subcategory": "belief systems",
+    "taskLike": true
+  },
+  {
+    "term": "believed",
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+  },
+  {
+    "term": "benefit",
+    "domain": "method-other",
+    "subcategory": "discourse noun",
+    "taskLike": false
+  },
+  {
+    "term": "beta",
+    "domain": "method-other",
+    "subcategory": "beta estimates",
+    "taskLike": false
+  },
+  {
+    "term": "better",
+    "domain": "method-other",
+    "subcategory": "discourse adverb",
+    "taskLike": false
+  },
+  {
+    "term": "better understanding",
+    "domain": "method-other",
+    "subcategory": "discourse phrase",
+    "taskLike": false
+  },
+  {
+    "term": "bias",
+    "domain": "cognition",
+    "subcategory": "cognitive bias",
+    "taskLike": true
+  }
+]

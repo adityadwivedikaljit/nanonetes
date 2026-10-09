@@ -1,0 +1,722 @@
+[
+  {
+    "term": "mechanisms underlying",
+    "domain": "method-other",
+    "subcategory": "generic phrase",
+    "taskLike": false
+  },
+  {
+    "term": "medial",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+  },
+  {
+    "term": "medial frontal",
+    "domain": "anatomy-reference",
+    "subcategory": "medial frontal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "medial lateral",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+  },
+  {
+    "term": "medial orbitofrontal",
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "medial pfc",
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "medial prefrontal",
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "medial superior",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical location",
+    "taskLike": false
+  },
+  {
+    "term": "medial temporal",
+    "domain": "anatomy-reference",
+    "subcategory": "temporal lobe",
+    "taskLike": false
+  },
+  {
+    "term": "median",
+    "domain": "method-other",
+    "subcategory": "statistical measure",
+    "taskLike": false
+  },
+  {
+    "term": "mediate",
+    "domain": "method-other",
+    "subcategory": "generic verb",
+    "taskLike": false
+  },
+  {
+    "term": "mediated",
+    "domain": "method-other",
+    "subcategory": "generic verb",
+    "taskLike": false
+  },
+  {
+    "term": "mediating",
+    "domain": "method-other",
+    "subcategory": "generic verb",
+    "taskLike": false
+  },
+  {
+    "term": "medication",
+    "domain": "drug-pharmacology",
+    "subcategory": "pharmacological treatment",
+    "taskLike": false
+  },
+  {
+    "term": "meg",
+    "domain": "method-other",
+    "subcategory": "brain imaging",
+    "taskLike": false
+  },
+  {
+    "term": "memories",
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+  },
+  {
+    "term": "memory",
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+  },
+  {
+    "term": "memory encoding",
+    "domain": "cognition",
+    "subcategory": "episodic encoding",
+    "taskLike": true
+  },
+  {
+    "term": "memory load",
+    "domain": "cognition",
+    "subcategory": "working memory load",
+    "taskLike": true
+  },
+  {
+    "term": "memory performance",
+    "domain": "cognition",
+    "subcategory": "memory accuracy",
+    "taskLike": true
+  },
+  {
+    "term": "memory processes",
+    "domain": "cognition",
+    "subcategory": "memory operations",
+    "taskLike": true
+  },
+  {
+    "term": "memory retrieval",
+    "domain": "cognition",
+    "subcategory": "episodic retrieval",
+    "taskLike": true
+  },
+  {
+    "term": "memory task",
+    "domain": "cognition",
+    "subcategory": "memory paradigms",
+    "taskLike": true
+  },
+  {
+    "term": "memory tasks",
+    "domain": "cognition",
+    "subcategory": "memory paradigms",
+    "taskLike": true
+  },
+  {
+    "term": "memory test",
+    "domain": "cognition",
+    "subcategory": "memory testing",
+    "taskLike": true
+  },
+  {
+    "term": "memory wm",
+    "domain": "cognition",
+    "subcategory": "working memory",
+    "taskLike": true
+  },
+  {
+    "term": "men",
+    "domain": "method-other",
+    "subcategory": "sample demographics",
+    "taskLike": false
+  },
+  {
+    "term": "men women",
+    "domain": "method-other",
+    "subcategory": "sample demographics",
+    "taskLike": false
+  },
+  {
+    "term": "mental",
+    "domain": "cognition",
+    "subcategory": "mental processes",
+    "taskLike": false
+  },
+  {
+    "term": "mental imagery",
+    "domain": "cognition",
+    "subcategory": "visual imagery",
+    "taskLike": true
+  },
+  {
+    "term": "mental state",
+    "domain": "social",
+    "subcategory": "mentalizing",
+    "taskLike": true
+  },
+  {
+    "term": "mental states",
+    "domain": "social",
+    "subcategory": "mentalizing",
+    "taskLike": true
+  },
+  {
+    "term": "mentalizing",
+    "domain": "social",
+    "subcategory": "theory of mind",
+    "taskLike": true
+  },
+  {
+    "term": "mesial",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+  },
+  {
+    "term": "mesolimbic",
+    "domain": "anatomy-reference",
+    "subcategory": "mesolimbic pathway",
+    "taskLike": false
+  },
+  {
+    "term": "met",
+    "domain": "method-other",
+    "subcategory": "genetic polymorphism",
+    "taskLike": false
+  },
+  {
+    "term": "metabolic",
+    "domain": "method-other",
+    "subcategory": "metabolic activity",
+    "taskLike": false
+  },
+  {
+    "term": "metabolism",
+    "domain": "method-other",
+    "subcategory": "glucose metabolism",
+    "taskLike": false
+  },
+  {
+    "term": "method",
+    "domain": "method-other",
+    "subcategory": "methodology",
+    "taskLike": false
+  },
+  {
+    "term": "methodology",
+    "domain": "method-other",
+    "subcategory": "methodology",
+    "taskLike": false
+  },
+  {
+    "term": "methods",
+    "domain": "method-other",
+    "subcategory": "methodology",
+    "taskLike": false
+  },
+  {
+    "term": "mfg",
+    "domain": "anatomy-reference",
+    "subcategory": "middle frontal gyrus",
+    "taskLike": false
+  },
+  {
+    "term": "mg",
+    "domain": "drug-pharmacology",
+    "subcategory": "drug dosage",
+    "taskLike": false
+  },
+  {
+    "term": "mid",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+  },
+  {
+    "term": "midbrain",
+    "domain": "anatomy-reference",
+    "subcategory": "brainstem region",
+    "taskLike": false
+  },
+  {
+    "term": "middle",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical location",
+    "taskLike": false
+  },
+  {
+    "term": "middle frontal",
+    "domain": "anatomy-reference",
+    "subcategory": "middle frontal gyrus",
+    "taskLike": false
+  },
+  {
+    "term": "middle occipital",
+    "domain": "anatomy-reference",
+    "subcategory": "middle occipital gyrus",
+    "taskLike": false
+  },
+  {
+    "term": "middle superior",
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical location",
+    "taskLike": false
+  },
+  {
+    "term": "middle temporal",
+    "domain": "anatomy-reference",
+    "subcategory": "middle temporal gyrus",
+    "taskLike": false
+  },
+  {
+    "term": "midline",
+    "domain": "anatomy-reference",
+    "subcategory": "midline structures",
+    "taskLike": false
+  },
+  {
+    "term": "mild",
+    "domain": "method-other",
+    "subcategory": "clinical severity",
+    "taskLike": false
+  },
+  {
+    "term": "mild cognitive",
+    "domain": "method-other",
+    "subcategory": "mild cognitive impairment",
+    "taskLike": false
+  },
+  {
+    "term": "min",
+    "domain": "method-other",
+    "subcategory": "time unit",
+    "taskLike": false
+  },
+  {
+    "term": "mind",
+    "domain": "consciousness",
+    "subcategory": "mind wandering",
+    "taskLike": true
+  },
+  {
+    "term": "mirror",
+    "domain": "action-motor",
+    "subcategory": "action observation",
+    "taskLike": true
+  },
+  {
+    "term": "mirror neuron",
+    "domain": "action-motor",
+    "subcategory": "action observation",
+    "taskLike": true
+  },
+  {
+    "term": "mm",
+    "domain": "method-other",
+    "subcategory": "spatial unit",
+    "taskLike": false
+  },
+  {
+    "term": "mnemonic",
+    "domain": "cognition",
+    "subcategory": "mnemonic processes",
+    "taskLike": true
+  },
+  {
+    "term": "modal",
+    "domain": "perception",
+    "subcategory": "sensory modality",
+    "taskLike": false
+  },
+  {
+    "term": "modalities",
+    "domain": "perception",
+    "subcategory": "sensory modality",
+    "taskLike": false
+  },
+  {
+    "term": "modality",
+    "domain": "perception",
+    "subcategory": "sensory modality",
+    "taskLike": false
+  },
+  {
+    "term": "mode",
+    "domain": "anatomy-reference",
+    "subcategory": "default mode network",
+    "taskLike": false
+  },
+  {
+    "term": "mode network",
+    "domain": "anatomy-reference",
+    "subcategory": "default mode network",
+    "taskLike": false
+  },
+  {
+    "term": "model",
+    "domain": "method-other",
+    "subcategory": "computational model",
+    "taskLike": false
+  },
+  {
+    "term": "modeling",
+    "domain": "method-other",
+    "subcategory": "computational modeling",
+    "taskLike": false
+  },
+  {
+    "term": "models",
+    "domain": "method-other",
+    "subcategory": "computational models",
+    "taskLike": false
+  },
+  {
+    "term": "modified",
+    "domain": "method-other",
+    "subcategory": "generic phrase",
+    "taskLike": false
+  },
+  {
+    "term": "modulate",
+    "domain": "method-other",
+    "subcategory": "generic verb",
+    "taskLike": false
+  },
+  {
+    "term": "modulated",
+    "domain": "method-other",
+    "subcategory": "generic verb",
+    "taskLike": false
+  },
+  {
+    "term": "modulates",
+    "domain": "method-other",
+    "subcategory": "generic verb",
+    "taskLike": false
+  },
+  {
+    "term": "modulating",
+    "domain": "method-other",
+    "subcategory": "generic verb",
+    "taskLike": false
+  },
+  {
+    "term": "modulation",
+    "domain": "method-other",
+    "subcategory": "neural modulation",
+    "taskLike": false
+  },
+  {
+    "term": "modulations",
+    "domain": "method-other",
+    "subcategory": "generic phrase",
+    "taskLike": false
+  },
+  {
+    "term": "modulatory",
+    "domain": "method-other",
+    "subcategory": "modulatory effects",
+    "taskLike": false
+  },
+  {
+    "term": "monetary",
+    "domain": "emotion",
+    "subcategory": "monetary reward",
+    "taskLike": true
+  },
+  {
+    "term": "monetary incentive",
+    "domain": "emotion",
+    "subcategory": "incentive motivation",
+    "taskLike": true
+  },
+  {
+    "term": "monetary reward",
+    "domain": "emotion",
+    "subcategory": "reward processing",
+    "taskLike": true
+  },
+  {
+    "term": "money",
+    "domain": "emotion",
+    "subcategory": "monetary reward",
+    "taskLike": true
+  },
+  {
+    "term": "monitoring",
+    "domain": "cognition",
+    "subcategory": "performance monitoring",
+    "taskLike": true
+  },
+  {
+    "term": "monkey",
+    "domain": "method-other",
+    "subcategory": "animal model",
+    "taskLike": false
+  },
+  {
+    "term": "monkeys",
+    "domain": "method-other",
+    "subcategory": "animal model",
+    "taskLike": false
+  },
+  {
+    "term": "months",
+    "domain": "method-other",
+    "subcategory": "time descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "mood",
+    "domain": "emotion",
+    "subcategory": "mood state",
+    "taskLike": true
+  },
+  {
+    "term": "moral",
+    "domain": "social",
+    "subcategory": "moral judgment",
+    "taskLike": true
+  },
+  {
+    "term": "morphological",
+    "domain": "language",
+    "subcategory": "morphological processing",
+    "taskLike": true
+  },
+  {
+    "term": "morphometry",
+    "domain": "method-other",
+    "subcategory": "brain morphometry",
+    "taskLike": false
+  },
+  {
+    "term": "morphometry vbm",
+    "domain": "method-other",
+    "subcategory": "voxel-based morphometry",
+    "taskLike": false
+  },
+  {
+    "term": "motion",
+    "domain": "perception",
+    "subcategory": "visual motion",
+    "taskLike": true
+  },
+  {
+    "term": "motivation",
+    "domain": "emotion",
+    "subcategory": "incentive motivation",
+    "taskLike": true
+  },
+  {
+    "term": "motivational",
+    "domain": "emotion",
+    "subcategory": "motivational salience",
+    "taskLike": true
+  },
+  {
+    "term": "motor",
+    "domain": "action-motor",
+    "subcategory": "motor function",
+    "taskLike": true
+  },
+  {
+    "term": "motor control",
+    "domain": "action-motor",
+    "subcategory": "voluntary movement",
+    "taskLike": true
+  },
+  {
+    "term": "motor cortex",
+    "domain": "anatomy-reference",
+    "subcategory": "primary motor cortex",
+    "taskLike": false
+  },
+  {
+    "term": "motor function",
+    "domain": "action-motor",
+    "subcategory": "motor ability",
+    "taskLike": true
+  },
+  {
+    "term": "motor imagery",
+    "domain": "action-motor",
+    "subcategory": "imagined movement",
+    "taskLike": true
+  },
+  {
+    "term": "motor network",
+    "domain": "anatomy-reference",
+    "subcategory": "somatomotor network",
+    "taskLike": false
+  },
+  {
+    "term": "motor performance",
+    "domain": "action-motor",
+    "subcategory": "motor skill",
+    "taskLike": true
+  },
+  {
+    "term": "motor premotor",
+    "domain": "anatomy-reference",
+    "subcategory": "premotor cortex",
+    "taskLike": false
+  },
+  {
+    "term": "motor response",
+    "domain": "action-motor",
+    "subcategory": "response execution",
+    "taskLike": true
+  },
+  {
+    "term": "motor responses",
+    "domain": "action-motor",
+    "subcategory": "response execution",
+    "taskLike": true
+  },
+  {
+    "term": "motor sma",
+    "domain": "anatomy-reference",
+    "subcategory": "supplementary motor area",
+    "taskLike": false
+  },
+  {
+    "term": "motor task",
+    "domain": "action-motor",
+    "subcategory": "motor paradigm",
+    "taskLike": true
+  },
+  {
+    "term": "movement",
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+  },
+  {
+    "term": "movements",
+    "domain": "action-motor",
+    "subcategory": "voluntary movements",
+    "taskLike": true
+  },
+  {
+    "term": "moving",
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+  },
+  {
+    "term": "mpfc",
+    "domain": "anatomy-reference",
+    "subcategory": "medial prefrontal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "mr",
+    "domain": "method-other",
+    "subcategory": "magnetic resonance",
+    "taskLike": false
+  },
+  {
+    "term": "ms",
+    "domain": "method-other",
+    "subcategory": "milliseconds",
+    "taskLike": false
+  },
+  {
+    "term": "mt",
+    "domain": "anatomy-reference",
+    "subcategory": "visual motion area",
+    "taskLike": false
+  },
+  {
+    "term": "mtg",
+    "domain": "anatomy-reference",
+    "subcategory": "middle temporal gyrus",
+    "taskLike": false
+  },
+  {
+    "term": "mtl",
+    "domain": "anatomy-reference",
+    "subcategory": "medial temporal lobe",
+    "taskLike": false
+  },
+  {
+    "term": "multi",
+    "domain": "method-other",
+    "subcategory": "generic prefix",
+    "taskLike": false
+  },
+  {
+    "term": "multimodal",
+    "domain": "method-other",
+    "subcategory": "multimodal methods",
+    "taskLike": false
+  },
+  {
+    "term": "multiple",
+    "domain": "method-other",
+    "subcategory": "generic phrase",
+    "taskLike": false
+  },
+  {
+    "term": "multiple sclerosis",
+    "domain": "method-other",
+    "subcategory": "neurological disease",
+    "taskLike": false
+  },
+  {
+    "term": "multisensory",
+    "domain": "perception",
+    "subcategory": "multisensory integration",
+    "taskLike": true
+  },
+  {
+    "term": "multivariate",
+    "domain": "method-other",
+    "subcategory": "multivariate analysis",
+    "taskLike": false
+  },
+  {
+    "term": "muscle",
+    "domain": "action-motor",
+    "subcategory": "muscle activity",
+    "taskLike": false
+  },
+  {
+    "term": "music",
+    "domain": "perception",
+    "subcategory": "music perception",
+    "taskLike": true
+  }
+]

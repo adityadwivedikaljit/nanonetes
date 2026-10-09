@@ -1,0 +1,722 @@
+[
+  {
+    "term": "001",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "01",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "05",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "10",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "11",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "12",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "12 healthy",
+    "domain": "method-other",
+    "subcategory": "participant count",
+    "taskLike": false
+  },
+  {
+    "term": "14",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "15 healthy",
+    "domain": "method-other",
+    "subcategory": "participant count",
+    "taskLike": false
+  },
+  {
+    "term": "16",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "17",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "18",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "20",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "2014",
+    "domain": "method-other",
+    "subcategory": "publication year",
+    "taskLike": false
+  },
+  {
+    "term": "24",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "25",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "26",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "27",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "28",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "29",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "30",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "31",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "33",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "39",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "3d",
+    "domain": "method-other",
+    "subcategory": "3d rendering",
+    "taskLike": false
+  },
+  {
+    "term": "40",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "42",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "44",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "45",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "46",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "47",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "50",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "60",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "70",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "75",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "90",
+    "domain": "method-other",
+    "subcategory": "numeric descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "aberrant",
+    "domain": "method-other",
+    "subcategory": "pathological descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "abilities",
+    "domain": "cognition",
+    "subcategory": "general abilities",
+    "taskLike": true
+  },
+  {
+    "term": "ability",
+    "domain": "cognition",
+    "subcategory": "general ability",
+    "taskLike": true
+  },
+  {
+    "term": "able",
+    "domain": "method-other",
+    "subcategory": "generic word",
+    "taskLike": false
+  },
+  {
+    "term": "abnormal",
+    "domain": "method-other",
+    "subcategory": "pathological descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "abnormalities",
+    "domain": "method-other",
+    "subcategory": "pathological descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "abnormality",
+    "domain": "method-other",
+    "subcategory": "pathological descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "absence",
+    "domain": "method-other",
+    "subcategory": "generic word",
+    "taskLike": false
+  },
+  {
+    "term": "abstract",
+    "domain": "cognition",
+    "subcategory": "abstract reasoning",
+    "taskLike": true
+  },
+  {
+    "term": "abuse",
+    "domain": "drug-pharmacology",
+    "subcategory": "substance abuse",
+    "taskLike": true
+  },
+  {
+    "term": "acc",
+    "domain": "anatomy-reference",
+    "subcategory": "anterior cingulate",
+    "taskLike": false
+  },
+  {
+    "term": "access",
+    "domain": "method-other",
+    "subcategory": "generic word",
+    "taskLike": false
+  },
+  {
+    "term": "according",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "account",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "accumbens",
+    "domain": "anatomy-reference",
+    "subcategory": "nucleus accumbens",
+    "taskLike": false
+  },
+  {
+    "term": "accuracy",
+    "domain": "method-other",
+    "subcategory": "task accuracy",
+    "taskLike": false
+  },
+  {
+    "term": "accurate",
+    "domain": "method-other",
+    "subcategory": "performance descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "acoustic",
+    "domain": "perception",
+    "subcategory": "auditory processing",
+    "taskLike": true
+  },
+  {
+    "term": "acquired",
+    "domain": "method-other",
+    "subcategory": "generic word",
+    "taskLike": false
+  },
+  {
+    "term": "acquisition",
+    "domain": "method-other",
+    "subcategory": "image acquisition",
+    "taskLike": false
+  },
+  {
+    "term": "action",
+    "domain": "action-motor",
+    "subcategory": "goal-directed action",
+    "taskLike": true
+  },
+  {
+    "term": "action observation",
+    "domain": "action-motor",
+    "subcategory": "action observation",
+    "taskLike": true
+  },
+  {
+    "term": "actions",
+    "domain": "action-motor",
+    "subcategory": "action execution",
+    "taskLike": true
+  },
+  {
+    "term": "activate",
+    "domain": "method-other",
+    "subcategory": "activation reporting",
+    "taskLike": false
+  },
+  {
+    "term": "activates",
+    "domain": "method-other",
+    "subcategory": "activation reporting",
+    "taskLike": false
+  },
+  {
+    "term": "activations",
+    "domain": "method-other",
+    "subcategory": "activation reporting",
+    "taskLike": false
+  },
+  {
+    "term": "active",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "activities",
+    "domain": "method-other",
+    "subcategory": "generic word",
+    "taskLike": false
+  },
+  {
+    "term": "acts",
+    "domain": "method-other",
+    "subcategory": "generic word",
+    "taskLike": false
+  },
+  {
+    "term": "actual",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "acute",
+    "domain": "method-other",
+    "subcategory": "clinical descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "ad",
+    "domain": "cognition",
+    "subcategory": "alzheimer dementia",
+    "taskLike": true
+  },
+  {
+    "term": "adaptation",
+    "domain": "perception",
+    "subcategory": "sensory adaptation",
+    "taskLike": true
+  },
+  {
+    "term": "adaptive",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "addiction",
+    "domain": "drug-pharmacology",
+    "subcategory": "substance dependence",
+    "taskLike": true
+  },
+  {
+    "term": "addition",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "additional",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "additionally",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "adhd",
+    "domain": "cognition",
+    "subcategory": "attention deficit",
+    "taskLike": true
+  },
+  {
+    "term": "adjacent",
+    "domain": "method-other",
+    "subcategory": "spatial filler",
+    "taskLike": false
+  },
+  {
+    "term": "administered",
+    "domain": "drug-pharmacology",
+    "subcategory": "drug administration",
+    "taskLike": false
+  },
+  {
+    "term": "administration",
+    "domain": "drug-pharmacology",
+    "subcategory": "drug administration",
+    "taskLike": false
+  },
+  {
+    "term": "adolescence",
+    "domain": "method-other",
+    "subcategory": "developmental stage",
+    "taskLike": false
+  },
+  {
+    "term": "adolescent",
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+  },
+  {
+    "term": "adolescents",
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+  },
+  {
+    "term": "adult",
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+  },
+  {
+    "term": "adulthood",
+    "domain": "method-other",
+    "subcategory": "developmental stage",
+    "taskLike": false
+  },
+  {
+    "term": "adults",
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+  },
+  {
+    "term": "advance",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "advanced",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "advantage",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "affect",
+    "domain": "emotion",
+    "subcategory": "affective state",
+    "taskLike": true
+  },
+  {
+    "term": "affected",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "affective",
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+  },
+  {
+    "term": "age",
+    "domain": "method-other",
+    "subcategory": "participant age",
+    "taskLike": false
+  },
+  {
+    "term": "age controls",
+    "domain": "method-other",
+    "subcategory": "control group",
+    "taskLike": false
+  },
+  {
+    "term": "age gender",
+    "domain": "method-other",
+    "subcategory": "demographics",
+    "taskLike": false
+  },
+  {
+    "term": "age groups",
+    "domain": "method-other",
+    "subcategory": "demographics",
+    "taskLike": false
+  },
+  {
+    "term": "aged",
+    "domain": "method-other",
+    "subcategory": "elderly participants",
+    "taskLike": false
+  },
+  {
+    "term": "agent",
+    "domain": "social",
+    "subcategory": "agency attribution",
+    "taskLike": true
+  },
+  {
+    "term": "aging",
+    "domain": "method-other",
+    "subcategory": "age-related change",
+    "taskLike": false
+  },
+  {
+    "term": "agreement",
+    "domain": "method-other",
+    "subcategory": "generic word",
+    "taskLike": false
+  },
+  {
+    "term": "aim",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "al",
+    "domain": "method-other",
+    "subcategory": "citation fragment",
+    "taskLike": false
+  },
+  {
+    "term": "alcohol",
+    "domain": "drug-pharmacology",
+    "subcategory": "alcohol use",
+    "taskLike": true
+  },
+  {
+    "term": "alff",
+    "domain": "method-other",
+    "subcategory": "resting-state fMRI",
+    "taskLike": false
+  },
+  {
+    "term": "algorithm",
+    "domain": "method-other",
+    "subcategory": "analysis algorithm",
+    "taskLike": false
+  },
+  {
+    "term": "allele",
+    "domain": "method-other",
+    "subcategory": "genetics",
+    "taskLike": false
+  },
+  {
+    "term": "allocation",
+    "domain": "cognition",
+    "subcategory": "attention allocation",
+    "taskLike": true
+  },
+  {
+    "term": "allowed",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "allows",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "alpha",
+    "domain": "method-other",
+    "subcategory": "eeg alpha",
+    "taskLike": false
+  },
+  {
+    "term": "alterations",
+    "domain": "method-other",
+    "subcategory": "clinical descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "altered",
+    "domain": "method-other",
+    "subcategory": "clinical descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "alternative",
+    "domain": "method-other",
+    "subcategory": "report filler",
+    "taskLike": false
+  },
+  {
+    "term": "alzheimer",
+    "domain": "cognition",
+    "subcategory": "dementia",
+    "taskLike": true
+  },
+  {
+    "term": "alzheimer disease",
+    "domain": "cognition",
+    "subcategory": "alzheimer dementia",
+    "taskLike": true
+  },
+  {
+    "term": "ambiguous",
+    "domain": "perception",
+    "subcategory": "ambiguous stimuli",
+    "taskLike": true
+  },
+  {
+    "term": "amnestic",
+    "domain": "cognition",
+    "subcategory": "memory impairment",
+    "taskLike": true
+  },
+  {
+    "term": "amplitude",
+    "domain": "method-other",
+    "subcategory": "signal amplitude",
+    "taskLike": false
+  },
+  {
+    "term": "amygdala",
+    "domain": "anatomy-reference",
+    "subcategory": "amygdaloid complex",
+    "taskLike": false
+  },
+  {
+    "term": "amygdala anterior",
+    "domain": "anatomy-reference",
+    "subcategory": "anterior amygdala",
+    "taskLike": false
+  },
+  {
+    "term": "amygdala hippocampus",
+    "domain": "anatomy-reference",
+    "subcategory": "limbic circuitry",
+    "taskLike": false
+  },
+  {
+    "term": "amygdala insula",
+    "domain": "anatomy-reference",
+    "subcategory": "limbic circuitry",
+    "taskLike": false
+  }
+]

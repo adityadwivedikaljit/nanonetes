@@ -1,0 +1,722 @@
+[
+ {
+  "term": "indicating",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "indices",
+  "domain": "method-other",
+  "subcategory": "measurement index",
+  "taskLike": false
+ },
+ {
+  "term": "indirect",
+  "domain": "method-other",
+  "subcategory": "indirect measure",
+  "taskLike": false
+ },
+ {
+  "term": "individual",
+  "domain": "method-other",
+  "subcategory": "subject level",
+  "taskLike": false
+ },
+ {
+  "term": "individually",
+  "domain": "method-other",
+  "subcategory": "subject level",
+  "taskLike": false
+ },
+ {
+  "term": "individuals",
+  "domain": "method-other",
+  "subcategory": "study participants",
+  "taskLike": false
+ },
+ {
+  "term": "induce",
+  "domain": "method-other",
+  "subcategory": "experimental induction",
+  "taskLike": false
+ },
+ {
+  "term": "induced",
+  "domain": "method-other",
+  "subcategory": "experimental induction",
+  "taskLike": false
+ },
+ {
+  "term": "inducing",
+  "domain": "method-other",
+  "subcategory": "experimental induction",
+  "taskLike": false
+ },
+ {
+  "term": "induction",
+  "domain": "method-other",
+  "subcategory": "experimental induction",
+  "taskLike": false
+ },
+ {
+  "term": "inference",
+  "domain": "cognition",
+  "subcategory": "probabilistic reasoning",
+  "taskLike": true
+ },
+ {
+  "term": "inferior",
+  "domain": "anatomy-reference",
+  "subcategory": "anatomical direction",
+  "taskLike": false
+ },
+ {
+  "term": "inferior frontal",
+  "domain": "anatomy-reference",
+  "subcategory": "frontal region",
+  "taskLike": false
+ },
+ {
+  "term": "inferior occipital",
+  "domain": "anatomy-reference",
+  "subcategory": "occipital region",
+  "taskLike": false
+ },
+ {
+  "term": "inferior parietal",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal region",
+  "taskLike": false
+ },
+ {
+  "term": "inferior prefrontal",
+  "domain": "anatomy-reference",
+  "subcategory": "prefrontal region",
+  "taskLike": false
+ },
+ {
+  "term": "inferior superior",
+  "domain": "anatomy-reference",
+  "subcategory": "anatomical directions",
+  "taskLike": false
+ },
+ {
+  "term": "inferior temporal",
+  "domain": "anatomy-reference",
+  "subcategory": "temporal region",
+  "taskLike": false
+ },
+ {
+  "term": "influence",
+  "domain": "method-other",
+  "subcategory": "modulatory effect",
+  "taskLike": false
+ },
+ {
+  "term": "influenced",
+  "domain": "method-other",
+  "subcategory": "modulatory effect",
+  "taskLike": false
+ },
+ {
+  "term": "influences",
+  "domain": "method-other",
+  "subcategory": "modulatory effect",
+  "taskLike": false
+ },
+ {
+  "term": "information",
+  "domain": "method-other",
+  "subcategory": "information processing",
+  "taskLike": false
+ },
+ {
+  "term": "inhibit",
+  "domain": "cognition",
+  "subcategory": "response inhibition",
+  "taskLike": true
+ },
+ {
+  "term": "inhibition",
+  "domain": "cognition",
+  "subcategory": "response inhibition",
+  "taskLike": true
+ },
+ {
+  "term": "inhibitory",
+  "domain": "cognition",
+  "subcategory": "inhibitory control",
+  "taskLike": true
+ },
+ {
+  "term": "inhibitory control",
+  "domain": "cognition",
+  "subcategory": "response inhibition",
+  "taskLike": true
+ },
+ {
+  "term": "initial",
+  "domain": "method-other",
+  "subcategory": "temporal onset",
+  "taskLike": false
+ },
+ {
+  "term": "initiation",
+  "domain": "action-motor",
+  "subcategory": "movement initiation",
+  "taskLike": true
+ },
+ {
+  "term": "injury",
+  "domain": "method-other",
+  "subcategory": "brain injury",
+  "taskLike": false
+ },
+ {
+  "term": "input",
+  "domain": "method-other",
+  "subcategory": "sensory input",
+  "taskLike": false
+ },
+ {
+  "term": "inputs",
+  "domain": "method-other",
+  "subcategory": "sensory inputs",
+  "taskLike": false
+ },
+ {
+  "term": "insight",
+  "domain": "cognition",
+  "subcategory": "insight problem solving",
+  "taskLike": true
+ },
+ {
+  "term": "instead",
+  "domain": "method-other",
+  "subcategory": "discourse connective",
+  "taskLike": false
+ },
+ {
+  "term": "instructed",
+  "domain": "method-other",
+  "subcategory": "task instruction",
+  "taskLike": false
+ },
+ {
+  "term": "instruction",
+  "domain": "method-other",
+  "subcategory": "task instruction",
+  "taskLike": false
+ },
+ {
+  "term": "instructions",
+  "domain": "method-other",
+  "subcategory": "task instruction",
+  "taskLike": false
+ },
+ {
+  "term": "insula",
+  "domain": "anatomy-reference",
+  "subcategory": "insular cortex",
+  "taskLike": false
+ },
+ {
+  "term": "insula anterior",
+  "domain": "anatomy-reference",
+  "subcategory": "anterior insula",
+  "taskLike": false
+ },
+ {
+  "term": "insula inferior",
+  "domain": "anatomy-reference",
+  "subcategory": "inferior insula",
+  "taskLike": false
+ },
+ {
+  "term": "insular",
+  "domain": "anatomy-reference",
+  "subcategory": "insular cortex",
+  "taskLike": false
+ },
+ {
+  "term": "insular cortex",
+  "domain": "anatomy-reference",
+  "subcategory": "insular cortex",
+  "taskLike": false
+ },
+ {
+  "term": "intact",
+  "domain": "method-other",
+  "subcategory": "preserved function",
+  "taskLike": false
+ },
+ {
+  "term": "integrate",
+  "domain": "cognition",
+  "subcategory": "information integration",
+  "taskLike": true
+ },
+ {
+  "term": "integrated",
+  "domain": "cognition",
+  "subcategory": "information integration",
+  "taskLike": true
+ },
+ {
+  "term": "integration",
+  "domain": "cognition",
+  "subcategory": "information integration",
+  "taskLike": true
+ },
+ {
+  "term": "integrity",
+  "domain": "method-other",
+  "subcategory": "white matter integrity",
+  "taskLike": false
+ },
+ {
+  "term": "intelligence",
+  "domain": "cognition",
+  "subcategory": "general intelligence",
+  "taskLike": true
+ },
+ {
+  "term": "intense",
+  "domain": "method-other",
+  "subcategory": "stimulus intensity",
+  "taskLike": false
+ },
+ {
+  "term": "intensity",
+  "domain": "method-other",
+  "subcategory": "stimulus intensity",
+  "taskLike": false
+ },
+ {
+  "term": "intention",
+  "domain": "cognition",
+  "subcategory": "action intention",
+  "taskLike": true
+ },
+ {
+  "term": "intentional",
+  "domain": "cognition",
+  "subcategory": "intentional learning",
+  "taskLike": true
+ },
+ {
+  "term": "intentions",
+  "domain": "social",
+  "subcategory": "intention attribution",
+  "taskLike": true
+ },
+ {
+  "term": "inter",
+  "domain": "method-other",
+  "subcategory": "morphological fragment",
+  "taskLike": false
+ },
+ {
+  "term": "inter individual",
+  "domain": "method-other",
+  "subcategory": "between subjects",
+  "taskLike": false
+ },
+ {
+  "term": "interact",
+  "domain": "social",
+  "subcategory": "social interaction",
+  "taskLike": true
+ },
+ {
+  "term": "interaction",
+  "domain": "method-other",
+  "subcategory": "statistical interaction",
+  "taskLike": false
+ },
+ {
+  "term": "interactions",
+  "domain": "method-other",
+  "subcategory": "statistical interaction",
+  "taskLike": false
+ },
+ {
+  "term": "interactive",
+  "domain": "social",
+  "subcategory": "social interaction",
+  "taskLike": true
+ },
+ {
+  "term": "interference",
+  "domain": "cognition",
+  "subcategory": "interference control",
+  "taskLike": true
+ },
+ {
+  "term": "interhemispheric",
+  "domain": "anatomy-reference",
+  "subcategory": "interhemispheric transfer",
+  "taskLike": false
+ },
+ {
+  "term": "internal",
+  "domain": "method-other",
+  "subcategory": "internal state",
+  "taskLike": false
+ },
+ {
+  "term": "internally",
+  "domain": "method-other",
+  "subcategory": "internal focus",
+  "taskLike": false
+ },
+ {
+  "term": "interoceptive",
+  "domain": "interoception",
+  "subcategory": "interoceptive awareness",
+  "taskLike": true
+ },
+ {
+  "term": "interpersonal",
+  "domain": "social",
+  "subcategory": "interpersonal interaction",
+  "taskLike": true
+ },
+ {
+  "term": "interpret",
+  "domain": "method-other",
+  "subcategory": "interpretation process",
+  "taskLike": false
+ },
+ {
+  "term": "interval",
+  "domain": "method-other",
+  "subcategory": "interstimulus interval",
+  "taskLike": false
+ },
+ {
+  "term": "intervals",
+  "domain": "method-other",
+  "subcategory": "interstimulus interval",
+  "taskLike": false
+ },
+ {
+  "term": "intervention",
+  "domain": "method-other",
+  "subcategory": "treatment intervention",
+  "taskLike": false
+ },
+ {
+  "term": "interventions",
+  "domain": "method-other",
+  "subcategory": "treatment interventions",
+  "taskLike": false
+ },
+ {
+  "term": "intra",
+  "domain": "method-other",
+  "subcategory": "morphological fragment",
+  "taskLike": false
+ },
+ {
+  "term": "intraparietal",
+  "domain": "anatomy-reference",
+  "subcategory": "intraparietal region",
+  "taskLike": false
+ },
+ {
+  "term": "intraparietal sulcus",
+  "domain": "anatomy-reference",
+  "subcategory": "intraparietal sulcus",
+  "taskLike": false
+ },
+ {
+  "term": "intrinsic",
+  "domain": "method-other",
+  "subcategory": "intrinsic activity",
+  "taskLike": false
+ },
+ {
+  "term": "intrinsic functional",
+  "domain": "method-other",
+  "subcategory": "functional connectivity",
+  "taskLike": false
+ },
+ {
+  "term": "invasive",
+  "domain": "method-other",
+  "subcategory": "invasive recording",
+  "taskLike": false
+ },
+ {
+  "term": "inverse",
+  "domain": "method-other",
+  "subcategory": "inverse model",
+  "taskLike": false
+ },
+ {
+  "term": "inversely",
+  "domain": "method-other",
+  "subcategory": "inverse relation",
+  "taskLike": false
+ },
+ {
+  "term": "investigating",
+  "domain": "method-other",
+  "subcategory": "study framing",
+  "taskLike": false
+ },
+ {
+  "term": "investigation",
+  "domain": "method-other",
+  "subcategory": "study framing",
+  "taskLike": false
+ },
+ {
+  "term": "involve",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "involved",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "involved cognitive",
+  "domain": "cognition",
+  "subcategory": "cognitive involvement",
+  "taskLike": false
+ },
+ {
+  "term": "involvement",
+  "domain": "method-other",
+  "subcategory": "region involvement",
+  "taskLike": false
+ },
+ {
+  "term": "involves",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "involving",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "ipl",
+  "domain": "anatomy-reference",
+  "subcategory": "inferior parietal lobule",
+  "taskLike": false
+ },
+ {
+  "term": "ips",
+  "domain": "anatomy-reference",
+  "subcategory": "intraparietal sulcus",
+  "taskLike": false
+ },
+ {
+  "term": "ipsilateral",
+  "domain": "anatomy-reference",
+  "subcategory": "same hemisphere",
+  "taskLike": false
+ },
+ {
+  "term": "iq",
+  "domain": "cognition",
+  "subcategory": "intelligence quotient",
+  "taskLike": true
+ },
+ {
+  "term": "irrelevant",
+  "domain": "method-other",
+  "subcategory": "task irrelevant",
+  "taskLike": false
+ },
+ {
+  "term": "irrespective",
+  "domain": "method-other",
+  "subcategory": "discourse connective",
+  "taskLike": false
+ },
+ {
+  "term": "item",
+  "domain": "method-other",
+  "subcategory": "stimulus item",
+  "taskLike": false
+ },
+ {
+  "term": "items",
+  "domain": "method-other",
+  "subcategory": "stimulus items",
+  "taskLike": false
+ },
+ {
+  "term": "iv",
+  "domain": "drug-pharmacology",
+  "subcategory": "intravenous administration",
+  "taskLike": false
+ },
+ {
+  "term": "joint",
+  "domain": "social",
+  "subcategory": "joint action",
+  "taskLike": true
+ },
+ {
+  "term": "judged",
+  "domain": "cognition",
+  "subcategory": "stimulus judgment",
+  "taskLike": true
+ },
+ {
+  "term": "judgment",
+  "domain": "cognition",
+  "subcategory": "decision judgment",
+  "taskLike": true
+ },
+ {
+  "term": "judgment task",
+  "domain": "cognition",
+  "subcategory": "judgment task",
+  "taskLike": true
+ },
+ {
+  "term": "judgments",
+  "domain": "cognition",
+  "subcategory": "decision judgments",
+  "taskLike": true
+ },
+ {
+  "term": "junction",
+  "domain": "anatomy-reference",
+  "subcategory": "cortical junction",
+  "taskLike": false
+ },
+ {
+  "term": "key",
+  "domain": "action-motor",
+  "subcategory": "key press",
+  "taskLike": true
+ },
+ {
+  "term": "know",
+  "domain": "cognition",
+  "subcategory": "remember-know judgment",
+  "taskLike": true
+ },
+ {
+  "term": "knowledge",
+  "domain": "cognition",
+  "subcategory": "semantic knowledge",
+  "taskLike": true
+ },
+ {
+  "term": "known",
+  "domain": "method-other",
+  "subcategory": "discourse modifier",
+  "taskLike": false
+ },
+ {
+  "term": "known involved",
+  "domain": "method-other",
+  "subcategory": "phrase fragment",
+  "taskLike": false
+ },
+ {
+  "term": "lack",
+  "domain": "method-other",
+  "subcategory": "absence statement",
+  "taskLike": false
+ },
+ {
+  "term": "language",
+  "domain": "language",
+  "subcategory": "language processing",
+  "taskLike": true
+ },
+ {
+  "term": "language comprehension",
+  "domain": "language",
+  "subcategory": "sentence comprehension",
+  "taskLike": true
+ },
+ {
+  "term": "language network",
+  "domain": "language",
+  "subcategory": "language network",
+  "taskLike": false
+ },
+ {
+  "term": "languages",
+  "domain": "language",
+  "subcategory": "multilingual processing",
+  "taskLike": true
+ },
+ {
+  "term": "large",
+  "domain": "method-other",
+  "subcategory": "size descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "large scale",
+  "domain": "method-other",
+  "subcategory": "large-scale networks",
+  "taskLike": false
+ },
+ {
+  "term": "largely",
+  "domain": "method-other",
+  "subcategory": "discourse adverb",
+  "taskLike": false
+ },
+ {
+  "term": "larger",
+  "domain": "method-other",
+  "subcategory": "size comparison",
+  "taskLike": false
+ },
+ {
+  "term": "late",
+  "domain": "method-other",
+  "subcategory": "late phase",
+  "taskLike": false
+ },
+ {
+  "term": "latency",
+  "domain": "method-other",
+  "subcategory": "response latency",
+  "taskLike": false
+ },
+ {
+  "term": "later",
+  "domain": "method-other",
+  "subcategory": "temporal discourse",
+  "taskLike": false
+ },
+ {
+  "term": "lateral",
+  "domain": "anatomy-reference",
+  "subcategory": "lateral surface",
+  "taskLike": false
+ },
+ {
+  "term": "lateral frontal",
+  "domain": "anatomy-reference",
+  "subcategory": "lateral frontal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "lateral occipital",
+  "domain": "anatomy-reference",
+  "subcategory": "lateral occipital cortex",
+  "taskLike": false
+ }
+]

@@ -1,0 +1,722 @@
+[
+ {
+  "term": "enhancement",
+  "domain": "method-other",
+  "subcategory": "effect direction",
+  "taskLike": false
+ },
+ {
+  "term": "enhances",
+  "domain": "method-other",
+  "subcategory": "effect direction",
+  "taskLike": false
+ },
+ {
+  "term": "enhancing",
+  "domain": "method-other",
+  "subcategory": "effect direction",
+  "taskLike": false
+ },
+ {
+  "term": "entire",
+  "domain": "method-other",
+  "subcategory": "scope descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "environment",
+  "domain": "method-other",
+  "subcategory": "setting context",
+  "taskLike": false
+ },
+ {
+  "term": "environmental",
+  "domain": "method-other",
+  "subcategory": "setting context",
+  "taskLike": false
+ },
+ {
+  "term": "environments",
+  "domain": "method-other",
+  "subcategory": "setting context",
+  "taskLike": false
+ },
+ {
+  "term": "epilepsy",
+  "domain": "method-other",
+  "subcategory": "neurological disorder",
+  "taskLike": false
+ },
+ {
+  "term": "episodes",
+  "domain": "method-other",
+  "subcategory": "clinical episodes",
+  "taskLike": false
+ },
+ {
+  "term": "episodic",
+  "domain": "cognition",
+  "subcategory": "episodic memory",
+  "taskLike": true
+ },
+ {
+  "term": "episodic memory",
+  "domain": "cognition",
+  "subcategory": "episodic memory",
+  "taskLike": true
+ },
+ {
+  "term": "equal",
+  "domain": "method-other",
+  "subcategory": "statistical comparison",
+  "taskLike": false
+ },
+ {
+  "term": "equally",
+  "domain": "method-other",
+  "subcategory": "statistical comparison",
+  "taskLike": false
+ },
+ {
+  "term": "erp",
+  "domain": "method-other",
+  "subcategory": "event-related potential",
+  "taskLike": false
+ },
+ {
+  "term": "error",
+  "domain": "cognition",
+  "subcategory": "error monitoring",
+  "taskLike": true
+ },
+ {
+  "term": "errors",
+  "domain": "cognition",
+  "subcategory": "error monitoring",
+  "taskLike": true
+ },
+ {
+  "term": "especially",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "essential",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "established",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "estimated",
+  "domain": "method-other",
+  "subcategory": "statistical estimation",
+  "taskLike": false
+ },
+ {
+  "term": "estimation",
+  "domain": "cognition",
+  "subcategory": "magnitude estimation",
+  "taskLike": true
+ },
+ {
+  "term": "et",
+  "domain": "method-other",
+  "subcategory": "citation fragment",
+  "taskLike": false
+ },
+ {
+  "term": "et al",
+  "domain": "method-other",
+  "subcategory": "citation",
+  "taskLike": false
+ },
+ {
+  "term": "evaluate",
+  "domain": "method-other",
+  "subcategory": "assessment verb",
+  "taskLike": false
+ },
+ {
+  "term": "evaluated",
+  "domain": "method-other",
+  "subcategory": "assessment verb",
+  "taskLike": false
+ },
+ {
+  "term": "evaluating",
+  "domain": "method-other",
+  "subcategory": "assessment verb",
+  "taskLike": false
+ },
+ {
+  "term": "evaluation",
+  "domain": "method-other",
+  "subcategory": "assessment",
+  "taskLike": false
+ },
+ {
+  "term": "evaluations",
+  "domain": "method-other",
+  "subcategory": "assessment",
+  "taskLike": false
+ },
+ {
+  "term": "event",
+  "domain": "method-other",
+  "subcategory": "event-related design",
+  "taskLike": false
+ },
+ {
+  "term": "event functional",
+  "domain": "method-other",
+  "subcategory": "event-related fmri",
+  "taskLike": false
+ },
+ {
+  "term": "events",
+  "domain": "method-other",
+  "subcategory": "event descriptions",
+  "taskLike": false
+ },
+ {
+  "term": "evidence",
+  "domain": "method-other",
+  "subcategory": "evidence reporting",
+  "taskLike": false
+ },
+ {
+  "term": "evoke",
+  "domain": "method-other",
+  "subcategory": "evoked response",
+  "taskLike": false
+ },
+ {
+  "term": "evoked",
+  "domain": "method-other",
+  "subcategory": "evoked response",
+  "taskLike": false
+ },
+ {
+  "term": "exact",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "examination",
+  "domain": "method-other",
+  "subcategory": "assessment",
+  "taskLike": false
+ },
+ {
+  "term": "examining",
+  "domain": "method-other",
+  "subcategory": "assessment verb",
+  "taskLike": false
+ },
+ {
+  "term": "exclusively",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "executed",
+  "domain": "action-motor",
+  "subcategory": "movement execution",
+  "taskLike": true
+ },
+ {
+  "term": "execution",
+  "domain": "action-motor",
+  "subcategory": "movement execution",
+  "taskLike": true
+ },
+ {
+  "term": "executive",
+  "domain": "cognition",
+  "subcategory": "executive control",
+  "taskLike": true
+ },
+ {
+  "term": "executive control",
+  "domain": "cognition",
+  "subcategory": "executive control",
+  "taskLike": true
+ },
+ {
+  "term": "executive function",
+  "domain": "cognition",
+  "subcategory": "executive function",
+  "taskLike": true
+ },
+ {
+  "term": "executive functions",
+  "domain": "cognition",
+  "subcategory": "executive function",
+  "taskLike": true
+ },
+ {
+  "term": "exhibited",
+  "domain": "method-other",
+  "subcategory": "reporting verb",
+  "taskLike": false
+ },
+ {
+  "term": "existence",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "existing",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "expectancy",
+  "domain": "cognition",
+  "subcategory": "cue expectancy",
+  "taskLike": true
+ },
+ {
+  "term": "expectation",
+  "domain": "cognition",
+  "subcategory": "expectation",
+  "taskLike": true
+ },
+ {
+  "term": "expectations",
+  "domain": "cognition",
+  "subcategory": "expectation",
+  "taskLike": true
+ },
+ {
+  "term": "expected",
+  "domain": "cognition",
+  "subcategory": "expected value",
+  "taskLike": true
+ },
+ {
+  "term": "experience",
+  "domain": "consciousness",
+  "subcategory": "subjective experience",
+  "taskLike": true
+ },
+ {
+  "term": "experienced",
+  "domain": "consciousness",
+  "subcategory": "subjective experience",
+  "taskLike": true
+ },
+ {
+  "term": "experiences",
+  "domain": "consciousness",
+  "subcategory": "subjective experience",
+  "taskLike": true
+ },
+ {
+  "term": "experiencing",
+  "domain": "consciousness",
+  "subcategory": "subjective experience",
+  "taskLike": true
+ },
+ {
+  "term": "experiment",
+  "domain": "method-other",
+  "subcategory": "experimental design",
+  "taskLike": false
+ },
+ {
+  "term": "experimental",
+  "domain": "method-other",
+  "subcategory": "experimental design",
+  "taskLike": false
+ },
+ {
+  "term": "experiments",
+  "domain": "method-other",
+  "subcategory": "experimental design",
+  "taskLike": false
+ },
+ {
+  "term": "expertise",
+  "domain": "cognition",
+  "subcategory": "domain expertise",
+  "taskLike": true
+ },
+ {
+  "term": "explain",
+  "domain": "method-other",
+  "subcategory": "reporting verb",
+  "taskLike": false
+ },
+ {
+  "term": "explanation",
+  "domain": "method-other",
+  "subcategory": "generic discourse",
+  "taskLike": false
+ },
+ {
+  "term": "explicit",
+  "domain": "cognition",
+  "subcategory": "explicit processing",
+  "taskLike": true
+ },
+ {
+  "term": "exploration",
+  "domain": "method-other",
+  "subcategory": "exploratory analysis",
+  "taskLike": false
+ },
+ {
+  "term": "explore",
+  "domain": "method-other",
+  "subcategory": "reporting verb",
+  "taskLike": false
+ },
+ {
+  "term": "explored",
+  "domain": "method-other",
+  "subcategory": "reporting verb",
+  "taskLike": false
+ },
+ {
+  "term": "exploring",
+  "domain": "method-other",
+  "subcategory": "reporting verb",
+  "taskLike": false
+ },
+ {
+  "term": "exposed",
+  "domain": "method-other",
+  "subcategory": "stimulus exposure",
+  "taskLike": false
+ },
+ {
+  "term": "exposure",
+  "domain": "method-other",
+  "subcategory": "stimulus exposure",
+  "taskLike": false
+ },
+ {
+  "term": "expressed",
+  "domain": "method-other",
+  "subcategory": "reporting verb",
+  "taskLike": false
+ },
+ {
+  "term": "expression",
+  "domain": "emotion",
+  "subcategory": "facial expression",
+  "taskLike": true
+ },
+ {
+  "term": "expressions",
+  "domain": "emotion",
+  "subcategory": "facial expression",
+  "taskLike": true
+ },
+ {
+  "term": "extended",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "extension",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "extensive",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "extent",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "external",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "externally",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "extinction",
+  "domain": "emotion",
+  "subcategory": "fear extinction",
+  "taskLike": true
+ },
+ {
+  "term": "extra",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "extrastriate",
+  "domain": "anatomy-reference",
+  "subcategory": "extrastriate cortex",
+  "taskLike": false
+ },
+ {
+  "term": "eye",
+  "domain": "action-motor",
+  "subcategory": "eye movements",
+  "taskLike": true
+ },
+ {
+  "term": "eye field",
+  "domain": "anatomy-reference",
+  "subcategory": "frontal eye field",
+  "taskLike": false
+ },
+ {
+  "term": "eye fields",
+  "domain": "anatomy-reference",
+  "subcategory": "frontal eye fields",
+  "taskLike": false
+ },
+ {
+  "term": "eye movement",
+  "domain": "action-motor",
+  "subcategory": "eye movements",
+  "taskLike": true
+ },
+ {
+  "term": "eye movements",
+  "domain": "action-motor",
+  "subcategory": "eye movements",
+  "taskLike": true
+ },
+ {
+  "term": "eyes",
+  "domain": "method-other",
+  "subcategory": "resting-state condition",
+  "taskLike": false
+ },
+ {
+  "term": "fa",
+  "domain": "method-other",
+  "subcategory": "fractional anisotropy",
+  "taskLike": false
+ },
+ {
+  "term": "face",
+  "domain": "perception",
+  "subcategory": "face perception",
+  "taskLike": true
+ },
+ {
+  "term": "face ffa",
+  "domain": "anatomy-reference",
+  "subcategory": "fusiform face area",
+  "taskLike": false
+ },
+ {
+  "term": "face recognition",
+  "domain": "perception",
+  "subcategory": "face recognition",
+  "taskLike": true
+ },
+ {
+  "term": "faces",
+  "domain": "perception",
+  "subcategory": "face perception",
+  "taskLike": true
+ },
+ {
+  "term": "facial",
+  "domain": "perception",
+  "subcategory": "face processing",
+  "taskLike": true
+ },
+ {
+  "term": "facial expression",
+  "domain": "emotion",
+  "subcategory": "facial expression",
+  "taskLike": true
+ },
+ {
+  "term": "facial expressions",
+  "domain": "emotion",
+  "subcategory": "facial expression",
+  "taskLike": true
+ },
+ {
+  "term": "fact",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "factor",
+  "domain": "method-other",
+  "subcategory": "statistical factor",
+  "taskLike": false
+ },
+ {
+  "term": "factors",
+  "domain": "method-other",
+  "subcategory": "statistical factor",
+  "taskLike": false
+ },
+ {
+  "term": "failed",
+  "domain": "method-other",
+  "subcategory": "outcome reporting",
+  "taskLike": false
+ },
+ {
+  "term": "failure",
+  "domain": "method-other",
+  "subcategory": "outcome reporting",
+  "taskLike": false
+ },
+ {
+  "term": "false",
+  "domain": "method-other",
+  "subcategory": "false positives",
+  "taskLike": false
+ },
+ {
+  "term": "familiar",
+  "domain": "cognition",
+  "subcategory": "familiarity",
+  "taskLike": true
+ },
+ {
+  "term": "familiarity",
+  "domain": "cognition",
+  "subcategory": "familiarity",
+  "taskLike": true
+ },
+ {
+  "term": "family",
+  "domain": "method-other",
+  "subcategory": "family-wise correction",
+  "taskLike": false
+ },
+ {
+  "term": "far",
+  "domain": "method-other",
+  "subcategory": "discourse qualifier",
+  "taskLike": false
+ },
+ {
+  "term": "fast",
+  "domain": "method-other",
+  "subcategory": "speed descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "faster",
+  "domain": "method-other",
+  "subcategory": "speed descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "fc",
+  "domain": "method-other",
+  "subcategory": "functional connectivity",
+  "taskLike": false
+ },
+ {
+  "term": "fear",
+  "domain": "emotion",
+  "subcategory": "fear",
+  "taskLike": true
+ },
+ {
+  "term": "fearful",
+  "domain": "emotion",
+  "subcategory": "fear expression",
+  "taskLike": true
+ },
+ {
+  "term": "fearful faces",
+  "domain": "emotion",
+  "subcategory": "fearful faces",
+  "taskLike": true
+ },
+ {
+  "term": "feature",
+  "domain": "perception",
+  "subcategory": "visual features",
+  "taskLike": true
+ },
+ {
+  "term": "features",
+  "domain": "perception",
+  "subcategory": "visual features",
+  "taskLike": true
+ },
+ {
+  "term": "feedback",
+  "domain": "cognition",
+  "subcategory": "feedback processing",
+  "taskLike": true
+ },
+ {
+  "term": "feeling",
+  "domain": "emotion",
+  "subcategory": "subjective feeling",
+  "taskLike": true
+ },
+ {
+  "term": "feelings",
+  "domain": "emotion",
+  "subcategory": "subjective feeling",
+  "taskLike": true
+ },
+ {
+  "term": "female",
+  "domain": "method-other",
+  "subcategory": "participant sex",
+  "taskLike": false
+ },
+ {
+  "term": "females",
+  "domain": "method-other",
+  "subcategory": "participant sex",
+  "taskLike": false
+ },
+ {
+  "term": "ffa",
+  "domain": "anatomy-reference",
+  "subcategory": "fusiform face area",
+  "taskLike": false
+ },
+ {
+  "term": "fiber",
+  "domain": "anatomy-reference",
+  "subcategory": "white matter fibers",
+  "taskLike": false
+ },
+ {
+  "term": "field",
+  "domain": "perception",
+  "subcategory": "visual field",
+  "taskLike": true
+ }
+]

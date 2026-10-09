@@ -1,0 +1,722 @@
+[
+ {
+  "term": "orthographic",
+  "domain": "language",
+  "subcategory": "orthographic processing",
+  "taskLike": true
+ },
+ {
+  "term": "oscillations",
+  "domain": "method-other",
+  "subcategory": "neural oscillations",
+  "taskLike": false
+ },
+ {
+  "term": "outcome",
+  "domain": "method-other",
+  "subcategory": "outcome measure",
+  "taskLike": false
+ },
+ {
+  "term": "outcomes",
+  "domain": "method-other",
+  "subcategory": "outcome measure",
+  "taskLike": false
+ },
+ {
+  "term": "output",
+  "domain": "method-other",
+  "subcategory": "task output",
+  "taskLike": false
+ },
+ {
+  "term": "outside",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "overall",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "overcome",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "overlap",
+  "domain": "method-other",
+  "subcategory": "regional overlap",
+  "taskLike": false
+ },
+ {
+  "term": "overlapped",
+  "domain": "method-other",
+  "subcategory": "regional overlap",
+  "taskLike": false
+ },
+ {
+  "term": "overlapping",
+  "domain": "method-other",
+  "subcategory": "regional overlap",
+  "taskLike": false
+ },
+ {
+  "term": "overt",
+  "domain": "method-other",
+  "subcategory": "response mode",
+  "taskLike": false
+ },
+ {
+  "term": "oxygen",
+  "domain": "method-other",
+  "subcategory": "hemodynamic signal",
+  "taskLike": false
+ },
+ {
+  "term": "oxygen level",
+  "domain": "method-other",
+  "subcategory": "hemodynamic signal",
+  "taskLike": false
+ },
+ {
+  "term": "oxygenation",
+  "domain": "method-other",
+  "subcategory": "hemodynamic signal",
+  "taskLike": false
+ },
+ {
+  "term": "paced",
+  "domain": "method-other",
+  "subcategory": "task pacing",
+  "taskLike": false
+ },
+ {
+  "term": "pain",
+  "domain": "interoception",
+  "subcategory": "pain",
+  "taskLike": true
+ },
+ {
+  "term": "painful",
+  "domain": "interoception",
+  "subcategory": "painful stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "paired",
+  "domain": "cognition",
+  "subcategory": "paired associates",
+  "taskLike": true
+ },
+ {
+  "term": "pairs",
+  "domain": "cognition",
+  "subcategory": "paired associates",
+  "taskLike": true
+ },
+ {
+  "term": "pallidus",
+  "domain": "anatomy-reference",
+  "subcategory": "basal ganglia",
+  "taskLike": false
+ },
+ {
+  "term": "paper",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "paradigm",
+  "domain": "method-other",
+  "subcategory": "task paradigm",
+  "taskLike": false
+ },
+ {
+  "term": "paradigms",
+  "domain": "method-other",
+  "subcategory": "task paradigm",
+  "taskLike": false
+ },
+ {
+  "term": "parahippocampal",
+  "domain": "anatomy-reference",
+  "subcategory": "medial temporal",
+  "taskLike": false
+ },
+ {
+  "term": "parahippocampal cortex",
+  "domain": "anatomy-reference",
+  "subcategory": "medial temporal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parahippocampal gyrus",
+  "domain": "anatomy-reference",
+  "subcategory": "medial temporal",
+  "taskLike": false
+ },
+ {
+  "term": "parahippocampus",
+  "domain": "anatomy-reference",
+  "subcategory": "medial temporal",
+  "taskLike": false
+ },
+ {
+  "term": "paralimbic",
+  "domain": "anatomy-reference",
+  "subcategory": "limbic system",
+  "taskLike": false
+ },
+ {
+  "term": "parallel",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "parameter",
+  "domain": "method-other",
+  "subcategory": "model parameter",
+  "taskLike": false
+ },
+ {
+  "term": "parameters",
+  "domain": "method-other",
+  "subcategory": "model parameter",
+  "taskLike": false
+ },
+ {
+  "term": "parametric",
+  "domain": "method-other",
+  "subcategory": "parametric analysis",
+  "taskLike": false
+ },
+ {
+  "term": "parietal",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal cortex",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal cortices",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal frontal",
+  "domain": "anatomy-reference",
+  "subcategory": "frontoparietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal lobe",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal lobes",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal lobule",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal lobules",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal network",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal network",
+  "taskLike": false
+ },
+ {
+  "term": "parietal occipital",
+  "domain": "anatomy-reference",
+  "subcategory": "parieto-occipital cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parietal temporal",
+  "domain": "anatomy-reference",
+  "subcategory": "temporoparietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parieto",
+  "domain": "anatomy-reference",
+  "subcategory": "parietal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parieto occipital",
+  "domain": "anatomy-reference",
+  "subcategory": "parieto-occipital cortex",
+  "taskLike": false
+ },
+ {
+  "term": "parkinson",
+  "domain": "action-motor",
+  "subcategory": "movement disorder",
+  "taskLike": false
+ },
+ {
+  "term": "parkinson disease",
+  "domain": "action-motor",
+  "subcategory": "movement disorder",
+  "taskLike": false
+ },
+ {
+  "term": "pars",
+  "domain": "anatomy-reference",
+  "subcategory": "frontal gyrus",
+  "taskLike": false
+ },
+ {
+  "term": "pars opercularis",
+  "domain": "anatomy-reference",
+  "subcategory": "inferior frontal gyrus",
+  "taskLike": false
+ },
+ {
+  "term": "partial",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "partially",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "participant",
+  "domain": "method-other",
+  "subcategory": "sample descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "participated",
+  "domain": "method-other",
+  "subcategory": "sample descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "particular",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "partly",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "partner",
+  "domain": "social",
+  "subcategory": "social interaction",
+  "taskLike": true
+ },
+ {
+  "term": "parts",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "passive",
+  "domain": "method-other",
+  "subcategory": "task condition",
+  "taskLike": false
+ },
+ {
+  "term": "passively",
+  "domain": "method-other",
+  "subcategory": "task condition",
+  "taskLike": false
+ },
+ {
+  "term": "past",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "pathological",
+  "domain": "method-other",
+  "subcategory": "clinical descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "pathway",
+  "domain": "anatomy-reference",
+  "subcategory": "neural pathways",
+  "taskLike": false
+ },
+ {
+  "term": "pathways",
+  "domain": "anatomy-reference",
+  "subcategory": "neural pathways",
+  "taskLike": false
+ },
+ {
+  "term": "patient",
+  "domain": "method-other",
+  "subcategory": "clinical population",
+  "taskLike": false
+ },
+ {
+  "term": "pattern",
+  "domain": "method-other",
+  "subcategory": "activation pattern",
+  "taskLike": false
+ },
+ {
+  "term": "patterns",
+  "domain": "method-other",
+  "subcategory": "activation pattern",
+  "taskLike": false
+ },
+ {
+  "term": "pcc",
+  "domain": "anatomy-reference",
+  "subcategory": "posterior cingulate",
+  "taskLike": false
+ },
+ {
+  "term": "pd",
+  "domain": "action-motor",
+  "subcategory": "movement disorder",
+  "taskLike": false
+ },
+ {
+  "term": "peak",
+  "domain": "method-other",
+  "subcategory": "activation peak",
+  "taskLike": false
+ },
+ {
+  "term": "people",
+  "domain": "social",
+  "subcategory": "person perception",
+  "taskLike": true
+ },
+ {
+  "term": "perceived",
+  "domain": "perception",
+  "subcategory": "subjective perception",
+  "taskLike": true
+ },
+ {
+  "term": "perceiving",
+  "domain": "perception",
+  "subcategory": "perceptual process",
+  "taskLike": true
+ },
+ {
+  "term": "perception",
+  "domain": "perception",
+  "subcategory": "perception",
+  "taskLike": true
+ },
+ {
+  "term": "perceptual",
+  "domain": "perception",
+  "subcategory": "perceptual process",
+  "taskLike": true
+ },
+ {
+  "term": "perform",
+  "domain": "method-other",
+  "subcategory": "task performance",
+  "taskLike": false
+ },
+ {
+  "term": "performance",
+  "domain": "method-other",
+  "subcategory": "task performance",
+  "taskLike": false
+ },
+ {
+  "term": "performances",
+  "domain": "method-other",
+  "subcategory": "task performance",
+  "taskLike": false
+ },
+ {
+  "term": "performing",
+  "domain": "method-other",
+  "subcategory": "task performance",
+  "taskLike": false
+ },
+ {
+  "term": "perfusion",
+  "domain": "method-other",
+  "subcategory": "hemodynamic measure",
+  "taskLike": false
+ },
+ {
+  "term": "periaqueductal",
+  "domain": "anatomy-reference",
+  "subcategory": "midbrain gray",
+  "taskLike": false
+ },
+ {
+  "term": "period",
+  "domain": "method-other",
+  "subcategory": "time period",
+  "taskLike": false
+ },
+ {
+  "term": "periods",
+  "domain": "method-other",
+  "subcategory": "time period",
+  "taskLike": false
+ },
+ {
+  "term": "peripheral",
+  "domain": "method-other",
+  "subcategory": "peripheral physiology",
+  "taskLike": false
+ },
+ {
+  "term": "persistent",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "person",
+  "domain": "social",
+  "subcategory": "person perception",
+  "taskLike": true
+ },
+ {
+  "term": "personal",
+  "domain": "social",
+  "subcategory": "self-referential processing",
+  "taskLike": true
+ },
+ {
+  "term": "personality",
+  "domain": "social",
+  "subcategory": "personality traits",
+  "taskLike": true
+ },
+ {
+  "term": "personality traits",
+  "domain": "social",
+  "subcategory": "personality traits",
+  "taskLike": true
+ },
+ {
+  "term": "persons",
+  "domain": "social",
+  "subcategory": "person perception",
+  "taskLike": true
+ },
+ {
+  "term": "perspective",
+  "domain": "social",
+  "subcategory": "perspective taking",
+  "taskLike": true
+ },
+ {
+  "term": "pet",
+  "domain": "method-other",
+  "subcategory": "neuroimaging method",
+  "taskLike": false
+ },
+ {
+  "term": "pfc",
+  "domain": "anatomy-reference",
+  "subcategory": "prefrontal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "pharmacological",
+  "domain": "drug-pharmacology",
+  "subcategory": "pharmacology",
+  "taskLike": false
+ },
+ {
+  "term": "phase",
+  "domain": "method-other",
+  "subcategory": "task phase",
+  "taskLike": false
+ },
+ {
+  "term": "phases",
+  "domain": "method-other",
+  "subcategory": "task phase",
+  "taskLike": false
+ },
+ {
+  "term": "phenomena",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "phonological",
+  "domain": "language",
+  "subcategory": "phonological processing",
+  "taskLike": true
+ },
+ {
+  "term": "photographs",
+  "domain": "perception",
+  "subcategory": "visual stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "physical",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "physiological",
+  "domain": "method-other",
+  "subcategory": "physiological measure",
+  "taskLike": false
+ },
+ {
+  "term": "picture",
+  "domain": "perception",
+  "subcategory": "visual stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "pictures",
+  "domain": "perception",
+  "subcategory": "visual stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "pitch",
+  "domain": "perception",
+  "subcategory": "auditory pitch",
+  "taskLike": true
+ },
+ {
+  "term": "place",
+  "domain": "perception",
+  "subcategory": "scene perception",
+  "taskLike": true
+ },
+ {
+  "term": "placebo",
+  "domain": "drug-pharmacology",
+  "subcategory": "placebo response",
+  "taskLike": false
+ },
+ {
+  "term": "planning",
+  "domain": "cognition",
+  "subcategory": "executive planning",
+  "taskLike": true
+ },
+ {
+  "term": "planum",
+  "domain": "anatomy-reference",
+  "subcategory": "temporal cortex",
+  "taskLike": false
+ },
+ {
+  "term": "planum temporale",
+  "domain": "anatomy-reference",
+  "subcategory": "auditory cortex",
+  "taskLike": false
+ },
+ {
+  "term": "plasticity",
+  "domain": "cognition",
+  "subcategory": "neuroplasticity",
+  "taskLike": true
+ },
+ {
+  "term": "play",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "played",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "playing",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "plays",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "plays important",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "pleasant",
+  "domain": "emotion",
+  "subcategory": "positive affect",
+  "taskLike": true
+ },
+ {
+  "term": "point",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "pointing",
+  "domain": "action-motor",
+  "subcategory": "pointing movement",
+  "taskLike": true
+ },
+ {
+  "term": "points",
+  "domain": "method-other",
+  "subcategory": "textual filler",
+  "taskLike": false
+ },
+ {
+  "term": "pole",
+  "domain": "anatomy-reference",
+  "subcategory": "anatomical pole",
+  "taskLike": false
+ }
+]

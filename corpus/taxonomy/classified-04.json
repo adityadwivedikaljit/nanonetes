@@ -1,0 +1,722 @@
+[
+  {
+    "term": "complexity",
+    "domain": "method-other",
+    "subcategory": "stimulus complexity",
+    "taskLike": true
+  },
+  {
+    "term": "component",
+    "domain": "method-other",
+    "subcategory": "statistical components",
+    "taskLike": false
+  },
+  {
+    "term": "component ica",
+    "domain": "method-other",
+    "subcategory": "independent component analysis",
+    "taskLike": false
+  },
+  {
+    "term": "components",
+    "domain": "method-other",
+    "subcategory": "statistical components",
+    "taskLike": false
+  },
+  {
+    "term": "comprehension",
+    "domain": "language",
+    "subcategory": "language comprehension",
+    "taskLike": true
+  },
+  {
+    "term": "comprised",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "compulsive",
+    "domain": "cognition",
+    "subcategory": "compulsive behavior",
+    "taskLike": true
+  },
+  {
+    "term": "computation",
+    "domain": "cognition",
+    "subcategory": "neural computation",
+    "taskLike": false
+  },
+  {
+    "term": "concentration",
+    "domain": "cognition",
+    "subcategory": "attentional focus",
+    "taskLike": true
+  },
+  {
+    "term": "concept",
+    "domain": "cognition",
+    "subcategory": "semantic knowledge",
+    "taskLike": true
+  },
+  {
+    "term": "concepts",
+    "domain": "cognition",
+    "subcategory": "semantic knowledge",
+    "taskLike": true
+  },
+  {
+    "term": "conceptual",
+    "domain": "cognition",
+    "subcategory": "conceptual processing",
+    "taskLike": true
+  },
+  {
+    "term": "conclude",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "concrete",
+    "domain": "cognition",
+    "subcategory": "concrete concepts",
+    "taskLike": true
+  },
+  {
+    "term": "concurrent",
+    "domain": "method-other",
+    "subcategory": "concurrent recording",
+    "taskLike": false
+  },
+  {
+    "term": "concurrently",
+    "domain": "method-other",
+    "subcategory": "concurrent recording",
+    "taskLike": false
+  },
+  {
+    "term": "condition",
+    "domain": "method-other",
+    "subcategory": "experimental conditions",
+    "taskLike": false
+  },
+  {
+    "term": "conditioned",
+    "domain": "cognition",
+    "subcategory": "classical conditioning",
+    "taskLike": true
+  },
+  {
+    "term": "conditioning",
+    "domain": "cognition",
+    "subcategory": "classical conditioning",
+    "taskLike": true
+  },
+  {
+    "term": "conditions",
+    "domain": "method-other",
+    "subcategory": "experimental conditions",
+    "taskLike": false
+  },
+  {
+    "term": "conductance",
+    "domain": "interoception",
+    "subcategory": "skin conductance",
+    "taskLike": true
+  },
+  {
+    "term": "conducted",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "confidence",
+    "domain": "cognition",
+    "subcategory": "decision confidence",
+    "taskLike": true
+  },
+  {
+    "term": "confirm",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "conflict",
+    "domain": "cognition",
+    "subcategory": "cognitive conflict",
+    "taskLike": true
+  },
+  {
+    "term": "conflicting",
+    "domain": "cognition",
+    "subcategory": "response conflict",
+    "taskLike": true
+  },
+  {
+    "term": "congruency",
+    "domain": "cognition",
+    "subcategory": "congruency effect",
+    "taskLike": true
+  },
+  {
+    "term": "congruent",
+    "domain": "cognition",
+    "subcategory": "congruent trials",
+    "taskLike": true
+  },
+  {
+    "term": "congruent incongruent",
+    "domain": "cognition",
+    "subcategory": "stroop congruency",
+    "taskLike": true
+  },
+  {
+    "term": "conjunction",
+    "domain": "method-other",
+    "subcategory": "conjunction analysis",
+    "taskLike": false
+  },
+  {
+    "term": "connected",
+    "domain": "anatomy-reference",
+    "subcategory": "neural connections",
+    "taskLike": false
+  },
+  {
+    "term": "connections",
+    "domain": "anatomy-reference",
+    "subcategory": "neural connections",
+    "taskLike": false
+  },
+  {
+    "term": "connectivity",
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+  },
+  {
+    "term": "connectivity amygdala",
+    "domain": "anatomy-reference",
+    "subcategory": "amygdala connectivity",
+    "taskLike": false
+  },
+  {
+    "term": "connectivity analyses",
+    "domain": "method-other",
+    "subcategory": "connectivity analyses",
+    "taskLike": false
+  },
+  {
+    "term": "connectivity fc",
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+  },
+  {
+    "term": "connectivity networks",
+    "domain": "method-other",
+    "subcategory": "network connectivity",
+    "taskLike": false
+  },
+  {
+    "term": "connectivity patterns",
+    "domain": "method-other",
+    "subcategory": "connectivity patterns",
+    "taskLike": false
+  },
+  {
+    "term": "connectivity posterior",
+    "domain": "anatomy-reference",
+    "subcategory": "posterior connectivity",
+    "taskLike": false
+  },
+  {
+    "term": "conscious",
+    "domain": "consciousness",
+    "subcategory": "conscious perception",
+    "taskLike": true
+  },
+  {
+    "term": "consciousness",
+    "domain": "consciousness",
+    "subcategory": "conscious awareness",
+    "taskLike": true
+  },
+  {
+    "term": "consequences",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "considering",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "consisted",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "consistency",
+    "domain": "method-other",
+    "subcategory": "measurement consistency",
+    "taskLike": false
+  },
+  {
+    "term": "consistently",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "consolidation",
+    "domain": "cognition",
+    "subcategory": "memory consolidation",
+    "taskLike": true
+  },
+  {
+    "term": "construct",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "construction",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "containing",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "content",
+    "domain": "cognition",
+    "subcategory": "representational content",
+    "taskLike": true
+  },
+  {
+    "term": "context",
+    "domain": "cognition",
+    "subcategory": "contextual processing",
+    "taskLike": true
+  },
+  {
+    "term": "contexts",
+    "domain": "cognition",
+    "subcategory": "contextual processing",
+    "taskLike": true
+  },
+  {
+    "term": "contextual",
+    "domain": "cognition",
+    "subcategory": "contextual modulation",
+    "taskLike": true
+  },
+  {
+    "term": "continuous",
+    "domain": "method-other",
+    "subcategory": "continuous measures",
+    "taskLike": false
+  },
+  {
+    "term": "contralateral",
+    "domain": "anatomy-reference",
+    "subcategory": "contralateral side",
+    "taskLike": false
+  },
+  {
+    "term": "contrast",
+    "domain": "method-other",
+    "subcategory": "statistical contrast",
+    "taskLike": false
+  },
+  {
+    "term": "contrasted",
+    "domain": "method-other",
+    "subcategory": "statistical contrast",
+    "taskLike": false
+  },
+  {
+    "term": "contrasts",
+    "domain": "method-other",
+    "subcategory": "statistical contrasts",
+    "taskLike": false
+  },
+  {
+    "term": "contribute",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "contributed",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "contributes",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "contribution",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "contributions",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "control",
+    "domain": "cognition",
+    "subcategory": "cognitive control",
+    "taskLike": true
+  },
+  {
+    "term": "control conditions",
+    "domain": "method-other",
+    "subcategory": "baseline conditions",
+    "taskLike": false
+  },
+  {
+    "term": "control group",
+    "domain": "method-other",
+    "subcategory": "comparison group",
+    "taskLike": false
+  },
+  {
+    "term": "control groups",
+    "domain": "method-other",
+    "subcategory": "comparison groups",
+    "taskLike": false
+  },
+  {
+    "term": "control network",
+    "domain": "anatomy-reference",
+    "subcategory": "frontoparietal network",
+    "taskLike": false
+  },
+  {
+    "term": "control processes",
+    "domain": "cognition",
+    "subcategory": "executive control",
+    "taskLike": true
+  },
+  {
+    "term": "control task",
+    "domain": "method-other",
+    "subcategory": "baseline task",
+    "taskLike": false
+  },
+  {
+    "term": "controlled",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "controlling",
+    "domain": "method-other",
+    "subcategory": "covariate control",
+    "taskLike": false
+  },
+  {
+    "term": "controls",
+    "domain": "method-other",
+    "subcategory": "control group",
+    "taskLike": false
+  },
+  {
+    "term": "conventional",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "conversely",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "conveyed",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "coordinates",
+    "domain": "method-other",
+    "subcategory": "mni coordinates",
+    "taskLike": false
+  },
+  {
+    "term": "coordination",
+    "domain": "action-motor",
+    "subcategory": "motor coordination",
+    "taskLike": true
+  },
+  {
+    "term": "core",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "corpus",
+    "domain": "anatomy-reference",
+    "subcategory": "corpus callosum",
+    "taskLike": false
+  },
+  {
+    "term": "corpus callosum",
+    "domain": "anatomy-reference",
+    "subcategory": "interhemispheric commissure",
+    "taskLike": false
+  },
+  {
+    "term": "correct",
+    "domain": "cognition",
+    "subcategory": "response accuracy",
+    "taskLike": true
+  },
+  {
+    "term": "corrected",
+    "domain": "method-other",
+    "subcategory": "statistical correction",
+    "taskLike": false
+  },
+  {
+    "term": "correction",
+    "domain": "method-other",
+    "subcategory": "statistical correction",
+    "taskLike": false
+  },
+  {
+    "term": "correctly",
+    "domain": "cognition",
+    "subcategory": "response accuracy",
+    "taskLike": true
+  },
+  {
+    "term": "correlated",
+    "domain": "method-other",
+    "subcategory": "statistical correlation",
+    "taskLike": false
+  },
+  {
+    "term": "correlated positively",
+    "domain": "method-other",
+    "subcategory": "positive correlation",
+    "taskLike": false
+  },
+  {
+    "term": "correlates",
+    "domain": "method-other",
+    "subcategory": "statistical correlation",
+    "taskLike": false
+  },
+  {
+    "term": "correlation",
+    "domain": "method-other",
+    "subcategory": "statistical correlation",
+    "taskLike": false
+  },
+  {
+    "term": "correlations",
+    "domain": "method-other",
+    "subcategory": "statistical correlations",
+    "taskLike": false
+  },
+  {
+    "term": "correspond",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "corresponded",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "correspondence",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "corresponding",
+    "domain": "method-other",
+    "subcategory": "report phrasing",
+    "taskLike": false
+  },
+  {
+    "term": "cortex acc",
+    "domain": "anatomy-reference",
+    "subcategory": "anterior cingulate",
+    "taskLike": false
+  },
+  {
+    "term": "cortex amygdala",
+    "domain": "anatomy-reference",
+    "subcategory": "amygdala",
+    "taskLike": false
+  },
+  {
+    "term": "cortex anterior",
+    "domain": "anatomy-reference",
+    "subcategory": "anterior regions",
+    "taskLike": false
+  },
+  {
+    "term": "cortex ba",
+    "domain": "anatomy-reference",
+    "subcategory": "brodmann areas",
+    "taskLike": false
+  },
+  {
+    "term": "cortex cerebellum",
+    "domain": "anatomy-reference",
+    "subcategory": "cerebellum",
+    "taskLike": false
+  },
+  {
+    "term": "cortex dlpfc",
+    "domain": "anatomy-reference",
+    "subcategory": "dorsolateral prefrontal",
+    "taskLike": false
+  },
+  {
+    "term": "cortex dorsolateral",
+    "domain": "anatomy-reference",
+    "subcategory": "dorsolateral prefrontal",
+    "taskLike": false
+  },
+  {
+    "term": "cortex hippocampus",
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+  },
+  {
+    "term": "cortex inferior",
+    "domain": "anatomy-reference",
+    "subcategory": "inferior frontal",
+    "taskLike": false
+  },
+  {
+    "term": "cortex insula",
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+  },
+  {
+    "term": "cortex m1",
+    "domain": "anatomy-reference",
+    "subcategory": "primary motor",
+    "taskLike": false
+  },
+  {
+    "term": "cortex medial",
+    "domain": "anatomy-reference",
+    "subcategory": "medial prefrontal",
+    "taskLike": false
+  },
+  {
+    "term": "cortex mpfc",
+    "domain": "anatomy-reference",
+    "subcategory": "medial prefrontal",
+    "taskLike": false
+  },
+  {
+    "term": "cortex ofc",
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal",
+    "taskLike": false
+  },
+  {
+    "term": "cortex parietal",
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "cortex pcc",
+    "domain": "anatomy-reference",
+    "subcategory": "posterior cingulate",
+    "taskLike": false
+  },
+  {
+    "term": "cortex pfc",
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+  },
+  {
+    "term": "cortex posterior",
+    "domain": "anatomy-reference",
+    "subcategory": "posterior regions",
+    "taskLike": false
+  },
+  {
+    "term": "cortex ppc",
+    "domain": "anatomy-reference",
+    "subcategory": "posterior parietal",
+    "taskLike": false
+  },
+  {
+    "term": "cortex precuneus",
+    "domain": "anatomy-reference",
+    "subcategory": "precuneus",
+    "taskLike": false
+  },
+  {
+    "term": "cortex supplementary",
+    "domain": "anatomy-reference",
+    "subcategory": "supplementary motor",
+    "taskLike": false
+  },
+  {
+    "term": "cortex thalamus",
+    "domain": "anatomy-reference",
+    "subcategory": "thalamus",
+    "taskLike": false
+  },
+  {
+    "term": "cortex ventral",
+    "domain": "anatomy-reference",
+    "subcategory": "ventral regions",
+    "taskLike": false
+  },
+  {
+    "term": "cortex vmpfc",
+    "domain": "anatomy-reference",
+    "subcategory": "ventromedial prefrontal",
+    "taskLike": false
+  },
+  {
+    "term": "cortical",
+    "domain": "anatomy-reference",
+    "subcategory": "cortical tissue",
+    "taskLike": false
+  }
+]

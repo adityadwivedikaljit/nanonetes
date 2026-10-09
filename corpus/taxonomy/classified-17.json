@@ -1,0 +1,722 @@
+[
+ {
+  "term": "representations",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "represented",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "representing",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "required",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "requires",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "requiring",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "research",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "residual",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "resolution",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "resonance",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "resources",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "respectively",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "responded",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "responding",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "response",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "response inhibition",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "response selection",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "response times",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "responses",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "responsible",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "responsive",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "responsiveness",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rest",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "resting",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "resting state",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "result",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "resulted",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "resulting",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "retention",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "retrieval",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "retrieved",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "retrosplenial",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "retrosplenial cortex",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reveal",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reversal",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reverse",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reward",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reward anticipation",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rewarding",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rewards",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rhythm",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rich",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "risk",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "risk taking",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "risky",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "robust",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "roi",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rois",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "role",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "roles",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rostral",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rostral anterior",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rotation",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rs",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rsfc",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rt",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rule",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rules",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "run",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "runs",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "s1",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "saccade",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "saccades",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sad",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "salience",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "salience network",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "salient",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sample",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "samples",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sampling",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scale",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scales",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scalp",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scan",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scanned",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scanner",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scanning",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scans",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scene",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scenes",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "schizophrenia",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "schizophrenic",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sclerosis",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "score",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "scores",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sd",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "search",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "second",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "secondary",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "secondary somatosensory",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "seed",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "seeking",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "seen",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "segregation",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "select",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "selection",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "selective",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "selective attention",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "selectively",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "selectivity",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "self",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "self referential",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "self reported",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "semantic",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "semantic memory",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "semantically",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "semantics",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensation",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensations",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sense",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensitive",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensitivity",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensorimotor",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensorimotor cortex",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensorimotor network",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensory",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sensory motor",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sentence",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sentence comprehension",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "sentences",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ }
+]

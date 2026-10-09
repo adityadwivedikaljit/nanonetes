@@ -1,0 +1,722 @@
+[
+  {
+    "term": "cortical involved",
+    "domain": "anatomy-reference",
+    "subcategory": "cortical involvement",
+    "taskLike": false
+  },
+  {
+    "term": "cortical networks",
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+  },
+  {
+    "term": "cortical subcortical",
+    "domain": "anatomy-reference",
+    "subcategory": "cortex subcortex",
+    "taskLike": false
+  },
+  {
+    "term": "cortical thickness",
+    "domain": "anatomy-reference",
+    "subcategory": "cortical thickness",
+    "taskLike": false
+  },
+  {
+    "term": "cortices",
+    "domain": "anatomy-reference",
+    "subcategory": "cerebral cortices",
+    "taskLike": false
+  },
+  {
+    "term": "cortico",
+    "domain": "anatomy-reference",
+    "subcategory": "cortical connections",
+    "taskLike": false
+  },
+  {
+    "term": "cost",
+    "domain": "cognition",
+    "subcategory": "decision cost",
+    "taskLike": true
+  },
+  {
+    "term": "costs",
+    "domain": "cognition",
+    "subcategory": "performance costs",
+    "taskLike": true
+  },
+  {
+    "term": "coupled",
+    "domain": "method-other",
+    "subcategory": "functional coupling",
+    "taskLike": false
+  },
+  {
+    "term": "coupling",
+    "domain": "method-other",
+    "subcategory": "functional coupling",
+    "taskLike": false
+  },
+  {
+    "term": "course",
+    "domain": "method-other",
+    "subcategory": "time course",
+    "taskLike": false
+  },
+  {
+    "term": "courses",
+    "domain": "method-other",
+    "subcategory": "time courses",
+    "taskLike": false
+  },
+  {
+    "term": "covariance",
+    "domain": "method-other",
+    "subcategory": "statistical covariance",
+    "taskLike": false
+  },
+  {
+    "term": "covaried",
+    "domain": "method-other",
+    "subcategory": "statistical covariate",
+    "taskLike": false
+  },
+  {
+    "term": "covert",
+    "domain": "cognition",
+    "subcategory": "covert attention",
+    "taskLike": true
+  },
+  {
+    "term": "craving",
+    "domain": "drug-pharmacology",
+    "subcategory": "drug craving",
+    "taskLike": true
+  },
+  {
+    "term": "created",
+    "domain": "method-other",
+    "subcategory": "stimulus creation",
+    "taskLike": false
+  },
+  {
+    "term": "criteria",
+    "domain": "method-other",
+    "subcategory": "diagnostic criteria",
+    "taskLike": false
+  },
+  {
+    "term": "critical",
+    "domain": "method-other",
+    "subcategory": "generic qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "cross",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "cross modal",
+    "domain": "perception",
+    "subcategory": "cross-modal integration",
+    "taskLike": true
+  },
+  {
+    "term": "crossover",
+    "domain": "method-other",
+    "subcategory": "crossover design",
+    "taskLike": false
+  },
+  {
+    "term": "crucial",
+    "domain": "method-other",
+    "subcategory": "generic qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "crus",
+    "domain": "anatomy-reference",
+    "subcategory": "cerebellar crus",
+    "taskLike": false
+  },
+  {
+    "term": "cue",
+    "domain": "cognition",
+    "subcategory": "task cue",
+    "taskLike": true
+  },
+  {
+    "term": "cued",
+    "domain": "cognition",
+    "subcategory": "cued recall",
+    "taskLike": true
+  },
+  {
+    "term": "cues",
+    "domain": "cognition",
+    "subcategory": "task cues",
+    "taskLike": true
+  },
+  {
+    "term": "cuneus",
+    "domain": "anatomy-reference",
+    "subcategory": "occipital cortex",
+    "taskLike": false
+  },
+  {
+    "term": "current",
+    "domain": "method-other",
+    "subcategory": "generic qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "dacc",
+    "domain": "anatomy-reference",
+    "subcategory": "dorsal ACC",
+    "taskLike": false
+  },
+  {
+    "term": "daily",
+    "domain": "method-other",
+    "subcategory": "daily living",
+    "taskLike": false
+  },
+  {
+    "term": "damage",
+    "domain": "anatomy-reference",
+    "subcategory": "brain damage",
+    "taskLike": false
+  },
+  {
+    "term": "dataset",
+    "domain": "method-other",
+    "subcategory": "data resource",
+    "taskLike": false
+  },
+  {
+    "term": "datasets",
+    "domain": "method-other",
+    "subcategory": "data resources",
+    "taskLike": false
+  },
+  {
+    "term": "day",
+    "domain": "method-other",
+    "subcategory": "temporal reference",
+    "taskLike": false
+  },
+  {
+    "term": "days",
+    "domain": "method-other",
+    "subcategory": "temporal reference",
+    "taskLike": false
+  },
+  {
+    "term": "deactivated",
+    "domain": "method-other",
+    "subcategory": "signal deactivation",
+    "taskLike": false
+  },
+  {
+    "term": "deactivation",
+    "domain": "method-other",
+    "subcategory": "signal deactivation",
+    "taskLike": false
+  },
+  {
+    "term": "deactivations",
+    "domain": "method-other",
+    "subcategory": "signal deactivations",
+    "taskLike": false
+  },
+  {
+    "term": "decision",
+    "domain": "cognition",
+    "subcategory": "decision making",
+    "taskLike": true
+  },
+  {
+    "term": "decision making",
+    "domain": "cognition",
+    "subcategory": "decision making",
+    "taskLike": true
+  },
+  {
+    "term": "decision task",
+    "domain": "cognition",
+    "subcategory": "decision making",
+    "taskLike": true
+  },
+  {
+    "term": "decisions",
+    "domain": "cognition",
+    "subcategory": "decision making",
+    "taskLike": true
+  },
+  {
+    "term": "decline",
+    "domain": "cognition",
+    "subcategory": "cognitive decline",
+    "taskLike": false
+  },
+  {
+    "term": "declines",
+    "domain": "cognition",
+    "subcategory": "cognitive decline",
+    "taskLike": false
+  },
+  {
+    "term": "decoding",
+    "domain": "method-other",
+    "subcategory": "mvpa decoding",
+    "taskLike": false
+  },
+  {
+    "term": "decreases",
+    "domain": "method-other",
+    "subcategory": "signal decrease",
+    "taskLike": false
+  },
+  {
+    "term": "decreasing",
+    "domain": "method-other",
+    "subcategory": "signal decrease",
+    "taskLike": false
+  },
+  {
+    "term": "deep",
+    "domain": "anatomy-reference",
+    "subcategory": "deep structures",
+    "taskLike": false
+  },
+  {
+    "term": "default",
+    "domain": "cognition",
+    "subcategory": "default mode network",
+    "taskLike": false
+  },
+  {
+    "term": "default mode",
+    "domain": "cognition",
+    "subcategory": "default mode network",
+    "taskLike": false
+  },
+  {
+    "term": "default network",
+    "domain": "cognition",
+    "subcategory": "default mode network",
+    "taskLike": false
+  },
+  {
+    "term": "deficit",
+    "domain": "cognition",
+    "subcategory": "cognitive deficit",
+    "taskLike": false
+  },
+  {
+    "term": "deficit hyperactivity",
+    "domain": "cognition",
+    "subcategory": "attention deficit",
+    "taskLike": false
+  },
+  {
+    "term": "deficits",
+    "domain": "cognition",
+    "subcategory": "cognitive deficits",
+    "taskLike": false
+  },
+  {
+    "term": "define",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "defined",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "degree",
+    "domain": "method-other",
+    "subcategory": "connectivity degree",
+    "taskLike": false
+  },
+  {
+    "term": "degrees",
+    "domain": "method-other",
+    "subcategory": "visual angle units",
+    "taskLike": false
+  },
+  {
+    "term": "delay",
+    "domain": "cognition",
+    "subcategory": "delay discounting",
+    "taskLike": true
+  },
+  {
+    "term": "delayed",
+    "domain": "cognition",
+    "subcategory": "delayed response",
+    "taskLike": true
+  },
+  {
+    "term": "delivered",
+    "domain": "method-other",
+    "subcategory": "stimulus delivery",
+    "taskLike": false
+  },
+  {
+    "term": "demand",
+    "domain": "cognition",
+    "subcategory": "cognitive demand",
+    "taskLike": true
+  },
+  {
+    "term": "demanding",
+    "domain": "cognition",
+    "subcategory": "cognitive demand",
+    "taskLike": true
+  },
+  {
+    "term": "demands",
+    "domain": "cognition",
+    "subcategory": "cognitive demands",
+    "taskLike": true
+  },
+  {
+    "term": "dementia",
+    "domain": "cognition",
+    "subcategory": "neurodegenerative dementia",
+    "taskLike": false
+  },
+  {
+    "term": "demonstrate",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "demonstrated",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "density",
+    "domain": "anatomy-reference",
+    "subcategory": "gray matter density",
+    "taskLike": false
+  },
+  {
+    "term": "depend",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "depended",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "dependence",
+    "domain": "drug-pharmacology",
+    "subcategory": "substance dependence",
+    "taskLike": false
+  },
+  {
+    "term": "depending",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "depends",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "depressed",
+    "domain": "emotion",
+    "subcategory": "depressed mood",
+    "taskLike": false
+  },
+  {
+    "term": "depression",
+    "domain": "emotion",
+    "subcategory": "depression",
+    "taskLike": false
+  },
+  {
+    "term": "depressive",
+    "domain": "emotion",
+    "subcategory": "depressive symptoms",
+    "taskLike": false
+  },
+  {
+    "term": "depressive disorder",
+    "domain": "emotion",
+    "subcategory": "major depression",
+    "taskLike": false
+  },
+  {
+    "term": "deprivation",
+    "domain": "consciousness",
+    "subcategory": "sleep deprivation",
+    "taskLike": false
+  },
+  {
+    "term": "depth",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "derived",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "described",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "describing",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "design",
+    "domain": "method-other",
+    "subcategory": "experimental design",
+    "taskLike": false
+  },
+  {
+    "term": "designed",
+    "domain": "method-other",
+    "subcategory": "experimental design",
+    "taskLike": false
+  },
+  {
+    "term": "despite",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "detailed",
+    "domain": "method-other",
+    "subcategory": "generic qualifier",
+    "taskLike": false
+  },
+  {
+    "term": "details",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "detect",
+    "domain": "perception",
+    "subcategory": "signal detection",
+    "taskLike": true
+  },
+  {
+    "term": "detected",
+    "domain": "perception",
+    "subcategory": "stimulus detection",
+    "taskLike": true
+  },
+  {
+    "term": "detection",
+    "domain": "perception",
+    "subcategory": "signal detection",
+    "taskLike": true
+  },
+  {
+    "term": "determine",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "determined",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "developed",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "development",
+    "domain": "cognition",
+    "subcategory": "lifespan development",
+    "taskLike": false
+  },
+  {
+    "term": "developmental",
+    "domain": "cognition",
+    "subcategory": "developmental maturation",
+    "taskLike": false
+  },
+  {
+    "term": "diagnosis",
+    "domain": "method-other",
+    "subcategory": "clinical diagnosis",
+    "taskLike": false
+  },
+  {
+    "term": "did",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "differ",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "differed",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "difference",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "differential",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "differentially",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "differentiate",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "differentiation",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "differently",
+    "domain": "method-other",
+    "subcategory": "group comparison",
+    "taskLike": false
+  },
+  {
+    "term": "difficult",
+    "domain": "cognition",
+    "subcategory": "task difficulty",
+    "taskLike": true
+  },
+  {
+    "term": "difficulties",
+    "domain": "cognition",
+    "subcategory": "cognitive difficulties",
+    "taskLike": false
+  },
+  {
+    "term": "difficulty",
+    "domain": "cognition",
+    "subcategory": "task difficulty",
+    "taskLike": true
+  },
+  {
+    "term": "digit",
+    "domain": "cognition",
+    "subcategory": "digit span",
+    "taskLike": true
+  },
+  {
+    "term": "dimension",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "dimensional",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "dimensions",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "diminished",
+    "domain": "method-other",
+    "subcategory": "reduced function",
+    "taskLike": false
+  },
+  {
+    "term": "direct",
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+  },
+  {
+    "term": "directed",
+    "domain": "cognition",
+    "subcategory": "goal-directed control",
+    "taskLike": true
+  },
+  {
+    "term": "direction",
+    "domain": "perception",
+    "subcategory": "motion direction",
+    "taskLike": true
+  },
+  {
+    "term": "directions",
+    "domain": "perception",
+    "subcategory": "motion directions",
+    "taskLike": true
+  },
+  {
+    "term": "directly",
+    "domain": "method-other",
+    "subcategory": "paper boilerplate",
+    "taskLike": false
+  },
+  {
+    "term": "disability",
+    "domain": "method-other",
+    "subcategory": "clinical disability",
+    "taskLike": false
+  }
+]

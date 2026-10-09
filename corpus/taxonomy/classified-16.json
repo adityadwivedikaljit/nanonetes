@@ -1,0 +1,722 @@
+[
+ {
+  "term": "psychological",
+  "domain": "cognition",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "psychopathology",
+  "domain": "method-other",
+  "subcategory": "clinical",
+  "taskLike": false
+ },
+ {
+  "term": "psychophysical",
+  "domain": "method-other",
+  "subcategory": "psychophysics",
+  "taskLike": false
+ },
+ {
+  "term": "psychophysiological",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "psychophysiological interaction",
+  "domain": "method-other",
+  "subcategory": "PPI analysis",
+  "taskLike": false
+ },
+ {
+  "term": "psychotic",
+  "domain": "method-other",
+  "subcategory": "clinical",
+  "taskLike": false
+ },
+ {
+  "term": "ptsd",
+  "domain": "emotion",
+  "subcategory": "trauma/stress",
+  "taskLike": false
+ },
+ {
+  "term": "published",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "punishment",
+  "domain": "emotion",
+  "subcategory": "punishment",
+  "taskLike": true
+ },
+ {
+  "term": "pure",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "putamen",
+  "domain": "anatomy-reference",
+  "subcategory": "putamen",
+  "taskLike": false
+ },
+ {
+  "term": "putative",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "quality",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "quantitative",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "question",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "questions",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "random",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "range",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "ranging",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rapid",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rapidly",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rare",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rarely",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rate",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rated",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rates",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rating",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "ratings",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "ratio",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rationale",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reach",
+  "domain": "action-motor",
+  "subcategory": "reaching",
+  "taskLike": true
+ },
+ {
+  "term": "reaching",
+  "domain": "action-motor",
+  "subcategory": "reaching",
+  "taskLike": true
+ },
+ {
+  "term": "reaction",
+  "domain": "action-motor",
+  "subcategory": "reaction",
+  "taskLike": true
+ },
+ {
+  "term": "reaction time",
+  "domain": "action-motor",
+  "subcategory": "reaction time",
+  "taskLike": true
+ },
+ {
+  "term": "reaction times",
+  "domain": "action-motor",
+  "subcategory": "reaction time",
+  "taskLike": true
+ },
+ {
+  "term": "reactions",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reactivity",
+  "domain": "emotion",
+  "subcategory": "affective reactivity",
+  "taskLike": false
+ },
+ {
+  "term": "read",
+  "domain": "language",
+  "subcategory": "reading",
+  "taskLike": true
+ },
+ {
+  "term": "readers",
+  "domain": "language",
+  "subcategory": "reading",
+  "taskLike": false
+ },
+ {
+  "term": "reading",
+  "domain": "language",
+  "subcategory": "reading",
+  "taskLike": true
+ },
+ {
+  "term": "real",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "real time",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "real world",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reality",
+  "domain": "cognition",
+  "subcategory": "reality",
+  "taskLike": false
+ },
+ {
+  "term": "reappraisal",
+  "domain": "emotion",
+  "subcategory": "reappraisal",
+  "taskLike": true
+ },
+ {
+  "term": "reasoning",
+  "domain": "cognition",
+  "subcategory": "reasoning",
+  "taskLike": true
+ },
+ {
+  "term": "recall",
+  "domain": "cognition",
+  "subcategory": "recall",
+  "taskLike": true
+ },
+ {
+  "term": "received",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "receiving",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "recently",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "receptor",
+  "domain": "anatomy-reference",
+  "subcategory": "receptors",
+  "taskLike": false
+ },
+ {
+  "term": "recognition",
+  "domain": "cognition",
+  "subcategory": "recognition",
+  "taskLike": true
+ },
+ {
+  "term": "recognition memory",
+  "domain": "cognition",
+  "subcategory": "recognition memory",
+  "taskLike": true
+ },
+ {
+  "term": "recognition task",
+  "domain": "cognition",
+  "subcategory": "recognition",
+  "taskLike": true
+ },
+ {
+  "term": "recognize",
+  "domain": "cognition",
+  "subcategory": "recognition",
+  "taskLike": true
+ },
+ {
+  "term": "recognized",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "recollection",
+  "domain": "cognition",
+  "subcategory": "recollection",
+  "taskLike": true
+ },
+ {
+  "term": "recorded",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "recordings",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "recovery",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "recruit",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "recruited",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "recruitment",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reduce",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reducing",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reduction",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reductions",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reference",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "referential",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reflect",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reflected",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reflecting",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reflects",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regard",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regarding",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regardless",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regional",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regional cerebral",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regional homogeneity",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regular",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regulate",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regulating",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regulation",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "regulatory",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rehabilitation",
+  "domain": "action-motor",
+  "subcategory": "rehabilitation",
+  "taskLike": false
+ },
+ {
+  "term": "rehearsal",
+  "domain": "cognition",
+  "subcategory": "rehearsal (working memory)",
+  "taskLike": true
+ },
+ {
+  "term": "reho",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reinforcement",
+  "domain": "emotion",
+  "subcategory": "reinforcement",
+  "taskLike": true
+ },
+ {
+  "term": "reinforcement learning",
+  "domain": "cognition",
+  "subcategory": "reinforcement learning",
+  "taskLike": true
+ },
+ {
+  "term": "relate",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "relation",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "relational",
+  "domain": "cognition",
+  "subcategory": "relational reasoning",
+  "taskLike": true
+ },
+ {
+  "term": "relations",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "relationship",
+  "domain": "social",
+  "subcategory": "relationships",
+  "taskLike": false
+ },
+ {
+  "term": "relationships",
+  "domain": "social",
+  "subcategory": "relationships",
+  "taskLike": false
+ },
+ {
+  "term": "relatively",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "relevance",
+  "domain": "cognition",
+  "subcategory": "attention: relevance",
+  "taskLike": false
+ },
+ {
+  "term": "relevant",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reliability",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reliance",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "relies",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "rely",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "remain",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "remain unclear",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "remember",
+  "domain": "cognition",
+  "subcategory": "memory",
+  "taskLike": true
+ },
+ {
+  "term": "remembered",
+  "domain": "cognition",
+  "subcategory": "memory",
+  "taskLike": true
+ },
+ {
+  "term": "remembering",
+  "domain": "cognition",
+  "subcategory": "memory",
+  "taskLike": true
+ },
+ {
+  "term": "reorganization",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "repeat",
+  "domain": "cognition",
+  "subcategory": "repetition",
+  "taskLike": true
+ },
+ {
+  "term": "repeated",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "repeatedly",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "repetition",
+  "domain": "cognition",
+  "subcategory": "repetition",
+  "taskLike": true
+ },
+ {
+  "term": "repetition suppression",
+  "domain": "perception",
+  "subcategory": "repetition suppression",
+  "taskLike": true
+ },
+ {
+  "term": "repetitive",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "replicate",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "report",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reported",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "reports",
+  "domain": "method-other",
+  "subcategory": "",
+  "taskLike": false
+ },
+ {
+  "term": "representation",
+  "domain": "cognition",
+  "subcategory": "representation",
+  "taskLike": false
+ },
+ {
+  "term": "representational",
+  "domain": "cognition",
+  "subcategory": "representation",
+  "taskLike": false
+ }
+]

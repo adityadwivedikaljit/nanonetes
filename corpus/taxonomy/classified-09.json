@@ -1,0 +1,722 @@
+[
+ {
+  "term": "gyrus insula",
+  "domain": "anatomy-reference",
+  "subcategory": "insular cortex",
+  "taskLike": false
+ },
+ {
+  "term": "gyrus middle",
+  "domain": "anatomy-reference",
+  "subcategory": "unspecified gyrus",
+  "taskLike": false
+ },
+ {
+  "term": "gyrus posterior",
+  "domain": "anatomy-reference",
+  "subcategory": "unspecified gyrus",
+  "taskLike": false
+ },
+ {
+  "term": "gyrus precuneus",
+  "domain": "anatomy-reference",
+  "subcategory": "precuneus",
+  "taskLike": false
+ },
+ {
+  "term": "gyrus stg",
+  "domain": "anatomy-reference",
+  "subcategory": "superior temporal",
+  "taskLike": false
+ },
+ {
+  "term": "gyrus superior",
+  "domain": "anatomy-reference",
+  "subcategory": "unspecified gyrus",
+  "taskLike": false
+ },
+ {
+  "term": "half",
+  "domain": "method-other",
+  "subcategory": "quantifier term",
+  "taskLike": false
+ },
+ {
+  "term": "hand",
+  "domain": "action-motor",
+  "subcategory": "hand movement",
+  "taskLike": true
+ },
+ {
+  "term": "hand movements",
+  "domain": "action-motor",
+  "subcategory": "manual motor control",
+  "taskLike": true
+ },
+ {
+  "term": "handed",
+  "domain": "action-motor",
+  "subcategory": "hand preference",
+  "taskLike": true
+ },
+ {
+  "term": "handedness",
+  "domain": "action-motor",
+  "subcategory": "hand preference",
+  "taskLike": true
+ },
+ {
+  "term": "hands",
+  "domain": "action-motor",
+  "subcategory": "hand use",
+  "taskLike": true
+ },
+ {
+  "term": "happy",
+  "domain": "emotion",
+  "subcategory": "positive affect",
+  "taskLike": true
+ },
+ {
+  "term": "happy faces",
+  "domain": "emotion",
+  "subcategory": "facial affect",
+  "taskLike": true
+ },
+ {
+  "term": "hc",
+  "domain": "method-other",
+  "subcategory": "healthy controls",
+  "taskLike": false
+ },
+ {
+  "term": "hcs",
+  "domain": "method-other",
+  "subcategory": "healthy controls",
+  "taskLike": false
+ },
+ {
+  "term": "head",
+  "domain": "method-other",
+  "subcategory": "head motion",
+  "taskLike": false
+ },
+ {
+  "term": "health",
+  "domain": "method-other",
+  "subcategory": "health status",
+  "taskLike": false
+ },
+ {
+  "term": "healthy",
+  "domain": "method-other",
+  "subcategory": "sample descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "healthy adults",
+  "domain": "method-other",
+  "subcategory": "healthy adults",
+  "taskLike": false
+ },
+ {
+  "term": "healthy control",
+  "domain": "method-other",
+  "subcategory": "control group",
+  "taskLike": false
+ },
+ {
+  "term": "healthy controls",
+  "domain": "method-other",
+  "subcategory": "control group",
+  "taskLike": false
+ },
+ {
+  "term": "healthy male",
+  "domain": "method-other",
+  "subcategory": "male sample",
+  "taskLike": false
+ },
+ {
+  "term": "healthy volunteers",
+  "domain": "method-other",
+  "subcategory": "control group",
+  "taskLike": false
+ },
+ {
+  "term": "heard",
+  "domain": "perception",
+  "subcategory": "auditory perception",
+  "taskLike": true
+ },
+ {
+  "term": "hearing",
+  "domain": "perception",
+  "subcategory": "auditory processing",
+  "taskLike": true
+ },
+ {
+  "term": "heart",
+  "domain": "interoception",
+  "subcategory": "cardiac interoception",
+  "taskLike": true
+ },
+ {
+  "term": "heart rate",
+  "domain": "interoception",
+  "subcategory": "autonomic arousal",
+  "taskLike": true
+ },
+ {
+  "term": "heightened",
+  "domain": "method-other",
+  "subcategory": "intensity descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "hemisphere",
+  "domain": "anatomy-reference",
+  "subcategory": "brain hemisphere",
+  "taskLike": false
+ },
+ {
+  "term": "hemispheres",
+  "domain": "anatomy-reference",
+  "subcategory": "brain hemisphere",
+  "taskLike": false
+ },
+ {
+  "term": "hemispheric",
+  "domain": "anatomy-reference",
+  "subcategory": "hemispheric laterality",
+  "taskLike": false
+ },
+ {
+  "term": "hemodynamic",
+  "domain": "method-other",
+  "subcategory": "bold response",
+  "taskLike": false
+ },
+ {
+  "term": "hemodynamic response",
+  "domain": "method-other",
+  "subcategory": "bold response",
+  "taskLike": false
+ },
+ {
+  "term": "hemodynamic responses",
+  "domain": "method-other",
+  "subcategory": "bold response",
+  "taskLike": false
+ },
+ {
+  "term": "heschl",
+  "domain": "anatomy-reference",
+  "subcategory": "primary auditory cortex",
+  "taskLike": false
+ },
+ {
+  "term": "heschl gyrus",
+  "domain": "anatomy-reference",
+  "subcategory": "primary auditory cortex",
+  "taskLike": false
+ },
+ {
+  "term": "hierarchical",
+  "domain": "cognition",
+  "subcategory": "hierarchical processing",
+  "taskLike": true
+ },
+ {
+  "term": "hierarchy",
+  "domain": "cognition",
+  "subcategory": "hierarchical processing",
+  "taskLike": true
+ },
+ {
+  "term": "high",
+  "domain": "method-other",
+  "subcategory": "quantifier term",
+  "taskLike": false
+ },
+ {
+  "term": "high functioning",
+  "domain": "method-other",
+  "subcategory": "clinical severity",
+  "taskLike": false
+ },
+ {
+  "term": "high low",
+  "domain": "method-other",
+  "subcategory": "contrast descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "high risk",
+  "domain": "method-other",
+  "subcategory": "risk group",
+  "taskLike": false
+ },
+ {
+  "term": "higher",
+  "domain": "method-other",
+  "subcategory": "quantifier term",
+  "taskLike": false
+ },
+ {
+  "term": "higher level",
+  "domain": "cognition",
+  "subcategory": "higher-level processing",
+  "taskLike": true
+ },
+ {
+  "term": "higher order",
+  "domain": "cognition",
+  "subcategory": "higher-order cognition",
+  "taskLike": true
+ },
+ {
+  "term": "highest",
+  "domain": "method-other",
+  "subcategory": "quantifier term",
+  "taskLike": false
+ },
+ {
+  "term": "highlight",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "highlighted",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "highly",
+  "domain": "method-other",
+  "subcategory": "discourse adverb",
+  "taskLike": false
+ },
+ {
+  "term": "hippocampal",
+  "domain": "anatomy-reference",
+  "subcategory": "hippocampus",
+  "taskLike": false
+ },
+ {
+  "term": "hippocampus",
+  "domain": "anatomy-reference",
+  "subcategory": "hippocampus",
+  "taskLike": false
+ },
+ {
+  "term": "history",
+  "domain": "method-other",
+  "subcategory": "clinical history",
+  "taskLike": false
+ },
+ {
+  "term": "homogeneity",
+  "domain": "method-other",
+  "subcategory": "meta-analysis statistic",
+  "taskLike": false
+ },
+ {
+  "term": "hub",
+  "domain": "method-other",
+  "subcategory": "network hub",
+  "taskLike": false
+ },
+ {
+  "term": "hubs",
+  "domain": "method-other",
+  "subcategory": "network hub",
+  "taskLike": false
+ },
+ {
+  "term": "hum mapp",
+  "domain": "method-other",
+  "subcategory": "decoding artifact",
+  "taskLike": false
+ },
+ {
+  "term": "human",
+  "domain": "method-other",
+  "subcategory": "human sample",
+  "taskLike": false
+ },
+ {
+  "term": "humans",
+  "domain": "method-other",
+  "subcategory": "human sample",
+  "taskLike": false
+ },
+ {
+  "term": "hyperactivation",
+  "domain": "method-other",
+  "subcategory": "exaggerated activation",
+  "taskLike": false
+ },
+ {
+  "term": "hyperactivity",
+  "domain": "action-motor",
+  "subcategory": "hyperactive behavior",
+  "taskLike": true
+ },
+ {
+  "term": "hyperactivity disorder",
+  "domain": "cognition",
+  "subcategory": "attention disorder",
+  "taskLike": true
+ },
+ {
+  "term": "hypoactivation",
+  "domain": "method-other",
+  "subcategory": "reduced activation",
+  "taskLike": false
+ },
+ {
+  "term": "hypothalamus",
+  "domain": "anatomy-reference",
+  "subcategory": "hypothalamus",
+  "taskLike": false
+ },
+ {
+  "term": "hypotheses",
+  "domain": "method-other",
+  "subcategory": "scientific discourse",
+  "taskLike": false
+ },
+ {
+  "term": "hypothesized",
+  "domain": "method-other",
+  "subcategory": "scientific discourse",
+  "taskLike": false
+ },
+ {
+  "term": "hz",
+  "domain": "method-other",
+  "subcategory": "frequency unit",
+  "taskLike": false
+ },
+ {
+  "term": "ica",
+  "domain": "method-other",
+  "subcategory": "independent component analysis",
+  "taskLike": false
+ },
+ {
+  "term": "identical",
+  "domain": "method-other",
+  "subcategory": "discourse adjective",
+  "taskLike": false
+ },
+ {
+  "term": "identification",
+  "domain": "cognition",
+  "subcategory": "stimulus identification",
+  "taskLike": true
+ },
+ {
+  "term": "identified",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "identify",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "identity",
+  "domain": "social",
+  "subcategory": "face identity",
+  "taskLike": true
+ },
+ {
+  "term": "ifg",
+  "domain": "anatomy-reference",
+  "subcategory": "inferior frontal",
+  "taskLike": false
+ },
+ {
+  "term": "ii",
+  "domain": "method-other",
+  "subcategory": "roman numerals",
+  "taskLike": false
+ },
+ {
+  "term": "iii",
+  "domain": "method-other",
+  "subcategory": "roman numerals",
+  "taskLike": false
+ },
+ {
+  "term": "illness",
+  "domain": "method-other",
+  "subcategory": "clinical status",
+  "taskLike": false
+ },
+ {
+  "term": "illusion",
+  "domain": "perception",
+  "subcategory": "perceptual illusion",
+  "taskLike": true
+ },
+ {
+  "term": "image",
+  "domain": "perception",
+  "subcategory": "visual stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "imagery",
+  "domain": "cognition",
+  "subcategory": "mental imagery",
+  "taskLike": true
+ },
+ {
+  "term": "images",
+  "domain": "perception",
+  "subcategory": "visual stimuli",
+  "taskLike": true
+ },
+ {
+  "term": "imagine",
+  "domain": "cognition",
+  "subcategory": "mental imagery",
+  "taskLike": true
+ },
+ {
+  "term": "imagined",
+  "domain": "cognition",
+  "subcategory": "mental imagery",
+  "taskLike": true
+ },
+ {
+  "term": "imitation",
+  "domain": "social",
+  "subcategory": "imitative behavior",
+  "taskLike": true
+ },
+ {
+  "term": "immediate",
+  "domain": "method-other",
+  "subcategory": "temporal descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "immediately",
+  "domain": "method-other",
+  "subcategory": "discourse adverb",
+  "taskLike": false
+ },
+ {
+  "term": "impact",
+  "domain": "method-other",
+  "subcategory": "discourse term",
+  "taskLike": false
+ },
+ {
+  "term": "impaired",
+  "domain": "method-other",
+  "subcategory": "deficit descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "impairment",
+  "domain": "method-other",
+  "subcategory": "deficit descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "impairments",
+  "domain": "method-other",
+  "subcategory": "deficit descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "implicated",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "implications",
+  "domain": "method-other",
+  "subcategory": "discourse term",
+  "taskLike": false
+ },
+ {
+  "term": "implications understanding",
+  "domain": "method-other",
+  "subcategory": "discourse phrase",
+  "taskLike": false
+ },
+ {
+  "term": "implicit",
+  "domain": "cognition",
+  "subcategory": "implicit processing",
+  "taskLike": true
+ },
+ {
+  "term": "important",
+  "domain": "method-other",
+  "subcategory": "discourse adjective",
+  "taskLike": false
+ },
+ {
+  "term": "important role",
+  "domain": "method-other",
+  "subcategory": "discourse phrase",
+  "taskLike": false
+ },
+ {
+  "term": "importantly",
+  "domain": "method-other",
+  "subcategory": "discourse adverb",
+  "taskLike": false
+ },
+ {
+  "term": "improvement",
+  "domain": "method-other",
+  "subcategory": "outcome descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "improvements",
+  "domain": "method-other",
+  "subcategory": "outcome descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "impulsive",
+  "domain": "cognition",
+  "subcategory": "impulse control",
+  "taskLike": true
+ },
+ {
+  "term": "impulsivity",
+  "domain": "cognition",
+  "subcategory": "impulse control",
+  "taskLike": true
+ },
+ {
+  "term": "incentive",
+  "domain": "cognition",
+  "subcategory": "reward motivation",
+  "taskLike": true
+ },
+ {
+  "term": "incentive delay",
+  "domain": "cognition",
+  "subcategory": "monetary incentive delay",
+  "taskLike": true
+ },
+ {
+  "term": "incidental",
+  "domain": "method-other",
+  "subcategory": "task descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "include",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "included",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "includes",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "incongruent",
+  "domain": "cognition",
+  "subcategory": "conflict trials",
+  "taskLike": true
+ },
+ {
+  "term": "inconsistent",
+  "domain": "method-other",
+  "subcategory": "findings descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "incorrect",
+  "domain": "method-other",
+  "subcategory": "response accuracy",
+  "taskLike": false
+ },
+ {
+  "term": "increases",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "increasing",
+  "domain": "method-other",
+  "subcategory": "discourse term",
+  "taskLike": false
+ },
+ {
+  "term": "increasingly",
+  "domain": "method-other",
+  "subcategory": "discourse adverb",
+  "taskLike": false
+ },
+ {
+  "term": "independent",
+  "domain": "method-other",
+  "subcategory": "statistical descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "independent component",
+  "domain": "method-other",
+  "subcategory": "independent component analysis",
+  "taskLike": false
+ },
+ {
+  "term": "index",
+  "domain": "method-other",
+  "subcategory": "measure descriptor",
+  "taskLike": false
+ },
+ {
+  "term": "index finger",
+  "domain": "action-motor",
+  "subcategory": "finger tapping",
+  "taskLike": true
+ },
+ {
+  "term": "indicate",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "indicated",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ },
+ {
+  "term": "indicates",
+  "domain": "method-other",
+  "subcategory": "discourse verb",
+  "taskLike": false
+ }
+]
