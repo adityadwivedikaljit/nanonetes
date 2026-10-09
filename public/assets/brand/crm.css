@@ -747,3 +747,7 @@ td.col-location { white-space: nowrap; }
   border: 1px solid var(--rule); border-radius: 10px;
   background: var(--paper);
 }
+
+/* W4: gallery image rows — src · caption · upload · remove */
+.wnm-gallery-row { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 6px; align-items: center; }
+.wnm-gallery-row input { min-width: 0; }

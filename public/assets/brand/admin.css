@@ -194,3 +194,7 @@
   background: var(--paper);
 }
 @media (max-width: 980px) { .webnetes-grid { grid-template-columns: 1fr; } #wn-preview { height: 50vh; } }
+
+/* W4: gallery image rows — src · caption · upload · remove */
+.wn-gallery-row { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 6px; align-items: center; }
+.wn-gallery-row input { min-width: 0; }

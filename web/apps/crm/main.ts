@@ -1652,7 +1652,10 @@ function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): v
     const candidate = collect(); // the FIELDS are the truth — a preview of the
     if (!candidate) return;      // untouched draft would be decorative, not live
     try {
-      frame.srcdoc = wnApply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      const rendered = wnApply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      // relative assets (gallery images) must resolve against the SITE, not
+      // this page — a srcdoc iframe inherits the editor's origin otherwise
+      frame.srcdoc = rendered.replace(/<head>/i, `<head><base href="https://${slug}.nanonetes.com/">`);
       status("Preview in memory — not saved.");
     } catch (e) { status((e as Error).message, true); }
   };

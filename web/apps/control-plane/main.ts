@@ -1173,7 +1173,9 @@ type EmbedSpec = {
     try {
       const candidate = collectDraft();
       if (!candidate) return;
-      frame.srcdoc = applyStorefront(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      const rendered = applyStorefront(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      // relative assets resolve against the SITE, not the console (see crm drawer)
+      frame.srcdoc = rendered.replace(/<head>/i, `<head><base href="https://${slug}.nanonetes.com/">`);
       status("Preview updated in memory — not saved.", "ok");
     } catch (e) {
       status((e as Error).message, "error");
