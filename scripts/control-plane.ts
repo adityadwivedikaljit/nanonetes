@@ -20,7 +20,7 @@ import http from "node:http";
 import { readdirSync, existsSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, unlinkSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -28,6 +28,7 @@ import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan,
 import { discoverAdapter, extractStorefront, applyStorefront } from "../shared/webnetes.ts";
 import { webnetesStorefrontFromRaw } from "../shared/models/webnetes.ts";
 import { createDeployRunner } from "./deploy-runner.ts";
+import { galleryImagePath } from "./lib/control-plane-lib.ts";
 
 /** The shape every handler throws: bare { status, message } literals, preserved exactly. */
 interface HttpError {
@@ -119,6 +120,19 @@ const json = <T = Record<string, unknown>>(req: http.IncomingMessage): Promise<T
   let b = "";
   req.on("data", (c) => { b += c; if (b.length > 1_000_000) reject(new Error("body too large")); });
   req.on("end", () => { try { resolve((b ? JSON.parse(b) : {}) as T); } catch (e) { reject(e); } });
+  req.on("error", reject);
+});
+
+/** Raw bytes for the upload route — its own cap (JSON's 1 MB is for JSON routes). */
+const readRaw = (req: http.IncomingMessage, limitBytes = 8 * 1024 * 1024): Promise<Buffer> => new Promise((resolve, reject) => {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  req.on("data", (c: Buffer) => {
+    size += c.length;
+    if (size > limitBytes) { req.destroy(); reject({ status: 413, message: "Image too large (8 MB max)." }); return; }
+    chunks.push(c);
+  });
+  req.on("end", () => resolve(Buffer.concat(chunks)));
   req.on("error", reject);
 });
 
@@ -583,6 +597,26 @@ const server = http.createServer(async (req, res) => {
       await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} storefront content applied (control plane)`]);
       ship.request(); // W6: the save ships live — detached, coalesced, never blocks the save
       return send(res, 200, { ok: true, slug, html: out, deploying: true });
+    }
+
+    // W4 slice 2: gallery image upload — raw bytes in, a validated file in the
+    // site's assets/gallery/ out, committed and shipped like every mutation.
+    if (req.method === "POST" && url.pathname.startsWith("/api/webnetes/") && url.pathname.endsWith("/gallery-image")) {
+      const slug = url.pathname.split("/")[3]!;
+      if (!existsSync(join(root, "aside", slug, "index.html"))) throw { status: 404, message: "Unknown slug." };
+      const bytes = await readRaw(req);
+      if (bytes.length === 0) throw { status: 400, message: "Empty body — send the image bytes raw." };
+      const name = url.searchParams.get("name") || "photo";
+      const dir = join(root, "aside", slug, "assets", "gallery");
+      const existing = existsSync(dir) ? readdirSync(dir).map((f) => `assets/gallery/${f}`) : [];
+      const rel = galleryImagePath(name, bytes, existing);
+      if (!rel) throw { status: 415, message: "Not an image we ship — jpg, png or webp only (checked by magic bytes, not the filename)." };
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(root, "aside", slug, rel), bytes);
+      await run("git", ["add", `aside/${slug}/assets/gallery`]);
+      await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} gallery image ${rel.split("/").pop()} (uploaded)`]);
+      ship.request();
+      return send(res, 200, { ok: true, path: rel, deploying: true });
     }
 
     if (req.method === "POST" && url.pathname === "/api/webnetes/clone") {

@@ -910,3 +910,42 @@ export function syncEmbedRuntime(html: string, runtimeSource: string): string {
   }
   return existing ? html.replace(rx, "") : html;
 }
+
+// ---- W4: gallery image uploads (brief 016 — "Option for me to upload") -----
+//
+// Policy only: kind-by-magic-bytes, filename hygiene, and the destination
+// path. The server (control-plane.ts) owns the stream, the fs write, and the
+// commit — these functions answer "may this bytes-blob become this file".
+
+const GALLERY_KINDS = [
+  { ext: "jpg", magic: [0xff, 0xd8, 0xff] },
+  { ext: "png", magic: [0x89, 0x50, 0x4e, 0x47] },
+  { ext: "webp", magic: [0x52, 0x49, 0x46, 0x46] }, // RIFF…: bytes 8–11 must be WEBP
+] as const;
+
+/** The image kind by magic bytes — null when the blob is no image we ship. */
+export function galleryImageKind(bytes: Uint8Array): "jpg" | "png" | "webp" | null {
+  const has = (magic: readonly number[], at = 0): boolean => magic.every((b, i) => bytes[at + i] === b);
+  if (has(GALLERY_KINDS[0].magic)) return "jpg";
+  if (has(GALLERY_KINDS[1].magic)) return "png";
+  if (has(GALLERY_KINDS[2].magic) && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) return "webp";
+  return null;
+}
+
+/** ASCII, lowercase, dashes — a filename that survives git, URLs, and CDNs. */
+export function slugifyImageName(name: string): string {
+  // NFKD splits ä into a + combining mark — strip the marks so URLs stay clean
+  const base = name.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  return base || "photo";
+}
+
+/** Where an uploaded blob lands (site-relative), with its TRUE extension. */
+export function galleryImagePath(name: string, bytes: Uint8Array, existing: readonly string[]): string {
+  const kind = galleryImageKind(bytes);
+  if (!kind) return ""; // the route turns "" into a 415
+  const stem = slugifyImageName(name);
+  let candidate = `assets/gallery/${stem}.${kind}`;
+  let n = 2;
+  while (existing.includes(candidate)) candidate = `assets/gallery/${stem}-${n++}.${kind}`;
+  return candidate;
+}

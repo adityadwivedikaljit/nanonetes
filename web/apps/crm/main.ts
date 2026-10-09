@@ -1811,11 +1811,43 @@ function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): v
       altIn.placeholder = "What it shows (also the alt text)";
       altIn.maxLength = 300;
       altIn.addEventListener("input", () => schedulePreview());
+      const up = el("button", "wnm-g-upload", "↑") as HTMLButtonElement;
+      up.type = "button";
+      up.title = "Upload a photo from this machine";
+      up.addEventListener("click", () => {
+        const pick = document.createElement("input");
+        pick.type = "file";
+        pick.accept = "image/jpeg,image/png,image/webp";
+        pick.addEventListener("change", async () => {
+          const file = pick.files?.[0];
+          if (!file) return;
+          up.disabled = true;
+          up.textContent = "…";
+          try {
+            const auth = (window as unknown as { NN_AUTH?: { user?: { getIdToken(): Promise<string> } } }).NN_AUTH;
+            const token = auth?.user ? await auth.user.getIdToken() : null;
+            const r = await fetch("http://127.0.0.1:8788/api/webnetes/" + encodeURIComponent(slug) + "/gallery-image?name=" + encodeURIComponent(file.name), {
+              method: "POST",
+              headers: { "content-type": "text/plain", ...(token ? { authorization: "Bearer " + token } : {}) },
+              body: file,
+            });
+            const j = (await r.json().catch(() => ({}))) as { path?: string; error?: string };
+            if (!r.ok || !j.path) throw new Error(j.error || "HTTP " + r.status);
+            srcIn.value = j.path;
+            schedulePreview();
+            up.textContent = "↑";
+          } catch (e) {
+            up.textContent = "✕";
+            up.title = "Upload failed: " + ((e as Error).message || "the plane could not be reached");
+          } finally { up.disabled = false; }
+        });
+        pick.click();
+      });
       const rm = el("button", "wnm-g-rm", "✕");
       rm.type = "button";
       rm.title = "Remove this image";
       rm.addEventListener("click", () => { row.remove(); schedulePreview(); });
-      row.append(srcIn, altIn, rm);
+      row.append(srcIn, altIn, up, rm);
       rows.appendChild(row);
     };
     g.images.forEach((im) => addRow(im.src, im.alt));

@@ -1327,6 +1327,37 @@ type EmbedSpec = {
             draft!.gallery = { ...draft!.gallery, images: draft!.gallery.images.map((im, k) => (k === gi ? { ...im, alt: altIn.value } : im)) };
             schedulePreview();
           });
+          const up = el("button", "wn-g-upload", "↑") as HTMLButtonElement;
+          up.type = "button";
+          up.title = "Upload a photo from this machine";
+          up.addEventListener("click", () => {
+            const pick = document.createElement("input");
+            pick.type = "file";
+            pick.accept = "image/jpeg,image/png,image/webp";
+            pick.addEventListener("change", async () => {
+              const file = pick.files?.[0];
+              if (!file) return;
+              up.disabled = true;
+              up.textContent = "…";
+              try {
+                const token = await (window.NN_AUTH.user as unknown as IdTokenSource).getIdToken();
+                const r = await fetch(CP + "/api/webnetes/" + encodeURIComponent(slug) + "/gallery-image?name=" + encodeURIComponent(file.name), {
+                  method: "POST",
+                  headers: { "content-type": "text/plain", authorization: "Bearer " + token },
+                  body: file,
+                });
+                const j = (await r.json().catch(() => ({}))) as { path?: string; error?: string };
+                if (!r.ok || !j.path) throw new Error(j.error || "HTTP " + r.status);
+                draft!.gallery = { ...draft!.gallery, images: draft!.gallery.images.map((im, k) => (k === gi ? { ...im, src: j.path! } : im)) };
+                renderRows();
+                schedulePreview();
+              } catch (e) {
+                up.textContent = "✕";
+                up.title = "Upload failed: " + ((e as Error).message || "the plane could not be reached");
+              } finally { up.disabled = false; }
+            });
+            pick.click();
+          });
           const rm = el("button", "wn-g-rm", "✕") as HTMLButtonElement;
           rm.type = "button";
           rm.addEventListener("click", () => {
@@ -1334,7 +1365,7 @@ type EmbedSpec = {
             renderRows();
             schedulePreview();
           });
-          row.append(srcIn, altIn, rm);
+          row.append(srcIn, altIn, up, rm);
           rowsBox.appendChild(row);
         });
       };
