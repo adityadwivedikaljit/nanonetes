@@ -30,6 +30,7 @@ SEEN = CACHE / "openalex-seen.json"
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
 CAPS = [200, 500, 1200, 3000, 8000]
 TARGET = 100
+WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 16
 
 log = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)
 _lock = threading.Lock()
@@ -137,7 +138,7 @@ def main():
             break
         pending.sort(key=lambda x: x[0])
         log(f"{len(pending)} regions below cap {cap} (lowest: {pending[0][1]['folder']} at {pending[0][0]})")
-        with ThreadPoolExecutor(max_workers=6) as ex:
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
             futures = {ex.submit(harvest_region, r, cap, seen): r for _, r in pending}
             for fut in as_completed(futures):
                 folder, already, got, status = fut.result()
