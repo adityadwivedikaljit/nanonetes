@@ -1,0 +1,130 @@
+#!/home/kaljit/dev/workspace/nanonetes/corpus/.venv/bin/python
+# scripts/harvest_epmc_regions.py — THE EPMC REGION LANE (CEO order
+# 2026-10-09: "Do more"). While OpenAlex's daily budget cools, Europe PMC —
+# whose budget held all night — searches every region by TITLE and hands us
+# the open-access full texts: query TITLE:"<region>" AND OPEN_ACCESS:Y,
+# paginate, pull fullTextXML for every hit with a PMCID.
+#
+# Run: corpus/.venv/bin/python scripts/harvest_epmc_regions.py [cap]
+import json
+import re
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / "corpus" / "papers-cache"
+JOURNAL = CACHE / "journal.jsonl"
+REGIONS = ROOT / "packages" / "mindlink" / "regions"
+SEEN = CACHE / "epmc-seen.json"
+UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
+TARGET = 100
+WORKERS = 6
+
+log = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)
+_lock = threading.Lock()
+_journal = JOURNAL.open("a")
+_state = {"ok": 0}
+_t0 = time.time()
+
+def journal(doi, status, source="", file=""):
+    with _lock:
+        _journal.write(json.dumps({"ts": time.time(), "doi": doi, "status": status, "source": source, "file": file}) + "\n")
+        _journal.flush()
+
+def region_query(name: str) -> str:
+    q = re.sub(r"^BA\s*\d+\s*[-–]?\s*", "", name, flags=re.I)
+    q = re.sub(r"\s*\((left|right|mid)\)\s*$", "", q, flags=re.I)
+    return '"%s"' % q.strip()
+
+def get(url, **kw):
+    return requests.get(url, headers=UA, timeout=kw.pop("timeout", 30), **kw)
+
+def harvest_region(reg, cap, seen):
+    folder = reg["folder"]
+    rdir = REGIONS / folder
+    papers = rdir / "papers"
+    papers.mkdir(exist_ok=True)
+    already = len([f for f in papers.iterdir() if f.suffix in (".pdf", ".xml")])
+    if already >= cap:
+        return folder, already, 0, "already-at-cap"
+    query = region_query(reg["name"])
+    got = 0
+    page = 1
+    try:
+        while page <= 10:
+            if already + got >= cap:
+                break
+            r = get("https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+                    params={"query": f"TITLE:{query} AND OPEN_ACCESS:Y",
+                            "format": "json", "pageSize": 100, "page": page,
+                            "sort": "CITED desc"})
+            if r.status_code == 429:
+                log(f"EPMC 429 — sleeping 120s")
+                time.sleep(120)
+                continue
+            hits = r.json().get("resultList", {}).get("result", [])
+            if not hits:
+                break
+            for h in hits:
+                if already + got >= cap:
+                    break
+                pmcid = h.get("pmcid")
+                pmid = h.get("pmid", "")
+                if not pmcid or f"epmc:{pmcid}" in seen:
+                    continue
+                with _lock:
+                    if f"epmc:{pmcid}" in seen:
+                        continue
+                    seen.add(f"epmc:{pmcid}")
+                r2 = get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML", timeout=30)
+                if r2.ok and len(r2.content) > 10000 and r2.content[:1] == b"<":
+                    key = "epmc-" + pmcid.lower().replace(" PMC", "").replace("PMC", "")
+                    (CACHE / f"{key}.xml").write_bytes(r2.content)
+                    try:
+                        (papers / f"{key}.xml").hardlink_to(CACHE / f"{key}.xml")
+                    except Exception:
+                        (papers / f"{key}.xml").write_bytes(r2.content)
+                    with open(papers / "harvest-epmc.tsv", "a") as hf:
+                        hf.write(f"{h.get('doi','')}\t{(h.get('title') or '')[:180]}\t{h.get('pubYear','')}\t{key}.xml\tepmc-harvest\n")
+                    journal(h.get("doi") or f"pmid:{pmid}", "xml", "epmc-harvest", f"{key}.xml")
+                    got += 1
+                    with _lock:
+                        _state["ok"] += 1
+                time.sleep(0.2)
+            page += 1
+        return folder, already, got, "ok"
+    except Exception as e:
+        return folder, already, got, f"error {str(e)[:40]}"
+
+def main():
+    seen = set()
+    if SEEN.exists():
+        seen = set(json.loads(SEEN.read_text()))
+    manifest = json.loads((ROOT / "corpus" / "regions_manifest.json").read_text())["regions"]
+    cap = int(sys.argv[1]) if len(sys.argv) > 1 else TARGET + 50
+    log(f"EPMC REGION LANE — cap {cap}, {len(manifest)} regions, seen {len(seen)}")
+    pending = []
+    for r in manifest:
+        pdir = REGIONS / r["folder"] / "papers"
+        have = len([f for f in pdir.iterdir() if f.suffix in (".pdf", ".xml")]) if pdir.exists() else 0
+        if have < cap:
+            pending.append((have, r))
+    pending.sort(key=lambda x: x[0])
+    log(f"{len(pending)} regions below cap {cap}")
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        futures = {ex.submit(harvest_region, r, cap, seen): r for _, r in pending}
+        for fut in as_completed(futures):
+            folder, already, got, status = fut.result()
+            mins = (time.time() - _t0) / 60
+            log(f"  {folder}: +{got} ({already + got} total, {status}) | session {_state['ok']} · {_state['ok']/max(mins,0.01):.1f}/min")
+            SEEN.write_text(json.dumps(sorted(seen)))
+    SEEN.write_text(json.dumps(sorted(seen)))
+    log(f"EPMC LANE COMPLETE — {_state['ok']} full texts")
+
+if __name__ == "__main__":
+    main()

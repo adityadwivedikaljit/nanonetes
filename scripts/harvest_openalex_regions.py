@@ -69,6 +69,16 @@ def harvest_region(reg, cap, seen):
                     params={"filter": f"title.search:{query},open_access.is_oa:true",
                             "per-page": 200, "sort": "cited_by_count:desc",
                             "cursor": cursor, "mailto": "dwikaljit@gmail.com"})
+            if r.status_code == 429:
+                # the daily free budget is shared per IP — honor it loudly,
+                # never read the error body as "no results" again
+                wait = int(r.headers.get("retry-after", 600))
+                log(f"OpenAlex 429 — budget exhausted, sleeping {wait}s")
+                time.sleep(wait + 5)
+                continue
+            if r.status_code != 200:
+                log(f"OpenAlex {r.status_code} — aborting region, retry next round")
+                break
             j = r.json()
             for w in j.get("results", []):
                 if already + got >= cap:
