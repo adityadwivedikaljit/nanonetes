@@ -24,7 +24,7 @@ SEEN = CACHE / "epmc-seen.json"
 FIELD = "ABSTRACT" if "--abstract" in sys.argv else "TITLE"  # second sweep: search abstracts too
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
 TARGET = 100
-WORKERS = 6
+WORKERS = 3
 
 log = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)
 _lock = threading.Lock()
@@ -63,7 +63,7 @@ def region_query(name: str) -> str:
     q = re.sub(r"\s*\((left|right|mid)\)\s*$", "", q, flags=re.I)
     q = q.strip().lower()
     synonyms = SYNONYMS.get(q, [q])
-    return " OR ".join('TITLE:"%s"' % syn for syn in synonyms)
+    return " OR ".join(f'{FIELD}:"{syn}"' for syn in synonyms)
 
 def get(url, **kw):
     return requests.get(url, headers=UA, timeout=kw.pop("timeout", 30), **kw)
