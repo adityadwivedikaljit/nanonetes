@@ -28,7 +28,9 @@ JOURNAL = CACHE / "journal.jsonl"
 REGIONS = ROOT / "packages" / "mindlink" / "regions"
 SEEN = CACHE / "openalex-seen.json"
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
-CAPS = [200, 500, 1200, 3000, 8000]
+# THE FLAT-100 LAW (CEO directive 2026-10-09): exactly 100 per region —
+# regions at 100+ receive NOTHING more; only the deficits are filled.
+CAPS = [100]
 TARGET = 100
 WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 16
 
