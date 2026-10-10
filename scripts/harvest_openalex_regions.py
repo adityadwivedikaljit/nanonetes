@@ -46,6 +46,8 @@ def journal(doi, status, source="", file=""):
 def region_query(name: str) -> str:
     q = re.sub(r"^BA\s*\d+\s*[-–]?\s*", "", name, flags=re.I)
     q = re.sub(r"\s*\((left|right|mid)\)\s*$", "", q, flags=re.I)
+    q = q.replace(",", " ")  # commas separate OpenAlex filter args — a region
+                             # name like "Cingulate gyrus, anterior" 400s without this
     return q.strip() or name
 
 def get(url, **kw):
