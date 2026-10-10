@@ -37,10 +37,33 @@ def journal(doi, status, source="", file=""):
         _journal.write(json.dumps({"ts": time.time(), "doi": doi, "status": status, "source": source, "file": file}) + "\n")
         _journal.flush()
 
+# anatomical synonyms of record — the Mai name is not always the literature's
+# preferred phrase (e.g. "Vermis of cerebellum" vs "cerebellar vermis")
+SYNONYMS = {
+    "vermis of cerebellum": ["cerebellar vermis", "vermis"],
+    "straight gyrus": ["gyrus rectus", "straight gyrus"],
+    "frontomarginal gyrus": ["frontomarginal gyrus", "frontomarginal sulcus"],
+    "olfactory bulb/tract": ["olfactory bulb", "olfactory tract"],
+    "parieto-occipital sulcus": ["parieto-occipital sulcus", "parietooccipital sulcus"],
+    "transverse occipital sulcus": ["transverse occipital sulcus", "TOS"],
+    "cerebellar tonsil": ["cerebellar tonsil", "tonsil cerebellum"],
+    "pituitary gland/infundibulum": ["pituitary gland", "pituitary stalk", "infundibulum"],
+    "orbitofrontal gyri": ["orbitofrontal cortex", "orbitofrontal gyrus"],
+    "inferior temporal gyrus": ["inferior temporal gyrus", "ITG"],
+    "subcallosal gyrus": ["subcallosal gyrus", "paraterminal", "septal area"],
+    "paraterminal gyrus": ["paraterminal gyrus", "paraterminal", "septal nuclei"],
+    "pineal gland": ["pineal gland", "epiphysis cerebri"],
+    "circular insular sulcus": ["insular cortex", "insula"],
+    "superior occipital gyrus": ["superior occipital gyrus", "occipital gyrus"],
+    "inferior temporal sulcus": ["inferior temporal sulcus", "occipitotemporal sulcus"],
+}
+
 def region_query(name: str) -> str:
     q = re.sub(r"^BA\s*\d+\s*[-–]?\s*", "", name, flags=re.I)
     q = re.sub(r"\s*\((left|right|mid)\)\s*$", "", q, flags=re.I)
-    return '"%s"' % q.strip()
+    q = q.strip().lower()
+    synonyms = SYNONYMS.get(q, [q])
+    return " OR ".join('TITLE:"%s"' % syn for syn in synonyms)
 
 def get(url, **kw):
     return requests.get(url, headers=UA, timeout=kw.pop("timeout", 30), **kw)
@@ -61,7 +84,7 @@ def harvest_region(reg, cap, seen):
             if already + got >= cap:
                 break
             r = get("https://www.ebi.ac.uk/europepmc/webservices/rest/search",
-                    params={"query": f"{FIELD}:{query} AND OPEN_ACCESS:Y",
+                    params={"query": f"({query}) AND OPEN_ACCESS:Y",
                             "format": "json", "pageSize": 100, "page": page,
                             "sort": "CITED desc"})
             if r.status_code == 429:
