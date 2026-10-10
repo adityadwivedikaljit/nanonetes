@@ -14,7 +14,7 @@
 // Stage + priority enums come from shared/enums.ts (Phase 3: the compiler and
 // the worker now share ONE vocabulary). TypeScript since Phase 3 (2026-10-02);
 // output proven content-identical to the .mjs original (reports/015).
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LEAD_STAGE_RANK, type LeadStage } from "../shared/enums.ts";
@@ -434,6 +434,37 @@ leads.sort(
     (LEAD_PRIORITIES.indexOf(a.priority) - LEAD_PRIORITIES.indexOf(b.priority)) ||
     a.name.localeCompare(b.name)
 );
+
+// ---- W4 evidence gate: "built" must mean A SITE EXISTS FOR THIS PHONE -------
+// The harvest CSVs carried their own "site built" flags; twelve of those rows
+// say built while their phone appears in NO site we operate (checked across
+// all roster + aside HTML wa.me links, 2026-10-09). Phantom builds inflate the
+// SITES BUILT stat and strand the CRM's site editor on leads it cannot serve.
+// A lead is built only when the fleet proves it: a nanonetes website on the
+// row, or the row's phone inside a built site's WhatsApp links.
+{
+  const builtPhones = new Set<string>();
+  const scanSite = (p: string): void => {
+    if (!existsSync(p)) return;
+    for (const m of readFileSync(p, "utf8").matchAll(/wa\.me\/(\d{10,13})/g)) {
+      const d = m[1] ?? "";
+      builtPhones.add(d.length === 12 && d.startsWith("91") ? d.slice(2) : d);
+    }
+  };
+  for (const folder of readdirSync(join(root, "public", "therapists"))) scanSite(join(root, "public", "therapists", folder, "index.html"));
+  for (const entry of readdirSync(join(root, "aside"), { withFileTypes: true })) {
+    if (entry.isDirectory()) scanSite(join(root, "aside", entry.name, "index.html"));
+  }
+  const demoted: string[] = [];
+  for (const l of leads) {
+    if (l.stage !== "built") continue;
+    const onOurDomain = /([a-z0-9-]+)\.nanonetes\.com/i.test(l.website || "");
+    if (onOurDomain || builtPhones.has(normPhone(l.phone).slice(-10))) continue;
+    l.stage = "warm";
+    demoted.push(`${l.id} ${l.name || "(unnamed)"}`);
+  }
+  if (demoted.length) console.error(`[build-crm-data] PHANTOM BUILDS demoted to warm (no site carries their phone):\n  ${demoted.join("\n  ")}`);
+}
 
 // the no-duplicates gate (CEO: "no duplicates of course") — build fails loudly
 // if any two leads share a phone. Trust nothing; assert the invariant.

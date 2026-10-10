@@ -2173,7 +2173,13 @@ function fillDrawer(lead: LeadRow, soft: boolean): void {
   // Save goes to the control plane (git-committed) when this machine has it;
   // the dashboard editor stays one click away for the wide view.
   const asideHost = (lead.website || "").match(/([a-z0-9-]+)\.nanonetes\.com/i);
-  if (asideHost) buildSiteEditor(siteSlot, lead, asideHost[1]!);
+  if (asideHost) {
+    buildSiteEditor(siteSlot, lead, asideHost[1]!);
+  } else {
+    // never silent: a lead without a site says so, or the whole editing suite
+    // looks missing (the Anjali Boutique lesson — 12 phantom builds hid it)
+    siteSlot.appendChild(el("div", "drawer-no-site", "No site linked yet — this is where you edit one once we build it."));
+  }
   d.appendChild(siteSlot);
 
   // ---- W2 timeline: every touch, with its own notes -----------------------

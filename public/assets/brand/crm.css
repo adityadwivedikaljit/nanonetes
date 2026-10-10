@@ -751,3 +751,5 @@ td.col-location { white-space: nowrap; }
 /* W4: gallery image rows — src · caption · upload · remove */
 .wnm-gallery-row { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 6px; align-items: center; }
 .wnm-gallery-row input { min-width: 0; }
+
+.drawer-no-site { font-size: 13px; color: var(--soft); opacity: .75; padding: 10px 0 2px; border-top: 1px solid var(--rule); }
