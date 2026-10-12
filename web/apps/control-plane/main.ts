@@ -1418,6 +1418,99 @@ type EmbedSpec = {
         schedulePreview();
       });
       box.appendChild(add);
+
+    // ---- the Instagram chooser (the social-proof layer, ig-index) ----
+    {
+      const igBtn = el("button", "wn-ig-add", "◈ From Instagram") as HTMLButtonElement;
+      igBtn.type = "button";
+      igBtn.title = "The harvest for this site — choose media and facts into the page";
+      const panel = el("div", "wn-ig-panel");
+      panel.hidden = true;
+      igBtn.addEventListener("click", async () => {
+        if (!panel.hidden) { panel.hidden = true; return; }
+        panel.hidden = false;
+        panel.replaceChildren(el("div", "wn-ig-loading", "Loading the harvest…"));
+        try {
+          // local editing surface → the plane; deployed console → the worker
+          const fromPlane = await cpFetch<{ slug: string; ig?: unknown }>(`/api/webnetes/ig/${encodeURIComponent(slug)}`)
+            .catch(() => null);
+          let payload: { ig?: unknown } | null = fromPlane;
+          if (!payload) {
+            const r = await fetch("https://auth.nanonetes.com/api/admin/crm/ig/" + encodeURIComponent(slug), { credentials: "include" });
+            if (r.status === 404) { panel.replaceChildren(el("div", "wn-ig-loading", "No Instagram harvest for this site yet.")); return; }
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            payload = (await r.json()) as { ig?: unknown };
+          }
+          if (!payload) throw new Error("both IG routes failed");
+          const j = payload as {
+            ig?: {
+              handle?: string; followers?: number; pic?: string;
+              media?: { images?: string[]; reels?: string[] };
+              facts?: { caption?: string; likes?: number }[];
+            };
+          };
+          const ig = j.ig;
+          if (!ig) { panel.replaceChildren(el("div", "wn-ig-loading", "No harvest.")); return; }
+          panel.replaceChildren();
+          panel.append(el("div", "wn-ig-sub", "@" + (ig.handle ?? "") + " · " + String(ig.followers ?? 0) + " followers"));
+
+          // media → gallery rows (site-relative paths, zero uploads)
+          const media = ig.media ?? { images: [], reels: [] };
+          if (ig.pic || (media.images?.length ?? 0) > 0) {
+            panel.append(el("div", "wn-ig-sub", "Media — click to add to the gallery"));
+            const strip = el("div", "wn-ig-media");
+            const addImg = (src: string, alt: string): void => {
+              const im = el("img", "wn-ig-thumb") as HTMLImageElement;
+              im.src = "https://" + slug + ".nanonetes.com/" + src;
+              im.alt = alt;
+              im.title = alt + " — add to gallery";
+              im.addEventListener("click", () => {
+                // picking media turns the band ON — a row without an enabled
+                // gallery would be a silent no-show in the preview
+                draft!.gallery = { ...draft!.gallery, enabled: true, images: [...draft!.gallery.images, { src, alt }] };
+                const onBox = $id("wn-gallery-on") as HTMLInputElement | null;
+                if (onBox) onBox.checked = true;
+                renderRows();
+                schedulePreview();
+              });
+              strip.appendChild(im);
+            };
+            if (ig.pic) addImg(ig.pic, "Profile picture");
+            for (const im of (media.images ?? []).slice(0, 6)) addImg(im, im.split("/").pop() ?? "Post image");
+            if (media.reels?.length) panel.append(el("div", "wn-ig-reels", media.reels.length + " reels on file — the video band is not built yet"));
+            panel.appendChild(strip);
+          }
+
+          // facts → lede / clipboard
+          if (ig.facts?.length) {
+            panel.append(el("div", "wn-ig-sub", "Facts — captions from the top posts"));
+            for (const f of ig.facts.slice(0, 4)) {
+              const row = el("div", "wn-ig-fact-row");
+              const q = el("blockquote", "wn-ig-fact", (f.caption ?? "").replace(/\s+/g, " ").trim());
+              row.appendChild(q);
+              const acts = el("div", "wn-ig-fact-actions");
+              const useLede = el("button", "wn-ig-use", "→ lede") as HTMLButtonElement;
+              useLede.type = "button";
+              useLede.addEventListener("click", () => {
+                draft!.pitch.lede = q.textContent ?? "";
+                ($id("wn-lede") as HTMLTextAreaElement).value = draft!.pitch.lede;
+                schedulePreview();
+              });
+              const copy = el("button", "wn-ig-use", "copy") as HTMLButtonElement;
+              copy.type = "button";
+              copy.addEventListener("click", () => { void navigator.clipboard?.writeText(q.textContent ?? ""); });
+              acts.append(useLede, copy);
+              row.appendChild(acts);
+              panel.appendChild(row);
+            }
+          }
+        } catch (e) {
+          panel.replaceChildren(el("div", "wn-ig-loading", "Instagram picker unreachable: " + ((e as Error).message || "the worker did not answer")));
+        }
+      });
+      box.appendChild(igBtn);
+      box.appendChild(panel);
+    }
     }
   }
 

@@ -592,6 +592,16 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ---- Webnetes (site-content package): storefronts as editable data ----
+    if (req.method === "GET" && url.pathname.startsWith("/api/webnetes/ig/") && url.pathname.split("/").length === 5) {
+      const slug = url.pathname.split("/")[4]!;
+      const index = JSON.parse(readFileSync(join(root, "workers/api/src/data/ig-index.json"), "utf8")) as {
+        bySlug?: Record<string, unknown>;
+      };
+      const entry = index.bySlug?.[slug];
+      if (!entry) throw { status: 404, message: "No Instagram harvest for this site." };
+      return send(res, 200, { slug, ig: entry });
+    }
+
     if (req.method === "GET" && url.pathname === "/api/webnetes/sites") {
       // THE ALL-SITES LAW: the picker lists every site we operate — asides and
       // platform therapists — each with its live claimed state.
