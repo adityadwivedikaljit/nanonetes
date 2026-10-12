@@ -39,7 +39,7 @@
     // Webnetes: the round-trip fleet law + the component catalog laws (navbar
     // round-trip on every family aside, rotation moves only the header, no-op
     // writes zero bytes, loud catalog) — reads the real aside fleet.
-    "test-webnetes": "deno test --allow-read=. --allow-write scripts/webnetes.test.ts scripts/components.navbar.test.ts",
+    "test-webnetes": "deno test --allow-read=. --allow-write scripts/webnetes.test.ts scripts/components.navbar.test.ts scripts/components.galleryband.test.ts",
     // Phase 4a: bundle web/apps → public/assets/app (gitignored output; deploy.sh builds after gates)
     "build-web": "deno run --allow-read=. --allow-write=public/assets/app --allow-env --allow-sys --allow-run scripts/build-web.ts",
 

@@ -157,7 +157,7 @@ export function extractStorefront(html: string, slug: string): WebnetesStorefron
 
 const GALLERY_MARK = 'data-webnetes-gallery';
 
-function extractGallery(html: string, slug: string): WebnetesGallery {
+export function extractGallery(html: string, slug: string): WebnetesGallery {
   const m = html.match(/<section class="band gallery" id="gallery" data-webnetes-gallery[^>]*>[\s\S]*?<\/section>/);
   if (!m) return GALLERY_OFF;
   const block = m[0];
@@ -186,7 +186,7 @@ function extractGallery(html: string, slug: string): WebnetesGallery {
 }
 
 /** The gallery's self-contained markup — template-consistent, extractor-invisible. */
-function galleryHtml(g: WebnetesGallery): string {
+export function galleryHtml(g: WebnetesGallery): string {
   const enc = (s: string): string => encode(s);
   const wrap =
     g.layout === "grid"
@@ -212,7 +212,7 @@ function galleryHtml(g: WebnetesGallery): string {
  * The gallery pass: absent+off → untouched (the byte-identical law); present+off
  * → removed; on → one deterministic section at its named position.
  */
-function applyGallery(html: string, g: WebnetesGallery, sectionIds: readonly string[], slug: string): string {
+export function applyGallery(html: string, g: WebnetesGallery, sectionIds: readonly string[], slug: string): string {
   const existing = new RegExp(`\\n\\n<section class="band gallery" id="gallery" ${GALLERY_MARK}[\\s\\S]*?</section>`);
   const has = existing.test(html);
   if (!g.enabled || g.images.length === 0) {

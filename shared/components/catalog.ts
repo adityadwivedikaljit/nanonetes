@@ -7,6 +7,7 @@
 
 import { type ComponentCatalog, type ComponentDefinition } from "./types.ts";
 import { navbarDefinition } from "./navbar.ts";
+import { galleryBandDefinition } from "./gallery-band.ts";
 
 const REGISTRY = new Map<string, ComponentDefinition<never>>();
 
@@ -25,3 +26,4 @@ export function listComponents(): readonly string[] {
 export const catalog: ComponentCatalog = { register: registerComponent, get: getComponent, list: listComponents };
 
 registerComponent(navbarDefinition);
+registerComponent(galleryBandDefinition);
