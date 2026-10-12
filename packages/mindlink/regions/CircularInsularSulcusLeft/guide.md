@@ -28,6 +28,8 @@ Co-activation partners of record: Insular cortex:1550, Claustrum:1346, Putamen:1
 
 Its failure-mode is surgical: the insula's resection margin. The moat's importance is measured in millimetres not walked by the scalpel.
 
+Reading this dossier's coactivation map is a tour of what the moat touches: the insular cortex within (1,550 shared studies), the claustrum beyond (1,346), the putamen's lateral rim (1,033) — every structure a surgeon must respect when the lateral fissure opens. The tagged profile follows the same geography: pain and insular terms from the island, motor and striatal terms from the banks.
+
 ## The Evidence
 
 - Multiple nonprimary motor areas in the human cortex. (1997)

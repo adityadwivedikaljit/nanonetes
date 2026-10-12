@@ -28,6 +28,8 @@ Co-activation partners of record: Parahippocampal gyrus:1193, Hippocampal fissur
 
 The failure-mode is the surgeon's: the resection margin. Memory consequences belong to the banks — and the sulcus is how you know which bank you're on.
 
+The adjacency harvest matters doubly here: papers about the collateral sulcus are filed inside the parahippocampal, fusiform and entorhinal literatures — the sulcus is named in them as the boundary, not the subject. Its 152 studies touch all three banks, and the memory-vocabulary of its decoded profile (encoding, episodic, retrieval) is the medial temporal system speaking from both sides of the groove.
+
 ## The Evidence
 
 - Pattern of neuronal activity associated with conscious and unconscious proc (1997)

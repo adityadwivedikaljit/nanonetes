@@ -28,6 +28,8 @@ Co-activation partners of record: Putamen:1335, Insular cortex:953, Putamen:890,
 
 Same stimulation finding, same honest unknown. The claustrum's dossier is the atlas's model of how to say we don't know without pretending otherwise.
 
+The right sheet's study count (153) tracks its twin's, and the open questions are identical: is the claustrum a coordinator, a relay, or the brain's thinnest mystery? The decoded profile's pain and motor vocabulary is the neighborhood speaking — insula, putamen and pallidum dominate every search this region appears in. Its dossier is also the atlas's demonstration of restraint: where the literature ends, the guide stops.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)
