@@ -22,6 +22,7 @@ JOURNAL = CACHE / "journal.jsonl"
 REGIONS = ROOT / "packages" / "mindlink" / "regions"
 SEEN = CACHE / "epmc-seen.json"
 FIELD = "ABSTRACT" if "--abstract" in sys.argv else "TITLE"  # second sweep: search abstracts too
+BROAD = "--broad" in sys.argv
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
 TARGET = 100
 WORKERS = 3
@@ -63,6 +64,10 @@ def region_query(name: str) -> str:
     q = re.sub(r"\s*\((left|right|mid)\)\s*$", "", q, flags=re.I)
     q = q.strip().lower()
     synonyms = SYNONYMS.get(q, [q])
+    if "--broad" in sys.argv:
+        # term-based AND-matching — phrase quotes off, recall up for the
+        # thin strata (noisier hits, but every hit still names the region)
+        return " OR ".join(" ".join(syn.split()) for syn in synonyms)
     return " OR ".join(f'{FIELD}:"{syn}"' for syn in synonyms)
 
 def get(url, **kw):
