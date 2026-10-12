@@ -27,10 +27,13 @@ for rdir in sorted(REGIONS.iterdir()):
     coact = sorted(m.get("coactivation", []),
                    key=lambda c: -c.get("coactivations", 0))[:25]
 
+    knowledge = m.get("mindlink", {}).get("knowledge") or {}
+    if isinstance(knowledge, dict) and "anatomical" not in knowledge:
+        knowledge = {"anatomical": knowledge.get("anatomy"), "functional": knowledge.get("functional")}
     pack = {
         "region": m["region"],
         "evidence": m["evidence"],
-        "knowledge": m.get("mindlink", {}).get("knowledge"),
+        "knowledge": knowledge,
         "tags": {"terms": terms},
         "keyStudies": [{"title": s.get("title", ""), "authors": s.get("authors", ""),
                         "year": s.get("year", ""), "journal": s.get("journal", ""),

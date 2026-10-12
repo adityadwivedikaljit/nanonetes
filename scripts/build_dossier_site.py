@@ -49,7 +49,7 @@ def region_page(reg, m, folder):
     k = m.get("mindlink", {}).get("knowledge")
     if k:
         page.append('<section><h2>The Territory</h2>')
-        for field in ("anatomy", "functional"):
+        for field in ("anatomical", "functional"):
             v = k.get(field) if isinstance(k, dict) else None
             if v:
                 page.append(f"<p>{html.escape(str(v.get('text', v))[:900])}</p>")
