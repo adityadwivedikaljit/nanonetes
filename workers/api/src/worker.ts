@@ -66,6 +66,7 @@ import {
   revokeImpersonation,
 } from "./session.ts";
 import { CRM_LEADS } from "./data/leads-crm.js";
+import igIndex from "./data/ig-index.json" with { type: "json" };
 import {
   INTERACTION_PLATFORMS,
   INTERACTION_DIRECTIONS,
@@ -1111,6 +1112,20 @@ router.get("/api/admin/webnetes/:slug", async (ctx) => {
   // route through the DISCOVERED adapter: bespoke sites are claimed by the
   // universal-text walk — the raw anushka extractor would throw on them
   return Response.json({ slug, content: adapter.extract(html, slug), html });
+});
+
+// ---- the Instagram harvest, per site (the CEO's social-proof layer) ----
+// Compiled by scripts/ig-merge.ts from the profile captures + the harvest
+// ledger; served to the CRM's Instagram card. Media paths are SITE-RELATIVE
+// (instagram/<handle>/…) so the webnetes gallery references them with zero
+// uploads.
+router.get("/api/admin/crm/ig/:slug", async (ctx) => {
+  requireAdmin(ctx);
+  const slug = param(ctx, "slug");
+  if (!/^[a-z0-9-]{1,60}$/.test(slug)) throw badRequest("Bad slug.");
+  const entry = (igIndex as { bySlug?: Record<string, unknown> }).bySlug?.[slug];
+  if (!entry) throw notFound("No Instagram harvest for this site.");
+  return Response.json({ slug, ig: entry });
 });
 
 // ---- CRM vocabulary as data (0007): the column-header value editor writes

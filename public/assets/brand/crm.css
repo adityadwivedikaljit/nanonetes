@@ -779,3 +779,19 @@ td.col-location { white-space: nowrap; }
 .vocab-actions { display: flex; gap: 8px; justify-content: flex-end; }
 .vocab-cancel { background: none; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); padding: 7px 14px; cursor: pointer; }
 .vocab-save { background: var(--ink); border: 1px solid var(--ink); border-radius: 8px; color: var(--paper); padding: 7px 16px; cursor: pointer; }
+
+/* ---- the Instagram card (ig-index social-proof layer) ---- */
+.wnm-ig-body { font-size: 13px; color: var(--ink); }
+.wnm-ig-name { font-weight: 600; margin-top: 6px; }
+.wnm-ig-handle { color: var(--accent, #D9C15A); font-size: 12px; letter-spacing: 0.02em; }
+.wnm-ig-owner { color: var(--soft); font-size: 12px; margin-top: 2px; }
+.wnm-ig-stats { display: flex; gap: 14px; margin: 8px 0 4px; flex-wrap: wrap; }
+.wnm-ig-stat { display: flex; flex-direction: column; }
+.wnm-ig-stat strong { font-size: 15px; }
+.wnm-ig-stat span { font-size: 11px; color: var(--soft); text-transform: uppercase; letter-spacing: 0.05em; }
+.wnm-ig-sub { margin-top: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--soft); }
+.wnm-ig-fact { margin: 6px 0 2px; padding-left: 10px; border-left: 2px solid var(--accent, #D9C15A); font-style: italic; color: var(--ink); }
+.wnm-ig-fact-meta { font-size: 11px; color: var(--soft); margin-bottom: 6px; }
+.wnm-ig-media { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+.wnm-ig-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+.wnm-ig-reels { font-size: 11px; color: var(--soft); }

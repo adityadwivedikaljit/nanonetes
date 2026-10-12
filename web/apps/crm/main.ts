@@ -1703,6 +1703,81 @@ function renderPipeline(): void {
   $("crm-count")!.textContent = rows.length + " in view · " + state.leads.size + " total";
 }
 
+// ---- the Instagram card (the social-proof layer, ig-index) -----------------
+async function buildInstagramCard(container: HTMLElement, slug: string): Promise<void> {
+  const box = el("div", "wnm wnm-ig");
+  const head = el("div", "wnm-head");
+  head.append(el("span", "wnm-title", "Instagram — " + slug));
+  box.appendChild(head);
+  const body = el("div", "wnm-ig-body");
+  body.textContent = "Loading the harvest…";
+  box.appendChild(body);
+  container.appendChild(box);
+  try {
+    const r = await fetch(HOST + "/api/admin/crm/ig/" + encodeURIComponent(slug), { credentials: "include" });
+    if (r.status === 404) {
+      body.textContent = "No Instagram harvest for this site yet — the crawl holds 39 profiles; this one isn't among them.";
+      return;
+    }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = (await r.json()) as { ig?: Record<string, unknown> };
+    const ig = j.ig;
+    if (!ig) { body.textContent = "No harvest."; return; }
+    const s = (k: string) => String(ig[k] ?? "");
+    const n = (k: string) => Number(ig[k] ?? 0);
+    const facts = (ig["facts"] as { caption: string; likes: number; type: string }[]) ?? [];
+    const media = (ig["media"] as { images: string[]; reels: string[] }) ?? { images: [], reels: [] };
+
+    body.replaceChildren();
+    const name = el("div", "wnm-ig-name", [s("businessName"), s("city")].filter(Boolean).join(" · "));
+    const handle = el("div", "wnm-ig-handle", "@" + s("handle"));
+    body.append(name, handle);
+    if (s("fullName")) body.append(el("div", "wnm-ig-owner", "Owned by " + s("fullName")));
+
+    const stats = el("div", "wnm-ig-stats");
+    const stat = (label: string, v: number | string) => {
+      const d = el("div", "wnm-ig-stat");
+      d.append(el("strong", undefined, String(v)), el("span", undefined, label));
+      return d;
+    };
+    stats.append(
+      stat("followers", n("followers").toLocaleString("en-IN")),
+      stat("likes", n("likes").toLocaleString("en-IN")),
+      stat("posts caught", n("capturedPosts")),
+      stat("reels on file", media.reels.length),
+    );
+    body.appendChild(stats);
+
+    if (facts.length) {
+      body.append(el("div", "wnm-ig-sub", "Top posts"));
+      for (const f of facts.slice(0, 3)) {
+        const q = el("blockquote", "wnm-ig-fact", f.caption.replace(/\s+/g, " ").trim());
+        const meta = el("div", "wnm-ig-fact-meta", (f.likes || 0) + " likes · " + f.type);
+        body.append(q, meta);
+      }
+    }
+
+    if (ig["pic"] || media.images.length) {
+      body.append(el("div", "wnm-ig-sub", "Media"));
+      const strip = el("div", "wnm-ig-media");
+      const add = (src: string | undefined) => {
+        if (!src) return;
+        const im = el("img", "wnm-ig-thumb") as HTMLImageElement;
+        im.src = "https://" + slug + ".nanonetes.com/" + src;
+        im.loading = "lazy";
+        im.alt = "Instagram media";
+        strip.appendChild(im);
+      };
+      add(String(ig["pic"] ?? ""));
+      for (const im of media.images.slice(0, 3)) add(im);
+      if (media.reels.length) strip.append(el("span", "wnm-ig-reels", media.reels.length + " reels captured"));
+      body.appendChild(strip);
+    }
+  } catch (e) {
+    body.textContent = "Instagram card unreachable: " + ((e as Error).message || "the worker did not answer");
+  }
+}
+
 // ---- drawer (the lead's page) ---------------------------------------------------
 const DRAWER_FIELDS: ReadonlyArray<readonly [string, string, "text" | "number" | "date"]> = [
   ["business", "Business", "text"],
@@ -2417,6 +2492,7 @@ function fillDrawer(lead: LeadRow, soft: boolean): void {
   const asideHost = (lead.website || "").match(/([a-z0-9-]+)\.nanonetes\.com/i);
   if (asideHost) {
     buildSiteEditor(siteSlot, lead, asideHost[1]!);
+    void buildInstagramCard(siteSlot, asideHost[1]!);
   } else {
     // never silent: a lead without a site says so, or the whole editing suite
     // looks missing (the Anjali Boutique lesson — 12 phantom builds hid it)
