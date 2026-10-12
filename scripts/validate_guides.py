@@ -34,10 +34,12 @@ for reg in manifest:
     # the anti-fabrication check: every DOI in the guide must exist in the dossier
     master = json.loads((rdir / "master.json").read_text())
     dossier_dois = {s.get("doi", "").lower() for s in master.get("neurosynth", {}).get("studies", []) if s.get("doi")}
-    # Elsevier PII DOIs legitimately contain parentheses — the charset must
-    # allow them or the checker itself truncates and cries "invented"
-    guide_dois = set(re.findall(r"10\.\d{4,9}/[^\s\]\"<>]+", text))
-    invented = [d for d in guide_dois if d.lower().rstrip(".,;)`") not in dossier_dois]
+    # Elsevier PII DOIs contain parentheses; old Wiley DOIs contain angle
+    # brackets (12:3<3.0.CO;2-X) — the charset must allow both or the checker
+    # itself truncates and cries "invented". Guides are markdown; DOI tokens
+    # are backticked, so tag-gluing is not a risk here.
+    guide_dois = set(re.findall(r"10\.\d{4,9}/[^\s\]\"`]+", text))
+    invented = [d for d in guide_dois if d.lower().rstrip(".,;)>`") not in dossier_dois]
     if invented:
         errors.append(f"{reg['folder']}: {len(invented)} DOI(s) not in the dossier — invented citation (e.g. {invented[0][:40]})")
     if not errors or errors[-1].split(":")[0] != reg["folder"]:
