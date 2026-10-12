@@ -28,6 +28,8 @@ Co-activation partners of record: Caudate nucleus:647, Corpus callosum:635, BA 2
 
 The septal area's old literature (septal rage, reward self-stimulation) is the rim's inheritance; its own failure-mode is recorded as the subgenual and striatal circuits' — the honest boundary of a rim.
 
+Its adjacency papers live in the septal, subgenual and striatal literatures at once — the rim is named in them as the landmark. The old septal self-stimulation experiments (Olds and Milner's discovery of reward's substrate) ran electrodes at this rim's edge, which is why reward and risky terms ride its decoded profile: the rim is where approach-circuitry touches cortex.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)

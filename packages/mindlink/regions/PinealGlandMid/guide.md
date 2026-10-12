@@ -28,6 +28,8 @@ Co-activation partners of record: Thalamus:607, Third ventricle:582, Thalamus:56
 
 Pineal cysts (common, usually benign) and the melatonin-Disruption story: jet lag, shift work, blind non-24-hour rhythms — the clock's failure-modes are circadian, and they are the modern sleep clinic's opening chapter.
 
+The gland's cyst literature deserves its own sentence: pineal cysts appear on a meaningful fraction of modern MRIs, are usually benign, and generate disproportionate anxiety — the gland's dossier is equal parts chronobiology and reassurance. Melatonin's pharmacology (the supplement's honest evidence base: sleep-onset shifting, modest effects) is the gland's lever record, pharmacological rather than behavioural.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)
