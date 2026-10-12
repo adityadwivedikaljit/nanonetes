@@ -50,6 +50,9 @@ import {
   WEBNETES_GALLERY_LAYOUTS,
   type WebnetesGalleryLayout,
 } from "../../../shared/models/webnetes.ts";
+import { applyStorefrontWithParts } from "../../../shared/components/parts.ts";
+import { NAVBAR_VARIANTS } from "../../../shared/components/navbar.ts";
+import { HERO_VARIANTS } from "../../../shared/components/hero.ts";
 
 const HOST = (() => {
   try { return localStorage.getItem("nn-crm-api") || window.NN_AUTH_HOST || "https://auth.nanonetes.com"; }
@@ -1672,7 +1675,12 @@ function buildSiteEditor(container: HTMLElement, _lead: LeadRow, slug: string): 
       // family's brand-mark span); the plane already routes this way
       const adapter = discoverAdapter(originalHtml);
       if (!adapter) { status("No adapter claims this site yet.", true); return; }
-      const rendered = adapter.apply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      // parts named → the catalog orchestrates (content first, structure last);
+      // bespoke pages (no parts) keep the pure adapter path
+      const hasParts = Boolean(candidate.parts.navbar || candidate.parts.hero);
+      const rendered = hasParts
+        ? applyStorefrontWithParts(originalHtml, candidate as unknown as WebnetesStorefront, slug)
+        : adapter.apply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
       // relative assets (gallery images) must resolve against the SITE, not
       // this page — a srcdoc iframe inherits the editor's origin otherwise
       frame.srcdoc = rendered.replace(/<head>/i, `<head><base href="https://${slug}.nanonetes.com/">`);
@@ -1703,6 +1711,10 @@ function buildSiteEditor(container: HTMLElement, _lead: LeadRow, slug: string): 
           src: (row.querySelector(".wnm-g-src") as HTMLInputElement).value.trim(),
           alt: (row.querySelector(".wnm-g-alt") as HTMLInputElement).value.trim(),
         })).filter((im) => im.src.length > 0),
+      },
+      parts: {
+        navbar: read(".wnm-f-parts-navbar") || draft.parts.navbar,
+        hero: read(".wnm-f-parts-hero") || draft.parts.hero,
       },
     };
   };
@@ -1879,6 +1891,27 @@ function buildSiteEditor(container: HTMLElement, _lead: LeadRow, slug: string): 
     add.type = "button";
     add.addEventListener("click", () => { addRow("assets/gallery/", ""); schedulePreview(); });
     grid.appendChild(add);
+
+    // ---- the palette: named-part variants (the component catalog) ----
+    if (draft.parts && (draft.parts.navbar || draft.parts.hero)) {
+      const mkSel = (cls: string, label: string, variants: readonly string[], current: string): HTMLElement => {
+        const sel = el("select", cls) as HTMLSelectElement;
+        for (const v of variants) {
+          const o = el("option", "", v) as HTMLOptionElement;
+          o.value = v;
+          sel.appendChild(o);
+        }
+        sel.value = current;
+        sel.addEventListener("change", () => { schedulePreview(); });
+        const row = el("div", "wnm-field");
+        row.appendChild(el("label", undefined, label));
+        row.appendChild(sel);
+        return row;
+      };
+      grid.appendChild(el("div", "wnm-section-id", "Parts"));
+      grid.appendChild(mkSel("wnm-f-parts-navbar", "Navbar", NAVBAR_VARIANTS, draft.parts.navbar));
+      grid.appendChild(mkSel("wnm-f-parts-hero", "Hero", HERO_VARIANTS, draft.parts.hero));
+    }
   };
 
   const expand = async (): Promise<void> => {
