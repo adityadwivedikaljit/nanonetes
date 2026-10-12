@@ -753,3 +753,6 @@ td.col-location { white-space: nowrap; }
 .wnm-gallery-row input { min-width: 0; }
 
 .drawer-no-site { font-size: 13px; color: var(--soft); opacity: .75; padding: 10px 0 2px; border-top: 1px solid var(--rule); }
+
+.nn-edit { background: none; border: 0; color: var(--ink); opacity: .5; cursor: pointer; padding: 2px; vertical-align: middle; }
+.nn-edit:hover { opacity: 1; }

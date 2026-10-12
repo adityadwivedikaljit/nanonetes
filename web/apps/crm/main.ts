@@ -116,6 +116,7 @@ const IC = {
   x: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>`,
   grip: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>`,
   open: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>`,
+  pencil: (s: number) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Zm-2.83 5.17 4 4"/></svg>`,
 };
 
 // ---- tiny dom + format helpers --------------------------------------------
@@ -1149,13 +1150,27 @@ function renderCell(td: HTMLElement, l: LeadRow, c: ColDef): void {
       const a = el("a", "nn-link");
       a.href = site;
       a.target = "_blank"; a.rel = "noopener";
-      a.title = site.replace(/^https?:\/\//, "");
+      a.title = site.replace(/^https?:\/\//, "") + " — click to visit";
       a.tabIndex = -1;
       const img = document.createElement("img");
       img.src = NN_MARK;
       img.alt = "nanonetes site";
       a.appendChild(img);
       td.appendChild(a);
+      // the pencil IS the editor door: one click from the grid to editing
+      // this lead's storefront (drawer + auto-expanded site editor)
+      const edit = el("button", "nn-edit");
+      edit.type = "button";
+      edit.title = "Edit this site";
+      edit.setAttribute("aria-label", "Edit the site of " + (l.business || l.name));
+      edit.innerHTML = IC.pencil(13);
+      edit.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openDrawer(l.id);
+        (document.querySelector("#drawer .wnm-toggle") as HTMLButtonElement | null)?.click(); // expands: fetches the live storefront
+        document.querySelector("#drawer .drawer-site-slot")?.scrollIntoView({ block: "center", behavior: "instant" });
+      });
+      td.appendChild(edit);
     } else td.appendChild(el("span", "cellwrap empty", "—"));
     return;
   }
