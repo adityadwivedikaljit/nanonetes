@@ -60,12 +60,41 @@ const exec = promisify(execFile);
 // main site) does NOT carry asides and is the wrong pipeline here. Deploys
 // run DETACHED: saves return instantly, saves landing mid-deploy coalesce
 // into one follow-up (last-wins — each deploy builds from disk).
-const ship = createDeployRunner(() =>
-  exec("deno", ["task", "aside-deploy"], {
-    cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
-    env: { ...process.env },
-  }).then((o) => o.stdout),
-);
+const shipProject = (project: "aside-sites" | "main") =>
+  createDeployRunner(() =>
+    project === "aside-sites"
+      ? exec("deno", ["task", "aside-deploy"], {
+          cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
+          env: { ...process.env },
+        }).then((o) => o.stdout)
+      : exec("bash", ["scripts/deploy.sh"], {
+          cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
+          env: { ...process.env, SKIP_GATES: "1" },
+        }).then((o) => o.stdout),
+  );
+// Two INDEPENDENT locks: the two sites live in two Cloudflare Pages projects,
+// so an aside save never queues behind a therapist deploy. SKIP_GATES=1 on the
+// main ship per the CEO's standing deploy order (deploy.sh logs it loudly).
+const ships = {
+  "aside-sites": shipProject("aside-sites"),
+  main: shipProject("main"),
+};
+const shipFor = (slug: string) => {
+  const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8")) as { therapists: { slug: string; sub?: string }[] };
+  return roster.therapists.some((t) => t.slug === slug || t.sub === slug) ? ships.main : ships["aside-sites"];
+};
+const siteMapPromise = import("file://" + join(root, "roster", "site-map.js")) as Promise<{ SITES: Record<string, string> }>;
+const siteFileFor = async (slugParam: string): Promise<string> => {
+  // the URL names the SITE (its subdomain); the folder is storage. Asides use
+  // one string for both; therapists differ (sub "anjali" → folder
+  // "anjali-gupta") — resolve through the one mapping of record.
+  const { SITES } = await siteMapPromise;
+  const folder = SITES[slugParam] ?? slugParam;
+  for (const p of [join(root, "aside", slugParam, "index.html"), join(root, "aside", folder, "index.html"), join(root, "public", "therapists", folder, "index.html")]) {
+    if (existsSync(p)) return p;
+  }
+  throw { status: 404, message: "Unknown slug (no aside or therapist site carries it)." };
+};
 
 const send = (res: http.ServerResponse, status: number, body: unknown, extra: http.OutgoingHttpHeaders = {}) => {
   // Origin allowlist: the production console + the local dev server's console
@@ -267,12 +296,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && url.pathname === "/api/deploy") {
-      const tail = await ship.runNow();
+      const tail = await ships.main.runNow();
       return send(res, 200, { ok: true, tail: tail.split("\n").slice(-5) });
     }
 
     if (req.method === "GET" && url.pathname === "/api/deploy/status") {
-      return send(res, 200, ship.status());
+      return send(res, 200, { "aside-sites": ships["aside-sites"].status(), main: ships.main.status() });
     }
 
     if (req.method === "GET" && url.pathname === "/api/status") {
@@ -585,17 +614,18 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && url.pathname.startsWith("/api/webnetes/") && url.pathname.endsWith("/apply")) {
       const slug = url.pathname.split("/")[3]!;
       const { content } = await json<{ content?: unknown }>(req);
-      const storefront = webnetesStorefrontFromRaw(content); // parse = validation
-      const file = join(root, "aside", slug, "index.html");
-      if (!existsSync(file)) throw { status: 404, message: "Unknown slug." };
+      // the URL's slug is the authority — editors post the storefront without it
+      const storefront = webnetesStorefrontFromRaw({ ...(content as Record<string, unknown>), slug });
+      const file = await siteFileFor(slug); // asides AND platform therapists — the all-sites law
       const html = readFileSync(file, "utf8");
       const adapter = discoverAdapter(html);
-      if (!adapter) throw { status: 400, message: "Bespoke template — no adapter claims it." };
-      const out = adapter.apply(html, storefront, slug);
+      if (!adapter) throw { status: 500, message: "No adapter — impossible: universal-text claims every page." };
+      const out = adapter.apply(html, storefront, slug); // universal-text claims what families decline
       writeFileSync(file, out);
-      await run("git", ["add", `aside/${slug}/index.html`]);
+      const rel = file.slice(root.length + 1);
+      await run("git", ["add", rel]);
       await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} storefront content applied (control plane)`]);
-      ship.request(); // W6: the save ships live — detached, coalesced, never blocks the save
+      shipFor(slug).request(); // W6: the save ships live — detached, coalesced, never blocks the save
       return send(res, 200, { ok: true, slug, html: out, deploying: true });
     }
 
@@ -603,19 +633,20 @@ const server = http.createServer(async (req, res) => {
     // site's assets/gallery/ out, committed and shipped like every mutation.
     if (req.method === "POST" && url.pathname.startsWith("/api/webnetes/") && url.pathname.endsWith("/gallery-image")) {
       const slug = url.pathname.split("/")[3]!;
-      if (!existsSync(join(root, "aside", slug, "index.html"))) throw { status: 404, message: "Unknown slug." };
+      const siteFile = await siteFileFor(slug); // 404s for unknown slugs on both trees
       const bytes = await readRaw(req);
       if (bytes.length === 0) throw { status: 400, message: "Empty body — send the image bytes raw." };
       const name = url.searchParams.get("name") || "photo";
-      const dir = join(root, "aside", slug, "assets", "gallery");
+      const dir = join(dirname(siteFile), "assets", "gallery");
       const existing = existsSync(dir) ? readdirSync(dir).map((f) => `assets/gallery/${f}`) : [];
       const rel = galleryImagePath(name, bytes, existing);
       if (!rel) throw { status: 415, message: "Not an image we ship — jpg, png or webp only (checked by magic bytes, not the filename)." };
       mkdirSync(dir, { recursive: true });
-      writeFileSync(join(root, "aside", slug, rel), bytes);
-      await run("git", ["add", `aside/${slug}/assets/gallery`]);
+      writeFileSync(join(dir, rel.split("/").pop()!), bytes);
+      const siteRel = siteFile.slice(root.length + 1, -"/index.html".length);
+      await run("git", ["add", `${siteRel}/assets/gallery`]);
       await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} gallery image ${rel.split("/").pop()} (uploaded)`]);
-      ship.request();
+      shipFor(slug).request();
       return send(res, 200, { ok: true, path: rel, deploying: true });
     }
 
@@ -625,12 +656,23 @@ const server = http.createServer(async (req, res) => {
       const newSlug = String(body["slug"] || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       const contentRaw = body["content"];
       if (!template || !newSlug || !contentRaw) throw { status: 400, message: "template, slug and content are required." };
-      const storefront = webnetesStorefrontFromRaw({ ...(contentRaw as Record<string, unknown>), slug: newSlug });
       const templateFile = join(root, "aside", template, "index.html");
       if (!existsSync(templateFile)) throw { status: 404, message: "Unknown template." };
       const sourceHtml = readFileSync(templateFile, "utf8");
       const adapter = discoverAdapter(sourceHtml);
       if (!adapter) throw { status: 400, message: "Bespoke template — no adapter claims it." };
+      // the clone law (cliClone): full re-identity. apply honors authored meta
+      // descriptions verbatim, so a clone inheriting the template's description
+      // would ship the template's name onto the new site — re-derive it unless
+      // the caller sent an explicit one.
+      const base = webnetesStorefrontFromRaw({ ...(contentRaw as Record<string, unknown>), slug: newSlug });
+      const tpl = adapter.extract(sourceHtml, template);
+      const description = base.description ||
+        tpl.description
+          .replace(tpl.identity.name, base.identity.name)
+          .replace(tpl.identity.craft, base.identity.craft)
+          .replace(tpl.identity.city, base.identity.city);
+      const storefront = webnetesStorefrontFromRaw({ ...(contentRaw as Record<string, unknown>), slug: newSlug, description });
       const out = adapter.apply(sourceHtml, storefront, newSlug);
       const dir = join(root, "aside", newSlug);
       if (existsSync(dir)) throw { status: 409, message: "That slug already exists." };

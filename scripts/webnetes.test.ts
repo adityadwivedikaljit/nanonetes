@@ -19,7 +19,12 @@ const claimed = manifest.sites
   .map((s) => s.slug as string)
   .filter((slug) => {
     const f = join(ROOT, "aside", slug!, "index.html");
-    return existsSync(f) && discoverAdapter(readFileSync(f, "utf8")) !== null;
+    if (!existsSync(f)) return false;
+    const a = discoverAdapter(readFileSync(f, "utf8"));
+    // the raw-engine tests below drive extractStorefront/applyStorefront — the
+    // anushka-family engine. Universal-text claims bespoke templates with its
+    // own walk; they belong to the fleet law test, not these.
+    return a !== null && a.family !== "universal-text";
   });
 
 test("the round-trip law: apply(extract(html)) is byte-identical on every claimed aside", () => {
@@ -72,6 +77,13 @@ test("clone isolation: full re-identity, source frozen, manifest restored", () =
       // the clone derives the pitch lede from the new identity (cliClone law) —
       // the template's lede embeds the OLD name in authored prose
       pitch: { ...content.pitch, lede: "Meera Kaur practises in Gurgaon — book a direct hour on WhatsApp, no forms, no waiting rooms." },
+      // and re-identifies the description the same way (cliClone law): apply
+      // now honors authored meta descriptions verbatim, so a clone that kept
+      // the template's description would leak the old name into the meta tag
+      description: content.description
+        .replace(content.identity.name, "Meera Kaur")
+        .replace(content.identity.craft, "Clinical Psychologist")
+        .replace(content.identity.city, "Gurgaon"),
     }, NEW);
     // full re-identity
     assert.ok(rewritten.includes("Meera Kaur"), "new name present");
@@ -166,4 +178,50 @@ test("gallery: disabling removes the section deterministically", () => {
   const out = applyStorefront(on, off, GALLERY_SITE);
   assert.ok(!out.includes("data-webnetes-gallery"), "gallery removed");
   assert.equal(applyStorefront(out, sf, GALLERY_SITE), out, "back to the byte-identical baseline");
+});
+
+// ---- THE ALL-SITES LAW (CEO, 2026-10-10: "if we have a website, all sites
+// need to be editable") — EVERY site in the fleet claims an adapter and
+// round-trips byte-identically. New sites join via their family adapter or
+// the universal-text claim; a site that fails here blocks the build. ----
+test("fleet law: all 80 sites claim an adapter and round-trip byte-identically", () => {
+  const sites: { slug: string; file: string }[] = [];
+  for (const s of JSON.parse(readFileSync(join(ROOT, "aside", "aside-subs.json"), "utf8")).sites) {
+    const file = join(ROOT, "aside", s.slug, "index.html");
+    if (existsSync(file)) sites.push({ slug: s.slug, file });
+  }
+  const roster = JSON.parse(readFileSync(join(ROOT, "roster", "sites.json"), "utf8")) as { therapists: { slug: string }[] };
+  for (const t of roster.therapists) {
+    const file = join(ROOT, "public", "therapists", t.slug, "index.html");
+    if (existsSync(file)) sites.push({ slug: t.slug, file });
+  }
+  assert.ok(sites.length >= 80, `expected the full fleet (≥80), found ${sites.length}`);
+  const failures: string[] = [];
+  for (const { slug, file } of sites) {
+    const html = readFileSync(file, "utf8");
+    const adapter = discoverAdapter(html);
+    if (!adapter) { failures.push(`${slug}: UNCLAIMED`); continue; }
+    try {
+      const out = adapter.apply(html, adapter.extract(html, slug), slug);
+      if (out !== html) failures.push(`${slug}: not byte-identical`);
+    } catch (e) { failures.push(`${slug}: ${(e as Error).message.slice(0, 100)}`); }
+  }
+  assert.deepEqual(failures, [], `fleet law violated:\n  ${failures.join("\n  ")}`);
+});
+
+test("universal adapter: a word edit lands and inline markup survives on a bespoke site", () => {
+  const slug = "ask-your-diet";
+  const html = readFileSync(join(ROOT, "aside", slug, "index.html"), "utf8");
+  const adapter = discoverAdapter(html)!;
+  assert.equal(adapter.family, "universal-text", "the bespoke site is claimed by universal-text");
+  const sf = adapter.extract(html, slug);
+  const flat = sf.story.flatMap((s) => s.lines);
+  if (!flat.length) return; // nothing editable on this page — the law still holds via the fleet test
+  const edited = structuredClone(sf);
+  const i = edited.story.findIndex((s) => s.lines.length > 0); if (i < 0) return; const sec0 = edited.story[i]!;
+  const oldLine = sec0.lines[0]!;
+  const story = [...sf.story.slice(0, i), { ...sec0, lines: [oldLine + " EDITED-MARKER", ...sec0.lines.slice(1)] }, ...sf.story.slice(i + 1)];
+  const out = adapter.apply(html, { ...edited, story }, slug);
+  assert.ok(out.includes("EDITED-MARKER"), "the edit landed");
+  assert.ok(!adapter.apply(out, sf, slug).includes("EDITED-MARKER"), "re-applying the original content removes it");
 });
