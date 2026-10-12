@@ -898,6 +898,14 @@ async function crmMerged(env: Env): Promise<{
     else custom.push({ stage: "new", priority: "normal", ...definedOnly(mapped), id, edited: 1 });
   }
   const leads = [...byId.values(), ...custom];
+  // the tested contract: pipeline stage rank, then priority rank, then name —
+  // independent of the data file's row order (phantom demotions shifted ranks)
+  const stageRank: Record<string, number> = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 };
+  const priRank: Record<string, number> = { high: 0, normal: 1, low: 2 };
+  leads.sort((a, b) =>
+    ((stageRank[a.stage] ?? 9) - (stageRank[b.stage] ?? 9)) ||
+    ((priRank[a.priority] ?? 9) - (priRank[b.priority] ?? 9)) ||
+    String(a.name ?? "").localeCompare(String(b.name ?? "")));
   const byStage: Record<string, number> = {}, byPriority: Record<string, number> = {};
   for (const l of leads) {
     byStage[l.stage] = (byStage[l.stage] || 0) + 1;
