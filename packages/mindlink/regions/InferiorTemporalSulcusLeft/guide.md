@@ -28,6 +28,8 @@ Co-activation partners of record: Middle temporal gyrus:447, Inferior frontal gy
 
 The sulcus fails as a boundary; its banks' syndromes (word-form, category) live on the fusiform and ITG dossiers. The landmark's weight is the presurgical map.
 
+The ITS banks' reading-side weight in the decoded profile (words, lexical, sentences) marks the ventral stream's left-hemisphere language lane — the same posterior temporal word-processing circuit Wernicke's crown anchors, continued forward along the sulcus. Its 92 papers make it one of the atlas's thinner landmark dossiers; the adjacency harvest pulled from the ITG, fusiform and language literatures on both banks.
+
 ## The Evidence
 
 - Neural systems affected in developmental dyslexia revealed by functional ne (1998) — `10.1016/S0896-6273(00)80537-1`

@@ -28,6 +28,8 @@ Co-activation partners of record: Inferior frontal gyrus, opercular part:1114, I
 
 The sulcus fails as a landmark: its banks' syndromes are recorded on their own dossiers. Its practical weight is in presurgical mapping — the line between resecting language and sparing it.
 
+The groove's geography explains its decoded profile's blend: walking the sulcus front to back passes from the frontal pole's branch-point territory past Broca's region to the premotor belt — so its banks share control, language and orofacial machinery, and the short association fibres in its depth are the physical wires between them. The adjacency harvest filed its papers under all three literatures.
+
 ## The Evidence
 
 - Functional MRI studies of spatial and nonspatial working memory. (1998) — `10.1016/S0926-6410(98)00004-4`
