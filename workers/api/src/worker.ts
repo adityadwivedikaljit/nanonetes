@@ -1108,7 +1108,9 @@ router.get("/api/admin/webnetes/:slug", async (ctx) => {
   const html = await siteRes.text();
   const adapter = discoverAdapter(html);
   if (!adapter) throw badRequest("Bespoke template — no adapter claims it yet.");
-  return Response.json({ slug, content: extractStorefront(html, slug), html });
+  // route through the DISCOVERED adapter: bespoke sites are claimed by the
+  // universal-text walk — the raw anushka extractor would throw on them
+  return Response.json({ slug, content: adapter.extract(html, slug), html });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----
