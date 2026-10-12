@@ -69,3 +69,28 @@ visitors reads in the tab ribbon — while interiors stay universal-text territo
 
 ~150-200 lines (adapter + tests in the anushka pattern), one gated round. Risk: LOW-MEDIUM
 — the skeleton is uniform; interiors are untouched by design.
+
+---
+
+## v2 AMENDMENT (mahone, 2026-10-13 — deepened archaeology; recommendation REVERSED)
+
+Full-element survey across all 17 sites:
+
+- **Chapter titles are home-only**: 7 `h1.chapter-title` total (one per home view on 7
+  sites), **zero** `h2.chapter-title` anywhere — 102 of 109 views carry no title element
+  at all. The brief's headline increment was overstated.
+- **15 views contain nested `<section>` elements** — the flat span-walk
+  (`[\s\S]*?` to the next section) mis-splits them; a correct walk needs
+  brace-matched or DOM parsing.
+- Interiors confirmed heterogeneous (plates, forms, lists, per-site chapter ornaments).
+
+**Recommendation: DO NOT BUILD the view-family adapter now.** Universal-text already
+delivers the words (the 90% case for content updates — and the CRM drawer edits them
+today); the verified increment (7 home titles + 109 aria-labels) does not justify the
+nested-section parse risk in heterogeneous interiors. This is the Vidya lesson applied
+to our own proposal. Revisit ONLY if a business need for navigation-label editing
+materializes — and then with DOM parsing, not regex spans.
+
+The all-sites law stands as: 80/80 word-editable; structurally editable on the 23
+anushka-family asides (stories, galleries, navbar/hero rotation) — with the palette
+live in both editors.
