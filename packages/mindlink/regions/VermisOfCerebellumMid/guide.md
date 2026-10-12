@@ -28,6 +28,8 @@ Co-activation partners of record: Medulla oblongata:188, Thalamus:174, Thalamus:
 
 Trunk ataxia and the vestibulo-ocular reflex's failure — vermis lesions leave the limbs and take the stance. The posterior vermis's affective literature adds the emotional dysregulation notes.
 
+The posterior vermis's affective literature (its role in emotional processing and the cerebellar contribution to mood) rides alongside the postural one — the vermis connects to the limbic hypothalamus through fastigial outputs, which is why pain and episodic terms ride its decoded profile. Its 90-paper dossier is the cerebellar midline's own record, thin because the vermis is usually cited as the midline border in hemispheric atlases.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)

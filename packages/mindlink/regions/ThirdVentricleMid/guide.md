@@ -28,6 +28,8 @@ Co-activation partners of record: Fornix:1420, Thalamus:1275, Thalamus:1178, Amy
 
 Colloid cysts at the inlet: abrupt obstructive hydrocephalus — the slit's blockage is a neurosurgical emergency. The floor's endocrine failures are the hypothalamus's, told on the walls around the CSF.
 
+The slit's narrowness is its clinical identity: a colloid cyst of a few millimetres at the foramen of Monro can raise intracranial pressure fatally in hours — the third ventricle's surgical approaches (transcallosal, transcortical) are planned around the fornix and the thalamostriate vein, both of which ring this slit. Its decoded sleep and anticipation terms mark the hypothalamic floor's circadian and reward zones.
+
 ## The Evidence
 
 - Pattern of neuronal activity associated with conscious and unconscious proc (1997)

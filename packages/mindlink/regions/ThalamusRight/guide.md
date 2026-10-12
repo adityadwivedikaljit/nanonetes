@@ -28,6 +28,8 @@ Co-activation partners of record: Thalamus:1623, Third ventricle:1193, Cingulate
 
 The mirror syndromes: thalamic pain, arousal and gating — with the right-left attentional asymmetries the neglect literature debates.
 
+The right thalamus's sleep term earns its place: thalamic nuclei are the sleep-spindle generators, and the right-left relay pair gates arousal as one system. Its 150-paper dossier matches the left's; the right's own dedicated grading (the attention and pain families' records) is the open matrix slot — the mirror relay waits for its own assessment battery.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)

@@ -28,6 +28,8 @@ Co-activation partners of record: Middle occipital gyrus:587, Superior occipital
 
 The sulcus's weight is the parcellation gateway: the dorsal stream's lateral border, where spatial maps meet feature maps on every imaging atlas.
 
+The TOS's V3A/V6-adjacent banks carry motion-and-position maps feeding the parietal reach region — the sulcus is where the dorsal stream's occipital maps hand spatial computations to parietal ones. Its 90-paper dossier is thin because the sulcus is usually cited as the border in parcellation atlases, not as a subject — the adjacency harvest pulled its papers from the occipital and parietal literatures on both banks.
+
 ## The Evidence
 
 - Functional-anatomic correlates of object priming in humans revealed by rapi (1998) — `10.1016/S0896-6273(00)80456-0`
