@@ -34,6 +34,10 @@ td, th { border-bottom:1px solid rgba(255,255,255,.1); padding:5px 8px; text-ali
 th { color:#8b8b83; font-weight:500; font-size:11px; text-transform:uppercase; }
 """
 
+def wrap(body: str, title: str) -> str:
+    return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\">\n"
+            f"<title>{title}</title><style>{CSS}</style></head>\n<body>\n{body}\n</body></html>")
+
 def region_page(reg, m, folder):
     ev = m["evidence"]
     terms = m.get("tags", {}).get("terms", [])[:40]
@@ -54,7 +58,11 @@ def region_page(reg, m, folder):
             if v:
                 page.append(f"<p>{html.escape(str(v.get('text', v))[:900])}</p>")
                 for c in (v.get("citations") or [])[:3]:
-                    page.append(f'<div class="doi">— {html.escape(str(c))}</div>')
+                    if isinstance(c, dict):
+                        cite = f'{c.get("source","")} — {c.get("work","")}' + (f', {c.get("locator","")}' if c.get("locator") else "")
+                    else:
+                        cite = str(c)
+                    page.append(f'<div class="doi">— {html.escape(cite)}</div>')
         page.append('</section>')
     page.append('<section><h2>Behaviour · Action · Thought — the tagged profile</h2>')
     for t in terms:
@@ -108,7 +116,7 @@ for reg in manifest:
     page = region_page(reg, m, folder)
     if guide_body:
         page += f'\n<section><h2>The Exploration Guide</h2>\n{guide_body}'
-    (OUT / f"{m['region']['id']}.html").write_text("\n".join(page) + "\n")
+    (OUT / f"{m['region']['id']}.html").write_text(wrap(page, m["region"]["name"]) + "\n")
     pages.append({"id": m["region"]["id"], "name": m["region"]["name"], "lobe": m["region"]["lobe"],
                   "evidence": m["evidence"], "folder": folder, "hasGuide": bool(guide_body)})
 
@@ -120,5 +128,5 @@ for p in pages:
     g = " · guide ✓" if p["hasGuide"] else ""
     index.append(f'<div class="card"><a href="{p["id"]}.html"><b>{html.escape(p["name"])}</b></a><div>{html.escape(p["lobe"])} · {p["evidence"]["papersOnDisk"]} papers{g}</div></div>')
 index.append('</div></section>')
-(OUT / "index.html").write_text("\n".join(index) + "\n")
+(OUT / "index.html").write_text(wrap("\n".join(index), "The Dossier Explorer") + "\n")
 print(f"dossier explorer built: {len(pages)} region pages + index → public/brain-dossiers/")
