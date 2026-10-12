@@ -1,0 +1,875 @@
+{
+ "region": {
+  "id": "amg-r",
+  "name": "Amygdala",
+  "side": "R",
+  "lobe": "Limbic lobe & medial ring",
+  "mni": [
+   21,
+   -6,
+   -14
+  ],
+  "folder": "AmygdalaRight"
+ },
+ "evidence": {
+  "neurosynthStudies": 1623,
+  "neuroqueryStudies": 1552,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 198
+ },
+ "knowledge": {
+  "name": "Amygdala",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The amygdala is the almond-shaped nuclear complex in the anterior temporal lobe's medial pole, beneath the uncus and ahead of the hippocampus \u2014 a dozen nuclei grouped as basolateral (cortical-input), centromedial (output to hypothalamus/brainstem) and cortical-medial (olfactory-chemosensory) divisions; it fuses caudally with the claustrum's tail.",
+   "citations": [
+    {
+     "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+     "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+     "kind": "atlas",
+     "locator": "medial temporal lobe, amygdala"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Threat-and-significance evaluation: fear conditioning's essential substrate (lesion cases like S.M. lose fear recognition and conditioning), emotional salience tagging of memories via hippocampal dialogue, and autonomic/endocrine orchestration of the alarm response; bilateral calcification (Urbach\u2013Wiethe) renders fearlessness.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 10, Emotion"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "amygdala",
+    "association": 0.043456,
+    "domain": "anatomy-reference",
+    "subcategory": "amygdaloid complex",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "emotional",
+    "association": 0.025497,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "faces",
+    "association": 0.019269,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "emotion",
+    "association": 0.014206,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 5,
+    "term": "neutral",
+    "association": 0.012666,
+    "domain": "emotion",
+    "subcategory": "neutral valence",
+    "taskLike": true
+   },
+   {
+    "rank": 6,
+    "term": "face",
+    "association": 0.012052,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 7,
+    "term": "fear",
+    "association": 0.010379,
+    "domain": "emotion",
+    "subcategory": "fear",
+    "taskLike": true
+   },
+   {
+    "rank": 8,
+    "term": "reward",
+    "association": 0.009302,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "hippocampus",
+    "association": 0.009226,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "facial",
+    "association": 0.008896,
+    "domain": "perception",
+    "subcategory": "face processing",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "negative",
+    "association": 0.00794,
+    "domain": "emotion",
+    "subcategory": "negative valence",
+    "taskLike": true
+   },
+   {
+    "rank": 12,
+    "term": "fearful",
+    "association": 0.007458,
+    "domain": "emotion",
+    "subcategory": "fear expression",
+    "taskLike": true
+   },
+   {
+    "rank": 13,
+    "term": "social",
+    "association": 0.007112,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "responses",
+    "association": 0.007073,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "stimuli",
+    "association": 0.007047,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "pain",
+    "association": 0.006966,
+    "domain": "interoception",
+    "subcategory": "pain",
+    "taskLike": true
+   },
+   {
+    "rank": 17,
+    "term": "affective",
+    "association": 0.006807,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "expressions",
+    "association": 0.006757,
+    "domain": "emotion",
+    "subcategory": "facial expression",
+    "taskLike": true
+   },
+   {
+    "rank": 19,
+    "term": "pictures",
+    "association": 0.006552,
+    "domain": "perception",
+    "subcategory": "visual stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 20,
+    "term": "anxiety",
+    "association": 0.006551,
+    "domain": "emotion",
+    "subcategory": "anxiety",
+    "taskLike": true
+   },
+   {
+    "rank": 21,
+    "term": "threat",
+    "association": 0.006072,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "hippocampal",
+    "association": 0.006061,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "emotions",
+    "association": 0.00599,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 24,
+    "term": "aversive",
+    "association": 0.005812,
+    "domain": "emotion",
+    "subcategory": "aversive stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 25,
+    "term": "valence",
+    "association": 0.005803,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "memory",
+    "association": 0.005779,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 27,
+    "term": "regulation",
+    "association": 0.005633,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "limbic",
+    "association": 0.005223,
+    "domain": "anatomy-reference",
+    "subcategory": "limbic system",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "happy",
+    "association": 0.004937,
+    "domain": "emotion",
+    "subcategory": "positive affect",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "arousal",
+    "association": 0.004735,
+    "domain": "emotion",
+    "subcategory": "emotional arousal",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "unpleasant",
+    "association": 0.004642,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "encoding",
+    "association": 0.00451,
+    "domain": "cognition",
+    "subcategory": "memory encoding",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "disgust",
+    "association": 0.004474,
+    "domain": "emotion",
+    "subcategory": "disgust response",
+    "taskLike": true
+   },
+   {
+    "rank": 34,
+    "term": "angry",
+    "association": 0.004331,
+    "domain": "emotion",
+    "subcategory": "angry faces",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "extinction",
+    "association": 0.004155,
+    "domain": "emotion",
+    "subcategory": "fear extinction",
+    "taskLike": true
+   },
+   {
+    "rank": 36,
+    "term": "affect",
+    "association": 0.004149,
+    "domain": "emotion",
+    "subcategory": "affective state",
+    "taskLike": true
+   },
+   {
+    "rank": 37,
+    "term": "insula",
+    "association": 0.004145,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "facial expressions",
+    "association": 0.004094,
+    "domain": "emotion",
+    "subcategory": "facial expression",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "conditioning",
+    "association": 0.004017,
+    "domain": "cognition",
+    "subcategory": "classical conditioning",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "olfactory",
+    "association": 0.003952,
+    "domain": "perception",
+    "subcategory": "olfaction",
+    "taskLike": true
+   },
+   {
+    "rank": 41,
+    "term": "positive",
+    "association": 0.003891,
+    "domain": "emotion",
+    "subcategory": "positive valence",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "asd",
+    "association": 0.003889,
+    "domain": "social",
+    "subcategory": "autism spectrum",
+    "taskLike": true
+   },
+   {
+    "rank": 43,
+    "term": "emotion regulation",
+    "association": 0.003752,
+    "domain": "emotion",
+    "subcategory": "regulation strategy",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "temporal lobe",
+    "association": 0.003642,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "ratings",
+    "association": 0.003569,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "ofc",
+    "association": 0.00356,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "mtl",
+    "association": 0.003508,
+    "domain": "anatomy-reference",
+    "subcategory": "medial temporal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "reactivity",
+    "association": 0.003485,
+    "domain": "emotion",
+    "subcategory": "affective reactivity",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "orbitofrontal",
+    "association": 0.003482,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "fearful faces",
+    "association": 0.003442,
+    "domain": "emotion",
+    "subcategory": "fearful faces",
+    "taskLike": true
+   },
+   {
+    "rank": 51,
+    "term": "neutral faces",
+    "association": 0.003416,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 52,
+    "term": "mci",
+    "association": 0.003414,
+    "domain": "cognition",
+    "subcategory": "cognitive impairment",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "amygdala response",
+    "association": 0.00335,
+    "domain": "anatomy-reference",
+    "subcategory": "regional activation",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "pleasant",
+    "association": 0.003318,
+    "domain": "emotion",
+    "subcategory": "positive affect",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "emotional stimuli",
+    "association": 0.003293,
+    "domain": "emotion",
+    "subcategory": "affective stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 56,
+    "term": "retrieval",
+    "association": 0.003271,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "women",
+    "association": 0.003266,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "orbitofrontal cortex",
+    "association": 0.003188,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "learning",
+    "association": 0.00318,
+    "domain": "cognition",
+    "subcategory": "learning",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "amygdala hippocampus",
+    "association": 0.003016,
+    "domain": "anatomy-reference",
+    "subcategory": "limbic circuitry",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "A role for the right anterior temporal lobe in taste quality recognition.",
+   "authors": "Small DM, Jones-Gotman M, Zatorre RJ, Petrides M, Evans AC",
+   "year": "1997",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Pattern of neuronal activity associated with conscious and unconscious processing of visual signals.",
+   "authors": "Sahraie A, Weiskrantz L, Barbur JL, Simmons A, Williams SC, Brammer MJ",
+   "year": "1997",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": ""
+  },
+  {
+   "title": "Masked presentations of emotional facial expressions modulate amygdala activity without explicit knowledge.",
+   "authors": "Whalen PJ, Rauch SL, Etcoff NL, McInerney SC, Lee MB, Jenike MA",
+   "year": "1998",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Activation of Heschl's gyrus during auditory hallucinations.",
+   "authors": "Dierks T, Linden DE, Jandl M, Formisano E, Goebel R, Lanfermann H, Singer W",
+   "year": "1999",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80715-1"
+  },
+  {
+   "title": "Recollection and familiarity in recognition memory: an event-related functional magnetic resonance imaging study.",
+   "authors": "Henson RN, Rugg MD, Shallice T, Josephs O, Dolan RJ",
+   "year": "1999",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Neural systems underlying the recognition of familiar and newly learned faces.",
+   "authors": "Leveroni CL, Seidenberg M, Mayer AR, Mead LA, Binder JR, Rao SM",
+   "year": "2000",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Differential amygdala responses to winning and losing: a functional magnetic resonance imaging study in humans.",
+   "authors": "Zalla T, Koechlin E, Pietrini P, Basso G, Aquino P, Sirigu A, Grafman J",
+   "year": "2000",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1046/j.1460-9568.2000.00064.x"
+  },
+  {
+   "title": "Auditory processing in the vegetative state.",
+   "authors": "Laureys S, Faymonville ME, Degueldre C, Fiore GD, Damas P, Lambermont B, Janssens N, Aerts J, Franck G, Luxen A, Moonen G, Lamy M, Maquet P",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.8.1589"
+  },
+  {
+   "title": "Amygdala response to facial expressions in children and adults.",
+   "authors": "Thomas KM, Drevets WC, Whalen PJ, Eccard CH, Dahl RE, Ryan ND, Casey BJ",
+   "year": "2001",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(00)01066-0"
+  },
+  {
+   "title": "Differential amygdala activation during emotional decision and recognition memory tasks using unpleasant words: an fMRI study.",
+   "authors": "Tabert MH, Borod JC, Tang CY, Lange G, Wei TC, Johnson R, Nusbaum AO, Buchsbaum MS",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(00)00157-3"
+  },
+  {
+   "title": "Neural substrates of facial emotion processing using fMRI.",
+   "authors": "Kesler-West ML, Andersen AH, Smith CD, Avison MJ, Davis CE, Kryscio RJ, Blonder LX",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00073-2"
+  },
+  {
+   "title": "Atypical patterns of cerebral motor activation in autism: a functional magnetic resonance study.",
+   "authors": "Muller RA, Pierce K, Ambrose JB, Allen G, Courchesne E",
+   "year": "2001",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(00)01004-0"
+  },
+  {
+   "title": "New Evidence for Distinct Right and Left Brain Systems for Deductive versus Probabilistic Reasoning.",
+   "authors": "Parsons LM, Osherson D",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.10.954"
+  },
+  {
+   "title": "Is there an anatomical basis for category-specificity? Semantic memory studies in PET and fMRI.",
+   "authors": "Devlin JT, Russell RP, Davis MH, Price CJ, Moss HE, Fadili MJ, Tyler LK",
+   "year": "2002",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00066-5"
+  },
+  {
+   "title": "The effect of spatial and temporal information on saccades and neural activity in oculomotor structures.",
+   "authors": "Gagnon D, O'Driscoll GA, Petrides M, Pike GB",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf005"
+  },
+  {
+   "title": "Neural responses during anticipation of a primary taste reward.",
+   "authors": "O'Doherty JP, Deichmann R, Critchley HD, Dolan RJ",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00603-7"
+  },
+  {
+   "title": "The role of the amygdala in signaling prospective outcome of choice.",
+   "authors": "Kahn I, Yeshurun Y, Rotshtein P, Fried I, Ben-Bashat D, Hendler T",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00626-8"
+  },
+  {
+   "title": "A potential role for thalamocingulate circuitry in human maternal behavior.",
+   "authors": "Lorberbaum JP, Newman JD, Horwitz AR, Dubno JR, Lydiard RB, Hamner MB, Bohning DE, George MS",
+   "year": "2002",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(01)01284-7"
+  },
+  {
+   "title": "Crossmodal processing of object features in human anterior intraparietal cortex:  an fMRI study implies equivalencies between humans and monkeys.",
+   "authors": "Grefkes C, Weiss PH, Zilles K, Fink GR",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00741-9"
+  },
+  {
+   "title": "Brain circuits involved in emotional learning in antisocial behavior and social phobia in humans.",
+   "authors": "Veit R, Flor H, Erb M, Hermann C, Lotze M, Grodd W, Birbaumer N",
+   "year": "2002",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(02)00519-0"
+  },
+  {
+   "title": "Differential amygdala response during facial recognition in patients with schizophrenia: an fMRI study.",
+   "authors": "Kosaka H, Omori M, Murata T, Iidaka T, Yamada H, Okada T, Takahashi T, Sadato N, Itoh H, Yonekura Y, Wada Y",
+   "year": "2002",
+   "journal": "Schizophrenia research",
+   "doi": "10.1016/S0920-9964(01)00324-3"
+  },
+  {
+   "title": "Brain activation during whole body cooling in humans studied with functional magnetic resonance imaging.",
+   "authors": "Kanosue K, Sadato N, Okada T, Yoda T, Nakai S, Yoshida K, Hosono T, Nagashima K, Yagishita T, Inoue O, Kobayashi K, Yonekura Y",
+   "year": "2002",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(02)00621-3"
+  },
+  {
+   "title": "Neural correlates of successful encoding identified using functional magnetic resonance imaging.",
+   "authors": "Reber PJ, Siwiec RM, Gitelman DR, Parrish TB, Mesulam MM, Paller KA",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Voxel based morphometry of grey matter abnormalities in patients with medically intractable temporal lobe epilepsy: effects of side of seizure onset and epilepsy duration.",
+   "authors": "Keller SS, Wieshmann UC, Mackay CE, Denby CE, Webb J, Roberts N",
+   "year": "2002",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.73.6.648"
+  },
+  {
+   "title": "Posterior cingulate cortex activation by emotional words: fMRI evidence from a valence decision task.",
+   "authors": "Maddock RJ, Garrett AS, Buonocore MH",
+   "year": "2003",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10075"
+  },
+  {
+   "title": "Age effects on the neural correlates of successful memory encoding.",
+   "authors": "Morcom AM, Good CD, Frackowiak RS, Rugg MD",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg020"
+  },
+  {
+   "title": "Functional heterogeneity in human olfactory cortex: an event-related functional magnetic resonance imaging study.",
+   "authors": "Gottfried JA, Deichmann R, Winston JS, Dolan RJ",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Appetitive and aversive olfactory learning in humans studied using event-related  functional magnetic resonance imaging.",
+   "authors": "Gottfried JA, O'Doherty J, Dolan RJ",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Emotional context modulates subsequent memory effect.",
+   "authors": "Erk S, Kiefer M, Grothe J, Wunderlich AP, Spitzer M, Walter H",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00015-0"
+  },
+  {
+   "title": "Neocortical modulation of the amygdala response to fearful stimuli.",
+   "authors": "Hariri AR, Mattay VS, Tessitore A, Fera F, Weinberger DR",
+   "year": "2003",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(02)01786-9"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 2150
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 1731
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 1687
+  },
+  {
+   "region": "rhs-l",
+   "regionName": "Rhinal sulcus (rhs-l)",
+   "coactivations": 1382
+  },
+  {
+   "region": "hi-r",
+   "regionName": "Hippocampus (hi-r)",
+   "coactivations": 780
+  },
+  {
+   "region": "hi-l",
+   "regionName": "Hippocampus (hi-l)",
+   "coactivations": 744
+  },
+  {
+   "region": "hf-l",
+   "regionName": "Hippocampal fissure (hf-l)",
+   "coactivations": 695
+  },
+  {
+   "region": "phg-l",
+   "regionName": "Parahippocampal gyrus (phg-l)",
+   "coactivations": 605
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 558
+  },
+  {
+   "region": "cos-l",
+   "regionName": "Collateral sulcus (cos-l)",
+   "coactivations": 545
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 531
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 516
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 498
+  },
+  {
+   "region": "aq-m",
+   "regionName": "Cerebral aqueduct (aq-m)",
+   "coactivations": 438
+  },
+  {
+   "region": "egp-r",
+   "regionName": "Globus pallidus, external segment (egp-r)",
+   "coactivations": 425
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 423
+  },
+  {
+   "region": "fx-m",
+   "regionName": "Fornix (fx-m)",
+   "coactivations": 416
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 412
+  },
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 404
+  },
+  {
+   "region": "mb-mes-m",
+   "regionName": "Midbrain (mb-mes-m)",
+   "coactivations": 402
+  },
+  {
+   "region": "pu-r",
+   "regionName": "Putamen (pu-r)",
+   "coactivations": 397
+  },
+  {
+   "region": "fug-l",
+   "regionName": "Fusiform gyrus (fug-l)",
+   "coactivations": 395
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 392
+  },
+  {
+   "region": "scg-m",
+   "regionName": "Subcallosal gyrus (scg-m)",
+   "coactivations": 387
+  },
+  {
+   "region": "rn-l",
+   "regionName": "Red nucleus (rn-l)",
+   "coactivations": 385
+  }
+ ],
+ "correlates": [],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

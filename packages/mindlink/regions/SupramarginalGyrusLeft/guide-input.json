@@ -1,0 +1,1168 @@
+{
+ "region": {
+  "id": "smg-l",
+  "name": "Supramarginal gyrus",
+  "side": "L",
+  "lobe": "Parietal lobe",
+  "mni": [
+   -56,
+   -42,
+   34
+  ],
+  "folder": "SupramarginalGyrusLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 1127,
+  "neuroqueryStudies": 1045,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 145
+ },
+ "knowledge": {
+  "name": "Supramarginal gyrus",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann area 40: the supramarginal gyrus \u2014 the inferior parietal lobule's anterior division arching the Sylvian fissure's end.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 11, Language"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Phonological storage and body-schema construction: the classic conduction-aphasia substrate (arcuate-fascicle territory), praxis representation for learned skilled action, and right-side emotional-context reading.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 11, Language"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "action",
+    "association": 0.006534,
+    "domain": "action-motor",
+    "subcategory": "goal-directed action",
+    "taskLike": true
+   },
+   {
+    "rank": 2,
+    "term": "parietal",
+    "association": 0.006483,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "pain",
+    "association": 0.005787,
+    "domain": "interoception",
+    "subcategory": "pain",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "inferior parietal",
+    "association": 0.004885,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal region",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "stop",
+    "association": 0.004764,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "inferior",
+    "association": 0.004655,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "network",
+    "association": 0.004651,
+    "domain": "anatomy-reference",
+    "subcategory": "brain networks",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "inhibition",
+    "association": 0.004585,
+    "domain": "cognition",
+    "subcategory": "response inhibition",
+    "taskLike": true
+   },
+   {
+    "rank": 9,
+    "term": "ipl",
+    "association": 0.004537,
+    "domain": "anatomy-reference",
+    "subcategory": "inferior parietal lobule",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "imagery",
+    "association": 0.00441,
+    "domain": "cognition",
+    "subcategory": "mental imagery",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "error",
+    "association": 0.004329,
+    "domain": "cognition",
+    "subcategory": "error monitoring",
+    "taskLike": true
+   },
+   {
+    "rank": 12,
+    "term": "networks",
+    "association": 0.00418,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "motor",
+    "association": 0.004174,
+    "domain": "action-motor",
+    "subcategory": "motor function",
+    "taskLike": true
+   },
+   {
+    "rank": 14,
+    "term": "movements",
+    "association": 0.004166,
+    "domain": "action-motor",
+    "subcategory": "voluntary movements",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "actions",
+    "association": 0.003989,
+    "domain": "action-motor",
+    "subcategory": "action execution",
+    "taskLike": true
+   },
+   {
+    "rank": 16,
+    "term": "response inhibition",
+    "association": 0.00383,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "reading",
+    "association": 0.0038,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "monitoring",
+    "association": 0.003438,
+    "domain": "cognition",
+    "subcategory": "performance monitoring",
+    "taskLike": true
+   },
+   {
+    "rank": 19,
+    "term": "supramarginal",
+    "association": 0.003429,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "switching",
+    "association": 0.003366,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "temporal",
+    "association": 0.003137,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "observation",
+    "association": 0.0031,
+    "domain": "action-motor",
+    "subcategory": "action observation",
+    "taskLike": true
+   },
+   {
+    "rank": 23,
+    "term": "attention",
+    "association": 0.00304,
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+   },
+   {
+    "rank": 24,
+    "term": "tasks",
+    "association": 0.003031,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "semantic",
+    "association": 0.002945,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "body",
+    "association": 0.002732,
+    "domain": "interoception",
+    "subcategory": "body ownership",
+    "taskLike": true
+   },
+   {
+    "rank": 27,
+    "term": "sentences",
+    "association": 0.002605,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "supramarginal gyrus",
+    "association": 0.002603,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "movement",
+    "association": 0.002599,
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "word",
+    "association": 0.002584,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "distributed",
+    "association": 0.002485,
+    "domain": "anatomy-reference",
+    "subcategory": "network organization",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "tpj",
+    "association": 0.00244,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "involved",
+    "association": 0.002426,
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "posterior",
+    "association": 0.00237,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "task",
+    "association": 0.002364,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "target",
+    "association": 0.00231,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "processes",
+    "association": 0.002258,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "activations",
+    "association": 0.002187,
+    "domain": "method-other",
+    "subcategory": "activation reporting",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "person",
+    "association": 0.002179,
+    "domain": "social",
+    "subcategory": "person perception",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "video",
+    "association": 0.002164,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "chinese",
+    "association": 0.00214,
+    "domain": "language",
+    "subcategory": "chinese language",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "anterior",
+    "association": 0.002127,
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "gestures",
+    "association": 0.002048,
+    "domain": "action-motor",
+    "subcategory": "gesture imitation",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "cortices",
+    "association": 0.002042,
+    "domain": "anatomy-reference",
+    "subcategory": "cerebral cortices",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "errors",
+    "association": 0.002032,
+    "domain": "cognition",
+    "subcategory": "error monitoring",
+    "taskLike": true
+   },
+   {
+    "rank": 46,
+    "term": "stop signal",
+    "association": 0.001989,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "inferior frontal",
+    "association": 0.001989,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal region",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "orienting",
+    "association": 0.001937,
+    "domain": "cognition",
+    "subcategory": "attentional orienting",
+    "taskLike": true
+   },
+   {
+    "rank": 49,
+    "term": "language",
+    "association": 0.001928,
+    "domain": "language",
+    "subcategory": "language processing",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "recognition",
+    "association": 0.001919,
+    "domain": "cognition",
+    "subcategory": "recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 51,
+    "term": "detection",
+    "association": 0.001892,
+    "domain": "perception",
+    "subcategory": "signal detection",
+    "taskLike": true
+   },
+   {
+    "rank": 52,
+    "term": "trial",
+    "association": 0.001888,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "active",
+    "association": 0.001878,
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "motor imagery",
+    "association": 0.001834,
+    "domain": "action-motor",
+    "subcategory": "imagined movement",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "frontal",
+    "association": 0.001819,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "events",
+    "association": 0.001795,
+    "domain": "method-other",
+    "subcategory": "event descriptions",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "types",
+    "association": 0.001787,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "middle",
+    "association": 0.001766,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical location",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "imitation",
+    "association": 0.001764,
+    "domain": "social",
+    "subcategory": "imitative behavior",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "hand",
+    "association": 0.001763,
+    "domain": "action-motor",
+    "subcategory": "hand movement",
+    "taskLike": true
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Multiple nonprimary motor areas in the human cortex.",
+   "authors": "Fink GR, Frackowiak RS, Pietrzyk U, Passingham RE",
+   "year": "1997",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Signal-, set- and movement-related activity in the human brain: an event-related  fMRI study.",
+   "authors": "Toni I, Schluter ND, Josephs O, Friston K, Passingham RE",
+   "year": "1999",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/9.1.35"
+  },
+  {
+   "title": "Recollection and familiarity in recognition memory: an event-related functional magnetic resonance imaging study.",
+   "authors": "Henson RN, Rugg MD, Shallice T, Josephs O, Dolan RJ",
+   "year": "1999",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "An fMRI study of Stroop word-color interference: evidence for cingulate subregions subserving multiple distributed attentional systems.",
+   "authors": "Peterson BS, Skudlarski P, Gatenby JC, Zhang H, Anderson AW, Gore JC",
+   "year": "1999",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(99)00056-6"
+  },
+  {
+   "title": "Human cerebellum plays an important role in memory-timed finger movement: an fMRI study.",
+   "authors": "Kawashima R, Okuda J, Umetsu A, Sugiura M, Inoue K, Suzuki K, Tabuchi M, Tsukiura T, Narayan SL, Nagasaka T, Yanagawa I, Fujii T, Takahashi S, Fukuda H, Yamadori A",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Recoding, storage, rehearsal and grouping in verbal short-term memory: an fMRI study.",
+   "authors": "Henson RN, Burgess N, Frith CD",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(99)00098-6"
+  },
+  {
+   "title": "Orienting attention in time: behavioural and neuroanatomical distinction between  exogenous and endogenous shifts.",
+   "authors": "Coull JT, Frith CD, Buchel C, Nobre AC",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(99)00132-3"
+  },
+  {
+   "title": "Representation of the temporal envelope of sounds in the human brain.",
+   "authors": "Giraud AL, Lorenzi C, Ashburner J, Wable J, Johnsrude I, Frackowiak R, Kleinschmidt A",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Somatosensory cortex responses to median nerve stimulation: fMRI effects of current amplitude and selective attention.",
+   "authors": "Backes WH, Mess WH, van Kranen-Mastenbroek V, Reulen JP",
+   "year": "2000",
+   "journal": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
+   "doi": "10.1016/S1388-2457(00)00420-X"
+  },
+  {
+   "title": "The noradrenergic alpha2 agonist clonidine modulates behavioural and neuroanatomical correlates of human attentional orienting and alerting.",
+   "authors": "Coull JT, Nobre AC, Frith CD",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.1.73"
+  },
+  {
+   "title": "Domain-specific distribution of working memory processes along human prefrontal and parietal cortices: a functional magnetic resonance imaging study.",
+   "authors": "Gruber O, von Cramon DY",
+   "year": "2001",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(00)01665-7"
+  },
+  {
+   "title": "Event-related fMRI study of response inhibition.",
+   "authors": "Liddle PF, Kiehl KA, Smith AM",
+   "year": "2001",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/1097-0193(200102)12:2<100::AID-HBM1007>3.0.CO;2-6"
+  },
+  {
+   "title": "A default mode of brain function.",
+   "authors": "Raichle ME, MacLeod AM, Snyder AZ, Powers WJ, Gusnard DA, Shulman GL",
+   "year": "2001",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.98.2.676"
+  },
+  {
+   "title": "An event-related functional magnetic resonance imaging study of an auditory oddball task in schizophrenia.",
+   "authors": "Kiehl KA, Liddle PF",
+   "year": "2001",
+   "journal": "Schizophrenia research",
+   "doi": "10.1016/S0920-9964(00)00117-1"
+  },
+  {
+   "title": "Wisconsin Card Sorting revisited: distinct neural circuits participating in different stages of the task identified by event-related functional magnetic resonance imaging.",
+   "authors": "Monchi O, Petrides M, Petre V, Worsley K, Dagher A",
+   "year": "2001",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Modality specific neural correlates of auditory and somatic hallucinations.",
+   "authors": "Shergill SS, Cameron LA, Brammer MJ, Williams SC, Murray RM, McGuire PK",
+   "year": "2001",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.71.5.688"
+  },
+  {
+   "title": "Cerebellar involvement in response reassignment rather than attention.",
+   "authors": "Bischoff-Grethe A, Ivry RB, Grafton ST",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Immature frontal lobe contributions to cognitive control in children: evidence from fMRI.",
+   "authors": "Bunge SA, Dudukovic NM, Thomason ME, Vaidya CJ, Gabrieli JD",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00583-9"
+  },
+  {
+   "title": "Hemispheric asymmetry in human lateral prefrontal cortex during cognitive set shifting.",
+   "authors": "Konishi S, Hayashi T, Uchida I, Kikyo H, Takahashi E, Miyashita Y",
+   "year": "2002",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.122644899"
+  },
+  {
+   "title": "Parietal dysfunction is associated with increased outcome-related decision-making in schizophrenia patients.",
+   "authors": "Paulus MP, Hozack NE, Zauscher BE, Frank L, Brown GG, McDowell J, Braff DL",
+   "year": "2002",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(01)01358-0"
+  },
+  {
+   "title": "Distributed cortical systems in visual short-term memory revealed by event-related functional magnetic resonance imaging.",
+   "authors": "Munk MH, Linden DE, Muckli L, Lanfermann H, Zanella FE, Singer W, Goebel R",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.8.866"
+  },
+  {
+   "title": "Statistical parametric mapping of LORETA using high density EEG and individual MRI: application to mismatch negativities in schizophrenia.",
+   "authors": "Park HJ, Kwon JS, Youn T, Pae JS, Kim JJ, Kim MS, Ha KS",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10059"
+  },
+  {
+   "title": "A procedure for identifying regions preferentially activated by attention to semantic and phonological relations using functional magnetic resonance imaging.",
+   "authors": "McDermott KB, Petersen SE, Watson JM, Ojemann JG",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00162-8"
+  },
+  {
+   "title": "Foot, hand, face and eye representation in the human striatum.",
+   "authors": "Gerardin E, Lehericy S, Pochon JB, Tezenas du Montcel S, Mangin JF, Poupon F, Agid Y, Le Bihan D, Marsault C",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.2.162"
+  },
+  {
+   "title": "Premotor cortex in observing erroneous action: an fMRI study.",
+   "authors": "Manthey S, Schubotz RI, von Cramon DY",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00201-X"
+  },
+  {
+   "title": "FMRI evidence for an organization of prefrontal cortex by both type of process and type of information.",
+   "authors": "Johnson MK, Raye CL, Mitchell KJ, Greene EJ, Anderson AW",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.3.265"
+  },
+  {
+   "title": "Motor and parietal cortical areas both underlie kinaesthesia.",
+   "authors": "Romaiguere P, Anton JL, Roth M, Casini L, Roll JP",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00221-5"
+  },
+  {
+   "title": "Maintenance versus manipulation in verbal working memory revisited: an fMRI study.",
+   "authors": "Veltman DJ, Rombouts SA, Dolan RJ",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00049-6"
+  },
+  {
+   "title": "Left and right occipital cortices differ in their response to spatial cueing.",
+   "authors": "Pollmann S, Morrillo M",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00039-3"
+  },
+  {
+   "title": "Differentiation of visceral and cutaneous pain in the human brain.",
+   "authors": "Strigo IA, Duncan GH, Boivin M, Bushnell MC",
+   "year": "2003",
+   "journal": "Journal of neurophysiology",
+   "doi": "10.1152/jn.01048.2002"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 527
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 525
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 523
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 504
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 469
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 458
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 457
+  },
+  {
+   "region": "sma-m",
+   "regionName": "Supplementary motor area (sma-m)",
+   "coactivations": 441
+  },
+  {
+   "region": "ba22-l",
+   "regionName": "BA 22 - Wernicke (ba22-l)",
+   "coactivations": 422
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 415
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 406
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 399
+  },
+  {
+   "region": "ins-l",
+   "regionName": "Insular cortex (ins-l)",
+   "coactivations": 381
+  },
+  {
+   "region": "cl-l",
+   "regionName": "Claustrum (cl-l)",
+   "coactivations": 378
+  },
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 367
+  },
+  {
+   "region": "cis-l",
+   "regionName": "Circular insular sulcus (cis-l)",
+   "coactivations": 366
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 360
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 350
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 347
+  },
+  {
+   "region": "ang-l",
+   "regionName": "Angular gyrus (ang-l)",
+   "coactivations": 345
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 344
+  },
+  {
+   "region": "prg-l",
+   "regionName": "Precentral gyrus (prg-l)",
+   "coactivations": 341
+  },
+  {
+   "region": "ppo-l",
+   "regionName": "Planum polare (ppo-l)",
+   "coactivations": 339
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 333
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 333
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "oddball",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Temporoparietal orientation to the novel event \u2014 the SMG/TPJ bank (angular gyrus adjoining).",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "ant",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Temporoparietal reorienting contribution in the orienting contrast.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "stroop",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "stroop",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "flanker",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "flanker"
+  },
+  {
+   "instrument": "flanker",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "flanker"
+  },
+  {
+   "instrument": "simon",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "simon"
+  },
+  {
+   "instrument": "simon",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "simon"
+  },
+  {
+   "instrument": "gonogo",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "gonogo"
+  },
+  {
+   "instrument": "gonogo",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "gonogo"
+  },
+  {
+   "instrument": "stopsignal",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "stopsignal"
+  },
+  {
+   "instrument": "stopsignal",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "stopsignal"
+  },
+  {
+   "instrument": "nback",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "nback"
+  },
+  {
+   "instrument": "nback",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "nback"
+  },
+  {
+   "instrument": "ravens",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "ravens",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "arithmetic",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "arithmetic",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "tol",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "tol",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "taskswitching",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "switching"
+  },
+  {
+   "instrument": "taskswitching",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": "switching"
+  },
+  {
+   "instrument": "cpt",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "cpt",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "antisaccade",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "antisaccade",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "wcst",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "wcst",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [
+  {
+   "id": "attention-network-sweep",
+   "name": "Attention network sweep",
+   "format": "applet",
+   "action": "train",
+   "modality": "increase",
+   "measurementPair": [
+    "flanker",
+    "sdmt"
+   ]
+  }
+ ],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

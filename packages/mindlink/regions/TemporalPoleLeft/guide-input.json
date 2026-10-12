@@ -1,0 +1,875 @@
+{
+ "region": {
+  "id": "tp-l",
+  "name": "Temporal pole",
+  "side": "L",
+  "lobe": "Temporal lobe",
+  "mni": [
+   -42,
+   22,
+   -24
+  ],
+  "folder": "TemporalPoleLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 509,
+  "neuroqueryStudies": 513,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 115
+ },
+ "knowledge": {
+  "name": "Temporal pole",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The temporal pole is the most anterior tip of the temporal lobe, where superior, middle and inferior temporal gyri coalesce in front of the temporal sulci's definite pattern. Polar cortex is dysgranular-to-granular association tissue bridging neocortex to limbic temporopolar areas.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 9, Memory"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Semantic and personal-affective convergence: naming unique entities (people, places \u2014 temporal-pole lesions classically impair proper-name and unique-entity semantics) and endowing perception with emotional-social colouring; anterior temporal damage (e.g. frontotemporal dementia) yields semantic breakdown.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 11, Language"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "social",
+    "association": 0.017224,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "emotional",
+    "association": 0.012492,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "self",
+    "association": 0.009755,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "semantic",
+    "association": 0.008442,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "word",
+    "association": 0.00747,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "amygdala",
+    "association": 0.007313,
+    "domain": "anatomy-reference",
+    "subcategory": "amygdaloid complex",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "temporal",
+    "association": 0.007207,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "sentences",
+    "association": 0.00694,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "mentalizing",
+    "association": 0.006818,
+    "domain": "social",
+    "subcategory": "theory of mind",
+    "taskLike": true
+   },
+   {
+    "rank": 10,
+    "term": "negative",
+    "association": 0.006504,
+    "domain": "emotion",
+    "subcategory": "negative valence",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "person",
+    "association": 0.006122,
+    "domain": "social",
+    "subcategory": "person perception",
+    "taskLike": true
+   },
+   {
+    "rank": 12,
+    "term": "affective",
+    "association": 0.006041,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 13,
+    "term": "medial",
+    "association": 0.005968,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "emotion",
+    "association": 0.005922,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "facial",
+    "association": 0.005616,
+    "domain": "perception",
+    "subcategory": "face processing",
+    "taskLike": true
+   },
+   {
+    "rank": 16,
+    "term": "neutral",
+    "association": 0.005613,
+    "domain": "emotion",
+    "subcategory": "neutral valence",
+    "taskLike": true
+   },
+   {
+    "rank": 17,
+    "term": "temporal pole",
+    "association": 0.005576,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "language",
+    "association": 0.005471,
+    "domain": "language",
+    "subcategory": "language processing",
+    "taskLike": true
+   },
+   {
+    "rank": 19,
+    "term": "speech",
+    "association": 0.005448,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "anterior temporal",
+    "association": 0.005426,
+    "domain": "anatomy-reference",
+    "subcategory": "temporal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "faces",
+    "association": 0.00521,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 22,
+    "term": "pole",
+    "association": 0.005151,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical pole",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "memories",
+    "association": 0.005122,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 24,
+    "term": "comprehension",
+    "association": 0.004942,
+    "domain": "language",
+    "subcategory": "language comprehension",
+    "taskLike": true
+   },
+   {
+    "rank": 25,
+    "term": "affect",
+    "association": 0.004934,
+    "domain": "emotion",
+    "subcategory": "affective state",
+    "taskLike": true
+   },
+   {
+    "rank": 26,
+    "term": "anterior",
+    "association": 0.004868,
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "expressions",
+    "association": 0.004829,
+    "domain": "emotion",
+    "subcategory": "facial expression",
+    "taskLike": true
+   },
+   {
+    "rank": 28,
+    "term": "reading",
+    "association": 0.00467,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 29,
+    "term": "empathy",
+    "association": 0.004582,
+    "domain": "social",
+    "subcategory": "empathic concern",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "prefrontal",
+    "association": 0.004526,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "autobiographical",
+    "association": 0.004396,
+    "domain": "cognition",
+    "subcategory": "autobiographical memory",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "medial prefrontal",
+    "association": 0.004365,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "encoding",
+    "association": 0.004239,
+    "domain": "cognition",
+    "subcategory": "memory encoding",
+    "taskLike": true
+   },
+   {
+    "rank": 34,
+    "term": "face",
+    "association": 0.004156,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "sleep",
+    "association": 0.004121,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "perspective",
+    "association": 0.003997,
+    "domain": "social",
+    "subcategory": "perspective taking",
+    "taskLike": true
+   },
+   {
+    "rank": 37,
+    "term": "moral",
+    "association": 0.003988,
+    "domain": "social",
+    "subcategory": "moral judgment",
+    "taskLike": true
+   },
+   {
+    "rank": 38,
+    "term": "linguistic",
+    "association": 0.003946,
+    "domain": "language",
+    "subcategory": "linguistic processing",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "content",
+    "association": 0.003919,
+    "domain": "cognition",
+    "subcategory": "representational content",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "communication",
+    "association": 0.00382,
+    "domain": "social",
+    "subcategory": "interpersonal communication",
+    "taskLike": true
+   },
+   {
+    "rank": 41,
+    "term": "orbitofrontal",
+    "association": 0.003806,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "tom",
+    "association": 0.003783,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "retrieval",
+    "association": 0.003729,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "sentence",
+    "association": 0.003652,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "referential",
+    "association": 0.003652,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "mpfc",
+    "association": 0.003604,
+    "domain": "anatomy-reference",
+    "subcategory": "medial prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "pictures",
+    "association": 0.003573,
+    "domain": "perception",
+    "subcategory": "visual stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 48,
+    "term": "episodic",
+    "association": 0.003568,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 49,
+    "term": "aversive",
+    "association": 0.003496,
+    "domain": "emotion",
+    "subcategory": "aversive stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "hippocampal",
+    "association": 0.003478,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "words",
+    "association": 0.003332,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "states",
+    "association": 0.003281,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "self referential",
+    "association": 0.003242,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "development",
+    "association": 0.00317,
+    "domain": "cognition",
+    "subcategory": "lifespan development",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "hippocampus",
+    "association": 0.003089,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "emotions",
+    "association": 0.003011,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 57,
+    "term": "superior temporal",
+    "association": 0.002966,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "disorders",
+    "association": 0.002965,
+    "domain": "method-other",
+    "subcategory": "clinical disorders",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "adolescents",
+    "association": 0.002937,
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+   },
+   {
+    "rank": 60,
+    "term": "positive",
+    "association": 0.002917,
+    "domain": "emotion",
+    "subcategory": "positive valence",
+    "taskLike": true
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "The effects of bilateral hippocampal damage on fMRI regional activations and interactions during memory retrieval.",
+   "authors": "Maguire EA, Vargha-Khadem F, Mishkin M",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.6.1156"
+  },
+  {
+   "title": "Selective activation of the ventrolateral prefrontal cortex in the human brain during active retrieval processing.",
+   "authors": "Cadoret G, Pike GB, Petrides M",
+   "year": "2001",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1046/j.0953-816x.2001.01737.x"
+  },
+  {
+   "title": "Parietal dysfunction is associated with increased outcome-related decision-making in schizophrenia patients.",
+   "authors": "Paulus MP, Hozack NE, Zauscher BE, Frank L, Brown GG, McDowell J, Braff DL",
+   "year": "2002",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(01)01358-0"
+  },
+  {
+   "title": "An fMRI study of intentional and unintentional (embarrassing) violations of social norms.",
+   "authors": "Berthoz S, Armony JL, Blair RJ, Dolan RJ",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf190"
+  },
+  {
+   "title": "Prefrontal activity associated with working memory and episodic long-term memory.",
+   "authors": "Ranganath C, Johnson MK, D'Esposito M",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00169-0"
+  },
+  {
+   "title": "Ketamine and fMRI BOLD signal: distinguishing between effects mediated by change  in blood flow versus change in cognitive state.",
+   "authors": "Abel KM, Allin MP, Kucharska-Pietura K, Andrew C, Williams S, David AS, Phillips ML",
+   "year": "2003",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10064"
+  },
+  {
+   "title": "Emotional context modulates subsequent memory effect.",
+   "authors": "Erk S, Kiefer M, Grothe J, Wunderlich AP, Spitzer M, Walter H",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00015-0"
+  },
+  {
+   "title": "Neural mechanisms of empathy in humans: a relay from neural systems for imitation to limbic areas.",
+   "authors": "Carr L, Iacoboni M, Dubeau MC, Mazziotta JC, Lenzi GL",
+   "year": "2003",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.0935845100"
+  },
+  {
+   "title": "Why are smiles contagious? An fMRI study of the interaction between perception of facial affect and facial movements.",
+   "authors": "Wild B, Erb M, Eyb M, Bartels M, Grodd W",
+   "year": "2003",
+   "journal": "Psychiatry research",
+   "doi": "10.1016/S0925-4927(03)00006-4"
+  },
+  {
+   "title": "Aging affects the engagement of the hippocampus during autobiographical memory retrieval.",
+   "authors": "Maguire EA, Frith CD",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg157"
+  },
+  {
+   "title": "The impact of individual differences on the neural circuitry underlying sadness.",
+   "authors": "Eugene F, Levesque J, Mensour B, Leroux JM, Beaudoin G, Bourgouin P, Beauregard M",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00121-6"
+  },
+  {
+   "title": "Impaired thalamocortical connectivity in humans during general-anesthetic-induced unconsciousness.",
+   "authors": "White NS, Alkire MT",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00103-4"
+  },
+  {
+   "title": "Influence of the normalization template on the outcome of statistical parametric  mapping of PET scans.",
+   "authors": "Gispert JD, Pascau J, Reig S, Martinez-Lazaro R, Molina V, Garcia-Barreno P, Desco M",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00072-7"
+  },
+  {
+   "title": "Gender differences in the processing of standardized emotional visual stimuli in  humans: a functional magnetic resonance imaging study.",
+   "authors": "Wrase J, Klein S, Gruesser SM, Hermann D, Flor H, Mann K, Braus DF, Heinz A",
+   "year": "2003",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(03)00565-2"
+  },
+  {
+   "title": "Dynamic perception of facial affect and identity in the human brain.",
+   "authors": "LaBar KS, Crupain MJ, Voyvodic JT, McCarthy G",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.10.1023"
+  },
+  {
+   "title": "The neural basis of the bilateral distribution advantage.",
+   "authors": "Pollmann S, Zaidel E, von Cramon DY",
+   "year": "2003",
+   "journal": "Experimental brain research",
+   "doi": "10.1007/s00221-003-1551-0"
+  },
+  {
+   "title": "Neural abnormalities during cognitive generation of affect in treatment-resistant depression.",
+   "authors": "Kumari V, Mitterschiffthaler MT, Teasdale JD, Malhi GS, Brown RG, Giampietro V, Brammer MJ, Poon L, Simmons A, Williams SC, Checkley SA, Sharma T",
+   "year": "2003",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(02)01785-7"
+  },
+  {
+   "title": "fMRI BOLD response to increasing task difficulty during successful paired associates learning.",
+   "authors": "Gould RL, Brown RG, Owen AM, ffytche DH, Howard RJ",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00365-3"
+  },
+  {
+   "title": "Evidence for compensation for stuttering by the right frontal operculum.",
+   "authors": "Preibisch C, Neumann K, Raab P, Euler HA, von Gudenberg AW, Lanfermann H, Giraud AL",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00376-8"
+  },
+  {
+   "title": "Probability effects on the neural correlates of retrieval success: an fMRI study.",
+   "authors": "Herron JE, Henson RN, Rugg MD",
+   "year": "2004",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.09.039"
+  },
+  {
+   "title": "Encoding activity in anterior medial temporal lobe supports subsequent associative recognition.",
+   "authors": "Jackson O 3rd, Schacter DL",
+   "year": "2004",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.09.050"
+  },
+  {
+   "title": "Cognitive generation of affect in bipolar depression: an fMRI study.",
+   "authors": "Malhi GS, Lagopoulos J, Ward PB, Kumari V, Mitchell PB, Parker GB, Ivanovski B, Sachdev P",
+   "year": "2004",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1111/j.0953-816X.2003.03159.x"
+  },
+  {
+   "title": "Posttraumatic stress disorder and fMRI activation patterns of traumatic memory in patients with borderline personality disorder.",
+   "authors": "Driessen M, Beblo T, Mertens M, Piefke M, Rullkoetter N, Silva-Saavedra A, Reddemann L, Rau H, Markowitsch HJ, Wulff H, Lange W, Woermann FG",
+   "year": "2004",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/j.biopsych.2003.08.018"
+  },
+  {
+   "title": "Where am I? The neurological correlates of self and other.",
+   "authors": "Platek SM, Keenan JP, Gallup GG Jr, Mohamed FB",
+   "year": "2004",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/j.cogbrainres.2003.11.014"
+  },
+  {
+   "title": "Acute vagus nerve stimulation using different pulse widths produces varying brain effects.",
+   "authors": "Mu Q, Bohning DE, Nahas Z, Walker J, Anderson B, Johnson KA, Denslow S, Lomarev M, Moghadam P, Chae JH, George MS",
+   "year": "2004",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/j.biopsych.2003.12.004"
+  },
+  {
+   "title": "The cerebellum and decision making under uncertainty.",
+   "authors": "Blackwood N, Ffytche D, Simmons A, Bentall R, Murray R, Howard R",
+   "year": "2004",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/j.cogbrainres.2003.12.009"
+  },
+  {
+   "title": "Cerebral activation related to skills practice in a double serial reaction time task: striatal involvement in random-order sequence learning.",
+   "authors": "Van Der Graaf FH, De Jong BM, Maguire RP, Meiners LC, Leenders KL",
+   "year": "2004",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/j.cogbrainres.2004.02.003"
+  },
+  {
+   "title": "fMRI evidence for the automatic phonological activation of briefly presented words.",
+   "authors": "Peng DL, Ding GS, Perry C, Xu D, Jin Z, Luo Q, Zhang L, Deng Y",
+   "year": "2004",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/j.cogbrainres.2004.02.006"
+  },
+  {
+   "title": "Prefrontal cortical involvement in verbal encoding strategies.",
+   "authors": "Bor D, Cumming N, Scott CE, Owen AM",
+   "year": "2004",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1111/j.1460-9568.2004.03438.x"
+  },
+  {
+   "title": "Common and distinct neural substrates of attentional control in an integrated Simon and spatial Stroop task as assessed by event-related fMRI.",
+   "authors": "Liu X, Banich MT, Jacobson BL, Tanabe JL",
+   "year": "2004",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2004.02.033"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 288
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 272
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 271
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 237
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 231
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 227
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 204
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 196
+  },
+  {
+   "region": "hi-l",
+   "regionName": "Hippocampus (hi-l)",
+   "coactivations": 189
+  },
+  {
+   "region": "rhs-l",
+   "regionName": "Rhinal sulcus (rhs-l)",
+   "coactivations": 186
+  },
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 186
+  },
+  {
+   "region": "hf-l",
+   "regionName": "Hippocampal fissure (hf-l)",
+   "coactivations": 182
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 173
+  },
+  {
+   "region": "ppo-l",
+   "regionName": "Planum polare (ppo-l)",
+   "coactivations": 173
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 171
+  },
+  {
+   "region": "phg-l",
+   "regionName": "Parahippocampal gyrus (phg-l)",
+   "coactivations": 170
+  },
+  {
+   "region": "cos-l",
+   "regionName": "Collateral sulcus (cos-l)",
+   "coactivations": 168
+  },
+  {
+   "region": "hi-r",
+   "regionName": "Hippocampus (hi-r)",
+   "coactivations": 152
+  },
+  {
+   "region": "ang-l",
+   "regionName": "Angular gyrus (ang-l)",
+   "coactivations": 152
+  },
+  {
+   "region": "ba22-l",
+   "regionName": "BA 22 - Wernicke (ba22-l)",
+   "coactivations": 149
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 144
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 144
+  },
+  {
+   "region": "fug-l",
+   "regionName": "Fusiform gyrus (fug-l)",
+   "coactivations": 142
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 136
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 131
+  }
+ ],
+ "correlates": [],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

@@ -1,0 +1,1211 @@
+{
+ "region": {
+  "id": "cg-m",
+  "name": "Cingulate gyrus, anterior",
+  "side": "M",
+  "lobe": "Limbic lobe & medial ring",
+  "mni": [
+   0,
+   12,
+   38
+  ],
+  "folder": "CingulateGyrusAnteriorMid"
+ },
+ "evidence": {
+  "neurosynthStudies": 1943,
+  "neuroqueryStudies": 1751,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 214
+ },
+ "knowledge": {
+  "name": "Cingulate gyrus, anterior",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann areas 24/32: anterior cingulate cortex \u2014 agranular limen cortex around the genu with its famous spindle-shaped von Economo neurons at the granular transition.",
+   "citations": [
+    {
+     "source": "Josephine C. Moore",
+     "work": "Brain Atlas and Functional Systems",
+     "kind": "atlas",
+     "locator": "limbic system, functional systems"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Conflict, pain affect and motivational drive: error-likelihood monitoring (the ERN generator), the emotional dimension of pain, and effort-based choice; the salience network's dorsal pole toggling default-mode and executive systems \u2014 Menon & Uddin's switching model runs through it.",
+   "citations": [
+    {
+     "source": "Josephine C. Moore",
+     "work": "Brain Atlas and Functional Systems",
+     "kind": "atlas",
+     "locator": "limbic system, functional systems"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "pain",
+    "association": 0.017327,
+    "domain": "interoception",
+    "subcategory": "pain",
+    "taskLike": true
+   },
+   {
+    "rank": 2,
+    "term": "task",
+    "association": 0.007719,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "cingulate",
+    "association": 0.007718,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "motor",
+    "association": 0.007399,
+    "domain": "action-motor",
+    "subcategory": "motor function",
+    "taskLike": true
+   },
+   {
+    "rank": 5,
+    "term": "anterior",
+    "association": 0.006674,
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "anterior cingulate",
+    "association": 0.00606,
+    "domain": "anatomy-reference",
+    "subcategory": "cingulate cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "conflict",
+    "association": 0.005793,
+    "domain": "cognition",
+    "subcategory": "cognitive conflict",
+    "taskLike": true
+   },
+   {
+    "rank": 8,
+    "term": "acc",
+    "association": 0.005021,
+    "domain": "anatomy-reference",
+    "subcategory": "anterior cingulate",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "error",
+    "association": 0.004559,
+    "domain": "cognition",
+    "subcategory": "error monitoring",
+    "taskLike": true
+   },
+   {
+    "rank": 10,
+    "term": "insula",
+    "association": 0.004525,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "tasks",
+    "association": 0.004487,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "stimulus",
+    "association": 0.004101,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "cingulate cortex",
+    "association": 0.003937,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "fear",
+    "association": 0.003881,
+    "domain": "emotion",
+    "subcategory": "fear",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "response",
+    "association": 0.003773,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "control",
+    "association": 0.003469,
+    "domain": "cognition",
+    "subcategory": "cognitive control",
+    "taskLike": true
+   },
+   {
+    "rank": 17,
+    "term": "inhibition",
+    "association": 0.003423,
+    "domain": "cognition",
+    "subcategory": "response inhibition",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "frontal",
+    "association": 0.003421,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "attentional",
+    "association": 0.003348,
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+   },
+   {
+    "rank": 20,
+    "term": "anterior insula",
+    "association": 0.003338,
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "responses",
+    "association": 0.003305,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "painful",
+    "association": 0.003287,
+    "domain": "interoception",
+    "subcategory": "painful stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 23,
+    "term": "working memory",
+    "association": 0.003026,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "working",
+    "association": 0.002985,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "supplementary",
+    "association": 0.002956,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "sma",
+    "association": 0.002872,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "network",
+    "association": 0.002869,
+    "domain": "anatomy-reference",
+    "subcategory": "brain networks",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "activations",
+    "association": 0.002802,
+    "domain": "method-other",
+    "subcategory": "activation reporting",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "networks",
+    "association": 0.002738,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "target",
+    "association": 0.002732,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "trials",
+    "association": 0.002645,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "errors",
+    "association": 0.002606,
+    "domain": "cognition",
+    "subcategory": "error monitoring",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "supplementary motor",
+    "association": 0.002591,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "selection",
+    "association": 0.002557,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "trial",
+    "association": 0.002549,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "parietal",
+    "association": 0.002535,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "reading",
+    "association": 0.002435,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 38,
+    "term": "interference",
+    "association": 0.002354,
+    "domain": "cognition",
+    "subcategory": "interference control",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "pre",
+    "association": 0.00235,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "monitoring",
+    "association": 0.00224,
+    "domain": "cognition",
+    "subcategory": "performance monitoring",
+    "taskLike": true
+   },
+   {
+    "rank": 41,
+    "term": "response inhibition",
+    "association": 0.002229,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "attention",
+    "association": 0.002226,
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+   },
+   {
+    "rank": 43,
+    "term": "event",
+    "association": 0.002186,
+    "domain": "method-other",
+    "subcategory": "event-related design",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "signal",
+    "association": 0.002161,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "pre sma",
+    "association": 0.002116,
+    "domain": "anatomy-reference",
+    "subcategory": "supplementary motor area",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "decision",
+    "association": 0.002097,
+    "domain": "cognition",
+    "subcategory": "decision making",
+    "taskLike": true
+   },
+   {
+    "rank": 47,
+    "term": "detection",
+    "association": 0.002097,
+    "domain": "perception",
+    "subcategory": "signal detection",
+    "taskLike": true
+   },
+   {
+    "rank": 48,
+    "term": "involved",
+    "association": 0.002042,
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "load",
+    "association": 0.001999,
+    "domain": "cognition",
+    "subcategory": "cognitive load",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "dorsal anterior",
+    "association": 0.001998,
+    "domain": "anatomy-reference",
+    "subcategory": "anterior cingulate",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "somatosensory",
+    "association": 0.001989,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "frontal cortex",
+    "association": 0.001986,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "execution",
+    "association": 0.001977,
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+   },
+   {
+    "rank": 54,
+    "term": "color",
+    "association": 0.00192,
+    "domain": "perception",
+    "subcategory": "color vision",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "verbal",
+    "association": 0.001909,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "thalamus",
+    "association": 0.001876,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "prefrontal",
+    "association": 0.001875,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "word",
+    "association": 0.001873,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "dorsal",
+    "association": 0.001857,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 60,
+    "term": "generation",
+    "association": 0.001845,
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Anatomy of motor learning. I. Frontal cortex and attention to action.",
+   "authors": "Jueptner M, Stephan KM, Frith CD, Brooks DJ, Frackowiak RS, Passingham RE",
+   "year": "1997",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Multiple nonprimary motor areas in the human cortex.",
+   "authors": "Fink GR, Frackowiak RS, Pietrzyk U, Passingham RE",
+   "year": "1997",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Role of left inferior prefrontal cortex in retrieval of semantic knowledge: a reevaluation.",
+   "authors": "Thompson-Schill SL, D'Esposito M, Aguirre GK, Farah MJ",
+   "year": "1997",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": ""
+  },
+  {
+   "title": "Transition of brain activation from frontal to parietal areas in visuomotor sequence learning.",
+   "authors": "Sakai K, Hikosaka O, Miyauchi S, Takino R, Sasaki Y, Putz B",
+   "year": "1998",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Functional-anatomic correlates of object priming in humans revealed by rapid presentation event-related fMRI.",
+   "authors": "Buckner RL, Goodman J, Burock M, Rotte M, Koutstaal W, Schacter D, Rosen B, Dale AM",
+   "year": "1998",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80456-0"
+  },
+  {
+   "title": "Brain systems mediating aversive conditioning: an event-related fMRI study.",
+   "authors": "Buchel C, Morris J, Dolan RJ, Friston KJ",
+   "year": "1998",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80476-6"
+  },
+  {
+   "title": "A specific role for the thalamus in mediating the interaction of attention and arousal in humans.",
+   "authors": "Portas CM, Rees G, Howseman AM, Josephs O, Turner R, Frith CD",
+   "year": "1998",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Dynamic pattern of brain activation during sequencing of word strings evaluated by fMRI.",
+   "authors": "Wildgruber D, Kischka U, Ackermann H, Klose U, Grodd W",
+   "year": "1999",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(98)00031-7"
+  },
+  {
+   "title": "Learning-related neuronal responses in prefrontal cortex studied with functional  neuroimaging.",
+   "authors": "Fletcher P, Buchel C, Josephs O, Friston K, Dolan R",
+   "year": "1999",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/9.2.168"
+  },
+  {
+   "title": "An fMRI study of Stroop word-color interference: evidence for cingulate subregions subserving multiple distributed attentional systems.",
+   "authors": "Peterson BS, Skudlarski P, Gatenby JC, Zhang H, Anderson AW, Gore JC",
+   "year": "1999",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(99)00056-6"
+  },
+  {
+   "title": "A large-scale distributed network for covert spatial attention: further anatomical delineation based on stringent behavioural and cognitive controls.",
+   "authors": "Gitelman DR, Nobre AC, Parrish TB, LaBar KS, Kim YH, Meyer JR, Mesulam M",
+   "year": "1999",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/122.6.1093"
+  },
+  {
+   "title": "Differential neural responses during performance of matching and nonmatching to sample tasks at two delay intervals.",
+   "authors": "Elliott R, Dolan RJ",
+   "year": "1999",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Anterior cingulate cortex dysfunction in attention-deficit/hyperactivity disorder revealed by fMRI and the Counting Stroop.",
+   "authors": "Bush G, Frazier JA, Rauch SL, Seidman LJ, Whalen PJ, Jenike MA, Rosen BR, Biederman J",
+   "year": "1999",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(99)00083-9"
+  },
+  {
+   "title": "Areas involved in encoding and applying directional expectations to moving objects.",
+   "authors": "Shulman GL, Ollinger JM, Akbudak E, Conturo TE, Snyder AZ, Petersen SE, Corbetta M",
+   "year": "1999",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "An anatomical landmark for the supplementary eye fields in human revealed with functional magnetic resonance imaging.",
+   "authors": "Grosbras MH, Lobel E, Van de Moortele PF, LeBihan D, Berthoz A",
+   "year": "1999",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/9.7.705"
+  },
+  {
+   "title": "Cortical activity in precision- versus power-grip tasks: an fMRI study.",
+   "authors": "Ehrsson HH, Fagergren A, Jonsson T, Westling G, Johansson RS, Forssberg H",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Human brain areas involved in the analysis of auditory movement.",
+   "authors": "Griffiths TD, Green GG, Rees A, Rees G",
+   "year": "2000",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/(SICI)1097-0193(200002)9:2<72::AID-HBM2>3.0.CO;2-9"
+  },
+  {
+   "title": "Neural activity relating to generation and representation of galvanic skin conductance responses: a functional magnetic resonance imaging study.",
+   "authors": "Critchley HD, Elliott R, Mathias CJ, Dolan RJ",
+   "year": "2000",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Responses to rare visual target and distractor stimuli using event-related fMRI.",
+   "authors": "Clark VP, Fannon S, Lai S, Benson R, Bauer L",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "A comparison of visual and auditory motion processing in human cerebral cortex.",
+   "authors": "Lewis JW, Beauchamp MS, DeYoe EA",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.9.873"
+  },
+  {
+   "title": "Working memory of auditory localization.",
+   "authors": "Martinkauppi S, Rama P, Aronen HJ, Korvenoja A, Carlson S",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.9.889"
+  },
+  {
+   "title": "Physiological dysfunction of the dorsolateral prefrontal cortex in schizophrenia  revisited.",
+   "authors": "Callicott JH, Bertolino A, Mattay VS, Langheim FJ, Duyn J, Coppola R, Goldberg TE, Weinberger DR",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.11.1078"
+  },
+  {
+   "title": "Partially overlapping neural networks for real and imagined hand movements.",
+   "authors": "Gerardin E, Sirigu A, Lehericy S, Poline JB, Gaymard B, Marsault C, Agid Y, Le Bihan D",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.11.1093"
+  },
+  {
+   "title": "Neural correlates of the attentional blink.",
+   "authors": "Marois R, Chun MM, Gore JC",
+   "year": "2000",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)00104-5"
+  },
+  {
+   "title": "Tracking the hemodynamic responses to reward and punishment in the striatum.",
+   "authors": "Delgado MR, Nystrom LE, Fissell C, Noll DC, Fiez JA",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Characterizing the neural mechanisms of skill learning and repetition priming: evidence from mirror reading.",
+   "authors": "Poldrack RA, Gabrieli JD",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.1.67"
+  },
+  {
+   "title": "Distributed neural systems for the generation of visual images.",
+   "authors": "Ishai A, Ungerleider LG, Haxby JV",
+   "year": "2000",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)00168-9"
+  },
+  {
+   "title": "Activity in fusiform face area modulated as a function of working memory load.",
+   "authors": "Druzgal TJ, D'Esposito M",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00056-2"
+  },
+  {
+   "title": "Event-related fMRI study of response inhibition.",
+   "authors": "Liddle PF, Kiehl KA, Smith AM",
+   "year": "2001",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/1097-0193(200102)12:2<100::AID-HBM1007>3.0.CO;2-6"
+  },
+  {
+   "title": "Error-related brain activation during a Go/NoGo response inhibition task.",
+   "authors": "Menon V, Adleman NE, White CD, Glover GH, Reiss AL",
+   "year": "2001",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/1097-0193(200103)12:3<131::AID-HBM1010>3.0.CO;2-C"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 952
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 939
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 904
+  },
+  {
+   "region": "sma-m",
+   "regionName": "Supplementary motor area (sma-m)",
+   "coactivations": 884
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 854
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 793
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 783
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 770
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 725
+  },
+  {
+   "region": "ce-l",
+   "regionName": "Central sulcus (ce-l)",
+   "coactivations": 629
+  },
+  {
+   "region": "ins-l",
+   "regionName": "Insular cortex (ins-l)",
+   "coactivations": 625
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 605
+  },
+  {
+   "region": "cl-l",
+   "regionName": "Claustrum (cl-l)",
+   "coactivations": 602
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 602
+  },
+  {
+   "region": "prg-l",
+   "regionName": "Precentral gyrus (prg-l)",
+   "coactivations": 590
+  },
+  {
+   "region": "pog-l",
+   "regionName": "Postcentral gyrus (pog-l)",
+   "coactivations": 583
+  },
+  {
+   "region": "cis-l",
+   "regionName": "Circular insular sulcus (cis-l)",
+   "coactivations": 571
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 558
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 547
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 545
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 540
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 539
+  },
+  {
+   "region": "ppo-l",
+   "regionName": "Planum polare (ppo-l)",
+   "coactivations": 537
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 535
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 531
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "stroop",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "The most heavily activated region during incongruent conflict \u2014 the Stroop's defining engagement.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "stroop",
+   "role": "assessor",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "fMRI",
+   "observedEffect": "Conflict-monitoring activation reads aMCC directly under imaging \u2014 and this same peak is the dACC finding: the most replicated Stroop activation in the literature, with aMCC the more specific subregion where it sits.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "stroop",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "Behavioral interference scores alone index a frontoparietal network, not aMCC in isolation.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "stroop",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Demanding incongruent performance task-induces deactivation of cingulate default territory.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "flanker",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "Incongruent flanker conflict engages aMCC as its principal cortical driver.",
+   "flagged": null,
+   "hosted": "flanker"
+  },
+  {
+   "instrument": "flanker",
+   "role": "assessor",
+   "tier": "primary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Conflict-related activation reads aMCC function under imaging.",
+   "flagged": null,
+   "hosted": "flanker"
+  },
+  {
+   "instrument": "simon",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Conflict-monitoring engagement on Simon-incongruent trials.",
+   "flagged": null,
+   "hosted": "simon"
+  },
+  {
+   "instrument": "gonogo",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Error-monitoring and effort engagement alongside cancellation.",
+   "flagged": null,
+   "hosted": "gonogo"
+  },
+  {
+   "instrument": "stopsignal",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Monitoring the stop process alongside cancellation.",
+   "flagged": null,
+   "hosted": "stopsignal"
+  },
+  {
+   "instrument": "nback",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Effort and monitoring engagement as load rises.",
+   "flagged": null,
+   "hosted": "nback"
+  },
+  {
+   "instrument": "ravens",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Effort and monitoring during hard items.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "tol",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Effort monitoring across the planning staircase.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "taskswitching",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Switch-cost monitoring through the cingulate bank.",
+   "flagged": null,
+   "hosted": "switching"
+  },
+  {
+   "instrument": "oddball",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Deviance detection engages the cingulate conflict bank (with the anterior insula).",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "oddball",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "P300-linked monitoring reads through the cingulate.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "emotional-stroop",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Conflict monitoring of the emotion\u2013color interference.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "cpt",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Effort-and-monitoring engagement across the run.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "ant",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "The executive subtest's conflict contrast \u2014 aMCC/dACC is its primary cortical site.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "ant",
+   "role": "assessor",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "fMRI",
+   "observedEffect": "Executive-network efficiency read directly from the conflict activation.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "wcst",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Feedback-driven error monitoring through the cingulate.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "reward-punishment",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Effort-cost integration of the reward stake.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "pain-induction",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "highly-credible",
+   "via": "fMRI",
+   "observedEffect": "The pain-affect integration site \u2014 how much it hurts, not where.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "reward-prediction",
+   "role": "stimulator",
+   "tier": "tertiary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Action-value updating contribution.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "cyberball",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "dACC engagement during social exclusion \u2014 interpretation actively debated: the signal may index expectancy violation/salience rather than social pain per se (Eisenberger vs. Iannetti & Mouraux).",
+   "flagged": [
+    "interpretation actively debated (Eisenberger vs. Iannetti & Mouraux) \u2014 held at standard-scientific until adjudicated"
+   ],
+   "hosted": null
+  },
+  {
+   "instrument": "pain-induction",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "cyberball",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "emotional-stroop",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "facial-emotion",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "facial-emotion",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "pain-induction",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "cyberball",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [
+  {
+   "id": "go-nogo-inhibition",
+   "name": "Go/No-Go impulse brake",
+   "format": "applet",
+   "action": "train",
+   "modality": "increase",
+   "measurementPair": [
+    "gonogo",
+    "flanker"
+   ]
+  },
+  {
+   "id": "mindful-breath-inhibit",
+   "name": "Breath-anchor down-regulation",
+   "format": "protocol",
+   "action": "attenuate",
+   "modality": "inhibit",
+   "measurementPair": [
+    "stai6",
+    "pss4"
+   ]
+  }
+ ],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

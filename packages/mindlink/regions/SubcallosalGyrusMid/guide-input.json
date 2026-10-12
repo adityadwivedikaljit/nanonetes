@@ -1,0 +1,1098 @@
+{
+ "region": {
+  "id": "scg-m",
+  "name": "Subcallosal gyrus",
+  "side": "M",
+  "lobe": "Temporal lobe",
+  "mni": [
+   0,
+   16,
+   -4
+  ],
+  "folder": "SubcallosalGyrusMid"
+ },
+ "evidence": {
+  "neurosynthStudies": 842,
+  "neuroqueryStudies": 797,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 91
+ },
+ "knowledge": {
+  "name": "Subcallosal gyrus",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The subcallosal gyrus (parolfactory area, area 25's subgenual territory) sits below the rostrum of the corpus callosum between the anterior commissure and the optic chiasm region, medial to the olfactory sulcus' posterior end.",
+   "citations": [
+    {
+     "source": "Mai, Majtanik & Paxinos",
+     "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+     "kind": "atlas",
+     "locator": "axial plates, MNI y \u221228.0\u2026+17.1 mm, 12 plates (labels scg)"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "The subgenual cingulate \u2014 mood regulation's cortical choke point: its activity marks depression states and responds to deep-brain stimulation for treatment-resistant depression; it couples limbic affect with autonomic and motivational outflow.",
+   "citations": [
+    {
+     "source": "Josephine C. Moore",
+     "work": "Brain Atlas and Functional Systems",
+     "kind": "atlas",
+     "locator": "limbic system, functional systems"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "reward",
+    "association": 0.027837,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "striatum",
+    "association": 0.01283,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "ventral striatum",
+    "association": 0.008227,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "cingulate",
+    "association": 0.007544,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "ventral",
+    "association": 0.007141,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "anticipation",
+    "association": 0.006993,
+    "domain": "cognition",
+    "subcategory": "reward anticipation",
+    "taskLike": true
+   },
+   {
+    "rank": 7,
+    "term": "feedback",
+    "association": 0.006796,
+    "domain": "cognition",
+    "subcategory": "feedback processing",
+    "taskLike": true
+   },
+   {
+    "rank": 8,
+    "term": "self",
+    "association": 0.006738,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "anterior cingulate",
+    "association": 0.006601,
+    "domain": "anatomy-reference",
+    "subcategory": "cingulate cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "emotional",
+    "association": 0.006364,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "social",
+    "association": 0.006362,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "striatal",
+    "association": 0.006286,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "amygdala",
+    "association": 0.006267,
+    "domain": "anatomy-reference",
+    "subcategory": "amygdaloid complex",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "nucleus",
+    "association": 0.005693,
+    "domain": "anatomy-reference",
+    "subcategory": "subcortical nucleus",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "arousal",
+    "association": 0.005424,
+    "domain": "emotion",
+    "subcategory": "emotional arousal",
+    "taskLike": true
+   },
+   {
+    "rank": 16,
+    "term": "rewards",
+    "association": 0.005357,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "pictures",
+    "association": 0.005285,
+    "domain": "perception",
+    "subcategory": "visual stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "anterior",
+    "association": 0.005266,
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "threat",
+    "association": 0.005099,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "value",
+    "association": 0.004956,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "vs",
+    "association": 0.004619,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "vmpfc",
+    "association": 0.004597,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "affective",
+    "association": 0.004582,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 24,
+    "term": "accumbens",
+    "association": 0.004582,
+    "domain": "anatomy-reference",
+    "subcategory": "nucleus accumbens",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "responses",
+    "association": 0.004487,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "monetary",
+    "association": 0.004378,
+    "domain": "emotion",
+    "subcategory": "monetary reward",
+    "taskLike": true
+   },
+   {
+    "rank": 27,
+    "term": "nucleus accumbens",
+    "association": 0.004348,
+    "domain": "anatomy-reference",
+    "subcategory": "nucleus accumbens",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "orbitofrontal",
+    "association": 0.004338,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "anxiety",
+    "association": 0.004169,
+    "domain": "emotion",
+    "subcategory": "anxiety",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "incentive",
+    "association": 0.004098,
+    "domain": "cognition",
+    "subcategory": "reward motivation",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "cingulate cortex",
+    "association": 0.003994,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "fear",
+    "association": 0.003915,
+    "domain": "emotion",
+    "subcategory": "fear",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "risk",
+    "association": 0.003903,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "subgenual",
+    "association": 0.003834,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "stress",
+    "association": 0.003825,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "effects",
+    "association": 0.003825,
+    "domain": "method-other",
+    "subcategory": "statistical effects",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "dopamine",
+    "association": 0.003787,
+    "domain": "drug-pharmacology",
+    "subcategory": "neurotransmission",
+    "taskLike": true
+   },
+   {
+    "rank": 38,
+    "term": "medial",
+    "association": 0.003773,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "caudate",
+    "association": 0.003726,
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "traits",
+    "association": 0.003722,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "treatment",
+    "association": 0.003686,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "women",
+    "association": 0.003686,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "valence",
+    "association": 0.003587,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "sexual",
+    "association": 0.003582,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "mood",
+    "association": 0.003556,
+    "domain": "emotion",
+    "subcategory": "mood state",
+    "taskLike": true
+   },
+   {
+    "rank": 46,
+    "term": "negative",
+    "association": 0.003538,
+    "domain": "emotion",
+    "subcategory": "negative valence",
+    "taskLike": true
+   },
+   {
+    "rank": 47,
+    "term": "orbitofrontal cortex",
+    "association": 0.003503,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "adolescents",
+    "association": 0.00349,
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "motivational",
+    "association": 0.003467,
+    "domain": "emotion",
+    "subcategory": "motivational salience",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "positive",
+    "association": 0.003463,
+    "domain": "emotion",
+    "subcategory": "positive valence",
+    "taskLike": true
+   },
+   {
+    "rank": 51,
+    "term": "acc",
+    "association": 0.003447,
+    "domain": "anatomy-reference",
+    "subcategory": "anterior cingulate",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "neutral",
+    "association": 0.003431,
+    "domain": "emotion",
+    "subcategory": "neutral valence",
+    "taskLike": true
+   },
+   {
+    "rank": 53,
+    "term": "sensitivity",
+    "association": 0.003378,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "trait",
+    "association": 0.003362,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "making",
+    "association": 0.003347,
+    "domain": "cognition",
+    "subcategory": "decision making",
+    "taskLike": true
+   },
+   {
+    "rank": 56,
+    "term": "ventromedial",
+    "association": 0.003249,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "hippocampus",
+    "association": 0.003139,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "decision making",
+    "association": 0.003126,
+    "domain": "cognition",
+    "subcategory": "decision making",
+    "taskLike": true
+   },
+   {
+    "rank": 59,
+    "term": "midbrain",
+    "association": 0.003077,
+    "domain": "anatomy-reference",
+    "subcategory": "brainstem region",
+    "taskLike": false
+   },
+   {
+    "rank": 60,
+    "term": "thalamus",
+    "association": 0.003045,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Fast reaction to different sensory modalities activates common fields in the motor areas, but the anterior cingulate cortex is involved in the speed of reaction.",
+   "authors": "Naito E, Kinomura S, Geyer S, Kawashima R, Roland PE, Zilles K",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Separate neural correlates for the mnemonic components of successive discrimination and working memory tasks.",
+   "authors": "Cornette L, Dupont P, Bormans G, Mortelmans L, Orban GA",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.1.59"
+  },
+  {
+   "title": "The noradrenergic alpha2 agonist clonidine modulates behavioural and neuroanatomical correlates of human attentional orienting and alerting.",
+   "authors": "Coull JT, Nobre AC, Frith CD",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.1.73"
+  },
+  {
+   "title": "Medial prefrontal cortex and self-referential mental activity: relation to a default mode of brain function.",
+   "authors": "Gusnard DA, Akbudak E, Shulman GL, Raichle ME",
+   "year": "2001",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.071043098"
+  },
+  {
+   "title": "Conscious recollection and illusory recognition: an event-related fMRI study.",
+   "authors": "von Zerssen GC, Mecklinger A, Opitz B, von Cramon DY",
+   "year": "2001",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1046/j.0953-816x.2001.01589.x"
+  },
+  {
+   "title": "Top-down controlled visual dimension weighting: an event-related fMRI study.",
+   "authors": "Weidner R, Pollmann S, Muller HJ, von Cramon DY",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.3.318"
+  },
+  {
+   "title": "A potential role for thalamocingulate circuitry in human maternal behavior.",
+   "authors": "Lorberbaum JP, Newman JD, Horwitz AR, Dubno JR, Lydiard RB, Hamner MB, Bohning DE, George MS",
+   "year": "2002",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(01)01284-7"
+  },
+  {
+   "title": "Spatial congruence of neuronavigated transcranial magnetic stimulation and functional neuroimaging.",
+   "authors": "Herwig U, Kolbel K, Wunderlich AP, Thielscher A, von Tiesenhausen C, Spitzer M, Schonfeldt-Lecuona C",
+   "year": "2002",
+   "journal": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
+   "doi": "10.1016/S1388-2457(02)00026-3"
+  },
+  {
+   "title": "A neural basis for social cooperation.",
+   "authors": "Rilling J, Gutman D, Zeh T, Pagnoni G, Berns G, Kilts C",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00755-9"
+  },
+  {
+   "title": "Odorant differentiated pattern of cerebral activation: comparison of acetone and  vanillin.",
+   "authors": "Savic I, Gulyas B, Berglund H",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10045"
+  },
+  {
+   "title": "Voxel based morphometry of grey matter abnormalities in patients with medically intractable temporal lobe epilepsy: effects of side of seizure onset and epilepsy duration.",
+   "authors": "Keller SS, Wieshmann UC, Mackay CE, Denby CE, Webb J, Roberts N",
+   "year": "2002",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.73.6.648"
+  },
+  {
+   "title": "fMRI studies of associative encoding in young and elderly controls and mild Alzheimer's disease.",
+   "authors": "Sperling RA, Bates JF, Chua EF, Cocchiarella AJ, Rentz DM, Rosen BR, Schacter DL, Albert MS",
+   "year": "2003",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.74.1.44"
+  },
+  {
+   "title": "Functional connectivity in the resting brain: a network analysis of the default mode hypothesis.",
+   "authors": "Greicius MD, Krasnow B, Reiss AL, Menon V",
+   "year": "2003",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.0135058100"
+  },
+  {
+   "title": "An FMRI study of the role of the medial temporal lobe in implicit and explicit sequence learning.",
+   "authors": "Schendan HE, Searl MM, Melrose RJ, Stern CE",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00123-5"
+  },
+  {
+   "title": "Neural correlates of tactile prepulse inhibition: a functional MRI study in normal and schizophrenic subjects.",
+   "authors": "Kumari V, Gray JA, Geyer MA, ffytche D, Soni W, Mitterschiffthaler MT, Vythelingum GN, Simmons A, Williams SC, Sharma T",
+   "year": "2003",
+   "journal": "Psychiatry research",
+   "doi": "10.1016/S0925-4927(02)00123-3"
+  },
+  {
+   "title": "Brain activation patterns during a selective attention test-a functional MRI study in healthy volunteers and patients with schizophrenia.",
+   "authors": "Weiss EM, Golaszewski S, Mottaghy FM, Hofer A, Hausmann A, Kemmler G, Kremser C, Brinkhoff C, Felber SR, Fleischhacker WW",
+   "year": "2003",
+   "journal": "Psychiatry research",
+   "doi": "10.1016/S0925-4927(03)00019-2"
+  },
+  {
+   "title": "Distributed cortical networks for syntax processing: Broca's area as the common denominator.",
+   "authors": "Heim S, Opitz B, Friederici AD",
+   "year": "2003",
+   "journal": "Brain and language",
+   "doi": "10.1016/S0093-934X(03)00068-3"
+  },
+  {
+   "title": "Error monitoring using external feedback: specific roles of the habenular complex, the reward system, and the cingulate motor area revealed by functional magnetic resonance imaging.",
+   "authors": "Ullsperger M, von Cramon DY",
+   "year": "2003",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Sustained and transient activity during an object-naming task: a mixed blocked and event-related fMRI study.",
+   "authors": "Burgund ED, Lugar HM, Miezin FM, Petersen SE",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00061-2"
+  },
+  {
+   "title": "Dissociating cortical regions activated by semantic and phonological tasks: a FMRI study in blind and sighted people.",
+   "authors": "Burton H, Diamond JB, McDermott KB",
+   "year": "2003",
+   "journal": "Journal of neurophysiology",
+   "doi": "10.1152/jn.00279.2003"
+  },
+  {
+   "title": "Influence of the normalization template on the outcome of statistical parametric  mapping of PET scans.",
+   "authors": "Gispert JD, Pascau J, Reig S, Martinez-Lazaro R, Molina V, Garcia-Barreno P, Desco M",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00072-7"
+  },
+  {
+   "title": "The human action recognition system and its relationship to Broca's area: an fMRI study.",
+   "authors": "Hamzei F, Rijntjes M, Dettmers C, Glauche V, Weiller C, Buchel C",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00087-9"
+  },
+  {
+   "title": "Dissociating valence of outcome from behavioral control in human orbital and ventral prefrontal cortices.",
+   "authors": "O'Doherty J, Critchley H, Deichmann R, Dolan RJ",
+   "year": "2003",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Human striatal response to salient nonrewarding stimuli.",
+   "authors": "Zink CF, Pagnoni G, Martin ME, Dhamala M, Berns GS",
+   "year": "2003",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Brain activation by disgust-inducing pictures in obsessive-compulsive disorder.",
+   "authors": "Shapira NA, Liu Y, He AG, Bradley MM, Lessig MC, James GA, Stein DJ, Lang PJ, Goodman WK",
+   "year": "2003",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(03)00003-9"
+  },
+  {
+   "title": "Neural abnormalities during cognitive generation of affect in treatment-resistant depression.",
+   "authors": "Kumari V, Mitterschiffthaler MT, Teasdale JD, Malhi GS, Brown RG, Giampietro V, Brammer MJ, Poon L, Simmons A, Williams SC, Checkley SA, Sharma T",
+   "year": "2003",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(02)01785-7"
+  },
+  {
+   "title": "The musician's brain: functional imaging of amateurs and professionals during performance and imagery.",
+   "authors": "Lotze M, Scheler G, Tan H-RM, Braun C, Birbaumer N",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.07.018"
+  },
+  {
+   "title": "Neural correlates of the emergence of consciousness of thirst.",
+   "authors": "Egan G, Silk T, Zamarripa F, Williams J, Federico P, Cunnington R, Carabott L, Blair-West J, Shade R, McKinley M, Farrell M, Lancaster J, Jackson G, Fox P, Denton D",
+   "year": "2003",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.2136650100"
+  },
+  {
+   "title": "Contributions of stimulus valence and arousal to visual activation during emotional perception.",
+   "authors": "Mourao-Miranda J, Volchan E, Moll J, de Oliveira-Souza R, Oliveira L, Bramati I, Gattass R, Pessoa L",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.08.011"
+  },
+  {
+   "title": "Personality influences limbic-cortical interactions during sad mood induction.",
+   "authors": "Keightley ML, Seminowicz DA, Bagby RM, Costa PT, Fossati P, Mayberg HS",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.08.022"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ba25-m",
+   "regionName": "BA 25 - subgenual cingulate (ba25-m)",
+   "coactivations": 921
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 445
+  },
+  {
+   "region": "ptg-m",
+   "regionName": "Paraterminal gyrus (ptg-m)",
+   "coactivations": 406
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 405
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 368
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 337
+  },
+  {
+   "region": "rhs-l",
+   "regionName": "Rhinal sulcus (rhs-l)",
+   "coactivations": 331
+  },
+  {
+   "region": "cd-r",
+   "regionName": "Caudate nucleus (cd-r)",
+   "coactivations": 284
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 277
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 266
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 262
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 249
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 242
+  },
+  {
+   "region": "hi-l",
+   "regionName": "Hippocampus (hi-l)",
+   "coactivations": 230
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 226
+  },
+  {
+   "region": "hf-l",
+   "regionName": "Hippocampal fissure (hf-l)",
+   "coactivations": 224
+  },
+  {
+   "region": "fx-m",
+   "regionName": "Fornix (fx-m)",
+   "coactivations": 224
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 221
+  },
+  {
+   "region": "phg-l",
+   "regionName": "Parahippocampal gyrus (phg-l)",
+   "coactivations": 221
+  },
+  {
+   "region": "hi-r",
+   "regionName": "Hippocampus (hi-r)",
+   "coactivations": 216
+  },
+  {
+   "region": "cos-l",
+   "regionName": "Collateral sulcus (cos-l)",
+   "coactivations": 206
+  },
+  {
+   "region": "mb-mes-m",
+   "regionName": "Midbrain (mb-mes-m)",
+   "coactivations": 204
+  },
+  {
+   "region": "ins-l",
+   "regionName": "Insular cortex (ins-l)",
+   "coactivations": 204
+  },
+  {
+   "region": "cis-l",
+   "regionName": "Circular insular sulcus (cis-l)",
+   "coactivations": 203
+  },
+  {
+   "region": "och-m",
+   "regionName": "Optic chiasm (och-m)",
+   "coactivations": 202
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "emotional-stroop",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "emotional-stroop",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "facial-emotion",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "facial-emotion",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "pain-induction",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "pain-induction",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "cyberball",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "cyberball",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "stroop",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "flanker",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "flanker"
+  },
+  {
+   "instrument": "simon",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "simon"
+  },
+  {
+   "instrument": "gonogo",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "gonogo"
+  },
+  {
+   "instrument": "stopsignal",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "stopsignal"
+  },
+  {
+   "instrument": "nback",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "nback"
+  },
+  {
+   "instrument": "ravens",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "arithmetic",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "tol",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "taskswitching",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "switching"
+  },
+  {
+   "instrument": "cpt",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "antisaccade",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "wcst",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [
+  {
+   "id": "wind-down-protocol",
+   "name": "Evening wind-down protocol",
+   "format": "protocol",
+   "action": "attenuate",
+   "modality": "decrease",
+   "measurementPair": [
+    "isi",
+    "who5"
+   ]
+  }
+ ],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

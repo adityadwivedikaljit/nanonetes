@@ -1,0 +1,1006 @@
+{
+ "region": {
+  "id": "ba11-l",
+  "name": "BA 11 - orbitofrontal",
+  "side": "L",
+  "lobe": "Frontal lobe",
+  "mni": [
+   -28,
+   42,
+   -22
+  ],
+  "folder": "BA11OrbitofrontalLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 204,
+  "neuroqueryStudies": 216,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 139
+ },
+ "knowledge": {
+  "name": "BA 11 - orbitofrontal",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann area 11: orbitofrontal granulo-dysgranular cortex of the frontal lobe's orbital surface, within the olfactory-sulcus-bounded medial orbital complex; dense amygdala, insular and taste/visceral connectivity.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 10, Emotion"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Reward value and reversal: secondary-taste/odour value coding, rapid reversal when contingencies flip, and the somatic-marker modulation of decisions \u2014 its damage leaves IQ intact and judgement impaired.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 10, Emotion"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "ofc",
+    "association": 0.014617,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "orbitofrontal",
+    "association": 0.01325,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "orbitofrontal cortex",
+    "association": 0.010457,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "olfactory",
+    "association": 0.00931,
+    "domain": "perception",
+    "subcategory": "olfaction",
+    "taskLike": true
+   },
+   {
+    "rank": 5,
+    "term": "matter",
+    "association": 0.009273,
+    "domain": "anatomy-reference",
+    "subcategory": "gray matter",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "gray matter",
+    "association": 0.00923,
+    "domain": "anatomy-reference",
+    "subcategory": "gray matter",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "adults",
+    "association": 0.008899,
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "semantic",
+    "association": 0.00881,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "older",
+    "association": 0.008764,
+    "domain": "method-other",
+    "subcategory": "older adults",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "gray",
+    "association": 0.008177,
+    "domain": "anatomy-reference",
+    "subcategory": "gray matter",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "group",
+    "association": 0.007953,
+    "domain": "method-other",
+    "subcategory": "group analysis",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "regulation",
+    "association": 0.00792,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "disgust",
+    "association": 0.007753,
+    "domain": "emotion",
+    "subcategory": "disgust response",
+    "taskLike": true
+   },
+   {
+    "rank": 14,
+    "term": "ad",
+    "association": 0.007737,
+    "domain": "cognition",
+    "subcategory": "alzheimer dementia",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "verbs",
+    "association": 0.006923,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "fluency",
+    "association": 0.006823,
+    "domain": "language",
+    "subcategory": "verbal fluency",
+    "taskLike": true
+   },
+   {
+    "rank": 17,
+    "term": "low",
+    "association": 0.006812,
+    "domain": "method-other",
+    "subcategory": "intensity level",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "reward",
+    "association": 0.006348,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "older adults",
+    "association": 0.006103,
+    "domain": "method-other",
+    "subcategory": "older adults",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "pictures",
+    "association": 0.005756,
+    "domain": "perception",
+    "subcategory": "visual stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 21,
+    "term": "eyes",
+    "association": 0.005724,
+    "domain": "method-other",
+    "subcategory": "resting-state condition",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "emotional",
+    "association": 0.005673,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 23,
+    "term": "morphometry",
+    "association": 0.005639,
+    "domain": "method-other",
+    "subcategory": "brain morphometry",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "structural",
+    "association": 0.005512,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "mild",
+    "association": 0.005469,
+    "domain": "method-other",
+    "subcategory": "clinical severity",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "aging",
+    "association": 0.00534,
+    "domain": "method-other",
+    "subcategory": "age-related change",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "voxel morphometry",
+    "association": 0.00532,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "striatum",
+    "association": 0.005267,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "threat",
+    "association": 0.005243,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "amygdala",
+    "association": 0.005223,
+    "domain": "anatomy-reference",
+    "subcategory": "amygdaloid complex",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "features",
+    "association": 0.005138,
+    "domain": "perception",
+    "subcategory": "visual features",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "high",
+    "association": 0.005101,
+    "domain": "method-other",
+    "subcategory": "quantifier term",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "executive",
+    "association": 0.004756,
+    "domain": "cognition",
+    "subcategory": "executive control",
+    "taskLike": true
+   },
+   {
+    "rank": 34,
+    "term": "emotion",
+    "association": 0.004719,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "networks",
+    "association": 0.00468,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "analyses",
+    "association": 0.004574,
+    "domain": "method-other",
+    "subcategory": "data analysis",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "age",
+    "association": 0.00457,
+    "domain": "method-other",
+    "subcategory": "participant age",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "negative",
+    "association": 0.004562,
+    "domain": "emotion",
+    "subcategory": "negative valence",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "voxel",
+    "association": 0.00451,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "prefrontal",
+    "association": 0.004494,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "events",
+    "association": 0.004354,
+    "domain": "method-other",
+    "subcategory": "event descriptions",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "faces",
+    "association": 0.004342,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 43,
+    "term": "dementia",
+    "association": 0.004314,
+    "domain": "cognition",
+    "subcategory": "neurodegenerative dementia",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "open",
+    "association": 0.004255,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "cortex ofc",
+    "association": 0.004242,
+    "domain": "anatomy-reference",
+    "subcategory": "orbitofrontal",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "dti",
+    "association": 0.004242,
+    "domain": "method-other",
+    "subcategory": "diffusion imaging",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "activations",
+    "association": 0.004157,
+    "domain": "method-other",
+    "subcategory": "activation reporting",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "gm",
+    "association": 0.004142,
+    "domain": "anatomy-reference",
+    "subcategory": "gray matter",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "monetary",
+    "association": 0.004119,
+    "domain": "emotion",
+    "subcategory": "monetary reward",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "disease",
+    "association": 0.004097,
+    "domain": "method-other",
+    "subcategory": "clinical pathology",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "retrieval",
+    "association": 0.004072,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "caudate",
+    "association": 0.004066,
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "vbm",
+    "association": 0.003929,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "patterns",
+    "association": 0.003871,
+    "domain": "method-other",
+    "subcategory": "activation pattern",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "distress",
+    "association": 0.003831,
+    "domain": "emotion",
+    "subcategory": "psychological distress",
+    "taskLike": true
+   },
+   {
+    "rank": 56,
+    "term": "fusiform",
+    "association": 0.003819,
+    "domain": "anatomy-reference",
+    "subcategory": "fusiform gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "hippocampus",
+    "association": 0.003762,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "social",
+    "association": 0.003757,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "pairs",
+    "association": 0.003742,
+    "domain": "cognition",
+    "subcategory": "paired associates",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "nucleus",
+    "association": 0.003741,
+    "domain": "anatomy-reference",
+    "subcategory": "subcortical nucleus",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Posterior parietal cortex is implicated in continuous switching between verbal fluency tasks: an fMRI study with clinical implications.",
+   "authors": "Gurd JM, Amunts K, Weiss PH, Zafiris O, Zilles K, Marshall JC, Fink GR",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf093"
+  },
+  {
+   "title": "Medial temporal lobe activity during semantic classification using a flexible fMRI design.",
+   "authors": "Daselaar SM, Veltman DJ, Rombouts SA, Raaijmakers JG, Lazeron RH, Jonker C",
+   "year": "2002",
+   "journal": "Behavioural brain research",
+   "doi": "10.1016/S0166-4328(02)00187-0"
+  },
+  {
+   "title": "Alterations in brain activation during cholinergic enhancement with rivastigmine  in Alzheimer's disease.",
+   "authors": "Rombouts SA, Barkhof F, Van Meel CS, Scheltens P",
+   "year": "2002",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.73.6.665"
+  },
+  {
+   "title": "Functional heterogeneity in human olfactory cortex: an event-related functional magnetic resonance imaging study.",
+   "authors": "Gottfried JA, Deichmann R, Winston JS, Dolan RJ",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Modulating the experience of agency: a positron emission tomography study.",
+   "authors": "Farrer C, Franck N, Georgieff N, Frith CD, Decety J, Jeannerod M",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00041-1"
+  },
+  {
+   "title": "The well-worn route and the path less traveled: distinct neural bases of route following and wayfinding in humans.",
+   "authors": "Hartley T, Maguire EA, Spiers HJ, Burgess N",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00095-3"
+  },
+  {
+   "title": "The nose smells what the eye sees: crossmodal visual facilitation of human olfactory perception.",
+   "authors": "Gottfried JA, Dolan RJ",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00392-1"
+  },
+  {
+   "title": "Physiological self-regulation of regional brain activity using real-time functional magnetic resonance imaging (fMRI): methodology and exemplary data.",
+   "authors": "Weiskopf N, Veit R, Erb M, Mathiak K, Grodd W, Goebel R, Birbaumer N",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00145-9"
+  },
+  {
+   "title": "Eye closure in darkness animates sensory systems.",
+   "authors": "Marx E, Stephan T, Nolte A, Deutschlander A, Seelos KC, Dieterich M, Brandt T",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00150-2"
+  },
+  {
+   "title": "A fronto-parietal circuit for tactile object discrimination: an event-related fMRI study.",
+   "authors": "Stoeckel MC, Weder B, Binkofski F, Buccino G, Shah NJ, Seitz RJ",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00182-4"
+  },
+  {
+   "title": "Dissociation of neural representation of intensity and affective valuation in human gustation.",
+   "authors": "Small DM, Gregory MD, Mak YE, Gitelman D, Mesulam MM, Parrish T",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00467-7"
+  },
+  {
+   "title": "Cholinergic enhancement modulates neural correlates of selective attention and emotional processing.",
+   "authors": "Bentley P, Vuilleumier P, Thiel CM, Driver J, Dolan RJ",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00302-1"
+  },
+  {
+   "title": "Brain activity during automatic semantic priming revealed by event-related functional magnetic resonance imaging.",
+   "authors": "Copland DA, de Zubicaray GI, McMahon K, Wilson SJ, Eastburn M, Chenery HJ",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00279-9"
+  },
+  {
+   "title": "fMRI of emotional responses to odors: influence of hedonic valence and judgment,  handedness, and gender.",
+   "authors": "Royet JP, Plailly J, Delon-Martin C, Kareken DA, Segebarth C",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00388-4"
+  },
+  {
+   "title": "Self-responsibility and the self-serving bias: an fMRI investigation of causal attributions.",
+   "authors": "Blackwood NJ, Bentall RP, ffytche DH, Simmons A, Murray RM, Howard RJ",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00331-8"
+  },
+  {
+   "title": "The neural basis of hyperlexic reading: an FMRI case study.",
+   "authors": "Turkeltaub PE, Flowers DL, Verbalis A, Miranda M, Gareau L, Eden GF",
+   "year": "2004",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00803-1"
+  },
+  {
+   "title": "The neural correlates of maternal and romantic love.",
+   "authors": "Bartels A, Zeki S",
+   "year": "2004",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.11.003"
+  },
+  {
+   "title": "Eyes open and eyes closed as rest conditions: impact on brain activation patterns.",
+   "authors": "Marx E, Deutschlander A, Stephan T, Dieterich M, Wiesmann M, Brandt T",
+   "year": "2004",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.12.026"
+  },
+  {
+   "title": "\"Activity in ventromedial prefrontal cortex covaries with sympathetic skin conductance level: a physiological account of a \"\"default mode\"\" of brain function.\"",
+   "authors": "Nagai Y, Critchley HD, Featherstone E, Trimble MR, Dolan RJ",
+   "year": "2004",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2004.01.019"
+  },
+  {
+   "title": "An experiment of nature: brain anatomy parallels cognition and behavior in Williams syndrome.",
+   "authors": "Reiss AL, Eckert MA, Rose FE, Karchemskiy A, Kesler S, Chang M, Reynolds MF, Kwon H, Galaburda A",
+   "year": "2004",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": "10.1523/JNEUROSCI.5272-03.2004"
+  },
+  {
+   "title": "The neural origins of specific and general memory: the role of the fusiform cortex.",
+   "authors": "Garoff RJ, Slotnick SD, Schacter DL",
+   "year": "2005",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/j.neuropsychologia.2004.09.014"
+  },
+  {
+   "title": "The neuroanatomy of general intelligence: sex matters.",
+   "authors": "Haier RJ, Jung RE, Yeo RA, Head K, Alkire MT",
+   "year": "2005",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2004.11.019"
+  },
+  {
+   "title": "Functional connectivity with anterior cingulate and orbitofrontal cortices during decision-making.",
+   "authors": "Cohen MX, Heller AS, Ranganath C",
+   "year": "2005",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/j.cogbrainres.2005.01.010"
+  },
+  {
+   "title": "The BOLD response during Stroop task-like inhibition paradigms: Effects of task difficulty and task-relevant modality.",
+   "authors": "Mitchell RL",
+   "year": "2005",
+   "journal": "Brain and cognition",
+   "doi": "10.1016/j.bandc.2005.04.001"
+  },
+  {
+   "title": "Retrieving accurate and distorted memories: neuroimaging evidence for effects of  emotion.",
+   "authors": "Kensinger EA, Schacter DL",
+   "year": "2005",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2005.03.038"
+  },
+  {
+   "title": "Age differences in the neural systems supporting human allocentric spatial navigation.",
+   "authors": "Moffat SD, Elkins W, Resnick SM",
+   "year": "2006",
+   "journal": "Neurobiology of aging",
+   "doi": "10.1016/j.neurobiolaging.2005.05.011"
+  },
+  {
+   "title": "When meaningless symbols become letters: neural activity change in learning new phonograms.",
+   "authors": "Callan AM, Callan DE, Masaki S",
+   "year": "2005",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2005.06.031"
+  },
+  {
+   "title": "A special role for numbers in working memory? An fMRI study.",
+   "authors": "Knops A, Nuerk HC, Fimm B, Vohn R, Willmes K",
+   "year": "2006",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2005.07.009"
+  },
+  {
+   "title": "Decrease and increase in brain activity during visual perceptual priming: an fMRI study on similar but perceptually different complex visual scenes.",
+   "authors": "Blondin F, Lepage M",
+   "year": "2005",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/j.neuropsychologia.2005.03.021"
+  },
+  {
+   "title": "fMRI responses to pictures of mutilation and contamination.",
+   "authors": "Schienle A, Schafer A, Hermann A, Walter B, Stark R, Vaitl D",
+   "year": "2006",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/j.neulet.2005.09.072"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ofg-l",
+   "regionName": "Orbitofrontal gyri (ofg-l)",
+   "coactivations": 261
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 83
+  },
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 82
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 81
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 77
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 75
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 73
+  },
+  {
+   "region": "olfs-l",
+   "regionName": "Olfactory sulcus (olfs-l)",
+   "coactivations": 71
+  },
+  {
+   "region": "rhs-l",
+   "regionName": "Rhinal sulcus (rhs-l)",
+   "coactivations": 70
+  },
+  {
+   "region": "ppo-l",
+   "regionName": "Planum polare (ppo-l)",
+   "coactivations": 68
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 65
+  },
+  {
+   "region": "fug-l",
+   "regionName": "Fusiform gyrus (fug-l)",
+   "coactivations": 64
+  },
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 57
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 56
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 56
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 56
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 55
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 54
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 53
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 53
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 51
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 50
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 50
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 48
+  },
+  {
+   "region": "smg-l",
+   "regionName": "Supramarginal gyrus (smg-l)",
+   "coactivations": 48
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "stroop",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "flanker",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "flanker"
+  },
+  {
+   "instrument": "simon",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "simon"
+  },
+  {
+   "instrument": "gonogo",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "gonogo"
+  },
+  {
+   "instrument": "stopsignal",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "stopsignal"
+  },
+  {
+   "instrument": "nback",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "nback"
+  },
+  {
+   "instrument": "ravens",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "arithmetic",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "tol",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "taskswitching",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "switching"
+  },
+  {
+   "instrument": "cpt",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "antisaccade",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "wcst",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

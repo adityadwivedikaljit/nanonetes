@@ -1,0 +1,875 @@
+{
+ "region": {
+  "id": "ipocs-l",
+  "name": "Postcentral sulcus",
+  "side": "L",
+  "lobe": "Parietal lobe",
+  "mni": [
+   -40,
+   -34,
+   48
+  ],
+  "folder": "PostcentralSulcusLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 1582,
+  "neuroqueryStudies": 1358,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 146
+ },
+ "knowledge": {
+  "name": "Postcentral sulcus",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The postcentral sulcus runs behind (and roughly parallel to) the central sulcus, bounding the postcentral gyrus posteriorly and separating it from the superior parietal lobule above and supramarginal gyrus below; its upper end often reaches the midline.",
+   "citations": [
+    {
+     "source": "Mai, Majtanik & Paxinos",
+     "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+     "kind": "atlas",
+     "locator": "axial plates, MNI y \u221250.7\u2026\u22122.0 mm, 22 plates (labels pocs/ipocs)"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Landmark sulcus: the S1/parietal-association boundary; its depth transmits short U-fibres linking primary somatosensory cortex to areas 5/40.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 5, Sensation and Perception"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "motor",
+    "association": 0.017931,
+    "domain": "action-motor",
+    "subcategory": "motor function",
+    "taskLike": true
+   },
+   {
+    "rank": 2,
+    "term": "hand",
+    "association": 0.010203,
+    "domain": "action-motor",
+    "subcategory": "hand movement",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "action",
+    "association": 0.009553,
+    "domain": "action-motor",
+    "subcategory": "goal-directed action",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "task",
+    "association": 0.009517,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "parietal",
+    "association": 0.0095,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "movement",
+    "association": 0.008096,
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+   },
+   {
+    "rank": 7,
+    "term": "movements",
+    "association": 0.007555,
+    "domain": "action-motor",
+    "subcategory": "voluntary movements",
+    "taskLike": true
+   },
+   {
+    "rank": 8,
+    "term": "premotor",
+    "association": 0.007546,
+    "domain": "anatomy-reference",
+    "subcategory": "premotor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "finger",
+    "association": 0.006336,
+    "domain": "action-motor",
+    "subcategory": "finger movement",
+    "taskLike": true
+   },
+   {
+    "rank": 10,
+    "term": "tasks",
+    "association": 0.006172,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "spatial",
+    "association": 0.005956,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "somatosensory",
+    "association": 0.005712,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "tactile",
+    "association": 0.005499,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "object",
+    "association": 0.005253,
+    "domain": "perception",
+    "subcategory": "object recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "sensorimotor",
+    "association": 0.00494,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "imagery",
+    "association": 0.004863,
+    "domain": "cognition",
+    "subcategory": "mental imagery",
+    "taskLike": true
+   },
+   {
+    "rank": 17,
+    "term": "actions",
+    "association": 0.004857,
+    "domain": "action-motor",
+    "subcategory": "action execution",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "intraparietal",
+    "association": 0.004468,
+    "domain": "anatomy-reference",
+    "subcategory": "intraparietal region",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "primary",
+    "association": 0.004038,
+    "domain": "anatomy-reference",
+    "subcategory": "primary cortices",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "visual",
+    "association": 0.004033,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "execution",
+    "association": 0.003972,
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+   },
+   {
+    "rank": 22,
+    "term": "parietal cortex",
+    "association": 0.003929,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "observation",
+    "association": 0.003901,
+    "domain": "action-motor",
+    "subcategory": "action observation",
+    "taskLike": true
+   },
+   {
+    "rank": 24,
+    "term": "premotor cortex",
+    "association": 0.003824,
+    "domain": "anatomy-reference",
+    "subcategory": "premotor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "ips",
+    "association": 0.003799,
+    "domain": "anatomy-reference",
+    "subcategory": "intraparietal sulcus",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "touch",
+    "association": 0.003721,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "intraparietal sulcus",
+    "association": 0.003685,
+    "domain": "anatomy-reference",
+    "subcategory": "intraparietal sulcus",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "sequences",
+    "association": 0.003624,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "grasping",
+    "association": 0.003546,
+    "domain": "action-motor",
+    "subcategory": "grasping movement",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "dual",
+    "association": 0.003489,
+    "domain": "cognition",
+    "subcategory": "dual task",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "networks",
+    "association": 0.003348,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "network",
+    "association": 0.00332,
+    "domain": "anatomy-reference",
+    "subcategory": "brain networks",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "sma",
+    "association": 0.003312,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "stimulus",
+    "association": 0.003238,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "mirror",
+    "association": 0.003143,
+    "domain": "action-motor",
+    "subcategory": "action observation",
+    "taskLike": true
+   },
+   {
+    "rank": 36,
+    "term": "sulcus",
+    "association": 0.00312,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "performance",
+    "association": 0.003099,
+    "domain": "method-other",
+    "subcategory": "task performance",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "inferior parietal",
+    "association": 0.003048,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal region",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "activations",
+    "association": 0.002989,
+    "domain": "method-other",
+    "subcategory": "activation reporting",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "superior parietal",
+    "association": 0.002952,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "representation",
+    "association": 0.002926,
+    "domain": "cognition",
+    "subcategory": "representation",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "involved",
+    "association": 0.002763,
+    "domain": "method-other",
+    "subcategory": "discourse verb",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "numerical",
+    "association": 0.002726,
+    "domain": "cognition",
+    "subcategory": "numerical cognition",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "objects",
+    "association": 0.002707,
+    "domain": "perception",
+    "subcategory": "object recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 45,
+    "term": "supplementary",
+    "association": 0.002654,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "parietal lobule",
+    "association": 0.002634,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "information",
+    "association": 0.0026,
+    "domain": "method-other",
+    "subcategory": "information processing",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "pre",
+    "association": 0.002548,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "sensory",
+    "association": 0.002512,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "si",
+    "association": 0.002498,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "lobule",
+    "association": 0.00246,
+    "domain": "anatomy-reference",
+    "subcategory": "cerebellar lobule",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "mental",
+    "association": 0.002456,
+    "domain": "cognition",
+    "subcategory": "mental processes",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "contralateral",
+    "association": 0.002451,
+    "domain": "anatomy-reference",
+    "subcategory": "contralateral side",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "motor imagery",
+    "association": 0.002425,
+    "domain": "action-motor",
+    "subcategory": "imagined movement",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "location",
+    "association": 0.002416,
+    "domain": "cognition",
+    "subcategory": "spatial location",
+    "taskLike": true
+   },
+   {
+    "rank": 56,
+    "term": "working memory",
+    "association": 0.002413,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "rotation",
+    "association": 0.002395,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "primary motor",
+    "association": 0.002367,
+    "domain": "anatomy-reference",
+    "subcategory": "motor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "interference",
+    "association": 0.00236,
+    "domain": "cognition",
+    "subcategory": "interference control",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "working",
+    "association": 0.002349,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Anatomy of motor learning. I. Frontal cortex and attention to action.",
+   "authors": "Jueptner M, Stephan KM, Frith CD, Brooks DJ, Frackowiak RS, Passingham RE",
+   "year": "1997",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Multiple nonprimary motor areas in the human cortex.",
+   "authors": "Fink GR, Frackowiak RS, Pietrzyk U, Passingham RE",
+   "year": "1997",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Role of the supplementary motor area and the right premotor cortex in the coordination of bimanual finger movements.",
+   "authors": "Sadato N, Yonekura Y, Waki A, Yamada H, Ishii Y",
+   "year": "1997",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Functional organization of spatial and nonspatial working memory processing within the human lateral frontal cortex.",
+   "authors": "Owen AM, Stern CE, Look RB, Tracey I, Rosen BR, Petrides M",
+   "year": "1998",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": ""
+  },
+  {
+   "title": "A specific role for the thalamus in mediating the interaction of attention and arousal in humans.",
+   "authors": "Portas CM, Rees G, Howseman AM, Josephs O, Turner R, Frith CD",
+   "year": "1998",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Common inhibitory mechanism in human inferior prefrontal cortex revealed by event-related functional MRI.",
+   "authors": "Konishi S, Nakajima K, Uchida I, Kikyo H, Kameyama M, Miyashita Y",
+   "year": "1999",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/122.5.981"
+  },
+  {
+   "title": "Brain structures related to active and passive finger movements in man.",
+   "authors": "Mima T, Sadato N, Yazawa S, Hanakawa T, Fukuyama H, Yonekura Y, Shibasaki H",
+   "year": "1999",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/122.10.1989"
+  },
+  {
+   "title": "Human cerebellum plays an important role in memory-timed finger movement: an fMRI study.",
+   "authors": "Kawashima R, Okuda J, Umetsu A, Sugiura M, Inoue K, Suzuki K, Tabuchi M, Tsukiura T, Narayan SL, Nagasaka T, Yanagawa I, Fujii T, Takahashi S, Fukuda H, Yamadori A",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Neural substrates for depth perception of the Necker cube; a functional magnetic  resonance imaging study in human subjects.",
+   "authors": "Inui T, Tanaka S, Okada T, Nishizawa S, Katayama M, Konishi J",
+   "year": "2000",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(00)00899-5"
+  },
+  {
+   "title": "What and when: parallel and convergent processing in motor control.",
+   "authors": "Sakai K, Hikosaka O, Takino R, Miyauchi S, Nielsen M, Tamada T",
+   "year": "2000",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "A stimulus-driven approach to object identity and location processing in the human brain.",
+   "authors": "Marois R, Leung HC, Gore JC",
+   "year": "2000",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)81073-9"
+  },
+  {
+   "title": "Selective spatial attention in vision and touch: unimodal and multimodal mechanisms revealed by PET.",
+   "authors": "Macaluso E, Frith C, Driver J",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Matching two imagined clocks: the functional anatomy of spatial analysis in the absence of visual stimulation.",
+   "authors": "Trojano L, Grossi D, Linden DE, Formisano E, Hacker H, Zanella FE, Goebel R, Di Salle F",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.5.473"
+  },
+  {
+   "title": "Segregation of somatosensory activation in the human rolandic cortex using fMRI.",
+   "authors": "Moore CI, Stern CE, Corkin S, Fischl B, Gray AC, Rosen BR, Dale AM",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Episodic memory in left temporal lobe epilepsy: a functional MRI study.",
+   "authors": "Dupont S, Van de Moortele PF, Samson S, Hasboun D, Poline JB, Adam C, Lehericy S, Le Bihan D, Samson Y, Baulac M",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.8.1722"
+  },
+  {
+   "title": "Cortical activations during paced finger-tapping applying visual and auditory pacing stimuli.",
+   "authors": "Jancke L, Loose R, Lutz K, Specht K, Shah NJ",
+   "year": "2000",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00022-7"
+  },
+  {
+   "title": "A comparison of visual and auditory motion processing in human cerebral cortex.",
+   "authors": "Lewis JW, Beauchamp MS, DeYoe EA",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.9.873"
+  },
+  {
+   "title": "Partially overlapping neural networks for real and imagined hand movements.",
+   "authors": "Gerardin E, Sirigu A, Lehericy S, Poline JB, Gaymard B, Marsault C, Agid Y, Le Bihan D",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.11.1093"
+  },
+  {
+   "title": "Naming of animals and tools: a functional magnetic resonance imaging study of categorical differences in the human brain areas commonly used for naming visually presented objects.",
+   "authors": "Okada T, Tanaka S, Nakai T, Nishizawa S, Inui T, Sadato N, Yonekura Y, Konishi J",
+   "year": "2000",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(00)01612-8"
+  },
+  {
+   "title": "Separate neural correlates for the mnemonic components of successive discrimination and working memory tasks.",
+   "authors": "Cornette L, Dupont P, Bormans G, Mortelmans L, Orban GA",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.1.59"
+  },
+  {
+   "title": "Polymodal motion processing in posterior parietal and premotor cortex: a human fMRI study strongly implies equivalencies between humans and monkeys.",
+   "authors": "Bremmer F, Schlack A, Shah NJ, Zafiris O, Kubischik M, Hoffmann K, Zilles K, Fink GR",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00198-2"
+  },
+  {
+   "title": "The role of the inferior parietal cortex in linking the tactile perception and manual construction of object shapes.",
+   "authors": "Jancke L, Kleinschmidt A, Mirzazade S, Shah NJ, Freund HJ",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.2.114"
+  },
+  {
+   "title": "The role of dorsolateral prefrontal cortex in the preparation of forthcoming actions: an fMRI study.",
+   "authors": "Pochon JB, Levy R, Poline JB, Crozier S, Lehericy S, Pillon B, Deweer B, Le Bihan D, Dubois B",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.3.260"
+  },
+  {
+   "title": "An fMRI study of the functional neuroanatomy of picture encoding in younger and older adults.",
+   "authors": "Iidaka T, Sadato N, Yamada H, Murata T, Omori M, Yonekura Y",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00058-6"
+  },
+  {
+   "title": "Functional organization of the lateral premotor cortex: fMRI reveals different regions activated by anticipation of object properties, location and speed.",
+   "authors": "Schubotz RI, von Cramon DY",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00069-0"
+  },
+  {
+   "title": "Remodelling of sensorimotor maps in paraplegia: a functional magnetic resonance imaging study after a surgical nerve transfer.",
+   "authors": "Perani D, Brunelli GA, Tettamanti M, Scifo P, Tecchio F, Rossini PM, Fazio F",
+   "year": "2001",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(01)01649-4"
+  },
+  {
+   "title": "Atypical patterns of cerebral motor activation in autism: a functional magnetic resonance study.",
+   "authors": "Muller RA, Pierce K, Ambrose JB, Allen G, Courchesne E",
+   "year": "2001",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(00)01004-0"
+  },
+  {
+   "title": "Functional organisation of the saccadic reference system processing extraretinal  signals in humans.",
+   "authors": "Tobler PN, Felblinger J, Burki M, Nirkko AC, Ozdoba C, Muri RM",
+   "year": "2001",
+   "journal": "Vision research",
+   "doi": "10.1016/S0042-6989(00)00316-3"
+  },
+  {
+   "title": "The role of coherence and cohesion in text comprehension: an event-related fMRI study.",
+   "authors": "Ferstl EC, von Cramon DY",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00007-6"
+  },
+  {
+   "title": "Functional neuroanatomy of three-term relational reasoning.",
+   "authors": "Goel V, Dolan RJ",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00024-0"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "pog-l",
+   "regionName": "Postcentral gyrus (pog-l)",
+   "coactivations": 1283
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 1175
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 1135
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 848
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 791
+  },
+  {
+   "region": "prg-l",
+   "regionName": "Precentral gyrus (prg-l)",
+   "coactivations": 754
+  },
+  {
+   "region": "spl-l",
+   "regionName": "Superior parietal lobule (spl-l)",
+   "coactivations": 743
+  },
+  {
+   "region": "sma-m",
+   "regionName": "Supplementary motor area (sma-m)",
+   "coactivations": 730
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 622
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 620
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 618
+  },
+  {
+   "region": "ba4-r",
+   "regionName": "BA 4 - primary motor (ba4-r)",
+   "coactivations": 605
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 589
+  },
+  {
+   "region": "ba1-r",
+   "regionName": "BA 1-3 - primary somatosensory (ba1-r)",
+   "coactivations": 555
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 529
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 512
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 492
+  },
+  {
+   "region": "cl-l",
+   "regionName": "Claustrum (cl-l)",
+   "coactivations": 479
+  },
+  {
+   "region": "sog-l",
+   "regionName": "Superior occipital gyrus (sog-l)",
+   "coactivations": 459
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 448
+  },
+  {
+   "region": "ce-l",
+   "regionName": "Central sulcus (ce-l)",
+   "coactivations": 448
+  },
+  {
+   "region": "pu-r",
+   "regionName": "Putamen (pu-r)",
+   "coactivations": 440
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 436
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 432
+  },
+  {
+   "region": "cis-l",
+   "regionName": "Circular insular sulcus (cis-l)",
+   "coactivations": 405
+  }
+ ],
+ "correlates": [],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

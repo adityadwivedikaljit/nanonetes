@@ -1,0 +1,1006 @@
+{
+ "region": {
+  "id": "mtg-l",
+  "name": "Middle temporal gyrus",
+  "side": "L",
+  "lobe": "Temporal lobe",
+  "mni": [
+   -58,
+   -40,
+   2
+  ],
+  "folder": "MiddleTemporalGyrusLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 1379,
+  "neuroqueryStudies": 1320,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 150
+ },
+ "knowledge": {
+  "name": "Middle temporal gyrus",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann area 21: middle temporal gyrus association cortex, spanning the lateral temporal lobe between STS and ITG with auditory-visual polysensory character.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 11, Language"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Lexical-semantic and multimodal integration: middle-temporal lesions (left) contribute to word-meaning access deficits; the region bridges the temporal semantic store with phonological systems above.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 11, Language"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "speech",
+    "association": 0.020386,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "language",
+    "association": 0.020277,
+    "domain": "language",
+    "subcategory": "language processing",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "semantic",
+    "association": 0.01743,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "temporal",
+    "association": 0.015876,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "words",
+    "association": 0.013753,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "reading",
+    "association": 0.013471,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 7,
+    "term": "auditory",
+    "association": 0.012672,
+    "domain": "perception",
+    "subcategory": "hearing",
+    "taskLike": true
+   },
+   {
+    "rank": 8,
+    "term": "word",
+    "association": 0.011994,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "sentences",
+    "association": 0.01135,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "comprehension",
+    "association": 0.011248,
+    "domain": "language",
+    "subcategory": "language comprehension",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "sentence",
+    "association": 0.009353,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "gyrus",
+    "association": 0.009192,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "superior temporal",
+    "association": 0.008878,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "syntactic",
+    "association": 0.008658,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "temporal gyrus",
+    "association": 0.007147,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "inferior frontal",
+    "association": 0.007025,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal region",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "linguistic",
+    "association": 0.006397,
+    "domain": "language",
+    "subcategory": "linguistic processing",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "sts",
+    "association": 0.006375,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "middle temporal",
+    "association": 0.006321,
+    "domain": "anatomy-reference",
+    "subcategory": "middle temporal gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "superior",
+    "association": 0.006231,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "phonological",
+    "association": 0.006187,
+    "domain": "language",
+    "subcategory": "phonological processing",
+    "taskLike": true
+   },
+   {
+    "rank": 22,
+    "term": "middle",
+    "association": 0.006151,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical location",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "inferior",
+    "association": 0.006123,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "meaning",
+    "association": 0.006093,
+    "domain": "language",
+    "subcategory": "semantic meaning",
+    "taskLike": true
+   },
+   {
+    "rank": 25,
+    "term": "verbs",
+    "association": 0.005781,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "lexical",
+    "association": 0.005719,
+    "domain": "language",
+    "subcategory": "lexical processing",
+    "taskLike": true
+   },
+   {
+    "rank": 27,
+    "term": "voice",
+    "association": 0.005291,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "sounds",
+    "association": 0.005123,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "frontal",
+    "association": 0.005006,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "retrieval",
+    "association": 0.004925,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "temporal sulcus",
+    "association": 0.004919,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "production",
+    "association": 0.004671,
+    "domain": "language",
+    "subcategory": "speech production",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "verb",
+    "association": 0.004582,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "recognition",
+    "association": 0.004543,
+    "domain": "cognition",
+    "subcategory": "recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "listening",
+    "association": 0.004487,
+    "domain": "perception",
+    "subcategory": "auditory listening",
+    "taskLike": true
+   },
+   {
+    "rank": 36,
+    "term": "posterior",
+    "association": 0.004467,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "reappraisal",
+    "association": 0.004446,
+    "domain": "emotion",
+    "subcategory": "reappraisal",
+    "taskLike": true
+   },
+   {
+    "rank": 38,
+    "term": "spoken",
+    "association": 0.004411,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "frontal gyrus",
+    "association": 0.004349,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "emotion",
+    "association": 0.004096,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 41,
+    "term": "chinese",
+    "association": 0.004087,
+    "domain": "language",
+    "subcategory": "chinese language",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "tom",
+    "association": 0.00389,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "english",
+    "association": 0.003879,
+    "domain": "language",
+    "subcategory": "english lexicon",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "hearing",
+    "association": 0.003825,
+    "domain": "perception",
+    "subcategory": "auditory processing",
+    "taskLike": true
+   },
+   {
+    "rank": 45,
+    "term": "readers",
+    "association": 0.003779,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "hemisphere",
+    "association": 0.003665,
+    "domain": "anatomy-reference",
+    "subcategory": "brain hemisphere",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "repetition",
+    "association": 0.003631,
+    "domain": "cognition",
+    "subcategory": "repetition",
+    "taskLike": true
+   },
+   {
+    "rank": 48,
+    "term": "ifg",
+    "association": 0.003552,
+    "domain": "anatomy-reference",
+    "subcategory": "inferior frontal",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "native",
+    "association": 0.00339,
+    "domain": "method-other",
+    "subcategory": "native speakers",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "posterior superior",
+    "association": 0.003227,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical fragment",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "verbal",
+    "association": 0.003207,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "ba",
+    "association": 0.003154,
+    "domain": "anatomy-reference",
+    "subcategory": "brodmann area",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "nouns",
+    "association": 0.00313,
+    "domain": "language",
+    "subcategory": "noun processing",
+    "taskLike": true
+   },
+   {
+    "rank": 54,
+    "term": "complexity",
+    "association": 0.003103,
+    "domain": "method-other",
+    "subcategory": "stimulus complexity",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "modality",
+    "association": 0.003082,
+    "domain": "perception",
+    "subcategory": "sensory modality",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "sound",
+    "association": 0.003066,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "integration",
+    "association": 0.003058,
+    "domain": "cognition",
+    "subcategory": "information integration",
+    "taskLike": true
+   },
+   {
+    "rank": 58,
+    "term": "audiovisual",
+    "association": 0.003051,
+    "domain": "perception",
+    "subcategory": "audiovisual integration",
+    "taskLike": true
+   },
+   {
+    "rank": 59,
+    "term": "speaker",
+    "association": 0.003043,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 60,
+    "term": "information",
+    "association": 0.003037,
+    "domain": "method-other",
+    "subcategory": "information processing",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Functional organization of spatial and nonspatial working memory processing within the human lateral frontal cortex.",
+   "authors": "Owen AM, Stern CE, Look RB, Tracey I, Rosen BR, Petrides M",
+   "year": "1998",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": ""
+  },
+  {
+   "title": "Activation of Heschl's gyrus during auditory hallucinations.",
+   "authors": "Dierks T, Linden DE, Jandl M, Formisano E, Goebel R, Lanfermann H, Singer W",
+   "year": "1999",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80715-1"
+  },
+  {
+   "title": "Processing of visually presented sentences in Mandarin and English studied with fMRI.",
+   "authors": "Chee MW, Caplan D, Soon CS, Sriram N, Tan EW, Thiel T, Weekes B",
+   "year": "1999",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80759-X"
+  },
+  {
+   "title": "Spatiotemporal activity of a cortical network for processing visual motion revealed by MEG and fMRI.",
+   "authors": "Ahlfors SP, Simpson GV, Dale AM, Belliveau JW, Liu AK, Korvenoja A, Virtanen J, Huotilainen M, Tootell RB, Aronen HJ, Ilmoniemi RJ",
+   "year": "1999",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "The effects of age on the neural correlates of episodic encoding.",
+   "authors": "Grady CL, McIntosh AR, Rajah MN, Beig S, Craik FI",
+   "year": "1999",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/9.8.805"
+  },
+  {
+   "title": "Neural systems underlying the recognition of familiar and newly learned faces.",
+   "authors": "Leveroni CL, Seidenberg M, Mayer AR, Mead LA, Binder JR, Rao SM",
+   "year": "2000",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Functional MRI evidence for a role of frontal and inferior temporal cortex in amodal components of priming.",
+   "authors": "Buckner RL, Koutstaal W, Schacter DL, Rosen BR",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.3.620"
+  },
+  {
+   "title": "Recognition of emotional prosody and verbal components of spoken language: an fMRI study.",
+   "authors": "Buchanan TW, Lutz K, Mirzazade S, Specht K, Shah NJ, Zilles K, Jancke L",
+   "year": "2000",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(99)00060-9"
+  },
+  {
+   "title": "An event-related functional MRI study of the stroop color word interference task.",
+   "authors": "Leung HC, Skudlarski P, Gatenby JC, Peterson BS, Gore JC",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.6.552"
+  },
+  {
+   "title": "Episodic memory in left temporal lobe epilepsy: a functional MRI study.",
+   "authors": "Dupont S, Van de Moortele PF, Samson S, Hasboun D, Poline JB, Adam C, Lehericy S, Le Bihan D, Samson Y, Baulac M",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.8.1722"
+  },
+  {
+   "title": "Sex differences in lateralization revealed in the posterior language areas.",
+   "authors": "Kansaku K, Yamaura A, Kitazawa S",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.9.866"
+  },
+  {
+   "title": "Musical hallucinosis in acquired deafness. Phenomenology and brain substrate.",
+   "authors": "Griffiths TD",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.10.2065"
+  },
+  {
+   "title": "The functional neuroanatomy of social behaviour: changes in cerebral blood flow when people with autistic disorder process facial expressions.",
+   "authors": "Critchley HD, Daly EM, Bullmore ET, Williams SC, Van Amelsvoort T, Robertson DM, Rowe A, Phillips M, McAlonan G, Howlin P, Murphy DG",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.11.2203"
+  },
+  {
+   "title": "Partially overlapping neural networks for real and imagined hand movements.",
+   "authors": "Gerardin E, Sirigu A, Lehericy S, Poline JB, Gaymard B, Marsault C, Agid Y, Le Bihan D",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.11.1093"
+  },
+  {
+   "title": "Separate neural subsystems within 'Wernicke's area'.",
+   "authors": "Wise RJ, Scott SK, Blank SC, Mummery CJ, Murphy K, Warburton EA",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.1.83"
+  },
+  {
+   "title": "Auditory processing across the sleep-wake cycle: simultaneous EEG and fMRI monitoring in humans.",
+   "authors": "Portas CM, Krakow K, Allen P, Josephs O, Armony JL, Frith CD",
+   "year": "2000",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)00169-0"
+  },
+  {
+   "title": "Audio-visual speech perception in schizophrenia: an fMRI study.",
+   "authors": "Surguladze SA, Calvert GA, Brammer MJ, Campbell R, Bullmore ET, Giampietro V, David AS",
+   "year": "2001",
+   "journal": "Psychiatry research",
+   "doi": "10.1016/S0925-4927(00)00081-0"
+  },
+  {
+   "title": "Functional magnetic resonance imaging of working memory impairment after traumatic brain injury.",
+   "authors": "Christodoulou C, DeLuca J, Ricker JH, Madigan NK, Bly BM, Lange G, Kalnin AJ, Liu WC, Steffener J, Diamond BJ, Ni AC",
+   "year": "2001",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.71.2.161"
+  },
+  {
+   "title": "Spatial attention and crossmodal interactions between vision and touch.",
+   "authors": "Macaluso E, Driver J",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00119-1"
+  },
+  {
+   "title": "Prefrontal regions involved in keeping information in and out of mind.",
+   "authors": "Bunge SA, Ochsner KN, Desmond JE, Glover GH, Gabrieli JD",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.10.2074"
+  },
+  {
+   "title": "Cortical substrates for the perception of face actions: an fMRI study of the specificity of activation for seen speech and for meaningless lower-face acts (gurning).",
+   "authors": "Campbell R, MacSweeney M, Surguladze S, Calvert G, McGuire P, Suckling J, Brammer MJ, David AS",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00054-4"
+  },
+  {
+   "title": "Is there an anatomical basis for category-specificity? Semantic memory studies in PET and fMRI.",
+   "authors": "Devlin JT, Russell RP, Davis MH, Price CJ, Moss HE, Fadili MJ, Tyler LK",
+   "year": "2002",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00066-5"
+  },
+  {
+   "title": "Modality specific neural correlates of auditory and somatic hallucinations.",
+   "authors": "Shergill SS, Cameron LA, Brammer MJ, Williams SC, Murray RM, McGuire PK",
+   "year": "2001",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.71.5.688"
+  },
+  {
+   "title": "Spectral and temporal processing in human auditory cortex.",
+   "authors": "Hall DA, Johnsrude IS, Haggard MP, Palmer AR, Akeroyd MA, Summerfield AQ",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.2.140"
+  },
+  {
+   "title": "Perception of sound-source motion by the human brain.",
+   "authors": "Warren JD, Zielinski BA, Green GG, Rauschecker JP, Griffiths TD",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00637-2"
+  },
+  {
+   "title": "A comparison of bound and unbound audio-visual information processing in the human cerebral cortex.",
+   "authors": "Olson IR, Gatenby JC, Gore JC",
+   "year": "2002",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00067-8"
+  },
+  {
+   "title": "Modality independence of word comprehension.",
+   "authors": "Booth JR, Burman DD, Meyer JR, Gitelman DR, Parrish TB, Mesulam MM",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10054"
+  },
+  {
+   "title": "Broca's area in the human brain is involved in the selection of grammatical gender for language production: evidence from event-related functional magnetic resonance imaging.",
+   "authors": "Heim S, Opitz B, Friederici AD",
+   "year": "2002",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(02)00494-9"
+  },
+  {
+   "title": "An fMRI study of intentional and unintentional (embarrassing) violations of social norms.",
+   "authors": "Berthoz S, Armony JL, Blair RJ, Dolan RJ",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf190"
+  },
+  {
+   "title": "Differential involvement of parietal and precentral regions in movement preparation and motor intention.",
+   "authors": "Thoenissen D, Zilles K, Toni I",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 1251
+  },
+  {
+   "region": "ba22-l",
+   "regionName": "BA 22 - Wernicke (ba22-l)",
+   "coactivations": 1205
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 963
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 876
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 765
+  },
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 723
+  },
+  {
+   "region": "stg-l",
+   "regionName": "Superior temporal gyrus (stg-l)",
+   "coactivations": 624
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 593
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 559
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 495
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 482
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 456
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 416
+  },
+  {
+   "region": "fug-l",
+   "regionName": "Fusiform gyrus (fug-l)",
+   "coactivations": 415
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 405
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 403
+  },
+  {
+   "region": "ang-l",
+   "regionName": "Angular gyrus (ang-l)",
+   "coactivations": 398
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 395
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 383
+  },
+  {
+   "region": "its-l",
+   "regionName": "Inferior temporal sulcus (its-l)",
+   "coactivations": 362
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 354
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 352
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 351
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 342
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 341
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "stroop",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "stroop"
+  },
+  {
+   "instrument": "flanker",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "flanker"
+  },
+  {
+   "instrument": "simon",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "simon"
+  },
+  {
+   "instrument": "gonogo",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "gonogo"
+  },
+  {
+   "instrument": "stopsignal",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "stopsignal"
+  },
+  {
+   "instrument": "nback",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "nback"
+  },
+  {
+   "instrument": "ravens",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "arithmetic",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "tol",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "taskswitching",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": "switching"
+  },
+  {
+   "instrument": "cpt",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "antisaccade",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "wcst",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record \u2014 the seed's stroop\u2192DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

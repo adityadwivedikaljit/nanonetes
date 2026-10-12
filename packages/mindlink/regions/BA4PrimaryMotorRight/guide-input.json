@@ -1,0 +1,1008 @@
+{
+ "region": {
+  "id": "ba4-r",
+  "name": "BA 4 - primary motor",
+  "side": "R",
+  "lobe": "Frontal lobe",
+  "mni": [
+   40,
+   -20,
+   56
+  ],
+  "folder": "BA4PrimaryMotorRight"
+ },
+ "evidence": {
+  "neurosynthStudies": 914,
+  "neuroqueryStudies": 862,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 196
+ },
+ "knowledge": {
+  "name": "BA 4 - primary motor",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann area 4: the agranular strip of precentral cortex with giant Betz cells in layer V \u2014 the primary motor cortex's cytological signature, somatotopically ordered (leg medial, face lateral).",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 8, Action"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Voluntary movement's final common cortical path: lowest-threshold stimulation evokes discrete contralateral movements; it launches the corticospinal volley that the basal ganglia and cerebellum shape in advance.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 8, Action"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "motor",
+    "association": 0.0326,
+    "domain": "action-motor",
+    "subcategory": "motor function",
+    "taskLike": true
+   },
+   {
+    "rank": 2,
+    "term": "hand",
+    "association": 0.016881,
+    "domain": "action-motor",
+    "subcategory": "hand movement",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "movement",
+    "association": 0.013899,
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "movements",
+    "association": 0.012611,
+    "domain": "action-motor",
+    "subcategory": "voluntary movements",
+    "taskLike": true
+   },
+   {
+    "rank": 5,
+    "term": "m1",
+    "association": 0.010223,
+    "domain": "anatomy-reference",
+    "subcategory": "primary motor",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "finger",
+    "association": 0.009628,
+    "domain": "action-motor",
+    "subcategory": "finger movement",
+    "taskLike": true
+   },
+   {
+    "rank": 7,
+    "term": "premotor",
+    "association": 0.008804,
+    "domain": "anatomy-reference",
+    "subcategory": "premotor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "sensorimotor",
+    "association": 0.008277,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "ipsilateral",
+    "association": 0.007784,
+    "domain": "anatomy-reference",
+    "subcategory": "same hemisphere",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "motor cortex",
+    "association": 0.00764,
+    "domain": "anatomy-reference",
+    "subcategory": "primary motor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "primary",
+    "association": 0.007495,
+    "domain": "anatomy-reference",
+    "subcategory": "primary cortices",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "contralateral",
+    "association": 0.006764,
+    "domain": "anatomy-reference",
+    "subcategory": "contralateral side",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "somatosensory",
+    "association": 0.006391,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "stroke",
+    "association": 0.005932,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "sma",
+    "association": 0.005706,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "primary motor",
+    "association": 0.005699,
+    "domain": "anatomy-reference",
+    "subcategory": "motor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "stimulation",
+    "association": 0.005562,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "execution",
+    "association": 0.005217,
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+   },
+   {
+    "rank": 19,
+    "term": "supplementary motor",
+    "association": 0.005009,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "cerebellum",
+    "association": 0.004981,
+    "domain": "anatomy-reference",
+    "subcategory": "motor coordination",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "task",
+    "association": 0.004884,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "networks",
+    "association": 0.004883,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "sensorimotor cortex",
+    "association": 0.004688,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "supplementary",
+    "association": 0.004577,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "premotor cortex",
+    "association": 0.00456,
+    "domain": "anatomy-reference",
+    "subcategory": "premotor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "age",
+    "association": 0.004345,
+    "domain": "method-other",
+    "subcategory": "participant age",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "imitation",
+    "association": 0.004165,
+    "domain": "social",
+    "subcategory": "imitative behavior",
+    "taskLike": true
+   },
+   {
+    "rank": 28,
+    "term": "tapping",
+    "association": 0.004141,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "network",
+    "association": 0.004138,
+    "domain": "anatomy-reference",
+    "subcategory": "brain networks",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "imagery",
+    "association": 0.003986,
+    "domain": "cognition",
+    "subcategory": "mental imagery",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "limb",
+    "association": 0.003623,
+    "domain": "action-motor",
+    "subcategory": "limb movement",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "planning",
+    "association": 0.003613,
+    "domain": "cognition",
+    "subcategory": "executive planning",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "cortical",
+    "association": 0.003515,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical tissue",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "tms",
+    "association": 0.003469,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "spatial",
+    "association": 0.003409,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "coordination",
+    "association": 0.003398,
+    "domain": "action-motor",
+    "subcategory": "motor coordination",
+    "taskLike": true
+   },
+   {
+    "rank": 37,
+    "term": "recovery",
+    "association": 0.003266,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "representation",
+    "association": 0.0032,
+    "domain": "cognition",
+    "subcategory": "representation",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "motor imagery",
+    "association": 0.003114,
+    "domain": "action-motor",
+    "subcategory": "imagined movement",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "force",
+    "association": 0.002992,
+    "domain": "action-motor",
+    "subcategory": "force production",
+    "taskLike": true
+   },
+   {
+    "rank": 41,
+    "term": "finger movements",
+    "association": 0.00294,
+    "domain": "action-motor",
+    "subcategory": "finger movement",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "handed",
+    "association": 0.00293,
+    "domain": "action-motor",
+    "subcategory": "hand preference",
+    "taskLike": true
+   },
+   {
+    "rank": 43,
+    "term": "imagined",
+    "association": 0.002871,
+    "domain": "cognition",
+    "subcategory": "mental imagery",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "frequency",
+    "association": 0.002841,
+    "domain": "method-other",
+    "subcategory": "oscillatory frequency",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "connectivity",
+    "association": 0.002826,
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "circuits",
+    "association": 0.002788,
+    "domain": "anatomy-reference",
+    "subcategory": "neural circuits",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "pd",
+    "association": 0.002778,
+    "domain": "action-motor",
+    "subcategory": "movement disorder",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "inhibitory",
+    "association": 0.002711,
+    "domain": "cognition",
+    "subcategory": "inhibitory control",
+    "taskLike": true
+   },
+   {
+    "rank": 49,
+    "term": "meg",
+    "association": 0.002704,
+    "domain": "method-other",
+    "subcategory": "brain imaging",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "motor task",
+    "association": 0.002659,
+    "domain": "action-motor",
+    "subcategory": "motor paradigm",
+    "taskLike": true
+   },
+   {
+    "rank": 51,
+    "term": "mirror",
+    "association": 0.002652,
+    "domain": "action-motor",
+    "subcategory": "action observation",
+    "taskLike": true
+   },
+   {
+    "rank": 52,
+    "term": "action",
+    "association": 0.002615,
+    "domain": "action-motor",
+    "subcategory": "goal-directed action",
+    "taskLike": true
+   },
+   {
+    "rank": 53,
+    "term": "motor network",
+    "association": 0.002607,
+    "domain": "anatomy-reference",
+    "subcategory": "somatomotor network",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "hz",
+    "association": 0.002592,
+    "domain": "method-other",
+    "subcategory": "frequency unit",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "parietal",
+    "association": 0.002584,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "somatosensory cortex",
+    "association": 0.002578,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "precentral",
+    "association": 0.002559,
+    "domain": "anatomy-reference",
+    "subcategory": "precentral gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "unilateral",
+    "association": 0.002551,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "finger tapping",
+    "association": 0.002535,
+    "domain": "action-motor",
+    "subcategory": "finger tapping",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "tasks",
+    "association": 0.002482,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Role of the supplementary motor area and the right premotor cortex in the coordination of bimanual finger movements.",
+   "authors": "Sadato N, Yonekura Y, Waki A, Yamada H, Ishii Y",
+   "year": "1997",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Functional-anatomic correlates of object priming in humans revealed by rapid presentation event-related fMRI.",
+   "authors": "Buckner RL, Goodman J, Burock M, Rotte M, Koutstaal W, Schacter D, Rosen B, Dale AM",
+   "year": "1998",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80456-0"
+  },
+  {
+   "title": "Activation of Heschl's gyrus during auditory hallucinations.",
+   "authors": "Dierks T, Linden DE, Jandl M, Formisano E, Goebel R, Lanfermann H, Singer W",
+   "year": "1999",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80715-1"
+  },
+  {
+   "title": "Fast reaction to different sensory modalities activates common fields in the motor areas, but the anterior cingulate cortex is involved in the speed of reaction.",
+   "authors": "Naito E, Kinomura S, Geyer S, Kawashima R, Roland PE, Zilles K",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Partially overlapping neural networks for real and imagined hand movements.",
+   "authors": "Gerardin E, Sirigu A, Lehericy S, Poline JB, Gaymard B, Marsault C, Agid Y, Le Bihan D",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.11.1093"
+  },
+  {
+   "title": "Error-related brain activation during a Go/NoGo response inhibition task.",
+   "authors": "Menon V, Adleman NE, White CD, Glover GH, Reiss AL",
+   "year": "2001",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/1097-0193(200103)12:3<131::AID-HBM1010>3.0.CO;2-C"
+  },
+  {
+   "title": "Event-related functional magnetic resonance imaging in Parkinson's disease before and after levodopa.",
+   "authors": "Haslinger B, Erhard P, Kampfe N, Boecker H, Rummeny E, Schwaiger M, Conrad B, Ceballos-Baumann AO",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.3.558"
+  },
+  {
+   "title": "Interval and ordinal properties of sequences are associated with distinct premotor areas.",
+   "authors": "Schubotz RI, von Cramon DY",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.3.210"
+  },
+  {
+   "title": "Functional organization of the lateral premotor cortex: fMRI reveals different regions activated by anticipation of object properties, location and speed.",
+   "authors": "Schubotz RI, von Cramon DY",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00069-0"
+  },
+  {
+   "title": "Remodelling of sensorimotor maps in paraplegia: a functional magnetic resonance imaging study after a surgical nerve transfer.",
+   "authors": "Perani D, Brunelli GA, Tettamanti M, Scifo P, Tecchio F, Rossini PM, Fazio F",
+   "year": "2001",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(01)01649-4"
+  },
+  {
+   "title": "Spatial attention and crossmodal interactions between vision and touch.",
+   "authors": "Macaluso E, Driver J",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00119-1"
+  },
+  {
+   "title": "Dissociating memory retrieval processes using fMRI: evidence that priming does not support recognition memory.",
+   "authors": "Donaldson DI, Petersen SE, Buckner RL",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00429-9"
+  },
+  {
+   "title": "Cerebellar involvement in response reassignment rather than attention.",
+   "authors": "Bischoff-Grethe A, Ivry RB, Grafton ST",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "The effect of spatial and temporal information on saccades and neural activity in oculomotor structures.",
+   "authors": "Gagnon D, O'Driscoll GA, Petrides M, Pike GB",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf005"
+  },
+  {
+   "title": "The experimental combination of rTMS and fMRI reveals the functional relevance of parietal cortex for visuospatial functions.",
+   "authors": "Sack AT, Hubl D, Prvulovic D, Formisano E, Jandl M, Zanella FE, Maurer K, Goebel R, Dierks T, Linden DE",
+   "year": "2002",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00087-8"
+  },
+  {
+   "title": "Cortical motor reorganization after a single clinical attack of multiple sclerosis.",
+   "authors": "Pantano P, Iannetti GD, Caramia F, Mainero C, Di Legge S, Bozzao L, Pozzilli C, Lenzi GL",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf164"
+  },
+  {
+   "title": "Crossmodal processing of object features in human anterior intraparietal cortex:  an fMRI study implies equivalencies between humans and monkeys.",
+   "authors": "Grefkes C, Weiss PH, Zilles K, Fink GR",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00741-9"
+  },
+  {
+   "title": "The functional significance of perinatal corpus callosum damage: an fMRI study in young adults.",
+   "authors": "Santhouse AM, Ffytche DH, Howard RJ, Williams SC, Stewart AL, Rooney M, Wyatt JS, Rifkin L, Murray RM",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf174"
+  },
+  {
+   "title": "A neural basis for social cooperation.",
+   "authors": "Rilling J, Gutman D, Zeh T, Pagnoni G, Berns G, Kilts C",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00755-9"
+  },
+  {
+   "title": "Interhemispheric transmission of visuomotor information in humans: fMRI evidence.",
+   "authors": "Tettamanti M, Paulesu E, Scifo P, Maravita A, Fazio F, Perani D, Marzi CA",
+   "year": "2002",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Two types of ipsilateral reorganization in congenital hemiparesis: a TMS and fMRI study.",
+   "authors": "Staudt M, Grodd W, Gerloff C, Erb M, Stitz J, Krageloh-Mann I",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf227"
+  },
+  {
+   "title": "Two attentional processes in the parietal lobe.",
+   "authors": "Shulman GL, d'Avossa G, Tansy AP, Corbetta M",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.11.1124"
+  },
+  {
+   "title": "Neural correlates of recency judgment.",
+   "authors": "Konishi S, Uchida I, Okuaki T, Machida T, Shirouzu I, Miyashita Y",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Voxel based morphometry of grey matter abnormalities in patients with medically intractable temporal lobe epilepsy: effects of side of seizure onset and epilepsy duration.",
+   "authors": "Keller SS, Wieshmann UC, Mackay CE, Denby CE, Webb J, Roberts N",
+   "year": "2002",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.73.6.648"
+  },
+  {
+   "title": "Prefrontal activity associated with working memory and episodic long-term memory.",
+   "authors": "Ranganath C, Johnson MK, D'Esposito M",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00169-0"
+  },
+  {
+   "title": "Neuroanatomical correlates of episodic encoding and retrieval in young and elderly subjects.",
+   "authors": "Daselaar SM, Veltman DJ, Rombouts SA, Raaijmakers JG, Jonker C",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg005"
+  },
+  {
+   "title": "Prefrontal-posterior parietal networks in schizophrenia: primary dysfunctions and secondary compensations.",
+   "authors": "Quintana J, Wong T, Ortiz-Portillo E, Kovalik E, Davidson T, Marder SR, Mazziotta JC",
+   "year": "2003",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(02)01435-X"
+  },
+  {
+   "title": "Modulation of cortical activity during different imitative behaviors.",
+   "authors": "Koski L, Iacoboni M, Dubeau MC, Woods RP, Mazziotta JC",
+   "year": "2003",
+   "journal": "Journal of neurophysiology",
+   "doi": "10.1152/jn.00248.2002"
+  },
+  {
+   "title": "Rapid visuomotor preparation in the human brain: a functional MRI study.",
+   "authors": "Adam JJ, Backes W, Rijcken J, Hofman P, Kuipers H, Jolles J",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00204-5"
+  },
+  {
+   "title": "Age-related changes in the neural correlates of motor performance.",
+   "authors": "Ward NS, Frackowiak RS",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg071"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ba1-r",
+   "regionName": "BA 1-3 - primary somatosensory (ba1-r)",
+   "coactivations": 841
+  },
+  {
+   "region": "pog-l",
+   "regionName": "Postcentral gyrus (pog-l)",
+   "coactivations": 550
+  },
+  {
+   "region": "prg-l",
+   "regionName": "Precentral gyrus (prg-l)",
+   "coactivations": 525
+  },
+  {
+   "region": "sma-m",
+   "regionName": "Supplementary motor area (sma-m)",
+   "coactivations": 511
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 489
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 467
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 388
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 387
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 345
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 340
+  },
+  {
+   "region": "pu-r",
+   "regionName": "Putamen (pu-r)",
+   "coactivations": 338
+  },
+  {
+   "region": "ce-l",
+   "regionName": "Central sulcus (ce-l)",
+   "coactivations": 326
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 316
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 315
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 311
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 303
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 288
+  },
+  {
+   "region": "egp-r",
+   "regionName": "Globus pallidus, external segment (egp-r)",
+   "coactivations": 286
+  },
+  {
+   "region": "spl-l",
+   "regionName": "Superior parietal lobule (spl-l)",
+   "coactivations": 274
+  },
+  {
+   "region": "cl-r",
+   "regionName": "Claustrum (cl-r)",
+   "coactivations": 274
+  },
+  {
+   "region": "cl-l",
+   "regionName": "Claustrum (cl-l)",
+   "coactivations": 267
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 264
+  },
+  {
+   "region": "prg-r",
+   "regionName": "Precentral gyrus (prg-r)",
+   "coactivations": 258
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 257
+  },
+  {
+   "region": "stg-l",
+   "regionName": "Superior temporal gyrus (stg-l)",
+   "coactivations": 250
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "simple-rt",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": "rt"
+  },
+  {
+   "instrument": "simple-rt",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": "rt"
+  },
+  {
+   "instrument": "choice-rt",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "choice-rt",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "finger-sequence-learning",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "finger-sequence-learning",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "motor-imagery",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "motor-imagery",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "grip-force-tracking",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "grip-force-tracking",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "bimanual-coordination",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "bimanual-coordination",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [
+  {
+   "id": "motor-sequence-tap",
+   "name": "Sequence-tap motor trainer",
+   "format": "game",
+   "action": "train",
+   "modality": "stimulate",
+   "measurementPair": [
+    "rt",
+    "sdmt"
+   ]
+  }
+ ],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

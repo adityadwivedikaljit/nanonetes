@@ -1,0 +1,875 @@
+{
+ "region": {
+  "id": "cs-m",
+  "name": "Calcarine sulcus",
+  "side": "M",
+  "lobe": "Occipital lobe",
+  "mni": [
+   0,
+   -80,
+   8
+  ],
+  "folder": "CalcarineSulcusMid"
+ },
+ "evidence": {
+  "neurosynthStudies": 847,
+  "neuroqueryStudies": 838,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 150
+ },
+ "knowledge": {
+  "name": "Calcarine sulcus",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The calcarine sulcus runs horizontally along the medial occipital surface, from near the parieto-occipital sulcus to the pole, sometimes notching the medial wall deeply; primary visual cortex (V1/area 17) lines its banks as the 'striate' stripe.",
+   "citations": [
+    {
+     "source": "Mai, Majtanik & Paxinos",
+     "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+     "kind": "atlas",
+     "locator": "axial plates, MNI y \u2212107.6\u2026\u221235.1 mm, 14 plates (labels cal)"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "The cortex's visual retina-of-record: a strict retinotopic map lies along it (periphery posterior/central anterior; upper field below the sulcus, lower above). Total unilateral destruction produces contralateral homonymous hemianopia with macular sparing when the pole's collaterals survive.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 5, Sensation and Perception"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "visual",
+    "association": 0.017421,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "blind",
+    "association": 0.007227,
+    "domain": "perception",
+    "subcategory": "vision loss",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "imagery",
+    "association": 0.005785,
+    "domain": "cognition",
+    "subcategory": "mental imagery",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "occipital",
+    "association": 0.005702,
+    "domain": "anatomy-reference",
+    "subcategory": "occipital cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "tasks",
+    "association": 0.005552,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "networks",
+    "association": 0.005376,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "visual cortex",
+    "association": 0.004382,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "reading",
+    "association": 0.004276,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 9,
+    "term": "stimulus",
+    "association": 0.004227,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "eye",
+    "association": 0.004037,
+    "domain": "action-motor",
+    "subcategory": "eye movements",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "v1",
+    "association": 0.003735,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "sighted",
+    "association": 0.00372,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "auditory",
+    "association": 0.003474,
+    "domain": "perception",
+    "subcategory": "hearing",
+    "taskLike": true
+   },
+   {
+    "rank": 14,
+    "term": "cuneus",
+    "association": 0.003352,
+    "domain": "anatomy-reference",
+    "subcategory": "occipital cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "autism",
+    "association": 0.00316,
+    "domain": "social",
+    "subcategory": "autism spectrum",
+    "taskLike": true
+   },
+   {
+    "rank": 16,
+    "term": "network",
+    "association": 0.003144,
+    "domain": "anatomy-reference",
+    "subcategory": "brain networks",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "target",
+    "association": 0.002976,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "chinese",
+    "association": 0.002871,
+    "domain": "language",
+    "subcategory": "chinese language",
+    "taskLike": true
+   },
+   {
+    "rank": 19,
+    "term": "phonological",
+    "association": 0.002839,
+    "domain": "language",
+    "subcategory": "phonological processing",
+    "taskLike": true
+   },
+   {
+    "rank": 20,
+    "term": "reaching",
+    "association": 0.00278,
+    "domain": "action-motor",
+    "subcategory": "reaching",
+    "taskLike": true
+   },
+   {
+    "rank": 21,
+    "term": "saccade",
+    "association": 0.002762,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "models",
+    "association": 0.002741,
+    "domain": "method-other",
+    "subcategory": "computational models",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "task",
+    "association": 0.002644,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "component",
+    "association": 0.002616,
+    "domain": "method-other",
+    "subcategory": "statistical components",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "lingual",
+    "association": 0.002591,
+    "domain": "anatomy-reference",
+    "subcategory": "lingual gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "spatial",
+    "association": 0.002387,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "ica",
+    "association": 0.002377,
+    "domain": "method-other",
+    "subcategory": "independent component analysis",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "actions",
+    "association": 0.002354,
+    "domain": "action-motor",
+    "subcategory": "action execution",
+    "taskLike": true
+   },
+   {
+    "rank": 29,
+    "term": "field",
+    "association": 0.002329,
+    "domain": "perception",
+    "subcategory": "visual field",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "single",
+    "association": 0.002272,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "motion",
+    "association": 0.002269,
+    "domain": "perception",
+    "subcategory": "visual motion",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "objects",
+    "association": 0.002247,
+    "domain": "perception",
+    "subcategory": "object recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "primary visual",
+    "association": 0.002239,
+    "domain": "anatomy-reference",
+    "subcategory": "visual cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "rs",
+    "association": 0.002222,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "object",
+    "association": 0.002196,
+    "domain": "perception",
+    "subcategory": "object recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 36,
+    "term": "error",
+    "association": 0.002173,
+    "domain": "cognition",
+    "subcategory": "error monitoring",
+    "taskLike": true
+   },
+   {
+    "rank": 37,
+    "term": "approach",
+    "association": 0.002165,
+    "domain": "method-other",
+    "subcategory": "methodological approach",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "lingual gyrus",
+    "association": 0.002161,
+    "domain": "anatomy-reference",
+    "subcategory": "occipital cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "extrastriate",
+    "association": 0.002134,
+    "domain": "anatomy-reference",
+    "subcategory": "extrastriate cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "shape",
+    "association": 0.002128,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "cues",
+    "association": 0.002115,
+    "domain": "cognition",
+    "subcategory": "task cues",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "perspective",
+    "association": 0.002103,
+    "domain": "social",
+    "subcategory": "perspective taking",
+    "taskLike": true
+   },
+   {
+    "rank": 43,
+    "term": "general",
+    "association": 0.002101,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "components",
+    "association": 0.002096,
+    "domain": "method-other",
+    "subcategory": "statistical components",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "eye movements",
+    "association": 0.002064,
+    "domain": "action-motor",
+    "subcategory": "eye movements",
+    "taskLike": true
+   },
+   {
+    "rank": 46,
+    "term": "sensory",
+    "association": 0.002059,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "engaged",
+    "association": 0.002031,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "information",
+    "association": 0.002019,
+    "domain": "method-other",
+    "subcategory": "information processing",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "local",
+    "association": 0.001982,
+    "domain": "method-other",
+    "subcategory": "local activity",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "conditions",
+    "association": 0.001979,
+    "domain": "method-other",
+    "subcategory": "experimental conditions",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "visually",
+    "association": 0.001967,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "languages",
+    "association": 0.001966,
+    "domain": "language",
+    "subcategory": "multilingual processing",
+    "taskLike": true
+   },
+   {
+    "rank": 53,
+    "term": "occipital cortex",
+    "association": 0.001951,
+    "domain": "anatomy-reference",
+    "subcategory": "occipital cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "eye movement",
+    "association": 0.00189,
+    "domain": "action-motor",
+    "subcategory": "eye movements",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "search",
+    "association": 0.001872,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "dynamics",
+    "association": 0.001871,
+    "domain": "method-other",
+    "subcategory": "temporal dynamics",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "phase",
+    "association": 0.001845,
+    "domain": "method-other",
+    "subcategory": "task phase",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "visuospatial",
+    "association": 0.001835,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "set",
+    "association": 0.001825,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 60,
+    "term": "audiovisual",
+    "association": 0.001821,
+    "domain": "perception",
+    "subcategory": "audiovisual integration",
+    "taskLike": true
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Hemispheric specialization in human dorsal frontal cortex and medial temporal lobe for verbal and nonverbal memory encoding.",
+   "authors": "Kelley WM, Miezin FM, McDermott KB, Buckner RL, Raichle ME, Cohen NJ, Ollinger JM, Akbudak E, Conturo TE, Snyder AZ, Petersen SE",
+   "year": "1998",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80474-2"
+  },
+  {
+   "title": "Signal-, set- and movement-related activity in the human brain: an event-related  fMRI study.",
+   "authors": "Toni I, Schluter ND, Josephs O, Friston K, Passingham RE",
+   "year": "1999",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/9.1.35"
+  },
+  {
+   "title": "Cerebral correlates of preserved cognitive skills in autism: a functional MRI study of embedded figures task performance.",
+   "authors": "Ring HA, Baron-Cohen S, Wheelwright S, Williams SC, Brammer M, Andrew C, Bullmore ET",
+   "year": "1999",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/122.7.1305"
+  },
+  {
+   "title": "Responses to rare visual target and distractor stimuli using event-related fMRI.",
+   "authors": "Clark VP, Fannon S, Lai S, Benson R, Bauer L",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Recognition of emotional prosody and verbal components of spoken language: an fMRI study.",
+   "authors": "Buchanan TW, Lutz K, Mirzazade S, Specht K, Shah NJ, Zilles K, Jancke L",
+   "year": "2000",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(99)00060-9"
+  },
+  {
+   "title": "Cerebral regions associated with verbal response initiation, suppression and strategy use.",
+   "authors": "de Zubicaray GI, Zelaya FO, Andrew C, Williams SC, Bullmore ET",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(00)00026-9"
+  },
+  {
+   "title": "Differential limbic--cortical correlates of sadness and anxiety in healthy subjects: implications for affective disorders.",
+   "authors": "Liotti M, Mayberg HS, Brannan SK, McGinnis S, Jerabek P, Fox PT",
+   "year": "2000",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(00)00874-X"
+  },
+  {
+   "title": "Cortical activations during paced finger-tapping applying visual and auditory pacing stimuli.",
+   "authors": "Jancke L, Loose R, Lutz K, Specht K, Shah NJ",
+   "year": "2000",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00022-7"
+  },
+  {
+   "title": "Understanding dissociations in dyscalculia: a brain imaging study of the impact of number size on the cerebral networks for exact and approximate calculation.",
+   "authors": "Stanescu-Cosson R, Pinel P, van De Moortele PF, Le Bihan D, Cohen L, Dehaene S",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.11.2240"
+  },
+  {
+   "title": "Neural fate of seen and unseen faces in visuospatial neglect: a combined event-related functional MRI and event-related potential study.",
+   "authors": "Vuilleumier P, Sagiv N, Hazeltine E, Poldrack RA, Swick D, Rafal RD, Gabrieli JD",
+   "year": "2001",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.051436898"
+  },
+  {
+   "title": "Atypical patterns of cerebral motor activation in autism: a functional magnetic resonance study.",
+   "authors": "Muller RA, Pierce K, Ambrose JB, Allen G, Courchesne E",
+   "year": "2001",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(00)01004-0"
+  },
+  {
+   "title": "Structure--function spatial covariance in the human visual cortex.",
+   "authors": "Hasnain MK, Fox PT, Woldorff MG",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.8.702"
+  },
+  {
+   "title": "Functional neuroanatomy of three-term relational reasoning.",
+   "authors": "Goel V, Dolan RJ",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00024-0"
+  },
+  {
+   "title": "Cortical substrates for the perception of face actions: an fMRI study of the specificity of activation for seen speech and for meaningless lower-face acts (gurning).",
+   "authors": "Campbell R, MacSweeney M, Surguladze S, Calvert G, McGuire P, Suckling J, Brammer MJ, David AS",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00054-4"
+  },
+  {
+   "title": "Neural substrates of animal mental imagery: calcarine sulcus and dorsal pathway involvement--an fMRI study.",
+   "authors": "Lambert S, Sampaio E, Scheiber C, Mauss Y",
+   "year": "2002",
+   "journal": "Brain research",
+   "doi": "10.1016/S0006-8993(01)03232-2"
+  },
+  {
+   "title": "Cortical sources of the early components of the visual evoked potential.",
+   "authors": "Di Russo F, Martinez A, Sereno MI, Pitzalis S, Hillyard SA",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10010"
+  },
+  {
+   "title": "The neural substrates of biological motion perception: an fMRI study.",
+   "authors": "Servos P, Osu R, Santi A, Kawato M",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.7.772"
+  },
+  {
+   "title": "Functional MRI of motor sequence acquisition: effects of learning stage and performance.",
+   "authors": "Muller RA, Kleinhans N, Pierce K, Kemmotsu N, Courchesne E",
+   "year": "2002",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00131-3"
+  },
+  {
+   "title": "Neural activity in human primary motor cortex areas 4a and 4p is modulated differentially by attention to action.",
+   "authors": "Binkofski F, Fink GR, Geyer S, Buccino G, Gruber O, Shah NJ, Taylor JG, Seitz RJ, Zilles K, Freund HJ",
+   "year": "2002",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Modality independence of word comprehension.",
+   "authors": "Booth JR, Burman DD, Meyer JR, Gitelman DR, Parrish TB, Mesulam MM",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10054"
+  },
+  {
+   "title": "Different activation dynamics in multiple neural systems during simulated driving.",
+   "authors": "Calhoun VD, Pekar JJ, McGinty VB, Adali T, Watson TD, Pearlson GD",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10032"
+  },
+  {
+   "title": "Tracking the mind's image in the brain II: transcranial magnetic stimulation reveals parietal asymmetry in visuospatial imagery.",
+   "authors": "Sack AT, Sperling JM, Prvulovic D, Formisano E, Goebel R, Di Salle F, Dierks T, Linden DE",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00745-6"
+  },
+  {
+   "title": "Delayed striate cortical activation during spatial attention.",
+   "authors": "Noesselt T, Hillyard SA, Woldorff MG, Schoenfeld A, Hagner T, Jancke L, Tempelmann C, Hinrichs H, Heinze HJ",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00781-X"
+  },
+  {
+   "title": "Specialization in the left prefrontal cortex for sentence comprehension.",
+   "authors": "Hashimoto R, Sakai KL",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00788-2"
+  },
+  {
+   "title": "Speech processing activates visual cortex in congenitally blind humans.",
+   "authors": "Roder B, Stock O, Bien S, Neville H, Rosler F",
+   "year": "2002",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1046/j.1460-9568.2002.02147.x"
+  },
+  {
+   "title": "The role of rostral Brodmann area 6 in mental-operation tasks: an integrative neuroimaging approach.",
+   "authors": "Hanakawa T, Honda M, Sawamoto N, Okada T, Yonekura Y, Fukuyama H, Shibasaki H",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.11.1157"
+  },
+  {
+   "title": "Bilateral hemispheric alteration of memory processes in right medial temporal lobe epilepsy.",
+   "authors": "Dupont S, Samson Y, Van de Moortele PF, Samson S, Poline JB, Hasboun D, Le Bihan D, Baulac M",
+   "year": "2002",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.73.5.478"
+  },
+  {
+   "title": "Dynamic patterns make the premotor cortex interested in objects: influence of stimulus and task revealed by fMRI.",
+   "authors": "Schubotz RI, Yves von Cramon D",
+   "year": "2002",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00138-6"
+  },
+  {
+   "title": "Prefrontal activity associated with working memory and episodic long-term memory.",
+   "authors": "Ranganath C, Johnson MK, D'Esposito M",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00169-0"
+  },
+  {
+   "title": "Modulation of cortical activity during different imitative behaviors.",
+   "authors": "Koski L, Iacoboni M, Dubeau MC, Woods RP, Mazziotta JC",
+   "year": "2003",
+   "journal": "Journal of neurophysiology",
+   "doi": "10.1152/jn.00248.2002"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ba17-m",
+   "regionName": "BA 17 - primary visual (ba17-m)",
+   "coactivations": 559
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 396
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 368
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 344
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 342
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 316
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 302
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 298
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 286
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 279
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 268
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 267
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 260
+  },
+  {
+   "region": "sog-l",
+   "regionName": "Superior occipital gyrus (sog-l)",
+   "coactivations": 256
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 250
+  },
+  {
+   "region": "mog-l",
+   "regionName": "Middle occipital gyrus (mog-l)",
+   "coactivations": 247
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 239
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 238
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 235
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 235
+  },
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 232
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 232
+  },
+  {
+   "region": "pog-l",
+   "regionName": "Postcentral gyrus (pog-l)",
+   "coactivations": 226
+  },
+  {
+   "region": "spl-l",
+   "regionName": "Superior parietal lobule (spl-l)",
+   "coactivations": 226
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 223
+  }
+ ],
+ "correlates": [],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

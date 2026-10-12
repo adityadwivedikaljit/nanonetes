@@ -1,0 +1,928 @@
+{
+ "region": {
+  "id": "ba8-l",
+  "name": "BA 8 - frontal eye field",
+  "side": "L",
+  "lobe": "Frontal lobe",
+  "mni": [
+   -28,
+   8,
+   50
+  ],
+  "folder": "BA8FrontalEyeFieldLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 1011,
+  "neuroqueryStudies": 916,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 215
+ },
+ "knowledge": {
+  "name": "BA 8 - frontal eye field",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann area 8: the frontal eye field in the posterior middle frontal gyrus \u2014 dysgranular cortex at the premotor belt's anterior edge, distinct from SMA on functional grounds.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 7, Attention"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Voluntary gaze: stimulation evokes CONTRALATERAL conjugate saccades; damage yields gaze palsy toward the lesion with deviation away \u2014 the cortex's saccade command post, working with the superior colliculus and parietal eye field.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 7, Attention"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "tasks",
+    "association": 0.009735,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "memory",
+    "association": 0.009594,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "task",
+    "association": 0.009402,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "parietal",
+    "association": 0.008329,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "wm",
+    "association": 0.008102,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "working",
+    "association": 0.008074,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "working memory",
+    "association": 0.007953,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "semantic",
+    "association": 0.006933,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "frontal",
+    "association": 0.005851,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "pfc",
+    "association": 0.005294,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "load",
+    "association": 0.005152,
+    "domain": "cognition",
+    "subcategory": "cognitive load",
+    "taskLike": true
+   },
+   {
+    "rank": 12,
+    "term": "premotor",
+    "association": 0.004891,
+    "domain": "anatomy-reference",
+    "subcategory": "premotor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "attention",
+    "association": 0.004695,
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+   },
+   {
+    "rank": 14,
+    "term": "prefrontal",
+    "association": 0.004584,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "mental",
+    "association": 0.004546,
+    "domain": "cognition",
+    "subcategory": "mental processes",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "retrieval",
+    "association": 0.004544,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "network",
+    "association": 0.004411,
+    "domain": "anatomy-reference",
+    "subcategory": "brain networks",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "spatial",
+    "association": 0.004399,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "cognitive",
+    "association": 0.004096,
+    "domain": "cognition",
+    "subcategory": "cognitive functioning",
+    "taskLike": true
+   },
+   {
+    "rank": 20,
+    "term": "fronto",
+    "association": 0.004051,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal prefix",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "processes",
+    "association": 0.003878,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "dorsal",
+    "association": 0.003867,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "networks",
+    "association": 0.003741,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "control",
+    "association": 0.003709,
+    "domain": "cognition",
+    "subcategory": "cognitive control",
+    "taskLike": true
+   },
+   {
+    "rank": 25,
+    "term": "target",
+    "association": 0.003644,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "fronto parietal",
+    "association": 0.003636,
+    "domain": "anatomy-reference",
+    "subcategory": "frontoparietal network",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "action",
+    "association": 0.003601,
+    "domain": "action-motor",
+    "subcategory": "goal-directed action",
+    "taskLike": true
+   },
+   {
+    "rank": 28,
+    "term": "executive",
+    "association": 0.003582,
+    "domain": "cognition",
+    "subcategory": "executive control",
+    "taskLike": true
+   },
+   {
+    "rank": 29,
+    "term": "condition",
+    "association": 0.003566,
+    "domain": "method-other",
+    "subcategory": "experimental conditions",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "calculation",
+    "association": 0.003474,
+    "domain": "cognition",
+    "subcategory": "mental arithmetic",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "difficulty",
+    "association": 0.00346,
+    "domain": "cognition",
+    "subcategory": "task difficulty",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "greater",
+    "association": 0.003323,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "lateral",
+    "association": 0.003206,
+    "domain": "anatomy-reference",
+    "subcategory": "lateral surface",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "reasoning",
+    "association": 0.003096,
+    "domain": "cognition",
+    "subcategory": "reasoning",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "performance",
+    "association": 0.003076,
+    "domain": "method-other",
+    "subcategory": "task performance",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "younger",
+    "association": 0.003069,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "parietal cortex",
+    "association": 0.003037,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "sequences",
+    "association": 0.003018,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "switching",
+    "association": 0.002961,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "ips",
+    "association": 0.002891,
+    "domain": "anatomy-reference",
+    "subcategory": "intraparietal sulcus",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "interference",
+    "association": 0.002889,
+    "domain": "cognition",
+    "subcategory": "interference control",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "middle",
+    "association": 0.002882,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical location",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "eye",
+    "association": 0.00287,
+    "domain": "action-motor",
+    "subcategory": "eye movements",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "dual",
+    "association": 0.002848,
+    "domain": "cognition",
+    "subcategory": "dual task",
+    "taskLike": true
+   },
+   {
+    "rank": 45,
+    "term": "problems",
+    "association": 0.002815,
+    "domain": "cognition",
+    "subcategory": "problem solving",
+    "taskLike": true
+   },
+   {
+    "rank": 46,
+    "term": "premotor cortex",
+    "association": 0.002635,
+    "domain": "anatomy-reference",
+    "subcategory": "premotor cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "domain",
+    "association": 0.002615,
+    "domain": "cognition",
+    "subcategory": "cognitive domains",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "fluency",
+    "association": 0.002576,
+    "domain": "language",
+    "subcategory": "verbal fluency",
+    "taskLike": true
+   },
+   {
+    "rank": 49,
+    "term": "reappraisal",
+    "association": 0.002505,
+    "domain": "emotion",
+    "subcategory": "reappraisal",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "events",
+    "association": 0.002435,
+    "domain": "method-other",
+    "subcategory": "event descriptions",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "ability",
+    "association": 0.002399,
+    "domain": "cognition",
+    "subcategory": "general ability",
+    "taskLike": true
+   },
+   {
+    "rank": 52,
+    "term": "items",
+    "association": 0.002381,
+    "domain": "method-other",
+    "subcategory": "stimulus items",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "dlpfc",
+    "association": 0.002353,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "motor",
+    "association": 0.00235,
+    "domain": "action-motor",
+    "subcategory": "motor function",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "knowledge",
+    "association": 0.002347,
+    "domain": "cognition",
+    "subcategory": "semantic knowledge",
+    "taskLike": true
+   },
+   {
+    "rank": 56,
+    "term": "planning",
+    "association": 0.002302,
+    "domain": "cognition",
+    "subcategory": "executive planning",
+    "taskLike": true
+   },
+   {
+    "rank": 57,
+    "term": "musical",
+    "association": 0.002293,
+    "domain": "perception",
+    "subcategory": "music perception",
+    "taskLike": true
+   },
+   {
+    "rank": 58,
+    "term": "engaged",
+    "association": 0.002287,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "prefrontal cortex",
+    "association": 0.002269,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 60,
+    "term": "task difficulty",
+    "association": 0.002225,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Physiological characteristics of capacity constraints in working memory as revealed by functional MRI.",
+   "authors": "Callicott JH, Mattay VS, Bertolino A, Finn K, Coppola R, Frank JA, Goldberg TE, Weinberger DR",
+   "year": "1999",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/9.1.20"
+  },
+  {
+   "title": "When that tune runs through your head: a PET investigation of auditory imagery for familiar melodies.",
+   "authors": "Halpern AR, Zatorre RJ",
+   "year": "1999",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/9.7.697"
+  },
+  {
+   "title": "Human brain areas involved in the analysis of auditory movement.",
+   "authors": "Griffiths TD, Green GG, Rees A, Rees G",
+   "year": "2000",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/(SICI)1097-0193(200002)9:2<72::AID-HBM2>3.0.CO;2-9"
+  },
+  {
+   "title": "Neural substrates for depth perception of the Necker cube; a functional magnetic  resonance imaging study in human subjects.",
+   "authors": "Inui T, Tanaka S, Okada T, Nishizawa S, Katayama M, Konishi J",
+   "year": "2000",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(00)00899-5"
+  },
+  {
+   "title": "Motor response suppression and the prepotent tendency to respond: a parametric fMRI study.",
+   "authors": "de Zubicaray GI, Andrew C, Zelaya FO, Williams SC, Dumanoir C",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(00)00033-6"
+  },
+  {
+   "title": "Working memory of auditory localization.",
+   "authors": "Martinkauppi S, Rama P, Aronen HJ, Korvenoja A, Carlson S",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.9.889"
+  },
+  {
+   "title": "An fMRI study of the functional neuroanatomy of picture encoding in younger and older adults.",
+   "authors": "Iidaka T, Sadato N, Yamada H, Murata T, Omori M, Yonekura Y",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00058-6"
+  },
+  {
+   "title": "Functional organization of the lateral premotor cortex: fMRI reveals different regions activated by anticipation of object properties, location and speed.",
+   "authors": "Schubotz RI, von Cramon DY",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00069-0"
+  },
+  {
+   "title": "Functional neuroanatomy of three-term relational reasoning.",
+   "authors": "Goel V, Dolan RJ",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00024-0"
+  },
+  {
+   "title": "Human cortical networks for new and familiar sequences of saccades.",
+   "authors": "Grosbras MH, Leonards U, Lobel E, Poline JB, LeBihan D, Berthoz A",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.10.936"
+  },
+  {
+   "title": "Dissociating memory retrieval processes using fMRI: evidence that priming does not support recognition memory.",
+   "authors": "Donaldson DI, Petersen SE, Buckner RL",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00429-9"
+  },
+  {
+   "title": "Face repetition effects in implicit and explicit memory tests as measured by fMRI.",
+   "authors": "Henson RN, Shallice T, Gorno-Tempini ML, Dolan RJ",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.2.178"
+  },
+  {
+   "title": "Topographical layout of hand, eye, calculation, and language-related areas in the human parietal lobe.",
+   "authors": "Simon O, Mangin JF, Cohen L, Le Bihan D, Dehaene S",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00575-5"
+  },
+  {
+   "title": "Functional brain activation during arithmetic processing in females with fragile  X Syndrome is related to FMR1 protein expression.",
+   "authors": "Rivera SM, Menon V, White CD, Glaser B, Reiss AL",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10048"
+  },
+  {
+   "title": "Specialization in the left prefrontal cortex for sentence comprehension.",
+   "authors": "Hashimoto R, Sakai KL",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00788-2"
+  },
+  {
+   "title": "The role of the frontal cortex in task preparation.",
+   "authors": "Brass M, von Cramon DY",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.9.908"
+  },
+  {
+   "title": "Direct comparison of neural systems mediating conscious and unconscious skill learning.",
+   "authors": "Willingham DB, Salidis J, Gabrieli JD",
+   "year": "2002",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Spatial attention and memory versus motor preparation: premotor cortex involvement as revealed by fMRI.",
+   "authors": "Simon SR, Meunier M, Piettre L, Berardi AM, Segebarth CM, Boussaoud D",
+   "year": "2002",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "The role of rostral Brodmann area 6 in mental-operation tasks: an integrative neuroimaging approach.",
+   "authors": "Hanakawa T, Honda M, Sawamoto N, Okada T, Yonekura Y, Fukuyama H, Shibasaki H",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.11.1157"
+  },
+  {
+   "title": "Differential involvement of parietal and precentral regions in movement preparation and motor intention.",
+   "authors": "Thoenissen D, Zilles K, Toni I",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Neural basis of mental scanning of a topographic representation built from a text.",
+   "authors": "Mellet E, Bricogne S, Crivello F, Mazoyer B, Denis M, Tzourio-Mazoyer N",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.12.1322"
+  },
+  {
+   "title": "Medial temporal lobe activity during semantic classification using a flexible fMRI design.",
+   "authors": "Daselaar SM, Veltman DJ, Rombouts SA, Raaijmakers JG, Lazeron RH, Jonker C",
+   "year": "2002",
+   "journal": "Behavioural brain research",
+   "doi": "10.1016/S0166-4328(02)00187-0"
+  },
+  {
+   "title": "A procedure for identifying regions preferentially activated by attention to semantic and phonological relations using functional magnetic resonance imaging.",
+   "authors": "McDermott KB, Petersen SE, Watson JM, Ojemann JG",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00162-8"
+  },
+  {
+   "title": "Switching attention and resolving interference: fMRI measures of executive functions.",
+   "authors": "Sylvester CY, Wager TD, Lacey SC, Hernandez L, Nichols TE, Smith EE, Jonides J",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00167-7"
+  },
+  {
+   "title": "Age effects on the neural correlates of successful memory encoding.",
+   "authors": "Morcom AM, Good CD, Frackowiak RS, Rugg MD",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg020"
+  },
+  {
+   "title": "fMRI studies of associative encoding in young and elderly controls and mild Alzheimer's disease.",
+   "authors": "Sperling RA, Bates JF, Chua EF, Cocchiarella AJ, Rentz DM, Rosen BR, Schacter DL, Albert MS",
+   "year": "2003",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.74.1.44"
+  },
+  {
+   "title": "Parieto-frontal networks for clock drawing revealed with fMRI.",
+   "authors": "Ino T, Asada T, Ito J, Kimura T, Fukuyama H",
+   "year": "2003",
+   "journal": "Neuroscience research",
+   "doi": "10.1016/S0168-0102(02)00194-3"
+  },
+  {
+   "title": "Premotor cortex in observing erroneous action: an fMRI study.",
+   "authors": "Manthey S, Schubotz RI, von Cramon DY",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00201-X"
+  },
+  {
+   "title": "Instructed delay activity in the human prefrontal cortex is modulated by monetary reward expectation.",
+   "authors": "Ramnani N, Miall RC",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.3.318"
+  },
+  {
+   "title": "Differential cortical activation during voluntary and reflexive saccades in man.",
+   "authors": "Mort DJ, Perry RJ, Mannan SK, Hodgson TL, Anderson E, Quest R, McRobbie D, McBride A, Husain M, Kennard C",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00028-9"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 641
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 574
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 501
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 495
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 467
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 467
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 461
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 407
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 371
+  },
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 328
+  },
+  {
+   "region": "spl-l",
+   "regionName": "Superior parietal lobule (spl-l)",
+   "coactivations": 303
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 289
+  },
+  {
+   "region": "prg-l",
+   "regionName": "Precentral gyrus (prg-l)",
+   "coactivations": 284
+  },
+  {
+   "region": "sog-l",
+   "regionName": "Superior occipital gyrus (sog-l)",
+   "coactivations": 281
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 267
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 263
+  },
+  {
+   "region": "mfg-l",
+   "regionName": "Middle frontal gyrus (mfg-l)",
+   "coactivations": 255
+  },
+  {
+   "region": "pog-l",
+   "regionName": "Postcentral gyrus (pog-l)",
+   "coactivations": 254
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 254
+  },
+  {
+   "region": "sma-m",
+   "regionName": "Supplementary motor area (sma-m)",
+   "coactivations": 252
+  },
+  {
+   "region": "ba9-l",
+   "regionName": "BA 9 - dorsolateral prefrontal (ba9-l)",
+   "coactivations": 248
+  },
+  {
+   "region": "ang-l",
+   "regionName": "Angular gyrus (ang-l)",
+   "coactivations": 237
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 236
+  },
+  {
+   "region": "lv-l",
+   "regionName": "Lateral ventricle (lv-l)",
+   "coactivations": 235
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 230
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "ravens",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Frontal eye-field contribution to matrix scanning.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "antisaccade",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "Frontal eye fields suppress the reflexive saccade and launch the voluntary one.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "ant",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Frontal eye field in the orienting cascade.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "ant",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [
+  {
+   "id": "attention-network-sweep",
+   "name": "Attention network sweep",
+   "format": "applet",
+   "action": "train",
+   "modality": "increase",
+   "measurementPair": [
+    "flanker",
+    "sdmt"
+   ]
+  }
+ ],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

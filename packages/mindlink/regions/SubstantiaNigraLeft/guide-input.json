@@ -1,0 +1,936 @@
+{
+ "region": {
+  "id": "sn-l",
+  "name": "Substantia nigra",
+  "side": "L",
+  "lobe": "Brainstem",
+  "mni": [
+   -7,
+   -20,
+   -12
+  ],
+  "folder": "SubstantiaNigraLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 792,
+  "neuroqueryStudies": 740,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 149
+ },
+ "knowledge": {
+  "name": "Substantia nigra",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The substantia nigra is the midbrain's pigmented plate between tegmentum and cerebral peduncle \u2014 the compacta's dark dopaminergic neurons (neuromelanin) face the peduncle, the reticulata's GABAergic sheet faces the striatum; it arches the whole midbrain length.",
+   "citations": [
+    {
+     "source": "Naidich, Duvernoy, Delman, Sorensen, Kollias & Haacke",
+     "work": "Duvernoy's Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer",
+     "kind": "atlas",
+     "locator": "midbrain, substantia nigra"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Dopamine's motor gate: nigrostriatal compacta neurons tonically license striatal action selection \u2014 their loss IS Parkinson's disease (rigidity, tremor, bradykinesia), while reticulata output mirrors pallidal suppression. The same neurons die in Parkinson-plus syndromes and are the substrate of dopaminergic therapy.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 8, Action"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "reward",
+    "association": 0.018821,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "pain",
+    "association": 0.015488,
+    "domain": "interoception",
+    "subcategory": "pain",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "midbrain",
+    "association": 0.012718,
+    "domain": "anatomy-reference",
+    "subcategory": "brainstem region",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "brainstem",
+    "association": 0.007916,
+    "domain": "anatomy-reference",
+    "subcategory": "autonomic regulation",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "amygdala",
+    "association": 0.007446,
+    "domain": "anatomy-reference",
+    "subcategory": "amygdaloid complex",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "nucleus",
+    "association": 0.006975,
+    "domain": "anatomy-reference",
+    "subcategory": "subcortical nucleus",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "anticipation",
+    "association": 0.006269,
+    "domain": "cognition",
+    "subcategory": "reward anticipation",
+    "taskLike": true
+   },
+   {
+    "rank": 8,
+    "term": "striatum",
+    "association": 0.006078,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "fear",
+    "association": 0.005888,
+    "domain": "emotion",
+    "subcategory": "fear",
+    "taskLike": true
+   },
+   {
+    "rank": 10,
+    "term": "responses",
+    "association": 0.005807,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "ventral",
+    "association": 0.005641,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "thalamus",
+    "association": 0.005603,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "motivation",
+    "association": 0.004974,
+    "domain": "emotion",
+    "subcategory": "incentive motivation",
+    "taskLike": true
+   },
+   {
+    "rank": 14,
+    "term": "dopaminergic",
+    "association": 0.004486,
+    "domain": "drug-pharmacology",
+    "subcategory": "dopamine system",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "substantia",
+    "association": 0.004471,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "threat",
+    "association": 0.004446,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "arousal",
+    "association": 0.004289,
+    "domain": "emotion",
+    "subcategory": "emotional arousal",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "aversive",
+    "association": 0.004286,
+    "domain": "emotion",
+    "subcategory": "aversive stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 19,
+    "term": "emotion",
+    "association": 0.004238,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 20,
+    "term": "monetary",
+    "association": 0.004126,
+    "domain": "emotion",
+    "subcategory": "monetary reward",
+    "taskLike": true
+   },
+   {
+    "rank": 21,
+    "term": "rewards",
+    "association": 0.00411,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "insula",
+    "association": 0.00404,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "learning",
+    "association": 0.004037,
+    "domain": "cognition",
+    "subcategory": "learning",
+    "taskLike": true
+   },
+   {
+    "rank": 24,
+    "term": "men",
+    "association": 0.004003,
+    "domain": "method-other",
+    "subcategory": "sample demographics",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "ventral tegmental",
+    "association": 0.003878,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "tegmental",
+    "association": 0.003852,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "periaqueductal",
+    "association": 0.003837,
+    "domain": "anatomy-reference",
+    "subcategory": "midbrain gray",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "sn",
+    "association": 0.003758,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "response",
+    "association": 0.003705,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "ventral striatum",
+    "association": 0.003698,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "bold",
+    "association": 0.003657,
+    "domain": "method-other",
+    "subcategory": "hemodynamic signal",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "unpleasant",
+    "association": 0.003613,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "ratings",
+    "association": 0.003413,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "women",
+    "association": 0.003322,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "cues",
+    "association": 0.003293,
+    "domain": "cognition",
+    "subcategory": "task cues",
+    "taskLike": true
+   },
+   {
+    "rank": 36,
+    "term": "striatal",
+    "association": 0.003264,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "mesolimbic",
+    "association": 0.003163,
+    "domain": "anatomy-reference",
+    "subcategory": "mesolimbic pathway",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "motivational",
+    "association": 0.003146,
+    "domain": "emotion",
+    "subcategory": "motivational salience",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "nucleus accumbens",
+    "association": 0.003126,
+    "domain": "anatomy-reference",
+    "subcategory": "nucleus accumbens",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "accumbens",
+    "association": 0.003117,
+    "domain": "anatomy-reference",
+    "subcategory": "nucleus accumbens",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "food",
+    "association": 0.0031,
+    "domain": "interoception",
+    "subcategory": "hunger appetite",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "taste",
+    "association": 0.003063,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "hypothalamus",
+    "association": 0.003024,
+    "domain": "anatomy-reference",
+    "subcategory": "hypothalamus",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "pictures",
+    "association": 0.003014,
+    "domain": "perception",
+    "subcategory": "visual stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 45,
+    "term": "empathy",
+    "association": 0.003009,
+    "domain": "social",
+    "subcategory": "empathic concern",
+    "taskLike": true
+   },
+   {
+    "rank": 46,
+    "term": "subcortical",
+    "association": 0.002997,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "basal ganglia",
+    "association": 0.002948,
+    "domain": "anatomy-reference",
+    "subcategory": "subcortical nuclei",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "ganglia",
+    "association": 0.002936,
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "associative",
+    "association": 0.002906,
+    "domain": "cognition",
+    "subcategory": "associative memory",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "humans",
+    "association": 0.002895,
+    "domain": "method-other",
+    "subcategory": "human sample",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "anterior",
+    "association": 0.002892,
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "dopamine",
+    "association": 0.002863,
+    "domain": "drug-pharmacology",
+    "subcategory": "neurotransmission",
+    "taskLike": true
+   },
+   {
+    "rank": 53,
+    "term": "cingulate",
+    "association": 0.002834,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "behavior",
+    "association": 0.00281,
+    "domain": "method-other",
+    "subcategory": "behavioral output",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "reward anticipation",
+    "association": 0.002801,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "signal",
+    "association": 0.002794,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "basal",
+    "association": 0.002754,
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "anterior cingulate",
+    "association": 0.00273,
+    "domain": "anatomy-reference",
+    "subcategory": "cingulate cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "memory",
+    "association": 0.002717,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "regulation",
+    "association": 0.002661,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Role of the supplementary motor area and the right premotor cortex in the coordination of bimanual finger movements.",
+   "authors": "Sadato N, Yonekura Y, Waki A, Yamada H, Ishii Y",
+   "year": "1997",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "An fMRI study of Stroop word-color interference: evidence for cingulate subregions subserving multiple distributed attentional systems.",
+   "authors": "Peterson BS, Skudlarski P, Gatenby JC, Zhang H, Anderson AW, Gore JC",
+   "year": "1999",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(99)00056-6"
+  },
+  {
+   "title": "Characterizing the neural mechanisms of skill learning and repetition priming: evidence from mirror reading.",
+   "authors": "Poldrack RA, Gabrieli JD",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.1.67"
+  },
+  {
+   "title": "Differential amygdala activation during emotional decision and recognition memory tasks using unpleasant words: an fMRI study.",
+   "authors": "Tabert MH, Borod JC, Tang CY, Lange G, Wei TC, Johnson R, Nusbaum AO, Buchsbaum MS",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(00)00157-3"
+  },
+  {
+   "title": "New Evidence for Distinct Right and Left Brain Systems for Deductive versus Probabilistic Reasoning.",
+   "authors": "Parsons LM, Osherson D",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.10.954"
+  },
+  {
+   "title": "Neural responses during anticipation of a primary taste reward.",
+   "authors": "O'Doherty JP, Deichmann R, Critchley HD, Dolan RJ",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00603-7"
+  },
+  {
+   "title": "Integration of emotion and cognition in the lateral prefrontal cortex.",
+   "authors": "Gray JR, Braver TS, Raichle ME",
+   "year": "2002",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.062381899"
+  },
+  {
+   "title": "A potential role for thalamocingulate circuitry in human maternal behavior.",
+   "authors": "Lorberbaum JP, Newman JD, Horwitz AR, Dubno JR, Lydiard RB, Hamner MB, Bohning DE, George MS",
+   "year": "2002",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(01)01284-7"
+  },
+  {
+   "title": "Eyeblink-related areas in human cerebellum as shown by fMRI.",
+   "authors": "Dimitrova A, Weber J, Maschke M, Elles HG, Kolb FP, Forsting M, Diener HC, Timmann D",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10056"
+  },
+  {
+   "title": "Executive control during episodic retrieval: multiple prefrontal processes subserve source memory.",
+   "authors": "Dobbins IG, Foley H, Schacter DL, Wagner AD",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00858-9"
+  },
+  {
+   "title": "Neuroanatomical correlates of episodic encoding and retrieval in young and elderly subjects.",
+   "authors": "Daselaar SM, Veltman DJ, Rombouts SA, Raaijmakers JG, Jonker C",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg005"
+  },
+  {
+   "title": "Rapid visuomotor preparation in the human brain: a functional MRI study.",
+   "authors": "Adam JJ, Backes W, Rijcken J, Hofman P, Kuipers H, Jolles J",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00204-5"
+  },
+  {
+   "title": "Age-related changes in the neural correlates of motor performance.",
+   "authors": "Ward NS, Frackowiak RS",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg071"
+  },
+  {
+   "title": "Neural circuitry underlying voluntary suppression of sadness.",
+   "authors": "Levesque J, Eugene F, Joanette Y, Paquette V, Mensour B, Beaudoin G, Leroux JM, Bourgouin P, Beauregard M",
+   "year": "2003",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(02)01817-6"
+  },
+  {
+   "title": "Hierarchical processing in spoken language comprehension.",
+   "authors": "Davis MH, Johnsrude IS",
+   "year": "2003",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "How atypical is atypical language dominance?",
+   "authors": "Knecht S, Jansen A, Frank A, van Randenborgh J, Sommer J, Kanowski M, Heinze HJ",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00039-9"
+  },
+  {
+   "title": "Effects of visual deprivation on the organization of the semantic system.",
+   "authors": "Noppeney U, Friston KJ, Price CJ",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg152"
+  },
+  {
+   "title": "Residual naming after damage to the left temporal pole: a PET activation study.",
+   "authors": "Grabowski TJ, Damasio H, Tranel D, Cooper GE, Ponto LL, Watkins GL, Hichwa RD",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00109-5"
+  },
+  {
+   "title": "Medial temporal lobe activation during semantic language processing: fMRI findings in healthy left- and right-handers.",
+   "authors": "Bartha L, Brenneis C, Schocke M, Trinka E, Koylu B, Trieb T, Kremser C, Jaschke W, Bauer G, Poewe W, Benke T",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(03)00135-6"
+  },
+  {
+   "title": "Dominance for vestibular cortical function in the non-dominant hemisphere.",
+   "authors": "Dieterich M, Bense S, Lutz S, Drzezga A, Stephan T, Bartenstein P, Brandt T",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.9.994"
+  },
+  {
+   "title": "Dissociation of neural representation of intensity and affective valuation in human gustation.",
+   "authors": "Small DM, Gregory MD, Mak YE, Gitelman D, Mesulam MM, Parrish T",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00467-7"
+  },
+  {
+   "title": "Dynamic perception of facial affect and identity in the human brain.",
+   "authors": "LaBar KS, Crupain MJ, Voyvodic JT, McCarthy G",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.10.1023"
+  },
+  {
+   "title": "Neural abnormalities during cognitive generation of affect in treatment-resistant depression.",
+   "authors": "Kumari V, Mitterschiffthaler MT, Teasdale JD, Malhi GS, Brown RG, Giampietro V, Brammer MJ, Poon L, Simmons A, Williams SC, Checkley SA, Sharma T",
+   "year": "2003",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(02)01785-7"
+  },
+  {
+   "title": "Anticipation of reward in a nonaversive differential conditioning paradigm and the brain reward system: an event-related fMRI study.",
+   "authors": "Kirsch P, Schienle A, Stark R, Sammer G, Blecker C, Walter B, Ott U, Burkart J, Vaitl D",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00381-1"
+  },
+  {
+   "title": "Putting names to faces: successful encoding of associative memories activates the anterior hippocampal formation.",
+   "authors": "Sperling R, Chua E, Cocchiarella A, Rand-Giovannetti E, Poldrack R, Schacter DL, Albert M",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00391-4"
+  },
+  {
+   "title": "Diffusion tensor MRI of early upper motor neuron involvement in amyotrophic lateral sclerosis.",
+   "authors": "Sach M, Winkler G, Glauche V, Liepert J, Heimbach B, Koch MA, Buchel C, Weiller C",
+   "year": "2004",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awh041"
+  },
+  {
+   "title": "Both of us disgusted in My insula: the common neural basis of seeing and feeling  disgust.",
+   "authors": "Wicker B, Keysers C, Plailly J, Royet JP, Gallese V, Rizzolatti G",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00679-2"
+  },
+  {
+   "title": "Functional association of the amygdala and ventral prefrontal cortex during cognitive evaluation of facial expressions primed by masked angry faces: an event-related fMRI study.",
+   "authors": "Nomura M, Ohira H, Haneda K, Iidaka T, Sadato N, Okada T, Yonekura Y",
+   "year": "2004",
+   "journal": "NeuroImage",
+   "doi": "10.1016/j.neuroimage.2003.09.021"
+  },
+  {
+   "title": "Voxel based morphometry reveals a distinct pattern of frontal atrophy in progressive supranuclear palsy.",
+   "authors": "Brenneis C, Seppi K, Schocke M, Benke T, Wenning GK, Poewe W",
+   "year": "2004",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.2003.015297"
+  },
+  {
+   "title": "Temporal lobe abnormalities in semantic processing by criminal psychopaths as revealed by functional magnetic resonance imaging.",
+   "authors": "Kiehl KA, Smith AM, Mendrek A, Forster BB, Hare RD, Liddle PF",
+   "year": "2004",
+   "journal": "Psychiatry research",
+   "doi": "10.1016/S0925-4927(03)00106-9"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "mb-mes-m",
+   "regionName": "Midbrain (mb-mes-m)",
+   "coactivations": 1028
+  },
+  {
+   "region": "rn-l",
+   "regionName": "Red nucleus (rn-l)",
+   "coactivations": 1024
+  },
+  {
+   "region": "mb-l",
+   "regionName": "Mammillary body (mb-l)",
+   "coactivations": 848
+  },
+  {
+   "region": "aq-m",
+   "regionName": "Cerebral aqueduct (aq-m)",
+   "coactivations": 773
+  },
+  {
+   "region": "rn-r",
+   "regionName": "Red nucleus (rn-r)",
+   "coactivations": 669
+  },
+  {
+   "region": "sn-r",
+   "regionName": "Substantia nigra (sn-r)",
+   "coactivations": 669
+  },
+  {
+   "region": "sc-r",
+   "regionName": "Superior colliculus (sc-r)",
+   "coactivations": 660
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 545
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 461
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 444
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 436
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 420
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 414
+  },
+  {
+   "region": "rhs-l",
+   "regionName": "Rhinal sulcus (rhs-l)",
+   "coactivations": 399
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 388
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 319
+  },
+  {
+   "region": "ic-r",
+   "regionName": "Inferior colliculus (ic-r)",
+   "coactivations": 300
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 290
+  },
+  {
+   "region": "pons-m",
+   "regionName": "Pons (pons-m)",
+   "coactivations": 284
+  },
+  {
+   "region": "hi-l",
+   "regionName": "Hippocampus (hi-l)",
+   "coactivations": 267
+  },
+  {
+   "region": "hf-l",
+   "regionName": "Hippocampal fissure (hf-l)",
+   "coactivations": 261
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 257
+  },
+  {
+   "region": "hi-r",
+   "regionName": "Hippocampus (hi-r)",
+   "coactivations": 253
+  },
+  {
+   "region": "egp-r",
+   "regionName": "Globus pallidus, external segment (egp-r)",
+   "coactivations": 250
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 244
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "reward-prediction",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "Substantia nigra dopamine neurons carry the prediction-error itself.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "reward-punishment",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "reward-punishment",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "reward-prediction",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "igt",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": "igt"
+  },
+  {
+   "instrument": "igt",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": "igt"
+  }
+ ],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

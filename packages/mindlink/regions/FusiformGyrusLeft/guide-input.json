@@ -1,0 +1,896 @@
+{
+ "region": {
+  "id": "fug-l",
+  "name": "Fusiform gyrus",
+  "side": "L",
+  "lobe": "Temporal lobe",
+  "mni": [
+   -34,
+   -40,
+   -20
+  ],
+  "folder": "FusiformGyrusLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 1131,
+  "neuroqueryStudies": 1046,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 182
+ },
+ "knowledge": {
+  "name": "Fusiform gyrus",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann area 37: the occipitotemporal (fusiform/posterior parahippocampal) transition cortex at the ventral stream's temporal terminus.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 6, Object Recognition"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "The visual word form area lives at its left lateral-fusiform edge (letter-string expertise), alongside colour and object/face transitions; its damage produces alexia without agraphia and visual object anomia.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 11, Language"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "face",
+    "association": 0.016834,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 2,
+    "term": "reading",
+    "association": 0.012438,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "semantic",
+    "association": 0.01218,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "words",
+    "association": 0.011886,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "fusiform",
+    "association": 0.01183,
+    "domain": "anatomy-reference",
+    "subcategory": "fusiform gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "objects",
+    "association": 0.011525,
+    "domain": "perception",
+    "subcategory": "object recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 7,
+    "term": "object",
+    "association": 0.011362,
+    "domain": "perception",
+    "subcategory": "object recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 8,
+    "term": "visual",
+    "association": 0.011314,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "faces",
+    "association": 0.011105,
+    "domain": "perception",
+    "subcategory": "face perception",
+    "taskLike": true
+   },
+   {
+    "rank": 10,
+    "term": "memory",
+    "association": 0.009523,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "word",
+    "association": 0.008897,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "encoding",
+    "association": 0.008497,
+    "domain": "cognition",
+    "subcategory": "memory encoding",
+    "taskLike": true
+   },
+   {
+    "rank": 13,
+    "term": "temporal",
+    "association": 0.008109,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "recognition",
+    "association": 0.006791,
+    "domain": "cognition",
+    "subcategory": "recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "language",
+    "association": 0.006483,
+    "domain": "language",
+    "subcategory": "language processing",
+    "taskLike": true
+   },
+   {
+    "rank": 16,
+    "term": "mtl",
+    "association": 0.006094,
+    "domain": "anatomy-reference",
+    "subcategory": "medial temporal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "fusiform gyrus",
+    "association": 0.005956,
+    "domain": "anatomy-reference",
+    "subcategory": "fusiform gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "parahippocampal",
+    "association": 0.005614,
+    "domain": "anatomy-reference",
+    "subcategory": "medial temporal",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "retrieval",
+    "association": 0.005502,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "ffa",
+    "association": 0.00523,
+    "domain": "anatomy-reference",
+    "subcategory": "fusiform face area",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "episodic",
+    "association": 0.005055,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 22,
+    "term": "repetition",
+    "association": 0.004897,
+    "domain": "cognition",
+    "subcategory": "repetition",
+    "taskLike": true
+   },
+   {
+    "rank": 23,
+    "term": "scenes",
+    "association": 0.004812,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "selective",
+    "association": 0.004605,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "medial temporal",
+    "association": 0.004599,
+    "domain": "anatomy-reference",
+    "subcategory": "temporal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "identity",
+    "association": 0.004506,
+    "domain": "social",
+    "subcategory": "face identity",
+    "taskLike": true
+   },
+   {
+    "rank": 27,
+    "term": "information",
+    "association": 0.004506,
+    "domain": "method-other",
+    "subcategory": "information processing",
+    "taskLike": false
+   },
+   {
+    "rank": 28,
+    "term": "priming",
+    "association": 0.004272,
+    "domain": "cognition",
+    "subcategory": "priming",
+    "taskLike": true
+   },
+   {
+    "rank": 29,
+    "term": "hippocampus",
+    "association": 0.00427,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "autobiographical",
+    "association": 0.004202,
+    "domain": "cognition",
+    "subcategory": "autobiographical memory",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "category",
+    "association": 0.004149,
+    "domain": "cognition",
+    "subcategory": "semantic category",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "pictures",
+    "association": 0.004121,
+    "domain": "perception",
+    "subcategory": "visual stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "stimuli",
+    "association": 0.004114,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "categories",
+    "association": 0.00394,
+    "domain": "cognition",
+    "subcategory": "semantic categories",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "images",
+    "association": 0.003767,
+    "domain": "perception",
+    "subcategory": "visual stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 36,
+    "term": "scene",
+    "association": 0.003765,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "representations",
+    "association": 0.003736,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "lexical",
+    "association": 0.003612,
+    "domain": "language",
+    "subcategory": "lexical processing",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "episodic memory",
+    "association": 0.003598,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "hippocampal",
+    "association": 0.00359,
+    "domain": "anatomy-reference",
+    "subcategory": "hippocampus",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "abstract",
+    "association": 0.003589,
+    "domain": "cognition",
+    "subcategory": "abstract reasoning",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "memories",
+    "association": 0.003581,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 43,
+    "term": "emotional",
+    "association": 0.003576,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "temporal lobe",
+    "association": 0.003524,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "perceptual",
+    "association": 0.003484,
+    "domain": "perception",
+    "subcategory": "perceptual process",
+    "taskLike": true
+   },
+   {
+    "rank": 46,
+    "term": "gyrus",
+    "association": 0.003423,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "concrete",
+    "association": 0.003414,
+    "domain": "cognition",
+    "subcategory": "concrete concepts",
+    "taskLike": true
+   },
+   {
+    "rank": 48,
+    "term": "familiar",
+    "association": 0.003397,
+    "domain": "cognition",
+    "subcategory": "familiarity",
+    "taskLike": true
+   },
+   {
+    "rank": 49,
+    "term": "content",
+    "association": 0.003343,
+    "domain": "cognition",
+    "subcategory": "representational content",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "effects",
+    "association": 0.003323,
+    "domain": "method-other",
+    "subcategory": "statistical effects",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "temporal cortex",
+    "association": 0.003236,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "items",
+    "association": 0.00317,
+    "domain": "method-other",
+    "subcategory": "stimulus items",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "linguistic",
+    "association": 0.003129,
+    "domain": "language",
+    "subcategory": "linguistic processing",
+    "taskLike": true
+   },
+   {
+    "rank": 54,
+    "term": "form",
+    "association": 0.003103,
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "stimulus",
+    "association": 0.003102,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "occipito temporal",
+    "association": 0.00308,
+    "domain": "anatomy-reference",
+    "subcategory": "occipitotemporal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "orthographic",
+    "association": 0.003057,
+    "domain": "language",
+    "subcategory": "orthographic processing",
+    "taskLike": true
+   },
+   {
+    "rank": 58,
+    "term": "comprehension",
+    "association": 0.00299,
+    "domain": "language",
+    "subcategory": "language comprehension",
+    "taskLike": true
+   },
+   {
+    "rank": 59,
+    "term": "novel",
+    "association": 0.002937,
+    "domain": "cognition",
+    "subcategory": "novelty detection",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "occipito",
+    "association": 0.002917,
+    "domain": "anatomy-reference",
+    "subcategory": "occipito fragment",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Functional-anatomic correlates of object priming in humans revealed by rapid presentation event-related fMRI.",
+   "authors": "Buckner RL, Goodman J, Burock M, Rotte M, Koutstaal W, Schacter D, Rosen B, Dale AM",
+   "year": "1998",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80456-0"
+  },
+  {
+   "title": "Functional organization of spatial and nonspatial working memory processing within the human lateral frontal cortex.",
+   "authors": "Owen AM, Stern CE, Look RB, Tracey I, Rosen BR, Petrides M",
+   "year": "1998",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": ""
+  },
+  {
+   "title": "Neural systems underlying learning and representation of global motion.",
+   "authors": "Vaina LM, Belliveau JW, des Roziers EB, Zeffiro TA",
+   "year": "1998",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.95.21.12657"
+  },
+  {
+   "title": "Covariation of activity in visual and prefrontal cortex associated with subjective visual perception.",
+   "authors": "Lumer ED, Rees G",
+   "year": "1999",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.96.4.1669"
+  },
+  {
+   "title": "Ventromedial prefrontal cortex mediates guessing.",
+   "authors": "Elliott R, Rees G, Dolan RJ",
+   "year": "1999",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(98)00107-9"
+  },
+  {
+   "title": "Perceptual differentiation and category effects in normal object recognition: a PET study.",
+   "authors": "Gerlach C, Law I, Gade A, Paulson OB",
+   "year": "1999",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/122.11.2159"
+  },
+  {
+   "title": "The visual word form area: spatial and temporal characterization of an initial stage of reading in normal subjects and posterior split-brain patients.",
+   "authors": "Cohen L, Dehaene S, Naccache L, Lehericy S, Dehaene-Lambertz G, Henaff MA, Michel F",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.2.291"
+  },
+  {
+   "title": "A stimulus-driven approach to object identity and location processing in the human brain.",
+   "authors": "Marois R, Leung HC, Gore JC",
+   "year": "2000",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)81073-9"
+  },
+  {
+   "title": "A parametric manipulation of central executive functioning.",
+   "authors": "Garavan H, Ross TJ, Li SJ, Stein EA",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.6.585"
+  },
+  {
+   "title": "Partially overlapping neural networks for real and imagined hand movements.",
+   "authors": "Gerardin E, Sirigu A, Lehericy S, Poline JB, Gaymard B, Marsault C, Agid Y, Le Bihan D",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.11.1093"
+  },
+  {
+   "title": "Depth of processing effects on neural correlates of memory encoding: relationship between findings from across- and within-task comparisons.",
+   "authors": "Otten LJ, Henson RN, Rugg MD",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.2.399"
+  },
+  {
+   "title": "Perceptual specificity in visual object priming: functional magnetic resonance imaging evidence for a laterality difference in fusiform cortex.",
+   "authors": "Koutstaal W, Wagner AD, Rotte M, Maril A, Buckner RL, Schacter DL",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(00)00087-7"
+  },
+  {
+   "title": "Neural fate of seen and unseen faces in visuospatial neglect: a combined event-related functional MRI and event-related potential study.",
+   "authors": "Vuilleumier P, Sagiv N, Hazeltine E, Poldrack RA, Swick D, Rafal RD, Gabrieli JD",
+   "year": "2001",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.051436898"
+  },
+  {
+   "title": "The effects of bilateral hippocampal damage on fMRI regional activations and interactions during memory retrieval.",
+   "authors": "Maguire EA, Vargha-Khadem F, Mishkin M",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.6.1156"
+  },
+  {
+   "title": "New Evidence for Distinct Right and Left Brain Systems for Deductive versus Probabilistic Reasoning.",
+   "authors": "Parsons LM, Osherson D",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.10.954"
+  },
+  {
+   "title": "Dissociating memory retrieval processes using fMRI: evidence that priming does not support recognition memory.",
+   "authors": "Donaldson DI, Petersen SE, Buckner RL",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00429-9"
+  },
+  {
+   "title": "Cortical substrates for the perception of face actions: an fMRI study of the specificity of activation for seen speech and for meaningless lower-face acts (gurning).",
+   "authors": "Campbell R, MacSweeney M, Surguladze S, Calvert G, McGuire P, Suckling J, Brammer MJ, David AS",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00054-4"
+  },
+  {
+   "title": "Is there an anatomical basis for category-specificity? Semantic memory studies in PET and fMRI.",
+   "authors": "Devlin JT, Russell RP, Davis MH, Price CJ, Moss HE, Fadili MJ, Tyler LK",
+   "year": "2002",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00066-5"
+  },
+  {
+   "title": "Modulation of spatial attention by fear-conditioned stimuli: an event-related fMRI study.",
+   "authors": "Armony JL, Dolan RJ",
+   "year": "2002",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00178-6"
+  },
+  {
+   "title": "The neural correlates of moral sensitivity: a functional magnetic resonance imaging investigation of basic and moral emotions.",
+   "authors": "Moll J, de Oliveira-Souza R, Eslinger PJ, Bramati IE, Mourao-Miranda J, Andreiuolo PA, Pessoa L",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Brain activity related to integrative processes in visual object recognition: bottom-up integration and the modulatory influence of stored knowledge.",
+   "authors": "Gerlach C, Aaside CT, Humphreys GW, Gade A, Paulson OB, Law I",
+   "year": "2002",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00222-6"
+  },
+  {
+   "title": "The neural substrates of biological motion perception: an fMRI study.",
+   "authors": "Servos P, Osu R, Santi A, Kawato M",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.7.772"
+  },
+  {
+   "title": "Distributed cortical systems in visual short-term memory revealed by event-related functional magnetic resonance imaging.",
+   "authors": "Munk MH, Linden DE, Muckli L, Lanfermann H, Zanella FE, Singer W, Goebel R",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.8.866"
+  },
+  {
+   "title": "Broca's area in the human brain is involved in the selection of grammatical gender for language production: evidence from event-related functional magnetic resonance imaging.",
+   "authors": "Heim S, Opitz B, Friederici AD",
+   "year": "2002",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(02)00494-9"
+  },
+  {
+   "title": "Dissociating striatal and hippocampal function developmentally with a stimulus-response compatibility task.",
+   "authors": "Casey BJ, Thomas KM, Davidson MC, Kunz K, Franzen PL",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Brain Areas Active during Visual Perception of Biological Motion.",
+   "authors": "Grossman ED, Blake R",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00897-8"
+  },
+  {
+   "title": "Novelty detection and repetition suppression in a passive picture viewing task: a possible approach for the evaluation of neuropsychiatric disorders.",
+   "authors": "Jessen F, Manka C, Scheef L, Granath DO, Schild HH, Heun R",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10071"
+  },
+  {
+   "title": "Voxel based morphometry of grey matter abnormalities in patients with medically intractable temporal lobe epilepsy: effects of side of seizure onset and epilepsy duration.",
+   "authors": "Keller SS, Wieshmann UC, Mackay CE, Denby CE, Webb J, Roberts N",
+   "year": "2002",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.73.6.648"
+  },
+  {
+   "title": "A procedure for identifying regions preferentially activated by attention to semantic and phonological relations using functional magnetic resonance imaging.",
+   "authors": "McDermott KB, Petersen SE, Watson JM, Ojemann JG",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00162-8"
+  },
+  {
+   "title": "Age effects on the neural correlates of successful memory encoding.",
+   "authors": "Morcom AM, Good CD, Frackowiak RS, Rugg MD",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg020"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "cos-l",
+   "regionName": "Collateral sulcus (cos-l)",
+   "coactivations": 711
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 519
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 519
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 500
+  },
+  {
+   "region": "phg-l",
+   "regionName": "Parahippocampal gyrus (phg-l)",
+   "coactivations": 477
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 460
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 443
+  },
+  {
+   "region": "hf-l",
+   "regionName": "Hippocampal fissure (hf-l)",
+   "coactivations": 443
+  },
+  {
+   "region": "hi-l",
+   "regionName": "Hippocampus (hi-l)",
+   "coactivations": 441
+  },
+  {
+   "region": "hi-r",
+   "regionName": "Hippocampus (hi-r)",
+   "coactivations": 438
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 421
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 418
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 415
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 379
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 368
+  },
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 365
+  },
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 358
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 341
+  },
+  {
+   "region": "rhs-l",
+   "regionName": "Rhinal sulcus (rhs-l)",
+   "coactivations": 337
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 318
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 315
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 311
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 287
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 284
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 277
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "facial-emotion",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "The fusiform face area drives structural face encoding.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "face-identity",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "The fusiform face area \u2014 Kanwisher's canonical FFA paradigm: faces drive fusiform more than any matched category.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

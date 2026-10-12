@@ -1,0 +1,875 @@
+{
+ "region": {
+  "id": "ppo-l",
+  "name": "Planum polare",
+  "side": "L",
+  "lobe": "Temporal lobe",
+  "mni": [
+   -44,
+   6,
+   -8
+  ],
+  "folder": "PlanumPolareLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 1110,
+  "neuroqueryStudies": 1079,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 132
+ },
+ "knowledge": {
+  "name": "Planum polare",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The planum polare is the flat superior temporal surface ANTERIOR to Heschl's gyrus, running toward the temporal pole along the insula's lateral edge \u2014 the auditory belt/parabelt's anteroventral field.",
+   "citations": [
+    {
+     "source": "Mai, Majtanik & Paxinos",
+     "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+     "kind": "atlas",
+     "locator": "axial plates, MNI y \u22124.2\u2026+24.1 mm, 16 plates (labels pp)"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Anterior auditory stream: complex-sound pattern and melody-horizon processing, feeding anterior superior temporal semantics; part of the 'what' auditory pathway toward pole and orbitofrontal value systems.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 5, Sensation and Perception"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "pain",
+    "association": 0.020515,
+    "domain": "interoception",
+    "subcategory": "pain",
+    "taskLike": true
+   },
+   {
+    "rank": 2,
+    "term": "insula",
+    "association": 0.011562,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "empathy",
+    "association": 0.006093,
+    "domain": "social",
+    "subcategory": "empathic concern",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "networks",
+    "association": 0.005231,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "music",
+    "association": 0.004679,
+    "domain": "perception",
+    "subcategory": "music perception",
+    "taskLike": true
+   },
+   {
+    "rank": 6,
+    "term": "insular",
+    "association": 0.004596,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "anterior",
+    "association": 0.004568,
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "anterior insula",
+    "association": 0.004232,
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "food",
+    "association": 0.004178,
+    "domain": "interoception",
+    "subcategory": "hunger appetite",
+    "taskLike": true
+   },
+   {
+    "rank": 10,
+    "term": "fear",
+    "association": 0.004079,
+    "domain": "emotion",
+    "subcategory": "fear",
+    "taskLike": true
+   },
+   {
+    "rank": 11,
+    "term": "painful",
+    "association": 0.00376,
+    "domain": "interoception",
+    "subcategory": "painful stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 12,
+    "term": "taste",
+    "association": 0.003643,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "insular cortex",
+    "association": 0.00348,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "treatment",
+    "association": 0.003438,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "greater",
+    "association": 0.003141,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "auditory",
+    "association": 0.003109,
+    "domain": "perception",
+    "subcategory": "hearing",
+    "taskLike": true
+   },
+   {
+    "rank": 17,
+    "term": "semantic",
+    "association": 0.00309,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "speech",
+    "association": 0.003078,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "olfactory",
+    "association": 0.003065,
+    "domain": "perception",
+    "subcategory": "olfaction",
+    "taskLike": true
+   },
+   {
+    "rank": 20,
+    "term": "affective",
+    "association": 0.003015,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 21,
+    "term": "reading",
+    "association": 0.002998,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 22,
+    "term": "temporal",
+    "association": 0.002914,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "extinction",
+    "association": 0.002859,
+    "domain": "emotion",
+    "subcategory": "fear extinction",
+    "taskLike": true
+   },
+   {
+    "rank": 24,
+    "term": "feedback",
+    "association": 0.002837,
+    "domain": "cognition",
+    "subcategory": "feedback processing",
+    "taskLike": true
+   },
+   {
+    "rank": 25,
+    "term": "anticipation",
+    "association": 0.002735,
+    "domain": "cognition",
+    "subcategory": "reward anticipation",
+    "taskLike": true
+   },
+   {
+    "rank": 26,
+    "term": "superior temporal",
+    "association": 0.002664,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "musical",
+    "association": 0.002612,
+    "domain": "perception",
+    "subcategory": "music perception",
+    "taskLike": true
+   },
+   {
+    "rank": 28,
+    "term": "connectivity",
+    "association": 0.002427,
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "cingulate",
+    "association": 0.002406,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "stimuli",
+    "association": 0.002388,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "phonological",
+    "association": 0.002372,
+    "domain": "language",
+    "subcategory": "phonological processing",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "age",
+    "association": 0.002369,
+    "domain": "method-other",
+    "subcategory": "participant age",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "aversive",
+    "association": 0.002345,
+    "domain": "emotion",
+    "subcategory": "aversive stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 34,
+    "term": "lexical",
+    "association": 0.002276,
+    "domain": "language",
+    "subcategory": "lexical processing",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "empathic",
+    "association": 0.002156,
+    "domain": "social",
+    "subcategory": "empathic response",
+    "taskLike": true
+   },
+   {
+    "rank": 36,
+    "term": "network",
+    "association": 0.002124,
+    "domain": "anatomy-reference",
+    "subcategory": "brain networks",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "general",
+    "association": 0.002083,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "word",
+    "association": 0.002083,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "posterior insula",
+    "association": 0.002074,
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+   },
+   {
+    "rank": 40,
+    "term": "somatosensory",
+    "association": 0.002064,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "reappraisal",
+    "association": 0.002062,
+    "domain": "emotion",
+    "subcategory": "reappraisal",
+    "taskLike": true
+   },
+   {
+    "rank": 42,
+    "term": "pleasant",
+    "association": 0.002029,
+    "domain": "emotion",
+    "subcategory": "positive affect",
+    "taskLike": true
+   },
+   {
+    "rank": 43,
+    "term": "responses",
+    "association": 0.002017,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "affect",
+    "association": 0.001979,
+    "domain": "emotion",
+    "subcategory": "affective state",
+    "taskLike": true
+   },
+   {
+    "rank": 45,
+    "term": "intensity",
+    "association": 0.001964,
+    "domain": "method-other",
+    "subcategory": "stimulus intensity",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "ba",
+    "association": 0.001955,
+    "domain": "anatomy-reference",
+    "subcategory": "brodmann area",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "processes",
+    "association": 0.001925,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "anterior cingulate",
+    "association": 0.001922,
+    "domain": "anatomy-reference",
+    "subcategory": "cingulate cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "ratings",
+    "association": 0.00192,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "structures",
+    "association": 0.001901,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "emotions",
+    "association": 0.001899,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 52,
+    "term": "older",
+    "association": 0.001898,
+    "domain": "method-other",
+    "subcategory": "older adults",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "neutral",
+    "association": 0.001897,
+    "domain": "emotion",
+    "subcategory": "neutral valence",
+    "taskLike": true
+   },
+   {
+    "rank": 54,
+    "term": "superior",
+    "association": 0.001871,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "arousal",
+    "association": 0.001852,
+    "domain": "emotion",
+    "subcategory": "emotional arousal",
+    "taskLike": true
+   },
+   {
+    "rank": 56,
+    "term": "touch",
+    "association": 0.001842,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "readers",
+    "association": 0.001799,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "linguistic",
+    "association": 0.001786,
+    "domain": "language",
+    "subcategory": "linguistic processing",
+    "taskLike": true
+   },
+   {
+    "rank": 59,
+    "term": "dyslexia",
+    "association": 0.001773,
+    "domain": "language",
+    "subcategory": "reading disorder",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "behavior",
+    "association": 0.001766,
+    "domain": "method-other",
+    "subcategory": "behavioral output",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Multiple nonprimary motor areas in the human cortex.",
+   "authors": "Fink GR, Frackowiak RS, Pietrzyk U, Passingham RE",
+   "year": "1997",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Pattern of neuronal activity associated with conscious and unconscious processing of visual signals.",
+   "authors": "Sahraie A, Weiskrantz L, Barbur JL, Simmons A, Williams SC, Brammer MJ",
+   "year": "1997",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": ""
+  },
+  {
+   "title": "Human cerebellum plays an important role in memory-timed finger movement: an fMRI study.",
+   "authors": "Kawashima R, Okuda J, Umetsu A, Sugiura M, Inoue K, Suzuki K, Tabuchi M, Tsukiura T, Narayan SL, Nagasaka T, Yanagawa I, Fujii T, Takahashi S, Fukuda H, Yamadori A",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Orienting attention in time: behavioural and neuroanatomical distinction between  exogenous and endogenous shifts.",
+   "authors": "Coull JT, Frith CD, Buchel C, Nobre AC",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(99)00132-3"
+  },
+  {
+   "title": "Multisensory cortical signal increases and decreases during vestibular galvanic stimulation (fMRI).",
+   "authors": "Bense S, Stephan T, Yousry TA, Brandt T, Dieterich M",
+   "year": "2001",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Audio-visual speech perception in schizophrenia: an fMRI study.",
+   "authors": "Surguladze SA, Calvert GA, Brammer MJ, Campbell R, Bullmore ET, Giampietro V, David AS",
+   "year": "2001",
+   "journal": "Psychiatry research",
+   "doi": "10.1016/S0925-4927(00)00081-0"
+  },
+  {
+   "title": "Cortical activation by tactile and painful stimuli in hemispherectomized patients.",
+   "authors": "Olausson H, Ha B, Duncan GH, Morin C, Ptito A, Ptito M, Marchand S, Bushnell MC",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.5.916"
+  },
+  {
+   "title": "Functional magnetic resonance imaging of working memory impairment after traumatic brain injury.",
+   "authors": "Christodoulou C, DeLuca J, Ricker JH, Madigan NK, Bly BM, Lange G, Kalnin AJ, Liu WC, Steffener J, Diamond BJ, Ni AC",
+   "year": "2001",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.71.2.161"
+  },
+  {
+   "title": "Neural activity associated with episodic memory for emotional context.",
+   "authors": "Maratos EJ, Dolan RJ, Morris JS, Henson RN, Rugg MD",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00025-2"
+  },
+  {
+   "title": "Prefrontal regions involved in keeping information in and out of mind.",
+   "authors": "Bunge SA, Ochsner KN, Desmond JE, Glover GH, Gabrieli JD",
+   "year": "2001",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/124.10.2074"
+  },
+  {
+   "title": "Differential frontal activation in schizophrenia and bipolar illness during verbal fluency.",
+   "authors": "Curtis VA, Dixon TA, Morris RG, Bullmore ET, Brammer MJ, Williams SC, Sharma T, Murray RM, McGuire PK",
+   "year": "2001",
+   "journal": "Journal of affective disorders",
+   "doi": "10.1016/S0165-0327(00)00240-8"
+  },
+  {
+   "title": "Cerebellar involvement in response reassignment rather than attention.",
+   "authors": "Bischoff-Grethe A, Ivry RB, Grafton ST",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Immature frontal lobe contributions to cognitive control in children: evidence from fMRI.",
+   "authors": "Bunge SA, Dudukovic NM, Thomason ME, Vaidya CJ, Gabrieli JD",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00583-9"
+  },
+  {
+   "title": "Decreased gray matter concentration in the insular, orbitofrontal, cingulate, and temporal cortices of cocaine patients.",
+   "authors": "Franklin TR, Acton PD, Maldjian JA, Gray JD, Croft JR, Dackis CA, O'Brien CP, Childress AR",
+   "year": "2002",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(01)01269-0"
+  },
+  {
+   "title": "Painful stimuli evoke different stimulus-response functions in the amygdala, prefrontal, insula and somatosensory cortex: a single-trial fMRI study.",
+   "authors": "Bornhovd K, Quante M, Glauche V, Bromm B, Weiller C, Buchel C",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf137"
+  },
+  {
+   "title": "Driving plasticity in human adult motor cortex is associated with improved motor  function after brain injury.",
+   "authors": "Fraser C, Power M, Hamdy S, Rothwell J, Hobday D, Hollander I, Tyrell P, Hobson A, Williams S, Thompson D",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00705-5"
+  },
+  {
+   "title": "Comparing the brain areas supporting nondeclarative categorization and recognition memory.",
+   "authors": "Reber PJ, Wong EC, Buxton RB",
+   "year": "2002",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00122-2"
+  },
+  {
+   "title": "A computational morphometric MRI study of schizophrenia: effects of hallucinations.",
+   "authors": "Shapleske J, Rossell SL, Chitnis XA, Suckling J, Simmons A, Bullmore ET, Woodruff PW, David AS",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.12.1331"
+  },
+  {
+   "title": "Prefrontal activity associated with working memory and episodic long-term memory.",
+   "authors": "Ranganath C, Johnson MK, D'Esposito M",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00169-0"
+  },
+  {
+   "title": "Attention-related activity during episodic memory retrieval: a cross-function fMRI study.",
+   "authors": "Cabeza R, Dolcos F, Prince SE, Rice HJ, Weissman DH, Nyberg L",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00170-7"
+  },
+  {
+   "title": "Ketamine and fMRI BOLD signal: distinguishing between effects mediated by change  in blood flow versus change in cognitive state.",
+   "authors": "Abel KM, Allin MP, Kucharska-Pietura K, Andrew C, Williams S, David AS, Phillips ML",
+   "year": "2003",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10064"
+  },
+  {
+   "title": "Early setting of grammatical processing in the bilingual brain.",
+   "authors": "Wartenburger I, Heekeren HR, Abutalebi J, Cappa SF, Villringer A, Perani D",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)01150-9"
+  },
+  {
+   "title": "Functional specialization within the anterior medial prefrontal cortex: a functional magnetic resonance imaging study with human subjects.",
+   "authors": "Zysset S, Huber O, Samson A, Ferstl EC, von Cramon DY",
+   "year": "2003",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(02)01196-5"
+  },
+  {
+   "title": "Neural networks for the coordination of the hands in time.",
+   "authors": "Ullen F, Forssberg H, Ehrsson HH",
+   "year": "2003",
+   "journal": "Journal of neurophysiology",
+   "doi": "10.1152/jn.00775.2002"
+  },
+  {
+   "title": "Rapid visuomotor preparation in the human brain: a functional MRI study.",
+   "authors": "Adam JJ, Backes W, Rijcken J, Hofman P, Kuipers H, Jolles J",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00204-5"
+  },
+  {
+   "title": "Reproducibility of the word frequency effect: comparison of signal change and voxel counting.",
+   "authors": "Chee MW, Lee HL, Soon CS, Westphal C, Venkatraman V",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00019-8"
+  },
+  {
+   "title": "Age-related changes in the neural correlates of motor performance.",
+   "authors": "Ward NS, Frackowiak RS",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg071"
+  },
+  {
+   "title": "Single trial fMRI reveals significant contralateral bias in responses to laser pain within thalamus and somatosensory cortices.",
+   "authors": "Bingel U, Quante M, Knab R, Bromm B, Weiller C, Buchel C",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00033-2"
+  },
+  {
+   "title": "Activation of the inferior frontal cortex in musical priming.",
+   "authors": "Tillmann B, Janata P, Bharucha JJ",
+   "year": "2003",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(02)00245-8"
+  },
+  {
+   "title": "The effects of attention on speech perception: an fMRI study.",
+   "authors": "Hugdahl K, Thomsen T, Ersland L, Rimol LM, Niemi J",
+   "year": "2003",
+   "journal": "Brain and language",
+   "doi": "10.1016/S0093-934X(02)00500-X"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 750
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 641
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 552
+  },
+  {
+   "region": "ins-l",
+   "regionName": "Insular cortex (ins-l)",
+   "coactivations": 548
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 510
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 488
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 449
+  },
+  {
+   "region": "stg-l",
+   "regionName": "Superior temporal gyrus (stg-l)",
+   "coactivations": 448
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 436
+  },
+  {
+   "region": "cis-l",
+   "regionName": "Circular insular sulcus (cis-l)",
+   "coactivations": 432
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 425
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 415
+  },
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 408
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 407
+  },
+  {
+   "region": "rhs-l",
+   "regionName": "Rhinal sulcus (rhs-l)",
+   "coactivations": 404
+  },
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 404
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 401
+  },
+  {
+   "region": "ba22-l",
+   "regionName": "BA 22 - Wernicke (ba22-l)",
+   "coactivations": 401
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 393
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 389
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 379
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 360
+  },
+  {
+   "region": "cl-l",
+   "regionName": "Claustrum (cl-l)",
+   "coactivations": 348
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 340
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 339
+  }
+ ],
+ "correlates": [],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

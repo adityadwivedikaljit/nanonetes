@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papers per region — least to most</title>
+<style>
+:root { --ink:#e8e8e2; --soft:#8b8b83; --hair:rgba(255,255,255,.14); --accent:#1d4ed8; --warn:#b45309; }
+body { margin:0; padding:36px clamp(16px,5vw,64px); background:#0c0c0e; color:var(--ink);
+       font:14px/1.5 system-ui,-apple-system,sans-serif; }
+h1 { font-size:20px; margin:0 0 2px; letter-spacing:-.01em; }
+.sub { color:var(--soft); font-size:12.5px; margin-bottom:26px; }
+.legend { font-family:ui-monospace,monospace; font-size:11.5px; color:var(--soft); margin-bottom:18px; }
+.legend .below { color:#e8a13c; } .legend .ok { color:var(--ink); }
+.chart { border-top:1px solid var(--hair); padding-top:6px; }
+.row { display:grid; grid-template-columns:minmax(150px,240px) 1fr 52px; gap:10px;
+       align-items:center; padding:2.5px 0; }
+.rname { font-size:11.5px; color:var(--soft); white-space:nowrap; overflow:hidden;
+         text-overflow:ellipsis; text-align:right; }
+.bartrack { position:relative; height:11px; }
+.bar { position:absolute; inset:0 auto 0 0; background:var(--ink); border-radius:1px; }
+.bar.low { background:#e8a13c; }
+.count { font-family:ui-monospace,monospace; font-size:11.5px; color:var(--soft); }
+.target { position:relative; height:0; border-top:1px dashed rgba(232,232,226,.35);
+          margin:10px 0 6px calc(240px + 10px); }
+.target span { position:absolute; right:0; top:4px; font-size:10.5px;
+               color:var(--soft); font-family:ui-monospace,monospace; }
+</style></head><body>
+<h1>Papers per region — least to most</h1>
+<div class="sub">THE FLAT-100 LAW · every region's downloaded papers (PDF + full-text XML) · regions below the line are amber</div>
+<div class="legend"><span class="below">■ below 100</span> &nbsp; <span class="ok">■ at or above 100</span> &nbsp; ---- the flat-100 line</div>
+<div class="target"><span>100 — the flat-100 line</span></div>
+<div class="chart" id="chart"></div>
+<script>
+const DATA = [{"name": "PituitaryGlandInfundibulumMid", "n": 70}, {"name": "BA13PrimarySomatosensoryRight", "n": 125}, {"name": "BA1819VisualAssociationMid", "n": 125}, {"name": "CerebellarTonsilLeft", "n": 125}, {"name": "FrontomarginalGyrusLeft", "n": 125}, {"name": "InferiorTemporalSulcusLeft", "n": 125}, {"name": "LingualGyrusMid", "n": 125}, {"name": "OccipitalPoleMid", "n": 125}, {"name": "OlfactorySulcusLeft", "n": 125}, {"name": "OrbitofrontalGyriLeft", "n": 125}, {"name": "ParacentralLobuleMid", "n": 125}, {"name": "ParaterminalGyrusMid", "n": 125}, {"name": "ParietoOccipitalSulcusMid", "n": 125}, {"name": "RhinalSulcusLeft", "n": 125}, {"name": "StraightGyrusLeft", "n": 125}, {"name": "SubcallosalGyrusMid", "n": 125}, {"name": "SuperiorFrontalSulcusLeft", "n": 125}, {"name": "TemporalPoleLeft", "n": 125}, {"name": "TransverseOccipitalSulcusLeft", "n": 125}, {"name": "VermisOfCerebellumMid", "n": 125}, {"name": "DentateNucleusLeft", "n": 128}, {"name": "DentateNucleusRight", "n": 128}, {"name": "PlanumPolareLeft", "n": 132}, {"name": "GlobusPallidusExternalSegmentRight", "n": 134}, {"name": "PrecentralGyrusLeft", "n": 138}, {"name": "BA11OrbitofrontalLeft", "n": 139}, {"name": "IsthmusOfCingulateGyrusMid", "n": 140}, {"name": "PrecuneusMid", "n": 142}, {"name": "PlanumTemporaleLeft", "n": 144}, {"name": "SupramarginalGyrusLeft", "n": 145}, {"name": "PostcentralSulcusLeft", "n": 146}, {"name": "OpticChiasmMid", "n": 147}, {"name": "TransverseTemporalGyrusLeft", "n": 147}, {"name": "CuneusMid", "n": 149}, {"name": "GlobusPallidusExternalSegmentLeft", "n": 149}, {"name": "SubstantiaNigraLeft", "n": 149}, {"name": "SuperiorFrontalGyrusLeft", "n": 149}, {"name": "BA10FrontopolarLeft", "n": 150}, {"name": "CalcarineSulcusMid", "n": 150}, {"name": "CingulateGyrusPosteriorMid", "n": 150}, {"name": "FrontalPoleMid", "n": 150}, {"name": "MammillaryBodyLeft", "n": 150}, {"name": "MidbrainMid", "n": 150}, {"name": "MiddleFrontalGyrusLeft", "n": 150}, {"name": "MiddleOccipitalGyrusLeft", "n": 150}, {"name": "MiddleTemporalGyrusLeft", "n": 150}, {"name": "ParahippocampalGyrusLeft", "n": 150}, {"name": "PostcentralGyrusLeft", "n": 150}, {"name": "PutamenLeft", "n": 150}, {"name": "PutamenRight", "n": 150}, {"name": "RedNucleusLeft", "n": 150}, {"name": "RedNucleusRight", "n": 150}, {"name": "SuperiorColliculusRight", "n": 150}, {"name": "SuperiorOccipitalGyrusLeft", "n": 150}, {"name": "SuperiorParietalLobuleLeft", "n": 150}, {"name": "SuperiorTemporalGyrusLeft", "n": 150}, {"name": "SuperiorTemporalSulcusLeft", "n": 150}, {"name": "SupplementaryMotorAreaMid", "n": 150}, {"name": "ThalamusLeft", "n": 150}, {"name": "ThalamusRight", "n": 150}, {"name": "ThirdVentricleMid", "n": 150}, {"name": "UncusLeft", "n": 150}, {"name": "BA25SubgenualCingulateMid", "n": 151}, {"name": "HippocampalFissureLeft", "n": 151}, {"name": "InferiorFrontalGyrusOrbitalPartLeft", "n": 151}, {"name": "CerebellarHemisphereLeft", "n": 152}, {"name": "CollateralSulcusLeft", "n": 152}, {"name": "InferiorColliculusRight", "n": 152}, {"name": "ClaustrumRight", "n": 153}, {"name": "MedullaOblongataMid", "n": 153}, {"name": "PrecentralGyrusRight", "n": 154}, {"name": "CaudateNucleusRight", "n": 155}, {"name": "PonsMid", "n": 155}, {"name": "AngularGyrusLeft", "n": 156}, {"name": "BA4142AuditoryCoreBeltLeft", "n": 156}, {"name": "CorpusCallosumMid", "n": 156}, {"name": "InsularCortexLeft", "n": 156}, {"name": "OlfactoryBulbTractLeft", "n": 156}, {"name": "CircularInsularSulcusLeft", "n": 158}, {"name": "FornixMid", "n": 158}, {"name": "LateralVentricleLeft", "n": 158}, {"name": "PinealGlandMid", "n": 158}, {"name": "LateralFissureLeft", "n": 160}, {"name": "InferiorTemporalGyrusLeft", "n": 161}, {"name": "ParacingulateGyrusMid", "n": 161}, {"name": "BA17PrimaryVisualMid", "n": 162}, {"name": "BA22WernickeLeft", "n": 165}, {"name": "InferiorOccipitalGyrusLeft", "n": 166}, {"name": "InferiorFrontalGyrusTriangularPartLeft", "n": 167}, {"name": "CerebralAqueductMid", "n": 171}, {"name": "HippocampusLeft", "n": 171}, {"name": "HippocampusRight", "n": 171}, {"name": "InsularCortexRight", "n": 172}, {"name": "InferiorFrontalSulcusLeft", "n": 176}, {"name": "CentralSulcusLeft", "n": 178}, {"name": "EntorhinalCortexLeft", "n": 181}, {"name": "FusiformGyrusLeft", "n": 182}, {"name": "InferiorFrontalGyrusOpercularPartLeft", "n": 183}, {"name": "SubstantiaNigraRight", "n": 186}, {"name": "BA6PremotorSMALeft", "n": 190}, {"name": "FourthVentricleMid", "n": 191}, {"name": "BA4PrimaryMotorRight", "n": 196}, {"name": "BA9DorsolateralPrefrontalLeft", "n": 197}, {"name": "AmygdalaRight", "n": 198}, {"name": "CaudateNucleusLeft", "n": 199}, {"name": "ClaustrumLeft", "n": 210}, {"name": "CingulateGyrusAnteriorMid", "n": 214}, {"name": "BA8FrontalEyeFieldLeft", "n": 215}, {"name": "IntraparietalSulcusLeft", "n": 240}, {"name": "AmygdalaLeft", "n": 249}];
+const MAX = Math.max(...DATA.map(d => d.n), 100);
+const chart = document.getElementById("chart");
+chart.innerHTML = DATA.map(d => {
+  const pct = Math.min(100, (d.n / MAX) * 100);
+  const low = d.n < 100 ? " low" : "";
+  return `<div class="row">
+    <div class="rname" title="${d.name}">${d.name.replace(/([a-z0-9])([A-Z])/g, "$1 $2")}</div>
+    <div class="bartrack"><div class="bar${low}" style="width:${pct}%"></div></div>
+    <div class="count">${d.n}</div>
+  </div>`;
+}).join("");
+</script></body></html>

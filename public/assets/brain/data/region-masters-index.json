@@ -1,0 +1,555 @@
+{
+ "generated": "build_region_master.py (2026-10-09)",
+ "regions": [
+  {
+   "id": "amg-l",
+   "name": "Amygdala",
+   "folder": "AmygdalaLeft"
+  },
+  {
+   "id": "amg-r",
+   "name": "Amygdala",
+   "folder": "AmygdalaRight"
+  },
+  {
+   "id": "ang-l",
+   "name": "Angular gyrus",
+   "folder": "AngularGyrusLeft"
+  },
+  {
+   "id": "ba1-r",
+   "name": "BA 1-3 - primary somatosensory",
+   "folder": "BA13PrimarySomatosensoryRight"
+  },
+  {
+   "id": "ba10-l",
+   "name": "BA 10 - frontopolar",
+   "folder": "BA10FrontopolarLeft"
+  },
+  {
+   "id": "ba11-l",
+   "name": "BA 11 - orbitofrontal",
+   "folder": "BA11OrbitofrontalLeft"
+  },
+  {
+   "id": "ba17-m",
+   "name": "BA 17 - primary visual",
+   "folder": "BA17PrimaryVisualMid"
+  },
+  {
+   "id": "ba18-m",
+   "name": "BA 18/19 - visual association",
+   "folder": "BA1819VisualAssociationMid"
+  },
+  {
+   "id": "ba22-l",
+   "name": "BA 22 - Wernicke",
+   "folder": "BA22WernickeLeft"
+  },
+  {
+   "id": "ba25-m",
+   "name": "BA 25 - subgenual cingulate",
+   "folder": "BA25SubgenualCingulateMid"
+  },
+  {
+   "id": "ba4-r",
+   "name": "BA 4 - primary motor",
+   "folder": "BA4PrimaryMotorRight"
+  },
+  {
+   "id": "ba41-l",
+   "name": "BA 41/42 - auditory core+belt",
+   "folder": "BA4142AuditoryCoreBeltLeft"
+  },
+  {
+   "id": "ba6-l",
+   "name": "BA 6 - premotor/SMA",
+   "folder": "BA6PremotorSMALeft"
+  },
+  {
+   "id": "ba8-l",
+   "name": "BA 8 - frontal eye field",
+   "folder": "BA8FrontalEyeFieldLeft"
+  },
+  {
+   "id": "ba9-l",
+   "name": "BA 9 - dorsolateral prefrontal",
+   "folder": "BA9DorsolateralPrefrontalLeft"
+  },
+  {
+   "id": "cs-m",
+   "name": "Calcarine sulcus",
+   "folder": "CalcarineSulcusMid"
+  },
+  {
+   "id": "cd-l",
+   "name": "Caudate nucleus",
+   "folder": "CaudateNucleusLeft"
+  },
+  {
+   "id": "cd-r",
+   "name": "Caudate nucleus",
+   "folder": "CaudateNucleusRight"
+  },
+  {
+   "id": "ce-l",
+   "name": "Central sulcus",
+   "folder": "CentralSulcusLeft"
+  },
+  {
+   "id": "ch-l",
+   "name": "Cerebellar hemisphere",
+   "folder": "CerebellarHemisphereLeft"
+  },
+  {
+   "id": "to-l",
+   "name": "Cerebellar tonsil",
+   "folder": "CerebellarTonsilLeft"
+  },
+  {
+   "id": "aq-m",
+   "name": "Cerebral aqueduct",
+   "folder": "CerebralAqueductMid"
+  },
+  {
+   "id": "cg-m",
+   "name": "Cingulate gyrus, anterior",
+   "folder": "CingulateGyrusAnteriorMid"
+  },
+  {
+   "id": "cg-m-2",
+   "name": "Cingulate gyrus, posterior",
+   "folder": "CingulateGyrusPosteriorMid"
+  },
+  {
+   "id": "cis-l",
+   "name": "Circular insular sulcus",
+   "folder": "CircularInsularSulcusLeft"
+  },
+  {
+   "id": "cl-l",
+   "name": "Claustrum",
+   "folder": "ClaustrumLeft"
+  },
+  {
+   "id": "cl-r",
+   "name": "Claustrum",
+   "folder": "ClaustrumRight"
+  },
+  {
+   "id": "cos-l",
+   "name": "Collateral sulcus",
+   "folder": "CollateralSulcusLeft"
+  },
+  {
+   "id": "cc-m",
+   "name": "Corpus callosum",
+   "folder": "CorpusCallosumMid"
+  },
+  {
+   "id": "cun-m",
+   "name": "Cuneus",
+   "folder": "CuneusMid"
+  },
+  {
+   "id": "dt-l",
+   "name": "Dentate nucleus",
+   "folder": "DentateNucleusLeft"
+  },
+  {
+   "id": "dt-r",
+   "name": "Dentate nucleus",
+   "folder": "DentateNucleusRight"
+  },
+  {
+   "id": "ec-l",
+   "name": "Entorhinal cortex",
+   "folder": "EntorhinalCortexLeft"
+  },
+  {
+   "id": "fx-m",
+   "name": "Fornix",
+   "folder": "FornixMid"
+  },
+  {
+   "id": "4v-m",
+   "name": "Fourth ventricle",
+   "folder": "FourthVentricleMid"
+  },
+  {
+   "id": "fp-m",
+   "name": "Frontal pole",
+   "folder": "FrontalPoleMid"
+  },
+  {
+   "id": "fmg-l",
+   "name": "Frontomarginal gyrus",
+   "folder": "FrontomarginalGyrusLeft"
+  },
+  {
+   "id": "fug-l",
+   "name": "Fusiform gyrus",
+   "folder": "FusiformGyrusLeft"
+  },
+  {
+   "id": "egp-l",
+   "name": "Globus pallidus, external segment",
+   "folder": "GlobusPallidusExternalSegmentLeft"
+  },
+  {
+   "id": "egp-r",
+   "name": "Globus pallidus, external segment",
+   "folder": "GlobusPallidusExternalSegmentRight"
+  },
+  {
+   "id": "hf-l",
+   "name": "Hippocampal fissure",
+   "folder": "HippocampalFissureLeft"
+  },
+  {
+   "id": "hi-l",
+   "name": "Hippocampus",
+   "folder": "HippocampusLeft"
+  },
+  {
+   "id": "hi-r",
+   "name": "Hippocampus",
+   "folder": "HippocampusRight"
+  },
+  {
+   "id": "ic-r",
+   "name": "Inferior colliculus",
+   "folder": "InferiorColliculusRight"
+  },
+  {
+   "id": "ifgop-l",
+   "name": "Inferior frontal gyrus, opercular part",
+   "folder": "InferiorFrontalGyrusOpercularPartLeft"
+  },
+  {
+   "id": "ifgor-l",
+   "name": "Inferior frontal gyrus, orbital part",
+   "folder": "InferiorFrontalGyrusOrbitalPartLeft"
+  },
+  {
+   "id": "ifgtr-l",
+   "name": "Inferior frontal gyrus, triangular part",
+   "folder": "InferiorFrontalGyrusTriangularPartLeft"
+  },
+  {
+   "id": "ifs-l",
+   "name": "Inferior frontal sulcus",
+   "folder": "InferiorFrontalSulcusLeft"
+  },
+  {
+   "id": "iog-l",
+   "name": "Inferior occipital gyrus",
+   "folder": "InferiorOccipitalGyrusLeft"
+  },
+  {
+   "id": "itg-l",
+   "name": "Inferior temporal gyrus",
+   "folder": "InferiorTemporalGyrusLeft"
+  },
+  {
+   "id": "its-l",
+   "name": "Inferior temporal sulcus",
+   "folder": "InferiorTemporalSulcusLeft"
+  },
+  {
+   "id": "ins-l",
+   "name": "Insular cortex",
+   "folder": "InsularCortexLeft"
+  },
+  {
+   "id": "ins-r",
+   "name": "Insular cortex",
+   "folder": "InsularCortexRight"
+  },
+  {
+   "id": "ips-l",
+   "name": "Intraparietal sulcus",
+   "folder": "IntraparietalSulcusLeft"
+  },
+  {
+   "id": "icg-m",
+   "name": "Isthmus of cingulate gyrus",
+   "folder": "IsthmusOfCingulateGyrusMid"
+  },
+  {
+   "id": "lf-l",
+   "name": "Lateral fissure",
+   "folder": "LateralFissureLeft"
+  },
+  {
+   "id": "lv-l",
+   "name": "Lateral ventricle",
+   "folder": "LateralVentricleLeft"
+  },
+  {
+   "id": "lgg-m",
+   "name": "Lingual gyrus",
+   "folder": "LingualGyrusMid"
+  },
+  {
+   "id": "mb-l",
+   "name": "Mammillary body",
+   "folder": "MammillaryBodyLeft"
+  },
+  {
+   "id": "md-m",
+   "name": "Medulla oblongata",
+   "folder": "MedullaOblongataMid"
+  },
+  {
+   "id": "mb-mes-m",
+   "name": "Midbrain",
+   "folder": "MidbrainMid"
+  },
+  {
+   "id": "mfg-l",
+   "name": "Middle frontal gyrus",
+   "folder": "MiddleFrontalGyrusLeft"
+  },
+  {
+   "id": "mog-l",
+   "name": "Middle occipital gyrus",
+   "folder": "MiddleOccipitalGyrusLeft"
+  },
+  {
+   "id": "mtg-l",
+   "name": "Middle temporal gyrus",
+   "folder": "MiddleTemporalGyrusLeft"
+  },
+  {
+   "id": "ocp-m",
+   "name": "Occipital pole",
+   "folder": "OccipitalPoleMid"
+  },
+  {
+   "id": "ob-l",
+   "name": "Olfactory bulb & tract",
+   "folder": "OlfactoryBulbTractLeft"
+  },
+  {
+   "id": "olfs-l",
+   "name": "Olfactory sulcus",
+   "folder": "OlfactorySulcusLeft"
+  },
+  {
+   "id": "och-m",
+   "name": "Optic chiasm",
+   "folder": "OpticChiasmMid"
+  },
+  {
+   "id": "ofg-l",
+   "name": "Orbitofrontal gyri",
+   "folder": "OrbitofrontalGyriLeft"
+  },
+  {
+   "id": "pcl-m",
+   "name": "Paracentral lobule",
+   "folder": "ParacentralLobuleMid"
+  },
+  {
+   "id": "pcg-m",
+   "name": "Paracingulate gyrus",
+   "folder": "ParacingulateGyrusMid"
+  },
+  {
+   "id": "phg-l",
+   "name": "Parahippocampal gyrus",
+   "folder": "ParahippocampalGyrusLeft"
+  },
+  {
+   "id": "ptg-m",
+   "name": "Paraterminal gyrus",
+   "folder": "ParaterminalGyrusMid"
+  },
+  {
+   "id": "pos-m",
+   "name": "Parieto-occipital sulcus",
+   "folder": "ParietoOccipitalSulcusMid"
+  },
+  {
+   "id": "ep-m",
+   "name": "Pineal gland",
+   "folder": "PinealGlandMid"
+  },
+  {
+   "id": "pit-m",
+   "name": "Pituitary gland & infundibulum",
+   "folder": "PituitaryGlandInfundibulumMid"
+  },
+  {
+   "id": "ppo-l",
+   "name": "Planum polare",
+   "folder": "PlanumPolareLeft"
+  },
+  {
+   "id": "pte-l",
+   "name": "Planum temporale",
+   "folder": "PlanumTemporaleLeft"
+  },
+  {
+   "id": "pons-m",
+   "name": "Pons",
+   "folder": "PonsMid"
+  },
+  {
+   "id": "pog-l",
+   "name": "Postcentral gyrus",
+   "folder": "PostcentralGyrusLeft"
+  },
+  {
+   "id": "ipocs-l",
+   "name": "Postcentral sulcus",
+   "folder": "PostcentralSulcusLeft"
+  },
+  {
+   "id": "prg-l",
+   "name": "Precentral gyrus",
+   "folder": "PrecentralGyrusLeft"
+  },
+  {
+   "id": "prg-r",
+   "name": "Precentral gyrus",
+   "folder": "PrecentralGyrusRight"
+  },
+  {
+   "id": "pcun-m",
+   "name": "Precuneus",
+   "folder": "PrecuneusMid"
+  },
+  {
+   "id": "pu-l",
+   "name": "Putamen",
+   "folder": "PutamenLeft"
+  },
+  {
+   "id": "pu-r",
+   "name": "Putamen",
+   "folder": "PutamenRight"
+  },
+  {
+   "id": "rn-l",
+   "name": "Red nucleus",
+   "folder": "RedNucleusLeft"
+  },
+  {
+   "id": "rn-r",
+   "name": "Red nucleus",
+   "folder": "RedNucleusRight"
+  },
+  {
+   "id": "rhs-l",
+   "name": "Rhinal sulcus",
+   "folder": "RhinalSulcusLeft"
+  },
+  {
+   "id": "sg-l",
+   "name": "Straight gyrus",
+   "folder": "StraightGyrusLeft"
+  },
+  {
+   "id": "scg-m",
+   "name": "Subcallosal gyrus",
+   "folder": "SubcallosalGyrusMid"
+  },
+  {
+   "id": "sn-l",
+   "name": "Substantia nigra",
+   "folder": "SubstantiaNigraLeft"
+  },
+  {
+   "id": "sn-r",
+   "name": "Substantia nigra",
+   "folder": "SubstantiaNigraRight"
+  },
+  {
+   "id": "sc-r",
+   "name": "Superior colliculus",
+   "folder": "SuperiorColliculusRight"
+  },
+  {
+   "id": "sfg-l",
+   "name": "Superior frontal gyrus",
+   "folder": "SuperiorFrontalGyrusLeft"
+  },
+  {
+   "id": "sfs-l",
+   "name": "Superior frontal sulcus",
+   "folder": "SuperiorFrontalSulcusLeft"
+  },
+  {
+   "id": "sog-l",
+   "name": "Superior occipital gyrus",
+   "folder": "SuperiorOccipitalGyrusLeft"
+  },
+  {
+   "id": "spl-l",
+   "name": "Superior parietal lobule",
+   "folder": "SuperiorParietalLobuleLeft"
+  },
+  {
+   "id": "stg-l",
+   "name": "Superior temporal gyrus",
+   "folder": "SuperiorTemporalGyrusLeft"
+  },
+  {
+   "id": "sts-l",
+   "name": "Superior temporal sulcus",
+   "folder": "SuperiorTemporalSulcusLeft"
+  },
+  {
+   "id": "sma-m",
+   "name": "Supplementary motor area",
+   "folder": "SupplementaryMotorAreaMid"
+  },
+  {
+   "id": "smg-l",
+   "name": "Supramarginal gyrus",
+   "folder": "SupramarginalGyrusLeft"
+  },
+  {
+   "id": "tp-l",
+   "name": "Temporal pole",
+   "folder": "TemporalPoleLeft"
+  },
+  {
+   "id": "th-l",
+   "name": "Thalamus",
+   "folder": "ThalamusLeft"
+  },
+  {
+   "id": "th-r",
+   "name": "Thalamus",
+   "folder": "ThalamusRight"
+  },
+  {
+   "id": "3v-m",
+   "name": "Third ventricle",
+   "folder": "ThirdVentricleMid"
+  },
+  {
+   "id": "tos-l",
+   "name": "Transverse occipital sulcus",
+   "folder": "TransverseOccipitalSulcusLeft"
+  },
+  {
+   "id": "ttg-l",
+   "name": "Transverse temporal gyrus",
+   "folder": "TransverseTemporalGyrusLeft"
+  },
+  {
+   "id": "un-l",
+   "name": "Uncus",
+   "folder": "UncusLeft"
+  },
+  {
+   "id": "ver-m",
+   "name": "Vermis of cerebellum",
+   "folder": "VermisOfCerebellumMid"
+  }
+ ]
+}

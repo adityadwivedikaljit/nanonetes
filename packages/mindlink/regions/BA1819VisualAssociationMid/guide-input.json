@@ -1,0 +1,1026 @@
+{
+ "region": {
+  "id": "ba18-m",
+  "name": "BA 18/19 - visual association",
+  "side": "M",
+  "lobe": "Occipital lobe",
+  "mni": [
+   -14,
+   -74,
+   24
+  ],
+  "folder": "BA1819VisualAssociationMid"
+ },
+ "evidence": {
+  "neurosynthStudies": 641,
+  "neuroqueryStudies": 633,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 95
+ },
+ "knowledge": {
+  "name": "BA 18/19 - visual association",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann areas 18/19: extrastriate visual association belts surrounding V1 \u2014 V2/V3/VP/V4 bands on the medial and lateral occipital surfaces where feature streams segregate into dorsal and ventral routes.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 6, Object Recognition"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Feature binding's second stage: contour, colour-constancy and motion segmentation complete here before the dorsal (where/how) and ventral (what) streams diverge; bilateral extrastriate damage yields cortical blindness with preserved pupillary reflexes.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 6, Object Recognition"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "visual",
+    "association": 0.009009,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "retrieval",
+    "association": 0.007112,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "episodic",
+    "association": 0.006037,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "occipital",
+    "association": 0.005784,
+    "domain": "anatomy-reference",
+    "subcategory": "occipital cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "attention",
+    "association": 0.005661,
+    "domain": "cognition",
+    "subcategory": "attention",
+    "taskLike": true
+   },
+   {
+    "rank": 6,
+    "term": "words",
+    "association": 0.004897,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "parietal",
+    "association": 0.004628,
+    "domain": "anatomy-reference",
+    "subcategory": "parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "encoding",
+    "association": 0.004424,
+    "domain": "cognition",
+    "subcategory": "memory encoding",
+    "taskLike": true
+   },
+   {
+    "rank": 9,
+    "term": "memory",
+    "association": 0.003955,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 10,
+    "term": "cuneus",
+    "association": 0.003853,
+    "domain": "anatomy-reference",
+    "subcategory": "occipital cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "blind",
+    "association": 0.00383,
+    "domain": "perception",
+    "subcategory": "vision loss",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "perspective",
+    "association": 0.003799,
+    "domain": "social",
+    "subcategory": "perspective taking",
+    "taskLike": true
+   },
+   {
+    "rank": 13,
+    "term": "connectivity",
+    "association": 0.003712,
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "precuneus",
+    "association": 0.003701,
+    "domain": "anatomy-reference",
+    "subcategory": "medial parietal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "ba",
+    "association": 0.003514,
+    "domain": "anatomy-reference",
+    "subcategory": "brodmann area",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "reading",
+    "association": 0.003508,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 17,
+    "term": "tasks",
+    "association": 0.003382,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 18,
+    "term": "object",
+    "association": 0.003334,
+    "domain": "perception",
+    "subcategory": "object recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 19,
+    "term": "spatial",
+    "association": 0.003287,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "posterior",
+    "association": 0.003038,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "tom",
+    "association": 0.003031,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 22,
+    "term": "posterior cingulate",
+    "association": 0.002889,
+    "domain": "anatomy-reference",
+    "subcategory": "cingulate cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "networks",
+    "association": 0.002773,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical networks",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "response inhibition",
+    "association": 0.002696,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "event",
+    "association": 0.002649,
+    "domain": "method-other",
+    "subcategory": "event-related design",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "semantic",
+    "association": 0.002636,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "imitation",
+    "association": 0.002603,
+    "domain": "social",
+    "subcategory": "imitative behavior",
+    "taskLike": true
+   },
+   {
+    "rank": 28,
+    "term": "planning",
+    "association": 0.002581,
+    "domain": "cognition",
+    "subcategory": "executive planning",
+    "taskLike": true
+   },
+   {
+    "rank": 29,
+    "term": "episodic memory",
+    "association": 0.00257,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "novel",
+    "association": 0.002473,
+    "domain": "cognition",
+    "subcategory": "novelty detection",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "phase",
+    "association": 0.002431,
+    "domain": "method-other",
+    "subcategory": "task phase",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "letter",
+    "association": 0.002398,
+    "domain": "language",
+    "subcategory": "letter stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 33,
+    "term": "inhibition",
+    "association": 0.002372,
+    "domain": "cognition",
+    "subcategory": "response inhibition",
+    "taskLike": true
+   },
+   {
+    "rank": 34,
+    "term": "lexical",
+    "association": 0.002363,
+    "domain": "language",
+    "subcategory": "lexical processing",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "engaged",
+    "association": 0.002361,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "multisensory",
+    "association": 0.002343,
+    "domain": "perception",
+    "subcategory": "multisensory integration",
+    "taskLike": true
+   },
+   {
+    "rank": 37,
+    "term": "cingulate",
+    "association": 0.002261,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "old",
+    "association": 0.002195,
+    "domain": "cognition",
+    "subcategory": "recognition memory",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "repetition",
+    "association": 0.002194,
+    "domain": "cognition",
+    "subcategory": "repetition",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "ptsd",
+    "association": 0.002186,
+    "domain": "emotion",
+    "subcategory": "trauma/stress",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "viewing",
+    "association": 0.00218,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "sensory",
+    "association": 0.002176,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "sighted",
+    "association": 0.002163,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "generation",
+    "association": 0.002156,
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "manipulation",
+    "association": 0.002136,
+    "domain": "method-other",
+    "subcategory": "experimental manipulation",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "fixation",
+    "association": 0.002121,
+    "domain": "perception",
+    "subcategory": "visual fixation",
+    "taskLike": true
+   },
+   {
+    "rank": 47,
+    "term": "mtl",
+    "association": 0.002112,
+    "domain": "anatomy-reference",
+    "subcategory": "medial temporal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "target",
+    "association": 0.002108,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "sensory motor",
+    "association": 0.002093,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "virtual",
+    "association": 0.002042,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "cues",
+    "association": 0.001998,
+    "domain": "cognition",
+    "subcategory": "task cues",
+    "taskLike": true
+   },
+   {
+    "rank": 52,
+    "term": "imagined",
+    "association": 0.001989,
+    "domain": "cognition",
+    "subcategory": "mental imagery",
+    "taskLike": true
+   },
+   {
+    "rank": 53,
+    "term": "awareness",
+    "association": 0.001964,
+    "domain": "consciousness",
+    "subcategory": "conscious awareness",
+    "taskLike": true
+   },
+   {
+    "rank": 54,
+    "term": "nogo",
+    "association": 0.001939,
+    "domain": "cognition",
+    "subcategory": "response inhibition",
+    "taskLike": true
+   },
+   {
+    "rank": 55,
+    "term": "voluntary",
+    "association": 0.001932,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "change",
+    "association": 0.001927,
+    "domain": "method-other",
+    "subcategory": "generic descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "caudate",
+    "association": 0.001922,
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "pd",
+    "association": 0.001918,
+    "domain": "action-motor",
+    "subcategory": "movement disorder",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "orientation",
+    "association": 0.001898,
+    "domain": "perception",
+    "subcategory": "visual orientation",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "verbs",
+    "association": 0.001887,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "A common network of functional areas for attention and eye movements.",
+   "authors": "Corbetta M, Akbudak E, Conturo TE, Snyder AZ, Ollinger JM, Drury HA, Linenweber MR, Petersen SE, Raichle ME, Van Essen DC, Shulman GL",
+   "year": "1998",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80593-0"
+  },
+  {
+   "title": "Covariation of activity in visual and prefrontal cortex associated with subjective visual perception.",
+   "authors": "Lumer ED, Rees G",
+   "year": "1999",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.96.4.1669"
+  },
+  {
+   "title": "Attenuated frontal activation in schizophrenia may be task dependent.",
+   "authors": "Curtis VA, Bullmore ET, Morris RG, Brammer MJ, Williams SC, Simmons A, Sharma T, Murray RM, McGuire PK",
+   "year": "1999",
+   "journal": "Schizophrenia research",
+   "doi": "10.1016/S0920-9964(98)00141-8"
+  },
+  {
+   "title": "An fMRI study of Stroop word-color interference: evidence for cingulate subregions subserving multiple distributed attentional systems.",
+   "authors": "Peterson BS, Skudlarski P, Gatenby JC, Zhang H, Anderson AW, Gore JC",
+   "year": "1999",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(99)00056-6"
+  },
+  {
+   "title": "Cortical activity during rotational and linear transformations.",
+   "authors": "Barnes J, Howard RJ, Senior C, Brammer M, Bullmore ET, Simmons A, Woodruff P, David AS",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(00)00025-7"
+  },
+  {
+   "title": "Episodic memory in left temporal lobe epilepsy: a functional MRI study.",
+   "authors": "Dupont S, Van de Moortele PF, Samson S, Hasboun D, Poline JB, Adam C, Lehericy S, Le Bihan D, Samson Y, Baulac M",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.8.1722"
+  },
+  {
+   "title": "Tracking the hemodynamic responses to reward and punishment in the striatum.",
+   "authors": "Delgado MR, Nystrom LE, Fissell C, Noll DC, Fiez JA",
+   "year": "2000",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "A default mode of brain function.",
+   "authors": "Raichle ME, MacLeod AM, Snyder AZ, Powers WJ, Gusnard DA, Shulman GL",
+   "year": "2001",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.98.2.676"
+  },
+  {
+   "title": "Conscious recollection and illusory recognition: an event-related fMRI study.",
+   "authors": "von Zerssen GC, Mecklinger A, Opitz B, von Cramon DY",
+   "year": "2001",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1046/j.0953-816x.2001.01589.x"
+  },
+  {
+   "title": "Effects of attention and emotion on face processing in the human brain: an event-related fMRI study.",
+   "authors": "Vuilleumier P, Armony JL, Driver J, Dolan RJ",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00328-2"
+  },
+  {
+   "title": "Functional magnetic resonance imaging of working memory impairment after traumatic brain injury.",
+   "authors": "Christodoulou C, DeLuca J, Ricker JH, Madigan NK, Bly BM, Lange G, Kalnin AJ, Liu WC, Steffener J, Diamond BJ, Ni AC",
+   "year": "2001",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.71.2.161"
+  },
+  {
+   "title": "Neural activity associated with episodic memory for emotional context.",
+   "authors": "Maratos EJ, Dolan RJ, Morris JS, Henson RN, Rugg MD",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00025-2"
+  },
+  {
+   "title": "Encoding and retrieval related cerebral activation in continuous verbal recognition.",
+   "authors": "Jessen F, Flacke S, Granath DO, Manka C, Scheef L, Papassotiropoulos A, Schild HH, Heun R",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00046-5"
+  },
+  {
+   "title": "Electrophysiological analysis of cortical mechanisms of selective attention to high and low spatial frequencies.",
+   "authors": "Martinez A, Di Russo F, Anllo-Vento L, Hillyard SA",
+   "year": "2001",
+   "journal": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
+   "doi": "10.1016/S1388-2457(01)00660-5"
+  },
+  {
+   "title": "Adaptive changes in early and late blind: a fMRI study of Braille reading.",
+   "authors": "Burton H, Snyder AZ, Conturo TE, Akbudak E, Ollinger JM, Raichle ME",
+   "year": "2002",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Cerebellar involvement in response reassignment rather than attention.",
+   "authors": "Bischoff-Grethe A, Ivry RB, Grafton ST",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Neural mechanisms of planning: a computational analysis using event-related fMRI.",
+   "authors": "Fincham JM, Carter CS, van Veen V, Stenger VA, Anderson JR",
+   "year": "2002",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.052703399"
+  },
+  {
+   "title": "Functional magnetic resonance imaging detects activation of the visual association cortex during laser acupuncture of the foot in humans.",
+   "authors": "Siedentopf CM, Golaszewski SM, Mottaghy FM, Ruff CC, Felber S, Schlager A",
+   "year": "2002",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(02)00383-X"
+  },
+  {
+   "title": "Crossmodal processing of object features in human anterior intraparietal cortex:  an fMRI study implies equivalencies between humans and monkeys.",
+   "authors": "Grefkes C, Weiss PH, Zilles K, Fink GR",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00741-9"
+  },
+  {
+   "title": "Two attentional processes in the parietal lobe.",
+   "authors": "Shulman GL, d'Avossa G, Tansy AP, Corbetta M",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.11.1124"
+  },
+  {
+   "title": "Bilateral hemispheric alteration of memory processes in right medial temporal lobe epilepsy.",
+   "authors": "Dupont S, Samson Y, Van de Moortele PF, Samson S, Poline JB, Hasboun D, Le Bihan D, Baulac M",
+   "year": "2002",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.73.5.478"
+  },
+  {
+   "title": "Prefrontal activity associated with working memory and episodic long-term memory.",
+   "authors": "Ranganath C, Johnson MK, D'Esposito M",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00169-0"
+  },
+  {
+   "title": "fMRI studies of associative encoding in young and elderly controls and mild Alzheimer's disease.",
+   "authors": "Sperling RA, Bates JF, Chua EF, Cocchiarella AJ, Rentz DM, Rosen BR, Schacter DL, Albert MS",
+   "year": "2003",
+   "journal": "Journal of neurology, neurosurgery, and psychiatry",
+   "doi": "10.1136/jnnp.74.1.44"
+  },
+  {
+   "title": "Quantitative fMRI assessment of the differences in lateralization of language-related brain activation in patients with temporal lobe epilepsy.",
+   "authors": "Adcock JE, Wise RG, Oxbury JM, Oxbury SM, Matthews PM",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(02)00013-7"
+  },
+  {
+   "title": "A supramodal number representation in human intraparietal cortex.",
+   "authors": "Eger E, Sterzer P, Russ MO, Giraud AL, Kleinschmidt A",
+   "year": "2003",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(03)00036-9"
+  },
+  {
+   "title": "Dissociating the roles of the rostral anterior cingulate and the lateral prefrontal cortices in performing two tasks simultaneously or successively.",
+   "authors": "Dreher JC, Grafman J",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.4.329"
+  },
+  {
+   "title": "Demand on verbal working memory delays haemodynamic response in the inferior prefrontal cortex.",
+   "authors": "Thierry G, Ibarrola D, Demonet JF, Cardebat D",
+   "year": "2003",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10101"
+  },
+  {
+   "title": "Error monitoring using external feedback: specific roles of the habenular complex, the reward system, and the cingulate motor area revealed by functional magnetic resonance imaging.",
+   "authors": "Ullsperger M, von Cramon DY",
+   "year": "2003",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Overlapping neural regions for processing rapid temporal cues in speech and nonspeech signals.",
+   "authors": "Joanisse MF, Gati JS",
+   "year": "2003",
+   "journal": "NeuroImage",
+   "doi": "10.1016/S1053-8119(03)00046-6"
+  },
+  {
+   "title": "Dissociating cortical regions activated by semantic and phonological tasks: a FMRI study in blind and sighted people.",
+   "authors": "Burton H, Diamond JB, McDermott KB",
+   "year": "2003",
+   "journal": "Journal of neurophysiology",
+   "doi": "10.1152/jn.00279.2003"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "sog-l",
+   "regionName": "Superior occipital gyrus (sog-l)",
+   "coactivations": 365
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 319
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 272
+  },
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 265
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 249
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 247
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 242
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 220
+  },
+  {
+   "region": "spl-l",
+   "regionName": "Superior parietal lobule (spl-l)",
+   "coactivations": 218
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 214
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 212
+  },
+  {
+   "region": "pos-m",
+   "regionName": "Parieto-occipital sulcus (pos-m)",
+   "coactivations": 212
+  },
+  {
+   "region": "ifgtr-l",
+   "regionName": "Inferior frontal gyrus, triangular part (ifgtr-l)",
+   "coactivations": 208
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 205
+  },
+  {
+   "region": "mog-l",
+   "regionName": "Middle occipital gyrus (mog-l)",
+   "coactivations": 202
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 196
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 194
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 192
+  },
+  {
+   "region": "cun-m",
+   "regionName": "Cuneus (cun-m)",
+   "coactivations": 191
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 188
+  },
+  {
+   "region": "prg-l",
+   "regionName": "Precentral gyrus (prg-l)",
+   "coactivations": 187
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 185
+  },
+  {
+   "region": "cs-m",
+   "regionName": "Calcarine sulcus (cs-m)",
+   "coactivations": 184
+  },
+  {
+   "region": "tos-l",
+   "regionName": "Transverse occipital sulcus (tos-l)",
+   "coactivations": 182
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 180
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "checkerboard-reversal",
+   "role": "assessor",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "fMRI",
+   "observedEffect": "Early extrastriate cortex reads retinotopic stimulation directly.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "grating-adaptation",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Adaptation suppresses early extrastriate response to the adapted orientation.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "checkerboard-reversal",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "contrast-detection",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "contrast-detection",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "motion-discrimination",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "motion-discrimination",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "visual-search",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "visual-search",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "mental-rotation",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "mental-rotation",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "face-identity",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "face-identity",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "grating-adaptation",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "grating-adaptation",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

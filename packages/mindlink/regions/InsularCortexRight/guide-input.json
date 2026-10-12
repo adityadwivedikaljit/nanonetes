@@ -1,0 +1,887 @@
+{
+ "region": {
+  "id": "ins-r",
+  "name": "Insular cortex",
+  "side": "R",
+  "lobe": "Insula",
+  "mni": [
+   36,
+   -2,
+   4
+  ],
+  "folder": "InsularCortexRight"
+ },
+ "evidence": {
+  "neurosynthStudies": 1032,
+  "neuroqueryStudies": 1030,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 172
+ },
+ "knowledge": {
+  "name": "Insular cortex",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "The insula is a pyramidal hidden lobe folded deep within the lateral (Sylvian) fissure, capped by the frontal, parietal and temporal opercula. Its surface divides into an anterior part \u2014 three short gyri \u2014 and a posterior part with two long gyri, separated by the central sulcus of the insula, and ringed by the circular sulcus, which separates it from the opercula. Cytoarchitectonically it is agranular/dysgranular allocortex-adjacent: a three-to-five-layer cortex unlike the six-layer neocortex of the lobes.",
+   "citations": [
+    {
+     "source": "Mai, Majtanik & Paxinos",
+     "work": "Atlas of the Human Brain, 4th ed., Academic Press/Elsevier",
+     "kind": "atlas",
+     "locator": "axial plates, MNI y \u221243.7\u2026+1.4 mm, 19 plates (labels Ins)"
+    },
+    {
+     "source": "Nolte",
+     "work": "The Human Brain: An Introduction to Its Functional Anatomy, 7th ed., Elsevier",
+     "kind": "textbook",
+     "locator": "ch. 34"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Interoceptive cortex: the insula maps the body's internal state \u2014 pain, temperature, visceral sensation, taste \u2014 integrating it with emotion and salience assignment. Anterior insula couples interoception with executive control and awareness; posterior insula carries primary interosensory representation. It is a hub of the salience network, toggling between the default-mode and central-executive networks.",
+   "citations": [
+    {
+     "source": "Craig",
+     "work": "How Do You Feel? An Interoceptive Moment with Your Neurobiological Self, Princeton, 2015",
+     "locator": "ch. 2\u20138",
+     "kind": "textbook"
+    },
+    {
+     "source": "Menon & Uddin",
+     "work": "Saliency, switching, attention and control: a network model of insula function, Brain Struct Funct 2010",
+     "locator": "214:655\u2013667 \u00b7 PMC2899886 (full text held)",
+     "kind": "paper"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "pain",
+    "association": 0.029936,
+    "domain": "interoception",
+    "subcategory": "pain",
+    "taskLike": true
+   },
+   {
+    "rank": 2,
+    "term": "insula",
+    "association": 0.018802,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 3,
+    "term": "motor",
+    "association": 0.008711,
+    "domain": "action-motor",
+    "subcategory": "motor function",
+    "taskLike": true
+   },
+   {
+    "rank": 4,
+    "term": "connectivity",
+    "association": 0.007726,
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "insular",
+    "association": 0.007146,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 6,
+    "term": "somatosensory",
+    "association": 0.006013,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "putamen",
+    "association": 0.005922,
+    "domain": "anatomy-reference",
+    "subcategory": "putamen",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "intensity",
+    "association": 0.005513,
+    "domain": "method-other",
+    "subcategory": "stimulus intensity",
+    "taskLike": false
+   },
+   {
+    "rank": 9,
+    "term": "functional connectivity",
+    "association": 0.005502,
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "anterior",
+    "association": 0.005287,
+    "domain": "anatomy-reference",
+    "subcategory": "directional descriptor",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "painful",
+    "association": 0.005207,
+    "domain": "interoception",
+    "subcategory": "painful stimuli",
+    "taskLike": true
+   },
+   {
+    "rank": 12,
+    "term": "primary",
+    "association": 0.00508,
+    "domain": "anatomy-reference",
+    "subcategory": "primary cortices",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "food",
+    "association": 0.005051,
+    "domain": "interoception",
+    "subcategory": "hunger appetite",
+    "taskLike": true
+   },
+   {
+    "rank": 14,
+    "term": "disgust",
+    "association": 0.004944,
+    "domain": "emotion",
+    "subcategory": "disgust response",
+    "taskLike": true
+   },
+   {
+    "rank": 15,
+    "term": "anterior insula",
+    "association": 0.004685,
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+   },
+   {
+    "rank": 16,
+    "term": "taste",
+    "association": 0.004658,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "movement",
+    "association": 0.004569,
+    "domain": "action-motor",
+    "subcategory": "movement execution",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "secondary",
+    "association": 0.004382,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "insular cortex",
+    "association": 0.004092,
+    "domain": "anatomy-reference",
+    "subcategory": "insular cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "stimulation",
+    "association": 0.004068,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "hand",
+    "association": 0.004038,
+    "domain": "action-motor",
+    "subcategory": "hand movement",
+    "taskLike": true
+   },
+   {
+    "rank": 22,
+    "term": "posterior insula",
+    "association": 0.00402,
+    "domain": "anatomy-reference",
+    "subcategory": "insula",
+    "taskLike": false
+   },
+   {
+    "rank": 23,
+    "term": "cingulate",
+    "association": 0.003916,
+    "domain": "anatomy-reference",
+    "subcategory": "midline cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "cortices",
+    "association": 0.003734,
+    "domain": "anatomy-reference",
+    "subcategory": "cerebral cortices",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "tactile",
+    "association": 0.003659,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 26,
+    "term": "basal ganglia",
+    "association": 0.003555,
+    "domain": "anatomy-reference",
+    "subcategory": "subcortical nuclei",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "feedback",
+    "association": 0.003546,
+    "domain": "cognition",
+    "subcategory": "feedback processing",
+    "taskLike": true
+   },
+   {
+    "rank": 28,
+    "term": "ganglia",
+    "association": 0.003542,
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+   },
+   {
+    "rank": 29,
+    "term": "reward",
+    "association": 0.003413,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 30,
+    "term": "basal",
+    "association": 0.003385,
+    "domain": "anatomy-reference",
+    "subcategory": "basal ganglia",
+    "taskLike": false
+   },
+   {
+    "rank": 31,
+    "term": "contralateral",
+    "association": 0.003328,
+    "domain": "anatomy-reference",
+    "subcategory": "contralateral side",
+    "taskLike": false
+   },
+   {
+    "rank": 32,
+    "term": "bold",
+    "association": 0.003319,
+    "domain": "method-other",
+    "subcategory": "hemodynamic signal",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "thalamus",
+    "association": 0.003218,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "olfactory",
+    "association": 0.003131,
+    "domain": "perception",
+    "subcategory": "olfaction",
+    "taskLike": true
+   },
+   {
+    "rank": 35,
+    "term": "anterior cingulate",
+    "association": 0.003069,
+    "domain": "anatomy-reference",
+    "subcategory": "cingulate cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "sensory",
+    "association": 0.003023,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "arousal",
+    "association": 0.00294,
+    "domain": "emotion",
+    "subcategory": "emotional arousal",
+    "taskLike": true
+   },
+   {
+    "rank": 38,
+    "term": "induced",
+    "association": 0.002881,
+    "domain": "method-other",
+    "subcategory": "experimental induction",
+    "taskLike": false
+   },
+   {
+    "rank": 39,
+    "term": "movements",
+    "association": 0.002852,
+    "domain": "action-motor",
+    "subcategory": "voluntary movements",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "noxious",
+    "association": 0.002838,
+    "domain": "interoception",
+    "subcategory": "nociception",
+    "taskLike": true
+   },
+   {
+    "rank": 41,
+    "term": "striatum",
+    "association": 0.002802,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "sustained",
+    "association": 0.0028,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "ratings",
+    "association": 0.002775,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 44,
+    "term": "acc",
+    "association": 0.002684,
+    "domain": "anatomy-reference",
+    "subcategory": "anterior cingulate",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "sensorimotor",
+    "association": 0.00266,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 46,
+    "term": "sii",
+    "association": 0.002643,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "patterns",
+    "association": 0.002613,
+    "domain": "method-other",
+    "subcategory": "activation pattern",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "secondary somatosensory",
+    "association": 0.002604,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 49,
+    "term": "autonomic",
+    "association": 0.002545,
+    "domain": "interoception",
+    "subcategory": "autonomic arousal",
+    "taskLike": true
+   },
+   {
+    "rank": 50,
+    "term": "subcortical",
+    "association": 0.002506,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "interoceptive",
+    "association": 0.002475,
+    "domain": "interoception",
+    "subcategory": "interoceptive awareness",
+    "taskLike": true
+   },
+   {
+    "rank": 52,
+    "term": "discrimination",
+    "association": 0.002469,
+    "domain": "cognition",
+    "subcategory": "perceptual discrimination",
+    "taskLike": true
+   },
+   {
+    "rank": 53,
+    "term": "fc",
+    "association": 0.002464,
+    "domain": "method-other",
+    "subcategory": "functional connectivity",
+    "taskLike": false
+   },
+   {
+    "rank": 54,
+    "term": "responses",
+    "association": 0.002452,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "somatosensory cortices",
+    "association": 0.00242,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 56,
+    "term": "stimulus",
+    "association": 0.002362,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 57,
+    "term": "pattern",
+    "association": 0.00236,
+    "domain": "method-other",
+    "subcategory": "activation pattern",
+    "taskLike": false
+   },
+   {
+    "rank": 58,
+    "term": "cortical subcortical",
+    "association": 0.002292,
+    "domain": "anatomy-reference",
+    "subcategory": "cortex subcortex",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "sensations",
+    "association": 0.002257,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 60,
+    "term": "fear",
+    "association": 0.00224,
+    "domain": "emotion",
+    "subcategory": "fear",
+    "taskLike": true
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Areas involved in encoding and applying directional expectations to moving objects.",
+   "authors": "Shulman GL, Ollinger JM, Akbudak E, Conturo TE, Snyder AZ, Petersen SE, Corbetta M",
+   "year": "1999",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Neural systems underlying the recognition of familiar and newly learned faces.",
+   "authors": "Leveroni CL, Seidenberg M, Mayer AR, Mead LA, Binder JR, Rao SM",
+   "year": "2000",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "Event-related fMRI: comparison of conditions with varying BOLD overlap.",
+   "authors": "Pollmann S, Dove A, Yves von Cramon D, Wiggins CJ",
+   "year": "2000",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/(SICI)1097-0193(2000)9:1<26::AID-HBM3>3.0.CO;2-2"
+  },
+  {
+   "title": "An event-related functional MRI study of the stroop color word interference task.",
+   "authors": "Leung HC, Skudlarski P, Gatenby JC, Peterson BS, Gore JC",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.6.552"
+  },
+  {
+   "title": "Working memory of auditory localization.",
+   "authors": "Martinkauppi S, Rama P, Aronen HJ, Korvenoja A, Carlson S",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.9.889"
+  },
+  {
+   "title": "Partially overlapping neural networks for real and imagined hand movements.",
+   "authors": "Gerardin E, Sirigu A, Lehericy S, Poline JB, Gaymard B, Marsault C, Agid Y, Le Bihan D",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.11.1093"
+  },
+  {
+   "title": "Cerebral cortical representation of automatic and volitional swallowing in humans.",
+   "authors": "Martin RE, Goodyear BG, Gati JS, Menon RS",
+   "year": "2001",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Atypical patterns of cerebral motor activation in autism: a functional magnetic resonance study.",
+   "authors": "Muller RA, Pierce K, Ambrose JB, Allen G, Courchesne E",
+   "year": "2001",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(00)01004-0"
+  },
+  {
+   "title": "Brain activation during automatic and controlled processing of semantic relations: a priming experiment using lexical-decision.",
+   "authors": "Rossell SL, Bullmore ET, Williams SC, David AS",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00049-5"
+  },
+  {
+   "title": "Neural correlates of dual task interference can be dissociated from those of divided attention: an fMRI study.",
+   "authors": "Herath P, Klingberg T, Young J, Amunts K, Roland P",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.9.796"
+  },
+  {
+   "title": "fMRI-derived cortical maps for haptic shape, texture, and hardness.",
+   "authors": "Servos P, Lederman S, Wilson D, Gati J",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00041-6"
+  },
+  {
+   "title": "Is there an anatomical basis for category-specificity? Semantic memory studies in PET and fMRI.",
+   "authors": "Devlin JT, Russell RP, Davis MH, Price CJ, Moss HE, Fadili MJ, Tyler LK",
+   "year": "2002",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00066-5"
+  },
+  {
+   "title": "Cortical and subcortical vestibular response to caloric stimulation detected by functional magnetic resonance imaging.",
+   "authors": "Suzuki M, Kitano H, Ito R, Kitanishi T, Yazawa Y, Ogawa T, Shiino A, Kitajima K",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00080-5"
+  },
+  {
+   "title": "Fear conditioning in humans: the influence of awareness and autonomic arousal on  functional neuroanatomy.",
+   "authors": "Critchley HD, Mathias CJ, Dolan RJ",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(02)00588-3"
+  },
+  {
+   "title": "Representation of pain and somatic sensation in the human insula: a study of responses to direct electrical cortical stimulation.",
+   "authors": "Ostrowsky K, Magnin M, Ryvlin P, Isnard J, Guenot M, Mauguiere F",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.4.376"
+  },
+  {
+   "title": "Experience-dependent modulation of category-related cortical activity.",
+   "authors": "Chao LL, Weisberg J, Martin A",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.5.545"
+  },
+  {
+   "title": "Brain anatomy and sensorimotor gating in Asperger's syndrome.",
+   "authors": "McAlonan GM, Daly E, Kumari V, Critchley HD, van Amelsvoort T, Suckling J, Simmons A, Sigmundsson T, Greenwood K, Russell A, Schmitz N, Happe F, Howlin P, Murphy DG",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf150"
+  },
+  {
+   "title": "Cortical motor reorganization after a single clinical attack of multiple sclerosis.",
+   "authors": "Pantano P, Iannetti GD, Caramia F, Mainero C, Di Legge S, Bozzao L, Pozzilli C, Lenzi GL",
+   "year": "2002",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awf164"
+  },
+  {
+   "title": "Two mechanisms of protracted reaction times mediated by dissociable cortical networks.",
+   "authors": "Herath P, Young J, Roland P",
+   "year": "2002",
+   "journal": "The European journal of neuroscience",
+   "doi": "10.1046/j.1460-9568.2002.02085.x"
+  },
+  {
+   "title": "Odorant differentiated pattern of cerebral activation: comparison of acetone and  vanillin.",
+   "authors": "Savic I, Gulyas B, Berglund H",
+   "year": "2002",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10045"
+  },
+  {
+   "title": "Direct comparison of neural systems mediating conscious and unconscious skill learning.",
+   "authors": "Willingham DB, Salidis J, Gabrieli JD",
+   "year": "2002",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Differential involvement of parietal and precentral regions in movement preparation and motor intention.",
+   "authors": "Thoenissen D, Zilles K, Toni I",
+   "year": "2002",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "doi": ""
+  },
+  {
+   "title": "A computational morphometric MRI study of schizophrenia: effects of hallucinations.",
+   "authors": "Shapleske J, Rossell SL, Chitnis XA, Suckling J, Simmons A, Bullmore ET, Woodruff PW, David AS",
+   "year": "2002",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/12.12.1331"
+  },
+  {
+   "title": "A procedure for identifying regions preferentially activated by attention to semantic and phonological relations using functional magnetic resonance imaging.",
+   "authors": "McDermott KB, Petersen SE, Watson JM, Ojemann JG",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00162-8"
+  },
+  {
+   "title": "Attention-related activity during episodic memory retrieval: a cross-function fMRI study.",
+   "authors": "Cabeza R, Dolcos F, Prince SE, Rice HJ, Weissman DH, Nyberg L",
+   "year": "2003",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(02)00170-7"
+  },
+  {
+   "title": "Foot, hand, face and eye representation in the human striatum.",
+   "authors": "Gerardin E, Lehericy S, Pochon JB, Tezenas du Montcel S, Mangin JF, Poupon F, Agid Y, Le Bihan D, Marsault C",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.2.162"
+  },
+  {
+   "title": "Instructed delay activity in the human prefrontal cortex is modulated by monetary reward expectation.",
+   "authors": "Ramnani N, Miall RC",
+   "year": "2003",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/13.3.318"
+  },
+  {
+   "title": "Comparison of block and event-related fMRI designs in evaluating the word-frequency effect.",
+   "authors": "Chee MW, Venkatraman V, Westphal C, Siong SC",
+   "year": "2003",
+   "journal": "Human brain mapping",
+   "doi": "10.1002/hbm.10092"
+  },
+  {
+   "title": "Differentiation of visceral and cutaneous pain in the human brain.",
+   "authors": "Strigo IA, Duncan GH, Boivin M, Bushnell MC",
+   "year": "2003",
+   "journal": "Journal of neurophysiology",
+   "doi": "10.1152/jn.01048.2002"
+  },
+  {
+   "title": "Age-related changes in the neural correlates of motor performance.",
+   "authors": "Ward NS, Frackowiak RS",
+   "year": "2003",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/awg071"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "cl-r",
+   "regionName": "Claustrum (cl-r)",
+   "coactivations": 980
+  },
+  {
+   "region": "ins-l",
+   "regionName": "Insular cortex (ins-l)",
+   "coactivations": 772
+  },
+  {
+   "region": "pu-r",
+   "regionName": "Putamen (pu-r)",
+   "coactivations": 755
+  },
+  {
+   "region": "cis-l",
+   "regionName": "Circular insular sulcus (cis-l)",
+   "coactivations": 712
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 693
+  },
+  {
+   "region": "cl-l",
+   "regionName": "Claustrum (cl-l)",
+   "coactivations": 647
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 640
+  },
+  {
+   "region": "pu-l",
+   "regionName": "Putamen (pu-l)",
+   "coactivations": 566
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 560
+  },
+  {
+   "region": "th-r",
+   "regionName": "Thalamus (th-r)",
+   "coactivations": 535
+  },
+  {
+   "region": "sma-m",
+   "regionName": "Supplementary motor area (sma-m)",
+   "coactivations": 446
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 437
+  },
+  {
+   "region": "egp-l",
+   "regionName": "Globus pallidus, external segment (egp-l)",
+   "coactivations": 431
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 410
+  },
+  {
+   "region": "egp-r",
+   "regionName": "Globus pallidus, external segment (egp-r)",
+   "coactivations": 409
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 399
+  },
+  {
+   "region": "ppo-l",
+   "regionName": "Planum polare (ppo-l)",
+   "coactivations": 394
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 386
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 376
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 364
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 342
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 342
+  },
+  {
+   "region": "ba6-l",
+   "regionName": "BA 6 - premotor/SMA (ba6-l)",
+   "coactivations": 340
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 335
+  },
+  {
+   "region": "prg-l",
+   "regionName": "Precentral gyrus (prg-l)",
+   "coactivations": 327
+  }
+ ],
+ "correlates": [],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}

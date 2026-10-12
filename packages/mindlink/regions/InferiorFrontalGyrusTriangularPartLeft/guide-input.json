@@ -1,0 +1,1066 @@
+{
+ "region": {
+  "id": "ifgtr-l",
+  "name": "Inferior frontal gyrus, triangular part",
+  "side": "L",
+  "lobe": "Temporal lobe",
+  "mni": [
+   -48,
+   26,
+   8
+  ],
+  "folder": "InferiorFrontalGyrusTriangularPartLeft"
+ },
+ "evidence": {
+  "neurosynthStudies": 1572,
+  "neuroqueryStudies": 1545,
+  "decodedTerms": 250,
+  "coactivatingRegions": 109,
+  "papersOnDisk": 167
+ },
+ "knowledge": {
+  "name": "Inferior frontal gyrus, triangular part",
+  "anatomical": {
+   "kind": "anatomical",
+   "text": "Brodmann area 45: pars triangularis \u2014 granular prefrontal cortex between the ascending and anterior rami of the lateral fissure, the anterior division of Broca's region.",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 11, Language"
+    }
+   ]
+  },
+  "functional": {
+   "kind": "functional",
+   "text": "Semantic-selection and syntactic-workbench pole of Broca's region: lexical competition resolution and controlled retrieval feed the opercular articulatory assembly; its right homologue hosts response-inhibition (the stop-signal frontier).",
+   "citations": [
+    {
+     "source": "Gazzaniga, Ivry & Mangun",
+     "work": "Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton",
+     "kind": "textbook",
+     "locator": "ch. 12, Cognitive Control"
+    }
+   ]
+  }
+ },
+ "tags": {
+  "terms": [
+   {
+    "rank": 1,
+    "term": "semantic",
+    "association": 0.018351,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 2,
+    "term": "language",
+    "association": 0.016594,
+    "domain": "language",
+    "subcategory": "language processing",
+    "taskLike": true
+   },
+   {
+    "rank": 3,
+    "term": "words",
+    "association": 0.011846,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 4,
+    "term": "word",
+    "association": 0.010115,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 5,
+    "term": "comprehension",
+    "association": 0.009825,
+    "domain": "language",
+    "subcategory": "language comprehension",
+    "taskLike": true
+   },
+   {
+    "rank": 6,
+    "term": "sentences",
+    "association": 0.009793,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 7,
+    "term": "inferior",
+    "association": 0.009539,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical direction",
+    "taskLike": false
+   },
+   {
+    "rank": 8,
+    "term": "reading",
+    "association": 0.009213,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": true
+   },
+   {
+    "rank": 9,
+    "term": "inferior frontal",
+    "association": 0.009172,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal region",
+    "taskLike": false
+   },
+   {
+    "rank": 10,
+    "term": "sentence",
+    "association": 0.008655,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 11,
+    "term": "gyrus",
+    "association": 0.007479,
+    "domain": "anatomy-reference",
+    "subcategory": "cortical gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 12,
+    "term": "speech",
+    "association": 0.007434,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 13,
+    "term": "syntactic",
+    "association": 0.007413,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 14,
+    "term": "frontal",
+    "association": 0.007301,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal lobe",
+    "taskLike": false
+   },
+   {
+    "rank": 15,
+    "term": "memory",
+    "association": 0.007227,
+    "domain": "cognition",
+    "subcategory": "episodic memory",
+    "taskLike": true
+   },
+   {
+    "rank": 16,
+    "term": "ifg",
+    "association": 0.006595,
+    "domain": "anatomy-reference",
+    "subcategory": "inferior frontal",
+    "taskLike": false
+   },
+   {
+    "rank": 17,
+    "term": "encoding",
+    "association": 0.006372,
+    "domain": "cognition",
+    "subcategory": "memory encoding",
+    "taskLike": true
+   },
+   {
+    "rank": 18,
+    "term": "retrieval",
+    "association": 0.006258,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 19,
+    "term": "frontal gyrus",
+    "association": 0.006216,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 20,
+    "term": "temporal",
+    "association": 0.005753,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 21,
+    "term": "phonological",
+    "association": 0.005343,
+    "domain": "language",
+    "subcategory": "phonological processing",
+    "taskLike": true
+   },
+   {
+    "rank": 22,
+    "term": "lexical",
+    "association": 0.005116,
+    "domain": "language",
+    "subcategory": "lexical processing",
+    "taskLike": true
+   },
+   {
+    "rank": 23,
+    "term": "ba",
+    "association": 0.004769,
+    "domain": "anatomy-reference",
+    "subcategory": "brodmann area",
+    "taskLike": false
+   },
+   {
+    "rank": 24,
+    "term": "verbs",
+    "association": 0.004407,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 25,
+    "term": "recognition",
+    "association": 0.004278,
+    "domain": "cognition",
+    "subcategory": "recognition",
+    "taskLike": true
+   },
+   {
+    "rank": 26,
+    "term": "verb",
+    "association": 0.003929,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 27,
+    "term": "emotional",
+    "association": 0.003918,
+    "domain": "emotion",
+    "subcategory": "affective processing",
+    "taskLike": true
+   },
+   {
+    "rank": 28,
+    "term": "meaning",
+    "association": 0.003871,
+    "domain": "language",
+    "subcategory": "semantic meaning",
+    "taskLike": true
+   },
+   {
+    "rank": 29,
+    "term": "pairs",
+    "association": 0.003817,
+    "domain": "cognition",
+    "subcategory": "paired associates",
+    "taskLike": true
+   },
+   {
+    "rank": 30,
+    "term": "nouns",
+    "association": 0.00361,
+    "domain": "language",
+    "subcategory": "noun processing",
+    "taskLike": true
+   },
+   {
+    "rank": 31,
+    "term": "orthographic",
+    "association": 0.0036,
+    "domain": "language",
+    "subcategory": "orthographic processing",
+    "taskLike": true
+   },
+   {
+    "rank": 32,
+    "term": "processes",
+    "association": 0.003548,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 33,
+    "term": "greater",
+    "association": 0.003519,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 34,
+    "term": "spoken",
+    "association": 0.003516,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 35,
+    "term": "temporal gyrus",
+    "association": 0.003456,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 36,
+    "term": "pars",
+    "association": 0.00343,
+    "domain": "anatomy-reference",
+    "subcategory": "frontal gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 37,
+    "term": "broca",
+    "association": 0.003388,
+    "domain": "anatomy-reference",
+    "subcategory": "inferior frontal",
+    "taskLike": false
+   },
+   {
+    "rank": 38,
+    "term": "linguistic",
+    "association": 0.003383,
+    "domain": "language",
+    "subcategory": "linguistic processing",
+    "taskLike": true
+   },
+   {
+    "rank": 39,
+    "term": "emotion",
+    "association": 0.003382,
+    "domain": "emotion",
+    "subcategory": "basic emotions",
+    "taskLike": true
+   },
+   {
+    "rank": 40,
+    "term": "adults",
+    "association": 0.003254,
+    "domain": "method-other",
+    "subcategory": "participant group",
+    "taskLike": false
+   },
+   {
+    "rank": 41,
+    "term": "pfc",
+    "association": 0.003246,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 42,
+    "term": "children",
+    "association": 0.002969,
+    "domain": "method-other",
+    "subcategory": "pediatric sample",
+    "taskLike": false
+   },
+   {
+    "rank": 43,
+    "term": "languages",
+    "association": 0.002785,
+    "domain": "language",
+    "subcategory": "multilingual processing",
+    "taskLike": true
+   },
+   {
+    "rank": 44,
+    "term": "middle",
+    "association": 0.002778,
+    "domain": "anatomy-reference",
+    "subcategory": "anatomical location",
+    "taskLike": false
+   },
+   {
+    "rank": 45,
+    "term": "fluency",
+    "association": 0.002726,
+    "domain": "language",
+    "subcategory": "verbal fluency",
+    "taskLike": true
+   },
+   {
+    "rank": 46,
+    "term": "prefrontal",
+    "association": 0.002706,
+    "domain": "anatomy-reference",
+    "subcategory": "prefrontal cortex",
+    "taskLike": false
+   },
+   {
+    "rank": 47,
+    "term": "verbal",
+    "association": 0.002703,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 48,
+    "term": "asd",
+    "association": 0.002703,
+    "domain": "social",
+    "subcategory": "autism spectrum",
+    "taskLike": true
+   },
+   {
+    "rank": 49,
+    "term": "middle temporal",
+    "association": 0.00264,
+    "domain": "anatomy-reference",
+    "subcategory": "middle temporal gyrus",
+    "taskLike": false
+   },
+   {
+    "rank": 50,
+    "term": "engaged",
+    "association": 0.002636,
+    "domain": "method-other",
+    "subcategory": "textual filler",
+    "taskLike": false
+   },
+   {
+    "rank": 51,
+    "term": "speakers",
+    "association": 0.002569,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 52,
+    "term": "social",
+    "association": 0.002567,
+    "domain": "method-other",
+    "subcategory": "",
+    "taskLike": false
+   },
+   {
+    "rank": 53,
+    "term": "demands",
+    "association": 0.002566,
+    "domain": "cognition",
+    "subcategory": "cognitive demands",
+    "taskLike": true
+   },
+   {
+    "rank": 54,
+    "term": "readers",
+    "association": 0.002556,
+    "domain": "language",
+    "subcategory": "reading",
+    "taskLike": false
+   },
+   {
+    "rank": 55,
+    "term": "priming",
+    "association": 0.002432,
+    "domain": "cognition",
+    "subcategory": "priming",
+    "taskLike": true
+   },
+   {
+    "rank": 56,
+    "term": "context",
+    "association": 0.002415,
+    "domain": "cognition",
+    "subcategory": "contextual processing",
+    "taskLike": true
+   },
+   {
+    "rank": 57,
+    "term": "chinese",
+    "association": 0.002404,
+    "domain": "language",
+    "subcategory": "chinese language",
+    "taskLike": true
+   },
+   {
+    "rank": 58,
+    "term": "lateralized",
+    "association": 0.002402,
+    "domain": "anatomy-reference",
+    "subcategory": "hemispheric asymmetry",
+    "taskLike": false
+   },
+   {
+    "rank": 59,
+    "term": "knowledge",
+    "association": 0.002379,
+    "domain": "cognition",
+    "subcategory": "semantic knowledge",
+    "taskLike": true
+   },
+   {
+    "rank": 60,
+    "term": "language comprehension",
+    "association": 0.002378,
+    "domain": "language",
+    "subcategory": "sentence comprehension",
+    "taskLike": true
+   }
+  ]
+ },
+ "keyStudies": [
+  {
+   "title": "Role of left inferior prefrontal cortex in retrieval of semantic knowledge: a reevaluation.",
+   "authors": "Thompson-Schill SL, D'Esposito M, Aguirre GK, Farah MJ",
+   "year": "1997",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": ""
+  },
+  {
+   "title": "Hemispheric specialization in human dorsal frontal cortex and medial temporal lobe for verbal and nonverbal memory encoding.",
+   "authors": "Kelley WM, Miezin FM, McDermott KB, Buckner RL, Raichle ME, Cohen NJ, Ollinger JM, Akbudak E, Conturo TE, Snyder AZ, Petersen SE",
+   "year": "1998",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80474-2"
+  },
+  {
+   "title": "Functional MRI studies of spatial and nonspatial working memory.",
+   "authors": "D'Esposito M, Aguirre GK, Zarahn E, Ballard D, Shin RK, Lease J",
+   "year": "1998",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(98)00004-4"
+  },
+  {
+   "title": "Activation of Heschl's gyrus during auditory hallucinations.",
+   "authors": "Dierks T, Linden DE, Jandl M, Formisano E, Goebel R, Lanfermann H, Singer W",
+   "year": "1999",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80715-1"
+  },
+  {
+   "title": "Attenuated frontal activation in schizophrenia may be task dependent.",
+   "authors": "Curtis VA, Bullmore ET, Morris RG, Brammer MJ, Williams SC, Simmons A, Sharma T, Murray RM, McGuire PK",
+   "year": "1999",
+   "journal": "Schizophrenia research",
+   "doi": "10.1016/S0920-9964(98)00141-8"
+  },
+  {
+   "title": "Common inhibitory mechanism in human inferior prefrontal cortex revealed by event-related functional MRI.",
+   "authors": "Konishi S, Nakajima K, Uchida I, Kikyo H, Kameyama M, Miyashita Y",
+   "year": "1999",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/122.5.981"
+  },
+  {
+   "title": "Anterior cingulate cortex dysfunction in attention-deficit/hyperactivity disorder revealed by fMRI and the Counting Stroop.",
+   "authors": "Bush G, Frazier JA, Rauch SL, Seidman LJ, Whalen PJ, Jenike MA, Rosen BR, Biederman J",
+   "year": "1999",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(99)00083-9"
+  },
+  {
+   "title": "Form and content: dissociating syntax and semantics in sentence comprehension.",
+   "authors": "Dapretto M, Bookheimer SY",
+   "year": "1999",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(00)80855-7"
+  },
+  {
+   "title": "Orienting attention in time: behavioural and neuroanatomical distinction between  exogenous and endogenous shifts.",
+   "authors": "Coull JT, Frith CD, Buchel C, Nobre AC",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(99)00132-3"
+  },
+  {
+   "title": "An event-related functional MRI study of the stroop color word interference task.",
+   "authors": "Leung HC, Skudlarski P, Gatenby JC, Peterson BS, Gore JC",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.6.552"
+  },
+  {
+   "title": "Cerebral regions associated with verbal response initiation, suppression and strategy use.",
+   "authors": "de Zubicaray GI, Zelaya FO, Andrew C, Williams SC, Bullmore ET",
+   "year": "2000",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(00)00026-9"
+  },
+  {
+   "title": "Episodic memory in left temporal lobe epilepsy: a functional MRI study.",
+   "authors": "Dupont S, Van de Moortele PF, Samson S, Hasboun D, Poline JB, Adam C, Lehericy S, Le Bihan D, Samson Y, Baulac M",
+   "year": "2000",
+   "journal": "Brain : a journal of neurology",
+   "doi": "10.1093/brain/123.8.1722"
+  },
+  {
+   "title": "Task-specific repetition priming in left inferior prefrontal cortex.",
+   "authors": "Wagner AD, Koutstaal W, Maril A, Schacter DL, Buckner RL",
+   "year": "2000",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/10.12.1176"
+  },
+  {
+   "title": "Naming of animals and tools: a functional magnetic resonance imaging study of categorical differences in the human brain areas commonly used for naming visually presented objects.",
+   "authors": "Okada T, Tanaka S, Nakai T, Nishizawa S, Inui T, Sadato N, Yonekura Y, Konishi J",
+   "year": "2000",
+   "journal": "Neuroscience letters",
+   "doi": "10.1016/S0304-3940(00)01612-8"
+  },
+  {
+   "title": "Multisensory cortical signal increases and decreases during vestibular galvanic stimulation (fMRI).",
+   "authors": "Bense S, Stephan T, Yousry TA, Brandt T, Dieterich M",
+   "year": "2001",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Audio-visual speech perception in schizophrenia: an fMRI study.",
+   "authors": "Surguladze SA, Calvert GA, Brammer MJ, Campbell R, Bullmore ET, Giampietro V, David AS",
+   "year": "2001",
+   "journal": "Psychiatry research",
+   "doi": "10.1016/S0925-4927(00)00081-0"
+  },
+  {
+   "title": "Neural activity in the human brain relating to uncertainty and arousal during anticipation.",
+   "authors": "Critchley HD, Mathias CJ, Dolan RJ",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00225-2"
+  },
+  {
+   "title": "Functional organization of the lateral premotor cortex: fMRI reveals different regions activated by anticipation of object properties, location and speed.",
+   "authors": "Schubotz RI, von Cramon DY",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00069-0"
+  },
+  {
+   "title": "Neural substrates of facial emotion processing using fMRI.",
+   "authors": "Kesler-West ML, Andersen AH, Smith CD, Avison MJ, Davis CE, Kryscio RJ, Blonder LX",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(00)00073-2"
+  },
+  {
+   "title": "Can medial temporal lobe regions distinguish true from false? An event-related functional MRI study of veridical and illusory recognition memory.",
+   "authors": "Cabeza R, Rao SM, Wagner AD, Mayer AR, Schacter DL",
+   "year": "2001",
+   "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+   "doi": "10.1073/pnas.081082698"
+  },
+  {
+   "title": "The role of coherence and cohesion in text comprehension: an event-related fMRI study.",
+   "authors": "Ferstl EC, von Cramon DY",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00007-6"
+  },
+  {
+   "title": "Recovering meaning: left prefrontal cortex guides controlled semantic retrieval.",
+   "authors": "Wagner AD, Pare-Blagoev EJ, Clark J, Poldrack RA",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00359-2"
+  },
+  {
+   "title": "Neural activity associated with episodic memory for emotional context.",
+   "authors": "Maratos EJ, Dolan RJ, Morris JS, Henson RN, Rugg MD",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00025-2"
+  },
+  {
+   "title": "Brain activation during automatic and controlled processing of semantic relations: a priming experiment using lexical-decision.",
+   "authors": "Rossell SL, Bullmore ET, Williams SC, David AS",
+   "year": "2001",
+   "journal": "Neuropsychologia",
+   "doi": "10.1016/S0028-3932(01)00049-5"
+  },
+  {
+   "title": "Dissociating memory retrieval processes using fMRI: evidence that priming does not support recognition memory.",
+   "authors": "Donaldson DI, Petersen SE, Buckner RL",
+   "year": "2001",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00429-9"
+  },
+  {
+   "title": "Encoding and retrieval related cerebral activation in continuous verbal recognition.",
+   "authors": "Jessen F, Flacke S, Granath DO, Manka C, Scheef L, Papassotiropoulos A, Schild HH, Heun R",
+   "year": "2001",
+   "journal": "Brain research. Cognitive brain research",
+   "doi": "10.1016/S0926-6410(01)00046-5"
+  },
+  {
+   "title": "Effects of domain-specific interference on brain activation associated with verbal working memory task performance.",
+   "authors": "Gruber O",
+   "year": "2001",
+   "journal": "Cerebral cortex (New York, N.Y. : 1991)",
+   "doi": "10.1093/cercor/11.11.1047"
+  },
+  {
+   "title": "Unilateral left prefrontal transcranial magnetic stimulation (TMS) produces intensity-dependent bilateral effects as measured by interleaved BOLD fMRI.",
+   "authors": "Nahas Z, Lomarev M, Roberts DR, Shastri A, Lorberbaum JP, Teneback C, McConnell K, Vincent DJ, Li X, George MS, Bohning DE",
+   "year": "2001",
+   "journal": "Biological psychiatry",
+   "doi": "10.1016/S0006-3223(01)01199-4"
+  },
+  {
+   "title": "Adaptive changes in early and late blind: a fMRI study of Braille reading.",
+   "authors": "Burton H, Snyder AZ, Conturo TE, Akbudak E, Ollinger JM, Raichle ME",
+   "year": "2002",
+   "journal": "Journal of neurophysiology",
+   "doi": ""
+  },
+  {
+   "title": "Immature frontal lobe contributions to cognitive control in children: evidence from fMRI.",
+   "authors": "Bunge SA, Dudukovic NM, Thomason ME, Vaidya CJ, Gabrieli JD",
+   "year": "2002",
+   "journal": "Neuron",
+   "doi": "10.1016/S0896-6273(01)00583-9"
+  }
+ ],
+ "coactivation": [
+  {
+   "region": "ifgop-l",
+   "regionName": "Inferior frontal gyrus, opercular part (ifgop-l)",
+   "coactivations": 1379
+  },
+  {
+   "region": "ifs-l",
+   "regionName": "Inferior frontal sulcus (ifs-l)",
+   "coactivations": 1008
+  },
+  {
+   "region": "ifgor-l",
+   "regionName": "Inferior frontal gyrus, orbital part (ifgor-l)",
+   "coactivations": 939
+  },
+  {
+   "region": "mtg-l",
+   "regionName": "Middle temporal gyrus (mtg-l)",
+   "coactivations": 807
+  },
+  {
+   "region": "sts-l",
+   "regionName": "Superior temporal sulcus (sts-l)",
+   "coactivations": 705
+  },
+  {
+   "region": "pcg-m",
+   "regionName": "Paracingulate gyrus (pcg-m)",
+   "coactivations": 684
+  },
+  {
+   "region": "ips-l",
+   "regionName": "Intraparietal sulcus (ips-l)",
+   "coactivations": 597
+  },
+  {
+   "region": "cg-m",
+   "regionName": "Cingulate gyrus, anterior (cg-m)",
+   "coactivations": 586
+  },
+  {
+   "region": "lf-l",
+   "regionName": "Lateral fissure (lf-l)",
+   "coactivations": 570
+  },
+  {
+   "region": "ba22-l",
+   "regionName": "BA 22 - Wernicke (ba22-l)",
+   "coactivations": 548
+  },
+  {
+   "region": "amg-l",
+   "regionName": "Amygdala (amg-l)",
+   "coactivations": 524
+  },
+  {
+   "region": "th-l",
+   "regionName": "Thalamus (th-l)",
+   "coactivations": 520
+  },
+  {
+   "region": "pte-l",
+   "regionName": "Planum temporale (pte-l)",
+   "coactivations": 469
+  },
+  {
+   "region": "iog-l",
+   "regionName": "Inferior occipital gyrus (iog-l)",
+   "coactivations": 465
+  },
+  {
+   "region": "stg-l",
+   "regionName": "Superior temporal gyrus (stg-l)",
+   "coactivations": 450
+  },
+  {
+   "region": "ec-l",
+   "regionName": "Entorhinal cortex (ec-l)",
+   "coactivations": 448
+  },
+  {
+   "region": "amg-r",
+   "regionName": "Amygdala (amg-r)",
+   "coactivations": 444
+  },
+  {
+   "region": "ba41-l",
+   "regionName": "BA 41/42 - auditory core+belt (ba41-l)",
+   "coactivations": 427
+  },
+  {
+   "region": "un-l",
+   "regionName": "Uncus (un-l)",
+   "coactivations": 402
+  },
+  {
+   "region": "ttg-l",
+   "regionName": "Transverse temporal gyrus (ttg-l)",
+   "coactivations": 400
+  },
+  {
+   "region": "ipocs-l",
+   "regionName": "Postcentral sulcus (ipocs-l)",
+   "coactivations": 373
+  },
+  {
+   "region": "icg-m",
+   "regionName": "Isthmus of cingulate gyrus (icg-m)",
+   "coactivations": 372
+  },
+  {
+   "region": "cos-l",
+   "regionName": "Collateral sulcus (cos-l)",
+   "coactivations": 369
+  },
+  {
+   "region": "3v-m",
+   "regionName": "Third ventricle (3v-m)",
+   "coactivations": 362
+  },
+  {
+   "region": "fug-l",
+   "regionName": "Fusiform gyrus (fug-l)",
+   "coactivations": 360
+  }
+ ],
+ "correlates": [
+  {
+   "instrument": "verb-generation",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "Producing verbs to noun cues \u2014 the canonical frontal-language activation, replicated across imaging generations.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "verb-generation",
+   "role": "assessor",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "fMRI",
+   "observedEffect": "Frontal language activation reads directly under imaging \u2014 the classic presurgical language-mapping contrast.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "semantic-decision",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Deciding meaning (abstract/concrete) engages inferior frontal semantic control.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "lexical-decision",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Frontal decision load in lexical judgment.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "phonemic-fluency",
+   "role": "stimulator",
+   "tier": "primary",
+   "credibility": "highly-credible",
+   "via": "delivery",
+   "observedEffect": "Phonemic fluency is the classic frontal engagement \u2014 lesion and imaging literatures converge.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "sentence-comprehension",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Frontal engagement tracks sentence-level working memory and reanalysis.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "repetition-priming",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Repetition suppression: repeated words elicit REDUCED frontal-language response \u2014 the canonical priming physiology.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "semantic-decision",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "picture-naming",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "picture-naming",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "lexical-decision",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "phonemic-fluency",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "sentence-comprehension",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "rhyming-judgment",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "rhyming-judgment",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "word-listening",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "word-listening",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "repetition-priming",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  },
+  {
+   "instrument": "repetition-priming",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+   "flagged": null,
+   "hosted": null
+  }
+ ],
+ "experiences": [],
+ "correlatesNote": "the graded instrument\u00d7region records of the matrix \u2014 role/tier/credibility are OF RECORD",
+ "candidatesNote": "candidate modulators are Neurosynth-decoded terms \u2014 candidates, never graded instruments"
+}
