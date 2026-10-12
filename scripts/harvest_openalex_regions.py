@@ -45,11 +45,33 @@ def journal(doi, status, source="", file=""):
         _journal.write(json.dumps({"ts": time.time(), "doi": doi, "status": status, "source": source, "file": file}) + "\n")
         _journal.flush()
 
+# anatomical synonyms of record — shared law with the EPMC lane: the Mai
+# name is not always the literature's phrase ("Pituitary gland/infundibulum"
+# searches as "pituitary stalk" and "infundibulum" in the real literature)
+SYNONYMS = {
+    "pituitary gland/infundibulum": ["pituitary stalk", "infundibulum", "pituitary gland"],
+    "vermis of cerebellum": ["cerebellar vermis", "vermis"],
+    "straight gyrus": ["gyrus rectus", "straight gyrus"],
+    "frontomarginal gyrus": ["frontomarginal gyrus", "frontomarginal sulcus"],
+    "olfactory bulb/tract": ["olfactory bulb", "olfactory tract"],
+    "parieto-occipital sulcus": ["parieto-occipital sulcus", "parietooccipital sulcus"],
+    "transverse occipital sulcus": ["transverse occipital sulcus"],
+    "cerebellar tonsil": ["cerebellar tonsil"],
+    "orbitofrontal gyri": ["orbitofrontal cortex", "orbitofrontal gyrus"],
+    "subcallosal gyrus": ["subcallosal gyrus", "paraterminal"],
+    "paraterminal gyrus": ["paraterminal gyrus", "septal nuclei"],
+    "pineal gland": ["pineal gland"],
+}
+
 def region_query(name: str) -> str:
     q = re.sub(r"^BA\s*\d+\s*[-–]?\s*", "", name, flags=re.I)
     q = re.sub(r"\s*\((left|right|mid)\)\s*$", "", q, flags=re.I)
     q = q.replace(",", " ")  # commas separate OpenAlex filter args — a region
                              # name like "Cingulate gyrus, anterior" 400s without this
+    q = q.strip().lower()
+    if q in SYNONYMS:
+        # OpenAlex title.search OR-chains the synonyms
+        return "|".join(SYNONYMS[q])
     return q.strip() or name
 
 def get(url, **kw):

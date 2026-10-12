@@ -23,6 +23,27 @@ REGIONS = ROOT / "packages" / "mindlink" / "regions"
 SEEN = CACHE / "epmc-seen.json"
 FIELD = "ABSTRACT" if "--abstract" in sys.argv else "TITLE"  # second sweep: search abstracts too
 BROAD = "--broad" in sys.argv
+# ADJACENCY: the thin strata's last mile — when the region's own name-space is
+# exhausted, its parent-structure literature carries the region inside it
+# (a cerebellar tonsil paper is inside the cerebellum literature; a
+# parieto-occipital sulcus paper inside the occipital/parietal literature)
+ADJACENCY = {
+    "cerebellar tonsil": "cerebellum",
+    "transverse occipital sulcus": "occipital lobe",
+    "parieto-occipital sulcus": "occipital lobe",
+    "olfactory sulcus": "olfactory",
+    "olfactory bulb/tract": "olfactory",
+    "frontomarginal gyrus": "frontal lobe",
+    "pituitary gland/infundibulum": "pituitary",
+    "inferior temporal sulcus": "temporal lobe",
+    "subcallosal gyrus": "cingulate",
+    "paraterminal gyrus": "septal",
+    "straight gyrus": "orbitofrontal",
+    "ba18/19 visual association": "visual cortex",
+    "superior frontal sulcus": "frontal lobe",
+    "parieto-occipital": "occipital lobe",
+}
+ADJ_MODE = "--adjacency" in sys.argv
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
 TARGET = 100
 WORKERS = 3
@@ -64,7 +85,12 @@ def region_query(name: str) -> str:
     q = re.sub(r"\s*\((left|right|mid)\)\s*$", "", q, flags=re.I)
     q = q.strip().lower()
     synonyms = SYNONYMS.get(q, [q])
-    if "--broad" in sys.argv:
+    if ADJ_MODE:
+        # adjacency: the parent-structure literature, cited inside the
+        # region's dossier as its neighborhood evidence
+        parent = ADJACENCY.get(q, q)
+        return f'{FIELD}:"{parent}"'
+    if BROAD:
         # term-based AND-matching — phrase quotes off, recall up for the
         # thin strata (noisier hits, but every hit still names the region)
         return " OR ".join(" ".join(syn.split()) for syn in synonyms)
@@ -135,7 +161,7 @@ def main():
     if SEEN.exists():
         seen = set(json.loads(SEEN.read_text()))
     manifest = json.loads((ROOT / "corpus" / "regions_manifest.json").read_text())["regions"]
-    cap = int(sys.argv[1]) if len(sys.argv) > 1 else TARGET + 50
+    cap = int(sys.argv[1]) if len(sys.argv) > 1 else TARGET
     thin_only = "--thin-only" in sys.argv
     log(f"EPMC REGION LANE — cap {cap}, field {FIELD}, thin-only {thin_only}, seen {len(seen)}")
     pending = []
