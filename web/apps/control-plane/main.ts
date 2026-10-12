@@ -1173,7 +1173,11 @@ type EmbedSpec = {
     try {
       const candidate = collectDraft();
       if (!candidate) return;
-      const rendered = applyStorefront(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      // the DISCOVERED adapter applies — the raw family engine throws on sites
+      // it declines (see the CRM drawer; the plane already routes this way)
+      const adapter = discoverAdapter(originalHtml);
+      if (!adapter) { status("No adapter claims this site yet.", "error"); return; }
+      const rendered = adapter.apply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
       // relative assets resolve against the SITE, not the console (see crm drawer)
       frame.srcdoc = rendered.replace(/<head>/i, `<head><base href="https://${slug}.nanonetes.com/">`);
       status("Preview updated in memory — not saved.", "ok");
@@ -1434,5 +1438,5 @@ type EmbedSpec = {
     }
   })();
 })();
-import { applyStorefront, type WebnetesStorefront } from "../../../shared/webnetes.ts";
+import { discoverAdapter, type WebnetesStorefront } from "../../../shared/webnetes.ts";
 import { WEBNETES_GALLERY_LAYOUTS, type WebnetesGallery } from "../../../shared/models/webnetes.ts";

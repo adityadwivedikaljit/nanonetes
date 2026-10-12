@@ -42,7 +42,7 @@ import {
   type LeadStage,
 } from "../../../shared/mod.ts";
 import {
-  applyStorefront as wnApply,
+  discoverAdapter,
   type WebnetesStorefront,
   webnetesStorefrontFromRaw,
 } from "../../../shared/webnetes.ts";
@@ -1636,7 +1636,7 @@ function exportSelected(): void {
 // ---- Webnetes site editor (in the CRM drawer) ------------------------------
 type WnDraft = Omit<WebnetesStorefront, "slug">; // the storefront minus the slug (it IS the slug)
 
-function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): void {
+function buildSiteEditor(container: HTMLElement, _lead: LeadRow, slug: string): void {
   const box = el("div", "wnm");
   const head = el("div", "wnm-head");
   head.append(el("span", "wnm-title", "Site content — Webnetes"));
@@ -1667,7 +1667,12 @@ function buildSiteEditor(container: HTMLElement, lead: LeadRow, slug: string): v
     const candidate = collect(); // the FIELDS are the truth — a preview of the
     if (!candidate) return;      // untouched draft would be decorative, not live
     try {
-      const rendered = wnApply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      // the DISCOVERED adapter applies — the raw family engine throws on sites
+      // it declines (bespoke universal-text claims, therapists without the
+      // family's brand-mark span); the plane already routes this way
+      const adapter = discoverAdapter(originalHtml);
+      if (!adapter) { status("No adapter claims this site yet.", true); return; }
+      const rendered = adapter.apply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
       // relative assets (gallery images) must resolve against the SITE, not
       // this page — a srcdoc iframe inherits the editor's origin otherwise
       frame.srcdoc = rendered.replace(/<head>/i, `<head><base href="https://${slug}.nanonetes.com/">`);
