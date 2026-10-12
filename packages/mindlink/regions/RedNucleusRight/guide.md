@@ -28,6 +28,8 @@ Co-activation partners of record: Substantia nigra:1013, Midbrain:989, Red nucle
 
 Holmes tremor's mirror. The red nucleus's dossiers are the atlas's paired study in how a once-dominant motor nucleus becomes a relay with a tremor named after it.
 
+The mirror nucleus's reward and anticipation terms are the nigro-rubral neighbourhood's: the red nucleus sits between the nigra's dopamine forecasts and the aqueduct's defence cascade, and the midbrain-imaging literature cites it from both sides. Its own dedicated literature is the comparative anatomy of a nucleus losing its motor primacy — the transition story is the guide.
+
 ## The Evidence
 
 - Pattern of neuronal activity associated with conscious and unconscious proc (1997)

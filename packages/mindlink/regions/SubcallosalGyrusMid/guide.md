@@ -28,6 +28,8 @@ Co-activation partners of record: BA 25 - subgenual cingulate:921, Amygdala:445,
 
 Treatment-resistant depression's hyperactivity; DBS's remissions. The subcallosal dossier is the atlas's psychiatric-surgery page — small (91 studies), and among the most consequential.
 
+The 91-study dossier is small for its consequence — the subcallosal zone earned its DBS chapter through a decade of Mayberg's targeting work, and its decoded reward-anticipation terms mark the ventral striatum's reach into the mood wall. Its 90-paper neighbour (paraterminal) shares the row: the medial reward-mood line is thin, dense and surgical.
+
 ## The Evidence
 
 - Fast reaction to different sensory modalities activates common fields in th (2000)

@@ -28,6 +28,8 @@ Co-activation partners of record: Red nucleus:1045, Midbrain:1009, Superior coll
 
 The mirror Parkinson's story; the right nigra's asymmetries (motor vs. motivational dopamine) remain an active question, recorded as such.
 
+The right plate's asymmetry question is also a technique question: neuromelanin-sensitive MRI images the nigra's dopamine content directly, and the right-versus-left motor-motivational split is being re-measured with it. The 186-paper dossier (36 more than the left's) tracks the asymmetric-degeneration studies in Parkinson's — the side that dominates symptoms first.
+
 ## The Evidence
 
 - Pattern of neuronal activity associated with conscious and unconscious proc (1997)
