@@ -28,6 +28,8 @@ Co-activation partners of record: Postcentral gyrus:1283, Intraparietal sulcus:1
 
 The sulcus's weight is the presurgical map: S1's posterior boundary, the line whose crossing changes the deficit from sensory to associative.
 
+The sulcus's U-fibre depth is the somatosensory association wiring: S1-to-area-5 and S1-to-area-40 short arcs that let touch become knowledge of shape and position. Its adjacency papers live in the S1, IPS and premotor literatures at once — the groove is cited from every side.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)

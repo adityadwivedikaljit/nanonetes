@@ -28,6 +28,8 @@ Co-activation partners of record: Supplementary motor area:562, Central sulcus:5
 
 Contralateral lower-face weakness; the right-hemisphere prosody literature marks the affective-speech consequence — flat melody with intact words.
 
+The right gyrus's orofacial sector carries the prosody story: right-hemisphere motor melodies for speech's rhythm and emotional facial expression, dissociated from the left's articulation. Its decoded profile's production term marks the dual role — articulation left, melody right — recorded in the hemispheric asymmetry literature.
+
 ## The Evidence
 
 - Pattern of neuronal activity associated with conscious and unconscious proc (1997)

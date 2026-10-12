@@ -28,6 +28,8 @@ Co-activation partners of record: Claustrum:1247, Globus pallidus, external segm
 
 The mirror motor story: bradykinesia, dystonia, habit circuits. The right putamen's asymmetries in the dopamine literature remain an open question, recorded as such.
 
+The mirror egg's habit literature adds a twist: the right putamen's dopamine signal tracks reward prediction in some paradigms the left's does not — asymmetries in striatal lateralization remain an active question, recorded here as an open one. Its 150-paper dossier matches its twin's depth.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)
