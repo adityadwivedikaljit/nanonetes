@@ -28,6 +28,8 @@ Co-activation partners of record: Intraparietal sulcus:527, Lateral fissure:525,
 
 Conduction aphasia (phonological storage broken along the arcuate fascicle), apraxia for learned skilled action, and the right twin's neglect — the SMG's three failure chapters, each a classic.
 
+The decoded profile's stop and inhibition terms are the SMG's own phonological-articulatory role read in suppression language — the region participates in stopping and rerouting speech plans, which is why the attention paradigms (oddball, ANT, Stroop) grade as stimulators here: the SMG's inferior-parietal position makes it a waystation where parietal spatial computation meets frontal verbal control.
+
 ## The Evidence
 
 - Multiple nonprimary motor areas in the human cortex. (1997)
