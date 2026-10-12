@@ -28,6 +28,8 @@ Co-activation partners of record: Hippocampus:1665, Parahippocampal gyrus:1341, 
 
 The fissure's clinical weight is positional: the surgical plane along which memory resections are planned — and the boundary whose violation the hippocampus' own dossier details.
 
+The fissure's decoded profile is the memory system's self-portrait because everything beside the groove is memory tissue: the dentate's granule cells below, the CA fields' pyramids above, the entorhinal perforant path crossing at right angles. Developmentally the fissure is where the archicortex invaginated — the hippocampus is a fold of cortex rolled inward, and the groove is the fold's outer seam.
+
 ## The Evidence
 
 - Activation of Heschl's gyrus during auditory hallucinations. (1999) — `10.1016/S0896-6273(00)80715-1`

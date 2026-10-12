@@ -28,6 +28,8 @@ Co-activation partners of record: Putamen:1111, Globus pallidus, external segmen
 
 Chorea again — hemiballismus's wilder cousin when the subthalamic nucleus itself fails on this side. The brake metaphor is the clinic's: lift it and movement escapes.
 
+The right pallidum's reward term earns its place: the ventral pallidum's extension into motivational circuitry makes this plate a junction between movement braking and wanting — the same GABAergic loop, gated one level up. Its 134 studies track the stereotaxy literature too: the pallidum is a deep-brain-stimulation target, and the right plate's coordinates are charted in the movement-disorder atlases.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)
