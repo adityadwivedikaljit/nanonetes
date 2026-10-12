@@ -28,6 +28,8 @@ Co-activation partners of record: Dentate nucleus:153, Thalamus:140, Postcentral
 
 Dentate dystonia, dysmetria, and the stroke-side lesion picture. The purse opens medially; the clinical deficits pour out of the same hilum.
 
+The right dentate's stroke vocabulary marks its vascular lesson: the deep nuclei's supply is a distal territory of the superior cerebellar artery, and the purse-shaped nucleus sits at the far end of it — an infarct here is a timing engine's silence, clinically a hand that cannot complete what it started.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)

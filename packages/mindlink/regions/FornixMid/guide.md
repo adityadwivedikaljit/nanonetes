@@ -28,6 +28,8 @@ Co-activation partners of record: Third ventricle:1585, Thalamus:1103, Thalamus:
 
 Anterograde amnesia from colloid cysts and foramen-of-Monro lesions — the fornix transection literature is memory surgery's clearest lesson: cut the cable, lose the recording.
 
+The decoded profile's anticipation term is the fornix's own physiology read backwards: the cable carries the hippocampal prediction forward to the mammillary-thalamic relay, so every anticipated reward the thalamus scores passed through this arch first. Surgical studies of fornix-sparing approaches to third-ventricular tumors are the modern literature this cable earns.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)

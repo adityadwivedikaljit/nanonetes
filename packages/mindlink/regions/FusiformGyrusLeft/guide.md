@@ -28,6 +28,8 @@ Co-activation partners of record: Collateral sulcus:711, Entorhinal cortex:519, 
 
 Alexia without agraphia and visual object agnosia — the record's dissociations, where writing survives reading's loss. The face-expertise literature completes the picture: prosopagnosia's seat is this region's right-hemisphere twin.
 
+The adjacency harvest gave this dossier its breadth: fusiform papers live inside the occipitotemporal, face, word and memory literatures at once — a transition cortex cited from every side. Its left-hemisphere word-form specialization (the VWFA) versus the right's face expertise is the textbook hemispheric division, and both live in this one gyrus.
+
 ## The Evidence
 
 - Functional-anatomic correlates of object priming in humans revealed by rapi (1998) — `10.1016/S0896-6273(00)80456-0`
