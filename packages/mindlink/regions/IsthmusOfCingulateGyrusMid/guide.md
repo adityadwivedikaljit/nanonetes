@@ -28,6 +28,8 @@ Co-activation partners of record: Cingulate gyrus, anterior:456, Paracingulate g
 
 The isthmus's clinical weight is Papez's: its interruption (vascular, surgical) severs the cingulate-memory return path — the consolidation dialogue's quietest casualty.
 
+Its 140-paper dossier is among the atlas's thinner medial-wall records — the isthmus is usually cited as a waypoint, not a subject. The cingulum bundle's fibres pass through it on the way from cingulate to parahippocampal cortex, which is why its decoded profile reads like the default-mode medial wall's self-portrait written in waypoint terms.
+
 ## The Evidence
 
 - Attenuated frontal activation in schizophrenia may be task dependent. (1999) — `10.1016/S0920-9964(98)00141-8`

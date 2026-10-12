@@ -28,6 +28,8 @@ Co-activation partners of record: Cerebral aqueduct:1150, Superior colliculus:97
 
 Vertical gaze palsy (Parinaud), Parkinson's nigral degeneration, the Weber and Benedikt syndromes — the pivot's failures are every system it hosts. One centimetre, one atlas chapter.
 
+The graded pain-induction record sits beside the decoded fear and threat terms because the midbrain hosts the defensive cascade: PAG output to the PAG-hypothalamus-amygdala axis, dopamine's nigral forecasts, and the startle circuitry's tectal gates. One centimetre of brainstem carries the brain's alarm, reward and gaze pivots — the atlas's densest multi-system page.
+
 ## The Evidence
 
 - Pattern of neuronal activity associated with conscious and unconscious proc (1997)
