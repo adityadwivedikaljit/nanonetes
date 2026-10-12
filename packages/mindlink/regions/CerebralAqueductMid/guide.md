@@ -28,6 +28,8 @@ Co-activation partners of record: Midbrain:1050, Superior colliculus:797, Red nu
 
 Aqueductal stenosis: the dam and its drowned ventricles. The PAG's pain-modulation failure-modes (and the periaqueductal stimulation surgeries that exploit it) belong to this channel's walls.
 
+Its decoded profile reads like a midbrain census because the aqueduct's walls are the midbrain's grey: every pain, fear and threat paper in its dossier is periaqueductal grey literature wearing the aqueduct's address.
+
 ## The Evidence
 
 - Anatomy of motor learning. I. Frontal cortex and attention to action. (1997)
