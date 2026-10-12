@@ -153,7 +153,12 @@
   overflow: visible;
 }
 .crm-table thead th[data-sort] { cursor: pointer; }
-.crm-table thead th[data-sort]:hover { color: var(--ink); }
+.crm-table thead th[data-sort]:hover,
+.crm-table thead th:hover,
+.crm-table thead th.on,
+.crm-table thead th.on:hover { color: var(--ink); }
+/* the light-theme law: header text is var(--ink)/var(--soft) in EVERY state —
+   a white-on-white hover is impossible when no rule may set raw whites */
 .crm-table thead th .dir { font-size: 9px; margin-left: 3px; }
 
 /* resize handle — the file-manager feel: grab the edge of any header */
@@ -199,7 +204,7 @@ th.drop-after { box-shadow: inset -2.5px 0 0 var(--stim-blue); }
   border-radius: 2px;
   background: color-mix(in srgb, var(--stim-blue) 6%, var(--paper));
 }
-.crm-table tbody td.is-cursor .cellwrap, .crm-table tbody td.is-cursor .chip { color: var(--ink); }
+.crm-table tbody td.is-cursor .cellwrap { color: var(--ink); } /* chips keep their semantic colors even under the cursor */
 .crm-table tbody td.is-editing { box-shadow: inset 0 0 0 2px var(--stim-blue); background: var(--paper) !important; }
 
 /* sticky lead column — the anchor everything scrolls around */
@@ -245,29 +250,21 @@ td.col-lead.is-cursor .lead-name, td.col-lead.is-cursor .lead-biz { padding-left
 
 /* ---------- chips ---------- */
 
+.chip.is-lost { text-decoration: line-through; text-decoration-thickness: 1px; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
   border-radius: 999px; padding: 3px 10px;
   border: 1px solid transparent; cursor: pointer;
-  color: var(--ink); background: var(--hover);
+  color: var(--chip-c, var(--ink));
+  background: color-mix(in srgb, var(--chip-c, var(--hover)) 12%, transparent);
+  border-color: color-mix(in srgb, var(--chip-c, var(--rule)) 35%, transparent);
   white-space: nowrap;
 }
 .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .chip:hover { box-shadow: 0 0 0 1.5px currentColor; }
 
-.chip-stage-new { color: var(--soft); border-color: var(--rule); background: transparent; }
-.chip-stage-contacted { color: var(--stim-blue); background: color-mix(in srgb, var(--stim-blue) 12%, transparent); }
-.chip-stage-warm { color: color-mix(in srgb, var(--stim-yellow) 72%, var(--ink)); background: color-mix(in srgb, var(--stim-yellow) 20%, transparent); }
-.chip-stage-negotiating { color: #9A5B10; background: color-mix(in srgb, #B45309 16%, transparent); }
-.chip-stage-built { color: var(--stim-green); background: color-mix(in srgb, var(--stim-green) 12%, transparent); }
-.chip-stage-paying { color: var(--paper); background: var(--stim-green); }
-.chip-stage-paying .dot { background: var(--paper); }
-.chip-stage-lost { color: var(--stim-red); background: color-mix(in srgb, var(--stim-red) 10%, transparent); text-decoration: line-through; text-decoration-thickness: 1px; }
 
-.chip-pri-high { color: var(--stim-red); background: color-mix(in srgb, var(--stim-red) 10%, transparent); }
-.chip-pri-normal { color: var(--soft); border-color: var(--rule); background: transparent; }
-.chip-pri-low { color: var(--mark); border-color: color-mix(in srgb, var(--rule) 60%, transparent); background: transparent; }
 
 .chip-fu { font-family: var(--mono); font-size: 11.5px; font-weight: 500; }
 .chip-fu.overdue { color: var(--stim-red); background: color-mix(in srgb, var(--stim-red) 12%, transparent); }
@@ -756,3 +753,29 @@ td.col-location { white-space: nowrap; }
 
 .nn-edit { background: none; border: 0; color: var(--ink); opacity: .5; cursor: pointer; padding: 2px; vertical-align: middle; }
 .nn-edit:hover { opacity: 1; }
+
+/* the color law: stage chips = cool family only; priority chips = warm family only */
+
+/* chips read --chip-c (set inline from the vocabulary) — custom values style themselves */
+
+/* the column menu (header caret) + the values editor */
+.thcaret { background: none; border: 0; color: var(--soft); cursor: pointer; padding: 0 2px; font-size: 10px; opacity: 0; vertical-align: middle; }
+.crm-table thead th:hover .thcaret { opacity: .8; }
+.thcaret:hover { opacity: 1 !important; color: var(--ink); }
+.col-menu { position: fixed; z-index: 300; min-width: 220px; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.18); padding: 6px; display: flex; flex-direction: column; }
+.col-menu-item { background: none; border: 0; color: var(--ink); text-align: left; font-size: 13px; padding: 7px 10px; border-radius: 7px; cursor: pointer; }
+.col-menu-item:hover { background: var(--hover); }
+.col-menu-sep { height: 1px; background: var(--rule); margin: 4px 6px; }
+.vocab-editor { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(560px, 92vw); border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); padding: 18px 20px; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+.vocab-editor::backdrop { background: rgba(0,0,0,.45); }
+.vocab-editor h3 { margin: 0 0 4px; font-size: 16px; }
+.vocab-note { font-size: 12.5px; color: var(--soft); margin: 0 0 12px; }
+.vocab-rows { display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow: auto; }
+.vocab-row { display: grid; grid-template-columns: minmax(0,1fr) 44px 32px 32px 32px; gap: 6px; align-items: center; }
+.vocab-row input[type="text"] { padding: 6px 8px; border: 1px solid var(--rule); border-radius: 7px; background: transparent; color: var(--ink); min-width: 0; }
+.vocab-row input[type="color"] { width: 44px; height: 30px; border: 1px solid var(--rule); border-radius: 7px; background: transparent; padding: 1px; }
+.vocab-move, .vocab-rm, .vocab-add { background: none; border: 1px solid var(--rule); border-radius: 7px; color: var(--ink); cursor: pointer; padding: 5px 8px; }
+.vocab-add { margin: 8px 0 12px; }
+.vocab-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.vocab-cancel { background: none; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); padding: 7px 14px; cursor: pointer; }
+.vocab-save { background: var(--ink); border: 1px solid var(--ink); border-radius: 8px; color: var(--paper); padding: 7px 16px; cursor: pointer; }

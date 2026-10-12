@@ -805,7 +805,7 @@ router.del("/api/admin/test-bots", async (ctx) => {
 // first CRM's KV overlays (priority/state/remarks/phone) still merge, mapped
 // forward onto the new fields.
 const CRM_EDIT_PREFIX = "crm-edit:";
-const CRM_STAGES = ["new", "contacted", "warm", "negotiating", "built", "paying", "lost"];
+const CRM_STAGES = ["new", "contacted", "queued", "negotiating", "built", "paying", "lost"];
 
 type LeadPatch = {
   name?: string; business?: string; profession?: string; city?: string; rating?: string;
@@ -842,7 +842,7 @@ const CrmEditSchema = object({
 function crmLegacyStage(s: unknown): string {
   const v = String(s || "").toLowerCase();
   if (/built/.test(v)) return "built";
-  if (/warm/.test(v)) return "warm";
+  if (/queued/.test(v)) return "queued";
   if (/pitch|contact/.test(v)) return "contacted";
   if (/pay/.test(v)) return "paying";
   if (/lost|dead/.test(v)) return "lost";
@@ -900,7 +900,7 @@ async function crmMerged(env: Env): Promise<{
   const leads = [...byId.values(), ...custom];
   // the tested contract: pipeline stage rank, then priority rank, then name —
   // independent of the data file's row order (phantom demotions shifted ranks)
-  const stageRank: Record<string, number> = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 };
+  const stageRank: Record<string, number> = { paying: 0, built: 1, negotiating: 2, queued: 3, contacted: 4, new: 5, lost: 6 };
   const priRank: Record<string, number> = { high: 0, normal: 1, low: 2 };
   leads.sort((a, b) =>
     ((stageRank[a.stage] ?? 9) - (stageRank[b.stage] ?? 9)) ||
@@ -1111,6 +1111,46 @@ router.get("/api/admin/webnetes/:slug", async (ctx) => {
   // route through the DISCOVERED adapter: bespoke sites are claimed by the
   // universal-text walk — the raw anushka extractor would throw on them
   return Response.json({ slug, content: adapter.extract(html, slug), html });
+});
+
+// ---- CRM vocabulary as data (0007): the column-header value editor writes
+// here; every surface renders from this table over built-in defaults. ----
+router.get("/api/admin/crm/vocab", async (ctx) => {
+  const { bearer } = auth(ctx);
+  if (!bearer) throw unauthorized("Admin routes require a fresh Bearer ID token.");
+  if (bearer.claims.admin !== true) throw forbidden("Admin claim required.");
+  const rows = await ctx.env.DB.prepare("SELECT kind, id, label, color, rank FROM crm_vocab ORDER BY kind, rank, id").all();
+  const vocab: Record<string, { id: string; label: string; color: string; rank: number }[]> = { stage: [], priority: [] };
+  for (const r of (rows.results ?? []) as { kind: string; id: string; label: string; color: string; rank: number }[]) {
+    (vocab[r.kind] ??= []).push({ id: r.id, label: r.label, color: r.color, rank: r.rank });
+  }
+  return Response.json({ vocab });
+});
+
+router.put("/api/admin/crm/vocab", async (ctx) => {
+  const { bearer } = auth(ctx);
+  if (!bearer) throw unauthorized("Admin routes require a fresh Bearer ID token.");
+  if (bearer.claims.admin !== true) throw forbidden("Admin claim required.");
+  const body = await ctx.req.json().catch(() => null) as { kind?: string; values?: { id: string; label: string; color?: string; rank?: number }[] } | null;
+  const kind = body?.kind;
+  if (kind !== "stage" && kind !== "priority") throw badRequest("kind must be 'stage' or 'priority'.");
+  const values = Array.isArray(body?.values) ? body!.values! : [];
+  if (values.length === 0 || values.length > 24) throw badRequest("1–24 values per kind.");
+  const seen = new Set<string>();
+  const clean = values.map((v, i) => {
+    const id = String(v.id ?? "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/^-+|-+$/g, "");
+    const label = String(v.label ?? "").trim();
+    if (!id || !label) throw badRequest(`values[${i}]: id and label are required.`);
+    if (seen.has(id)) throw badRequest(`values[${i}]: duplicate id "${id}".`);
+    seen.add(id);
+    return { kind, id: id.slice(0, 40), label: label.slice(0, 40), color: String(v.color ?? "").slice(0, 32), rank: Number.isFinite(v.rank) ? Math.round(v.rank!) : i };
+  });
+  const stmts = [
+    ctx.env.DB.prepare("DELETE FROM crm_vocab WHERE kind = ?1").bind(kind),
+    ...clean.map((v) => ctx.env.DB.prepare("INSERT INTO crm_vocab (kind, id, label, color, rank) VALUES (?1, ?2, ?3, ?4, ?5)").bind(kind, v.id, v.label, v.color, v.rank)),
+  ];
+  await ctx.env.DB.batch(stmts);
+  return Response.json({ ok: true, kind, count: clean.length });
 });
 
 // ---- admin (LIVE token claim, never the session, never the email) ----

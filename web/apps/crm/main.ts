@@ -67,32 +67,79 @@ const PAGE = 200;
 // Local kanban DISPLAY order (new → lost). Ids are compile-checked against
 // the shared LeadStage union; the shared LEAD_STAGES tuple is rank-ordered
 // (paying first), NOT display order, so the display list stays local.
-const STAGES = [
+// COLOR LAW (2026-10-10): stages own the COOL family — one hue, slate→green,
+// deepening as the sale matures; lost is gray (dead, not urgent). Priorities
+// own the WARM family — red/amber/gray urgency only. The families never share
+// a hue, so a stage chip can never be mistaken for a priority chip.
+// BUILT-INS stay compile-checked against the shared union; the RUNTIME lists
+// are data (D1 crm_vocab, edited from the column header) merged over these.
+const BUILTIN_STAGES = [
   { id: "new",         label: "New",         sw: "var(--soft)" },
-  { id: "contacted",   label: "Contacted",   sw: "var(--stim-blue)" },
-  { id: "warm",        label: "Warm",        sw: "var(--stim-yellow)" },
-  { id: "negotiating", label: "Negotiating", sw: "#B45309" },
+  { id: "queued",      label: "Queued",      sw: "var(--stim-blue)" },
+  { id: "contacted",   label: "Contacted",   sw: "#0E7490" },
+  { id: "negotiating", label: "Negotiating", sw: "#0F766E" },
   { id: "built",       label: "Site built",  sw: "var(--stim-green)" },
-  { id: "paying",      label: "Paying",      sw: "var(--stim-green)" },
-  { id: "lost",        label: "Lost",        sw: "var(--stim-red)" },
+  { id: "paying",      label: "Paying",      sw: "#166534" },
+  { id: "lost",        label: "Lost",        sw: "var(--mark)" },
 ] as const satisfies ReadonlyArray<{ id: LeadStage; label: string; sw: string }>;
 
-type StageMeta = { readonly id: LeadStage; readonly label: string; readonly sw: string };
-const STAGE_BY_ID: Readonly<Record<string, StageMeta>> = Object.fromEntries(
+type VocabValue = { id: string; label: string; sw: string };
+let STAGES: VocabValue[] = [...BUILTIN_STAGES];
+
+type StageMeta = { readonly id: string; readonly label: string; readonly sw: string };
+let STAGE_BY_ID: Readonly<Record<string, StageMeta>> = Object.fromEntries(
   STAGES.map((s) => [s.id, s] as const),
 );
 
 // Shared union for the priority vocabulary; local display consts keep the
 // labels/sort order the UI renders.
-const PRIORITIES = [
+const BUILTIN_PRIORITIES = [
   { id: "high", label: "High", sw: "var(--stim-red)" },
-  { id: "normal", label: "Normal", sw: "var(--rule)" },
+  { id: "normal", label: "Normal", sw: "#B45309" },
   { id: "low", label: "Low", sw: "var(--mark)" },
 ] as const satisfies ReadonlyArray<{ id: LeadPriority; label: string; sw: string }>;
+let PRIORITIES: VocabValue[] = [...BUILTIN_PRIORITIES];
+let PRIORITIES_BY_ID: Readonly<Record<string, VocabValue>> = Object.fromEntries(PRIORITIES.map((p) => [p.id, p] as const));
+
+// apply the fetched vocabulary over the built-ins: same id → override label +
+// color; new ids → appended (rank-ordered). Then rebuild the lookup maps and
+// repaint — every surface (chips, kanban, dropdowns, filters) reads these.
+function applyVocab(vocab: { stage?: VocabValue[]; priority?: VocabValue[] }): void {
+  const merge = (base: VocabValue[], over?: VocabValue[]): VocabValue[] => {
+    if (!over || !over.length) return base;
+    const merged = base.map((b) => {
+      const o = over.find((x) => x.id === b.id);
+      return o ? { id: b.id, label: o.label || b.label, sw: o.sw || b.sw } : b;
+    });
+    for (const o of [...over].sort((a, b) => (a.sw === b.sw ? 0 : 0))) if (!merged.some((m) => m.id === o.id)) merged.push(o);
+    return merged;
+  };
+  STAGES = merge([...BUILTIN_STAGES], vocab.stage);
+  PRIORITIES = merge([...BUILTIN_PRIORITIES], vocab.priority);
+  STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s] as const));
+  PRIORITIES_BY_ID = Object.fromEntries(PRIORITIES.map((p) => [p.id, p] as const));
+  PRI_RANK = Object.fromEntries(PRIORITIES.map((p, i) => [p.id, i] as const));
+  renderAll();
+}
+
+async function loadVocab(): Promise<void> {
+  if (TEST_MODE) return;
+  try {
+    const r = await fetch(HOST + "/api/admin/crm/vocab", { credentials: "include" });
+    if (!r.ok) return; // built-ins carry the day when the vocab is unreachable
+    const j = (await r.json()) as { vocab?: { stage?: { id: string; label: string; color: string }[]; priority?: { id: string; label: string; color: string }[] } };
+    const stage = (j.vocab?.stage || []).map((v) => ({ id: v.id, label: v.label, sw: v.color || "var(--soft)" }));
+    const priority = (j.vocab?.priority || []).map((v) => ({ id: v.id, label: v.label, sw: v.color || "var(--soft)" }));
+    const next: { stage?: VocabValue[]; priority?: VocabValue[] } = {};
+    if (stage.length) next.stage = stage;
+    if (priority.length) next.priority = priority;
+    if (next.stage || next.priority) applyVocab(next);
+  } catch { /* built-ins carry the day */ }
+}
 
 // The old local STAGE_RANK was { new:0 … lost:6 } in display order. The shared
 // LEAD_STAGE_RANK numbers differ but induce the IDENTICAL total order
-// (paying < built < negotiating < warm < contacted < new < lost; lost last),
+// (paying < built < negotiating < queued < contacted < new < lost; lost last),
 // which is all the sort comparators observe. Unknown/missing stages keep the
 // original `?? 9` fallback.
 const stageRank = (s: string | undefined): number =>
@@ -100,8 +147,8 @@ const stageRank = (s: string | undefined): number =>
 
 // Same mapping as the original literal { high:0, normal:1, low:2 } — derived
 // from the shared union order so there is one source per fact.
-const PRI_RANK: Readonly<Record<string, number>> = Object.fromEntries(
-  LEAD_PRIORITIES.map((p, i) => [p, i] as const),
+let PRI_RANK: Readonly<Record<string, number>> = Object.fromEntries(
+  PRIORITIES.map((p, i) => [p.id, i] as const),
 );
 
 // ---- icons (inline, zero dependencies) ------------------------------------
@@ -245,6 +292,7 @@ const state = {
   view: "table" as "table" | "pipeline",
   shown: PAGE,
   f: { q: "", stage: "", priority: "", city: "", due: false },
+  valueFilters: {} as Record<string, string[]>,
   sort: { key: "", dir: 1 },
   selected: "",              // drawer lead id
   admin: false,
@@ -511,6 +559,7 @@ async function load(): Promise<void> {
   if (res.status === 403) { say("The server refused: this session is not an administrator."); return; }
   if (!res.ok) { say("The API returned " + res.status + "."); return; }
   const data = (await res.json()) as { leads?: unknown[] };
+  await loadVocab(); // the vocabulary colors/labels before the table paints
   hydrate(data.leads || []);
   show();
   store(CACHE_KEY, { ts: Date.now(), leads: data.leads || [] });
@@ -539,6 +588,10 @@ function visibleLeads(): LeadRow[] {
   const f = state.f;
   const q = f.q.toLowerCase();
   let rows = [...state.leads.values()];
+  for (const [colId, allowed] of Object.entries(state.valueFilters)) {
+    if (!allowed.length) continue;
+    rows = rows.filter((l) => allowed.includes(String((l as unknown as Record<string, unknown>)[colId] ?? "")));
+  }
   if (f.stage) rows = rows.filter((l) => l.stage === f.stage);
   if (f.priority) rows = rows.filter((l) => (l.priority || "normal") === f.priority);
   if (f.city) rows = rows.filter((l) => (l.city || "") === f.city);
@@ -591,7 +644,7 @@ function renderAll(): void {
 function renderStats(): void {
   const rows = [...state.leads.values()];
   const due = rows.filter((l) => isDue(l) && l.stage !== "paying" && l.stage !== "lost").length;
-  const pipeVal = rows.filter((l) => ["new", "contacted", "warm", "negotiating"].includes(l.stage ?? ""))
+  const pipeVal = rows.filter((l) => ["new", "contacted", "queued", "negotiating"].includes(l.stage ?? ""))
     .reduce((s, l) => s + (+l.value! || 0), 0);
   const built = rows.filter((l) => l.stage === "built").length;
   const paying = rows.filter((l) => l.stage === "paying");
@@ -745,21 +798,146 @@ function faviconFor(lead: LeadRow): Node | null {
   return img;
 }
 
+// ---- the column menu (the CEO, 2026-10-10: sort / hide / filter / manage
+// values right within the column header) -------------------------------
+function columnMenu(anchor: HTMLElement, col: ColDef): void {
+  document.querySelector(".col-menu")?.remove();
+  const menu = el("div", "col-menu");
+  const categorical = col.type === "select";
+  const item = (label: string, fn: () => void): HTMLButtonElement => {
+    const b = el("button", "col-menu-item", label);
+    b.type = "button";
+    b.addEventListener("click", () => { menu.remove(); fn(); });
+    return b;
+  };
+  const key = col.field || col.id;
+  const active = state.sort.key === key;
+  menu.append(
+    item((active ? "Re-sort" : "Sort") + " ↑ ascending", () => { state.sort = { key, dir: 1 }; state.shown = PAGE; renderTable(); }),
+    item((active ? "Re-sort" : "Sort") + " ↓ descending", () => { state.sort = { key, dir: -1 }; state.shown = PAGE; renderTable(); }),
+    item("Hide column", () => { setHidden(col.id, true); renderTable(); }),
+  );
+  const values = [...new Set([...state.leads.values()].map((l) => String((l as unknown as Record<string, unknown>)[key] ?? "")))].filter(Boolean).sort();
+  if (categorical && values.length) {
+    menu.append(el("div", "col-menu-sep"));
+    const allowed = state.valueFilters[col.id];
+    const all = el("button", "col-menu-item col-menu-all", allowed?.length ? "● Show all values" : "○ Show all values");
+    all.type = "button";
+    all.addEventListener("click", () => { delete state.valueFilters[col.id]; menu.remove(); renderTable(); });
+    menu.append(all);
+    const counts: Record<string, number> = {};
+    for (const l of state.leads.values()) {
+      const v = String((l as unknown as Record<string, unknown>)[key] ?? "");
+      counts[v] = (counts[v] || 0) + 1;
+    }
+    for (const v of values) {
+      const label = col.id === "stage" ? STAGE_BY_ID[v]?.label ?? v : col.id === "priority" ? PRIORITIES_BY_ID[v]?.label ?? v : v;
+      const on = allowed?.includes(v);
+      const b = el("button", "col-menu-item col-menu-value" + (on ? " on" : ""), (on ? "● " : "○ ") + label + "  ·  " + (counts[v] || 0));
+      b.type = "button";
+      b.addEventListener("click", () => {
+        const cur = state.valueFilters[col.id] || [];
+        const next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v];
+        if (next.length) state.valueFilters[col.id] = next;
+        else delete state.valueFilters[col.id];
+        menu.remove(); state.shown = PAGE; renderTable();
+      });
+      menu.append(b);
+    }
+    if (col.id === "stage" || col.id === "priority") {
+      menu.append(el("div", "col-menu-sep"));
+      menu.append(item("Manage values…", () => valuesEditor(col.id === "stage" ? "stage" : "priority")));
+    }
+  }
+  document.body.appendChild(menu);
+  const r = anchor.getBoundingClientRect();
+  menu.style.top = r.bottom + 4 + "px";
+  menu.style.left = Math.min(r.left, window.innerWidth - 240) + "px";
+  const close = (ev: Event): void => { if (!menu.contains(ev.target as Node)) { menu.remove(); document.removeEventListener("click", close, true); } };
+  setTimeout(() => document.addEventListener("click", close, true), 0);
+}
+
+// ---- the values editor: rename · recolor · add · remove · reorder ----------
+function valuesEditor(kind: "stage" | "priority"): void {
+  const current = kind === "stage" ? [...STAGES] : [...PRIORITIES];
+  const dlg = document.createElement("dialog");
+  dlg.className = "vocab-editor";
+  dlg.innerHTML = `<h3>Manage ${kind} values</h3><p class="vocab-note">Renaming or recoloring applies everywhere the moment you save. Removing a value keeps its leads — they fall back to the first value.</p>`;
+  const rowsBox = el("div", "vocab-rows");
+  const renderRows = (): void => {
+    rowsBox.replaceChildren();
+    current.forEach((v, i) => {
+      const row = el("div", "vocab-row");
+      const lab = el("input") as HTMLInputElement;
+      lab.type = "text"; lab.value = v.label; lab.placeholder = "Label";
+      lab.addEventListener("input", () => { current[i] = { ...current[i]!, label: lab.value }; });
+      const color = el("input") as HTMLInputElement;
+      color.type = "color"; color.value = /^#([0-9a-f]{6})$/i.test(v.sw) ? v.sw : "#64748B";
+      color.addEventListener("input", () => { current[i] = { ...current[i]!, sw: color.value }; });
+      const up = el("button", "vocab-move", "↑"); up.type = "button";
+      up.addEventListener("click", () => { if (i > 0) { [current[i - 1], current[i]] = [current[i]!, current[i - 1]!]; renderRows(); } });
+      const down = el("button", "vocab-move", "↓"); down.type = "button";
+      down.addEventListener("click", () => { if (i < current.length - 1) { [current[i], current[i + 1]] = [current[i + 1]!, current[i]!]; renderRows(); } });
+      const rm = el("button", "vocab-rm", "✕"); rm.type = "button"; rm.title = "Remove this value";
+      rm.addEventListener("click", () => { if (current.length > 1) { current.splice(i, 1); renderRows(); } else rm.title = "The last value cannot be removed"; });
+      row.append(lab, color, up, down, rm);
+      rowsBox.appendChild(row);
+    });
+  };
+  renderRows();
+  dlg.appendChild(rowsBox);
+  const add = el("button", "vocab-add", "+ Add value"); add.type = "button";
+  add.addEventListener("click", () => { current.push({ id: "", label: "New value", sw: "#64748B" }); renderRows(); });
+  dlg.appendChild(add);
+  const actions = el("div", "vocab-actions");
+  const cancel = el("button", "vocab-cancel", "Cancel"); cancel.type = "button";
+  cancel.addEventListener("click", () => dlg.close());
+  const save = el("button", "vocab-save", "Save"); save.type = "button";
+  save.addEventListener("click", async () => {
+    const values = current.map((v, i) => ({
+      id: v.id || v.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "value-" + (i + 1),
+      label: v.label, color: /^#([0-9a-f]{6})$/i.test(v.sw) ? v.sw : "#64748B", rank: i,
+    }));
+    save.disabled = true;
+    try {
+      const r = await fetch(HOST + "/api/admin/crm/vocab", {
+        method: "PUT", credentials: "include", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ kind, values }),
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      dlg.close();
+      await loadVocab(); // refetch from D1 → applyVocab → repaint everywhere
+      toast("Values saved — every surface updated.");
+    } catch (e) { toast("Save failed: " + (e as Error).message, true); }
+    finally { save.disabled = false; }
+  });
+  actions.append(cancel, save);
+  dlg.appendChild(actions);
+  document.body.appendChild(dlg);
+  (dlg as HTMLDialogElement).showModal();
+}
+
 function stageChip(lead: LeadRow): HTMLButtonElement {
-  const b = el("button", "chip chip-stage-" + (lead.stage || "new"));
+  const meta = STAGE_BY_ID[lead.stage || "new"] || STAGE_BY_ID["new"]!;
+  const b = el("button", "chip chip-stage");
   b.type = "button";
   b.tabIndex = -1;
-  const meta = STAGE_BY_ID[lead.stage || "new"] || STAGE_BY_ID["new"]!;
+  b.style.setProperty("--chip-c", meta.sw);
+  b.dataset.v = meta.id;
+  if (meta.id === "lost") b.classList.add("is-lost");
   b.append(el("span", "dot"), el("span", "", meta.label));
   b.addEventListener("click", (e) => { e.stopPropagation(); openMenu(b, STAGES, meta.id, "Stage", (v) => editLead(lead.id, { stage: v })); });
   return b;
 }
 function priChip(lead: LeadRow): HTMLButtonElement {
   const pri = lead.priority || "normal";
-  const b = el("button", "chip chip-pri-" + pri);
+  const meta = PRIORITIES_BY_ID[pri] || PRIORITIES_BY_ID["normal"]!;
+  const b = el("button", "chip chip-pri");
   b.type = "button";
   b.tabIndex = -1;
-  b.textContent = pri === "high" ? "High" : pri === "low" ? "Low" : "Normal";
+  b.style.setProperty("--chip-c", meta.sw);
+  b.dataset.v = meta.id;
+  b.textContent = meta.label;
   b.addEventListener("click", (e) => { e.stopPropagation(); openMenu(b, PRIORITIES, pri, "Priority", (v) => editLead(lead.id, { priority: v })); });
   return b;
 }
@@ -1028,6 +1206,7 @@ function renderTable(): void {
       }
       th.addEventListener("click", (e) => {
         if (e.target === handle) return;
+        if ((e.target as HTMLElement).closest(".thcaret")) return;
         const key = th.dataset.sort;
         if (!key) return;
         if (state.sort.key === key) state.sort.dir *= -1;
@@ -1035,6 +1214,16 @@ function renderTable(): void {
         state.shown = PAGE;
         renderTable();
       });
+      // the column menu: sort · hide · filter-by-value · manage values
+      if (c.id !== "lead" && c.id !== "select") {
+        const caret = el("button", "thcaret");
+        caret.type = "button";
+        caret.title = "Column menu";
+        caret.setAttribute("aria-label", "Menu for " + c.label);
+        caret.innerHTML = "▾";
+        caret.addEventListener("click", (e) => { e.stopPropagation(); columnMenu(caret, c); });
+        th.appendChild(caret);
+      }
     }
     th.appendChild(handle);
     if (!c.pinned) {
@@ -2417,11 +2606,11 @@ const HEADER_MAP: Record<string, readonly string[]> = {
 const HEADER_LOOKUP: Record<string, string> = {};
 for (const [field, names] of Object.entries(HEADER_MAP)) for (const n of names) HEADER_LOOKUP[n] = field;
 
-function normImportStage(s: unknown): LeadStage {
+function normImportStage(s: unknown): string {
   const v = String(s || "").toLowerCase();
   for (const st of STAGES) if (v.includes(st.id) || v.includes(st.label.toLowerCase())) return st.id;
   if (/built/.test(v)) return "built";
-  if (/warm|repli/.test(v)) return "warm";
+  if (/queued|repli/.test(v)) return "queued";
   if (/pitch|contact|messag|sent/.test(v)) return "contacted";
   if (/pay|client/.test(v)) return "paying";
   if (/lost|dead/.test(v)) return "lost";

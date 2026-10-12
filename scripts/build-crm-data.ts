@@ -92,7 +92,7 @@ function normStage(raw: unknown, built: boolean): LeadStage {
   if (/pay/.test(s)) return "paying";
   if (/lost|dead|no answer|rejected/.test(s)) return "lost";
   if (/negotiat|scop|price|quote/.test(s)) return "negotiating";
-  if (/warm|repli/.test(s)) return "warm";
+  if (/queued|warm|repli/.test(s)) return "queued"; // the harvest sheets said "warm" — same meaning, one vocabulary
   if (/contact|pitch|reach|messag|sent/.test(s)) return "contacted";
   return "new";
 }
@@ -243,7 +243,7 @@ for (const r of parseCsv(join(root, "data", "leads-psychologists.csv"))) {
   });
 }
 
-// 4) the master list — the operational warm ocean (358)
+// 4) the master list — the operational queued ocean (358)
 for (const r of parseCsv(join(root, "data", "master-leads.csv"))) {
   const built = clean(r.stage) === "website built";
   absorb({
@@ -330,7 +330,7 @@ for (const r of parseCsvText(geminiText)) {
 }
 
 // ---- reconciliation pass: reunite leads the sources split ----------------
-// The warm master named people one way ("Bridal Makeup Artist | Delhi
+// The queued master named people one way ("Bridal Makeup Artist | Delhi
 // (@makeoversbyarzoo)"), the build records another ("Bridal Makeup Artist
 // (Delhi)") — so one twin held the phone and the other the site URL.
 // Merge rules, tightest first:
@@ -460,10 +460,10 @@ leads.sort(
     if (l.stage !== "built") continue;
     const onOurDomain = /([a-z0-9-]+)\.nanonetes\.com/i.test(l.website || "");
     if (onOurDomain || builtPhones.has(normPhone(l.phone).slice(-10))) continue;
-    l.stage = "warm";
+    l.stage = "queued";
     demoted.push(`${l.id} ${l.name || "(unnamed)"}`);
   }
-  if (demoted.length) console.error(`[build-crm-data] PHANTOM BUILDS demoted to warm (no site carries their phone):\n  ${demoted.join("\n  ")}`);
+  if (demoted.length) console.error(`[build-crm-data] PHANTOM BUILDS demoted to queued (no site carries their phone):\n  ${demoted.join("\n  ")}`);
 }
 
 // the no-duplicates gate (CEO: "no duplicates of course") — build fails loudly

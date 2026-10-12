@@ -5,7 +5,7 @@
 // report 010 §4's union-find id collapse.
 //
 // Deliberate exception to §11.1: `source` stays a plain string. It is an OPEN
-// vocabulary — the compiler writes labels like "warm whatsapp csv" from CSV
+// vocabulary — the compiler writes labels like "queued whatsapp csv" from CSV
 // free text — and faking closure would lie. Closed enums: stage, priority.
 
 import { leadId, type LeadId } from "../ids.ts";
@@ -80,7 +80,7 @@ export function leadFromRaw(x: unknown): Lead {
     stage: reqEnumOf(o, "stage", [
       "new",
       "contacted",
-      "warm",
+      "queued",
       "negotiating",
       "built",
       "paying",

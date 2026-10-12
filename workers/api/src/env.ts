@@ -15,8 +15,12 @@ export interface D1PreparedStatement {
   run(): Promise<D1Result<unknown>>;
 }
 
+export interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+}
 export interface D1Database {
   prepare(sql: string): D1PreparedStatement;
+  batch(statements: D1PreparedStatement[]): Promise<unknown>;
 }
 
 export interface KVNamespaceListResult {
