@@ -1100,6 +1100,7 @@ type EmbedSpec = {
     story: { id: string; heading: string; lines: string[] }[];
     description: string;
     gallery: WebnetesGallery;
+    parts: WebnetesParts;
   }
 
   let originalHtml = "";
@@ -1164,6 +1165,7 @@ type EmbedSpec = {
       })),
       description: read("wn-description"),
       gallery: draft.gallery,
+      parts: draft.parts,
     };
   }
 
@@ -1177,7 +1179,12 @@ type EmbedSpec = {
       // it declines (see the CRM drawer; the plane already routes this way)
       const adapter = discoverAdapter(originalHtml);
       if (!adapter) { status("No adapter claims this site yet.", "error"); return; }
-      const rendered = adapter.apply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
+      // parts named → the catalog orchestrates (content first, structure last);
+      // bespoke sites (no parts) keep the pure adapter path
+      const hasParts = Boolean(candidate.parts.navbar || candidate.parts.hero);
+      const rendered = hasParts
+        ? applyStorefrontWithParts(originalHtml, candidate as unknown as WebnetesStorefront, slug)
+        : adapter.apply(originalHtml, candidate as unknown as WebnetesStorefront, slug);
       // relative assets resolve against the SITE, not the console (see crm drawer)
       frame.srcdoc = rendered.replace(/<head>/i, `<head><base href="https://${slug}.nanonetes.com/">`);
       status("Preview updated in memory — not saved.", "ok");
@@ -1311,6 +1318,32 @@ type EmbedSpec = {
       layoutRow.appendChild(layoutSel);
       box.appendChild(layoutRow);
       box.appendChild(field("wn-gallery-cols", "Columns (1–4)", String(draft.gallery.cols), (v) => setG({ cols: Math.min(4, Math.max(1, Math.round(+v) || 3)) }), 1));
+    }
+
+    // ---- the palette: named-part variants (the component catalog) ----
+    if (draft.parts && (draft.parts.navbar || draft.parts.hero)) {
+      const setPart = (patch: Partial<WebnetesParts>): void => {
+        draft!.parts = { ...draft!.parts, ...patch };
+        schedulePreview();
+      };
+      const mkSel = (id: string, label: string, variants: readonly string[], current: string, on: (v: string) => void): HTMLElement => {
+        const sel = el("select") as HTMLSelectElement;
+        sel.id = id;
+        for (const v of variants) {
+          const o = el("option", null, v) as HTMLOptionElement;
+          o.value = v;
+          sel.appendChild(o);
+        }
+        sel.value = current;
+        sel.addEventListener("change", () => on(sel.value));
+        const row = el("div", "wn-field");
+        row.appendChild(el("label", null, label));
+        row.appendChild(sel);
+        return row;
+      };
+      box.appendChild(el("div", "wn-story-id", "Parts"));
+      box.appendChild(mkSel("wn-parts-navbar", "Navbar", NAVBAR_VARIANTS, draft.parts.navbar, (v) => setPart({ navbar: v })));
+      box.appendChild(mkSel("wn-parts-hero", "Hero", HERO_VARIANTS, draft.parts.hero, (v) => setPart({ hero: v })));
       box.appendChild(el("div", "wn-story-id", "Gallery images (site folder paths)"));
       const rowsBox = el("div", "wn-gallery-rows");
       const renderRows = (): void => {
@@ -1439,4 +1472,7 @@ type EmbedSpec = {
   })();
 })();
 import { discoverAdapter, type WebnetesStorefront } from "../../../shared/webnetes.ts";
-import { WEBNETES_GALLERY_LAYOUTS, type WebnetesGallery } from "../../../shared/models/webnetes.ts";
+import { WEBNETES_GALLERY_LAYOUTS, type WebnetesGallery, type WebnetesParts } from "../../../shared/models/webnetes.ts";
+import { applyStorefrontWithParts } from "../../../shared/components/parts.ts";
+import { NAVBAR_VARIANTS } from "../../../shared/components/navbar.ts";
+import { HERO_VARIANTS } from "../../../shared/components/hero.ts";

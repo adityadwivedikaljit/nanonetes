@@ -144,8 +144,23 @@ export function extractStorefront(html: string, slug: string): WebnetesStorefron
     story: extractSections(html, slug).map((s) => ({ id: s.id, heading: s.heading, lines: [...s.lines] })),
     description,
     gallery: extractGallery(html, slug),
+    parts: { navbar: shippedNavbarVariant(html), hero: shippedHeroVariant(html) },
   };
   return webnetesStorefrontFromRaw(content);
+}
+
+/** The shipped part variants, read as DATA from the classes (vocabulary
+ * lives in the catalog). "" = the page carries no such part (bespoke pages). */
+export function shippedNavbarVariant(html: string): string {
+  const m = html.match(/<header class="site([^"]*)">/);
+  const extra = (m?.[1] ?? "").trim().split(/\s+/).filter(Boolean);
+  return extra[0] ?? "site";
+}
+
+export function shippedHeroVariant(html: string): string {
+  const m = html.match(/<section class="hero([^"]*)">/);
+  const extra = (m?.[1] ?? "").trim().split(/\s+/).filter(Boolean);
+  return extra[0] ?? "";
 }
 
 // ---- W4: the gallery (brief 016 — "photo gallery, layouts, section order") --
@@ -430,6 +445,7 @@ function extractUniversal(html: string, slug: string): WebnetesStorefront {
     story: sections,
     description: lede.slice(0, 400),
     gallery: { enabled: false, heading: "Gallery", afterSection: "", layout: "grid", cols: 3, images: [] },
+    parts: { navbar: shippedNavbarVariant(html), hero: shippedHeroVariant(html) },
   });
 }
 

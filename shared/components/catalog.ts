@@ -8,6 +8,7 @@
 import { type ComponentCatalog, type ComponentDefinition } from "./types.ts";
 import { navbarDefinition } from "./navbar.ts";
 import { galleryBandDefinition } from "./gallery-band.ts";
+import { heroDefinition } from "./hero.ts";
 
 const REGISTRY = new Map<string, ComponentDefinition<never>>();
 
@@ -27,3 +28,4 @@ export const catalog: ComponentCatalog = { register: registerComponent, get: get
 
 registerComponent(navbarDefinition);
 registerComponent(galleryBandDefinition);
+registerComponent(heroDefinition);

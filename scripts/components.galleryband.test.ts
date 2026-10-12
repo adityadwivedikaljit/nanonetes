@@ -78,6 +78,6 @@ test("loudness: the strict content boundary and missing anchors fail by name", (
   );
 });
 
-test("the catalog lists both citizens", () => {
-  assert.deepEqual(catalog.list(), ["navbar", "gallery-band"]);
+test("the catalog lists the citizens", () => {
+  assert.deepEqual(catalog.list(), ["navbar", "gallery-band", "hero"]);
 });

@@ -108,6 +108,28 @@ export const GALLERY_OFF: WebnetesGallery = {
   enabled: false, heading: "Gallery", afterSection: "", layout: "grid", cols: 3, images: [],
 };
 
+/**
+ * Named-part variants (the component catalog): the chrome the CEO chose for
+ * each structural part. "" = as-shipped (the site's own chrome, zero
+ * rotation bytes). Names are validated at APPLY time by the catalog — the
+ * model carries data, the catalog owns vocabulary.
+ */
+export interface WebnetesParts {
+  readonly navbar: string;
+  readonly hero: string;
+}
+
+export const PARTS_OFF: WebnetesParts = { navbar: "", hero: "" };
+
+function parseParts(x: unknown): WebnetesParts {
+  if (x === undefined || x === null) return PARTS_OFF; // pre-parts content
+  const o = reqObj(x, "parts");
+  return {
+    navbar: optString(o, "navbar", { max: 20 }) ?? "",
+    hero: optString(o, "hero", { max: 20 }) ?? "",
+  };
+}
+
 export interface WebnetesStorefront {
   readonly slug: string;
   readonly identity: WebnetesIdentity;
@@ -118,6 +140,8 @@ export interface WebnetesStorefront {
   readonly description: string;
   /** The proof-in-pictures (optional — absent means the section never renders). */
   readonly gallery: WebnetesGallery;
+  /** The catalog's chrome choices ("" = as-shipped). */
+  readonly parts: WebnetesParts;
 }
 
 function parseChannel(o: Record<string, unknown>): WebnetesChannel {
@@ -172,6 +196,7 @@ export function webnetesStorefrontFromRaw(x: unknown): WebnetesStorefront {
     story,
     description: reqString(o, "description", { max: 400 }),
     gallery: parseGallery(o["gallery"]),
+    parts: parseParts(o["parts"]),
   };
 }
 

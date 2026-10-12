@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS, embedsOnPage, applyEmbed, removeEmbed, validateEmbedOp, buildEmbedBlock, syncEmbedRuntime, sectionInnerEnd } from "./lib/control-plane-lib.ts";
 import { discoverAdapter, extractStorefront, applyStorefront } from "../shared/webnetes.ts";
+import { applyStorefrontWithParts } from "../shared/components/parts.ts";
 import { webnetesStorefrontFromRaw } from "../shared/models/webnetes.ts";
 import { createDeployRunner } from "./deploy-runner.ts";
 import { galleryImagePath } from "./lib/control-plane-lib.ts";
@@ -592,22 +593,24 @@ const server = http.createServer(async (req, res) => {
 
     // ---- Webnetes (site-content package): storefronts as editable data ----
     if (req.method === "GET" && url.pathname === "/api/webnetes/sites") {
-      const manifest = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8")) as { sites: { slug: string }[] };
-      const sites = manifest.sites.map((s: { slug: string }) => {
-        const file = join(root, "aside", s.slug, "index.html");
-        const claimed = existsSync(file) && !!discoverAdapter(readFileSync(file, "utf8"));
-        return { slug: s.slug, claimed };
-      });
+      // THE ALL-SITES LAW: the picker lists every site we operate — asides and
+      // platform therapists — each with its live claimed state.
+      const manifest = JSON.parse(readFileSync(join(root, "aside", "aside-subs.json"), "utf8")) as { sites: { slug: string; name?: string }[] };
+      const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8")) as { therapists: { slug: string; sub: string; name: string }[] };
+      const claimed = (file: string): boolean => existsSync(file) && !!discoverAdapter(readFileSync(file, "utf8"));
+      const sites = [
+        ...manifest.sites.map((s) => ({ slug: s.slug, name: s.name || s.slug, kind: "aside", claimed: claimed(join(root, "aside", s.slug, "index.html")) })),
+        ...roster.therapists.map((t) => ({ slug: t.sub, name: t.name, kind: "therapist", claimed: claimed(join(root, "public", "therapists", t.slug, "index.html")) })),
+      ];
       return send(res, 200, { sites });
     }
 
     if (req.method === "GET" && url.pathname.startsWith("/api/webnetes/") && url.pathname.split("/").length === 4) {
       const slug = url.pathname.split("/")[3]!;
-      const file = join(root, "aside", slug, "index.html");
-      if (!existsSync(file)) throw { status: 404, message: "Unknown slug." };
+      const file = await siteFileFor(slug);
       const html = readFileSync(file, "utf8");
       const adapter = discoverAdapter(html);
-      if (!adapter) throw { status: 400, message: "Bespoke template — no adapter claims it. Webnetes renders claimed templates and NEW clones." };
+      if (!adapter) throw { status: 500, message: "No adapter — impossible: universal-text claims every page." };
       return send(res, 200, { slug, content: adapter.extract(html, slug), html });
     }
 
@@ -620,7 +623,13 @@ const server = http.createServer(async (req, res) => {
       const html = readFileSync(file, "utf8");
       const adapter = discoverAdapter(html);
       if (!adapter) throw { status: 500, message: "No adapter — impossible: universal-text claims every page." };
-      const out = adapter.apply(html, storefront, slug); // universal-text claims what families decline
+      // parts present → the catalog orchestrates (content first, structure last);
+      // otherwise the discovered adapter applies exactly as before
+      const hasParts = Boolean((storefront as { parts?: { navbar?: string; hero?: string } }).parts?.navbar) ||
+        Boolean((storefront as { parts?: { navbar?: string; hero?: string } }).parts?.hero);
+      const out = hasParts
+        ? applyStorefrontWithParts(html, storefront, slug)
+        : adapter.apply(html, storefront, slug); // universal-text claims what families decline
       writeFileSync(file, out);
       const rel = file.slice(root.length + 1);
       await run("git", ["add", rel]);
