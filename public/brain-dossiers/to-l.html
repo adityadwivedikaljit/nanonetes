@@ -1,103 +1,558 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<title>Cerebellar tonsil</title><style>
-body { margin:0; padding:40px clamp(16px,5vw,72px); background:#0c0c0e; color:#e8e8e2;
-       font:15px/1.65 system-ui,-apple-system,sans-serif; max-width:1100px; }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerebellar tonsil · The Dossier Explorer</title><style>
+* { box-sizing: border-box; }
+body { margin:0; padding:36px clamp(14px,4vw,72px); background:#0c0c0e; color:#e8e8e2;
+       font:15px/1.65 system-ui,-apple-system,sans-serif; max-width:1180px; margin:0 auto; }
 a { color:#9db9e8; text-decoration:none; } a:hover { text-decoration:underline; }
-h1 { font-size:26px; letter-spacing:-.01em; margin:0 0 4px; } h2 { font-size:17px; margin:34px 0 8px; color:#e8e8e2; }
+h1 { font-size:clamp(22px,4vw,30px); letter-spacing:-.01em; margin:0 0 4px; }
+h2 { font-size:17px; margin:34px 0 8px; }
 .sub, .meta { color:#8b8b83; font-size:13px; } .meta { font-family:ui-monospace,monospace; font-size:12px; }
 section { border-top:1px solid rgba(255,255,255,.12); margin-top:26px; padding-top:14px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:8px; }
-.card { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:12px 14px; }
-.card b { font-size:13.5px; } .card div { color:#8b8b83; font-size:12px; margin-top:3px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+.card { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:11px 13px; }
+.card b { font-size:13.5px; display:block; } .card div { color:#8b8b83; font-size:12px; margin-top:3px; }
 .tag { display:inline-block; margin:2px 3px 2px 0; padding:2px 8px; border:1px solid rgba(255,255,255,.16);
        border-radius:20px; font-size:11.5px; color:#c9c9c2; }
-.bar { height:5px; background:#e8e8e2; border-radius:2px; }
-li { margin:5px 0; } .doi { font-family:ui-monospace,monospace; font-size:11px; color:#8b8b83; }
-.guide h2 { border:0; } table { border-collapse:collapse; font-size:12.5px; width:100%; }
-td, th { border-bottom:1px solid rgba(255,255,255,.1); padding:5px 8px; text-align:left; }
+.tag em { font-style:normal; color:#8b8b83; }
+details { margin:6px 0; } summary { cursor:pointer; color:#9db9e8; font-size:13px; padding:4px 0; }
+table { border-collapse:collapse; font-size:12.5px; width:100%; }
+td, th { border-bottom:1px solid rgba(255,255,255,.1); padding:5px 8px; text-align:left; vertical-align:top; }
 th { color:#8b8b83; font-weight:500; font-size:11px; text-transform:uppercase; }
+.doi { font-family:ui-monospace,monospace; font-size:11px; color:#8b8b83; }
+.guide h2 { border:0; font-size:15.5px; color:#c9d6ee; }
+.bar { height:5px; background:#e8e8e2; border-radius:2px; }
+@media (max-width:900px) {
+  body { padding:22px 16px; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+  table { font-size:11.5px; } td, th { padding:4px 5px; }
+}
+@media (max-width:600px) {
+  .grid { grid-template-columns:1fr 1fr; }
+  h1 { font-size:20px; } h2 { font-size:15px; }
+  .row { display:block; } .rname { text-align:left; margin-bottom:2px; }
+}
 </style></head>
 <body>
 <h1>Cerebellar tonsil</h1>
 <div class="meta">Cerebellum · MNI [-20, -52, -56] · id to-l</div>
-<div class="sub">98 studies · 109 NeuroQuery · 90 papers on disk · 40-term tagged profile</div>
+<div class="sub">98 Neurosynth studies · 109 NeuroQuery · 90 papers on disk · 250-term tagged profile</div>
+<div class="sub" style="margin-top:6px">
+<a href="index.html">← all regions</a> · <a href="../../brain/?region=to-l">open in the 3D brain</a> · <a href="../../region-bars.html">the harvest chart</a> · <a href="http://127.0.0.1:8894/">papers dashboard</a></div>
 <section><h2>The Territory</h2>
-<p>The cerebellar tonsils are the paired rounded lobules at the posterior vermis&#x27; inferolateral aspect (lobule H IX), straddling the foramen magnum&#x27;s rim — the lowest paramedian cerebellar structures, directly above the medulla.</p>
+<p><b>Structure.</b> The cerebellar tonsils are the paired rounded lobules at the posterior vermis&#x27; inferolateral aspect (lobule H IX), straddling the foramen magnum&#x27;s rim — the lowest paramedian cerebellar structures, directly above the medulla.</p>
 <div class="doi">— Naidich, Duvernoy, Delman, Sorensen, Kollias &amp; Haacke — Duvernoy&#x27;s Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer, cerebellum, inferior surface</div>
-<p>The foramen magnum&#x27;s sentinels: their descent (Chiari I malformation, or herniation under pressure) compresses the medulla&#x27;s vital centres and dams CSF — tonsillar herniation is the terminal event of posterior-fossa pressure; their position also gates the classic Chiari headache and syrinx mechanisms.</p>
+<p><b>Function.</b> The foramen magnum&#x27;s sentinels: their descent (Chiari I malformation, or herniation under pressure) compresses the medulla&#x27;s vital centres and dams CSF — tonsillar herniation is the terminal event of posterior-fossa pressure; their position also gates the classic Chiari headache and syrinx mechanisms.</p>
 <div class="doi">— Josephine C. Moore — Brain Atlas and Functional Systems, cerebellum, functional systems</div>
 </section>
+<section><h2>The Levers — graded instruments & the levers to come</h2>
+<p class="sub">No graded instrument touches this region yet — the lever candidates below are the foundation for the thousands to come.</p>
+</section>
 <section><h2>Behaviour · Action · Thought — the tagged profile</h2>
-<span class="tag" title="anatomy-reference">cerebellar <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="anatomy-reference">cerebellum <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="action-motor">motor <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="interoception">pain <span style="color:#8b8b83">· interoception</span></span>
-<span class="tag" title="action-motor">movements <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="action-motor">coordination <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="method-other">resting state <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">networks <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="method-other">connectivity <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">resting <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="action-motor">movement <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="method-other">state <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">vi <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">touch <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">lobules <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="perception">music <span style="color:#8b8b83">· perception</span></span>
-<span class="tag" title="method-other">sleep <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">somatosensory <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">alff <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">lobule <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="anatomy-reference">putamen <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="action-motor">muscle <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="cognition">learning <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">skin <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">performance <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="action-motor">practice <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="method-other">functional connectivity <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="action-motor">limb <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="action-motor">pd <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="method-other">rest <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">crus <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="method-other">controls <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">mtl <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="cognition">insight <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="interoception">noxious <span style="color:#8b8b83">· interoception</span></span>
-<span class="tag" title="method-other">sequence <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">grey <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="anatomy-reference">grey matter <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="action-motor">action <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="method-other">produced <span style="color:#8b8b83">· method-other</span></span>
+<span class="tag">cerebellar <em>· anatomy-reference</em></span>
+<span class="tag">cerebellum <em>· anatomy-reference</em></span>
+<span class="tag">motor <em>· action-motor</em></span>
+<span class="tag">pain <em>· interoception</em></span>
+<span class="tag">movements <em>· action-motor</em></span>
+<span class="tag">coordination <em>· action-motor</em></span>
+<span class="tag">resting state <em>· method-other</em></span>
+<span class="tag">networks <em>· anatomy-reference</em></span>
+<span class="tag">connectivity <em>· method-other</em></span>
+<span class="tag">resting <em>· method-other</em></span>
+<span class="tag">movement <em>· action-motor</em></span>
+<span class="tag">state <em>· method-other</em></span>
+<span class="tag">vi <em>· method-other</em></span>
+<span class="tag">touch <em>· method-other</em></span>
+<span class="tag">lobules <em>· anatomy-reference</em></span>
+<span class="tag">music <em>· perception</em></span>
+<span class="tag">sleep <em>· method-other</em></span>
+<span class="tag">somatosensory <em>· method-other</em></span>
+<span class="tag">alff <em>· method-other</em></span>
+<span class="tag">lobule <em>· anatomy-reference</em></span>
+<span class="tag">putamen <em>· anatomy-reference</em></span>
+<span class="tag">muscle <em>· action-motor</em></span>
+<span class="tag">learning <em>· cognition</em></span>
+<span class="tag">skin <em>· method-other</em></span>
+<span class="tag">performance <em>· method-other</em></span>
+<span class="tag">practice <em>· action-motor</em></span>
+<span class="tag">functional connectivity <em>· method-other</em></span>
+<span class="tag">limb <em>· action-motor</em></span>
+<span class="tag">pd <em>· action-motor</em></span>
+<span class="tag">rest <em>· method-other</em></span>
+<span class="tag">crus <em>· anatomy-reference</em></span>
+<span class="tag">controls <em>· method-other</em></span>
+<span class="tag">mtl <em>· anatomy-reference</em></span>
+<span class="tag">insight <em>· cognition</em></span>
+<span class="tag">noxious <em>· interoception</em></span>
+<span class="tag">sequence <em>· method-other</em></span>
+<span class="tag">grey <em>· anatomy-reference</em></span>
+<span class="tag">grey matter <em>· anatomy-reference</em></span>
+<span class="tag">action <em>· action-motor</em></span>
+<span class="tag">produced <em>· method-other</em></span>
+<details><summary>Show all 250 terms</summary>
+<span class="tag">correlation <em>· method-other</em></span>
+<span class="tag">imagery <em>· cognition</em></span>
+<span class="tag">signs <em>· method-other</em></span>
+<span class="tag">local <em>· method-other</em></span>
+<span class="tag">risky <em>· method-other</em></span>
+<span class="tag">gm <em>· anatomy-reference</em></span>
+<span class="tag">premotor <em>· anatomy-reference</em></span>
+<span class="tag">anterior <em>· anatomy-reference</em></span>
+<span class="tag">intelligence <em>· cognition</em></span>
+<span class="tag">asd <em>· social</em></span>
+<span class="tag">sii <em>· method-other</em></span>
+<span class="tag">mirror <em>· action-motor</em></span>
+<span class="tag">rhythm <em>· method-other</em></span>
+<span class="tag">nociceptive <em>· interoception</em></span>
+<span class="tag">conditions <em>· method-other</em></span>
+<span class="tag">nuclei <em>· anatomy-reference</em></span>
+<span class="tag">musicians <em>· method-other</em></span>
+<span class="tag">type <em>· method-other</em></span>
+<span class="tag">conditioning <em>· cognition</em></span>
+<span class="tag">consistency <em>· method-other</em></span>
+<span class="tag">action observation <em>· action-motor</em></span>
+<span class="tag">gambling <em>· emotion</em></span>
+<span class="tag">scans <em>· method-other</em></span>
+<span class="tag">subregions <em>· method-other</em></span>
+<span class="tag">motor cortex <em>· anatomy-reference</em></span>
+<span class="tag">phase <em>· method-other</em></span>
+<span class="tag">clinical <em>· method-other</em></span>
+<span class="tag">compensatory <em>· cognition</em></span>
+<span class="tag">frontoparietal <em>· anatomy-reference</em></span>
+<span class="tag">consolidation <em>· cognition</em></span>
+<span class="tag">vmpfc <em>· method-other</em></span>
+<span class="tag">posterior <em>· anatomy-reference</em></span>
+<span class="tag">alcohol <em>· drug-pharmacology</em></span>
+<span class="tag">verbal <em>· method-other</em></span>
+<span class="tag">posterior parietal <em>· anatomy-reference</em></span>
+<span class="tag">cortical <em>· anatomy-reference</em></span>
+<span class="tag">spatiotemporal <em>· method-other</em></span>
+<span class="tag">supporting <em>· method-other</em></span>
+<span class="tag">training <em>· method-other</em></span>
+<span class="tag">lobe <em>· anatomy-reference</em></span>
+<span class="tag">fc <em>· method-other</em></span>
+<span class="tag">adults <em>· method-other</em></span>
+<span class="tag">model <em>· method-other</em></span>
+<span class="tag">events <em>· method-other</em></span>
+<span class="tag">cortex insula <em>· anatomy-reference</em></span>
+<span class="tag">direction <em>· perception</em></span>
+<span class="tag">cognition <em>· cognition</em></span>
+<span class="tag">state networks <em>· method-other</em></span>
+<span class="tag">fiber <em>· anatomy-reference</em></span>
+<span class="tag">atrophy <em>· anatomy-reference</em></span>
+<span class="tag">affected <em>· method-other</em></span>
+<span class="tag">body <em>· interoception</em></span>
+<span class="tag">craving <em>· drug-pharmacology</em></span>
+<span class="tag">matter <em>· anatomy-reference</em></span>
+<span class="tag">speakers <em>· method-other</em></span>
+<span class="tag">working memory <em>· method-other</em></span>
+<span class="tag">gene <em>· method-other</em></span>
+<span class="tag">gender <em>· method-other</em></span>
+<span class="tag">state functional <em>· method-other</em></span>
+<span class="tag">group <em>· method-other</em></span>
+<span class="tag">linked <em>· method-other</em></span>
+<span class="tag">fronto <em>· anatomy-reference</em></span>
+<span class="tag">execution <em>· action-motor</em></span>
+<span class="tag">serial <em>· method-other</em></span>
+<span class="tag">sites <em>· method-other</em></span>
+<span class="tag">spatially <em>· method-other</em></span>
+<span class="tag">sessions <em>· method-other</em></span>
+<span class="tag">unaffected <em>· method-other</em></span>
+<span class="tag">observation <em>· action-motor</em></span>
+<span class="tag">working <em>· method-other</em></span>
+<span class="tag">motor network <em>· anatomy-reference</em></span>
+<span class="tag">correlated <em>· method-other</em></span>
+<span class="tag">degrees <em>· method-other</em></span>
+<span class="tag">covariance <em>· method-other</em></span>
+<span class="tag">aim <em>· method-other</em></span>
+<span class="tag">vermis <em>· method-other</em></span>
+<span class="tag">material <em>· method-other</em></span>
+<span class="tag">supramarginal gyrus <em>· method-other</em></span>
+<span class="tag">frontoparietal network <em>· anatomy-reference</em></span>
+<span class="tag">like <em>· method-other</em></span>
+<span class="tag">spatial <em>· method-other</em></span>
+<span class="tag">precentral <em>· anatomy-reference</em></span>
+<span class="tag">supramarginal <em>· method-other</em></span>
+<span class="tag">total <em>· method-other</em></span>
+<span class="tag">cortices <em>· anatomy-reference</em></span>
+<span class="tag">vbm <em>· method-other</em></span>
+<span class="tag">activities <em>· method-other</em></span>
+<span class="tag">circuits <em>· anatomy-reference</em></span>
+<span class="tag">key <em>· action-motor</em></span>
+<span class="tag">patterns <em>· method-other</em></span>
+<span class="tag">reflect <em>· method-other</em></span>
+<span class="tag">enhancement <em>· method-other</em></span>
+<span class="tag">anticipation <em>· cognition</em></span>
+<span class="tag">dual <em>· cognition</em></span>
+<span class="tag">abilities <em>· cognition</em></span>
+<span class="tag">bilaterally <em>· anatomy-reference</em></span>
+<span class="tag">dorsal ventral <em>· anatomy-reference</em></span>
+<span class="tag">lesions <em>· anatomy-reference</em></span>
+<span class="tag">implicated <em>· method-other</em></span>
+<span class="tag">cortex dorsolateral <em>· anatomy-reference</em></span>
+<span class="tag">higher order <em>· cognition</em></span>
+<span class="tag">playing <em>· method-other</em></span>
+<span class="tag">parietal <em>· anatomy-reference</em></span>
+<span class="tag">costs <em>· cognition</em></span>
+<span class="tag">trajectories <em>· method-other</em></span>
+<span class="tag">order <em>· method-other</em></span>
+<span class="tag">somatosensory cortex <em>· method-other</em></span>
+<span class="tag">male <em>· method-other</em></span>
+<span class="tag">plasticity <em>· cognition</em></span>
+<span class="tag">secondary somatosensory <em>· method-other</em></span>
+<span class="tag">improvement <em>· method-other</em></span>
+<span class="tag">risk <em>· method-other</em></span>
+<span class="tag">simply <em>· method-other</em></span>
+<span class="tag">47 <em>· method-other</em></span>
+<span class="tag">12 <em>· method-other</em></span>
+<span class="tag">mci <em>· cognition</em></span>
+<span class="tag">nodes <em>· method-other</em></span>
+<span class="tag">components <em>· method-other</em></span>
+<span class="tag">possible <em>· method-other</em></span>
+<span class="tag">complex <em>· method-other</em></span>
+<span class="tag">observer <em>· method-other</em></span>
+<span class="tag">musical <em>· perception</em></span>
+<span class="tag">attend <em>· cognition</em></span>
+<span class="tag">overt <em>· method-other</em></span>
+<span class="tag">contrasted <em>· method-other</em></span>
+<span class="tag">reho <em>· method-other</em></span>
+<span class="tag">principal <em>· method-other</em></span>
+<span class="tag">sequences <em>· method-other</em></span>
+<span class="tag">discrimination task <em>· cognition</em></span>
+<span class="tag">medial <em>· anatomy-reference</em></span>
+<span class="tag">common <em>· method-other</em></span>
+<span class="tag">premotor cortex <em>· anatomy-reference</em></span>
+<span class="tag">actual <em>· method-other</em></span>
+<span class="tag">sense <em>· method-other</em></span>
+<span class="tag">visuospatial <em>· method-other</em></span>
+<span class="tag">cognitive <em>· cognition</em></span>
+<span class="tag">sex <em>· method-other</em></span>
+<span class="tag">circuit <em>· anatomy-reference</em></span>
+<span class="tag">value <em>· method-other</em></span>
+<span class="tag">mode <em>· anatomy-reference</em></span>
+<span class="tag">blind <em>· perception</em></span>
+<span class="tag">longitudinal <em>· method-other</em></span>
+<span class="tag">altered <em>· method-other</em></span>
+<span class="tag">acquired <em>· method-other</em></span>
+<span class="tag">young adults <em>· method-other</em></span>
+<span class="tag">timing <em>· method-other</em></span>
+<span class="tag">internal <em>· method-other</em></span>
+<span class="tag">choice <em>· cognition</em></span>
+<span class="tag">losses <em>· emotion</em></span>
+<span class="tag">years <em>· method-other</em></span>
+<span class="tag">daily <em>· method-other</em></span>
+<span class="tag">60 <em>· method-other</em></span>
+<span class="tag">motor imagery <em>· action-motor</em></span>
+<span class="tag">samples <em>· method-other</em></span>
+<span class="tag">mainly <em>· method-other</em></span>
+<span class="tag">functions <em>· method-other</em></span>
+<span class="tag">symptoms <em>· method-other</em></span>
+<span class="tag">90 <em>· method-other</em></span>
+<span class="tag">alpha <em>· method-other</em></span>
+<span class="tag">sensorimotor <em>· method-other</em></span>
+<span class="tag">40 <em>· method-other</em></span>
+<span class="tag">activate <em>· method-other</em></span>
+<span class="tag">pathological <em>· method-other</em></span>
+<span class="tag">si <em>· method-other</em></span>
+<span class="tag">iii <em>· method-other</em></span>
+<span class="tag">separate <em>· method-other</em></span>
+<span class="tag">tapping <em>· method-other</em></span>
+<span class="tag">causal <em>· method-other</em></span>
+<span class="tag">scanning <em>· method-other</em></span>
+<span class="tag">ventral premotor <em>· method-other</em></span>
+<span class="tag">involvement <em>· method-other</em></span>
+<span class="tag">superior parietal <em>· method-other</em></span>
+<span class="tag">pcc <em>· anatomy-reference</em></span>
+<span class="tag">tool <em>· method-other</em></span>
+<span class="tag">primary <em>· anatomy-reference</em></span>
+<span class="tag">activations <em>· method-other</em></span>
+<span class="tag">planning <em>· cognition</em></span>
+<span class="tag">evoked <em>· method-other</em></span>
+<span class="tag">prominent <em>· method-other</em></span>
+<span class="tag">v5 <em>· method-other</em></span>
+<span class="tag">chronic pain <em>· interoception</em></span>
+<span class="tag">loss <em>· emotion</em></span>
+<span class="tag">psychiatric <em>· method-other</em></span>
+<span class="tag">source <em>· method-other</em></span>
+<span class="tag">control task <em>· method-other</em></span>
+<span class="tag">declines <em>· cognition</em></span>
+<span class="tag">17 <em>· method-other</em></span>
+<span class="tag">psychopathology <em>· method-other</em></span>
+<span class="tag">matter gm <em>· anatomy-reference</em></span>
+<span class="tag">stroke <em>· method-other</em></span>
+<span class="tag">dorsal premotor <em>· anatomy-reference</em></span>
+<span class="tag">rarely <em>· method-other</em></span>
+<span class="tag">sensory <em>· method-other</em></span>
+<span class="tag">participated <em>· method-other</em></span>
+<span class="tag">linking <em>· method-other</em></span>
+<span class="tag">instruction <em>· method-other</em></span>
+<span class="tag">expertise <em>· cognition</em></span>
+<span class="tag">imitation <em>· social</em></span>
+<span class="tag">network <em>· anatomy-reference</em></span>
+<span class="tag">effort <em>· cognition</em></span>
+<span class="tag">rostral anterior <em>· method-other</em></span>
+<span class="tag">crucial <em>· method-other</em></span>
+<span class="tag">primary motor <em>· anatomy-reference</em></span>
+<span class="tag">active <em>· method-other</em></span>
+<span class="tag">dorsal <em>· anatomy-reference</em></span>
+<span class="tag">network connectivity <em>· method-other</em></span>
+<span class="tag">connectivity patterns <em>· method-other</em></span>
+<span class="tag">despite <em>· method-other</em></span>
+<span class="tag">concentration <em>· cognition</em></span>
+<span class="tag">output <em>· method-other</em></span>
+</details>
 </section>
 <section><h2>The Network — what fires with this region</h2><div class="grid">
-<div class="card"><a href="ba6-l.html"><b>BA 6 - premotor/SMA (ba6-l)</b></a><div>120 coactivations in the literature</div></div>
-<div class="card"><a href="sma-m.html"><b>Supplementary motor area (sma-m)</b></a><div>86 coactivations in the literature</div></div>
-<div class="card"><a href="prg-l.html"><b>Precentral gyrus (prg-l)</b></a><div>74 coactivations in the literature</div></div>
-<div class="card"><a href="ver-m.html"><b>Vermis of cerebellum (ver-m)</b></a><div>64 coactivations in the literature</div></div>
-<div class="card"><a href="spl-l.html"><b>Superior parietal lobule (spl-l)</b></a><div>63 coactivations in the literature</div></div>
-<div class="card"><a href="dt-r.html"><b>Dentate nucleus (dt-r)</b></a><div>63 coactivations in the literature</div></div>
-<div class="card"><a href="dt-l.html"><b>Dentate nucleus (dt-l)</b></a><div>60 coactivations in the literature</div></div>
-<div class="card"><a href="md-m.html"><b>Medulla oblongata (md-m)</b></a><div>55 coactivations in the literature</div></div>
-<div class="card"><a href="th-r.html"><b>Thalamus (th-r)</b></a><div>55 coactivations in the literature</div></div>
-<div class="card"><a href="pu-l.html"><b>Putamen (pu-l)</b></a><div>54 coactivations in the literature</div></div>
-<div class="card"><a href="cl-l.html"><b>Claustrum (cl-l)</b></a><div>54 coactivations in the literature</div></div>
-<div class="card"><a href="pog-l.html"><b>Postcentral gyrus (pog-l)</b></a><div>53 coactivations in the literature</div></div>
-<div class="card"><a href="ch-l.html"><b>Cerebellar hemisphere (ch-l)</b></a><div>48 coactivations in the literature</div></div>
-<div class="card"><a href="pu-r.html"><b>Putamen (pu-r)</b></a><div>46 coactivations in the literature</div></div>
-<div class="card"><a href="ipocs-l.html"><b>Postcentral sulcus (ipocs-l)</b></a><div>44 coactivations in the literature</div></div>
-<div class="card"><a href="4v-m.html"><b>Fourth ventricle (4v-m)</b></a><div>42 coactivations in the literature</div></div>
-<div class="card"><a href="ins-r.html"><b>Insular cortex (ins-r)</b></a><div>42 coactivations in the literature</div></div>
-<div class="card"><a href="lf-l.html"><b>Lateral fissure (lf-l)</b></a><div>41 coactivations in the literature</div></div>
-<div class="card"><a href="lgg-m.html"><b>Lingual gyrus (lgg-m)</b></a><div>41 coactivations in the literature</div></div>
-<div class="card"><a href="ptg-m.html"><b>Paraterminal gyrus (ptg-m)</b></a><div>41 coactivations in the literature</div></div>
-</div></section>
-<section><h2>The Evidence — key studies of record</h2><table>
+<div class="card"><a href="ba6-l.html"><b>BA 6 - premotor/SMA (ba6-l)</b></a><div>120 coactivations</div></div>
+<div class="card"><a href="sma-m.html"><b>Supplementary motor area (sma-m)</b></a><div>86 coactivations</div></div>
+<div class="card"><a href="prg-l.html"><b>Precentral gyrus (prg-l)</b></a><div>74 coactivations</div></div>
+<div class="card"><a href="ver-m.html"><b>Vermis of cerebellum (ver-m)</b></a><div>64 coactivations</div></div>
+<div class="card"><a href="spl-l.html"><b>Superior parietal lobule (spl-l)</b></a><div>63 coactivations</div></div>
+<div class="card"><a href="dt-r.html"><b>Dentate nucleus (dt-r)</b></a><div>63 coactivations</div></div>
+<div class="card"><a href="dt-l.html"><b>Dentate nucleus (dt-l)</b></a><div>60 coactivations</div></div>
+<div class="card"><a href="md-m.html"><b>Medulla oblongata (md-m)</b></a><div>55 coactivations</div></div>
+<div class="card"><a href="th-r.html"><b>Thalamus (th-r)</b></a><div>55 coactivations</div></div>
+<div class="card"><a href="pu-l.html"><b>Putamen (pu-l)</b></a><div>54 coactivations</div></div>
+<div class="card"><a href="cl-l.html"><b>Claustrum (cl-l)</b></a><div>54 coactivations</div></div>
+<div class="card"><a href="pog-l.html"><b>Postcentral gyrus (pog-l)</b></a><div>53 coactivations</div></div>
+</div>
+<details><summary>Show all 108 co-activating regions</summary><div class="grid">
+<div class="card"><a href="ch-l.html"><b>Cerebellar hemisphere (ch-l)</b></a><div>48 coactivations</div></div>
+<div class="card"><a href="pu-r.html"><b>Putamen (pu-r)</b></a><div>46 coactivations</div></div>
+<div class="card"><a href="ipocs-l.html"><b>Postcentral sulcus (ipocs-l)</b></a><div>44 coactivations</div></div>
+<div class="card"><a href="4v-m.html"><b>Fourth ventricle (4v-m)</b></a><div>42 coactivations</div></div>
+<div class="card"><a href="ins-r.html"><b>Insular cortex (ins-r)</b></a><div>42 coactivations</div></div>
+<div class="card"><a href="lf-l.html"><b>Lateral fissure (lf-l)</b></a><div>41 coactivations</div></div>
+<div class="card"><a href="lgg-m.html"><b>Lingual gyrus (lgg-m)</b></a><div>41 coactivations</div></div>
+<div class="card"><a href="ptg-m.html"><b>Paraterminal gyrus (ptg-m)</b></a><div>41 coactivations</div></div>
+<div class="card"><a href="ba41-l.html"><b>BA 41/42 - auditory core+belt (ba41-l)</b></a><div>38 coactivations</div></div>
+<div class="card"><a href="ins-l.html"><b>Insular cortex (ins-l)</b></a><div>38 coactivations</div></div>
+<div class="card"><a href="ttg-l.html"><b>Transverse temporal gyrus (ttg-l)</b></a><div>37 coactivations</div></div>
+<div class="card"><a href="cl-r.html"><b>Claustrum (cl-r)</b></a><div>37 coactivations</div></div>
+<div class="card"><a href="ce-l.html"><b>Central sulcus (ce-l)</b></a><div>37 coactivations</div></div>
+<div class="card"><a href="egp-l.html"><b>Globus pallidus, external segment (egp-l)</b></a><div>37 coactivations</div></div>
+<div class="card"><a href="ba4-r.html"><b>BA 4 - primary motor (ba4-r)</b></a><div>36 coactivations</div></div>
+<div class="card"><a href="th-l.html"><b>Thalamus (th-l)</b></a><div>36 coactivations</div></div>
+<div class="card"><a href="ba1-r.html"><b>BA 1-3 - primary somatosensory (ba1-r)</b></a><div>36 coactivations</div></div>
+<div class="card"><a href="egp-r.html"><b>Globus pallidus, external segment (egp-r)</b></a><div>35 coactivations</div></div>
+<div class="card"><a href="prg-r.html"><b>Precentral gyrus (prg-r)</b></a><div>35 coactivations</div></div>
+<div class="card"><a href="hf-l.html"><b>Hippocampal fissure (hf-l)</b></a><div>34 coactivations</div></div>
+<div class="card"><a href="cis-l.html"><b>Circular insular sulcus (cis-l)</b></a><div>34 coactivations</div></div>
+<div class="card"><a href="stg-l.html"><b>Superior temporal gyrus (stg-l)</b></a><div>33 coactivations</div></div>
+<div class="card"><a href="pcg-m.html"><b>Paracingulate gyrus (pcg-m)</b></a><div>32 coactivations</div></div>
+<div class="card"><a href="cg-m.html"><b>Cingulate gyrus, anterior (cg-m)</b></a><div>32 coactivations</div></div>
+<div class="card"><a href="aq-m.html"><b>Cerebral aqueduct (aq-m)</b></a><div>29 coactivations</div></div>
+<div class="card"><a href="rn-r.html"><b>Red nucleus (rn-r)</b></a><div>28 coactivations</div></div>
+<div class="card"><a href="ips-l.html"><b>Intraparietal sulcus (ips-l)</b></a><div>28 coactivations</div></div>
+<div class="card"><a href="pcl-m.html"><b>Paracentral lobule (pcl-m)</b></a><div>27 coactivations</div></div>
+<div class="card"><a href="sc-r.html"><b>Superior colliculus (sc-r)</b></a><div>27 coactivations</div></div>
+<div class="card"><a href="ic-r.html"><b>Inferior colliculus (ic-r)</b></a><div>25 coactivations</div></div>
+<div class="card"><a href="fx-m.html"><b>Fornix (fx-m)</b></a><div>25 coactivations</div></div>
+<div class="card"><a href="ifgop-l.html"><b>Inferior frontal gyrus, opercular part (ifgop-l)</b></a><div>25 coactivations</div></div>
+<div class="card"><a href="3v-m.html"><b>Third ventricle (3v-m)</b></a><div>25 coactivations</div></div>
+<div class="card"><a href="sts-l.html"><b>Superior temporal sulcus (sts-l)</b></a><div>24 coactivations</div></div>
+<div class="card"><a href="sn-r.html"><b>Substantia nigra (sn-r)</b></a><div>24 coactivations</div></div>
+<div class="card"><a href="cos-l.html"><b>Collateral sulcus (cos-l)</b></a><div>23 coactivations</div></div>
+<div class="card"><a href="rn-l.html"><b>Red nucleus (rn-l)</b></a><div>22 coactivations</div></div>
+<div class="card"><a href="phg-l.html"><b>Parahippocampal gyrus (phg-l)</b></a><div>22 coactivations</div></div>
+<div class="card"><a href="amg-r.html"><b>Amygdala (amg-r)</b></a><div>21 coactivations</div></div>
+<div class="card"><a href="hi-l.html"><b>Hippocampus (hi-l)</b></a><div>21 coactivations</div></div>
+<div class="card"><a href="ba22-l.html"><b>BA 22 - Wernicke (ba22-l)</b></a><div>20 coactivations</div></div>
+<div class="card"><a href="sog-l.html"><b>Superior occipital gyrus (sog-l)</b></a><div>20 coactivations</div></div>
+<div class="card"><a href="mb-mes-m.html"><b>Midbrain (mb-mes-m)</b></a><div>20 coactivations</div></div>
+<div class="card"><a href="cd-r.html"><b>Caudate nucleus (cd-r)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="sn-l.html"><b>Substantia nigra (sn-l)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="mb-l.html"><b>Mammillary body (mb-l)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="fug-l.html"><b>Fusiform gyrus (fug-l)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="ifgtr-l.html"><b>Inferior frontal gyrus, triangular part (ifgtr-l)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="ba25-m.html"><b>BA 25 - subgenual cingulate (ba25-m)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="hi-r.html"><b>Hippocampus (hi-r)</b></a><div>18 coactivations</div></div>
+<div class="card"><a href="ifs-l.html"><b>Inferior frontal sulcus (ifs-l)</b></a><div>18 coactivations</div></div>
+<div class="card"><a href="lv-l.html"><b>Lateral ventricle (lv-l)</b></a><div>18 coactivations</div></div>
+<div class="card"><a href="iog-l.html"><b>Inferior occipital gyrus (iog-l)</b></a><div>17 coactivations</div></div>
+<div class="card"><a href="pcun-m.html"><b>Precuneus (pcun-m)</b></a><div>17 coactivations</div></div>
+<div class="card"><a href="ep-m.html"><b>Pineal gland (ep-m)</b></a><div>17 coactivations</div></div>
+<div class="card"><a href="ba9-l.html"><b>BA 9 - dorsolateral prefrontal (ba9-l)</b></a><div>17 coactivations</div></div>
+<div class="card"><a href="cg-m-2.html"><b>Cingulate gyrus, posterior (cg-m-2)</b></a><div>17 coactivations</div></div>
+<div class="card"><a href="ppo-l.html"><b>Planum polare (ppo-l)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="ifgor-l.html"><b>Inferior frontal gyrus, orbital part (ifgor-l)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="pons-m.html"><b>Pons (pons-m)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="mfg-l.html"><b>Middle frontal gyrus (mfg-l)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="ec-l.html"><b>Entorhinal cortex (ec-l)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="cd-l.html"><b>Caudate nucleus (cd-l)</b></a><div>15 coactivations</div></div>
+<div class="card"><a href="amg-l.html"><b>Amygdala (amg-l)</b></a><div>15 coactivations</div></div>
+<div class="card"><a href="pos-m.html"><b>Parieto-occipital sulcus (pos-m)</b></a><div>15 coactivations</div></div>
+<div class="card"><a href="rhs-l.html"><b>Rhinal sulcus (rhs-l)</b></a><div>15 coactivations</div></div>
+<div class="card"><a href="icg-m.html"><b>Isthmus of cingulate gyrus (icg-m)</b></a><div>15 coactivations</div></div>
+<div class="card"><a href="un-l.html"><b>Uncus (un-l)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="smg-l.html"><b>Supramarginal gyrus (smg-l)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="scg-m.html"><b>Subcallosal gyrus (scg-m)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="och-m.html"><b>Optic chiasm (och-m)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="mog-l.html"><b>Middle occipital gyrus (mog-l)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="ba8-l.html"><b>BA 8 - frontal eye field (ba8-l)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="pte-l.html"><b>Planum temporale (pte-l)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="ba17-m.html"><b>BA 17 - primary visual (ba17-m)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="ang-l.html"><b>Angular gyrus (ang-l)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="mtg-l.html"><b>Middle temporal gyrus (mtg-l)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="ba10-l.html"><b>BA 10 - frontopolar (ba10-l)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="cun-m.html"><b>Cuneus (cun-m)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="ofg-l.html"><b>Orbitofrontal gyri (ofg-l)</b></a><div>12 coactivations</div></div>
+<div class="card"><a href="fmg-l.html"><b>Frontomarginal gyrus (fmg-l)</b></a><div>11 coactivations</div></div>
+<div class="card"><a href="ba18-m.html"><b>BA 18/19 - visual association (ba18-m)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="sfs-l.html"><b>Superior frontal sulcus (sfs-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="cs-m.html"><b>Calcarine sulcus (cs-m)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="tos-l.html"><b>Transverse occipital sulcus (tos-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="tp-l.html"><b>Temporal pole (tp-l)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="sfg-l.html"><b>Superior frontal gyrus (sfg-l)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="cc-m.html"><b>Corpus callosum (cc-m)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="olfs-l.html"><b>Olfactory sulcus (olfs-l)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="its-l.html"><b>Inferior temporal sulcus (its-l)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="fp-m.html"><b>Frontal pole (fp-m)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="ba11-l.html"><b>BA 11 - orbitofrontal (ba11-l)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="itg-l.html"><b>Inferior temporal gyrus (itg-l)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="ocp-m.html"><b>Occipital pole (ocp-m)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="ob-l.html"><b>Olfactory bulb &amp; tract (ob-l)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="sg-l.html"><b>Straight gyrus (sg-l)</b></a><div>2 coactivations</div></div>
+</div></details>
+</section>
+<section><h2>Papers on disk — 125 full texts</h2>
+<table><tr><th>File</th><th>DOI</th><th></th></tr>
+<tr><td class="doi">10.1002_brb3.180.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1002_brb3.180.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1007_s12311-011-0301-2.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1007_s12311-011-0301-2.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.dcn.2015.07.007.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1016_j.dcn.2015.07.007.xml">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.dcn.2016.12.001.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1016_j.dcn.2016.12.001.xml">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuroimage.2013.10.006.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1016_j.neuroimage.2013.10.006.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuroimage.2016.01.002.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1016_j.neuroimage.2016.01.002.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuropsychologia.2010.05.021.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1016_j.neuropsychologia.2010.05.021.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1038_srep39906.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1038_srep39906.xml">read →</a></td></tr>
+<tr><td class="doi">10.1152_jn.00545.2016.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1152_jn.00545.2016.xml">read →</a></td></tr>
+<tr><td class="doi">10.1152_jn.90241.2008.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1152_jn.90241.2008.xml">read →</a></td></tr>
+<tr><td class="doi">10.1162_jocn_a_00112.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1162_jocn_a_00112.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1186_s13104-017-2484-1.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1186_s13104-017-2484-1.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0012835.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0012835.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0029288.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0029288.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0038494.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0038494.xml">read →</a></td></tr>
+</table>
+<details><summary>Show all 125 papers</summary><table>
+<tr><td class="doi">10.1371_journal.pone.0075058.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0075058.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0131133.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0131133.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0133034.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0133034.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0141133.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0141133.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0143427.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0143427.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0174755.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0174755.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0189025.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.1371_journal.pone.0189025.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnagi.2017.00085.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.3389_fnagi.2017.00085.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnbeh.2014.00187.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.3389_fnbeh.2014.00187.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnbeh.2016.00096.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.3389_fnbeh.2016.00096.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnins.2017.00025.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.3389_fnins.2017.00025.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnsys.2014.00092.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.3389_fnsys.2014.00092.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fpsyt.2016.00212.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.3389_fpsyt.2016.00212.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_neuro.09.004.2009.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/10.3389_neuro.09.004.2009.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10196391.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc10196391.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10450261.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc10450261.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc1064854.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc1064854.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10732323.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc10732323.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10808058.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc10808058.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11170661.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc11170661.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11186607.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc11186607.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11390536.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc11390536.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11452881.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc11452881.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11461336.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc11461336.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11562117.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc11562117.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11795737.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc11795737.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc12135892.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc12135892.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc12457412.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc12457412.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc12605545.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc12605545.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc13115505.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc13115505.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc13494513.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc13494513.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2106487.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2106487.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2107241.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2107241.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2110694.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2110694.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2111556.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2111556.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2111851.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2111851.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2113456.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2113456.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2114902.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2114902.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2120385.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2120385.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2173631.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2173631.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2200142.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2200142.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2224541.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2224541.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2246128.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2246128.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2854531.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2854531.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2878673.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2878673.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2887504.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2887504.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2902432.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc2902432.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3114764.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3114764.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3213017.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3213017.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3491449.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3491449.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3524293.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3524293.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3709101.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3709101.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3827539.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3827539.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3830199.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3830199.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3830741.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3830741.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3836186.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3836186.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3914711.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc3914711.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4110979.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4110979.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4180484.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4180484.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4267424.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4267424.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4285246.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4285246.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4468311.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4468311.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4698281.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4698281.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4846577.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4846577.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4980791.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc4980791.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5129651.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5129651.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5287962.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5287962.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5288669.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5288669.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5390006.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5390006.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc543470.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc543470.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5443153.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5443153.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5504268.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5504268.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5612458.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5612458.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5637314.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5637314.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5677006.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5677006.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5849643.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5849643.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5940825.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc5940825.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6080143.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc6080143.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6321612.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc6321612.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6340992.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc6340992.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6369852.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc6369852.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6845228.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc6845228.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6948095.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc6948095.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7164966.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc7164966.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7304421.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc7304421.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7313344.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc7313344.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7485557.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc7485557.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7801697.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc7801697.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8012207.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc8012207.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8112568.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc8112568.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8222619.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc8222619.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8592411.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc8592411.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8626789.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc8626789.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8967714.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc8967714.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9271695.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc9271695.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9406808.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc9406808.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9907641.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/epmc-pmc9907641.xml">read →</a></td></tr>
+<tr><td class="doi">oa-10.1007_s00586-025-09450-3.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.1007_s00586-025-09450-3.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.1007_s00701-010-0636-3.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.1007_s00701-010-0636-3.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.1101_2023.04.23.23288530.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.1101_2023.04.23.23288530.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.1186_1471-2377-13-147.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.1186_1471-2377-13-147.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.1186_s12987-018-0118-1.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.1186_s12987-018-0118-1.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.14412_2074-2711-2022-4-20-24.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.14412_2074-2711-2022-4-20-24.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.14789_pjmj.55.40.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.14789_pjmj.55.40.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.1590_s0004-282x2006000300033.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.1590_s0004-282x2006000300033.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.22215_cujs.v5i1.5289.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.22215_cujs.v5i1.5289.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.23880_crij-16000209.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.23880_crij-16000209.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.32598_irjns.10.26.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.32598_irjns.10.26.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.33962_roneuro-2019-007.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.33962_roneuro-2019-007.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.5334_jbsr.3264.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/CerebellarTonsilLeft/oa-10.5334_jbsr.3264.pdf">read →</a></td></tr>
+</table></details>
+</section>
+<section><h2>The Evidence — Neurosynth studies (98)</h2><table>
 <tr><td>Comparison of eyeblink conditioning in patients with superior and posterior inferior cerebellar lesions.<div class="doi">Brain : a journal of neurology 2003 · 10.1093/brain/awg011</div></td></tr>
 <tr><td>Searching for a structural endophenotype in psychosis using computational morphometry.<div class="doi">Psychiatry research 2003 · 10.1016/S0925-4927(02)00125-7</div></td></tr>
 <tr><td>Cerebellar responses evoked by nociceptive leg withdrawal reflex as revealed by event-related FMRI.<div class="doi">Journal of neurophysiology 2003 · 10.1152/jn.00053.2003</div></td></tr>
 <tr><td>Cerebral regions processing first- and higher-order motion in an opposed-direction discrimination task.<div class="doi">The European journal of neuroscience 2003 · 10.1046/j.1460-9568.2003.02571.x</div></td></tr>
-<tr><td>Cerebellar and premotor function in bimanual coordination: parametric neural responses to spatiotemporal compl<div class="doi">NeuroImage 2004 · 10.1016/j.neuroimage.2003.12.011</div></td></tr>
+<tr><td>Cerebellar and premotor function in bimanual coordination: parametric neural responses to spatiotemporal complexity and <div class="doi">NeuroImage 2004 · 10.1016/j.neuroimage.2003.12.011</div></td></tr>
 <tr><td>Playing piano in the mind--an fMRI study on music imagery and performance in pianists.<div class="doi">Brain research. Cognitive brain research 2004 · 10.1016/j.cogbrainres.2003.12.005</div></td></tr>
 <tr><td>Dissociating brain regions controlling the temporal and ordinal structure of learned movement sequences.<div class="doi">The European journal of neuroscience 2004 · 10.1111/j.0953-816X.2004.03269.x</div></td></tr>
 <tr><td>The role of anterior cingulate cortex and precuneus in the coordination of motor  behaviour.<div class="doi">The European journal of neuroscience 2005 · 10.1111/j.1460-9568.2005.04176.x</div></td></tr>
@@ -107,67 +562,238 @@ th { color:#8b8b83; font-weight:500; font-size:11px; text-transform:uppercase; }
 <tr><td>The neural basis of motor sequencing: an fMRI study of healthy subjects.<div class="doi">Neuroscience letters 2006 · 10.1016/j.neulet.2006.01.014</div></td></tr>
 <tr><td>Morphological basis for the spectrum of clinical deficits in spinocerebellar ataxia 17 (SCA17).<div class="doi">Brain : a journal of neurology 2006 · 10.1093/brain/awl148</div></td></tr>
 <tr><td>&quot;Interindividual uniformity and variety of the &quot;&quot;Writing center&quot;&quot;: a functional MRI  study.&quot;<div class="doi">NeuroImage 2006 · 10.1016/j.neuroimage.2006.05.035</div></td></tr>
-<tr><td>Capsaicin-induced thermal hyperalgesia and sensitization in the human trigeminal  nociceptive pathway: an fMRI<div class="doi">NeuroImage 2007 · 10.1016/j.neuroimage.2007.02.001</div></td></tr>
+<tr><td>Capsaicin-induced thermal hyperalgesia and sensitization in the human trigeminal  nociceptive pathway: an fMRI study.<div class="doi">NeuroImage 2007 · 10.1016/j.neuroimage.2007.02.001</div></td></tr>
+</table>
+<details><summary>Show all 98 studies</summary><table>
 <tr><td>Neural representations of pantomimed and actual tool use: evidence from an event-related fMRI study.<div class="doi">NeuroImage 2007 · 10.1016/j.neuroimage.2007.03.037</div></td></tr>
 <tr><td>Whole brain functional connectivity in the early blind.<div class="doi">Brain : a journal of neurology 2007 · 10.1093/brain/awm121</div></td></tr>
-<tr><td>Differential engagement of anterior cingulate and adjacent medial frontal cortex  in adept meditators and non-<div class="doi">Neuroscience letters 2007 · 10.1016/j.neulet.2007.04.074</div></td></tr>
+<tr><td>Differential engagement of anterior cingulate and adjacent medial frontal cortex  in adept meditators and non-meditators<div class="doi">Neuroscience letters 2007 · 10.1016/j.neulet.2007.04.074</div></td></tr>
 <tr><td>Model-free characterization of brain functional networks for motor sequence learning using fMRI.<div class="doi">NeuroImage 2008 · 10.1016/j.neuroimage.2007.09.070</div></td></tr>
-<tr><td>Gender differences in brain activity evoked by muscle and cutaneous pain: a retrospective study of single-tria<div class="doi">NeuroImage 2008 · 10.1016/j.neuroimage.2007.10.045</div></td></tr>
-</table></section>
-<section><h2>The Levers — graded instruments & the levers to come</h2>
-<p class="sub">No graded instrument touches this region yet — its lever candidates are named below; the grading is the campaign to come.</p>
-<p class="sub">Candidate levers (Neurosynth-decoded, ungraded — the foundation for the thousands to come): see the dossier folder.</p>
+<tr><td>Gender differences in brain activity evoked by muscle and cutaneous pain: a retrospective study of single-trial fMRI dat<div class="doi">NeuroImage 2008 · 10.1016/j.neuroimage.2007.10.045</div></td></tr>
+<tr><td>Encoding, rehearsal, and recall in signers and speakers: shared network but differential engagement.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2008 · 10.1093/cercor/bhm248</div></td></tr>
+<tr><td>fMRI reveals distinct CNS processing during symptomatic and recovered complex regional pain syndrome in children.<div class="doi">Brain : a journal of neurology 2008 · 10.1093/brain/awn123</div></td></tr>
+<tr><td>Choosing where to attend and the medial frontal cortex: an FMRI study.<div class="doi">Journal of neurophysiology 2008 · 10.1152/jn.90241.2008</div></td></tr>
+<tr><td>Specificity of inferior olive response to stimulus timing.<div class="doi">Journal of neurophysiology 2008 · 10.1152/jn.00961.2007</div></td></tr>
+<tr><td>Motivation to do well enhances responses to errors and self-monitoring.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2009 · 10.1093/cercor/bhn127</div></td></tr>
+<tr><td>Enhanced visual processing contributes to matrix reasoning in autism.<div class="doi">Human brain mapping 2009 · 10.1002/hbm.20831</div></td></tr>
+<tr><td>Individual differences in risk preference predict neural responses during financial decision-making.<div class="doi">Brain research 2009 · 10.3389/neuro.09.004.2009</div></td></tr>
+<tr><td>Segregated fronto-cerebellar circuits revealed by intrinsic functional connectivity.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2009 · 10.1093/cercor/bhp135</div></td></tr>
+<tr><td>Investigating the predictive value of whole-brain structural MR scans in autism:  a pattern classification approach.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2009.08.024</div></td></tr>
+<tr><td>Distinct and overlapping functional zones in the cerebellum defined by resting state functional connectivity.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2010 · 10.1093/cercor/bhp157</div></td></tr>
+<tr><td>The multifaceted nature of the relationship between performance and brain activity in motor sequence learning.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2009.08.055</div></td></tr>
+<tr><td>Shared neural resources between left and right interlimb coordination skills: the neural substrate of abstract motor rep<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2009.10.052</div></td></tr>
+<tr><td>Activation in striatum and medial temporal lobe during sequence learning in younger and older adults: relations to perfo<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2010.01.015</div></td></tr>
+<tr><td>Amygdala integrates emotional expression and gaze direction in response to dynamic facial expressions.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2010.01.049</div></td></tr>
+<tr><td>Disturbed sexual dimorphism of brain activation during mental rotation in schizophrenia.<div class="doi">Schizophrenia research 2010 · 10.1016/j.schres.2010.03.011</div></td></tr>
+<tr><td>Nicotine replacement in abstinent smokers improves cognitive withdrawal symptoms  with modulation of resting brain netwo<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2010.04.251</div></td></tr>
+<tr><td>Having a body versus moving your body: neural signatures of agency and body-ownership.<div class="doi">Neuropsychologia 2010 · 10.1016/j.neuropsychologia.2010.05.021</div></td></tr>
+<tr><td>Sexual dimorphism and asymmetry in human cerebellum: an MRI-based morphometric study.<div class="doi">Brain research 2010 · 10.1016/j.brainres.2010.07.031</div></td></tr>
+<tr><td>Hippocampal involvement in working memory encoding of changing locations: an fMRI study.<div class="doi">Brain research 2010 · 10.1016/j.brainres.2010.07.065</div></td></tr>
+<tr><td>Risky decisions and their consequences: neural processing by boys with Antisocial Substance Disorder.<div class="doi">PloS one 2010 · 10.1371/journal.pone.0012835</div></td></tr>
+<tr><td>Stimulus content and the neural correlates of source memory.<div class="doi">Brain research 2011 · 10.1016/j.brainres.2010.11.086</div></td></tr>
+<tr><td>fMRI investigation of unexpected somatosensory feedback perturbation during speech.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.12.065</div></td></tr>
+<tr><td>Aversion-related circuitry in the cerebellum: responses to noxious heat and unpleasant images.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2011 · 10.1523/JNEUROSCI.6709-10.2011</div></td></tr>
+<tr><td>The cortical response to the oral perception of fat emulsions and the effect of taster status.<div class="doi">Journal of neurophysiology 2011 · 10.1152/jn.00927.2010</div></td></tr>
+<tr><td>Anterior hippocampus and goal-directed spatial decision making.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2011 · 10.1523/JNEUROSCI.4640-10.2011</div></td></tr>
+<tr><td>Painful muscle stimulation preferentially activates emotion-related brain regions compared to painful skin stimulation.<div class="doi">Neuroscience research 2011 · 10.1016/j.neures.2011.04.001</div></td></tr>
+<tr><td>Development of functional connectivity during adolescence: a longitudinal study using an action-observation paradigm.<div class="doi">Journal of cognitive neuroscience 2011 · 10.1162/jocn_a_00112</div></td></tr>
+<tr><td>Age-related neural changes in autobiographical remembering and imagining.<div class="doi">Neuropsychologia 2011 · 10.1016/j.neuropsychologia.2011.09.021</div></td></tr>
+<tr><td>Imitation and observational learning of hand actions: prefrontal involvement and  connectivity.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2011.09.021</div></td></tr>
+<tr><td>Distinct critical cerebellar subregions for components of verbal working memory.<div class="doi">Neuropsychologia 2012 · 10.1007/s00429-011-0310-4</div></td></tr>
+<tr><td>Aberrant hippocampal subregion networks associated with the classifications of aMCI subjects: a longitudinal resting-sta<div class="doi">PloS one 2011 · 10.1371/journal.pone.0029288</div></td></tr>
+<tr><td>Neural changes when actions change: adaptation of strong and weak expectations.<div class="doi">Human brain mapping 2013 · 10.1002/hbm.22023</div></td></tr>
+<tr><td>Ventral and dorsal fiber systems for imagined and executed movement.<div class="doi">Experimental brain research 2012 · 10.1007/s00221-012-3079-7</div></td></tr>
+<tr><td>Altered velocity processing in schizophrenia during pursuit eye tracking.<div class="doi">PloS one 2012 · 10.1371/journal.pone.0038494</div></td></tr>
+<tr><td>The embodiment of emotion: language use during the feeling of social emotions predicts cortical somatosensory activity.<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nss075</div></td></tr>
+<tr><td>Manipulating brain connectivity with delta(9)-tetrahydrocannabinol: a pharmacological resting state FMRI study.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2012.07.051</div></td></tr>
+<tr><td>Spontaneous brain activity relates to autonomic arousal.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2012 · 10.1523/JNEUROSCI.1172-12.2012</div></td></tr>
+<tr><td>Effect of acupuncture in mild cognitive impairment and Alzheimer disease: a functional MRI study.<div class="doi">PloS one 2012 · 10.1371/journal.pone.0042730</div></td></tr>
+<tr><td>Patterns in cortical connectivity for determining outcomes in hand function after subcortical stroke.<div class="doi">PloS one 2012 · 10.1371/journal.pone.0052727</div></td></tr>
+<tr><td>Aberrant whole-brain functional connectivity and intelligence structure in children with primary nocturnal enuresis.<div class="doi">PloS one 2013 · 10.1371/journal.pone.0051924</div></td></tr>
+<tr><td>Pain facilitation brain regions activated by nalbuphine are revealed by pharmacological fMRI.<div class="doi">PloS one 2013 · 10.1371/journal.pone.0050169</div></td></tr>
+<tr><td>Interregional compensatory mechanisms of motor functioning in progressing preclinical neurodegeneration.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.02.058</div></td></tr>
+<tr><td>Dissociable Functional Networks of the Human Dentate Nucleus.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2013 · 10.1093/cercor/bht065</div></td></tr>
+<tr><td>Structural network underlying visuospatial imagery in humans.<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2013 · 10.1016/j.neuroimage.2012.11.049</div></td></tr>
+<tr><td>Disrupted cortico-cerebellar connectivity in older adults.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.06.042</div></td></tr>
+<tr><td>Functional and structural brain differences associated with mirror-touch synaesthesia.<div class="doi">NeuroImage 2013 · 10.1016/j.cortex.2012.01.007</div></td></tr>
+<tr><td>Prediction processes during multiple object tracking (MOT): involvement of dorsal and ventral premotor cortices.<div class="doi">Brain and behavior 2013 · 10.1002/brb3.180</div></td></tr>
+<tr><td>Prediction of human actions: Expertise and task-related effects on neural activation of the action observation network.<div class="doi">Human brain mapping 2014 · 10.1002/hbm.22455</div></td></tr>
+<tr><td>Reduced Neural Differentiation Between Feedback Conditions After Bimanual Coordination Training with and without Augment<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2014 · 10.1093/cercor/bhu005</div></td></tr>
+<tr><td>Decreasing ventromedial prefrontal cortex deactivation in risky decision making after simulated microgravity: effects of<div class="doi">Frontiers in behavioral neuroscience 2014 · 10.3389/fnbeh.2014.00187</div></td></tr>
+<tr><td>Structural and functional brain changes beyond visual system in patients with advanced glaucoma.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0105931</div></td></tr>
+<tr><td>Resting state connectivity immediately following learning correlates with subsequent sleep-dependent enhancement of moto<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2014.08.044</div></td></tr>
+<tr><td>Task-rest modulation of basal ganglia connectivity in mild to moderate Parkinson&#x27;s disease.<div class="doi">Brain imaging and behavior 2014 · 10.1007/s11682-014-9317-9</div></td></tr>
+<tr><td>Impaired insight into illness and cognitive insight in schizophrenia spectrum disorders: resting state functional connec<div class="doi">Schizophrenia research 2014 · 10.1016/j.schres.2014.10.015</div></td></tr>
+<tr><td>Common and unique representations in pFC for face and place attractiveness.<div class="doi">Journal of cognitive neuroscience 2015 · 10.1162/jocn_a_00777</div></td></tr>
+<tr><td>Compassion-based emotion regulation up-regulates experienced positive affect and  associated neural networks.<div class="doi">Social cognitive and affective neuroscience 2015 · 10.1093/scan/nsv008</div></td></tr>
+<tr><td>Structural and functional MRI abnormalities of cerebellar cortex and nuclei in SCA3, SCA6 and Friedreich&#x27;s ataxia.<div class="doi">Brain : a journal of neurology 2015 · 10.1093/brain/awv064</div></td></tr>
+<tr><td>Altered Resting-State Brain Activity and Connectivity in Depressed Parkinson&#x27;s Disease.<div class="doi">PloS one 2015 · 10.1371/journal.pone.0131133</div></td></tr>
+<tr><td>Modulation of Craving Related Brain Responses Using Real-Time fMRI in Patients with Alcohol Use Disorder.<div class="doi">PloS one 2015 · 10.1371/journal.pone.0133034</div></td></tr>
+<tr><td>Intrinsic brain indices of verbal working memory capacity in children and adolescents.<div class="doi">Developmental cognitive neuroscience 2015 · 10.1016/j.dcn.2015.07.007</div></td></tr>
+<tr><td>Epigenetic variation in the serotonin transporter gene predicts resting state functional connectivity strength within th<div class="doi">Human brain mapping 2015 · 10.1002/hbm.22923</div></td></tr>
+<tr><td>Temporal dynamics of visual working memory.<div class="doi">NeuroImage 2016 · 10.1016/j.neuroimage.2015.09.038</div></td></tr>
+<tr><td>A Functional Magnetic Resonance Imaging Study to Investigate the Utility of a Picture Imagination Task in Investigating <div class="doi">PloS one 2015 · 10.1371/journal.pone.0141133</div></td></tr>
+<tr><td>BDNF Methylation and Maternal Brain Activity in a Violence-Related Sample.<div class="doi">PloS one 2015 · 10.1371/journal.pone.0143427</div></td></tr>
+<tr><td>Aberrant neural signatures of decision-making: Pathological gamblers display cortico-striatal hypersensitivity to extrem<div class="doi">NeuroImage 2016 · 10.1016/j.neuroimage.2016.01.002</div></td></tr>
+<tr><td>Putamen-related regional and network functional deficits in first-episode schizophrenia with auditory verbal hallucinati<div class="doi">Schizophrenia research 2016 · 10.1016/j.schres.2016.02.039</div></td></tr>
+<tr><td>Functional MRI signal fluctuations highlight altered resting brain activity in Huntington&#x27;s disease.<div class="doi">Brain imaging and behavior 2017 · 10.1007/s11682-016-9630-6</div></td></tr>
+<tr><td>Neural correlates of specific musical anhedonia.<div class="doi">Proceedings of the National Academy of Sciences of the United States of America 2016 · 10.1073/pnas.1611211113</div></td></tr>
+<tr><td>The developmental relationship between specific cognitive domains and grey matter in the cerebellum.<div class="doi">Developmental cognitive neuroscience 2017 · 10.1016/j.dcn.2016.12.001</div></td></tr>
+<tr><td>Aberrant spontaneous neural activity and correlation with evoked-brain potentials in first-episode, treatment-naive pati<div class="doi">Psychiatry research. Neuroimaging 2017 · 10.1016/j.pscychresns.2017.01.001</div></td></tr>
+<tr><td>Functional MRI of Human Eyeblink Classical Conditioning in Children with Fetal Alcohol Spectrum Disorders.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2017 · 10.1093/cercor/bhw273</div></td></tr>
+<tr><td>Altered Hippocampo-Cerebello-Cortical Circuit in Schizophrenia by a Spatiotemporal Consistency and Causal Connectivity A<div class="doi">Frontiers in neuroscience 2017 · 10.3389/fnins.2017.00025</div></td></tr>
+<tr><td>Reactivation or transformation? Motor memory consolidation associated with cerebral activation time-locked to sleep spin<div class="doi">PloS one 2017 · 10.1371/journal.pone.0174755</div></td></tr>
+<tr><td>Mirror neuron activation of musicians and non-musicians in response to motion captured piano performances.<div class="doi">Brain and cognition 2017 · 10.1016/j.bandc.2017.04.001</div></td></tr>
+<tr><td>Inhibitory rTMS of secondary somatosensory cortex reduces intensity but not pleasantness of gentle touch.<div class="doi">Neuroscience letters 2017 · 10.1016/j.neulet.2017.05.006</div></td></tr>
+<tr><td>Qualitative differences in offline improvement of procedural memory by daytime napping and overnight sleep: An fMRI stud<div class="doi">Neuroscience research 2017 · 10.1016/j.neures.2017.09.006</div></td></tr>
+<tr><td>Neural correlates of motor-cognitive dual-tasking in young and old adults.<div class="doi">PloS one 2017 · 10.1371/journal.pone.0189025</div></td></tr>
+<tr><td>Spatial-temporal dynamics of gesture-speech integration: a simultaneous EEG-fMRI  study.<div class="doi">Brain structure &amp; function 2018 · 10.1007/s00429-018-1674-5</div></td></tr>
+</table></details>
 </section>
-<section><h2>Explore Further</h2><p><a href="index.html">← All regions</a> · <a href="../../region-bars.html">The harvest chart</a></p></section>
-<section><h2>The Exploration Guide</h2>
-<div class="guide">
-*Cerebellum · Mai atlas of record · 98 studies · 90 papers on disk*
-
-The cerebellar tonsils straddle the foramen magnum&#x27;s rim — the brain&#x27;s lowest paramedian sentinels, and the structure whose herniation is the terminal event of rising intracranial pressure.
-
-<section><h2>The Territory
-
-The cerebellar tonsils are the paired rounded lobules at the posterior vermis&#x27; inferolateral aspect (lobule H IX), straddling the foramen magnum&#x27;s rim — the lowest paramedian cerebellar structures, directly above the medulla.
-
-*— {&#x27;source&#x27;: &#x27;Naidich, Duvernoy, Delman, Sorensen, Kollias &amp; Haacke&#x27;, &#x27;work&#x27;: &quot;Duvernoy&#x27;s Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer&quot;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;cerebellum, inferior surface&#x27;}*
-
-<section><h2>What It Does
-
-The foramen magnum&#x27;s sentinels: their descent (Chiari I malformation, or herniation under pressure) compresses the medulla&#x27;s vital centres and dams CSF — tonsillar herniation is the terminal event of posterior-fossa pressure; their position also gates the classic Chiari headache and syrinx mechanisms.
-
-The functional record is anatomically urgent: their descent (Chiari I malformation, or herniation under pressure) compresses the medulla&#x27;s vital centres and dams CSF. The decoded profile is cerebellar motor plus interoceptive pain — the tonsil&#x27;s role in the Chiari headache is literally its own compression. The adjacency harvest gave this dossier its literature (cerebellar tonsil papers live inside the cerebellum&#x27;s); no graded instrument is assigned — a structure defined by its position rather than a dedicated function.
-
-*— {&#x27;source&#x27;: &#x27;Josephine C. Moore&#x27;, &#x27;work&#x27;: &#x27;Brain Atlas and Functional Systems&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;cerebellum, functional systems&#x27;}*
-
-<section><h2>The Network
-
-Premotor/SMA (120 shared studies), supplementary motor area (86), precentral gyrus (74), vermis (64) — the motor system&#x27;s cerebellar edge.
-
-Co-activation partners of record: BA 6 - premotor/SMA:120, Supplementary motor area:86, Precentral gyrus:74, Vermis of cerebellum:64, Superior parietal lobule:63, Dentate nucleus:63, Dentate nucleus:60, Medulla oblongata:55.
-
-<section><h2>When It Fails
-
-Chiari I descent: foramen magnum crowding, medullary compression, syrinx formation — the tonsil&#x27;s failure-mode is mechanical, and it is the most surgical page in this atlas.
-
-<section><h2>The Evidence
-
-- Comparison of eyeblink conditioning in patients with superior and posterior (2003) — `10.1093/brain/awg011`
-- Searching for a structural endophenotype in psychosis using computational m (2003) — `10.1016/S0925-4927(02)00125-7`
-- Cerebellar responses evoked by nociceptive leg withdrawal reflex as reveale (2003) — `10.1152/jn.00053.2003`
-- Cerebral regions processing first- and higher-order motion in an opposed-di (2003) — `10.1046/j.1460-9568.2003.02571.x`
-- Cerebellar and premotor function in bimanual coordination: parametric neura (2004) — `10.1016/j.neuroimage.2003.12.011`
-- Playing piano in the mind--an fMRI study on music imagery and performance i (2004) — `10.1016/j.cogbrainres.2003.12.005`
-
-98 studies total touch this region in the Neurosynth corpus of record; the full literature lives beside this dossier.
-
-<section><h2>The Levers
-
-- No graded instrument touches this region yet — the lever family for this structure is an open slot in the matrix; the tagged profile names its candidates.
-
-Candidate levers (Neurosynth-decoded terms — cerebellar(anatomy-reference), cerebellum(anatomy-reference), motor(action-motor), pain(interoception), movements(action-motor), coordination(action-motor), resting state(method-other), networks(anatomy-reference) …) are the foundation for the thousands of instruments to come; they are ungraded by law.
-
-<section><h2>Explore Further
-
-BA 6 - premotor/SMA:120, Supplementary motor area:86, Precentral gyrus:74, Vermis of cerebellum:64 — each name is a dossier stop in this explorer.
-</div></section>
+<section><h2>The Evidence — NeuroQuery studies (109)</h2><table>
+<tr><td>Information processing in human parieto-frontal circuits during goal-directed bimanual movements<div class="doi">PMID 16466679</div></td></tr>
+<tr><td>The neural basis of motor sequencing: An fMRI study of healthy subjects<div class="doi">PMID 16469446</div></td></tr>
+<tr><td>Interindividual uniformity and variety of the “Writing center”: A functional MRI study<div class="doi">PMID 16872841</div></td></tr>
+<tr><td>Gray matter atrophy associated with duration of temporal lobe epilepsy<div class="doi">PMID 16872843</div></td></tr>
+<tr><td>Longitudinal Changes in Cerebral Response to Proprioceptive Input in Individual Patients after Stroke: An fMRI Study<div class="doi">PMID 16885426</div></td></tr>
+<tr><td>Capsaicin-Induced Thermal Hyperalgesia and Sensitization in the Human Trigeminal Nociceptive Pathway: An fMRI Study<div class="doi">PMID 17407825</div></td></tr>
+<tr><td>Neural representations of pantomimed and actual tool use: Evidence from an event-related fMRI study<div class="doi">PMID 17499158</div></td></tr>
+<tr><td>Sex differences in regional gray matter in healthy individuals aged 44–48 years: A voxel-based morphometric study<div class="doi">PMID 17499524</div></td></tr>
+<tr><td>Differential engagement of anterior cingulate and adjacent medial frontal cortex in adept meditators and non-meditators<div class="doi">PMID 17548160</div></td></tr>
+<tr><td>Model-free characterization of brain functional networks for motor sequence learning using fMRI<div class="doi">PMID 18053746</div></td></tr>
+<tr><td>Gender differences in brain activity evoked by muscle and cutaneous pain: A retrospective study of single-trial fMRI dat<div class="doi">PMID 18069004</div></td></tr>
+<tr><td>Encoding, Rehearsal, and Recall in Signers and Speakers: Shared Network but Differential Engagement<div class="doi">PMID 18245041</div></td></tr>
+<tr><td>Choosing Where to Attend and the Medial Frontal Cortex: An fMRI Study<div class="doi">PMID 18596189</div></td></tr>
+<tr><td>Prefrontal cortex volume reduction on MRI in preclinical Huntington&#x27;s disease relates to visuomotor performance and CAG <div class="doi">PMID 18632301</div></td></tr>
+<tr><td>Specificity of Inferior Olive Response to Stimulus Timing<div class="doi">PMID 18632890</div></td></tr>
+</table>
+<details><summary>Show all 109 studies</summary><table>
+<tr><td>Motivation to do Well Enhances Responses to Errors and Self-Monitoring<div class="doi">PMID 18660499</div></td></tr>
+<tr><td>Evidence of a modality-dependent role of the cerebellum in working memory? An fMRI study comparing verbal and abstract n<div class="doi">PMID 19524048</div></td></tr>
+<tr><td>Individual Differences in Risk Preference Predict Neural Responses during Financial Decision-Making<div class="doi">PMID 19576868</div></td></tr>
+<tr><td>Segregated Fronto-Cerebellar Circuits Revealed by Intrinsic Functional Connectivity<div class="doi">PMID 19592571</div></td></tr>
+<tr><td>Investigating the predictive value of whole-brain structural MR scans in autism: A pattern classification approach<div class="doi">PMID 19683584</div></td></tr>
+<tr><td>Distinct and Overlapping Functional Zones in the Cerebellum Defined by Resting State Functional Connectivity<div class="doi">PMID 19684249</div></td></tr>
+<tr><td>The multifaceted nature of the relationship between performance and brain activity in motor sequence learning<div class="doi">PMID 19732838</div></td></tr>
+<tr><td>Shared neural resources between left and right interlimb coordination skills: The neural substrate of abstract motor rep<div class="doi">PMID 19874897</div></td></tr>
+<tr><td>Predicting Grip Force Amplitude Involves Circuits in the Anterior Basal Ganglia<div class="doi">PMID 19944767</div></td></tr>
+<tr><td>Amygdala integrates emotional expression and gaze direction in response to dynamic facial expressions<div class="doi">PMID 20096793</div></td></tr>
+<tr><td>Disturbed sexual dimorphism of brain activation during mental rotation in schizophrenia<div class="doi">PMID 20385471</div></td></tr>
+<tr><td>Nicotine replacement in abstinent smokers improves cognitive withdrawal symptoms with modulation of resting brain networ<div class="doi">PMID 20441798</div></td></tr>
+<tr><td>Cerebral and cerebellar gray matter reduction in first-episode patients with major depressive disorder: A voxel-based mo<div class="doi">PMID 20466498</div></td></tr>
+<tr><td>Phospholipase A2activity is associated with structural brain changes in schizophrenia<div class="doi">PMID 20478385</div></td></tr>
+<tr><td>Having a body versus moving your body: Neural signatures of agency and body-ownership<div class="doi">PMID 20510255</div></td></tr>
+<tr><td>Painful Heat Reveals Hyperexcitability of the Temporal Pole in Interictal and Ictal Migraine States<div class="doi">PMID 20562317</div></td></tr>
+<tr><td>Repetitive stimulation of premotor cortex affects primary motor cortex excitability and movement preparation<div class="doi">PMID 20633415</div></td></tr>
+<tr><td>Sexual dimorphism and asymmetry in human cerebellum: An MRI-based morphometric study<div class="doi">PMID 20647004</div></td></tr>
+<tr><td>Hippocampal involvement in working memory encoding of changing locations: An fMRI study<div class="doi">PMID 20678490</div></td></tr>
+<tr><td>The default network and processing of personally relevant information: Converging evidence from task-related modulations<div class="doi">PMID 20837034</div></td></tr>
+<tr><td>Risky Decisions and Their Consequences: Neural Processing by Boys with Antisocial Substance Disorder<div class="doi">PMID 20877644</div></td></tr>
+<tr><td>Stimulus content and the neural correlates of source memory<div class="doi">PMID 21145314</div></td></tr>
+<tr><td>fMRI investigation of unexpected somatosensory feedback perturbation during speech<div class="doi">PMID 21195191</div></td></tr>
+<tr><td>Functional neuroanatomy associated with the expression of distinct movement kinematics in motor sequence learning<div class="doi">PMID 21277942</div></td></tr>
+<tr><td>Aversion-related Circuitry in the Cerebellum: Responses to Noxious Heat and Unpleasant Images<div class="doi">PMID 21389234</div></td></tr>
+<tr><td>The cortical response to the oral perception of fat emulsions and the effect of taster status<div class="doi">PMID 21389303</div></td></tr>
+<tr><td>Painful muscle stimulation preferentially activates emotion-related brain regions compared to painful skin stimulation<div class="doi">PMID 21514332</div></td></tr>
+<tr><td>Gray matter volume deficits in spinocerebellar ataxia: An optimized voxel based morphometric study<div class="doi">PMID 21600833</div></td></tr>
+<tr><td>fMRI Activities in the Emotional Cerebellum: A Preference for Negative Stimuli and Goal-Directed Behavior<div class="doi">PMID 21761197</div></td></tr>
+<tr><td>Age-related neural changes in autobiographical remembering and imagining<div class="doi">PMID 21945808</div></td></tr>
+<tr><td>Changes in cerebellar functional connectivity and anatomical connectivity in schizophrenia: A combined resting-state fMR<div class="doi">PMID 21976249</div></td></tr>
+<tr><td>Imitation and observational learning of hand actions: Prefrontal involvement and connectivity<div class="doi">PMID 21983182</div></td></tr>
+<tr><td>Distinct critical cerebellar subregions for components of verbal working memory<div class="doi">PMID 22133495</div></td></tr>
+<tr><td>Aberrant Hippocampal Subregion Networks Associated with the Classifications of aMCI Subjects: A Longitudinal Resting-Sta<div class="doi">PMID 22216234</div></td></tr>
+<tr><td>Altered Velocity Processing in Schizophrenia during Pursuit Eye Tracking<div class="doi">PMID 22693639</div></td></tr>
+<tr><td>The embodiment of emotion: language use during the feeling of social emotions predicts cortical somatosensory activity<div class="doi">PMID 22798396</div></td></tr>
+<tr><td>Manipulating brain connectivity with δ9-tetrahydrocannabinol: A pharmacological resting state FMRI study<div class="doi">PMID 22885247</div></td></tr>
+<tr><td>Spontaneous brain activity relates to autonomic arousal<div class="doi">PMID 22895703</div></td></tr>
+<tr><td>Effect of Acupuncture in Mild Cognitive Impairment and Alzheimer Disease: A Functional MRI Study<div class="doi">PMID 22916152</div></td></tr>
+<tr><td>Patterns in Cortical Connectivity for Determining Outcomes in Hand Function after Subcortical Stroke<div class="doi">PMID 23285171</div></td></tr>
+<tr><td>Aberrant Whole-Brain Functional Connectivity and Intelligence Structure in Children with Primary Nocturnal Enuresis<div class="doi">PMID 23300958</div></td></tr>
+<tr><td>Pain Facilitation Brain Regions Activated by Nalbuphine Are Revealed by Pharmacological fMRI<div class="doi">PMID 23341872</div></td></tr>
+<tr><td>Brain areas involved in the control of speed during a motor sequence of the foot: Real movement versus mental imagery<div class="doi">PMID 23433722</div></td></tr>
+<tr><td>Dissociable Functional Networks of the Human Dentate Nucleus<div class="doi">PMID 23513045</div></td></tr>
+<tr><td>Structural network underlying visuospatial imagery in humans<div class="doi">PMID 23514930</div></td></tr>
+<tr><td>Disrupted cortico-cerebellar connectivity in older adults<div class="doi">PMID 23792980</div></td></tr>
+<tr><td>Functional and structural brain differences associated with mirror-touch synaesthesia<div class="doi">PMID 23921098</div></td></tr>
+<tr><td>The effect of video-guidance on passive movement in patients with cerebral palsy: fMRI study<div class="doi">PMID 23927991</div></td></tr>
+<tr><td>Abnormal Functional Connectivity of Amygdala in Late-Onset Depression Was Associated with Cognitive Deficits<div class="doi">PMID 24040385</div></td></tr>
+<tr><td>Genetic effects on the cerebellar role in working memory: Same brain, different genes?<div class="doi">PMID 24128737</div></td></tr>
+<tr><td>Bridging the Gap Between Functional and Anatomical Features of Cortico-Cerebellar Circuits Using Meta-Analytic Connectiv<div class="doi">PMID 24142505</div></td></tr>
+<tr><td>Prediction processes during multiple object tracking (MOT): involvement of dorsal and ventral premotor cortices<div class="doi">PMID 24363971</div></td></tr>
+<tr><td>Altered Spontaneous Brain Activity in Patients with Parkinson’s Disease Accompanied by Depressive Symptoms, as Revealed <div class="doi">PMID 24404185</div></td></tr>
+<tr><td>Distinct regions of the cerebellum show gray matter decreases in autism, ADHD, and developmental dyslexia<div class="doi">PMID 24904314</div></td></tr>
+<tr><td>Decreasing ventromedial prefrontal cortex deactivation in risky decision making after simulated microgravity: effects of<div class="doi">PMID 24904338</div></td></tr>
+<tr><td>Alterations of resting-state regional and network-level neural function after acute spinal cord injury<div class="doi">PMID 25086312</div></td></tr>
+<tr><td>Resting state connectivity immediately following learning correlates with subsequent sleep-dependent enhancement of moto<div class="doi">PMID 25173415</div></td></tr>
+<tr><td>Task-Rest Modulation of Basal Ganglia Connectivity in Mild to Moderate Parkinson’s Disease<div class="doi">PMID 25280970</div></td></tr>
+<tr><td>Impaired insight into illness and cognitive insight in schizophrenia spectrum disorders: Resting state functional connec<div class="doi">PMID 25458571</div></td></tr>
+<tr><td>Common and unique representations in pFC for face and place attractiveness<div class="doi">PMID 25539044</div></td></tr>
+<tr><td>Early-Course Unmedicated Schizophrenia Patients Exhibit Elevated Prefrontal Connectivity Associated with Longitudinal Ch<div class="doi">PMID 25568120</div></td></tr>
+<tr><td>Compassion-based emotion regulation up-regulates experienced positive affect and associated neural networks<div class="doi">PMID 25698699</div></td></tr>
+<tr><td>Cerebellar gray matter and lobular volumes correlate with core autism symptoms<div class="doi">PMID 25844317</div></td></tr>
+<tr><td>Sex differences in cerebellar mechanisms involved in pain-related safety learning<div class="doi">PMID 26004678</div></td></tr>
+<tr><td>Altered Resting-State Brain Activity and Connectivity in Depressed Parkinson’s Disease<div class="doi">PMID 26147571</div></td></tr>
+<tr><td>Assessment of Functional Characteristics of Amnestic Mild Cognitive Impairment and Alzheimer&#x27;s Disease Using Various Met<div class="doi">PMID 26180816</div></td></tr>
+<tr><td>Modulation of Craving Related Brain Responses Using Real-Time fMRI in Patients with Alcohol Use Disorder<div class="doi">PMID 26204262</div></td></tr>
+<tr><td>Multimodal Connectivity of Motor Learning-Related Dorsal Premotor Cortex<div class="doi">PMID 26282855</div></td></tr>
+<tr><td>Intrinsic Brain Indices of Verbal Working Memory Capacity in Children and Adolescents<div class="doi">PMID 26299314</div></td></tr>
+<tr><td>A critical role of temporoparietal junction in the integration of top-down and bottom-up attentional control<div class="doi">PMID 26308973</div></td></tr>
+<tr><td>Amygdala subnuclei resting-state functional connectivity sex and estrogen differences<div class="doi">PMID 26406106</div></td></tr>
+<tr><td>A Functional Magnetic Resonance Imaging Study to Investigate the Utility of a Picture Imagination Task in Investigating <div class="doi">PMID 26496709</div></td></tr>
+<tr><td>BDNFMethylation and Maternal Brain Activity in a Violence-Related Sample<div class="doi">PMID 26649946</div></td></tr>
+<tr><td>Multivariate pattern analysis of obsessive–compulsive disorder using structural neuroanatomy<div class="doi">PMID 26708318</div></td></tr>
+<tr><td>Aberrant neural signatures of decision-making: Pathological gamblers display cortico-striatal hypersensitivity to extrem<div class="doi">PMID 26780575</div></td></tr>
+<tr><td>Cortisol disrupts the neural correlates of extinction recall<div class="doi">PMID 26973167</div></td></tr>
+<tr><td>Putamen-related regional and network functional deficits in first-episode schizophrenia with auditory verbal hallucinati<div class="doi">PMID 26995674</div></td></tr>
+<tr><td>Amplitude of low-frequency fluctuation (ALFF) and fractional ALFF in migraine patients: a resting-state functional MRI s<div class="doi">PMID 27055741</div></td></tr>
+<tr><td>Amygdala hyperactivation to angry faces in intermittent explosive disorder<div class="doi">PMID 27145325</div></td></tr>
+<tr><td>Neural Substrates of Semantic Prospection – Evidence from the Dementias<div class="doi">PMID 27252632</div></td></tr>
+<tr><td>Impact of language on functional connectivity for audiovisual speech integration<div class="doi">PMID 27510407</div></td></tr>
+<tr><td>Influence of aerobic exercise training on the neural correlates of motor learning in Parkinson&#x27;s disease individuals<div class="doi">PMID 27689020</div></td></tr>
+<tr><td>Sensory Processing: The inion response revisited: evidence for a possible cerebellar contribution to vestibular-evoked p<div class="doi">PMID 27974448</div></td></tr>
+<tr><td>Differences in frontal and limbic brain activation in a small sample of monozygotic twin pairs discordant for severe str<div class="doi">PMID 27981194</div></td></tr>
+<tr><td>TheOPRM1A118G polymorphism modulates the descending pain modulatory system for individual pain experience in young women<div class="doi">PMID 28057931</div></td></tr>
+<tr><td>Aberrant spontaneous neural activity and correlation with evoked-brain potentials in first-episode, treatment-naïve pati<div class="doi">PMID 28092779</div></td></tr>
+<tr><td>Common and differential brain abnormalities in gambling disorder subtypes based on risk attitude<div class="doi">PMID 28131932</div></td></tr>
+<tr><td>Practice and Learning: Spatiotemporal Differences in Thalamo-Cortical-Cerebellar Networks Engagement across Learning Pha<div class="doi">PMID 28167919</div></td></tr>
+<tr><td>Altered Hippocampo-Cerebello-Cortical Circuit in Schizophrenia by a Spatiotemporal Consistency and Causal Connectivity A<div class="doi">PMID 28194095</div></td></tr>
+<tr><td>Reactivation or transformation? Motor memory consolidation associated with cerebral activation time-locked to sleep spin<div class="doi">PMID 28422976</div></td></tr>
+<tr><td>Modafinil-Induced Changes in Functional Connectivity in the Cortex and Cerebellum of Healthy Elderly Subjects<div class="doi">PMID 28424611</div></td></tr>
+<tr><td>Spontaneous migraine attack causes alterations in default mode network connectivity: a resting-state fMRI case report<div class="doi">PMID 28446211</div></td></tr>
+<tr><td>Mirror neuron activation of musicians and non-musicians in response to motion captured piano performances<div class="doi">PMID 28460215</div></td></tr>
+<tr><td>Inhibitory rTMS of secondary somatosensory cortex reduces intensity but not pleasantness of gentle touch<div class="doi">PMID 28529174</div></td></tr>
+</table></details>
+</section>
+<section><h2>The Exploration Guide</h2><p>*Cerebellum · Mai atlas of record · 98 studies · 90 papers on disk*</p>
+<p>The cerebellar tonsils straddle the foramen magnum&#x27;s rim — the brain&#x27;s lowest paramedian sentinels, and the structure whose herniation is the terminal event of rising intracranial pressure.</p>
+<h2>The Territory</h2>
+<p>The cerebellar tonsils are the paired rounded lobules at the posterior vermis&#x27; inferolateral aspect (lobule H IX), straddling the foramen magnum&#x27;s rim — the lowest paramedian cerebellar structures, directly above the medulla.</p>
+<p>*— {&#x27;source&#x27;: &#x27;Naidich, Duvernoy, Delman, Sorensen, Kollias &amp; Haacke&#x27;, &#x27;work&#x27;: &quot;Duvernoy&#x27;s Atlas of the Human Brain Stem and Cerebellum: High-Field MRI, Springer&quot;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;cerebellum, inferior surface&#x27;}*</p>
+<h2>What It Does</h2>
+<p>The foramen magnum&#x27;s sentinels: their descent (Chiari I malformation, or herniation under pressure) compresses the medulla&#x27;s vital centres and dams CSF — tonsillar herniation is the terminal event of posterior-fossa pressure; their position also gates the classic Chiari headache and syrinx mechanisms.</p>
+<p>The functional record is anatomically urgent: their descent (Chiari I malformation, or herniation under pressure) compresses the medulla&#x27;s vital centres and dams CSF. The decoded profile is cerebellar motor plus interoceptive pain — the tonsil&#x27;s role in the Chiari headache is literally its own compression. The adjacency harvest gave this dossier its literature (cerebellar tonsil papers live inside the cerebellum&#x27;s); no graded instrument is assigned — a structure defined by its position rather than a dedicated function.</p>
+<p>*— {&#x27;source&#x27;: &#x27;Josephine C. Moore&#x27;, &#x27;work&#x27;: &#x27;Brain Atlas and Functional Systems&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;cerebellum, functional systems&#x27;}*</p>
+<h2>The Network</h2>
+<p>Premotor/SMA (120 shared studies), supplementary motor area (86), precentral gyrus (74), vermis (64) — the motor system&#x27;s cerebellar edge.</p>
+<p>Co-activation partners of record: BA 6 - premotor/SMA:120, Supplementary motor area:86, Precentral gyrus:74, Vermis of cerebellum:64, Superior parietal lobule:63, Dentate nucleus:63, Dentate nucleus:60, Medulla oblongata:55.</p>
+<h2>When It Fails</h2>
+<p>Chiari I descent: foramen magnum crowding, medullary compression, syrinx formation — the tonsil&#x27;s failure-mode is mechanical, and it is the most surgical page in this atlas.</p>
+<h2>The Evidence</h2>
+<ul>
+<li>Comparison of eyeblink conditioning in patients with superior and posterior (2003) — <code>10.1093/brain/awg011</code></li>
+<li>Searching for a structural endophenotype in psychosis using computational m (2003) — <code>10.1016/S0925-4927(02)00125-7</code></li>
+<li>Cerebellar responses evoked by nociceptive leg withdrawal reflex as reveale (2003) — <code>10.1152/jn.00053.2003</code></li>
+<li>Cerebral regions processing first- and higher-order motion in an opposed-di (2003) — <code>10.1046/j.1460-9568.2003.02571.x</code></li>
+<li>Cerebellar and premotor function in bimanual coordination: parametric neura (2004) — <code>10.1016/j.neuroimage.2003.12.011</code></li>
+<li>Playing piano in the mind--an fMRI study on music imagery and performance i (2004) — <code>10.1016/j.cogbrainres.2003.12.005</code></li>
+</ul>
+<p>98 studies total touch this region in the Neurosynth corpus of record; the full literature lives beside this dossier.</p>
+<h2>The Levers</h2>
+<ul>
+<li>No graded instrument touches this region yet — the lever family for this structure is an open slot in the matrix; the tagged profile names its candidates.</li>
+</ul>
+<p>Candidate levers (Neurosynth-decoded terms — cerebellar(anatomy-reference), cerebellum(anatomy-reference), motor(action-motor), pain(interoception), movements(action-motor), coordination(action-motor), resting state(method-other), networks(anatomy-reference) …) are the foundation for the thousands of instruments to come; they are ungraded by law.</p>
+<h2>Explore Further</h2>
+<p>BA 6 - premotor/SMA:120, Supplementary motor area:86, Precentral gyrus:74, Vermis of cerebellum:64 — each name is a dossier stop in this explorer.</p></section>
+<section><p><a href="ch-l.html">← previous region</a> · <a href="aq-m.html">next region →</a></p><p><a href="index.html">← all 110 regions</a></p></section>
 </body></html>

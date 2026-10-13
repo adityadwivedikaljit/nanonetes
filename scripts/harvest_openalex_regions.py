@@ -30,8 +30,8 @@ SEEN = CACHE / "openalex-seen.json"
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
 # THE FLAT-100 LAW (CEO directive 2026-10-09): exactly 100 per region —
 # regions at 100+ receive NOTHING more; only the deficits are filled.
-CAPS = [100]
-TARGET = 100
+CAPS = [125]
+TARGET = 125
 WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 16
 
 log = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)

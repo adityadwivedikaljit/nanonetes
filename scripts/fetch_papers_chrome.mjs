@@ -59,8 +59,24 @@ for (const e of Deno.readDirSync(REGIONS)) {
     }
   } catch {}
 }
-const paywalled = [...done].filter((d) => doiRegions.has(d) && !have.has(d));
-log(`paywalled worklist: ${paywalled.length} DOIs of record`);
+let paywalled;
+// deficit override: a prioritized worklist (doi<TAB>region per line) takes the lane first
+const deficitTxt = await Deno.readTextFile(`${CACHE}/deficit-worklist.tsv`).catch(() => "");
+if (deficitTxt.trim()) {
+  for (const line of deficitTxt.split("\n")) {
+    const p = line.split("\t");
+    if (!p[0]) continue;
+    const doi = p[0].trim().toLowerCase();
+    if (!doiRegions.has(doi)) doiRegions.set(doi, []);
+    if (p[1] && !doiRegions.get(doi).includes(p[1])) doiRegions.get(doi).push(p[1]);
+  }
+  paywalled = [...new Set(deficitTxt.split("\n").map((l) => l.split("\t")[0].trim().toLowerCase()).filter(Boolean))]
+    .filter((d) => !have.has(d));
+  log(`deficit worklist: ${paywalled.length} DOIs of record`);
+} else {
+  paywalled = [...done].filter((d) => doiRegions.has(d) && !have.has(d));
+  log(`paywalled worklist: ${paywalled.length} DOIs of record`);
+}
 
 // ── chrome connection (browser-level) ──
 const ver = await (await fetch(`${DBG}/json/version`)).json();

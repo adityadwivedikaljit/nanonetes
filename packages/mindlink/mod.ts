@@ -16,6 +16,8 @@ export * as Structures from "./structures.generated.ts";
 export * from "./knowledge/descriptions.ts";
 export * from "./knowledge/quantitative.ts";
 export * from "./knowledge/quantitative.authored.ts";
+export * from "./knowledge/corpus.ts";
+export * from "./knowledge/corpus.authored.ts";
 export * from "./knowledge/connectivity.ts";
 export * from "./knowledge/connectome/registry.ts";
 export * from "./partonomy.ts";

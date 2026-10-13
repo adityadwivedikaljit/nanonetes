@@ -1,98 +1,501 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<title>Pituitary gland & infundibulum</title><style>
-body { margin:0; padding:40px clamp(16px,5vw,72px); background:#0c0c0e; color:#e8e8e2;
-       font:15px/1.65 system-ui,-apple-system,sans-serif; max-width:1100px; }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pituitary gland &amp; infundibulum · The Dossier Explorer</title><style>
+* { box-sizing: border-box; }
+body { margin:0; padding:36px clamp(14px,4vw,72px); background:#0c0c0e; color:#e8e8e2;
+       font:15px/1.65 system-ui,-apple-system,sans-serif; max-width:1180px; margin:0 auto; }
 a { color:#9db9e8; text-decoration:none; } a:hover { text-decoration:underline; }
-h1 { font-size:26px; letter-spacing:-.01em; margin:0 0 4px; } h2 { font-size:17px; margin:34px 0 8px; color:#e8e8e2; }
+h1 { font-size:clamp(22px,4vw,30px); letter-spacing:-.01em; margin:0 0 4px; }
+h2 { font-size:17px; margin:34px 0 8px; }
 .sub, .meta { color:#8b8b83; font-size:13px; } .meta { font-family:ui-monospace,monospace; font-size:12px; }
 section { border-top:1px solid rgba(255,255,255,.12); margin-top:26px; padding-top:14px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:8px; }
-.card { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:12px 14px; }
-.card b { font-size:13.5px; } .card div { color:#8b8b83; font-size:12px; margin-top:3px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+.card { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:11px 13px; }
+.card b { font-size:13.5px; display:block; } .card div { color:#8b8b83; font-size:12px; margin-top:3px; }
 .tag { display:inline-block; margin:2px 3px 2px 0; padding:2px 8px; border:1px solid rgba(255,255,255,.16);
        border-radius:20px; font-size:11.5px; color:#c9c9c2; }
-.bar { height:5px; background:#e8e8e2; border-radius:2px; }
-li { margin:5px 0; } .doi { font-family:ui-monospace,monospace; font-size:11px; color:#8b8b83; }
-.guide h2 { border:0; } table { border-collapse:collapse; font-size:12.5px; width:100%; }
-td, th { border-bottom:1px solid rgba(255,255,255,.1); padding:5px 8px; text-align:left; }
+.tag em { font-style:normal; color:#8b8b83; }
+details { margin:6px 0; } summary { cursor:pointer; color:#9db9e8; font-size:13px; padding:4px 0; }
+table { border-collapse:collapse; font-size:12.5px; width:100%; }
+td, th { border-bottom:1px solid rgba(255,255,255,.1); padding:5px 8px; text-align:left; vertical-align:top; }
 th { color:#8b8b83; font-weight:500; font-size:11px; text-transform:uppercase; }
+.doi { font-family:ui-monospace,monospace; font-size:11px; color:#8b8b83; }
+.guide h2 { border:0; font-size:15.5px; color:#c9d6ee; }
+.bar { height:5px; background:#e8e8e2; border-radius:2px; }
+@media (max-width:900px) {
+  body { padding:22px 16px; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+  table { font-size:11.5px; } td, th { padding:4px 5px; }
+}
+@media (max-width:600px) {
+  .grid { grid-template-columns:1fr 1fr; }
+  h1 { font-size:20px; } h2 { font-size:15px; }
+  .row { display:block; } .rname { text-align:left; margin-bottom:2px; }
+}
 </style></head>
 <body>
 <h1>Pituitary gland &amp; infundibulum</h1>
-<div class="meta">Limbic lobe & medial ring · MNI [0, -3, -26] · id pit-m</div>
-<div class="sub">42 studies · 51 NeuroQuery · 65 papers on disk · 40-term tagged profile</div>
+<div class="meta">Limbic lobe &amp; medial ring · MNI [0, -3, -26] · id pit-m</div>
+<div class="sub">42 Neurosynth studies · 51 NeuroQuery · 65 papers on disk · 250-term tagged profile</div>
+<div class="sub" style="margin-top:6px">
+<a href="index.html">← all regions</a> · <a href="../../brain/?region=pit-m">open in the 3D brain</a> · <a href="../../region-bars.html">the harvest chart</a> · <a href="http://127.0.0.1:8894/">papers dashboard</a></div>
 <section><h2>The Territory</h2>
-<p>The pituitary gland sits in the sella turcica beneath the optic chiasm, joined to the hypothalamic tuber cinereum by the infundibular stalk; anterior (glandular, adenohypophysis) and posterior (neural, neurohypophysis) lobes are embryologically and functionally distinct.</p>
+<p><b>Structure.</b> The pituitary gland sits in the sella turcica beneath the optic chiasm, joined to the hypothalamic tuber cinereum by the infundibular stalk; anterior (glandular, adenohypophysis) and posterior (neural, neurohypophysis) lobes are embryologically and functionally distinct.</p>
 <div class="doi">— Josephine C. Moore — Brain Atlas and Functional Systems, sellar region, endocrine systems</div>
-<p>The neuroendocrine transducer: hypothalamic releasing factors reach the anterior lobe through the portal system (corticotroph, thyrotroph, gonadotroph, somatotroph, lactotroph axes); the posterior lobe releases hypothalamic oxytocin and vasopressin directly. The chiasm sits above — pituitary tumours classically press it from below (bitemporal hemianopia).</p>
+<p><b>Function.</b> The neuroendocrine transducer: hypothalamic releasing factors reach the anterior lobe through the portal system (corticotroph, thyrotroph, gonadotroph, somatotroph, lactotroph axes); the posterior lobe releases hypothalamic oxytocin and vasopressin directly. The chiasm sits above — pituitary tumours classically press it from below (bitemporal hemianopia).</p>
 <div class="doi">— Josephine C. Moore — Brain Atlas and Functional Systems, autonomic-endocrine systems</div>
 </section>
+<section><h2>The Levers — graded instruments & the levers to come</h2>
+<p class="sub">No graded instrument touches this region yet — the lever candidates below are the foundation for the thousands to come.</p>
+</section>
 <section><h2>Behaviour · Action · Thought — the tagged profile</h2>
-<span class="tag" title="anatomy-reference">amygdala <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="perception">light <span style="color:#8b8b83">· perception</span></span>
-<span class="tag" title="emotion">emotional <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="method-other">group <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">ofc <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="method-other">stress <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">sad <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">disorders <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="cognition">errors <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">core <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">regulation <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="emotion">neutral <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="emotion">affective <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="anatomy-reference">amygdala hippocampus <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="perception">faces <span style="color:#8b8b83">· perception</span></span>
-<span class="tag" title="social">empathic <span style="color:#8b8b83">· social</span></span>
-<span class="tag" title="method-other">sex <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="cognition">divided <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">treatment <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">psychiatric disorders <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="action-motor">motor imagery <span style="color:#8b8b83">· action-motor</span></span>
-<span class="tag" title="social">asd <span style="color:#8b8b83">· social</span></span>
-<span class="tag" title="emotion">mdd <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="method-other">rest <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">rs <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="language">reading <span style="color:#8b8b83">· language</span></span>
-<span class="tag" title="method-other">years <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">hypothalamus <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="method-other">stimulus <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="cognition">old <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">psychiatric <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="interoception">pain <span style="color:#8b8b83">· interoception</span></span>
-<span class="tag" title="method-other">extent <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="cognition">anticipation <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="emotion">mood <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="emotion">fear <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="social">identity <span style="color:#8b8b83">· social</span></span>
-<span class="tag" title="method-other">sleep <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">reduce <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">responses <span style="color:#8b8b83">· method-other</span></span>
+<span class="tag">amygdala <em>· anatomy-reference</em></span>
+<span class="tag">light <em>· perception</em></span>
+<span class="tag">emotional <em>· emotion</em></span>
+<span class="tag">group <em>· method-other</em></span>
+<span class="tag">ofc <em>· anatomy-reference</em></span>
+<span class="tag">stress <em>· method-other</em></span>
+<span class="tag">sad <em>· method-other</em></span>
+<span class="tag">disorders <em>· method-other</em></span>
+<span class="tag">errors <em>· cognition</em></span>
+<span class="tag">core <em>· method-other</em></span>
+<span class="tag">regulation <em>· method-other</em></span>
+<span class="tag">neutral <em>· emotion</em></span>
+<span class="tag">affective <em>· emotion</em></span>
+<span class="tag">amygdala hippocampus <em>· anatomy-reference</em></span>
+<span class="tag">faces <em>· perception</em></span>
+<span class="tag">empathic <em>· social</em></span>
+<span class="tag">sex <em>· method-other</em></span>
+<span class="tag">divided <em>· cognition</em></span>
+<span class="tag">treatment <em>· method-other</em></span>
+<span class="tag">psychiatric disorders <em>· method-other</em></span>
+<span class="tag">motor imagery <em>· action-motor</em></span>
+<span class="tag">asd <em>· social</em></span>
+<span class="tag">mdd <em>· emotion</em></span>
+<span class="tag">rest <em>· method-other</em></span>
+<span class="tag">rs <em>· method-other</em></span>
+<span class="tag">reading <em>· language</em></span>
+<span class="tag">years <em>· method-other</em></span>
+<span class="tag">hypothalamus <em>· anatomy-reference</em></span>
+<span class="tag">stimulus <em>· method-other</em></span>
+<span class="tag">old <em>· cognition</em></span>
+<span class="tag">psychiatric <em>· method-other</em></span>
+<span class="tag">pain <em>· interoception</em></span>
+<span class="tag">extent <em>· method-other</em></span>
+<span class="tag">anticipation <em>· cognition</em></span>
+<span class="tag">mood <em>· emotion</em></span>
+<span class="tag">fear <em>· emotion</em></span>
+<span class="tag">identity <em>· social</em></span>
+<span class="tag">sleep <em>· method-other</em></span>
+<span class="tag">reduce <em>· method-other</em></span>
+<span class="tag">responses <em>· method-other</em></span>
+<details><summary>Show all 250 terms</summary>
+<span class="tag">gm <em>· anatomy-reference</em></span>
+<span class="tag">ica <em>· method-other</em></span>
+<span class="tag">fearful <em>· emotion</em></span>
+<span class="tag">classification <em>· method-other</em></span>
+<span class="tag">implicated <em>· method-other</em></span>
+<span class="tag">rsfc <em>· method-other</em></span>
+<span class="tag">normal <em>· method-other</em></span>
+<span class="tag">functional connectivity <em>· method-other</em></span>
+<span class="tag">threat <em>· method-other</em></span>
+<span class="tag">neutral stimuli <em>· emotion</em></span>
+<span class="tag">week <em>· method-other</em></span>
+<span class="tag">sma <em>· method-other</em></span>
+<span class="tag">subgenual <em>· method-other</em></span>
+<span class="tag">emotion regulation <em>· emotion</em></span>
+<span class="tag">outcomes <em>· method-other</em></span>
+<span class="tag">modulate <em>· method-other</em></span>
+<span class="tag">integration <em>· cognition</em></span>
+<span class="tag">matrix <em>· method-other</em></span>
+<span class="tag">serotonin <em>· method-other</em></span>
+<span class="tag">dysfunctions <em>· method-other</em></span>
+<span class="tag">sn <em>· method-other</em></span>
+<span class="tag">experience <em>· consciousness</em></span>
+<span class="tag">females <em>· method-other</em></span>
+<span class="tag">hippocampus <em>· anatomy-reference</em></span>
+<span class="tag">physical <em>· method-other</em></span>
+<span class="tag">therapy <em>· method-other</em></span>
+<span class="tag">salience network <em>· method-other</em></span>
+<span class="tag">vivo <em>· method-other</em></span>
+<span class="tag">training <em>· method-other</em></span>
+<span class="tag">intervention <em>· method-other</em></span>
+<span class="tag">linked <em>· method-other</em></span>
+<span class="tag">explore <em>· method-other</em></span>
+<span class="tag">eye <em>· action-motor</em></span>
+<span class="tag">maintain <em>· cognition</em></span>
+<span class="tag">apply <em>· method-other</em></span>
+<span class="tag">emotionally <em>· emotion</em></span>
+<span class="tag">question <em>· method-other</em></span>
+<span class="tag">effective <em>· method-other</em></span>
+<span class="tag">environments <em>· method-other</em></span>
+<span class="tag">imagery <em>· cognition</em></span>
+<span class="tag">episodic memory <em>· cognition</em></span>
+<span class="tag">reward anticipation <em>· method-other</em></span>
+<span class="tag">deprivation <em>· consciousness</em></span>
+<span class="tag">maturation <em>· anatomy-reference</em></span>
+<span class="tag">controls <em>· method-other</em></span>
+<span class="tag">failed <em>· method-other</em></span>
+<span class="tag">affect <em>· emotion</em></span>
+<span class="tag">distribution <em>· method-other</em></span>
+<span class="tag">incentive <em>· cognition</em></span>
+<span class="tag">memory encoding <em>· cognition</em></span>
+<span class="tag">health <em>· method-other</em></span>
+<span class="tag">effects <em>· method-other</em></span>
+<span class="tag">challenge <em>· cognition</em></span>
+<span class="tag">studied <em>· method-other</em></span>
+<span class="tag">salience <em>· method-other</em></span>
+<span class="tag">reactivity <em>· emotion</em></span>
+<span class="tag">nerve <em>· anatomy-reference</em></span>
+<span class="tag">voice <em>· method-other</em></span>
+<span class="tag">white matter <em>· method-other</em></span>
+<span class="tag">competition <em>· cognition</em></span>
+<span class="tag">disorder <em>· method-other</em></span>
+<span class="tag">young <em>· method-other</em></span>
+<span class="tag">differentially <em>· method-other</em></span>
+<span class="tag">sensitivity <em>· method-other</em></span>
+<span class="tag">moral <em>· social</em></span>
+<span class="tag">18 <em>· method-other</em></span>
+<span class="tag">variety <em>· method-other</em></span>
+<span class="tag">emotion <em>· emotion</em></span>
+<span class="tag">outcome <em>· method-other</em></span>
+<span class="tag">self referential <em>· method-other</em></span>
+<span class="tag">adolescent <em>· method-other</em></span>
+<span class="tag">responding <em>· method-other</em></span>
+<span class="tag">encoding <em>· cognition</em></span>
+<span class="tag">white <em>· method-other</em></span>
+<span class="tag">emotional valence <em>· emotion</em></span>
+<span class="tag">referential <em>· method-other</em></span>
+<span class="tag">acute <em>· method-other</em></span>
+<span class="tag">dacc <em>· anatomy-reference</em></span>
+<span class="tag">rich <em>· method-other</em></span>
+<span class="tag">eyes <em>· method-other</em></span>
+<span class="tag">rates <em>· method-other</em></span>
+<span class="tag">differential <em>· method-other</em></span>
+<span class="tag">suffering <em>· method-other</em></span>
+<span class="tag">circuits <em>· anatomy-reference</em></span>
+<span class="tag">analyses <em>· method-other</em></span>
+<span class="tag">day <em>· method-other</em></span>
+<span class="tag">possibly <em>· method-other</em></span>
+<span class="tag">impulsive <em>· cognition</em></span>
+<span class="tag">hypoactivation <em>· method-other</em></span>
+<span class="tag">interpret <em>· method-other</em></span>
+<span class="tag">repeated <em>· method-other</em></span>
+<span class="tag">distress <em>· emotion</em></span>
+<span class="tag">age controls <em>· method-other</em></span>
+<span class="tag">subjective <em>· method-other</em></span>
+<span class="tag">procedure <em>· method-other</em></span>
+<span class="tag">evaluated <em>· method-other</em></span>
+<span class="tag">rationale <em>· method-other</em></span>
+<span class="tag">hemodynamic response <em>· method-other</em></span>
+<span class="tag">administration <em>· drug-pharmacology</em></span>
+<span class="tag">integrated <em>· cognition</em></span>
+<span class="tag">bold <em>· method-other</em></span>
+<span class="tag">relationship <em>· social</em></span>
+<span class="tag">age <em>· method-other</em></span>
+<span class="tag">scanning <em>· method-other</em></span>
+<span class="tag">replicate <em>· method-other</em></span>
+<span class="tag">prior <em>· method-other</em></span>
+<span class="tag">self <em>· method-other</em></span>
+<span class="tag">spectrum <em>· method-other</em></span>
+<span class="tag">turn <em>· method-other</em></span>
+<span class="tag">visual auditory <em>· method-other</em></span>
+<span class="tag">primary motor <em>· anatomy-reference</em></span>
+<span class="tag">probabilistic <em>· cognition</em></span>
+<span class="tag">believed <em>· method-other</em></span>
+<span class="tag">ambiguous <em>· perception</em></span>
+<span class="tag">pre <em>· method-other</em></span>
+<span class="tag">recently <em>· method-other</em></span>
+<span class="tag">suppressed <em>· method-other</em></span>
+<span class="tag">encoded <em>· cognition</em></span>
+<span class="tag">males <em>· method-other</em></span>
+<span class="tag">parahippocampal <em>· anatomy-reference</em></span>
+<span class="tag">causal modeling <em>· method-other</em></span>
+<span class="tag">previous work <em>· method-other</em></span>
+<span class="tag">viewed <em>· method-other</em></span>
+<span class="tag">response <em>· method-other</em></span>
+<span class="tag">locus <em>· anatomy-reference</em></span>
+<span class="tag">independent component <em>· method-other</em></span>
+<span class="tag">approximately <em>· method-other</em></span>
+<span class="tag">simulation <em>· method-other</em></span>
+<span class="tag">self reported <em>· method-other</em></span>
+<span class="tag">masked <em>· perception</em></span>
+<span class="tag">scanned <em>· method-other</em></span>
+<span class="tag">initial <em>· method-other</em></span>
+<span class="tag">tests <em>· method-other</em></span>
+<span class="tag">fourteen <em>· method-other</em></span>
+<span class="tag">major <em>· method-other</em></span>
+<span class="tag">exposure <em>· method-other</em></span>
+<span class="tag">depression <em>· emotion</em></span>
+<span class="tag">investigating <em>· method-other</em></span>
+<span class="tag">drug <em>· drug-pharmacology</em></span>
+<span class="tag">neuropsychological <em>· method-other</em></span>
+<span class="tag">abnormal <em>· method-other</em></span>
+<span class="tag">recognize <em>· cognition</em></span>
+<span class="tag">placebo <em>· drug-pharmacology</em></span>
+<span class="tag">known <em>· method-other</em></span>
+<span class="tag">group level <em>· method-other</em></span>
+<span class="tag">person <em>· social</em></span>
+<span class="tag">episodic <em>· cognition</em></span>
+<span class="tag">serve <em>· method-other</em></span>
+<span class="tag">balance <em>· action-motor</em></span>
+<span class="tag">central <em>· anatomy-reference</em></span>
+<span class="tag">autism spectrum <em>· social</em></span>
+<span class="tag">inverse <em>· method-other</em></span>
+<span class="tag">women <em>· method-other</em></span>
+<span class="tag">ability <em>· cognition</em></span>
+<span class="tag">42 <em>· method-other</em></span>
+<span class="tag">genes <em>· method-other</em></span>
+<span class="tag">fundamental <em>· method-other</em></span>
+<span class="tag">responsiveness <em>· method-other</em></span>
+<span class="tag">neurofunctional <em>· method-other</em></span>
+<span class="tag">cortex ofc <em>· anatomy-reference</em></span>
+<span class="tag">anxiety disorders <em>· emotion</em></span>
+<span class="tag">diminished <em>· method-other</em></span>
+<span class="tag">existence <em>· method-other</em></span>
+<span class="tag">causal <em>· method-other</em></span>
+<span class="tag">completed <em>· method-other</em></span>
+<span class="tag">adhd <em>· cognition</em></span>
+<span class="tag">modulating <em>· method-other</em></span>
+<span class="tag">method <em>· method-other</em></span>
+<span class="tag">heightened <em>· method-other</em></span>
+<span class="tag">modality <em>· perception</em></span>
+<span class="tag">significance <em>· method-other</em></span>
+<span class="tag">exposed <em>· method-other</em></span>
+<span class="tag">preliminary <em>· method-other</em></span>
+<span class="tag">receptor <em>· anatomy-reference</em></span>
+<span class="tag">autonomic <em>· interoception</em></span>
+<span class="tag">reported <em>· method-other</em></span>
+<span class="tag">depressive disorder <em>· emotion</em></span>
+<span class="tag">healthy <em>· method-other</em></span>
+<span class="tag">difficult <em>· cognition</em></span>
+<span class="tag">neutral faces <em>· perception</em></span>
+<span class="tag">valid <em>· method-other</em></span>
+<span class="tag">higher level <em>· cognition</em></span>
+<span class="tag">70 <em>· method-other</em></span>
+<span class="tag">major depressive <em>· emotion</em></span>
+<span class="tag">improvements <em>· method-other</em></span>
+<span class="tag">demonstrated <em>· method-other</em></span>
+<span class="tag">dimension <em>· method-other</em></span>
+<span class="tag">effective connectivity <em>· method-other</em></span>
+<span class="tag">deactivated <em>· method-other</em></span>
+<span class="tag">step <em>· method-other</em></span>
+<span class="tag">angry <em>· emotion</em></span>
+<span class="tag">psychophysiological interaction <em>· method-other</em></span>
+<span class="tag">encode <em>· cognition</em></span>
+<span class="tag">remembered <em>· cognition</em></span>
+<span class="tag">implications understanding <em>· method-other</em></span>
+<span class="tag">motor cortex <em>· anatomy-reference</em></span>
+<span class="tag">reverse <em>· method-other</em></span>
+<span class="tag">widely <em>· method-other</em></span>
+<span class="tag">networks <em>· anatomy-reference</em></span>
+<span class="tag">current <em>· method-other</em></span>
+<span class="tag">point <em>· method-other</em></span>
+<span class="tag">selectivity <em>· method-other</em></span>
+<span class="tag">oxygen <em>· method-other</em></span>
+<span class="tag">univariate <em>· method-other</em></span>
+<span class="tag">sample <em>· method-other</em></span>
+<span class="tag">understanding <em>· method-other</em></span>
+<span class="tag">power <em>· method-other</em></span>
+<span class="tag">classified <em>· method-other</em></span>
+<span class="tag">negative emotional <em>· emotion</em></span>
+<span class="tag">peripheral <em>· method-other</em></span>
+</details>
 </section>
 <section><h2>The Network — what fires with this region</h2><div class="grid">
-<div class="card"><a href="un-l.html"><b>Uncus (un-l)</b></a><div>156 coactivations in the literature</div></div>
-<div class="card"><a href="ec-l.html"><b>Entorhinal cortex (ec-l)</b></a><div>130 coactivations in the literature</div></div>
-<div class="card"><a href="amg-l.html"><b>Amygdala (amg-l)</b></a><div>129 coactivations in the literature</div></div>
-<div class="card"><a href="rhs-l.html"><b>Rhinal sulcus (rhs-l)</b></a><div>118 coactivations in the literature</div></div>
-<div class="card"><a href="amg-r.html"><b>Amygdala (amg-r)</b></a><div>100 coactivations in the literature</div></div>
-<div class="card"><a href="och-m.html"><b>Optic chiasm (och-m)</b></a><div>34 coactivations in the literature</div></div>
-<div class="card"><a href="stg-l.html"><b>Superior temporal gyrus (stg-l)</b></a><div>30 coactivations in the literature</div></div>
-<div class="card"><a href="fug-l.html"><b>Fusiform gyrus (fug-l)</b></a><div>30 coactivations in the literature</div></div>
-<div class="card"><a href="aq-m.html"><b>Cerebral aqueduct (aq-m)</b></a><div>20 coactivations in the literature</div></div>
-<div class="card"><a href="hi-l.html"><b>Hippocampus (hi-l)</b></a><div>18 coactivations in the literature</div></div>
-<div class="card"><a href="icg-m.html"><b>Isthmus of cingulate gyrus (icg-m)</b></a><div>18 coactivations in the literature</div></div>
-<div class="card"><a href="egp-l.html"><b>Globus pallidus, external segment (egp-l)</b></a><div>17 coactivations in the literature</div></div>
-<div class="card"><a href="ptg-m.html"><b>Paraterminal gyrus (ptg-m)</b></a><div>17 coactivations in the literature</div></div>
-<div class="card"><a href="sc-r.html"><b>Superior colliculus (sc-r)</b></a><div>16 coactivations in the literature</div></div>
-<div class="card"><a href="lf-l.html"><b>Lateral fissure (lf-l)</b></a><div>16 coactivations in the literature</div></div>
-<div class="card"><a href="hf-l.html"><b>Hippocampal fissure (hf-l)</b></a><div>16 coactivations in the literature</div></div>
-<div class="card"><a href="ifgop-l.html"><b>Inferior frontal gyrus, opercular part (ifgop-l)</b></a><div>16 coactivations in the literature</div></div>
-<div class="card"><a href="rn-l.html"><b>Red nucleus (rn-l)</b></a><div>15 coactivations in the literature</div></div>
-<div class="card"><a href="cl-r.html"><b>Claustrum (cl-r)</b></a><div>14 coactivations in the literature</div></div>
-<div class="card"><a href="mb-l.html"><b>Mammillary body (mb-l)</b></a><div>13 coactivations in the literature</div></div>
-</div></section>
-<section><h2>The Evidence — key studies of record</h2><table>
+<div class="card"><a href="un-l.html"><b>Uncus (un-l)</b></a><div>156 coactivations</div></div>
+<div class="card"><a href="ec-l.html"><b>Entorhinal cortex (ec-l)</b></a><div>130 coactivations</div></div>
+<div class="card"><a href="amg-l.html"><b>Amygdala (amg-l)</b></a><div>129 coactivations</div></div>
+<div class="card"><a href="rhs-l.html"><b>Rhinal sulcus (rhs-l)</b></a><div>118 coactivations</div></div>
+<div class="card"><a href="amg-r.html"><b>Amygdala (amg-r)</b></a><div>100 coactivations</div></div>
+<div class="card"><a href="och-m.html"><b>Optic chiasm (och-m)</b></a><div>34 coactivations</div></div>
+<div class="card"><a href="stg-l.html"><b>Superior temporal gyrus (stg-l)</b></a><div>30 coactivations</div></div>
+<div class="card"><a href="fug-l.html"><b>Fusiform gyrus (fug-l)</b></a><div>30 coactivations</div></div>
+<div class="card"><a href="aq-m.html"><b>Cerebral aqueduct (aq-m)</b></a><div>20 coactivations</div></div>
+<div class="card"><a href="hi-l.html"><b>Hippocampus (hi-l)</b></a><div>18 coactivations</div></div>
+<div class="card"><a href="icg-m.html"><b>Isthmus of cingulate gyrus (icg-m)</b></a><div>18 coactivations</div></div>
+<div class="card"><a href="egp-l.html"><b>Globus pallidus, external segment (egp-l)</b></a><div>17 coactivations</div></div>
+</div>
+<details><summary>Show all 108 co-activating regions</summary><div class="grid">
+<div class="card"><a href="ptg-m.html"><b>Paraterminal gyrus (ptg-m)</b></a><div>17 coactivations</div></div>
+<div class="card"><a href="sc-r.html"><b>Superior colliculus (sc-r)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="lf-l.html"><b>Lateral fissure (lf-l)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="hf-l.html"><b>Hippocampal fissure (hf-l)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="ifgop-l.html"><b>Inferior frontal gyrus, opercular part (ifgop-l)</b></a><div>16 coactivations</div></div>
+<div class="card"><a href="rn-l.html"><b>Red nucleus (rn-l)</b></a><div>15 coactivations</div></div>
+<div class="card"><a href="cl-r.html"><b>Claustrum (cl-r)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="mb-l.html"><b>Mammillary body (mb-l)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="mtg-l.html"><b>Middle temporal gyrus (mtg-l)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="scg-m.html"><b>Subcallosal gyrus (scg-m)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="mb-mes-m.html"><b>Midbrain (mb-mes-m)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="ipocs-l.html"><b>Postcentral sulcus (ipocs-l)</b></a><div>12 coactivations</div></div>
+<div class="card"><a href="ic-r.html"><b>Inferior colliculus (ic-r)</b></a><div>12 coactivations</div></div>
+<div class="card"><a href="ins-r.html"><b>Insular cortex (ins-r)</b></a><div>12 coactivations</div></div>
+<div class="card"><a href="cos-l.html"><b>Collateral sulcus (cos-l)</b></a><div>11 coactivations</div></div>
+<div class="card"><a href="sma-m.html"><b>Supplementary motor area (sma-m)</b></a><div>11 coactivations</div></div>
+<div class="card"><a href="phg-l.html"><b>Parahippocampal gyrus (phg-l)</b></a><div>11 coactivations</div></div>
+<div class="card"><a href="hi-r.html"><b>Hippocampus (hi-r)</b></a><div>11 coactivations</div></div>
+<div class="card"><a href="sts-l.html"><b>Superior temporal sulcus (sts-l)</b></a><div>11 coactivations</div></div>
+<div class="card"><a href="ba22-l.html"><b>BA 22 - Wernicke (ba22-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="mog-l.html"><b>Middle occipital gyrus (mog-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="ppo-l.html"><b>Planum polare (ppo-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="pu-l.html"><b>Putamen (pu-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="pu-r.html"><b>Putamen (pu-r)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="sn-l.html"><b>Substantia nigra (sn-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="sn-r.html"><b>Substantia nigra (sn-r)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="ofg-l.html"><b>Orbitofrontal gyri (ofg-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="iog-l.html"><b>Inferior occipital gyrus (iog-l)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="pons-m.html"><b>Pons (pons-m)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="4v-m.html"><b>Fourth ventricle (4v-m)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="cg-m.html"><b>Cingulate gyrus, anterior (cg-m)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="ba6-l.html"><b>BA 6 - premotor/SMA (ba6-l)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="ver-m.html"><b>Vermis of cerebellum (ver-m)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="ifgtr-l.html"><b>Inferior frontal gyrus, triangular part (ifgtr-l)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="cl-l.html"><b>Claustrum (cl-l)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="prg-r.html"><b>Precentral gyrus (prg-r)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="spl-l.html"><b>Superior parietal lobule (spl-l)</b></a><div>9 coactivations</div></div>
+<div class="card"><a href="rn-r.html"><b>Red nucleus (rn-r)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="ifgor-l.html"><b>Inferior frontal gyrus, orbital part (ifgor-l)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="lv-l.html"><b>Lateral ventricle (lv-l)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="md-m.html"><b>Medulla oblongata (md-m)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="egp-r.html"><b>Globus pallidus, external segment (egp-r)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="smg-l.html"><b>Supramarginal gyrus (smg-l)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="ips-l.html"><b>Intraparietal sulcus (ips-l)</b></a><div>8 coactivations</div></div>
+<div class="card"><a href="sog-l.html"><b>Superior occipital gyrus (sog-l)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="tos-l.html"><b>Transverse occipital sulcus (tos-l)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="3v-m.html"><b>Third ventricle (3v-m)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="prg-l.html"><b>Precentral gyrus (prg-l)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="dt-r.html"><b>Dentate nucleus (dt-r)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="ins-l.html"><b>Insular cortex (ins-l)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="fx-m.html"><b>Fornix (fx-m)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="ba25-m.html"><b>BA 25 - subgenual cingulate (ba25-m)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="ba4-r.html"><b>BA 4 - primary motor (ba4-r)</b></a><div>7 coactivations</div></div>
+<div class="card"><a href="cis-l.html"><b>Circular insular sulcus (cis-l)</b></a><div>6 coactivations</div></div>
+<div class="card"><a href="th-l.html"><b>Thalamus (th-l)</b></a><div>6 coactivations</div></div>
+<div class="card"><a href="ba41-l.html"><b>BA 41/42 - auditory core+belt (ba41-l)</b></a><div>6 coactivations</div></div>
+<div class="card"><a href="pcg-m.html"><b>Paracingulate gyrus (pcg-m)</b></a><div>6 coactivations</div></div>
+<div class="card"><a href="ttg-l.html"><b>Transverse temporal gyrus (ttg-l)</b></a><div>6 coactivations</div></div>
+<div class="card"><a href="pog-l.html"><b>Postcentral gyrus (pog-l)</b></a><div>6 coactivations</div></div>
+<div class="card"><a href="pcl-m.html"><b>Paracentral lobule (pcl-m)</b></a><div>6 coactivations</div></div>
+<div class="card"><a href="ba18-m.html"><b>BA 18/19 - visual association (ba18-m)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="ang-l.html"><b>Angular gyrus (ang-l)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="ba1-r.html"><b>BA 1-3 - primary somatosensory (ba1-r)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="ce-l.html"><b>Central sulcus (ce-l)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="cd-r.html"><b>Caudate nucleus (cd-r)</b></a><div>5 coactivations</div></div>
+<div class="card"><a href="olfs-l.html"><b>Olfactory sulcus (olfs-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="its-l.html"><b>Inferior temporal sulcus (its-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="cc-m.html"><b>Corpus callosum (cc-m)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="ba11-l.html"><b>BA 11 - orbitofrontal (ba11-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="ba10-l.html"><b>BA 10 - frontopolar (ba10-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="tp-l.html"><b>Temporal pole (tp-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="pte-l.html"><b>Planum temporale (pte-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="cg-m-2.html"><b>Cingulate gyrus, posterior (cg-m-2)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="ba8-l.html"><b>BA 8 - frontal eye field (ba8-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="cd-l.html"><b>Caudate nucleus (cd-l)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="ob-l.html"><b>Olfactory bulb &amp; tract (ob-l)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="mfg-l.html"><b>Middle frontal gyrus (mfg-l)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="ifs-l.html"><b>Inferior frontal sulcus (ifs-l)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="fp-m.html"><b>Frontal pole (fp-m)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="ba17-m.html"><b>BA 17 - primary visual (ba17-m)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="sg-l.html"><b>Straight gyrus (sg-l)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="th-r.html"><b>Thalamus (th-r)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="pcun-m.html"><b>Precuneus (pcun-m)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="ep-m.html"><b>Pineal gland (ep-m)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="lgg-m.html"><b>Lingual gyrus (lgg-m)</b></a><div>3 coactivations</div></div>
+<div class="card"><a href="ch-l.html"><b>Cerebellar hemisphere (ch-l)</b></a><div>2 coactivations</div></div>
+<div class="card"><a href="ba9-l.html"><b>BA 9 - dorsolateral prefrontal (ba9-l)</b></a><div>2 coactivations</div></div>
+<div class="card"><a href="cs-m.html"><b>Calcarine sulcus (cs-m)</b></a><div>2 coactivations</div></div>
+<div class="card"><a href="sfs-l.html"><b>Superior frontal sulcus (sfs-l)</b></a><div>2 coactivations</div></div>
+<div class="card"><a href="pos-m.html"><b>Parieto-occipital sulcus (pos-m)</b></a><div>2 coactivations</div></div>
+<div class="card"><a href="sfg-l.html"><b>Superior frontal gyrus (sfg-l)</b></a><div>2 coactivations</div></div>
+<div class="card"><a href="itg-l.html"><b>Inferior temporal gyrus (itg-l)</b></a><div>2 coactivations</div></div>
+<div class="card"><a href="cun-m.html"><b>Cuneus (cun-m)</b></a><div>1 coactivations</div></div>
+<div class="card"><a href="dt-l.html"><b>Dentate nucleus (dt-l)</b></a><div>1 coactivations</div></div>
+<div class="card"><a href="fmg-l.html"><b>Frontomarginal gyrus (fmg-l)</b></a><div>1 coactivations</div></div>
+<div class="card"><a href="ocp-m.html"><b>Occipital pole (ocp-m)</b></a><div>1 coactivations</div></div>
+</div></details>
+</section>
+<section><h2>Papers on disk — 73 full texts</h2>
+<table><tr><th>File</th><th>DOI</th><th></th></tr>
+<tr><td class="doi">10.1007_s00213-014-3837-2.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1007_s00213-014-3837-2.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1007_s00213-014-3837-2.xml</td><td class="doi">10.1007/s00213-014-3837-2</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1007_s00213-014-3837-2.xml">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.biopsych.2011.06.022.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1016_j.biopsych.2011.06.022.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.cortex.2017.01.013.pdf</td><td class="doi">10.1016/j.cortex.2017.01.013</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1016_j.cortex.2017.01.013.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuroimage.2004.04.007.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1016_j.neuroimage.2004.04.007.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuropsychologia.2016.06.034.pdf</td><td class="doi">10.1016/j.neuropsychologia.2016.06.034</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1016_j.neuropsychologia.2016.06.034.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1038_npp.2013.183.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1038_npp.2013.183.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1155_2014_920902.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1155_2014_920902.xml">read →</a></td></tr>
+<tr><td class="doi">10.1186_2045-5380-2-7.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1186_2045-5380-2-7.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1186_2045-5380-4-9.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1186_2045-5380-4-9.xml">read →</a></td></tr>
+<tr><td class="doi">10.1186_s13587-014-0015-4.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1186_s13587-014-0015-4.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0066424.xml</td><td class="doi">10.1371/journal.pone.0066424</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1371_journal.pone.0066424.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0095740.xml</td><td class="doi">10.1371/journal.pone.0095740</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1371_journal.pone.0095740.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0138217.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1371_journal.pone.0138217.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1523_jneurosci.1001-06.2006.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.1523_jneurosci.1001-06.2006.pdf">read →</a></td></tr>
+</table>
+<details><summary>Show all 73 papers</summary><table>
+<tr><td class="doi">10.3389_fnhum.2011.00102.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnhum.2011.00102.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2011.00102.xml</td><td class="doi">10.3389/fnhum.2011.00102</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnhum.2011.00102.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2011.00122.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnhum.2011.00122.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2011.00122.xml</td><td class="doi">10.3389/fnhum.2011.00122</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnhum.2011.00122.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2016.00222.xml</td><td class="doi">10.3389/fnhum.2016.00222</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnhum.2016.00222.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2016.00545.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnhum.2016.00545.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnsys.2010.00032.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnsys.2010.00032.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnsys.2010.00032.xml</td><td class="doi">10.3389/fnsys.2010.00032</td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/10.3389_fnsys.2010.00032.xml">read →</a></td></tr>
+<tr><td class="doi">cc-10.1186_s11689-017-9188-7.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/cc-10.1186_s11689-017-9188-7.xml">read →</a></td></tr>
+<tr><td class="doi">cc-10.1186_s12868-022-00701-3.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/cc-10.1186_s12868-022-00701-3.xml">read →</a></td></tr>
+<tr><td class="doi">cc-10.3389_fnins.2019.00120.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/cc-10.3389_fnins.2019.00120.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10298303.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc10298303.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10502587.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc10502587.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc1637809.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc1637809.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2111531.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc2111531.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2215809.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc2215809.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2216227.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc2216227.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2223811.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc2223811.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2292479.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc2292479.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2602102.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc2602102.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2897851.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc2897851.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3039834.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc3039834.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3612801.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc3612801.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3846817.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc3846817.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4085501.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4085501.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4171668.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4171668.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4263799.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4263799.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4335376.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4335376.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4555075.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4555075.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4629398.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4629398.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4693392.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4693392.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4720800.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4720800.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4924601.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4924601.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4949713.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc4949713.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5002959.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc5002959.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5594046.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc5594046.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5797970.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc5797970.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5838010.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc5838010.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5996920.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc5996920.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6108091.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc6108091.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6269328.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc6269328.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6387272.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc6387272.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6473767.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc6473767.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6603095.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc6603095.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6876251.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc6876251.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6912315.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc6912315.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7058447.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc7058447.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7088540.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc7088540.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7198979.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc7198979.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7263193.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc7263193.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7432488.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc7432488.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7838595.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc7838595.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7902025.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc7902025.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8192650.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc8192650.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8408883.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc8408883.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8508565.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc8508565.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8684465.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc8684465.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9736970.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/PituitaryGlandInfundibulumMid/epmc-pmc9736970.xml">read →</a></td></tr>
+</table></details>
+</section>
+<section><h2>The Evidence — Neurosynth studies (42)</h2><table>
 <tr><td>The neural basis of hyperlexic reading: an FMRI case study.<div class="doi">Neuron 2004 · 10.1016/S0896-6273(03)00803-1</div></td></tr>
 <tr><td>Age differences in neural correlates of route encoding and route recognition.<div class="doi">NeuroImage 2004 · 10.1016/j.neuroimage.2004.04.007</div></td></tr>
 <tr><td>Neuronal effects of acute citalopram detected by pharmacoMRI.<div class="doi">Psychopharmacology 2005 · 10.1007/s00213-005-2270-y</div></td></tr>
@@ -100,74 +503,131 @@ th { color:#8b8b83; font-weight:500; font-size:11px; text-transform:uppercase; }
 <tr><td>The locus ceruleus is involved in the successful retrieval of emotional memories  in humans.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2006 · 10.1523/JNEUROSCI.1001-06.2006</div></td></tr>
 <tr><td>Amygdala and orbitofrontal reactivity to social threat in individuals with impulsive aggression.<div class="doi">Biological psychiatry 2007 · 10.1016/j.biopsych.2006.08.024</div></td></tr>
 <tr><td>An amygdala response to fearful faces with covered eyes.<div class="doi">Neuropsychologia 2008 · 10.1016/j.neuropsychologia.2008.03.015</div></td></tr>
-<tr><td>Double dissociation between perspective-taking and empathic-concern as predictors of hemodynamic response to a<div class="doi">Social cognitive and affective neuroscience 2009 · 10.1093/scan/nsn043</div></td></tr>
-<tr><td>Anatomical specificity of functional amygdala imaging of responses to stimuli with positive and negative emoti<div class="doi">Journal of neuroscience methods 2009 · 10.1016/j.jneumeth.2009.02.022</div></td></tr>
-<tr><td>Evaluation of the effective connectivity of supplementary motor areas during motor imagery using Granger causa<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.06.026</div></td></tr>
-<tr><td>Age-related cognitive gains are mediated by the effects of white matter development on brain network integrati<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.06.065</div></td></tr>
+<tr><td>Double dissociation between perspective-taking and empathic-concern as predictors of hemodynamic response to another&#x27;s m<div class="doi">Social cognitive and affective neuroscience 2009 · 10.1093/scan/nsn043</div></td></tr>
+<tr><td>Anatomical specificity of functional amygdala imaging of responses to stimuli with positive and negative emotional valen<div class="doi">Journal of neuroscience methods 2009 · 10.1016/j.jneumeth.2009.02.022</div></td></tr>
+<tr><td>Evaluation of the effective connectivity of supplementary motor areas during motor imagery using Granger causality mappi<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.06.026</div></td></tr>
+<tr><td>Age-related cognitive gains are mediated by the effects of white matter development on brain network integration.<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.06.065</div></td></tr>
 <tr><td>Regional aerobic glycolysis in the human brain.<div class="doi">Proceedings of the National Academy of Sciences of the United States of America 2010 · 10.1073/pnas.1010459107</div></td></tr>
 <tr><td>Age-Related Differences in Functional Nodes of the Brain Cortex - A High Model Order Group ICA Study.<div class="doi">Frontiers in systems neuroscience 2010 · 10.3389/fnsys.2010.00032</div></td></tr>
 <tr><td>Spectral quality of light modulates emotional brain responses in humans.<div class="doi">Proceedings of the National Academy of Sciences of the United States of America 2010 · 10.1073/pnas.1010180107</div></td></tr>
 <tr><td>The effect of sleep deprivation on BOLD activity elicited by a divided attention  task.<div class="doi">Brain imaging and behavior 2011 · 10.1007/s11682-011-9115-6</div></td></tr>
-<tr><td>Glucose administration enhances fMRI brain activation and connectivity related to episodic memory encoding for<div class="doi">Neuropsychologia 2011 · 10.1016/j.neuropsychologia.2011.02.013</div></td></tr>
+</table>
+<details><summary>Show all 42 studies</summary><table>
+<tr><td>Glucose administration enhances fMRI brain activation and connectivity related to episodic memory encoding for neutral a<div class="doi">Neuropsychologia 2011 · 10.1016/j.neuropsychologia.2011.02.013</div></td></tr>
 <tr><td>Corticomotor plasticity induced by tongue-task training in humans: a longitudinal fMRI study.<div class="doi">Experimental brain research 2011 · 10.1007/s00221-011-2719-7</div></td></tr>
-<tr><td>Beyond acute social stress: increased functional connectivity between amygdala and cortical midline structures<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2011.05.074</div></td></tr>
-<tr><td>Mirtazapine antagonises the subjective, hormonal and neuronal effects of m-chlorophenylpiperazine (mCPP) infus<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2011.06.049</div></td></tr>
+<tr><td>Beyond acute social stress: increased functional connectivity between amygdala and cortical midline structures.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2011.05.074</div></td></tr>
+<tr><td>Mirtazapine antagonises the subjective, hormonal and neuronal effects of m-chlorophenylpiperazine (mCPP) infusion: a pha<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2011.06.049</div></td></tr>
 <tr><td>Abnormal hypothalamic response to light in seasonal affective disorder.<div class="doi">Biological psychiatry 2011 · 10.1016/j.biopsych.2011.06.022</div></td></tr>
-</table></section>
-<section><h2>The Levers — graded instruments & the levers to come</h2>
-<p class="sub">No graded instrument touches this region yet — its lever candidates are named below; the grading is the campaign to come.</p>
-<p class="sub">Candidate levers (Neurosynth-decoded, ungraded — the foundation for the thousands to come): see the dossier folder.</p>
+<tr><td>The impact of aesthetic evaluation and physical ability on dance perception.<div class="doi">Frontiers in human neuroscience 2011 · 10.3389/fnhum.2011.00102</div></td></tr>
+<tr><td>Pre-chemotherapy differences in visuospatial working memory in breast cancer patients compared to controls: an FMRI stud<div class="doi">Frontiers in human neuroscience 2011 · 10.3389/fnhum.2011.00122</div></td></tr>
+<tr><td>Brain hypoactivation, autonomic nervous system dysregulation, and gonadal hormones in depression: a preliminary study.<div class="doi">Neuroscience letters 2012 · 10.1016/j.neulet.2012.02.056</div></td></tr>
+<tr><td>Amygdala response and functional connectivity during emotion regulation: a study  of 14 depressed adolescents.<div class="doi">Journal of affective disorders 2012 · 10.1016/j.jad.2012.01.044</div></td></tr>
+<tr><td>Alterations of the salience network in obesity: a resting-state fMRI study.<div class="doi">Human brain mapping 2013 · 10.1002/hbm.22104</div></td></tr>
+<tr><td>Sex differences in the human brain and the impact of sex chromosomes and sex hormones.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2013 · 10.1093/cercor/bhs222</div></td></tr>
+<tr><td>Common and distinct neural features of social and non-social reward processing in autism and social anxiety disorder.<div class="doi">Social cognitive and affective neuroscience 2014 · 10.1093/scan/nss146</div></td></tr>
+<tr><td>Cultural modulation of the neural correlates of emotional pain perception: the role of other-focusedness.<div class="doi">Neuropsychologia 2013 · 10.1016/j.neuropsychologia.2013.03.018</div></td></tr>
+<tr><td>Neural correlates of effective and ineffective mood induction.<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nst055</div></td></tr>
+<tr><td>Cognitive control and the salience network: an investigation of error processing  and effective connectivity.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2013 · 10.1523/JNEUROSCI.4692-12.2013</div></td></tr>
+<tr><td>Spatiotemporal Segregation of Neural Response to Auditory Stimulation: An fMRI Study Using Independent Component Analysi<div class="doi">PloS one 2013 · 10.1371/journal.pone.0066424</div></td></tr>
+<tr><td>Reduced self-referential neural response during intergroup competition predicts competitor harm.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2014.03.080</div></td></tr>
+<tr><td>Left and right amygdala - mediofrontal cortical functional connectivity is differentially modulated by harm avoidance.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0095740</div></td></tr>
+<tr><td>Inverse fluoxetine effects on inhibitory brain activation in non-comorbid boys with ADHD and with ASD.<div class="doi">Psychopharmacology 2015 · 10.1007/s00213-014-3837-2</div></td></tr>
+<tr><td>Empathic control through coordinated interaction of amygdala, theory of mind and  extended pain matrix brain regions.<div class="doi">NeuroImage 2015 · 10.1016/j.neuroimage.2015.04.034</div></td></tr>
+<tr><td>The neural basis of integrating pre- and post-response information for goal-directed actions.<div class="doi">Neuropsychologia 2016 · 10.1016/j.neuropsychologia.2015.10.035</div></td></tr>
+<tr><td>First Steps in Using Multi-Voxel Pattern Analysis to Disentangle Neural Processes Underlying Generalization of Spider Fe<div class="doi">Frontiers in human neuroscience 2016 · 10.3389/fnhum.2016.00222</div></td></tr>
+<tr><td>fMRI evidence of equivalent neural suppression by repetition and prior knowledge.<div class="doi">Neuropsychologia 2016 · 10.1016/j.neuropsychologia.2016.06.034</div></td></tr>
+<tr><td>Multimodal representations of person identity individuated with fMRI.<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2017 · 10.1016/j.cortex.2017.01.013</div></td></tr>
+<tr><td>How Human Amygdala and Bed Nucleus of the Stria Terminalis May Drive Distinct Defensive Responses.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2017 · 10.1523/JNEUROSCI.3830-16.2017</div></td></tr>
+<tr><td>The neural correlates of apathy in schizophrenia: An exploratory investigation.<div class="doi">Neuropsychologia 2017 · 10.1016/j.neuropsychologia.2017.10.027</div></td></tr>
+<tr><td>Cortical remodeling after electroacupuncture therapy in peripheral nerve repairing model.<div class="doi">Brain research 2018 · 10.1016/j.brainres.2018.04.009</div></td></tr>
+</table></details>
 </section>
-<section><h2>Explore Further</h2><p><a href="index.html">← All regions</a> · <a href="../../region-bars.html">The harvest chart</a></p></section>
-<section><h2>The Exploration Guide</h2>
-<div class="guide">
-*Limbic lobe &amp; medial ring · Mai atlas of record · 42 studies · 65 papers on disk*
-
-The pituitary is the neuroendocrine transducer — sitting in the sella turcica beneath the optic chiasm, joined to the hypothalamus by the infundibular stalk. Releasing factors reach the anterior lobe through the portal system; the posterior lobe secretes hypothalamic hormones directly. Five axes (corticotroph, thyrotroph, gonadotroph, somatotroph, lactotroph) run the body&#x27;s endocrine commands from this matchstick.
-
-<section><h2>The Territory
-
-The pituitary gland sits in the sella turcica beneath the optic chiasm, joined to the hypothalamic tuber cinereum by the infundibular stalk; anterior (glandular, adenohypophysis) and posterior (neural, neurohypophysis) lobes are embryologically and functionally distinct.
-
-*— {&#x27;source&#x27;: &#x27;Josephine C. Moore&#x27;, &#x27;work&#x27;: &#x27;Brain Atlas and Functional Systems&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;sellar region, endocrine systems&#x27;}*
-
-<section><h2>What It Does
-
-The neuroendocrine transducer: hypothalamic releasing factors reach the anterior lobe through the portal system (corticotroph, thyrotroph, gonadotroph, somatotroph, lactotroph axes); the posterior lobe releases hypothalamic oxytocin and vasopressin directly. The chiasm sits above — pituitary tumours classically press it from below (bitemporal hemianopia).
-
-The functional record is the five axes; its decoded profile is the neighbourhood&#x27;s — amygdala, light, emotional, stress, sad — because the pituitary&#x27;s imaging literature overlaps the optic chiasm&#x27;s and the emotional-endocrine studies&#x27; (cortisol and sadness share this address). The synonym harvest gave this dossier its literature — &#x27;pituitary stalk&#x27;, &#x27;infundibulum&#x27;, &#x27;pituitary gland&#x27; as separate searches, because the slash-name searched as garbage for the whole campaign. No graded instrument is assigned — the gland&#x27;s levers are endocrine axes, not behavioural tasks; the honest note is that its 65-paper dossier counts papers whose titles name the pituitary, the stalk or the gland — the infundibulum&#x27;s own dedicated neuroimaging literature is genuinely tiny.
-
-*— {&#x27;source&#x27;: &#x27;Josephine C. Moore&#x27;, &#x27;work&#x27;: &#x27;Brain Atlas and Functional Systems&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;autonomic-endocrine systems&#x27;}*
-
-<section><h2>The Network
-
-Uncus (156 shared studies), entorhinal cortex (130), amygdala (129+100), rhinal sulcus (118) — the sella&#x27;s medial-temporal ceiling, the chiasm&#x27;s floor.
-
-Co-activation partners of record: Uncus:156, Entorhinal cortex:130, Amygdala:129, Rhinal sulcus:118, Amygdala:100, Optic chiasm:34, Superior temporal gyrus:30, Fusiform gyrus:30.
-
-<section><h2>When It Fails
-
-Pituitary adenomas (the bitemporal hemianopia&#x27;s cause, on the chiasm&#x27;s dossier), the empty-sella syndrome, apoplexy — and every axis&#x27;s failure as an endocrinology chapter. The infundibulum&#x27;s own failure is stalk transection: diabetes insipidus, the posterior lobe&#x27;s signal cut.
-
-<section><h2>The Evidence
-
-- The neural basis of hyperlexic reading: an FMRI case study. (2004) — `10.1016/S0896-6273(03)00803-1`
-- Age differences in neural correlates of route encoding and route recognitio (2004) — `10.1016/j.neuroimage.2004.04.007`
-- Neuronal effects of acute citalopram detected by pharmacoMRI. (2005) — `10.1007/s00213-005-2270-y`
-- Functional integration in schizophrenia: too little or too much? Preliminar (2005) — `10.1016/j.neuroimage.2005.01.042`
-- The locus ceruleus is involved in the successful retrieval of emotional mem (2006) — `10.1523/JNEUROSCI.1001-06.2006`
-- Amygdala and orbitofrontal reactivity to social threat in individuals with  (2007) — `10.1016/j.biopsych.2006.08.024`
-
-42 studies total touch this region in the Neurosynth corpus of record; the full literature lives beside this dossier.
-
-<section><h2>The Levers
-
-- No graded instrument touches this region yet — its lever candidates are named in the tagged profile; the grading is the campaign to come.
-
-Candidate levers (Neurosynth-decoded terms — amygdala(anatomy-reference), light(perception), emotional(emotion), group(method-other), ofc(anatomy-reference), stress(method-other), sad(method-other), disorders(method-other) …) are the foundation for the thousands of instruments to come; they are ungraded by law.
-
-<section><h2>Explore Further
-
-Uncus:156, Entorhinal cortex:130, Amygdala:129, Rhinal sulcus:118 — each name is a dossier stop in this explorer.
-</div></section>
+<section><h2>The Evidence — NeuroQuery studies (51)</h2><table>
+<tr><td>The Neural Basis of Hyperlexic Reading<div class="doi">PMID 14715131</div></td></tr>
+<tr><td>Functional integration in schizophrenia: too little or too much? Preliminary results on fMRI data<div class="doi">PMID 15907297</div></td></tr>
+<tr><td>Cerebral perfusion abnormality in narcolepsy with cataplexy<div class="doi">PMID 16098766</div></td></tr>
+<tr><td>Sex-related differences in amygdala functional connectivity during resting conditions<div class="doi">PMID 16326115</div></td></tr>
+<tr><td>Psychobiological Characteristics of Dissociative Identity Disorder: A Symptom Provocation Study<div class="doi">PMID 17008145</div></td></tr>
+<tr><td>Amygdala and Orbitofrontal Reactivity to Social Threat in Individuals with Impulsive Aggression<div class="doi">PMID 17210136</div></td></tr>
+<tr><td>Postprandial glucagon-like peptide-1 (GLP-1) response is positively associated with changes in neuronal activity of brai<div class="doi">PMID 17317222</div></td></tr>
+<tr><td>Event-related beamforming: A robust method for presurgical functional mapping using MEG<div class="doi">PMID 17587643</div></td></tr>
+<tr><td>Double dissociation between perspective-taking and empathic-concern as predictors of hemodynamic response to another&#x27;s m<div class="doi">PMID 19244454</div></td></tr>
+<tr><td>Evaluation of the effective connectivity of supplementary motor areas during motor imagery using Granger causality mappi<div class="doi">PMID 19540349</div></td></tr>
+<tr><td>Age-related cognitive gains are mediated by the effects of white matter development on brain network integration<div class="doi">PMID 19577651</div></td></tr>
+<tr><td>White matter microstructural differences linked to left perisylvian language network in children with dyslexia<div class="doi">PMID 19682675</div></td></tr>
+<tr><td>Neural circuits of disgust induced by sexual stimuli in homosexual and heterosexual men: An fMRI study<div class="doi">PMID 20576388</div></td></tr>
+<tr><td>The Vomeronasal Organ is not Involved in the Perception of Endogenous Odors<div class="doi">PMID 20578170</div></td></tr>
+<tr><td>Regional aerobic glycolysis in the human brain<div class="doi">PMID 20837536</div></td></tr>
+</table>
+<details><summary>Show all 51 studies</summary><table>
+<tr><td>Spectral quality of light modulates emotional brain responses in humans<div class="doi">PMID 20974959</div></td></tr>
+<tr><td>Glucose administration enhances fMRI brain activation and connectivity related to episodic memory encoding for neutral a<div class="doi">PMID 21335014</div></td></tr>
+<tr><td>Beyond acute social stress: Increased functional connectivity between amygdala and cortical midline structures<div class="doi">PMID 21664280</div></td></tr>
+<tr><td>Mirtazapine antagonises the subjective, hormonal and neuronal effects of m-chlorophenylpiperazine (mCPP) infusion: A pha<div class="doi">PMID 21726650</div></td></tr>
+<tr><td>White matter abnormalities in adults with 22q11 deletion syndrome with and without schizophrenia<div class="doi">PMID 21831603</div></td></tr>
+<tr><td>Endogenous cortisol is associated with functional connectivity between the amygdala and medial prefrontal cortex<div class="doi">PMID 22204928</div></td></tr>
+<tr><td>Brain Hypoactivation, Autonomic Nervous System Dysregulation, and Gonadal Hormones in Depression: A Preliminary Study<div class="doi">PMID 22395084</div></td></tr>
+<tr><td>Amygdala Response and Functional Connectivity During Emotion Regulation: A Study of 14 Depressed Adolescents<div class="doi">PMID 22401827</div></td></tr>
+<tr><td>Effect of paroxetine and bupropion on human resting brain perfusion: An arterial spin labeling study<div class="doi">PMID 22446490</div></td></tr>
+<tr><td>Sex differences in the neurobiology of fear conditioning and extinction: a preliminary fMRI study of shared sex differen<div class="doi">PMID 22738021</div></td></tr>
+<tr><td>Task-demands and audio-visual stimulus configurations modulate neural activity in the human thalamus<div class="doi">PMID 23085111</div></td></tr>
+<tr><td>Common and distinct neural features of social and non-social reward processing in autism and social anxiety disorder<div class="doi">PMID 23223206</div></td></tr>
+<tr><td>The COMT Val/Met polymorphism is associated with reading related skills and consistent patterns of functional neural act<div class="doi">PMID 23278923</div></td></tr>
+<tr><td>Cultural modulation of the neural correlates of emotional pain perception: The role of other-focusedness<div class="doi">PMID 23566889</div></td></tr>
+<tr><td>Neural correlates of effective and ineffective mood induction<div class="doi">PMID 23576810</div></td></tr>
+<tr><td>Acute Effects ofSceletium tortuosum(Zembrin), a Dual 5-HT Reuptake and PDE4 Inhibitor, in the Human Amygdala and its Con<div class="doi">PMID 23903032</div></td></tr>
+<tr><td>Reduced self-referential neural response during intergroup competition predicts competitor harm<div class="doi">PMID 24726338</div></td></tr>
+<tr><td>Left and Right Amygdala - Mediofrontal Cortical Functional Connectivity Is Differentially Modulated by Harm Avoidance<div class="doi">PMID 24760033</div></td></tr>
+<tr><td>Selective Changes of Resting-State Brain Oscillations in aMCI: An fMRI Study Using ALFF<div class="doi">PMID 24822220</div></td></tr>
+<tr><td>Neural correlates of social perception on response bias<div class="doi">PMID 24859091</div></td></tr>
+<tr><td>The DCDC2/intron 2 deletion and white matter disorganization: Focus on developmental dyslexia<div class="doi">PMID 24926531</div></td></tr>
+<tr><td>Relationship between impulsivity, prefrontal anticipatory activation, and striatal dopamine release during rewarded task<div class="doi">PMID 24969539</div></td></tr>
+<tr><td>Insula response to unpredictable and predictable aversiveness in individuals with panic disorder and comorbid depression<div class="doi">PMID 25337388</div></td></tr>
+<tr><td>Neural changes associated with the generation of specific past and future events in depression<div class="doi">PMID 25447064</div></td></tr>
+<tr><td>Aberrant amygdala functional connectivity at rest in pediatric anxiety disorders<div class="doi">PMID 25530842</div></td></tr>
+<tr><td>Inverse fluoxetine effects on inhibitory brain activation in non-comorbid boys with ADHD and with ASD<div class="doi">PMID 25533997</div></td></tr>
+<tr><td>Semantic brain areas are involved in gesture comprehension: An electrical neuroimaging study<div class="doi">PMID 26011745</div></td></tr>
+<tr><td>Relation of Childhood Home Environment to Cortical Thickness in Late Adolescence: Specificity of Experience and Timing<div class="doi">PMID 26509809</div></td></tr>
+<tr><td>The neural basis of integrating pre- and post-response information for goal-directed actions<div class="doi">PMID 26522619</div></td></tr>
+<tr><td>The Semantic Network at Work and Rest: Differential Connectivity of Anterior Temporal Lobe Subregions<div class="doi">PMID 26843633</div></td></tr>
+<tr><td>The effect of inflammation and its reduction on brain plasticity in multiple sclerosis: MRI evidence<div class="doi">PMID 26991559</div></td></tr>
+<tr><td>fMRI evidence of equivalent neural suppression by repetition and prior knowledge<div class="doi">PMID 27461077</div></td></tr>
+<tr><td>Motor Cortex Neurostimulation Technologies for Chronic Post-stroke Pain: Implications of Tissue Damage on Stimulation Cu<div class="doi">PMID 27881958</div></td></tr>
+<tr><td>Electroconvulsive Therapy-Induced Brain Structural and Functional Changes in Major Depressive Disorders: A Longitudinal <div class="doi">PMID 27888657</div></td></tr>
+<tr><td>Altered functional connectivity in brain networks underlying self-referential processing in delusions of reference in sc<div class="doi">PMID 28315577</div></td></tr>
+<tr><td>Dissonance encoding in human inferior colliculus covaries with individual differences in dislike of dissonant music<div class="doi">PMID 28720776</div></td></tr>
+</table></details>
+</section>
+<section><h2>The Exploration Guide</h2><p>*Limbic lobe &amp; medial ring · Mai atlas of record · 42 studies · 65 papers on disk*</p>
+<p>The pituitary is the neuroendocrine transducer — sitting in the sella turcica beneath the optic chiasm, joined to the hypothalamus by the infundibular stalk. Releasing factors reach the anterior lobe through the portal system; the posterior lobe secretes hypothalamic hormones directly. Five axes (corticotroph, thyrotroph, gonadotroph, somatotroph, lactotroph) run the body&#x27;s endocrine commands from this matchstick.</p>
+<h2>The Territory</h2>
+<p>The pituitary gland sits in the sella turcica beneath the optic chiasm, joined to the hypothalamic tuber cinereum by the infundibular stalk; anterior (glandular, adenohypophysis) and posterior (neural, neurohypophysis) lobes are embryologically and functionally distinct.</p>
+<p>*— {&#x27;source&#x27;: &#x27;Josephine C. Moore&#x27;, &#x27;work&#x27;: &#x27;Brain Atlas and Functional Systems&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;sellar region, endocrine systems&#x27;}*</p>
+<h2>What It Does</h2>
+<p>The neuroendocrine transducer: hypothalamic releasing factors reach the anterior lobe through the portal system (corticotroph, thyrotroph, gonadotroph, somatotroph, lactotroph axes); the posterior lobe releases hypothalamic oxytocin and vasopressin directly. The chiasm sits above — pituitary tumours classically press it from below (bitemporal hemianopia).</p>
+<p>The functional record is the five axes; its decoded profile is the neighbourhood&#x27;s — amygdala, light, emotional, stress, sad — because the pituitary&#x27;s imaging literature overlaps the optic chiasm&#x27;s and the emotional-endocrine studies&#x27; (cortisol and sadness share this address). The synonym harvest gave this dossier its literature — &#x27;pituitary stalk&#x27;, &#x27;infundibulum&#x27;, &#x27;pituitary gland&#x27; as separate searches, because the slash-name searched as garbage for the whole campaign. No graded instrument is assigned — the gland&#x27;s levers are endocrine axes, not behavioural tasks; the honest note is that its 65-paper dossier counts papers whose titles name the pituitary, the stalk or the gland — the infundibulum&#x27;s own dedicated neuroimaging literature is genuinely tiny.</p>
+<p>*— {&#x27;source&#x27;: &#x27;Josephine C. Moore&#x27;, &#x27;work&#x27;: &#x27;Brain Atlas and Functional Systems&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;autonomic-endocrine systems&#x27;}*</p>
+<h2>The Network</h2>
+<p>Uncus (156 shared studies), entorhinal cortex (130), amygdala (129+100), rhinal sulcus (118) — the sella&#x27;s medial-temporal ceiling, the chiasm&#x27;s floor.</p>
+<p>Co-activation partners of record: Uncus:156, Entorhinal cortex:130, Amygdala:129, Rhinal sulcus:118, Amygdala:100, Optic chiasm:34, Superior temporal gyrus:30, Fusiform gyrus:30.</p>
+<h2>When It Fails</h2>
+<p>Pituitary adenomas (the bitemporal hemianopia&#x27;s cause, on the chiasm&#x27;s dossier), the empty-sella syndrome, apoplexy — and every axis&#x27;s failure as an endocrinology chapter. The infundibulum&#x27;s own failure is stalk transection: diabetes insipidus, the posterior lobe&#x27;s signal cut.</p>
+<h2>The Evidence</h2>
+<ul>
+<li>The neural basis of hyperlexic reading: an FMRI case study. (2004) — <code>10.1016/S0896-6273(03)00803-1</code></li>
+<li>Age differences in neural correlates of route encoding and route recognitio (2004) — <code>10.1016/j.neuroimage.2004.04.007</code></li>
+<li>Neuronal effects of acute citalopram detected by pharmacoMRI. (2005) — <code>10.1007/s00213-005-2270-y</code></li>
+<li>Functional integration in schizophrenia: too little or too much? Preliminar (2005) — <code>10.1016/j.neuroimage.2005.01.042</code></li>
+<li>The locus ceruleus is involved in the successful retrieval of emotional mem (2006) — <code>10.1523/JNEUROSCI.1001-06.2006</code></li>
+<li>Amygdala and orbitofrontal reactivity to social threat in individuals with  (2007) — <code>10.1016/j.biopsych.2006.08.024</code></li>
+</ul>
+<p>42 studies total touch this region in the Neurosynth corpus of record; the full literature lives beside this dossier.</p>
+<h2>The Levers</h2>
+<ul>
+<li>No graded instrument touches this region yet — its lever candidates are named in the tagged profile; the grading is the campaign to come.</li>
+</ul>
+<p>Candidate levers (Neurosynth-decoded terms — amygdala(anatomy-reference), light(perception), emotional(emotion), group(method-other), ofc(anatomy-reference), stress(method-other), sad(method-other), disorders(method-other) …) are the foundation for the thousands of instruments to come; they are ungraded by law.</p>
+<h2>Explore Further</h2>
+<p>Uncus:156, Entorhinal cortex:130, Amygdala:129, Rhinal sulcus:118 — each name is a dossier stop in this explorer.</p></section>
+<section><p><a href="ep-m.html">← previous region</a> · <a href="ppo-l.html">next region →</a></p><p><a href="index.html">← all 110 regions</a></p></section>
 </body></html>

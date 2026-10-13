@@ -1,98 +1,568 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<title>Straight gyrus</title><style>
-body { margin:0; padding:40px clamp(16px,5vw,72px); background:#0c0c0e; color:#e8e8e2;
-       font:15px/1.65 system-ui,-apple-system,sans-serif; max-width:1100px; }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Straight gyrus · The Dossier Explorer</title><style>
+* { box-sizing: border-box; }
+body { margin:0; padding:36px clamp(14px,4vw,72px); background:#0c0c0e; color:#e8e8e2;
+       font:15px/1.65 system-ui,-apple-system,sans-serif; max-width:1180px; margin:0 auto; }
 a { color:#9db9e8; text-decoration:none; } a:hover { text-decoration:underline; }
-h1 { font-size:26px; letter-spacing:-.01em; margin:0 0 4px; } h2 { font-size:17px; margin:34px 0 8px; color:#e8e8e2; }
+h1 { font-size:clamp(22px,4vw,30px); letter-spacing:-.01em; margin:0 0 4px; }
+h2 { font-size:17px; margin:34px 0 8px; }
 .sub, .meta { color:#8b8b83; font-size:13px; } .meta { font-family:ui-monospace,monospace; font-size:12px; }
 section { border-top:1px solid rgba(255,255,255,.12); margin-top:26px; padding-top:14px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:8px; }
-.card { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:12px 14px; }
-.card b { font-size:13.5px; } .card div { color:#8b8b83; font-size:12px; margin-top:3px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+.card { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:11px 13px; }
+.card b { font-size:13.5px; display:block; } .card div { color:#8b8b83; font-size:12px; margin-top:3px; }
 .tag { display:inline-block; margin:2px 3px 2px 0; padding:2px 8px; border:1px solid rgba(255,255,255,.16);
        border-radius:20px; font-size:11.5px; color:#c9c9c2; }
-.bar { height:5px; background:#e8e8e2; border-radius:2px; }
-li { margin:5px 0; } .doi { font-family:ui-monospace,monospace; font-size:11px; color:#8b8b83; }
-.guide h2 { border:0; } table { border-collapse:collapse; font-size:12.5px; width:100%; }
-td, th { border-bottom:1px solid rgba(255,255,255,.1); padding:5px 8px; text-align:left; }
+.tag em { font-style:normal; color:#8b8b83; }
+details { margin:6px 0; } summary { cursor:pointer; color:#9db9e8; font-size:13px; padding:4px 0; }
+table { border-collapse:collapse; font-size:12.5px; width:100%; }
+td, th { border-bottom:1px solid rgba(255,255,255,.1); padding:5px 8px; text-align:left; vertical-align:top; }
 th { color:#8b8b83; font-weight:500; font-size:11px; text-transform:uppercase; }
+.doi { font-family:ui-monospace,monospace; font-size:11px; color:#8b8b83; }
+.guide h2 { border:0; font-size:15.5px; color:#c9d6ee; }
+.bar { height:5px; background:#e8e8e2; border-radius:2px; }
+@media (max-width:900px) {
+  body { padding:22px 16px; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+  table { font-size:11.5px; } td, th { padding:4px 5px; }
+}
+@media (max-width:600px) {
+  .grid { grid-template-columns:1fr 1fr; }
+  h1 { font-size:20px; } h2 { font-size:15px; }
+  .row { display:block; } .rname { text-align:left; margin-bottom:2px; }
+}
 </style></head>
 <body>
 <h1>Straight gyrus</h1>
 <div class="meta">Frontal lobe · MNI [-10, 45, -22] · id sg-l</div>
-<div class="sub">327 studies · 348 NeuroQuery · 90 papers on disk · 40-term tagged profile</div>
+<div class="sub">327 Neurosynth studies · 348 NeuroQuery · 90 papers on disk · 250-term tagged profile</div>
+<div class="sub" style="margin-top:6px">
+<a href="index.html">← all regions</a> · <a href="../../brain/?region=sg-l">open in the 3D brain</a> · <a href="../../region-bars.html">the harvest chart</a> · <a href="http://127.0.0.1:8894/">papers dashboard</a></div>
 <section><h2>The Territory</h2>
-<p>The straight gyrus (gyrus rectus) is the most medial orbital convolution, a narrow strip between the olfactory sulcus laterally and the medial orbital margin, running from the frontal pole back to the subcallosal area; the olfactory bulb and tract ride upon it.</p>
+<p><b>Structure.</b> The straight gyrus (gyrus rectus) is the most medial orbital convolution, a narrow strip between the olfactory sulcus laterally and the medial orbital margin, running from the frontal pole back to the subcallosal area; the olfactory bulb and tract ride upon it.</p>
 <div class="doi">— Mai, Majtanik &amp; Paxinos — Atlas of the Human Brain, 4th ed., Academic Press/Elsevier, axial plates, MNI y +13.0…+57.9 mm, 15 plates (labels SG)</div>
-<p>Ventromedial prefrontal/parolfactory territory: participates in the medial orbitofrontal value network and in olfactory processing as the tract&#x27;s substrate; its posterior reach joins the subcallosal cingulate in mood regulation circuitry.</p>
+<p><b>Function.</b> Ventromedial prefrontal/parolfactory territory: participates in the medial orbitofrontal value network and in olfactory processing as the tract&#x27;s substrate; its posterior reach joins the subcallosal cingulate in mood regulation circuitry.</p>
 <div class="doi">— Gazzaniga, Ivry &amp; Mangun — Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton, ch. 10, Emotion</div>
 </section>
+<section><h2>The Levers — graded instruments & the levers to come</h2>
+<table><tr><th>Instrument</th><th>Role</th><th>Tier</th><th>Credibility</th><th>Via</th><th>Observed effect</th></tr>
+<tr><td>stroop</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>flanker</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>simon</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>gonogo</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>stopsignal</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>nback</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>ravens</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>arithmetic</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>tol</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>taskswitching</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>cpt</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>antisaccade</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+<tr><td>wcst</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>delivery</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the default mode network </td></tr>
+</table>
+</section>
 <section><h2>Behaviour · Action · Thought — the tagged profile</h2>
-<span class="tag" title="anatomy-reference">ofc <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="method-other">social <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">orbitofrontal <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="emotion">emotional <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="anatomy-reference">orbitofrontal cortex <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="anatomy-reference">medial <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="cognition">choices <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">events <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">self <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="emotion">affective <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="emotion">mdd <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="social">mentalizing <span style="color:#8b8b83">· social</span></span>
-<span class="tag" title="method-other">reward <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">vmpfc <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="cognition">future <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="cognition">decision <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="cognition">autobiographical <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">regulation <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="cognition">impulsivity <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="emotion">fear <span style="color:#8b8b83">· emotion</span></span>
-<span class="tag" title="method-other">ventromedial <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">mtl <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="social">empathy <span style="color:#8b8b83">· social</span></span>
-<span class="tag" title="cognition">mci <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="anatomy-reference">cortex ofc <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="method-other">behavior <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="perception">olfactory <span style="color:#8b8b83">· perception</span></span>
-<span class="tag" title="method-other">value <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">older <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="social">asd <span style="color:#8b8b83">· social</span></span>
-<span class="tag" title="anatomy-reference">cingulate <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="method-other">states <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="cognition">context <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">ventromedial prefrontal <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="anatomy-reference">amygdala <span style="color:#8b8b83">· anatomy-reference</span></span>
-<span class="tag" title="cognition">cognition <span style="color:#8b8b83">· cognition</span></span>
-<span class="tag" title="method-other">striatum <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">older adults <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="method-other">tom <span style="color:#8b8b83">· method-other</span></span>
-<span class="tag" title="emotion">negative <span style="color:#8b8b83">· emotion</span></span>
+<span class="tag">ofc <em>· anatomy-reference</em></span>
+<span class="tag">social <em>· method-other</em></span>
+<span class="tag">orbitofrontal <em>· anatomy-reference</em></span>
+<span class="tag">emotional <em>· emotion</em></span>
+<span class="tag">orbitofrontal cortex <em>· anatomy-reference</em></span>
+<span class="tag">medial <em>· anatomy-reference</em></span>
+<span class="tag">choices <em>· cognition</em></span>
+<span class="tag">events <em>· method-other</em></span>
+<span class="tag">self <em>· method-other</em></span>
+<span class="tag">affective <em>· emotion</em></span>
+<span class="tag">mdd <em>· emotion</em></span>
+<span class="tag">mentalizing <em>· social</em></span>
+<span class="tag">reward <em>· method-other</em></span>
+<span class="tag">vmpfc <em>· method-other</em></span>
+<span class="tag">future <em>· cognition</em></span>
+<span class="tag">decision <em>· cognition</em></span>
+<span class="tag">autobiographical <em>· cognition</em></span>
+<span class="tag">regulation <em>· method-other</em></span>
+<span class="tag">impulsivity <em>· cognition</em></span>
+<span class="tag">fear <em>· emotion</em></span>
+<span class="tag">ventromedial <em>· method-other</em></span>
+<span class="tag">mtl <em>· anatomy-reference</em></span>
+<span class="tag">empathy <em>· social</em></span>
+<span class="tag">mci <em>· cognition</em></span>
+<span class="tag">cortex ofc <em>· anatomy-reference</em></span>
+<span class="tag">behavior <em>· method-other</em></span>
+<span class="tag">olfactory <em>· perception</em></span>
+<span class="tag">value <em>· method-other</em></span>
+<span class="tag">older <em>· method-other</em></span>
+<span class="tag">asd <em>· social</em></span>
+<span class="tag">cingulate <em>· anatomy-reference</em></span>
+<span class="tag">states <em>· method-other</em></span>
+<span class="tag">context <em>· cognition</em></span>
+<span class="tag">ventromedial prefrontal <em>· method-other</em></span>
+<span class="tag">amygdala <em>· anatomy-reference</em></span>
+<span class="tag">cognition <em>· cognition</em></span>
+<span class="tag">striatum <em>· method-other</em></span>
+<span class="tag">older adults <em>· method-other</em></span>
+<span class="tag">tom <em>· method-other</em></span>
+<span class="tag">negative <em>· emotion</em></span>
+<details><summary>Show all 250 terms</summary>
+<span class="tag">risk <em>· method-other</em></span>
+<span class="tag">person <em>· social</em></span>
+<span class="tag">conditioned <em>· cognition</em></span>
+<span class="tag">state <em>· method-other</em></span>
+<span class="tag">medial orbitofrontal <em>· anatomy-reference</em></span>
+<span class="tag">rs <em>· method-other</em></span>
+<span class="tag">craving <em>· drug-pharmacology</em></span>
+<span class="tag">gambling <em>· emotion</em></span>
+<span class="tag">semantic <em>· method-other</em></span>
+<span class="tag">group <em>· method-other</em></span>
+<span class="tag">bias <em>· cognition</em></span>
+<span class="tag">disorders <em>· method-other</em></span>
+<span class="tag">past <em>· method-other</em></span>
+<span class="tag">autonomic <em>· interoception</em></span>
+<span class="tag">making <em>· cognition</em></span>
+<span class="tag">connectivity <em>· method-other</em></span>
+<span class="tag">default <em>· cognition</em></span>
+<span class="tag">decision making <em>· cognition</em></span>
+<span class="tag">valence <em>· method-other</em></span>
+<span class="tag">reappraisal <em>· emotion</em></span>
+<span class="tag">anterior <em>· anatomy-reference</em></span>
+<span class="tag">retrieval <em>· method-other</em></span>
+<span class="tag">striatal <em>· method-other</em></span>
+<span class="tag">autobiographical memory <em>· cognition</em></span>
+<span class="tag">medial prefrontal <em>· anatomy-reference</em></span>
+<span class="tag">positive <em>· emotion</em></span>
+<span class="tag">pain <em>· interoception</em></span>
+<span class="tag">distress <em>· emotion</em></span>
+<span class="tag">salience <em>· method-other</em></span>
+<span class="tag">network <em>· anatomy-reference</em></span>
+<span class="tag">hippocampus <em>· anatomy-reference</em></span>
+<span class="tag">aversive <em>· emotion</em></span>
+<span class="tag">concrete <em>· cognition</em></span>
+<span class="tag">women <em>· method-other</em></span>
+<span class="tag">mpfc <em>· anatomy-reference</em></span>
+<span class="tag">taste <em>· method-other</em></span>
+<span class="tag">functional connectivity <em>· method-other</em></span>
+<span class="tag">age <em>· method-other</em></span>
+<span class="tag">relational <em>· cognition</em></span>
+<span class="tag">threat <em>· method-other</em></span>
+<span class="tag">prefrontal <em>· anatomy-reference</em></span>
+<span class="tag">drug <em>· drug-pharmacology</em></span>
+<span class="tag">anterior cingulate <em>· anatomy-reference</em></span>
+<span class="tag">adults <em>· method-other</em></span>
+<span class="tag">alcohol <em>· drug-pharmacology</em></span>
+<span class="tag">midline <em>· anatomy-reference</em></span>
+<span class="tag">prefrontal cortex <em>· anatomy-reference</em></span>
+<span class="tag">social cognitive <em>· method-other</em></span>
+<span class="tag">cingulate cortex <em>· anatomy-reference</em></span>
+<span class="tag">disorder <em>· method-other</em></span>
+<span class="tag">preferences <em>· cognition</em></span>
+<span class="tag">smokers <em>· method-other</em></span>
+<span class="tag">ventral striatum <em>· method-other</em></span>
+<span class="tag">research <em>· method-other</em></span>
+<span class="tag">skin conductance <em>· method-other</em></span>
+<span class="tag">mental states <em>· social</em></span>
+<span class="tag">knowledge <em>· cognition</em></span>
+<span class="tag">conductance <em>· interoception</em></span>
+<span class="tag">cingulate gyrus <em>· anatomy-reference</em></span>
+<span class="tag">empathic <em>· social</em></span>
+<span class="tag">motivational <em>· emotion</em></span>
+<span class="tag">lexical <em>· language</em></span>
+<span class="tag">rewards <em>· method-other</em></span>
+<span class="tag">experience <em>· consciousness</em></span>
+<span class="tag">high risk <em>· method-other</em></span>
+<span class="tag">neutral <em>· emotion</em></span>
+<span class="tag">current <em>· method-other</em></span>
+<span class="tag">regulatory <em>· method-other</em></span>
+<span class="tag">disgust <em>· emotion</em></span>
+<span class="tag">effortful <em>· cognition</em></span>
+<span class="tag">word <em>· method-other</em></span>
+<span class="tag">extinction <em>· emotion</em></span>
+<span class="tag">partner <em>· social</em></span>
+<span class="tag">mode <em>· anatomy-reference</em></span>
+<span class="tag">options <em>· cognition</em></span>
+<span class="tag">understanding <em>· method-other</em></span>
+<span class="tag">connectivity amygdala <em>· anatomy-reference</em></span>
+<span class="tag">addiction <em>· drug-pharmacology</em></span>
+<span class="tag">traits <em>· method-other</em></span>
+<span class="tag">medial lateral <em>· anatomy-reference</em></span>
+<span class="tag">core <em>· method-other</em></span>
+<span class="tag">default mode <em>· cognition</em></span>
+<span class="tag">perspective <em>· social</em></span>
+<span class="tag">losses <em>· emotion</em></span>
+<span class="tag">sexual <em>· method-other</em></span>
+<span class="tag">mental <em>· cognition</em></span>
+<span class="tag">evaluation <em>· method-other</em></span>
+<span class="tag">alterations <em>· method-other</em></span>
+<span class="tag">reward anticipation <em>· method-other</em></span>
+<span class="tag">explicit <em>· cognition</em></span>
+<span class="tag">simulation <em>· method-other</em></span>
+<span class="tag">gaze <em>· social</em></span>
+<span class="tag">memory encoding <em>· cognition</em></span>
+<span class="tag">fronto <em>· anatomy-reference</em></span>
+<span class="tag">variables <em>· method-other</em></span>
+<span class="tag">agreement <em>· method-other</em></span>
+<span class="tag">intentional <em>· cognition</em></span>
+<span class="tag">autism <em>· social</em></span>
+<span class="tag">specificity <em>· method-other</em></span>
+<span class="tag">autism spectrum <em>· social</em></span>
+<span class="tag">negativity <em>· emotion</em></span>
+<span class="tag">load <em>· cognition</em></span>
+<span class="tag">manipulating <em>· method-other</em></span>
+<span class="tag">abnormalities <em>· method-other</em></span>
+<span class="tag">psychiatric disorders <em>· method-other</em></span>
+<span class="tag">predicted <em>· method-other</em></span>
+<span class="tag">angry <em>· emotion</em></span>
+<span class="tag">adolescents <em>· method-other</em></span>
+<span class="tag">rewarding <em>· method-other</em></span>
+<span class="tag">emotions <em>· emotion</em></span>
+<span class="tag">tomography <em>· method-other</em></span>
+<span class="tag">expressed <em>· method-other</em></span>
+<span class="tag">concurrent <em>· method-other</em></span>
+<span class="tag">deficit <em>· cognition</em></span>
+<span class="tag">emotional valence <em>· emotion</em></span>
+<span class="tag">automatic <em>· cognition</em></span>
+<span class="tag">considering <em>· method-other</em></span>
+<span class="tag">emission tomography <em>· method-other</em></span>
+<span class="tag">underlie <em>· method-other</em></span>
+<span class="tag">psychiatric <em>· method-other</em></span>
+<span class="tag">positron emission <em>· method-other</em></span>
+<span class="tag">abstract <em>· cognition</em></span>
+<span class="tag">positron <em>· method-other</em></span>
+<span class="tag">integrity <em>· method-other</em></span>
+<span class="tag">values <em>· method-other</em></span>
+<span class="tag">language network <em>· language</em></span>
+<span class="tag">deficit hyperactivity <em>· cognition</em></span>
+<span class="tag">end <em>· method-other</em></span>
+<span class="tag">led <em>· method-other</em></span>
+<span class="tag">make <em>· method-other</em></span>
+<span class="tag">dysregulation <em>· emotion</em></span>
+<span class="tag">anticipation <em>· cognition</em></span>
+<span class="tag">status <em>· method-other</em></span>
+<span class="tag">spectrum <em>· method-other</em></span>
+<span class="tag">component <em>· method-other</em></span>
+<span class="tag">segregation <em>· method-other</em></span>
+<span class="tag">biased <em>· cognition</em></span>
+<span class="tag">circuitry <em>· anatomy-reference</em></span>
+<span class="tag">smoking <em>· method-other</em></span>
+<span class="tag">syntactic <em>· method-other</em></span>
+<span class="tag">emission <em>· method-other</em></span>
+<span class="tag">attention deficit <em>· cognition</em></span>
+<span class="tag">subgenual <em>· method-other</em></span>
+<span class="tag">engaged <em>· method-other</em></span>
+<span class="tag">impulsive <em>· cognition</em></span>
+<span class="tag">gm volume <em>· anatomy-reference</em></span>
+<span class="tag">processes <em>· method-other</em></span>
+<span class="tag">monetary <em>· emotion</em></span>
+<span class="tag">correlated <em>· method-other</em></span>
+<span class="tag">psychological <em>· cognition</em></span>
+<span class="tag">users <em>· method-other</em></span>
+<span class="tag">known <em>· method-other</em></span>
+<span class="tag">reho <em>· method-other</em></span>
+<span class="tag">temporal pole <em>· method-other</em></span>
+<span class="tag">lobe mtl <em>· anatomy-reference</em></span>
+<span class="tag">depends <em>· method-other</em></span>
+<span class="tag">touch <em>· method-other</em></span>
+<span class="tag">posterior cingulate <em>· anatomy-reference</em></span>
+<span class="tag">seed <em>· method-other</em></span>
+<span class="tag">mid <em>· anatomy-reference</em></span>
+<span class="tag">genotype <em>· method-other</em></span>
+<span class="tag">studying <em>· method-other</em></span>
+<span class="tag">animals <em>· method-other</em></span>
+<span class="tag">quantitative <em>· method-other</em></span>
+<span class="tag">sentence <em>· method-other</em></span>
+<span class="tag">inducing <em>· method-other</em></span>
+<span class="tag">picture <em>· perception</em></span>
+<span class="tag">default network <em>· cognition</em></span>
+<span class="tag">risky <em>· method-other</em></span>
+<span class="tag">skin <em>· method-other</em></span>
+<span class="tag">irrelevant <em>· method-other</em></span>
+<span class="tag">repetition <em>· cognition</em></span>
+<span class="tag">hyperactivity disorder <em>· cognition</em></span>
+<span class="tag">structures <em>· method-other</em></span>
+<span class="tag">arousal <em>· emotion</em></span>
+<span class="tag">001 <em>· method-other</em></span>
+<span class="tag">hyperactivity <em>· action-motor</em></span>
+<span class="tag">induction <em>· method-other</em></span>
+<span class="tag">immediately <em>· method-other</em></span>
+<span class="tag">regional cerebral <em>· method-other</em></span>
+<span class="tag">reflected <em>· method-other</em></span>
+<span class="tag">output <em>· method-other</em></span>
+<span class="tag">children adolescents <em>· method-other</em></span>
+<span class="tag">seeking <em>· method-other</em></span>
+<span class="tag">day <em>· method-other</em></span>
+<span class="tag">characteristics <em>· method-other</em></span>
+<span class="tag">younger <em>· method-other</em></span>
+<span class="tag">certain <em>· method-other</em></span>
+<span class="tag">distractors <em>· cognition</em></span>
+<span class="tag">measures <em>· method-other</em></span>
+<span class="tag">content <em>· cognition</em></span>
+<span class="tag">resting state <em>· method-other</em></span>
+<span class="tag">investigation <em>· method-other</em></span>
+<span class="tag">economic <em>· cognition</em></span>
+<span class="tag">ambiguous <em>· perception</em></span>
+<span class="tag">dorsal striatum <em>· anatomy-reference</em></span>
+<span class="tag">subjective <em>· method-other</em></span>
+<span class="tag">adhd <em>· cognition</em></span>
+<span class="tag">general <em>· method-other</em></span>
+<span class="tag">mfg <em>· anatomy-reference</em></span>
+<span class="tag">tracts <em>· method-other</em></span>
+<span class="tag">dementia <em>· cognition</em></span>
+<span class="tag">emotionally <em>· emotion</em></span>
+<span class="tag">pole <em>· anatomy-reference</em></span>
+<span class="tag">frontoparietal <em>· anatomy-reference</em></span>
+<span class="tag">pictures <em>· perception</em></span>
+<span class="tag">outcome <em>· method-other</em></span>
+<span class="tag">voxels <em>· method-other</em></span>
+<span class="tag">portions <em>· method-other</em></span>
+<span class="tag">concepts <em>· cognition</em></span>
+</details>
 </section>
 <section><h2>The Network — what fires with this region</h2><div class="grid">
-<div class="card"><a href="ob-l.html"><b>Olfactory bulb &amp; tract (ob-l)</b></a><div>308 coactivations in the literature</div></div>
-<div class="card"><a href="olfs-l.html"><b>Olfactory sulcus (olfs-l)</b></a><div>287 coactivations in the literature</div></div>
-<div class="card"><a href="ec-l.html"><b>Entorhinal cortex (ec-l)</b></a><div>176 coactivations in the literature</div></div>
-<div class="card"><a href="amg-l.html"><b>Amygdala (amg-l)</b></a><div>166 coactivations in the literature</div></div>
-<div class="card"><a href="un-l.html"><b>Uncus (un-l)</b></a><div>145 coactivations in the literature</div></div>
-<div class="card"><a href="icg-m.html"><b>Isthmus of cingulate gyrus (icg-m)</b></a><div>144 coactivations in the literature</div></div>
-<div class="card"><a href="ofg-l.html"><b>Orbitofrontal gyri (ofg-l)</b></a><div>141 coactivations in the literature</div></div>
-<div class="card"><a href="ifgor-l.html"><b>Inferior frontal gyrus, orbital part (ifgor-l)</b></a><div>141 coactivations in the literature</div></div>
-<div class="card"><a href="pcg-m.html"><b>Paracingulate gyrus (pcg-m)</b></a><div>140 coactivations in the literature</div></div>
-<div class="card"><a href="amg-r.html"><b>Amygdala (amg-r)</b></a><div>118 coactivations in the literature</div></div>
-<div class="card"><a href="rhs-l.html"><b>Rhinal sulcus (rhs-l)</b></a><div>117 coactivations in the literature</div></div>
-<div class="card"><a href="cg-m.html"><b>Cingulate gyrus, anterior (cg-m)</b></a><div>104 coactivations in the literature</div></div>
-<div class="card"><a href="phg-l.html"><b>Parahippocampal gyrus (phg-l)</b></a><div>98 coactivations in the literature</div></div>
-<div class="card"><a href="ifgtr-l.html"><b>Inferior frontal gyrus, triangular part (ifgtr-l)</b></a><div>95 coactivations in the literature</div></div>
-<div class="card"><a href="3v-m.html"><b>Third ventricle (3v-m)</b></a><div>94 coactivations in the literature</div></div>
-<div class="card"><a href="ang-l.html"><b>Angular gyrus (ang-l)</b></a><div>92 coactivations in the literature</div></div>
-<div class="card"><a href="ips-l.html"><b>Intraparietal sulcus (ips-l)</b></a><div>89 coactivations in the literature</div></div>
-<div class="card"><a href="scg-m.html"><b>Subcallosal gyrus (scg-m)</b></a><div>89 coactivations in the literature</div></div>
-<div class="card"><a href="cos-l.html"><b>Collateral sulcus (cos-l)</b></a><div>88 coactivations in the literature</div></div>
-<div class="card"><a href="ifgop-l.html"><b>Inferior frontal gyrus, opercular part (ifgop-l)</b></a><div>88 coactivations in the literature</div></div>
-</div></section>
-<section><h2>The Evidence — key studies of record</h2><table>
+<div class="card"><a href="ob-l.html"><b>Olfactory bulb &amp; tract (ob-l)</b></a><div>308 coactivations</div></div>
+<div class="card"><a href="olfs-l.html"><b>Olfactory sulcus (olfs-l)</b></a><div>287 coactivations</div></div>
+<div class="card"><a href="ec-l.html"><b>Entorhinal cortex (ec-l)</b></a><div>176 coactivations</div></div>
+<div class="card"><a href="amg-l.html"><b>Amygdala (amg-l)</b></a><div>166 coactivations</div></div>
+<div class="card"><a href="un-l.html"><b>Uncus (un-l)</b></a><div>145 coactivations</div></div>
+<div class="card"><a href="icg-m.html"><b>Isthmus of cingulate gyrus (icg-m)</b></a><div>144 coactivations</div></div>
+<div class="card"><a href="ofg-l.html"><b>Orbitofrontal gyri (ofg-l)</b></a><div>141 coactivations</div></div>
+<div class="card"><a href="ifgor-l.html"><b>Inferior frontal gyrus, orbital part (ifgor-l)</b></a><div>141 coactivations</div></div>
+<div class="card"><a href="pcg-m.html"><b>Paracingulate gyrus (pcg-m)</b></a><div>140 coactivations</div></div>
+<div class="card"><a href="amg-r.html"><b>Amygdala (amg-r)</b></a><div>118 coactivations</div></div>
+<div class="card"><a href="rhs-l.html"><b>Rhinal sulcus (rhs-l)</b></a><div>117 coactivations</div></div>
+<div class="card"><a href="cg-m.html"><b>Cingulate gyrus, anterior (cg-m)</b></a><div>104 coactivations</div></div>
+</div>
+<details><summary>Show all 109 co-activating regions</summary><div class="grid">
+<div class="card"><a href="phg-l.html"><b>Parahippocampal gyrus (phg-l)</b></a><div>98 coactivations</div></div>
+<div class="card"><a href="ifgtr-l.html"><b>Inferior frontal gyrus, triangular part (ifgtr-l)</b></a><div>95 coactivations</div></div>
+<div class="card"><a href="3v-m.html"><b>Third ventricle (3v-m)</b></a><div>94 coactivations</div></div>
+<div class="card"><a href="ang-l.html"><b>Angular gyrus (ang-l)</b></a><div>92 coactivations</div></div>
+<div class="card"><a href="ips-l.html"><b>Intraparietal sulcus (ips-l)</b></a><div>89 coactivations</div></div>
+<div class="card"><a href="scg-m.html"><b>Subcallosal gyrus (scg-m)</b></a><div>89 coactivations</div></div>
+<div class="card"><a href="cos-l.html"><b>Collateral sulcus (cos-l)</b></a><div>88 coactivations</div></div>
+<div class="card"><a href="ifgop-l.html"><b>Inferior frontal gyrus, opercular part (ifgop-l)</b></a><div>88 coactivations</div></div>
+<div class="card"><a href="hi-r.html"><b>Hippocampus (hi-r)</b></a><div>86 coactivations</div></div>
+<div class="card"><a href="sts-l.html"><b>Superior temporal sulcus (sts-l)</b></a><div>85 coactivations</div></div>
+<div class="card"><a href="th-r.html"><b>Thalamus (th-r)</b></a><div>84 coactivations</div></div>
+<div class="card"><a href="ifs-l.html"><b>Inferior frontal sulcus (ifs-l)</b></a><div>80 coactivations</div></div>
+<div class="card"><a href="mtg-l.html"><b>Middle temporal gyrus (mtg-l)</b></a><div>79 coactivations</div></div>
+<div class="card"><a href="cg-m-2.html"><b>Cingulate gyrus, posterior (cg-m-2)</b></a><div>77 coactivations</div></div>
+<div class="card"><a href="hi-l.html"><b>Hippocampus (hi-l)</b></a><div>76 coactivations</div></div>
+<div class="card"><a href="fx-m.html"><b>Fornix (fx-m)</b></a><div>75 coactivations</div></div>
+<div class="card"><a href="iog-l.html"><b>Inferior occipital gyrus (iog-l)</b></a><div>72 coactivations</div></div>
+<div class="card"><a href="th-l.html"><b>Thalamus (th-l)</b></a><div>71 coactivations</div></div>
+<div class="card"><a href="ppo-l.html"><b>Planum polare (ppo-l)</b></a><div>70 coactivations</div></div>
+<div class="card"><a href="hf-l.html"><b>Hippocampal fissure (hf-l)</b></a><div>69 coactivations</div></div>
+<div class="card"><a href="lf-l.html"><b>Lateral fissure (lf-l)</b></a><div>67 coactivations</div></div>
+<div class="card"><a href="aq-m.html"><b>Cerebral aqueduct (aq-m)</b></a><div>65 coactivations</div></div>
+<div class="card"><a href="fug-l.html"><b>Fusiform gyrus (fug-l)</b></a><div>65 coactivations</div></div>
+<div class="card"><a href="ins-l.html"><b>Insular cortex (ins-l)</b></a><div>64 coactivations</div></div>
+<div class="card"><a href="cd-r.html"><b>Caudate nucleus (cd-r)</b></a><div>63 coactivations</div></div>
+<div class="card"><a href="smg-l.html"><b>Supramarginal gyrus (smg-l)</b></a><div>61 coactivations</div></div>
+<div class="card"><a href="pog-l.html"><b>Postcentral gyrus (pog-l)</b></a><div>61 coactivations</div></div>
+<div class="card"><a href="cl-l.html"><b>Claustrum (cl-l)</b></a><div>61 coactivations</div></div>
+<div class="card"><a href="ba6-l.html"><b>BA 6 - premotor/SMA (ba6-l)</b></a><div>60 coactivations</div></div>
+<div class="card"><a href="cd-l.html"><b>Caudate nucleus (cd-l)</b></a><div>59 coactivations</div></div>
+<div class="card"><a href="cis-l.html"><b>Circular insular sulcus (cis-l)</b></a><div>59 coactivations</div></div>
+<div class="card"><a href="mb-mes-m.html"><b>Midbrain (mb-mes-m)</b></a><div>58 coactivations</div></div>
+<div class="card"><a href="ba25-m.html"><b>BA 25 - subgenual cingulate (ba25-m)</b></a><div>55 coactivations</div></div>
+<div class="card"><a href="fmg-l.html"><b>Frontomarginal gyrus (fmg-l)</b></a><div>55 coactivations</div></div>
+<div class="card"><a href="ins-r.html"><b>Insular cortex (ins-r)</b></a><div>55 coactivations</div></div>
+<div class="card"><a href="ipocs-l.html"><b>Postcentral sulcus (ipocs-l)</b></a><div>53 coactivations</div></div>
+<div class="card"><a href="lv-l.html"><b>Lateral ventricle (lv-l)</b></a><div>53 coactivations</div></div>
+<div class="card"><a href="rn-l.html"><b>Red nucleus (rn-l)</b></a><div>53 coactivations</div></div>
+<div class="card"><a href="ba8-l.html"><b>BA 8 - frontal eye field (ba8-l)</b></a><div>53 coactivations</div></div>
+<div class="card"><a href="ba9-l.html"><b>BA 9 - dorsolateral prefrontal (ba9-l)</b></a><div>52 coactivations</div></div>
+<div class="card"><a href="sc-r.html"><b>Superior colliculus (sc-r)</b></a><div>52 coactivations</div></div>
+<div class="card"><a href="och-m.html"><b>Optic chiasm (och-m)</b></a><div>52 coactivations</div></div>
+<div class="card"><a href="cl-r.html"><b>Claustrum (cl-r)</b></a><div>51 coactivations</div></div>
+<div class="card"><a href="ba4-r.html"><b>BA 4 - primary motor (ba4-r)</b></a><div>51 coactivations</div></div>
+<div class="card"><a href="tp-l.html"><b>Temporal pole (tp-l)</b></a><div>51 coactivations</div></div>
+<div class="card"><a href="pu-r.html"><b>Putamen (pu-r)</b></a><div>50 coactivations</div></div>
+<div class="card"><a href="stg-l.html"><b>Superior temporal gyrus (stg-l)</b></a><div>50 coactivations</div></div>
+<div class="card"><a href="pu-l.html"><b>Putamen (pu-l)</b></a><div>49 coactivations</div></div>
+<div class="card"><a href="sfg-l.html"><b>Superior frontal gyrus (sfg-l)</b></a><div>48 coactivations</div></div>
+<div class="card"><a href="pcun-m.html"><b>Precuneus (pcun-m)</b></a><div>48 coactivations</div></div>
+<div class="card"><a href="fp-m.html"><b>Frontal pole (fp-m)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="ba41-l.html"><b>BA 41/42 - auditory core+belt (ba41-l)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="ba11-l.html"><b>BA 11 - orbitofrontal (ba11-l)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="sn-r.html"><b>Substantia nigra (sn-r)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="prg-l.html"><b>Precentral gyrus (prg-l)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="sn-l.html"><b>Substantia nigra (sn-l)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="tos-l.html"><b>Transverse occipital sulcus (tos-l)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="pte-l.html"><b>Planum temporale (pte-l)</b></a><div>47 coactivations</div></div>
+<div class="card"><a href="ptg-m.html"><b>Paraterminal gyrus (ptg-m)</b></a><div>46 coactivations</div></div>
+<div class="card"><a href="ttg-l.html"><b>Transverse temporal gyrus (ttg-l)</b></a><div>46 coactivations</div></div>
+<div class="card"><a href="rn-r.html"><b>Red nucleus (rn-r)</b></a><div>46 coactivations</div></div>
+<div class="card"><a href="sfs-l.html"><b>Superior frontal sulcus (sfs-l)</b></a><div>46 coactivations</div></div>
+<div class="card"><a href="ba10-l.html"><b>BA 10 - frontopolar (ba10-l)</b></a><div>45 coactivations</div></div>
+<div class="card"><a href="ba22-l.html"><b>BA 22 - Wernicke (ba22-l)</b></a><div>44 coactivations</div></div>
+<div class="card"><a href="egp-r.html"><b>Globus pallidus, external segment (egp-r)</b></a><div>44 coactivations</div></div>
+<div class="card"><a href="mfg-l.html"><b>Middle frontal gyrus (mfg-l)</b></a><div>44 coactivations</div></div>
+<div class="card"><a href="ba1-r.html"><b>BA 1-3 - primary somatosensory (ba1-r)</b></a><div>43 coactivations</div></div>
+<div class="card"><a href="spl-l.html"><b>Superior parietal lobule (spl-l)</b></a><div>42 coactivations</div></div>
+<div class="card"><a href="mog-l.html"><b>Middle occipital gyrus (mog-l)</b></a><div>41 coactivations</div></div>
+<div class="card"><a href="ba17-m.html"><b>BA 17 - primary visual (ba17-m)</b></a><div>37 coactivations</div></div>
+<div class="card"><a href="ce-l.html"><b>Central sulcus (ce-l)</b></a><div>37 coactivations</div></div>
+<div class="card"><a href="ep-m.html"><b>Pineal gland (ep-m)</b></a><div>36 coactivations</div></div>
+<div class="card"><a href="its-l.html"><b>Inferior temporal sulcus (its-l)</b></a><div>36 coactivations</div></div>
+<div class="card"><a href="egp-l.html"><b>Globus pallidus, external segment (egp-l)</b></a><div>36 coactivations</div></div>
+<div class="card"><a href="sog-l.html"><b>Superior occipital gyrus (sog-l)</b></a><div>35 coactivations</div></div>
+<div class="card"><a href="mb-l.html"><b>Mammillary body (mb-l)</b></a><div>32 coactivations</div></div>
+<div class="card"><a href="cs-m.html"><b>Calcarine sulcus (cs-m)</b></a><div>32 coactivations</div></div>
+<div class="card"><a href="prg-r.html"><b>Precentral gyrus (prg-r)</b></a><div>30 coactivations</div></div>
+<div class="card"><a href="cc-m.html"><b>Corpus callosum (cc-m)</b></a><div>28 coactivations</div></div>
+<div class="card"><a href="ic-r.html"><b>Inferior colliculus (ic-r)</b></a><div>28 coactivations</div></div>
+<div class="card"><a href="itg-l.html"><b>Inferior temporal gyrus (itg-l)</b></a><div>27 coactivations</div></div>
+<div class="card"><a href="ver-m.html"><b>Vermis of cerebellum (ver-m)</b></a><div>26 coactivations</div></div>
+<div class="card"><a href="sma-m.html"><b>Supplementary motor area (sma-m)</b></a><div>26 coactivations</div></div>
+<div class="card"><a href="lgg-m.html"><b>Lingual gyrus (lgg-m)</b></a><div>26 coactivations</div></div>
+<div class="card"><a href="md-m.html"><b>Medulla oblongata (md-m)</b></a><div>25 coactivations</div></div>
+<div class="card"><a href="pos-m.html"><b>Parieto-occipital sulcus (pos-m)</b></a><div>24 coactivations</div></div>
+<div class="card"><a href="pcl-m.html"><b>Paracentral lobule (pcl-m)</b></a><div>23 coactivations</div></div>
+<div class="card"><a href="dt-l.html"><b>Dentate nucleus (dt-l)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="pons-m.html"><b>Pons (pons-m)</b></a><div>19 coactivations</div></div>
+<div class="card"><a href="ba18-m.html"><b>BA 18/19 - visual association (ba18-m)</b></a><div>18 coactivations</div></div>
+<div class="card"><a href="cun-m.html"><b>Cuneus (cun-m)</b></a><div>17 coactivations</div></div>
+<div class="card"><a href="ch-l.html"><b>Cerebellar hemisphere (ch-l)</b></a><div>14 coactivations</div></div>
+<div class="card"><a href="4v-m.html"><b>Fourth ventricle (4v-m)</b></a><div>13 coactivations</div></div>
+<div class="card"><a href="ocp-m.html"><b>Occipital pole (ocp-m)</b></a><div>12 coactivations</div></div>
+<div class="card"><a href="dt-r.html"><b>Dentate nucleus (dt-r)</b></a><div>10 coactivations</div></div>
+<div class="card"><a href="pit-m.html"><b>Pituitary gland &amp; infundibulum (pit-m)</b></a><div>4 coactivations</div></div>
+<div class="card"><a href="to-l.html"><b>Cerebellar tonsil (to-l)</b></a><div>2 coactivations</div></div>
+</div></details>
+</section>
+<section><h2>Papers on disk — 125 full texts</h2>
+<table><tr><th>File</th><th>DOI</th><th></th></tr>
+<tr><td class="doi">10.1007_s00213-011-2526-7.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1007_s00213-011-2526-7.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.biopsych.2007.05.014.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.biopsych.2007.05.014.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.dcn.2014.08.011.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.dcn.2014.08.011.xml">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.jpsychires.2010.02.010.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.jpsychires.2010.02.010.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuroimage.2010.05.071.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.neuroimage.2010.05.071.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuroimage.2014.03.076.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.neuroimage.2014.03.076.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.neuroimage.2015.07.026.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.neuroimage.2015.07.026.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.nicl.2012.11.001.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.nicl.2012.11.001.xml">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.nicl.2013.01.011.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.nicl.2013.01.011.xml">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.nicl.2013.08.014.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.nicl.2013.08.014.xml">read →</a></td></tr>
+<tr><td class="doi">10.1016_j.nicl.2014.03.003.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1016_j.nicl.2014.03.003.xml">read →</a></td></tr>
+<tr><td class="doi">10.1038_ncomms6547.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1038_ncomms6547.xml">read →</a></td></tr>
+<tr><td class="doi">10.1038_srep19128.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1038_srep19128.xml">read →</a></td></tr>
+<tr><td class="doi">10.1038_srep39609.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1038_srep39609.xml">read →</a></td></tr>
+<tr><td class="doi">10.1093_ijnp_pyv094.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1093_ijnp_pyv094.xml">read →</a></td></tr>
+</table>
+<details><summary>Show all 125 papers</summary><table>
+<tr><td class="doi">10.1093_scan_nss031.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1093_scan_nss031.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1093_scan_nsw134.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1093_scan_nsw134.xml">read →</a></td></tr>
+<tr><td class="doi">10.1152_jn.00545.2016.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1152_jn.00545.2016.xml">read →</a></td></tr>
+<tr><td class="doi">10.1152_jn.00870.2009.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1152_jn.00870.2009.xml">read →</a></td></tr>
+<tr><td class="doi">10.1162_jocn_a_00447.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1162_jocn_a_00447.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1186_1471-2202-11-142.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1186_1471-2202-11-142.xml">read →</a></td></tr>
+<tr><td class="doi">10.1186_1471-230x-11-28.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1186_1471-230x-11-28.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1186_s13104-017-2484-1.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1186_s13104-017-2484-1.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0007402.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0007402.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0016695.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0016695.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0038131.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0038131.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0050120.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0050120.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0050177.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0050177.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0054313.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0054313.xml">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0061470.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0061470.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0062877.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0062877.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0066869.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0066869.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0067447.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0067447.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0067778.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0067778.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0068205.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0068205.pdf">read →</a></td></tr>
+<tr><td class="doi">10.1371_journal.pone.0161935.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1371_journal.pone.0161935.xml">read →</a></td></tr>
+<tr><td class="doi">10.1523_eneuro.0189-16.2016.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1523_eneuro.0189-16.2016.xml">read →</a></td></tr>
+<tr><td class="doi">10.1523_jneurosci.3360-04.2005.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.1523_jneurosci.3360-04.2005.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnagi.2017.00174.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnagi.2017.00174.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2011.00122.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2011.00122.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2012.00213.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2012.00213.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2012.00297.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2012.00297.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2012.00326.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2012.00326.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2013.00482.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2013.00482.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2013.00548.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2013.00548.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2013.00633.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2013.00633.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2014.00004.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2014.00004.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fnhum.2014.00197.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fnhum.2014.00197.pdf">read →</a></td></tr>
+<tr><td class="doi">10.3389_fpsyg.2014.00484.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fpsyg.2014.00484.xml">read →</a></td></tr>
+<tr><td class="doi">10.3389_fpsyg.2015.01475.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/10.3389_fpsyg.2015.01475.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10293263.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10293263.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10316178.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10316178.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10324656.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10324656.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10464201.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10464201.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10590878.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10590878.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10630835.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10630835.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10723229.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10723229.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc10786231.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc10786231.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11044294.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc11044294.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11497764.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc11497764.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11701859.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc11701859.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11885261.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc11885261.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc11919220.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc11919220.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc12022757.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc12022757.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc12110486.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc12110486.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc12587709.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc12587709.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc12860853.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc12860853.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc13076961.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc13076961.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc13515622.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc13515622.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2713415.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc2713415.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2770823.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc2770823.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc2802551.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc2802551.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3205488.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc3205488.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3438732.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc3438732.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3463899.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc3463899.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3608995.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc3608995.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3797617.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc3797617.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc3872725.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc3872725.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4032993.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc4032993.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4113140.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc4113140.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4537445.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc4537445.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc4849439.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc4849439.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5233672.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc5233672.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5435302.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc5435302.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5537636.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc5537636.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc5851320.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc5851320.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6068241.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6068241.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6130801.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6130801.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6283978.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6283978.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6357742.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6357742.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6367058.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6367058.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6426347.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6426347.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6524720.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6524720.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6706814.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6706814.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc6881235.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc6881235.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7071874.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc7071874.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7156702.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc7156702.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7192518.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc7192518.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7270099.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc7270099.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7649771.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc7649771.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7711139.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc7711139.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc7712876.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc7712876.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8120095.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8120095.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8209212.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8209212.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8282212.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8282212.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8284389.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8284389.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8511486.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8511486.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8526153.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8526153.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8538280.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8538280.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8542746.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8542746.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8569942.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8569942.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8668948.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8668948.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc8710547.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc8710547.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9005347.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc9005347.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9627982.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc9627982.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9714926.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc9714926.xml">read →</a></td></tr>
+<tr><td class="doi">epmc-pmc9878006.xml</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/epmc-pmc9878006.xml">read →</a></td></tr>
+<tr><td class="doi">oa-10.1017_cjn.2020.136.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.1017_cjn.2020.136.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.1186_s41983-019-0116-5.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.1186_s41983-019-0116-5.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.1590_s0004-282x2009000100021.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.1590_s0004-282x2009000100021.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.2176_nmc.32.136.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.2176_nmc.32.136.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.2176_nmc.40.301.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.2176_nmc.40.301.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.2335_scs.31.334.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.2335_scs.31.334.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.23937_2643-4474_1710085.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.23937_2643-4474_1710085.pdf">read →</a></td></tr>
+<tr><td class="doi">oa-10.3389_fimmu.2026.1776836.pdf</td><td class="doi"></td><td><a href="http://127.0.0.1:8894/papers/StraightGyrusLeft/oa-10.3389_fimmu.2026.1776836.pdf">read →</a></td></tr>
+</table></details>
+</section>
+<section><h2>The Evidence — Neurosynth studies (327)</h2><table>
 <tr><td>A role for the right anterior temporal lobe in taste quality recognition.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 1997 · </div></td></tr>
 <tr><td>Hippocampal and brain stem activation during word retrieval after repeated and semantic encoding.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2002 · 10.1093/cercor/12.9.900</div></td></tr>
 <tr><td>Effects of attention and emotion on repetition priming and their modulation by cholinergic enhancement.<div class="doi">Journal of neurophysiology 2003 · 10.1152/jn.00776.2002</div></td></tr>
@@ -101,91 +571,717 @@ th { color:#8b8b83; font-weight:500; font-size:11px; text-transform:uppercase; }
 <tr><td>The nose smells what the eye sees: crossmodal visual facilitation of human olfactory perception.<div class="doi">Neuron 2003 · 10.1016/S0896-6273(03)00392-1</div></td></tr>
 <tr><td>Dynamic perception of facial affect and identity in the human brain.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2003 · 10.1093/cercor/13.10.1023</div></td></tr>
 <tr><td>Neural abnormalities during cognitive generation of affect in treatment-resistant depression.<div class="doi">Biological psychiatry 2003 · 10.1016/S0006-3223(02)01785-7</div></td></tr>
-<tr><td>Dynamic functional changes associated with cognitive skill learning of an adapted version of the Tower of Lond<div class="doi">NeuroImage 2003 · 10.1016/j.neuroimage.2003.07.003</div></td></tr>
+<tr><td>Dynamic functional changes associated with cognitive skill learning of an adapted version of the Tower of London task.<div class="doi">NeuroImage 2003 · 10.1016/j.neuroimage.2003.07.003</div></td></tr>
 <tr><td>Neural correlates of the emergence of consciousness of thirst.<div class="doi">Proceedings of the National Academy of Sciences of the United States of America 2003 · 10.1073/pnas.2136650100</div></td></tr>
-<tr><td>&quot;Activity in ventromedial prefrontal cortex covaries with sympathetic skin conductance level: a physiological <div class="doi">NeuroImage 2004 · 10.1016/j.neuroimage.2004.01.019</div></td></tr>
+<tr><td>&quot;Activity in ventromedial prefrontal cortex covaries with sympathetic skin conductance level: a physiological account of<div class="doi">NeuroImage 2004 · 10.1016/j.neuroimage.2004.01.019</div></td></tr>
 <tr><td>Sex-related differences in a gambling task and its neurological correlates.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2004 · 10.1093/cercor/bhh083</div></td></tr>
 <tr><td>fMRI correlates of the episodic retrieval of emotional contexts.<div class="doi">NeuroImage 2004 · 10.1016/j.neuroimage.2004.01.049</div></td></tr>
-<tr><td>Attentional load and sensory competition in human vision: modulation of fMRI responses by load at fixation dur<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2005 · 10.1093/cercor/bhh178</div></td></tr>
-<tr><td>Mapping the brain in autism. A voxel-based MRI study of volumetric differences and intercorrelations in autism<div class="doi">Brain : a journal of neurology 2005 · 10.1093/brain/awh332</div></td></tr>
+<tr><td>Attentional load and sensory competition in human vision: modulation of fMRI responses by load at fixation during task-i<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2005 · 10.1093/cercor/bhh178</div></td></tr>
+<tr><td>Mapping the brain in autism. A voxel-based MRI study of volumetric differences and intercorrelations in autism.<div class="doi">Brain : a journal of neurology 2005 · 10.1093/brain/awh332</div></td></tr>
+</table>
+<details><summary>Show all 327 studies</summary><table>
 <tr><td>Learning to like: a role for human orbitofrontal cortex in conditioned reward.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2005 · 10.1523/JNEUROSCI.3360-04.2005</div></td></tr>
 <tr><td>Neuroimaging of marijuana smokers during inhibitory processing: a pilot investigation.<div class="doi">Brain research. Cognitive brain research 2005 · 10.1016/j.cogbrainres.2005.02.016</div></td></tr>
 <tr><td>Risky decision making and the anterior cingulate cortex in abstinent drug abusers and nonusers.<div class="doi">Brain research. Cognitive brain research 2005 · 10.1016/j.cogbrainres.2004.12.010</div></td></tr>
 <tr><td>Neural substrates of faulty decision-making in abstinent marijuana users.<div class="doi">NeuroImage 2005 · 10.1016/j.neuroimage.2005.02.012</div></td></tr>
 <tr><td>Stimulus type and design influence hemodynamic responses towards visual disgust and fear elicitors.<div class="doi">International journal of psychophysiology : official journal of the International Organization of Psychophysiology 2005 · 10.1016/j.ijpsycho.2005.01.011</div></td></tr>
-</table></section>
-<section><h2>The Levers — graded instruments & the levers to come</h2>
-<table><tr><th>Instrument</th><th>Role</th><th>Tier</th><th>Credibility</th><th>Observed effect</th></tr>
-<tr><td>stroop</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>flanker</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>simon</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>gonogo</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>stopsignal</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>nback</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>ravens</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>arithmetic</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>tol</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>taskswitching</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>cpt</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-<tr><td>antisaccade</td><td>inhibitor</td><td>secondary</td><td>standard-scientific</td><td>Task-induced deactivation: demanding executive performance suppresses this member of the d</td></tr>
-</table>
-<p class="sub">Candidate levers (Neurosynth-decoded, ungraded — the foundation for the thousands to come): see the dossier folder.</p>
+<tr><td>Motor reorganization in asymptomatic carriers of a single mutant Parkin allele: a human model for presymptomatic parkins<div class="doi">Brain : a journal of neurology 2005 · 10.1093/brain/awh572</div></td></tr>
+<tr><td>Altered resting state networks in mild cognitive impairment and mild Alzheimer&#x27;s  disease: an fMRI study.<div class="doi">Human brain mapping 2005 · 10.1002/hbm.20160</div></td></tr>
+<tr><td>Familiarity enhances invariance of face representations in human ventral visual cortex: fMRI evidence.<div class="doi">NeuroImage 2005 · 10.1016/j.neuroimage.2005.03.010</div></td></tr>
+<tr><td>The neural correlates of anhedonia in major depressive disorder.<div class="doi">Biological psychiatry 2005 · 10.1016/j.biopsych.2005.05.019</div></td></tr>
+<tr><td>Incidental effects of emotional valence in single word processing: an fMRI study.<div class="doi">NeuroImage 2005 · 10.1016/j.neuroimage.2005.06.050</div></td></tr>
+<tr><td>fMRI activity in the medial temporal lobe during famous face processing.<div class="doi">NeuroImage 2006 · 10.1016/j.neuroimage.2005.09.060</div></td></tr>
+<tr><td>Individual differences in extraversion and dopamine genetics predict neural reward responses.<div class="doi">Brain research. Cognitive brain research 2005 · 10.1016/j.cogbrainres.2005.09.018</div></td></tr>
+<tr><td>Functional connectivity of the fusiform gyrus during a face-matching task in subjects with mild cognitive impairment.<div class="doi">Brain : a journal of neurology 2006 · 10.1093/brain/awl051</div></td></tr>
+<tr><td>Neural correlates of developmental differences in risk estimation and feedback processing.<div class="doi">Neuropsychologia 2006 · 10.1016/j.neuropsychologia.2006.02.002</div></td></tr>
+<tr><td>There are differences in cerebral activation between females in distinct menstrual phases during viewing of erotic stimu<div class="doi">Experimental brain research 2006 · 10.1007/s00221-006-0429-3</div></td></tr>
+<tr><td>Neural processes underlying memory attribution on a reality-monitoring task.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2006 · 10.1093/cercor/bhj054</div></td></tr>
+<tr><td>Predictability modulates the affective and sensory-discriminative neural processing of pain.<div class="doi">NeuroImage 2006 · 10.1016/j.neuroimage.2006.05.027</div></td></tr>
+<tr><td>Neural correlates of remembering/knowing famous people: an event-related fMRI study.<div class="doi">Neuropsychologia 2006 · 10.1016/j.neuropsychologia.2006.05.029</div></td></tr>
+<tr><td>Sex differences in the human olfactory system.<div class="doi">Brain research 2006 · 10.1016/j.brainres.2006.07.115</div></td></tr>
+<tr><td>Anterolateral prefrontal cortex mediates the analgesic effect of expected and perceived control over pain.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2006 · 10.1523/JNEUROSCI.2568-06.2006</div></td></tr>
+<tr><td>Age-related changes in word retrieval: role of bilateral frontal and subcortical  networks.<div class="doi">Neurobiology of aging 2008 · 10.1016/j.neurobiolaging.2006.10.024</div></td></tr>
+<tr><td>Human brain activity associated with audiovisual perception and attention.<div class="doi">NeuroImage 2007 · 10.1016/j.neuroimage.2006.11.019</div></td></tr>
+<tr><td>Amygdala and orbitofrontal reactivity to social threat in individuals with impulsive aggression.<div class="doi">Biological psychiatry 2007 · 10.1016/j.biopsych.2006.08.024</div></td></tr>
+<tr><td>Diminished medial prefrontal cortex activity in blood-injection-injury phobia.<div class="doi">Biological psychology 2007 · 10.1016/j.biopsycho.2007.01.002</div></td></tr>
+<tr><td>Neural activity of the anterior insula in emotional processing depends on the individuals&#x27; emotional susceptibility.<div class="doi">Human brain mapping 2008 · 10.1002/hbm.20393</div></td></tr>
+<tr><td>Functional dissociation in frontal and striatal areas for processing of positive  and negative reward information.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2007 · 10.1523/JNEUROSCI.5227-06.2007</div></td></tr>
+<tr><td>Cortical thinning in obsessive compulsive disorder.<div class="doi">Human brain mapping 2007 · 10.1002/hbm.20338</div></td></tr>
+<tr><td>Brain response to visual sexual stimuli in heterosexual and homosexual males.<div class="doi">Human brain mapping 2008 · 10.1002/hbm.20435</div></td></tr>
+<tr><td>Knowing when to stop: the brain mechanisms of chasing losses.<div class="doi">Biological psychiatry 2008 · 10.1016/j.biopsych.2007.05.014</div></td></tr>
+<tr><td>Brain macrostructural and microstructural abnormalities in cocaine dependence.<div class="doi">Drug and alcohol dependence 2008 · 10.1016/j.drugalcdep.2007.07.019</div></td></tr>
+<tr><td>Neuroanatomical distribution of five semantic components of verbs: evidence from  fMRI.<div class="doi">Brain and language 2008 · 10.1093/cercor/bhm110</div></td></tr>
+<tr><td>Structure-function interactions of correct retrieval in healthy elderly women.<div class="doi">Neurobiology of aging 2009 · 10.1016/j.neurobiolaging.2007.10.005</div></td></tr>
+<tr><td>Toward a functional neuroanatomy of premenstrual dysphoric disorder.<div class="doi">Journal of affective disorders 2008 · 10.1016/j.jad.2007.09.015</div></td></tr>
+<tr><td>How cognition modulates affective responses to taste and flavor: top-down influences on the orbitofrontal and pregenual <div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2008 · 10.1093/cercor/bhm185</div></td></tr>
+<tr><td>Neural correlates of envisioning emotional events in the near and far future.<div class="doi">NeuroImage 2008 · 10.1016/j.neuroimage.2007.11.025</div></td></tr>
+<tr><td>Patterns of cerebral activation during olfactory and trigeminal stimulations.<div class="doi">Human brain mapping 2009 · 10.1002/hbm.20548</div></td></tr>
+<tr><td>Hippocampal dysfunction during free word association in male patients with schizophrenia.<div class="doi">Schizophrenia research 2008 · 10.1016/j.schres.2008.02.003</div></td></tr>
+<tr><td>Task-dependent and task-independent neurovascular responses to syntactic processing.<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2008 · 10.1016/j.cortex.2006.06.005</div></td></tr>
+<tr><td>Functional connectivity of human striatum: a resting state FMRI study.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2008 · 10.1093/cercor/bhn041</div></td></tr>
+<tr><td>Who caused the pain? An fMRI investigation of empathy and intentionality in children.<div class="doi">Neuropsychologia 2008 · 10.1016/j.neuropsychologia.2008.05.026</div></td></tr>
+<tr><td>BOLD response during visual perception of biological motion in obsessive-compulsive disorder : an fMRI study using the d<div class="doi">European archives of psychiatry and clinical neuroscience 2009 · 10.1007/s00406-008-0833-8</div></td></tr>
+<tr><td>Neural generators of brain potentials before rapid eye movements during human REM sleep: a study using sLORETA.<div class="doi">Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology 2008 · 10.1016/j.clinph.2008.05.008</div></td></tr>
+<tr><td>Development of anterior cingulate functional connectivity from late childhood to  early adulthood.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2009 · 10.1093/cercor/bhn117</div></td></tr>
+<tr><td>Regional networks underlying interhemispheric connectivity: an EEG and DTI study  in healthy ageing and amnestic mild co<div class="doi">Human brain mapping 2009 · 10.1002/hbm.20652</div></td></tr>
+<tr><td>The Quadruple Process model approach to examining the neural underpinnings of prejudice.<div class="doi">NeuroImage 2008 · 10.1016/j.neuroimage.2008.08.033</div></td></tr>
+<tr><td>Social interaction modifies neural response to gaze shifts.<div class="doi">Social cognitive and affective neuroscience 2007 · 10.1093/scan/nsl036</div></td></tr>
+<tr><td>Neural representations of social status hierarchy in human inferior parietal cortex.<div class="doi">Neuropsychologia 2009 · 10.1016/j.neuropsychologia.2008.09.023</div></td></tr>
+<tr><td>Individual differences in moral judgment competence influence neural correlates of socio-normative judgments.<div class="doi">Social cognitive and affective neuroscience 2008 · 10.1093/scan/nsm037</div></td></tr>
+<tr><td>Cognitive influences on the affective representation of touch and the sight of touch in the human brain.<div class="doi">Social cognitive and affective neuroscience 2008 · 10.1093/scan/nsn005</div></td></tr>
+<tr><td>Constructive episodic simulation of the future and the past: distinct subsystems  of a core brain network mediate imagin<div class="doi">Neuropsychologia 2009 · 10.1016/j.neuropsychologia.2008.10.026</div></td></tr>
+<tr><td>Prediction of subjective affective state from brain activations.<div class="doi">Journal of neurophysiology 2009 · 10.1152/jn.91049.2008</div></td></tr>
+<tr><td>Perspective-taking as part of narrative comprehension: a functional MRI study.<div class="doi">Neuropsychologia 2009 · 10.1016/j.neuropsychologia.2008.12.011</div></td></tr>
+<tr><td>Abnormal neural filtering of irrelevant visual information in depression.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2009 · 10.1523/JNEUROSCI.3341-08.2009</div></td></tr>
+<tr><td>fMRI of alterations in reward selection, anticipation, and feedback in major depressive disorder.<div class="doi">Journal of affective disorders 2009 · 10.1016/j.jad.2009.01.034</div></td></tr>
+<tr><td>Temporal sequence of hemispheric network activation during semantic processing: a functional network connectivity analys<div class="doi">Brain and cognition 2009 · 10.1016/j.bandc.2009.02.007</div></td></tr>
+<tr><td>Long-term effects of cognitive behavior therapy on brain activation in spider phobia.<div class="doi">Psychiatry research 2009 · 10.1016/j.pscychresns.2008.11.005</div></td></tr>
+<tr><td>Neural substrates of letter fluency processing in young adults who were born very preterm: alterations in frontal and st<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.04.041</div></td></tr>
+<tr><td>Emotion regulation in spider phobia: role of the medial prefrontal cortex.<div class="doi">Social cognitive and affective neuroscience 2009 · 10.1093/scan/nsp013</div></td></tr>
+<tr><td>Inhibitory spillover: intentional motor inhibition produces incidental limbic inhibition via right inferior frontal cort<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.04.084</div></td></tr>
+<tr><td>Regulation of natural killer cell redistribution by prefrontal cortex during stochastic learning.<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.04.088</div></td></tr>
+<tr><td>Brain mediators of cardiovascular responses to social threat: part I: Reciprocal  dorsal and ventral sub-regions of the <div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.05.043</div></td></tr>
+<tr><td>Medial prefrontal cortex and right insula activity predict plasma ACTH response to trauma recall.<div class="doi">NeuroImage 2009 · 10.1016/j.neuroimage.2009.05.088</div></td></tr>
+<tr><td>Acupuncture mobilizes the brain&#x27;s default mode and its anti-correlated network in healthy subjects.<div class="doi">Brain research 2009 · 10.1016/j.brainres.2009.06.061</div></td></tr>
+<tr><td>The effect of acute tryptophan depletion on emotional distraction and subsequent  memory.<div class="doi">Social cognitive and affective neuroscience 2009 · 10.1093/scan/nsp025</div></td></tr>
+<tr><td>COMT val108/158 met genotype affects neural but not cognitive processing in healthy individuals.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2010 · 10.1093/cercor/bhp132</div></td></tr>
+<tr><td>Marijuana craving in the brain.<div class="doi">Proceedings of the National Academy of Sciences of the United States of America 2009 · 10.1073/pnas.0903863106</div></td></tr>
+<tr><td>Search for a threatening target triggers limbic guidance of spatial attention.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2009 · 10.1523/JNEUROSCI.1170-09.2009</div></td></tr>
+<tr><td>Autobiographical memory in semantic dementia: a longitudinal fMRI study.<div class="doi">Neuropsychologia 2010 · 10.1016/j.neuropsychologia.2009.08.020</div></td></tr>
+<tr><td>Structure-function relationships in the processing of regret in the orbitofrontal cortex.<div class="doi">Brain structure &amp; function 2009 · 10.1007/s00429-009-0222-8</div></td></tr>
+<tr><td>Understanding others&#x27; regret: a FMRI study.<div class="doi">PloS one 2009 · 10.1371/journal.pone.0007402</div></td></tr>
+<tr><td>Emotional priming effects during Stroop task performance.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2009.10.076</div></td></tr>
+<tr><td>Cerebral and cerebrospinal processes underlying counterirritation analgesia.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2009 · 10.1523/JNEUROSCI.2341-09.2009</div></td></tr>
+<tr><td>Cognitive and motor loops of the human cerebro-cerebellar system.<div class="doi">Journal of cognitive neuroscience 2010 · 10.1162/jocn.2009.21382</div></td></tr>
+<tr><td>Involvement of right dorsolateral prefrontal cortex in ill-structured design cognition: an fMRI study.<div class="doi">Brain research 2010 · 10.1016/j.brainres.2009.11.045</div></td></tr>
+<tr><td>The effect of G72 genotype on neural correlates of memory encoding and retrieval.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2009.12.018</div></td></tr>
+<tr><td>Sex differences in stress response circuitry activation dependent on female hormonal cycle.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2010 · 10.1523/JNEUROSCI.3021-09.2010</div></td></tr>
+<tr><td>Activation in striatum and medial temporal lobe during sequence learning in younger and older adults: relations to perfo<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2010.01.015</div></td></tr>
+<tr><td>Spontaneous brain activity and EEG microstates. A novel EEG/fMRI analysis approach to explore resting-state networks.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2010.01.093</div></td></tr>
+<tr><td>Identifying the what, why, and how of an observed action: an fMRI study of mentalizing and mechanizing during action obs<div class="doi">Journal of cognitive neuroscience 2011 · 10.1162/jocn.2010.21446</div></td></tr>
+<tr><td>Differential effects of semantic processing on memory encoding.<div class="doi">Human brain mapping 2010 · 10.1002/hbm.20969</div></td></tr>
+<tr><td>Disturbed structural connectivity is related to inattention and impulsivity in adult attention deficit hyperactivity dis<div class="doi">The European journal of neuroscience 2010 · 10.1111/j.1460-9568.2010.07110.x</div></td></tr>
+<tr><td>Emotional processing in a salient motion context: integration of motion and emotion in both V5/hMT+ and the amygdala.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2010 · 10.1523/JNEUROSCI.5029-09.2010</div></td></tr>
+<tr><td>Dissection of perceptual, motor and autonomic components of brain activity evoked by noxious stimulation.<div class="doi">Pain 2010 · 10.1016/j.pain.2010.01.005</div></td></tr>
+<tr><td>A role for the striatum in regret-related choice repetition.<div class="doi">Journal of cognitive neuroscience 2011 · 10.1162/jocn.2010.21510</div></td></tr>
+<tr><td>Contributions of frontopolar cortex to judgments about self, others and relations.<div class="doi">Social cognitive and affective neuroscience 2011 · 10.1093/scan/nsq033</div></td></tr>
+<tr><td>Neural responses to unattended products predict later consumer choices.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2010 · 10.1523/JNEUROSCI.0064-10.2010</div></td></tr>
+<tr><td>Animated brain: a functional neuroimaging study on animacy experience.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2010.05.080</div></td></tr>
+<tr><td>Neural networks involved in self-judgement in young and elderly adults.<div class="doi">NeuroImage 2010 · 10.1016/j.neuroimage.2010.05.071</div></td></tr>
+<tr><td>Rewarding feedback after correct visual discriminations has both general and specific influences on visual cortex.<div class="doi">Journal of neurophysiology 2010 · 10.1152/jn.00870.2009</div></td></tr>
+<tr><td>Abnormal regional spontaneous neural activity in treatment-refractory depression  revealed by resting-state fMRI.<div class="doi">Human brain mapping 2011 · 10.1002/hbm.21108</div></td></tr>
+<tr><td>Weaving the (neuronal) web: fear learning in spider phobia.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.07.049</div></td></tr>
+<tr><td>Differences in cerebral activation during perception of optokinetic computer stimuli and video clips of living animals: <div class="doi">Brain research 2010 · 10.1016/j.brainres.2010.07.056</div></td></tr>
+<tr><td>Genetic associations of brain structural networks in schizophrenia: a preliminary study.<div class="doi">Biological psychiatry 2010 · 10.1016/j.biopsych.2010.06.002</div></td></tr>
+<tr><td>Functional relations of empathy and mentalizing: an fMRI study on the neural basis of cognitive empathy.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.08.024</div></td></tr>
+<tr><td>The power of imagination--how anticipatory mental imagery alters perceptual processing of fearful facial expressions.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.08.034</div></td></tr>
+<tr><td>Human striatal activation during adjustment of the response criterion in visual word recognition.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.08.062</div></td></tr>
+<tr><td>Structural brain alterations in patients with major depressive disorder and high  risk for suicide: evidence for a disti<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.08.082</div></td></tr>
+<tr><td>A dissociation between social mentalizing and general reasoning.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.09.043</div></td></tr>
+<tr><td>Linking inter-individual differences in neural activation and behavior to intrinsic brain dynamics.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.10.046</div></td></tr>
+<tr><td>Spatial patterns of intrinsic brain activity in mild cognitive impairment and Alzheimer&#x27;s disease: a resting-state funct<div class="doi">Human brain mapping 2011 · 10.1002/hbm.21140</div></td></tr>
+<tr><td>Phasic and sustained fear in humans elicits distinct patterns of brain activity.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2010.11.057</div></td></tr>
+<tr><td>An anterior-to-posterior shift in midline cortical activity in schizophrenia during self-reflection.<div class="doi">Biological psychiatry 2011 · 10.1016/j.biopsych.2010.10.003</div></td></tr>
+<tr><td>Regional specificity of MRI contrast parameter changes in normal ageing revealed  by voxel-based quantification (VBQ).<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2011.01.052</div></td></tr>
+<tr><td>Modulation of resting brain cerebral blood flow by the GABA B agonist, baclofen:  a longitudinal perfusion fMRI study.<div class="doi">Drug and alcohol dependence 2011 · 10.1016/j.drugalcdep.2011.01.015</div></td></tr>
+<tr><td>Neural correlates of choice behavior related to impulsivity and venturesomeness.<div class="doi">Neuropsychologia 2011 · 10.1016/j.neuropsychologia.2011.02.023</div></td></tr>
+<tr><td>Reduced resting-state functional connectivity between amygdala and orbitofrontal  cortex in social anxiety disorder.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2011.02.064</div></td></tr>
+<tr><td>The differentiation of iconic and metaphoric gestures: common and unique integration processes.<div class="doi">Human brain mapping 2011 · 10.1002/hbm.21041</div></td></tr>
+<tr><td>Differential neural activity during search of specific and general autobiographical memories elicited by musical cues.<div class="doi">Neuropsychologia 2011 · 10.1016/j.neuropsychologia.2011.04.032</div></td></tr>
+<tr><td>The importance of actions and the worth of an object: dissociable neural systems  representing core value and economic v<div class="doi">Social cognitive and affective neuroscience 2012 · 10.1093/scan/nsr036</div></td></tr>
+<tr><td>Dissociable systems of working memory for rhythm and melody.<div class="doi">NeuroImage 2011 · 10.1016/j.neuroimage.2011.05.061</div></td></tr>
+<tr><td>Separating brain processing of pain from that of stimulus intensity.<div class="doi">Human brain mapping 2012 · 10.1002/hbm.21256</div></td></tr>
+<tr><td>Differentially tuned responses to restricted versus prolonged awareness of threat: a preliminary fMRI investigation.<div class="doi">Brain and cognition 2011 · 10.1016/j.bandc.2011.05.001</div></td></tr>
+<tr><td>Reduced functional integration and segregation of distributed neural systems underlying social and emotional information<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2012 · 10.1093/cercor/bhr171</div></td></tr>
+<tr><td>Focusing attention on the health aspects of foods changes value signals in vmPFC  and improves dietary choice.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2011 · 10.1523/JNEUROSCI.6383-10.2011</div></td></tr>
+<tr><td>Learning to play a melody: an fMRI study examining the formation of auditory-motor associations.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2011.08.012</div></td></tr>
+<tr><td>Neural correlates of metonymy resolution.<div class="doi">Brain and language 2011 · 10.1016/j.bandl.2011.07.004</div></td></tr>
+<tr><td>How does the brain regulate negative bias to stigma?<div class="doi">Social cognitive and affective neuroscience 2012 · 10.1093/scan/nsr046</div></td></tr>
+<tr><td>The hierarchical organization of semantic memory: executive function in the processing of superordinate concepts.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2011.08.072</div></td></tr>
+<tr><td>Unintentional temporal context-based prediction of emotional faces: an electrophysiological study.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2012 · 10.1093/cercor/bhr244</div></td></tr>
+<tr><td>fMRI of the brain&#x27;s response to stimuli experimentally paired with alcohol intoxication.<div class="doi">Psychopharmacology 2012 · 10.1007/s00213-011-2526-7</div></td></tr>
+<tr><td>The neural basis for establishing a focal point in pure coordination games.<div class="doi">Social cognitive and affective neuroscience 2012 · 10.1093/scan/nsr070</div></td></tr>
+<tr><td>The impact of serotonin transporter (5-HTTLPR) genotype on the development of resting-state functional connectivity in c<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2011.10.030</div></td></tr>
+<tr><td>Pre-chemotherapy differences in visuospatial working memory in breast cancer patients compared to controls: an FMRI stud<div class="doi">Frontiers in human neuroscience 2011 · 10.3389/fnhum.2011.00122</div></td></tr>
+<tr><td>Socially excluded individuals fail to recruit medial prefrontal cortex for negative social scenes.<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nsr079</div></td></tr>
+<tr><td>Age-related changes in right middle frontal gyrus volume correlate with altered episodic retrieval activity.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2011 · 10.1523/JNEUROSCI.1690-11.2011</div></td></tr>
+<tr><td>The effects of stimulant medication on working memory functional connectivity in  attention-deficit/hyperactivity disord<div class="doi">Biological psychiatry 2012 · 10.1016/j.biopsych.2011.11.011</div></td></tr>
+<tr><td>Limbic responses to reward cues correlate with antisocial trait density in heavy  drinkers.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2011.12.043</div></td></tr>
+<tr><td>Sex differences in anterior cingulate cortex activation during impulse inhibition and behavioral correlates.<div class="doi">Psychiatry research 2012 · 10.1016/j.pscychresns.2011.05.008</div></td></tr>
+<tr><td>Age-related differences in the brain areas outside the classical language areas among adults using category decision tas<div class="doi">Brain and language 2012 · 10.1016/j.bandl.2011.12.013</div></td></tr>
+<tr><td>The neural bases of acquisitiveness: decisions to acquire and discard everyday goods differ across frames, items, and in<div class="doi">Neuropsychologia 2012 · 10.1016/j.neuropsychologia.2012.01.033</div></td></tr>
+<tr><td>Age-related differences in cortical recruitment and suppression: implications for cognitive performance.<div class="doi">Behavioural brain research 2012 · 10.1016/j.bbr.2012.01.058</div></td></tr>
+<tr><td>Empathic choice involves vmPFC value signals that are modulated by social processing implemented in IPL.<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nsr086</div></td></tr>
+<tr><td>Dissociating modality-specific and supramodal neural systems for action understanding.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2012 · 10.1523/JNEUROSCI.5715-11.2012</div></td></tr>
+<tr><td>Neuroimaging self-esteem: a fMRI study of individual differences in women.<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nss032</div></td></tr>
+<tr><td>Counterfactual thinking: an fMRI study on changing the past for a better future.<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nss031</div></td></tr>
+<tr><td>Reward system dysfunction in autism spectrum disorders.<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nss033</div></td></tr>
+<tr><td>Dissociating anticipation from perception: Acute pain activates default mode network.<div class="doi">Human brain mapping 2013 · 10.1002/hbm.22062</div></td></tr>
+<tr><td>Medial orbitofrontal cortex is associated with shifting decision thresholds in self-serving cognition.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2012.03.011</div></td></tr>
+<tr><td>The brain circuitry underlying the temporal evolution of nausea in humans.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2013 · 10.1093/cercor/bhs073</div></td></tr>
+<tr><td>An early attentional bias to BEGIN-stimuli of the smoking ritual is accompanied with mesocorticolimbic deactivations in <div class="doi">Psychopharmacology 2012 · 10.1007/s00213-012-2670-8</div></td></tr>
+<tr><td>Comparing the neural bases of self-referential processing in typically developing and 22q11.2 adolescents.<div class="doi">Developmental cognitive neuroscience 2012 · 10.1016/j.dcn.2011.12.004</div></td></tr>
+<tr><td>Multimodal human communication--targeting facial expressions, speech content and  prosody.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2012.02.043</div></td></tr>
+<tr><td>The neuroscience of group membership.<div class="doi">Neuropsychologia 2012 · 10.1016/j.neuropsychologia.2012.05.014</div></td></tr>
+<tr><td>Variance and autocorrelation of the spontaneous slow brain activity.<div class="doi">PloS one 2012 · 10.1371/journal.pone.0038131</div></td></tr>
+<tr><td>The neuronal infrastructure of speaking.<div class="doi">Brain and language 2012 · 10.1016/j.brainres.2005.11.104</div></td></tr>
+<tr><td>Implicit motivational value and salience are processed in distinct areas of orbitofrontal cortex.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2012.06.016</div></td></tr>
+<tr><td>Ventral striatal activation during attribution of stimulus saliency and reward anticipation is correlated in unmedicated<div class="doi">Schizophrenia research 2012 · 10.1016/j.schres.2012.06.025</div></td></tr>
+<tr><td>Neurocircuits underlying cognition-emotion interaction in a social decision making context.<div class="doi">NeuroImage 2012 · 10.1016/j.neuroimage.2012.07.017</div></td></tr>
+<tr><td>Neural computations underlying social risk sensitivity.<div class="doi">Frontiers in human neuroscience 2012 · 10.3389/fnhum.2012.00213</div></td></tr>
+<tr><td>Structural and functional bases of visuospatial associative memory in older adults.<div class="doi">Neurobiology of aging 2013 · 10.1016/j.neurobiolaging.2012.07.011</div></td></tr>
+<tr><td>Being and feeling in sync with an adaptive virtual partner: brain mechanisms underlying dynamic cooperativity.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2013 · 10.1093/cercor/bhs243</div></td></tr>
+<tr><td>Effect of direct eye contact in PTSD related to interpersonal trauma: an fMRI study of activation of an innate alarm sys<div class="doi">Social cognitive and affective neuroscience 2014 · 10.1093/scan/nss105</div></td></tr>
+<tr><td>Effortful listening: the processing of degraded speech depends critically on attention.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2012 · 10.1523/JNEUROSCI.1528-12.2012</div></td></tr>
+<tr><td>Meta-analytic connectivity modeling reveals differential functional connectivity  of the medial and lateral orbitofronta<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2014 · 10.1093/cercor/bhs308</div></td></tr>
+<tr><td>The language of future-thought: an fMRI study of embodiment and tense processing.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2012.09.073</div></td></tr>
+<tr><td>Attention modulates the dorsal striatum response to love stimuli.<div class="doi">Human brain mapping 2014 · 10.1002/hbm.22197</div></td></tr>
+<tr><td>Male carriers of the FMR1 premutation show altered hippocampal-prefrontal function during memory encoding.<div class="doi">Frontiers in human neuroscience 2012 · 10.3389/fnhum.2012.00297</div></td></tr>
+<tr><td>Corticolimbic functional connectivity in adolescents with bipolar disorder.<div class="doi">PloS one 2012 · 10.1371/journal.pone.0050177</div></td></tr>
+<tr><td>Reward circuit connectivity relates to delay discounting in children with attention-deficit/hyperactivity disorder.<div class="doi">European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology 2013 · 10.1016/j.euroneuro.2012.10.015</div></td></tr>
+<tr><td>Perfumers&#x27; expertise induces structural reorganization in olfactory brain regions.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2012.11.044</div></td></tr>
+<tr><td>Imaging the neural mechanisms of TMS neglect-like bias in healthy volunteers with the interleaved TMS/fMRI technique: pr<div class="doi">Frontiers in human neuroscience 2012 · 10.3389/fnhum.2012.00326</div></td></tr>
+<tr><td>Working memory for social information: chunking or domain-specific buffer?<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2012.12.063</div></td></tr>
+<tr><td>It&#x27;s all in the eyes: subcortical and cortical activation during grotesqueness perception in autism.<div class="doi">PloS one 2013 · 10.1371/journal.pone.0054313</div></td></tr>
+<tr><td>Identifying the cortical substrates of interictal epileptiform activity in patients with extratemporal epilepsy: An EEG-<div class="doi">Epilepsia 2013 · 10.1111/epi.12091</div></td></tr>
+<tr><td>Food labels promote healthy choices by a decision bias in the amygdala.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.02.012</div></td></tr>
+<tr><td>Quantifying the Internal Structure of Categories Using a Neural Typicality Measure.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2013 · 10.1093/cercor/bht014</div></td></tr>
+<tr><td>Picture novelty attenuates semantic interference and modulates concomitant neural activity in the anterior cingulate cor<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.02.027</div></td></tr>
+<tr><td>Brain correlates of automatic visual change detection.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.02.050</div></td></tr>
+<tr><td>Altered brain structure in Chinese dyslexic children.<div class="doi">Neuropsychologia 2013 · 10.1016/j.neuropsychologia.2013.03.010</div></td></tr>
+<tr><td>Neural correlates of testing effects in vocabulary learning.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.03.071</div></td></tr>
+<tr><td>The Role of the Posterior Temporal and Medial Prefrontal Cortices in Mediating Learning from Romantic Interest and Rejec<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2013 · 10.1093/cercor/bht102</div></td></tr>
+<tr><td>Unsupervised classification of major depression using functional connectivity MRI.<div class="doi">Human brain mapping 2014 · 10.1002/hbm.22278</div></td></tr>
+<tr><td>Task-free functional MRI in cervical dystonia reveals multi-network changes that  partially normalize with botulinum tox<div class="doi">PloS one 2013 · 10.1371/journal.pone.0062877</div></td></tr>
+<tr><td>Neural effects of positive and negative incentives during marijuana withdrawal.<div class="doi">PloS one 2013 · 10.1371/journal.pone.0061470</div></td></tr>
+<tr><td>Menstrual pain is associated with rapid structural alterations in the brain.<div class="doi">Pain 2013 · 10.1016/j.pain.2013.05.022</div></td></tr>
+<tr><td>Cytoarchitecture, probability maps and functions of the human frontal pole.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2013.05.052</div></td></tr>
+<tr><td>Cognitive and affective theory of mind share the same local patterns of activity  in posterior temporal but not medial p<div class="doi">Social cognitive and affective neuroscience 2013 · 10.1093/scan/nst097</div></td></tr>
+<tr><td>Visual Predictions in the Orbitofrontal Cortex Rely on Associative Content.<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2013 · 10.1093/cercor/bht146</div></td></tr>
+<tr><td>Spontaneous Slow Fluctuation of EEG Alpha Rhythm Reflects Activity in Deep-Brain  Structures: A Simultaneous EEG-fMRI St<div class="doi">PloS one 2013 · 10.1371/journal.pone.0066869</div></td></tr>
+<tr><td>Brain regions responsible for tinnitus distress and loudness: a resting-state FMRI study.<div class="doi">PloS one 2013 · 10.1371/journal.pone.0067778</div></td></tr>
+<tr><td>Neural and psychological maturation of decision-making in adolescence and young adulthood.<div class="doi">Journal of cognitive neuroscience 2013 · 10.1162/jocn_a_00447</div></td></tr>
+<tr><td>Reflections of two parallel pathways between the hippocampus and neocortex in transient global amnesia: a cross-sectiona<div class="doi">PloS one 2013 · 10.1371/journal.pone.0067447</div></td></tr>
+<tr><td>Choosing the rules: distinct and overlapping frontoparietal representations of task rules for perceptual decisions.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2013 · 10.1523/JNEUROSCI.5193-12.2013</div></td></tr>
+<tr><td>Identifying neural patterns of functional dyspepsia using multivariate pattern analysis: a resting-state FMRI study.<div class="doi">PloS one 2013 · 10.1371/journal.pone.0068205</div></td></tr>
+<tr><td>A multivariate analysis of age-related differences in functional networks supporting conflict resolution.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2013.08.002</div></td></tr>
+<tr><td>Neural response to emotional stimuli associated with successful antidepressant treatment and behavioral activation.<div class="doi">Journal of affective disorders 2013 · 10.1016/j.jad.2013.06.050</div></td></tr>
+<tr><td>Differential modulation of activity related to the anticipation of monetary gains and losses across the menstrual cycle.<div class="doi">The European journal of neuroscience 2013 · 10.1111/ejn.12347</div></td></tr>
+<tr><td>Atypical modulation of distant functional connectivity by cognitive state in children with Autism Spectrum Disorders.<div class="doi">Frontiers in human neuroscience 2013 · 10.3389/fnhum.2013.00482</div></td></tr>
+<tr><td>Cortical Midline Structures and Autobiographical-Self Processes: An Activation-Likelihood Estimation Meta-Analysis.<div class="doi">Frontiers in human neuroscience 2013 · 10.3389/fnhum.2013.00548</div></td></tr>
+<tr><td>Overlapping neural circuitry for narrative comprehension and proficient reading in children and adolescents.<div class="doi">Neuropsychologia 2013 · 10.1016/j.neuroimage.2008.07.060</div></td></tr>
+<tr><td>Two faces, two languages: an fMRI study of bilingual picture naming.<div class="doi">Brain and language 2013 · 10.1073/pnas.1309472110</div></td></tr>
+<tr><td>A positron emission tomography study of nigro-striatal dopaminergic mechanisms underlying attention: implications for AD<div class="doi">Brain : a journal of neurology 2013 · 10.1093/brain/awt263</div></td></tr>
+<tr><td>Capturing the musical brain with Lasso: Dynamic decoding of musical features from fMRI data.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.11.017</div></td></tr>
+<tr><td>Where agreement merges with disagreement: fMRI evidence of subject-verb integration.<div class="doi">NeuroImage 2013 · 10.1016/j.neuroimage.2013.11.038</div></td></tr>
+<tr><td>The neurosteroids allopregnanolone and dehydroepiandrosterone modulate resting-state amygdala connectivity.<div class="doi">Human brain mapping 2013 · 10.1002/hbm.22399</div></td></tr>
+<tr><td>fMRI characterization of visual working memory recognition.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2013.12.017</div></td></tr>
+<tr><td>Neural disruption to theory of mind predicts daily social functioning in individuals at familial high-risk for schizophr<div class="doi">Social cognitive and affective neuroscience 2014 · 10.1093/scan/nst186</div></td></tr>
+<tr><td>Brain signature of working memory for sentence structure: enriched encoding and facilitated maintenance.<div class="doi">Journal of cognitive neuroscience 2014 · 10.1162/jocn_a_00566</div></td></tr>
+<tr><td>Cluster-extent based thresholding in fMRI analyses: pitfalls and recommendations.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2013.12.058</div></td></tr>
+<tr><td>Abnormal autonomic and associated brain activities during rest in autism spectrum disorder.<div class="doi">Brain : a journal of neurology 2014 · 10.1093/brain/awt294</div></td></tr>
+<tr><td>Preserved high-centrality hubs but efficient network reorganization during eyes-open state compared with eyes-closed res<div class="doi">Journal of neurophysiology 2014 · 10.1152/jn.00585.2013</div></td></tr>
+<tr><td>Gray matter volume abnormalities in type 2 diabetes mellitus with and without mild cognitive impairment.<div class="doi">Neuroscience letters 2014 · 10.1016/j.neulet.2014.01.006</div></td></tr>
+<tr><td>Ventral striatum gray matter density reduction in patients with schizophrenia and psychotic emotional dysregulation.<div class="doi">NeuroImage. Clinical 2014 · 10.1016/j.nicl.2013.12.007</div></td></tr>
+<tr><td>Rules from words: a dynamic neural basis for a lawful linguistic process.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0086212</div></td></tr>
+<tr><td>Temporal reliability and lateralization of the resting-state language network.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0085880</div></td></tr>
+<tr><td>The cognitive control of memory: age differences in the neural correlates of successful remembering and intentional forg<div class="doi">PloS one 2014 · 10.1371/journal.pone.0087010</div></td></tr>
+<tr><td>An increase in tobacco craving is associated with enhanced medial prefrontal cortex network coupling.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0088228</div></td></tr>
+<tr><td>Semantic memory: distinct neural representations for abstractness and valence.<div class="doi">Brain and language 2014 · 10.1016/j.bandl.2014.01.001</div></td></tr>
+<tr><td>The face of negative affect: trial-by-trial corrugator responses to negative pictures are positively associated with amy<div class="doi">Journal of cognitive neuroscience 2014 · 10.1162/jocn_a_00622</div></td></tr>
+<tr><td>Classifying the wandering mind: Revealing the affective content of thoughts during task-free rest periods.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2014.03.076</div></td></tr>
+<tr><td>Mapping Small-World Properties through Development in the Human Brain: Disruption in Schizophrenia.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0096176</div></td></tr>
+<tr><td>The anatomical foundations of acquired reading disorders: a neuropsychological verification of the dual-route model of r<div class="doi">Brain and language 2014 · 10.1016/j.bandl.2014.04.001</div></td></tr>
+<tr><td>The impact of age on prefrontal cortex integrity during spatial working memory retrieval.<div class="doi">Neuropsychologia 2014 · 10.1016/j.neuropsychologia.2014.04.020</div></td></tr>
+<tr><td>Validating the Why/How contrast for functional MRI studies of Theory of Mind.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2014.05.023</div></td></tr>
+<tr><td>Distributed value representation in the medial prefrontal cortex during intertemporal choices.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2014 · 10.1523/JNEUROSCI.0351-14.2014</div></td></tr>
+<tr><td>The Persistence of Experience: Prior Attentional and Emotional State Affects Network Functioning in a Target Detection T<div class="doi">Cerebral cortex (New York, N.Y. : 1991) 2014 · 10.1093/cercor/bhu115</div></td></tr>
+<tr><td>Enhanced subgenual cingulate response to altruistic decisions in remitted major depressive disorder.<div class="doi">NeuroImage. Clinical 2014 · 10.1038/nrn1884</div></td></tr>
+<tr><td>The integrity of the cholinergic system determines memory performance in healthy  elderly.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2014.06.031</div></td></tr>
+<tr><td>The neural basis of temporal order processing in past and future thought.<div class="doi">Journal of cognitive neuroscience 2015 · 10.1162/jocn_a_00680</div></td></tr>
+<tr><td>Intact brain processing of musical emotions in autism spectrum disorder, but more cognitive load and arousal in happy vs<div class="doi">Frontiers in neuroscience 2014 · 10.3389/fnins.2014.00192</div></td></tr>
+<tr><td>The organization and dynamics of corticostriatal pathways link the medial orbitofrontal cortex to future behavioral resp<div class="doi">Journal of neurophysiology 2014 · 10.1152/jn.00221.2014</div></td></tr>
+<tr><td>Age-related alterations of brain network underlying the retrieval of emotional autobiographical memories: an fMRI study <div class="doi">Frontiers in human neuroscience 2014 · 10.3389/fnhum.2014.00629</div></td></tr>
+<tr><td>Multimodal FMRI resting-state functional connectivity in granulin mutations: the  case of fronto-parietal dementia.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0106500</div></td></tr>
+<tr><td>Differentiating neural reward responsiveness in autism versus ADHD.<div class="doi">Developmental cognitive neuroscience 2014 · 10.1016/j.dcn.2014.08.003</div></td></tr>
+<tr><td>Age-related changes in the intrinsic functional connectivity of the human ventral vs. dorsal striatum from childhood to <div class="doi">Developmental cognitive neuroscience 2015 · 10.1016/j.dcn.2014.08.011</div></td></tr>
+<tr><td>Impaired contextual modulation of memories in PTSD: an fMRI and psychophysiological study of extinction retention and fe<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2014 · 10.1523/JNEUROSCI.4287-13.2014</div></td></tr>
+<tr><td>Examining the role of the temporo-parietal network in memory, imagery, and viewpoint transformations.<div class="doi">Frontiers in human neuroscience 2014 · 10.3389/fnhum.2014.00709</div></td></tr>
+<tr><td>Point-Process Deconvolution of fMRI BOLD Signal Reveals Effective Connectivity Alterations in Chronic Pain Patients.<div class="doi">Brain topography 2015 · 10.1007/s10548-014-0404-4</div></td></tr>
+<tr><td>Do you like Arcimboldo&#x27;s? Esthetic appreciation modulates brain activity in solving perceptual ambiguity.<div class="doi">Behavioural brain research 2014 · 10.1016/j.bbr.2014.09.041</div></td></tr>
+<tr><td>Goal-congruent default network activity facilitates cognitive control.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2014 · 10.1523/JNEUROSCI.2815-14.2014</div></td></tr>
+<tr><td>Grey and white matter correlates of recent and remote autobiographical memory retrieval--insights from the dementias.<div class="doi">PloS one 2014 · 10.1371/journal.pone.0113081</div></td></tr>
+<tr><td>Interactions between dorsolateral and ventromedial prefrontal cortex underlie context-dependent stimulus valuation in go<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2014 · 10.1523/JNEUROSCI.3192-14.2014</div></td></tr>
+<tr><td>Altered default mode network functional connectivity in schizotypal personality disorder.<div class="doi">Schizophrenia research 2014 · 10.1016/j.schres.2014.10.013</div></td></tr>
+<tr><td>Functional connectivity in BOLD and CBF data: similarity and reliability of resting brain networks.<div class="doi">NeuroImage 2015 · 10.1016/j.neuroimage.2014.11.028</div></td></tr>
+<tr><td>Age-related changes in reappraisal of appetitive cravings during adolescence.<div class="doi">NeuroImage 2014 · 10.1016/j.neuroimage.2014.12.037</div></td></tr>
+<tr><td>Structural and functional correlates of hypnotic depth and suggestibility.<div class="doi">Psychiatry research 2015 · 10.1016/j.pscychresns.2014.11.015</div></td></tr>
+<tr><td>Getting on the same page: the neural basis for social coordination deficits in behavioral variant frontotemporal degener<div class="doi">Neuropsychologia 2015 · 10.1016/j.neuropsychologia.2015.01.028</div></td></tr>
+<tr><td>Preschool anxiety disorders predict different patterns of amygdala-prefrontal connectivity at school-age.<div class="doi">PloS one 2015 · 10.1371/journal.pone.0116854</div></td></tr>
+<tr><td>Local morphology predicts functional organization of experienced value signals in the human orbitofrontal cortex.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2015 · 10.1523/JNEUROSCI.3058-14.2015</div></td></tr>
+<tr><td>The magical activation of left amygdala when reading Harry Potter: an fMRI study  on how descriptions of supra-natural e<div class="doi">PloS one 2015 · 10.1371/journal.pone.0118179</div></td></tr>
+<tr><td>The emotion potential of words and passages in reading Harry Potter--an fMRI study.<div class="doi">Brain and language 2015 · 10.1016/j.bandl.2015.01.011</div></td></tr>
+<tr><td>Compassion-based emotion regulation up-regulates experienced positive affect and  associated neural networks.<div class="doi">Social cognitive and affective neuroscience 2015 · 10.1093/scan/nsv008</div></td></tr>
+<tr><td>The neuroanatomical delineation of agentic and affiliative extraversion.<div class="doi">Cognitive, affective &amp; behavioral neuroscience 2015 · 10.3758/s13415-014-0331-6</div></td></tr>
+<tr><td>Effects of chronic and acute stimulants on brain functional connectivity hubs.<div class="doi">Brain research 2015 · 10.1016/j.brainres.2015.02.002</div></td></tr>
+<tr><td>Fear-potentiated startle processing in humans: Parallel fMRI and orbicularis EMG  assessment during cue conditioning and<div class="doi">International journal of psychophysiology : official journal of the International Organization of Psychophysiology 2015 · 10.1016/j.ijpsycho.2015.02.025</div></td></tr>
+<tr><td>Distinct neural networks underlying empathy for pleasant and unpleasant touch.<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2015 · 10.1016/j.cortex.2015.01.021</div></td></tr>
+<tr><td>Conceptual control across modalities: graded specialisation for pictures and words in inferior frontal and posterior tem<div class="doi">Neuropsychologia 2015 · 10.1016/j.neuropsychologia.2015.02.030</div></td></tr>
+<tr><td>Multiple brain networks contribute to the acquisition of bias in perceptual decision-making.<div class="doi">Frontiers in neuroscience 2015 · 10.3389/fnins.2015.00063</div></td></tr>
+<tr><td>Studying memory encoding to promote reliable engagement of the medial temporal lobe at the single-subject level.<div class="doi">PloS one 2015 · 10.1371/journal.pone.0119159</div></td></tr>
+<tr><td>Differentiating self-projection from simulation during mentalizing: evidence from fMRI.<div class="doi">PloS one 2015 · 10.1371/journal.pone.0121405</div></td></tr>
+<tr><td>Plasma oxytocin explains individual differences in neural substrates of social perception.<div class="doi">Frontiers in human neuroscience 2015 · 10.3389/fnhum.2015.00132</div></td></tr>
+<tr><td>Reduced default mode network connectivity in schizophrenia patients.<div class="doi">Schizophrenia research 2015 · 10.1016/j.schres.2015.03.027</div></td></tr>
+<tr><td>Empathic control through coordinated interaction of amygdala, theory of mind and  extended pain matrix brain regions.<div class="doi">NeuroImage 2015 · 10.1016/j.neuroimage.2015.04.034</div></td></tr>
+<tr><td>An fMRI study of the functional mechanisms of Stroop/reverse-Stroop effects.<div class="doi">Behavioural brain research 2015 · 10.1016/j.bbr.2015.04.047</div></td></tr>
+<tr><td>Social working memory and its distinctive link to social cognitive ability: an fMRI study.<div class="doi">Social cognitive and affective neuroscience 2015 · 10.1093/scan/nsv065</div></td></tr>
+<tr><td>Brain activation in response to overt and covert fear and happy faces in women with borderline personality disorder.<div class="doi">Brain imaging and behavior 2015 · 10.1007/s11682-015-9406-4</div></td></tr>
+<tr><td>Converging evidence from fMRI and aphasia that the left temporoparietal cortex has an essential role in representing abs<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2015 · 10.1016/j.cortex.2015.04.021</div></td></tr>
+<tr><td>This is your brain on Scrabble: Neural correlates of visual word recognition in competitive Scrabble players as measured<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2015 · 10.1016/j.cortex.2015.03.015</div></td></tr>
+<tr><td>Verbal and nominal agreement: An fMRI study.<div class="doi">NeuroImage 2015 · 10.1016/j.neuroimage.2015.06.075</div></td></tr>
+<tr><td>Response control networks are selectively modulated by attention to rare events and memory load regardless of the need f<div class="doi">NeuroImage 2015 · 10.1016/j.neuroimage.2015.07.026</div></td></tr>
+<tr><td>A functional polymorphism in the prodynorphin gene affects cognitive flexibility  and brain activation during reversal l<div class="doi">Frontiers in behavioral neuroscience 2015 · 10.3389/fnbeh.2015.00172</div></td></tr>
+<tr><td>Effects of post-extinction l-DOPA administration on the spontaneous recovery and  reinstatement of fear in a human fMRI <div class="doi">European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology 2015 · 10.1016/j.euroneuro.2015.07.016</div></td></tr>
+<tr><td>An fMRI investigation of the effects of culture on evaluations of stigmatized individuals.<div class="doi">NeuroImage 2016 · 10.1016/j.neuroimage.2015.08.030</div></td></tr>
+<tr><td>Negative emotions facilitate isometric force through activation of prefrontal cortex and periaqueductal gray.<div class="doi">NeuroImage 2016 · 10.1016/j.neuroimage.2015.09.029</div></td></tr>
+<tr><td>fMRI investigation of response inhibition, emotion, impulsivity, and clinical high-risk behavior in adolescents.<div class="doi">Frontiers in systems neuroscience 2015 · 10.3389/fnsys.2015.00124</div></td></tr>
+<tr><td>A task-independent neural representation of subjective certainty in visual perception.<div class="doi">Frontiers in human neuroscience 2015 · 10.3389/fnhum.2015.00551</div></td></tr>
+<tr><td>Altered cerebellar-amygdala connectivity in violent offenders: A resting-state fMRI study.<div class="doi">Neuroscience letters 2016 · 10.1016/j.neulet.2015.10.063</div></td></tr>
+<tr><td>Neuroplastic changes in resting-state functional connectivity after stroke rehabilitation.<div class="doi">Frontiers in human neuroscience 2015 · 10.3389/fnhum.2015.00546</div></td></tr>
+<tr><td>Effects of empathic social responses on the emotions of the recipient.<div class="doi">Brain and cognition 2016 · 10.1016/j.bandc.2015.11.004</div></td></tr>
+<tr><td>Frequency-dependent alterations in regional homogeneity in major depression.<div class="doi">Behavioural brain research 2016 · 10.1016/j.bbr.2016.03.012</div></td></tr>
+<tr><td>The neuronal correlates of mirror therapy: A functional magnetic resonance imaging study on mirror-induced visual illusi<div class="doi">Brain research 2016 · 10.1016/j.brainres.2016.03.002</div></td></tr>
+<tr><td>Medial Prefrontal and Anterior Insular Connectivity in Early Schizophrenia and Major Depressive Disorder: A Resting Func<div class="doi">Frontiers in human neuroscience 2016 · 10.3389/fnhum.2016.00132</div></td></tr>
+<tr><td>Aberrant resting-state functional connectivity in limbic and cognitive control networks relates to depressive rumination<div class="doi">Journal of affective disorders 2016 · 10.1016/j.jad.2016.03.059</div></td></tr>
+<tr><td>Task and Resting-State fMRI Reveal Altered Salience Responses to Positive Stimuli in Patients with Major Depressive Diso<div class="doi">PloS one 2016 · 10.1371/journal.pone.0155092</div></td></tr>
+<tr><td>Outcome Uncertainty and Brain Activity Aberrance in the Insula and Anterior Cingulate Cortex Are Associated with Dysfunc<div class="doi">Frontiers in human neuroscience 2016 · 10.3389/fnhum.2016.00207</div></td></tr>
+<tr><td>Modulation of Auditory Spatial Attention by Angry Prosody: An fMRI Auditory Dot-Probe Study.<div class="doi">Frontiers in neuroscience 2016 · 10.3389/fnins.2016.00216</div></td></tr>
+<tr><td>Dissociation of quantifiers and object nouns in speech in focal neurodegenerative disease.<div class="doi">Neuropsychologia 2016 · 10.1016/j.neuropsychologia.2016.06.013</div></td></tr>
+<tr><td>Mapping the cortical representation of speech sounds in a syllable repetition task.<div class="doi">NeuroImage 2016 · 10.1016/j.neuroimage.2016.07.023</div></td></tr>
+<tr><td>Parallel Engagement of Regions Associated with Encoding and Later Retrieval Forms Durable Memories.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2016 · 10.1523/JNEUROSCI.0830-16.2016</div></td></tr>
+<tr><td>Accuracy of automated classification of major depressive disorder as a function of symptom severity.<div class="doi">NeuroImage. Clinical 2016 · 10.1016/j.nicl.2016.07.012</div></td></tr>
+<tr><td>Episodic specificity induction impacts activity in a core brain network during construction of imagined future experienc<div class="doi">Proceedings of the National Academy of Sciences of the United States of America 2016 · 10.1073/pnas.1612278113</div></td></tr>
+<tr><td>The Neural Development of &#x27;Us and Them&#x27;.<div class="doi">Social cognitive and affective neuroscience 2017 · 10.1093/scan/nsw134</div></td></tr>
+<tr><td>Self-similarity and recursion as default modes in human cognition.<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2017 · 10.1016/j.cortex.2016.08.016</div></td></tr>
+<tr><td>Mentalizing in schizophrenia: A multivariate functional MRI study.<div class="doi">Neuropsychologia 2016 · 10.1016/j.neuropsychologia.2016.10.013</div></td></tr>
+<tr><td>Early grey matter changes in structural covariance networks in Huntington&#x27;s disease.<div class="doi">NeuroImage. Clinical 2016 · 10.1016/j.nicl.2016.10.009</div></td></tr>
+<tr><td>A functional magnetic resonance imaging investigation of theory of mind impairments in patients with temporal lobe epile<div class="doi">Neuropsychologia 2016 · 10.1016/j.neuropsychologia.2016.11.007</div></td></tr>
+<tr><td>Investigating the Predictive Value of Functional MRI to Appetitive and Aversive Stimuli: A Pattern Classification Approa<div class="doi">PloS one 2016 · 10.1371/journal.pone.0165295</div></td></tr>
+<tr><td>Disrupted functional connectivity affects resting state based language lateralization.<div class="doi">NeuroImage. Clinical 2016 · 10.1016/j.nicl.2016.10.015</div></td></tr>
+<tr><td>Effective amygdala-prefrontal connectivity predicts individual differences in successful emotion regulation.<div class="doi">Social cognitive and affective neuroscience 2017 · 10.1093/scan/nsw169</div></td></tr>
+<tr><td>Adaptive Adolescent Flexibility: Neurodevelopment of Decision-making and Learning in a Risky Context.<div class="doi">Journal of cognitive neuroscience 2017 · 10.1162/jocn_a_01061</div></td></tr>
+<tr><td>Do alcohol-dependent patients show different neural activation during response inhibition than healthy controls in an al<div class="doi">Psychopharmacology 2017 · 10.1007/s00213-017-4541-9</div></td></tr>
+<tr><td>Brain activity underlying negative self- and other-perception in adolescents: The role of attachment-derived self-repres<div class="doi">Cognitive, affective &amp; behavioral neuroscience 2017 · 10.3758/s13415-017-0497-9</div></td></tr>
+<tr><td>Emotion-specific nocebo effects: an fMRI study.<div class="doi">Brain imaging and behavior 2018 · 10.1007/s11682-017-9675-1</div></td></tr>
+<tr><td>Human ventromedial prefrontal cortex and the positive affective processing of safety signals.<div class="doi">NeuroImage 2017 · 10.1016/j.neuroimage.2017.02.080</div></td></tr>
+<tr><td>The effect of regulatory mode on procrastination: Bi-stable parahippocampus connectivity with dorsal anterior cingulate <div class="doi">Behavioural brain research 2017 · 10.1016/j.bbr.2017.04.019</div></td></tr>
+<tr><td>Subjectivity of the Anomalous Sense of Self Is Represented in Gray Matter Volume  in the Brain.<div class="doi">Frontiers in human neuroscience 2017 · 10.3389/fnhum.2017.00232</div></td></tr>
+<tr><td>Effect of verbal task complexity in a working memory paradigm in patients with type 1 diabetes. A fMRI study.<div class="doi">PloS one 2017 · 10.1371/journal.pone.0178172</div></td></tr>
+<tr><td>Neurobiological correlates of impulsivity in healthy adults: Lower prefrontal gray matter volume and spontaneous eye-bli<div class="doi">NeuroImage 2017 · 10.1016/j.neuroimage.2017.06.015</div></td></tr>
+<tr><td>Neural Mechanisms Underlying Risk and Ambiguity Attitudes.<div class="doi">Journal of cognitive neuroscience 2017 · 10.1162/jocn_a_01162</div></td></tr>
+<tr><td>Examining distinct working memory processes in children and adolescents using fMRI: Results and validation of a modified<div class="doi">PloS one 2017 · 10.1371/journal.pone.0179959</div></td></tr>
+<tr><td>Henry, where have you lost your Self?<div class="doi">Cortex; a journal devoted to the study of the nervous system and behavior 2017 · 10.1016/j.cortex.2017.06.019</div></td></tr>
+<tr><td>Altered White Matter Integrity in Smokers Is Associated with Smoking Cessation Outcomes.<div class="doi">Frontiers in human neuroscience 2017 · 10.3389/fnhum.2017.00438</div></td></tr>
+<tr><td>Neural network integration during the perception of in-group and out-group members.<div class="doi">Neuropsychologia 2017 · 10.1016/j.neuropsychologia.2017.09.036</div></td></tr>
+<tr><td>Cortical thickness and trait empathy in patients and people at high risk for alcohol use disorders.<div class="doi">Psychopharmacology 2017 · 10.1007/s00213-017-4741-3</div></td></tr>
+<tr><td>Error Blindness and Motivational Significance: Shifts in Networks Centering on Anterior Insula Co-Vary with Error Awaren<div class="doi">Behavioural brain research 2017 · 10.1016/j.bbr.2017.10.030</div></td></tr>
+<tr><td>Why Do Irrelevant Alternatives Matter? An fMRI-TMS Study of Context-Dependent Preferences.<div class="doi">The Journal of neuroscience : the official journal of the Society for Neuroscience 2017 · 10.1523/JNEUROSCI.2307-16.2017</div></td></tr>
+<tr><td>Not Doomed to Repeat: Enhanced Medial Prefrontal Cortex Tracking of Errors Promotes Adaptive Behavior during Adolescence<div class="doi">Journal of cognitive neuroscience 2018 · 10.1162/jocn_a_01206</div></td></tr>
+<tr><td>Altered intrinsic and extrinsic connectivity in schizophrenia.<div class="doi">NeuroImage. Clinical 2018 · 10.1016/j.nicl.2017.12.006</div></td></tr>
+<tr><td>A Set of Functional Brain Networks for the Comprehensive Evaluation of Human Characteristics.<div class="doi">Frontiers in neuroscience 2018 · 10.3389/fnins.2018.00149</div></td></tr>
+<tr><td>Cortical and subcortical changes in patients with premenstrual syndrome.<div class="doi">Journal of affective disorders 2018 · 10.1016/j.jad.2018.04.046</div></td></tr>
+<tr><td>Baseline Brain Activity Changes in Patients With Single and Relapsing Optic Neuritis.<div class="doi">Frontiers in human neuroscience 2018 · 10.3389/fnhum.2018.00144</div></td></tr>
+<tr><td>A systematic review of associations between functional MRI activity and polygenic risk for schizophrenia and bipolar dis<div class="doi">Brain imaging and behavior 2018 · 10.1007/s11682-018-9879-z</div></td></tr>
+</table></details>
 </section>
-<section><h2>Explore Further</h2><p><a href="index.html">← All regions</a> · <a href="../../region-bars.html">The harvest chart</a></p></section>
-<section><h2>The Exploration Guide</h2>
-<div class="guide">
-*Frontal lobe · Mai atlas of record · 327 studies · 90 papers on disk*
-
-The straight gyrus (gyrus rectus) is the most medial orbital strip — a narrow band between the olfactory sulcus and the medial orbital margin, running from the frontal pole to the subcallosal area. It is ventromedial prefrontal/parolfactory territory: the medial value network&#x27;s floor, and the olfactory tract&#x27;s substrate.
-
-<section><h2>The Territory
-
-The straight gyrus (gyrus rectus) is the most medial orbital convolution, a narrow strip between the olfactory sulcus laterally and the medial orbital margin, running from the frontal pole back to the subcallosal area; the olfactory bulb and tract ride upon it.
-
-*— {&#x27;source&#x27;: &#x27;Mai, Majtanik &amp; Paxinos&#x27;, &#x27;work&#x27;: &#x27;Atlas of the Human Brain, 4th ed., Academic Press/Elsevier&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;axial plates, MNI y +13.0…+57.9 mm, 15 plates (labels SG)&#x27;}*
-
-<section><h2>What It Does
-
-Ventromedial prefrontal/parolfactory territory: participates in the medial orbitofrontal value network and in olfactory processing as the tract&#x27;s substrate; its posterior reach joins the subcallosal cingulate in mood regulation circuitry.
-
-The functional record: the medial orbitofrontal value network plus olfactory processing as the tract&#x27;s substrate. The decoded profile is OFC, social, orbitofrontal, emotional — the gyrus rectus&#x27;s literature is the ventromedial value-and-social one. The graded matrix currently records the executive family as inhibitors (Stroop, flanker, Simon — task-positive suppression from its network-completion records); its own dedicated grading is an open slot in the 90-paper dossier.
-
-*— {&#x27;source&#x27;: &#x27;Gazzaniga, Ivry &amp; Mangun&#x27;, &#x27;work&#x27;: &#x27;Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton&#x27;, &#x27;kind&#x27;: &#x27;textbook&#x27;, &#x27;locator&#x27;: &#x27;ch. 10, Emotion&#x27;}*
-
-<section><h2>The Network
-
-Olfactory bulb/tract (308 shared studies), olfactory sulcus (287), entorhinal cortex (176), amygdala (166), uncus (145) — the olfactory lane&#x27;s medial floor, from bulb to memory.
-
-Co-activation partners of record: Olfactory bulb &amp; tract:308, Olfactory sulcus:287, Entorhinal cortex:176, Amygdala:166, Uncus:145, Isthmus of cingulate gyrus:144, Orbitofrontal gyri:141, Inferior frontal gyrus, orbital part:141.
-
-<section><h2>When It Fails
-
-The gyrus rectus&#x27;s clinical weight is the olfactory groove meningioma&#x27;s neighbour — resected alongside, its value-network contribution subclinical. The decoded social and choice terms mark the ventromedial decision literature&#x27;s reach into this strip.
-
-<section><h2>The Evidence
-
-- A role for the right anterior temporal lobe in taste quality recognition. (1997)
-- Hippocampal and brain stem activation during word retrieval after repeated  (2002) — `10.1093/cercor/12.9.900`
-- Effects of attention and emotion on repetition priming and their modulation (2003) — `10.1152/jn.00776.2002`
-- Impaired thalamocortical connectivity in humans during general-anesthetic-i (2003) — `10.1016/S1053-8119(03)00103-4`
-- Human cingulate cortex and autonomic control: converging neuroimaging and c (2003) — `10.1093/brain/awg216`
-- The nose smells what the eye sees: crossmodal visual facilitation of human  (2003) — `10.1016/S0896-6273(03)00392-1`
-
-327 studies total touch this region in the Neurosynth corpus of record; the full literature lives beside this dossier.
-
-<section><h2>The Levers
-
-- **stroop** — inhibitor · standard-scientific
-- **flanker** — inhibitor · standard-scientific
-- **simon** — inhibitor · standard-scientific
-- **gonogo** — inhibitor · standard-scientific
-- **stopsignal** — inhibitor · standard-scientific
-- **nback** — inhibitor · standard-scientific
-
-Candidate levers (Neurosynth-decoded terms — ofc(anatomy-reference), social(method-other), orbitofrontal(anatomy-reference), emotional(emotion), orbitofrontal cortex(anatomy-reference), medial(anatomy-reference), choices(cognition), events(method-other) …) are the foundation for the thousands of instruments to come; they are ungraded by law.
-
-<section><h2>Explore Further
-
-Olfactory bulb &amp; tract:308, Olfactory sulcus:287, Entorhinal cortex:176, Amygdala:166 — each name is a dossier stop in this explorer.
-</div></section>
+<section><h2>The Evidence — NeuroQuery studies (348)</h2><table>
+<tr><td>Sensory experience of food and obesity: a positron emission tomography study of the brain regions affected by tasting a <div class="doi">PMID 15627585</div></td></tr>
+<tr><td>Neuroimaging of marijuana smokers during inhibitory processing: a pilot investigation<div class="doi">PMID 15795138</div></td></tr>
+<tr><td>Risky decision making and the anterior cingulate cortex in abstinent drug abusers and nonusers<div class="doi">PMID 15795139</div></td></tr>
+<tr><td>Neural substrates of faulty decision-making in abstinent marijuana users<div class="doi">PMID 15907305</div></td></tr>
+<tr><td>Stimulus type and design influence hemodynamic responses towards visual disgust and fear elicitors<div class="doi">PMID 15935261</div></td></tr>
+<tr><td>Familiarity enhances invariance of face representations in human ventral visual cortex: fMRI evidence<div class="doi">PMID 15961049</div></td></tr>
+<tr><td>Incidental effects of emotional valence in single word processing: An fMRI study<div class="doi">PMID 16084739</div></td></tr>
+<tr><td>Orbitofrontal cortex activity related to emotional processing changes across the menstrual cycle<div class="doi">PMID 16247013</div></td></tr>
+<tr><td>Individual differences in extraversion and dopamine genetics predict neural reward responses<div class="doi">PMID 16289773</div></td></tr>
+<tr><td>Sex-related differences in amygdala functional connectivity during resting conditions<div class="doi">PMID 16326115</div></td></tr>
+<tr><td>Risperidone in first-episode psychosis: A longitudinal, exploratory voxel-based morphometric study<div class="doi">PMID 16413757</div></td></tr>
+<tr><td>Task and Content Modulate Amygdala-Hippocampal Connectivity in Emotional Retrieval<div class="doi">PMID 16476670</div></td></tr>
+<tr><td>Neural correlates of developmental differences in risk estimation and feedback processing<div class="doi">PMID 16574168</div></td></tr>
+<tr><td>An fMRI Analysis of the Human Hippocampus: Inference, Context, and Task Awareness<div class="doi">PMID 16839289</div></td></tr>
+<tr><td>Predictability modulates the affective and sensory-discriminative neural processing of pain<div class="doi">PMID 16861005</div></td></tr>
+</table>
+<details><summary>Show all 348 studies</summary><table>
+<tr><td>Neural correlates of remembering/knowing famous people: An event-related fMRI study<div class="doi">PMID 16879842</div></td></tr>
+<tr><td>Sex differences in the human olfactory system<div class="doi">PMID 16942757</div></td></tr>
+<tr><td>Anterolateral Prefrontal Cortex Mediates the Analgesic Effect of Expected and Perceived Control over Pain<div class="doi">PMID 17079679</div></td></tr>
+<tr><td>Emotional memory in depersonalization disorder: A functional MRI study<div class="doi">PMID 17085021</div></td></tr>
+<tr><td>Age-related changes in word retrieval: Role of bilateral frontal and subcortical networks<div class="doi">PMID 17147975</div></td></tr>
+<tr><td>Pattern classification using principal components of cortical thickness and its discriminative pattern in schizophrenia<div class="doi">PMID 17188902</div></td></tr>
+<tr><td>Human brain activity associated with audiovisual perception and attention<div class="doi">PMID 17204433</div></td></tr>
+<tr><td>Amygdala and Orbitofrontal Reactivity to Social Threat in Individuals with Impulsive Aggression<div class="doi">PMID 17210136</div></td></tr>
+<tr><td>Diminished medial prefrontal cortex activity in blood-injection-injury phobia<div class="doi">PMID 17306437</div></td></tr>
+<tr><td>In search of autobiographical memories: A PET study in the frontal variant of frontotemporal dementia<div class="doi">PMID 17532012</div></td></tr>
+<tr><td>Knowing When to Stop: The Brain Mechanisms of Chasing Losses<div class="doi">PMID 17662257</div></td></tr>
+<tr><td>Cross-modal integration of intranasal stimuli: A functional magnetic resonance imaging study<div class="doi">PMID 17869005</div></td></tr>
+<tr><td>Population-level inferences for distributed MEG source localization under multiple constraints: Application to face-evok<div class="doi">PMID 17888687</div></td></tr>
+<tr><td>Brain macrostructural and microstructural abnormalities in cocaine dependence<div class="doi">PMID 17904770</div></td></tr>
+<tr><td>Optimized voxel-based morphometry in children with developmental dyscalculia<div class="doi">PMID 17928237</div></td></tr>
+<tr><td>Neuroanatomical distribution of five semantic components of verbs: Evidence from fMRI<div class="doi">PMID 17977592</div></td></tr>
+<tr><td>Structure–function interactions of correct retrieval in healthy elderly women<div class="doi">PMID 18023505</div></td></tr>
+<tr><td>Toward a functional neuroanatomy of premenstrual dysphoric disorder<div class="doi">PMID 18031826</div></td></tr>
+<tr><td>Neural correlates of envisioning emotional events in the near and far future<div class="doi">PMID 18164213</div></td></tr>
+<tr><td>Neural correlates of affective processing in response to sad and angry facial stimuli in patients with major depressive <div class="doi">PMID 18207298</div></td></tr>
+<tr><td>Are Attractive People Rewarding? Sex Differences in the Neural Substrates of Facial Attractiveness<div class="doi">PMID 18211242</div></td></tr>
+<tr><td>The Brain Processing of Scratching<div class="doi">PMID 18239615</div></td></tr>
+<tr><td>Psychopathy as a disorder of the moral brain: Fronto-temporo-limbic grey matter reductions demonstrated by voxel-based m<div class="doi">PMID 18289882</div></td></tr>
+<tr><td>Hippocampal dysfunction during free word association in male patients with schizophrenia<div class="doi">PMID 18356025</div></td></tr>
+<tr><td>Task-dependent and task-independent neurovascular responses to syntactic processing<div class="doi">PMID 18387556</div></td></tr>
+<tr><td>fMRI evidence for word association and situated simulation in conceptual processing<div class="doi">PMID 18468869</div></td></tr>
+<tr><td>Who caused the pain? An fMRI investigation of empathy and intentionality in children<div class="doi">PMID 18573266</div></td></tr>
+<tr><td>Neural generators of brain potentials before rapid eye movements during human REM sleep: A study using sLORETA<div class="doi">PMID 18620906</div></td></tr>
+<tr><td>The Quadruple Process model approach to examining the neural underpinnings of prejudice<div class="doi">PMID 18809502</div></td></tr>
+<tr><td>Social interaction modifies neural response to gaze shifts<div class="doi">PMID 18985119</div></td></tr>
+<tr><td>Neural representations of social status hierarchy in human inferior parietal cortex<div class="doi">PMID 18992759</div></td></tr>
+<tr><td>Individual differences in moral judgment competence influence neural correlates of socio-normative judgments<div class="doi">PMID 19015093</div></td></tr>
+<tr><td>Cognitive influences on the affective representation of touch and the sight of touch in the human brain<div class="doi">PMID 19015100</div></td></tr>
+<tr><td>Constructive episodic simulation of the future and the past: Distinct subsystems of a core brain network mediate imagini<div class="doi">PMID 19041331</div></td></tr>
+<tr><td>Functional MRI Detection of Deception After Committing a Mock Sabotage Crime<div class="doi">PMID 19067772</div></td></tr>
+<tr><td>Perspective-taking as part of narrative comprehension: A functional MRI study<div class="doi">PMID 19135072</div></td></tr>
+<tr><td>Mapping grey matter reductions in schizophrenia: An anatomical likelihood estimation analysis of voxel-based morphometry<div class="doi">PMID 19157788</div></td></tr>
+<tr><td>Neuroanatomical differences between familial and sporadic schizophrenia and their parents: An optimized voxel-based morp<div class="doi">PMID 19168334</div></td></tr>
+<tr><td>FMRI of Alterations in Reward Selection, Anticipation, and Feedback in Major Depressive Disorder<div class="doi">PMID 19261334</div></td></tr>
+<tr><td>Temporal Sequence of Hemispheric Network Activation during Semantic Processing: A Functional Network Connectivity Analys<div class="doi">PMID 19307050</div></td></tr>
+<tr><td>Long-term effects of cognitive behavior therapy on brain activation in spider phobia<div class="doi">PMID 19321317</div></td></tr>
+<tr><td>Abnormal cerebral metabolism during menstrual pain in primary dysmenorrhea<div class="doi">PMID 19362153</div></td></tr>
+<tr><td>Sex Differences in Resting-State Neural Correlates of Openness to Experience among Older Adults<div class="doi">PMID 19366871</div></td></tr>
+<tr><td>Neural substrates of letter fluency processing in young adults who were born very preterm: Alterations in frontal and st<div class="doi">PMID 19376243</div></td></tr>
+<tr><td>Emotion regulation in spider phobia: role of the medial prefrontal cortex<div class="doi">PMID 19398537</div></td></tr>
+<tr><td>Inhibitory spillover: Intentional motor inhibition produces incidental limbic inhibition via right inferior frontal cort<div class="doi">PMID 19426813</div></td></tr>
+<tr><td>Regulation of natural killer cell redistribution by prefrontal cortex during stochastic learning<div class="doi">PMID 19427910</div></td></tr>
+<tr><td>Event-related fMRI studies of episodic encoding and retrieval: Meta-analyses using activation likelihood estimation<div class="doi">PMID 19428409</div></td></tr>
+<tr><td>Whole-brain voxel-based morphometry of white matter in mild cognitive impairment<div class="doi">PMID 19443157</div></td></tr>
+<tr><td>Brain mediators of cardiovascular responses to social threat, Part I: Reciprocal dorsal and ventral sub-regions of the m<div class="doi">PMID 19465137</div></td></tr>
+<tr><td>Brain encoding of acupuncture sensation - coupling on-line rating with fMRI<div class="doi">PMID 19500677</div></td></tr>
+<tr><td>Acupuncture mobilizes the brain’s default mode and its anti-correlated network in healthy subjects<div class="doi">PMID 19559684</div></td></tr>
+<tr><td>The effect of acute tryptophan depletion on emotional distraction and subsequent memory<div class="doi">PMID 19628700</div></td></tr>
+<tr><td>COMT Val108/158 Met Genotype Affects Neural but not Cognitive Processing in Healthy Individuals<div class="doi">PMID 19641018</div></td></tr>
+<tr><td>Genetic variation in apolipoprotein E alters regional gray matter volumes in remitted late-onset depression<div class="doi">PMID 19647324</div></td></tr>
+<tr><td>Brain and autonomic association accompanying stochastic decision-making<div class="doi">PMID 19647796</div></td></tr>
+<tr><td>Marijuana craving in the brain<div class="doi">PMID 19651613</div></td></tr>
+<tr><td>Search for a Threatening Target Triggers Limbic Guidance of Spatial Attention<div class="doi">PMID 19710309</div></td></tr>
+<tr><td>Autobiographical memory in semantic dementia: A longitudinal fMRI study<div class="doi">PMID 19720072</div></td></tr>
+<tr><td>Understanding Others&#x27; Regret: A fMRI Study<div class="doi">PMID 19826471</div></td></tr>
+<tr><td>Emotional Priming Effects during Stroop Task Performance<div class="doi">PMID 19883772</div></td></tr>
+<tr><td>Involvement of right dorsolateral prefrontal cortex in ill-structured design cognition: An fMRI study<div class="doi">PMID 19948156</div></td></tr>
+<tr><td>The effect of G72 genotype on neural correlates of memory encoding and retrieval<div class="doi">PMID 20005295</div></td></tr>
+<tr><td>Spontaneous brain activity and EEG microstates. A novel EEG/fMRI analysis approach to explore resting-state networks<div class="doi">PMID 20139014</div></td></tr>
+<tr><td>REVERSAL OF THE CONCRETENESS EFFECT IN SEMANTIC DEMENTIA<div class="doi">PMID 20183015</div></td></tr>
+<tr><td>Depression is associated with increased sensitivity to signals of disgust: A functional magnetic resonance imaging study<div class="doi">PMID 20307892</div></td></tr>
+<tr><td>Voxel-based analysis of Alzheimer&#x27;s disease PET imaging using a triplet of radiotracers: PIB, FDDNP, and FDG<div class="doi">PMID 20385246</div></td></tr>
+<tr><td>Dissection of perceptual, motor and autonomic components of brain activity evoked by noxious stimulation<div class="doi">PMID 20417032</div></td></tr>
+<tr><td>A role for the striatum in regret-related choice repetition<div class="doi">PMID 20433245</div></td></tr>
+<tr><td>Phospholipase A2activity is associated with structural brain changes in schizophrenia<div class="doi">PMID 20478385</div></td></tr>
+<tr><td>Contributions of frontopolar cortex to judgments about self, others and relations<div class="doi">PMID 20478834</div></td></tr>
+<tr><td>Animated brain: A functional neuroimaging study on animacy experience<div class="doi">PMID 20570742</div></td></tr>
+<tr><td>Neural networks involved in self-judgement in young and elderly adults<div class="doi">PMID 20594938</div></td></tr>
+<tr><td>Rewarding Feedback After Correct Visual Discriminations Has Both General and Specific Influences on Visual Cortex<div class="doi">PMID 20660419</div></td></tr>
+<tr><td>Weaving the (neuronal) web: Fear learning in spider phobia<div class="doi">PMID 20673801</div></td></tr>
+<tr><td>Differences in cerebral activation during perception of optokinetic computer stimuli and video clips of living animals: <div class="doi">PMID 20678494</div></td></tr>
+<tr><td>Functional relations of empathy and mentalizing: An fMRI study on the neural basis of cognitive empathy<div class="doi">PMID 20728556</div></td></tr>
+<tr><td>Human striatal activation during adjustment of the response criterion in visual word recognition<div class="doi">PMID 20807575</div></td></tr>
+<tr><td>Medial prefrontal gray matter volume reductions in users of amphetamine-type stimulants revealed by combined tract-based<div class="doi">PMID 20817105</div></td></tr>
+<tr><td>Structural brain alterations in patients with major depressive disorder and high risk for suicide: Evidence for a distin<div class="doi">PMID 20832482</div></td></tr>
+<tr><td>A dissociation between social mentalizing and general reasoning<div class="doi">PMID 20869452</div></td></tr>
+<tr><td>Linking Inter-Individual Differences in Neural Activation and Behavior to Intrinsic Brain Dynamics<div class="doi">PMID 20974260</div></td></tr>
+<tr><td>Evaluation of a magnetic resonance-compatible dentoalveolar tactile stimulus device<div class="doi">PMID 21029454</div></td></tr>
+<tr><td>Corticostriatal functional connectivity in non-medicated patients with obsessive-compulsive disorder<div class="doi">PMID 21067900</div></td></tr>
+<tr><td>A Combined fMRI Study of Typed Spelling and Reading<div class="doi">PMID 21109009</div></td></tr>
+<tr><td>Phasic and sustained fear in humans elicits distinct patterns of brain activity<div class="doi">PMID 21111828</div></td></tr>
+<tr><td>An Anterior-to-Posterior Shift in Midline Cortical Activity in Schizophrenia During Self-Reflection<div class="doi">PMID 21144498</div></td></tr>
+<tr><td>Regional specificity of MRI contrast parameter changes in normal ageing revealed by voxel-based quantification (VBQ)<div class="doi">PMID 21277375</div></td></tr>
+<tr><td>Ventromedial Prefrontal Cortex Activation Is Associated with Memory Formation for Predictable Rewards<div class="doi">PMID 21326612</div></td></tr>
+<tr><td>Modulation of resting brain cerebral blood flow by the GABA B agonist, baclofen: A longitudinal perfusion fMRI study<div class="doi">PMID 21333466</div></td></tr>
+<tr><td>Reduced resting-state functional connectivity between amygdala and orbitofrontal cortex in social anxiety disorder<div class="doi">PMID 21356318</div></td></tr>
+<tr><td>The influence of emotional distraction on verbal working memory: An fMRI investigation comparing individuals with schizo<div class="doi">PMID 21411108</div></td></tr>
+<tr><td>Sex Differences in the Neural Correlates of Autonomic Arousal: A Pilot PET Study<div class="doi">PMID 21414364</div></td></tr>
+<tr><td>Incidental regulation of attraction: The neural basis of the derogation of attractive alternatives in romantic relations<div class="doi">PMID 21432689</div></td></tr>
+<tr><td>Differences in cerebral response to esophageal acid stimuli and psychological anticipation in GERD subtypes - An fMRI st<div class="doi">PMID 21439078</div></td></tr>
+<tr><td>Differential Neural Activity during Search of Specific and General Autobiographical Memories elicited by Musical Cues<div class="doi">PMID 21600227</div></td></tr>
+<tr><td>The importance of actions and the worth of an object: dissociable neural systems representing core value and economic va<div class="doi">PMID 21642352</div></td></tr>
+<tr><td>Dissociable systems of working memory for rhythm and melody<div class="doi">PMID 21645625</div></td></tr>
+<tr><td>The neural substrates of script knowledge deficits as revealed by a PET study in Huntington&#x27;s disease<div class="doi">PMID 21651921</div></td></tr>
+<tr><td>Differentially tuned responses to restricted versus prolonged awareness of threat: A preliminary fMRI investigation<div class="doi">PMID 21683500</div></td></tr>
+<tr><td>Maternal Neural Responses to Infant Cries and Faces: Relationships with Substance Use<div class="doi">PMID 21720537</div></td></tr>
+<tr><td>Reduced Functional Integration and Segregation of Distributed Neural Systems Underlying Social and Emotional Information<div class="doi">PMID 21784971</div></td></tr>
+<tr><td>Learning to play a melody: An fMRI study examining the formation of auditory-motor associations<div class="doi">PMID 21871571</div></td></tr>
+<tr><td>Neural correlates of metonymy resolution<div class="doi">PMID 21889196</div></td></tr>
+<tr><td>How does the brain regulate negative bias to stigma?<div class="doi">PMID 21896496</div></td></tr>
+<tr><td>The hierarchical organization of semantic memory: Executive function in the processing of superordinate concepts<div class="doi">PMID 21906688</div></td></tr>
+<tr><td>Medial prefrontal cortex supports source memory accuracy for self-referenced items<div class="doi">PMID 21936739</div></td></tr>
+<tr><td>fMRI of the Brain’s Response to Stimuli Experimentally Paired with Alcohol Intoxication<div class="doi">PMID 21993878</div></td></tr>
+<tr><td>The effect of intravenous alcohol on the neural correlates of risky decision making in healthy social drinkers<div class="doi">PMID 21995446</div></td></tr>
+<tr><td>Differences in regional brain volume related to the extraversion–introversion dimension—A voxel based morphometry study<div class="doi">PMID 22008612</div></td></tr>
+<tr><td>The neural basis for establishing a focal point in pure coordination games<div class="doi">PMID 22009019</div></td></tr>
+<tr><td>The Impact of Serotonin Transporter (5-HTTLPR) Genotype on the Development of Resting-State Functional Connectivity in C<div class="doi">PMID 22032950</div></td></tr>
+<tr><td>Socially excluded individuals fail to recruit medial prefrontal cortex for negative social scenes<div class="doi">PMID 22089142</div></td></tr>
+<tr><td>Rearranging the world: Neural networks supporting the processing of temporal connectives<div class="doi">PMID 22146750</div></td></tr>
+<tr><td>The effects of stimulant medication on working memory functional connectivity in AD/HD<div class="doi">PMID 22209640</div></td></tr>
+<tr><td>Limbic responses to reward cues correlate with antisocial trait density in heavy drinkers<div class="doi">PMID 22227139</div></td></tr>
+<tr><td>Sex differences in anterior cingulate cortex activation during impulse inhibition and behavioral correlates<div class="doi">PMID 22285718</div></td></tr>
+<tr><td>Age-related differences in the brain areas outside the classical language areas among adults using category decision tas<div class="doi">PMID 22305968</div></td></tr>
+<tr><td>The neural bases of acquisitiveness: Decisions to acquire and discard everyday goods differ across frames, items, and in<div class="doi">PMID 22343029</div></td></tr>
+<tr><td>Empathic choice involves vmPFC value signals that are modulated by social processing implemented in IPL<div class="doi">PMID 22349798</div></td></tr>
+<tr><td>Neuroimaging self-esteem: a fMRI study of individual differences in women<div class="doi">PMID 22403154</div></td></tr>
+<tr><td>Counterfactual thinking: an fMRI study on changing the past for a better future<div class="doi">PMID 22403155</div></td></tr>
+<tr><td>Reward system dysfunction in autism spectrum disorders<div class="doi">PMID 22419119</div></td></tr>
+<tr><td>Medial orbitofrontal cortex is associated with shifting decision thresholds in self-serving cognition<div class="doi">PMID 22440647</div></td></tr>
+<tr><td>The Brain Circuitry Underlying the Temporal Evolution of Nausea in Humans<div class="doi">PMID 22473843</div></td></tr>
+<tr><td>Comparing the neural bases of self-referential processing in typically developing and 22q11.2 adolescents<div class="doi">PMID 22483077</div></td></tr>
+<tr><td>Multimodal human communication — Targeting facial expressions, speech content and prosody<div class="doi">PMID 22487549</div></td></tr>
+<tr><td>A voxel-based lesion study on facial emotion recognition after penetrating brain injury<div class="doi">PMID 22496440</div></td></tr>
+<tr><td>The neuroscience of group membership<div class="doi">PMID 22609579</div></td></tr>
+<tr><td>Variance and Autocorrelation of the Spontaneous Slow Brain Activity<div class="doi">PMID 22666461</div></td></tr>
+<tr><td>States of mind: Emotions, body feelings, and thoughts share distributed neural networks<div class="doi">PMID 22677148</div></td></tr>
+<tr><td>The neuronal infrastructure of speaking<div class="doi">PMID 22717280</div></td></tr>
+<tr><td>Implicit motivational value and salience are processed in distinct areas of orbitofrontal cortex<div class="doi">PMID 22728149</div></td></tr>
+<tr><td>Sex differences in the neurobiology of fear conditioning and extinction: a preliminary fMRI study of shared sex differen<div class="doi">PMID 22738021</div></td></tr>
+<tr><td>The power of emotional valence—from cognitive to affective processes in reading<div class="doi">PMID 22754519</div></td></tr>
+<tr><td>Ventral striatal activation during attribution of stimulus saliency and reward anticipation is correlated in unmedicated<div class="doi">PMID 22784688</div></td></tr>
+<tr><td>Neurocircuits underlying cognition–emotion interaction in a social decision making context<div class="doi">PMID 22813951</div></td></tr>
+<tr><td>Neural computations underlying social risk sensitivity<div class="doi">PMID 22876226</div></td></tr>
+<tr><td>Structural and functional bases of visuospatial associative memory in older adults<div class="doi">PMID 22883909</div></td></tr>
+<tr><td>Disentangling linear and nonlinear brain responses to evoked deep tissue pain<div class="doi">PMID 22883925</div></td></tr>
+<tr><td>Neural mechanisms of subclinical depressive symptoms in women: a pilot functional brain imaging study<div class="doi">PMID 22998631</div></td></tr>
+<tr><td>Meta-Analytic Connectivity Modeling Reveals Differential Functional Connectivity of the Medial and Lateral Orbitofrontal<div class="doi">PMID 23042731</div></td></tr>
+<tr><td>The language of future-thought: An fMRI study of embodiment and tense processing<div class="doi">PMID 23063843</div></td></tr>
+<tr><td>Neural mechanism of placebo effects and cognitive reappraisal in emotion regulation<div class="doi">PMID 23123362</div></td></tr>
+<tr><td>Corticolimbic Functional Connectivity in Adolescents with Bipolar Disorder<div class="doi">PMID 23185566</div></td></tr>
+<tr><td>Clarifying the Role of the Rostral dmPFC/dACC in Fear/Anxiety: Learning, Appraisal or Expression?<div class="doi">PMID 23189183</div></td></tr>
+<tr><td>Reward circuit connectivity relates to delay discounting in children with attention-deficit/hyperactivity disorder<div class="doi">PMID 23206930</div></td></tr>
+<tr><td>Perfumers&#x27; expertise induces structural reorganization in olfactory brain regions<div class="doi">PMID 23246995</div></td></tr>
+<tr><td>Imaging the neural mechanisms of TMS neglect-like bias in healthy volunteers with the interleaved TMS/fMRI technique: pr<div class="doi">PMID 23251130</div></td></tr>
+<tr><td>Working memory for social information: Chunking or domain-specific buffer?<div class="doi">PMID 23298748</div></td></tr>
+<tr><td>It’s All in the Eyes: Subcortical and Cortical Activation during Grotesqueness Perception in Autism<div class="doi">PMID 23342130</div></td></tr>
+<tr><td>Food labels promote healthy choices by a decision bias in the amygdala<div class="doi">PMID 23428568</div></td></tr>
+<tr><td>Picture novelty attenuates semantic interference and modulates concomitant neural activity in the anterior cingulate cor<div class="doi">PMID 23454569</div></td></tr>
+<tr><td>Brain correlates of automatic visual change detection<div class="doi">PMID 23501051</div></td></tr>
+<tr><td>Altered brain structure in Chinese dyslexic children<div class="doi">PMID 23542499</div></td></tr>
+<tr><td>Impairment of script comprehension in Lewy body spectrum disorders<div class="doi">PMID 23566691</div></td></tr>
+<tr><td>Neural correlates of testing effects in vocabulary learning<div class="doi">PMID 23578576</div></td></tr>
+<tr><td>The Role of the Posterior Temporal and Medial Prefrontal Cortices in Mediating Learning from Romantic Interest and Rejec<div class="doi">PMID 23599165</div></td></tr>
+<tr><td>Task-Free Functional MRI in Cervical Dystonia Reveals Multi-Network Changes That Partially Normalize with Botulinum Toxi<div class="doi">PMID 23650536</div></td></tr>
+<tr><td>The role of prestimulus activity in visual extinction<div class="doi">PMID 23680398</div></td></tr>
+<tr><td>Neural Effects of Positive and Negative Incentives during Marijuana Withdrawal<div class="doi">PMID 23690923</div></td></tr>
+<tr><td>Menstrual pain is associated with rapid structural alterations in the brain<div class="doi">PMID 23693160</div></td></tr>
+<tr><td>Heroin abuse accelerates biological aging: a novel insight from telomerase and brain imaging interaction<div class="doi">PMID 23695235</div></td></tr>
+<tr><td>Widespread decreased grey and white matter in paediatric obsessive-compulsive disorder (OCD): A voxel-based morphometric<div class="doi">PMID 23701704</div></td></tr>
+<tr><td>Cytoarchitecture, probability maps and functions of the human frontal pole<div class="doi">PMID 23702412</div></td></tr>
+<tr><td>Brain Responses to Acupuncture Are Probably Dependent on the Brain Functional Status<div class="doi">PMID 23737817</div></td></tr>
+<tr><td>Age-related similarities and differences in brain activity underlying reversal learning<div class="doi">PMID 23750128</div></td></tr>
+<tr><td>Cognitive and affective theory of mind share the same local patterns of activity in posterior temporal but not medial pr<div class="doi">PMID 23770622</div></td></tr>
+<tr><td>Visual Predictions in the Orbitofrontal Cortex Rely on Associative Content<div class="doi">PMID 23771980</div></td></tr>
+<tr><td>Traits are represented in the medial prefrontal cortex: an fMRI adaptation study<div class="doi">PMID 23784074</div></td></tr>
+<tr><td>Spontaneous Slow Fluctuation of EEG Alpha Rhythm Reflects Activity in Deep-Brain Structures: A Simultaneous EEG-fMRI Stu<div class="doi">PMID 23824708</div></td></tr>
+<tr><td>Brain Regions Responsible for Tinnitus Distress and Loudness: A Resting-State fMRI Study<div class="doi">PMID 23825684</div></td></tr>
+<tr><td>Disrupted amygdala-prefrontal functional connectivity in civilian women with posttraumatic stress disorder<div class="doi">PMID 23827769</div></td></tr>
+<tr><td>Cortico-Limbic Responses to Masked Affective Faces Across PTSD, Panic Disorder, and Specific phobia<div class="doi">PMID 23861215</div></td></tr>
+<tr><td>Reflections of Two Parallel Pathways between the Hippocampus and Neocortex in Transient Global Amnesia: A Cross-Sectiona<div class="doi">PMID 23861765</div></td></tr>
+<tr><td>Choosing the Rules: Distinct and Overlapping Frontoparietal Representations of Task Rules for Perceptual Decisions<div class="doi">PMID 23864675</div></td></tr>
+<tr><td>Identifying Neural Patterns of Functional Dyspepsia Using Multivariate Pattern Analysis: A Resting-State fMRI Study<div class="doi">PMID 23874543</div></td></tr>
+<tr><td>A multivariate analysis of age-related differences in functional networks supporting conflict resolution<div class="doi">PMID 23939020</div></td></tr>
+<tr><td>Neural response to emotional stimuli associated with successful antidepressant treatment and behavioral activation<div class="doi">PMID 23948629</div></td></tr>
+<tr><td>Atypical modulation of distant functional connectivity by cognitive state in children with Autism Spectrum Disorders<div class="doi">PMID 23986678</div></td></tr>
+<tr><td>Overlapping neural circuitry for narrative comprehension and proficient reading in children and adolescents<div class="doi">PMID 24029377</div></td></tr>
+<tr><td>Sex differences in the persistence of the amygdala response to negative material<div class="doi">PMID 24036962</div></td></tr>
+<tr><td>Eyeblink conditioning in unmedicated schizophrenia patients: A positron emission tomography study<div class="doi">PMID 24090512</div></td></tr>
+<tr><td>Exploring the brains of Baduk (Go) experts: gray matter morphometry, resting-state functional connectivity, and graph th<div class="doi">PMID 24106471</div></td></tr>
+<tr><td>Two faces, two languages: An fMRI study of bilingual picture naming<div class="doi">PMID 24129199</div></td></tr>
+<tr><td>Habenula functional resting-state connectivity in pediatric CRPS<div class="doi">PMID 24155006</div></td></tr>
+<tr><td>Over-Reactive Brain Responses to Sensory Stimuli in Youth With Autism Spectrum Disorders RH: fMRI Response to Sensory St<div class="doi">PMID 24157390</div></td></tr>
+<tr><td>A positron emission tomography study of nigro-striatal dopaminergic mechanisms underlying attention: implications for AD<div class="doi">PMID 24163364</div></td></tr>
+<tr><td>Impaired acquisition rates of probabilistic associative learning in frontotemporal dementia is associated with fronto-st<div class="doi">PMID 24179759</div></td></tr>
+<tr><td>Money for nothing — Atrophy correlates of gambling decision making in behavioural variant frontotemporal dementia and Al<div class="doi">PMID 24179781</div></td></tr>
+<tr><td>fMRI investigation of visual change detection in adults with autism<div class="doi">PMID 24179785</div></td></tr>
+<tr><td>Capturing the musical brain with Lasso: Dynamic decoding of musical features from fMRI data<div class="doi">PMID 24269803</div></td></tr>
+<tr><td>Neural correlates of “social gaze” processing in high-functioning autism under systematic variation of gaze duration<div class="doi">PMID 24273718</div></td></tr>
+<tr><td>Where agreement merges with disagreement: fMRI evidence of subject–verb integration<div class="doi">PMID 24291502</div></td></tr>
+<tr><td>The Neurosteroids Allopregnanolone and DHEA Modulate Resting-State Amygdala Connectivity<div class="doi">PMID 24302681</div></td></tr>
+<tr><td>fMRI characterization of visual working memory recognition<div class="doi">PMID 24361661</div></td></tr>
+<tr><td>Neural disruption to theory of mind predicts daily social functioning in individuals at familial high-risk for schizophr<div class="doi">PMID 24396009</div></td></tr>
+<tr><td>Cluster-extent based thresholding in fMRI analyses: Pitfalls and recommendations<div class="doi">PMID 24412399</div></td></tr>
+<tr><td>Abnormal autonomic and associated brain activities during rest in autism spectrum disorder<div class="doi">PMID 24424916</div></td></tr>
+<tr><td>Gray matter volume abnormalities in type 2 diabetes mellitus with and without mild cognitive impairment<div class="doi">PMID 24434688</div></td></tr>
+<tr><td>Ventral striatum gray matter density reduction in patients with schizophrenia and psychotic emotional dysregulation<div class="doi">PMID 24455473</div></td></tr>
+<tr><td>Rules from Words: A Dynamic Neural Basis for a Lawful Linguistic Process<div class="doi">PMID 24465965</div></td></tr>
+<tr><td>Temporal Reliability and Lateralization of the Resting-State Language Network<div class="doi">PMID 24475058</div></td></tr>
+<tr><td>The Cognitive Control of Memory: Age Differences in the Neural Correlates of Successful Remembering and Intentional Forg<div class="doi">PMID 24475211</div></td></tr>
+<tr><td>An Increase in Tobacco Craving Is Associated with Enhanced Medial Prefrontal Cortex Network Coupling<div class="doi">PMID 24505440</div></td></tr>
+<tr><td>Time-course of cortical networks involved in working memory<div class="doi">PMID 24523686</div></td></tr>
+<tr><td>Semantic Memory: Distinct Neural Representations for Abstractness and Valence<div class="doi">PMID 24561187</div></td></tr>
+<tr><td>Classifying the wandering mind: Revealing the affective content of thoughts during task-free rest periods<div class="doi">PMID 24705200</div></td></tr>
+<tr><td>Conceptualizing neuropsychiatric diseases with multimodal data-driven meta-analyses – The case of behavioral variant fro<div class="doi">PMID 24763126</div></td></tr>
+<tr><td>Mapping Small-World Properties through Development in the Human Brain: Disruption in Schizophrenia<div class="doi">PMID 24788815</div></td></tr>
+<tr><td>The anatomical foundations of acquired reading disorders: A neuropsychological verification of the dual-route model of r<div class="doi">PMID 24815949</div></td></tr>
+<tr><td>Altered resting-state functional connectivity in patients with chronic bilateral vestibular failure<div class="doi">PMID 24818075</div></td></tr>
+<tr><td>The impact of age on prefrontal cortex integrity during spatial working memory retrieval<div class="doi">PMID 24825744</div></td></tr>
+<tr><td>Activity in ventromedial prefrontal cortex during self-related processing: positive subjective value or personal signifi<div class="doi">PMID 24837477</div></td></tr>
+<tr><td>Validating the Why/How Contrast for Functional MRI Studies of Theory of Mind<div class="doi">PMID 24844746</div></td></tr>
+<tr><td>The Persistence of Experience: Prior Attentional and Emotional State Affects Network Functioning in a Target Detection T<div class="doi">PMID 24904075</div></td></tr>
+<tr><td>How sensory-motor systems impact the neural organization for language: direct contrasts between spoken and signed langua<div class="doi">PMID 24904497</div></td></tr>
+<tr><td>Enhanced subgenual cingulate response to altruistic decisions in remitted major depressive disorder<div class="doi">PMID 24936421</div></td></tr>
+<tr><td>Voxel-based morphometry and arterial spin labeling fMRI reveal neuropathic and neuroplastic features of brain processing<div class="doi">PMID 24944217</div></td></tr>
+<tr><td>The integrity of the cholinergic system determines memory performance in healthy elderly<div class="doi">PMID 24952230</div></td></tr>
+<tr><td>Low and then high frequency oscillations of distinct right cortical networks are progressively enhanced by medium and lo<div class="doi">PMID 24959124</div></td></tr>
+<tr><td>Frontal and temporal lobe contributions to emotional enhancement of memory in behavioral-variant frontotemporal dementia<div class="doi">PMID 25009480</div></td></tr>
+<tr><td>Impaired Functional Connectivity of Brain Reward Circuitry in Patients with Schizophrenia and Cannabis Use Disorder: Eff<div class="doi">PMID 25037524</div></td></tr>
+<tr><td>Lateralized task shift effects in Broca&#x27;s and Wernicke&#x27;s regions and in visual word form area are selective for conceptu<div class="doi">PMID 25047449</div></td></tr>
+<tr><td>Distracted and down: neural mechanisms of affective interference in subclinical depression<div class="doi">PMID 25062838</div></td></tr>
+<tr><td>Intact brain processing of musical emotions in autism spectrum disorder, but more cognitive load and arousal in happy vs<div class="doi">PMID 25076869</div></td></tr>
+<tr><td>Age-related alterations of brain network underlying the retrieval of emotional autobiographical memories: an fMRI study <div class="doi">PMID 25177285</div></td></tr>
+<tr><td>Influence of microglial activation on neuronal function in Alzheimer&#x27;s and Parkinson&#x27;s disease dementia<div class="doi">PMID 25239737</div></td></tr>
+<tr><td>Cortical volume and folding abnormalities in Parkinson&#x27;s disease patients with pathological gambling<div class="doi">PMID 25240405</div></td></tr>
+<tr><td>Age-related changes in the intrinsic functional connectivity of the human ventral vs. dorsal striatum from childhood to <div class="doi">PMID 25257972</div></td></tr>
+<tr><td>Impaired Contextual Modulation of Memories in PTSD: An fMRI and Psychophysiological Study of Extinction Retention and Fe<div class="doi">PMID 25274821</div></td></tr>
+<tr><td>Role of medial prefrontal cortex in representing one’s own subjective emotional responses: A preliminary study<div class="doi">PMID 25282525</div></td></tr>
+<tr><td>Do you like Arcimboldo&#x27;s? Esthetic appreciation modulates brain activity in solving perceptual ambiguity<div class="doi">PMID 25289490</div></td></tr>
+<tr><td>Goal-Congruent Default Network Activity Facilitates Cognitive Control<div class="doi">PMID 25319706</div></td></tr>
+<tr><td>Grey and White Matter Correlates of Recent and Remote Autobiographical Memory Retrieval – Insights from the Dementias<div class="doi">PMID 25396740</div></td></tr>
+<tr><td>Laminar activity in the hippocampus and entorhinal cortex related to novelty and episodic encoding<div class="doi">PMID 25424131</div></td></tr>
+<tr><td>Decreased functional connectivity in an executive control network is related to impaired executive function in Internet <div class="doi">PMID 25445475</div></td></tr>
+<tr><td>Brain source localization of MMN, P300 and N400: Aging and gender differences<div class="doi">PMID 25445998</div></td></tr>
+<tr><td>Focal cortical dysplasia alters electrophysiological cortical hubs in the resting-state<div class="doi">PMID 25457651</div></td></tr>
+<tr><td>Altered default mode network functional connectivity in schizotypal personality disorder<div class="doi">PMID 25458858</div></td></tr>
+<tr><td>Functional connectivity in BOLD and CBF data: Similarity and reliability of resting brain networks<div class="doi">PMID 25463468</div></td></tr>
+<tr><td>Age-related changes in reappraisal of appetitive cravings during adolescence<div class="doi">PMID 25536500</div></td></tr>
+<tr><td>Structural and functional correlates of hypnotic depth and suggestibility<div class="doi">PMID 25557062</div></td></tr>
+<tr><td>Neurostructural correlates of two subtypes of specific phobia: A voxel-based morphometry study<div class="doi">PMID 25561374</div></td></tr>
+<tr><td>Getting on the same page: The neural basis for social coordination deficits in behavioral variant frontotemporal degener<div class="doi">PMID 25619850</div></td></tr>
+<tr><td>Preschool Anxiety Disorders Predict Different Patterns of Amygdala-Prefrontal Connectivity at School-Age<div class="doi">PMID 25625285</div></td></tr>
+<tr><td>The Magical Activation of Left Amygdala when Reading Harry Potter: An fMRI Study on How Descriptions of Supra-Natural Ev<div class="doi">PMID 25671315</div></td></tr>
+<tr><td>The emotion potential of words and passages in reading Harry Potter – An fMRI study<div class="doi">PMID 25681681</div></td></tr>
+<tr><td>Compassion-based emotion regulation up-regulates experienced positive affect and associated neural networks<div class="doi">PMID 25698699</div></td></tr>
+<tr><td>The Neuroanatomical Delineation of Agentic and Affiliative Extraversion<div class="doi">PMID 25712871</div></td></tr>
+<tr><td>Effects of chronic and acute stimulants on brain functional connectivity hubs<div class="doi">PMID 25721787</div></td></tr>
+<tr><td>Fear-potentiated startle processing in humans: Parallel fMRI and orbicularis EMG assessment during cue conditioning and <div class="doi">PMID 25725377</div></td></tr>
+<tr><td>Distinct neural networks underlying empathy for pleasant and unpleasant touch<div class="doi">PMID 25725510</div></td></tr>
+<tr><td>Multiple brain networks contribute to the acquisition of bias in perceptual decision-making<div class="doi">PMID 25798082</div></td></tr>
+<tr><td>Studying Memory Encoding to Promote Reliable Engagement of the Medial Temporal Lobe at the Single-Subject Level<div class="doi">PMID 25803273</div></td></tr>
+<tr><td>Differentiating Self-Projection from Simulation during Mentalizing: Evidence from fMRI<div class="doi">PMID 25807390</div></td></tr>
+<tr><td>Reduced default mode network connectivity in schizophrenia patients<div class="doi">PMID 25892719</div></td></tr>
+<tr><td>An fMRI study of the functional mechanisms of Stroop/reverse-Stroop effects<div class="doi">PMID 25952963</div></td></tr>
+<tr><td>Social working memory and its distinctive link to social cognitive ability: an fMRI study<div class="doi">PMID 25987597</div></td></tr>
+<tr><td>Converging Evidence from fMRI and Aphasia that the Left Temporoparietal Cortex has an Essential Role in Representing Abs<div class="doi">PMID 26026619</div></td></tr>
+<tr><td>This is your brain on Scrabble: Neural correlates of visual word recognition in competitive Scrabble players as measured<div class="doi">PMID 26026707</div></td></tr>
+<tr><td>A Shift in Perspective: Decentering through Mindful Attention to Imagined Stressful Events<div class="doi">PMID 26111487</div></td></tr>
+<tr><td>Verbal and nominal agreement: An fMRI study<div class="doi">PMID 26151102</div></td></tr>
+<tr><td>Intolerance of uncertainty predicts fear extinction in amygdala-ventromedial prefrontal cortical circuitry<div class="doi">PMID 26161254</div></td></tr>
+<tr><td>Response control networks are selectively modulated by attention to rare events and memory load regardless of the need f<div class="doi">PMID 26190403</div></td></tr>
+<tr><td>A functional polymorphism in the prodynorphin gene affects cognitive flexibility and brain activation during reversal le<div class="doi">PMID 26190983</div></td></tr>
+<tr><td>Post-traumatic stress influences the brain even in the absence of symptoms: A systematic, quantitative meta-analysis of <div class="doi">PMID 26192104</div></td></tr>
+<tr><td>Effects of post-extinction l-DOPA administration on the spontaneous recovery and reinstatement of fear in a human fMRI s<div class="doi">PMID 26238968</div></td></tr>
+<tr><td>Physical Activity Is Linked to Greater Moment-To-Moment Variability in Spontaneous Brain Activity in Older Adults<div class="doi">PMID 26244873</div></td></tr>
+<tr><td>Threat-related amygdala functional connectivity is associated with 5-HTTLPR genotype and neuroticism<div class="doi">PMID 26245837</div></td></tr>
+<tr><td>Involvement of prefrontal cortex in scalar implicatures: evidence from magnetoencephalography<div class="doi">PMID 26247054</div></td></tr>
+<tr><td>Permutation and parametric tests for effect sizes in voxel-based morphometry of gray matter volume in brain structural M<div class="doi">PMID 26253778</div></td></tr>
+<tr><td>Neuroanatomical correlates of negative emotionality-related traits: A systematic review and meta-analysis<div class="doi">PMID 26265397</div></td></tr>
+<tr><td>Reduced cortical thickness and its association with social reactivity in children with autism spectrum disorder<div class="doi">PMID 26329119</div></td></tr>
+<tr><td>Atomoxetine Treatment Strengthens an Anti-Correlated Relationship between Functional Brain Networks in Medication-Naïve <div class="doi">PMID 26377368</div></td></tr>
+<tr><td>Negative emotions facilitate isometric force through activation of prefrontal cortex and periaqueductal gray<div class="doi">PMID 26400014</div></td></tr>
+<tr><td>Fear of negative evaluation is associated with altered brain function in nonclinical subjects<div class="doi">PMID 26472293</div></td></tr>
+<tr><td>fMRI investigation of response inhibition, emotion, impulsivity, and clinical high-risk behavior in adolescents<div class="doi">PMID 26483645</div></td></tr>
+<tr><td>A task-independent neural representation of subjective certainty in visual perception<div class="doi">PMID 26500523</div></td></tr>
+<tr><td>Chemosensory anxiety cues moderate the experience of social exclusion – an fMRI investigation with Cyberball<div class="doi">PMID 26500572</div></td></tr>
+<tr><td>Effects of Long-Term Treatment on Brain Volume in Patients with Obstructive Sleep Apnea Syndrome<div class="doi">PMID 26503297</div></td></tr>
+<tr><td>Altered cerebellar-amygdala connectivity in violent offenders: A resting-state fMRI study<div class="doi">PMID 26523791</div></td></tr>
+<tr><td>Neural correlates of and processes underlying generalized and differential return of fear<div class="doi">PMID 26612681</div></td></tr>
+<tr><td>Shifts in connectivity during procedural learning after motor cortex stimulation; a combined transcranial magnetic stimu<div class="doi">PMID 26673946</div></td></tr>
+<tr><td>Altered functional connectivity in persistent developmental stuttering<div class="doi">PMID 26743821</div></td></tr>
+<tr><td>Effects of empathic social responses on the emotions of the recipient<div class="doi">PMID 26812250</div></td></tr>
+<tr><td>Changes in resting state functional connectivity after repetitive transcranial direct current stimulation applied to mot<div class="doi">PMID 26842987</div></td></tr>
+<tr><td>Differential Resting State Connectivity Patterns and Impaired Semantically Cued List Learning Test Performance in Early <div class="doi">PMID 26888619</div></td></tr>
+<tr><td>Frequency-dependent alterations in regional homogeneity in major depression<div class="doi">PMID 26968135</div></td></tr>
+<tr><td>Differences in the central-nervous processing of olfactory stimuli according to their hedonic and arousal characteristic<div class="doi">PMID 26968764</div></td></tr>
+<tr><td>The neuronal correlates of mirror therapy: A functional magnetic resonance imaging study on mirror-induced visual illusi<div class="doi">PMID 26972531</div></td></tr>
+<tr><td>Cognitive and affective theory of mind in dementia with Lewy bodies and Alzheimer’s disease<div class="doi">PMID 26979460</div></td></tr>
+<tr><td>Relationship between grey matter integrity and executive abilities in aging<div class="doi">PMID 27107940</div></td></tr>
+<tr><td>Task and Resting-State fMRI Reveal Altered Salience Responses to Positive Stimuli in Patients with Major Depressive Diso<div class="doi">PMID 27192082</div></td></tr>
+<tr><td>The Human Brainnetome Atlas: A New Brain Atlas Based on Connectional Architecture<div class="doi">PMID 27230218</div></td></tr>
+<tr><td>Modulation of Auditory Spatial Attention by Angry Prosody: An fMRI Auditory Dot-Probe Study<div class="doi">PMID 27242420</div></td></tr>
+<tr><td>Brain activation profiles during kinesthetic and visual imagery: An fMRI study<div class="doi">PMID 27288703</div></td></tr>
+<tr><td>Dissociation of quantifiers and object nouns in speech in focal neurodegenerative disease<div class="doi">PMID 27301638</div></td></tr>
+<tr><td>Mapping the cortical representation of speech sounds in a syllable repetition task<div class="doi">PMID 27421186</div></td></tr>
+<tr><td>Neural activation patterns of successful episodic encoding: Reorganization during childhood, maintenance in old age<div class="doi">PMID 27434313</div></td></tr>
+<tr><td>Accuracy of automated classification of major depressive disorder as a function of symptom severity<div class="doi">PMID 27551669</div></td></tr>
+<tr><td>Retrieved emotional context influences hippocampal involvement during recognition of neutral memories<div class="doi">PMID 27592810</div></td></tr>
+<tr><td>Episodic specificity induction impacts activity in a core brain network during construction of imagined future experienc<div class="doi">PMID 27601666</div></td></tr>
+<tr><td>Altered Resting-State Functional Connectivity of the Striatum in Parkinson&#x27;s Disease after Levodopa Administration<div class="doi">PMID 27611959</div></td></tr>
+<tr><td>Cognitive Slowing in Gulf War Illness Predicts Executive Network Hyperconnectivity: Study in a Population-Representative<div class="doi">PMID 27672557</div></td></tr>
+<tr><td>Gain- and Loss-Related Brain Activation Are Associated with Information Search Differences in Risky Gambles: An fMRI and<div class="doi">PMID 27679814</div></td></tr>
+<tr><td>Self-similarity and recursion as default modes in human cognition<div class="doi">PMID 27780529</div></td></tr>
+<tr><td>Mentalizing in schizophrenia: A multivariate functional MRI study<div class="doi">PMID 27793657</div></td></tr>
+<tr><td>The Primacy Effect in Amnestic Mild Cognitive Impairment: Associations with Hippocampal Functional Connectivity<div class="doi">PMID 27818633</div></td></tr>
+<tr><td>Early grey matter changes in structural covariance networks in Huntington&#x27;s disease<div class="doi">PMID 27830113</div></td></tr>
+<tr><td>What is the impact of child abuse on gray matter abnormalities in individuals with major depressive disorder: a case con<div class="doi">PMID 27842522</div></td></tr>
+<tr><td>A functional magnetic resonance imaging investigation of theory of mind impairments in patients with temporal lobe epile<div class="doi">PMID 27847305</div></td></tr>
+<tr><td>Hypoperfusion of the thalamus is associated with disability in relapsing remitting multiple sclerosis<div class="doi">PMID 27865557</div></td></tr>
+<tr><td>Investigating the Predictive Value of Functional MRI to Appetitive and Aversive Stimuli: A Pattern Classification Approa<div class="doi">PMID 27870866</div></td></tr>
+<tr><td>Disrupted functional connectivity affects resting state based language lateralization<div class="doi">PMID 27882297</div></td></tr>
+<tr><td>The role of anxiety in stuttering: Evidence from functional connectivity<div class="doi">PMID 27919696</div></td></tr>
+<tr><td>Sensory Processing: The inion response revisited: evidence for a possible cerebellar contribution to vestibular-evoked p<div class="doi">PMID 27974448</div></td></tr>
+<tr><td>The neural circuits for arithmetic principles<div class="doi">PMID 27986609</div></td></tr>
+<tr><td>Combined 18F-FDG-PET and diffusion tensor imaging in mesial temporal lobe epilepsy with hippocampal sclerosis<div class="doi">PMID 27995064</div></td></tr>
+<tr><td>The neural representation of competence traits: An fMRI study<div class="doi">PMID 27995988</div></td></tr>
+<tr><td>Altered functional connectivity of amygdala underlying the neuromechanism of migraine pathogenesis<div class="doi">PMID 28116559</div></td></tr>
+<tr><td>Default mode network deactivation during emotion processing predicts early antidepressant response<div class="doi">PMID 28117844</div></td></tr>
+<tr><td>Adaptive Adolescent Flexibility: Neurodevelopment of Decision-making and Learning in a Risky Context<div class="doi">PMID 28129057</div></td></tr>
+<tr><td>Human ventromedial prefrontal cortex and the positive affective processing of safety signals<div class="doi">PMID 28254509</div></td></tr>
+<tr><td>Altered functional connectivity in brain networks underlying self-referential processing in delusions of reference in sc<div class="doi">PMID 28315577</div></td></tr>
+<tr><td>Mapping Dorsal and Ventral Caudate in Older Adults: Method and Validation<div class="doi">PMID 28420985</div></td></tr>
+<tr><td>The effect of regulatory mode on procrastination: Bi-stable parahippocampus connectivity with dorsal anterior cingulate <div class="doi">PMID 28442352</div></td></tr>
+<tr><td>Spontaneous migraine attack causes alterations in default mode network connectivity: a resting-state fMRI case report<div class="doi">PMID 28446211</div></td></tr>
+<tr><td>Neural dynamics underlying varying attentional control facing invariant cognitive task upon invariant stimuli<div class="doi">PMID 28450264</div></td></tr>
+<tr><td>The experience of beauty derived from sorrow<div class="doi">PMID 28544456</div></td></tr>
+<tr><td>Effect of verbal task complexity in a working memory paradigm in patients with type 1 diabetes. A fMRI study<div class="doi">PMID 28582399</div></td></tr>
+<tr><td>Physical Exercise with Music Reduces Gray and White Matter Loss in the Frontal Cortex of Elderly People: The Mihama-Kiho<div class="doi">PMID 28638338</div></td></tr>
+<tr><td>Examining distinct working memory processes in children and adolescents using fMRI: Results and validation of a modified<div class="doi">PMID 28704424</div></td></tr>
+</table></details>
+</section>
+<section><h2>The Exploration Guide</h2><p>*Frontal lobe · Mai atlas of record · 327 studies · 90 papers on disk*</p>
+<p>The straight gyrus (gyrus rectus) is the most medial orbital strip — a narrow band between the olfactory sulcus and the medial orbital margin, running from the frontal pole to the subcallosal area. It is ventromedial prefrontal/parolfactory territory: the medial value network&#x27;s floor, and the olfactory tract&#x27;s substrate.</p>
+<h2>The Territory</h2>
+<p>The straight gyrus (gyrus rectus) is the most medial orbital convolution, a narrow strip between the olfactory sulcus laterally and the medial orbital margin, running from the frontal pole back to the subcallosal area; the olfactory bulb and tract ride upon it.</p>
+<p>*— {&#x27;source&#x27;: &#x27;Mai, Majtanik &amp; Paxinos&#x27;, &#x27;work&#x27;: &#x27;Atlas of the Human Brain, 4th ed., Academic Press/Elsevier&#x27;, &#x27;kind&#x27;: &#x27;atlas&#x27;, &#x27;locator&#x27;: &#x27;axial plates, MNI y +13.0…+57.9 mm, 15 plates (labels SG)&#x27;}*</p>
+<h2>What It Does</h2>
+<p>Ventromedial prefrontal/parolfactory territory: participates in the medial orbitofrontal value network and in olfactory processing as the tract&#x27;s substrate; its posterior reach joins the subcallosal cingulate in mood regulation circuitry.</p>
+<p>The functional record: the medial orbitofrontal value network plus olfactory processing as the tract&#x27;s substrate. The decoded profile is OFC, social, orbitofrontal, emotional — the gyrus rectus&#x27;s literature is the ventromedial value-and-social one. The graded matrix currently records the executive family as inhibitors (Stroop, flanker, Simon — task-positive suppression from its network-completion records); its own dedicated grading is an open slot in the 90-paper dossier.</p>
+<p>*— {&#x27;source&#x27;: &#x27;Gazzaniga, Ivry &amp; Mangun&#x27;, &#x27;work&#x27;: &#x27;Cognitive Neuroscience: The Biology of the Mind, 4th ed., W. W. Norton&#x27;, &#x27;kind&#x27;: &#x27;textbook&#x27;, &#x27;locator&#x27;: &#x27;ch. 10, Emotion&#x27;}*</p>
+<h2>The Network</h2>
+<p>Olfactory bulb/tract (308 shared studies), olfactory sulcus (287), entorhinal cortex (176), amygdala (166), uncus (145) — the olfactory lane&#x27;s medial floor, from bulb to memory.</p>
+<p>Co-activation partners of record: Olfactory bulb &amp; tract:308, Olfactory sulcus:287, Entorhinal cortex:176, Amygdala:166, Uncus:145, Isthmus of cingulate gyrus:144, Orbitofrontal gyri:141, Inferior frontal gyrus, orbital part:141.</p>
+<h2>When It Fails</h2>
+<p>The gyrus rectus&#x27;s clinical weight is the olfactory groove meningioma&#x27;s neighbour — resected alongside, its value-network contribution subclinical. The decoded social and choice terms mark the ventromedial decision literature&#x27;s reach into this strip.</p>
+<h2>The Evidence</h2>
+<ul>
+<li>A role for the right anterior temporal lobe in taste quality recognition. (1997)</li>
+<li>Hippocampal and brain stem activation during word retrieval after repeated  (2002) — <code>10.1093/cercor/12.9.900</code></li>
+<li>Effects of attention and emotion on repetition priming and their modulation (2003) — <code>10.1152/jn.00776.2002</code></li>
+<li>Impaired thalamocortical connectivity in humans during general-anesthetic-i (2003) — <code>10.1016/S1053-8119(03)00103-4</code></li>
+<li>Human cingulate cortex and autonomic control: converging neuroimaging and c (2003) — <code>10.1093/brain/awg216</code></li>
+<li>The nose smells what the eye sees: crossmodal visual facilitation of human  (2003) — <code>10.1016/S0896-6273(03)00392-1</code></li>
+</ul>
+<p>327 studies total touch this region in the Neurosynth corpus of record; the full literature lives beside this dossier.</p>
+<h2>The Levers</h2>
+<ul>
+<li><b>stroop</b> — inhibitor · standard-scientific</li>
+<li><b>flanker</b> — inhibitor · standard-scientific</li>
+<li><b>simon</b> — inhibitor · standard-scientific</li>
+<li><b>gonogo</b> — inhibitor · standard-scientific</li>
+<li><b>stopsignal</b> — inhibitor · standard-scientific</li>
+<li><b>nback</b> — inhibitor · standard-scientific</li>
+</ul>
+<p>Candidate levers (Neurosynth-decoded terms — ofc(anatomy-reference), social(method-other), orbitofrontal(anatomy-reference), emotional(emotion), orbitofrontal cortex(anatomy-reference), medial(anatomy-reference), choices(cognition), events(method-other) …) are the foundation for the thousands of instruments to come; they are ungraded by law.</p>
+<h2>Explore Further</h2>
+<p>Olfactory bulb &amp; tract:308, Olfactory sulcus:287, Entorhinal cortex:176, Amygdala:166 — each name is a dossier stop in this explorer.</p></section>
+<section><p><a href="rhs-l.html">← previous region</a> · <a href="scg-m.html">next region →</a></p><p><a href="index.html">← all 110 regions</a></p></section>
 </body></html>

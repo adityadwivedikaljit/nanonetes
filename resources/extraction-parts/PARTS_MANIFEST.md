@@ -1,0 +1,184 @@
+# PARTS MANIFEST — per-structure meshes of record (E5 pipeline)
+
+Sources: FreeSurfer fsaverage bundle (MNE mirror) — Destrieux a2009s,
+BA surface labels, aseg; all open. Coordinates measured into the scene
+
+- `g-and-s-frontomargin-l.glb` — G_and_S_frontomargin · 1,729 tris · aparc.a2009s
+- `g-and-s-occipital-inf-l.glb` — G_and_S_occipital_inf · 2,401 tris · aparc.a2009s
+- `g-and-s-paracentral-l.glb` — G_and_S_paracentral · 4,323 tris · aparc.a2009s
+- `g-and-s-subcentral-l.glb` — G_and_S_subcentral · 4,983 tris · aparc.a2009s
+- `g-and-s-transv-frontopol-l.glb` — G_and_S_transv_frontopol · 1,149 tris · aparc.a2009s
+- `g-and-s-cingul-ant-l.glb` — G_and_S_cingul-Ant · 4,115 tris · aparc.a2009s
+- `g-and-s-cingul-mid-ant-l.glb` — G_and_S_cingul-Mid-Ant · 3,712 tris · aparc.a2009s
+- `g-and-s-cingul-mid-post-l.glb` — G_and_S_cingul-Mid-Post · 4,569 tris · aparc.a2009s
+- `g-cingul-post-dorsal-l.glb` — G_cingul-Post-dorsal · 2,033 tris · aparc.a2009s
+- `g-cingul-post-ventral-l.glb` — G_cingul-Post-ventral · 870 tris · aparc.a2009s
+- `g-cuneus-l.glb` — G_cuneus · 2,683 tris · aparc.a2009s
+- `g-front-inf-opercular-l.glb` — G_front_inf-Opercular · 3,368 tris · aparc.a2009s
+- `g-front-inf-orbital-l.glb` — G_front_inf-Orbital · 796 tris · aparc.a2009s
+- `g-front-inf-triangul-l.glb` — G_front_inf-Triangul · 1,860 tris · aparc.a2009s
+- `g-front-middle-l.glb` — G_front_middle · 8,039 tris · aparc.a2009s
+- `g-front-sup-l.glb` — G_front_sup · 16,327 tris · aparc.a2009s
+- `g-ins-lg-and-s-cent-ins-l.glb` — G_Ins_lg_and_S_cent_ins · 1,295 tris · aparc.a2009s
+- `g-insular-short-l.glb` — G_insular_short · 1,643 tris · aparc.a2009s
+- `g-occipital-middle-l.glb` — G_occipital_middle · 3,886 tris · aparc.a2009s
+- `g-occipital-sup-l.glb` — G_occipital_sup · 2,568 tris · aparc.a2009s
+- `g-oc-temp-lat-fusifor-l.glb` — G_oc-temp_lat-fusifor · 3,206 tris · aparc.a2009s
+- `g-oc-temp-med-lingual-l.glb` — G_oc-temp_med-Lingual · 4,742 tris · aparc.a2009s
+- `g-oc-temp-med-parahip-l.glb` — G_oc-temp_med-Parahip · 4,492 tris · aparc.a2009s
+- `g-orbital-l.glb` — G_orbital · 4,630 tris · aparc.a2009s
+- `g-pariet-inf-angular-l.glb` — G_pariet_inf-Angular · 5,859 tris · aparc.a2009s
+- `g-pariet-inf-supramar-l.glb` — G_pariet_inf-Supramar · 7,661 tris · aparc.a2009s
+- `g-parietal-sup-l.glb` — G_parietal_sup · 8,089 tris · aparc.a2009s
+- `g-postcentral-l.glb` — G_postcentral · 6,624 tris · aparc.a2009s
+- `g-precentral-l.glb` — G_precentral · 7,302 tris · aparc.a2009s
+- `g-precuneus-l.glb` — G_precuneus · 6,609 tris · aparc.a2009s
+- `g-rectus-l.glb` — G_rectus · 2,221 tris · aparc.a2009s
+- `g-subcallosal-l.glb` — G_subcallosal · 378 tris · aparc.a2009s
+- `g-temp-sup-g-t-transv-l.glb` — G_temp_sup-G_T_transv · 1,311 tris · aparc.a2009s
+- `g-temp-sup-lateral-l.glb` — G_temp_sup-Lateral · 5,202 tris · aparc.a2009s
+- `g-temp-sup-plan-polar-l.glb` — G_temp_sup-Plan_polar · 1,485 tris · aparc.a2009s
+- `g-temp-sup-plan-tempo-l.glb` — G_temp_sup-Plan_tempo · 2,673 tris · aparc.a2009s
+- `g-temporal-inf-l.glb` — G_temporal_inf · 4,783 tris · aparc.a2009s
+- `g-temporal-middle-l.glb` — G_temporal_middle · 5,585 tris · aparc.a2009s
+- `lat-fis-ant-horizont-l.glb` — Lat_Fis-ant-Horizont · 672 tris · aparc.a2009s
+- `lat-fis-ant-vertical-l.glb` — Lat_Fis-ant-Vertical · 896 tris · aparc.a2009s
+- `lat-fis-post-l.glb` — Lat_Fis-post · 3,830 tris · aparc.a2009s
+- `pole-occipital-l.glb` — Pole_occipital · 3,863 tris · aparc.a2009s
+- `pole-temporal-l.glb` — Pole_temporal · 3,143 tris · aparc.a2009s
+- `s-calcarine-l.glb` — S_calcarine · 5,898 tris · aparc.a2009s
+- `s-central-l.glb` — S_central · 9,441 tris · aparc.a2009s
+- `s-cingul-marginalis-l.glb` — S_cingul-Marginalis · 3,652 tris · aparc.a2009s
+- `s-circular-insula-ant-l.glb` — S_circular_insula_ant · 1,649 tris · aparc.a2009s
+- `s-circular-insula-inf-l.glb` — S_circular_insula_inf · 4,687 tris · aparc.a2009s
+- `s-circular-insula-sup-l.glb` — S_circular_insula_sup · 5,862 tris · aparc.a2009s
+- `s-collat-transv-ant-l.glb` — S_collat_transv_ant · 2,164 tris · aparc.a2009s
+- `s-collat-transv-post-l.glb` — S_collat_transv_post · 570 tris · aparc.a2009s
+- `s-front-inf-l.glb` — S_front_inf · 4,118 tris · aparc.a2009s
+- `s-front-middle-l.glb` — S_front_middle · 2,576 tris · aparc.a2009s
+- `s-front-sup-l.glb` — S_front_sup · 5,802 tris · aparc.a2009s
+- `s-interm-prim-jensen-l.glb` — S_interm_prim-Jensen · 785 tris · aparc.a2009s
+- `s-intrapariet-and-p-trans-l.glb` — S_intrapariet_and_P_trans · 8,484 tris · aparc.a2009s
+- `s-oc-middle-and-lunatus-l.glb` — S_oc_middle_and_Lunatus · 1,779 tris · aparc.a2009s
+- `s-oc-sup-and-transversal-l.glb` — S_oc_sup_and_transversal · 2,352 tris · aparc.a2009s
+- `s-occipital-ant-l.glb` — S_occipital_ant · 1,480 tris · aparc.a2009s
+- `s-oc-temp-lat-l.glb` — S_oc-temp_lat · 1,663 tris · aparc.a2009s
+- `s-oc-temp-med-and-lingual-l.glb` — S_oc-temp_med_and_Lingual · 4,479 tris · aparc.a2009s
+- `s-orbital-lateral-l.glb` — S_orbital_lateral · 636 tris · aparc.a2009s
+- `s-orbital-med-olfact-l.glb` — S_orbital_med-olfact · 1,487 tris · aparc.a2009s
+- `s-orbital-h-shaped-l.glb` — S_orbital-H_Shaped · 2,070 tris · aparc.a2009s
+- `s-parieto-occipital-l.glb` — S_parieto_occipital · 4,229 tris · aparc.a2009s
+- `s-pericallosal-l.glb` — S_pericallosal · 4,247 tris · aparc.a2009s
+- `s-postcentral-l.glb` — S_postcentral · 8,512 tris · aparc.a2009s
+- `s-precentral-inf-part-l.glb` — S_precentral-inf-part · 3,557 tris · aparc.a2009s
+- `s-precentral-sup-part-l.glb` — S_precentral-sup-part · 3,491 tris · aparc.a2009s
+- `s-suborbital-l.glb` — S_suborbital · 1,329 tris · aparc.a2009s
+- `s-subparietal-l.glb` — S_subparietal · 2,548 tris · aparc.a2009s
+- `s-temporal-inf-l.glb` — S_temporal_inf · 1,932 tris · aparc.a2009s
+- `s-temporal-sup-l.glb` — S_temporal_sup · 12,721 tris · aparc.a2009s
+- `s-temporal-transverse-l.glb` — S_temporal_transverse · 1,025 tris · aparc.a2009s
+- `g-and-s-frontomargin-r.glb` — G_and_S_frontomargin · 1,539 tris · aparc.a2009s
+- `g-and-s-occipital-inf-r.glb` — G_and_S_occipital_inf · 2,611 tris · aparc.a2009s
+- `g-and-s-paracentral-r.glb` — G_and_S_paracentral · 4,328 tris · aparc.a2009s
+- `g-and-s-subcentral-r.glb` — G_and_S_subcentral · 4,018 tris · aparc.a2009s
+- `g-and-s-transv-frontopol-r.glb` — G_and_S_transv_frontopol · 1,525 tris · aparc.a2009s
+- `g-and-s-cingul-ant-r.glb` — G_and_S_cingul-Ant · 5,410 tris · aparc.a2009s
+- `g-and-s-cingul-mid-ant-r.glb` — G_and_S_cingul-Mid-Ant · 4,192 tris · aparc.a2009s
+- `g-and-s-cingul-mid-post-r.glb` — G_and_S_cingul-Mid-Post · 4,491 tris · aparc.a2009s
+- `g-cingul-post-dorsal-r.glb` — G_cingul-Post-dorsal · 1,676 tris · aparc.a2009s
+- `g-cingul-post-ventral-r.glb` — G_cingul-Post-ventral · 1,067 tris · aparc.a2009s
+- `g-cuneus-r.glb` — G_cuneus · 2,700 tris · aparc.a2009s
+- `g-front-inf-opercular-r.glb` — G_front_inf-Opercular · 2,919 tris · aparc.a2009s
+- `g-front-inf-orbital-r.glb` — G_front_inf-Orbital · 497 tris · aparc.a2009s
+- `g-front-inf-triangul-r.glb` — G_front_inf-Triangul · 2,062 tris · aparc.a2009s
+- `g-front-middle-r.glb` — G_front_middle · 7,620 tris · aparc.a2009s
+- `g-front-sup-r.glb` — G_front_sup · 15,213 tris · aparc.a2009s
+- `g-ins-lg-and-s-cent-ins-r.glb` — G_Ins_lg_and_S_cent_ins · 1,346 tris · aparc.a2009s
+- `g-insular-short-r.glb` — G_insular_short · 1,198 tris · aparc.a2009s
+- `g-occipital-middle-r.glb` — G_occipital_middle · 3,843 tris · aparc.a2009s
+- `g-occipital-sup-r.glb` — G_occipital_sup · 3,061 tris · aparc.a2009s
+- `g-oc-temp-lat-fusifor-r.glb` — G_oc-temp_lat-fusifor · 3,290 tris · aparc.a2009s
+- `g-oc-temp-med-lingual-r.glb` — G_oc-temp_med-Lingual · 4,257 tris · aparc.a2009s
+- `g-oc-temp-med-parahip-r.glb` — G_oc-temp_med-Parahip · 4,126 tris · aparc.a2009s
+- `g-orbital-r.glb` — G_orbital · 5,472 tris · aparc.a2009s
+- `g-pariet-inf-angular-r.glb` — G_pariet_inf-Angular · 6,153 tris · aparc.a2009s
+- `g-pariet-inf-supramar-r.glb` — G_pariet_inf-Supramar · 7,995 tris · aparc.a2009s
+- `g-parietal-sup-r.glb` — G_parietal_sup · 6,353 tris · aparc.a2009s
+- `g-postcentral-r.glb` — G_postcentral · 5,896 tris · aparc.a2009s
+- `g-precentral-r.glb` — G_precentral · 7,273 tris · aparc.a2009s
+- `g-precuneus-r.glb` — G_precuneus · 7,382 tris · aparc.a2009s
+- `g-rectus-r.glb` — G_rectus · 1,708 tris · aparc.a2009s
+- `g-subcallosal-r.glb` — G_subcallosal · 374 tris · aparc.a2009s
+- `g-temp-sup-g-t-transv-r.glb` — G_temp_sup-G_T_transv · 1,003 tris · aparc.a2009s
+- `g-temp-sup-lateral-r.glb` — G_temp_sup-Lateral · 4,752 tris · aparc.a2009s
+- `g-temp-sup-plan-polar-r.glb` — G_temp_sup-Plan_polar · 1,288 tris · aparc.a2009s
+- `g-temp-sup-plan-tempo-r.glb` — G_temp_sup-Plan_tempo · 1,863 tris · aparc.a2009s
+- `g-temporal-inf-r.glb` — G_temporal_inf · 4,285 tris · aparc.a2009s
+- `g-temporal-middle-r.glb` — G_temporal_middle · 5,965 tris · aparc.a2009s
+- `lat-fis-ant-horizont-r.glb` — Lat_Fis-ant-Horizont · 864 tris · aparc.a2009s
+- `lat-fis-ant-vertical-r.glb` — Lat_Fis-ant-Vertical · 514 tris · aparc.a2009s
+- `lat-fis-post-r.glb` — Lat_Fis-post · 4,961 tris · aparc.a2009s
+- `pole-occipital-r.glb` — Pole_occipital · 5,370 tris · aparc.a2009s
+- `pole-temporal-r.glb` — Pole_temporal · 3,461 tris · aparc.a2009s
+- `s-calcarine-r.glb` — S_calcarine · 5,273 tris · aparc.a2009s
+- `s-central-r.glb` — S_central · 9,207 tris · aparc.a2009s
+- `s-cingul-marginalis-r.glb` — S_cingul-Marginalis · 4,598 tris · aparc.a2009s
+- `s-circular-insula-ant-r.glb` — S_circular_insula_ant · 1,712 tris · aparc.a2009s
+- `s-circular-insula-inf-r.glb` — S_circular_insula_inf · 4,321 tris · aparc.a2009s
+- `s-circular-insula-sup-r.glb` — S_circular_insula_sup · 4,645 tris · aparc.a2009s
+- `s-collat-transv-ant-r.glb` — S_collat_transv_ant · 2,011 tris · aparc.a2009s
+- `s-collat-transv-post-r.glb` — S_collat_transv_post · 729 tris · aparc.a2009s
+- `s-front-inf-r.glb` — S_front_inf · 4,466 tris · aparc.a2009s
+- `s-front-middle-r.glb` — S_front_middle · 3,799 tris · aparc.a2009s
+- `s-front-sup-r.glb` — S_front_sup · 5,454 tris · aparc.a2009s
+- `s-interm-prim-jensen-r.glb` — S_interm_prim-Jensen · 1,382 tris · aparc.a2009s
+- `s-intrapariet-and-p-trans-r.glb` — S_intrapariet_and_P_trans · 8,220 tris · aparc.a2009s
+- `s-oc-middle-and-lunatus-r.glb` — S_oc_middle_and_Lunatus · 1,537 tris · aparc.a2009s
+- `s-oc-sup-and-transversal-r.glb` — S_oc_sup_and_transversal · 2,803 tris · aparc.a2009s
+- `s-occipital-ant-r.glb` — S_occipital_ant · 1,047 tris · aparc.a2009s
+- `s-oc-temp-lat-r.glb` — S_oc-temp_lat · 1,691 tris · aparc.a2009s
+- `s-oc-temp-med-and-lingual-r.glb` — S_oc-temp_med_and_Lingual · 3,950 tris · aparc.a2009s
+- `s-orbital-lateral-r.glb` — S_orbital_lateral · 598 tris · aparc.a2009s
+- `s-orbital-med-olfact-r.glb` — S_orbital_med-olfact · 1,744 tris · aparc.a2009s
+- `s-orbital-h-shaped-r.glb` — S_orbital-H_Shaped · 2,337 tris · aparc.a2009s
+- `s-parieto-occipital-r.glb` — S_parieto_occipital · 4,164 tris · aparc.a2009s
+- `s-pericallosal-r.glb` — S_pericallosal · 4,195 tris · aparc.a2009s
+- `s-postcentral-r.glb` — S_postcentral · 7,950 tris · aparc.a2009s
+- `s-precentral-inf-part-r.glb` — S_precentral-inf-part · 3,534 tris · aparc.a2009s
+- `s-precentral-sup-part-r.glb` — S_precentral-sup-part · 3,624 tris · aparc.a2009s
+- `s-suborbital-r.glb` — S_suborbital · 746 tris · aparc.a2009s
+- `s-subparietal-r.glb` — S_subparietal · 3,408 tris · aparc.a2009s
+- `s-temporal-inf-r.glb` — S_temporal_inf · 1,875 tris · aparc.a2009s
+- `s-temporal-sup-r.glb` — S_temporal_sup · 15,107 tris · aparc.a2009s
+- `s-temporal-transverse-r.glb` — S_temporal_transverse · 733 tris · aparc.a2009s
+- `aseg-l-lateral-ventricle.glb` — L lateral ventricle · 470,476 tris · aseg
+- `aseg-l-inferior-lateral-ventricle.glb` — L inferior lateral ventricle · 20,950 tris · aseg
+- `aseg-l-caudate.glb` — L caudate · 42,914 tris · aseg
+- `aseg-l-putamen.glb` — L putamen · 7,380 tris · aseg
+- `aseg-l-pallidum.glb` — L pallidum · 6,160 tris · aseg
+- `aseg-3rd-ventricle.glb` — 3rd ventricle · 7,976 tris · aseg
+- `aseg-4th-ventricle.glb` — 4th ventricle · 2,776 tris · aseg
+- `aseg-brain-stem.glb` — brain stem · 3,244 tris · aseg
+- `aseg-l-hippocampus.glb` — L hippocampus · 3,812 tris · aseg
+- `aseg-l-amygdala.glb` — L amygdala · 18,444 tris · aseg
+- `aseg-csf.glb` — CSF · 7,458 tris · aseg
+- `aseg-l-accumbens.glb` — L accumbens · 2,874 tris · aseg
+- `aseg-l-ventral-dc.glb` — L ventral DC · 3,718 tris · aseg
+- `aseg-l-vessel.glb` — L vessel · 1,718 tris · aseg
+- `aseg-l-choroid-plexus.glb` — L choroid plexus · 6,746 tris · aseg
+- `aseg-r-lateral-ventricle.glb` — R lateral ventricle · 19,566 tris · aseg
+- `aseg-r-inferior-lateral-ventricle.glb` — R inferior lateral ventricle · 2,064 tris · aseg
+- `aseg-r-caudate.glb` — R caudate · 7,308 tris · aseg
+- `aseg-r-putamen.glb` — R putamen · 6,354 tris · aseg
+- `aseg-r-pallidum.glb` — R pallidum · 7,648 tris · aseg
+- `aseg-3rd-ventricle-r.glb` — 3rd ventricle R · 2,792 tris · aseg
+- `aseg-4th-ventricle-r.glb` — 4th ventricle R · 7,514 tris · aseg
+- `aseg-r-brain-stem.glb` — R brain stem · 3,138 tris · aseg
+- `aseg-r-accumbens.glb` — R accumbens · 1,694 tris · aseg
+- `aseg-r-ventral-dc.glb` — R ventral DC · 6,782 tris · aseg
+- `aseg-r-choroid-plexus.glb` — R choroid plexus · 3,738 tris · aseg
+- `aseg-corpus-callosum-posterior.glb` — corpus callosum (posterior) · 2,260 tris · aseg
+- `aseg-corpus-callosum-mid-posterior.glb` — corpus callosum (mid-posterior) · 1,302 tris · aseg
+- `aseg-corpus-callosum-central.glb` — corpus callosum (central) · 1,182 tris · aseg
+- `aseg-corpus-callosum-mid-anterior.glb` — corpus callosum (mid-anterior) · 1,318 tris · aseg
+- `aseg-corpus-callosum-anterior.glb` — corpus callosum (anterior) · 2,022 tris · aseg

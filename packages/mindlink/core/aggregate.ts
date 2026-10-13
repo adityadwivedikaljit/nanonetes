@@ -10,6 +10,7 @@ import { authoredStructureRecords } from "../knowledge/structures.ts";
 import { authoredConnectomes, connectomeFor } from "../knowledge/connectome/registry.ts";
 import { authoredQuantIds, quantitativeFor } from "../knowledge/quantitative.authored.ts";
 import { authoredQualitativeIds, qualitativeFor } from "../knowledge/qualitative.authored.ts";
+import { authoredCorpusIds, corpusFor } from "../knowledge/corpus.authored.ts";
 import { authoredModalityTargets, modalityProfilesFor, validateModalityVocab } from "../knowledge/modality.authored.ts";
 import { MINDLINK_BATTERY, instrumentFor, batteryTargetAddresses } from "../knowledge/instruments.ts";
 import { experienceRegistry } from "../knowledge/experiences.authored.ts";
@@ -42,6 +43,8 @@ export interface MindLinkAggregate {
   recordFor(instanceId: string): ReturnType<typeof recordFor>;
   connectomeFor(instanceId: string): ReturnType<typeof connectomeFor>;
   quantitativeFor(id: string): ReturnType<typeof quantitativeFor>;
+  /** The literature of record for this entity — papers on disk + study banks. */
+  corpusFor(id: string): ReturnType<typeof corpusFor>;
   modalityProfilesFor(id: string): ReturnType<typeof modalityProfilesFor>;
   instrumentFor(id: string): ReturnType<typeof instrumentFor>;
   readonly battery: typeof MINDLINK_BATTERY;
@@ -53,6 +56,7 @@ export interface MindLinkAggregate {
     readonly structureDescriptions: number;
     readonly connectomes: number;
     readonly quantitativeAddresses: number;
+    readonly corpusRows: number;
     readonly modalityTargets: number;
     readonly batteryInstruments: 33;
     readonly batteryMinutes: number;
@@ -82,6 +86,13 @@ export function buildMindLink(): MindLinkAggregate {
   // every authored quantitative address must resolve to the ontology
   for (const id of authoredQuantIds) entityAddress(id);
 
+  // E7: the corpus ledger binds to the roster — a row that resolves nowhere
+  // is an orphan, and an orphan's literature is unattached knowledge
+  if (authoredCorpusIds.length !== 110) {
+    throw new Error(`aggregate: the corpus ledger must carry 110 region rows, got ${authoredCorpusIds.length}`);
+  }
+  for (const id of authoredCorpusIds) entityAddress(id);
+
   // F1: the modality vocabulary validates itself (closed map + guards)
   validateModalityVocab();
   // F2: every modality target must resolve to the ontology (or be a network)
@@ -106,6 +117,7 @@ export function buildMindLink(): MindLinkAggregate {
     recordFor: (id) => recordFor(aliases[id] ?? id),
     connectomeFor: (id) => connectomeFor(aliases[id] ?? id),
     quantitativeFor: (id) => quantitativeFor(aliases[id] ?? id),
+    corpusFor: (id) => corpusFor(aliases[id] ?? id),
     modalityProfilesFor: (id) => modalityProfilesFor(aliases[id] ?? id),
     instrumentFor: (id) => instrumentFor(id),
     battery: MINDLINK_BATTERY,
@@ -115,6 +127,7 @@ export function buildMindLink(): MindLinkAggregate {
       structureDescriptions: authoredStructureRecords.length,
       connectomes: authoredConnectomes.length,
       quantitativeAddresses: authoredQuantIds.length,
+      corpusRows: authoredCorpusIds.length,
       modalityTargets: authoredModalityTargets.length,
       batteryInstruments: MINDLINK_BATTERY.instruments.length,
       batteryMinutes: MINDLINK_BATTERY.totalMinutes,
@@ -146,6 +159,8 @@ export interface LayerAudit {
   readonly quantitative: LayerAuditRow;
   readonly qualitative: LayerAuditRow;
   readonly modality: LayerAuditRow;
+  /** E7: the literature layer — the 110 region rows with their paper ledger. */
+  readonly corpus: LayerAuditRow;
 }
 
 export function layerAudit(): LayerAudit {
@@ -163,6 +178,12 @@ export function layerAudit(): LayerAudit {
   // active-profile structure targets (networks are outside the entity universe)
   const modalityCovered = new Set(authoredModalityTargets.filter((id) => !id.startsWith("network-")));
   const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
+  // E7: the literature layer — a row is covered when its literature is
+  // REACHABLE: the ledger carries it, or it aliases onto a row the ledger
+  // carries (the BA rows read their standard entity's papers, exactly as the
+  // aggregate's corpusFor does).
+  const corpusLedgerIds = new Set(authoredCorpusIds);
+  const corpusCovered = (id: string) => corpusLedgerIds.has(aliases[id] ?? id);
   const connectomeCanonical = new Set(authoredConnectomes);
   const connectomesCovered = (id: string) => {
     const canonical = aliases[id] ?? id;
@@ -181,6 +202,7 @@ export function layerAudit(): LayerAudit {
     quantitative: rowOf((id) => quantCovered.has(id)),
     qualitative: rowOf((id) => qualCovered.has(id)),
     modality: rowOf((id) => modalityCovered.has(id)),
+    corpus: rowOf(corpusCovered),
   };
 }
 

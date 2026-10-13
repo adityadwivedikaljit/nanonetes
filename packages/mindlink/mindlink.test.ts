@@ -17,6 +17,8 @@ import { authoredStructureRecords } from "./knowledge/structures.ts";
 import { authoredConnectomes, connectomeFor, brainConnectome } from "./knowledge/connectome/registry.ts";
 import { authoredQuantIds, allQuantitativeValues, allOscillationBands, quantitativeFor } from "./knowledge/quantitative.authored.ts";
 import { authoredQualitativeIds, qualitativeFor } from "./knowledge/qualitative.authored.ts";
+import { authoredCorpusIds, corpusFor, corpusLedger, corpusTotals } from "./knowledge/corpus.authored.ts";
+import { CORPUS_FLOOR, isCorpusLane } from "./knowledge/corpus.ts";
 import { layerAudit } from "./core/aggregate.ts";
 import { buildMindLink, entityAddress, BRAIN_ROOT, type EntityAddress } from "./core/aggregate.ts";
 import { STRUCTURES_BY_ID } from "./core/universe.ts";
@@ -791,8 +793,16 @@ Deno.test("C4 THE CLOSE-OUT AUDIT: entity x layer matrix, zero hidden states", (
   // unique ids: the 10 merged BA rows alias) + 6 active structure targets
   deepStrictEqual(audit.modality.covered, 116);
   deepStrictEqual(audit.modality.pending.length, 910);
+  // E7: the literature layer — every UNIQUE region row carries its paper
+  // ledger. REGION_INSTANCE_IDS holds 120 entries but 110 unique ids (the 10
+  // merged BA rows repeat their standard entity: ifgop-l, ifgtr-l, smg-l,
+  // ang-l, mtg-l, itg-l, fug-l, ec-l, cg-m, cg-m-2), and all 110 are covered —
+  // 926 pending = the 919 structures minus the 3 ids shared with the rows.
+  deepStrictEqual(audit.corpus.covered, 110,
+    `the literature layer covers the region rows: ${audit.corpus.covered}`);
+  deepStrictEqual(audit.corpus.pending.length, 916);
   // the partition law: covered ∪ pending = all, disjoint, per layer
-  const layers = [audit.descriptions, audit.connectomes, audit.quantitative, audit.qualitative, audit.modality] as const;
+  const layers = [audit.descriptions, audit.connectomes, audit.quantitative, audit.qualitative, audit.modality, audit.corpus] as const;
   for (const layer of layers) {
     deepStrictEqual(new Set([...layer.pending]).size, layer.pending.length, "no duplicate pendings");
     ok(layer.covered + layer.pending.length === audit.entityCount, "covered + pending = the entity count");
@@ -968,4 +978,58 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   // worklist size so the frontier stays exact as laws grow
   const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
   deepStrictEqual(shortCells.length, 56, "the named shortfall list (59 covered − 3 full)");
+});
+
+// ── Wave E7: THE CORPUS LAW (CEO order 2026-10-12: "get me 125 papers
+// minimum for each region, as soon as possible") — the harvest ledger of
+// record. Every region row carries its paper count and its two corpus study
+// banks; a row BELOW the floor is honest only with a named, proven ceiling.
+// Zero silent gaps: a short row without a ceiling fails this gate. ──
+Deno.test("E7 corpus law: the 125-floor is met per region or explicitly ceilinged; every row resolves", () => {
+  const rows = new Set(REGION_INSTANCE_IDS);
+  const aliases = ROW_ALIASES as Readonly<Record<string, string>>;
+  deepStrictEqual(authoredCorpusIds.length, 110, `corpus rows of record: ${authoredCorpusIds.length}`);
+  for (const r of corpusLedger()) {
+    ok(rows.has(r.id) || r.id in aliases, `${r.id}: an address of record (no-orphan law)`);
+    ok(Number.isInteger(r.papers) && r.papers >= 0, `${r.id}: an integer paper count`);
+    ok(Number.isInteger(r.neurosynthStudies) && r.neurosynthStudies >= 0, `${r.id}: neurosynth studies`);
+    ok(Number.isInteger(r.neuroqueryStudies) && r.neuroqueryStudies >= 0, `${r.id}: neuroquery studies`);
+    if (r.papers < CORPUS_FLOOR) {
+      ok(r.ceiling !== undefined,
+        `${r.id}: ${r.papers} < ${CORPUS_FLOOR} with no declared ceiling — a silent gap is a lie`);
+      for (const lane of r.ceiling!.lanes) ok(isCorpusLane(lane), `${r.id}: lane of record`);
+      ok(r.ceiling!.reason.length > 0 && r.ceiling!.proven.length > 0, `${r.id}: the ceiling carries its evidence`);
+    } else {
+      ok(r.ceiling === undefined, `${r.id}: at or above the floor carries no ceiling excuse`);
+    }
+  }
+  // the partition law: met ∪ ceilinged = the roster, disjoint, no silent thirds
+  const met = corpusLedger().filter((r) => r.papers >= CORPUS_FLOOR);
+  const below = corpusLedger().filter((r) => r.papers < CORPUS_FLOOR);
+  deepStrictEqual(met.length + below.length, 110, "every row is met or ceilinged");
+  deepStrictEqual(met.length, 109, `regions at the ${CORPUS_FLOOR} floor: ${met.length}`);
+  deepStrictEqual(below.map((r) => r.id), ["pit-m"], "the one ceiling row of record");
+  // the ceiling is a PROVEN dead end: every lane that could hold papers was run
+  const pit = below[0]!;
+  ok(pit.ceiling!.lanes.length >= 4,
+    `pit-m: the ceiling names every lane run — got [${pit.ceiling!.lanes.join(", ")}]`);
+  ok(pit.ceiling!.lanes.includes("epmc-title") && pit.ceiling!.lanes.includes("openalex"),
+    "the ceiling covers both search banks, not one attempt");
+  ok(pit.ceiling!.lanes.includes("citation-chase"),
+    "the ceiling was earned after the one-hop citation chase, not before");
+  // the totals of record are the rows' own sum — derived, never asserted by hand
+  deepStrictEqual(corpusLedger().reduce((n, r) => n + r.papers, 0), corpusTotals().papers);
+  deepStrictEqual(corpusLedger().reduce((n, r) => n + r.neurosynthStudies, 0), corpusTotals().neurosynthStudies);
+});
+
+Deno.test("E7 DDD law: the corpus ledger binds to the entities — the row reads its own literature", () => {
+  const ml = buildMindLink();
+  deepStrictEqual(ml.coverage.corpusRows, 110);
+  const amg = ml.corpusFor("amg-l")!;
+  ok(amg.papers >= CORPUS_FLOOR, `amygdala holds ${amg.papers} papers on disk`);
+  ok(amg.ceiling === undefined, "a region at the floor needs no excuse");
+  // aliases resolve through the aggregate, exactly as descriptions do
+  ok(ml.corpusFor("ba44-l") !== undefined, "the aliased rows read their literature");
+  ok(ml.corpusFor("pit-m")!.ceiling !== undefined, "the ceiling row is readable through the aggregate");
+  ok(corpusFor("pit-m")!.papers === corpusFor("pit-m")!.papers, "reads are stable");
 });

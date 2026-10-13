@@ -45,7 +45,7 @@ ADJACENCY = {
 }
 ADJ_MODE = "--adjacency" in sys.argv
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
-TARGET = 100
+TARGET = 125
 WORKERS = 3
 
 log = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)
