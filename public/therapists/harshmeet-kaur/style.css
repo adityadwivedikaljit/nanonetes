@@ -72,13 +72,6 @@
   :focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; }
   section { scroll-margin-top: 24px; }
   html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: no-preference) {
-    /* the quiet reveal: chapters settle as they enter (spec-native, no JS) */
-    @supports (animation-timeline: view()) {
-      main > section { animation: settle both; animation-timeline: view(); animation-range: entry 0% entry 42%; }
-      @keyframes settle { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
@@ -129,9 +122,59 @@
     padding: 0 20px;
   }
 
-  /* ---- the opening: the room, given presence ---- */
+  /* ---- the opening: a designed split — words left, the room right ---- */
   .opening {
-    padding: clamp(72px, 14vh, 130px) 0 clamp(48px, 8vh, 84px);
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: clamp(36px, 6vw, 72px);
+    align-items: center;
+    padding: clamp(64px, 11vh, 112px) 0 clamp(48px, 8vh, 84px);
+  }
+  .opening-text > :last-child { margin-bottom: 0; }
+
+  .opening-portrait { margin: 0; }
+  .portrait-plate {
+    aspect-ratio: 4 / 5;
+    border-radius: 220px 220px 4px 4px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(120% 86% at 50% 0%,
+        color-mix(in srgb, var(--moss) 17%, transparent) 0%,
+        transparent 60%),
+      var(--card);
+    box-shadow: var(--shadow);
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .portrait-plate::before {
+    content: "";
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 1px solid color-mix(in srgb, var(--moss) 45%, transparent);
+    border-radius: 220px 220px 4px 4px;
+    z-index: -1;
+  }
+  .portrait-plate::after {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid color-mix(in srgb, var(--moss) 32%, transparent);
+    border-radius: 200px 200px 2px 2px;
+    pointer-events: none;
+  }
+  .plate-mono {
+    font-size: clamp(3.2rem, 5.4vw, 4.4rem);
+    letter-spacing: .14em;
+    color: var(--moss);
+    transform: translateY(8px);
+  }
+  .portrait-caption {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--ink-soft);
   }
   .section-label {
     margin: 0 0 18px;
@@ -262,17 +305,45 @@
     margin-right: 4px;
   }
 
-  /* ---- the portrait: framed, arched, present ---- */
-  .practitioner-photo {
-    width: min(320px, 78%);
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+  /* ---- the stat strip: her numbers, designed ---- */
+  .stat-strip {
+    margin: 40px 0 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    align-items: start;
+    gap: 4px clamp(22px, 4.5vw, 48px);
+  }
+  .stat strong {
     display: block;
-    margin: 26px 0 30px;
-    border-radius: 200px 200px 3px 3px; /* the arch: a doorway, not a rectangle */
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.4vw, 2.9rem);
+    line-height: 1;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .stat span {
+    display: block;
+    margin-top: 9px;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .stat:not(:first-child) {
+    padding-left: clamp(22px, 4.5vw, 48px);
+    border-left: 1px solid var(--line);
+  }
+  .stat-link {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 6px;
+    font-size: 12.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* ---- the booking form: quiet, underlined, premium ---- */
@@ -332,14 +403,21 @@
   .site-foot {
     max-width: 720px;
     margin-inline: auto;
-    padding: 30px 20px 44px;
+    padding: 38px 20px 54px;
     border-top: 1px solid var(--line);
     color: var(--ink-soft);
     font-size: 13.5px;
   }
-  .foot-mark { margin: 0 0 8px; }
+  .foot-mark { margin: 0 0 10px; }
   .foot-note { margin: 0; font-size: 12.5px; color: var(--ink-soft); opacity: .85; }
 
+  @media (max-width: 640px) {
+    .opening { grid-template-columns: 1fr; }
+    .opening-portrait { max-width: 320px; }
+    .stat-strip { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+    .stat:nth-child(3) { padding-left: clamp(22px, 4.5vw, 48px); }
+    .stat-link { justify-self: start; }
+  }
   @media (max-width: 560px) {
     .detail-list { grid-template-columns: 1fr; gap: 4px; }
     .detail-list dd { margin-bottom: 12px; }
