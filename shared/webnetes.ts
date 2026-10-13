@@ -346,6 +346,26 @@ export function applyStorefront(html: string, content: WebnetesStorefront, slug:
   return out;
 }
 
+/**
+ * Re-derive the premium footer strip at clone time (the derivation law:
+ * one fact, one home). Absent strip = untouched (unlifted templates).
+ */
+export function reidentifyPremium(html: string, content: WebnetesStorefront): string {
+  let out = html;
+  if (out.includes('class="foot-strip"')) {
+    out = out.replace(/<div class="foot-brand">[\s\S]*?<\/div>/, `<div class="foot-brand"><span class="foot-mark">${encode(content.identity.mark)}</span>${encode(content.identity.name)}</div>`);
+    if (out.includes("foot-city")) {
+      out = out.replace(/<span class="mono foot-city">[^<]*<\/span>/, `<span class="mono foot-city">${encode(content.identity.city)}</span>`);
+    }
+    const igRoute = content.channel.routes.find((r) => r.kind === "instagram");
+    if (igRoute) {
+      const handle = igRoute.value.replace(/^@/, "");
+      out = out.replace(/<a href="https:\/\/instagram\.com\/[^"]*"[^>]*>@[^<]*<\/a>/, `<a href="https://instagram.com/${handle}" target="_blank" rel="noopener">@${handle}</a>`);
+    }
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Adapters — the 47 asides are 12+ hand-designed template families. An
 // adapter CLAIMS a site (fast structural probe), extracts its content, and

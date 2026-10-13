@@ -27,6 +27,7 @@ import { createRequire } from "node:module";
 import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS, embedsOnPage, applyEmbed, removeEmbed, validateEmbedOp, buildEmbedBlock, syncEmbedRuntime, sectionInnerEnd } from "./lib/control-plane-lib.ts";
 import { discoverAdapter, extractStorefront, applyStorefront } from "../shared/webnetes.ts";
 import { applyStorefrontWithParts } from "../shared/components/parts.ts";
+import { reidentifyPremium } from "../shared/webnetes.ts";
 import { webnetesStorefrontFromRaw } from "../shared/models/webnetes.ts";
 import { createDeployRunner } from "./deploy-runner.ts";
 import { galleryImagePath } from "./lib/control-plane-lib.ts";
@@ -692,7 +693,7 @@ const server = http.createServer(async (req, res) => {
           .replace(tpl.identity.craft, base.identity.craft)
           .replace(tpl.identity.city, base.identity.city);
       const storefront = webnetesStorefrontFromRaw({ ...(contentRaw as Record<string, unknown>), slug: newSlug, description });
-      const out = adapter.apply(sourceHtml, storefront, newSlug);
+      const out = reidentifyPremium(adapter.apply(sourceHtml, storefront, newSlug), storefront);
       const dir = join(root, "aside", newSlug);
       if (existsSync(dir)) throw { status: 409, message: "That slug already exists." };
       Deno.mkdirSync(dir, { recursive: true });

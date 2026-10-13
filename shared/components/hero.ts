@@ -61,6 +61,8 @@ export interface HeroAction {
 export interface HeroProps {
   /** The chrome name (the class token after "hero"). */
   readonly variant: HeroVariant;
+  /** The premium veil (decorative layer) is part of the shipped form when present. */
+  readonly veil: boolean;
   readonly kicker: string;
   readonly headline: string;
   readonly lede: string;
@@ -105,6 +107,7 @@ export function extractHero(html: string, slug: string): HeroProps {
   if (!actions.length) failComponent("hero", slug, "no actions found");
   return {
     variant,
+    veil: region.includes('class="hero-veil"'),
     kicker: decode(once(KICKER_RE, "kicker")),
     headline: decode(once(HEADLINE_RE, "headline")),
     lede: decode(once(LEDE_RE, "lede")),
@@ -118,8 +121,9 @@ export function renderHeroShipped(p: HeroProps): string {
   const links = p.actions
     .map((a) => `      <a class="${encode(a.cls)}" href="${a.href}">${encode(a.label)}</a>`)
     .join("\n");
+  const veil = p.veil ? `      <div class="hero-veil" aria-hidden="true"></div>\n` : "";
   return (
-    `<section class="hero ${p.variant}">\n` +
+    `<section class="hero ${p.variant}">\n` + veil +
     `    <p class="kicker">${encode(p.kicker)}</p>\n` +
     `    <h1>${encode(p.headline)}</h1>\n` +
     `    <p class="lede">${encode(p.lede)}</p>\n` +

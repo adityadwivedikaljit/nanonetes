@@ -9,6 +9,8 @@ import {
   applyStorefront,
   discoverAdapter,
   extractStorefront,
+  reidentifyPremium,
+  type WebnetesStorefront,
 } from "../shared/webnetes.ts";
 
 const ROOT = join(import.meta.dirname!, "..");
@@ -69,7 +71,7 @@ test("clone isolation: full re-identity, source frozen, manifest restored", () =
     const adapter = discoverAdapter(html)!;
     const content = adapter.extract(html, TEMPLATE);
     // simulate the clone substitution on the template bytes
-    const rewritten = adapter.apply(html, {
+    const cloneContent: WebnetesStorefront = {
       ...content,
       slug: NEW,
       identity: { ...content.identity, name: "Meera Kaur", craft: "Clinical Psychologist", city: "Gurgaon", mark: "MK" },
@@ -84,7 +86,9 @@ test("clone isolation: full re-identity, source frozen, manifest restored", () =
         .replace(content.identity.name, "Meera Kaur")
         .replace(content.identity.craft, "Clinical Psychologist")
         .replace(content.identity.city, "Gurgaon"),
-    }, NEW);
+    };
+    // the CLI's real clone path: apply, then the premium footer re-identity
+    const rewritten = reidentifyPremium(adapter.apply(html, cloneContent, NEW), cloneContent);
     // full re-identity
     assert.ok(rewritten.includes("Meera Kaur"), "new name present");
     assert.ok(rewritten.includes("919876543210"), "new number present");
