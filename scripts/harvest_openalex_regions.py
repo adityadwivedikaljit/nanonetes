@@ -30,7 +30,6 @@ SEEN = CACHE / "openalex-seen.json"
 UA = {"User-Agent": "MindLink/0.1 (research-corpus builder; mailto:dwikaljit@gmail.com)"}
 # THE FLAT-100 LAW (CEO directive 2026-10-09): exactly 100 per region —
 # regions at 100+ receive NOTHING more; only the deficits are filled.
-CAPS = [125]
 TARGET = 125
 WORKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 16
 
@@ -156,7 +155,7 @@ def harvest_region(reg, cap, seen):
 
 def main():
     round_index = int(sys.argv[1]) if len(sys.argv) > 1 else 0
-    cap = CAPS[min(round_index, len(CAPS) - 1)]
+    cap = int(sys.argv[1]) if len(sys.argv) > 1 else 150  # cap comes STRAIGHT from argv — the CAPS indirection silently reverted once (concurrent fleet edits) and every round ran at cap 125
     seen = set()
     if SEEN.exists():
         seen = set(json.loads(SEEN.read_text()))
