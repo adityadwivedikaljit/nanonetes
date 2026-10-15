@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solid region — MindLink</title>
+<style>
+  body { margin:0; overflow:hidden; background:#0c0c0e; color:#e8e8e2; font:13px system-ui; }
+  #hud { position:fixed; top:14px; left:14px; z-index:10; background:rgba(12,12,14,.85);
+         padding:10px 14px; border:1px solid rgba(255,255,255,.14); border-radius:8px; }
+  #hud b { font-size:15px; } #hud div { color:#8b8b83; font-size:12px; margin-top:2px; }
+</style>
+</head>
+<body>
+<div id="hud"><b id="rname">loading…</b><div id="rmeta"></div></div>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const part = new URLSearchParams(location.search).get("part") || "amygdala-left";
+const meta = await (await fetch(`/assets/brain/solids/${part}.solid.json`)).json();
+const meshData = await (await fetch(`/assets/brain/solids/${part}.mesh.json`)).json();
+
+document.getElementById("rname").textContent = meta.name || part;
+document.getElementById("rmeta").textContent =
+  `${meta.vertices.toLocaleString()} vertices · ${meta.faces.toLocaleString()} faces · SOLID — march-cubes of the smoothed voxel label (upsampled ×3) · extent ${meta.extent_mm.map(v => v.toFixed(1)).join("×")} mm`;
+
+// positions are centred RAS from the generator
+const n = meshData.pos.length / 3;
+const geo = new THREE.BufferGeometry();
+geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(meshData.pos), 3));
+geo.setIndex(meshData.idx);
+geo.computeVertexNormals();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0c0e);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 2000);
+const size = new THREE.Box3().setFromBufferAttribute(geo.getAttribute("position"));
+const sphere = size.getBoundingSphere(new THREE.Sphere());
+camera.position.set(sphere.radius*1.5, sphere.radius*1.0, sphere.radius*1.6);
+camera.lookAt(sphere.center);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+  color: 0xc98a8a, roughness: 0.55, metalness: 0.05,
+}));
+scene.add(mesh);
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(80, 120, 60);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x9db9e8, 0.5); fill.position.set(-60, -40, -80);
+scene.add(fill);
+
+let rot = 0;
+setInterval(() => { rot += 0.004; mesh.rotation.y = rot; renderer.render(scene, camera); }, 50);
+renderer.render(scene, camera);
+</script>
+</body>
+</html>

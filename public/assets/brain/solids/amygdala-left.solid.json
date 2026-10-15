@@ -1,0 +1,13 @@
+{
+ "name": "amygdala-left",
+ "label": 18,
+ "voxels": 1941,
+ "solidVoxels": 51786,
+ "vertices": 12328,
+ "faces": 24652,
+ "extent_mm": [
+  18.64312744140625,
+  14.0294189453125,
+  21.0526123046875
+ ]
+}
