@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volumetric region — MindLink</title>
+<style>
+  body { margin:0; overflow:hidden; background:#0c0c0e; color:#e8e8e2; font:13px system-ui; }
+  #hud { position:fixed; top:14px; left:14px; z-index:10; background:rgba(12,12,14,.85);
+         padding:10px 14px; border:1px solid rgba(255,255,255,.14); border-radius:8px; }
+  #hud b { font-size:15px; } #hud div { color:#8b8b83; font-size:12px; margin-top:2px; }
+</style>
+</head>
+<body>
+<div id="hud"><b id="rname">loading…</b><div id="rmeta"></div></div>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three.module.js",
+               "three/addons/controls/OrbitControls.js": "/vendor/OrbitControls.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+window.__stage = "start";
+window.onerror = (m) => { window.__err = String(m); };
+const part = new URLSearchParams(location.search).get("part") || "aseg-amygdala";
+const idx = await (await fetch("/assets/brain/voxels-index.json")).json();
+const meta = idx.regions[part] || { label: part };
+document.getElementById("rname").textContent = meta.label || part;
+document.getElementById("rmeta").textContent =
+  `${meta.n.toLocaleString()} voxels · volumetric space of record (not a surface)`;
+window.__stage = 'meta';
+
+const res = await fetch(`/assets/brain/voxels/${part}.json.gz`);
+const buf = await res.arrayBuffer();
+const ds = new DecompressionStream("gzip");
+const xml = await new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer();
+const q = JSON.parse(new TextDecoder().decode(xml));
+window.__stage = "voxels-fetched"; window.__voxN = q.n;
+const div = q.div, flat = q.q; // flat = [x0..xn, y0..yn, z0..zn] int16, /div = mm
+
+const n = q.n;
+const pos = new Float32Array(n * 3);
+for (let a = 0; a < n; a++) {
+  pos[a*3]   = flat[0][a] / div;   // q.q is PLANAR: [x-row, y-row, z-row]
+  pos[n+a]   = flat[1][a] / div;
+  pos[2*n+a] = flat[2][a] / div;
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+
+// centre + fit the cloud to the camera's view box
+geo.computeBoundingBox();
+const bb = geo.boundingBox, c = new THREE.Vector3(); bb.getCenter(c);
+geo.translate(-c.x, -c.y, -c.z);
+const extent = bb.max.clone().sub(bb.min).length();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(new URLSearchParams(location.search).get("bg") || 0x0c0c0e);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, extent*20);
+camera.position.set(extent*1.2, extent*0.9, extent*1.4);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+
+// THE POINT: each voxel is a tiny SOLID CUBE — the region as a space with volume
+const box = new THREE.BoxGeometry(extent/48, extent/48, extent/48);
+const mat = new THREE.MeshLambertMaterial({ color: 0xd8a1a1 });
+const mesh = new THREE.InstancedMesh(box, mat, n);
+const m4 = new THREE.Matrix4();
+for (let i = 0; i < n; i++) {
+  m4.setPosition(pos[i*3]-c.x, pos[n+i]-c.y, pos[2*n+i]-c.z);
+  mesh.setMatrixAt(i, m4);
+}
+mesh.instanceMatrix.needsUpdate = true;
+scene.add(mesh);
+window.__stage = 'built'; window.__n = n;
+window.__dbg = () => ({ cam: camera.position.toArray().map(v => +v.toFixed(1)),
+  children: scene.children.length, info: { calls: renderer.info.render.calls, tris: renderer.info.render.triangles },
+  boxSize: extent/48, target: controls.target.toArray() });
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(extent, extent, extent);
+scene.add(dl);
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+// background-tab-safe render loop: rAF starves for hidden tabs (the watcher
+// tabs are exactly that), a timer keeps the frames coming
+setInterval(() => { controls.update(); renderer.render(scene, camera); }, 50);
+</script>
+</body>
+</html>

@@ -1,0 +1,854 @@
+{
+ "generated": "gen-parts-voxels.py \u2014 THE VOLUMETRIC BRAIN (2026-10-09)",
+ "scene_fit": {
+  "measured_mean_x": 0.2429735694699796,
+  "measured_extent": 245.2151240366152
+ },
+ "regions": {
+  "g-and-s-frontomargin-l": {
+   "n": 1783,
+   "label": "G_and_S_frontomargin",
+   "file": "g-and-s-frontomargin-l.json.gz"
+  },
+  "g-and-s-occipital-inf-l": {
+   "n": 1452,
+   "label": "G_and_S_occipital_inf",
+   "file": "g-and-s-occipital-inf-l.json.gz"
+  },
+  "g-and-s-paracentral-l": {
+   "n": 2693,
+   "label": "G_and_S_paracentral",
+   "file": "g-and-s-paracentral-l.json.gz"
+  },
+  "g-and-s-subcentral-l": {
+   "n": 2931,
+   "label": "G_and_S_subcentral",
+   "file": "g-and-s-subcentral-l.json.gz"
+  },
+  "g-and-s-transv-frontopol-l": {
+   "n": 1530,
+   "label": "G_and_S_transv_frontopol",
+   "file": "g-and-s-transv-frontopol-l.json.gz"
+  },
+  "g-and-s-cingul-ant-l": {
+   "n": 3018,
+   "label": "G_and_S_cingul-Ant",
+   "file": "g-and-s-cingul-ant-l.json.gz"
+  },
+  "g-and-s-cingul-mid-ant-l": {
+   "n": 1898,
+   "label": "G_and_S_cingul-Mid-Ant",
+   "file": "g-and-s-cingul-mid-ant-l.json.gz"
+  },
+  "g-and-s-cingul-mid-post-l": {
+   "n": 2152,
+   "label": "G_and_S_cingul-Mid-Post",
+   "file": "g-and-s-cingul-mid-post-l.json.gz"
+  },
+  "g-cingul-post-dorsal-l": {
+   "n": 1453,
+   "label": "G_cingul-Post-dorsal",
+   "file": "g-cingul-post-dorsal-l.json.gz"
+  },
+  "g-cingul-post-ventral-l": {
+   "n": 519,
+   "label": "G_cingul-Post-ventral",
+   "file": "g-cingul-post-ventral-l.json.gz"
+  },
+  "g-cuneus-l": {
+   "n": 1814,
+   "label": "G_cuneus",
+   "file": "g-cuneus-l.json.gz"
+  },
+  "g-front-inf-opercular-l": {
+   "n": 2537,
+   "label": "G_front_inf-Opercular",
+   "file": "g-front-inf-opercular-l.json.gz"
+  },
+  "g-front-inf-orbital-l": {
+   "n": 529,
+   "label": "G_front_inf-Orbital",
+   "file": "g-front-inf-orbital-l.json.gz"
+  },
+  "g-front-inf-triangul-l": {
+   "n": 1223,
+   "label": "G_front_inf-Triangul",
+   "file": "g-front-inf-triangul-l.json.gz"
+  },
+  "g-front-middle-l": {
+   "n": 5913,
+   "label": "G_front_middle",
+   "file": "g-front-middle-l.json.gz"
+  },
+  "g-front-sup-l": {
+   "n": 14034,
+   "label": "G_front_sup",
+   "file": "g-front-sup-l.json.gz"
+  },
+  "g-ins-lg-and-s-cent-ins-l": {
+   "n": 1315,
+   "label": "G_Ins_lg_and_S_cent_ins",
+   "file": "g-ins-lg-and-s-cent-ins-l.json.gz"
+  },
+  "g-insular-short-l": {
+   "n": 2025,
+   "label": "G_insular_short",
+   "file": "g-insular-short-l.json.gz"
+  },
+  "g-occipital-middle-l": {
+   "n": 2370,
+   "label": "G_occipital_middle",
+   "file": "g-occipital-middle-l.json.gz"
+  },
+  "g-occipital-sup-l": {
+   "n": 1520,
+   "label": "G_occipital_sup",
+   "file": "g-occipital-sup-l.json.gz"
+  },
+  "g-oc-temp-lat-fusifor-l": {
+   "n": 3055,
+   "label": "G_oc-temp_lat-fusifor",
+   "file": "g-oc-temp-lat-fusifor-l.json.gz"
+  },
+  "g-oc-temp-med-lingual-l": {
+   "n": 3423,
+   "label": "G_oc-temp_med-Lingual",
+   "file": "g-oc-temp-med-lingual-l.json.gz"
+  },
+  "g-oc-temp-med-parahip-l": {
+   "n": 3244,
+   "label": "G_oc-temp_med-Parahip",
+   "file": "g-oc-temp-med-parahip-l.json.gz"
+  },
+  "g-orbital-l": {
+   "n": 5000,
+   "label": "G_orbital",
+   "file": "g-orbital-l.json.gz"
+  },
+  "g-pariet-inf-angular-l": {
+   "n": 3199,
+   "label": "G_pariet_inf-Angular",
+   "file": "g-pariet-inf-angular-l.json.gz"
+  },
+  "g-pariet-inf-supramar-l": {
+   "n": 4086,
+   "label": "G_pariet_inf-Supramar",
+   "file": "g-pariet-inf-supramar-l.json.gz"
+  },
+  "g-parietal-sup-l": {
+   "n": 3436,
+   "label": "G_parietal_sup",
+   "file": "g-parietal-sup-l.json.gz"
+  },
+  "g-postcentral-l": {
+   "n": 3126,
+   "label": "G_postcentral",
+   "file": "g-postcentral-l.json.gz"
+  },
+  "g-precentral-l": {
+   "n": 5157,
+   "label": "G_precentral",
+   "file": "g-precentral-l.json.gz"
+  },
+  "g-precuneus-l": {
+   "n": 3727,
+   "label": "G_precuneus",
+   "file": "g-precuneus-l.json.gz"
+  },
+  "g-rectus-l": {
+   "n": 2554,
+   "label": "G_rectus",
+   "file": "g-rectus-l.json.gz"
+  },
+  "g-subcallosal-l": {
+   "n": 410,
+   "label": "G_subcallosal",
+   "file": "g-subcallosal-l.json.gz"
+  },
+  "g-temp-sup-g-t-transv-l": {
+   "n": 971,
+   "label": "G_temp_sup-G_T_transv",
+   "file": "g-temp-sup-g-t-transv-l.json.gz"
+  },
+  "g-temp-sup-lateral-l": {
+   "n": 4484,
+   "label": "G_temp_sup-Lateral",
+   "file": "g-temp-sup-lateral-l.json.gz"
+  },
+  "g-temp-sup-plan-polar-l": {
+   "n": 1578,
+   "label": "G_temp_sup-Plan_polar",
+   "file": "g-temp-sup-plan-polar-l.json.gz"
+  },
+  "g-temp-sup-plan-tempo-l": {
+   "n": 1484,
+   "label": "G_temp_sup-Plan_tempo",
+   "file": "g-temp-sup-plan-tempo-l.json.gz"
+  },
+  "g-temporal-inf-l": {
+   "n": 4259,
+   "label": "G_temporal_inf",
+   "file": "g-temporal-inf-l.json.gz"
+  },
+  "g-temporal-middle-l": {
+   "n": 4906,
+   "label": "G_temporal_middle",
+   "file": "g-temporal-middle-l.json.gz"
+  },
+  "lat-fis-ant-horizont-l": {
+   "n": 274,
+   "label": "Lat_Fis-ant-Horizont",
+   "file": "lat-fis-ant-horizont-l.json.gz"
+  },
+  "lat-fis-ant-vertical-l": {
+   "n": 466,
+   "label": "Lat_Fis-ant-Vertical",
+   "file": "lat-fis-ant-vertical-l.json.gz"
+  },
+  "lat-fis-post-l": {
+   "n": 1415,
+   "label": "Lat_Fis-post",
+   "file": "lat-fis-post-l.json.gz"
+  },
+  "medial-wall-l": {
+   "n": 2432,
+   "label": "Medial_wall",
+   "file": "medial-wall-l.json.gz"
+  },
+  "pole-occipital-l": {
+   "n": 2238,
+   "label": "Pole_occipital",
+   "file": "pole-occipital-l.json.gz"
+  },
+  "pole-temporal-l": {
+   "n": 4131,
+   "label": "Pole_temporal",
+   "file": "pole-temporal-l.json.gz"
+  },
+  "s-calcarine-l": {
+   "n": 2428,
+   "label": "S_calcarine",
+   "file": "s-calcarine-l.json.gz"
+  },
+  "s-central-l": {
+   "n": 3387,
+   "label": "S_central",
+   "file": "s-central-l.json.gz"
+  },
+  "s-cingul-marginalis-l": {
+   "n": 1474,
+   "label": "S_cingul-Marginalis",
+   "file": "s-cingul-marginalis-l.json.gz"
+  },
+  "s-circular-insula-ant-l": {
+   "n": 978,
+   "label": "S_circular_insula_ant",
+   "file": "s-circular-insula-ant-l.json.gz"
+  },
+  "s-circular-insula-inf-l": {
+   "n": 2571,
+   "label": "S_circular_insula_inf",
+   "file": "s-circular-insula-inf-l.json.gz"
+  },
+  "s-circular-insula-sup-l": {
+   "n": 2497,
+   "label": "S_circular_insula_sup",
+   "file": "s-circular-insula-sup-l.json.gz"
+  },
+  "s-collat-transv-ant-l": {
+   "n": 1088,
+   "label": "S_collat_transv_ant",
+   "file": "s-collat-transv-ant-l.json.gz"
+  },
+  "s-collat-transv-post-l": {
+   "n": 238,
+   "label": "S_collat_transv_post",
+   "file": "s-collat-transv-post-l.json.gz"
+  },
+  "s-front-inf-l": {
+   "n": 1636,
+   "label": "S_front_inf",
+   "file": "s-front-inf-l.json.gz"
+  },
+  "s-front-middle-l": {
+   "n": 1306,
+   "label": "S_front_middle",
+   "file": "s-front-middle-l.json.gz"
+  },
+  "s-front-sup-l": {
+   "n": 2620,
+   "label": "S_front_sup",
+   "file": "s-front-sup-l.json.gz"
+  },
+  "s-interm-prim-jensen-l": {
+   "n": 207,
+   "label": "S_interm_prim-Jensen",
+   "file": "s-interm-prim-jensen-l.json.gz"
+  },
+  "s-intrapariet-and-p-trans-l": {
+   "n": 2300,
+   "label": "S_intrapariet_and_P_trans",
+   "file": "s-intrapariet-and-p-trans-l.json.gz"
+  },
+  "s-oc-middle-and-lunatus-l": {
+   "n": 701,
+   "label": "S_oc_middle_and_Lunatus",
+   "file": "s-oc-middle-and-lunatus-l.json.gz"
+  },
+  "s-oc-sup-and-transversal-l": {
+   "n": 1003,
+   "label": "S_oc_sup_and_transversal",
+   "file": "s-oc-sup-and-transversal-l.json.gz"
+  },
+  "s-occipital-ant-l": {
+   "n": 491,
+   "label": "S_occipital_ant",
+   "file": "s-occipital-ant-l.json.gz"
+  },
+  "s-oc-temp-lat-l": {
+   "n": 784,
+   "label": "S_oc-temp_lat",
+   "file": "s-oc-temp-lat-l.json.gz"
+  },
+  "s-oc-temp-med-and-lingual-l": {
+   "n": 2043,
+   "label": "S_oc-temp_med_and_Lingual",
+   "file": "s-oc-temp-med-and-lingual-l.json.gz"
+  },
+  "s-orbital-lateral-l": {
+   "n": 411,
+   "label": "S_orbital_lateral",
+   "file": "s-orbital-lateral-l.json.gz"
+  },
+  "s-orbital-med-olfact-l": {
+   "n": 914,
+   "label": "S_orbital_med-olfact",
+   "file": "s-orbital-med-olfact-l.json.gz"
+  },
+  "s-orbital-h-shaped-l": {
+   "n": 1495,
+   "label": "S_orbital-H_Shaped",
+   "file": "s-orbital-h-shaped-l.json.gz"
+  },
+  "s-parieto-occipital-l": {
+   "n": 1804,
+   "label": "S_parieto_occipital",
+   "file": "s-parieto-occipital-l.json.gz"
+  },
+  "s-pericallosal-l": {
+   "n": 1643,
+   "label": "S_pericallosal",
+   "file": "s-pericallosal-l.json.gz"
+  },
+  "s-postcentral-l": {
+   "n": 2270,
+   "label": "S_postcentral",
+   "file": "s-postcentral-l.json.gz"
+  },
+  "s-precentral-inf-part-l": {
+   "n": 1491,
+   "label": "S_precentral-inf-part",
+   "file": "s-precentral-inf-part-l.json.gz"
+  },
+  "s-precentral-sup-part-l": {
+   "n": 1426,
+   "label": "S_precentral-sup-part",
+   "file": "s-precentral-sup-part-l.json.gz"
+  },
+  "s-suborbital-l": {
+   "n": 1062,
+   "label": "S_suborbital",
+   "file": "s-suborbital-l.json.gz"
+  },
+  "s-subparietal-l": {
+   "n": 1110,
+   "label": "S_subparietal",
+   "file": "s-subparietal-l.json.gz"
+  },
+  "s-temporal-inf-l": {
+   "n": 1007,
+   "label": "S_temporal_inf",
+   "file": "s-temporal-inf-l.json.gz"
+  },
+  "s-temporal-sup-l": {
+   "n": 4652,
+   "label": "S_temporal_sup",
+   "file": "s-temporal-sup-l.json.gz"
+  },
+  "s-temporal-transverse-l": {
+   "n": 409,
+   "label": "S_temporal_transverse",
+   "file": "s-temporal-transverse-l.json.gz"
+  },
+  "g-and-s-frontomargin-r": {
+   "n": 1620,
+   "label": "G_and_S_frontomargin",
+   "file": "g-and-s-frontomargin-r.json.gz"
+  },
+  "g-and-s-occipital-inf-r": {
+   "n": 1976,
+   "label": "G_and_S_occipital_inf",
+   "file": "g-and-s-occipital-inf-r.json.gz"
+  },
+  "g-and-s-paracentral-r": {
+   "n": 2263,
+   "label": "G_and_S_paracentral",
+   "file": "g-and-s-paracentral-r.json.gz"
+  },
+  "g-and-s-subcentral-r": {
+   "n": 2396,
+   "label": "G_and_S_subcentral",
+   "file": "g-and-s-subcentral-r.json.gz"
+  },
+  "g-and-s-transv-frontopol-r": {
+   "n": 2086,
+   "label": "G_and_S_transv_frontopol",
+   "file": "g-and-s-transv-frontopol-r.json.gz"
+  },
+  "g-and-s-cingul-ant-r": {
+   "n": 3809,
+   "label": "G_and_S_cingul-Ant",
+   "file": "g-and-s-cingul-ant-r.json.gz"
+  },
+  "g-and-s-cingul-mid-ant-r": {
+   "n": 2276,
+   "label": "G_and_S_cingul-Mid-Ant",
+   "file": "g-and-s-cingul-mid-ant-r.json.gz"
+  },
+  "g-and-s-cingul-mid-post-r": {
+   "n": 2309,
+   "label": "G_and_S_cingul-Mid-Post",
+   "file": "g-and-s-cingul-mid-post-r.json.gz"
+  },
+  "g-cingul-post-dorsal-r": {
+   "n": 1412,
+   "label": "G_cingul-Post-dorsal",
+   "file": "g-cingul-post-dorsal-r.json.gz"
+  },
+  "g-cingul-post-ventral-r": {
+   "n": 752,
+   "label": "G_cingul-Post-ventral",
+   "file": "g-cingul-post-ventral-r.json.gz"
+  },
+  "g-cuneus-r": {
+   "n": 1879,
+   "label": "G_cuneus",
+   "file": "g-cuneus-r.json.gz"
+  },
+  "g-front-inf-opercular-r": {
+   "n": 2471,
+   "label": "G_front_inf-Opercular",
+   "file": "g-front-inf-opercular-r.json.gz"
+  },
+  "g-front-inf-orbital-r": {
+   "n": 334,
+   "label": "G_front_inf-Orbital",
+   "file": "g-front-inf-orbital-r.json.gz"
+  },
+  "g-front-inf-triangul-r": {
+   "n": 1289,
+   "label": "G_front_inf-Triangul",
+   "file": "g-front-inf-triangul-r.json.gz"
+  },
+  "g-front-middle-r": {
+   "n": 5565,
+   "label": "G_front_middle",
+   "file": "g-front-middle-r.json.gz"
+  },
+  "g-front-sup-r": {
+   "n": 12722,
+   "label": "G_front_sup",
+   "file": "g-front-sup-r.json.gz"
+  },
+  "g-ins-lg-and-s-cent-ins-r": {
+   "n": 1343,
+   "label": "G_Ins_lg_and_S_cent_ins",
+   "file": "g-ins-lg-and-s-cent-ins-r.json.gz"
+  },
+  "g-insular-short-r": {
+   "n": 1588,
+   "label": "G_insular_short",
+   "file": "g-insular-short-r.json.gz"
+  },
+  "g-occipital-middle-r": {
+   "n": 2580,
+   "label": "G_occipital_middle",
+   "file": "g-occipital-middle-r.json.gz"
+  },
+  "g-occipital-sup-r": {
+   "n": 2053,
+   "label": "G_occipital_sup",
+   "file": "g-occipital-sup-r.json.gz"
+  },
+  "g-oc-temp-lat-fusifor-r": {
+   "n": 2637,
+   "label": "G_oc-temp_lat-fusifor",
+   "file": "g-oc-temp-lat-fusifor-r.json.gz"
+  },
+  "g-oc-temp-med-lingual-r": {
+   "n": 3645,
+   "label": "G_oc-temp_med-Lingual",
+   "file": "g-oc-temp-med-lingual-r.json.gz"
+  },
+  "g-oc-temp-med-parahip-r": {
+   "n": 3150,
+   "label": "G_oc-temp_med-Parahip",
+   "file": "g-oc-temp-med-parahip-r.json.gz"
+  },
+  "g-orbital-r": {
+   "n": 6123,
+   "label": "G_orbital",
+   "file": "g-orbital-r.json.gz"
+  },
+  "g-pariet-inf-angular-r": {
+   "n": 2883,
+   "label": "G_pariet_inf-Angular",
+   "file": "g-pariet-inf-angular-r.json.gz"
+  },
+  "g-pariet-inf-supramar-r": {
+   "n": 3913,
+   "label": "G_pariet_inf-Supramar",
+   "file": "g-pariet-inf-supramar-r.json.gz"
+  },
+  "g-parietal-sup-r": {
+   "n": 2746,
+   "label": "G_parietal_sup",
+   "file": "g-parietal-sup-r.json.gz"
+  },
+  "g-postcentral-r": {
+   "n": 2950,
+   "label": "G_postcentral",
+   "file": "g-postcentral-r.json.gz"
+  },
+  "g-precentral-r": {
+   "n": 5204,
+   "label": "G_precentral",
+   "file": "g-precentral-r.json.gz"
+  },
+  "g-precuneus-r": {
+   "n": 3630,
+   "label": "G_precuneus",
+   "file": "g-precuneus-r.json.gz"
+  },
+  "g-rectus-r": {
+   "n": 1806,
+   "label": "G_rectus",
+   "file": "g-rectus-r.json.gz"
+  },
+  "g-subcallosal-r": {
+   "n": 509,
+   "label": "G_subcallosal",
+   "file": "g-subcallosal-r.json.gz"
+  },
+  "g-temp-sup-g-t-transv-r": {
+   "n": 717,
+   "label": "G_temp_sup-G_T_transv",
+   "file": "g-temp-sup-g-t-transv-r.json.gz"
+  },
+  "g-temp-sup-lateral-r": {
+   "n": 3906,
+   "label": "G_temp_sup-Lateral",
+   "file": "g-temp-sup-lateral-r.json.gz"
+  },
+  "g-temp-sup-plan-polar-r": {
+   "n": 1463,
+   "label": "G_temp_sup-Plan_polar",
+   "file": "g-temp-sup-plan-polar-r.json.gz"
+  },
+  "g-temp-sup-plan-tempo-r": {
+   "n": 1055,
+   "label": "G_temp_sup-Plan_tempo",
+   "file": "g-temp-sup-plan-tempo-r.json.gz"
+  },
+  "g-temporal-inf-r": {
+   "n": 4344,
+   "label": "G_temporal_inf",
+   "file": "g-temporal-inf-r.json.gz"
+  },
+  "g-temporal-middle-r": {
+   "n": 5501,
+   "label": "G_temporal_middle",
+   "file": "g-temporal-middle-r.json.gz"
+  },
+  "lat-fis-ant-horizont-r": {
+   "n": 393,
+   "label": "Lat_Fis-ant-Horizont",
+   "file": "lat-fis-ant-horizont-r.json.gz"
+  },
+  "lat-fis-ant-vertical-r": {
+   "n": 280,
+   "label": "Lat_Fis-ant-Vertical",
+   "file": "lat-fis-ant-vertical-r.json.gz"
+  },
+  "lat-fis-post-r": {
+   "n": 1904,
+   "label": "Lat_Fis-post",
+   "file": "lat-fis-post-r.json.gz"
+  },
+  "medial-wall-r": {
+   "n": 2274,
+   "label": "Medial_wall",
+   "file": "medial-wall-r.json.gz"
+  },
+  "pole-occipital-r": {
+   "n": 3266,
+   "label": "Pole_occipital",
+   "file": "pole-occipital-r.json.gz"
+  },
+  "pole-temporal-r": {
+   "n": 4475,
+   "label": "Pole_temporal",
+   "file": "pole-temporal-r.json.gz"
+  },
+  "s-calcarine-r": {
+   "n": 2332,
+   "label": "S_calcarine",
+   "file": "s-calcarine-r.json.gz"
+  },
+  "s-central-r": {
+   "n": 3428,
+   "label": "S_central",
+   "file": "s-central-r.json.gz"
+  },
+  "s-cingul-marginalis-r": {
+   "n": 1750,
+   "label": "S_cingul-Marginalis",
+   "file": "s-cingul-marginalis-r.json.gz"
+  },
+  "s-circular-insula-ant-r": {
+   "n": 1011,
+   "label": "S_circular_insula_ant",
+   "file": "s-circular-insula-ant-r.json.gz"
+  },
+  "s-circular-insula-inf-r": {
+   "n": 2233,
+   "label": "S_circular_insula_inf",
+   "file": "s-circular-insula-inf-r.json.gz"
+  },
+  "s-circular-insula-sup-r": {
+   "n": 2077,
+   "label": "S_circular_insula_sup",
+   "file": "s-circular-insula-sup-r.json.gz"
+  },
+  "s-collat-transv-ant-r": {
+   "n": 930,
+   "label": "S_collat_transv_ant",
+   "file": "s-collat-transv-ant-r.json.gz"
+  },
+  "s-collat-transv-post-r": {
+   "n": 250,
+   "label": "S_collat_transv_post",
+   "file": "s-collat-transv-post-r.json.gz"
+  },
+  "s-front-inf-r": {
+   "n": 1551,
+   "label": "S_front_inf",
+   "file": "s-front-inf-r.json.gz"
+  },
+  "s-front-middle-r": {
+   "n": 1561,
+   "label": "S_front_middle",
+   "file": "s-front-middle-r.json.gz"
+  },
+  "s-front-sup-r": {
+   "n": 2055,
+   "label": "S_front_sup",
+   "file": "s-front-sup-r.json.gz"
+  },
+  "s-interm-prim-jensen-r": {
+   "n": 330,
+   "label": "S_interm_prim-Jensen",
+   "file": "s-interm-prim-jensen-r.json.gz"
+  },
+  "s-intrapariet-and-p-trans-r": {
+   "n": 1893,
+   "label": "S_intrapariet_and_P_trans",
+   "file": "s-intrapariet-and-p-trans-r.json.gz"
+  },
+  "s-oc-middle-and-lunatus-r": {
+   "n": 682,
+   "label": "S_oc_middle_and_Lunatus",
+   "file": "s-oc-middle-and-lunatus-r.json.gz"
+  },
+  "s-oc-sup-and-transversal-r": {
+   "n": 1247,
+   "label": "S_oc_sup_and_transversal",
+   "file": "s-oc-sup-and-transversal-r.json.gz"
+  },
+  "s-occipital-ant-r": {
+   "n": 342,
+   "label": "S_occipital_ant",
+   "file": "s-occipital-ant-r.json.gz"
+  },
+  "s-oc-temp-lat-r": {
+   "n": 692,
+   "label": "S_oc-temp_lat",
+   "file": "s-oc-temp-lat-r.json.gz"
+  },
+  "s-oc-temp-med-and-lingual-r": {
+   "n": 1964,
+   "label": "S_oc-temp_med_and_Lingual",
+   "file": "s-oc-temp-med-and-lingual-r.json.gz"
+  },
+  "s-orbital-lateral-r": {
+   "n": 352,
+   "label": "S_orbital_lateral",
+   "file": "s-orbital-lateral-r.json.gz"
+  },
+  "s-orbital-med-olfact-r": {
+   "n": 977,
+   "label": "S_orbital_med-olfact",
+   "file": "s-orbital-med-olfact-r.json.gz"
+  },
+  "s-orbital-h-shaped-r": {
+   "n": 1868,
+   "label": "S_orbital-H_Shaped",
+   "file": "s-orbital-h-shaped-r.json.gz"
+  },
+  "s-parieto-occipital-r": {
+   "n": 1935,
+   "label": "S_parieto_occipital",
+   "file": "s-parieto-occipital-r.json.gz"
+  },
+  "s-pericallosal-r": {
+   "n": 1752,
+   "label": "S_pericallosal",
+   "file": "s-pericallosal-r.json.gz"
+  },
+  "s-postcentral-r": {
+   "n": 1933,
+   "label": "S_postcentral",
+   "file": "s-postcentral-r.json.gz"
+  },
+  "s-precentral-inf-part-r": {
+   "n": 1485,
+   "label": "S_precentral-inf-part",
+   "file": "s-precentral-inf-part-r.json.gz"
+  },
+  "s-precentral-sup-part-r": {
+   "n": 1392,
+   "label": "S_precentral-sup-part",
+   "file": "s-precentral-sup-part-r.json.gz"
+  },
+  "s-suborbital-r": {
+   "n": 628,
+   "label": "S_suborbital",
+   "file": "s-suborbital-r.json.gz"
+  },
+  "s-subparietal-r": {
+   "n": 1190,
+   "label": "S_subparietal",
+   "file": "s-subparietal-r.json.gz"
+  },
+  "s-temporal-inf-r": {
+   "n": 774,
+   "label": "S_temporal_inf",
+   "file": "s-temporal-inf-r.json.gz"
+  },
+  "s-temporal-sup-r": {
+   "n": 6040,
+   "label": "S_temporal_sup",
+   "file": "s-temporal-sup-r.json.gz"
+  },
+  "s-temporal-transverse-r": {
+   "n": 401,
+   "label": "S_temporal_transverse",
+   "file": "s-temporal-transverse-r.json.gz"
+  },
+  "aseg-cerebral-white-matter": {
+   "n": 27507,
+   "label": " cerebral-white-matter",
+   "file": "aseg-cerebral-white-matter.json.gz"
+  },
+  "aseg-lateral-ventricle": {
+   "n": 19705,
+   "label": "lateral-ventricle",
+   "file": "aseg-lateral-ventricle.json.gz"
+  },
+  "aseg-inferior-lateral-ventricle": {
+   "n": 471,
+   "label": "inferior-lateral-ventricle",
+   "file": "aseg-inferior-lateral-ventricle.json.gz"
+  },
+  "aseg-cerebellum-white-matter": {
+   "n": 13189,
+   "label": "cerebellum-white-matter",
+   "file": "aseg-cerebellum-white-matter.json.gz"
+  },
+  "aseg-cerebellum-cortex": {
+   "n": 21554,
+   "label": "cerebellum-cortex",
+   "file": "aseg-cerebellum-cortex.json.gz"
+  },
+  "aseg-thalamus-proper": {
+   "n": 8589,
+   "label": "thalamus-proper",
+   "file": "aseg-thalamus-proper.json.gz"
+  },
+  "aseg-caudate": {
+   "n": 3852,
+   "label": "caudate",
+   "file": "aseg-caudate.json.gz"
+  },
+  "aseg-putamen": {
+   "n": 6872,
+   "label": "putamen",
+   "file": "aseg-putamen.json.gz"
+  },
+  "aseg-pallidum": {
+   "n": 1804,
+   "label": "pallidum",
+   "file": "aseg-pallidum.json.gz"
+  },
+  "aseg-third-ventricle": {
+   "n": 2228,
+   "label": "third-ventricle",
+   "file": "aseg-third-ventricle.json.gz"
+  },
+  "aseg-fourth-ventricle": {
+   "n": 2237,
+   "label": "fourth-ventricle",
+   "file": "aseg-fourth-ventricle.json.gz"
+  },
+  "aseg-brain-stem": {
+   "n": 26629,
+   "label": "brain-stem",
+   "file": "aseg-brain-stem.json.gz"
+  },
+  "aseg-hippocampus": {
+   "n": 5387,
+   "label": "hippocampus",
+   "file": "aseg-hippocampus.json.gz"
+  },
+  "aseg-amygdala": {
+   "n": 1941,
+   "label": "amygdala",
+   "file": "aseg-amygdala.json.gz"
+  },
+  "aseg-CSF": {
+   "n": 1792,
+   "label": "CSF",
+   "file": "aseg-CSF.json.gz"
+  },
+  "aseg-accumbens-area": {
+   "n": 757,
+   "label": "accumbens-area",
+   "file": "aseg-accumbens-area.json.gz"
+  },
+  "aseg-ventral-DC": {
+   "n": 5076,
+   "label": "ventral-DC",
+   "file": "aseg-ventral-DC.json.gz"
+  },
+  "aseg-amygdala-ant": {
+   "n": 27396,
+   "label": "amygdala-ant",
+   "file": "aseg-amygdala-ant.json.gz"
+  },
+  "aseg-fifth-ventricle": {
+   "n": 817,
+   "label": "fifth-ventricle",
+   "file": "aseg-fifth-ventricle.json.gz"
+  }
+ }
+}
