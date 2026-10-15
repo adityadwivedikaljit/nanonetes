@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__NAME__ · MindLink Dossier</title>
+<style>
+:root { --ink:#e8e8e2; --soft:#8b8b83; --line:rgba(255,255,255,.12); --acc:#9db9e8; }
+body { margin:0; padding:34px clamp(14px,4vw,64px); background:#0c0c0e; color:var(--ink);
+       font:15px/1.62 system-ui,-apple-system,sans-serif; max-width:1160px; margin:0 auto; }
+a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+h1 { font-size:clamp(24px,4vw,30px); margin:0 0 4px; }
+h2 { font-size:16px; margin:34px 0 10px; }
+.meta, .sub { color:var(--soft); font-size:13px; } .meta { font-family:ui-monospace,monospace; font-size:12px; }
+.strip { display:flex; flex-wrap:wrap; gap:22px; margin:14px 0 4px; }
+.strip div b { display:block; font-size:19px; }
+.strip div span { font-size:11px; color:var(--soft); text-transform:uppercase; letter-spacing:.06em; }
+section { border-top:1px solid var(--line); margin-top:26px; padding-top:12px; }
+#solidbox { width:100%; height:430px; border:1px solid var(--line); border-radius:10px; }
+.hint { color:var(--soft); font-size:11.5px; font-family:ui-monospace,monospace; }
+.chart .row { display:grid; grid-template-columns:130px 1fr 40px; gap:10px; align-items:center; padding:3px 0; }
+.chart .track { height:13px; background:rgba(255,255,255,.07); border-radius:2px; }
+.chart .fill { height:100%; background:var(--acc); border-radius:2px; }
+.chart .lbl { font-size:12.5px; text-align:right; color:var(--soft); }
+.chart .num { font-family:ui-monospace,monospace; font-size:12px; }
+.gcards { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:8px; }
+.gcard { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.gcard b { font-size:13px; display:block; } .gcard div { color:var(--soft); font-size:11.5px; margin-top:2px; }
+.pill { display:inline-block; margin:2px 3px; padding:2px 9px; border:1px solid var(--line);
+        border-radius:20px; font-size:11.5px; color:#c9c9c2; }
+.pill em { font-style:normal; color:var(--soft); }
+table { border-collapse:collapse; width:100%; font-size:12.5px; }
+td, th { border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+th { color:var(--soft); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; }
+.guide h2 { color:#c9d6ee; font-size:15px; }
+details { margin:8px 0; } summary { cursor:pointer; color:var(--acc); font-size:13px; }
+code { font-family:ui-monospace,monospace; font-size:11px; color:var(--soft); }
+.guide code { color:#c9d6ee; }
+@media (max-width:760px) { body { padding:18px 12px; } .strip { gap:12px; } .strip div b { font-size:15px; } }
+</style></head>
+<body>
+<h1>__NAME__</h1>
+<div class="meta">__LOBE__ · MNI [__MNI__] · __RID__ · Mai atlas of record</div>
+<div class="strip">
+  <div><b>__N_NS__</b><span>studies</span></div>
+  <div><b>__N_NQ__</b><span>NeuroQuery</span></div>
+  <div><b>__N_PAPERS__</b><span>papers on disk</span></div>
+  <div><b>__N_TERMS__</b><span>tagged terms</span></div>
+  <div><b>__N_LEVERS__</b><span>graded levers</span></div>
+</div>
+<div class="sub" style="margin-top:10px"><a href="index.html">← all regions</a> · <a href="/brain/?region=__RID__">open in the 3D brain</a> · <a href="/region-bars.html">the flat-100 chart</a></div>
+
+<section><h2>The solid region — a 3D space, not a surface</h2>
+<div id="solidbox"></div>
+<div class="hint">drag to rotate · scroll to zoom · march-cubes of the smoothed volumetric label, ×3 upsampled — real volume, not a 0-thickness shell</div>
+</section>
+
+<section><h2>What fires with it — the coactivation network</h2>
+<div class="chart" id="coact"></div>
+<details><summary>all co-activating regions</summary><div class="chart" id="coactall"></div></details>
+</section>
+
+<section><h2>The tagged mind-profile — behaviour · action · thought</h2>
+<div class="chart" id="domchart"></div>
+<details><summary>top decoded terms</summary><div id="terms" style="margin-top:8px"></div></details>
+</section>
+
+<section><h2>The graded levers — instruments of record</h2>
+<div id="lever-note" class="sub"></div>
+<table><tr><th>Instrument</th><th>Role</th><th>Tier</th><th>Credibility</th><th>Observed effect</th></tr>
+<tbody id="lever-rows"></tbody></table>
+<div id="exps"></div>
+</section>
+
+<section><h2>The literature — Neurosynth key studies</h2>
+<div class="sub" id="lit-count"></div>
+<table><tbody id="lit-rows"></tbody></table>
+<details><summary>more studies</summary><table><tbody id="lit-more"></tbody></table></details>
+</section>
+
+<section><h2>NeuroQuery literature</h2>
+<div class="sub" id="nq-count"></div>
+<table><tbody id="nq-rows"></tbody></table>
+</section>
+
+<section class="guide"><h2>The exploration guide</h2>
+__GUIDE__
+</section>
+
+<div class="sub" style="margin-top:30px">MindLink Dossier Explorer · built from the corpora of record · every number, study and citation traces to the dossier's own evidence files — nothing fabricated.</div>
+
+<script>
+const SOLID = __SOLID__;
+const DOMS = __DOMS__;
+const TERMS = __TERMS__;
+const COACT = __COACT__;
+const CORR = __CORR__;
+const STUDIES = __STUDIES__;
+const NQ = __NQ__;
+const EXPS = __EXPS__;
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+function bars(id, rows, valKey, lblKey) {
+  const c = document.getElementById(id);
+  const max = Math.max(...rows.map(r => r[valKey]), 1);
+  rows.forEach(r => {
+    const row = el("div", "row");
+    row.append(el("div", "lbl", String(r[lblKey]).split(" (")[0]));
+    const track = el("div", "bartrack"); const bar = el("div"); bar.className = "fill";
+    bar.style.width = Math.min(100, r[valKey] / max * 100) + "%"; track.append(bar); row.append(track);
+    row.append(el("div", "num", String(r[valKey])));
+    c.append(row);
+  });
+}
+bars("coact", COACT, "c", "n");
+bars("coactall", COACT, "c", "n");
+bars("domchart", DOMS, "n", "d");
+TERMS.forEach(t => document.getElementById("terms").append(
+  Object.assign(el("span", "pill"), { textContent: t.t + " · " + t.d })));
+CORR.forEach(c => {
+  const row = el("tr");
+  [c.i, c.r, c.t, c.cr, c.fx].forEach(v => row.append(el("td", "", v ?? "")));
+  document.getElementById("lever-rows").append(row);
+});
+document.getElementById("lever-note").textContent =
+  CORR.length + " graded instrument records touch this region.";
+STUDIES.forEach(s => {
+  const row = el("tr");
+  const td1 = el("td"); td1.append(el("b", "", s.t));
+  const d2 = el("div", "doi", s.j + " " + s.y); td1.append(d2);
+  row.append(td1); row.append(el("td", "", s.y || "")); row.append(el("td", "doi", s.d || ""));
+  document.getElementById("lit-rows").append(row);
+});
+document.getElementById("lit-count").textContent = "top " + STUDIES.length + " of the region's corpus list";
+NQ.slice(0, 60).forEach(s => {
+  const row = el("tr");
+  row.append(el("td", "", s.t || "")); row.append(el("td", "doi", "PMID " + (s.p || "")));
+  document.getElementById("nq-rows").append(row);
+});
+document.getElementById("nq-count").textContent = NQ.length + " shown";
+EXPS.forEach(e => {
+  const card = el("div", "gcard");
+  card.append(el("b", "", e.n));
+  card.append(el("div", "", e.f + " · " + e.a + " · " + e.m));
+  document.getElementById("exps").append(card);
+});
+</script>
+<script type="module">
+import * as THREE from "/vendor/three.module.js";
+import { OrbitControls } from "/vendor/OrbitControls.js";
+const box = document.getElementById("solidbox");
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, box.clientWidth / 430, 0.1, 3000);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(box.clientWidth, 430);
+box.appendChild(renderer.domElement);
+const geo = new THREE.BufferGeometry();
+geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(SOLID.pos), 3));
+geo.setIndex(SOLID.idx);
+geo.computeVertexNormals();
+const c = new THREE.Vector3();
+new THREE.Box3().setFromBufferAttribute(geo.getAttribute("position")).getCenter(c);
+geo.translate(-c.x, -c.y, -c.z);
+const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xc98a8a, roughness: 0.55, metalness: 0.05 }));
+scene.add(mesh);
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(80, 120, 60); scene.add(key);
+const fill = new THREE.DirectionalLight(0x9db9e8, 0.5); fill.position.set(-60, -40, -80); scene.add(fill);
+camera.position.set(70, 45, 85); camera.lookAt(0, 0, 0);
+const controls = new OrbitControls(camera, renderer.domElement);
+setInterval(() => { controls.update(); renderer.render(scene, camera); }, 50);
+</script>
+</body></html>
