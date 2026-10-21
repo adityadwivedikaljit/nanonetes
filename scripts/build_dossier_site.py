@@ -95,7 +95,11 @@ def region_page(reg, m, folder, pages_sorted):
             f'<div class="sub">{ev["neurosynthStudies"]:,} Neurosynth studies · {ev["neuroqueryStudies"]:,} NeuroQuery · {ev["papersOnDisk"]} papers on disk · {ev["decodedTerms"]}-term tagged profile</div>',
             '<div class="sub" style="margin-top:6px">',
             f'<a href="index.html">← all regions</a> · <a href="../../brain/?region={rid}">open in the 3D brain</a> · '
-            f'<a href="../../region-bars.html">the harvest chart</a> · <a href="http://127.0.0.1:8894/">papers dashboard</a></div>']
+            f'<a href="../../region-bars.html">the harvest chart</a> · <a href="http://127.0.0.1:8894/">papers dashboard</a></div>',
+            f'<section><h2>In the volumetric brain</h2>'
+            f'<iframe src="../../region-context.html?region={rid}" loading="lazy" '
+            f'style="width:100%;height:430px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:#0c0c0e" '
+            f'title="volumetric context for {esc(r["name"])}"></iframe></section>']
 
     # knowledge
     k = (m.get("mindlink", {}) or {}).get("knowledge")

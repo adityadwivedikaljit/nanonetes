@@ -1,0 +1,869 @@
+{
+ "generated": "region_label_map.py \u2014 Mai\u2192volumetric binding (2026-10-21)",
+ "approxCount": 33,
+ "emptyCount": 15,
+ "map": {
+  "fp-m": {
+   "keys": [
+    "g-front-sup-l",
+    "g-front-sup-r"
+   ],
+   "approx": true,
+   "note": "Destrieux has no frontal-pole patch; approximated by the anterior superior frontal gyri."
+  },
+  "sfg-l": {
+   "keys": [
+    "g-front-sup-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "mfg-l": {
+   "keys": [
+    "g-front-middle-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifgop-l": {
+   "keys": [
+    "g-front-inf-opercular-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifgtr-l": {
+   "keys": [
+    "g-front-inf-triangul-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifgor-l": {
+   "keys": [
+    "g-front-inf-orbital-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "prg-l": {
+   "keys": [
+    "g-precentral-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "prg-r": {
+   "keys": [
+    "g-precentral-r"
+   ],
+   "approx": true,
+   "note": "Mai marks the face/tongue subregion; the solid is the whole right precentral gyrus."
+  },
+  "pcl-m": {
+   "keys": [
+    "g-and-s-paracentral-l",
+    "g-and-s-paracentral-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sma-m": {
+   "keys": [
+    "medial-wall-l",
+    "medial-wall-r"
+   ],
+   "approx": true,
+   "note": "SMA lies on the medial wall; Destrieux groups it without a dedicated patch."
+  },
+  "ofg-l": {
+   "keys": [
+    "g-orbital-l"
+   ],
+   "approx": true,
+   "note": "Orbital gyri complex reduced to the Destrieux orbital gyrus patch."
+  },
+  "sg-l": {
+   "keys": [
+    "g-rectus-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "fmg-l": {
+   "keys": [
+    "g-and-s-frontomargin-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "olfs-l": {
+   "keys": [
+    "s-orbital-med-olfact-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sfs-l": {
+   "keys": [
+    "s-front-sup-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifs-l": {
+   "keys": [
+    "s-front-inf-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ce-l": {
+   "keys": [
+    "s-central-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pog-l": {
+   "keys": [
+    "g-postcentral-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "spl-l": {
+   "keys": [
+    "g-parietal-sup-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pcun-m": {
+   "keys": [
+    "g-precuneus-l",
+    "g-precuneus-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "smg-l": {
+   "keys": [
+    "g-pariet-inf-supramar-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ang-l": {
+   "keys": [
+    "g-pariet-inf-angular-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ipocs-l": {
+   "keys": [
+    "s-postcentral-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ips-l": {
+   "keys": [
+    "s-intrapariet-and-p-trans-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pos-m": {
+   "keys": [
+    "s-parieto-occipital-l",
+    "s-parieto-occipital-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "tp-l": {
+   "keys": [
+    "pole-temporal-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "stg-l": {
+   "keys": [
+    "g-temp-sup-lateral-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sts-l": {
+   "keys": [
+    "s-temporal-sup-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "mtg-l": {
+   "keys": [
+    "g-temporal-middle-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "itg-l": {
+   "keys": [
+    "g-temporal-inf-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ttg-l": {
+   "keys": [
+    "g-temp-sup-g-t-transv-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pte-l": {
+   "keys": [
+    "g-temp-sup-plan-tempo-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ppo-l": {
+   "keys": [
+    "g-temp-sup-plan-polar-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "fug-l": {
+   "keys": [
+    "g-oc-temp-lat-fusifor-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "phg-l": {
+   "keys": [
+    "g-oc-temp-med-parahip-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ec-l": {
+   "keys": [
+    "g-oc-temp-med-parahip-l"
+   ],
+   "approx": true,
+   "note": "Entorhinal cortex = anterior parahippocampal patch in this atlas."
+  },
+  "un-l": {
+   "keys": [
+    "g-oc-temp-med-parahip-l"
+   ],
+   "approx": true,
+   "note": "Uncus is the anteromedial hook of the parahippocampal gyrus; shown as that patch."
+  },
+  "its-l": {
+   "keys": [
+    "s-temporal-inf-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cos-l": {
+   "keys": [
+    "s-collat-transv-ant-l",
+    "s-collat-transv-post-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "rhs-l": {
+   "keys": [
+    "s-collat-transv-ant-l"
+   ],
+   "approx": true,
+   "note": "Rhinal sulcus \u2248 the anterior end of the collateral sulcus in Destrieux."
+  },
+  "ocp-m": {
+   "keys": [
+    "pole-occipital-l",
+    "pole-occipital-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cun-m": {
+   "keys": [
+    "g-cuneus-l",
+    "g-cuneus-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "lgg-m": {
+   "keys": [
+    "g-oc-temp-med-lingual-l",
+    "g-oc-temp-med-lingual-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sog-l": {
+   "keys": [
+    "g-occipital-sup-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "mog-l": {
+   "keys": [
+    "g-occipital-middle-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "iog-l": {
+   "keys": [
+    "g-and-s-occipital-inf-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cs-m": {
+   "keys": [
+    "s-calcarine-l",
+    "s-calcarine-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "tos-l": {
+   "keys": [
+    "s-oc-sup-and-transversal-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cg-m": {
+   "keys": [
+    "g-and-s-cingul-ant-l",
+    "g-and-s-cingul-ant-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cg-m-2": {
+   "keys": [
+    "g-cingul-post-dorsal-l",
+    "g-cingul-post-dorsal-r",
+    "g-cingul-post-ventral-l",
+    "g-cingul-post-ventral-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "icg-m": {
+   "keys": [
+    "g-cingul-post-ventral-l",
+    "g-cingul-post-ventral-r"
+   ],
+   "approx": true,
+   "note": "Isthmus = the most ventral posterior cingulate band in this atlas."
+  },
+  "ptg-m": {
+   "keys": [
+    "g-subcallosal-l",
+    "g-subcallosal-r"
+   ],
+   "approx": true,
+   "note": "Paraterminal gyrus \u2248 the subcallosal patch just anterior to it."
+  },
+  "scg-m": {
+   "keys": [
+    "g-subcallosal-l",
+    "g-subcallosal-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pcg-m": {
+   "keys": [
+    "g-and-s-cingul-mid-ant-l",
+    "g-and-s-cingul-mid-ant-r"
+   ],
+   "approx": true,
+   "note": "Paracingulate runs dorsal to the cingulate; shown as the mid-anterior cingulate patch."
+  },
+  "hf-l": {
+   "keys": [
+    "aseg-hippocampus-l"
+   ],
+   "approx": true,
+   "note": "The fissure hugs the hippocampus; no separate cortical patch exists \u2014 hippocampal volume shown."
+  },
+  "ins-l": {
+   "keys": [
+    "g-insular-short-l",
+    "g-ins-lg-and-s-cent-ins-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "lf-l": {
+   "keys": [
+    "lat-fis-ant-horizont-l",
+    "lat-fis-ant-vertical-l",
+    "lat-fis-post-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cis-l": {
+   "keys": [
+    "s-circular-insula-ant-l",
+    "s-circular-insula-inf-l",
+    "s-circular-insula-sup-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba4-r": {
+   "keys": [
+    "g-precentral-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba6-l": {
+   "keys": [
+    "g-precentral-l",
+    "g-front-sup-l",
+    "medial-wall-l"
+   ],
+   "approx": true,
+   "note": "BA 6 spans premotor cortex: precentral gyrus, posterior SFG and the medial wall; shown as precentral+SFG."
+  },
+  "ba8-l": {
+   "keys": [
+    "g-front-middle-l",
+    "g-precentral-l"
+   ],
+   "approx": true,
+   "note": "Frontal eye field sits at the middle-frontal/precentral junction; shown as those patches."
+  },
+  "ba9-l": {
+   "keys": [
+    "g-front-middle-l",
+    "g-front-sup-l"
+   ],
+   "approx": true,
+   "note": "DLPFC spans middle and superior frontal gyri."
+  },
+  "ba10-l": {
+   "keys": [
+    "g-front-sup-l",
+    "g-front-middle-l"
+   ],
+   "approx": true,
+   "note": "Frontopolar cortex = the anterior poles of SFG and MFG in this atlas."
+  },
+  "ba11-l": {
+   "keys": [
+    "g-orbital-l",
+    "g-front-inf-orbital-l",
+    "g-rectus-l"
+   ],
+   "approx": true,
+   "note": "Orbitofrontal BA 11 shown as the orbital complex."
+  },
+  "ba44-l": {
+   "keys": [
+    "g-front-inf-opercular-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba45-l": {
+   "keys": [
+    "g-front-inf-triangul-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba1-r": {
+   "keys": [
+    "g-postcentral-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba17-m": {
+   "keys": [
+    "s-calcarine-l",
+    "s-calcarine-r",
+    "g-cuneus-l",
+    "g-cuneus-r",
+    "g-oc-temp-med-lingual-l",
+    "g-oc-temp-med-lingual-r"
+   ],
+   "approx": true,
+   "note": "V1 banks the calcarine sulcus; shown as the calcarine patch (plus cuneus/lingual walls)."
+  },
+  "ba18-m": {
+   "keys": [
+    "g-cuneus-l",
+    "g-cuneus-r",
+    "g-oc-temp-med-lingual-l",
+    "g-oc-temp-med-lingual-r",
+    "g-occipital-middle-l",
+    "g-occipital-middle-r"
+   ],
+   "approx": true,
+   "note": "Visual association cortex spread across cuneus, lingual and middle occipital patches."
+  },
+  "ba20-l": {
+   "keys": [
+    "g-temporal-inf-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba21-l": {
+   "keys": [
+    "g-temporal-middle-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba22-l": {
+   "keys": [
+    "g-temp-sup-lateral-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba37-l": {
+   "keys": [
+    "g-oc-temp-lat-fusifor-l",
+    "g-temporal-inf-l",
+    "g-temporal-middle-l"
+   ],
+   "approx": true,
+   "note": "Occipitotemporal BA 37 spans fusiform and posterior IT/MTG."
+  },
+  "ba39-l": {
+   "keys": [
+    "g-pariet-inf-angular-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba40-l": {
+   "keys": [
+    "g-pariet-inf-supramar-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba41-l": {
+   "keys": [
+    "g-temp-sup-g-t-transv-l",
+    "g-temp-sup-plan-polar-l",
+    "g-temp-sup-plan-tempo-l"
+   ],
+   "approx": true,
+   "note": "Auditory core+belt: transverse temporal gyri plus the flanking plana."
+  },
+  "ba24-m": {
+   "keys": [
+    "g-and-s-cingul-ant-l",
+    "g-and-s-cingul-ant-r",
+    "g-and-s-cingul-mid-ant-l",
+    "g-and-s-cingul-mid-ant-r"
+   ],
+   "approx": true,
+   "note": "ACC shown as the anterior + mid-anterior cingulate patches."
+  },
+  "ba25-m": {
+   "keys": [
+    "g-subcallosal-l",
+    "g-subcallosal-r"
+   ],
+   "approx": true,
+   "note": "Subgenual cingulate \u2248 subcallosal patch."
+  },
+  "ba28-l": {
+   "keys": [
+    "g-oc-temp-med-parahip-l"
+   ],
+   "approx": true,
+   "note": "Entorhinal BA 28 = anterior parahippocampal patch."
+  },
+  "ba23-m": {
+   "keys": [
+    "g-cingul-post-dorsal-l",
+    "g-cingul-post-dorsal-r",
+    "g-cingul-post-ventral-l",
+    "g-cingul-post-ventral-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cd-l": {
+   "keys": [
+    "aseg-caudate-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pu-l": {
+   "keys": [
+    "aseg-putamen-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "egp-l": {
+   "keys": [
+    "aseg-pallidum-l"
+   ],
+   "approx": true,
+   "note": "Mai separates external/internal segments; aseg pallidum is the whole nucleus."
+  },
+  "th-l": {
+   "keys": [
+    "aseg-thalamus-proper-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "hi-l": {
+   "keys": [
+    "aseg-hippocampus-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "amg-l": {
+   "keys": [
+    "aseg-amygdala-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cl-l": {
+   "keys": [],
+   "approx": false,
+   "note": "The claustrum is a paper-thin sheet between putamen and insula \u2014 below the resolution of the volumetric atlas. Point view only."
+  },
+  "rn-l": {
+   "keys": [],
+   "approx": false,
+   "note": "Red nucleus is not segmented in the volumetric atlas. Point view only."
+  },
+  "sn-l": {
+   "keys": [],
+   "approx": false,
+   "note": "Substantia nigra is not segmented in the volumetric atlas. Point view only."
+  },
+  "dt-l": {
+   "keys": [],
+   "approx": false,
+   "note": "Dentate nucleus is inside the cerebellar white matter, below atlas resolution. Point view only."
+  },
+  "lv-l": {
+   "keys": [
+    "aseg-lateral-ventricle-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "3v-m": {
+   "keys": [
+    "aseg-third-ventricle"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "aq-m": {
+   "keys": [
+    "aseg-brain-stem"
+   ],
+   "approx": true,
+   "note": "The aqueduct runs inside the midbrain; the whole brainstem volume shown faintly."
+  },
+  "4v-m": {
+   "keys": [
+    "aseg-fourth-ventricle"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cc-m": {
+   "keys": [],
+   "approx": false,
+   "note": "The corpus callosum is not isolated from cerebral white matter in this atlas. Point view only."
+  },
+  "fx-m": {
+   "keys": [],
+   "approx": false,
+   "note": "The fornix is below volumetric atlas resolution. Point view only."
+  },
+  "mb-l": {
+   "keys": [],
+   "approx": false,
+   "note": "Mammillary body is a few voxels wide \u2014 not segmented. Point view only."
+  },
+  "ob-l": {
+   "keys": [],
+   "approx": false,
+   "note": "Olfactory bulb/tract is not part of the volumetric atlas. Point view only."
+  },
+  "och-m": {
+   "keys": [],
+   "approx": false,
+   "note": "Optic chiasm is not segmented in the volumetric atlas. Point view only."
+  },
+  "pit-m": {
+   "keys": [],
+   "approx": false,
+   "note": "Pituitary is outside the cerebrum and not segmented here. Point view only."
+  },
+  "ep-m": {
+   "keys": [],
+   "approx": false,
+   "note": "Pineal gland is not segmented in the volumetric atlas. Point view only."
+  },
+  "ch-l": {
+   "keys": [
+    "aseg-cerebellum-cortex-l"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ver-m": {
+   "keys": [
+    "aseg-cerebellum-cortex"
+   ],
+   "approx": true,
+   "note": "The vermis is the midline strip of cerebellar cortex; shown as both hemispheres' cortex."
+  },
+  "to-l": {
+   "keys": [
+    "aseg-cerebellum-cortex-l"
+   ],
+   "approx": true,
+   "note": "The tonsil is a inferior cerebellar subregion; whole left cerebellar cortex shown."
+  },
+  "mb-mes-m": {
+   "keys": [
+    "aseg-brain-stem"
+   ],
+   "approx": true,
+   "note": "Midbrain shown as the whole brainstem volume."
+  },
+  "pons-m": {
+   "keys": [
+    "aseg-brain-stem"
+   ],
+   "approx": true,
+   "note": "Pons shown as the whole brainstem volume."
+  },
+  "md-m": {
+   "keys": [
+    "aseg-brain-stem"
+   ],
+   "approx": true,
+   "note": "Medulla shown as the whole brainstem volume."
+  },
+  "sc-r": {
+   "keys": [
+    "aseg-brain-stem-r"
+   ],
+   "approx": true,
+   "note": "Superior colliculus (dorsal midbrain) not segmented; whole brainstem shown."
+  },
+  "ic-r": {
+   "keys": [
+    "aseg-brain-stem-r"
+   ],
+   "approx": true,
+   "note": "Inferior colliculus (dorsal midbrain) not segmented; whole brainstem shown."
+  },
+  "th-r": {
+   "keys": [
+    "aseg-thalamus-proper-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cd-r": {
+   "keys": [
+    "aseg-caudate-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pu-r": {
+   "keys": [
+    "aseg-putamen-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "egp-r": {
+   "keys": [
+    "aseg-pallidum-r"
+   ],
+   "approx": true,
+   "note": "Mai separates external/internal segments; aseg pallidum is the whole nucleus."
+  },
+  "hi-r": {
+   "keys": [
+    "aseg-hippocampus-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "amg-r": {
+   "keys": [
+    "aseg-amygdala-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "rn-r": {
+   "keys": [],
+   "approx": false,
+   "note": "Red nucleus is not segmented in the volumetric atlas. Point view only."
+  },
+  "sn-r": {
+   "keys": [],
+   "approx": false,
+   "note": "Substantia nigra is not segmented in the volumetric atlas. Point view only."
+  },
+  "dt-r": {
+   "keys": [],
+   "approx": false,
+   "note": "Dentate nucleus is below atlas resolution. Point view only."
+  },
+  "ins-r": {
+   "keys": [
+    "g-insular-short-r",
+    "g-ins-lg-and-s-cent-ins-r"
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cl-r": {
+   "keys": [],
+   "approx": false,
+   "note": "The claustrum is below volumetric atlas resolution. Point view only."
+  }
+ }
+}

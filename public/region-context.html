@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Region in brain — MindLink</title>
+<style>
+  body { margin:0; overflow:hidden; background:#0c0c0e; color:#e8e8e2; font:13px system-ui; }
+  #hud { position:fixed; top:14px; left:14px; z-index:10; background:rgba(12,12,14,.85);
+         padding:10px 14px; border:1px solid rgba(255,255,255,.14); border-radius:8px; max-width:70vw; }
+  #hud b { font-size:15px; } #hud div { color:#8b8b83; font-size:12px; margin-top:2px; }
+  #hud .note { color:#b9a06a; font-size:11.5px; margin-top:4px; max-width:52ch; }
+  #views { position:fixed; bottom:14px; left:14px; z-index:10; display:flex; gap:6px; flex-wrap:wrap; }
+  #views a { color:#9db9e8; font-size:11.5px; text-decoration:none; background:rgba(12,12,14,.85);
+             padding:4px 8px; border:1px solid rgba(255,255,255,.14); border-radius:6px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="hud"><b id="rname">loading…</b><div id="rmeta"></div><div class="note" id="rnote"></div></div>
+<div id="views">
+  <a data-v="lat-l">left view</a>
+  <a data-v="lat-r">right view</a>
+  <a data-v="sup">top view</a>
+  <a data-v="ant">front view</a>
+  <a data-v="34">¾ view</a>
+  <a href="index.html">← dossiers</a>
+</div>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+window.__stage = "start";
+window.__errs = [];
+window.onerror = (m) => window.__errs.push(String(m));
+
+const qs = new URLSearchParams(location.search);
+const regionId = qs.get("region") || qs.get("part");
+
+const regs = await (await fetch("/assets/brain/context/regions.json")).json();
+const binding = await (await fetch("/assets/brain/context/region_label_map.json")).json();
+const region = regs.regions.find(r => r.id === regionId);
+const map = regionId ? binding.map[regionId] : null;
+if (!region) { window.__stage = "no-such-region"; }
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0c0e);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.5, 2400);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const hullMat = new THREE.MeshStandardMaterial({ color: 0x3a4252, roughness: 0.95, metalness: 0,
+                                                 transparent: true, opacity: 0.14, depthWrite: false });
+const hotMat = new THREE.MeshStandardMaterial({ color: 0xd88a8a, roughness: 0.4, metalness: 0.05,
+                                                emissive: 0x401515, emissiveIntensity: 0.6 });
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.4); keyLight.position.set(120, 160, 200); scene.add(keyLight);
+const fill = new THREE.DirectionalLight(0x9db9e8, 0.5); fill.position.set(-150, -60, -120); scene.add(fill);
+
+async function loadBin(url, material) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  const buf = await res.arrayBuffer();
+  const nV = new Uint32Array(buf, 0, 1)[0];
+  const nT = new Uint32Array(buf, 4, 1)[0];
+  const pos = new Float32Array(buf, 8, nV * 3);
+  const idx = new Uint32Array(buf, 8 + nV * 12, nT * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo, material);
+}
+
+// glass-brain context: three hulls, centred at the origin
+window.__stage = "context";
+for (const hull of ["hull-cerebrum", "hull-cerebellum", "hull-brainstem"]) {
+  try { scene.add(await loadBin(`/assets/brain/solids/${hull}.bin`, hullMat)); }
+  catch (e) { window.__errs.push(String(e)); }
+}
+window.__stage = "context-done";
+
+// subject region — its bound volumetric keys, placed at the region's MNI point
+const mni = region ? region.mni : [0, 0, 0];
+window.__placed = { region: regionId, keys: map ? map.keys : [], mni };
+if (map && map.keys.length) {
+  window.__stage = "subject-fetch";
+  const hotGroup = new THREE.Group();
+  for (const k of map.keys) {
+    try {
+      const mesh = await loadBin(`/assets/brain/solids/${k}.bin`, hotMat);
+      mesh.position.set(...mni);
+      hotGroup.add(mesh);
+    } catch (e) { window.__errs.push(String(e)); }
+  }
+  scene.add(hotGroup);
+  window.__stage = "subject-placed";
+} else if (region) {
+  // no volumetric counterpart: an honest glowing point at its MNI
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(2.6, 24, 24),
+    new THREE.MeshBasicMaterial({ color: 0xd88a8a }));
+  dot.position.set(...mni);
+  scene.add(dot);
+  window.__stage = "point-only";
+}
+
+if (region) {
+  document.getElementById("rname").textContent = `${region.name} (${region.id})`;
+  document.getElementById("rmeta").textContent =
+    `${region.abbr} · ${region.lobe} lobe · MNI ${mni.map(v => Math.round(v)).join(", ")}`;
+  if (map) {
+    document.getElementById("rnote").textContent =
+      (map.keys.length ? (map.approx ? "Approximate volumetric match — " : "") + (map.note || "")
+                       : map.note);
+  }
+}
+
+const VIEWS = {
+  "lat-l": { az: -90, el: 5,  d: 320 },
+  "lat-r": { az: 90,  el: 5,  d: 320 },
+  "sup":   { az: -90, el: 88, d: 320 },
+  "ant":   { az: -90, el: 10, d: 320 },
+  "34":    { az: -35, el: 22, d: 300 },
+};
+function applyView(name) {
+  const v = VIEWS[name] || VIEWS["34"];
+  const az = v.az * Math.PI / 180, el = v.el * Math.PI / 180;
+  const t = new THREE.Vector3(...mni);
+  const zoom = innerHeight < 520 ? 0.72 : 1;   // embedded iframe framing
+  camera.position.set(
+    t.x + v.d * zoom * Math.cos(el) * Math.sin(az),
+    t.y + v.d * zoom * Math.sin(el),
+    t.z + v.d * zoom * Math.cos(el) * Math.cos(az));
+  camera.lookAt(t);
+}
+window.__setView = applyView;
+document.querySelectorAll("#views a[data-v]").forEach(a => {
+  a.addEventListener("click", (ev) => { ev.preventDefault(); applyView(a.dataset.v); });
+});
+applyView("34");
+
+window.__stage = "ready";
+window.__dbg = { renderer, scene, camera };
+setInterval(() => { renderer.render(scene, camera); }, 60);
+renderer.render(scene, camera);
+</script>
+</body>
+</html>
