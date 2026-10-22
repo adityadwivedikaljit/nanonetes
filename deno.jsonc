@@ -39,6 +39,8 @@
     // Webnetes: the round-trip fleet law + the component catalog laws (navbar
     // round-trip on every family aside, rotation moves only the header, no-op
     // writes zero bytes, loud catalog) — reads the real aside fleet.
+    "test-studio": "deno test --allow-read=.,.. scripts/webnetes-studio.test.ts",
+    "studio": "deno run --allow-net=127.0.0.1:8772 --allow-read=.,.. scripts/studio-server.ts",
     "test-layout": "deno test --allow-read=.,.. scripts/webnetes-layout.test.ts",
     "test-catalog": "deno test --allow-read=.,.. scripts/webnetes-catalog.test.ts",
     "test-laws": "deno test --allow-read=.,.. scripts/webnetes-laws.test.ts",

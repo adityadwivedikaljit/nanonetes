@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webnetes Studio</title>
+<style>
+@layer studio {
+  :root { color-scheme: light; --bg: #14120f; --panel: #1c1915; --ink: #ece7da; --soft: #a29b8c; --accent: #d3ac4e; --line: rgba(236,231,218,.14); --red: #c96a5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 system-ui, "Segoe UI", sans-serif; }
+  header.studio-top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  header.studio-top .brand { font-weight: 650; letter-spacing: .06em; }
+  header.studio-top .laws { margin-left: auto; font-size: 12px; color: var(--soft); }
+  header.studio-top .laws.bad { color: var(--red); }
+  main.studio { display: grid; grid-template-columns: 230px minmax(0, 1fr) 280px; height: calc(100vh - 46px); }
+  .panel { border-inline-end: 1px solid var(--line); overflow: auto; padding: 12px; }
+  .panel.right { border-inline-end: none; }
+  .panel h2 { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0 0 10px; }
+  .center { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+  iframe#preview { border: none; width: 100%; height: 100%; background: #fff; }
+  .wizard { padding: 14px; display: grid; gap: 12px; overflow: auto; }
+  .wizard .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 12.5px; }
+  .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .lib-item { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+  .lib-item:hover { border-color: var(--accent); }
+  .lib-item .kind { font-weight: 600; }
+  .lib-item .variants { color: var(--soft); font-size: 11.5px; margin-top: 2px; }
+  .prop { margin-bottom: 10px; }
+  .prop label { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+  .prop input, .prop select { width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: inherit; }
+  .prop input:focus, .prop select:focus { outline: none; border-color: var(--accent); }
+  .prop.tier-advanced > label::after { content: " · advanced"; color: var(--soft); text-transform: none; letter-spacing: 0; }
+  .prop.tier-berserk > label::after { content: " · ⚠ berserk"; color: var(--red); text-transform: none; letter-spacing: 0; font-weight: 700; }
+  .prop.law-broken > label::after { content: " · ⚠ law violation"; color: var(--red); font-weight: 700; }
+  details.tier { margin-block: 10px; }
+  details.tier summary { cursor: pointer; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  details.tier[data-broken="true"] summary { color: var(--red); }
+  button.revert { border: 1px solid var(--line); background: none; color: var(--soft); border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 11.5px; }
+  button.revert:hover { color: var(--ink); border-color: var(--accent); }
+  .tpl { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+  .tpl:hover { border-color: var(--accent); }
+  .hidden { display: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="studio-top">
+  <span class="brand">Webnetes Studio</span>
+  <span id="model-name" style="color:var(--soft);font-size:12.5px">— no model yet —</span>
+  <span class="laws" id="laws-status">laws: idle</span>
+  <button class="revert" id="revert-all" title="restore every citizen's defaults">⟲ revert all</button>
+</header>
+<main class="studio">
+  <section class="panel" id="left">
+    <h2>Wizard</h2>
+    <div class="wizard" id="wizard"></div>
+    <h2 style="margin-top:16px">Ready made</h2>
+    <div id="templates"></div>
+  </section>
+  <section class="center">
+    <div class="wizard" style="border-bottom:1px solid var(--line)" id="compose-bar">
+      <div class="chips">
+        <span class="chip" id="btn-add" title="add the selected citizen to main">+ add to main</span>
+        <span class="chip" id="btn-compose" aria-pressed="true">⟳ compose</span>
+      </div>
+    </div>
+    <iframe id="preview" title="Live preview — the real bytes"></iframe>
+  </section>
+  <section class="panel right" id="inspector">
+    <h2>Inspector</h2>
+    <div id="props"><p style="color:var(--soft)">Select a citizen from the library.</p></div>
+  </section>
+</main>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const state = {
+    citizens: [], templates: [], selectedKind: null, selectedVariant: null,
+    working: {}, // kind -> live props (the draft)
+    model: { title: "Untitled", theme: "beauty", layout: "single", slots: { main: [] } },
+    wizard: { theme: "beauty", domain: null, features: [], fork: null },
+  };
+
+  const api = {
+    citizens: () => fetch("/api/citizens").then((r) => r.json()),
+    templates: () => fetch("/api/templates").then((r) => r.json()),
+    compose: (model) => fetch("/api/compose", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(model) }).then((r) => r.json()),
+    laws: (html) => fetch("/api/laws", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ html }) }).then((r) => r.json()),
+  };
+
+  function el(tag, attrs = {}, text = "") {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    n.textContent = text;
+    return n;
+  }
+
+  // ---------- wizard: theme → domain → features → fork ----------
+  const THEMES = ["beauty", "interiors", "wellness", "coaching", "bakes", "estates", "atelier", "education", "pets"];
+  const DOMAIN_IDEAS = ["makeup studio", "interior designer", "nutritionist", "yoga coach", "home baker", "real estate", "fashion label", "tutor", "pet grooming"];
+  const FEATURES = ["booking form", "fees table", "faq", "crisis note", "testimonials"];
+
+  function renderWizard() {
+    const w = $("#wizard");
+    w.replaceChildren();
+    const mk = (title, chips, key, labels) => {
+      w.append(el("div", { class: "spec-label", style: "font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)" }, title));
+      const row = el("div", { class: "chips" });
+      for (const c of labels) {
+        const chip = el("button", { class: "chip", "aria-pressed": String(state.wizard[key] === c) }, c);
+        chip.addEventListener("click", () => { state.wizard[key] = c; if (key === "theme") state.model.theme = c; renderWizard(); scheduleCompose(); });
+        row.append(chip);
+      }
+      w.append(row);
+    };
+    mk("Theme (the palette)", null, "theme", THEMES);
+    mk("Domain (what the business does)", null, "domain", DOMAIN_IDEAS);
+    mk("Features (pre-selected where we ship them)", null, "features", FEATURES);
+    mk("The fork", null, "fork", ["ready made", "blank canvas"]);
+    $("#templates").replaceChildren();
+    if (state.wizard.fork === "ready made") {
+      for (const t of state.templates) {
+        const n = el("div", { class: "tpl" }, t.name);
+        n.addEventListener("click", () => { state.model = JSON.parse(JSON.stringify(t.model)); $("#model-name").textContent = t.name; scheduleCompose(); });
+        $("#templates").append(n);
+      }
+    }
+  }
+
+  // ---------- library ----------
+  function renderLibrary() {
+    const left = $("#left");
+    for (const n of left.querySelectorAll(".lib-item")) n.remove();
+    const q = ($("#lib-search")?.value ?? "").toLowerCase();
+    for (const c of state.citizens) {
+      if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q)) continue;
+      const n = el("div", { class: "lib-item" });
+      n.append(el("div", { class: "kind" }, c.name));
+      n.append(el("div", { class: "variants" }, c.variants.join(" · ")));
+      n.addEventListener("click", () => selectCitizen(c));
+      left.append(n);
+    }
+  }
+
+  function selectCitizen(c) {
+    state.selectedKind = c.kind;
+    state.selectedVariant = c.variants[0];
+    if (!state.working[c.kind]) state.working[c.kind] = JSON.parse(JSON.stringify(c.defaults));
+    renderInspector(c);
+  }
+
+  // ---------- inspector: the tiered, colored truth ----------
+  function renderInspector(c) {
+    const box = $("#props");
+    box.replaceChildren();
+    box.append(el("div", { style: "font-weight:650;margin-bottom:8px" }, c.name));
+    box.append(el("div", { style: "color:var(--soft);font-size:11.5px;margin-bottom:10px" }, "kind: " + c.kind));
+    const variantRow = el("div", { class: "prop tier-recommended" });
+    const vLabel = el("label", {}, "variant");
+    const vSel = el("select");
+    for (const v of c.variants) vSel.append(el("option", { value: v }, v));
+    vSel.value = state.selectedVariant ?? c.variants[0];
+    vSel.addEventListener("change", () => { state.selectedVariant = vSel.value; scheduleCompose(); });
+    variantRow.append(vLabel, vSel);
+    box.append(variantRow);
+
+    const byTier = { recommended: [], advanced: [], berserk: [] };
+    for (const p of c.propSpecs) (byTier[p.tier] ??= []).push(p);
+    const addProps = (tier, container, open) => {
+      if (byTier[tier].length === 0) return;
+      const d = el("details", { class: "tier", "data-broken": "false" });
+      if (open) d.setAttribute("open", "");
+      d.append(el("summary", {}, tier + " (" + byTier[tier].length + ")"));
+      for (const p of byTier[tier]) {
+        const row = el("div", { class: "prop tier-" + p.tier, "data-prop": p.name });
+        row.append(el("label", {}, p.label));
+        const live = state.working[c.kind] ?? {};
+        if (p.type === "enum") {
+          const sel = el("select");
+          for (const o of p.options ?? []) sel.append(el("option", { value: o }, o));
+          sel.value = String(live[p.name] ?? (p.options ?? [])[0] ?? "");
+          sel.addEventListener("change", () => { live[p.name] = sel.value; scheduleCompose(); });
+          row.append(sel);
+        } else if (p.type === "number") {
+          const inp = el("input", { type: "number" });
+          if (p.range) { inp.min = p.range[0]; inp.max = p.range[1]; }
+          inp.value = String(live[p.name] ?? (p.range ? p.range[0] : 0));
+          inp.addEventListener("change", () => {
+            const v = Number(inp.value);
+            if (p.range && (v < p.range[0] || v > p.range[1])) row.classList.add("law-broken");
+            else row.classList.remove("law-broken");
+            live[p.name] = v; scheduleCompose();
+          });
+          row.append(inp);
+        } else {
+          const inp = el("input", { type: "text" });
+          inp.value = String(live[p.name] ?? "");
+          inp.addEventListener("input", () => { live[p.name] = inp.value; scheduleCompose(); });
+          row.append(inp);
+        }
+        container.append(row);
+      }
+    };
+    addProps("recommended", box, true);
+    const adv = el("details", { class: "tier" });
+    adv.append(el("summary", {}, "advanced — open only if you need it"));
+    const advBox = el("div");
+    addProps("advanced", advBox, false);
+    adv.append(advBox);
+    box.append(adv);
+    const ber = el("details", { class: "tier" });
+    ber.append(el("summary", {}, "⚠ berserk — you can, but the studio colors it red"));
+    const berBox = el("div");
+    addProps("berserk", berBox, false);
+    ber.append(berBox);
+    box.append(ber);
+    const revert = el("button", { class: "revert" }, "⟲ revert this citizen");
+    revert.addEventListener("click", () => {
+      state.working[c.kind] = JSON.parse(JSON.stringify(c.defaults));
+      renderInspector(c); scheduleCompose();
+    });
+    box.append(revert);
+  }
+
+  // ---------- compose: the preview is the real bytes ----------
+  let timer = null;
+  function scheduleCompose() {
+    clearTimeout(timer);
+    timer = setTimeout(runCompose, 250);
+  }
+  async function runCompose() {
+    const main = [];
+    for (const kind of Object.keys(state.working)) {
+      const c = state.citizens.find((x) => x.kind === kind);
+      if (!c) continue;
+      main.push({ kind, variant: state.selectedKind === kind ? (state.selectedVariant ?? c.variants[0]) : c.variants[0], props: state.working[kind] });
+    }
+    state.model.slots = { main };
+    state.model.title = state.model.title || "Untitled";
+    const r = await api.compose(state.model);
+    if (r.html) $("#preview").srcdoc = r.html;
+    const badge = $("#laws-status");
+    badge.textContent = r.ok ? `laws: clean (${r.checks} checks)` : `laws: ${r.violations.length} violation(s)`;
+    badge.classList.toggle("bad", !r.ok);
+  }
+
+  $("#btn-compose").addEventListener("click", runCompose);
+  $("#revert-all").addEventListener("click", () => { state.working = {}; if (state.selectedKind) selectCitizen(state.citizens.find((c) => c.kind === state.selectedKind)); scheduleCompose(); });
+
+  // ---------- boot ----------
+  const search = el("input", { id: "lib-search", placeholder: "search the library…", style: "width:100%;margin-bottom:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit" });
+  search.addEventListener("input", renderLibrary);
+  $("#left").insertBefore(search, $("#templates").previousSibling ?? null);
+  Promise.all([api.citizens(), api.templates()]).then(([citizens, templates]) => {
+    state.citizens = citizens;
+    state.templates = templates;
+    renderWizard();
+    renderLibrary();
+  });
+})();
+</script>
+</body>
+</html>
