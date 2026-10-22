@@ -23,7 +23,9 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "public" / "assets" / "brain" / "voxels"
 OUT.mkdir(parents=True, exist_ok=True)
 
-FS = Path("/tmp/fsavg/fsaverage")
+FS = ROOT / "corpus" / "fsaverage" / "fsaverage"
+if not FS.exists():  # the permanent home (2026-10-22, sha256 in the .sha256 sidecar); /tmp copy as legacy fallback
+    FS = Path("/tmp/fsavg/fsaverage")
 if "--fsavg" in sys.argv:
     FS = Path(sys.argv[sys.argv.index("--fsavg") + 1])
 

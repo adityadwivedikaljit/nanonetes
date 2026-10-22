@@ -24,7 +24,9 @@ from skimage import measure
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "assets" / "brain" / "solids"
-FS = Path("/tmp/fsavg/fsaverage")
+FS = ROOT / "corpus" / "fsaverage" / "fsaverage"
+if not FS.exists():  # the permanent home (2026-10-22, sha256 in the .sha256 sidecar); /tmp copy as legacy fallback
+    FS = Path("/tmp/fsavg/fsaverage")
 
 # Canonical FreeSurferColorLUT subcortical ids (names verified against the
 # RAS-centroid audit printed by this script on every run).

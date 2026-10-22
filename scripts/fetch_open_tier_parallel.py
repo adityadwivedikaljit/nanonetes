@@ -9,6 +9,8 @@
 # and thread-safe; the dashboard counts FULL TEXTS ONLY.
 #
 # Run: corpus/.venv/bin/python scripts/fetch_open_tier_parallel.py [workers]
+import subprocess
+import sys
 import json
 import re
 import threading
@@ -218,3 +220,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # THE MIRROR-STAMP LAW (2026-10-22): a lane that adds papers without rebuilding
+    # the masters leaves the public pages lying politely. Never remove this call.
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "after_harvest.py"),
+                    "open-tier ladder"], check=False)

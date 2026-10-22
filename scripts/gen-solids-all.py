@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "assets" / "brain" / "solids"
 OUT.mkdir(parents=True, exist_ok=True)
 
-FS = Path("/tmp/fsavg/fsaverage")
+FS = ROOT / "corpus" / "fsaverage" / "fsaverage"
+if not FS.exists():  # the permanent home (2026-10-22, sha256 in the .sha256 sidecar); /tmp copy as legacy fallback
+    FS = Path("/tmp/fsavg/fsaverage")
 log = lambda *a: print(*a, flush=True)
 
 img = nib.load(FS / "mri" / "aparc.a2009s+aseg.mgz")

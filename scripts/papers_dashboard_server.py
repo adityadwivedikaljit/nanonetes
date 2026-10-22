@@ -167,6 +167,20 @@ class Handler(BaseHTTPRequestHandler):
                         rows.append({"doi": p[0], "status": p[1], "source": p[2], "file": p[3],
                                      "title": t[0] if isinstance(t, tuple) else "", "year": t[1] if isinstance(t, tuple) else ""})
             return self._send(200, json.dumps(rows).encode(), "application/json")
+        # the brain context: region solids + shell + centroids + the viewer page
+        m = re.fullmatch(r"/solids/([A-Za-z0-9_-]+)\.(bin|mesh\.json)", path)
+        if m:
+            f = REGIONS / m.group(1) / f"{m.group(1)}.{m.group(2)}"
+            if f.exists():
+                ctype = "application/octet-stream"
+                return self._send(200, f.read_bytes(), ctype)
+            return self._send(404, b"not found")
+        m = re.fullmatch(r"/context/([A-Za-z0-9_.-]+)", path)
+        if m:
+            f = ROOT / "public" / "assets" / "brain" / "context" / m.group(1)
+            if f.exists():
+                return self._send(200, f.read_bytes(), "application/json" if f.suffix == ".json" else "application/gzip")
+            return self._send(404, b"not found")
         m = re.fullmatch(r"/papers/([A-Za-z0-9]+)/([A-Za-z0-9_.-]+)", path)
         if m:
             folder, fname = m.group(1), m.group(2)

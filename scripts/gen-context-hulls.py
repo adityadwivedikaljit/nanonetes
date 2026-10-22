@@ -22,7 +22,9 @@ from skimage import measure
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "assets" / "brain" / "solids"
-FS = Path("/tmp/fsavg/fsaverage")
+FS = ROOT / "corpus" / "fsaverage" / "fsaverage"
+if not FS.exists():  # the permanent home (2026-10-22, sha256 in the .sha256 sidecar); /tmp copy as legacy fallback
+    FS = Path("/tmp/fsavg/fsaverage")
 
 img = nib.load(FS / "mri" / "aparc.a2009s+aseg.mgz")
 data = np.asanyarray(img.dataobj)

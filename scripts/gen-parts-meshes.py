@@ -119,8 +119,9 @@ def slug(s: str) -> str:
 
 # ─────────────────────────────── main ──────────────────────────────────────
 def main() -> None:
+    _perm = ROOT / "corpus" / "fsaverage" / "fsaverage"
     fsavg = Path(sys.argv[sys.argv.index("--fsavg") + 1] if "--fsavg" in sys.argv
-                 else "/tmp/fsavg/fsaverage")
+                 else (_perm if _perm.exists() else "/tmp/fsavg/fsaverage"))
     surf, label, mri = fsavg / "surf", fsavg / "label", fsavg / "mri"
     for p in (surf / "lh.white", label / "lh.aparc.a2009s.annot", mri / "aseg.mgz"):
         if not p.exists():

@@ -6,6 +6,7 @@
 # paginate, pull fullTextXML for every hit with a PMCID.
 #
 # Run: corpus/.venv/bin/python scripts/harvest_epmc_regions.py [cap]
+import subprocess
 import json
 import re
 import sys
@@ -186,3 +187,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # THE MIRROR-STAMP LAW (2026-10-22): a lane that adds papers without rebuilding
+    # the masters leaves the public pages lying politely. Never remove this call.
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "after_harvest.py"),
+                    "EPMC lane"], check=False)

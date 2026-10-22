@@ -93,6 +93,8 @@ def region_page(reg, m, folder, pages_sorted):
     page = [f"<h1>{esc(r['name'])}</h1>",
             f'<div class="meta">{esc(r["lobe"])} · MNI [{r["mni"][0]}, {r["mni"][1]}, {r["mni"][2]}] · id {rid}</div>',
             f'<div class="sub">{ev["neurosynthStudies"]:,} Neurosynth studies · {ev["neuroqueryStudies"]:,} NeuroQuery · {ev["papersOnDisk"]} papers on disk · {ev["decodedTerms"]}-term tagged profile</div>',
+            *( [f'<div class="sub" style="color:#b9a06a">The floor of one hundred is not met here — the open literature on this structure appears to end near {ev["papersOnDisk"]} texts. The floor is a floor, not a uniformity, and this page says so plainly rather than padding.</div>']
+               if ev["papersOnDisk"] < 100 else [] ),
             '<div class="sub" style="margin-top:6px">',
             f'<a href="index.html">← all regions</a> · <a href="../../brain/?region={rid}">open in the 3D brain</a> · '
             f'<a href="../../region-bars.html">the harvest chart</a> · <a href="http://127.0.0.1:8894/">papers dashboard</a></div>',

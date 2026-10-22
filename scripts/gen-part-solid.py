@@ -13,6 +13,7 @@ Usage:
 Writes: public/assets/brain/solids/<name>.glb + <name>.solid.json (metadata)
 """
 import json
+import struct
 import sys
 from pathlib import Path
 
@@ -25,7 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "assets" / "brain" / "solids"
 OUT.mkdir(parents=True, exist_ok=True)
 
-FS = Path("/tmp/fsavg/fsaverage")
+FS = ROOT / "corpus" / "fsaverage" / "fsaverage"
+if not FS.exists():  # the permanent home (2026-10-22, sha256 in the .sha256 sidecar); /tmp copy as legacy fallback
+    FS = Path("/tmp/fsavg/fsaverage")
 if "--fsavg" in sys.argv:
     FS = Path(sys.argv[sys.argv.index("--fsavg") + 1])
 
@@ -65,9 +68,11 @@ ras = ras - ras.mean(0)  # centre for the scene (the atlas fits translation itse
 log(f"marching cubes: {len(verts):,} vertices · {len(faces):,} faces")
 
 # ── write the solid mesh as plain JSON (viewer loads it directly) ──
-json.dump({"pos": ras.astype(np.float32).ravel().tolist(),
-           "idx": faces.astype(np.uint32).ravel().tolist()},
-          open(OUT / f"{name}.mesh.json", "w"))
+import array as _array
+with open(OUT / f"{name}.bin", "wb") as _f:
+    _f.write(struct.pack("<II", len(verts), len(faces)))
+    _f.write(ras.astype(np.float32).tobytes())
+    _f.write(faces.astype(np.uint32).tobytes())
 meta = {"name": name, "label": label_id, "voxels": n_raw, "solidVoxels": int(solid.sum()),
         "vertices": int(len(verts)), "faces": int(len(faces)),
         "extent_mm": [float(v) for v in (ras.max(0) - ras.min(0))]}
