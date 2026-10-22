@@ -3,130 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Geetika Srivastava — Dermatologist & Aesthetic Clinic · Delhi</title>
-<meta name="description" content="Dr. Geetika Srivastava — dermatologist and aesthetic physician in Delhi. Acne, pigmentation, hair loss, anti-ageing, laser treatments. Evidence-based care. Book on WhatsApp.">
-<meta name="theme-color" content="#F5F0F5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B3FA0'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23E8D5F0'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Dr. Geetika Srivastava — Fashion &amp; Atelier · India</title>
+<meta name="description" content="Cloth, cut, and the identity a wardrobe argues for. Dr. Geetika Srivastava — cloth, cut, and the identity a wardrobe argues for. dr. geetika srivastava — dr. geetika srivastava in india. write two lines; the reply comes from composed hands, the same day. in India. Write two lines; the reply comes from composed hands, the same day.">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1c1a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23fbfaf8' text-anchor='middle'%3EDG%3C/text%3E%3C/svg%3E">
 <style>
-@layer base {
-  :root {
-    --lav: #F5F0F5; --deep: #6B3FA0; --lav2: #D5C5E8;
-    --ink: #2A1A3A; --soft: #8A7A9A; --line: #DDD0E8;
-    color-scheme: light;
+:root{
+    color-scheme:light;
+    --paper:#fbfaf8;--ink:#1e1c1a;--soft:#6c6862;--accent:#7a3b3b;--accent-soft:rgba(122,59,59,.13);--line:rgba(30,28,26,.15);--card:#ffffff;
+    --display:Georgia, "Iowan Old Style", serif;--body:Georgia, "Iowan Old Style", serif;--label:system-ui, "Segoe UI", sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --lav: #181022; --deep: #B88FD9; --lav2: #2C2040;
-      --ink: #E4D8F0; --soft: #9A8AAD; --line: #2C2040;
-      color-scheme: dark;
-    }
+  [data-theme="dark"]{color-scheme:dark;
+    --paper:#171514;--ink:#ece8e2;--soft:#a29c93;--accent:#c07a6f;--accent-soft:rgba(192,122,111,.13);--line:rgba(236,232,226,.18);--card:#201d1b;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--lav); color: var(--ink);
-    font-family: "Fira Sans", system-ui, sans-serif;
-    font-size: 16.5px; line-height: 1.68;
-    -webkit-font-smoothing: antialiased;
-  }
-}
-@layer layout {
-  .doc-top {
-    display: flex; align-items: center; gap: 12px;
-    max-width: 920px; margin: 0 auto; padding: 20px 22px;
-  }
-  .doc-m { width: 44px; height: 44px; border-radius: 10px;
-    background: var(--deep); color: var(--lav);
-    display: grid; place-items: center;
-    font-family: Cardo, Georgia, serif; font-size: 16px; font-weight: 700; }
-  .doc-nm { font-family: Cardo, Georgia, serif; font-size: 20px; font-weight: 700; }
-  .doc-rl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
-  .doc-bk { margin-left: auto; border: 1px solid var(--deep); color: var(--deep);
-    text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 8px 18px; border-radius: 6px; }
-  .doc-bk:hover { background: var(--deep); color: var(--lav); }
-  main { max-width: 920px; margin: 0 auto; padding: 6px 22px 60px; }
-  .doc-open {
-    padding-block: 30px 26px; min-height: max(440px, calc(100svh - 130px));
-    align-content: center; display: grid; gap: 6px;
-  }
-  .doc-kick { color: var(--deep); font-size: 12.5px; letter-spacing: .2em;
-    text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
-  h1 { font-family: Cardo, Georgia, serif; font-weight: 700;
-    font-size: clamp(36px, 5.6vw, 60px); line-height: 1.08; margin-bottom: 16px; }
-  h1 em { font-style: italic; color: var(--deep); }
-  .open-lede { color: var(--soft); font-size: 18px; max-width: 50ch; }
-  .doc-cta {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
-    background: var(--deep); color: var(--lav); text-decoration: none;
-    font-weight: 600; padding: 13px 26px; border-radius: 8px;
-    transition: transform 120ms ease, filter 120ms ease;
-  }
-  .doc-cta:hover { transform: translateY(-2px); filter: brightness(1.15); }
-  section { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 40px; }
-  .sec-label { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--soft); font-weight: 600; margin-bottom: 8px; }
-  h2 { font-family: Cardo, Georgia, serif; font-weight: 700;
-    font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 20px; }
-  .treat-list { list-style: none; display: grid; gap: 12px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .treat-list li { border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
-  .treat-list b { font-size: 17px; display: block; margin-bottom: 3px; }
-  .treat-list span { color: var(--soft); font-size: 14px; }
-  .phil { color: var(--soft); max-width: 58ch; font-size: 15.5px; }
-  .phil strong { color: var(--ink); }
-  footer { border-top: 1px solid var(--line); max-width: 920px;
-    margin: 52px auto 0; padding: 20px 22px 40px; font-size: 13px; color: var(--soft); }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+    --paper:#171514;--ink:#ece8e2;--soft:#a29c93;--accent:#c07a6f;--accent-soft:rgba(192,122,111,.13);--line:rgba(236,232,226,.18);--card:#201d1b;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17.5px/1.78 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+  a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
+  a:hover{color:var(--ink)}
+  ::selection{background:var(--accent-soft)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  section{scroll-margin-top:24px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .skip-link{position:absolute;inset-inline-start:-999px}
+  .skip-link:focus{inset-inline-start:12px;inset-block-start:8px;background:var(--paper);padding:6px 10px;z-index:20}
+  .site-head{max-width:800px;margin-inline:auto;padding:24px 20px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+  .head-mark{margin:0;font-family:var(--label);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .head-nav{margin-inline-start:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .head-nav::-webkit-scrollbar{display:none}
+  .head-nav a{padding:6px 8px;font-family:var(--label);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--soft);white-space:nowrap}
+  .head-nav a:hover{color:var(--accent)}
+  .theme-toggle{display:grid;place-items:center;width:34px;height:34px;background:none;border:1px solid var(--line);border-radius:50%;color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
+  .theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+  [data-theme="dark"] .ic-sun{display:none}
+  :not([data-theme="dark"]) .ic-moon{display:none}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-sun{display:none}:root:not([data-theme="light"]) .ic-moon{display:block}}
+  .page-main{max-width:800px;margin-inline:auto;padding:0 20px}
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px)}
+  .hero-eyebrow{margin:0 0 16px;font-family:var(--label);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-bottom:14px}
+  .hero-headline{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2vw,1.35rem);color:var(--ink)}
+  .hero-lede{margin:0 0 10px;color:var(--soft);max-width:46ch}
+  .hero-place{margin:0;font-family:var(--label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .hero-plate{margin:0;position:relative}
+  .hero-plate::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent-soft);border-radius:200px 200px 4px 4px;z-index:-1}
+  .hero-plate img,.plate-arch{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;border-radius:200px 200px 4px 4px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 50px -24px rgba(0,0,0,.25);background:
+    radial-gradient(120% 86% at 50% 0%,var(--accent-soft) 0%,transparent 60%),var(--card);position:relative}
+  .hero-plate img{height:auto}
+  .plate-arch::after{content:"";position:absolute;inset:13px;border:1px solid var(--accent-soft);border-radius:200px 200px 2px 2px;pointer-events:none}
+  .plate-mono{font-family:var(--display);font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.14em;color:var(--accent);transform:translateY(8px)}
+  .band{padding:clamp(40px,6.5vh,64px) 0;border-top:1px solid var(--line)}
+  .band-title{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft)}
+  .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .proof-row strong{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.01em;min-width:3.2ch}
+  .proof-row span{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .story h3{font-family:var(--label);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+  .story h3:first-of-type{margin-top:0}
+  .story p{margin:0 0 14px}
+  .ledger{margin:22px 0 0;display:grid;gap:0}
+  .ledger dt{font-family:var(--label);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);padding-top:16px}
+  .ledger dd{margin:6px 0 0;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:16px}
+  #grid{container-type:inline-size}
+  .reel-grid{display:grid;gap:18px}
+  @container (min-width:560px){.reel-grid{grid-template-columns:repeat(2,1fr)}}
+  .reel{margin:0}
+  .reel video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px;border:1px solid var(--line);background:var(--card)}
+  .reel figcaption{margin-top:8px;font-family:var(--label);font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
+  .reel-quote{margin:22px 0 0}
+  .reel-quote blockquote{margin:0 0 6px;font-style:italic;font-size:1.05rem}
+  .reel-quote figcaption{font-family:var(--label);font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
+  .approach p{color:var(--soft);margin:0 0 12px}
+  .book-form{margin-top:24px;display:grid;gap:16px;max-width:520px}
+  .form-label{font-family:var(--label);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .form-field{width:100%;margin-top:6px;padding:10px 2px;font:inherit;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--line);transition:border-color .25s}
+  .form-field:focus{outline:none;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+  .form-error{min-height:1.2em;font-size:.85rem;color:#b0483a}
+  .form-submit{justify-self:start;margin-top:4px;padding:12px 28px;font:inherit;font-size:15px;color:var(--paper);background:var(--accent);border:1px solid var(--accent);border-radius:100px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+  .form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--accent-soft)}
+  .book-alt{color:var(--soft);font-size:.95rem}
+  .site-foot{max-width:800px;margin-inline:auto;padding:34px 20px 52px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px}
+  .foot-mark{margin:0 0 10px}
+  .foot-links{margin:0 0 8px}
+  .foot-note{margin:0;font-size:12.5px;opacity:.85}
+  @media (max-width:640px){.hero{grid-template-columns:1fr}.hero-plate{max-width:340px}}
 </style>
 </head>
-<body>
-<div class="doc-top">
-  <span class="doc-m" aria-hidden="true">G</span>
-  <span>
-    <span class="doc-nm">Dr. Geetika Srivastava</span><br>
-    <span class="doc-rl">Dermatologist & Aesthetic Physician · Delhi</span>
-  </span>
-  <a class="doc-bk" href="https://wa.me/918998471164?text=Hi%20Doctor!%20I%27d%20like%20to%20book%20a%20consultation.">Book</a>
-</div>
+<body data-domain="atelier">
 
-<main>
-  <section class="doc-open" aria-labelledby="open-h">
-    <p class="doc-kick">Dermatology · Aesthetic Medicine · Delhi</p>
-    <h1 id="open-h">Your skin, <em>understood.</em></h1>
-    <p class="open-lede">Acne, pigmentation, hair loss, anti-ageing — treated with
-    evidence-based protocols, not fads. Consultations that explain, treatments
-    that work.</p>
-    <a class="doc-cta" href="https://wa.me/918998471164?text=Hi%20Doctor!%20I%27d%20like%20to%20book%20a%20consultation.">Book a consultation</a>
+<a class="skip-link" href="#hero">Skip to content</a>
+
+<header class="site-head">
+  <p class="head-mark">Dr. Geetika Srivastava</p>
+  <nav class="head-nav" aria-label="Sections">
+    <a href="#story">The making</a>
+    <a href="#services">The wardrobe</a>
+    <a href="#approach">How we work</a>
+    <a href="#contact">Visit the atelier</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main class="page-main">
+
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Cloth, cut, and the identity a wardrobe argues for. Dr. Geetika Srivastava — dr. geetika srivastava in India. Write two lines; the reply comes from composed hands, the same day.</p>
+      <h1 id="hero-h">Dr. Geetika Srivastava</h1>
+      <p class="hero-headline">Cloth, cut, and the identity a wardrobe argues for.</p>
+      <p class="hero-lede">Dr. Geetika Srivastava — cloth, cut, and the identity a wardrobe argues for. dr. geetika srivastava — dr. geetika srivastava in india. write two lines; the reply comes from composed hands, the same day. in India. Write two lines; the reply comes from composed hands, the same day.</p>
+      <p class="hero-place">India</p>
+    </div>
+    <figure class="hero-plate">
+      <div class="plate-arch"><span class="plate-mono">DG</span></div>
+    </figure>
   </section>
 
-  <section aria-labelledby="treat-h">
-    <p class="sec-label">Treatments</p>
-    <h2 id="treat-h">Clinical dermatology &amp; aesthetics</h2>
-    <ul class="treat-list">
-      <li><b>Acne &amp; scarring</b><span>Medical protocols for active acne and post-acne marks.</span></li>
-      <li><b>Hair loss</b><span>PRP therapy, medical management and transplant counselling.</span></li>
-      <li><b>Pigmentation</b><span>Melasma, dark spots and uneven tone — peels and laser therapy.</span></li>
-      <li><b>Anti-ageing</b><span>Botox, fillers and skin rejuvenation with natural results.</span></li>
-      <li><b>Laser treatments</b><span>Hair reduction, resurfacing and vascular therapy.</span></li>
-      <li><b>Eczema &amp; psoriasis</b><span>Chronic condition management with long-term plans.</span></li>
-    </ul>
+  <section class="band story" id="story" aria-labelledby="story-h">
+    <h2 id="story-h" class="band-title">The making</h2>
+    <p>Cloth chosen with you, not for you. The pattern is kept on file.</p>
+    <p>Two fittings minimum — nothing ships half-fitted.</p>
+    <h3>The fit</h3>
+    <p>Cut for the body you have and the life you lead.</p>
+    <p>Pressed, packed, and finished by hand.</p>
+    <h3>After</h3>
+    <p>Alterations honest enough to sometimes say 'don't'.</p>
+    <p>The wardrobe edit is where most clients stay.</p>
   </section>
 
-  <section aria-labelledby="phil-h">
-    <p class="sec-label">The approach</p>
-    <h2 id="phil-h">Evidence, not trends</h2>
-    <p class="phil">Dermatology moves fast, and not every trend deserves your skin.
-    Every treatment recommended is backed by published research. If a procedure
-    doesn't have evidence, you won't hear about it here. Consultations are thorough —
-    history, examination, diagnosis, then treatment.</p>
+  <section class="band services" id="services" aria-labelledby="services-h">
+    <h2 id="services-h" class="band-title">The wardrobe</h2>
+    <dl class="ledger">
+      <dt>Made to measure</dt>
+      <dd>Two fittings, one pattern kept on file forever.</dd>
+      <dt>Occasion wear</dt>
+      <dd>The outfit planned around the event, not the rack.</dd>
+      <dt>Everyday edits</dt>
+      <dd>A wardrobe rebuilt around what you actually wear.</dd>
+      <dt>Alterations</dt>
+      <dd>Honest advice on what's worth changing — and what isn't.</dd>
+      <dt>Gifting</dt>
+      <dd>Cloth and cut chosen with the giver, boxed with the label.</dd>
+    </dl>
   </section>
+
+  <section class="band approach" id="approach" aria-labelledby="approach-h">
+    <h2 id="approach-h" class="band-title">How we work</h2>
+    <p>Composed and editorial. Speak in cloth, cut, and occasion. One sentence per look; let the grid do the shouting.</p>
+    <p>Gallery white with an oxblood stroke — lookbook typography, the collection as chapters, the feed as the lookbook itself.</p>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h" class="band-title">Visit the atelier</h2>
+    <p>Write your name and what you need. The message opens WhatsApp already composed — the reply comes from Dr. personally.</p>
+    <form class="book-form" id="book-form" novalidate>
+      <label class="form-label" for="book-name">Your name</label>
+      <input class="form-field" id="book-name" name="name" type="text" autocomplete="name" aria-describedby="book-error" required>
+      <label class="form-label" for="book-need">What do you need</label>
+      <input class="form-field" id="book-need" name="need" type="text" aria-describedby="book-error" required placeholder="an occasion, a size, a fit…">
+      <label class="form-label" for="book-when">When</label>
+      <input class="form-field" id="book-when" name="when" type="text" placeholder="dates, timings&hellip;">
+      <output class="form-error" id="book-error" role="alert"></output>
+      <button class="form-submit" type="submit">Visit the atelier</button>
+    </form>
+    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/918998471164">WhatsApp Dr. Geetika Srivastava</a>.</p>
+  </section>
+
 </main>
 
-<footer>
-    <p>© 2026 · dr-geetika-srivastava.nanonetes.com</p>
+<footer class="site-foot">
+  <p class="foot-mark">Dr. Geetika Srivastava &middot; Cloth, cut, and the identity a wardrobe argues for. Dr. Geetika Srivastava — dr. geetika srivastava in India. Write two lines; the reply comes from composed hands, the same day. &middot; India</p>
+  <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/918998471164">+91 89984 71164</a></p>
 </footer>
+
+<script>
+(function () {
+  var k = "Dr. Geetika Srivastava-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+  var btn = document.getElementById("theme-toggle");
+  btn && btn.addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem(k, next); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var PHONE = "918998471164";
+  var form = document.getElementById("book-form");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = (form.elements.name.value || "").trim();
+    var need = (form.elements.need.value || "").trim();
+    var when = (form.elements.when.value || "").trim();
+    var err = document.getElementById("book-error");
+    if (!name || !need) { err.textContent = "Two things, please — your name and what you need."; return; }
+    err.textContent = "";
+    var msg = "Hi Dr. Geetika Srivastava — I'm " + name + ". " + need + (when ? " (" + when + ")" : "");
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+})();
+</script>
 </body>
 </html>

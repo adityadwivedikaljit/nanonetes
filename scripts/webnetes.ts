@@ -20,6 +20,7 @@ import {
   extractStorefront,
   applyStorefront,
   WebnetesError,
+  reidentifyPremium,
 } from "../shared/webnetes.ts";
 
 const ROOT = join(import.meta.dirname!, "..");
@@ -90,7 +91,7 @@ function cliClone(args: string[]): void {
       .replace(tpl.identity.city, city),
   });
 
-  const newHtml = adapter.apply(sourceHtml, content, newSlug);
+  const newHtml = reidentifyPremium(adapter.apply(sourceHtml, content, newSlug), content);
   const dir = join(ASIDE_DIR, newSlug);
   if (existsSync(dir)) fail(`clone: aside/${newSlug}/ already exists — refusing to touch it`);
   Deno.mkdirSync(dir, { recursive: true });

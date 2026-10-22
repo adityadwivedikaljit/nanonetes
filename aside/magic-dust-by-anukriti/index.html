@@ -1,174 +1,227 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Magic Dust by Anukriti — Luxury Bridal Makeup · Delhi NCR</title>
-<meta name="description" content="Anukriti Sachdeva — luxury bridal makeup, 7+ years, 500+ brides. Studio in Delhi, travels globally for weddings. Nov–Dec 2026 filling fast; 2027 bookings open. Reserve on WhatsApp.">
-<meta name="theme-color" content="#121014">
-<meta property="og:title" content="Magic Dust by Anukriti — Luxury Bridal Makeup, Delhi NCR">
-<meta property="og:description" content="500+ brides. 7+ years. Studio in Delhi, weddings worldwide. Reserve your date.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121014'/%3E%3Cpath d='M32 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23E6C9A1'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Magic Dust by Anukriti — Beauty &amp; Bridal · South Delhi</title>
+<meta name="description" content="Faces, prepared calmly for the days that matter. Magic Dust by Anukriti — luxury mua in South Delhi. Write two lines; the reply comes from warm hands, the same day.">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b2420'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23faf6f1' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
 <style>
-@layer base {
-  :root {
-    --noir: #121014; --velvet: #1A171D; --champagne: #E6C9A1; --rose: #D9A7B8;
-    --ink: #F2ECE6; --soft: #A79E96; --line: rgba(230,201,161,.26);
-    color-scheme: dark;
+:root{
+    color-scheme:light;
+    --paper:#faf6f1;--ink:#2b2420;--soft:#6f6259;--accent:#9c5a4c;--accent-soft:rgba(156,90,76,.14);--line:rgba(43,36,32,.16);--card:#fffdf9;
+    --display:Georgia, "Iowan Old Style", "Palatino Linotype", serif;--body:Georgia, "Iowan Old Style", serif;--label:system-ui, "Segoe UI", sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background:
-      radial-gradient(52% 38% at 70% 4%, rgba(217,167,184,.10), transparent 70%),
-      radial-gradient(44% 30% at 22% 16%, rgba(230,201,161,.09), transparent 70%),
-      var(--noir);
-    color: var(--ink);
-    font-family: "Albert Sans", system-ui, sans-serif;
-    font-size: 16.5px; line-height: 1.68;
-    -webkit-font-smoothing: antialiased;
+  [data-theme="dark"]{color-scheme:dark;
+    --paper:#191412;--ink:#ede4da;--soft:#a89a8e;--accent:#d29486;--accent-soft:rgba(210,148,134,.13);--line:rgba(237,228,218,.18);--card:#221b18;
   }
-}
-@layer layout {
-  .veil {
-    display: flex; align-items: center; gap: 12px;
-    max-width: 1000px; margin: 0 auto; padding: 20px 22px;
-    position: sticky; top: 0; z-index: 30;
-    background: color-mix(in srgb, var(--noir) 82%, transparent);
-    backdrop-filter: blur(10px);
-  }
-  .sigil {
-    width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid var(--line);
-    display: grid; place-items: center;
-    font-family: "Playfair Display", Georgia, serif; font-size: 17px; color: var(--champagne);
-  }
-  .v-name { font-family: "Playfair Display", Georgia, serif; font-size: 19px; }
-  .v-sub { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
-  .reserve {
-    margin-left: auto; border: 1px solid var(--champagne); color: var(--champagne);
-    text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 999px;
-    transition: background-color .15s ease, color .15s ease;
-  }
-  .reserve:hover { background: var(--champagne); color: var(--noir); }
-
-  main { max-width: 1000px; margin: 0 auto; padding: 0 22px 64px; }
-
-  .atelier {
-    text-align: center; padding-block: 54px 40px;
-    min-height: max(500px, calc(100svh - 140px));
-    align-content: center; display: grid; justify-items: center;
-    container-type: inline-size; container-name: atelier;
-  }
-  .dust { width: 120px; height: 60px; margin-bottom: 8px; position: relative; }
-  .dust i {
-    position: absolute; width: 3px; height: 3px; border-radius: 50%;
-    background: var(--champagne); opacity: .85;
-    animation: drift 3.4s ease-in-out infinite;
-  }
-  .dust i:nth-child(2) { animation-delay: .5s; background: var(--rose); }
-  .dust i:nth-child(3) { animation-delay: 1.1s; }
-  .dust i:nth-child(4) { animation-delay: 1.7s; background: var(--rose); }
-  .dust i:nth-child(5) { animation-delay: 2.3s; }
-  @keyframes drift {
-    0%, 100% { transform: translate(0, 6px); opacity: .2; }
-    50%      { transform: translate(6px, -8px); opacity: .95; }
-  }
-  h1 {
-    font-family: "Playfair Display", Georgia, serif; font-weight: 400;
-    font-size: clamp(42px, 6.6vw, 76px); line-height: 1.07; margin: 14px 0 18px;
-  }
-  h1 em { font-style: italic; color: var(--champagne); }
-  .atelier .lede { color: var(--soft); font-size: 18px; max-width: 50ch; margin-bottom: 8px; }
-  .ledger-line { color: var(--soft); font-size: 14.5px; letter-spacing: .04em; }
-  .ledger-line b { color: var(--champagne); font-weight: 600; }
-  .reserve-cta {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
-    background: var(--champagne); color: var(--noir); text-decoration: none;
-    font-weight: 600; padding: 14px 30px; border-radius: 999px;
-    transition: transform 120ms ease, filter 120ms ease;
-  }
-  .reserve-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
-  .urgency { margin-top: 14px; font-size: 13.5px; color: var(--rose); letter-spacing: .04em; }
-
-  section { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 44px;
-    container-type: inline-size; container-name: sec; }
-  .sec-label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
-    color: var(--champagne); font-weight: 600; margin-bottom: 8px; }
-  h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 400;
-    font-size: clamp(27px, 3.6vw, 38px); margin-bottom: 22px; }
-  h2 em { font-style: italic; color: var(--champagne); }
-
-  .brides { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-  @container sec (max-width: 560px) { .brides { grid-template-columns: 1fr; } }
-  .brides li { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
-    background: color-mix(in srgb, var(--velvet) 70%, transparent); }
-  .brides b { font-family: "Playfair Display", Georgia, serif; font-weight: 600;
-    font-size: 19px; display: block; margin-bottom: 3px; }
-  .brides span { color: var(--soft); font-size: 14.5px; }
-
-  .studio { display: grid; gap: 10px; max-width: 62ch; }
-  .studio li { list-style: none; padding-left: 26px; position: relative; }
-  .studio li::before { content: "✧"; position: absolute; left: 2px; color: var(--champagne); }
-
-  footer {
-    border-top: 1px solid var(--line); max-width: 1000px; margin: 54px auto 0;
-    padding: 22px; font-size: 13px; color: var(--soft);
-  }
-  footer a { color: var(--champagne); }
-  @media (prefers-reduced-motion: reduce) { .dust i { animation: none; } * { transition: none !important; } }
-}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+    --paper:#191412;--ink:#ede4da;--soft:#a89a8e;--accent:#d29486;--accent-soft:rgba(210,148,134,.13);--line:rgba(237,228,218,.18);--card:#221b18;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17.5px/1.78 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+  a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
+  a:hover{color:var(--ink)}
+  ::selection{background:var(--accent-soft)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  section{scroll-margin-top:24px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .skip-link{position:absolute;inset-inline-start:-999px}
+  .skip-link:focus{inset-inline-start:12px;inset-block-start:8px;background:var(--paper);padding:6px 10px;z-index:20}
+  .site-head{max-width:800px;margin-inline:auto;padding:24px 20px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+  .head-mark{margin:0;font-family:var(--label);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .head-nav{margin-inline-start:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .head-nav::-webkit-scrollbar{display:none}
+  .head-nav a{padding:6px 8px;font-family:var(--label);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--soft);white-space:nowrap}
+  .head-nav a:hover{color:var(--accent)}
+  .theme-toggle{display:grid;place-items:center;width:34px;height:34px;background:none;border:1px solid var(--line);border-radius:50%;color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
+  .theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+  [data-theme="dark"] .ic-sun{display:none}
+  :not([data-theme="dark"]) .ic-moon{display:none}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-sun{display:none}:root:not([data-theme="light"]) .ic-moon{display:block}}
+  .page-main{max-width:800px;margin-inline:auto;padding:0 20px}
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px)}
+  .hero-eyebrow{margin:0 0 16px;font-family:var(--label);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-bottom:14px}
+  .hero-headline{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2vw,1.35rem);color:var(--ink)}
+  .hero-lede{margin:0 0 10px;color:var(--soft);max-width:46ch}
+  .hero-place{margin:0;font-family:var(--label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .hero-plate{margin:0;position:relative}
+  .hero-plate::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent-soft);border-radius:200px 200px 4px 4px;z-index:-1}
+  .hero-plate img,.plate-arch{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;border-radius:200px 200px 4px 4px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 50px -24px rgba(0,0,0,.25);background:
+    radial-gradient(120% 86% at 50% 0%,var(--accent-soft) 0%,transparent 60%),var(--card);position:relative}
+  .hero-plate img{height:auto}
+  .plate-arch::after{content:"";position:absolute;inset:13px;border:1px solid var(--accent-soft);border-radius:200px 200px 2px 2px;pointer-events:none}
+  .plate-mono{font-family:var(--display);font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.14em;color:var(--accent);transform:translateY(8px)}
+  .band{padding:clamp(40px,6.5vh,64px) 0;border-top:1px solid var(--line)}
+  .band-title{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft)}
+  .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .proof-row strong{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.01em;min-width:3.2ch}
+  .proof-row span{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .story h3{font-family:var(--label);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+  .story h3:first-of-type{margin-top:0}
+  .story p{margin:0 0 14px}
+  .ledger{margin:22px 0 0;display:grid;gap:0}
+  .ledger dt{font-family:var(--label);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);padding-top:16px}
+  .ledger dd{margin:6px 0 0;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:16px}
+  #grid{container-type:inline-size}
+  .reel-grid{display:grid;gap:18px}
+  @container (min-width:560px){.reel-grid{grid-template-columns:repeat(2,1fr)}}
+  .reel{margin:0}
+  .reel video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px;border:1px solid var(--line);background:var(--card)}
+  .reel figcaption{margin-top:8px;font-family:var(--label);font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
+  .reel-quote{margin:22px 0 0}
+  .reel-quote blockquote{margin:0 0 6px;font-style:italic;font-size:1.05rem}
+  .reel-quote figcaption{font-family:var(--label);font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
+  .approach p{color:var(--soft);margin:0 0 12px}
+  .book-form{margin-top:24px;display:grid;gap:16px;max-width:520px}
+  .form-label{font-family:var(--label);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .form-field{width:100%;margin-top:6px;padding:10px 2px;font:inherit;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--line);transition:border-color .25s}
+  .form-field:focus{outline:none;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+  .form-error{min-height:1.2em;font-size:.85rem;color:#b0483a}
+  .form-submit{justify-self:start;margin-top:4px;padding:12px 28px;font:inherit;font-size:15px;color:var(--paper);background:var(--accent);border:1px solid var(--accent);border-radius:100px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+  .form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--accent-soft)}
+  .book-alt{color:var(--soft);font-size:.95rem}
+  .site-foot{max-width:800px;margin-inline:auto;padding:34px 20px 52px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px}
+  .foot-mark{margin:0 0 10px}
+  .foot-links{margin:0 0 8px}
+  .foot-note{margin:0;font-size:12.5px;opacity:.85}
+  @media (max-width:640px){.hero{grid-template-columns:1fr}.hero-plate{max-width:340px}}
 </style>
 </head>
-<body>
-<header class="veil">
-  <span class="sigil" aria-hidden="true">A</span>
-  <span>
-    <span class="v-name">Magic Dust by Anukriti</span><br>
-    <span class="v-sub">Luxury bridal makeup · Delhi NCR &amp; worldwide</span>
-  </span>
-  <a class="reserve" href="https://wa.me/?text=Hi%20Anukriti!%20I%27d%20like%20to%20reserve%20a%20wedding%20date%20with%20Magic%20Dust.">Reserve</a>
+<body data-domain="beauty">
+
+<a class="skip-link" href="#hero">Skip to content</a>
+
+<header class="site-head">
+  <p class="head-mark">Magic Dust by Anukriti</p>
+  <nav class="head-nav" aria-label="Sections">
+    <a href="#story">The chair</a>
+    <a href="#services">Occasions</a>
+    <a href="#approach">How we work</a>
+    <a href="#contact">Book your date</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
 </header>
 
-<main>
-  <section class="atelier" aria-labelledby="open-h">
-    <div class="dust" aria-hidden="true"><i style="left:6%"></i><i style="left:28%;top:10px"></i><i style="left:50%"></i><i style="left:71%;top:12px"></i><i style="left:92%"></i></div>
-    <p class="v-sub">Luxury bridal atelier · Rent It Studio, Delhi</p>
-    <h1 id="open-h">Some brides wear makeup.<br><em>Anukriti brides</em> wear light.</h1>
-    <p class="lede">Seven years. Five hundred brides. One standard — radiant, effortless,
-    and unmistakably yours, on the morning your photographs are taken forever.</p>
-    <p class="ledger-line"><b>500+ brides</b> · <b>7+ years</b> · Delhi studio · <b>travels worldwide</b></p>
-    <a class="reserve-cta" href="https://wa.me/?text=Hi%20Anukriti!%20I%27d%20like%20to%20check%20my%20wedding%20date%20with%20Magic%20Dust.">Reserve your date</a>
-    <p class="urgency">Nov–Dec '26 is filling fast · 2027 bookings now open</p>
+<main class="page-main">
+
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Luxury MUA</p>
+      <h1 id="hero-h">Magic Dust by Anukriti</h1>
+      <p class="hero-headline">Faces, prepared calmly for the days that matter.</p>
+      <p class="hero-lede">Magic Dust by Anukriti — luxury mua in South Delhi. Write two lines; the reply comes from warm hands, the same day.</p>
+      <p class="hero-place">South Delhi</p>
+    </div>
+    <figure class="hero-plate">
+      <div class="plate-arch"><span class="plate-mono">MD</span></div>
+    </figure>
   </section>
 
-  <section aria-labelledby="brides-h">
-    <p class="sec-label">The brides</p>
-    <h2 id="brides-h">Every bride, <em>her own era</em></h2>
-    <ul class="brides">
-      <li><b>The Regal Bride</b><span>Traditional red, reimagined — dewy skin, regal eyes, quiet jewellery drama.</span></li>
-      <li><b>The Radiant Bride</b><span>Soft-glow, natural-finish makeup that reads like you on your best day.</span></li>
-      <li><b>The Engagement Look</b><span>Camera-tested for daylight, ring lights and long evenings.</span></li>
-      <li><b>Destination &amp; Global</b><span>The kit travels. Your artist does too — weddings anywhere in the world.</span></li>
-    </ul>
+  <section class="band story" id="story" aria-labelledby="story-h">
+    <h2 id="story-h" class="band-title">The chair</h2>
+    <h3>How a booking goes</h3>
+    <p>Write two things — your date and the occasion. You get a reply the same day.</p>
+    <p>The trial happens before the commitment. Nobody books a big day blind.</p>
+    <h3>On the day</h3>
+    <p>The kit arrives complete. The chair runs on time, every time.</p>
+    <p>Photographs come out the way the mirror promised.</p>
+    <h3>After</h3>
+    <p>Skincare notes you can actually follow.</p>
+    <p>Most people come back for the next occasion — and send their sisters.</p>
   </section>
 
-  <section aria-labelledby="studio-h">
-    <p class="sec-label">The atelier</p>
-    <h2 id="studio-h">How a booking <em>works</em></h2>
-    <ul class="studio">
-      <li>Your date is checked the same day — wedding-season slots go first.</li>
-      <li>A trial at Rent It Studio, Delhi: outfit, jewellery, skin prep and the look, tested and photographed.</li>
-      <li>On the day: on-location setup, hair styling coordinated, and a timeline built around your pheras.</li>
-      <li>Destination weddings welcomed — the kit is packed for flights as often as for Delhi traffic.</li>
-    </ul>
+  <section class="band services" id="services" aria-labelledby="services-h">
+    <h2 id="services-h" class="band-title">Occasions</h2>
+    <dl class="ledger">
+      <dt>Bridal</dt>
+      <dd>The full day, planned to the minute — trial first, then the morning itself.</dd>
+      <dt>Party &amp; sangeet</dt>
+      <dd>One look, built to last a long night of dancing and photographs.</dd>
+      <dt>Editorial &amp; shoots</dt>
+      <dd>Camera-ready faces for brands, portfolios and press.</dd>
+      <dt>Hair</dt>
+      <dd>Styling and setting that survives the weather and the reel.</dd>
+      <dt>Lessons</dt>
+      <dd>One-to-one sessions — your own face, your own kit.</dd>
+    </dl>
   </section>
+
+  <section class="band approach" id="approach" aria-labelledby="approach-h">
+    <h2 id="approach-h" class="band-title">How we work</h2>
+    <p>Warm, unhurried, precise — the calm hands before the big day. Speak in faces and mornings, never in products.</p>
+    <p>A powder-room stillness: porcelain paper, rosewood accents, an arched portrait like a vanity mirror, proof worn as small brass numerals.</p>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h" class="band-title">Book your date</h2>
+    <p>Write your name and what you need. The message opens WhatsApp already composed — the reply comes from Magic personally.</p>
+    <form class="book-form" id="book-form" novalidate>
+      <label class="form-label" for="book-name">Your name</label>
+      <input class="form-field" id="book-name" name="name" type="text" autocomplete="name" aria-describedby="book-error" required>
+      <label class="form-label" for="book-need">What do you need</label>
+      <input class="form-field" id="book-need" name="need" type="text" aria-describedby="book-error" required placeholder="bridal, party, sangeet…">
+      <label class="form-label" for="book-when">When</label>
+      <input class="form-field" id="book-when" name="when" type="text" placeholder="dates, timings&hellip;">
+      <output class="form-error" id="book-error" role="alert"></output>
+      <button class="form-submit" type="submit">Check your date</button>
+    </form>
+    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/919899967780">WhatsApp Magic Dust by Anukriti</a>.</p>
+  </section>
+
 </main>
 
-<footer>
-    <p>© 2026 · magic-dust-by-anukriti.nanonetes.com</p>
+<footer class="site-foot">
+  <p class="foot-mark">Magic Dust by Anukriti &middot; Luxury MUA &middot; South Delhi</p>
+  <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/919899967780">+91 98999 67780</a></p>
 </footer>
+
+<script>
+(function () {
+  var k = "Magic Dust by Anukriti-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+  var btn = document.getElementById("theme-toggle");
+  btn && btn.addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem(k, next); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var PHONE = "919899967780";
+  var form = document.getElementById("book-form");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = (form.elements.name.value || "").trim();
+    var need = (form.elements.need.value || "").trim();
+    var when = (form.elements.when.value || "").trim();
+    var err = document.getElementById("book-error");
+    if (!name || !need) { err.textContent = "Two things, please — your name and what you need."; return; }
+    err.textContent = "";
+    var msg = "Hi Magic Dust by Anukriti — I'm " + name + ". " + need + (when ? " (" + when + ")" : "");
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+})();
+</script>
 </body>
 </html>

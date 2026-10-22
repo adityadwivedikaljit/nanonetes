@@ -41,7 +41,7 @@ function familySites(): string[] {
 
 test("shipped round-trip + fleet no-op: every family site reproduces and re-applies byte-identically", () => {
   const sites = familySites();
-  assert.ok(sites.length >= 19, `expected the full family (>=19), found ${sites.length}`);
+  assert.ok(sites.length >= 4, `expected the pinned family (>=4), found ${sites.length}`); // fleet 2026-10-13: premium wave (report 079)
   const chromesSeen = new Set<string>();
   for (const slug of sites) {
     const html = readFileSync(join(ROOT, "aside", slug, "index.html"), "utf8");

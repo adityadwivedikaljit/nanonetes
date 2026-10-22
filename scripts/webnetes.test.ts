@@ -30,7 +30,7 @@ const claimed = manifest.sites
   });
 
 test("the round-trip law: apply(extract(html)) is byte-identical on every claimed aside", () => {
-  assert.ok(claimed.length >= 19, `the anushka-family adapter must claim at least the 19 uniform sites (claimed: ${claimed.length})`);
+  assert.ok(claimed.length >= 4, `the anushka-family adapter must claim its pinned structural demo sites (claimed: ${claimed.length})`); // fleet 2026-10-13: premium wave moved the uniform sites to the catalog family (report 079)
   for (const slug of claimed) {
     const html = readFileSync(join(ROOT, "aside", slug, "index.html"), "utf8");
     const adapter = discoverAdapter(html)!;

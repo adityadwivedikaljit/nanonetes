@@ -1,0 +1,608 @@
+{
+ "written": 100,
+ "withIG": 25,
+ "replaced": 100,
+ "roundTrips": 100,
+ "sites": [
+  {
+   "slug": "makeup-by-priya-sharma",
+   "domain": "beauty",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "magic-dust-by-anukriti",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "grace-by-priyanka",
+   "domain": "beauty",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "the-home-cake-studio",
+   "domain": "bakes",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "sweet-retreat-homebaker",
+   "domain": "bakes",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "anushka-s-kitchen",
+   "domain": "bakes",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "ask-your-diet",
+   "domain": "wellness",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "bombay-bake-house",
+   "domain": "bakes",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "the-yoga-soul",
+   "domain": "coaching",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "dietitian-aanchal",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "designs-by-sanvi",
+   "domain": "interiors",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "paimaish-interior",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "glitzy-makeover-neha",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-burrow-interior",
+   "domain": "interiors",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "bhavya-makeovers",
+   "domain": "beauty",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "fit-with-nikita",
+   "domain": "coaching",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "chef-aditi-bakes",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "interior-story",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "dr-megha-psych",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-sugar-palette",
+   "domain": "bakes",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "makeup-by-ritika",
+   "domain": "beauty",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "luxe-spaces-india",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "nutrition-with-neha",
+   "domain": "wellness",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "the-cake-boutique",
+   "domain": "atelier",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "soulful-yoga-with-s",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "interiors-by-akriti",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "glow-by-shweta",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "healthy-bites-noida",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-baker-s-box",
+   "domain": "bakes",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "mindful-living-s",
+   "domain": "wellness",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "studio-design-art",
+   "domain": "interiors",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "blush-blink",
+   "domain": "beauty",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "priya-rawat-fitness",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-burrow-luxury",
+   "domain": "interiors",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "dr-shilpa-gupta",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "boxfit-mayank",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "iza-setia",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "dietician-kajal",
+   "domain": "wellness",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "paimaish-ggn",
+   "domain": "interiors",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "bon-temps-salon",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "plush-grooming",
+   "domain": "pets",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "martina-wu",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "own-estate-dlf",
+   "domain": "estates",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "divneet-boutique",
+   "domain": "atelier",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "vipull-yoga",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "deluxe-pet",
+   "domain": "pets",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "nes-tutors",
+   "domain": "education",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "arpit-interior",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-health-lab",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "luxe-bridal-neha",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "gurgaon-realty-guru",
+   "domain": "estates",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-cake-studio-b",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "simi-couture",
+   "domain": "atelier",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "dr-meenu-psych",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "v-fit-training",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "designer-homez-c",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "iza-makeovers",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-sugar-palette-b",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "luxury-living-ggn",
+   "domain": "estates",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "mindful-living-south",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "soulful-yoga-b",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "interior-story-ggn",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "chef-aditi-mumbai",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "glow-by-s-noida",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "healthy-bites-del",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "arpit-designs-noida",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-health-lab-ggn",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "luxe-bridal-delhi",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-cake-box-mumbai",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "soul-yoga-s-delhi",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "interior-akriti-s",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "glow-by-shweta-n",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "healthy-noida-diet",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-sugar-art-b",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "luxe-living-gurgaon",
+   "domain": "estates",
+   "ig": true,
+   "replaced": true
+  },
+  {
+   "slug": "mindful-living-del",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "soulful-yoga-ind",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "interior-art-ggn",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "chef-mumbai-baker",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "glow-shweta-mua",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "healthy-bites-ggn",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "arpit-interior-g",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-health-lab-del",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "luxe-bridal-noida",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-cake-box-ggn",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "soul-yoga-noida",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "interior-akriti-d",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "glow-shweta-delhi",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "healthy-ggn-diet",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-sugar-art-g",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "luxe-spaces-ggn",
+   "domain": "estates",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "mindful-living-g",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "soulful-yoga-kor",
+   "domain": "coaching",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "interior-art-noida",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "chef-baker-mumbai",
+   "domain": "bakes",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "glow-shweta-noida",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "healthy-del-diet",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "arpit-interior-d",
+   "domain": "interiors",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "the-health-lab-noida",
+   "domain": "wellness",
+   "ig": false,
+   "replaced": true
+  },
+  {
+   "slug": "luxe-bridal-ggn",
+   "domain": "beauty",
+   "ig": false,
+   "replaced": true
+  }
+ ]
+}

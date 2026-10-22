@@ -28,7 +28,7 @@ function familySites(): string[] {
 
 test("the navbar round-trip law: render(extract(header)) is byte-identical on every family aside", () => {
   const sites = familySites();
-  assert.ok(sites.length >= 19, `expected the full family (>=19 sites), found ${sites.length}`);
+  assert.ok(sites.length >= 4, `expected the pinned family (>=4 sites), found ${sites.length}`); // fleet 2026-10-13: premium wave (report 079)
   for (const slug of sites) {
     const html = readFileSync(join(ROOT, "aside", slug, "index.html"), "utf8");
     const region = extractNavbarRegion(html, slug);
