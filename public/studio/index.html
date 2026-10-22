@@ -282,18 +282,9 @@
     sb.textContent = r.ok ? `saved aside/${slug}/index.html (committed)` : `save refused: ${r.error}`;
     sb.classList.toggle("bad", !r.ok);
   });
-  $("#btn-load").addEventListener("click", async () => {
+  $("#btn-load").addEventListener("click", () => {
     const slug = ($("#slug-input").value || "").trim();
-    if (!slug) return;
-    const r = await fetch("/api/site/" + slug).then((x) => x.json());
-    if (!r.ok || !r.model) { const sb = $("#laws-status"); sb.textContent = r.reason ?? "load failed"; sb.classList.add("bad"); return; }
-    state.model = r.model;
-    state.working = {};
-    state.selectedKind = null;
-    for (const sec of r.model.slots.main ?? []) state.working[sec.kind] = sec.props;
-    $("#model-name").textContent = slug;
-    $("#slug-input").value = slug;
-    scheduleCompose();
+    if (slug) void loadSlug(slug);
   });
   $("#revert-all").addEventListener("click", () => { state.working = {}; if (state.selectedKind) selectCitizen(state.citizens.find((c) => c.kind === state.selectedKind)); scheduleCompose(); });
 
@@ -301,11 +292,25 @@
   const search = el("input", { id: "lib-search", placeholder: "search the library…", style: "width:100%;margin-bottom:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit" });
   search.addEventListener("input", renderLibrary);
   $("#left").insertBefore(search, $("#templates").previousSibling ?? null);
-  Promise.all([api.citizens(), api.templates()]).then(([citizens, templates]) => {
+  async function loadSlug(slug: string): Promise<void> {
+    const r = await fetch("/api/site/" + encodeURIComponent(slug)).then((x) => x.json());
+    const sb = $("#laws-status");
+    if (!r.ok || !r.model) { sb.textContent = r.reason ?? "load failed"; sb.classList.add("bad"); return; }
+    state.model = r.model;
+    state.working = {};
+    for (const sec of r.model.slots.main ?? []) state.working[sec.kind] = sec.props;
+    $("#model-name").textContent = slug;
+    $("#slug-input").value = slug;
+    scheduleCompose();
+    sb.textContent = "loaded " + slug;
+  }
+  Promise.all([api.citizens(), api.templates()]).then(async ([citizens, templates]) => {
     state.citizens = citizens;
     state.templates = templates;
     renderWizard();
     renderLibrary();
+    const boot = new URLSearchParams(location.search).get("slug");
+    if (boot) await loadSlug(boot);
   });
 })();
 </script>

@@ -1910,6 +1910,13 @@ function buildSiteEditor(container: HTMLElement, _lead: LeadRow, slug: string): 
   const editBtn = el("button", "wnm-toggle", "Edit");
   editBtn.type = "button";
   head.appendChild(editBtn);
+  // THE STUDIO DOOR: full editing — every citizen, every tier — lives there
+  const studioLink = el("a", "wnm-studio", "Open in Studio ↗");
+  studioLink.href = "http://127.0.0.1:8772/?slug=" + encodeURIComponent(slug);
+  studioLink.target = "_blank";
+  studioLink.rel = "noopener";
+  studioLink.title = "Full editing in the Studio — every citizen, every tier";
+  head.appendChild(studioLink);
   box.appendChild(head);
 
   let originalHtml = "";
