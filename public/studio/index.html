@@ -64,6 +64,9 @@
       <div class="chips">
         <span class="chip" id="btn-add" title="add the selected citizen to main">+ add to main</span>
         <span class="chip" id="btn-compose" aria-pressed="true">⟳ compose</span>
+        <input id="slug-input" placeholder="slug…" style="background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;width:140px">
+        <span class="chip" id="btn-load">open slug</span>
+        <span class="chip" id="btn-save" style="border-color:var(--accent);color:var(--accent)">⤓ save slug</span>
       </div>
     </div>
     <iframe id="preview" title="Live preview — the real bytes"></iframe>
@@ -248,6 +251,30 @@
   }
 
   $("#btn-compose").addEventListener("click", runCompose);
+  let lastHtml = "";
+  const _origCompose = runCompose;
+  runCompose = async function () { await _origCompose(); lastHtml = $("#preview").srcdoc || ""; };
+  $("#btn-save").addEventListener("click", async () => {
+    const slug = ($("#slug-input").value || "").trim();
+    if (!slug || !lastHtml) return;
+    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, html: lastHtml }) }).then((x) => x.json());
+    const sb = $("#laws-status");
+    sb.textContent = r.ok ? `saved aside/${slug}/index.html (committed)` : `save refused: ${r.error}`;
+    sb.classList.toggle("bad", !r.ok);
+  });
+  $("#btn-load").addEventListener("click", async () => {
+    const slug = ($("#slug-input").value || "").trim();
+    if (!slug) return;
+    const r = await fetch("/api/site/" + slug).then((x) => x.json());
+    if (!r.ok || !r.model) { const sb = $("#laws-status"); sb.textContent = r.reason ?? "load failed"; sb.classList.add("bad"); return; }
+    state.model = r.model;
+    state.working = {};
+    state.selectedKind = null;
+    for (const sec of r.model.slots.main ?? []) state.working[sec.kind] = sec.props;
+    $("#model-name").textContent = slug;
+    $("#slug-input").value = slug;
+    scheduleCompose();
+  });
   $("#revert-all").addEventListener("click", () => { state.working = {}; if (state.selectedKind) selectCitizen(state.citizens.find((c) => c.kind === state.selectedKind)); scheduleCompose(); });
 
   // ---------- boot ----------

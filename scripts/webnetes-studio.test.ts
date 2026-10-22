@@ -13,6 +13,8 @@ import {
   citizenManifest,
   composeHandler,
   lawsHandler,
+  loadSite,
+  saveSite,
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
 
@@ -99,4 +101,51 @@ Deno.test("templates: nine ready-made premium models, one per world", () => {
     const r = composeHandler(x.model);
     assert(r.ok, `${x.name}: ${JSON.stringify(r.violations)}`);
   }
+});
+
+// ---------- save + load: the studio's memory ----------
+const captured: { path: string; data: string; msg: string }[] = [];
+const deps = {
+  write: (path: string, data: string) => { captured.push({ path, data, msg: "" }); },
+  commit: (msg: string) => { const last = captured[captured.length - 1]; if (last) last.msg = msg; },
+};
+
+Deno.test("save: a studio page lands at aside/<slug>/index.html with a commit", () => {
+  const html = composeHandler({
+    title: "Save me", theme: "pets", layout: "single",
+    slots: { main: [{ kind: "proof", variant: "rows", props: { heading: "Saved", stats: [{ value: "1", label: "save" }] } }] },
+  } as never).html!;
+  captured.length = 0;
+  const r = saveSite("zz-save-test", html, deps);
+  assert(r.ok, JSON.stringify(r));
+  assertEquals(captured.length, 1);
+  assert(captured[0]!.path.endsWith("aside/zz-save-test/index.html"), captured[0]!.path);
+  assert(captured[0]?.msg.includes("zz-save-test"), "commit message names the slug");
+});
+
+Deno.test("save: refuses non-studio pages (no slot markers) and illegal slugs", () => {
+  captured.length = 0;
+  const noMarkers = saveSite("some-slug", "<html><body>hand-made</body></html>", deps);
+  assert(!noMarkers.ok && (noMarkers.error ?? "").includes("studio"));
+  const badSlug = saveSite("Not A Slug", "<!--nn-slot:main--><!--/nn-slot:main-->", deps);
+  assert(!badSlug.ok && (badSlug.error ?? "").toLowerCase().includes("slug"));
+  assertEquals(captured.length, 0, "nothing written on refusal");
+});
+
+Deno.test("load: a saved studio page comes back as the model; a foreign page is named", () => {
+  const html = composeHandler({
+    title: "Load me", theme: "estates", layout: "with-left-sidebar",
+    slots: {
+      main: [{ kind: "ledger", variant: "ledger", props: { heading: "L", items: [{ name: "N", line: "E" }] } }],
+      "sidebar-left": [{ kind: "proof", variant: "rows", props: { heading: "Side", stats: [{ value: "2", label: "cols" }] } }],
+    },
+  } as never).html!;
+  const read = (_slug: string) => html;
+  const r = loadSite("any", read);
+  assert(r.ok && r.model);
+  assertEquals(r.model!.title, "Load me");
+  assertEquals(r.model!.layout, "with-left-sidebar");
+  assertEquals(r.model!.slots.main?.[0]?.kind, "ledger");
+  const foreign = loadSite("anushka-s-kitchen", (_slug) => "<html><body>old generation</body></html>");
+  assert(!foreign.ok && (foreign.reason ?? "").length > 5);
 });

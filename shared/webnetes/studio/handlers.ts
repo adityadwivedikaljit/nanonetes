@@ -8,7 +8,7 @@
  */
 import { CATALOG } from "../catalog/registry.ts";
 import type { PropSpec } from "../catalog/types.ts";
-import { composePage, type PageModel, type SlotId } from "../layout/page-model.ts";
+import { composePage, extractPage, type PageModel, type SlotId } from "../layout/page-model.ts";
 import { runAllLaws, type LawViolation } from "../laws.ts";
 
 export interface ManifestCitizen {
@@ -93,3 +93,26 @@ type CitizenProps = Record<string, unknown>;
 
 // slot id re-export for the server shell
 export const STUDIO_SLOT_IDS: readonly SlotId[] = ["header", "sidebar-left", "main", "sidebar-right", "footer"];
+
+// ---------- save + load: the studio's memory ----------
+export interface SaveDeps {
+  write: (path: string, data: string) => void;
+  commit: (msg: string) => void;
+}
+
+export function saveSite(slug: string, html: string, deps: SaveDeps): { ok: boolean; error?: string } {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { ok: false, error: `illegal slug "${slug}"` };
+  // the studio saves only what the studio composes — foreign pages are read-only
+  if (!html.includes("<!--nn-slot:")) return { ok: false, error: "refusing to save: not a studio-composed page (no slot markers)" };
+  deps.write(`aside/${slug}/index.html`, html);
+  deps.commit(`studio: ${slug} updated from the studio`);
+  return { ok: true };
+}
+
+export function loadSite(slug: string, read: (slug: string) => string): { ok: boolean; model?: PageModel; reason?: string } {
+  const html = read(slug);
+  if (!html.includes("<!--nn-slot:")) {
+    return { ok: false, reason: `"${slug}" was not built by the studio — it opens read-only until it is` };
+  }
+  return { ok: true, model: extractPage(html) };
+}
