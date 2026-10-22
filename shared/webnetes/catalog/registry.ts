@@ -1,0 +1,306 @@
+/**
+ * THE CATALOG REGISTRY — the core eight, typed and tiered.
+ *
+ * Three citizens (navbar, hero, gallery) delegate to the proven definitions
+ * in shared/components — their byte contracts are load-bearing and their
+ * tests already gate them. Five are new: proof, story, ledger, feed, contact
+ * wait — plus footer: the six bands the nine-worlds generator proved, here
+ * formalized as citizens. Every render declares container-type: inline-size
+ * (the container law, by construction) and carries data-component marks so
+ * the ground-law validator can audit the page.
+ */
+import type { CitizenDef, CitizenProps, PropSpec } from "./types.ts";
+import { navbarDefinition } from "../../components/navbar.ts";
+import { heroDefinition } from "../../components/hero.ts";
+import { galleryBandDefinition } from "../../components/gallery-band.ts";
+
+const esc = (s: string) => s.split("&").join("&"+"amp;").split("<").join("&"+"lt;").split(">").join("&"+"gt;").split('"').join("&"+"quot;");
+const unesc = (s: string) => s.split("&"+"quot;").join('"').split("&"+"lt;").join("<").split("&"+"gt;").join(">").split("&"+"amp;").join("&");
+const grp = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+/** the shared spine: every citizen's sheet opens with its container declaration */
+const spine = (kind: string, body: string): string =>
+`<style>
+.nn-${kind}{container-type:inline-size;display:block;font-family:var(--body,Georgia,serif);color:var(--ink,inherit)}
+.nn-${kind} .band-title{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-family:var(--display,Georgia,serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.12}
+.nn-${kind} .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))}
+${body}
+</style>
+<section class="nn-${kind}" data-component="${kind}">`;
+
+const foot = (kind: string) => `</section>`;
+
+const label = (t: string): string =>
+`.nn-T .spec-label{font-family:var(--label,system-ui,sans-serif);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.55))}`.replaceAll("T", t);
+
+// ---------- proof: the stat strip ----------
+const proofSpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "stats", tier: "recommended", type: "enum", label: "Stat rows", options: ["two", "three"] },
+  { name: "numeralScale", tier: "advanced", type: "number", label: "Numeral size (rem)", range: [1.6, 3.4] },
+];
+const proof: CitizenDef = {
+  kind: "proof",
+  name: "Proof strip",
+  variants: ["rows"],
+  propSpecs: proofSpecs,
+  defaults: () => ({ heading: "The practice", stats: [{ value: "8,145", label: "people follow the work" }, { value: "73", label: "reels published" }] }),
+  render: (p) => {
+    const d = p as { heading: string; stats: Array<{ value: string; label: string }>; numeralScale?: number };
+    const rows = (d.stats ?? []).map((s) =>
+      `    <p class="proof-row"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></p>`).join("\n");
+    return spine("proof", `.nn-proof .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.12));margin:0}
+.nn-proof strong{font-weight:400;font-size:clamp(1.9rem,3.6vw,${d.numeralScale ?? 2.6}rem);line-height:1;min-width:3.2ch}
+.nn-proof .proof-row span{font-family:var(--label,system-ui,sans-serif);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.55))}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n${rows}\n${foot("proof")}`;
+  },
+  extract: (html) => {
+    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const stats = [...html.matchAll(/<p class="proof-row"><strong>([^<]*)<\/strong><span>([^<]*)<\/span><\/p>/g)]
+      .map((m) => ({ value: unesc(m[1] ?? ""), label: unesc(m[2] ?? "") }));
+    return { heading, stats };
+  },
+};
+
+// ---------- story: the chapters ----------
+const storySpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "chapters", tier: "recommended", type: "longtext", label: "Chapters" },
+  { name: "chapterMarker", tier: "advanced", type: "enum", label: "Chapter marker", options: ["tick", "none"] },
+];
+const story: CitizenDef = {
+  kind: "story",
+  name: "Story chapters",
+  variants: ["chapters"],
+  propSpecs: storySpecs,
+  defaults: () => ({ heading: "How we work", chapters: [{ heading: "The making", lines: ["A measured survey first.", "Nothing is bought before the plan is agreed on paper."] }] }),
+  render: (p) => {
+    const d = p as { heading: string; chapters: Array<{ heading: string; lines: string[] }>; chapterMarker?: string };
+    const marker = d.chapterMarker === "none" ? "display:none" : `content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))`;
+    const body = (d.chapters ?? []).map((c) =>
+      `    <h3>${esc(c.heading)}</h3>\n${(c.lines ?? []).map((l) => `    <p>${esc(l)}</p>`).join("\n")}`).join("\n");
+    return spine("story", `.nn-story .band-title::after{${marker}}
+.nn-story h3{font-family:var(--label,system-ui,sans-serif);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,inherit);margin:26px 0 8px}
+.nn-story h3:first-of-type{margin-top:0}
+.nn-story p{margin:0 0 14px;line-height:1.72}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n${body}\n${foot("story")}`;
+  },
+  extract: (html) => {
+    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?:    <p>[^<]*<\/p>\n?)+)/g)].map((m) => ({
+      heading: unesc(m[1] ?? ""),
+      lines: [...(m[2] ?? "").matchAll(/<p>([^<]*)<\/p>/g)].map((x) => unesc(x[1] ?? "")),
+    }));
+    return { heading, chapters };
+  },
+};
+
+// ---------- ledger: the services ----------
+const ledgerSpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "items", tier: "recommended", type: "longtext", label: "Ledger entries" },
+  { name: "accentEdge", tier: "advanced", type: "enum", label: "Entry edge", options: ["bottom", "left"], law: "laws-over-taste" },
+];
+const ledger: CitizenDef = {
+  kind: "ledger",
+  name: "Services ledger",
+  variants: ["ledger"],
+  propSpecs: ledgerSpecs,
+  defaults: () => ({ heading: "What we take on", items: [{ name: "Full homes", line: "Concept to handover, one accountable team." }] }),
+  render: (p) => {
+    const d = p as { heading: string; items: Array<{ name: string; line: string }>; accentEdge?: string };
+    const edge = d.accentEdge === "left"
+      ? `.nn-ledger dt{border-inline-start:3px solid var(--accent,currentColor);padding-inline-start:10px}`
+      : `.nn-ledger dd{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding-bottom:16px}`;
+    const rows = (d.items ?? []).map((i) =>
+      `      <dt>${esc(i.name)}</dt>\n      <dd>${esc(i.line)}</dd>`).join("\n");
+    return spine("ledger", `.nn-ledger{margin:22px 0 0;display:grid}
+.nn-ledger dt{font-family:var(--label,system-ui,sans-serif);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,inherit);padding-top:16px}
+.nn-ledger dd{margin:6px 0 0}
+${edge}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <dl class="ledger nn-ledger">\n${rows}\n    </dl>\n${foot("ledger")}`;
+  },
+  extract: (html) => {
+    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const items = [...html.matchAll(/<dt>([^<]*)<\/dt>\n      <dd>([^<]*)<\/dd>/g)]
+      .map((m) => ({ name: unesc(m[1] ?? ""), line: unesc(m[2] ?? "") }));
+    return { heading, items };
+  },
+};
+
+// ---------- feed: the harvest band ----------
+const feedSpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "reels", tier: "recommended", type: "longtext", label: "Reel paths" },
+  { name: "quotes", tier: "recommended", type: "longtext", label: "Quotes" },
+  { name: "columns", tier: "advanced", type: "number", label: "Grid columns", range: [1, 3] },
+];
+const feed: CitizenDef = {
+  kind: "feed",
+  name: "Feed band",
+  variants: ["grid"],
+  propSpecs: feedSpecs,
+  defaults: () => ({ heading: "From the feed", reels: [], quotes: [{ text: "A caption worth reading, from the real feed.", likes: 12, when: "Jul 2026" }] }),
+  render: (p) => {
+    const d = p as { heading: string; reels?: string[]; reelLabels?: string[]; quotes?: Array<{ text: string; likes: number; when: string }>; columns?: number };
+    const vids = (d.reels ?? []).map((src, i) =>
+      `        <figure class="reel">\n          <video controls muted playsinline preload="metadata" aria-label="${esc(d.reelLabels?.[i] || `Reel ${i + 1}`)}">\n            <source src="${esc(src)}" type="video/mp4">\n          </video>\n        </figure>`).join("\n");
+    const qs = (d.quotes ?? []).map((q) =>
+      `      <figure class="reel-quote">\n        <blockquote><p>${esc(q.text)}</p></blockquote>\n        <figcaption>&#9825; ${grp(q.likes)} &middot; ${esc(q.when)}</figcaption>\n      </figure>`).join("\n");
+    return spine("feed", `.nn-feed .reel-grid{display:grid;gap:18px;grid-template-columns:repeat(${Math.min(Math.max(d.columns ?? 2, 1), 3)},1fr)}
+@container (max-width:559px){.nn-feed .reel-grid{grid-template-columns:1fr}}
+.nn-feed .reel{margin:0}
+.nn-feed video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--card,transparent)}
+.nn-feed .reel-quote{margin:22px 0 0}
+.nn-feed blockquote{margin:0 0 6px;font-style:italic}
+.nn-feed figcaption{font-family:var(--label,system-ui,sans-serif);font-size:11.5px;letter-spacing:.12em;color:var(--soft,rgba(0,0,0,.55))}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n  <div class="reel-grid">\n${vids}\n  </div>\n${qs}\n${foot("feed")}`;
+  },
+  extract: (html) => {
+    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const reels = [...html.matchAll(/<source src="([^"]+)" type="video\/mp4">/g)].map((m) => m[1] ?? "");
+    const reelLabels = [...html.matchAll(/aria-label="([^"]*)">/g)].map((m) => unesc(m[1] ?? ""));
+    const quotes = [...html.matchAll(/<blockquote><p>([\s\S]*?)<\/p><\/blockquote>\s*<figcaption>&#9825; ([\d,]+) &middot; ([^<&]+)<\/figcaption>/g)]
+      .map((m) => ({ text: unesc((m[1] ?? "").replace(/<br\s*\/?>/g, "\n")), likes: Number((m[2] ?? "0").replace(/,/g, "")), when: (m[3] ?? "").trim() }));
+    return { heading, reels, reelLabels, quotes };
+  },
+};
+
+// ---------- contact: the quiet form ----------
+const contactSpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "note", tier: "recommended", type: "longtext", label: "Intro note" },
+  { name: "cta", tier: "recommended", type: "text", label: "Button text" },
+  { name: "whatsapp", tier: "recommended", type: "text", label: "WhatsApp digits" },
+  { name: "fieldStyle", tier: "advanced", type: "enum", label: "Field style", options: ["underline", "boxed"], law: "laws-over-taste" },
+];
+const contact: CitizenDef = {
+  kind: "contact",
+  name: "Contact form",
+  variants: ["form"],
+  propSpecs: contactSpecs,
+  defaults: () => ({ heading: "Say hello", note: "Write two lines — the reply comes the same day.", cta: "Say hello", whatsapp: "919876543210" }),
+  render: (p) => {
+    const d = p as { heading: string; note: string; cta: string; whatsapp: string; fieldStyle?: string };
+    const fields = d.fieldStyle === "boxed"
+      ? `.nn-contact .form-field{border:1px solid var(--line,rgba(0,0,0,.2));border-radius:6px;padding:10px 12px}`
+      : `.nn-contact .form-field{border:none;border-bottom:1px solid var(--line,rgba(0,0,0,.2));border-radius:0;padding:10px 2px}`;
+    return spine("contact", `.nn-contact .book-form{display:grid;gap:16px;max-width:520px;margin-top:24px}
+.nn-contact .form-label{font-family:var(--label,system-ui,sans-serif);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.55))}
+.nn-contact .form-field{width:100%;margin-top:6px;font:inherit;color:inherit;background:transparent;${d.fieldStyle === "boxed" ? "" : ""}transition:border-color .25s}
+${fields}
+.nn-contact .form-field:focus{outline:none;border-color:var(--accent,currentColor);box-shadow:0 1px 0 var(--accent,currentColor)}
+.nn-contact .form-submit{justify-self:start;margin-top:4px;padding:12px 28px;font:inherit;font-size:15px;color:var(--paper,#fff);background:var(--accent,#333);border:1px solid var(--accent,currentColor);border-radius:100px;cursor:pointer}
+.nn-contact .book-alt{color:var(--soft,rgba(0,0,0,.55));font-size:.95rem}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <p>${esc(d.note)}</p>\n    <form class="book-form" novalidate>\n      <label class="form-label" for="nn-contact-name">Your name</label>\n      <input class="form-field" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>\n      <label class="form-label" for="nn-contact-need">What do you need</label>\n      <input class="form-field" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>\n      <output class="form-error" id="nn-contact-error" role="alert"></output>\n      <button class="form-submit" type="submit">${esc(d.cta)}</button>\n    </form>\n    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/${esc(d.whatsapp)}">WhatsApp us</a>.</p>\n${foot("contact")}`;
+  },
+  extract: (html) => ({
+    heading: unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? ""),
+    note: unesc(html.match(/<\/h2>\s*<p>([^<]+)<\/p>/)?.[1] ?? ""),
+    cta: unesc(html.match(/<button class="form-submit"[^>]*>([^<]+)<\/button>/)?.[1] ?? ""),
+    whatsapp: html.match(/https:\/\/wa\.me\/(\d+)/)?.[1] ?? "",
+  }),
+};
+
+// ---------- footer: the closing rule ----------
+const footerSpecs: PropSpec[] = [
+  { name: "mark", tier: "recommended", type: "text", label: "Footer mark" },
+  { name: "phone", tier: "recommended", type: "text", label: "Phone" },
+  { name: "igHandle", tier: "advanced", type: "text", label: "Instagram handle" },
+];
+const footer: CitizenDef = {
+  kind: "footer",
+  name: "Footer",
+  variants: ["closing"],
+  propSpecs: footerSpecs,
+  defaults: () => ({ mark: "The Studio · The City", phone: "+91 98765 43210", igHandle: "thestudio" }),
+  render: (p) => {
+    const d = p as { mark: string; phone: string; igHandle?: string };
+    const digits = d.phone.replace(/\D/g, "");
+    const ig = d.igHandle ? ` &middot; <a class="foot-ig" href="https://www.instagram.com/${esc(d.igHandle)}/">@${esc(d.igHandle)}</a>` : "";
+    return `<style>
+.nn-footer{container-type:inline-size;display:block;border-top:1px solid var(--line,rgba(0,0,0,.15));padding:34px 20px 52px;color:var(--soft,rgba(0,0,0,.55));font-size:13.5px}
+.nn-footer p{margin:0 0 8px}
+.nn-footer a{color:inherit}
+</style>
+<footer class="nn-footer" data-component="footer">
+  <p class="foot-mark">${esc(d.mark)}</p>
+  <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/${digits}">${esc(d.phone)}</a>${ig}</p>
+</footer>`;
+  },
+  extract: (html) => ({
+    mark: unesc(html.match(/class="foot-mark">([^<]*)<\/p>/)?.[1] ?? ""),
+    phone: unesc(html.match(/class="foot-tel"[^>]*>([^<]+)<\/a>/)?.[1] ?? ""),
+    igHandle: html.match(/class="foot-ig" href="https:\/\/www\.instagram\.com\/([^"/]+)\/">/)?.[1] ?? "",
+  }),
+};
+
+// ---------- the three proven citizens, wrapped ----------
+/** the container law + the region mark, applied around delegated bytes */
+const markAndType = (kind: string, inner: string): string =>
+`<style>[data-component="${kind}"]{container-type:inline-size;display:block}</style>
+<div data-component="${kind}">
+${inner}
+</div>`;
+
+const wrap = (
+  kind: string,
+  name: string,
+  variants: readonly string[],
+  propSpecs: readonly PropSpec[],
+  defaults: () => CitizenProps,
+  def: { render: (p: never, v?: string) => string; extract: (html: string, slug: string) => unknown },
+): CitizenDef => ({
+  kind,
+  name,
+  variants,
+  propSpecs,
+  defaults,
+  render: (p, v) => markAndType(kind, (def.render as (props: CitizenProps, variant?: string) => string)(p, v)),
+  extract: (html) => (def.extract as (html: string, slug: string) => CitizenProps)(html, "catalog"),
+});
+
+const navbar: CitizenDef = wrap("navbar", "Navbar", ["site", "stack"], [
+  { name: "name", tier: "recommended", type: "text", label: "Business name" },
+  { name: "links", tier: "recommended", type: "longtext", label: "Nav items" },
+  { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)" },
+], () => ({
+  brandHref: "#top",
+  mark: "AK",
+  name: "Anushka's Kitchen",
+  craftUpper: "LUXURY CAKES",
+  navLabel: "Site",
+  links: [{ label: "Story", href: "#story" }],
+}), navbarDefinition as unknown as Parameters<typeof wrap>[5]);
+
+const hero: CitizenDef = wrap("hero", "Hero", ["atelier", "centered", "split", "editorial", "ledger"], [
+  { name: "headline", tier: "recommended", type: "text", label: "Headline" },
+  { name: "lede", tier: "recommended", type: "longtext", label: "Lede" },
+  { name: "variant", tier: "recommended", type: "enum", label: "Chrome", options: ["atelier", "centered", "split", "editorial", "ledger"] },
+  { name: "veil", tier: "advanced", type: "enum", label: "Veil", options: ["on", "off"] },
+], () => ({
+  variant: "atelier",
+  veil: false,
+  kicker: "THE MAKING",
+  headline: "Rooms that hold lives.",
+  lede: "Measured, made, handed over.",
+  credentials: "SINCE 2012",
+  actions: [{ cls: "btn primary", href: "#contact", label: "Begin with a plan" }],
+}), heroDefinition as unknown as Parameters<typeof wrap>[5]);
+
+// ---------- the registry ----------
+const BY_KIND = new Map<string, CitizenDef>(
+  [navbar, hero, proof, story, ledger, feed, contact, footer].map((c) => [c.kind, c]),
+);
+
+export const CATALOG = BY_KIND;
+
+export function citizen(kind: string): CitizenDef {
+  const c = BY_KIND.get(kind);
+  if (!c) throw new Error(`catalog: no citizen named "${kind}" — the known kinds are: ${citizenKinds().join(", ")}`);
+  return c;
+}
+
+export function citizenKinds(): string[] {
+  return [...BY_KIND.keys()];
+}
