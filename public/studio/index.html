@@ -251,6 +251,26 @@
   }
 
   $("#btn-compose").addEventListener("click", runCompose);
+  // "+ add to main": the selected citizen joins the page model (tiered defaults)
+  $("#btn-add").addEventListener("click", () => {
+    if (!state.selectedKind) return;
+    const c = state.citizens.find((x) => x.kind === state.selectedKind);
+    if (!c) return;
+    const main = state.model.slots.main ?? (state.model.slots.main = []);
+    main.push({ kind: c.kind, variant: c.variants[0] ?? "", props: JSON.parse(JSON.stringify(state.working[c.kind] ?? c.defaults)) });
+    scheduleCompose();
+  });
+  // right-click a citizen in the library removes every instance from main
+  $("#left").addEventListener("contextmenu", (e) => {
+    const item = (e.target.closest?.(".lib-item") ?? null);
+    if (!item) return;
+    e.preventDefault();
+    const name = item.querySelector(".kind")?.textContent ?? "";
+    const c = state.citizens.find((x) => x.name === name || x.kind === name);
+    if (!c) return;
+    state.model.slots.main = (state.model.slots.main ?? []).filter((sec) => sec.kind !== c.kind);
+    scheduleCompose();
+  });
   let lastHtml = "";
   const _origCompose = runCompose;
   runCompose = async function () { await _origCompose(); lastHtml = $("#preview").srcdoc || ""; };
