@@ -69,11 +69,14 @@ export function validateHeaderLaw(html: string): LawViolation[] {
   const headerOpen = body.match(/<header[\s>]/i);
   if (!headerOpen) return out; // conditional law: no header, nothing to guard
   // strip comments and the skip-link, then the first element must be the header
+  // the law guards VISIBLE content: strip stylesheets, comments, the skip-link,
+  // then strip every remaining tag — only surviving text can precede the header
   let head = body.slice(0, headerOpen.index ?? 0);
-  head = head.replace(/<!--[\s\S]*?-->/g, "").trim();
-  head = head.replace(/<a class="skip-link"[\s\S]*?<\/a>/i, "").trim();
-  if (head.length > 0) {
-    out.push(vi("header", `content precedes the header in the body: ${head.slice(0, 60)}`));
+  head = head.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  head = head.replace(/<a class="skip-link"[\s\S]*?<\/a>/i, "");
+  const visible = head.replace(/<[^>]+>/g, "").trim();
+  if (visible.length > 0) {
+    out.push(vi("header", `visible content precedes the header in the body: ${visible.slice(0, 60)}`));
   }
   const openTag = body.slice(headerOpen.index ?? 0).match(/<header[^>]*>/i)?.[0] ?? "";
   if (/\sstyle="[^"]*(max-)?width\s*:/i.test(openTag)) {
@@ -108,7 +111,9 @@ export function validateSingleH1(html: string): LawViolation[] {
 // ---------- law: container ----------
 export function validateContainerContract(html: string, css?: string): LawViolation[] {
   const out: LawViolation[] = [];
-  const sheet = css ?? [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1] ?? "").join("\n");
+  const raw = css ?? [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1] ?? "").join("\n");
+  // layer preludes are not selectors: unwrap @layer blocks before the coverage scan
+  const sheet = raw.replace(/@layer\s+[a-z0-9-]+\s*\{/gi, "");
   const markers = [...html.matchAll(/data-component="([a-z0-9-]+)"/gi)].map((m) => m[1] ?? "");
   for (const name of new Set(markers)) {
     const elementRe = new RegExp(`<[^>]*data-component="${name}"[^>]*>`, "i");
@@ -134,7 +139,7 @@ export function validateContainerContract(html: string, css?: string): LawViolat
 }
 
 // ---------- law: offline ----------
-const ALLOWED_EXTERNAL = ["https://wa.me/", "https://www.instagram.com/"];
+const ALLOWED_EXTERNAL = ["https://wa.me/", "https://www.instagram.com/", "https://instagram.com/"];
 
 export function validateOffline(html: string): LawViolation[] {
   const out: LawViolation[] = [];

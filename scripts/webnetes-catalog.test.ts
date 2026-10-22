@@ -91,3 +91,44 @@ Deno.test("catalog × ground laws: every citizen's render passes offline + singl
 Deno.test("catalog: CATALOG exposes list and lookup without duplication", () => {
   assertEquals(CATALOG.size, 8);
 });
+
+// ---------- the theme law: every citizen under all nine palettes ----------
+const DOMAINS = ["beauty", "interiors", "wellness", "coaching", "bakes", "estates", "atelier", "education", "pets"];
+const PALETTES: Record<string, { paper: string; ink: string; accent: string }> = {
+  beauty: { paper: "#faf6f1", ink: "#2b2420", accent: "#9c5a4c" },
+  interiors: { paper: "#f4f1ea", ink: "#3b3126", accent: "#a98d5f" },
+  wellness: { paper: "#f5f7f2", ink: "#26332b", accent: "#4f7a5e" },
+  coaching: { paper: "#faf7f0", ink: "#23211c", accent: "#a07d22" },
+  bakes: { paper: "#fbf6ec", ink: "#35281e", accent: "#b4763b" },
+  estates: { paper: "#f7f6f3", ink: "#262b31", accent: "#8c7a54" },
+  atelier: { paper: "#fbfaf8", ink: "#1e1c1a", accent: "#7a3b3b" },
+  education: { paper: "#f8f7f2", ink: "#2a2d33", accent: "#46617a" },
+  pets: { paper: "#f7f5ef", ink: "#2e2a22", accent: "#5a6b3f" },
+};
+
+for (const domain of DOMAINS) {
+  Deno.test(`theme law[${domain}]: all eight citizens render and pass the ground laws`, async () => {
+    const { runAllLaws } = await import("../shared/webnetes/laws.ts");
+    const p = PALETTES[domain]!;
+    const tokens = `<style>:root{--paper:${p.paper};--ink:${p.ink};--accent:${p.accent};--accent-soft:${p.accent}22;--line:${p.ink}22;--card:${p.paper};--body:Georgia,serif;--display:Georgia,serif;--label:system-ui,sans-serif}</style>`;
+    let renders = 0;
+    for (const k of citizenKinds()) {
+      const c = citizen(k)!;
+      const html = c.render(c.defaults(), c.variants[0]);
+      // page laws need a page — and the header law composes it: a navbar
+      // citizen hosts at the top; every other citizen sits inside main
+      // one announcement: a citizen that carries the h1 (hero) is the page's
+      // voice — the host adds its own only when the citizen is silent
+      const citizenHasH1 = /<h1[\s>]/.test(html);
+      const hostH1 = citizenHasH1 ? "" : "<h1>The " + domain + " house</h1>";
+      const body = k === "navbar"
+        ? `${html}<main id="main">${hostH1}<p>Hosting prose for the composed page.</p></main>`
+        : `${hostH1}<nav><a href="#main">To the work</a></nav><main id="main"><p>Hosting prose for the composed page.</p>${html}</main>`;
+      const page = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${domain} · ${k}</title>${tokens}</head><body>${body}</body></html>`;
+      const report = runAllLaws(page);
+      assertEquals(report.violations, [], `${domain}×${k}: ${report.violations.map((v) => v.message).join("; ")}`);
+      renders++;
+    }
+    assertEquals(renders, 8);
+  });
+}

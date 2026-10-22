@@ -18,13 +18,35 @@ const esc = (s: string) => s.split("&").join("&"+"amp;").split("<").join("&"+"lt
 const unesc = (s: string) => s.split("&"+"quot;").join('"').split("&"+"lt;").join("<").split("&"+"gt;").join(">").split("&"+"amp;").join("&");
 const grp = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-/** the shared spine: every citizen's sheet opens with its container declaration */
+/** the five named page tiers — the shared vocabulary, page level only */
+export const MEDIA_TIERS = { xs: 480, sm: 768, md: 1024, lg: 1280, xl: 1536 } as const;
+
+/** the shared spine: @layer + nesting + the container declaration (the doctrine) */
 const spine = (kind: string, body: string): string =>
 `<style>
-.nn-${kind}{container-type:inline-size;display:block;font-family:var(--body,Georgia,serif);color:var(--ink,inherit)}
-.nn-${kind} .band-title{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-family:var(--display,Georgia,serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.12}
-.nn-${kind} .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))}
+@layer nn-${kind} {
+  .nn-${kind} {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    @media (max-width: ${MEDIA_TIERS.xs}px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-${kind} {
 ${body}
+}
 </style>
 <section class="nn-${kind}" data-component="${kind}">`;
 
@@ -49,9 +71,21 @@ const proof: CitizenDef = {
     const d = p as { heading: string; stats: Array<{ value: string; label: string }>; numeralScale?: number };
     const rows = (d.stats ?? []).map((s) =>
       `    <p class="proof-row"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></p>`).join("\n");
-    return spine("proof", `.nn-proof .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.12));margin:0}
-.nn-proof strong{font-weight:400;font-size:clamp(1.9rem,3.6vw,${d.numeralScale ?? 2.6}rem);line-height:1;min-width:3.2ch}
-.nn-proof .proof-row span{font-family:var(--label,system-ui,sans-serif);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.55))}`)
+    return spine("proof", `.nn-proof {
+  & .proof-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line, rgba(0,0,0,.12));
+    margin: 0;
+    & strong { font-weight: 400; font-size: clamp(1.9rem, 3.6vw, ${d.numeralScale ?? 2.6}rem); line-height: 1; min-width: 3.2ch; }
+    & span { font-family: var(--label, system-ui, sans-serif); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); }
+  }
+  /* a real :has: hover any row and the chapter marker takes the accent */
+  &:has(.proof-row:hover) .band-title::after { background: var(--accent, currentColor); flex-basis: 72px; }
+  @media (max-width: ${MEDIA_TIERS.xs}px) { & .proof-row { gap: 10px; } }
+}`)
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n${rows}\n${foot("proof")}`;
   },
   extract: (html) => {
@@ -79,10 +113,16 @@ const story: CitizenDef = {
     const marker = d.chapterMarker === "none" ? "display:none" : `content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))`;
     const body = (d.chapters ?? []).map((c) =>
       `    <h3>${esc(c.heading)}</h3>\n${(c.lines ?? []).map((l) => `    <p>${esc(l)}</p>`).join("\n")}`).join("\n");
-    return spine("story", `.nn-story .band-title::after{${marker}}
-.nn-story h3{font-family:var(--label,system-ui,sans-serif);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,inherit);margin:26px 0 8px}
-.nn-story h3:first-of-type{margin-top:0}
-.nn-story p{margin:0 0 14px;line-height:1.72}`)
+    return spine("story", `.nn-story {
+  & .band-title {
+    &::after { ${marker} }
+    /* a real :has: a chapter heading directly after the title tightens the gap */
+    &:has(+ h3) { margin-block-end: 12px; }
+  }
+  & h3 { font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); margin: 26px 0 8px; }
+  & h3:first-of-type { margin-top: 0; }
+  & p { margin: 0 0 14px; line-height: 1.72; }
+}`)
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n${body}\n${foot("story")}`;
   },
   extract: (html) => {
@@ -114,10 +154,15 @@ const ledger: CitizenDef = {
       : `.nn-ledger dd{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding-bottom:16px}`;
     const rows = (d.items ?? []).map((i) =>
       `      <dt>${esc(i.name)}</dt>\n      <dd>${esc(i.line)}</dd>`).join("\n");
-    return spine("ledger", `.nn-ledger{margin:22px 0 0;display:grid}
-.nn-ledger dt{font-family:var(--label,system-ui,sans-serif);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,inherit);padding-top:16px}
-.nn-ledger dd{margin:6px 0 0}
-${edge}`)
+    return spine("ledger", `.nn-ledger {
+  margin: 22px 0 0;
+  display: grid;
+  & dt { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); padding-top: 16px; transition: color .2s; }
+  & dd { margin: 6px 0 0; }
+  /* a real :has: hovering an entry returns its name to full ink */
+  &:has(dd:hover) dt { color: var(--ink, currentColor); }
+  ${edge}
+}`)
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <dl class="ledger nn-ledger">\n${rows}\n    </dl>\n${foot("ledger")}`;
   },
   extract: (html) => {
@@ -147,13 +192,18 @@ const feed: CitizenDef = {
       `        <figure class="reel">\n          <video controls muted playsinline preload="metadata" aria-label="${esc(d.reelLabels?.[i] || `Reel ${i + 1}`)}">\n            <source src="${esc(src)}" type="video/mp4">\n          </video>\n        </figure>`).join("\n");
     const qs = (d.quotes ?? []).map((q) =>
       `      <figure class="reel-quote">\n        <blockquote><p>${esc(q.text)}</p></blockquote>\n        <figcaption>&#9825; ${grp(q.likes)} &middot; ${esc(q.when)}</figcaption>\n      </figure>`).join("\n");
-    return spine("feed", `.nn-feed .reel-grid{display:grid;gap:18px;grid-template-columns:repeat(${Math.min(Math.max(d.columns ?? 2, 1), 3)},1fr)}
-@container (max-width:559px){.nn-feed .reel-grid{grid-template-columns:1fr}}
-.nn-feed .reel{margin:0}
-.nn-feed video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--card,transparent)}
-.nn-feed .reel-quote{margin:22px 0 0}
-.nn-feed blockquote{margin:0 0 6px;font-style:italic}
-.nn-feed figcaption{font-family:var(--label,system-ui,sans-serif);font-size:11.5px;letter-spacing:.12em;color:var(--soft,rgba(0,0,0,.55))}`)
+    return spine("feed", `.nn-feed {
+  & .reel-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(${Math.min(Math.max(d.columns ?? 2, 1), 3)}, 1fr);
+    @container (max-width: 559px) { & { grid-template-columns: 1fr; } }
+    @media (max-width: ${MEDIA_TIERS.xs}px) { & { gap: 12px; } }
+  }
+  & .reel { margin: 0; }
+  & video { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; border-radius: 4px; border: 1px solid var(--line, rgba(0,0,0,.12)); background: var(--card, transparent); }
+  & .reel-quote { margin: 22px 0 0; & blockquote { margin: 0 0 6px; font-style: italic; } & figcaption { font-family: var(--label, system-ui, sans-serif); font-size: 11.5px; letter-spacing: .12em; color: var(--soft, rgba(0,0,0,.55)); } }
+}`)
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n  <div class="reel-grid">\n${vids}\n  </div>\n${qs}\n${foot("feed")}`;
   },
   extract: (html) => {
@@ -182,16 +232,26 @@ const contact: CitizenDef = {
   defaults: () => ({ heading: "Say hello", note: "Write two lines — the reply comes the same day.", cta: "Say hello", whatsapp: "919876543210" }),
   render: (p) => {
     const d = p as { heading: string; note: string; cta: string; whatsapp: string; fieldStyle?: string };
-    const fields = d.fieldStyle === "boxed"
-      ? `.nn-contact .form-field{border:1px solid var(--line,rgba(0,0,0,.2));border-radius:6px;padding:10px 12px}`
-      : `.nn-contact .form-field{border:none;border-bottom:1px solid var(--line,rgba(0,0,0,.2));border-radius:0;padding:10px 2px}`;
-    return spine("contact", `.nn-contact .book-form{display:grid;gap:16px;max-width:520px;margin-top:24px}
-.nn-contact .form-label{font-family:var(--label,system-ui,sans-serif);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.55))}
-.nn-contact .form-field{width:100%;margin-top:6px;font:inherit;color:inherit;background:transparent;${d.fieldStyle === "boxed" ? "" : ""}transition:border-color .25s}
-${fields}
-.nn-contact .form-field:focus{outline:none;border-color:var(--accent,currentColor);box-shadow:0 1px 0 var(--accent,currentColor)}
-.nn-contact .form-submit{justify-self:start;margin-top:4px;padding:12px 28px;font:inherit;font-size:15px;color:var(--paper,#fff);background:var(--accent,#333);border:1px solid var(--accent,currentColor);border-radius:100px;cursor:pointer}
-.nn-contact .book-alt{color:var(--soft,rgba(0,0,0,.55));font-size:.95rem}`)
+    return spine("contact", `.nn-contact {
+  & .book-form {
+    display: grid;
+    gap: 16px;
+    max-width: 520px;
+    margin-top: 24px;
+    & .form-label { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); transition: color .2s; }
+    & .form-field { width: 100%; margin-top: 6px; font: inherit; color: inherit; background: transparent; transition: border-color .25s; }
+    & .form-field {
+      ${d.fieldStyle === "boxed"
+        ? "border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px;"
+        : "border: none; border-bottom: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 0; padding: 10px 2px;"}
+    }
+    & .form-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 1px 0 var(--accent, currentColor); }
+    /* a real :has: the label above the focused field takes the accent */
+    & .form-label:has(+ .form-field:focus) { color: var(--accent, currentColor); }
+    & .form-submit { justify-self: start; margin-top: 4px; padding: 12px 28px; font: inherit; font-size: 15px; color: var(--paper, #fff); background: var(--accent, #333); border: 1px solid var(--accent, currentColor); border-radius: 100px; cursor: pointer; }
+  }
+  & .book-alt { color: var(--soft, rgba(0,0,0,.55)); font-size: .95rem; }
+}`)
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <p>${esc(d.note)}</p>\n    <form class="book-form" novalidate>\n      <label class="form-label" for="nn-contact-name">Your name</label>\n      <input class="form-field" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>\n      <label class="form-label" for="nn-contact-need">What do you need</label>\n      <input class="form-field" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>\n      <output class="form-error" id="nn-contact-error" role="alert"></output>\n      <button class="form-submit" type="submit">${esc(d.cta)}</button>\n    </form>\n    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/${esc(d.whatsapp)}">WhatsApp us</a>.</p>\n${foot("contact")}`;
   },
   extract: (html) => ({
