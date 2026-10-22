@@ -389,8 +389,18 @@
     renderWizard();
     renderLibrary();
     renderSlots();
+    // the landing state: a real premium page is already on the easel —
+    // an empty canvas is for artists who chose it, not for first sight
+    const first = templates[0];
+    if (first && state.model.slots.main.length === 0) {
+      state.model = JSON.parse(JSON.stringify(first.model));
+      state.wizard.theme = state.model.theme ?? "beauty";
+      for (const sec of state.model.slots.main ?? []) state.working[sec.kind] = JSON.parse(JSON.stringify(sec.props));
+      $("#model-name").textContent = first.name;
+    }
     const boot = new URLSearchParams(location.search).get("slug");
     if (boot) await loadSlug(boot);
+    await runCompose();
   });
 })();
 </script>

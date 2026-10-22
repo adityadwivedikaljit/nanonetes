@@ -296,6 +296,17 @@ const footer: CitizenDef = {
 };
 
 // ---------- the three proven citizens, wrapped ----------
+/** standalone dress for the navbar: the family bytes read tolerably outside
+ * a full site stylesheet, without touching a byte of them */
+const NAVBAR_STANDALONE = `<style>
+[data-component="navbar"]{border-bottom:1px solid var(--line,rgba(0,0,0,.15));padding:14px 20px;display:flex;align-items:baseline;gap:14px}
+[data-component="navbar"] .brand{text-decoration:none;font-family:var(--display,Georgia,serif);font-size:1.05rem}
+[data-component="navbar"] .brand strong{font-weight:650}
+[data-component="navbar"] nav{margin-inline-start:auto;display:flex;gap:10px}
+[data-component="navbar"] nav a{text-decoration:none;font-family:var(--label,system-ui,sans-serif);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.6))}
+[data-component="navbar"] nav a:hover{color:var(--accent,currentColor)}
+</style>`;
+
 /** the container law + the region mark, applied around delegated bytes */
 const markAndType = (kind: string, inner: string): string =>
 `<style>[data-component="${kind}"]{container-type:inline-size;display:block}</style>
@@ -320,18 +331,23 @@ const wrap = (
   extract: (html) => (def.extract as (html: string, slug: string) => CitizenProps)(html, "catalog"),
 });
 
-const navbar: CitizenDef = wrap("navbar", "Navbar", ["site", "stack"], [
-  { name: "name", tier: "recommended", type: "text", label: "Business name" },
-  { name: "links", tier: "recommended", type: "longtext", label: "Nav items" },
-  { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)" },
-], () => ({
-  brandHref: "#top",
-  mark: "AK",
-  name: "Anushka's Kitchen",
-  craftUpper: "LUXURY CAKES",
-  navLabel: "Site",
-  links: [{ label: "Story", href: "#story" }],
-}), navbarDefinition as unknown as Parameters<typeof wrap>[5]);
+const navbar: CitizenDef = (() => {
+  const c = wrap("navbar", "Navbar", ["site", "stack"], [
+    { name: "name", tier: "recommended", type: "text", label: "Business name" },
+    { name: "links", tier: "recommended", type: "longtext", label: "Nav items" },
+    { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)" },
+  ], () => ({
+    brandHref: "#top",
+    mark: "AK",
+    name: "Anushka's Kitchen",
+    craftUpper: "LUXURY CAKES",
+    navLabel: "Site",
+    links: [{ label: "Story", href: "#story" }],
+  }), navbarDefinition as unknown as Parameters<typeof wrap>[5]);
+  const bare = c.render;
+  c.render = (p, v) => NAVBAR_STANDALONE + bare(p, v);
+  return c;
+})();
 
 const hero: CitizenDef = wrap("hero", "Hero", ["atelier", "centered", "split", "editorial", "ledger"], [
   { name: "headline", tier: "recommended", type: "text", label: "Headline" },
