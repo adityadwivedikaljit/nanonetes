@@ -1,0 +1,156 @@
+/**
+ * THE LAYOUT ENGINE BATTERY — Phase 4, Red-Green. Written before the engine.
+ *
+ * A page is a typed model: named slots (header, optional sidebars, main,
+ * footer), each holding ordered section instances (citizen + variant + props).
+ * compose turns a model into a document; extractPage turns a document back
+ * into a model; and the page-level byte law says the round trip is exact.
+ *
+ *   deno test --allow-read=.,.. scripts/webnetes-layout.test.ts
+ */
+import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
+import {
+  composePage,
+  extractPage,
+  MEDIA_TIERS,
+  type PageModel,
+  SLOT_IDS,
+} from "../shared/webnetes/layout/page-model.ts";
+import { runAllLaws } from "../shared/webnetes/laws.ts";
+import { citizenKinds } from "../shared/webnetes/catalog/registry.ts";
+
+const model: PageModel = {
+  title: "The Catalog House",
+  theme: "beauty",
+  layout: "single",
+  slots: {
+    header: [{ kind: "navbar", variant: "site", props: { brandHref: "#top", mark: "CH", name: "The Catalog House", craftUpper: "NINE WORLDS", navLabel: "Site", links: [{ label: "Work", href: "#main" }] } }],
+    main: [
+      { kind: "hero", variant: "atelier", props: { variant: "atelier", veil: false, kicker: "THE HOUSE", headline: "Rooms that hold lives.", lede: "Measured, made, handed over.", credentials: "SINCE 2012", actions: [{ cls: "btn primary", href: "#main", label: "Begin" }] } },
+      { kind: "proof", variant: "rows", props: { heading: "The practice", stats: [{ value: "8,145", label: "followers" }] } },
+      { kind: "contact", variant: "form", props: { heading: "Say hello", note: "Two lines.", cta: "Say hello", whatsapp: "919876543210" } },
+    ],
+    footer: [{ kind: "footer", variant: "closing", props: { mark: "The Catalog House · Gurgaon", phone: "+91 98765 43210", igHandle: "cataloghouse" } }],
+  },
+};
+
+// ---------- model laws ----------
+Deno.test("model laws: the five slots are named and finite", () => {
+  assertEquals(SLOT_IDS.length, 5);
+  assertEquals(new Set(SLOT_IDS).size, 5);
+  assert(SLOT_IDS.includes("sidebar-left"));
+  assert(SLOT_IDS.includes("sidebar-right"));
+});
+
+// ---------- compose laws ----------
+Deno.test("compose: deterministic — the same model, the same bytes, twice", () => {
+  assertEquals(composePage(model), composePage(model));
+});
+
+Deno.test("compose: the header slot stands first; footer last", () => {
+  const html = composePage(model);
+  const body = html.slice(html.indexOf("<body"));
+  const headerAt = body.indexOf('data-slot="header"');
+  const footerAt = body.indexOf('data-slot="footer"');
+  assert(headerAt > -1 && footerAt > headerAt);
+  // nothing visible before the header (the ground law, composed-in)
+  assertEquals(runAllLaws(html).violations.filter((v) => v.law === "header"), []);
+});
+
+Deno.test("compose: theme tokens ride the named domain", () => {
+  const html = composePage(model);
+  assertMatch(html, /--paper:#faf6f1/); // beauty paper
+  assertMatch(html, /data-theme-domain="beauty"/);
+});
+
+Deno.test("compose: the five media tiers are the page's own vocabulary", () => {
+  const html = composePage(model);
+  for (const px of Object.values(MEDIA_TIERS)) {
+    assertMatch(html, new RegExp(`max-width:\\s*${px}px`));
+  }
+});
+
+Deno.test("compose: sidebars become asides beside the main", () => {
+  const withSidebar: PageModel = {
+    ...model,
+    layout: "with-left-sidebar",
+    slots: { ...model.slots, "sidebar-left": [{ kind: "proof", variant: "rows", props: { heading: "Also", stats: [{ value: "7", label: "days" }] } }] },
+  };
+  const html = composePage(withSidebar);
+  const asideAt = html.indexOf('<aside class="nn-slot" data-slot="sidebar-left"');
+  const mainAt = html.indexOf('<main class="nn-slot" data-slot="main"');
+  assert(asideAt > -1 && mainAt > asideAt, "left sidebar precedes main");
+  assertMatch(html, /grid-template-columns:\s*minmax\(0,\s*280px\)\s+minmax\(0,\s*1fr\)/);
+});
+
+// ---------- the page-level notary ----------
+Deno.test("page byte law: composePage(extractPage(html)) === html", () => {
+  const html = composePage(model);
+  assertEquals(composePage(extractPage(html)), html);
+});
+
+Deno.test("page byte law: with sidebars, the round trip is still exact", () => {
+  const withBoth: PageModel = {
+    ...model,
+    layout: "both-sidebars",
+    slots: {
+      ...model.slots,
+      "sidebar-left": [{ kind: "proof", variant: "rows", props: { heading: "Left", stats: [{ value: "1", label: "side" }] } }],
+      "sidebar-right": [{ kind: "story", variant: "chapters", props: { heading: "Right", chapters: [{ heading: "Note", lines: ["A right-hand note."] }] } }],
+    },
+  };
+  const html = composePage(withBoth);
+  assertEquals(composePage(extractPage(html)), html);
+});
+
+// ---------- extraction truth ----------
+Deno.test("extract: the model survives — title, theme, layout, slots, props", () => {
+  const back = extractPage(composePage(model));
+  assertEquals(back.title, model.title);
+  assertEquals(back.theme, model.theme);
+  assertEquals(back.layout, model.layout);
+  assertEquals(back.slots.header?.[0]?.kind, "navbar");
+  assertEquals(back.slots.main?.length ?? 0, 3);
+  const proof = back.slots.main?.[1];
+  assertEquals(proof?.kind, "proof");
+  assertEquals((proof?.props as { stats: Array<{ value: string }> }).stats[0]?.value, "8,145");
+  assertEquals(back.slots.footer?.[0]?.kind, "footer");
+});
+
+// ---------- ground laws on composed pages ----------
+Deno.test("ground laws: a hero-bearing composed page passes them all", () => {
+  const html = composePage(model);
+  const report = runAllLaws(html);
+  assertEquals(report.violations, [], report.violations.map((v) => v.message).join("; "));
+});
+
+Deno.test("ground laws: every core citizen composes lawfully somewhere", () => {
+  for (const kind of citizenKinds()) {
+    // a lawful page announces itself: the hero carries the h1 (except when
+    // the hero is the subject), the navbar stands in the header slot
+    const hero = citizenModel("hero");
+    const slots: PageModel["slots"] = kind === "navbar"
+      ? { header: [citizenModel("navbar")], main: [hero] }
+      : kind === "hero"
+      ? { main: [hero] }
+      : { main: [citizenModel(kind), hero] };
+    const html = composePage({ title: "All citizens", theme: "pets", layout: "single", slots });
+    const report = runAllLaws(html);
+    assertEquals(report.violations, [], `${kind}: ${report.violations.map((v) => v.message).join("; ")}`);
+    if (!html.includes("<h1")) throw new Error(`${kind}: composed page has no announcement`);
+  }
+});
+
+function citizenModel(kind: string): { kind: string; variant: string; props: Record<string, unknown> } {
+  const table: Record<string, { variant: string; props: Record<string, unknown> }> = {
+    navbar: { variant: "site", props: { brandHref: "#top", mark: "AL", name: "All Citizens", craftUpper: "THE EIGHT", navLabel: "Site", links: [{ label: "Main", href: "#main" }] } },
+    hero: { variant: "centered", props: { variant: "centered", veil: false, kicker: "ALL", headline: "Every citizen, one page.", lede: "The whole catalog, composed.", credentials: "NOW", actions: [{ cls: "btn", href: "#main", label: "See" }] } },
+    proof: { variant: "rows", props: { heading: "The count", stats: [{ value: "8", label: "citizens" }] } },
+    story: { variant: "chapters", props: { heading: "The story", chapters: [{ heading: "One", lines: ["A line."] }] } },
+    ledger: { variant: "ledger", props: { heading: "The ledger", items: [{ name: "Entry", line: "A line." }] } },
+    feed: { variant: "grid", props: { heading: "The feed", quotes: [{ text: "A real caption.", likes: 5, when: "Jul 2026" }] } },
+    contact: { variant: "form", props: { heading: "Say hello", note: "Two lines.", cta: "Go", whatsapp: "919876543210" } },
+    footer: { variant: "closing", props: { mark: "All Citizens · Now", phone: "+91 98765 43210" } },
+  };
+  return { kind, ...table[kind]! };
+}
