@@ -42,6 +42,11 @@
   .tpl { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
   .tpl:hover { border-color: var(--accent); }
   .hidden { display: none !important; }
+  .slot-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--line); border-radius: 6px; padding: 5px 10px; margin: 0 6px 6px 0; font-size: 11.5px; color: var(--soft); }
+  .slot-chip.over { border-color: var(--accent); color: var(--accent); border-style: solid; }
+  .slot-chip .slot-name { font-weight: 600; }
+  .sec-row { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 0; }
+  .sec-row span:first-child { flex: 1; color: var(--ink); }
 }
 </style>
 </head>
@@ -61,6 +66,7 @@
   </section>
   <section class="center">
     <div class="wizard" style="border-bottom:1px solid var(--line)" id="compose-bar">
+      <div id="slots" style="margin-bottom:10px"></div>
       <div class="chips">
         <span class="chip" id="btn-add" title="add the selected citizen to main">+ add to main</span>
         <span class="chip" id="btn-compose" aria-pressed="true">⟳ compose</span>
@@ -80,12 +86,14 @@
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
+
   const state = {
     citizens: [], templates: [], selectedKind: null, selectedVariant: null,
     working: {}, // kind -> live props (the draft)
     model: { title: "Untitled", theme: "beauty", layout: "single", slots: { main: [] } },
     wizard: { theme: "beauty", domain: null, features: [], fork: null },
   };
+  window.__studioState = state; // the visual gate's handhold: screenshots drive the same state
 
   const api = {
     citizens: () => fetch("/api/citizens").then((r) => r.json()),
@@ -141,9 +149,16 @@
     for (const c of state.citizens) {
       if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q)) continue;
       const n = el("div", { class: "lib-item" });
+      n.draggable = true;
       n.append(el("div", { class: "kind" }, c.name));
       n.append(el("div", { class: "variants" }, c.variants.join(" · ")));
       n.addEventListener("click", () => selectCitizen(c));
+      n.addEventListener("dragstart", (e) => {
+        if (e.dataTransfer) {
+          e.dataTransfer.setData("text/nn-citizen", c.kind);
+          e.dataTransfer.effectAllowed = "copy";
+        }
+      });
       left.append(n);
     }
   }
@@ -228,6 +243,63 @@
     box.append(revert);
   }
 
+  // ---------- the slot strip: drag citizens onto slots, reorder, remove ----------
+  const SLOT_LABELS = {
+    header: "header", "sidebar-left": "left sidebar", main: "main",
+    "sidebar-right": "right sidebar", footer: "footer",
+  };
+
+  function addToSlot(slot, kind) {
+    const c = state.citizens.find((x) => x.kind === kind);
+    if (!c) return;
+    const slots = state.model.slots;
+    const list = slots[slot] ?? (slots[slot] = []);
+    list.push({ kind, variant: c.variants[0] ?? "", props: JSON.parse(JSON.stringify(c.defaults)) });
+    // the layout law of convenience: a sidebar with content upgrades the layout
+    if (slot === "sidebar-left" && state.model.layout === "single") state.model.layout = "with-left-sidebar";
+    if (slot === "sidebar-right" && state.model.layout === "single") state.model.layout = "with-right-sidebar";
+    renderSlots();
+    scheduleCompose();
+  }
+
+  function renderSlots() {
+    const host = $("#slots");
+    if (!host) return;
+    host.replaceChildren();
+    host.append(el("div", { style: "font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px" }, "page slots — drag citizens here"));
+    for (const id of ["header", "sidebar-left", "main", "sidebar-right", "footer"]) {
+      const sections = state.model.slots[id] ?? [];
+      const chip = el("div", { class: "slot-chip", "data-slot": id });
+      chip.append(el("span", { class: "slot-name" }, `${SLOT_LABELS[id] ?? id} (${sections.length})`));
+      chip.addEventListener("dragover", (e) => { e.preventDefault(); chip.classList.add("over"); });
+      chip.addEventListener("dragleave", () => chip.classList.remove("over"));
+      chip.addEventListener("drop", (e) => {
+        e.preventDefault();
+        chip.classList.remove("over");
+        const kind = e.dataTransfer?.getData("text/nn-citizen");
+        if (kind) addToSlot(id, kind);
+      });
+      host.append(chip);
+    }
+    // the main slot's sections, reorderable and removable
+    const list = state.model.slots.main ?? [];
+    list.forEach((sec, i) => {
+      const row = el("div", { class: "sec-row" });
+      row.append(el("span", {}, `${i + 1}. ${sec.kind}`));
+      const up = el("button", { class: "revert", title: "move up" }, "↑");
+      up.addEventListener("click", () => {
+        if (i > 0) { list.splice(i - 1, 0, list.splice(i, 1)[0] ?? {}); renderSlots(); scheduleCompose(); }
+      });
+      const down = el("button", { class: "revert", title: "move down" }, "↓");
+      down.addEventListener("click", () => {
+        if (i < list.length - 1) { list.splice(i + 1, 0, list.splice(i, 1)[0] ?? {}); renderSlots(); scheduleCompose(); }
+      });
+      const x = el("button", { class: "revert", title: "remove" }, "✕");
+      x.addEventListener("click", () => { list.splice(i, 1); renderSlots(); scheduleCompose(); });
+      row.append(up, down, x);
+      host.append(row);
+    });
+  }
   // ---------- compose: the preview is the real bytes ----------
   let timer = null;
   function scheduleCompose() {
@@ -235,19 +307,26 @@
     timer = setTimeout(runCompose, 250);
   }
   async function runCompose() {
-    const main = [];
-    for (const kind of Object.keys(state.working)) {
-      const c = state.citizens.find((x) => x.kind === kind);
-      if (!c) continue;
-      main.push({ kind, variant: state.selectedKind === kind ? (state.selectedVariant ?? c.variants[0]) : c.variants[0], props: state.working[kind] });
+    // the model's slots are the truth; state.working carries draft props for
+    // main sections — compose walks the slots, never flattens them
+    const slots = {};
+    for (const [slot, sections] of Object.entries(state.model.slots)) {
+      slots[slot] = (sections ?? []).map((sec) => {
+        const c = state.citizens.find((x) => x.kind === sec.kind);
+        const variant = sec.variant ?? (c ? c.variants[0] : "");
+        const draft = slot === "main" ? (state.working[sec.kind] ?? {}) : {};
+        const defaults = c ? c.defaults : {};
+        return { kind: sec.kind, variant, props: { ...defaults, ...(sec.props ?? {}), ...draft } };
+      });
     }
-    state.model.slots = { main };
+    state.model.slots = slots;
     state.model.title = state.model.title || "Untitled";
     const r = await api.compose(state.model);
     if (r.html) $("#preview").srcdoc = r.html;
     const badge = $("#laws-status");
     badge.textContent = r.ok ? `laws: clean (${r.checks} checks)` : `laws: ${r.violations.length} violation(s)`;
     badge.classList.toggle("bad", !r.ok);
+    renderSlots();
   }
 
   $("#btn-compose").addEventListener("click", runCompose);
@@ -292,7 +371,7 @@
   const search = el("input", { id: "lib-search", placeholder: "search the library…", style: "width:100%;margin-bottom:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit" });
   search.addEventListener("input", renderLibrary);
   $("#left").insertBefore(search, $("#templates").previousSibling ?? null);
-  async function loadSlug(slug: string): Promise<void> {
+  async function loadSlug(slug) {
     const r = await fetch("/api/site/" + encodeURIComponent(slug)).then((x) => x.json());
     const sb = $("#laws-status");
     if (!r.ok || !r.model) { sb.textContent = r.reason ?? "load failed"; sb.classList.add("bad"); return; }
@@ -309,6 +388,7 @@
     state.templates = templates;
     renderWizard();
     renderLibrary();
+    renderSlots();
     const boot = new URLSearchParams(location.search).get("slug");
     if (boot) await loadSlug(boot);
   });
