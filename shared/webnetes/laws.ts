@@ -1,0 +1,200 @@
+/**
+ * THE GROUND LAWS — executable statutes for every webnetes page and citizen.
+ *
+ * Seven laws (see docs/webnetes-ground-laws.md for the full reasoning):
+ *   1. header        — the header, if present, stands at the top, full width.
+ *   2. document-king — no script is required for a page to render its meaning.
+ *   3. byte          — an edit that changes nothing writes nothing; every edit
+ *                      proves its own incision (checked with the engine's fns).
+ *   4. single-h1     — a page announces itself exactly once.
+ *   5. container     — every declared component is a container.
+ *   6. offline       — no external subresources; meaning survives an airplane.
+ *   7. laws-over-taste — the meta-law: laws reject; taste merely colors.
+ *
+ * Every validator returns named violations — never silent failure, never a
+ * guess. Laws reject; taste colors; everything not forbidden is allowed.
+ */
+
+export type LawId =
+  | "header"
+  | "document-king"
+  | "byte"
+  | "single-h1"
+  | "container"
+  | "offline"
+  | "laws-over-taste";
+
+export interface LawStatute {
+  id: LawId;
+  name: string;
+  statement: string;
+  severity: "reject";
+}
+
+export interface LawViolation {
+  law: LawId;
+  message: string;
+}
+
+export interface LawReport {
+  ok: boolean;
+  violations: LawViolation[];
+  checks: number;
+}
+
+export const LAWS: LawStatute[] = [
+  { id: "header", name: "The Header Stands Full Width", severity: "reject",
+    statement: "The header, if present, stands at the top of the body and takes the full width of the screen; its height is free, its width is grammar." },
+  { id: "document-king", name: "The Document Stays King", severity: "reject",
+    statement: "No script is ever required for a page to render its meaning; the static markup carries the name, the voice, the way in." },
+  { id: "byte", name: "The Byte Law", severity: "reject",
+    statement: "An edit that changes nothing writes nothing, and every edit proves its own incision: apply(extract(html)) is html, byte for byte." },
+  { id: "single-h1", name: "One Announcement", severity: "reject",
+    statement: "A page announces itself exactly once — one h1, no more, no fewer." },
+  { id: "container", name: "Every Component Is a Container", severity: "reject",
+    statement: "Every declared component declares container-type: inline-size — the pot before the weather." },
+  { id: "offline", name: "The Offline Law", severity: "reject",
+    statement: "No external subresources; a page's meaning survives an airplane. WhatsApp and Instagram profile links are channels, not subresources." },
+  { id: "laws-over-taste", name: "Laws Override Taste", severity: "reject",
+    statement: "The laws reject; taste merely colors. Everything not forbidden is allowed, and the forbidden is small, argued, and tested." },
+];
+
+const vi = (law: LawId, message: string): LawViolation => ({ law, message });
+
+// ---------- law: header ----------
+export function validateHeaderLaw(html: string): LawViolation[] {
+  const out: LawViolation[] = [];
+  const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
+  if (!body) return out;
+  const headerOpen = body.match(/<header[\s>]/i);
+  if (!headerOpen) return out; // conditional law: no header, nothing to guard
+  // strip comments and the skip-link, then the first element must be the header
+  let head = body.slice(0, headerOpen.index ?? 0);
+  head = head.replace(/<!--[\s\S]*?-->/g, "").trim();
+  head = head.replace(/<a class="skip-link"[\s\S]*?<\/a>/i, "").trim();
+  if (head.length > 0) {
+    out.push(vi("header", `content precedes the header in the body: ${head.slice(0, 60)}`));
+  }
+  const openTag = body.slice(headerOpen.index ?? 0).match(/<header[^>]*>/i)?.[0] ?? "";
+  if (/\sstyle="[^"]*(max-)?width\s*:/i.test(openTag)) {
+    out.push(vi("header", "the header carries an inline width constraint — its width is grammar, not style"));
+  }
+  return out;
+}
+
+// ---------- law: document-king ----------
+export function validateDocumentKing(html: string): LawViolation[] {
+  const out: LawViolation[] = [];
+  const staticHtml = html.replace(/<script[\s\S]*?<\/script>/gi, "");
+  if (!/<h1[\s>]/i.test(staticHtml)) {
+    out.push(vi("document-king", "no h1 in the static markup — the name of the page is injected by script"));
+  }
+  if (!/<a\s[^>]*href="#[^"]+"/i.test(staticHtml)) {
+    out.push(vi("document-king", "no in-page link in the static markup — navigation depends on script"));
+  }
+  if ((staticHtml.match(/<p[\s>]/gi) ?? []).length === 0) {
+    out.push(vi("document-king", "no prose in the static markup — the meaning is borrowed from script"));
+  }
+  return out;
+}
+
+// ---------- law: single-h1 ----------
+export function validateSingleH1(html: string): LawViolation[] {
+  const n = (html.match(/<h1[\s>]/gi) ?? []).length;
+  if (n === 1) return [];
+  return [vi("single-h1", `a page announces itself once; found ${n}`)];
+}
+
+// ---------- law: container ----------
+export function validateContainerContract(html: string, css?: string): LawViolation[] {
+  const out: LawViolation[] = [];
+  const sheet = css ?? [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1] ?? "").join("\n");
+  const markers = [...html.matchAll(/data-component="([a-z0-9-]+)"/gi)].map((m) => m[1] ?? "");
+  for (const name of new Set(markers)) {
+    const elementRe = new RegExp(`<[^>]*data-component="${name}"[^>]*>`, "i");
+    const el = html.match(elementRe)?.[0] ?? "";
+    const id = el.match(/\bid="([^"]+)"/i)?.[1] ?? "";
+    const classes = (el.match(/\bclass="([^"]+)"/i)?.[1] ?? "").split(/\s+/).filter(Boolean);
+    const hasContainerType = /container-type\s*:\s*inline-size/.test(sheet);
+    if (!hasContainerType) {
+      out.push(vi("container", `component "${name}" has no container-type: inline-size anywhere in the stylesheet`));
+      continue;
+    }
+    const referenced = [...sheet.matchAll(/([^{}]+)\{[^}]*container-type[^}]*\}/g)].some((m) => {
+      const selector = m[1] ?? "";
+      return selector.includes(`data-component="${name}"`) ||
+        (id && selector.includes(`#${id}`)) ||
+        classes.some((c) => selector.includes(`.${c}`));
+    });
+    if (!referenced) {
+      out.push(vi("container", `component "${name}" is not covered by a container-type rule`));
+    }
+  }
+  return out;
+}
+
+// ---------- law: offline ----------
+const ALLOWED_EXTERNAL = ["https://wa.me/", "https://www.instagram.com/"];
+
+export function validateOffline(html: string): LawViolation[] {
+  const out: LawViolation[] = [];
+  for (const m of html.matchAll(/(?:src|href)="(https?:\/\/[^"]+)"/gi)) {
+    const url = m[1] ?? "";
+    if (ALLOWED_EXTERNAL.some((a) => url.startsWith(a))) continue;
+    out.push(vi("offline", `external subresource: ${url.slice(0, 80)}`));
+  }
+  return out;
+}
+
+// ---------- law: byte (needs the engine's own functions) ----------
+export function checkByteLaw(
+  html: string,
+  extract: (html: string) => unknown,
+  apply: (html: string, content: unknown) => string,
+): LawViolation[] {
+  try {
+    const content = extract(html);
+    const out = apply(html, content);
+    if (out === html) return [];
+    return [vi("byte", "apply(extract(html)) drifted from html — the incision is not surgical")];
+  } catch (e) {
+    return [vi("byte", `the round trip threw: ${String(e).slice(0, 90)}`)];
+  }
+}
+
+// ---------- the integration ----------
+export interface RunAllOptions {
+  css?: string;
+  byte?: {
+    extract: (html: string) => unknown;
+    apply: (html: string, content: unknown) => string;
+  };
+}
+
+export function runAllLaws(html: string, opts: RunAllOptions = {}): LawReport {
+  const violations: LawViolation[] = [];
+  let checks = 0;
+  // header: position rule + style rule
+  const header = validateHeaderLaw(html);
+  checks += 2;
+  violations.push(...header);
+  // document-king: name, navigation, prose
+  const king = validateDocumentKing(html);
+  checks += 3;
+  violations.push(...king);
+  // single-h1
+  checks += 1;
+  violations.push(...validateSingleH1(html));
+  // container
+  checks += 1;
+  violations.push(...validateContainerContract(html, opts.css));
+  // offline: subresource scan + allowlist
+  checks += 2;
+  violations.push(...validateOffline(html));
+  // byte law only when the caller supplies the engine's functions
+  if (opts.byte) {
+    checks += 1;
+    violations.push(...checkByteLaw(html, opts.byte.extract, opts.byte.apply));
+  }
+  return { ok: violations.length === 0, violations, checks };
+}
