@@ -135,6 +135,14 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
 .tierbox .tier-body { padding: 10px; }
 .tierbox[data-broken="true"] { border-color: rgba(212,105,92,.4); }
 .tierbox[data-broken="true"] summary { color: var(--red); }
+.insp-sec { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.var-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.var-card { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel-2); cursor: pointer; }
+.var-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(154,171,140,.25); }
+.var-card .vthumb { aspect-ratio: 16/10; position: relative; overflow: hidden; background: #fbfaf8; }
+.var-card .vthumb iframe { width: 480px; height: 300px; border: none; transform-origin: 0 0; pointer-events: none; position: absolute; inset: 0; }
+.var-card .vlabel { font-size: 10.5px; color: var(--soft); padding: 4px 6px; text-align: center; }
+.var-card[aria-pressed="true"] .vlabel { color: var(--accent); font-weight: 600; }
 #right button.revert { display: block; width: 100%; text-align: center; background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 6px; padding: 7px 0; cursor: pointer; font-size: 12px; margin-top: 4px; }
 #right button.revert:hover { color: var(--ink); border-color: var(--line-2); }
 
@@ -447,26 +455,57 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
     if (!c) { box.replaceChildren(el("p", { class: "none" }, "Click a section in the page, or pick one from the library.")); return; }
     box.replaceChildren();
     box.append(el("div", { class: "sel-name" }, c.name));
-    box.append(el("div", { class: "sel-kind" }, "citizen · " + c.kind));
+    box.append(el("div", { class: "sel-kind" }, c.kind));
     const live = state.working[kind] ?? {};
-    const vRow = el("div", { class: "prop" });
-    vRow.append(el("label", {}, "Variant"));
-    const vSel = el("select");
-    for (const v of c.variants) {
-      const o = el("option", { value: v }, v);
-      if (v === state.selectedVariant) o.setAttribute("selected", "");
-      vSel.append(o);
+
+    // ---- LAYOUT: variant cards, visual and clickable (Dublin's appearance row) ----
+    if (c.variants.length > 1) {
+      box.append(el("div", { class: "insp-sec" }, "Layout"));
+      const cards = el("div", { class: "var-cards" });
+      for (const v of c.variants) {
+        const on = state.selectedVariant === v;
+        const card = el("div", { class: "var-card", "aria-pressed": String(on) });
+        const thumb = el("div", { class: "vthumb" });
+        const frame = el("iframe", { title: v });
+        thumb.append(frame);
+        (async () => {
+          const html = await thumbHtml(c, v, state.model.theme ?? "beauty");
+          frame.srcdoc = html;
+          frame.addEventListener("load", () => fitFrame(frame, thumb), { once: true });
+        })();
+        card.append(thumb);
+        card.append(el("div", { class: "vlabel" }, v.charAt(0).toUpperCase() + v.slice(1)));
+        card.addEventListener("click", () => pickVariant(c.kind, v));
+        cards.append(card);
+      }
+      box.append(cards);
     }
-    vSel.addEventListener("change", () => { state.selectedVariant = vSel.value; scheduleCompose(); });
-    vRow.append(vSel);
-    box.append(vRow);
+
+    // ---- CONTENT + APPEARANCE: props sectioned by type (Dublin's groups) ----
     const byTier = { recommended: [], advanced: [], berserk: [] };
     for (const p of c.propSpecs) (byTier[p.tier] ??= []).push(p);
-    const addProps = (tier, container, open) => {
+    const isContent = (p) => p.type === "text" || p.type === "longtext";
+    const content = byTier.recommended.filter(isContent);
+    const appearance = byTier.recommended.filter((p) => !isContent(p));
+
+    const section = (title, props) => {
+      if (!props.length) return;
+      box.append(el("div", { class: "insp-sec" }, title));
+      for (const p of props) {
+        const row = el("div", { class: "prop tier-" + p.tier });
+        row.append(el("label", {}, p.label));
+        row.append(propInput(p, live, row));
+        box.append(row);
+      }
+    };
+    section("Content", content);
+    section("Appearance", appearance);
+
+    // ---- the tiers: Advanced one disclosure away, ⚠ Berserk flagged red ----
+    const tierBox = (tier, label) => {
       if (byTier[tier].length === 0) return;
       const d = el("details", { class: "tierbox", "data-broken": "false" });
-      if (open) d.setAttribute("open", "");
-      d.append(el("summary", {}, tier + (tier === "berserk" ? " — ⚠ reconsider" : "")));
+      d.append(el("summary", {}, label));
       const body = el("div", { class: "tier-body" });
       for (const p of byTier[tier]) {
         const row = el("div", { class: "prop tier-" + p.tier });
@@ -475,12 +514,12 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
         body.append(row);
       }
       d.append(body);
-      container.append(d);
+      box.append(d);
     };
-    addProps("recommended", box, true);
-    addProps("advanced", box, false);
-    addProps("berserk", box, false);
-    const revert = el("button", { class: "revert" }, "⟲ revert this citizen");
+    tierBox("advanced", "Advanced");
+    tierBox("berserk", "⚠ Berserk — reconsider");
+
+    const revert = el("button", { class: "revert" }, "⟲ Reset to defaults");
     revert.addEventListener("click", () => {
       state.working[kind] = JSON.parse(JSON.stringify(c.defaults));
       renderInspector(); scheduleCompose();

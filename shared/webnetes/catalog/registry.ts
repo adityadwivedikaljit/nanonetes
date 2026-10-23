@@ -39,8 +39,10 @@ const spine = (kind: string, body: string): string =>
       font-weight: 400;
       font-size: clamp(1.7rem, 4vw, 2.3rem);
       line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
       &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
     }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
     @media (max-width: ${MEDIA_TIERS.xs}px) { & { padding-inline: 2px; } }
   }
 }
@@ -63,7 +65,7 @@ const proofSpecs: PropSpec[] = [
 ];
 const proof: CitizenDef = {
   kind: "proof",
-  name: "Proof strip",
+  name: "Stats",
   variants: ["rows"],
   propSpecs: proofSpecs,
   defaults: () => ({ heading: "The practice", stats: [{ value: "8,145", label: "people follow the work" }, { value: "73", label: "reels published" }] }),
@@ -104,7 +106,7 @@ const storySpecs: PropSpec[] = [
 ];
 const story: CitizenDef = {
   kind: "story",
-  name: "Story chapters",
+  name: "Text Section",
   variants: ["chapters"],
   propSpecs: storySpecs,
   defaults: () => ({ heading: "How we work", chapters: [{ heading: "The making", lines: ["A measured survey first.", "Nothing is bought before the plan is agreed on paper."] }] }),
@@ -143,7 +145,7 @@ const ledgerSpecs: PropSpec[] = [
 ];
 const ledger: CitizenDef = {
   kind: "ledger",
-  name: "Services ledger",
+  name: "Services List",
   variants: ["ledger"],
   propSpecs: ledgerSpecs,
   defaults: () => ({ heading: "What we take on", items: [{ name: "Full homes", line: "Concept to handover, one accountable team." }] }),
@@ -182,7 +184,7 @@ const feedSpecs: PropSpec[] = [
 ];
 const feed: CitizenDef = {
   kind: "feed",
-  name: "Feed band",
+  name: "Gallery",
   variants: ["grid"],
   propSpecs: feedSpecs,
   defaults: () => ({ heading: "From the feed", reels: [], quotes: [{ text: "A caption worth reading, from the real feed.", likes: 12, when: "Jul 2026" }] }),
@@ -226,7 +228,7 @@ const contactSpecs: PropSpec[] = [
 ];
 const contact: CitizenDef = {
   kind: "contact",
-  name: "Contact form",
+  name: "Contact Form",
   variants: ["form"],
   propSpecs: contactSpecs,
   defaults: () => ({ heading: "Say hello", note: "Write two lines — the reply comes the same day.", cta: "Say hello", whatsapp: "919876543210" }),
@@ -332,7 +334,7 @@ const wrap = (
 });
 
 const navbar: CitizenDef = (() => {
-  const c = wrap("navbar", "Navbar", ["site", "stack"], [
+  const c = wrap("navbar", "Navigation", ["site", "stack"], [
     { name: "name", tier: "recommended", type: "text", label: "Business name" },
     { name: "links", tier: "recommended", type: "longtext", label: "Nav items" },
     { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)" },
@@ -361,7 +363,7 @@ const HERO_ORNAMENT_BY_VARIANT: Record<string, string> = {
 };
 
 const hero: CitizenDef = (() => {
-  const c = wrap("hero", "Hero", ["atelier", "centered", "split", "editorial", "ledger"], [
+  const c = wrap("hero", "Hero Section", ["atelier", "centered", "split", "editorial", "ledger"], [
   { name: "headline", tier: "recommended", type: "text", label: "Headline" },
   { name: "lede", tier: "recommended", type: "longtext", label: "Lede" },
   { name: "variant", tier: "recommended", type: "enum", label: "Chrome", options: ["atelier", "centered", "split", "editorial", "ledger"] },
