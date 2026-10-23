@@ -2,13 +2,13 @@
 // Canonical cognitive networks — curated + cited (Raichle & Snyder, NeuroImage
 // 2007; Menon, Trends Cogn Sci 2011; Menon & Uddin 2010).
 import { CognitiveNetwork } from "../core/mod.ts";
-import { AmygdalaLeft, AngularGyrusLeft, AnteriorCingulateGyrusMid, CuneusMid, DorsolateralPrefrontalCortexLeft, EntorhinalCortexLeft, FrontalEyeFieldLeft, FrontalPoleMid, FrontopolarCortexLeft, FusiformGyrusLeft, HippocampusLeft, InferiorFrontalGyrusTriangularPartLeft, InferiorOccipitalGyrusLeft, InferiorTemporalGyrusLeft, InsularCortexLeft, IntraparietalSulcusLeft, LingualGyrusMid, MiddleFrontalGyrusLeft, MiddleOccipitalGyrusLeft, MiddleTemporalGyrusLeft, OccipitalPoleMid, OrbitofrontalCortexLeft, OrbitofrontalGyriLeft, ParacentralLobuleMid, ParahippocampalGyrusLeft, PostcentralGyrusLeft, PosteriorCingulateGyrusMid, PrecentralGyrusLeft, PrecuneusMid, PremotorCortexLeft, PrimaryVisualCortexMid, StraightGyrusLeft, SubcallosalGyrusMid, SubgenualCingulateCortexMid, SuperiorOccipitalGyrusLeft, SuperiorParietalLobuleLeft, SupplementaryMotorAreaMid, SupramarginalGyrusLeft, ThalamusLeft, VisualAssociationCortexMid } from "../regions/generated.ts";
+import { AmygdalaLeft, AmygdalaRight, AngularGyrusLeft, AnteriorCingulateGyrusMid, CuneusMid, DorsolateralPrefrontalCortexLeft, EntorhinalCortexLeft, FrontalEyeFieldLeft, FrontalPoleMid, FrontopolarCortexLeft, FusiformGyrusLeft, HippocampusLeft, HippocampusRight, InferiorFrontalGyrusTriangularPartLeft, InferiorOccipitalGyrusLeft, InferiorTemporalGyrusLeft, InsularCortexLeft, IntraparietalSulcusLeft, LingualGyrusMid, MiddleFrontalGyrusLeft, MiddleOccipitalGyrusLeft, MiddleTemporalGyrusLeft, OccipitalPoleMid, OrbitofrontalCortexLeft, OrbitofrontalGyriLeft, ParacentralLobuleMid, ParahippocampalGyrusLeft, PostcentralGyrusLeft, PosteriorCingulateGyrusMid, PrecentralGyrusLeft, PrecuneusMid, PremotorCortexLeft, PrimaryVisualCortexMid, StraightGyrusLeft, SubcallosalGyrusMid, SubgenualCingulateCortexMid, SuperiorOccipitalGyrusLeft, SuperiorParietalLobuleLeft, SupplementaryMotorAreaMid, SupramarginalGyrusLeft, ThalamusLeft, ThalamusRight, VisualAssociationCortexMid } from "../regions/generated.ts";
 
 export class DmnNetwork extends CognitiveNetwork {
   readonly id = "network-dmn";
   readonly name = "Default mode network";
-  readonly cite = "Raichle et al., PNAS 2001 (held full text) — midline core: posterior cingulate/precuneus + medial prefrontal cortex, ventral MPFC named; Yeo 2011, J Neurophysiol (held full text) — the full intrinsic map incl. lateral temporal and parahippocampal cortex; coarse Mai-mapping";
-  readonly members = [PrecuneusMid, PosteriorCingulateGyrusMid, FrontopolarCortexLeft, SubgenualCingulateCortexMid, SubcallosalGyrusMid, StraightGyrusLeft, OrbitofrontalCortexLeft, FrontalPoleMid, AngularGyrusLeft, MiddleTemporalGyrusLeft, InferiorTemporalGyrusLeft, ParahippocampalGyrusLeft, HippocampusLeft];
+  readonly cite = "Raichle et al., PNAS 2001 (held full text) — midline core: posterior cingulate/precuneus + medial prefrontal cortex, ventral MPFC named; Yeo 2011, J Neurophysiol (held full text) — the full intrinsic map incl. lateral temporal and parahippocampal cortex; the hippocampal formation enters BILATERALLY (Papez circuit, Mai 4th ed.); coarse Mai-mapping";
+  readonly members = [PrecuneusMid, PosteriorCingulateGyrusMid, FrontopolarCortexLeft, SubgenualCingulateCortexMid, SubcallosalGyrusMid, StraightGyrusLeft, OrbitofrontalCortexLeft, FrontalPoleMid, AngularGyrusLeft, MiddleTemporalGyrusLeft, InferiorTemporalGyrusLeft, ParahippocampalGyrusLeft, HippocampusLeft, HippocampusRight];
 }
 
 export class CenNetwork extends CognitiveNetwork {
@@ -21,8 +21,8 @@ export class CenNetwork extends CognitiveNetwork {
 export class SalienceNetwork extends CognitiveNetwork {
   readonly id = "network-salience";
   readonly name = "Salience network";
-  readonly cite = "Menon & Uddin, Brain Struct Funct 2010 (held full text) — anchored in anterior insular and anterior cingulate cortices, with extensive connectivity to subcortical and limbic structures involved in reward and motivation (amygdala, thalamus of record)";
-  readonly members = [InsularCortexLeft, AnteriorCingulateGyrusMid, AmygdalaLeft, ThalamusLeft];
+  readonly cite = "Menon & Uddin, Brain Struct Funct 2010 (held full text) — anchored in anterior insular and anterior cingulate cortices, with extensive connectivity to subcortical and limbic structures involved in reward and motivation (amygdala, thalamus of record — BILATERAL: the right amygdala's own downloaded decoded profile carries the salience-affect signature (emotional 0.025, faces 0.019, fear 0.010, reward 0.009) and it co-activates with the left member at 2,150 coactivations, the strongest bond in either's profile)";
+  readonly members = [InsularCortexLeft, AnteriorCingulateGyrusMid, AmygdalaLeft, AmygdalaRight, ThalamusLeft, ThalamusRight];
 }
 
 export class VisualNetwork extends CognitiveNetwork {
@@ -56,8 +56,8 @@ export class VentralattentionNetwork extends CognitiveNetwork {
 export class LimbicnetworkNetwork extends CognitiveNetwork {
   readonly id = "network-limbicnetwork";
   readonly name = "Limbic network";
-  readonly cite = "Yeo 2011 (held full text) — amygdala/hippocampus/parahippocampal/orbitofrontal ring; coarse Mai-mapping";
-  readonly members = [AmygdalaLeft, HippocampusLeft, ParahippocampalGyrusLeft, EntorhinalCortexLeft, OrbitofrontalGyriLeft];
+  readonly cite = "Yeo 2011 (held full text) — amygdala/hippocampus/parahippocampal/orbitofrontal ring, BILATERAL on the intrinsic map; right-side members verified against each region's own downloaded decoded profile (amg-r: amygdala 0.043, emotional 0.025, faces 0.019) and the amg-r↔amg-l co-activation bond (2,150, the strongest in either profile); coarse Mai-mapping";
+  readonly members = [AmygdalaLeft, AmygdalaRight, HippocampusLeft, HippocampusRight, ParahippocampalGyrusLeft, EntorhinalCortexLeft, OrbitofrontalGyriLeft];
 }
 
 export const NETWORKS: readonly CognitiveNetwork[] = [

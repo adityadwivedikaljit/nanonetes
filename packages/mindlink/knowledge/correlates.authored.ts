@@ -649,12 +649,47 @@ export const familyCorrelates: readonly NeuralCorrelate[] = F.map((s) => {
     records join the covered-set so no pair-key is ever duplicated. */
 export const completionCorrelates: readonly NeuralCorrelate[] = completionRecords();
 
+// ── G8 · BATCH 1: RIGHT-HEMISPHERE COMPLETION (2026-10-22) ──
+// The ontology's canonical-representative habit ("coarse Mai-mapping") had
+// left the right hemisphere out of the systems and networks of record; the
+// bilateral structures are restored at the cites in
+// gen-mindlink-systems-networks.ts, whose membership laws re-emit their rows
+// mechanically. The DIRECT rows below are the only hand-authored part of the
+// batch. LAW OF THE BATCH: completion never rises above the CEO's grades —
+// every row here is Secondary / standard-scientific, never a primary, never
+// highly-credible; the right-homolog caveat rides each effect, and the
+// evidence named is the region's OWN downloaded decoded profile.
+type G8 = { i: string; t: string; role: EfficacyRole; tier: RoleTier;
+            cred: CredibilityTier; via: CorrelateVia; fx: string };
+const g8: G8[] = [
+  { i: "facial-emotion", t: "amg-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Right amygdala extraction of facial affect — right-homolog completion of the seed's left row, one grade down. Profile evidence: faces 0.019, facial 0.009, fearful 0.007. The literature's right-lateralized rapid-subcortical-route findings stay below the primary bar." },
+  { i: "emotional-stroop", t: "amg-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Emotional distractors engage the right amygdala alongside the left — right-homolog completion, one grade down. Profile evidence: emotional 0.025, negative 0.008, affective 0.007." },
+  { i: "igt", t: "amg-r", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI",
+    fx: "Amygdalar valuation contribution to deck preference reads under imaging on the right as on the left — right-homolog completion of the seed's assessor row." },
+  { i: "reward-punishment", t: "amg-r", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI",
+    fx: "Punishment-salience tagging reads at the right amygdala — right-homolog completion of the seed's assessor row. Profile evidence: reward 0.009, negative 0.008, pain 0.007." },
+];
+
+export const g8Correlates: readonly NeuralCorrelate[] = g8.map((s) => ({
+  instrument: s.i,
+  target: s.t,
+  role: s.role,
+  tier: s.tier,
+  credibility: s.cred,
+  via: s.via,
+  observedEffect: s.fx,
+  citations: [{ source: "G8 batch 1 — the right amygdala's downloaded Neurosynth decoded profile (v7) + the right-homolog completion law", work: "region master AmygdalaRight — decoded terms of record", locator: "profile associations as cited in each effect" }],
+}));
+
 /** THE MATRIX OF RECORD: CEO seed + instrument families + the membership
-    laws' completions. The one array every consumer reads. */
+    laws' completions + the G8 batches. The one array every consumer reads. */
 export const matrixCorrelates: readonly NeuralCorrelate[] = [
   ...ceoSeedCorrelates,
   ...familyCorrelates,
   ...completionCorrelates,
+  ...g8Correlates,
 ];
 
 /** The instruments of record that have graded pairs — the whole matrix

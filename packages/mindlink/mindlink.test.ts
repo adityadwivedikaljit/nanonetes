@@ -911,8 +911,11 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
       jsonPairs++;
     }
   }
-  deepStrictEqual(jsonPairs, 911, "the json pair count of record (seed + families + the membership laws)");
-  deepStrictEqual(Object.keys(j.parts).length, 59, "the json part count of record");
+  // 994 since G8 batch 1 (2026-10-22): the right-hemisphere membership
+  // completion (bilateral cites in gen-mindlink-systems-networks.ts) plus the
+  // four direct amg-r rows. 911 was the record from G4+G5 alone.
+  deepStrictEqual(jsonPairs, 994, "the json pair count of record (seed + families + the membership laws + G8 batch 1)");
+  deepStrictEqual(Object.keys(j.parts).length, 65, "the json part count of record (59 through G5, +6 right-hemisphere members in G8 batch 1)");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });
 
@@ -924,8 +927,8 @@ Deno.test("G7 THE AUDIT: the coverage partition — 29 parts with graded instrum
   const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
   const covered = Object.keys(j.parts);
   for (const id of covered) ok(universe.has(id), `correlate part ${id} is on the ontology (no-orphan)`);
-  deepStrictEqual(covered.length, 59);
-  deepStrictEqual(universe.size - covered.length, 967, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden`);
+  deepStrictEqual(covered.length, 65);
+  deepStrictEqual(universe.size - covered.length, 961, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden (was 967 before G8 batch 1)`);
 });
 
 Deno.test("G7 THE AUDIT: the experience surface carries the registry exactly, pairs hosted-or-honest", async () => {
@@ -961,10 +964,13 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
     if (s >= bar && a >= bar && i >= bar) full++;
   }
   // the full-bar regions of record (after the system-membership + task-
-  // deactivation laws): the angular gyrus, hippocampus, parahippocampal gyrus
-  deepStrictEqual(full, 3, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
+  // deactivation laws; hi-r joined in G8 batch 1 through the DMN
+  // task-deactivation law: 9 stimulators, 9 assessors, 13 inhibitors)
+  deepStrictEqual(full, 4, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
   ok(readiness["ang-l"]!.s >= bar && readiness["ang-l"]!.a >= bar && readiness["ang-l"]!.i >= bar, "ang-l meets 5×3");
   ok(readiness["hi-l"]!.i >= bar && readiness["phg-l"]!.i >= bar, "the DMN/limbic members carry the executive set's deactivation inhibitors");
+  ok(readiness["hi-r"]!.s >= bar && readiness["hi-r"]!.a >= bar && readiness["hi-r"]!.i >= bar, "hi-r meets 5×3 (G8 batch 1 — the bilateral hippocampal formation's DMN membership)");
+  ok(readiness["amg-r"]!.s >= bar && readiness["amg-r"]!.a >= bar, "amg-r carries stimulator + assessor bars (G8 batch 1); its inhibitor cell stays honestly empty — no deactivation law touches it yet");
   // the family laws: language, motor, visual, auditory and somatosensory
   // members clear the stimulator + assessor bars (the inhibitor bar stays
   // the honest frontier — adaptation/masking/deactivation grade where they
@@ -977,7 +983,7 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   // every short cell is short by a COMPUTED count — the gate re-derives the
   // worklist size so the frontier stays exact as laws grow
   const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
-  deepStrictEqual(shortCells.length, 56, "the named shortfall list (59 covered − 3 full)");
+  deepStrictEqual(shortCells.length, 61, "the named shortfall list (65 covered − 4 full, after G8 batch 1)");
 });
 
 // ── Wave E7: THE CORPUS LAW (CEO order 2026-10-12: "get me 125 papers

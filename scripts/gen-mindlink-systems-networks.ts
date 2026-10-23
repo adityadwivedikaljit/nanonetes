@@ -61,21 +61,21 @@ const SYSTEMS: Array<{ key: string; name: string; cite: string; ids: string[] }>
   },
   {
     key: "limbic", name: "Limbic system",
-    cite: "the classical limbic circuit of record — hippocampal formation, parahippocampal/entorhinal cortex, uncus, amygdala, cingulate gyri, subcallosal/subgenual wall, mammillary body (Papez circuit) — Kandel, Principles of Neural Science 6th ed. (ch. 66, Hippocampus: Papez circuit) + Panksepp, Affective Neuroscience (held full text)",
-    ids: ["hi-l", "phg-l", "ec-l", "un-l", "amg-l", "cg-m", "cg-m-2", "scg-m", "ba25-m", "mb-l"],
+    cite: "the classical limbic circuit of record — hippocampal formation, parahippocampal/entorhinal cortex, uncus, amygdala, cingulate gyri, subcallosal/subgenual wall, mammillary body (Papez circuit), BILATERAL (Mai 4th ed. plates show both sides of every listed structure) — Kandel, Principles of Neural Science 6th ed. (ch. 66, Hippocampus: Papez circuit) + Panksepp, Affective Neuroscience (held full text)",
+    ids: ["hi-l", "hi-r", "phg-l", "ec-l", "un-l", "amg-l", "amg-r", "cg-m", "cg-m-2", "scg-m", "ba25-m", "mb-l"],
   },
   {
     key: "reward", name: "Reward system (mesocorticolimbic)",
-    cite: "Filbey, The Neuroscience of Addiction, Cambridge (held full text, ch. 4, PDF pp. 68–79: 'dopamine is the primary neurotransmitter in the reward-signaling pathway', the mesocorticolimbic final common pathway) + Panksepp, Affective Neuroscience (held) — the SEEKING circuitry",
-    ids: ["sn-l", "amg-l", "cd-l", "pu-l", "ba9-l"],
+    cite: "Filbey, The Neuroscience of Addiction, Cambridge (held full text, ch. 4, PDF pp. 68–79: 'dopamine is the primary neurotransmitter in the reward-signaling pathway', the mesocorticolimbic final common pathway) + Panksepp, Affective Neuroscience (held) — the SEEKING circuitry; the pathway is BILATERAL (dopaminergic midbrain → ventral striatum → dorsal striatum on both sides; Mai 4th ed.)",
+    ids: ["sn-l", "sn-r", "amg-l", "cd-l", "cd-r", "pu-l", "pu-r", "ba9-l"],
   },
 ];
 
 const NETWORKS: Array<{ key: string; name: string; cite: string; ids: string[] }> = [
   {
     key: "dmn", name: "Default mode network",
-    cite: "Raichle et al., PNAS 2001 (held full text) — midline core: posterior cingulate/precuneus + medial prefrontal cortex, ventral MPFC named; Yeo 2011, J Neurophysiol (held full text) — the full intrinsic map incl. lateral temporal and parahippocampal cortex; coarse Mai-mapping",
-    ids: ["pcun-m", "ba23-m", "ba10-l", "ba25-m", "scg-m", "sg-l", "ba11-l", "fp-m", "ang-l", "mtg-l", "itg-l", "phg-l", "hi-l"],
+    cite: "Raichle et al., PNAS 2001 (held full text) — midline core: posterior cingulate/precuneus + medial prefrontal cortex, ventral MPFC named; Yeo 2011, J Neurophysiol (held full text) — the full intrinsic map incl. lateral temporal and parahippocampal cortex; the hippocampal formation enters BILATERALLY (Papez circuit, Mai 4th ed.); coarse Mai-mapping",
+    ids: ["pcun-m", "ba23-m", "ba10-l", "ba25-m", "scg-m", "sg-l", "ba11-l", "fp-m", "ang-l", "mtg-l", "itg-l", "phg-l", "hi-l", "hi-r"],
   },
   {
     key: "cen", name: "Central executive network",
@@ -84,8 +84,8 @@ const NETWORKS: Array<{ key: string; name: string; cite: string; ids: string[] }
   },
   {
     key: "salience", name: "Salience network",
-    cite: "Menon & Uddin, Brain Struct Funct 2010 (held full text) — anchored in anterior insular and anterior cingulate cortices, with extensive connectivity to subcortical and limbic structures involved in reward and motivation (amygdala, thalamus of record)",
-    ids: ["ins-l", "ba24-m", "amg-l", "th-l"],
+    cite: "Menon & Uddin, Brain Struct Funct 2010 (held full text) — anchored in anterior insular and anterior cingulate cortices, with extensive connectivity to subcortical and limbic structures involved in reward and motivation (amygdala, thalamus of record — BILATERAL: the right amygdala's own downloaded decoded profile carries the salience-affect signature (emotional 0.025, faces 0.019, fear 0.010, reward 0.009) and it co-activates with the left member at 2,150 coactivations, the strongest bond in either's profile)",
+    ids: ["ins-l", "ba24-m", "amg-l", "amg-r", "th-l", "th-r"],
   },
   // ── Yeo 2011 seven-network completion (Wave D): the five remaining intrinsic
   // networks. Membership is a CURATED coarse mapping of Yeo's network
@@ -112,8 +112,8 @@ const NETWORKS: Array<{ key: string; name: string; cite: string; ids: string[] }
   },
   {
     key: "limbicnetwork", name: "Limbic network",
-    cite: "Yeo 2011 (held full text) — amygdala/hippocampus/parahippocampal/orbitofrontal ring; coarse Mai-mapping",
-    ids: ["amg-l", "hi-l", "phg-l", "ec-l", "ofg-l"],
+    cite: "Yeo 2011 (held full text) — amygdala/hippocampus/parahippocampal/orbitofrontal ring, BILATERAL on the intrinsic map; right-side members verified against each region's own downloaded decoded profile (amg-r: amygdala 0.043, emotional 0.025, faces 0.019) and the amg-r↔amg-l co-activation bond (2,150, the strongest in either profile); coarse Mai-mapping",
+    ids: ["amg-l", "amg-r", "hi-l", "hi-r", "phg-l", "ec-l", "ofg-l"],
   },
 ];
 
