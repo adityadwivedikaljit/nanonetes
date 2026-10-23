@@ -5,152 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Webnetes Studio</title>
 <style>
-@layer studio {
-  :root {
-    color-scheme: dark;
-    --bg: #0d0e10;
-    --panel: #131417;
-    --panel-2: #191b1f;
-    --ink: #e7e9ee;
-    --soft: #8d93a1;
-    --line: rgba(255,255,255,.06);
-    --line-2: rgba(255,255,255,.1);
-    --accent: #9db4d0;
-    --accent-soft: rgba(157,180,208,.14);
-    --red: #d4695c;
-    --green: #8fbf9a;
-  }
-  * { box-sizing: border-box; }
-  * { scrollbar-width: thin; scrollbar-color: #26282d transparent; }
-  *::-webkit-scrollbar { width: 6px; height: 6px; }
-  *::-webkit-scrollbar-thumb { background: #26282d; border-radius: 3px; }
-  *::-webkit-scrollbar-track { background: transparent; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 13px/1.5 system-ui, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection { background: var(--accent-soft); }
-  :focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
-
-  header.studio-top {
-    display: flex; align-items: center; gap: 14px;
-    height: 44px; padding: 0 14px;
-    border-bottom: 1px solid var(--line);
-    background: var(--panel);
-  }
-  .brand { font-weight: 600; font-size: 12.5px; letter-spacing: .04em; }
-  .brand small { color: var(--soft); font-weight: 400; margin-left: 8px; }
-  #model-name { color: var(--soft); font-size: 12px; }
-  .laws {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
-    font-size: 11.5px; color: var(--soft);
-    border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
-  }
-  .laws::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-  .laws.bad { color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
-  .laws.bad::before { background: var(--red); }
-
-  main.studio { display: grid; grid-template-columns: 252px minmax(0, 1fr) 288px; height: calc(100vh - 45px); }
-  .panel { background: var(--panel); overflow: auto; padding: 12px; }
-  .panel#left { border-inline-end: 1px solid var(--line); }
-  .panel#inspector { border-inline-start: 1px solid var(--line); }
-  .panel h2 {
-    font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--soft); margin: 18px 0 8px;
-  }
-  .panel h2:first-child { margin-top: 0; }
-
-  .center { display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--bg); overflow: hidden; }
-  #slots { padding: 10px 14px 4px; }
-  #slots > div:first-child { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 6px; }
-  #compose-bar { padding: 6px 14px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  iframe#preview { border: none; width: 100%; height: 100%; background: #fbfaf8; }
-
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--panel-2); border: 1px solid var(--line);
-    border-radius: 6px; padding: 5px 10px; cursor: pointer;
-    font-size: 12px; color: var(--ink); transition: border-color .15s, background .15s;
-  }
-  .chip:hover { border-color: var(--line-2); background: #1e2024; }
-  .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .chip.primary { background: var(--accent); border-color: var(--accent); color: #0d0e10; font-weight: 600; }
-  .chip.primary:hover { filter: brightness(1.08); }
-  #slug-input { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; width: 130px; }
-  #slug-input:focus { outline: none; border-color: var(--accent); }
-
-  .lib-item {
-    border: 1px solid var(--line); border-radius: 6px;
-    padding: 8px 10px; margin-bottom: 6px; cursor: grab;
-    transition: border-color .15s, background .15s;
-  }
-  .lib-item:hover { border-color: var(--line-2); background: var(--panel-2); }
-  .lib-item .kind { font-weight: 600; font-size: 12.5px; }
-  .lib-item .variants { color: var(--soft); font-size: 11px; margin-top: 2px; }
-
-  .tpl { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; transition: border-color .15s, background .15s; }
-  .tpl:hover { border-color: var(--accent); background: var(--accent-soft); }
-
-  #inspector .sel-name { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
-  #inspector .sel-kind { color: var(--soft); font-size: 11px; margin-bottom: 12px; }
-  .prop { margin-bottom: 9px; }
-  .prop label {
-    display: block; font-size: 10.5px; font-weight: 600;
-    letter-spacing: .1em; text-transform: uppercase;
-    color: var(--soft); margin-bottom: 4px;
-  }
-  .prop input, .prop select {
-    width: 100%; background: var(--panel-2); color: var(--ink);
-    border: 1px solid var(--line); border-radius: 5px;
-    padding: 6px 8px; font: inherit; font-size: 12.5px;
-  }
-  .prop input:focus, .prop select:focus { outline: none; border-color: var(--accent); }
-  .prop.tier-advanced label { color: var(--ink); }
-  .prop.tier-advanced label::after { content: "advanced"; color: var(--soft); text-transform: lowercase; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
-  .prop.tier-berserk { background: color-mix(in srgb, var(--red) 7%, transparent); border: 1px solid color-mix(in srgb, var(--red) 30%, transparent); border-radius: 6px; padding: 8px; }
-  .prop.tier-berserk label { color: var(--red); }
-  .prop.tier-berserk label::after { content: "⚠ berserk — reconsider"; color: var(--red); text-transform: none; letter-spacing: 0; font-weight: 600; margin-left: 6px; }
-  .prop.law-broken { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, transparent); }
-
-  details.tier { margin-block: 4px 10px; border: 1px solid var(--line); border-radius: 6px; }
-  details.tier summary {
-    cursor: pointer; padding: 7px 10px; font-size: 10.5px; font-weight: 600;
-    letter-spacing: .12em; text-transform: uppercase; color: var(--soft);
-  }
-  details.tier[open] summary { border-bottom: 1px solid var(--line); }
-  details.tier .tier-body { padding: 10px; }
-  details.tier[data-broken="true"] { border-color: color-mix(in srgb, var(--red) 35%, transparent); }
-  details.tier[data-broken="true"] summary { color: var(--red); }
-
-  button.revert, button.ghost {
-    background: none; border: 1px solid var(--line); color: var(--soft);
-    border-radius: 5px; padding: 3px 8px; cursor: pointer;
-    font-size: 11px; transition: color .15s, border-color .15s;
-  }
-  button.revert:hover, button.ghost:hover { color: var(--ink); border-color: var(--line-2); }
-
-  .slot-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    border: 1px dashed var(--line-2); border-radius: 6px;
-    padding: 5px 11px; margin: 0 6px 6px 0;
-    font-size: 11.5px; color: var(--soft);
-    transition: border-color .15s, color .15s, background .15s;
-  }
-  .slot-chip.over { border-color: var(--accent); color: var(--accent); border-style: solid; background: var(--accent-soft); }
-  .slot-chip .slot-name { font-weight: 600; }
-  .sec-row { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 0; }
-  .sec-row span:first-child { flex: 1; }
-  .empty-hint { color: var(--soft); font-size: 11.5px; font-style: italic; }
-  .hidden { display: none !important; }
+/* THE STUDIO — mission.html grammar: type on black, hairlines, one accent.
+   No cards. No chips. No pills. No panels. The accent touches selection,
+   focus, and the living state — nothing else. */
+:root {
+  color-scheme: dark;
+  --bg: #0c0c0d;
+  --ink: #e8e8e6;
+  --soft: #8a8a88;
+  --faint: #55554f;
+  --line: rgba(255,255,255,.08);
+  --accent: #9aab8c;
+  --red: #c96a5a;
 }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #2a2a2c transparent; }
+*::-webkit-scrollbar { width: 4px; height: 4px; }
+*::-webkit-scrollbar-thumb { background: #2a2a2c; }
+*::-webkit-scrollbar-track { background: transparent; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 13px/1.55 system-ui, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(154,171,140,.25); }
+:focus-visible { outline: none; border-bottom: 1px solid var(--accent); }
+a { color: var(--ink); text-decoration: none; }
+button { background: none; border: none; color: var(--ink); font: inherit; cursor: pointer; padding: 0; }
+
+header.studio-top {
+  display: flex; align-items: baseline; gap: 18px;
+  padding: 13px 18px; border-bottom: 1px solid var(--line);
+}
+.brand { font-family: Georgia, serif; font-size: 15px; letter-spacing: .02em; }
+.brand::after { content: "studio"; font-family: system-ui, sans-serif; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--faint); margin-left: 10px; }
+#model-name { color: var(--soft); font-size: 12px; }
+.laws { margin-left: auto; font-size: 11.5px; color: var(--soft); letter-spacing: .08em; text-transform: uppercase; }
+.laws::first-letter { color: var(--accent); }
+.laws.bad { color: var(--red); }
+button.revert-all { color: var(--soft); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+button.revert-all:hover { color: var(--ink); }
+
+main.studio { display: grid; grid-template-columns: 230px minmax(0, 1fr) 272px; height: calc(100vh - 46px); }
+.panel { overflow: auto; padding: 16px 14px; }
+.panel#left { border-right: 1px solid var(--line); }
+.panel#inspector { border-left: 1px solid var(--line); }
+.panel h2 {
+  font-size: 10px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--faint); margin: 22px 0 10px;
+}
+.panel h2:first-child { margin-top: 0; }
+
+.center { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+#slots { padding: 12px 16px 8px; }
+#slots > div:first-child { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+.slot-chip {
+  display: inline-block; margin: 0 14px 6px 0; padding: 2px 0;
+  font-size: 12px; color: var(--soft); cursor: default;
+  border-bottom: 1px solid transparent;
+}
+.slot-chip .slot-name { color: var(--ink); }
+.slot-chip.over { color: var(--accent); border-bottom-color: var(--accent); }
+#compose-bar { padding: 4px 16px 12px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid var(--line); }
+#compose-bar .chip { color: var(--soft); }
+#compose-bar .chip:hover { color: var(--ink); }
+#slug-input {
+  background: none; border: none; border-bottom: 1px solid var(--line);
+  color: var(--ink); font: inherit; padding: 2px 0; width: 120px;
+}
+#slug-input:focus { outline: none; border-bottom-color: var(--accent); }
+iframe#preview { border: none; width: 100%; height: 100%; background: #fbfaf8; display: block; }
+
+.lib-item {
+  padding: 9px 2px 9px 10px; margin: 0; cursor: grab;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  transition: border-left-color .15s, color .15s;
+}
+.lib-item:hover { border-left-color: var(--faint); }
+.lib-item.selected { border-left-color: var(--accent); }
+.lib-item .kind { font-size: 13px; color: var(--ink); }
+.lib-item.selected .kind { color: var(--accent); }
+.lib-item .variants { font-size: 11px; color: var(--faint); margin-top: 1px; }
+
+.tpl { padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 12.5px; cursor: pointer; color: var(--soft); }
+.tpl:hover { color: var(--ink); }
+
+.wizard { display: grid; gap: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px 14px; }
+.chip { font-size: 12.5px; color: var(--soft); padding: 2px 0; border-bottom: 1px solid transparent; }
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.wizard .spec-label, .wiz-label {
+  font-size: 10px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--faint); margin-bottom: 6px;
+}
+
+#inspector .sel-name { font-family: Georgia, serif; font-size: 16px; margin-bottom: 2px; }
+#inspector .sel-kind { color: var(--faint); font-size: 11px; margin-bottom: 14px; }
+.prop { margin-bottom: 12px; }
+.prop label {
+  display: block; font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--soft); margin-bottom: 4px;
+}
+.prop input, .prop select {
+  width: 100%; background: none; color: var(--ink);
+  border: none; border-bottom: 1px solid var(--line);
+  padding: 3px 0; font: inherit; font-size: 13px;
+}
+.prop input:focus, .prop select:focus { outline: none; border-bottom-color: var(--accent); }
+.prop.tier-advanced label::after { content: " · advanced"; color: var(--faint); text-transform: lowercase; letter-spacing: 0; }
+.prop.tier-berserk { border-left: 2px solid var(--red); padding-left: 8px; }
+.prop.tier-berserk label { color: var(--red); }
+.prop.tier-berserk label::after { content: " · berserk — reconsider"; color: var(--red); text-transform: none; letter-spacing: 0; }
+.prop.law-broken { border-left-color: var(--red); background: rgba(201,106,90,.06); }
+
+details.tier { margin-bottom: 8px; }
+details.tier summary {
+  cursor: pointer; font-size: 10px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--faint); padding: 6px 0;
+}
+details.tier summary:hover { color: var(--soft); }
+details.tier[data-broken="true"] summary { color: var(--red); }
+
+.sec-row { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; font-size: 12.5px; }
+.sec-row span:first-child { flex: 1; color: var(--ink); }
+.sec-row button { color: var(--faint); font-size: 11px; }
+.sec-row button:hover { color: var(--ink); }
+.empty-hint { color: var(--faint); font-size: 11.5px; font-style: italic; }
+.hidden { display: none !important; }
 </style>
 </head>
 <body>
 <header class="studio-top">
-  <span class="brand">Webnetes Studio</span>
+  <span class="brand">Webnetes</span>
   <span id="model-name" style="color:var(--soft);font-size:12.5px">— no model yet —</span>
-  <span class="laws" id="laws-status">laws: idle</span>
+  <span class="laws" id="laws-status">laws · idle</span>
   <button class="revert" id="revert-all" title="restore every citizen's defaults">⟲ revert all</button>
 </header>
 <main class="studio">
@@ -168,11 +157,11 @@
     <div class="wizard" style="border-bottom:1px solid var(--line)" id="compose-bar">
       <div id="slots" style="margin-bottom:10px"></div>
       <div class="chips">
-        <span class="chip" id="btn-add" title="add the selected citizen to main">+ add to main</span>
-        <span class="chip" id="btn-compose" aria-pressed="true">⟳ compose</span>
+        <button class="chip" id="btn-add" title="add the selected citizen to main">+ add to main</button>
+        <button class="chip" id="btn-compose">compose</button>
         <input id="slug-input" placeholder="slug…" style="background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;width:140px">
-        <span class="chip" id="btn-load">open slug</span>
-        <span class="chip" id="btn-save" style="border-color:var(--accent);color:var(--accent)">⤓ save slug</span>
+        <button class="chip" id="btn-load">open slug</button>
+        <button class="chip" id="btn-save" style="color:var(--accent)">save slug</button>
       </div>
     </div>
     <iframe id="preview" title="Live preview — the real bytes"></iframe>
@@ -252,7 +241,11 @@
       n.draggable = true;
       n.append(el("div", { class: "kind" }, c.name));
       n.append(el("div", { class: "variants" }, c.variants.join(" · ")));
-      n.addEventListener("click", () => selectCitizen(c));
+      n.addEventListener("click", () => {
+        for (const x of left.querySelectorAll(".lib-item")) x.classList.remove("selected");
+        n.classList.add("selected");
+        selectCitizen(c);
+      });
       n.addEventListener("dragstart", (e) => {
         if (e.dataTransfer) {
           e.dataTransfer.setData("text/nn-citizen", c.kind);
