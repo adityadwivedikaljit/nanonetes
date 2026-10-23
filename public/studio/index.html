@@ -72,7 +72,10 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .lib-item { margin-bottom: 14px; cursor: grab; }
 .lib-item .thumb { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fbfaf8; position: relative; transition: border-color .15s, box-shadow .15s; }
 .lib-item:hover .thumb { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154,171,140,.18); }
-.lib-item .thumb iframe { width: 480px; height: 300px; border: none; transform: scale(1); transform-origin: 0 0; pointer-events: none; }
+.lib-item .thumb iframe { width: 480px; height: 300px; border: none; transform-origin: 0 0; pointer-events: none; position: absolute; inset: 0; }
+.lib-item .vars { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.lib-item .vars button { border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; font-size: 10.5px; color: var(--soft); background: var(--panel-2); }
+.lib-item .vars button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .lib-item .cap { display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; }
 .lib-item .cap .kind { font-weight: 600; font-size: 12.5px; }
 .lib-item .cap .variants { color: var(--faint); font-size: 10.5px; }
@@ -158,6 +161,7 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
   <select id="theme-select" title="world palette"></select>
   <span class="laws" id="laws-status">laws · idle</span>
   <button id="revert-all" class="ghost" title="restore every citizen's defaults">⟲ revert</button>
+  <input id="slug-input" placeholder="slug" style="background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit;font-size:12px;width:110px">
   <button class="primary" id="btn-save">Save</button>
 </header>
 <main class="studio">
@@ -330,13 +334,39 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
       const frame = el("iframe", { title: c.name });
       thumb.append(frame);
       (async () => {
-        const html = await thumbHtml(c, c.variants[0] ?? "", state.model.theme ?? "beauty");
+        const html = await thumbHtml(c, state.selectedKind === c.kind && state.selectedVariant ? state.selectedVariant : c.variants[0] ?? "", state.model.theme ?? "beauty");
         frame.srcdoc = html;
+        frame.addEventListener("load", () => {
+          try {
+            const w = thumb.clientWidth || 224;
+            frame.style.transform = "scale(" + (w / 480) + ")";
+          } catch (err) {}
+        }, { once: true });
       })();
       const cap = el("div", { class: "cap" });
       cap.append(el("span", { class: "kind" }, c.name));
-      cap.append(el("span", { class: "variants" }, c.variants.join(" · ")));
+      if (c.variants.length === 1) cap.append(el("span", { class: "variants" }, c.variants[0]));
       n.append(thumb, cap);
+      if (c.variants.length > 1) {
+        const vars = el("div", { class: "vars" });
+        for (const v of c.variants) {
+          const on = state.selectedKind === c.kind && state.selectedVariant === v;
+          const b = el("button", { "aria-pressed": String(on) }, v);
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.selectedKind = c.kind;
+            state.selectedVariant = v;
+            for (const sec of state.model.slots.main ?? []) if (sec.kind === c.kind) sec.variant = v;
+            for (const sec of state.model.slots.header ?? []) if (sec.kind === c.kind) sec.variant = v;
+            if (!state.working[c.kind]) state.working[c.kind] = JSON.parse(JSON.stringify(c.defaults));
+            renderInspector();
+            scheduleCompose();
+            renderLibrary();
+          });
+          vars.append(b);
+        }
+        n.append(vars);
+      }
       n.addEventListener("click", () => { state.selectedKind = c.kind; selectCitizen(c); renderLibrary(); });
       n.addEventListener("dragstart", (e) => {
         if (e.dataTransfer) {
@@ -434,6 +464,29 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
     return inp;
   }
 
+  function addToSlot(slot, kind) {
+    const c = state.citizens.find((x) => x.kind === kind);
+    if (!c) return;
+    const list = state.model.slots[slot] ?? (state.model.slots[slot] = []);
+    list.push({ kind, variant: c.variants[0] ?? "", props: JSON.parse(JSON.stringify(c.defaults)) });
+    if (slot === "sidebar-left" && state.model.layout === "single") state.model.layout = "with-left-sidebar";
+    if (slot === "sidebar-right" && state.model.layout === "single") state.model.layout = "with-right-sidebar";
+    renderLayers();
+    scheduleCompose();
+  }
+
+  function wireDrop(zone, slot) {
+    zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.style.outline = "1px dashed var(--accent)"; });
+    zone.addEventListener("dragleave", () => { zone.style.outline = ""; });
+    zone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      zone.style.outline = "";
+      const kind = e.dataTransfer?.getData("text/nn-citizen");
+      if (kind) addToSlot(slot, kind);
+    });
+  }
+  wireDrop(document.querySelector(".canvas-scroll"), "main");
+
   // ---------- layers tab ----------
   function renderLayers() {
     const host = $("#layers-host");
@@ -441,6 +494,7 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
     for (const id of ["header", "sidebar-left", "main", "sidebar-right", "footer"]) {
       const sections = state.model.slots[id] ?? [];
       const g = el("div", { class: "layer-group" });
+      wireDrop(g, id);
       g.append(el("div", { class: "slot-name" }, id + " (" + sections.length + ")"));
       if (sections.length === 0) g.append(el("div", { class: "layer-empty" }, "empty — drop citizens here"));
       sections.forEach((sec, i) => {
@@ -476,7 +530,7 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
     if (r.html) {
       // the preview copy carries the selection wiring — never the saved bytes
       const wired = r.html.replace("</body>",
-        '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");if(!el)return;document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});el.classList.add("nn-sel");var all=[].slice.call(document.querySelectorAll("[data-component]"));parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script></body>');
+        '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");if(!el)return;document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});el.classList.add("nn-sel");var main=document.querySelector([data-slot=main]);if(!main||!main.contains(el))return;var all=[].slice.call(main.querySelectorAll("[data-component]"));parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script></body>');
       $("#preview").srcdoc = wired.replace("<html lang=\"en\"", "<html lang=\"en\" data-theme=\"light\"");
       $("#preview").addEventListener("load", () => {
         try { $("#preview").contentDocument.documentElement.style.scrollbarWidth = "thin"; } catch (err) {}
@@ -557,8 +611,19 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
     renderLibrary();
     renderLayers();
     const boot = new URLSearchParams(location.search).get("slug");
+    const demo = new URLSearchParams(location.search).get("demo");
     if (boot) {
       await loadSlug(boot);
+    } else if (demo) {
+      const t = state.templates.find((x) => x.domain === demo) ?? state.templates[0];
+      if (t) {
+        state.model = JSON.parse(JSON.stringify(t.model));
+        state.wizard.theme = state.model.theme ?? "beauty";
+        themeSel.value = state.model.theme;
+        seedWorking();
+        $("#model-name").textContent = t.name;
+      }
+      await runCompose();
     } else if (state.model.slots.main.length === 0 && wantsWizard) {
       renderWizardModal();
     } else {
