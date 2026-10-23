@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dr. Geetika Srivastava — Fashion &amp; Atelier · India</title>
-<meta name="description" content="Cloth, cut, and the identity a wardrobe argues for. Dr. Geetika Srivastava — cloth, cut, and the identity a wardrobe argues for. dr. geetika srivastava — dr. geetika srivastava in india. write two lines; the reply comes from composed hands, the same day. in India. Write two lines; the reply comes from composed hands, the same day.">
+<meta name="description" content="Cloth, cut, and the identity a wardrobe argues for. Dr. Geetika Srivastava — dr. geetika srivastava in India. Write two lines; the reply comes from composed hands, the same day.">
 <meta name="theme-color" content="#fbfaf8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1c1a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23fbfaf8' text-anchor='middle'%3EDG%3C/text%3E%3C/svg%3E">
 <style>
@@ -43,7 +43,9 @@
   :not([data-theme="dark"]) .ic-moon{display:none}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-sun{display:none}:root:not([data-theme="light"]) .ic-moon{display:block}}
   .page-main{max-width:800px;margin-inline:auto;padding:0 20px}
-  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px)}
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px);position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 85% 10%,var(--accent-soft) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 10% 90%,var(--accent-soft) 0%,transparent 55%)}
+  .hero-art{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .hero-text{position:relative;z-index:1}
   .hero-eyebrow{margin:0 0 16px;font-family:var(--label);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
   .hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-bottom:14px}
   .hero-headline{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2vw,1.35rem);color:var(--ink)}
@@ -58,7 +60,9 @@
   .plate-mono{font-family:var(--display);font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.14em;color:var(--accent);transform:translateY(8px)}
   .band{padding:clamp(40px,6.5vh,64px) 0;border-top:1px solid var(--line)}
   .band-title{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .band-title::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--accent);opacity:.55;flex:0 0 auto;border-radius:1px}
   .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft)}
+  .band{background:linear-gradient(180deg,transparent 0%,var(--accent-soft) 340%,transparent 100%)}
   .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
   .proof-row strong{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.01em;min-width:3.2ch}
   .proof-row span{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -114,11 +118,12 @@
 <main class="page-main">
 
   <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="hero-art"><svg viewBox="0 0 400 500" style="position:absolute;right:4%;top:10%;width:min(36%,320px);opacity:.9" aria-hidden="true"><path d="M200 40 C 90 40 40 140 40 250 L 40 460 L 360 460 L 360 250 C 360 140 310 40 200 40 Z" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".5"/><path d="M200 80 C 120 80 80 160 80 255 L 80 460" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".3"/><circle cx="200" cy="190" r="52" fill="var(--accent)" opacity=".1"/><circle cx="200" cy="190" r="26" fill="var(--accent)" opacity=".16"/></svg></div>
     <div class="hero-text">
-      <p class="hero-eyebrow">Cloth, cut, and the identity a wardrobe argues for. Dr. Geetika Srivastava — dr. geetika srivastava in India. Write two lines; the reply comes from composed hands, the same day.</p>
+      <p class="hero-eyebrow">Dr. Geetika Srivastava</p>
       <h1 id="hero-h">Dr. Geetika Srivastava</h1>
       <p class="hero-headline">Cloth, cut, and the identity a wardrobe argues for.</p>
-      <p class="hero-lede">Dr. Geetika Srivastava — cloth, cut, and the identity a wardrobe argues for. dr. geetika srivastava — dr. geetika srivastava in india. write two lines; the reply comes from composed hands, the same day. in India. Write two lines; the reply comes from composed hands, the same day.</p>
+      <p class="hero-lede">Dr. Geetika Srivastava — dr. geetika srivastava in India. Write two lines; the reply comes from composed hands, the same day.</p>
       <p class="hero-place">India</p>
     </div>
     <figure class="hero-plate">
@@ -179,7 +184,7 @@
 </main>
 
 <footer class="site-foot">
-  <p class="foot-mark">Dr. Geetika Srivastava &middot; Cloth, cut, and the identity a wardrobe argues for. Dr. Geetika Srivastava — dr. geetika srivastava in India. Write two lines; the reply comes from composed hands, the same day. &middot; India</p>
+  <p class="foot-mark">Dr. Geetika Srivastava &middot; Dr. Geetika Srivastava &middot; India</p>
   <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/918998471164">+91 89984 71164</a></p>
 </footer>
 

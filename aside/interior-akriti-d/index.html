@@ -43,7 +43,9 @@
   :not([data-theme="dark"]) .ic-moon{display:none}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-sun{display:none}:root:not([data-theme="light"]) .ic-moon{display:block}}
   .page-main{max-width:800px;margin-inline:auto;padding:0 20px}
-  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px)}
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px);position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 85% 10%,var(--accent-soft) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 10% 90%,var(--accent-soft) 0%,transparent 55%)}
+  .hero-art{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .hero-text{position:relative;z-index:1}
   .hero-eyebrow{margin:0 0 16px;font-family:var(--label);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
   .hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-bottom:14px}
   .hero-headline{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2vw,1.35rem);color:var(--ink)}
@@ -58,7 +60,9 @@
   .plate-mono{font-family:var(--display);font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.14em;color:var(--accent);transform:translateY(8px)}
   .band{padding:clamp(40px,6.5vh,64px) 0;border-top:1px solid var(--line)}
   .band-title{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .band-title::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--accent);opacity:.55;flex:0 0 auto;border-radius:1px}
   .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft)}
+  .band{background:linear-gradient(180deg,transparent 0%,var(--accent-soft) 340%,transparent 100%)}
   .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
   .proof-row strong{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.01em;min-width:3.2ch}
   .proof-row span{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -114,6 +118,7 @@
 <main class="page-main">
 
   <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="hero-art"><svg viewBox="0 0 400 400" style="position:absolute;right:4%;top:8%;width:min(32%,280px);opacity:.5" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="70" y1="0" x2="70" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="140" y1="0" x2="140" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="210" y1="0" x2="210" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="280" y1="0" x2="280" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="350" y1="0" x2="350" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="70" x2="400" y2="70" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="140" x2="400" y2="140" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="210" x2="400" y2="210" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="280" x2="400" y2="280" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="350" x2="400" y2="350" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><circle cx="210" cy="210" r="90" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity=".45"/><circle cx="210" cy="210" r="60" fill="var(--accent)" opacity=".07"/></svg></div>
     <div class="hero-text">
       <p class="hero-eyebrow">Designer</p>
       <h1 id="hero-h">Interior Akriti D</h1>

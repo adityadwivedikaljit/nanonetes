@@ -43,7 +43,9 @@
   :not([data-theme="dark"]) .ic-moon{display:none}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-sun{display:none}:root:not([data-theme="light"]) .ic-moon{display:block}}
   .page-main{max-width:800px;margin-inline:auto;padding:0 20px}
-  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px)}
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px);position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 85% 10%,var(--accent-soft) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 10% 90%,var(--accent-soft) 0%,transparent 55%)}
+  .hero-art{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .hero-text{position:relative;z-index:1}
   .hero-eyebrow{margin:0 0 16px;font-family:var(--label);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
   .hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-bottom:14px}
   .hero-headline{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2vw,1.35rem);color:var(--ink)}
@@ -58,7 +60,9 @@
   .plate-mono{font-family:var(--display);font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.14em;color:var(--accent);transform:translateY(8px)}
   .band{padding:clamp(40px,6.5vh,64px) 0;border-top:1px solid var(--line)}
   .band-title{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .band-title::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--accent);opacity:.55;flex:0 0 auto;border-radius:1px}
   .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft)}
+  .band{background:linear-gradient(180deg,transparent 0%,var(--accent-soft) 340%,transparent 100%)}
   .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
   .proof-row strong{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.01em;min-width:3.2ch}
   .proof-row span{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -114,6 +118,7 @@
 <main class="page-main">
 
   <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="hero-art"><svg viewBox="0 0 300 300" style="position:absolute;right:6%;top:8%;width:min(30%,240px)" aria-hidden="true"><circle cx="150" cy="150" r="70" fill="var(--accent)" opacity=".12"/><circle cx="150" cy="150" r="46" fill="var(--accent)" opacity=".18"/><line x1="150" y1="14" x2="150" y2="46" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="150" y1="254" x2="150" y2="286" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="14" y1="150" x2="46" y2="150" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="254" y1="150" x2="286" y2="150" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="54" y1="54" x2="77" y2="77" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="223" y1="223" x2="246" y2="246" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="246" y1="54" x2="223" y2="77" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="77" y1="223" x2="54" y2="246" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/></svg></div>
     <div class="hero-text">
       <p class="hero-eyebrow">Nutritionist</p>
       <h1 id="hero-h">The Health Lab Noida</h1>

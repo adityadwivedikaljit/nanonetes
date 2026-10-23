@@ -126,6 +126,18 @@ export function buildProps(lead: Lead, ig: Record<string, IGProfile>): SiteProps
 // ---------- render ----------
 const igFor = (lead: Lead, ig: Record<string, IGProfile>): IGAssets | undefined => igForLead(lead, ig);
 
+/** the ornament scenes — pure SVG per world, derived from the domain */
+const HERO_ORNAMENT: Record<string, string> = {
+  beauty: "arch", interiors: "grid", wellness: "sun", coaching: "sun",
+  bakes: "waves", estates: "grid", atelier: "arch", education: "grid", pets: "sun",
+};
+const ORNAMENT_SVG: Record<string, string> = {
+  arch: `<svg viewBox="0 0 400 500" style="position:absolute;right:4%;top:10%;width:min(36%,320px);opacity:.9" aria-hidden="true"><path d="M200 40 C 90 40 40 140 40 250 L 40 460 L 360 460 L 360 250 C 360 140 310 40 200 40 Z" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".5"/><path d="M200 80 C 120 80 80 160 80 255 L 80 460" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".3"/><circle cx="200" cy="190" r="52" fill="var(--accent)" opacity=".1"/><circle cx="200" cy="190" r="26" fill="var(--accent)" opacity=".16"/></svg>`,
+  sun: `<svg viewBox="0 0 300 300" style="position:absolute;right:6%;top:8%;width:min(30%,240px)" aria-hidden="true"><circle cx="150" cy="150" r="70" fill="var(--accent)" opacity=".12"/><circle cx="150" cy="150" r="46" fill="var(--accent)" opacity=".18"/><line x1="150" y1="14" x2="150" y2="46" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="150" y1="254" x2="150" y2="286" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="14" y1="150" x2="46" y2="150" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="254" y1="150" x2="286" y2="150" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="54" y1="54" x2="77" y2="77" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="223" y1="223" x2="246" y2="246" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="246" y1="54" x2="223" y2="77" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="77" y1="223" x2="54" y2="246" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/></svg>`,
+  waves: `<svg viewBox="0 0 600 240" style="position:absolute;left:0;bottom:0;width:100%;opacity:.5" aria-hidden="true" preserveAspectRatio="none"><path d="M0 160 C 100 100 200 220 300 160 C 400 100 500 220 600 160 L 600 240 L 0 240 Z" fill="var(--accent)" opacity=".07"/><path d="M0 190 C 100 130 200 250 300 190 C 400 130 500 250 600 190 L 600 240 L 0 240 Z" fill="var(--accent)" opacity=".1"/><path d="M0 120 C 100 60 200 180 300 120 C 400 60 500 180 600 120" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".28"/></svg>`,
+  grid: `<svg viewBox="0 0 400 400" style="position:absolute;right:4%;top:8%;width:min(32%,280px);opacity:.5" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="70" y1="0" x2="70" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="140" y1="0" x2="140" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="210" y1="0" x2="210" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="280" y1="0" x2="280" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="350" y1="0" x2="350" y2="400" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="70" x2="400" y2="70" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="140" x2="400" y2="140" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="210" x2="400" y2="210" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="280" x2="400" y2="280" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><line x1="0" y1="350" x2="400" y2="350" stroke="var(--accent)" stroke-width=".6" opacity=".22"/><circle cx="210" cy="210" r="90" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity=".45"/><circle cx="210" cy="210" r="60" fill="var(--accent)" opacity=".07"/></svg>`,
+};
+
 const SUN = `<svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>`;
 const MOON = `<svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>`;
 
@@ -166,7 +178,9 @@ function css(d: DomainDef, slug: string): string {
   :not([data-theme="dark"]) .ic-moon{display:none}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-sun{display:none}:root:not([data-theme="light"]) .ic-moon{display:block}}
   .page-main{max-width:800px;margin-inline:auto;padding:0 20px}
-  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px)}
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px);position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 85% 10%,var(--accent-soft) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 10% 90%,var(--accent-soft) 0%,transparent 55%)}
+  .hero-art{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .hero-text{position:relative;z-index:1}
   .hero-eyebrow{margin:0 0 16px;font-family:var(--label);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
   .hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-bottom:14px}
   .hero-headline{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2vw,1.35rem);color:var(--ink)}
@@ -181,7 +195,9 @@ function css(d: DomainDef, slug: string): string {
   .plate-mono{font-family:var(--display);font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.14em;color:var(--accent);transform:translateY(8px)}
   .band{padding:clamp(40px,6.5vh,64px) 0;border-top:1px solid var(--line)}
   .band-title{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .band-title::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--accent);opacity:.55;flex:0 0 auto;border-radius:1px}
   .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft)}
+  .band{background:linear-gradient(180deg,transparent 0%,var(--accent-soft) 340%,transparent 100%)}
   .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
   .proof-row strong{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.01em;min-width:3.2ch}
   .proof-row span{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -249,7 +265,9 @@ function renderSiteImpl(props: SiteProps): string {  const d = domainById(props.
   const plate = props.pic
     ? `      <img class="hero-pic" src="${esc(props.pic)}" alt="${esc(props.name + " — " + props.niche)}" width="796" height="995" loading="eager" decoding="async">`
     : `      <div class="plate-arch"><span class="plate-mono">${initials(props.name)}</span></div>`;
+  const ornament = ORNAMENT_SVG[HERO_ORNAMENT[props.domain] ?? "arch"] ?? "";
   sections.push(`  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="hero-art">${ornament}</div>
     <div class="hero-text">
       <p class="hero-eyebrow">${esc(props.niche)}</p>
       <h1 id="hero-h">${esc(props.name)}</h1>
