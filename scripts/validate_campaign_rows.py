@@ -134,15 +134,16 @@ def main():
                 for part, arr in corr["parts"].items() for p in arr}
 
     if len(sys.argv) > 1 and sys.argv[1] == "--merge":
+        out_name = sys.argv[2] if len(sys.argv) > 2 else "admitted-g8b2.json"
         merged, per_region = [], {}
         for f in sorted(CAMPAIGN.glob("admitted-*.json")):
-            if f.name == "admitted-g8b2.json":
+            if f.name == out_name:
                 continue  # the merge's own output — never merge it into itself
             rid = f.name[len("admitted-"):-len(".json")]
             rows = json.load(open(f))
             per_region[rid] = len(rows)
             merged.extend(rows)
-        out = CAMPAIGN / "admitted-g8b2.json"
+        out = CAMPAIGN / out_name
         out.write_text(json.dumps({"generated": "the G8 campaign fleet — validated by "
                                                "scripts/validate_campaign_rows.py, admitted pending "
                                                    "Vidya's review gate",

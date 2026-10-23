@@ -127,6 +127,45 @@ def brief(reg):
     return "\n".join(lines) + "\n"
 
 
+
+def cells_mode():
+    """Round-2 briefs: covered-but-short regions, naming the exact missing 5x3 cells."""
+    import json as _json
+    d = _json.load(open(ROOT / "public" / "assets" / "brain" / "data" / "correlates.json"))
+    bar = 5
+    manifest = {r["id"]: r for r in _json.load(open(MANIFEST))["regions"]}
+    outdir = CAMPAIGN / "round2"
+    outdir.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for rid, recs in sorted(d["parts"].items()):
+        s = sum(1 for r in recs if r["role"] == "stimulator")
+        a = sum(1 for r in recs if r["role"] == "assessor")
+        i = sum(1 for r in recs if r["role"] == "inhibitor")
+        missing = []
+        if s < bar: missing.append(f"stimulator ({bar - s} more)")
+        if a < bar: missing.append(f"assessor ({bar - a} more)")
+        if i < bar: missing.append(f"inhibitor ({bar - i} more)")
+        if not missing or rid not in manifest:
+            continue
+        reg = manifest[rid]
+        existing = "\n".join(
+            f"  {r['instrument']} | {r['role']} | {r['tier']} | {r['credibility']} | {r['via']}"
+            for r in recs)
+        txt = brief(reg) + (
+            "\n## ROUND 2 — THE SHORT CELLS OF RECORD\n"
+            f"This region's current graded rows (do NOT duplicate these pair-keys):\n{existing}\n\n"
+            f"Missing for the 5x3 bar: {', '.join(missing)}.\n"
+            "Draft ONLY rows for the missing categories.\n"
+            "Stimulator ground: on-disk task-fMRI/activation studies naming this region, or profile terms that are task-evoking.\n"
+            "Inhibitor ground: canonically honest ONLY — task-induced deactivation (default-mode members), "
+            "repetition suppression / fMRI adaptation (cortical regions; the battery's repetition-priming instrument), "
+            "adaptation or masking phenomena. NEVER invent an inhibitor for a structure no paradigm suppresses "
+            "(ventricles, sulci without such literature) — fewer honest rows beat padded ones.\n")
+        (outdir / f"{rid}.brief.md").write_text(txt)
+        n += 1
+    print(f"wrote {n} round-2 briefs to {outdir}")
+
+
 def main():
     d, covered, manifest, uncovered = load()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "worklist"
@@ -141,6 +180,8 @@ def main():
         for rid in sys.argv[2:]:
             reg = next((r for r in manifest if r["id"] == rid), None)
             print(brief(reg) if reg else f"no such region {rid}")
+    elif cmd == "cells":
+        cells_mode()
     elif cmd == "all":
         CAMPAIGN.mkdir(parents=True, exist_ok=True)
         for r in uncovered:
