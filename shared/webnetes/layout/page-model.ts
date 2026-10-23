@@ -141,6 +141,18 @@ export function composePage(model: PageModel): string {
   @media (max-width: ${MEDIA_TIERS.sm}px) {
     .nn-shell { grid-template-columns: minmax(0, 1fr); }
   }
+  /* the host chrome: the base typography the family grammar assumes */
+  header.site { display: flex; align-items: baseline; gap: 12px; width: 100%; padding-block: 6px; }
+  header.site .brand { text-decoration: none; }
+  header.site .site-nav { margin-inline-start: auto; display: flex; gap: 10px; }
+  header.site .site-nav a { text-decoration: none; font-family: var(--label, system-ui, sans-serif); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); }
+  section.hero { padding: clamp(48px, 9vh, 96px) 0 clamp(36px, 6vh, 64px); }
+  section.hero .kicker { font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); margin: 0 0 14px; }
+  section.hero h1 { font-size: clamp(2.3rem, 5.6vw, 3.5rem); margin: 0 0 14px; }
+  section.hero .lede { font-size: 1.15rem; margin: 0 0 10px; }
+  section.hero .facts.mono { font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.5)); margin: 0 0 20px; }
+  section.hero .actions { display: flex; gap: 12px; margin-top: 18px; }
+  section.hero .actions a { text-decoration: none; font-family: var(--label, system-ui, sans-serif); font-size: .85rem; letter-spacing: .06em; }
   ${tierRules}
 }
 </style>
