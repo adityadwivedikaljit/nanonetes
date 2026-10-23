@@ -5,192 +5,207 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Webnetes Studio</title>
 <style>
-/* THE STUDIO — mission.html grammar: type on black, hairlines, one accent.
-   No cards. No chips. No pills. No panels. The accent touches selection,
-   focus, and the living state — nothing else. */
+/* THE STUDIO — Blender proportions, Canva's visual grids, mission restraint.
+   The canvas is king. Panels are thin edges. One accent. Type does the rest. */
 :root {
   color-scheme: dark;
-  --bg: #0c0c0d;
-  --ink: #e8e8e6;
-  --soft: #8a8a88;
-  --faint: #55554f;
-  --line: rgba(255,255,255,.08);
+  --bg: #101113;
+  --panel: #16171a;
+  --panel-2: #1c1e22;
+  --ink: #e9eaf0;
+  --soft: #9aa0ab;
+  --faint: #5c6069;
+  --line: rgba(255,255,255,.07);
+  --line-2: rgba(255,255,255,.12);
   --accent: #9aab8c;
-  --red: #c96a5a;
+  --red: #d4695c;
+  --green: #8fbf9a;
 }
-* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #2a2a2c transparent; }
-*::-webkit-scrollbar { width: 4px; height: 4px; }
-*::-webkit-scrollbar-thumb { background: #2a2a2c; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #26282d transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: #26282d; border-radius: 3px; }
 *::-webkit-scrollbar-track { background: transparent; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 13px/1.55 system-ui, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.5 system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 ::selection { background: rgba(154,171,140,.25); }
-:focus-visible { outline: none; border-bottom: 1px solid var(--accent); }
-a { color: var(--ink); text-decoration: none; }
-button { background: none; border: none; color: var(--ink); font: inherit; cursor: pointer; padding: 0; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+button { background: none; border: none; color: var(--ink); font: inherit; cursor: pointer; padding: 0; text-align: left; }
 
-header.studio-top {
-  display: flex; align-items: baseline; gap: 18px;
-  padding: 13px 18px; border-bottom: 1px solid var(--line);
+/* ---- topbar ---- */
+header.top {
+  display: flex; align-items: center; gap: 14px;
+  height: 42px; padding: 0 12px;
+  background: var(--panel); border-bottom: 1px solid var(--line);
 }
-.brand { font-family: Georgia, serif; font-size: 15px; letter-spacing: .02em; }
-.brand::after { content: "studio"; font-family: system-ui, sans-serif; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--faint); margin-left: 10px; }
-#model-name { color: var(--soft); font-size: 12px; }
-.laws { margin-left: auto; font-size: 11.5px; color: var(--soft); letter-spacing: .08em; text-transform: uppercase; }
-.laws::first-letter { color: var(--accent); }
-.laws.bad { color: var(--red); }
-button.revert-all { color: var(--soft); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
-button.revert-all:hover { color: var(--ink); }
+.top .brand { font-weight: 600; font-size: 12.5px; letter-spacing: .02em; }
+.top .model { color: var(--soft); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.top .device { display: flex; gap: 2px; background: var(--panel-2); border-radius: 6px; padding: 2px; }
+.top .device button { padding: 3px 9px; border-radius: 5px; font-size: 11px; color: var(--soft); }
+.top .device button[aria-pressed="true"] { background: var(--bg); color: var(--ink); }
+.top select { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font: inherit; font-size: 12px; }
+.top .laws { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--soft); }
+.top .laws::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.top .laws.bad { color: var(--red); }
+.top .laws.bad::before { background: var(--red); }
+.top button.primary { background: var(--accent); color: #101113; font-weight: 600; border-radius: 6px; padding: 5px 14px; font-size: 12px; }
+.top button.primary:hover { filter: brightness(1.07); }
+.top button.ghost { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 11.5px; color: var(--soft); }
+.top button.ghost:hover { color: var(--ink); border-color: var(--line-2); }
 
-main.studio { display: grid; grid-template-columns: 230px minmax(0, 1fr) 272px; height: calc(100vh - 46px); }
-.panel { overflow: auto; padding: 16px 14px; }
-.panel#left { border-right: 1px solid var(--line); }
-.panel#inspector { border-left: 1px solid var(--line); }
-.panel h2 {
-  font-size: 10px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase;
-  color: var(--faint); margin: 22px 0 10px;
-}
-.panel h2:first-child { margin-top: 0; }
+/* ---- the frame ---- */
+main.studio { display: grid; grid-template-columns: 248px minmax(0, 1fr) 272px; height: calc(100vh - 43px); }
+main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
+.panel { background: var(--panel); overflow: auto; }
+.panel#left { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.panel#right { border-left: 1px solid var(--line); padding: 12px; }
+.panel h3 { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 14px 0 8px; }
+.panel h3:first-child { margin-top: 0; }
 
-.center { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
-#slots { padding: 12px 16px 8px; }
-#slots > div:first-child { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
-.slot-chip {
-  display: inline-block; margin: 0 14px 6px 0; padding: 2px 0;
-  font-size: 12px; color: var(--soft); cursor: default;
-  border-bottom: 1px solid transparent;
-}
-.slot-chip .slot-name { color: var(--ink); }
-.slot-chip.over { color: var(--accent); border-bottom-color: var(--accent); }
-#compose-bar { padding: 4px 16px 12px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid var(--line); }
-#compose-bar .chip { color: var(--soft); }
-#compose-bar .chip:hover { color: var(--ink); }
-#slug-input {
-  background: none; border: none; border-bottom: 1px solid var(--line);
-  color: var(--ink); font: inherit; padding: 2px 0; width: 120px;
-}
-#slug-input:focus { outline: none; border-bottom-color: var(--accent); }
-iframe#preview { border: none; width: 100%; height: 100%; background: #fbfaf8; display: block; }
+/* left tabs */
+.tabs { display: flex; gap: 2px; padding: 8px 8px 0; }
+.tabs button { flex: 1; text-align: center; padding: 6px 0; border-radius: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.tabs button[aria-pressed="true"] { background: var(--panel-2); color: var(--ink); }
+.tab-body { flex: 1; overflow: auto; padding: 10px; }
 
-.lib-item {
-  padding: 9px 2px 9px 10px; margin: 0; cursor: grab;
-  border-bottom: 1px solid var(--line);
-  border-left: 2px solid transparent;
-  transition: border-left-color .15s, color .15s;
-}
-.lib-item:hover { border-left-color: var(--faint); }
-.lib-item.selected { border-left-color: var(--accent); }
-.lib-thumb { width: 100%; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: var(--panel-2); margin-bottom: 7px; position: relative; }
-.lib-thumb iframe { width: 320px; height: 200px; border: none; transform: scale(0.58); transform-origin: 0 0; pointer-events: none; }
-.lib-item .kind { font-size: 13px; color: var(--ink); }
-.lib-item.selected .kind { color: var(--accent); }
-.lib-item .variants { font-size: 11px; color: var(--faint); margin-top: 1px; }
+/* library: the visual grid */
+#lib-search { width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font: inherit; font-size: 12.5px; margin-bottom: 10px; }
+#lib-search:focus { outline: none; border-color: var(--accent); }
+.lib-item { margin-bottom: 14px; cursor: grab; }
+.lib-item .thumb { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fbfaf8; position: relative; transition: border-color .15s, box-shadow .15s; }
+.lib-item:hover .thumb { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154,171,140,.18); }
+.lib-item .thumb iframe { width: 480px; height: 300px; border: none; transform: scale(1); transform-origin: 0 0; pointer-events: none; }
+.lib-item .cap { display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; }
+.lib-item .cap .kind { font-weight: 600; font-size: 12.5px; }
+.lib-item .cap .variants { color: var(--faint); font-size: 10.5px; }
+.lib-item.selected .thumb { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154,171,140,.25); }
+.lib-item.selected .cap .kind { color: var(--accent); }
 
-.tpl { padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 12.5px; cursor: pointer; color: var(--soft); }
-.tpl:hover { color: var(--ink); }
+/* layers */
+.layer-group { margin-bottom: 14px; }
+.layer-group .slot-name { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+.layer-row { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 6px; font-size: 12.5px; }
+.layer-row:hover { background: var(--panel-2); }
+.layer-row .name { flex: 1; }
+.layer-row button { color: var(--faint); font-size: 11px; padding: 2px 4px; border-radius: 4px; }
+.layer-row button:hover { color: var(--ink); background: var(--bg); }
+.layer-empty { color: var(--faint); font-size: 11.5px; font-style: italic; padding: 4px 6px; }
 
-.wizard { display: grid; gap: 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 3px 14px; }
-.chip { font-size: 12.5px; color: var(--soft); padding: 2px 0; border-bottom: 1px solid transparent; }
-.chip:hover { color: var(--ink); }
-.chip[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
-.wizard .spec-label, .wiz-label {
-  font-size: 10px; letter-spacing: .26em; text-transform: uppercase;
-  color: var(--faint); margin-bottom: 6px;
-}
+/* center: the canvas is king */
+.center { display: grid; grid-template-rows: minmax(0, 1fr) 28px; overflow: hidden; background: #1a1b1e; position: relative; }
+.canvas-scroll { overflow: auto; padding: 26px; }
+.canvas-frame { max-width: 1160px; margin: 0 auto; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.45); transition: max-width .25s; background: #fbfaf8; }
+.canvas-frame.mobile { max-width: 390px; }
+.canvas-frame.tablet { max-width: 768px; }
+iframe#preview { border: none; width: 100%; height: 720px; display: block; background: #fbfaf8; }
+.status { display: flex; align-items: center; height: 28px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); font-size: 11px; color: var(--soft); }
+.status .hint { flex: 1; }
+.status .saved { color: var(--green); }
 
-#inspector .sel-name { font-family: Georgia, serif; font-size: 16px; margin-bottom: 2px; }
-#inspector .sel-kind { color: var(--faint); font-size: 11px; margin-bottom: 14px; }
-.prop { margin-bottom: 12px; }
-.prop label {
-  display: block; font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--soft); margin-bottom: 4px;
-}
-.prop input, .prop select {
-  width: 100%; background: none; color: var(--ink);
-  border: none; border-bottom: 1px solid var(--line);
-  padding: 3px 0; font: inherit; font-size: 13px;
-}
-.prop input:focus, .prop select:focus { outline: none; border-bottom-color: var(--accent); }
-.prop.tier-advanced label::after { content: " · advanced"; color: var(--faint); text-transform: lowercase; letter-spacing: 0; }
-.prop.tier-berserk { border-left: 2px solid var(--red); padding-left: 8px; }
+/* inspector */
+#right .sel-name { font-family: Georgia, serif; font-size: 17px; margin-bottom: 2px; }
+#right .sel-kind { color: var(--faint); font-size: 11px; margin-bottom: 14px; }
+#right .none { color: var(--soft); font-size: 12.5px; }
+.prop { margin-bottom: 11px; }
+.prop label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+.prop input, .prop select { width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font: inherit; font-size: 12.5px; }
+.prop input:focus, .prop select:focus { outline: none; border-color: var(--accent); }
+.prop.tier-advanced label { color: var(--ink); }
+.prop.tier-advanced label::after { content: "advanced"; color: var(--faint); text-transform: lowercase; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+.prop.tier-berserk { background: rgba(212,105,92,.07); border: 1px solid rgba(212,105,92,.3); border-radius: 6px; padding: 8px; }
 .prop.tier-berserk label { color: var(--red); }
-.prop.tier-berserk label::after { content: " · berserk — reconsider"; color: var(--red); text-transform: none; letter-spacing: 0; }
-.prop.law-broken { border-left-color: var(--red); background: rgba(201,106,90,.06); }
+.prop.tier-berserk label::after { content: "⚠ berserk — reconsider"; color: var(--red); text-transform: none; letter-spacing: 0; font-weight: 600; margin-left: 6px; }
+.prop.law-broken { border-color: var(--red); }
+.tierbox { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; }
+.tierbox summary { cursor: pointer; padding: 8px 10px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.tierbox[open] summary { border-bottom: 1px solid var(--line); }
+.tierbox .tier-body { padding: 10px; }
+.tierbox[data-broken="true"] { border-color: rgba(212,105,92,.4); }
+.tierbox[data-broken="true"] summary { color: var(--red); }
+#right button.revert { display: block; width: 100%; text-align: center; background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 6px; padding: 7px 0; cursor: pointer; font-size: 12px; margin-top: 4px; }
+#right button.revert:hover { color: var(--ink); border-color: var(--line-2); }
 
-details.tier { margin-bottom: 8px; }
-details.tier summary {
-  cursor: pointer; font-size: 10px; letter-spacing: .26em; text-transform: uppercase;
-  color: var(--faint); padding: 6px 0;
-}
-details.tier summary:hover { color: var(--soft); }
-details.tier[data-broken="true"] summary { color: var(--red); }
-
-.sec-row { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; font-size: 12.5px; }
-.sec-row span:first-child { flex: 1; color: var(--ink); }
-.sec-row button { color: var(--faint); font-size: 11px; }
-.sec-row button:hover { color: var(--ink); }
-.empty-hint { color: var(--faint); font-size: 11.5px; font-style: italic; }
+/* first-run wizard modal */
+#wizard-overlay { position: fixed; inset: 0; background: rgba(8,9,10,.82); display: grid; place-items: center; z-index: 50; }
+#wizard-overlay.hidden { display: none; }
+#wizard-overlay .sheet { width: 620px; max-height: 86vh; overflow: auto; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; padding: 26px 28px; }
+#wizard-overlay h1 { font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; }
+#wizard-overlay .sub { color: var(--soft); font-size: 13px; margin: 0 0 18px; }
+#wizard-overlay .step { margin-bottom: 18px; }
+#wizard-overlay .step h3 { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 0 0 8px; }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.swatch { border: 1px solid var(--line); border-radius: 8px; padding: 10px; cursor: pointer; background: var(--panel-2); }
+.swatch:hover { border-color: var(--line-2); }
+.swatch[aria-pressed="true"] { border-color: var(--accent); background: rgba(154,171,140,.12); }
+.swatch .dot { display: flex; gap: 4px; margin-bottom: 6px; }
+.swatch .dot i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+.swatch .nm { font-size: 12.5px; color: var(--ink); }
+.wiz-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.wiz-actions .opt { border: 1px solid var(--line-2); border-radius: 10px; padding: 16px; cursor: pointer; text-align: center; background: var(--panel-2); }
+.wiz-actions .opt:hover { border-color: var(--accent); }
+.wiz-actions .opt b { display: block; font-size: 13.5px; margin-bottom: 4px; }
+.wiz-actions .opt span { color: var(--soft); font-size: 12px; }
 .hidden { display: none !important; }
 </style>
 </head>
 <body>
-<header class="studio-top">
+<header class="top">
   <span class="brand">Webnetes</span>
-  <span id="model-name" style="color:var(--soft);font-size:12.5px">— no model yet —</span>
+  <span class="model" id="model-name">—</span>
+  <div class="device" role="group" aria-label="device width">
+    <button data-w="100%" aria-pressed="true">Desktop</button>
+    <button data-w="768px" aria-pressed="false">Tablet</button>
+    <button data-w="390px" aria-pressed="false">Mobile</button>
+  </div>
+  <select id="theme-select" title="world palette"></select>
   <span class="laws" id="laws-status">laws · idle</span>
-  <button class="revert" id="revert-all" title="restore every citizen's defaults">⟲ revert all</button>
+  <button id="revert-all" class="ghost" title="restore every citizen's defaults">⟲ revert</button>
+  <button class="primary" id="btn-save">Save</button>
 </header>
 <main class="studio">
   <section class="panel" id="left">
-    <h2>Library</h2>
-    <div id="lib-host"></div>
-    <h2 style="margin-top:16px">Ready made</h2>
-    <div id="templates"></div>
-    <details style="margin-top:16px">
-      <summary style="cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)">Wizard — theme · domain · features</summary>
-      <div class="wizard" id="wizard" style="margin-top:10px"></div>
-    </details>
+    <div class="tabs">
+      <button id="tab-add-btn" aria-pressed="true">Add</button>
+      <button id="tab-layers-btn" aria-pressed="false">Layers</button>
+    </div>
+    <div class="tab-body" id="tab-add">
+      <input id="lib-search" placeholder="search the library…">
+      <div id="lib-host"></div>
+    </div>
+    <div class="tab-body hidden" id="tab-layers">
+      <div id="layers-host"></div>
+    </div>
   </section>
   <section class="center">
-    <div class="wizard" style="border-bottom:1px solid var(--line)" id="compose-bar">
-      <div id="slots" style="margin-bottom:10px"></div>
-      <div class="chips">
-        <button class="chip" id="btn-add" title="add the selected citizen to main">+ add to main</button>
-        <button class="chip" id="btn-compose">compose</button>
-        <input id="slug-input" placeholder="slug…" style="background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;width:140px">
-        <button class="chip" id="btn-load">open slug</button>
-        <button class="chip" id="btn-save" style="color:var(--accent)">save slug</button>
+    <div class="canvas-scroll">
+      <div class="canvas-frame" id="canvas-frame">
+        <iframe id="preview" title="Live preview — the real bytes"></iframe>
       </div>
     </div>
-    <iframe id="preview" title="Live preview — the real bytes"></iframe>
+    <div class="status">
+      <span class="hint">drag citizens from the library · click a section in the page to inspect it</span>
+      <span class="saved" id="saved-state"></span>
+    </div>
   </section>
-  <section class="panel right" id="inspector">
-    <h2>Inspector</h2>
-    <div id="props"><p style="color:var(--soft)">Select a citizen from the library.</p></div>
+  <section class="panel" id="right">
+    <div id="inspector"><p class="none">Click a section in the page, or pick one from the library.</p></div>
   </section>
 </main>
+<div id="wizard-overlay" class="hidden"></div>
 <script>
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
-
   const state = {
     citizens: [], templates: [], selectedKind: null, selectedVariant: null,
-    working: {}, // kind -> live props (the draft)
+    working: {},
     model: { title: "Untitled", theme: "beauty", layout: "single", slots: { main: [] } },
-    wizard: { theme: "beauty", domain: null, features: [], fork: null },
+    wizard: { theme: "beauty", domain: null, features: [], fork: null, done: false },
   };
-  window.__studioState = state; // the visual gate's handhold: screenshots drive the same state
+  window.__studioState = state;
 
   const api = {
     citizens: () => fetch("/api/citizens").then((r) => r.json()),
     templates: () => fetch("/api/templates").then((r) => r.json()),
     compose: (model) => fetch("/api/compose", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(model) }).then((r) => r.json()),
-    laws: (html) => fetch("/api/laws", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ html }) }).then((r) => r.json()),
   };
 
   function el(tag, attrs = {}, text = "") {
@@ -200,39 +215,101 @@ details.tier[data-broken="true"] summary { color: var(--red); }
     return n;
   }
 
-  // ---------- wizard: theme → domain → features → fork ----------
+  // ---------- first-run wizard: palette → business → features → fork ----------
   const THEMES = ["beauty", "interiors", "wellness", "coaching", "bakes", "estates", "atelier", "education", "pets"];
+  const THEME_SWATCH = {
+    beauty: ["#faf6f1", "#9c5a4c"], interiors: ["#f4f1ea", "#a98d5f"], wellness: ["#f5f7f2", "#4f7a5e"],
+    coaching: ["#faf7f0", "#a07d22"], bakes: ["#fbf6ec", "#b4763b"], estates: ["#f7f6f3", "#8c7a54"],
+    atelier: ["#fbfaf8", "#7a3b3b"], education: ["#f8f7f2", "#46617a"], pets: ["#f7f5ef", "#5a6b3f"],
+  };
   const DOMAIN_IDEAS = ["makeup studio", "interior designer", "nutritionist", "yoga coach", "home baker", "real estate", "fashion label", "tutor", "pet grooming"];
   const FEATURES = ["booking form", "fees table", "faq", "crisis note", "testimonials"];
 
-  function renderWizard() {
-    const w = $("#wizard");
-    w.replaceChildren();
-    const mk = (title, chips, key, labels) => {
-      w.append(el("div", { class: "spec-label", style: "font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)" }, title));
-      const row = el("div", { class: "chips" });
-      for (const c of labels) {
-        const chip = el("button", { class: "chip", "aria-pressed": String(state.wizard[key] === c) }, c);
-        chip.addEventListener("click", () => { state.wizard[key] = c; if (key === "theme") state.model.theme = c; renderWizard(); scheduleCompose(); });
-        row.append(chip);
-      }
-      w.append(row);
-    };
-    mk("Theme (the palette)", null, "theme", THEMES);
-    mk("Domain (what the business does)", null, "domain", DOMAIN_IDEAS);
-    mk("Features (pre-selected where we ship them)", null, "features", FEATURES);
-    mk("The fork", null, "fork", ["ready made", "blank canvas"]);
-    $("#templates").replaceChildren();
-    if (state.wizard.fork === "ready made") {
-      for (const t of state.templates) {
-        const n = el("div", { class: "tpl" }, t.name);
-        n.addEventListener("click", () => { state.model = JSON.parse(JSON.stringify(t.model)); $("#model-name").textContent = t.name; scheduleCompose(); });
-        $("#templates").append(n);
-      }
+  function renderWizardModal() {
+    const ov = $("#wizard-overlay");
+    ov.replaceChildren();
+    const sheet = el("div", { class: "sheet" });
+    sheet.append(el("h1", {}, "A site, in three choices."));
+    sheet.append(el("p", { class: "sub" }, "Pick fast and refine after — everything stays editable."));
+    const s1 = el("div", { class: "step" });
+    s1.append(el("h3", {}, "1 · The palette"));
+    const sw = el("div", { class: "swatches" });
+    for (const t of THEMES) {
+      const b = el("button", { class: "swatch", "aria-pressed": String(state.wizard.theme === t) });
+      const dot = el("div", { class: "dot" });
+      const pal = THEME_SWATCH[t] ?? ["#ddd", "#333"];
+      dot.append(el("i", { style: "background:" + pal[0] }));
+      dot.append(el("i", { style: "background:" + pal[1] }));
+      b.append(dot, el("div", { class: "nm" }, t));
+      b.addEventListener("click", () => { state.wizard.theme = t; state.model.theme = t; renderWizardModal(); });
+      sw.append(b);
     }
+    s1.append(sw);
+    const s2 = el("div", { class: "step" });
+    s2.append(el("h3", {}, "2 · The business"));
+    const dr = el("div", { style: "display:flex;flex-wrap:wrap;gap:8px" });
+    for (const c of DOMAIN_IDEAS) {
+      const on = state.wizard.domain === c;
+      const b = el("button", { "aria-pressed": String(on), style: "border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:12.5px;color:" + (on ? "var(--accent)" : "var(--ink)") + ";background:var(--panel-2)" }, c);
+      b.addEventListener("click", () => { state.wizard.domain = c; renderWizardModal(); });
+      dr.append(b);
+    }
+    s2.append(dr);
+    const s3 = el("div", { class: "step" });
+    s3.append(el("h3", {}, "3 · Features (we ship these; the list grows)"));
+    const fr = el("div", { style: "display:flex;flex-wrap:wrap;gap:8px" });
+    for (const f of FEATURES) {
+      const on = state.wizard.features.includes(f);
+      const b = el("button", { "aria-pressed": String(on), style: "border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:12.5px;color:" + (on ? "var(--accent)" : "var(--soft)") + ";background:var(--panel-2)" }, f);
+      b.addEventListener("click", () => {
+        state.wizard.features = on ? state.wizard.features.filter((x) => x !== f) : [...state.wizard.features, f];
+        renderWizardModal();
+      });
+      fr.append(b);
+    }
+    s3.append(fr);
+    const fork = el("div", { class: "step" });
+    fork.append(el("h3", {}, "4 · The fork"));
+    const acts = el("div", { class: "wiz-actions" });
+    const ready = el("div", { class: "opt" });
+    ready.append(el("b", {}, "Start from a ready-made site"));
+    ready.append(el("span", {}, "Nine premium builds — pick one and own it."));
+    ready.addEventListener("click", () => {
+      const t = state.templates.find((x) => x.domain === state.wizard.theme) ?? state.templates[0];
+      if (t) { state.model = JSON.parse(JSON.stringify(t.model)); state.model.title = t.name; }
+      seedWorking();
+      finishWizard();
+    });
+    const blank = el("div", { class: "opt" });
+    blank.append(el("b", {}, "Blank canvas"));
+    blank.append(el("span", {}, "Empty slots — drag citizens in yourself."));
+    blank.addEventListener("click", () => {
+      state.model.slots = { main: [] };
+      finishWizard();
+    });
+    acts.append(ready, blank);
+    fork.append(acts);
+    sheet.append(s1, s2, s3, fork);
+    ov.append(sheet);
+    ov.classList.remove("hidden");
   }
 
-  // ---------- library ----------
+  function finishWizard() {
+    state.wizard.done = true;
+    $("#wizard-overlay").classList.add("hidden");
+    $("#theme-select").value = state.model.theme;
+    $("#model-name").textContent = state.model.title;
+    seedWorking();
+    renderLayers();
+    scheduleCompose();
+  }
+
+  function seedWorking() {
+    state.working = {};
+    for (const sec of state.model.slots.main ?? []) state.working[sec.kind] = JSON.parse(JSON.stringify(sec.props));
+  }
+
+  // ---------- library: the visual grid ----------
   async function thumbHtml(c, variant, theme) {
     const r = await api.compose({
       title: c.name, theme, layout: "single",
@@ -242,184 +319,148 @@ details.tier[data-broken="true"] summary { color: var(--red); }
   }
 
   function renderLibrary() {
-    const left = $("#lib-host");
-    for (const n of left.querySelectorAll(".lib-item")) n.remove();
+    const host = $("#lib-host");
+    host.replaceChildren();
     const q = ($("#lib-search")?.value ?? "").toLowerCase();
     for (const c of state.citizens) {
       if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q)) continue;
-      const n = el("div", { class: "lib-item" });
+      const n = el("div", { class: "lib-item" + (state.selectedKind === c.kind ? " selected" : "") });
       n.draggable = true;
-      const thumb = el("div", { class: "lib-thumb" });
-      const frame = el("iframe", { title: c.name + " preview" });
+      const thumb = el("div", { class: "thumb" });
+      const frame = el("iframe", { title: c.name });
       thumb.append(frame);
       (async () => {
-        const html = await thumbHtml(c, state.selectedKind === c.kind && state.selectedVariant ? state.selectedVariant : c.variants[0] ?? "", state.model.theme ?? "beauty");
+        const html = await thumbHtml(c, c.variants[0] ?? "", state.model.theme ?? "beauty");
         frame.srcdoc = html;
       })();
-      const cap = el("div", { class: "kind" }, c.name);
-      const vars = el("div", { class: "variants" }, c.variants.join(" · "));
-      n.append(thumb, cap, vars);
-      n.addEventListener("click", () => {
-        for (const x of left.querySelectorAll(".lib-item")) x.classList.remove("selected");
-        n.classList.add("selected");
-        selectCitizen(c);
-      });
+      const cap = el("div", { class: "cap" });
+      cap.append(el("span", { class: "kind" }, c.name));
+      cap.append(el("span", { class: "variants" }, c.variants.join(" · ")));
+      n.append(thumb, cap);
+      n.addEventListener("click", () => { state.selectedKind = c.kind; selectCitizen(c); renderLibrary(); });
       n.addEventListener("dragstart", (e) => {
         if (e.dataTransfer) {
           e.dataTransfer.setData("text/nn-citizen", c.kind);
           e.dataTransfer.effectAllowed = "copy";
         }
       });
-      left.append(n);
+      host.append(n);
     }
   }
 
+  // ---------- select + inspector ----------
   function selectCitizen(c) {
     state.selectedKind = c.kind;
-    state.selectedVariant = c.variants[0];
+    state.selectedVariant = c.variants[0] ?? "";
     if (!state.working[c.kind]) state.working[c.kind] = JSON.parse(JSON.stringify(c.defaults));
-    renderInspector(c);
+    renderInspector();
+    scheduleCompose();
   }
 
-  // ---------- inspector: the tiered, colored truth ----------
-  function renderInspector(c) {
-    const box = $("#props");
+  function renderInspector() {
+    const box = $("#inspector");
+    const kind = state.selectedKind;
+    const c = state.citizens.find((x) => x.kind === kind);
+    if (!c) { box.replaceChildren(el("p", { class: "none" }, "Click a section in the page, or pick one from the library.")); return; }
     box.replaceChildren();
-    box.append(el("div", { style: "font-weight:650;margin-bottom:8px" }, c.name));
-    box.append(el("div", { style: "color:var(--soft);font-size:11.5px;margin-bottom:10px" }, "kind: " + c.kind));
-    const variantRow = el("div", { class: "prop tier-recommended" });
-    const vLabel = el("label", {}, "variant");
+    box.append(el("div", { class: "sel-name" }, c.name));
+    box.append(el("div", { class: "sel-kind" }, "citizen · " + c.kind));
+    const live = state.working[kind] ?? {};
+    const vRow = el("div", { class: "prop" });
+    vRow.append(el("label", {}, "Variant"));
     const vSel = el("select");
-    for (const v of c.variants) vSel.append(el("option", { value: v }, v));
-    vSel.value = state.selectedVariant ?? c.variants[0];
+    for (const v of c.variants) {
+      const o = el("option", { value: v }, v);
+      if (v === state.selectedVariant) o.setAttribute("selected", "");
+      vSel.append(o);
+    }
     vSel.addEventListener("change", () => { state.selectedVariant = vSel.value; scheduleCompose(); });
-    variantRow.append(vLabel, vSel);
-    box.append(variantRow);
-
+    vRow.append(vSel);
+    box.append(vRow);
     const byTier = { recommended: [], advanced: [], berserk: [] };
     for (const p of c.propSpecs) (byTier[p.tier] ??= []).push(p);
     const addProps = (tier, container, open) => {
       if (byTier[tier].length === 0) return;
-      const d = el("details", { class: "tier", "data-broken": "false" });
+      const d = el("details", { class: "tierbox", "data-broken": "false" });
       if (open) d.setAttribute("open", "");
-      d.append(el("summary", {}, tier + " (" + byTier[tier].length + ")"));
+      d.append(el("summary", {}, tier + (tier === "berserk" ? " — ⚠ reconsider" : "")));
+      const body = el("div", { class: "tier-body" });
       for (const p of byTier[tier]) {
-        const row = el("div", { class: "prop tier-" + p.tier, "data-prop": p.name });
+        const row = el("div", { class: "prop tier-" + p.tier });
         row.append(el("label", {}, p.label));
-        const live = state.working[c.kind] ?? {};
-        if (p.type === "enum") {
-          const sel = el("select");
-          for (const o of p.options ?? []) sel.append(el("option", { value: o }, o));
-          sel.value = String(live[p.name] ?? (p.options ?? [])[0] ?? "");
-          sel.addEventListener("change", () => { live[p.name] = sel.value; scheduleCompose(); });
-          row.append(sel);
-        } else if (p.type === "number") {
-          const inp = el("input", { type: "number" });
-          if (p.range) { inp.min = p.range[0]; inp.max = p.range[1]; }
-          inp.value = String(live[p.name] ?? (p.range ? p.range[0] : 0));
-          inp.addEventListener("change", () => {
-            const v = Number(inp.value);
-            if (p.range && (v < p.range[0] || v > p.range[1])) row.classList.add("law-broken");
-            else row.classList.remove("law-broken");
-            live[p.name] = v; scheduleCompose();
-          });
-          row.append(inp);
-        } else {
-          const inp = el("input", { type: "text" });
-          inp.value = String(live[p.name] ?? "");
-          inp.addEventListener("input", () => { live[p.name] = inp.value; scheduleCompose(); });
-          row.append(inp);
-        }
-        container.append(row);
+        row.append(propInput(p, live, row));
+        body.append(row);
       }
+      d.append(body);
+      container.append(d);
     };
     addProps("recommended", box, true);
-    const adv = el("details", { class: "tier" });
-    adv.append(el("summary", {}, "advanced — open only if you need it"));
-    const advBox = el("div");
-    addProps("advanced", advBox, false);
-    adv.append(advBox);
-    box.append(adv);
-    const ber = el("details", { class: "tier" });
-    ber.append(el("summary", {}, "⚠ berserk — you can, but the studio colors it red"));
-    const berBox = el("div");
-    addProps("berserk", berBox, false);
-    ber.append(berBox);
-    box.append(ber);
+    addProps("advanced", box, false);
+    addProps("berserk", box, false);
     const revert = el("button", { class: "revert" }, "⟲ revert this citizen");
     revert.addEventListener("click", () => {
-      state.working[c.kind] = JSON.parse(JSON.stringify(c.defaults));
-      renderInspector(c); scheduleCompose();
+      state.working[kind] = JSON.parse(JSON.stringify(c.defaults));
+      renderInspector(); scheduleCompose();
     });
     box.append(revert);
   }
 
-  // ---------- the slot strip: drag citizens onto slots, reorder, remove ----------
-  const SLOT_LABELS = {
-    header: "header", "sidebar-left": "left sidebar", main: "main",
-    "sidebar-right": "right sidebar", footer: "footer",
-  };
-
-  function addToSlot(slot, kind) {
-    const c = state.citizens.find((x) => x.kind === kind);
-    if (!c) return;
-    const slots = state.model.slots;
-    const list = slots[slot] ?? (slots[slot] = []);
-    list.push({ kind, variant: c.variants[0] ?? "", props: JSON.parse(JSON.stringify(c.defaults)) });
-    // the layout law of convenience: a sidebar with content upgrades the layout
-    if (slot === "sidebar-left" && state.model.layout === "single") state.model.layout = "with-left-sidebar";
-    if (slot === "sidebar-right" && state.model.layout === "single") state.model.layout = "with-right-sidebar";
-    renderSlots();
-    scheduleCompose();
+  function propInput(p, target, row) {
+    if (p.type === "enum") {
+      const sel = el("select");
+      for (const o of p.options ?? []) {
+        const oEl = el("option", { value: o }, o);
+        if (String(target[p.name] ?? "") === o) oEl.setAttribute("selected", "");
+        sel.append(oEl);
+      }
+      sel.addEventListener("change", () => { target[p.name] = sel.value; scheduleCompose(); });
+      return sel;
+    }
+    if (p.type === "number") {
+      const inp = el("input", { type: "number" });
+      if (p.range) { inp.min = String(p.range[0]); inp.max = String(p.range[1]); }
+      inp.value = String(target[p.name] ?? (p.range ? p.range[0] : 0));
+      inp.addEventListener("change", () => {
+        const v = Number(inp.value);
+        const broken = p.range && (v < p.range[0] || v > p.range[1]);
+        row.classList.toggle("law-broken", !!broken);
+        target[p.name] = v; scheduleCompose();
+      });
+      return inp;
+    }
+    const inp = el("input", { type: "text" });
+    inp.value = String(target[p.name] ?? "");
+    inp.addEventListener("input", () => { target[p.name] = inp.value; scheduleCompose(); });
+    return inp;
   }
 
-  function renderSlots() {
-    const host = $("#slots");
-    if (!host) return;
+  // ---------- layers tab ----------
+  function renderLayers() {
+    const host = $("#layers-host");
     host.replaceChildren();
-    host.append(el("div", { style: "font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px" }, "page slots — drag citizens here"));
     for (const id of ["header", "sidebar-left", "main", "sidebar-right", "footer"]) {
       const sections = state.model.slots[id] ?? [];
-      const chip = el("div", { class: "slot-chip", "data-slot": id });
-      chip.append(el("span", { class: "slot-name" }, `${SLOT_LABELS[id] ?? id} (${sections.length})`));
-      chip.addEventListener("dragover", (e) => { e.preventDefault(); chip.classList.add("over"); });
-      chip.addEventListener("dragleave", () => chip.classList.remove("over"));
-      chip.addEventListener("drop", (e) => {
-        e.preventDefault();
-        chip.classList.remove("over");
-        const kind = e.dataTransfer?.getData("text/nn-citizen");
-        if (kind) addToSlot(id, kind);
+      const g = el("div", { class: "layer-group" });
+      g.append(el("div", { class: "slot-name" }, id + " (" + sections.length + ")"));
+      if (sections.length === 0) g.append(el("div", { class: "layer-empty" }, "empty — drop citizens here"));
+      sections.forEach((sec, i) => {
+        const row = el("div", { class: "layer-row" });
+        row.append(el("span", { class: "name" }, sec.kind));
+        const up = el("button", {}, "↑");
+        up.addEventListener("click", () => { if (i > 0) { sections.splice(i - 1, 0, sections.splice(i, 1)[0] ?? {}); renderLayers(); scheduleCompose(); } });
+        const down = el("button", {}, "↓");
+        down.addEventListener("click", () => { if (i < sections.length - 1) { sections.splice(i + 1, 0, sections.splice(i, 1)[0] ?? {}); renderLayers(); scheduleCompose(); } });
+        const x = el("button", {}, "✕");
+        x.addEventListener("click", () => { sections.splice(i, 1); renderLayers(); scheduleCompose(); });
+        row.append(up, down, x);
+        g.append(row);
       });
-      host.append(chip);
+      host.append(g);
     }
-    // the main slot's sections, reorderable and removable
-    const list = state.model.slots.main ?? [];
-    list.forEach((sec, i) => {
-      const row = el("div", { class: "sec-row" });
-      row.append(el("span", {}, `${i + 1}. ${sec.kind}`));
-      const up = el("button", { class: "revert", title: "move up" }, "↑");
-      up.addEventListener("click", () => {
-        if (i > 0) { list.splice(i - 1, 0, list.splice(i, 1)[0] ?? {}); renderSlots(); scheduleCompose(); }
-      });
-      const down = el("button", { class: "revert", title: "move down" }, "↓");
-      down.addEventListener("click", () => {
-        if (i < list.length - 1) { list.splice(i + 1, 0, list.splice(i, 1)[0] ?? {}); renderSlots(); scheduleCompose(); }
-      });
-      const x = el("button", { class: "revert", title: "remove" }, "✕");
-      x.addEventListener("click", () => { list.splice(i, 1); renderSlots(); scheduleCompose(); });
-      row.append(up, down, x);
-      host.append(row);
-    });
   }
-  // ---------- compose: the preview is the real bytes ----------
-  let timer = null;
-  function scheduleCompose() {
-    clearTimeout(timer);
-    timer = setTimeout(runCompose, 250);
-  }
+
+  // ---------- compose: the model's slots are the truth ----------
   async function runCompose() {
-    // the model's slots are the truth; state.working carries draft props for
-    // main sections — compose walks the slots, never flattens them
     const slots = {};
     for (const [slot, sections] of Object.entries(state.model.slots)) {
       slots[slot] = (sections ?? []).map((sec) => {
@@ -431,94 +472,110 @@ details.tier[data-broken="true"] summary { color: var(--red); }
       });
     }
     state.model.slots = slots;
-    state.model.title = state.model.title || "Untitled";
     const r = await api.compose(state.model);
     if (r.html) {
-      // the preview opens on the light design — dark is one toggle away, never the first sight
-      $("#preview").srcdoc = r.html.replace("<html lang=\"en\"", "<html lang=\"en\" data-theme=\"light\"");
+      // the preview copy carries the selection wiring — never the saved bytes
+      const wired = r.html.replace("</body>",
+        '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");if(!el)return;document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});el.classList.add("nn-sel");var all=[].slice.call(document.querySelectorAll("[data-component]"));parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script></body>');
+      $("#preview").srcdoc = wired.replace("<html lang=\"en\"", "<html lang=\"en\" data-theme=\"light\"");
       $("#preview").addEventListener("load", () => {
-        try { $("#preview").contentDocument.documentElement.style.scrollbarWidth = "thin"; } catch (e) {}
+        try { $("#preview").contentDocument.documentElement.style.scrollbarWidth = "thin"; } catch (err) {}
       }, { once: true });
     }
     const badge = $("#laws-status");
-    badge.textContent = r.ok ? `laws: clean (${r.checks} checks)` : `laws: ${r.violations.length} violation(s)`;
+    badge.textContent = r.ok ? "laws · clean · " + r.checks : "laws · " + (r.violations ?? []).length + " violations";
     badge.classList.toggle("bad", !r.ok);
-    renderSlots();
+    renderLayers();
   }
+  window.addEventListener("message", (e) => {
+    if (e.data && typeof e.data.nnSelect === "number") {
+      const main = state.model.slots.main ?? [];
+      const sec = main[e.data.nnSelect];
+      if (!sec) return;
+      state.selectedKind = sec.kind;
+      const c = state.citizens.find((x) => x.kind === sec.kind);
+      if (c) { state.working[sec.kind] = JSON.parse(JSON.stringify(sec.props)); renderInspector(); }
+    }
+  });
 
-  $("#btn-compose").addEventListener("click", runCompose);
-  // "+ add to main": the selected citizen joins the page model (tiered defaults)
-  $("#btn-add").addEventListener("click", () => {
-    if (!state.selectedKind) return;
-    const c = state.citizens.find((x) => x.kind === state.selectedKind);
-    if (!c) return;
-    const main = state.model.slots.main ?? (state.model.slots.main = []);
-    main.push({ kind: c.kind, variant: c.variants[0] ?? "", props: JSON.parse(JSON.stringify(state.working[c.kind] ?? c.defaults)) });
-    scheduleCompose();
-  });
-  // right-click a citizen in the library removes every instance from main
-  $("#left").addEventListener("contextmenu", (e) => {
-    const item = (e.target.closest?.(".lib-item") ?? null);
-    if (!item) return;
-    e.preventDefault();
-    const name = item.querySelector(".kind")?.textContent ?? "";
-    const c = state.citizens.find((x) => x.name === name || x.kind === name);
-    if (!c) return;
-    state.model.slots.main = (state.model.slots.main ?? []).filter((sec) => sec.kind !== c.kind);
-    scheduleCompose();
-  });
-  let lastHtml = "";
-  const _origCompose = runCompose;
-  runCompose = async function () { await _origCompose(); lastHtml = $("#preview").srcdoc || ""; };
-  $("#btn-save").addEventListener("click", async () => {
-    const slug = ($("#slug-input").value || "").trim();
-    if (!slug || !lastHtml) return;
-    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, html: lastHtml }) }).then((x) => x.json());
-    const sb = $("#laws-status");
-    sb.textContent = r.ok ? `saved aside/${slug}/index.html (committed)` : `save refused: ${r.error}`;
-    sb.classList.toggle("bad", !r.ok);
-  });
-  $("#btn-load").addEventListener("click", () => {
-    const slug = ($("#slug-input").value || "").trim();
-    if (slug) void loadSlug(slug);
-  });
-  $("#revert-all").addEventListener("click", () => { state.working = {}; if (state.selectedKind) selectCitizen(state.citizens.find((c) => c.kind === state.selectedKind)); scheduleCompose(); });
-
-  // ---------- boot ----------
-  const search = el("input", { id: "lib-search", placeholder: "search the library…", style: "width:100%;margin-bottom:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit" });
-  search.addEventListener("input", renderLibrary);
-  $("#lib-host").append(search);
+  // ---------- save / load ----------
+  async function saveSlug() {
+    const slug = ($("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
+    if (!slug) { flash("type a slug first"); return; }
+    await runCompose();
+    const html = $("#preview").srcdoc || "";
+    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, html }) }).then((x) => x.json());
+    flash(r.ok ? "saved aside/" + slug + "/index.html — committed" : "save refused: " + (r.error ?? ""));
+    $("#saved-state").textContent = r.ok ? "saved · " + new Date().toLocaleTimeString() : "";
+  }
   async function loadSlug(slug) {
     const r = await fetch("/api/site/" + encodeURIComponent(slug)).then((x) => x.json());
     const sb = $("#laws-status");
     if (!r.ok || !r.model) { sb.textContent = r.reason ?? "load failed"; sb.classList.add("bad"); return; }
     state.model = r.model;
-    state.working = {};
-    for (const sec of r.model.slots.main ?? []) state.working[sec.kind] = sec.props;
-    $("#model-name").textContent = slug;
-    $("#slug-input").value = slug;
-    scheduleCompose();
+    seedWorking();
+    $("#model-name").textContent = state.model.title || slug;
+    await runCompose();
+    renderLayers();
     sb.textContent = "loaded " + slug;
   }
+  function flash(msg) { $("#saved-state").textContent = msg; }
+
+  // ---------- boot ----------
+  const themeSel = $("#theme-select");
+  for (const t of THEMES) themeSel.append(el("option", { value: t }, t));
+  themeSel.value = state.model.theme;
+  themeSel.addEventListener("change", () => { state.model.theme = themeSel.value; state.wizard.theme = themeSel.value; scheduleCompose(); renderLibrary(); });
+  for (const b of document.querySelectorAll(".top .device button")) {
+    b.addEventListener("click", () => {
+      for (const x of document.querySelectorAll(".top .device button")) x.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-pressed", "true");
+      $("#canvas-frame").className = "canvas-frame" + (b.dataset.w === "100%" ? "" : " " + (b.dataset.w === "768px" ? "tablet" : "mobile"));
+    });
+  }
+  $("#tab-add-btn").addEventListener("click", () => setTab("add"));
+  $("#tab-layers-btn").addEventListener("click", () => setTab("layers"));
+  function setTab(t) {
+    $("#tab-add-btn").setAttribute("aria-pressed", String(t === "add"));
+    $("#tab-layers-btn").setAttribute("aria-pressed", String(t === "layers"));
+    $("#tab-add").classList.toggle("hidden", t !== "add");
+    $("#tab-layers").classList.toggle("hidden", t !== "layers");
+    if (t === "layers") renderLayers();
+  }
+  $("#btn-save").addEventListener("click", saveSlug);
+  $("#revert-all").addEventListener("click", () => { state.working = {}; seedWorking(); renderInspector(); scheduleCompose(); flash("reverted to defaults"); });
+
+  async function thumbHtmlFor(c) {
+    return thumbHtml(c, c.variants[0] ?? "", state.model.theme ?? "beauty");
+  }
+  void thumbHtmlFor;
+
+  const wantsWizard = !new URLSearchParams(location.search).get("slug");
   Promise.all([api.citizens(), api.templates()]).then(async ([citizens, templates]) => {
     state.citizens = citizens;
     state.templates = templates;
-    renderWizard();
     renderLibrary();
-    renderSlots();
-    // the landing state: a real premium page is already on the easel —
-    // an empty canvas is for artists who chose it, not for first sight
-    const first = templates[0];
-    if (first && state.model.slots.main.length === 0) {
-      state.model = JSON.parse(JSON.stringify(first.model));
-      state.wizard.theme = state.model.theme ?? "beauty";
-      for (const sec of state.model.slots.main ?? []) state.working[sec.kind] = JSON.parse(JSON.stringify(sec.props));
-      $("#model-name").textContent = first.name;
-    }
+    renderLayers();
     const boot = new URLSearchParams(location.search).get("slug");
-    if (boot) await loadSlug(boot);
-    await runCompose();
+    if (boot) {
+      await loadSlug(boot);
+    } else if (state.model.slots.main.length === 0 && wantsWizard) {
+      renderWizardModal();
+    } else {
+      const first = templates[0];
+      if (first && state.model.slots.main.length === 0) {
+        state.model = JSON.parse(JSON.stringify(first.model));
+        state.wizard.theme = state.model.theme ?? "beauty";
+        themeSel.value = state.model.theme;
+        seedWorking();
+        $("#model-name").textContent = first.name;
+      }
+      await runCompose();
+    }
   });
+
+  async function thumbHtml2(c) { return thumbHtmlFor(c); }
+  void thumbHtml2;
 })();
 </script>
 </body>
