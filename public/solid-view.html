@@ -19,19 +19,33 @@
 <script type="module">
 import * as THREE from "three";
 
+window.__stage = "start"; window.__errs = [];
+window.onerror = (m) => { window.__errs.push(String(m)); };
+window.onunhandledrejection = (e) => { window.__errs.push("REJ: " + String(e.reason)); };
+window.onunhandledrejection = (e) => { window.__err = "REJECTION: " + String(e.reason); };
 const part = new URLSearchParams(location.search).get("part") || "amygdala-left";
 const meta = await (await fetch(`/assets/brain/solids/${part}.solid.json`)).json();
-const meshData = await (await fetch(`/assets/brain/solids/${part}.mesh.json`)).json();
+window.__stage = "meta";
+window.__stage = "mesh-fetch";
+const binRes = await fetch(`/assets/brain/solids/${part}.bin`);
+window.__meshStatus = binRes.status;
+const binBuf = await binRes.arrayBuffer();
+const nVerts = new Uint32Array(binBuf, 0, 1)[0];
+const nTris = new Uint32Array(binBuf, 4, 1)[0];
+const pos = new Float32Array(binBuf, 8, nVerts * 3);
+const idx = new Uint32Array(binBuf, 8 + nVerts * 12, nTris * 3);
+window.__stage = "mesh"; window.__n = nVerts; window.__nTris = nTris;
 
 document.getElementById("rname").textContent = meta.name || part;
+window.__stage = "meta-loaded";
 document.getElementById("rmeta").textContent =
   `${meta.vertices.toLocaleString()} vertices · ${meta.faces.toLocaleString()} faces · SOLID — march-cubes of the smoothed voxel label (upsampled ×3) · extent ${meta.extent_mm.map(v => v.toFixed(1)).join("×")} mm`;
 
 // positions are centred RAS from the generator
-const n = meshData.pos.length / 3;
+const n = nVerts;
 const geo = new THREE.BufferGeometry();
-geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(meshData.pos), 3));
-geo.setIndex(meshData.idx);
+geo.setAttribute("position", new THREE.BufferAttribute(pos.slice(), 3));
+geo.setIndex(idx.slice());
 geo.computeVertexNormals();
 
 const scene = new THREE.Scene();
@@ -43,8 +57,10 @@ camera.position.set(sphere.radius*1.5, sphere.radius*1.0, sphere.radius*1.6);
 camera.lookAt(sphere.center);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
+window.__stage = "renderer-created";
 renderer.setSize(innerWidth, innerHeight);
 document.body.appendChild(renderer.domElement);
+window.__stage = 'canvas-appended';
 
 const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
   color: 0xc98a8a, roughness: 0.55, metalness: 0.05,

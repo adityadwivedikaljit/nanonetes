@@ -911,11 +911,11 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
       jsonPairs++;
     }
   }
-  // 994 since G8 batch 1 (2026-10-22): the right-hemisphere membership
-  // completion (bilateral cites in gen-mindlink-systems-networks.ts) plus the
-  // four direct amg-r rows. 911 was the record from G4+G5 alone.
-  deepStrictEqual(jsonPairs, 994, "the json pair count of record (seed + families + the membership laws + G8 batch 1)");
-  deepStrictEqual(Object.keys(j.parts).length, 65, "the json part count of record (59 through G5, +6 right-hemisphere members in G8 batch 1)");
+  // 1,249 since G8 batch 2 (2026-10-23): the grading fleet — 47 uncovered
+  // regions graded in parallel, every row gate-validated and review-read.
+  // 994 was the record through batch 1; 911 through G5.
+  deepStrictEqual(jsonPairs, 1249, "the json pair count of record (seed + families + the membership laws + G8 batches 1-2)");
+  deepStrictEqual(Object.keys(j.parts).length, 112, "the json part count of record (every manifest region + the structure addresses ifgop/lc)");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });
 
@@ -927,8 +927,8 @@ Deno.test("G7 THE AUDIT: the coverage partition — 29 parts with graded instrum
   const j = JSON.parse(await Deno.readTextFile("public/assets/brain/data/correlates.json"));
   const covered = Object.keys(j.parts);
   for (const id of covered) ok(universe.has(id), `correlate part ${id} is on the ontology (no-orphan)`);
-  deepStrictEqual(covered.length, 65);
-  deepStrictEqual(universe.size - covered.length, 961, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden (was 967 before G8 batch 1)`);
+  deepStrictEqual(covered.length, 112);
+  deepStrictEqual(universe.size - covered.length, 914, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden (was 961 before G8 batch 2; the 47 uncovered manifest regions are covered since the grading fleet)`);
 });
 
 Deno.test("G7 THE AUDIT: the experience surface carries the registry exactly, pairs hosted-or-honest", async () => {
@@ -983,7 +983,7 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   // every short cell is short by a COMPUTED count — the gate re-derives the
   // worklist size so the frontier stays exact as laws grow
   const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
-  deepStrictEqual(shortCells.length, 61, "the named shortfall list (65 covered − 4 full, after G8 batch 1)");
+  deepStrictEqual(shortCells.length, 108, "the named shortfall list (112 covered − 4 full, after G8 batch 2 — the fleet's regions carry assessor-heavy honest sets, their stimulator/inhibitor cells are the open frontier)");
 });
 
 // ── Wave E7: THE CORPUS LAW (CEO order 2026-10-12: "get me 125 papers
