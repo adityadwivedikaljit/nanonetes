@@ -1,0 +1,43 @@
+# Studio UI — study notes (Blender editor, Wix/Canva canonical builders)
+
+Sources actually viewed this session: Blender 5.2 manual "Window System Introduction"
+(embedded annotated editor screenshot), blender.org/features, Wix + Canva homepages
+(editors are login-walled — their canonical builder layout is documented from the
+products' public materials; flagged honestly rather than pretended).
+
+## Blender (the gold standard he cited) — what the screenshot actually shows
+1. THE CANVAS IS KING. The 3D viewport owns ~80% of the window. Every panel is a
+   thin edge around it. Nothing — nothing — competes with the work.
+2. ONE slim topbar: menus left, WORKSPACE TABS center (Layout, Modeling, Sculpting…),
+   scene/view-layer selectors right. Workspaces = one click to reconfigure the whole
+   editor for a mode.
+3. A ~40px icon toolbar floats on the canvas's left edge — tools where the pointer is.
+4. Right edge = Properties STACK with small vertical icon tabs; sections collapsible.
+5. Status bar at the bottom: shortcut hints + live stats. The interface teaches itself.
+6. Density: neutral grays (#1d1d1d canvas, #232323 panels), hairline borders, small
+   type, zero decoration. Calm is the aesthetic.
+
+## Wix / Canva (canonical builder layout, login-walled — documented, flagged)
+1. Slim top toolbar: menu/logo left; DEVICE TOGGLES (desktop/tablet/mobile) center;
+   undo/redo + Save/Publish (primary button) right.
+2. Left panel with tabs: "Add +" (elements as a GRID OF VISUAL THUMBNAILS per
+   category, search on top), Layers (outline tree), Pages, Assets, Theme.
+3. The canvas fills the rest; the page floats with a shadow; click = selection frame;
+   hover = quick toolbar on the element.
+4. Right/context inspector appears with selection: Design / Content / Settings
+   sections, sliders, color swatches.
+5. Bottom: zoom + page indicator.
+
+## The studio decisions these force
+- The preview becomes the dominant center column — panels at 250–280px maximum.
+- The library becomes a GRID OF RENDERED THUMBNAILS (one per citizen × variant),
+  generated server-side by the same compose code the tests gate — never text.
+- Workspaces = top tabs: ADD · LAYERS · THEME.
+- The inspector binds to the SELECTED section (click in the preview → outline +
+  inspector), with the tier disclosure from the ruling.
+- A slim bottom status bar: hints + saved state — Blender's teaching strip.
+- The first-run wizard becomes a modal over the canvas (theme swatches → domain →
+  features → fork), shown only when the model is empty.
+- The composed page must carry the FULL premium chrome (hero/nav/section
+  typography, spacing, hover) themed by the 9 worlds — a half-naked template in
+  the preview is a broken template, whatever the byte laws say about its parts.

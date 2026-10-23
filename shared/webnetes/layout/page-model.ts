@@ -141,18 +141,62 @@ export function composePage(model: PageModel): string {
   @media (max-width: ${MEDIA_TIERS.sm}px) {
     .nn-shell { grid-template-columns: minmax(0, 1fr); }
   }
-  /* the host chrome: the base typography the family grammar assumes */
-  header.site { display: flex; align-items: baseline; gap: 12px; width: 100%; padding-block: 6px; }
-  header.site .brand { text-decoration: none; }
-  header.site .site-nav { margin-inline-start: auto; display: flex; gap: 10px; }
-  header.site .site-nav a { text-decoration: none; font-family: var(--label, system-ui, sans-serif); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); }
-  section.hero { padding: clamp(48px, 9vh, 96px) 0 clamp(36px, 6vh, 64px); }
-  section.hero .kicker { font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); margin: 0 0 14px; }
-  section.hero h1 { font-size: clamp(2.3rem, 5.6vw, 3.5rem); margin: 0 0 14px; }
-  section.hero .lede { font-size: 1.15rem; margin: 0 0 10px; }
-  section.hero .facts.mono { font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.5)); margin: 0 0 20px; }
-  section.hero .actions { display: flex; gap: 12px; margin-top: 18px; }
-  section.hero .actions a { text-decoration: none; font-family: var(--label, system-ui, sans-serif); font-size: .85rem; letter-spacing: .06em; }
+  /* the host chrome: the FULL premium dressing the family grammar assumes */
+  @layer nn-chrome {
+    body { font-family: var(--body, Georgia, serif); font-size: 17.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    header.site {
+      display: flex; align-items: baseline; gap: 14px; width: 100%;
+      padding: 18px 0 14px; border-bottom: 1px solid var(--line);
+    }
+    header.site .brand { text-decoration: none; font-family: var(--display, Georgia, serif); font-size: 1.05rem; }
+    header.site .brand strong { font-weight: 650; color: var(--ink); }
+    header.site .small.mono {
+      font-family: var(--label, system-ui, sans-serif); font-size: 11px;
+      color: var(--soft); letter-spacing: .1em;
+    }
+    header.site .site-nav { margin-inline-start: auto; display: flex; gap: 4px; }
+    header.site .site-nav a {
+      text-decoration: none; font-family: var(--label, system-ui, sans-serif);
+      font-size: .72rem; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--soft); padding: 6px 9px; transition: color .2s;
+    }
+    header.site .site-nav a:hover { color: var(--accent); }
+    section.hero {
+      display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(32px, 5.5vw, 64px);
+      align-items: center; padding: clamp(56px, 10vh, 104px) 0 clamp(44px, 7vh, 72px);
+    }
+    section.hero > :first-child { grid-column: 1; }
+    section.hero .kicker {
+      font-family: var(--label, system-ui, sans-serif); font-size: .72rem;
+      letter-spacing: .28em; text-transform: uppercase; color: var(--accent);
+      margin: 0 0 16px;
+    }
+    section.hero h1 {
+      font-family: var(--display, Georgia, serif); font-weight: 400;
+      font-size: clamp(2.3rem, 5.6vw, 3.5rem); line-height: 1.12;
+      letter-spacing: -.01em; margin: 0 0 14px; color: var(--ink);
+    }
+    section.hero .lede {
+      font-family: var(--display, Georgia, serif); font-style: italic;
+      font-size: clamp(1.12rem, 2vw, 1.35rem); margin: 0 0 10px; color: var(--ink);
+    }
+    section.hero .facts.mono {
+      font-family: var(--label, system-ui, sans-serif); font-size: .72rem;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0;
+    }
+    section.hero .actions { display: flex; gap: 12px; margin-top: 22px; }
+    section.hero .actions a {
+      display: inline-block; padding: 12px 28px; border-radius: 100px;
+      background: var(--accent); color: var(--paper); border: 1px solid var(--accent);
+      font-family: var(--label, system-ui, sans-serif); font-size: .85rem;
+      text-decoration: none; transition: transform .25s, box-shadow .25s;
+    }
+    section.hero .actions a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px var(--accent);
+    }
+    @media (max-width: ${MEDIA_TIERS.xs}px) { section.hero { grid-template-columns: 1fr; } }
+  }
   ${tierRules}
 }
 </style>
