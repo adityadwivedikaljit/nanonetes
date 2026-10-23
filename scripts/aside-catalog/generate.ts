@@ -33,9 +33,17 @@ function copyAsset(slug: string, assets: IGAssets | undefined, relPath: string |
   return [relPath];
 }
 
+/** the pinned carriers — engine-claimed demo sites the wave must never touch
+ * (the lesson paid twice: the anushka family + chromes carriers are test fixtures) */
+const PINNED = new Set([
+  "anushka-s-kitchen", "bhavya-makeovers", "the-cake-boutique", "the-burrow-interior",
+  "ask-your-diet", "glitzy-makeover-neha", "bridal-makeup-artist",
+]);
+
 function ship(props: ReturnType<typeof renderSite.props>, assets: IGAssets | undefined): {
-  path: string; copied: string[]; roundTrip: boolean;
+  path: string; copied: string[]; roundTrip: boolean; skipped?: boolean;
 } {
+  if (PINNED.has(props.slug)) return { path: `aside/${props.slug}/index.html`, copied: [], roundTrip: true, skipped: true };
   const html = renderSite(props);
   // the self-check: the notary must read back what we wrote
   const roundTrip = renderSite(extractSite(html) as typeof props) === html;

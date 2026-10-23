@@ -3,229 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ask Your Diet — Nutrition &amp; Mind · South Delhi</title>
-<meta name="description" content="Better weeks, built gently, one honest session at a time. Ask Your Diet — nutritionist in South Delhi. 0 people follow the work on Instagram. Write two lines; the reply comes from soft hands, the same day.">
-<meta name="theme-color" content="#f5f7f2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326332b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f5f7f2' text-anchor='middle'%3EAY%3C/text%3E%3C/svg%3E">
+<title>Ask Your Diet — Nutrition Consultations, Online &amp; In-clinic</title>
+<meta name="description" content="Evidence-first nutrition consultations: a structured first assessment, plans built around your kitchen and schedule, and follow-ups that adjust — not lecture. Book on WhatsApp.">
+<meta name="theme-color" content="#F2F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E5C46'/%3E%3Cpath d='M20 40c8-2 12-8 14-16M32 40c0-10 4-16 12-20M18 40h28' stroke='%23F2F4EE' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{
-    color-scheme:light;
-    --paper:#f5f7f2;--ink:#26332b;--soft:#66756c;--accent:#4f7a5e;--accent-soft:rgba(79,122,94,.14);--line:rgba(38,51,43,.17);--card:#fdfefb;
-    --display:Georgia, "Iowan Old Style", serif;--body:Georgia, "Iowan Old Style", serif;--label:system-ui, "Segoe UI", sans-serif;
+@layer base {
+  :root {
+    --paper: #F2F4EE; --card: #FBFCF9; --sage: #3E5C46; --ink: #232A24;
+    --soft: #66716A; --line: #D8DDD2; --mark: #A4B494;
+    color-scheme: light;
   }
-  [data-theme="dark"]{color-scheme:dark;
-    --paper:#151b17;--ink:#e2e8df;--soft:#93a298;--accent:#8fb99e;--accent-soft:rgba(143,185,158,.13);--line:rgba(226,232,223,.19);--card:#1c2420;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #161A16; --card: #1D231D; --sage: #9DBFA6; --ink: #E9EEE8;
+      --soft: #9AA69C; --line: #2C332C; --mark: #4C5C4E;
+      color-scheme: dark;
+    }
   }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
-    --paper:#151b17;--ink:#e2e8df;--soft:#93a298;--accent:#8fb99e;--accent-soft:rgba(143,185,158,.13);--line:rgba(226,232,223,.19);--card:#1c2420;
-  }}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:17.5px/1.78 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
-  h2{font-size:clamp(1.7rem,4vw,2.3rem)}
-  a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
-  a:hover{color:var(--ink)}
-  ::selection{background:var(--accent-soft)}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  section{scroll-margin-top:24px}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  .skip-link{position:absolute;inset-inline-start:-999px}
-  .skip-link:focus{inset-inline-start:12px;inset-block-start:8px;background:var(--paper);padding:6px 10px;z-index:20}
-  .site-head{max-width:800px;margin-inline:auto;padding:24px 20px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
-  .head-mark{margin:0;font-family:var(--label);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-  .head-nav{margin-inline-start:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-  .head-nav::-webkit-scrollbar{display:none}
-  .head-nav a{padding:6px 8px;font-family:var(--label);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--soft);white-space:nowrap}
-  .head-nav a:hover{color:var(--accent)}
-  .theme-toggle{display:grid;place-items:center;width:34px;height:34px;background:none;border:1px solid var(--line);border-radius:50%;color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
-  .theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
-  [data-theme="dark"] .ic-sun{display:none}
-  :not([data-theme="dark"]) .ic-moon{display:none}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-sun{display:none}:root:not([data-theme="light"]) .ic-moon{display:block}}
-  .page-main{max-width:800px;margin-inline:auto;padding:0 20px}
-  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5.5vw,64px);align-items:center;padding:clamp(56px,10vh,104px) 0 clamp(44px,7vh,72px);position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 85% 10%,var(--accent-soft) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 10% 90%,var(--accent-soft) 0%,transparent 55%)}
-  .hero-art{position:absolute;inset:0;pointer-events:none;z-index:0}
-  .hero-text{position:relative;z-index:1}
-  .hero-eyebrow{margin:0 0 16px;font-family:var(--label);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
-  .hero h1{font-size:clamp(2.3rem,5.6vw,3.5rem);margin-bottom:14px}
-  .hero-headline{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2vw,1.35rem);color:var(--ink)}
-  .hero-lede{margin:0 0 10px;color:var(--soft);max-width:46ch}
-  .hero-place{margin:0;font-family:var(--label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
-  .hero-plate{margin:0;position:relative}
-  .hero-plate::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent-soft);border-radius:200px 200px 4px 4px;z-index:-1}
-  .hero-plate img,.plate-arch{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;border-radius:200px 200px 4px 4px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 50px -24px rgba(0,0,0,.25);background:
-    radial-gradient(120% 86% at 50% 0%,var(--accent-soft) 0%,transparent 60%),var(--card);position:relative}
-  .hero-plate img{height:auto}
-  .plate-arch::after{content:"";position:absolute;inset:13px;border:1px solid var(--accent-soft);border-radius:200px 200px 2px 2px;pointer-events:none}
-  .plate-mono{font-family:var(--display);font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.14em;color:var(--accent);transform:translateY(8px)}
-  .band{padding:clamp(40px,6.5vh,64px) 0;border-top:1px solid var(--line)}
-  .band-title{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-  .band-title::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--accent);opacity:.55;flex:0 0 auto;border-radius:1px}
-  .band-title::after{content:"";height:1px;flex:0 0 44px;background:var(--accent-soft)}
-  .band{background:linear-gradient(180deg,transparent 0%,var(--accent-soft) 340%,transparent 100%)}
-  .proof-row{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .proof-row strong{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.01em;min-width:3.2ch}
-  .proof-row span{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
-  .story h3{font-family:var(--label);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
-  .story h3:first-of-type{margin-top:0}
-  .story p{margin:0 0 14px}
-  .ledger{margin:22px 0 0;display:grid;gap:0}
-  .ledger dt{font-family:var(--label);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);padding-top:16px}
-  .ledger dd{margin:6px 0 0;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:16px}
-  #grid{container-type:inline-size}
-  .reel-grid{display:grid;gap:18px}
-  @container (min-width:560px){.reel-grid{grid-template-columns:repeat(2,1fr)}}
-  .reel{margin:0}
-  .reel video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px;border:1px solid var(--line);background:var(--card)}
-  .reel figcaption{margin-top:8px;font-family:var(--label);font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
-  .reel-quote{margin:22px 0 0}
-  .reel-quote blockquote{margin:0 0 6px;font-style:italic;font-size:1.05rem}
-  .reel-quote figcaption{font-family:var(--label);font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
-  .approach p{color:var(--soft);margin:0 0 12px}
-  .book-form{margin-top:24px;display:grid;gap:16px;max-width:520px}
-  .form-label{font-family:var(--label);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
-  .form-field{width:100%;margin-top:6px;padding:10px 2px;font:inherit;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--line);transition:border-color .25s}
-  .form-field:focus{outline:none;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
-  .form-error{min-height:1.2em;font-size:.85rem;color:#b0483a}
-  .form-submit{justify-self:start;margin-top:4px;padding:12px 28px;font:inherit;font-size:15px;color:var(--paper);background:var(--accent);border:1px solid var(--accent);border-radius:100px;cursor:pointer;transition:transform .25s,box-shadow .25s}
-  .form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--accent-soft)}
-  .book-alt{color:var(--soft);font-size:.95rem}
-  .site-foot{max-width:800px;margin-inline:auto;padding:34px 20px 52px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px}
-  .foot-mark{margin:0 0 10px}
-  .foot-links{margin:0 0 8px}
-  .foot-note{margin:0;font-size:12.5px;opacity:.85}
-  @media (max-width:640px){.hero{grid-template-columns:1fr}.hero-plate{max-width:340px}}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .bar {
+    display: flex; align-items: baseline; gap: 14px;
+    max-width: 880px; margin: 0 auto; padding: 22px 22px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .name { font-family: Lora, Georgia, serif; font-size: 19px; font-weight: 600; }
+  .bar .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-left: auto; }
+  main { max-width: 880px; margin: 0 auto; padding: 30px 22px 60px; }
+
+  .protocol-open { padding-block: 22px 30px; min-height: max(440px, calc(100svh - 140px)); align-content: center; display: grid; }
+  .lab-no { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  h1 {
+    font-family: Lora, Georgia, serif; font-weight: 600;
+    font-size: clamp(34px, 5.2vw, 56px); line-height: 1.12;
+    margin: 12px 0 18px; max-width: 22ch;
+  }
+  h1 em { font-style: italic; color: var(--sage); }
+  .open-p { font-size: 18px; max-width: 52ch; color: var(--ink); }
+  .book {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--sage); color: var(--paper); text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 8px;
+    transition: filter 120ms ease;
+  }
+  .book:hover { filter: brightness(1.08); }
+
+  section { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 38px; }
+  .sec-label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Lora, Georgia, serif; font-weight: 600;
+    font-size: clamp(24px, 3.2vw, 32px); margin-bottom: 18px; }
+
+  .steps { list-style: none; display: grid; gap: 0; counter-reset: s; }
+  .steps li { counter-increment: s; padding: 16px 0 16px 58px; position: relative;
+    border-bottom: 1px dashed var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: "0" counter(s); position: absolute; left: 0; top: 18px;
+    font-family: Lora, Georgia, serif; font-size: 22px; color: var(--sage); }
+  .steps b { display: block; margin-bottom: 3px; }
+  .steps p { color: var(--soft); font-size: 15px; }
+
+  .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .who div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .who b { display: block; margin-bottom: 3px; font-size: 15.5px; }
+  .who span { font-size: 14px; color: var(--soft); }
+
+  .disclaimer {
+    margin-top: 26px; padding: 14px 18px; border-left: 3px solid var(--mark);
+    font-size: 13.5px; color: var(--soft); background: color-mix(in srgb, var(--card) 60%, transparent);
+  }
+  .wa-inline { color: var(--sage); font-weight: 600; }
+  footer {
+    border-top: 1px solid var(--line); max-width: 880px; margin: 50px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
 </style>
 </head>
-<body data-domain="wellness">
+<body>
+<div class="bar">
+  <span class="name">Ask Your Diet</span>
+  <span class="tag">Nutrition consultation · online &amp; in-clinic</span>
+</div>
 
-<a class="skip-link" href="#hero">Skip to content</a>
+<main>
+  <section class="protocol-open" aria-labelledby="open-h">
+    <p class="lab-no">Consultation protocol · first visit</p>
+    <h1 id="open-h">A diet plan that starts from <em>your kitchen,</em> not a template.</h1>
+    <p class="open-p">The first consultation is ninety minutes of structured assessment —
+    history, routine, bloodwork if you have it, and the foods you actually eat.
+    What you get is a plan built to survive your weekdays.</p>
+    <a class="book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20a%20first%20nutrition%20consultation.">Book the first consult</a>
+  </section>
 
-<header class="site-head">
-  <p class="head-mark">Ask Your Diet</p>
-  <nav class="head-nav" aria-label="Sections">
-    <a href="#story">How we begin</a>
-    <a href="#services">Ways of working</a>
-    <a href="#approach">How we work</a>
-    <a href="#contact">Say hello</a>
-  </nav>
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
-    <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l1.7 1.7"/></svg>
-    <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
-  </button>
-</header>
+  <section aria-labelledby="first-h">
+    <p class="sec-label">Procedure · 90 minutes</p>
+    <h2 id="first-h">What the first consult covers</h2>
+    <ol class="steps">
+      <li><b>History &amp; routine</b><p>Medical background, reports, sleep, work hours, who cooks at home — the context the plan must fit.</p></li>
+      <li><b>Current plate audit</b><p>We map a normal week of eating. No judgement week required; honesty works better.</p></li>
+      <li><b>The plan, drafted together</b><p>Built from foods available in your kitchen and your schedule — the version you can actually repeat.</p></li>
+      <li><b>Follow-up that adjusts</b><p>Plans change as your body responds. Follow-ups revise; they don't lecture.</p></li>
+    </ol>
+  </section>
 
-<main class="page-main">
-
-  <section class="hero" id="hero" aria-labelledby="hero-h">
-    <div class="hero-art"><svg viewBox="0 0 300 300" style="position:absolute;right:6%;top:8%;width:min(30%,240px)" aria-hidden="true"><circle cx="150" cy="150" r="70" fill="var(--accent)" opacity=".12"/><circle cx="150" cy="150" r="46" fill="var(--accent)" opacity=".18"/><line x1="150" y1="14" x2="150" y2="46" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="150" y1="254" x2="150" y2="286" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="14" y1="150" x2="46" y2="150" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="254" y1="150" x2="286" y2="150" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="54" y1="54" x2="77" y2="77" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="223" y1="223" x2="246" y2="246" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="246" y1="54" x2="223" y2="77" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/><line x1="77" y1="223" x2="54" y2="246" stroke="var(--accent)" stroke-width="1.2" opacity=".35"/></svg></div>
-    <div class="hero-text">
-      <p class="hero-eyebrow">Nutritionist</p>
-      <h1 id="hero-h">Ask Your Diet</h1>
-      <p class="hero-headline">Better weeks, built gently, one honest session at a time.</p>
-      <p class="hero-lede">Ask Your Diet — nutritionist in South Delhi. 0 people follow the work on Instagram. Write two lines; the reply comes from soft hands, the same day.</p>
-      <p class="hero-place">South Delhi</p>
+  <section aria-labelledby="who-h">
+    <p class="sec-label">Who this is for</p>
+    <h2 id="who-h">Common starting points</h2>
+    <div class="who">
+      <div><b>PCOS &amp; thyroid support</b><span>Structured eating alongside your treatment, not instead of it.</span></div>
+      <div><b>Pre-diabetes &amp; sugar control</b><span>Glycemic-aware plans that respect real meals and festivals.</span></div>
+      <div><b>Weight &amp; energy</b><span>Deficit without misery — portions, timing and swaps.</span></div>
+      <div><b>Sports &amp; fitness goals</b><span>Fuelling for training days, not just rest days.</span></div>
     </div>
-    <figure class="hero-plate">
-      <img class="hero-pic" src="instagram/askyourdiet/profile_pic.jpg" alt="Ask Your Diet — Nutritionist" width="796" height="995" loading="eager" decoding="async">
-    </figure>
+    <p class="disclaimer">Nutrition counselling supports medical care; it does not replace it.
+    Plans are dietary guidance, not a prescription. Ongoing conditions stay with your physician,
+    and I coordinate with them where needed.</p>
   </section>
 
-  <section class="band story" id="story" aria-labelledby="story-h">
-    <h2 id="story-h" class="band-title">How we begin</h2>
-    <p>The first session is long on purpose — history, plates, sleep, stress.</p>
-    <p>No lecture. A plan you could actually follow on your worst week.</p>
-    <h3>The middle</h3>
-    <p>Short follow-ups. The plan bends to festivals, travel and bad months.</p>
-    <p>Progress is measured in weeks that feel lighter, not just kilograms.</p>
-    <h3>The long run</h3>
-    <p>Food knowledge you keep for life, not a diet you rent.</p>
-    <p>Families welcome — plans that survive a shared kitchen.</p>
+  <section aria-labelledby="book-h">
+    <p class="sec-label">Next step</p>
+    <h2 id="book-h">Book the assessment</h2>
+    <p>Message <span class="wa-inline">Ask Your Diet</span> on WhatsApp with your city and a
+    one-line reason for the visit. You'll get the next open consultation slot and the
+    pre-visit checklist — nothing else.</p>
+    <a class="book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20a%20first%20nutrition%20consultation.%20My%20city%3A%20">Book on WhatsApp</a>
   </section>
-
-  <section class="band services" id="services" aria-labelledby="services-h">
-    <h2 id="services-h" class="band-title">Ways of working</h2>
-    <dl class="ledger">
-      <dt>First consult</dt>
-      <dd>Ninety minutes on your history, your plates and your sleep.</dd>
-      <dt>Plans</dt>
-      <dd>Week-by-week food plans built on what you already eat.</dd>
-      <dt>Follow-ups</dt>
-      <dd>Short, regular reviews — the plan bends to your life.</dd>
-      <dt>Counselling</dt>
-      <dd>A quiet room for the weeks that hum underneath everything.</dd>
-      <dt>Programs</dt>
-      <dd>Twelve-week structures for families and workplaces.</dd>
-    </dl>
-  </section>
-
-  <section class="band approach" id="approach" aria-labelledby="approach-h">
-    <h2 id="approach-h" class="band-title">How we work</h2>
-    <p>Soft, unhurried, professional warmth. Speak in plates and sleep and small weeks that get better. Never diagnose; always invite.</p>
-    <p>A sage clinic: mist paper, pine ink, one quiet green. Chapters like sessions; numbers kept humane (people guided, not KPIs).</p>
-  </section>
-
-  <section class="band contact" id="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h" class="band-title">Say hello</h2>
-    <p>Write your name and what you need. The message opens WhatsApp already composed — the reply comes from Ask personally.</p>
-    <form class="book-form" id="book-form" novalidate>
-      <label class="form-label" for="book-name">Your name</label>
-      <input class="form-field" id="book-name" name="name" type="text" autocomplete="name" aria-describedby="book-error" required>
-      <label class="form-label" for="book-need">What do you need</label>
-      <input class="form-field" id="book-need" name="need" type="text" aria-describedby="book-error" required placeholder="a plan, a first session…">
-      <label class="form-label" for="book-when">When</label>
-      <input class="form-field" id="book-when" name="when" type="text" placeholder="dates, timings&hellip;">
-      <output class="form-error" id="book-error" role="alert"></output>
-      <button class="form-submit" type="submit">Say hello</button>
-    </form>
-    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/919871875298">WhatsApp Ask Your Diet</a>.</p>
-  </section>
-
 </main>
 
-<footer class="site-foot">
-  <p class="foot-mark">Ask Your Diet &middot; Nutritionist &middot; South Delhi</p>
-  <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/919871875298">+91 98718 75298</a> &middot; <a class="foot-ig" href="https://www.instagram.com/askyourdiet/">@askyourdiet</a></p>
+<footer>
+    <p>© 2026 · ask-your-diet.nanonetes.com</p>
 </footer>
-
-<script>
-(function () {
-  var k = "Ask Your Diet-theme";
-  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
-  var saved = null;
-  try { saved = localStorage.getItem(k); } catch (e) {}
-  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
-    if (!s) apply(e.matches ? "dark" : "light");
-  });
-  var btn = document.getElementById("theme-toggle");
-  btn && btn.addEventListener("click", function () {
-    var cur = document.documentElement.getAttribute("data-theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var next = cur === "dark" ? "light" : "dark";
-    apply(next);
-    try { localStorage.setItem(k, next); } catch (e) {}
-  });
-})();
-</script>
-<script>
-(function () {
-  var PHONE = "919871875298";
-  var form = document.getElementById("book-form");
-  if (!form) return;
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = (form.elements.name.value || "").trim();
-    var need = (form.elements.need.value || "").trim();
-    var when = (form.elements.when.value || "").trim();
-    var err = document.getElementById("book-error");
-    if (!name || !need) { err.textContent = "Two things, please — your name and what you need."; return; }
-    err.textContent = "";
-    var msg = "Hi Ask Your Diet — I'm " + name + ". " + need + (when ? " (" + when + ")" : "");
-    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-  });
-})();
-</script>
 </body>
 </html>
