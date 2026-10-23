@@ -164,6 +164,9 @@ export function composePage(model: PageModel): string {
     section.hero {
       display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(32px, 5.5vw, 64px);
       align-items: center; padding: clamp(56px, 10vh, 104px) 0 clamp(44px, 7vh, 72px);
+      background:
+        radial-gradient(ellipse 80% 60% at 85% 10%, var(--accent-soft, rgba(0,0,0,.05)) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, var(--accent-soft, rgba(0,0,0,.04)) 0%, transparent 55%);
     }
     section.hero > :first-child { grid-column: 1; }
     section.hero .kicker {
@@ -184,6 +187,10 @@ export function composePage(model: PageModel): string {
       font-family: var(--label, system-ui, sans-serif); font-size: .72rem;
       letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0;
     }
+    section.hero .hero-art { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    section.hero .hero-art svg { position: absolute; }
+    section.hero .hero-text { position: relative; z-index: 1; }
+    section.hero { position: relative; overflow: hidden; }
     section.hero .actions { display: flex; gap: 12px; margin-top: 22px; }
     section.hero .actions a {
       display: inline-block; padding: 12px 28px; border-radius: 100px;
