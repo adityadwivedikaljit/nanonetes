@@ -41,3 +41,33 @@ products' public materials; flagged honestly rather than pretended).
 - The composed page must carry the FULL premium chrome (hero/nav/section
   typography, spacing, hover) themed by the 9 worlds — a half-naked template in
   the preview is a broken template, whatever the byte laws say about its parts.
+
+---
+
+## PART III — THE CONSOLIDATED DOCTRINE (from all studies + CEO's rulings)
+
+### Standard technical naming (Adobe/Figma/Sketch/Wix discipline)
+The catalog speaks standard editor vocabulary, never PM-vision words:
+- navbar → **Navigation** · hero → **Hero Section** · proof → **Stats** · story → **Text Section**
+- ledger → **Price / Services List** · feed → **Gallery** · contact → **Contact Form** · footer → **Footer**
+- Slots: **Header / Main / Sidebar (L/R) / Footer**. Variants are named layouts ("Centered", "Split"), never codenames.
+- The tier names stay: Recommended / Advanced / ⚠ — they are the guardrail contract.
+
+### The inspector (Sketch Dublin — inspo/inspector-dublin@2x.png is the spec)
+Sectioned groups with small-caps headers, in order: **Layout** (variant cards — visual, clickable),
+**Content** (text fields), **Appearance** (colors/ornament — swatches, not hex strings).
+Number chips on borders, sliders with live values, disclosure per tier. No flat prop lists.
+
+### The canvas (Blender)
+Preview owns ≥70% of the width. Panels ≤272px. Status bar teaches. Device toggle persists.
+
+### The library (Wix + Canva)
+Categorized tabs; every variant a live miniature; search on top; drag to canvas or layer group.
+
+### The pages (the CEO's imageless verdict)
+Every section carries graphic identity: ornament SVGs (arch/sun/waves/grid), scenery gradients,
+and — where the harvest provides — real photography (IG profile pics, arch-framed). No naked text pages.
+
+### The agent orchestration law
+Workflows run microtasks in parallel on DISJOINT files, every task ends green (its battery),
+the final task runs all six batteries + captures + commits. If any stage fails, it reports loudly — never silently.
