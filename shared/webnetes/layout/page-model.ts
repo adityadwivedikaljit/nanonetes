@@ -46,8 +46,6 @@ const GRID: Record<PageLayout, string> = {
   "both-sidebars": "minmax(0, 240px) minmax(0, 1fr) minmax(0, 240px)",
 };
 
-const SLOT_ORDER: SlotId[] = ["header", "sidebar-left", "main", "sidebar-right", "footer"];
-
 function slotTag(id: SlotId): string {
   if (id === "header") return "header";
   if (id === "main") return "main";
@@ -72,7 +70,7 @@ export function composePage(model: PageModel): string {
   const vars = (set: WorldPalette) =>
     Object.entries(set).map(([k, v]) => `--${k}:${v}`).join(";");
   const tierRules = (Object.entries(MEDIA_TIERS) as Array<[string, number]>)
-    .map(([name, px], i) => `@media (max-width:${px}px){.nn-page{--nn-pad:${18 - i * 2}px}}`)
+    .map(([_tier, px], i) => `@media (max-width:${px}px){.nn-page{--nn-pad:${18 - i * 2}px}}`)
     .join("\n");
   const layout = GRID[model.layout] ?? GRID.single;
 

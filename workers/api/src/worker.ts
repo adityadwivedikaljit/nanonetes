@@ -72,7 +72,7 @@ import {
   INTERACTION_DIRECTIONS,
   interactionFromRaw,
 } from "../../../shared/models/interaction.ts";
-import { discoverAdapter, extractStorefront } from "../../../shared/webnetes.ts";
+import { discoverAdapter } from "../../../shared/webnetes.ts";
 import { seedBots } from "./seed.ts";
 import * as db from "./db.ts";
 import type { UserRow } from "./db.ts";
@@ -1119,7 +1119,7 @@ router.get("/api/admin/webnetes/:slug", async (ctx) => {
 // ledger; served to the CRM's Instagram card. Media paths are SITE-RELATIVE
 // (instagram/<handle>/…) so the webnetes gallery references them with zero
 // uploads.
-router.get("/api/admin/crm/ig/:slug", async (ctx) => {
+router.get("/api/admin/crm/ig/:slug", (ctx) => {
   requireAdmin(ctx);
   const slug = param(ctx, "slug");
   if (!/^[a-z0-9-]{1,60}$/.test(slug)) throw badRequest("Bad slug.");

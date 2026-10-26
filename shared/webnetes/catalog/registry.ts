@@ -12,7 +12,6 @@
 import type { CitizenDef, CitizenProps, PropSpec } from "./types.ts";
 import { navbarDefinition } from "../../components/navbar.ts";
 import { heroDefinition } from "../../components/hero.ts";
-import { galleryBandDefinition } from "../../components/gallery-band.ts";
 
 const esc = (s: string) => s.split("&").join("&"+"amp;").split("<").join("&"+"lt;").split(">").join("&"+"gt;").split('"').join("&"+"quot;");
 const unesc = (s: string) => s.split("&"+"quot;").join('"').split("&"+"lt;").join("<").split("&"+"gt;").join(">").split("&"+"amp;").join("&");
@@ -52,7 +51,7 @@ ${body}
 </style>
 <section class="nn-${kind}" data-component="${kind}">`;
 
-const foot = (kind: string) => `</section>`;
+const foot = (_kind: string) => `</section>`;
 
 const label = (t: string): string =>
 `.nn-T .spec-label{font-family:var(--label,system-ui,sans-serif);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.55))}`.replaceAll("T", t);
@@ -129,7 +128,7 @@ const story: CitizenDef = {
   },
   extract: (html) => {
     const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?:    <p>[^<]*<\/p>\n?)+)/g)].map((m) => ({
+    const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?: {4}<p>[^<]*<\/p>\n?)+)/g)].map((m) => ({
       heading: unesc(m[1] ?? ""),
       lines: [...(m[2] ?? "").matchAll(/<p>([^<]*)<\/p>/g)].map((x) => unesc(x[1] ?? "")),
     }));
@@ -169,7 +168,7 @@ const ledger: CitizenDef = {
   },
   extract: (html) => {
     const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const items = [...html.matchAll(/<dt>([^<]*)<\/dt>\n      <dd>([^<]*)<\/dd>/g)]
+    const items = [...html.matchAll(/<dt>([^<]*)<\/dt>\n {6}<dd>([^<]*)<\/dd>/g)]
       .map((m) => ({ name: unesc(m[1] ?? ""), line: unesc(m[2] ?? "") }));
     return { heading, items };
   },

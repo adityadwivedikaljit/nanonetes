@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../src/worker.ts";
+import { LEAD_STAGES, LEAD_STAGE_RANK } from "../../../shared/enums.ts";
 import { mintSession } from "../src/session.ts";
 import type { D1Database, KVNamespace, Env } from "../src/env.ts";
 
@@ -73,7 +74,8 @@ test("admin session → 200 with the compiled ocean, stage enum intact", async (
   const j = await r.json();
   assert.ok(Array.isArray(j.leads) && j.leads.length > 300, "the whole ocean is served");
   assert.ok(j.summary && j.summary.total === j.leads.length);
-  const STAGES = ["new", "contacted", "warm", "negotiating", "built", "paying", "lost"];
+  // the canonical pipeline vocabulary, single-sourced (Priya's round retired "warm")
+const STAGES = LEAD_STAGES as readonly string[];
   for (const l of j.leads) assert.ok(STAGES.includes(l.stage), "stage is a pipeline stage: " + l.stage);
   const withSites = j.leads.filter((l: { stage: string; website?: string | undefined }) => l.stage === "built" && /\.nanonetes\.com/.test(l.website || ""));
   assert.ok(withSites.length >= 30, "built leads carry their nanonetes sites (" + withSites.length + ")");
@@ -82,7 +84,7 @@ test("admin session → 200 with the compiled ocean, stage enum intact", async (
 test("ordering: pipeline stage rank, then priority rank, then name", async () => {
   const ac = await adminCookie();
   const j = await (await call(ac)).json();
-  const stage: Record<string, number> = { paying: 0, built: 1, negotiating: 2, warm: 3, contacted: 4, new: 5, lost: 6 }; // Records: the keys index them with any-typed lead fields
+  const stage = LEAD_STAGE_RANK as Record<string, number>; // Records: the keys index them with any-typed lead fields
   const pri: Record<string, number> = { high: 0, normal: 1, low: 2 };
   for (let i = 1; i < j.leads.length; i++) {
     const a = j.leads[i - 1], b = j.leads[i];
@@ -131,7 +133,7 @@ test("POST creates a lead; it rides the merge; name is required", async () => {
   const noName = await call(ac, "/api/admin/crm/leads", "POST", { city: "Delhi" });
   assert.equal(noName.status, 400);
   const created = await call(ac, "/api/admin/crm/leads", "POST", {
-    name: "Test Salon New Delhi", phone: "9876500000", stage: "warm", value: 3000, practo: "https://practo.com/drsalon",
+    name: "Test Salon New Delhi", phone: "9876500000", stage: "queued", value: 3000, practo: "https://practo.com/drsalon",
   });
   assert.equal(created.status, 200);
   const { id } = await created.json();
@@ -140,7 +142,7 @@ test("POST creates a lead; it rides the merge; name is required", async () => {
   const lead = merged.leads.find((l: { id: string; name?: unknown; stage?: unknown; value?: unknown; practo?: unknown }) => l.id === id);
   assert.ok(lead, "custom lead served in the ocean");
   assert.equal(lead.name, "Test Salon New Delhi");
-  assert.equal(lead.stage, "warm");
+  assert.equal(lead.stage, "queued");
   assert.equal(lead.value, 3000);
   assert.equal(lead.practo, "https://practo.com/drsalon", "practo field persists");
   assert.equal(merged.summary.total, merged.leads.length, "summary counts custom leads");
@@ -173,9 +175,9 @@ test("legacy KV overlays still merge — state/remarks map onto stage/notes", as
   const ac = await adminCookie();
   const all = await (await call(ac)).json();
   const lead = all.leads.find((l: { id: string; edited?: unknown; stage: string }) => !l.edited && l.stage === "new");
-  await kv.put("crm-edit:" + lead.id, JSON.stringify({ id: lead.id, patch: { state: "warm", remarks: "kv era note" } }));
+  await kv.put("crm-edit:" + lead.id, JSON.stringify({ id: lead.id, patch: { state: "queued (warm era)", remarks: "kv era note" } }));
   const merged = await (await call(ac)).json();
   const row = merged.leads.find((l: { id: string; stage?: unknown; notes?: unknown }) => l.id === lead.id);
-  assert.equal(row.stage, "warm", "legacy state → stage");
+  assert.equal(row.stage, "queued", "legacy state → stage (via crmLegacyStage keyword routing)");
   assert.equal(row.notes, "kv era note", "legacy remarks → notes");
 });

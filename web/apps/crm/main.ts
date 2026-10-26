@@ -34,7 +34,6 @@ import {
   isLeadStage,
   isObj,
   leadFromRaw,
-  LEAD_PRIORITIES,
   LEAD_STAGE_RANK,
   type Interaction,
   type InteractionPlatform,
