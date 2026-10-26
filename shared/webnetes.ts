@@ -44,6 +44,7 @@ export {
 } from "./webnetes/storefront.ts";
 export { reidentifyPremium } from "./webnetes/premium.ts";
 export {
+  type AdapterScope,
   type WebnetesAdapter,
   discoverAdapter,
   discoverAdapterWith,

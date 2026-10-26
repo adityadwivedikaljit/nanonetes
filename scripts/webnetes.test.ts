@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  WebnetesError,
   applyStorefront,
   discoverAdapter,
   discoverAdapterWith,
@@ -267,6 +268,7 @@ test("facade parity: the public engine surface is complete and stable", async ()
 test("adapter dispatch: families are tried before the fallback, regardless of order", () => {
   const mk = (family: string, claim: boolean): import("../shared/webnetes.ts").WebnetesAdapter => ({
     family,
+    scope: "text",
     claims: () => claim,
     extract: (() => { throw new Error("unused"); }) as never,
     apply: (() => { throw new Error("unused"); }) as never,
@@ -279,4 +281,71 @@ test("adapter dispatch: families are tried before the fallback, regardless of or
   // no family claims → the fallback, whoever it is
   assert.equal(discoverAdapterWith([a], fb, html)?.family, "fallback");
   assert.equal(discoverAdapterWith([a], null, html), null, "no family, no fallback → null");
+});
+
+// ---------- LSP contract (SOLID L-application, 2026-10-27) ----------
+// One interface, one behavioral contract: apply honors the content the
+// adapter's own extract returns, and a change the adapter CANNOT render is a
+// NAMED failure — never a silent drop. The universal adapter historically
+// violated this (live-proven on ask-your-diet: gallery.enabled=true applied
+// successfully and rendered nothing). These tests hold every adapter to it.
+// (The model is deeply readonly — mutations REBUILD via spreads, per suite idiom.)
+
+const BESPOKE = "ask-your-diet";
+
+test("LSP: adapter scope is declared in the type — structural vs text", () => {
+  const family = discoverAdapter(readFileSync(join(ROOT, "aside", "anushka-s-kitchen", "index.html"), "utf8"))!;
+  assert.equal(family.scope, "structural", "the anushka family carries full structural scope");
+  const text = discoverAdapter(readFileSync(join(ROOT, "aside", BESPOKE, "index.html"), "utf8"))!;
+  assert.equal(text.scope, "text", "the universal adapter declares words-only scope");
+});
+
+test("LSP: a text adapter never silently drops a change it cannot render", () => {
+  const html = readFileSync(join(ROOT, "aside", BESPOKE, "index.html"), "utf8");
+  const adapter = discoverAdapter(html)!;
+  const base = adapter.extract(html, BESPOKE);
+
+  const expectNamedThrow = (label: string, rebuild: (c: WebnetesStorefront) => WebnetesStorefront) => {
+    let threw: unknown = null;
+    try { adapter.apply(html, rebuild(base), BESPOKE); } catch (e) { threw = e; }
+    assert.ok(threw instanceof WebnetesError, `${label}: must fail as a WebnetesError (got ${threw ? "a foreign throw" : "a SILENT success — the Liskov violation"})`);
+    assert.ok(String((threw as Error).message).includes(label), `${label}: the error must name what was dropped`);
+  };
+
+  expectNamedThrow("gallery", (c) => ({ ...c, gallery: { ...c.gallery, enabled: true, images: [{ src: "assets/x.jpg", alt: "x" }] } }));
+  expectNamedThrow("channel", (c) => ({ ...c, channel: { ...c.channel, routes: [{ kind: "whatsapp", value: "910000000000" }] } }));
+  expectNamedThrow("parts", (c) => ({ ...c, parts: { ...c.parts, navbar: "stack" } }));
+  expectNamedThrow("identity", (c) => ({ ...c, identity: { ...c.identity, craft: "Changed Craft" } }));
+  // discovered by this battery: ask-your-diet's h1 is attributed AND empty —
+  // headline edits were silently dropped there; now refused by name
+  expectNamedThrow("pitch.headline", (c) => ({ ...c, pitch: { ...c.pitch, headline: c.pitch.headline + " NOPE" } }));
+});
+
+test("LSP: the honored set still works — word edits land, no-op round-trips, as-shipped parts pass", () => {
+  const html = readFileSync(join(ROOT, "aside", BESPOKE, "index.html"), "utf8");
+  const adapter = discoverAdapter(html)!;
+  const base = adapter.extract(html, BESPOKE);
+  // no-op: byte-identical
+  assert.equal(adapter.apply(html, base, BESPOKE), html);
+  // "" parts = as-shipped by the model's own semantics — must NOT throw
+  adapter.apply(html, { ...base, parts: { navbar: "", hero: "" } }, BESPOKE);
+  // a word edit still lands — story lines are the guaranteed honored set
+  const story = base.story.map((sec, i) => i === 0 ? { ...sec, lines: sec.lines.map((l, j) => j === 0 ? l + " LSP-PROBE" : l) } : sec);
+  const out = adapter.apply(html, { ...base, story }, BESPOKE);
+  assert.ok(out.includes("LSP-PROBE"));
+});
+
+test("LSP theorem across the registry: a gallery change renders OR throws — never a silent pass", () => {
+  for (const slug of [manifest.sites[0]!.slug, BESPOKE]) {
+    const html = readFileSync(join(ROOT, "aside", slug, "index.html"), "utf8");
+    const adapter = discoverAdapter(html)!;
+    const c = adapter.extract(html, slug);
+    const mutated = { ...c, gallery: { ...c.gallery, enabled: true, images: [{ src: "assets/g.jpg", alt: "g" }] } };
+    let out: string | null = null;
+    try { out = adapter.apply(html, mutated, slug); } catch { /* the text contract */ }
+    if (out !== null) {
+      assert.ok(out.includes("data-webnetes-gallery"), `${slug}: ${adapter.family} rendered the gallery change`);
+    }
+    // either path is lawful; a silent unchanged pass would fail the assert above
+  }
 });

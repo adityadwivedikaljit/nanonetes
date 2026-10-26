@@ -6,13 +6,23 @@
 // bespoke designs: reported, never force-parsed (the Vidya lesson — a
 // universal parser over heterogeneous art drowns in special cases).
 
-import { decode, encode } from "./encoding.ts";
+import { WebnetesError, decode, encode } from "./encoding.ts";
 import { applyStorefront, extractStorefront, shippedHeroVariant, shippedNavbarVariant } from "./storefront.ts";
 import type { WebnetesRouteKind, WebnetesStorefront } from "../models/webnetes.ts";
 import { webnetesStorefrontFromRaw } from "../models/webnetes.ts";
 
+/**
+ * What an adapter's apply can HONOR, carried by the type (L of SOLID): a
+ * "structural" adapter renders every storefront field it extracts; a "text"
+ * adapter renders the words only (title name, h1, description, story lines).
+ * A change outside the adapter's scope is a NAMED FAILURE, never a silent
+ * drop — one interface, one behavioral contract, substitutability kept.
+ */
+export type AdapterScope = "structural" | "text";
+
 export interface WebnetesAdapter {
   readonly family: string;
+  readonly scope: AdapterScope;
   claims(html: string): boolean;
   extract(html: string, slug: string): WebnetesStorefront;
   apply(html: string, content: WebnetesStorefront, slug: string): string;
@@ -20,6 +30,7 @@ export interface WebnetesAdapter {
 
 const anushkaAdapter: WebnetesAdapter = {
   family: "anushka",
+  scope: "structural",
   claims: (html) => html.includes('class="brand-mark"') && html.includes('class="kicker"') && html.includes('<section class="band"'),
   extract: (html, slug) => extractStorefront(html, slug),
   apply: (html, content, slug) => applyStorefront(html, content, slug),
@@ -42,11 +53,21 @@ const FAMILY_ADAPTERS: WebnetesAdapter[] = [anushkaAdapter];
 // first refusal; this one claims only what they decline.
 const universalAdapter: WebnetesAdapter = {
   family: "universal-text",
+  scope: "text",
   claims: () => true,
   extract: (html, slug) => extractUniversal(html, slug),
   apply: (html, content, slug) => applyUniversal(html, content, slug),
 };
 interface TextSlot { kind: "title" | "h1" | "desc" | "p"; index: number; text: string }
+
+/** An h1 is an editable words-slot only when it carries pure text — inline
+ * markup (<em>, <br>, …) is the template's craft, exactly as with <p>. */
+function pureH1(html: string): { open: string; text: string } | null {
+  const m = html.match(/(<h1[^>]*>)([\s\S]*?)<\/h1>/);
+  if (!m) return null;
+  const text = m[2] ?? "";
+  return text.includes("<") ? null : { open: m[1] ?? "<h1>", text };
+}
 
 function walkUniversal(html: string): TextSlot[] {
   const slots: TextSlot[] = [];
@@ -54,8 +75,8 @@ function walkUniversal(html: string): TextSlot[] {
   if (title) slots.push({ kind: "title", index: 0, text: decode(title[1]!) });
   const desc = html.match(/<meta name="description" content="([^"]*)"/);
   if (desc) slots.push({ kind: "desc", index: 0, text: decode(desc[1]!) });
-  const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/);
-  if (h1) slots.push({ kind: "h1", index: 0, text: decode(h1[1]!) });
+  const h1 = pureH1(html);
+  if (h1) slots.push({ kind: "h1", index: 0, text: decode(h1.text) });
   // PURE-TEXT paragraphs only: a <p> carrying inline markup (<a>, <em>, …) is
   // the template's craft, not an editable slot — rewriting it would destroy
   // the markup. Both extract and apply walk this same filtered order.
@@ -72,7 +93,7 @@ function extractUniversal(html: string, slug: string): WebnetesStorefront {
   const slots = walkUniversal(html);
   const title = slots.find((s) => s.kind === "title")?.text ?? "";
   const parts = title.split(" — ").map((x) => x.trim());
-  const h1 = slots.find((s) => s.kind === "h1")?.text ?? "";
+  const h1 = slots.find((s) => s.kind === "h1")?.text ?? ""; // pure-text h1s only
   const lede = slots.find((s) => s.kind === "desc")?.text ?? slots.find((s) => s.kind === "p")?.text ?? "";
   const wa = html.match(/wa\.me\/(\d{10,13})/);
   const tel = html.match(/href="tel:([+0-9]+)"/);
@@ -108,9 +129,56 @@ function extractUniversal(html: string, slug: string): WebnetesStorefront {
   });
 }
 
+/** Fields a text adapter cannot render, diffed against the page's own
+ * extraction — the caller's content must be extract-origin plus honored-set
+ * edits. `""` parts mean as-shipped (the model's own semantics). */
+function refuseUnrenderable(html: string, content: WebnetesStorefront, slug: string): void {
+  const current = extractUniversal(html, slug);
+  const dropped: string[] = [];
+
+  const gal = (g: WebnetesStorefront["gallery"]) =>
+    JSON.stringify([g.enabled, g.heading, g.afterSection, g.layout, g.cols, g.images]);
+  if (gal(content.gallery) !== gal(current.gallery)) dropped.push("gallery");
+
+  const route = (r: { kind: string; value: string; greeting?: string }) => `${r.kind}|${r.value}|${r.greeting ?? ""}`;
+  const chan = (c: WebnetesStorefront["channel"]) => `${c.primary}::${c.routes.map(route).join(",")}`;
+  if (chan(content.channel) !== chan(current.channel)) dropped.push("channel");
+
+  const asShipped = (want: string, shipped: string) => want === "" ? shipped : want;
+  if (asShipped(content.parts.navbar, current.parts.navbar) !== current.parts.navbar ||
+      asShipped(content.parts.hero, current.parts.hero) !== current.parts.hero) dropped.push("parts");
+
+  if (content.identity.craft !== current.identity.craft ||
+      content.identity.city !== current.identity.city ||
+      content.identity.mark !== current.identity.mark) dropped.push("identity");
+
+  // lede rides with description on text adapters (extract couples them);
+  // a lede that diverged cannot be targeted on bespoke markup
+  if (content.pitch.lede !== content.description) dropped.push("pitch.lede");
+
+  // the headline slot exists only where the page's h1 is pure text; an empty
+  // or markup-carrying h1 (or none at all) means the extracted headline is
+  // the name-fallback — a headline edit is unrenderable and refused
+  // (caught live on ask-your-diet, whose h1 wears <em> craft)
+  const h1 = pureH1(html);
+  if ((!h1 || h1.text.trim() === "") && content.pitch.headline !== current.pitch.headline) dropped.push("pitch.headline");
+
+  if (dropped.length) {
+    throw new WebnetesError(
+      `universal apply refused in ${slug}: this bespoke page's adapter renders words only (scope "text"); ` +
+      `the content changes [${dropped.join(", ")}] cannot be rendered — adopt a family template or edit the markup by hand`,
+    );
+  }
+}
+
 function applyUniversal(html: string, content: WebnetesStorefront, slug: string): string {
+  // THE SUBSTITUTION CONTRACT (L of SOLID): identical interface, identical
+  // discipline — a change this adapter cannot render is named and refused,
+  // exactly as the structural families refuse unrenderable channels. The
+  // honored set: identity.name, pitch.headline, description, story lines.
+  refuseUnrenderable(html, content, slug);
   let out = html;
-  const fail = (what: string): never => { throw new Error(`universal apply drifted in ${slug}: ${what}`); };
+  const fail = (what: string): never => { throw new WebnetesError(`universal apply drifted in ${slug}: ${what}`); };
   // THE PRESERVATION DISCIPLINE: a slot whose decoded value is unchanged is
   // never rewritten — the no-edit round-trip performs ZERO writes, so it is
   // byte-identical by construction, whatever the original encoding was.
@@ -124,10 +192,11 @@ function applyUniversal(html: string, content: WebnetesStorefront, slug: string)
       out = out.replace(titleRe, `<title>${encode(segs.join(" — "))}</title>`);
     }
   }
-  // h1
-  const h1m = out.match(/<h1>([\s\S]*?)<\/h1>/);
-  if (h1m && decode(h1m[1]!) !== content.pitch.headline) {
-    out = out.replace(h1m[0], `<h1>${encode(content.pitch.headline)}</h1>`);
+  // h1 — only a PURE-TEXT h1 is an honored slot (attributed open tags kept);
+  // empty or markup-carrying h1s are craft: headline edits refuse upstream
+  const h1 = pureH1(out);
+  if (h1 && h1.text !== "" && decode(h1.text) !== content.pitch.headline) {
+    out = out.replace(/(<h1[^>]*>)[\s\S]*?<\/h1>/, `${h1.open}${encode(content.pitch.headline)}</h1>`);
   }
   // description
   const descm = out.match(/<meta name="description" content="([^"]*)"/);
