@@ -53,9 +53,6 @@ ${body}
 
 const foot = (_kind: string) => `</section>`;
 
-const label = (t: string): string =>
-`.nn-T .spec-label{font-family:var(--label,system-ui,sans-serif);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.55))}`.replaceAll("T", t);
-
 // ---------- proof: the stat strip ----------
 const proofSpecs: PropSpec[] = [
   { name: "heading", tier: "recommended", type: "text", label: "Band title" },
