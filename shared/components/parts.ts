@@ -11,21 +11,17 @@
 
 import { type WebnetesStorefront, applyStorefront } from "../webnetes.ts";
 import { getComponent } from "./catalog.ts";
-import type { ComponentDefinition } from "./types.ts";
-import { type HeroProps } from "./hero.ts";
-import type { NavbarProps } from "./navbar.ts";
 
 export function applyStorefrontWithParts(html: string, content: WebnetesStorefront, slug: string): string {
   let out = applyStorefront(html, content, slug);
   const parts = content.parts;
   if (parts?.navbar) {
-    // the registry lookup is untyped by name — the caller re-types the definition
-    const nav = getComponent("navbar") as unknown as ComponentDefinition<NavbarProps>;
+    const nav = getComponent("navbar"); // typed by the catalog's overload — no casts
     if (!nav) throw new Error(`component "navbar" not registered`);
     out = nav.apply(out, nav.extract(out, slug), slug, parts.navbar);
   }
   if (parts?.hero) {
-    const hero = getComponent("hero") as unknown as ComponentDefinition<HeroProps>;
+    const hero = getComponent("hero");
     if (!hero) throw new Error(`component "hero" not registered`);
     out = hero.apply(out, hero.extract(out, slug), slug, parts.hero);
   }

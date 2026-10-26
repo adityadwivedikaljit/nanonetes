@@ -9,7 +9,7 @@
  * build markers (the fleet's existing convention), so no citizen's bytes are
  * ever modified by composition.
  */
-import type { CitizenProps } from "../catalog/types.ts";
+import type { CitizenProps, RendersCitizen } from "../catalog/types.ts";
 import { citizen } from "../catalog/registry.ts";
 
 export const SLOT_IDS = ["header", "sidebar-left", "main", "sidebar-right", "footer"] as const;
@@ -56,7 +56,7 @@ function slotTag(id: SlotId): string {
 function renderSections(sections: SectionInstance[] | undefined): string {
   return (sections ?? [])
     .map((s) => {
-      const c = citizen(s.kind);
+      const c: RendersCitizen = citizen(s.kind);
       const variant = s.variant ?? c.variants[0] ?? "";
       const inner = c.render(s.props, variant);
       return `<!--nn-section:${s.kind}:${variant}-->\n${inner}\n<!--/nn-section-->`;

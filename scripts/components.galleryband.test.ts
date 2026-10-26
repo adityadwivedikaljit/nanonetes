@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { applyStorefront, extractStorefront } from "../shared/webnetes.ts";
 import { parseGallery } from "../shared/models/webnetes.ts";
-import { catalog } from "../shared/components/catalog.ts";
+import { listComponents } from "../shared/components/catalog.ts";
 import {
   GALLERY_BAND_OFF,
   extractGalleryRegion,
@@ -79,5 +79,5 @@ test("loudness: the strict content boundary and missing anchors fail by name", (
 });
 
 test("the catalog lists the citizens", () => {
-  assert.deepEqual(catalog.list(), ["navbar", "gallery-band", "hero"]);
+  assert.deepEqual(listComponents(), ["navbar", "gallery-band", "hero"]);
 });

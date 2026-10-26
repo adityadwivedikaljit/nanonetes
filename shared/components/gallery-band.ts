@@ -41,7 +41,6 @@ export const galleryBandDefinition: ComponentDefinition<WebnetesGallery> = {
   kind: "gallery-band",
   variants: ["band"],
   tokens: ["--soft"] as ThemeTokens,
-  extractRegion: extractGalleryRegion,
   extract: (html, slug) => extractGallery(html, slug),
   render: (props) => galleryHtml(props),
   apply(html, props, slug) {

@@ -172,7 +172,6 @@ export const heroDefinition: ComponentDefinition<HeroProps> = {
   kind: "hero",
   variants: HERO_VARIANTS,
   tokens: ["--accent", "--soft"] as ThemeTokens,
-  extractRegion: extractHeroRegion,
   extract: extractHero,
   render: (props, variant) => {
     const v = (variant ?? props.variant) as HeroVariant;
@@ -180,4 +179,5 @@ export const heroDefinition: ComponentDefinition<HeroProps> = {
     return renderHeroRotated({ ...props, variant: v });
   },
   apply: (html, props, slug, variant) => applyHero(html, props, slug, variant as HeroVariant | undefined),
+  renderShipped: renderHeroShipped,
 };

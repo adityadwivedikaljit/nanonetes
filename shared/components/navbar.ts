@@ -134,7 +134,6 @@ export const navbarDefinition: ComponentDefinition<NavbarProps> = {
   kind: "navbar",
   variants: NAVBAR_VARIANTS,
   tokens: ["--soft"] as ThemeTokens,
-  extractRegion: extractNavbarRegion,
   extract: extractNavbar,
   render: renderNavbar,
   apply(html, props, slug, variant = "site") {

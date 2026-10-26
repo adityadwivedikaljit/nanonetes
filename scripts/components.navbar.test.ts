@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { discoverAdapter } from "../shared/webnetes.ts";
-import { catalog } from "../shared/components/catalog.ts";
+import { getComponent, listComponents } from "../shared/components/catalog.ts";
 import { NAVBAR_VARIANTS, extractNavbar, extractNavbarRegion, navbarDefinition } from "../shared/components/navbar.ts";
 
 const ROOT = join(import.meta.dirname!, "..");
@@ -67,8 +67,8 @@ test("the no-op law: rotating to the home variant writes zero bytes", () => {
 });
 
 test("the catalog law: kinds are named, registered, and unknown variants fail loudly", () => {
-  assert.ok(catalog.list().includes("navbar"), "navbar must be registered");
-  const def = catalog.get("navbar");
+  assert.ok(listComponents().includes("navbar"), "navbar must be registered");
+  const def = getComponent("navbar");
   assert.ok(def, "navbar lookup returned nothing");
   assert.deepEqual(NAVBAR_VARIANTS, ["site", "stack"]);
   assert.deepEqual(def!.tokens, ["--soft"]);

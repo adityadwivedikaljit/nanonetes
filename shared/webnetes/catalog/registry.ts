@@ -312,21 +312,30 @@ const markAndType = (kind: string, inner: string): string =>
 ${inner}
 </div>`;
 
+/** the erase signature (ISP): unknown-params accept any definition's methods
+ *  (method bivariance), unknown-returns accept any props — the proven
+ *  ComponentDefinitions pass through WITHOUT casts; the one narrowing below
+ *  is the seam's single, visible type decision */
+interface ProvenDef {
+  render(props: unknown, variant?: string): string;
+  extract(html: string, slug: string): unknown;
+}
+
 const wrap = (
   kind: string,
   name: string,
   variants: readonly string[],
   propSpecs: readonly PropSpec[],
   defaults: () => CitizenProps,
-  def: { render: (p: never, v?: string) => string; extract: (html: string, slug: string) => unknown },
+  def: ProvenDef,
 ): CitizenDef => ({
   kind,
   name,
   variants,
   propSpecs,
   defaults,
-  render: (p, v) => markAndType(kind, (def.render as (props: CitizenProps, variant?: string) => string)(p, v)),
-  extract: (html) => (def.extract as (html: string, slug: string) => CitizenProps)(html, "catalog"),
+  render: (p, v) => markAndType(kind, def.render(p, v)),
+  extract: (html) => def.extract(html, "catalog") as CitizenProps,
 });
 
 const navbar: CitizenDef = (() => {
@@ -341,7 +350,7 @@ const navbar: CitizenDef = (() => {
     craftUpper: "LUXURY CAKES",
     navLabel: "Site",
     links: [{ label: "Story", href: "#story" }],
-  }), navbarDefinition as unknown as Parameters<typeof wrap>[5]);
+  }), navbarDefinition);
   const bare = c.render;
   c.render = (p, v) => NAVBAR_STANDALONE + bare(p, v);
   return c;
@@ -372,7 +381,7 @@ const hero: CitizenDef = (() => {
   lede: "Measured, made, handed over.",
   credentials: "SINCE 2012",
   actions: [{ cls: "btn primary", href: "#contact", label: "Begin with a plan" }],
-}), heroDefinition as unknown as Parameters<typeof wrap>[5]);
+}), heroDefinition);
   const bareHero = c.render;
   c.render = (p, v) => {
     const html = bareHero(p, v);

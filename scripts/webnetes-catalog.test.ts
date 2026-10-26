@@ -5,6 +5,7 @@
  */
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import { CATALOG, citizen, citizenKinds } from "../shared/webnetes/catalog/registry.ts";
+import { heroDefinition } from "../shared/components/hero.ts";
 
 const CORE8 = ["navbar", "hero", "proof", "story", "ledger", "feed", "contact", "footer"];
 
@@ -132,3 +133,35 @@ for (const domain of DOMAINS) {
     assertEquals(renders, 8);
   });
 }
+
+// ---------- ISP proofs (SOLID I-application, 2026-10-27) ----------
+// Found by full-line read (the CEO's challenge): the component contract
+// carried members no client calls, hid its own shipped form behind module
+// functions, and welded two disjoint consumer faces into one interface.
+
+Deno.test("ISP: the component contract carries no member that zero clients call (extractRegion is gone)", () => {
+  type Def = import("../shared/components/types.ts").ComponentDefinition<unknown>;
+  const absent: Def extends { extractRegion: (h: string, s: string) => string } ? "STILL-PRESENT" : "absent" = "absent";
+  assertEquals(absent, "absent", "extractRegion must not be part of the contract — no client calls it");
+});
+
+Deno.test("ISP: the shipped form is reachable THROUGH the contract (hero.renderShipped)", () => {
+  const shipped = heroDefinition.renderShipped?.(heroDefinition.extract("<section class=\"hero atelier\">\n    <p class=\"kicker\">K</p>\n    <h1>H</h1>\n    <p class=\"lede\">L</p>\n    <div class=\"facts mono\">\n      <span>C</span>\n    </div>\n    <div class=\"actions\">\n      <a class=\"btn primary\" href=\"#x\">B</a>\n    </div>\n  </section>", "probe"));
+  assert(shipped, "the contract exposes the shipped form");
+  assert(!shipped.includes("<style>"), "the shipped form carries no scoped rule — the fleet's byte-exact bytes");
+  assert(heroDefinition.render({ variant: "atelier", veil: false, kicker: "K", headline: "H", lede: "L", credentials: "C", actions: [{ cls: "btn", href: "#x", label: "B" }] }).includes("<style>"), "render still yields the rotated form");
+});
+
+Deno.test("ISP: the citizen contract is segregated by consumer — RendersCitizen and DescribesCitizen", () => {
+  type R = import("../shared/webnetes/catalog/types.ts").RendersCitizen;
+  type D = import("../shared/webnetes/catalog/types.ts").DescribesCitizen;
+  const r: R | null = null, d: D | null = null;
+  void r; void d;
+  // every registry citizen satisfies BOTH slices (CitizenDef = R & D)
+  for (const k of citizenKinds()) {
+    const c = citizen(k);
+    const asRender: R = c;
+    const asDescribe: D = c;
+    void asRender; void asDescribe;
+  }
+});

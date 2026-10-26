@@ -7,7 +7,7 @@
  * made path reads templatesHandler (nine canonical models, one per world).
  */
 import { CATALOG } from "../catalog/registry.ts";
-import type { PropSpec } from "../catalog/types.ts";
+import type { DescribesCitizen, PropSpec } from "../catalog/types.ts";
 import { composePage, extractPage, type PageModel, type SlotId } from "../layout/page-model.ts";
 import { runAllLaws, type LawViolation } from "../laws.ts";
 
@@ -20,7 +20,8 @@ export interface ManifestCitizen {
 }
 
 export function citizenManifest(): ManifestCitizen[] {
-  return [...CATALOG.values()].map((c) => ({
+  // the manifest consumes the describing half only (RendersCitizen invisible here)
+  return [...CATALOG.values()].map((c: DescribesCitizen) => ({
     kind: c.kind,
     name: c.name,
     variants: c.variants,

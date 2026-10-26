@@ -25,12 +25,25 @@ export interface PropSpec {
 
 export type CitizenProps = Record<string, unknown>;
 
-export interface CitizenDef {
-  kind: string;
-  name: string;
-  variants: readonly string[];
-  propSpecs: readonly PropSpec[];
-  defaults(): CitizenProps;
+/**
+ * The citizen contract, SEGREGATED BY CONSUMER (I of SOLID): the layout
+ * engine composes through RendersCitizen and never sees the inspector's
+ * half; the studio manifest describes through DescribesCitizen and never
+ * sees the render half. CitizenDef is both — what the registry provides.
+ */
+export interface RendersCitizen {
+  readonly kind: string;
+  readonly variants: readonly string[];
   render(props: CitizenProps, variant?: string): string;
   extract(html: string): CitizenProps;
 }
+
+export interface DescribesCitizen {
+  readonly kind: string;
+  readonly name: string;
+  readonly variants: readonly string[];
+  readonly propSpecs: readonly PropSpec[];
+  defaults(): CitizenProps;
+}
+
+export interface CitizenDef extends RendersCitizen, DescribesCitizen {}

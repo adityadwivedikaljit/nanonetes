@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { applyStorefront, discoverAdapter } from "../shared/webnetes.ts";
-import { catalog } from "../shared/components/catalog.ts";
+import { listComponents } from "../shared/components/catalog.ts";
 import {
   HERO_VARIANTS,
   extractHero,
@@ -112,6 +112,6 @@ test("loudness + catalog: named failures, three citizens registered", () => {
     () => applyHero(readFileSync(join(ROOT, "aside", SLUG, "index.html"), "utf8"), extractHero(readFileSync(join(ROOT, "aside", SLUG, "index.html"), "utf8"), SLUG), SLUG, "bogus" as never),
     /unknown variant "bogus"/,
   );
-  assert.deepEqual(catalog.list(), ["navbar", "gallery-band", "hero"]);
+  assert.deepEqual(listComponents(), ["navbar", "gallery-band", "hero"]);
   void HERO_VARIANTS;
 });

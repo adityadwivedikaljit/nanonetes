@@ -40,23 +40,18 @@ export interface ComponentDefinition<P> {
   readonly variants: readonly VariantName[];
   /** Custom properties the markup consumes — the theme contract. */
   readonly tokens: ThemeTokens;
-  /** Locate the component's region in a full document (exactly once). */
-  extractRegion(html: string, slug: string): string;
   /** Region (or full document) → typed props. Read-only. */
   extract(html: string, slug: string): P;
   /** Props → bytes, deterministic per variant. */
   render(props: P, variant?: VariantName): string;
   /** Swap the component's region in a full document (exactly once). */
   apply(html: string, props: P, slug: string, variant?: VariantName): string;
-}
-
-/** The catalog: kinds registered by name, looked up loudly. */
-export interface ComponentCatalog {
-  register<P>(def: ComponentDefinition<P>): void;
-  /** The definition, or undefined — callers decide how loudly to fail. */
-  get(kind: string): ComponentDefinition<never> | undefined;
-  /** Every registered kind, in registration order. */
-  list(): readonly string[];
+  /**
+   * The SHIPPED form — the fleet's byte-exact bytes, no traveling chrome —
+   * when the definition distinguishes one (the hero does; most don't).
+   * Reachable through the contract, not around it.
+   */
+  renderShipped?(props: P): string;
 }
 
 export function failComponent(kind: string, slug: string, detail: string): never {
