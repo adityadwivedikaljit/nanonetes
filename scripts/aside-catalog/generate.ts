@@ -124,7 +124,7 @@ async function main() {
       const m = oldHtml.match(/wa\.me\/(\d{10,13})/);
       if (!m) { console.log("SKIP (no phone)", site.slug); continue; }
       const prof = ig[site.slug];
-      const phone = `+91 ${m[1].slice(2, 7)} ${m[1].slice(7)}`;
+      const phone = `+91 ${m[1]!.slice(2, 7)} ${m[1]!.slice(7)}`;
       const name = prof?.businessName?.split("—")[0]?.trim() || site.name;
       const metaDesc = oldHtml.match(/<meta name="description" content="([^"]{20,200})"/)?.[1] ?? "";
       const nicheGuess = prof?.businessName?.split("—")[1]?.trim() || metaDesc || site.name;
