@@ -1,6 +1,6 @@
 {
  "generated": "gen-correlates-index.ts (G6)",
- "pairs": 1249,
+ "pairs": 1541,
  "parts": {
   "fp-m": [
    {
@@ -202,6 +202,36 @@
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task fMRI of arousal-linked stimulus assessment (pictures/sentences/sounds judged harmless vs threatening with concurrent skin-conductance recording): threatening>harmless behavioral judgments activated mPFC/frontal pole BA10 reported at -6,63,12 (~7 mm from the parcel's 0,66,12 MNI center) plus bilateral MidFG/frontal pole BA10. 'arousal' (rank 19) is the parcel's decoded profile term.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Thermal-pain fMRI: noxious heat engaged supraspinal pain processing including prefrontal modulatory components; the heat-pain-with-minimal-electroacupuncture paradigm activated right lateral prefrontal association cortex BA10 (28,49,27) and acupuncture analgesia deactivated bilateral BA10 frontal lobe — pain fMRI assesses frontopolar engagement in pain processing. 'pain' (rank 52) is a decoded profile term.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Same on-disk study, separate analysis: the psycho-autonomic interaction convolving phasic skin-conductance arousal with behavioral threat assessments engaged right MidFG/frontal pole BA10 (reported T&T coordinates 24,42,-7) — frontopolar BOLD indexes coupling of autonomic arousal to behavioral responding, the function the battery's arousal instrument assesses.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "sfg-l": [
@@ -264,6 +294,66 @@
     "observedEffect": "Decode ranks 'self' 2nd (0.010) - the region's second-strongest association - with 'social' (0.0042) and 'tom' (0.0032) nearby; social-exclusion paradigms probe exactly this self-relevant social processing.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Healthy adolescent controls withholding a response ahead of the stop signal (prospective inhibition) recruited left superior frontal gyrus (x=-19, y=64, z=19; Z=12.99, P<0.0001); ADHD adolescents instead deactivated left SFG BA8 (Z=-4.41) on the same task.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "During fMRI with appetitive, aversive and neutral sights and tastes, superior frontal gyrus was listed first among the highest discriminative regions for appetitive x neutral, aversive x neutral and appetitive x aversive, with left SFG entries at (-4,53,21) and (-2,53,-9) in the classifier tables.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: decoded terms 'negative' (w=0.0066, rank 8) and 'positive' (w=0.0054, rank 12) tie sfg-l's held evidence to valenced content; the emotional-stroop delivers exactly this content class - negative/positive distractors biasing attention.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: 'memory' is the 4th decoded term (w=0.0073) of sfg-l's held evidence; the n-back is the battery's working-memory maintenance/manipulation instrument, the process class the region's own decoded profile associates with it.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "ICA/fALFF of the stop-signal task (76 subjects): left superior frontal cortex showed greater low-frequency activity at rest than during task residual (x=-15, 26, 52, t=8.62; RESIDUAL>RESTING: none) - effort-related task deactivation of this DMN region.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: 'default' (w=0.0083, rank 3) and 'dmn' (w=0.0063, rank 10) decode sfg-l as default-mode tissue; DMN members canonically deactivate below rest under demanding n-back effort (task-induced deactivation).",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "mfg-l": [
@@ -708,6 +798,16 @@
     "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Overt picture-description fMRI: left inferior frontal gyrus showed selective suppression to repetition of sense - repeating the sentence's semantic structure drove a BOLD response decrease (fMRI adaptation), the brief's named repetition-priming inhibitor channel for this cortical region.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ifgtr-l": [
@@ -900,6 +1000,26 @@
     "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Prepotent-go history suppresses left IFG: in the marble go/no-go task, activation in left inferior frontal gyrus during intentional inhibition decreased parametrically as the number of preceding green (Go) trials increased - a task-history-dependent attenuation of this region's response.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Attachment-related stress induction (vs general stress) reduced mentalization-related activation in left inferior frontal gyrus during mental-state decoding from the eye region (RMET-R), with compromised behavioral performance - stressor-induced suppression of this region's task response.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ifgor-l": [
@@ -972,6 +1092,46 @@
     "observedEffect": "In longitudinal fMRI of attending versus ignoring emotional pictures, inferior frontal gyrus and anterior cingulate activation increased across conditions from age 14 to 16, implicating IFG in coping with distracting emotional content.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Fluid-reasoning fMRI on disk (problems of the Raven's-Matrices class) activated left posterior IFG BA47/44 (-30,24,-2, t=9.97), and inferior RLPFC clusters peaked in left BA47 (-46,40,0; -40,40,-10), scaling parametrically with relational complexity.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's own decoded profile holds the task-evoking terms encoding (0.006903, rank 6) and retrieval (0.006742, rank 7): the encode-then-compare operations every n-back trial demands sit within ifgor-l's held meta-analytic evidence.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile carries social-cognitive vocabulary: social (0.005088, rank 14), tom (0.003755, rank 30), mentalizing (0.002427, rank 47) — placing social-exclusion processing, the content Cyberball isolates, inside the region's own held evidence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "ROI analysis on the intentional-inhibition (White NoGo > Go) contrast found left IFG pars orbitalis (-42,39,-12) activated after 0-1 preceding go trials and deactivated after 2-3 (ROI values differ from zero, p<0.05) — task-history deactivation of this region, on disk.",
+    "flagged": null,
+    "hosted": "gonogo"
    }
   ],
   "prg-l": [
@@ -1092,6 +1252,26 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeated speeded presses train one motor program into an adapted state: the on-disk ALE meta-analysis of 70 motor-learning experiments reports training-related DECREASES in primary motor cortex activity as movements gain efficiency (reduced co-contraction; motor-training also lowers the cortex's TMS excitability threshold).",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Trained choice responses shed errors and co-contraction with practice: the on-disk motor-learning meta-analysis treats practice-related decreases in motor-cortex activity (reported by ~1 in 3 of 70 experiments; decreases analyzed in its supplementary materials) as efficiency-driven adaptation of precentral drive.",
     "flagged": null,
     "hosted": null
    }
@@ -1864,6 +2044,76 @@
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Gambling-task fMRI of regret: first-person and observed unfavorable outcomes activated ventromedial prefrontal cortex (abstract); master.json records a peak of this DOI inside sg-l.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Rewarding financial feedback after correct discriminations increased BOLD in striatum and orbitofrontal cortex (abstract); master.json lists this DOI with a peak inside sg-l.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Children/adolescents evaluating in-group vs out-group faces in the scanner showed age-related bilateral orbitofrontal activation (abstract); the DOI-named file sits in the region's papers folder.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "sg-l's decoded Neurosynth profile ranks 'emotional' 4th (association 0.0107) beside 'orbitofrontal cortex' (0.0099) — emotional-content tasks are the region's own task-evoking evidence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile holds 'social' as sg-l's 2nd-highest association (0.0134) after 'ofc' (0.0192) — social-interaction tasks are the region's own task-evoking evidence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI of financial gains and losses: stronger ventromedial prefrontal reactions to gains predicted attention to monetary amounts in subsequent risky-gamble choices (abstract); file in region folder.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Decoded profile ranks 'choices' 7th (0.0084) and 'decision' 16th (0.0068) — choice behavior and decision speed read out the region's valuation/decision function.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "fmg-l": [
@@ -1926,6 +2176,26 @@
     "observedEffect": "The region's decoded profile carries 'orbitofrontal cortex' (association 0.0067), with 'orbitofrontal' (0.0081) and 'ofc' (0.0076) nearby — placing fmg-l amid the orbitofrontal decision-and-reward literature whose lesion-defined substrate the Iowa Gambling Task probes.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'food' 25th (assoc 0.004) beside 'orbitofrontal'/'ofc' terms; this orbital-surface convolution sits in canonical food-value/valence-outcome cortex engaged by reward-versus-punishment feedback.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile carries emotional-control terms 'reappraisal' (rank 24, 0.0042) and 'emotion regulation' (rank 185, 0.0016); attentional-bias tasks over emotional content probe this same circuitry.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "olfs-l": [
@@ -1978,6 +2248,66 @@
     "observedEffect": "Fair-Trade labeling of foods raised willingness-to-pay and reward/salience activity (ventral striatum, cingulate); subjective value correlated with ventromedial prefrontal BOLD — the value/reward terms of this region's profile.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-fMRI: dynamically animated virtual-character faces with parametric direct-vs-averted gaze engaged medial orbitofrontal cortex in controls (figure-level FWE-corrected activation), matching this region's decoded 'gaze' term (rank 70).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Exclusion vs inclusion during Cyberball raised superior orbitofrontal/ACC VOI activity (main effect of ostracism F=14.91, p=0.001; peak region -12,44,-14, ~8 mm from this ROI at -12,38,-20) under control chemosensory cues.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The region's own decode carries 'reward' (rank 4), 'value' (rank 12) and 'chosen' (rank 137) — held evidence that activity here indexes anticipated and chosen reward value, the assessor readout for reward anticipation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Decoded profile ranks 'impulsivity' 9th (0.0076) with 'impulsive' at rank 230 — the orbitofrontal/vmPFC impulsivity literature is this region's held evidence; go/no-go response-inhibition performance is indexed by activity here.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The region's decode carries 'fear' (rank 37), 'emotional' (rank 39) and 'disgust' (rank 79) — emotional-face content is held evidence at this orbitofrontal territory; activity here indexes facial-emotion processing.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI Balloon Analogue Risk Task: pumping risky balloons produced parametrically decreasing vmPFC BOLD ('deactivation in the vmPFC in both age groups'), the paper's own risky-decision deactivation in this territory.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "sfs-l": [
@@ -2040,6 +2370,46 @@
     "observedEffect": "Physical Stroop (number size-congruity) and number comparison in 6-7-year-olds born prematurely: overlapping fronto-parietal activation for automatic and intentional number processing, with left superior frontal gyrus (BA 10) among the frontal activations; behavioral size-congruity effects were significant.",
     "flagged": null,
     "hosted": "stroop"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "'Self' is this region's rank-3 decoded term (assoc 0.00753) and 'social' holds rank 164 (0.001333): self-referential and social processing dominate the literature naming sfs-l. Cyberball ostracism is the battery's self/social-evaluative recruitment probe.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression in superior frontal cortex: in a monetary incentive delay task, repeated cue pictures (reward-predicting vs neutral scenes) gave a main effect of repetition (1st-3rd presentation) at left superior frontal gyrus BA 9 (MNI -15,53,31, T=6.96); the paper frames prefrontal repetition effects as RS. Peak is named gyrus-level, not sulcus-level, by the paper.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "'Default' is this region's rank-6 decoded term (assoc 0.006723): default-network membership is the region's own held evidence, and DMN frontal cortex canonically deactivates during sustained task performance. Go/No-Go inhibition blocks are the battery's sustained-demand performance probe.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "ravens",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Region decode holds 'default network' (rank 14/250, assoc 0.00488) and 'deactivations' (rank 121, 0.001619): maximal cognitive demand deactivates default-associated frontal cortex relative to rest. Raven's fluid reasoning is the battery's highest-demand probe carrying this canonical deactivation.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ifs-l": [
@@ -2102,6 +2472,16 @@
     "observedEffect": "A fluid-reasoning fMRI study (nonverbal matrix problems similar to Raven's Progressive Matrices, dissociable lateral-prefrontal contributions under manipulated reasoning demands) sits on disk in this region's papers folder, so Raven's-style assessment is a secondary readout the region's own held evidence covers.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's decoded profile carries 'interference' (rank 23, association 0.0043) — the conflict construct Simon paradigms measure as spatial-compatibility interference — so Simon-type conflict engagement is a task-evoking readout on that held ground; no Simon-named term exceeds threshold in this profile.",
+    "flagged": null,
+    "hosted": "simon"
    }
   ],
   "ce-l": [
@@ -2162,6 +2542,56 @@
     "credibility": "standard-scientific",
     "via": "behavioral",
     "observedEffect": "Preparing and executing a choice response recruits the sensorimotor bank around the central sulcus; the region holds sensorimotor (0.0064) and execution (0.0028) decoded associations, with postcentral gyrus co-activating 578 times.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "An imperative stimulus demanding a maximal-speed response is the canonical driver of the hand-knob motor bank ce-l marks: the region's strongest decoded terms are motor (0.0255) with execution (0.0028) and force (0.0039) beside it, and speeded release recruits exactly this bank.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The go-heavy stream keeps the prepotent response machinery loaded: every go trial ends in a speeded key-press executed by the contralateral hand-knob M1 within ce-l; the profile holds motor (0.0255), hand (0.0069) and finger (0.0035) as its task-evoking terms.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In the on-disk event-related set-shifting fMRI, response-selection events showed group-differential activation at left precentral gyrus (-54,-12,47, BA 6) in the Average-IQ>High-IQ RS2+ contrast, adjacent ce-l's MNI (-46,-14,44); profile holds premotor (0.0094) and execution (0.0028).",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Table 1 of the on-disk EEG-fMRI study lists regions activated during P300-BCI target-detection operations: left precentral gyrus, BA 4, Z 3.99 at (-44,-12,53) - the motor bank ce-l marks - under the green/blue flicker condition whose targets evoke the P300 stream.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Whole-brain analysis of the positive-vs-negative reinforcement-valence contrast found a group difference in left precentral gyrus (cluster centroid -61,-7,22, the inferior precentral stretch ~2 cm from ce-l's hand-knob MNI) - an adjacency row, position named honestly.",
     "flagged": null,
     "hosted": null
    }
@@ -2358,6 +2788,46 @@
     "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Healthy controls performing a mental-rotation task showed significant loci of activation in left superior parietal gyrus (MNI -24,-60,63); the paper calls superior parietal cortex the core region of spatial manipulation, with graded activation by rotation angle.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "flanker",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In the ANT-R, the flanker conflict contrast (incongruent minus congruent flankers) engaged bilateral superior parietal lobule in healthy controls; the paper places the orienting system for visual events in SPL and the frontal eye fields.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Elderly subjects performing 0- and 2-back fMRI tasks: the 0-back main effect included left superior parietal (-32,-59,59) and the 2-back main effect recruited bilateral inferior/superior parietal, engaging SPL across working-memory load.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "ravens",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During nonverbal fluid-reasoning problems, increasing rule complexity parametrically modulated a right-lateralized dorsal frontoparietal network including superior parietal cortex and precuneus, dissociable from analogical-demand regions.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "pcun-m": [
@@ -2488,6 +2958,66 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decision-Reward Uncertainty fMRI in adolescents: behavioral-risk trials evoked greater activation than reward-risk and no-risk conditions in precuneus, with ACC, frontal poles, inferior parietal lobe and insula.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI anticipation task: anticipating a larger reward activated precuneus bilaterally, and the incentive conjunction of effort and reward anticipation converged in striatum, bilateral precuneus and right ACC.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'spatial' 3rd (0.009) among pcun-m's own associations; mental rotation is the battery's spatial-transformation probe aimed at this task-evoking parietal term field.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'attention' 4th (0.0088) and 'attentional' 12th among pcun-m associations; oddball deviance detection is the battery probe engaging this attention term field.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Somatosensory needle-stimulation fMRI (acupuncture point vs controls): bilateral precuneus deactivated during stimulation while S2 seed connectivity to right precuneus increased - response indexed, not activation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Reward-feedback fMRI in ADHD children: larger-reward feedback improved visuospatial working memory with task-activity normalization in right precuneus/SPL (p<0.001); reward side only, no punishment condition in the study.",
     "flagged": null,
     "hosted": null
    }
@@ -3396,6 +3926,56 @@
     "observedEffect": "Decoded profile is sensorimotor-first (motor 0.018, movement 0.008, hand 0.010) at the S1/parietal-association boundary named in the master dossier. Simple-RT speed behaviorally indexes the motor readiness of this hand-dominant zone; motor is the profile's top decoded term.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Attention Network Test-Revised flanker conflict (incongruent > congruent) in healthy controls activated left postcentral gyrus (BA 2; MNI -38 -34 42, Z=3.10; -36 -38 58, Z=2.92; Table 3 conflict-related activation).",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Multi-Source Interference Task, described by its authors as conflict from flanker plus spatial interference: interference-minus-neutral blocks peaked in left postcentral gyrus (MNI -42 -37 49, t=21.84) within a left superior/inferior parietal cluster.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Number-updating working-memory task, substitution > no-substitution (FWE-corrected): left inferior parietal lobule / left postcentral gyrus cluster (peak -36 -46 46, t=11.14), alongside left precentral and frontal operculum clusters.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Event-related fMRI of incidental processing of fearful and disgusted facial expressions: healthy controls activated left postcentral gyrus significantly more than children with 22q11.2 deletion syndrome (controls > 22q11DS).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Gambling task with real monetary wins and losses: regret outcome contrasts (I-play minus I-follow; Other-plays minus Other-follows) activated postcentral gyrus (L -46 -30 42, Z=3.20; R sensorimotor cortex 4a/1, 40 -14 52).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ips-l": [
@@ -3466,6 +4046,46 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "WM-load assessor: in a spatial capacity WM fMRI task (delay/load manipulated), intraparietal activity tracked memory load, correlated with letter-number sequencing WM performance, and its reduced recruitment marked WM circuitry disruption.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "flanker",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "ANT-R fMRI: the orienting-by-flanker-conflict effect was associated with greater activation in the area along and near the intraparietal sulcus; region indexes flanker conflict engagement, blunted in autism with weaker executive-control activation.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile evidence: ips-l's own decoded association profile (2,081 studies) carries task-evoking spatial-transformation vocabulary — spatial 0.0048, imagery 0.0037, mental 0.0027 — so region response indexes mental spatial-transformation demand.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile evidence: ips-l's decoded profile carries target-detection terms — target 0.0043 (rank 18), cue 0.0024 (rank 57) — the region's held association with target processing makes its response an index of oddball target/deviance detection.",
     "flagged": null,
     "hosted": null
    }
@@ -3540,6 +4160,36 @@
     "observedEffect": "pos-m's decoded profile carries 'visual' (0.0094) as its third-ranked term, while its spatial cluster ('mental' 0.0032, 'spatial' 0.0021, 'imagery' 0.0020) sits just below the grounding threshold; as mental rotation is a visual-spatial transformation task, this parieto-occipital site plausibly serves as a secondary BOLD assay of transformation demands.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk task-fMRI (wheel-of-fortune reward game): outcome-phase BOLD in precuneus and lingual gyrus scaled with individual incentive value; anticipation engaged premotor, insular, orbitofrontal and midbrain sites.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile term tom (0.0041, rank 12) with mentalizing (0.0012), mental (0.0032) and person (0.0026) marks social-cognitive engagement at this precuneus-adjacent node; social-interaction paradigms recruit it per the region's own profile.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Region is a default-mode member (profile: default 0.0042, dmn 0.0034, precuneus 0.0036); sustained selective-attention control in Stroop induces canonical task-positive DMN deactivation at this precuneus-adjacent node.",
+    "flagged": null,
+    "hosted": "stroop"
    }
   ],
   "tp-l": [
@@ -3904,6 +4554,46 @@
     "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression: repeated audiovisual letter-speech sound pairs elicit a significantly weaker BOLD response than unadapted response in left superior temporal gyrus/sulcus - fMR-adaptation on the canonical cortical suppression route.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Words presented repeatedly for passive and active listening yield repetition suppression of BOLD in bilateral BA 21/22 (STG/MTG); changing the intonation on each repetition abolishes the suppression.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In speech oddball designs the repeated standard renders posterior superior temporal cortex refractory: deviance detection dissociates into an adaptation-based sensory component in posterior STG and a memory-based cognitive component.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "melody-deviant",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeated song presentation drives fMR-adaptation in lateral temporal areas, taken as the suppressed repeated-standards response; left hippocampal sclerosis weakens adaptation to repeated lyrics and melodies.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "sts-l": [
@@ -4048,6 +4738,86 @@
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Risky-gamble fMRI (binary choices over monetary outcomes with explicit probabilities): the bilateral middle temporal gyrus was activated during the reward-anticipation phase with increasing reward prediction (RP > 0), alongside vmPFC and left precuneus — the paper's reward-domain result.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Delivering binary risky-gamble choices (decision under risk), this fMRI showed the bilateral middle temporal gyrus among task-activated regions during the gamble phases (reward-anticipation phase, RP > 0) — engagement under affective decision-making.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Affective Stroop fMRI (positive/neutral/negative images under varying cognitive load): left middle temporal gyrus was among regions showing a diagnosis-by-condition-by-emotion BOLD interaction and appears in the study's activation tables (Middle temporal gyrus, Left).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI of basic facial-expression identification: the middle temporal gyrus was activated by both visual and haptic expression recognition versus shoes in the sighted, and haptic identification activated inferior frontal and middle temporal gyri in the early blind.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Region's decoded profile carries task-evoking auditory terms — 'auditory' (assoc 0.013), 'sounds' (0.005), 'hearing' (0.004) — marking engagement by delivered sound streams; an auditory oddball delivers exactly this deviance-bearing stimulus class to temporal cortex.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Event-related fMRI of risky decisions and their consequences — cautious vs risky choices gaining 5 cents or losing 10 cents, wins and losses analyzed separately — lists middle temporal gyrus BA 21 among the numbered whole-brain BOLD regions in its decision/wins/losses figures.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Whole-brain searchlight MVPA: cortical areas mostly located along the middle temporal gyrus supported identity cross-classification — vocal identity decodable from face responses and vice versa — assessing the region's person-identity coding during face and voice runs.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI while low-back-pain subjects viewed a picture triggering visualization of the painful event: left middle temporal gyrus (Lt, -60, -35, -5, area 21) appeared among activated pain-affect regions alongside insula, SMA, thalamus and posterior cingulate.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "itg-l": [
@@ -4178,6 +4948,66 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Thatcher-illusion fMRI: cuing attention to the eyes vs mouth of upright faces raised activation in social-emotional face-processing areas including left posterior inferior temporal cortex (table peaks -48,-54,-20 and -44,-62,-22) - explicit facial-attention drive of itg-l.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Visual-speech-priming fMRI: video primes of a face articulating (vs matched non-speech primes) significantly enhanced BOLD in bilateral posterior inferior temporal gyrus (p<0.05 FDR); the paper notes ITG is activated by observation of face gestures and speaking faces.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Feedback-learning fMRI (reward 'Go' vs negative-outcome 'NoGo' feedback types): optimized response times in the slow clock correlated positively with inferior temporal lobe activation for BOTH feedback types - feedback-valence processing engages itg-l.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "bvFTD psychophysics: of three face tests, familiarity categorization and famous face-name matching were selectively impaired, and familiarity recognition tracked grey-matter volume of the left ventral anterior temporal lobe - behavioral readout of itg-l's familiarity/identity function.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "ASD vs matched controls on Thatcherized faces: eye-region attention improved discrimination accuracy and enhanced activation across social-emotional face circuitry including left posterior inferior temporal cortex - fMRI readout localizing itg-l in atypical facial-attention processing.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Brain-behavior readout: final adapted response times for reward maximization were predicted by feedback-related activation, with inferior temporal lobe activation positively tracking optimized clock RTs for both feedback types - regional activity indexes behavioral adaptation.",
     "flagged": null,
     "hosted": null
    }
@@ -4674,6 +5504,36 @@
     "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression: the same spoken words repeated across three listening blocks cut BOLD response in primary auditory cortex (BA41) and temporal areas (BA21/22) bilaterally alongside behavioral priming; changing intonation on each repetition abolished the suppression.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Passive and active listening to repeated word sets drove repetition suppression of BOLD in BA41 and BA21/22 bilaterally - canonical auditory adaptation, with RS abolished when every repetition carried a new pitch contour.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Associative semantic priming: related vs unrelated word pairs yielded neural suppression in bilateral superior temporal gyri during semantic categorization, independent of linguistic task - priming-based response reduction in this region's STG substrate.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ppo-l": [
@@ -4736,6 +5596,26 @@
     "observedEffect": "Event-related fMRI of cognitive set-shifting in high- vs average-IQ adults with matched performance: average-IQ participants showed greater prefrontal activation during response selection, high-IQ greater parietal activation during feedback evaluation; the region's decode attributes 1 peak to this study, fitting its feedback (rank 24) and salience (rank 63) profile terms.",
     "flagged": null,
     "hosted": "switching"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks empathy 3rd (0.0061) beside empathic (0.0022) and top-ranked pain (0.0205) — the social-pain/affective complex that ostracism tasks probe is this region's own held, task-evoking evidence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks fear 10th (0.0041) with affective (0.0030), aversive (0.0023) and reappraisal (0.0021) — emotional-content stimulation is the region's own task-evoking evidence for attention-to-emotion delivery.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "fug-l": [
@@ -4756,6 +5636,86 @@
     "credibility": "highly-credible",
     "via": "delivery",
     "observedEffect": "The fusiform face area — Kanwisher's canonical FFA paradigm: faces drive fusiform more than any matched category.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Novel vs familiar scenes and faces in this fMRI study drove a main effect of novelty in bilateral fusiform, including left fusiform gyrus [-38 -34 -20] (t=3.86, 50 voxels) — essentially this region's own centroid (MNI -34 -40 -20): delivered novel stimuli evoke the region's response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Delivered gambling pictures vs neutral pictures drove higher occipitotemporal activation in problem gamblers vs controls and heavy smokers (the abstract's own group contrast); the cue-reactivity table lists a fusiform gyrus cluster at (36, -45, -15), t=10.39 — reward-cue delivery engaging ventral visual territory.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Social and monetary incentive-delay fMRI: correct-feedback > baseline ANOVA showed main-effect activation including left fusiform cortex (-28, -64, -12; 95 voxels), while the group-by-reward-type interaction localized to left dorsal striatum — a territory-level reward-receipt readout for this region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Working-memory binding fMRI: delay-period maintenance in a 3-item delayed-match-to-sample task (6-s retention of face/house/color/location conjunctions) activated left fusiform gyrus BA36 at (-44, -40, -20), t=4.25 — matching this region's y/z centroid; a territory-level WM-maintenance readout.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Affective Stroop fMRI (positive/neutral/negative images under varying cognitive load): left fusiform gyri showed significant diagnosis-by-condition-by-emotion interactions at (-37.5, -58.5, -12.5) and (-22.5, -55.5, -6.5) — emotional-content modulation in this region indexed by the emotion-Stroop probe.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Masked and long-lag face-priming fMRI: face-vs-scramble localizers identified the left FFA in 15/16 participants, and long-lag priming of familiar faces modulated left mid-fusiform (-39, -47, -15, t=5.10) — fMRI face-identity repetition readouts index this region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Canonical repetition suppression under masking: briefly flashed identical face primes (masked, unseen) reduced left mid-fusiform activity at (-36, -50, -10, t=4.17) relative to different-face primes — suppression independent of perceptual awareness, overlapping the long-lag priming cluster.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Same novelty paradigm: 115 images were pre-familiarized before scanning; familiar (repeated) stimuli elicited reliably lower fusiform response than novel ones (novel > familiar main effect, left fusiform -38, -34, -20) — familiarization/adaptation suppressing the region's evoked response.",
     "flagged": null,
     "hosted": null
    }
@@ -5252,6 +6212,26 @@
     "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression: the ATL face-patch network — whose ventromedial left patch corresponds to entorhinal cortex (famous-face peak -26,-6,-29) — shows decreased response to stimulus repetition; 'strong repetition suppression' to familiar faces is reported across these patches.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Visual food stimuli attenuate central nociceptive processing: parahippocampal activation at P2 latency — described in-paper as part of the entorhinal cortex/emotion network — is weaker while participants view food photographs during pain.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "un-l": [
@@ -5356,6 +6336,26 @@
     "observedEffect": "MEG beamformer source analysis (Bayle et al., PLoS ONE 2009, paper on disk) found the left inferior temporal sulcus (-50,-39,-6; t=4.82) more active for fearful than neutral centrally presented faces at 80-130 ms: its response discriminates fearful from neutral faces, supporting use of its response to assess facial emotion processing.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stroop color-word minus control fMRI contrast (14 ALS vs 8 controls; Table 3 subsection 'ALS > CON') reported left inferior temporal activation, BA 20/37, centroid -51,-14,-20, 17 voxels - a group-difference Stroop finding in this region's own papers folder.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Region's decoded profile holds 'memory' for its-l (association 0.004552, rank 15 of 250 terms, Neurosynth v7) - a task-evoking profile term: n-back delivers verbal memory maintenance/manipulation demands.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "cos-l": [
@@ -5386,6 +6386,46 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "In-folder fMRI affective Stroop study (emotional-distracter Stroop variant): left fusiform gyrus (BA 37/19, ventral temporal territory flanking the collateral sulcus) showed a diagnosis-by-condition-by-emotion interaction — emotion-modulated task activity in this territory supports a secondary assessor readout for the sulcus.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "WM-binding fMRI shows the MTL is more active during maintenance of spatial associations (extrinsic intra-item and inter-item binding) than non-spatial or single items — demanding binding maintenance recruits this MTL territory; the region's top profile term is 'memory' (0.0208).",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Affective Stroop (positive/neutral/negative images under varying cognitive load) yielded diagnosis-by-condition-by-emotion interactions: ADHD youth showed heightened responses to emotional images in temporal cortical regions during task trials — emotional content engages this ventral temporal flank; profile 'emotional' 0.0035.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Word-frequency effects specific to visually related words appeared in left fusiform, and word imageability modulated activation in object-processing areas — lexico-semantic access grounded in ventral temporal cortex; profile 'semantic' ranks 8th (0.0089): semantic decisions deliver into this sulcus's territory.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Lexico-semantic word-frequency effects in left fusiform for visually related words make semantic-decision fMRI a secondary readout of this sulcus's semantic-object territory; the region's decoded profile holds semantic at rank 8 (0.0089) and words (0.0037).",
     "flagged": null,
     "hosted": null
    }
@@ -5438,6 +6478,46 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Co-activation basis only: this region's Neurosynth decode ranks 'pain' 22nd of 250 terms (association 0.0066) with 'aversive' and 'arousal' adjacent, making nociceptive/affective pain probes candidate stimulators; no direct pain task-activation paper exists in this region's folder.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Task fMRI of face memory: successful encoding of fearful vs neutral faces engaged entorhinal and parahippocampal cortices, while the paper models perirhinal — the rhinal-sulcus cortex — as the item-identification and familiarity-based-recognition node of MTL recognition memory.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Region's decoded profile holds 'reward' for rhs-l (association 0.006598, rank 20 of 250 terms, Neurosynth v7) - a task-evoking profile term: reward anticipation and prediction-error delivery probe the valence circuitry this region co-decodes beside its top co-activation amygdala.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Region's decoded profile holds 'arousal' for rhs-l (association 0.006301, rank 24 of 250 terms, Neurosynth v7) - a task-evoking profile term: simple response-time delivery probes arousal and response speed in a region whose profile carries autonomic-limbic co-terms (arousal, skin conductance).",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Region's decoded profile holds 'social' for rhs-l (association 0.008961, rank 8 of 250 terms, Neurosynth v7) - a task-evoking profile term: social-exclusion delivery probes the social-affective processing this rhinal-amygdala circuit carries.",
     "flagged": null,
     "hosted": null
    }
@@ -5582,6 +6662,16 @@
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "motion-discrimination",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Sparse moving-dot fMRI: striate-cortex responses were suppressed for coherent versus incoherent global motion — extra-classical receptive-field effects on V1 mediated by backward, predictive-coding connections.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cun-m": [
@@ -5724,6 +6814,16 @@
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Graded n-back fMRI (Table 6, within-group deactivation): controls deactivated bilateral cuneus (L+R, k=192, MNI 0,-78,30, T=4.64) at 0-back vs rest; at 1/2-back the deactivation shifted to PCC/precuneus. WM-task engagement suppresses the region.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "lgg-m": [
@@ -5864,6 +6964,16 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression: fMRI adaptation to repeated stimuli reduces the tuned BOLD response across ventral visual association cortex; lingual banks are V2/V3 by the region's own functional record, and its decoded profile carries visual (0.0097), encoding (0.005), v1 (0.004).",
     "flagged": null,
     "hosted": null
    }
@@ -6008,6 +7118,16 @@
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeated scene cue pictures in a monetary incentive delay task produced significant BOLD repetition suppression at left superior occipital gyrus BA 19 (−33,−82,28; T=8.47, whole-brain FWE-corrected) — matching the region's own MNI (−28,−78,26).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "mog-l": [
@@ -6150,6 +7270,26 @@
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Masked, invisible face primes repeating the same face reduce fMRI activity in occipital face-responsive cortex: the paper reports repetition suppression in fusiform and occipital regions (FFA and OFA) from briefly flashed identical primes, and subliminal face processing restricted to face-responsive occipital/temporal regions.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Picture-word interference (Stroop-type distractor conflict): related distractors that speed naming yield fMRI repetition suppression peaking in left middle occipital gyrus (BA19, -39,-76,+4, Z=4.35); phonological distractors suppress right MOG (36,-78,+12, Z=6.39); the paper frames this suppression as priming-like.",
+    "flagged": null,
+    "hosted": "stroop"
    }
   ],
   "iog-l": [
@@ -6322,6 +7462,16 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "In chronic musculoskeletal pain patients imagining painful daily-activity photographs (PIT), intracalcarine cortex BOLD increased with anxiety ratings versus controls; the paper notes occipital/calcarine visual cortex is modulated by emotional visual stimuli.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During food-product valuation (WTP bidding) fMRI, right calcarine gyrus BOLD was parametrically modulated by willingness-to-pay (cluster 2312, t=6.20, peak 15,-82,10; label-increment effect L calcarine t=3.88) - the region's response indexes the subjective value of anticipated food reward.",
     "flagged": null,
     "hosted": null
    }
@@ -6710,6 +7860,26 @@
     "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: in graded-load working-memory fMRI (a 1-back variant), the control/default-mode contrast activated left anterior cingulate (BA 32, -3,43,1, t=3.62) during no-task conditions relative to task, while dorsal cingulate BA 32 rose linearly with load.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Analgesic suppression: optimal-intensity electroacupuncture during acute noxious heat pain significantly deactivated left dorsal anterior cingulate cortex (BA 32, -10,28,17, t=-4.20), suppressing the region's heat-pain activation rather than adding to it.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cg-m-2": [
@@ -6922,6 +8092,26 @@
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Gambling-task fMRI (20 volunteers choosing small likely rewards vs large unlikely rewards) placed posterior cingulate cortex bilaterally at MNI -4,-38,38 (t=5.7) in the positive>negative-outcome contrast, alongside ventral striatum and precuneus - outcome valence processing drives this DMN core; profile carries posterior cingulate (0.009), dmn (0.009).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI assessed BOLD during the gambling task: the activation table reports a posterior cingulate peak (-4,-38,38, t=5.7) for positive>negative outcomes, making reward/punishment outcome valuation measurable in this posteromedial zone; profile carries posterior cingulate (0.009), network (0.011).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "icg-m": [
@@ -6964,6 +8154,86 @@
     "observedEffect": "Emotional autobiographical recall drove stronger PCC activation than resting state, while a serial-subtraction control task suppressed the DMN core - emotional-content processing, not idling, drives this zone; profile carries autobiographical (0.006), retrieval (0.0065), self (0.0128).",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Risky-gamble fMRI: posterior cingulate reactions to monetary losses correlated with increased attention to probabilities, alongside gain processing - reward-vs-punishment outcomes engaging this posteromedial zone (eNeuro 2016 gain/loss study).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's own decoded profile carries social (0.0073): affective-social stimulus processing is task-evoking for this posteromedial DMN zone, and facial-emotion is the battery's social-affective probe.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Stop-signal fMRI: warning-phase activity in posterior cingulate predicted stop accuracy in healthy adults - the region's preparedness response indexed cancellation of an initiated response (PLOS ONE 2015 SST study).",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding incongruent-conflict performance canonically suppresses posteromedial default-mode cortex; this region's profile ranks dmn first (0.0152), so stroop is a paradigm that suppresses it.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: flanking-distractor conflict load canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), making this region a member the flanker paradigm suppresses.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "simon",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: spatial-compatibility conflict performance canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), so the simon paradigm suppresses this member.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: sustained prepotent-response inhibition canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), so gonogo suppresses this member.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: working-memory maintenance and manipulation load canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), so nback suppresses this member.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "ptg-m": [
@@ -7218,6 +8488,26 @@
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Delivering appetitive vs aversive food tastes and pictures during fMRI, subgenual anterior cingulate cortex emerged among regions discriminating appetitive-vs-neutral, aversive-vs-neutral and appetitive-vs-aversive taste classifications (Tables 2-4); 'reward' (0.028) is the parcel's rank-1 decoded profile term.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Gaussian-process-classifier fMRI in 25 healthy adults decoded taste condition at 73-86.5% accuracy (p=0.001), with subgenual anterior cingulate cortex listed among discriminative regions for appetitive-vs-neutral, aversive-vs-neutral and appetitive-vs-aversive contrasts — an fMRI readout of reward-vs-punishment processing here.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "pcg-m": [
@@ -7322,6 +8612,66 @@
     "observedEffect": "Uncertain visual threat — absence of threat information — increased hippocampal activity alongside amygdala and ventromedial PFC, anticipated in high trait-anxiety participants; engagement indexes processing of affectively loaded content.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "During a risky-gains fMRI task, the risk-vs-safe contrast activated left parahippocampal gyrus (BA 36; peak -26,-28,-20, T=5.68) in young men: risk taking recruits the region's parahippocampal bank. The battery's risky-decision instrument probes this affective-decision-under-risk process.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "ASL perfusion mapping in knee osteoarthritis: reported ongoing pain intensity correlated positively with bilateral hippocampal CBF (L -28,-24,-12 T=4.08; R 28,-26,-10 T=3.77; FWE-corrected), beside amygdala and insula - sustained nociceptive drive engages the region; the battery's pain-induction delivers this drive.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Social-judgment fMRI of acceptance vs rejection: anorexia patients showed an additional activation of an area including parahippocampal gyrus, hippocampus and amygdala during social acceptance - valenced social feedback engages the region; the battery's reward-vs-punishment instrument carries such feedback.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Face morphs on an avatar-to-human identity continuum in pair-repetition-priming fMRI: category change toward human activated left hippocampus/entorhinal area (BA28/34; peak -24,-14,-14, t=4.12, holds at p<0.001) with amygdala - categorical face-identity judgment engages the region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During fMRI choice between two parametrically varied lotteries, the unchosen option's expected value negatively correlated with left hippocampus activity (whole-brain corrected) - the region's BOLD parametrically indexes decision variables, an fMRI readout for the battery's decision-under-choice instrument.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation of a default-mode member: the paper states the default mode network 'includes the medial temporal lobe' and that its regions 'frequently deactivate during active tasks' - demanding externally oriented cognition suppresses the region; the battery's conflict task carries that attentional load.",
+    "flagged": null,
+    "hosted": "stroop"
    }
   ],
   "ins-l": [
@@ -7416,6 +8766,26 @@
     "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward prediction errors recruit the insula: this on-disk task-fMRI study reports that surprising non-rewards activated the frontoinsular cortex bilaterally while deactivating the ventral striatum, and the region's own decode carries reward (0.0046) and food (0.0048).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Intrinsic-alertness (arousal) fMRI places insula in the alertness network: right insula chiefly, with additional left-insula activation reported alongside left BA9/SMA — the authors attribute part of that left-frontal activation to phasic-alertness co-activation from the rest-task switch, so the right-homolog caveat rides this row.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "lf-l": [
@@ -7458,6 +8828,66 @@
     "observedEffect": "Young occasional stimulant users on a risky-gains gamble task (safe cash-out vs double-or-nothing; not IGT proper) showed attenuated BOLD across decisions in prefrontal cortex, insula and dorsal striatum, deepening with heavier use - affective decision-making under risk engaging this region's insula/IFG territory.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stroop-effect fMRI named this region's superior-temporal bank: ALS patients exhibiting the Stroop effect showed increased left superior temporal gyrus (BA22) activation vs controls — an on-disk task-fMRI activation study over the lateral fissure's floor, patient group stated as caveat.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "23 social-anxiety patients and 23 controls played Cyberball under fMRI: the re-inclusion phase drove higher left inferior frontal gyrus activation in patients, and self-reported exclusion feelings correlated with that cluster — on-disk activation over the region's frontal bank, whose top co-activation is ifgop-l.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotion-perception paradigms canonically recruit the insular cortex buried inside the lateral fissure; the region's decoded profile holds insula (rank 3) and insular (rank 15) as task-evoking terms, grounding facial emotion as a delivery stimulator for this region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Hand mental rotation canonically recruits motor-imagery and premotor circuitry; this region's profile is imagery-evoking (imagery rank 14, with motor rank 2, movement rank 4 and hand rank 17), grounding the rotation task as a delivery stimulator here.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "pain is the region's rank-1 decoded term (association 0.014); aversive versus rewarding outcome processing canonically engages the insular cortex inside this pain-processing territory, making the reward-vs-punishment contrast task-evoking here.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Working-memory-with-interference fMRI (recent-negatives task, not n-back proper): left ventrolateral prefrontal cortex showed reactive interference-sensitive activation, shifting to bilateral PFC proactive control when interference was expected — WM interference control assessable on this region's frontal bank.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "cis-l": [
@@ -7500,6 +8930,46 @@
     "observedEffect": "A Cyberball social-exclusion fMRI study in social anxiety disorder is held in this region's folder: patients reported stronger exclusion feelings, and re-inclusion-phase left inferior frontal gyrus activity tracked self-reported exclusion; folder membership records exclusion-related peaks for this region.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-fMRI of paced finger tapping (sensorimotor synchronization to auditory tempo changes) reports left insular cortex activation (MNI -45, 2, -5), adjacent to this ROI at (-34, -4, 4), matching decoded terms tapping/paced/movements.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Delivering verbal working memory (modified Brown-Peterson encoding/maintenance/retrieval) in fMRI shows left insula BA13 activation at MNI -30, 13, 10 during encoding, with inferior frontal clusters extending to insula at retrieval.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Event-related fMRI while participants view static neutral, happy and angry facial expressions at high/low intensity reports increased activation to angry versus happy faces in insula, indexing facial-emotion perception.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Event-related fMRI of risky decisions (cautious 1-cent vs risky gain-5/lose-10-cent choices) finds insula among regions robustly activated in controls; abstinent antisocial-substance-disorder boys show insular hypoactivation.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "ba4-r": [
@@ -7744,6 +9214,46 @@
     "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI repetition-suppression design (Ortigue et al. 2009, EEG/fMRI): fMRI activity to repeated action intentions is suppressed (reported in inferior frontal, aIPS, right STS nodes), and the region's own study list holds one peak of this study in ba6-l.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's study list holds three peaks of 'FMRI adaptation during performance of learned arbitrary visuomotor conditional associations' (2009) — repeated execution of learned motor mappings adapts this dorsal premotor cortex; profile term 'execution' (0.006).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's study list holds one peak of 'Short-term adaptation to a simple motor task: a physiological process preserved in multiple sclerosis' (2009) — a simple repeated motor response short-term-adapts this premotor/SMA cortex; profile term 'task' (0.011).",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's study list holds one peak of 'Somatosensory-motor adaptation of orofacial actions in posterior parietal and ventral premotor cortices' (2012) — somatosensory adaptation engages this ventral premotor territory; profile term 'movements' (0.012).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ba8-l": [
@@ -7784,6 +9294,36 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Dorsal attention network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "1/2/3-back fMRI in a population cohort: the task main effect defined the working-memory network in bilateral middle frontal gyrus and superior parietal lobule, with per-condition BOLD extracted from middle-frontal-gyrus VOIs and frontoparietal DCM; profile co-holds working memory (0.0080), wm (0.0081), load (0.0052).",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Set-shifting fMRI: the shift>repeat task main effect engaged bilateral middle frontal gyrus (with inferior parietal cortex and precuneus) at baseline session, before any manipulation; profile co-holds switching (0.0030), task (0.0094), difficulty (0.0035).",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Fast event-related rewarded antisaccade: stage-wise activations (cue anticipation, reward feedback, saccade response) included the superior precentral sulcus, putative human FEF, collapsed across incentive; reward-signaling effects localized to ventral striatum, not FEF.",
     "flagged": null,
     "hosted": null
    }
@@ -8138,6 +9678,56 @@
     "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Inhibitory 1 Hz off-line rTMS over left dorsal PFC before a set-shifting paradigm reduced task-related connectivity of the left PFC (to left postcentral gyrus and posterior insula) and reduced left temporal task activity vs sham.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "During a parametric sustained-attention/vigilance task, ADHD boys showed progressively more deactivation in left DLPFC with increasing delay (P<0.0001 vs controls), where control boys showed load-increasing activation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In an intrinsic-alertness paradigm, left DLPFC (with left IPL) showed no anticipatory BOLD rise; its activity continued to decrease throughout the 16-s fixation baseline, unlike right-hemisphere alertness areas.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward anticipation masked conflict-evoked activation: middle frontal gyrus activity decreased bilaterally when incongruent flanker targets were preceded by reward cues in a combined reward-conflict fMRI task.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In late-life GAD during the emotional Stroop, the left DLPFC ROI (peak: left inferior frontal gyrus, BA45/46; -58,18,24) showed decreased BOLD for negative vs neutral words.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ba10-l": [
@@ -8270,6 +9860,106 @@
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Placebo-analgesia fMRI with brief laser pain: left BA10 (MNI -6, 44, 34) among areas modulated during pain anticipation in both placebo-conditioning and post-conditioning stages (inclusive-mask overlap, Z>1.9 p=.05 corrected) - anticipation of nociceptive input task-evokes this territory.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decision-Reward Uncertainty fMRI in adolescents: behavioral-risk trials evoked greater activation than reward-risk and no-risk conditions in bilateral frontal poles (with ACC, medial frontal gyrus, precuneus, insula) - risky decision-making under reward uncertainty recruits the frontal pole.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Action-selection race-model fMRI: fronto-polar cortex (10) showed greater activation for chosen than externally specified responses (peak -40, 52, 12, t=5.03, FDR p<.05, Table 1) - self-determined action selection engages this territory beyond race-model accumulation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Fair-Trade label valuation fMRI (n=40, willingness-to-pay bidding): FT>conventional labeling increased activation in ventral striatum, ACC and superior frontal gyrus described as 'part of the frontal pole/BA 10' - reward-labeled value processing task-evokes the pole.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Threat-assessment fMRI (pictures/sentences/sounds, concurrent SCR): 'threatening' vs 'harmless' judgments evoked mPFC/frontal pole (BA 10) and bilateral MidFG (BA 10/46), strongest for threatening sentences - emotionally charged content drives pole engagement.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Visuomotor choice fMRI with sliding-window entropy: frontopolar BOLD negatively correlated with Shannon entropy of action selection (bilateral FPC, 25-trial window) - the pole's response indexes how stereotyped vs free a participant's choices are, trial by trial.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Frontal-pole ROI activity during behavioral- and reward-risk conditions correlated positively with age across the adolescent sample - pole engagement during risky choice indexes developmental maturation of risk processing, independent of ventral striatum (no age correlation).",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Anticipatory BA10 modulation appeared in sham-conditioning and placebo-analgesia stages versus told-inactive control; sham group's pain ratings fell significantly (p=.012) - pole response tracks the placebo modulation of pain anticipation, an index of the placebo state.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Trial-by-trial threatening-vs-harmless behavioral assessments, entered with phasic SCR regressors in a psycho-autonomic interaction design, evoked frontal-pole BA 10 activation - the pole's response indexes an individual's emotional-salience assessment coupling judgment and autonomic arousal.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Region's decoded Neurosynth association profile ranks 'working memory' 4th of 250 terms (association 0.008 across 843 studies) - rostral-prefrontal engagement tracks WM maintenance/manipulation, making nback-load response an index of WM recruitment at this branch-point territory.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "ba11-l": [
@@ -8400,6 +10090,66 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-fMRI of spontaneous empathic response to short videos of facial expressions of pain: left orbitofrontal cortex among PAIN>NO-PAIN within-group activations in both ASD and control groups (Table 2 of the on-disk study).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Same fMRI paradigm: viewing facial expressions of pain in others evoked left orbitofrontal cortex activation (PAIN>NO-PAIN contrast) in both groups - emotional face content task-evokes this territory alongside the pain-perception network.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-only ground: the region's decoded Neurosynth association holds task-evoking terms 'emotional' (0.0057) and 'threat' (0.0052); emotional-content bias paradigms are among tasks evoking this territory. No on-disk emotional-Stroop fMRI paper names BA11-L.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "bvFTD/AD/controls: IGT scored inside the VMPFC task composite; that composite correlated with orbitofrontal-cortex atrophy (left OFC peaks, Table 2) and bvFTD were most impaired on VMPFC-mediated functions - OFC integrity indexes IGT-type decision-making.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Left OFC BOLD under PAIN>NO-PAIN indexes perceived pain in others; activation levels comparable between ASD and controls, so empathic-pain signal in this region acts as a group-comparable fMRI readout.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Parametric fMRI with computer-generated neutral-expression faces: OFC BOLD scaled linearly with rated facial attractiveness (affective face value, not expression) - a face-affect readout; the ratings, not expressions, drove the signal.",
     "flagged": null,
     "hosted": null
    }
@@ -8818,6 +10568,26 @@
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Masked face-identity priming (brief prime between forward/backward pattern masks) yields repetition suppression — reduced BOLD — in bilateral occipital face area and left lateral occipital/posterior mid-fusiform cortex (peak -45,-72,9) even at chance prime visibility (d'=0.16); the battery's face-identity instrument, repeated under masks, suppresses extrastriate response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Picture-word lexical-interference fMRI (Stroop family): combining the two facilitation conditions revealed repetition suppression as a signal decrease in right inferior occipital gyrus (BA 19) with pre-SMA/ACC (BA 32), within a wider distractor-unspecific related<unrelated suppression pattern across the interference task.",
+    "flagged": null,
+    "hosted": "stroop"
    }
   ],
   "ba22-l": [
@@ -9010,6 +10780,36 @@
     "observedEffect": "Co-engaged through the Language system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "word-listening",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeated spoken words across passive and active listening blocks drove repetition suppression of BOLD in BA41 and BA21/22 bilaterally (left STG-MTG RS in monotone and fixed-pitch conditions), abolished when intonation changed on each repetition.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In fMRI picture naming, items facilitated days earlier by an auditory repetition task showed a repetition-suppression effect in left superior temporal gyrus (peak MNI -63,-27,9; Z=4.20) relative to short-term facilitated items - RS in this region's phonological substrate.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI associative semantic priming on concrete nouns (related vs unrelated) produced neural suppression in bilateral superior temporal gyri, independently of whether the task was semantic categorization or silent meaning reflection - adaptation of this region's semantic response.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ba41-l": [
@@ -9140,6 +10940,26 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Auditory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeating the same spoken words drives significant repetition suppression of the BOLD response in primary auditory cortex (BA 41) bilaterally, with accompanying behavioral priming - stimulus repetition as the region's canonical response-reducing paradigm.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In oddball speech sequences the repeating standards exert frequency-specific adaptation on posterior auditory cortex (posterior STG, BA 22/42, within this region's belt span); the deviant's full response is release from that adaptation - the sensory suppression half of deviance detection.",
     "flagged": null,
     "hosted": null
    }
@@ -9354,6 +11174,26 @@
     "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this member of the default mode network of record — the seed's stroop→DMN-midline grades generalized across the executive paradigm set, at Secondary tier.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Gambling-task fMRI of unexpected monetary gains vs losses engaged a fronto-striatal-limbic network (main peaks bilateral ventral striatum); loss-related interregional interactions peaked at bilateral subgenual ACC/OFC (L -12,44,-8 z7.85; R 12,40,-8 z7.62), matching the parcel's top decoded term reward (0.020).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Affective decision-making under risk probed by fMRI 'risky gains' task (cash out vs double-or-nothing gamble): group-by-decision interaction reported a subgenual ACC (BA 25) R cluster (peak 2,6,-8); stimulant-at-risk users showed lower sgACC recruitment during risky decisions, sgACC framed as hedonic/motivational decision evaluation.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "cd-l": [
@@ -9446,6 +11286,26 @@
     "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Event-related fMRI of cognitive set-shifting (High-IQ vs Average-IQ, n=28 healthy adults) lists the left caudate nucleus (-14, 17, 3) among regions with IQ-group activation differences.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Adapted Brown-Peterson verbal working-memory fMRI (children/adolescents, n=16, ages 8-16) reports the caudate nucleus among regions activated during active retrieval vs baseline.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "pu-l": [
@@ -9528,6 +11388,26 @@
     "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "On disk: bilateral putamen listed among regions overlapping the participants' functionally localized pain-matrix (Table 2: ACC, right AI, bilateral putamen, amygdala, IFG, SMA; L putamen Z=5.55), responding to observed pain with responsibility-dependent modulation; profile term pain rank 11 (0.007).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Profile of record is motor-execution dominant: motor 0.023 (rank 1), movements 0.009 (rank 5), hand 0.005, pd 0.005, execution 0.004 (rank 22) - response-speed measures read out this region's engagement of motor-execution circuitry.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "egp-l": [
@@ -9590,6 +11470,66 @@
     "observedEffect": "Adolescents weighing risky vs cautious monetary choices (win 5 cents/lose 10 cents) showed between-group activation differences before cautious responses involving bilateral globus pallidus (table); patients with substance/conduct problems showed widespread neural hypoactivity.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Modified response-conflict fMRI (categorize houses/buildings with congruent/incongruent overlaid words) under monetary reward cues: incentive cues transiently activated left lateral globus pallidus (-20,-5,2; Z=3.63; reward-cue > baseline-context trials) alongside DLPFC and caudate; 'control' (0.005) is a decoded profile term.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Cued working-memory filtering fMRI (delayed match-to-sample with distractor-predictive cues): high > low WM load during encoding+delay engaged left pallidum (-18,-10,2; t=3.82) alongside IPS and thalamus; the paper's Table 2 flags this cluster as not surviving cluster-level correction.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Attention-switching fMRI (verbal/visuospatial WM under switching demands): switching engaged left thalamus and lentiform nucleus (globus pallidus/putamen), with cocaine-dependent users showing hypoactivation in these clusters versus healthy controls; 'set-shifting cost' matches the region's control/feedback profile terms.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "ALE meta-analysis of audiomotor entrainment: the basal ganglia (left putamen; left globus pallidus ALE peak -18,-8,2, value 24.4) activated during finger tapping and preferentially during self-paced versus externally-paced tapping, matching the parcel's top decoded terms motor (0.022) and movement (0.010).",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "7T picture-anticipation fMRI: anticipation of erotic versus emotional pictures increased activation in the left pallidum together with right caudate head and right putamen, alongside paraventricular thalamic nuclei; 'reward' (0.007) and 'imagery' (0.007) are decoded profile terms, and this paradigm is graded emotional-stroop for the fleet's ep-m parcel.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: in the reward-cue response-conflict study, left lateral globus pallidum showed greater deactivation on reward-cue (RC) than baseline-context (BCXT) and reward-context (RCXT) trials during the target phase (Time Point 7); the table bolds the region as deactivated and its Fig. 6 timecourse dips below baseline.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "th-l": [
@@ -9660,6 +11600,36 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stop-signal and marble-task fMRI: stimulus-driven inhibition > action engaged thalamus bilaterally (L/R MNI −6,−9,−3, t=2.89) and intentional inhibition engaged Thalamus L (−9,−15,0, t=3.54), placing left thalamus inside the response-inhibition network the instrument drives.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Visual n-back with parametric WM load: the load conjunction (2-back>1-back ∩ 1-back>0-back ∩ 0-back>fixation) engaged Thalamus L at MNI −12,−14,6 (t=6.29), near this region's own MNI (−11,−16,8), and rising load drew thalamus into fronto-parietal WM-network connectivity.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Delayed, omitted, and immediate registering feedback: thalamus activated bilaterally — Thalamus Left MNI −7,−16,9 (131 voxels, t=5.01), a near-exact match to this region's MNI — while the same paper's deactivation table holds ACC, superior frontal and posterior cingulate, not thalamus.",
     "flagged": null,
     "hosted": null
    }
@@ -10236,6 +12206,26 @@
     "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Attentional load suppresses the amygdala's response to threat: a six-letter identification task superimposed on spider/threat pictures yielded a main effect of load at the LEFT amygdala (MNI -25,-8,-12) — decreased activation under high vs low load regardless of picture category or anxiety group. The battery's attention-to-emotional-content instrument carries this load manipulation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Backward pattern masking suppresses the amygdala's fear response: BOLD signal decreased to pattern-masked fearful vs happy eye whites while face-masked controls increased — the paper concludes pattern-masked fear reliably produces amygdala BOLD decreases. The mask-interaction subregion is right-amygdalar; the right-homolog caveat rides this left row.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cl-l": [
@@ -10278,6 +12268,46 @@
     "observedEffect": "The region's strongest decoded term is motor (0.019, with movements, execution, hand); simple response time is the behavioral readout of motor response speed, and claustral lesions alter motor abilities per the on-disk lesion review, making RT a candidate behavioral correlate.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Opened on-disk fMRI reversal-learning study (participants learn a stimulus-outcome association then update their response when contingencies change) lists claustrum among activated regions in its tables; contingency updating and set-shifting is the task-switching construct's core operation.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's decoded profile carries imagery (0.005) among its top terms (master.json rank 17); mental rotation is a spatial-transformation task run through mental imagery, so delivered rotation trials engage a region whose own held signature includes imagery.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Rank-1 decoded terms are motor (0.019), movements (0.008) with execution, hand and SMA follow-ons (master.json ranks 1-23); speeded choice decisions demanding timed motor responses are the stimulation profile of a motor-decoded region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Opened on-disk fMRI study of belief evaluation found left claustrum (BA 13) in its condition-by-certainty interaction - claustral tracking of decision certainty when judging propositions; decision-under-uncertainty probes such as the Iowa Gambling Task assay this certainty dimension.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "rn-l": [
@@ -10330,6 +12360,16 @@
     "observedEffect": "The region's decoded Neurosynth profile lists 'responses' among its decoded terms (association 0.0053, rank 11 of 250), placing red-nucleus engagement in motor-response space probed by simple reaction-time tasks.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "face-identity",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Pair-repetition priming fMRI with human and avatar faces: red nucleus (with caudate head, putamen, thalamus) was sensitive to the human-to-avatar direction of face-identity category change, dissociable from avatar-to-human regions (hippocampus, amygdala, insula).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "sn-l": [
@@ -10392,6 +12432,36 @@
     "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk chronic-pain fMRI (Picture & Imagination Task, PHODA-based): patients vs controls showed increased BOLD at left substantia nigra/ventral tegmentum, peak MNI -4,-20,-14, z=3.19, alongside amygdala/insula/OFC pain-processing regions.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Same on-disk PIT study: left SN/VT BOLD rose in chronic musculoskeletal pain patients versus healthy controls (z=3.19; MNI -4,-20,-14), so the region's task response serves as a secondary fMRI readout of affective-pain processing load.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile of record associates sn-l with arousal (0.0043) and responses (0.0058): simple-RT paradigms probe the arousal/response-speed circuitry the region's own association evidence names.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "dt-l": [
@@ -10454,6 +12524,26 @@
     "observedEffect": "Dual-task fMRI across 70 days of head-down bed rest (bimanual tapping, single vs dual): the pre-to-post change in dual-task cost of reaction time correlated with the change in dual-task activation cost in cerebellar as well as cerebral regions, and the study registers 2 peaks in this region. The decoded profile carries dual (0.0063, rank 9) and simultaneously (0.0040).",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Vicarious-pain fMRI with video clips of faces expressing pain: cerebellum figured among activated pain-matrix regions in ASD and controls alike; the PAIN>NO-PAIN contrast registered a left Crus I cerebellar peak (-38,-58,-26), posterior cortex over the deep nuclei.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Lottery-choice fMRI delivering two simultaneous gain/loss lotteries: cerebellar activity correlated with the combined variance of the two options (cerebellum L -27,-58,-44); the decoded profile carries risky (0.0047, rank 28) and choice (0.0034).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "lv-l": [
@@ -10588,6 +12678,56 @@
     "observedEffect": "A pain-word emotional Stroop in chronic musculoskeletal pain patients raised ACC/insula/somatosensory BOLD to pain-related words vs controls despite equal response times; 'pain' (0.014) is the parcel's top decoded term.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "An ANT-style flanker task (respond to a center arrow flanked by congruent/incongruent distractors) during fMRI: the incongruent-congruent contrast generated a BOLD signal increase in the left thalamus, with conflict engaging ACC/DLPFC cognitive-control networks; 'thalamus' (0.013) is the parcel's rank-2 decoded profile term.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "During a tracking stop task designed to elicit 50% failed inhibition, fMRI showed thalamus, cingulate and dorsomedial/ventrolateral prefrontal performance-monitoring activation; reduced under placebo in ADHD boys, upregulated and normalized by methylphenidate; 'thalamus' (0.013) is a decoded profile term.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Combined stop/shift fMRI: set-shifting engaged left inferior parietal cortex, with whole-brain analyses showing divergent caudate and thalamic activation between stopping (over-activation) and shifting (under-activation) in OCD patients; 'thalamic' (0.005) is a decoded profile term of this parcel.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "A review of 25 task-fMRI studies of facial emotion processing in MDD reports mood-congruent bias (hyperactivation to negative faces) in amygdala, insula and fusiform, with thalamic hyper-responsiveness to sad facial stimuli reported; 'fear' (0.003) and 'amygdala' (0.003) are decoded profile terms.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Cyberball fMRI in social anxiety disorder and matched controls: the exclusion-inclusion (ESE-ISE) contrast activated dACC, insula and thalamus (FDR-corrected), persisting into re-inclusion; 'thalamus' (0.013) is the parcel's rank-2 decoded profile term.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "aq-m": [
@@ -10670,6 +12810,36 @@
     "observedEffect": "The folder holds a visual-oddball fMRI study - 41 participants performed a choice-reaction oddball task (64 infrequent targets among 256 frequent checkerboards) under nicotine and placebo in a crossover design, BOLD and reaction time recorded throughout. The decode's deviance vocabulary stays below threshold; this row rests on the on-disk paper.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks fear third (0.0105) and carries threat (0.0063), aversive (0.0040), emotional (0.0077) and emotion (0.0061) terms - the emotional-distractor content an emotional Stroop manipulates recurs across the studies whose associations decode this region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile carries reward second (0.0113) beside aversive (0.0040), unpleasant (0.0032) and valence (0.0027) - both poles of reward-vs-punishment processing recur in the associations decoding this region, whose surrounding PAG anchors the brainstem's aversive/autonomic axis.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Two hours of speeded divided-attention tasks induced fatigue; fMRI then showed significant Pre>Post BOLD deactivation in the midbrain located near the periaqueductal gray and cuneiform of the reticular activation formation at this aqueduct - task-induced deactivation under sustained arousal demand.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "4v-m": [
@@ -10720,6 +12890,56 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Profile carries the reinforcement-learning vocabulary reward prediction errors drive — learning (rank 5, association 0.0072) with conditioning (rank 50) and anticipation (rank 52) — the ground this region's decode offers the reward-anticipation/prediction-error probe.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Gambling-style risky choices (cautious 1-cent vs risky 5-cent-gain/10-cent-loss): controls robustly activated cerebellum during decisions and risky-choice losses engaged the brain stem — task drive in the hindbrain tissue roofing and flooring this ventricle; decode carries punishment (rank 184, 0.0016) and motivation (rank 141, 0.0018).",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Trauma-picture symptom provocation in PTSD raised BOLD signal variability (SD) in the cerebellar vermis — this ventricle's roof — alongside insula and ACC/mPFC; decode carries vermis (rank 21, 0.0038) with stress (rank 7, 0.0068) and fear (rank 12, 0.0045), the emotional-content drive an emotional-stroop probe indexes.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Continuous-performance task (respond to targets, withhold to non-targets): controls recruited the cerebellar attention network and pediatric ABI patients showed reduced left-cerebellar recruitment — response-withholding drive in the tissue roofing this ventricle; decode carries response (rank 71, 0.0024) and motor (rank 4, 0.0076).",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Folder paper 'Relief as a Reward: Hedonic and Neural Responses to Safety from Pain' — fMRI, two purpose-made tasks, 18 volunteers: relief pleasantness hinges on violating negative expectation, with relief and appetitive reward activity converging in ventromedial prefrontal cortex — the reward-versus-adverse-outcome drive a reward-punishment probe indexes; decode carries pain (rank 2, 0.0136).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decode carries fear (rank 12, 0.0045) with amygdala (rank 42, 0.0031) and stress (rank 7, 0.0068) — the emotional-face processing drive a facial-emotion probe indexes; the folder's grotesqueness-perception fMRI study reports enhanced social-emotional and subcortical face-processing activation when attention is cued to the eyes.",
     "flagged": null,
     "hosted": null
    }
@@ -10816,6 +13036,16 @@
     "observedEffect": "fx-m's decoded profile carries sleep (rank 5, association 0.0047) as its strongest state-level term above threshold, with arousal itself just below the gate bar (rank 13, 0.0037); simple response-time tasks index fluctuating arousal along this state axis behaviorally - a secondary, profile-level ground.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In an event-related fMRI monetary gambling task (choose between two risky options; unexpected large gains/losses), the standard-trial GAIN vs fixation contrast reported a fornix activation peak (MNI −24,−40,12, T=13.30; Table 2); the region's decoded profile co-holds monetary 0.0022 and risky 0.0013.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "mb-l": [
@@ -10896,6 +13126,16 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Limbic system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-fMRI (ASL) itch-scratching study: active scratching that relieved itch evoked deactivation of the mammillary bodies (alongside ACC, hippocampus, VTA) — a directly observed task-induced deactivation at this region.",
     "flagged": null,
     "hosted": null
    }
@@ -10990,6 +13230,46 @@
     "observedEffect": "Profile carries arousal (.0047), autonomic (.004) and skin conductance (.0026) terms consistent with state/arousal coding; speeded-RT arousal indexing rests on these terms, with no task-specific on-disk paper.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk reversal-learning fMRI: flexibly adapting stimulus-response associations to changed reward contingencies engages left orbitofrontal cortex, with reduced lOFC engagement predicting perseverative errors — the parcel's own flexibility/monitoring ground.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'choices' 23rd (0.0057) with 'decision' (34), 'risk' (25), 'values' (114), 'outcome' (103): choice-decision demands are the parcel's own held activation literature at medial orbitofrontal territory.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'impulsivity' 11th (0.0079) with 'addiction' (116) and 'craving' (86): response-cancellation demands engage this medial orbitofrontal parcel in its own impulsivity-linked inhibition literature.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Canonical suppression: repeated standards attenuate olfactory-bulb responses (adaptation/repetition suppression); the parcel's decoded profile itself carries 'repetition' (rank 44, 0.0044) from repetition-priming fMRI studies with in-region peaks.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "och-m": [
@@ -11050,6 +13330,26 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Profile-only ground: the region's decoded Neurosynth association ranks pain 11th of 250 terms (0.008), so activation at this location covaries with nociceptive and affective pain study content. No pain paper XML sits in the folder to cite on-disk, so this row rests on the profile term alone.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "'Pictures' (rank 14) is the region's strongest visual-delivery term: face-identity trials present face images whose light crosses the chiasm, consistent with the held picture-viewing evidence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile term 'social' (rank 12) marks this region's held social-task evidence: cyberball is delivered as on-screen visual play whose display frames cross the retino-chiasmal relay throughout exclusion and inclusion blocks.",
     "flagged": null,
     "hosted": null
    }
@@ -11124,6 +13424,56 @@
     "observedEffect": "Profile carries 'anticipation' (0.011, rank 34) and 'reward anticipation' (rank 82) with 'incentive', and its study list includes a social/non-social reward-processing fMRI study with one peak in this region — reward anticipation assessable from region response.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile carries 'affective' (0.015) with 'stress' (0.021) and 'probabilistic', 'outcomes' — risk-laden affective decisions are the stress-axis load the pituitary heads via its corticotroph axis, so IGT delivery stimulates region-relevant endocrine circuitry.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile's rank-4 term is 'group' (0.024) with 'empathic' (0.014) and 'distress'; its study list places an intergroup-competition fMRI peak in this region (Cikara et al., NeuroImage 2014) — the group-membership and social-distress circuitry cyberball's ostracism probes.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile holds 'identity' (rank 37, 0.011) with 'faces' (0.014) and 'neutral'; its study list logs a person-identity fMRI peak here (Anzellotti & Caramazza, Cortex 2017, 1 peak) — identity processing that face-identity tasks demand.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile rank-9 term is 'errors' (0.017) with 'regulation'; its study list holds an error-processing/salience-network fMRI peak in this region (Ham et al., J Neurosci 2013) — incongruent conflict and the errors it breeds are what stroop delivers.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Opened on-disk fMRI task (in the region's neuroquery list): anticipating unpredictable aversive vs neutral images; profile pairs aversive terms ('stress' 0.021, 'threat', 'fear') with 'reward anticipation' (0.007) — the punishment arm reward-vs-punishment tasks contrast.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ep-m": [
@@ -11186,6 +13536,46 @@
     "observedEffect": "A gambling task in fMRI activated ventromedial PFC, anterior cingulate and hippocampus for regret over chosen-vs-discarded outcomes, first-person and observed; 'anterior cingulate' (0.004) and 'feedback' (0.004) are decoded terms of this parcel.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stop-signal fMRI with prospective rewards: motivation effects for action inhibition in anterior caudate and pre-SMA, with a pre-SMA-rIFG inhibitory hierarchy; 'response inhibition' (0.001755) is a decoded term of this parcel and the thalamus co-activates (th-r 607).",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "3-stimulus visual oddball under MEG high-gamma: target detection evoked high-gamma in the left thalamus whose power predicted detection RT; 'thalamus' (0.014262) is this parcel's no. 1 decoded term and th-r/th-l are its top co-activations (607/562).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Free-choice action selection under a race model: pre-SMA, cingulate motor and premotor activity tracked prospective selection between responses; 'cingulate' (0.005813, no. 4) and 'response' (0.003866, no. 15) are decoded terms of this parcel, and cg-m co-activates (356).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "7T event-related fMRI separating preceding attention from erotic emotional stimuli: emotional-arousal effects in the mediodorsal nucleus, attention/expectancy effects in intralaminar CM/Pf, and lateral-habenula activations during anticipation; 'emotion' (0.002620) is a decoded term of this parcel.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ch-l": [
@@ -11198,6 +13588,96 @@
     "observedEffect": "Cerebellar contributions to articulatory rehearsal.",
     "flagged": null,
     "hosted": "nback"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Attentional-analgesia fMRI: main effects of noxious thermal stimulation fell in bilateral Crus I and anterior cerebellar lobes, and the positive main effect of temperature peaked at 'Cerebellum: Left VI (74.8%); left Crus I (24.2%)' (-24,-70,-26) - left VI is this region's own decoded lobule term 'vi' (0.006242).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "RSVP deviance/target-detection fMRI (respond rapidly to target '5' among letter/number distractors, inhibit distractors): Task>Baseline main effects at 'Cerebellum: Left VI (23.4%); vermis VI (16.1%)' (-36,-20,16) and 'Left Crus I (94.5%)' (-40,-76,-26) - target-detection demands drive this hemisphere.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's own decoded profile holds the task-evoking terms 'arousal' (association 0.006308, rank 11) and 'speed' (0.004949, rank 19) - exactly the content the battery's simple-rt construct (arousal / response speed) delivers to a cerebellar evidence base that is arousal- and speed-tagged.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The decoded profile carries 'imagined' (association 0.007099, rank 6) and 'imagery' (0.004905, rank 22) - mental-rotation instructions (imagine the object rotated) are imagery-based spatial-transformation demands, task-evoking for this hemisphere's own imagery-tagged evidence base.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Regions demonstrating a linear relationship with pain ratings included cerebellum (alongside S1, S2, supramarginal gyrus, precuneus and prefrontal cortex), and a positive relationship to pain ratings was observed within the cerebellum - cerebellar BOLD indexes perceived noxious intensity parametrically.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Visual WM 0/1/2-back with simultaneous EEG-fMRI: main effect of WM load hit several cerebellar clusters, PPI connectivity scaled with load across SMA/DLPFC/IPL/thalamus/cerebellum, and the parametric WM-load effect peaked at lobules VI and VIIa crus I - cerebellar BOLD indexes WM maintenance load.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "oddball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "RSVP detection-task main effects: hard>easy 'revealed increased activity over an extended area of cerebrum and cerebellum bilaterally', with Task>Baseline clusters at left VI (-36,-20,16) and Left Crus I (94.5%) at (-40,-76,-26) - cerebellar BOLD is a measurable index of detection-task engagement and load.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Assessor tie via the region's own decode: profile terms 'arousal' (0.006308, rank 11) and 'speed' (0.004949, rank 19) mark this hemisphere's evidence base as arousal/response-speed tagged, making cerebellar BOLD an admissible index of arousal-speed engagement for simple-rt recordings.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "During the RSVP detection task 'task-negative activity was observed in precuneus, FP, LOC, superior frontal gyrus, and cerebellum bilaterally' (task-induced deactivation in default-mode-aligned tissue), and the easy>hard negative task effect fell at left Crus II/left VIIb (-28,-68,-48) - load deepens the suppression; ch-l's top co-activation partner is DMN hub pcg-m (155).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ver-m": [
@@ -11302,6 +13782,56 @@
     "observedEffect": "Profile-only ground: the region's decoded profile ranks motor 3rd of 250 terms (0.0258), with coordination (0.0157) and performance (0.0085) beside it — the speeded-motor lane simple reaction time reads out; the region's cerebellar-tDCS meta-analysis (Oldrati et al. 2018) sits on disk under epmc-pmc5849643.xml, a filename the gate does not resolve to its DOI.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Speeded two-choice responding is rapid motor action: the region's decoded profile holds motor (0.026), movements (0.016), tapping and choice among its own task-evoking associations, and its top co-activations are left premotor (ba6-l) and SMA - circuitry that speeded responding drives.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Mental rotation is visuospatial-motor imagery: this region's decoded profile carries imagery (0.006), visuospatial (0.003) and motor imagery (0.003) among its own associations - the task state that imagery tasks evoke, over and above the region's motor-execution terms.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Go trials are rapid motor actions under inhibition demands: the region's decoded profile holds action (0.0067) and execution (0.0041) among its associations, with action-observation and imitation terms nearby - the prepotent-go action drive this task delivers.",
+    "flagged": null,
+    "hosted": "gonogo"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Matrix reasoning is the standard fluid-intelligence probe: this region's decoded profile carries intelligence (0.0059) and cognition among its own associations, alongside higher-order and frontoparietal terms - reasoning demands engaging this cerebellar region, not only its motor side.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "On-disk Crowley et al. risky-decision fMRI: the left cerebellar tonsil is among controls' loci of activation during decision trials (Table 3; focus -14,-52,-48) and the controls-beat-patients decision contrast (Table 5); posterior-lobe cerebellar tonsil also appears in controls' win activations (Table 6).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "mb-mes-m": [
@@ -11314,6 +13844,56 @@
     "observedEffect": "Periaqueductal grey — the descending analgesia trigger.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Human fMRI: bilateral substantia nigra shows normal reactivity to stimulus novelty (novel vs familiar scenes and faces), attenuated under experimental inflammation — novelty deviance drives midbrain BOLD.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional-conflict fMRI (incongruent face/word pairs): conflict after incongruence activated temporomesial cortex and brainstem, the most robust cluster locating to the upper pons and midbrain area ('Midbrain, pons' in tables).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Risky-decision fMRI (cautious vs gain-5c/lose-10c choices): controls robustly activated an explicitly labeled Midbrain (SN/VTA) ROI (t up to 12.6); antisocial-substance-disorder boys hypoactivated during decisions.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "n-back working-memory performance indexes dopaminergically modulated maintenance; decoded profile holds dopaminergic (0.0051, rank 14) and learning (0.0050, rank 15) among this region's association terms.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Two-hour divided-attention fatigue paradigm (RT and accuracy analyzed): significant fatigue-induced midbrain deactivation (Pre>Post), larger under high attentional load — sustained task effort suppresses midbrain BOLD.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "pons-m": [
@@ -11436,6 +14016,36 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "PTSD alpha-neurofeedback shifted amygdala connectivity away from periaqueductal gray (brainstem) toward prefrontal regulation, reducing arousal; md-m's profile carries threat (0.0045), so threat-biased attention probes (emotional Stroop) read out this region's threat-linked engagement.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile carries 'imagery' (0.005068), 'imagined' (0.0045) and 'motor imagery' (0.004002) — task-evoking imagery terms; mental rotation is the battery's imagery-driven spatial-transformation task. Grounded in the region's decoded 347-study Neurosynth association profile.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile's rank-3 term is 'events' (0.006615) with 'timing' (0.005795) at rank 8; the oddball is the battery's deviance-detection instrument over discrete, temporally-defined events, matching the region's own decoded association evidence.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile holds 'threat' (0.004545, rank 18); facial-emotion tasks evoke threat-related affective face processing, a task-evoking association in the region's decoded evidence. Drafted profile-ground: no on-disk paper names the medulla for this task.",
     "flagged": null,
     "hosted": null
    }
@@ -11604,6 +14214,46 @@
     "observedEffect": "Co-engaged through the Salience network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In the anticipation-conflict-reward (ACR) task, the incongruent-minus-congruent flanker contrast activated right thalamus at MNI 14,-14,10 (Z=4.35, 227 voxels) - a near-exact match to this region's own MNI (11,-16,8) - within a distributed cortico-thalamic cognitive-control network.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Working-memory load task (n-back-style color matching, six difficulty levels D3-D8): right-thalamus activity increased linearly with task difficulty, which the authors interpret as thalamic gating of cortico-thalamo-cortical information flow under rising load.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Trial-to-trial reaction-time/BOLD coupling engaged bilateral thalamus (cluster peak 12,-11,10, Z=3.74) during a speeded selective-attention task; coupling strengthened with age, with negative relationships (faster RT, higher BOLD) around stimulus presentation.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Juice-reward learning fMRI: right thalamus BOLD (18,-15,3, Z=4.11) correlated with reward prediction error when the reinforcement-learning model let stimulus discriminability adjust reward prediction.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cd-r": [
@@ -11666,6 +14316,46 @@
     "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Set-shifting cost (rule shift) delivered caudate engagement in this folder's event-related fMRI study: caudate nucleus is an ROI tracked across rule-shift events, and the authors hold inferior parietal regions 'together with caudate nuclei' support strategizing. Matches cd-r's switching (0.001838), rule (0.002935), set (0.002929).",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Rule-shift fMRI readout: Figure 2 plots caudate nucleus signal change across the events of the rule shift, and higher activation during feedback evaluation was interpreted through caudate nuclei with inferior parietal cortex - the region's event-by-event signature of set-shifting cost.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Noxious laser stimuli evoked significant peri-stimulus source activation in IC B7 = right rostral cingulate cortex + right caudate nucleus (Talairach 18,18,4) + right middle frontal gyrus - near cd-r's own MNI (14,14,12). Profile: pain is cd-r's rank-12 term (0.00446).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Antisaccade (suppress the prepotent prosaccade): this folder's fMRI study names caudate nucleus among pre-target inhibition structures; controls activated bilateral CN during preparation (right CN t=7.66) and execution, while ADHD adults showed reduced caudate preparation activation.",
+    "flagged": null,
+    "hosted": "gonogo"
    }
   ],
   "pu-r": [
@@ -11728,6 +14418,46 @@
     "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Event-related cognitive set-shifting: right putamen (Talairach 26 -9 11, 1147 mm3) appears among activated regions across response-selection events (Average>High IQ contrast), and the discussion invokes basal-ganglia activation differences in set-shifting — basal-ganglia support of task-set reconfiguration. Right homolog of a pu-l-graded pairing.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Set-shifting fMRI tables list right putamen (26 -9 11) among suprathreshold activations during response selection, placing pu-r on the paradigm's BOLD readout; basal-ganglia activation differences accompany the strategy (IQ-group) differences the paper reports. Right-homolog caveat: left homolog graded separately.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Healthy controls performing unimanual/bimanual finger-to-thumb movements show right-putamen activation (control > PD); the region's decoded profile is led by motor 0.023 with finger, tapping, sensorimotor and sma terms — the putamen's dominant role in speeded sensorimotor responding.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During a finger-to-thumb movement task in the scanner, right putamen BOLD differentiates controls from PD patients and modulates with movement mode (weaker in bimanual than unimanual controls) — pu-r is directly readable by fMRI under simple sensorimotor responding.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "egp-r": [
@@ -11780,6 +14510,46 @@
     "observedEffect": "The region's own decoded profile holds 'inhibition' (0.005) and 'response' (0.004) among its top terms, and its anatomical record names it the indirect pathway's central relay - a GABAergic gate on prepotent output - making go/no-go response inhibition the battery's natural assay here.",
     "flagged": null,
     "hosted": "gonogo"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Visuospatial working-memory fMRI: healthy controls activated the right putamen and medial globus pallidus beside substantia nigra, and the paper cites globus pallidus involvement in working-memory-guided movement sequencing; pallidum laterality is not attributed in text, so the peak rides as a homolog caveat.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Thatcher-illusion face task (attend eyes vs mouth, upright vs inverted): neurotypical controls showed right-hemisphere pallidum activation at 18,0,-4 and 16,2,-4 in the attend-to-mouth contrast - peaks beside this region's own MNI (20,-6,2); abstract names increased subcortical face-processing activation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stopsignal",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: the region's decoded associations carry inhibition (0.005) and response (0.004) - the initiated-response cancellation this instrument probes; on-disk stop-signal mentions are reference-list citations only, so the ground is profile-level, not a named right-GPe activation.",
+    "flagged": null,
+    "hosted": "stopsignal"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: motor (0.013), movements (0.008) and response (0.004) top the region's own associations - the speeded-response faculty simple/choice RT measures; no on-disk RT-task activation paper names the right pallidum, so the ground rides the profile.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "hi-r": [
@@ -12374,6 +15144,26 @@
     "observedEffect": "Punishment-salience tagging reads at the right amygdala — right-homolog completion of the seed's assessor row. Profile evidence: reward 0.009, negative 0.008, pain 0.007.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Within-block habituation trend to maximal fearful expressions in the right amygdala ROI (18,0,-18), consistent with the well-described amygdala habituation to repeated stimuli that the changing-identity design of this factorial fMRI study was built to bypass.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Explicit right-amygdala ROI peak (27,-10,-11): main effect of perceptual load, F(1,31)=55.54, P<0.05 corrected - decreased amygdala activation to threat and neutral pictures under high vs low load in a concurrent letter-identification task.",
+    "flagged": null,
+    "hosted": "flanker"
    }
   ],
   "rn-r": [
@@ -12436,6 +15226,36 @@
     "observedEffect": "Profile-only ground, stated as such: the decoded profile carries inhibition (0.0042) alongside motor (0.0047) and response (0.0045) - inhibition and motor-output language recurs in studies decoding this region, consistent with its role as a motor-output structure; no on-disk paper runs a stop-signal task on the red nucleus.",
     "flagged": null,
     "hosted": "stopsignal"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task fMRI (finger tapping, n-back, memory recall) identified the RN as region of interest, with RN activation by finger tapping modulated by pacing of tapping speed - a simple motor-response engagement of the kind simple-RT probes.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-led ground, stated as such: the region's decoded association ranks fear 11th (0.0052), threat 12th (0.0052) and aversive 17th (0.0045), placing its literature in the aversive-content space the emotional Stroop's attentional-bias probe targets.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-led ground, stated as such: the decoded profile carries inhibition (rank 19, 0.0042), stop (rank 25, 0.0039) and response inhibition (rank 36, 0.0032) - the task-evoking terms of prepotent-response suppression that go/no-go delivers.",
+    "flagged": null,
+    "hosted": "gonogo"
    }
   ],
   "sn-r": [
@@ -12498,6 +15318,26 @@
     "observedEffect": "Co-engaged through the Reward system (mesocorticolimbic) of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Ongoing post-surgical pain raised rCBF in a midbrain tegmental cluster including the substantia nigra (with VTA, red nucleus, PAG); changes were reproducible and independent of patient self-report.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "pCASL perfusion fMRI measured reproducible pre/post-surgical rCBF increases in a midbrain tegmental cluster that includes the substantia nigra during ongoing pain - an imageable readout of nociceptive-affective pain.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "dt-r": [
@@ -12550,6 +15390,26 @@
     "observedEffect": "Profile-only ground, stated as such: the decoded association ranks tapping 19th (0.0054) with finger tapping (0.0041), preparation (0.0044), force (0.0042) and arousal (0.0027) — the alertness-and-motor-responding lane that simple-RT indexes; no paper in the folder measures simple RT directly in this region.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task fMRI in 81 adolescents repeatedly choosing cautious (1 cent) vs risky (win 5 or lose 10 cents) responses: the groups' activity-differences table for activity before risky responses lists the right dentate (MNI 14, -58, -32, T=3.2) among its cerebellar structures, under regions showing gender-by-group interaction.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Source-imaged laser-evoked potentials (128-channel EEG, n=14, fed/fasted): noxious laser stimulation engaged a right cerebellar source (MNI 18, -50, -35, peaking ~404 ms) that tracked pain ratings; this activation was attenuated in the context of appetitive food photographs.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ins-r": [
@@ -12622,6 +15482,46 @@
     "observedEffect": "Co-engaged through the Salience network of record: the instrument's primary members (ins-l, cg-m) are CEO-graded elsewhere in this matrix, and this parcel's decoded profile carries functional connectivity (0.0055) with top meta-analytic co-activations cl-r (980) and ins-l (772) — right-homolog mirror of ins-l's row; no task-specific exclusion paper in this folder.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-fMRI empathy-for-pain: dynamic facial expressions of pain activated the observer's functionally localized pain-matrix, the anterior insula in particular, most strongly when the participant alone was responsible for the confederate's shock, weaker at shared/no responsibility.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "igt-construct task-fMRI (affective decision under risk): in a cautious-1¢ vs risky-5¢/lose-10¢ game with rising loss odds, community-control boys robustly activated insula among OFC/ACC/basal ganglia during decision trials; antisocial-substance-disorder boys were hypoactive there.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Child n-back WM imaging (MEG, 1-back vs 2-back): WM load engaged the insulae — TD > ASD at 1-back, ASD showing less left-insula activity at 2-back yet ASD > TD bilateral insula windows in the tables — laterality mixes across loads, so the right-homolog caveat rides this row.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Canonical task-induced deactivation: in an n-back fMRI study, BOLD was less in the 2-back than the 0-back condition within a deactivation network that explicitly included the insula, alongside temporal poles, hippocampus, ventral mPFC, PCC and sensorimotor cortex.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "cl-r": [
@@ -12664,6 +15564,26 @@
     "observedEffect": "Affective decision-making under risk with win/loss stakes: the folder's fMRI study of cautious-vs-risky choices found decision trials engaging basal ganglia, insula and cerebellum (its claustrum activation was left-hemisphere), matching cl-r's basal-ganglia (0.007), insula (0.011) and reward terms.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The decode holds response (0.0035, rank 30), responses (0.0033, rank 35) and feedback (0.0066, rank 11) with basal ganglia (0.0074) and putamen (0.0119; top co-activation, 1,335 studies) — speeded-response selection under per-trial feedback, the content choice-RT delivery exercises.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Right-homolog of cl-l's admitted row: the region's rank-2 decoded term is motor (0.0189, rank 2) with movements (0.0089), movement (0.0085), hand (0.0053) and finger (0.0028); simple response time is the behavioral readout of the motor response speed this profile encodes.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "ifgop": [

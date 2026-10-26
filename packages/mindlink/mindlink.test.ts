@@ -911,10 +911,10 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
       jsonPairs++;
     }
   }
-  // 1,249 since G8 batch 2 (2026-10-23): the grading fleet — 47 uncovered
-  // regions graded in parallel, every row gate-validated and review-read.
-  // 994 was the record through batch 1; 911 through G5.
-  deepStrictEqual(jsonPairs, 1249, "the json pair count of record (seed + families + the membership laws + G8 batches 1-2)");
+  // 1,541 since G8 batch 3 (2026-10-25): fleet round 2 — the short cells of the
+  // 5x3 law, 292 rows gate-validated + review-read (157 stimulators, 65
+  // inhibitors). 1,249 through batch 2; 994 through batch 1; 911 through G5.
+  deepStrictEqual(jsonPairs, 1541, "the json pair count of record (seed + families + the membership laws + G8 batches 1-3)");
   deepStrictEqual(Object.keys(j.parts).length, 112, "the json part count of record (every manifest region + the structure addresses ifgop/lc)");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });
@@ -928,7 +928,7 @@ Deno.test("G7 THE AUDIT: the coverage partition — 29 parts with graded instrum
   const covered = Object.keys(j.parts);
   for (const id of covered) ok(universe.has(id), `correlate part ${id} is on the ontology (no-orphan)`);
   deepStrictEqual(covered.length, 112);
-  deepStrictEqual(universe.size - covered.length, 914, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden (was 961 before G8 batch 2; the 47 uncovered manifest regions are covered since the grading fleet)`);
+  deepStrictEqual(universe.size - covered.length, 914, `the honest pending complement: ${universe.size - covered.length} parts no graded instrument touches yet — computed, never hidden (structure addresses beyond the manifest; every manifest region covered since the grading fleet)`);
 });
 
 Deno.test("G7 THE AUDIT: the experience surface carries the registry exactly, pairs hosted-or-honest", async () => {
@@ -963,10 +963,10 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
     readiness[part] = { s, a, i };
     if (s >= bar && a >= bar && i >= bar) full++;
   }
-  // the full-bar regions of record (after the system-membership + task-
-  // deactivation laws; hi-r joined in G8 batch 1 through the DMN
-  // task-deactivation law: 9 stimulators, 9 assessors, 13 inhibitors)
-  deepStrictEqual(full, 4, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
+  // the full-bar regions of record — 4 through G8 batch 2; TEN after batch 3
+  // (the fleet's short-cell round): ba9-l, ba10-l, ba25-m, cg-m-2, fp-m, scg-m
+  // joined ang-l, hi-l, hi-r, phg-l.
+  deepStrictEqual(full, 10, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
   ok(readiness["ang-l"]!.s >= bar && readiness["ang-l"]!.a >= bar && readiness["ang-l"]!.i >= bar, "ang-l meets 5×3");
   ok(readiness["hi-l"]!.i >= bar && readiness["phg-l"]!.i >= bar, "the DMN/limbic members carry the executive set's deactivation inhibitors");
   ok(readiness["hi-r"]!.s >= bar && readiness["hi-r"]!.a >= bar && readiness["hi-r"]!.i >= bar, "hi-r meets 5×3 (G8 batch 1 — the bilateral hippocampal formation's DMN membership)");
@@ -983,7 +983,7 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   // every short cell is short by a COMPUTED count — the gate re-derives the
   // worklist size so the frontier stays exact as laws grow
   const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
-  deepStrictEqual(shortCells.length, 108, "the named shortfall list (112 covered − 4 full, after G8 batch 2 — the fleet's regions carry assessor-heavy honest sets, their stimulator/inhibitor cells are the open frontier)");
+  deepStrictEqual(shortCells.length, 102, "the named shortfall list (112 covered − 10 full, after G8 batch 3 — the stimulator/inhibitor frontier is closing)");
 });
 
 // ── Wave E7: THE CORPUS LAW (CEO order 2026-10-12: "get me 125 papers
