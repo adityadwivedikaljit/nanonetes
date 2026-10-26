@@ -1,0 +1,54 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "cl-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The region's decoded profile ranks pain second among its terms (0.017, with somatosensory 0.005 and painful follow-ons); delivered noxious stimuli therefore engage a region whose own decoded signature is somatosensory-nociceptive, making pain induction a plausible stimulator for this insula-adjacent grey sheet.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pain"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "cl-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The region's decoded profile carries reward (0.006), striatum, striatal, putamen and learning terms; on-disk fMRI shows reward anticipation and expected reward outcomes modulate frontoinsular and ventral-striatal nodes of this same cued-anticipation circuit.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.80"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "cl-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In the same on-disk fMRI study, surprising non-reward outcomes activated frontoinsular cortex bilaterally and deactivated ventral striatum \u2014 reward-versus-punishment processing in the striatal/insular circuit where this region's profile sits (insula 0.009, putamen 0.010).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.80"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "cl-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "The region's strongest decoded term is motor (0.019, with movements, execution, hand); simple response time is the behavioral readout of motor response speed, and claustral lesions alter motor abilities per the on-disk lesion review, making RT a candidate behavioral correlate.",
+  "evidence": {
+   "kind": "profile",
+   "term": "motor"
+  }
+ }
+]

@@ -1,0 +1,54 @@
+[
+ {
+  "instrument": "forward-masking",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "High-field fMRI: invisible peripheral stimuli continuously suppressed by a flashing mask in the other eye still evoked retinotopic V1 activity, which foveal attentional load strongly modulated — interocular masking suppresses the stimulus below awareness in V1's own territory.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.cub.2007.01.070"
+  }
+ },
+ {
+  "instrument": "repetition-priming",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "V1 population responses carry a one-back fading memory: responses to an image contain as much information about the image shown immediately before, and a new stimulus — akin to the masking effect in iconic memory — erases or only weakly masks the predecessor's trace in rapid letter sequences.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pbio.1000260"
+  }
+ },
+ {
+  "instrument": "contrast-detection",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Adaptation to prolonged high-contrast input suppresses V1 firing: intrinsic Ca2+- and Na+-activated K+ currents reduce single-neuron responses and temporally decorrelate spike trains over 100 ms to ~20 s (ferret V1 in vitro matched to V1 adaptation data).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1152/jn.00242.2003"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "During working-memory delays, V1 held layer-specific persistent activity; a visual mask erased the V1 memory activity (it reappeared at a later point) — masking suppresses V1's fragile stimulus-specific working-memory signal.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/ncomms13804"
+  }
+ }
+]

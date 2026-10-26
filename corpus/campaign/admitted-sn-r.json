@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "sn-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Ongoing post-surgical pain raised rCBF in a midbrain tegmental cluster including the substantia nigra (with VTA, red nucleus, PAG); changes were reproducible and independent of patient self-report.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0017096"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "sn-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "pCASL perfusion fMRI measured reproducible pre/post-surgical rCBF increases in a midbrain tegmental cluster that includes the substantia nigra during ongoing pain - an imageable readout of nociceptive-affective pain.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0017096"
+  }
+ }
+]

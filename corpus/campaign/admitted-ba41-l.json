@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "repetition-priming",
+  "target": "ba41-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Repeating the same spoken words drives significant repetition suppression of the BOLD response in primary auditory cortex (BA 41) bilaterally, with accompanying behavioral priming - stimulus repetition as the region's canonical response-reducing paradigm.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0082042"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ba41-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "In oddball speech sequences the repeating standards exert frequency-specific adaptation on posterior auditory cortex (posterior STG, BA 22/42, within this region's belt span); the deviant's full response is release from that adaptation - the sensory suppression half of deviance detection.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s00429-007-0167-8"
+  }
+ }
+]

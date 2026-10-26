@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "reward-punishment",
+   "target": "dt-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Neurosynth decode of the region's held evidence ranks 'valence' (rank 62, a=0.0032) among its top terms: studies manipulating affective valence \u2014 the reward-vs-punishment axis \u2014 co-activate the right dentate.",
+   "evidence": {
+    "kind": "profile",
+    "term": "valence"
+   }
+  },
+  "reasons": [
+   "profile term 'valence' not in the decoded profile (assoc 0.0032 < 0.004)"
+  ]
+ }
+]

@@ -1,0 +1,106 @@
+[
+ {
+  "instrument": "reward-prediction",
+  "target": "mtg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Risky-gamble fMRI (binary choices over monetary outcomes with explicit probabilities): the bilateral middle temporal gyrus was activated during the reward-anticipation phase with increasing reward prediction (RP > 0), alongside vmPFC and left precuneus — the paper's reward-domain result.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/eneuro.0189-16.2016"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "mtg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Delivering binary risky-gamble choices (decision under risk), this fMRI showed the bilateral middle temporal gyrus among task-activated regions during the gamble phases (reward-anticipation phase, RP > 0) — engagement under affective decision-making.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/eneuro.0189-16.2016"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "mtg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Affective Stroop fMRI (positive/neutral/negative images under varying cognitive load): left middle temporal gyrus was among regions showing a diagnosis-by-condition-by-emotion BOLD interaction and appears in the study's activation tables (Middle temporal gyrus, Left).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2015.10.005"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "mtg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "fMRI of basic facial-expression identification: the middle temporal gyrus was activated by both visual and haptic expression recognition versus shoes in the sighted, and haptic identification activated inferior frontal and middle temporal gyri in the early blind.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2013.00007"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "mtg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Region's decoded profile carries task-evoking auditory terms — 'auditory' (assoc 0.013), 'sounds' (0.005), 'hearing' (0.004) — marking engagement by delivered sound streams; an auditory oddball delivers exactly this deviance-bearing stimulus class to temporal cortex.",
+  "evidence": {
+   "kind": "profile",
+   "term": "auditory"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "mtg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Event-related fMRI of risky decisions and their consequences — cautious vs risky choices gaining 5 cents or losing 10 cents, wins and losses analyzed separately — lists middle temporal gyrus BA 21 among the numbered whole-brain BOLD regions in its decision/wins/losses figures.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0012835"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "mtg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Whole-brain searchlight MVPA: cortical areas mostly located along the middle temporal gyrus supported identity cross-classification — vocal identity decodable from face responses and vice versa — assessing the region's person-identity coding during face and voice runs.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/srep37494"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "mtg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "fMRI while low-back-pain subjects viewed a picture triggering visualization of the painful event: left middle temporal gyrus (Lt, -60, -35, -5, area 21) appeared among activated pain-affect regions alongside insula, SMA, thalamus and posterior cingulate.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0026681"
+  }
+ }
+]

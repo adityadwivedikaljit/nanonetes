@@ -1,0 +1,72 @@
+[
+  {
+    "instrument": "reward-prediction",
+    "target": "mb-mes-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Monetary instrumental-learning fMRI: healthy VTA encodes reward prediction error signals passed to striatum; unmedicated MDD showed blunted striatal RPE and reduced VTA-striatal connectivity to feedback.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/s41386-018-0032-x"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "mb-mes-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Optogenetically identified lateral VTA dopamine neurons in mice: aversive events inhibited most cells in low reward contexts; odor cues predicting reward and punishment drove integrated value-prediction-error responses.",
+    "evidence": {"kind": "on-disk", "doi": "10.7554/eLife.17328"}
+  },
+  {
+    "instrument": "oddball",
+    "target": "mb-mes-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Human fMRI: bilateral substantia nigra shows normal reactivity to stimulus novelty (novel vs familiar scenes and faces), attenuated under experimental inflammation — novelty deviance drives midbrain BOLD.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/npp.2014.222"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "mb-mes-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional-conflict fMRI (incongruent face/word pairs): conflict after incongruence activated temporomesial cortex and brainstem, the most robust cluster locating to the upper pons and midbrain area ('Midbrain, pons' in tables).",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0005537"}
+  },
+  {
+    "instrument": "igt",
+    "target": "mb-mes-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Risky-decision fMRI (cautious vs gain-5c/lose-10c choices): controls robustly activated an explicitly labeled Midbrain (SN/VTA) ROI (t up to 12.6); antisocial-substance-disorder boys hypoactivated during decisions.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0012835"}
+  },
+  {
+    "instrument": "nback",
+    "target": "mb-mes-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "n-back working-memory performance indexes dopaminergically modulated maintenance; decoded profile holds dopaminergic (0.0051, rank 14) and learning (0.0050, rank 15) among this region's association terms.",
+    "evidence": {"kind": "profile", "term": "dopaminergic"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "mb-mes-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Two-hour divided-attention fatigue paradigm (RT and accuracy analyzed): significant fatigue-induced midbrain deactivation (Pre>Post), larger under high attentional load — sustained task effort suppresses midbrain BOLD.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0056606"}
+  }
+]

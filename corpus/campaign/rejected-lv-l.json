@@ -1,0 +1,92 @@
+[
+ {
+  "row": {
+   "instrument": "flanker",
+   "target": "lv-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "This region's decoded study-profile holds interference (rank 73, assoc 0.0019) with competing/competition terms \u2014 the flanking-distractor conflict the flanker task measures, per the master.json decoded association for lv-l.",
+   "evidence": {
+    "kind": "profile",
+    "term": "interference"
+   }
+  },
+  "reasons": [
+   "profile term 'interference' not in the decoded profile (assoc 0.0019 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "taskswitching",
+   "target": "lv-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile holds shifting (rank 67, 0.0020) and switching (rank 122, 0.0013) as task-evoking associations of this region's study corpus; the task-switching paradigm probes the set-shifting cost those decoded terms name.",
+   "evidence": {
+    "kind": "profile",
+    "term": "shifting"
+   }
+  },
+  "reasons": [
+   "profile term 'shifting' not in the decoded profile (assoc 0.0020 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "igt",
+   "target": "lv-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile holds learning (rank 12, 0.0048), feedback (0.0021) and monetary (0.0020) \u2014 outcome-driven learning terms in this region's decoded evidence; the Iowa Gambling Task measures affective decision-making learned from monetary feedback.",
+   "evidence": {
+    "kind": "profile",
+    "term": "feedback"
+   }
+  },
+  "reasons": [
+   "profile term 'feedback' not in the decoded profile (assoc 0.0021 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "simple-rt",
+   "target": "lv-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile holds movement (rank 32, 0.0029), tapping (0.0027) and reaction time (0.0012) \u2014 paced simple motor-response terms; simple-RT probes arousal and response speed, the most basic evoked response the profile names.",
+   "evidence": {
+    "kind": "profile",
+    "term": "tapping"
+   }
+  },
+  "reasons": [
+   "profile term 'tapping' not in the decoded profile (assoc 0.0027 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "choice-rt",
+   "target": "lv-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile holds selection (rank 118, 0.0014) with reaction time (0.0012) \u2014 response-selection terms in this region's task-evoking decoded evidence; choice-RT isolates the decision-under-choice step those terms describe.",
+   "evidence": {
+    "kind": "profile",
+    "term": "selection"
+   }
+  },
+  "reasons": [
+   "profile term 'selection' not in the decoded profile (assoc 0.0014 < 0.004)"
+  ]
+ }
+]

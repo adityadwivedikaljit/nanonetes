@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "fx-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "CRPS chronic-pain DTI found altered diffusivity in the fornix column and body among the affected tracts; fx-m's own decoded profile is pain-led (pain, nociceptive, painful, placebo), fitting the tract as a secondary structural marker of nociceptive/affective pain state.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.647"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "fx-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In an fMRI gambling task, unexpected monetary gains and losses engaged a shared fronto-striatal-limbic network with a tabulated activation peak in the fornix, and amygdala connectivity rose after losses; the profile holds losses, feedback, valence, aversive.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/neuro.09.019.2008"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "fx-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "In frontotemporal dementia, impaired canonical emotion identification - the closest on-disk analogue of the facial-emotion construct - correlated with altered fornix diffusivity; the authors call the fornix a core limbic tract linking affective-autonomic to evaluative cortex.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2015.06.005"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "fx-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Reward anticipation before an effortful cognitive task engaged ACC and striatal BOLD; fx-m's profile carries anticipation, reward anticipation, incentive-delay and monetary terms alongside caudate/striatum vocabulary, placing it in the circuit such anticipation probes.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0091008"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "fx-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "fx-m's decoded profile carries sleep (rank 5, association 0.0047) as its strongest state-level term above threshold, with arousal itself just below the gate bar (rank 13, 0.0037); simple response-time tasks index fluctuating arousal along this state axis behaviorally - a secondary, profile-level ground.",
+  "evidence": {
+   "kind": "profile",
+   "term": "sleep"
+  }
+ }
+]

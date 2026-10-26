@@ -1,0 +1,52 @@
+[
+  {
+    "instrument": "taskswitching",
+    "target": "ba9-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Inhibitory 1 Hz off-line rTMS over left dorsal PFC before a set-shifting paradigm reduced task-related connectivity of the left PFC (to left postcentral gyrus and posterior insula) and reduced left temporal task activity vs sham.",
+    "evidence": {"kind": "on-disk", "doi": "10.1186/s12868-015-0181-3"}
+  },
+  {
+    "instrument": "cpt",
+    "target": "ba9-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "During a parametric sustained-attention/vigilance task, ADHD boys showed progressively more deactivation in left DLPFC with increasing delay (P<0.0001 vs controls), where control boys showed load-increasing activation.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/mp.2011.185"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "ba9-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In an intrinsic-alertness paradigm, left DLPFC (with left IPL) showed no anticipatory BOLD rise; its activity continued to decrease throughout the 16-s fixation baseline, unlike right-hemisphere alertness areas.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0025453"}
+  },
+  {
+    "instrument": "flanker",
+    "target": "ba9-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward anticipation masked conflict-evoked activation: middle frontal gyrus activity decreased bilaterally when incongruent flanker targets were preceded by reward cues in a combined reward-conflict fMRI task.",
+    "evidence": {"kind": "on-disk", "doi": "10.1002/brb3.80"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "ba9-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In late-life GAD during the emotional Stroop, the left DLPFC ROI (peak: left inferior frontal gyrus, BA45/46; -58,18,24) showed decreased BOLD for negative vs neutral words.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/tp.2011.46"}
+  }
+]

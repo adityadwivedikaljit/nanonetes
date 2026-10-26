@@ -1,0 +1,74 @@
+[
+ {
+  "row": {
+   "instrument": "emotional-stroop",
+   "target": "itg-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Alcohol-cue craving fMRI with real-time neurofeedback in AUD: inferior temporal gyrus was among the craving-related regions (with ACC, insula, medial frontal gyrus) whose activity fell significantly as patients learned down-regulation; the region's own profile carries craving (0.0058, rank 7).",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1371/journal.pone.0133034"
+   }
+  },
+  "reasons": [
+   "doi 10.1371/journal.pone.0133034 has no paper on disk in InferiorTemporalGyrusLeft/papers"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "reward-prediction",
+   "target": "itg-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Slot-machine fMRI: receipt of unexpected reward engaged inferior temporal gyrus alongside orbitofrontal cortex and ventral striatum in healthy participants - reward-expectation-violation content drives itg-l (activation reduced in both patient groups).",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1038/npp.2015.370"
+   }
+  },
+  "reasons": [
+   "doi 10.1038/npp.2015.370 has no paper on disk in InferiorTemporalGyrusLeft/papers"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "reward-prediction",
+   "target": "itg-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Group readout of the slot-machine fMRI (24 depression, 21 schizophrenia, 21 controls): BOTH patient groups showed reduced inferior temporal gyrus activation during unexpected reward receipt vs controls - patient-control discrimination via itg-l reward response.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1038/npp.2015.370"
+   }
+  },
+  "reasons": [
+   "doi 10.1038/npp.2015.370 has no paper on disk in InferiorTemporalGyrusLeft/papers"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "emotional-stroop",
+   "target": "itg-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Regulation readout: AUD patients achieved significant reduction of craving-related activity (inferior temporal gyrus among the regions) by neurofeedback training end while healthy subjects showed no significant reduction - fMRI index of itg-l's emotional/craving-bias regulation capacity.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1371/journal.pone.0133034"
+   }
+  },
+  "reasons": [
+   "doi 10.1371/journal.pone.0133034 has no paper on disk in InferiorTemporalGyrusLeft/papers"
+  ]
+ }
+]

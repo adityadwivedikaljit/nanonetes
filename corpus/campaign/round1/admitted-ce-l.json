@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "mental-rotation",
+  "target": "ce-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Mental rotation of the hand and motor imagery both drive bilateral premotor/SMA BOLD around the central-sulcus motor bank; the region's own decoded profile holds imagery (0.0059) and motor imagery (0.0032) associations.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s11682-017-9821-9"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "ce-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "ALE meta-analysis of M1 activation in higher cognition finds left Area 4a engaged by working-memory contrasts after contrasts were selected to eliminate button-press effects; ce-l holds motor cortex (0.0057) and m1 (0.0038) terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2016.00298"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "ce-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In a modified Stroop with pain-related vs positive/neutral words, chronic musculoskeletal pain patients showed increased BOLD in primary and secondary somatosensory cortex - the postcentral bank ce-l borders; profile holds somatosensory (0.0057).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/s40359-016-0109-4"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ce-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Nociceptive and somatosensory processing engages primary/secondary somatosensory cortex on the region's postcentral bank; the region's decoded profile holds somatosensory (0.0057) and a small pain association (0.0010).",
+  "evidence": {
+   "kind": "profile",
+   "term": "somatosensory"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "ce-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Response speed indexes the hand-knob motor area within ce-l that executes every speeded response; motor is the region's strongest decoded term (0.0255), with execution (0.0028) also held.",
+  "evidence": {
+   "kind": "profile",
+   "term": "motor"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "ce-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Preparing and executing a choice response recruits the sensorimotor bank around the central sulcus; the region holds sensorimotor (0.0064) and execution (0.0028) decoded associations, with postcentral gyrus co-activating 578 times.",
+  "evidence": {
+   "kind": "profile",
+   "term": "sensorimotor"
+  }
+ }
+]

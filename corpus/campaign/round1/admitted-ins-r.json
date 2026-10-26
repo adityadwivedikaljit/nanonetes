@@ -1,0 +1,93 @@
+[
+ {
+  "instrument": "oddball",
+  "target": "ins-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Co-engaged through the Salience network of record: the instrument's primary members (ins-l, cg-m) are CEO-graded elsewhere in this matrix, and this parcel's decoded profile carries functional connectivity (0.0055) with meta-analytic co-activation ins-l (772) and cg-m (640) \u2014 right-homolog mirror of ins-l's row; no task-specific oddball paper in this folder.",
+  "evidence": {
+   "kind": "profile",
+   "term": "functional connectivity"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "ins-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Watching another person's dynamic facial expressions of pain engaged the functionally localized pain-matrix, anterior insula in particular, most strongly under observer responsibility \u2014 insular feeling-state resonance with the expression; right-homolog mirror of ins-l's row.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2015.03.034"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "ins-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "During aversive conditioning with monetary loss, right anterior insula (peaks 36,19,3 and 40,-1,-4) responded more on cues predicting the potentially aversive outcome than on safe cues \u2014 insular signal for punishment and risk; right-homolog mirror of ins-l's row.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnins.2011.00071"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ins-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Right posterior insula participates in the pain-intensity map: this parcel's own decode leads with pain (0.030) and carries painful (0.0052), noxious (0.0028), nociceptive (0.0016) and posterior insula (0.0040) \u2014 right-homolog mirror of ins-l's highly-credible row, held at secondary here.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pain"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ins-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Co-engaged through the Salience network of record (primary members CEO-graded elsewhere in this matrix); the folder's responsibility-for-pain fMRI study measured anterior-insula pain-matrix responses to observed noxious shock \u2014 right-homolog mirror of ins-l's row.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2015.03.034"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "ins-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Anterior insular distress signal during exclusion \u2014 right-homolog mirror of ins-l's primary cyberball row, held at secondary here; grounded in this parcel's dominant decoded term pain (0.0299), carrying the same interpretation-debated caveat as ins-l's matrix row \u2014 no social-exclusion paper with insular findings in this folder.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pain"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "ins-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Co-engaged through the Salience network of record: the instrument's primary members (ins-l, cg-m) are CEO-graded elsewhere in this matrix, and this parcel's decoded profile carries functional connectivity (0.0055) with top meta-analytic co-activations cl-r (980) and ins-l (772) \u2014 right-homolog mirror of ins-l's row; no task-specific exclusion paper in this folder.",
+  "evidence": {
+   "kind": "profile",
+   "term": "functional connectivity"
+  }
+ }
+]

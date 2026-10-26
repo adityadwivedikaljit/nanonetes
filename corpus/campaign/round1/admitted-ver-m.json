@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "nback",
+  "target": "ver-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Working-memory tasks drive this vermis region: an on-disk simultaneous EEG-fMRI n-back study reports cerebellar BOLD foci during retention (e.g. left -30,-63,-33), and an on-disk verbal WM study observes fronto-parieto-cerebellar activity during encoding and retrieval; profile carries 'working memory' (0.0043).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0010298"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "ver-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Risky-choice tasks engage the cerebellum: an on-disk parametric lottery study (risk x EV encoding) lists cerebellar foci (-49,-84; 12,-61,-47; -27,-58,-44), and an on-disk adolescent risky-decision fMRI finds cerebellar hypoactivity in disordered youths; decoded profile carries 'risky' (0.0037).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2013.05.023"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ver-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Pain is the region's No. 4 decoded term (0.0072): an on-disk adolescent abdominal-pain study ties pain severity to altered resting-state connectivity with left cerebellum, and the region's own study list holds nociceptive leg-withdrawal fMRI with nine in-region peaks plus thermal-pain studies.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0156545"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "ver-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "On-disk systematic review of facial emotion processing in major depression reports patients' orbitofrontal cortex co-activates less with cerebellum (with dorsal ACC and precuneus) than controls; decoded profile carries 'emotion' (0.0028) - facial-emotion fMRI can index this region's affective-network coupling.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/2045-5380-1-10"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ver-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Novelty processing engages this vermis region: an on-disk fMRI study of overlapping neural activity across different forms of novelty (Hawco & Lepage 2014) reports a peak inside the region at (0,-52,-40), midline cerebellar vermis; the region's study list also holds a rare visual target/distractor event-related fMRI, so oddball deviance detection delivers novelty-demanding stimuli to it.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2014.00699"
+  }
+ }
+]

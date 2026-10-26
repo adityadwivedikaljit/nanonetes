@@ -1,0 +1,110 @@
+[
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "cos-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "In a visual deviance-detection sequence (20% deviants among repeating standards, MEG source analysis), the posterior transverse collateral sulcus (pCoS) was an ROI and responded larger when deviance detection concerned lexically correct kanji compounds than pseudo-kanji \u2014 automatic visual deviance processing engages this sulcus.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.3389/fnhum.2022.913945"
+   }
+  },
+  "reasons": [
+   "doi 10.3389/fnhum.2022.913945 has no paper on disk in CollateralSulcusLeft/papers"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "facial-emotion",
+   "target": "cos-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile ground: this sulcus's decoded terms include faces (0.0012), emotion (0.0029) and fear (0.0011) \u2014 task-evoking stimulus-category terms; facial-emotion delivery engages the ventral temporal affective flank already graded for this region in round 1 (fusiform BA37/19 territory claim).",
+   "evidence": {
+    "kind": "profile",
+    "term": "faces"
+   }
+  },
+  "reasons": [
+   "profile term 'faces' not in the decoded profile (assoc 0.0012 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "facial-emotion",
+   "target": "cos-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Emotional-face fMRI readouts index the affective ventral-temporal flank beside this sulcus; profile holds faces (0.0012) and emotional (0.0035). Honest hedge: this sulcus sits scene-side of ventral temporal (scene-selective cortex lines its banks), so this is a secondary territory readout, not a face-patch claim.",
+   "evidence": {
+    "kind": "profile",
+    "term": "faces"
+   }
+  },
+  "reasons": [
+   "profile term 'faces' not in the decoded profile (assoc 0.0012 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "stroop",
+   "target": "cos-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding incongruent-conflict performance suppresses this region's task-negative activity \u2014 its decoded profile holds default (0.0039) and default network (0.0038, rank 34), the deactivation signature of default-mode membership. Secondary deactivation readout for this sulcus.",
+   "evidence": {
+    "kind": "profile",
+    "term": "default network"
+   }
+  },
+  "reasons": [
+   "profile term 'default network' not in the decoded profile (assoc 0.0038 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "flanker",
+   "target": "cos-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: demanding flanking-distractor performance suppresses this default-mode-associated region; the profile holds default network (0.0038) \u2014 the canonical task-negative signature. Same deactivation mechanism as the stroop cell, carried across the demanding-executive family per platform convention.",
+   "evidence": {
+    "kind": "profile",
+    "term": "default network"
+   }
+  },
+  "reasons": [
+   "profile term 'default network' not in the decoded profile (assoc 0.0038 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "taskswitching",
+   "target": "cos-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation: set-shifting cost demands suppress this region's task-negative activity \u2014 profile holds default network (0.0038) and default mode (0.0013), marking membership of the deactivating default system. Secondary readout; no repetition-suppression paradigm for this region exists on disk.",
+   "evidence": {
+    "kind": "profile",
+    "term": "default network"
+   }
+  },
+  "reasons": [
+   "profile term 'default network' not in the decoded profile (assoc 0.0038 < 0.004)"
+  ]
+ }
+]

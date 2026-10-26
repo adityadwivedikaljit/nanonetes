@@ -1,0 +1,15 @@
+[
+  {
+    "instrument": "repetition-priming",
+    "target": "ifgop-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Overt picture-description fMRI: left inferior frontal gyrus showed selective suppression to repetition of sense - repeating the sentence's semantic structure drove a BOLD response decrease (fMRI adaptation), the brief's named repetition-priming inhibitor channel for this cortical region.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fpsyg.2011.00384"
+    }
+  }
+]

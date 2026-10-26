@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "reward-punishment",
+  "target": "ba25-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Gambling-task fMRI of unexpected monetary gains vs losses engaged a fronto-striatal-limbic network (main peaks bilateral ventral striatum); loss-related interregional interactions peaked at bilateral subgenual ACC/OFC (L -12,44,-8 z7.85; R 12,40,-8 z7.62), matching the parcel's top decoded term reward (0.020).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/neuro.09.019.2008"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "ba25-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Affective decision-making under risk probed by fMRI 'risky gains' task (cash out vs double-or-nothing gamble): group-by-decision interaction reported a subgenual ACC (BA 25) R cluster (peak 2,6,-8); stimulant-at-risk users showed lower sgACC recruitment during risky decisions, sgACC framed as hedonic/motivational decision evaluation.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0127010"
+  }
+ }
+]

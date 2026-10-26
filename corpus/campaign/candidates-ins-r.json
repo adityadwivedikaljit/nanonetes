@@ -1,0 +1,54 @@
+[
+    {
+        "instrument": "facial-emotion",
+        "target": "ins-r",
+        "role": "stimulator",
+        "tier": "secondary",
+        "credibility": "standard-scientific",
+        "via": "delivery",
+        "observedEffect": "Task-fMRI empathy-for-pain: dynamic facial expressions of pain activated the observer's functionally localized pain-matrix, the anterior insula in particular, most strongly when the participant alone was responsible for the confederate's shock, weaker at shared/no responsibility.",
+        "evidence": {
+            "kind": "on-disk",
+            "doi": "10.1016/j.neuroimage.2015.03.034"
+        }
+    },
+    {
+        "instrument": "igt",
+        "target": "ins-r",
+        "role": "stimulator",
+        "tier": "secondary",
+        "credibility": "standard-scientific",
+        "via": "delivery",
+        "observedEffect": "igt-construct task-fMRI (affective decision under risk): in a cautious-1\u00a2 vs risky-5\u00a2/lose-10\u00a2 game with rising loss odds, community-control boys robustly activated insula among OFC/ACC/basal ganglia during decision trials; antisocial-substance-disorder boys were hypoactive there.",
+        "evidence": {
+            "kind": "on-disk",
+            "doi": "10.1371/journal.pone.0012835"
+        }
+    },
+    {
+        "instrument": "nback",
+        "target": "ins-r",
+        "role": "stimulator",
+        "tier": "secondary",
+        "credibility": "standard-scientific",
+        "via": "delivery",
+        "observedEffect": "Child n-back WM imaging (MEG, 1-back vs 2-back): WM load engaged the insulae \u2014 TD > ASD at 1-back, ASD showing less left-insula activity at 2-back yet ASD > TD bilateral insula windows in the tables \u2014 laterality mixes across loads, so the right-homolog caveat rides this row.",
+        "evidence": {
+            "kind": "on-disk",
+            "doi": "10.1038/tp.2015.107"
+        }
+    },
+    {
+        "instrument": "nback",
+        "target": "ins-r",
+        "role": "inhibitor",
+        "tier": "secondary",
+        "credibility": "standard-scientific",
+        "via": "delivery",
+        "observedEffect": "Canonical task-induced deactivation: in an n-back fMRI study, BOLD was less in the 2-back than the 0-back condition within a deactivation network that explicitly included the insula, alongside temporal poles, hippocampus, ventral mPFC, PCC and sensorimotor cortex.",
+        "evidence": {
+            "kind": "on-disk",
+            "doi": "10.1371/journal.pone.0037808"
+        }
+    }
+]

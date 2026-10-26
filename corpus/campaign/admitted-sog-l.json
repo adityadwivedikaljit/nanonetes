@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "reward-prediction",
+  "target": "sog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Repeated scene cue pictures in a monetary incentive delay task produced significant BOLD repetition suppression at left superior occipital gyrus BA 19 (\u221233,\u221282,28; T=8.47, whole-brain FWE-corrected) \u2014 matching the region's own MNI (\u221228,\u221278,26).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00144"
+  }
+ }
+]

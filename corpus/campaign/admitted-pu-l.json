@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "pu-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "On disk: bilateral putamen listed among regions overlapping the participants' functionally localized pain-matrix (Table 2: ACC, right AI, bilateral putamen, amygdala, IFG, SMA; L putamen Z=5.55), responding to observed pain with responsibility-dependent modulation; profile term pain rank 11 (0.007).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2015.03.034"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "pu-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Profile of record is motor-execution dominant: motor 0.023 (rank 1), movements 0.009 (rank 5), hand 0.005, pd 0.005, execution 0.004 (rank 22) - response-speed measures read out this region's engagement of motor-execution circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "motor"
+  }
+ }
+]

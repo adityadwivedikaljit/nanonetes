@@ -1,0 +1,42 @@
+[
+  {
+    "instrument": "oddball",
+    "target": "ic-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-only ground: stimuli (0.0041), responses (0.0059) and modulation (0.0046) decode beside brainstem (0.0122) and midbrain (0.0109) terms — stimulus-driven response structure in the auditory midbrain that the oddball's rare-deviant stream engages; oddball decodes at 0.0013, and the region's stimulus-specific-adaptation papers sit on disk under oa- filenames the gate does not resolve.",
+    "evidence": {"kind": "profile", "term": "stimuli"}
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "ic-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Pain is the region's strongest decoded association (0.026), with amygdala (0.009) and periaqueductal (0.007) terms beside it — the right inferior colliculus sits within midbrain nociceptive-defensive circuitry that delivered noxious stimuli engage.",
+    "evidence": {"kind": "profile", "term": "pain"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "ic-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-only ground: reward (0.006) and dopaminergic (0.004) decode for this region — reward and punishment outcomes that drive midbrain dopamine would modulate this auditory station; the folder's dopaminergic-input evidence is filed under oa- filenames the gate does not resolve.",
+    "evidence": {"kind": "profile", "term": "reward"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "ic-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Profile-only ground: responses (0.0059), threat (0.0067) and fear (0.0051) decode for this region — a defensive sound-driven midbrain relay whose behavioral output speed the simple reaction-time probe reads; the folder's corticofugal sound-driven-defense evidence is filed under oa- filenames the gate does not resolve.",
+    "evidence": {"kind": "profile", "term": "responses"}
+  }
+]

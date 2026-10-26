@@ -1,0 +1,62 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "pons-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile's dominant term is pain (0.038) with periaqueductal (0.006), nociceptive (0.003) and intensity (0.005) following; the on-disk migraine paper maps periaqueductal gray descending pain-modulation circuitry of the kind noxious stimulation recruits at this brainstem node.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/srep20298"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "pons-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile carries reward (0.006) with aversive, unpleasant and error terms, and the region co-activates with midbrain SN/VTA (355 co-activations); the on-disk ultimatum-game paper ties norm-violation value and error signals to this midbrain-brainstem valuation circuit.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/scan/nsx097"}
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "pons-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Empathy (0.006) and facial (0.0036) terms head the region's affective-face cluster, with empathic and sad nearby; the on-disk mimicry paper shows dynamic facial expressions driving reward and trait-empathy circuitry in this same literature.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuropsychologia.2017.08.018"}
+  },
+  {
+    "instrument": "gonogo",
+    "target": "pons-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile holds inhibition (0.0043) beside response (0.0046) and error (0.004) — cancelling a prepotent response and registering the errors it produces is engagement this region's own held evidence records.",
+    "evidence": {"kind": "profile", "term": "inhibition"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "pons-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Profile holds heart rate (0.005), autonomic (0.004), arousal (0.004) and speed (0.0025) — the autonomic-arousal tone a brainstem node sets; simple reaction time reads that arousal and speed out behaviorally.",
+    "evidence": {"kind": "profile", "term": "heart rate"}
+  },
+  {
+    "instrument": "oddball",
+    "target": "pons-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile holds arousal (0.004) among its autonomic cluster beside heart rate (0.0047) — the orienting tone a brainstem node sets; rare-deviant detection in an oddball probes exactly this engagement.",
+    "evidence": {"kind": "profile", "term": "arousal"}
+  }
+]

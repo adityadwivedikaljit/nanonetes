@@ -1,0 +1,42 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "cis-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Noxious heat and laser stimuli delivered in fMRI studies engage this insular region: noxious laser pain drove left and right anterior insula activity that rose further under negative emotional pictures, and heat-pain needling paradigms list the insular cortex among pain-related supraspinal regions; the profile's top decoded term is pain (association 0.021).",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2013.00552"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "cis-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During a probabilistic reward/punishment learning task under fMRI, induced inflammation biased behavior toward punishment sensitivity and shifted prediction-error coding within ventral striatum and anterior insula; this region thus carries punishment-vs-reward value signals alongside the striatal terms the profile holds (reward, striatum, putamen).",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.biopsych.2015.07.018"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "cis-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "When visual-search targets appeared at context-predicted locations, activation rose in left posterior putamen and adjacent left posterior insula, interpreted as an intrinsic prediction-error-like signal — direct grounding for reward anticipation/prediction error in this region, matching profile terms reward, putamen, striatum.",
+    "evidence": {"kind": "on-disk", "doi": "10.2174/1874440001610010126"}
+  },
+  {
+    "instrument": "cyberball",
+    "target": "cis-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "A Cyberball social-exclusion fMRI study in social anxiety disorder is held in this region's folder: patients reported stronger exclusion feelings, and re-inclusion-phase left inferior frontal gyrus activity tracked self-reported exclusion; folder membership records exclusion-related peaks for this region.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/s41598-017-00310-9"}
+  }
+]

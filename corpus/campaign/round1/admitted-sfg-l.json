@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "nback",
+  "target": "sfg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Intrinsic fMRI in children and adolescents ties left superior frontal gyrus activity (degree centrality and fALFF) to verbal working-memory capacity: a significant digit-span-by-age interaction, marking SFG as a developmental WM-capacity readout.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.dcn.2015.07.007"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "sfg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Stop-signal fMRI: controls preactivate left superior frontal gyrus (-19, 64, 19; Z=12.99) during prospective inhibition (withholding a response pending the stop signal), whereas ADHD adolescents deactivate left SFG (BA 8) across inhibition phases.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.244"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "sfg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Vicarious-pain fMRI: watching a confederate receive a noxious shock engages left superior frontal gyrus (-12, 42, 46; -14, 32, 56) within the functionally localized pain matrix, strongest when the observer bears full responsibility for the pain.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2015.03.034"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "sfg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Emotional Faces Shifting Attention Task fMRI: a group-by-emotion interaction appears in superior frontal gyrus (-18, 32, 54) as generalized-social-anxiety and control participants direct attention toward angry, fearful and happy faces.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/2045-5380-3-7"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "sfg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The region's Neurosynth decode ranks 'reward' 5th of 250 terms (association 0.0069), with 'feedback' (0.0044) and 'outcome' (0.0030) also present - value-updating vocabulary matching reward-anticipation and prediction-error probes.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "sfg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Decode ranks 'self' 2nd (0.010) - the region's second-strongest association - with 'social' (0.0042) and 'tom' (0.0032) nearby; social-exclusion paradigms probe exactly this self-relevant social processing.",
+  "evidence": {
+   "kind": "profile",
+   "term": "self"
+  }
+ }
+]

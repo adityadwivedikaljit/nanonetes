@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "stopsignal",
+   "target": "ce-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Successful cancellation transiently suppresses the initiated motor program at the hand-knob M1 ce-l contains: corticomotor suppression during stopping is the canonical paradigm-driven suppression of this structure; the profile anchors m1 (0.0038) and motor (0.0255).",
+   "evidence": {
+    "kind": "profile",
+    "term": "m1"
+   }
+  },
+  "reasons": [
+   "profile term 'm1' not in the decoded profile (assoc 0.0038 < 0.004)"
+  ]
+ }
+]

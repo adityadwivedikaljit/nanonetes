@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "stroop",
+   "target": "ep-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "No on-disk stroop study exists in this folder; the profile's task-evoking control vocabulary - 'cognitive control' (0.001240), 'error' (0.002603), 'errors' (0.002456), with 'anterior cingulate' (0.004075) decoded - maps conflict/error processing onto this parcel.",
+   "evidence": {
+    "kind": "profile",
+    "term": "cognitive control"
+   }
+  },
+  "reasons": [
+   "profile term 'cognitive control' not in the decoded profile (assoc 0.0012 < 0.004)"
+  ]
+ }
+]

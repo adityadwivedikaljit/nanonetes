@@ -1,0 +1,128 @@
+[
+ {
+  "row": {
+   "instrument": "ravens",
+   "target": "pos-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Decoded profile terms reasoning (0.0032, rank 25), intelligence (0.0013) and frontoparietal (0.0027) mark effortful reasoning engagement at this parieto-occipital node; fluid-reasoning demand is task-evoking here per the region's own profile.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reasoning"
+   }
+  },
+  "reasons": [
+   "profile term 'reasoning' not in the decoded profile (assoc 0.0032 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "taskswitching",
+   "target": "pos-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Decoded profile carries switching (0.0013), set (0.0018), instruction (0.0016) and goal (0.0016) terms; set-shifting demand is task-evoking at this frontoparietal-connected node per the region's own profile.",
+   "evidence": {
+    "kind": "profile",
+    "term": "switching"
+   }
+  },
+  "reasons": [
+   "profile term 'switching' not in the decoded profile (assoc 0.0013 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "pos-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile terms novel (0.0014), salience (0.0012) and transient (0.0022) indicate responses to salient, novel visual events at this visual-association node; deviance detection is task-evoking here per the region's own profile.",
+   "evidence": {
+    "kind": "profile",
+    "term": "novel"
+   }
+  },
+  "reasons": [
+   "profile term 'novel' not in the decoded profile (assoc 0.0014 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "flanker",
+   "target": "pos-m",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile carries deactivation (0.0014) and deactivated (0.0011) terms on top of default/dmn membership; effortful conflict monitoring suppresses default-mode cortex, including this node, under flanker task load.",
+   "evidence": {
+    "kind": "profile",
+    "term": "deactivation"
+   }
+  },
+  "reasons": [
+   "profile term 'deactivation' not in the decoded profile (assoc 0.0014 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "simon",
+   "target": "pos-m",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile dmn (0.0034) and default mode (0.0033) mark default-mode membership; goal-directed spatial-compatibility resolution suppresses DMN activity relative to resting baseline, including at this cortical node.",
+   "evidence": {
+    "kind": "profile",
+    "term": "dmn"
+   }
+  },
+  "reasons": [
+   "profile term 'dmn' not in the decoded profile (assoc 0.0034 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "emotional-stroop",
+   "target": "pos-m",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile default mode (0.0033) and resting state (0.0032) terms ground default-mode membership; attentional control over emotional content is effortful and induces task-positive deactivation of this member node.",
+   "evidence": {
+    "kind": "profile",
+    "term": "default mode"
+   }
+  },
+  "reasons": [
+   "profile term 'default mode' not in the decoded profile (assoc 0.0033 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "choice-rt",
+   "target": "pos-m",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile resting state (0.0032) and default network (0.0011) terms ground baseline default-mode engagement; a decision-loaded choice-RT block suppresses default-mode activity relative to rest at this cortical node.",
+   "evidence": {
+    "kind": "profile",
+    "term": "resting state"
+   }
+  },
+  "reasons": [
+   "profile term 'resting state' not in the decoded profile (assoc 0.0032 < 0.004)"
+  ]
+ }
+]

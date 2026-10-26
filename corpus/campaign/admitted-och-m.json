@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "face-identity",
+  "target": "och-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "'Pictures' (rank 14) is the region's strongest visual-delivery term: face-identity trials present face images whose light crosses the chiasm, consistent with the held picture-viewing evidence.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pictures"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "och-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Profile term 'social' (rank 12) marks this region's held social-task evidence: cyberball is delivered as on-screen visual play whose display frames cross the retino-chiasmal relay throughout exclusion and inclusion blocks.",
+  "evidence": {
+   "kind": "profile",
+   "term": "social"
+  }
+ }
+]

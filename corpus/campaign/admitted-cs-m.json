@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "reward-prediction",
+  "target": "cs-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "During food-product valuation (WTP bidding) fMRI, right calcarine gyrus BOLD was parametrically modulated by willingness-to-pay (cluster 2312, t=6.20, peak 15,-82,10; label-increment effect L calcarine t=3.88) - the region's response indexes the subjective value of anticipated food reward.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnbeh.2015.00247"
+  }
+ }
+]

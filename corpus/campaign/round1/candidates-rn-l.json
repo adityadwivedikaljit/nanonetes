@@ -1,0 +1,52 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "rn-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Ongoing post-surgical pain raises regional cerebral blood flow through the midbrain tegmentum, with the red nucleus named inside the pCASL cluster alongside substantia nigra, VTA and PAG, reproducible across within-subject repeat scans. The region's decoded profile carries pain (0.0129).",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0017096"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "rn-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile-led ground, stated as such: the region's decoded association ranks reward first (0.017) with anticipation (0.0063), rewards (0.0050), striatal (0.0045) and monetary (0.0041) — a reward-anticipation signature over this midbrain neighborhood; the evidence is the region's decoded profile rather than a single on-disk task paper.",
+    "evidence": {"kind": "profile", "term": "reward"}
+  },
+  {
+    "instrument": "igt",
+    "target": "rn-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During the decision phase of a probabilistic beads task (25 healthy subjects), FWE-corrected whole-brain fMRI detected brainstem activity labeled left red nucleus (Tmax 11.11, -6 -22 -5) and right red nucleus (Tmax 6.72); midbrain activity accompanied probabilistic decision-making under risk.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0058536"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "rn-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The region's decoded profile pairs its top term 'reward' (0.017) with 'fear' (0.006), indicating the literature reporting this nucleus spans both reward and punishment valuation.",
+    "evidence": {"kind": "profile", "term": "fear"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "rn-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The region's decoded Neurosynth profile lists 'responses' among its decoded terms (association 0.0053, rank 11 of 250), placing red-nucleus engagement in motor-response space probed by simple reaction-time tasks.",
+    "evidence": {"kind": "profile", "term": "responses"}
+  }
+]

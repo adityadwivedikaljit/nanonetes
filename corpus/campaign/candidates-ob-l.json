@@ -1,0 +1,62 @@
+[
+  {
+    "instrument": "taskswitching",
+    "target": "ob-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk reversal-learning fMRI: flexibly adapting stimulus-response associations to changed reward contingencies engages left orbitofrontal cortex, with reduced lOFC engagement predicting perseverative errors — the parcel's own flexibility/monitoring ground.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnbeh.2015.00172"}
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "ob-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile of this left olfactory-tract/medial-orbitofrontal parcel carries task-evoking face- and emotion-terms ('faces' rank 124, 'emotional' rank 5, 'disgust' rank 47, 'fear' rank 41): emotional face engagement of orbitofrontal territory.",
+    "evidence": {"kind": "profile", "term": "faces"}
+  },
+  {
+    "instrument": "choice-rt",
+    "target": "ob-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'choices' 23rd (0.0057) with 'decision' (34), 'risk' (25), 'values' (114), 'outcome' (103): choice-decision demands are the parcel's own held activation literature at medial orbitofrontal territory.",
+    "evidence": {"kind": "profile", "term": "choices"}
+  },
+  {
+    "instrument": "stopsignal",
+    "target": "ob-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'impulsivity' 11th (0.0079) with 'addiction' (116) and 'craving' (86): response-cancellation demands engage this medial orbitofrontal parcel in its own impulsivity-linked inhibition literature.",
+    "evidence": {"kind": "profile", "term": "impulsivity"}
+  },
+  {
+    "instrument": "oddball",
+    "target": "ob-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Canonical suppression: repeated standards attenuate olfactory-bulb responses (adaptation/repetition suppression); the parcel's decoded profile itself carries 'repetition' (rank 44, 0.0044) from repetition-priming fMRI studies with in-region peaks.",
+    "evidence": {"kind": "profile", "term": "repetition"}
+  },
+  {
+    "instrument": "nback",
+    "target": "ob-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: the parcel's profile is saturated with default-mode resting-state vocabulary ('resting' rank 33, 'resting state' rank 39, 'default mode' rank 247); demanding working memory canonically deactivates this vmPFC-type medial orbitofrontal territory.",
+    "evidence": {"kind": "profile", "term": "default mode"}
+  }
+]

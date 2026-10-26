@@ -1,0 +1,62 @@
+[
+  {
+    "instrument": "reward-prediction",
+    "target": "och-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "On-disk monetary incentive delay fMRI in pathological gambling: ventromedial caudate activation during anticipation of gain and loss fell below controls, and anterior insula response during loss anticipation tracked South Oaks Gambling Screen severity. The region's own profile lists reward as its top term (0.025).",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0045938"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "och-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "On-disk reversal-learning fMRI: medial orbitofrontal activity correlated with the positive affect of feedback while lateral OFC carried the implementation of contingency reversal - reward-versus-punishment outcome processing. The profile independently carries punishment (0.005) and ofc (0.008).",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2011.10.072"}
+  },
+  {
+    "instrument": "igt",
+    "target": "och-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "On-disk adolescent risk fMRI: 81 youths repeatedly chose a cautious response earning 1 cent or a risky one winning 5 or losing 10 cents; substance- and conduct-problem youths showed extensive neural hypoactivity, with striatum and medial prefrontal cortex engaged before cautious choices. Profile terms: risk 0.008, adolescents 0.007.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0132322"}
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "och-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "On-disk pharmacological fMRI: healthy men's amygdala hemodynamic response to masked sad faces rose under both steroid-receptor antagonists while the masked happy-face response fell - implicit facial-emotion processing biased toward negative valence. Profile: amygdala 0.017, emotional 0.011.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/ijnp/pyw036"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "och-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "On-disk fMRI of emotional complexity: valenced animations conveyed emotion by motion alone, and attending to social rather than spatial aspects amplified the emotion effect in regions coding emotion from facial and bodily cues - attention-to-emotional-content modulation. Profile: emotional 0.011, emotion 0.007.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/scan/nsq021"}
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "och-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile-only ground: the region's decoded Neurosynth association ranks pain 11th of 250 terms (0.008), so activation at this location covaries with nociceptive and affective pain study content. No pain paper XML sits in the folder to cite on-disk, so this row rests on the profile term alone.",
+    "evidence": {"kind": "profile", "term": "pain"}
+  }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "stroop",
+   "target": "rn-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile-led ground, stated as such: conflict is a decoded term of the region's association profile (rank 35, 0.0032), the evoking term of incongruent-conflict tasks, framing red-nucleus engagement under the selective-attention conflict the Stroop delivers.",
+   "evidence": {
+    "kind": "profile",
+    "term": "conflict"
+   }
+  },
+  "reasons": [
+   "profile term 'conflict' not in the decoded profile (assoc 0.0032 < 0.004)"
+  ]
+ }
+]

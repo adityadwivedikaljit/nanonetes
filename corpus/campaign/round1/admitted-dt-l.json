@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "igt",
+  "target": "dt-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The folder holds an fMRI study in which 81 adolescents repeatedly chose a cautious response earning 1 cent or a risky one winning 5 or losing 10 cents; clinically problem-burdened youths showed broad neural hypoactivity during deliberation and the study registers 2 activation peaks in this region (master study list). The decoded profile carries risky (0.0047) and choice (0.0034).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0132322"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "dt-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The folder holds an fMRI task presenting two simultaneous lotteries; encoding of expected value in medial prefrontal and parietal cortex depended on whether choices were over gains or losses, and the study registers 1 peak in this region (master study list). The decoded profile carries risky (0.0047) and choice (0.0034).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2013.05.023"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "dt-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "N-back fMRI in preadolescent children found that a single session of moderate aerobic exercise improved N-back performance and increased bilateral cerebellar activation together with parietal cortex and left hippocampus. The decoded profile carries wm (0.0063, rank 10) and manipulation (0.0039) \u2014 the dentate's working-memory neighborhood.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2016.01804"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "dt-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The folder holds an affective-Stroop fMRI study (congruent and incongruent trials under cognitive load while viewing emotional images): ADHD youth under-recruited dorsomedial frontal cortex as demands rose, and the study registers 1 activation peak in this region (master study list). The decoded profile carries task (0.0051) and divided (0.0019).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2015.10.005"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "dt-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Source-imaged laser-evoked potentials: noxious laser stimuli paired with negative emotional pictures were rated most painful, with cerebellar activation present before and during the first 100 ms of nociceptive processing. The decoded profile carries somatosensory (0.0057), tactile (0.0057) and pain (0.0039).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2013.00552"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "dt-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Dual-task fMRI across 70 days of head-down bed rest (bimanual tapping, single vs dual): the pre-to-post change in dual-task cost of reaction time correlated with the change in dual-task activation cost in cerebellar as well as cerebral regions, and the study registers 2 peaks in this region. The decoded profile carries dual (0.0063, rank 9) and simultaneously (0.0040).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnsys.2016.00071"
+  }
+ }
+]

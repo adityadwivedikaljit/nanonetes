@@ -1,0 +1,41 @@
+[
+ {
+  "instrument": "reward-prediction",
+  "target": "pos-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "On-disk task-fMRI (wheel-of-fortune reward game): outcome-phase BOLD in precuneus and lingual gyrus scaled with individual incentive value; anticipation engaged premotor, insular, orbitofrontal and midbrain sites.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/1744-9081-4-55"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "pos-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Profile term tom (0.0041, rank 12) with mentalizing (0.0012), mental (0.0032) and person (0.0026) marks social-cognitive engagement at this precuneus-adjacent node; social-interaction paradigms recruit it per the region's own profile.",
+  "evidence": {
+   "kind": "profile",
+   "term": "tom"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "pos-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Region is a default-mode member (profile: default 0.0042, dmn 0.0034, precuneus 0.0036); sustained selective-attention control in Stroop induces canonical task-positive DMN deactivation at this precuneus-adjacent node.",
+  "evidence": {
+   "kind": "profile",
+   "term": "default"
+  }
+ }
+]

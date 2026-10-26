@@ -1,0 +1,67 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "egp-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Watching a confederate receive noxious shock engaged the pain matrix: the pain localizer lists left pallidum inside its main 56k-voxel cluster (T=8.6), and the empathy-for-pain contrast lists right pallidum at 20,2,6 beside right putamen/insula (T=3.9), near this region's own MNI (20,-6,2).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.neuroimage.2015.03.034"
+    }
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "egp-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In an fMRI reinforcement-learning task, the model letting stimulus discriminability adjust reward prediction fit best, and left putamen/lateral globus pallidus (lateral GP = external segment) showed a significantly higher effect size under that winning model.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0028337"
+    }
+  },
+  {
+    "instrument": "igt",
+    "target": "egp-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "81 adolescents chose between a cautious option (1 cent certain) and a risky one (win 5 / lose 10 cents, odds falling) in fMRI; the activation table lists bilateral globus pallidus among striatal decision structures engaged during deliberation, with broadly reduced activity in substance/conduct-problem youths.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0132322"
+    }
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "egp-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In a valenced-picture distraction paradigm, MDD patients showed reduced activation in only the positive task across bilateral thalamus extending to caudate, putamen and pallidum; authors tie these subcortical areas to pleasure processing and reward anticipation/receipt.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0155092"
+    }
+  },
+  {
+    "instrument": "gonogo",
+    "target": "egp-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The region's own decoded profile holds 'inhibition' (0.005) and 'response' (0.004) among its top terms, and its anatomical record names it the indirect pathway's central relay - a GABAergic gate on prepotent output - making go/no-go response inhibition the battery's natural assay here.",
+    "evidence": {
+      "kind": "profile",
+      "term": "inhibition"
+    }
+  }
+]

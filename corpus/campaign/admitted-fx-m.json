@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "igt",
+  "target": "fx-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "In an event-related fMRI monetary gambling task (choose between two risky options; unexpected large gains/losses), the standard-trial GAIN vs fixation contrast reported a fornix activation peak (MNI \u221224,\u221240,12, T=13.30; Table 2); the region's decoded profile co-holds monetary 0.0022 and risky 0.0013.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/neuro.09.019.2008"
+  }
+ }
+]

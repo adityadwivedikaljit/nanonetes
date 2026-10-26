@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "mb-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-fMRI (ASL) itch-scratching study: active scratching that relieved itch evoked deactivation of the mammillary bodies (alongside ACC, hippocampus, VTA) \u2014 a directly observed task-induced deactivation at this region.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0082389"
+  }
+ }
+]

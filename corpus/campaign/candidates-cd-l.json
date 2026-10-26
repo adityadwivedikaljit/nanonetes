@@ -1,0 +1,22 @@
+[
+  {
+    "instrument": "taskswitching",
+    "target": "cd-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Event-related fMRI of cognitive set-shifting (High-IQ vs Average-IQ, n=28 healthy adults) lists the left caudate nucleus (-14, 17, 3) among regions with IQ-group activation differences.",
+    "evidence": { "kind": "on-disk", "doi": "10.1093/cercor/bhp130" }
+  },
+  {
+    "instrument": "nback",
+    "target": "cd-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Adapted Brown-Peterson verbal working-memory fMRI (children/adolescents, n=16, ages 8-16) reports the caudate nucleus among regions activated during active retrieval vs baseline.",
+    "evidence": { "kind": "on-disk", "doi": "10.1371/journal.pone.0179959" }
+  }
+]

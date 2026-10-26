@@ -1,0 +1,28 @@
+[
+  {
+    "instrument": "reward-punishment",
+    "target": "cg-m-2",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Gambling-task fMRI (20 volunteers choosing small likely rewards vs large unlikely rewards) placed posterior cingulate cortex bilaterally at MNI -4,-38,38 (t=5.7) in the positive>negative-outcome contrast, alongside ventral striatum and precuneus - outcome valence processing drives this DMN core; profile carries posterior cingulate (0.009), dmn (0.009).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.neuroimage.2013.06.063"
+    }
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "cg-m-2",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI assessed BOLD during the gambling task: the activation table reports a posterior cingulate peak (-4,-38,38, t=5.7) for positive>negative outcomes, making reward/punishment outcome valuation measurable in this posteromedial zone; profile carries posterior cingulate (0.009), network (0.011).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.neuroimage.2013.06.063"
+    }
+  }
+]

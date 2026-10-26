@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "igt",
+  "target": "hf-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "During a risky-gains fMRI task, the risk-vs-safe contrast activated left parahippocampal gyrus (BA 36; peak -26,-28,-20, T=5.68) in young men: risk taking recruits the region's parahippocampal bank. The battery's risky-decision instrument probes this affective-decision-under-risk process.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/scan/nsm033"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "hf-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "ASL perfusion mapping in knee osteoarthritis: reported ongoing pain intensity correlated positively with bilateral hippocampal CBF (L -28,-24,-12 T=4.08; R 28,-26,-10 T=3.77; FWE-corrected), beside amygdala and insula - sustained nociceptive drive engages the region; the battery's pain-induction delivers this drive.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2016.06.022"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "hf-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Social-judgment fMRI of acceptance vs rejection: anorexia patients showed an additional activation of an area including parahippocampal gyrus, hippocampus and amygdala during social acceptance - valenced social feedback engages the region; the battery's reward-vs-punishment instrument carries such feedback.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0133539"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "hf-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Face morphs on an avatar-to-human identity continuum in pair-repetition-priming fMRI: category change toward human activated left hippocampus/entorhinal area (BA28/34; peak -24,-14,-14, t=4.12, holds at p<0.001) with amygdala - categorical face-identity judgment engages the region.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00126"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "hf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "During fMRI choice between two parametrically varied lotteries, the unchosen option's expected value negatively correlated with left hippocampus activity (whole-brain corrected) - the region's BOLD parametrically indexes decision variables, an fMRI readout for the battery's decision-under-choice instrument.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2013.05.023"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "hf-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation of a default-mode member: the paper states the default mode network 'includes the medial temporal lobe' and that its regions 'frequently deactivate during active tasks' - demanding externally oriented cognition suppresses the region; the battery's conflict task carries that attentional load.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0066556"
+  }
+ }
+]

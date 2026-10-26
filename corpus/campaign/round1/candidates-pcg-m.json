@@ -1,0 +1,80 @@
+[
+  {
+    "instrument": "stroop",
+    "target": "pcg-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional Stroop fMRI (naming words vs. face expressions): incongruent trials yielded longer reaction times and more errors than congruent ones, and the Stroop effect engaged the anterior medial prefrontal cortex including the anterior cingulate; the paper sits in this region's paper set with an activation peak inside pcg-m.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnhum.2010.00234"
+    }
+  },
+  {
+    "instrument": "flanker",
+    "target": "pcg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Multi-source interference fMRI (flanked distractors): posterior medial frontal/paracingulate activity rose on incongruent trials and errors; accuracy effects survived RT covariation, matching profile terms conflict (0.0046), error (0.0046), monitoring (0.0043).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnhum.2010.00231"
+    }
+  },
+  {
+    "instrument": "igt",
+    "target": "pcg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Risky gain/loss choice fMRI: controls showed robust anterior cingulate engagement during decisions with hypoactivation in antisocial-substance-disorder boys; matches profile terms decision (0.0063) and decision making (0.0037).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0012835"
+    }
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "pcg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Model-based fMRI of probabilistic reversal learning probed reward-prediction-error signals in adaptive decision making (adolescents over-responded to negative RPEs across the RPE network); profile holds feedback (0.0034) and learning (0.0032).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.neuroimage.2014.09.018"
+    }
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "pcg-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Brief noxious heat (A-delta 'first pain') evoked convergent forebrain nociceptive responses in fMRI, and the study sits in this region's paper set; the decoded profile ranks pain sixth (0.0059).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1186/1744-8069-6-81"
+    }
+  },
+  {
+    "instrument": "nback",
+    "target": "pcg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Verbal working-memory capacity (digit span) correlated with intrinsic activity of the dorsal anterior cingulate/paracingulate in youths; the region's profile holds memory (0.0069) and working memory (0.0029).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.dcn.2015.07.007"
+    }
+  }
+]

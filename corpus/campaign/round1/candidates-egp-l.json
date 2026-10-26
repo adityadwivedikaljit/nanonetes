@@ -1,0 +1,62 @@
+[
+  {
+    "instrument": "stopsignal",
+    "target": "egp-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In an fMRI stop-signal task, response-phase activity in left globus pallidus correlated with stop accuracy (r2=0.40, p=0.009) and predicted stopping success (r2=0.65, p=0.00032) alongside left putamen, part of the subcortical networks the authors tie to implementing top-down inhibition.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0130992"}
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "egp-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During thermal noxious stimulation under a placebo-analgesia fMRI protocol, late-phase pain activation was reported in left putamen/globus pallidus (-18,-2,2), close to this region's own MNI coordinates, while reappraisal ability drove dlPFC-to-PAG analgesia.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/scan/nsx033"}
+  },
+  {
+    "instrument": "gonogo",
+    "target": "egp-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Acute cannabis and cocaine raised cognitive impulsivity (Matching Familiar Figures Test) and reduced nucleus accumbens connectivity with a left putamen/globus pallidus/thalamus cluster (-21,-6,11) in low-DBH users; subcortical connectivity was negatively associated with impulsivity.",
+    "evidence": {"kind": "on-disk", "doi": "10.1007/s11682-015-9488-z"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "egp-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "ALE meta-analysis of reward fMRI lists left lateral globus pallidus (GPe) among reward-anticipation substrates (-12,6,0) and bilateral GPe in reward consummation (16 studies, 160 foci); anticipatory anhedonia maps onto frontal-striatal circuitry.",
+    "evidence": {"kind": "on-disk", "doi": "10.1007/s11682-015-9457-6"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "egp-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Transdiagnostic ALE meta-analysis ties consummatory anhedonia in MDD and schizophrenia to decreased ventral basal ganglia activation, with bilateral GPe prominent among reward-consummatory foci; it cites lesion cases showing anhedonia after bilateral globus pallidus damage.",
+    "evidence": {"kind": "on-disk", "doi": "10.1007/s11682-015-9457-6"}
+  },
+  {
+    "instrument": "igt",
+    "target": "egp-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Adolescents weighing risky vs cautious monetary choices (win 5 cents/lose 10 cents) showed between-group activation differences before cautious responses involving bilateral globus pallidus (table); patients with substance/conduct problems showed widespread neural hypoactivity.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0132322"}
+  }
+]

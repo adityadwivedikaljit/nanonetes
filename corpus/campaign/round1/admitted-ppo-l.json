@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "reward-punishment",
+  "target": "ppo-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Gaussian-process classifiers on fMRI during pleasant/unpleasant tastes and sights separated appetitive from aversive processing (taste accuracies 73-86.5%); the paper's own table lists left anterior superior-temporal/insular peaks at MNI (-46,11,-21) and (-44,5,-13) - planum polare territory (region center -44,6,-8), matching its taste/food profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0165295"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ppo-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Event-related fMRI of laser-evoked pain (440-640 mJ) in early-stage Parkinson's patients vs controls: comparable central pain-matrix activation in both groups, with reduced posterior default-mode deactivation in patients; the region's decode attributes 2 activation peaks to this study, consistent with its top decoded terms pain (0.021) and painful (0.004).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0164607"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ppo-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Roving tactile oddball fMRI: unexpected stimuli strengthened forward connections from thalamus/somatosensory cortex toward insula, cingulate and prefrontal cortices, with anterior insula uniquely increasing backward connectivity; the region's own decoded profile carries the term 'oddball' (rank 187) plus insula (rank 2), and the decode attributes 2 peaks here.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2015.11.030"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "ppo-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Iowa Gambling Task in 75 stable schizophrenia patients vs 25 controls: impaired IGT performance with poor memory for past outcomes; IGT component scores correlated with grey-matter volume in temporal regions in both groups; the region's decode attributes 1 peak to this study, matching its empathy/affective profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuropsychologia.2008.01.022"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "ppo-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "n-back fMRI in 19 fibromyalgia patients vs 22 healthy controls: working-memory-network activation differences (strong inferior-parietal involvement at mild loads) attributed to pain itself plus associated depression/anxiety; the region's decode attributes 1 peak to this study - chronic-pain working-memory load probed in a region whose top decoded term is pain.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0037808"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "ppo-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Event-related fMRI of cognitive set-shifting in high- vs average-IQ adults with matched performance: average-IQ participants showed greater prefrontal activation during response selection, high-IQ greater parietal activation during feedback evaluation; the region's decode attributes 1 peak to this study, fitting its feedback (rank 24) and salience (rank 63) profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhp130"
+  }
+ }
+]

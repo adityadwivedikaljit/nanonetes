@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "nback",
+  "target": "cg-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation: in graded-load working-memory fMRI (a 1-back variant), the control/default-mode contrast activated left anterior cingulate (BA 32, -3,43,1, t=3.62) during no-task conditions relative to task, while dorsal cingulate BA 32 rose linearly with load.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.128"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "cg-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Analgesic suppression: optimal-intensity electroacupuncture during acute noxious heat pain significantly deactivated left dorsal anterior cingulate cortex (BA 32, -10,28,17, t=-4.20), suppressing the region's heat-pain activation rather than adding to it.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/1744-8069-7-45"
+  }
+ }
+]

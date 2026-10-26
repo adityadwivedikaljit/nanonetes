@@ -1,0 +1,32 @@
+[
+  {
+    "instrument": "oddball",
+    "target": "cos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI novelty paradigms show greater BOLD to novel vs familiar environments in hippocampus and adjacent parahippocampal gyrus, and object novelty in posterior parahippocampal/fusiform territory containing the collateral sulcus; region profile holds 'novel' (0.0029).",
+    "evidence": {"kind": "on-disk", "doi": "10.1002/hipo.22264"}
+  },
+  {
+    "instrument": "nback",
+    "target": "cos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "MTL is more active during working-memory maintenance of spatially bound associations; the study concludes the MTL is implicated in WM maintenance — a secondary territory-level readout for this sulcus, not a core WM role (profile term 'wm' 0.0019).",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0010214"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "cos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In-folder fMRI affective Stroop study (emotional-distracter Stroop variant): left fusiform gyrus (BA 37/19, ventral temporal territory flanking the collateral sulcus) showed a diagnosis-by-condition-by-emotion interaction — emotion-modulated task activity in this territory supports a secondary assessor readout for the sulcus.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.nicl.2015.10.005"}
+  }
+]

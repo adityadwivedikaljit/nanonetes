@@ -1,0 +1,41 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "sn-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "On-disk chronic-pain fMRI (Picture & Imagination Task, PHODA-based): patients vs controls showed increased BOLD at left substantia nigra/ventral tegmentum, peak MNI -4,-20,-14, z=3.19, alongside amygdala/insula/OFC pain-processing regions.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0141133"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "sn-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Same on-disk PIT study: left SN/VT BOLD rose in chronic musculoskeletal pain patients versus healthy controls (z=3.19; MNI -4,-20,-14), so the region's task response serves as a secondary fMRI readout of affective-pain processing load.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0141133"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "sn-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Decoded profile of record associates sn-l with arousal (0.0043) and responses (0.0058): simple-RT paradigms probe the arousal/response-speed circuitry the region's own association evidence names.",
+  "evidence": {
+   "kind": "profile",
+   "term": "arousal"
+  }
+ }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "sc-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "sc-r's decoded profile is led by pain (0.021) with periaqueductal, insula and noxious terms nearby. An on-disk laser-evoked-pain study shows perceived pain strongest under negative emotional pictures with anterior-insula engagement — the region's own top-term theme, read out through pain ratings.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2013.00552"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "sc-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile holds reward (0.018), anticipation, prediction error and dopaminergic, and sc-r's top co-activation is substantia nigra (874). An on-disk fMRI study shows accumbens BOLD tracking pleasant relief from pain — reward signaled by a violated negative expectation, with dread and pessimism modulating it.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0017870"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "sc-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile carries aversive, unpleasant and reward terms alongside the top reward term. The on-disk reversal-learning fMRI study shows anterior ventral striatum responding to unexpected punishment as well as unexpected reward — valence-mixed feedback processing in the striatal-midbrain circuitry sc-r co-activates with.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2010.03.036"}
+  },
+  {
+    "instrument": "gonogo",
+    "target": "sc-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile terms response inhibition, inhibition, stop and stop signal tie sc-r to prepotent-response control. The on-disk affective go/no-go fMRI study maps depressed-versus-healthy group differences during emotional go/no-go performance in adolescents, with distractor-valence effects in cingulate and parietal sites.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fpsyt.2017.00119"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "sc-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "An on-disk human SC fMRI study shows the re-centering bias directly: SC activity drops while saccadic reaction times speed up toward primary position. Profile holds response (0.007), motor response and saccades terms — response speed is this region's most direct behavioral readout.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2010.00193"}
+  },
+  {
+    "instrument": "oddball",
+    "target": "sc-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "sc-r's profile holds novelty and salience terms and its densest co-activation is midbrain (1,104). The on-disk salience-system paper frames responding to salient or novel information as a distinct insula-anchored loop that breaks down in psychosis — the systems context for deviance detection.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuron.2013.06.027"}
+  }
+]

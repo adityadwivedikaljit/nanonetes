@@ -1,0 +1,41 @@
+[
+ {
+  "instrument": "reward-prediction",
+  "target": "mb-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Decoded profile is reward-led: reward is the region's top association (0.0237), with reward anticipation (0.0028), prediction error (0.0021) and monetary reward (0.0018) \u2014 task-evoking terms for an anticipation/prediction-error paradigm.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward anticipation"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "mb-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "NeuroSynth-decoded fMRI association for this nucleus ranks reward first (0.0237) with anticipation (0.0055) and prediction error (0.0021), supporting BOLD here as a secondary readout of reward anticipation/prediction error.",
+  "evidence": {
+   "kind": "profile",
+   "term": "prediction error"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "mb-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-fMRI (ASL) itch-scratching study: active scratching that relieved itch evoked deactivation of the mammillary bodies (alongside ACC, hippocampus, VTA) \u2014 a directly observed task-induced deactivation at this region.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0082389"
+  }
+ }
+]

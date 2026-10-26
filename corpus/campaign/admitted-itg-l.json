@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "facial-emotion",
+  "target": "itg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Thatcher-illusion fMRI: cuing attention to the eyes vs mouth of upright faces raised activation in social-emotional face-processing areas including left posterior inferior temporal cortex (table peaks -48,-54,-20 and -44,-62,-22) - explicit facial-attention drive of itg-l.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0054313"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "itg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Visual-speech-priming fMRI: video primes of a face articulating (vs matched non-speech primes) significantly enhanced BOLD in bilateral posterior inferior temporal gyrus (p<0.05 FDR); the paper notes ITG is activated by observation of face gestures and speaking faces.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnins.2017.00107"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "itg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Feedback-learning fMRI (reward 'Go' vs negative-outcome 'NoGo' feedback types): optimized response times in the slow clock correlated positively with inferior temporal lobe activation for BOTH feedback types - feedback-valence processing engages itg-l.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnins.2014.00401"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "itg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "bvFTD psychophysics: of three face tests, familiarity categorization and famous face-name matching were selectively impaired, and familiarity recognition tracked grey-matter volume of the left ventral anterior temporal lobe - behavioral readout of itg-l's familiarity/identity function.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2016.03.001"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "itg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "ASD vs matched controls on Thatcherized faces: eye-region attention improved discrimination accuracy and enhanced activation across social-emotional face circuitry including left posterior inferior temporal cortex - fMRI readout localizing itg-l in atypical facial-attention processing.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0054313"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "itg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Brain-behavior readout: final adapted response times for reward maximization were predicted by feedback-related activation, with inferior temporal lobe activation positively tracking optimized clock RTs for both feedback types - regional activity indexes behavioral adaptation.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnins.2014.00401"
+  }
+ }
+]

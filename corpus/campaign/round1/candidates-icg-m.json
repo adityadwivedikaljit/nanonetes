@@ -1,0 +1,42 @@
+[
+  {
+    "instrument": "cyberball",
+    "target": "icg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In non-medicated ASD children, social-deficit severity tracked the strength of the DMN midline-core mPFC-PCC connection, and poor DMN segregation was framed as central to social-cognitive impairment; the region's own profile carries social (0.0073), self (0.0128) and dmn (0.0152).",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.nicl.2015.07.018"}
+  },
+  {
+    "instrument": "igt",
+    "target": "icg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In risky gain/loss choices, each person's PCC reaction to losses correlated with how much attention they gave to probabilities - stronger posteromedial loss responses marked probability-focused search; profile term posterior cingulate (0.0086) and amygdala among top co-activations (amg-l, 420).",
+    "evidence": {"kind": "on-disk", "doi": "10.1523/eneuro.0189-16.2016"}
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "icg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Somatisation severity - affective-somatic distress - scaled with PCC (BA23) activity during implicit sad-face processing in healthy volunteers, placing bodily-emotional pain signalling in this posteromedial zone; profile carries posterior cingulate (0.0086) and medial (0.005).",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/srep01032"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "icg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Emotional autobiographical recall drove stronger PCC activation than resting state, while a serial-subtraction control task suppressed the DMN core - emotional-content processing, not idling, drives this zone; profile carries autobiographical (0.006), retrieval (0.0065), self (0.0128).",
+    "evidence": {"kind": "on-disk", "doi": "10.1002/hbm.22403"}
+  }
+]

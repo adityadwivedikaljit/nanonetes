@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "ec-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Laminar 7T fMRI of the hippocampal-entorhinal circuit: superficial EC layers carry novelty responses, with activation higher for novel than repeated items \u2014 so the repeated-item branch of a novelty/deviance paradigm yields reduced EC engagement.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1038/ncomms6547"
+   }
+  },
+  "reasons": [
+   "doi 10.1038/ncomms6547 has no paper on disk in EntorhinalCortexLeft/papers"
+  ]
+ }
+]

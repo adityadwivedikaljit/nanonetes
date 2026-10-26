@@ -1,0 +1,92 @@
+[
+ {
+  "row": {
+   "instrument": "simon",
+   "target": "sfs-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The region's own decode carries 'conflict' (rank 196/250, assoc 0.001225): the literature naming this superior-frontal territory includes response-conflict processing. Simon's spatial-compatibility conflict is the battery's conflict probe left ungraded for sfs-l after Stroop/Flanker took the assessor cells.",
+   "evidence": {
+    "kind": "profile",
+    "term": "conflict"
+   }
+  },
+  "reasons": [
+   "profile term 'conflict' not in the decoded profile (assoc 0.0012 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "facial-emotion",
+   "target": "sfs-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The region's decode holds 'emotion' (rank 60/250, assoc 0.00223), 'emotional' (rank 85) and 'emotion regulation' (rank 223): emotional-content processing is part of this region's held evidence. Facial-emotion perception is the battery's task-evoking probe drawing on these terms.",
+   "evidence": {
+    "kind": "profile",
+    "term": "emotion"
+   }
+  },
+  "reasons": [
+   "profile term 'emotion' not in the decoded profile (assoc 0.0022 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "stopsignal",
+   "target": "sfs-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The decode holds executive-demand terms \u2014 'executive' (rank 243/250, assoc 0.001047), 'controlled' (rank 237), 'demand' (rank 133): cancelling a prepotent response is an executive-demand manipulation. Weak association rank is stated here deliberately; row kept at secondary with the rank visible.",
+   "evidence": {
+    "kind": "profile",
+    "term": "executive"
+   }
+  },
+  "reasons": [
+   "profile term 'executive' not in the decoded profile (assoc 0.0010 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "taskswitching",
+   "target": "sfs-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Task-induced deactivation ground is in the region's own decode: 'deactivation' (rank 156/250, assoc 0.001356) plus 'default network' (rank 14) and 'mode network' (rank 38) \u2014 a default-associated frontal region that suppresses under demanding task blocks vs rest. Set-shifting cost is the battery's canonical demanding-executive deactivation probe.",
+   "evidence": {
+    "kind": "profile",
+    "term": "deactivation"
+   }
+  },
+  "reasons": [
+   "profile term 'deactivation' not in the decoded profile (assoc 0.0014 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "emotional-stroop",
+   "target": "sfs-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Region decode holds 'deactivations' (rank 121/250) and 'default' (rank 6): sustained attention-control performance deactivates default-associated frontal cortex. The emotional Stroop's color-naming under emotional distractors is the battery's demanding attention probe; precedent: emotional-stroop graded as inhibitor for amg-l in this campaign.",
+   "evidence": {
+    "kind": "profile",
+    "term": "deactivations"
+   }
+  },
+  "reasons": [
+   "profile term 'deactivations' not in the decoded profile (assoc 0.0016 < 0.004)"
+  ]
+ }
+]

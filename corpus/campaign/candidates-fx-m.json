@@ -1,0 +1,67 @@
+[
+  {
+    "instrument": "igt",
+    "target": "fx-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In an event-related fMRI monetary gambling task (choose between two risky options; unexpected large gains/losses), the standard-trial GAIN vs fixation contrast reported a fornix activation peak (MNI −24,−40,12, T=13.30; Table 2); the region's decoded profile co-holds monetary 0.0022 and risky 0.0013.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/neuro.09.019.2008"
+    }
+  },
+  {
+    "instrument": "oddball",
+    "target": "fx-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The paradigm's own vocabulary sits inside the region's decoded profile — oddball 0.0009 and novelty 0.0010 — deviance-detection terms the fornix's association evidence co-holds, indexing novelty/target-detection paradigms in its circuit space at this tier.",
+    "evidence": {
+      "kind": "profile",
+      "term": "oddball"
+    }
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "fx-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional-content vocabulary is co-held in the region's decoded profile — fear 0.0033, aversive 0.0025, threat 0.0024 — the stimulus class driving attentional-bias-to-emotional-content paradigms, placing emotional-stroop probes within the fornix's own association evidence.",
+    "evidence": {
+      "kind": "profile",
+      "term": "fear"
+    }
+  },
+  {
+    "instrument": "nback",
+    "target": "fx-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Working-memory maintenance vocabulary is co-held in the region's decoded profile — rehearsal 0.0014 and load 0.0017, with executive 0.0015 — so maintenance/manipulation-load paradigms sit inside the fornix's own association evidence at this secondary tier.",
+    "evidence": {
+      "kind": "profile",
+      "term": "rehearsal"
+    }
+  },
+  {
+    "instrument": "taskswitching",
+    "target": "fx-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Set-shifting vocabulary is co-held in the region's decoded profile — shift 0.0010 and set 0.0009 — placing shifting-cost paradigms within the fornix's own association evidence; no covered homolog exists, so the ground is this region's decoded profile alone.",
+    "evidence": {
+      "kind": "profile",
+      "term": "shift"
+    }
+  }
+]

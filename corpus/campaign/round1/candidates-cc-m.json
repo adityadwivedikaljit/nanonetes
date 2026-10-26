@@ -1,0 +1,54 @@
+[
+  {
+    "instrument": "stopsignal",
+    "target": "cc-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Stop-signal fMRI in adolescents with and without ADHD showed right-IFG reactive stopping and opposite prospective-inhibition dynamics in ADHD; the region's profile co-holds stop, response inhibition, inhibitory control and adhd terms, tying its co-activation space to response cancellation.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1002/brb3.244"
+    }
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "cc-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Reward is the region's top decoded term (0.008) with anticipation third; on disk, youth at high familial risk for depression showed reduced ventral striatal reactivity during reward anticipation on a fMRI reward task — the anticipation signal this profile co-holds.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.dcn.2013.11.005"
+    }
+  },
+  {
+    "instrument": "igt",
+    "target": "cc-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In a risky-decision game (cautious 1-cent vs risky 5-cent gain / 10-cent loss), antisocial-substance-disorder boys hypoactivated orbitofrontal and anterior cingulate cortex and basal ganglia during decisions; the profile co-holds decision making, risky and losses terms.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0012835"
+    }
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "cc-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI of noxious heat pain showed activation of supraspinal pain areas that electroacupuncture preferentially deactivated; the region's profile co-holds pain and nociceptive terms beside cingulate/thalamic co-activations, indexing affective-nociceptive processing.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1186/1744-8069-7-45"
+    }
+  }
+]

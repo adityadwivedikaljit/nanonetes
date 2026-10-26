@@ -1,0 +1,41 @@
+[
+ {
+  "instrument": "nback",
+  "target": "ba8-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "1/2/3-back fMRI in a population cohort: the task main effect defined the working-memory network in bilateral middle frontal gyrus and superior parietal lobule, with per-condition BOLD extracted from middle-frontal-gyrus VOIs and frontoparietal DCM; profile co-holds working memory (0.0080), wm (0.0081), load (0.0052).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhv181"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "ba8-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Set-shifting fMRI: the shift>repeat task main effect engaged bilateral middle frontal gyrus (with inferior parietal cortex and precuneus) at baseline session, before any manipulation; profile co-holds switching (0.0030), task (0.0094), difficulty (0.0035).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/s12868-015-0181-3"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "ba8-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Fast event-related rewarded antisaccade: stage-wise activations (cue anticipation, reward feedback, saccade response) included the superior precentral sulcus, putative human FEF, collapsed across incentive; reward-signaling effects localized to ventral striatum, not FEF.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhp225"
+  }
+ }
+]

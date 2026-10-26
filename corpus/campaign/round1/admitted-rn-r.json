@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "rn-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Ongoing post-surgical pain raises regional cerebral blood flow through the midbrain tegmentum, with the red nucleus named inside the pCASL cluster alongside substantia nigra, VTA and PAG, reproducible across within-subject repeat scans. The decoded profile carries pain (0.0123).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0017096"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "rn-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Direct region finding: RN-ROI task fMRI shows red-nucleus activation during 1-back and 2-back (absent at 0-back, stronger at 2-back), localized against anatomy and finger-tapping convergence; the authors read it as reflecting working-memory capacity. Profile carries responses (0.0066).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/texcom/tgac037"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "rn-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Modified beads task of probabilistic decision-making (not the IGT proper): right red nucleus activates during jump-to-conclusion vs control blocks (Tmax 6.72 at 6 -25 -14) and left RN at the last-fish decision moment (Tmax 11.11), with midbrain and ventral-striatal salience regions. Profile carries monetary (0.0041) and risk taking (0.0026).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0058536"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "rn-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Self-scratching fMRI during itch: red nucleus and substantia nigra activate with ventral tegmental reward circuitry, and reward networks mediate relief of an aversive sensation while pleasurable scratching deactivates ACC and insula. Profile pairs reward (0.0178) with aversive (0.0045).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0082389"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "rn-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile-led ground, stated as such: the decoded association ranks reward first (0.0178) with dopaminergic (0.0054), dopamine (0.0053), ventral tegmental (0.0038), prediction (0.0033) and anticipation (0.0030) - a reward-anticipation signature over this SN/VTA-adjacent midbrain neighborhood; no on-disk paper runs a reward-anticipation task on the red nucleus itself.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "rn-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile-only ground, stated as such: the decoded profile carries inhibition (0.0042) alongside motor (0.0047) and response (0.0045) - inhibition and motor-output language recurs in studies decoding this region, consistent with its role as a motor-output structure; no on-disk paper runs a stop-signal task on the red nucleus.",
+  "evidence": {
+   "kind": "profile",
+   "term": "inhibition"
+  }
+ }
+]

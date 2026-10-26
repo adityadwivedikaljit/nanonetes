@@ -1,0 +1,54 @@
+[
+  {
+    "instrument": "oddball",
+    "target": "sn-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Healthy volunteers' bilateral SN reacted to novel vs familiar place/face stimuli on fMRI (novelty reactivity attenuated by induced inflammation) - novelty-driven dopaminergic exploration of the kind oddball probes.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1038/npp.2014.222"
+    }
+  },
+  {
+    "instrument": "oddball",
+    "target": "sn-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "High-resolution fMRI resolved SN responses to stimulus novelty (novel > familiar) in 16 healthy adults scanned twice - an imageable SN readout of the deviance detection the oddball task indexes.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1038/npp.2014.222"
+    }
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "sn-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Ongoing post-surgical pain raised rCBF in a midbrain tegmental cluster including the substantia nigra (with VTA, red nucleus, PAG); changes were reproducible and independent of patient self-report.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0017096"
+    }
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "sn-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "pCASL perfusion fMRI measured reproducible pre/post-surgical rCBF increases in a midbrain tegmental cluster that includes the substantia nigra during ongoing pain - an imageable readout of nociceptive-affective pain.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0017096"
+    }
+  }
+]

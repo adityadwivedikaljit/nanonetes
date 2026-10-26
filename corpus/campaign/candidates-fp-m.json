@@ -1,0 +1,41 @@
+[
+  {
+    "instrument": "simple-rt",
+    "target": "fp-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task fMRI of arousal-linked stimulus assessment (pictures/sentences/sounds judged harmless vs threatening with concurrent skin-conductance recording): threatening>harmless behavioral judgments activated mPFC/frontal pole BA10 reported at -6,63,12 (~7 mm from the parcel's 0,66,12 MNI center) plus bilateral MidFG/frontal pole BA10. 'arousal' (rank 19) is the parcel's decoded profile term.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnhum.2012.00349"
+    }
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "fp-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Thermal-pain fMRI: noxious heat engaged supraspinal pain processing including prefrontal modulatory components; the heat-pain-with-minimal-electroacupuncture paradigm activated right lateral prefrontal association cortex BA10 (28,49,27) and acupuncture analgesia deactivated bilateral BA10 frontal lobe — pain fMRI assesses frontopolar engagement in pain processing. 'pain' (rank 52) is a decoded profile term.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1186/1744-8069-7-45"
+    }
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "fp-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Same on-disk study, separate analysis: the psycho-autonomic interaction convolving phasic skin-conductance arousal with behavioral threat assessments engaged right MidFG/frontal pole BA10 (reported T&T coordinates 24,42,-7) — frontopolar BOLD indexes coupling of autonomic arousal to behavioral responding, the function the battery's arousal instrument assesses.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnhum.2012.00349"
+    }
+  }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "ep-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Thermal noxious stimuli delivered during fMRI with placebo: dlPFC activation correlated with pain-intensity reduction and reappraisal ability, with stronger dlPFC-periaqueductal-grey connectivity for descending analgesia; 'pain' (0.010) is this parcel's no. 2 decoded term and the adjacent aqueduct (aq-m) co-activates (452).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/scan/nsx033"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "ep-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "An intrinsic-alertness paradigm controlling sensorimotor load activated brainstem, thalamus, anterior cingulate and insula \u2014 the arousal network; 'arousal' (0.004), 'thalamus' (0.014, top term), 'anterior cingulate' (0.004) and 'insula' (0.006) are decoded terms of this parcel.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0025453"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "ep-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "N-back during fMRI in fibromyalgia vs healthy controls: inferior-parietal working-memory activation tracked pain ratings (r=0.309 mild, r=0.331 moderate); 'pain' (0.010) is the parcel's no. 2 decoded term, consistent with chronic pain modulating the memory network.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0037808"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "ep-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "A monetary-incentive-delay task during fMRI (OCD vs controls) decreased nucleus-accumbens\u2013amygdala connectivity during incentive processing; 'reward' (0.005) and 'anticipation' (0.005) are decoded terms of this parcel, matching its incentive-anticipation profile.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2013.06.013"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "ep-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Appetitive and aversive sights and tastes delivered during fMRI were decoded from whole-brain activity patterns (73-92% accuracy), evidencing separable valence networks; 'reward' (0.005) and 'feedback' (0.004) are decoded terms of this parcel.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0165295"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "ep-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "A gambling task in fMRI activated ventromedial PFC, anterior cingulate and hippocampus for regret over chosen-vs-discarded outcomes, first-person and observed; 'anterior cingulate' (0.004) and 'feedback' (0.004) are decoded terms of this parcel.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0007402"
+  }
+ }
+]

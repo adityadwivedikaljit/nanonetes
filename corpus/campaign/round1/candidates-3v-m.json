@@ -1,0 +1,80 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "3v-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Affective pain provocation (painful-lifting visualization) in chronic low-back-pain patients drove insula and thalamus activation vs controls; the parcel's top decoded profile term is 'pain' (0.014).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0026681"
+    }
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "3v-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During juice-reward prediction, fMRI signals tracked reward prediction error scaled by reward-cue discriminability; 'reward' (0.009) and 'anticipation' (0.006) are decoded profile terms of this parcel.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0028337"
+    }
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "3v-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Unexpectedly omitted or delayed registering feedback produced a graded dorsal-striatum/substantia-nigra response vs immediate feedback, engaging reward and non-reward (omission) processing; 'feedback' (0.005) and 'reward' (0.009) are decoded profile terms.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnhum.2012.00243"
+    }
+  },
+  {
+    "instrument": "igt",
+    "target": "3v-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In a cautious-vs-risky cents gambling task with rising loss odds, decision trials and win/loss outcomes engaged OFC, ACC, basal ganglia, insula and amygdala in controls; 'monetary' (0.003) is a decoded profile term.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0012835"
+    }
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "3v-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "An intrinsic-alertness paradigm controlling sensorimotor load activated thalamus, brainstem, anterior cingulate and insula \u2014 the arousal network; 'arousal' (0.003) and 'thalamus' (0.013) are decoded profile terms.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0025453"
+    }
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "3v-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "A pain-word emotional Stroop in chronic musculoskeletal pain patients raised ACC/insula/somatosensory BOLD to pain-related words vs controls despite equal response times; 'pain' (0.014) is the parcel's top decoded term.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1186/s40359-016-0109-4"
+    }
+  }
+]

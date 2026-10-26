@@ -1,0 +1,93 @@
+[
+ {
+  "instrument": "facial-emotion",
+  "target": "pit-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The region's decoded profile is led by 'amygdala' (0.069) with 'faces', 'emotional', 'neutral', 'fearful' close behind, and it co-activates most with left/right amygdala (129 and 100 studies) \u2014 the amygdala face-emotion circuitry a facial-emotion task probes.",
+  "evidence": {
+   "kind": "profile",
+   "term": "amygdala"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "pit-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile holds 'pain' (0.011) with 'suffering', 'distress' and 'empathic'; the region's own study list places two peaks of an emotional-pain-perception fMRI study in this region, so region response during affective-pain tasks assesses the construct.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pain"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "pit-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Opened paper: high spider-fear individuals show biased interpretation of ambiguous stimuli as threatening at initial perception (MVPA on BOLD), with a region-listed activation peak; profile carries 'fear', 'threat', 'emotional' \u2014 the threat-content bias the emotional-stroop family indexes.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2016.00222"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "pit-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Opened paper ran an fMRI stop task of motor response inhibition in ADHD/ASD boys; the region's study list logs one activation peak for it. Profile carries 'errors', 'impulsive', 'adhd', 'asd' \u2014 inhibitory failure indexed by region response.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s00213-014-3837-2"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "pit-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Opened paper: a visuospatial N-back fMRI study (pre-chemotherapy breast-cancer patients vs matched controls) places two activation peaks in this region; its abstract reports slower, less accurate performance with commission errors, echoing the profile term 'errors'.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00122"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "pit-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Profile's second-ranked term is 'light' (0.031) with 'sleep' and 'deprivation' present, and its study list holds light-response (seasonal-affective hypothalamic) and sleep-deprivation fMRI studies with peaks here \u2014 the circadian arousal axis that simple-rt indexes behaviorally.",
+  "evidence": {
+   "kind": "profile",
+   "term": "light"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "pit-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile carries 'anticipation' (0.011, rank 34) and 'reward anticipation' (rank 82) with 'incentive', and its study list includes a social/non-social reward-processing fMRI study with one peak in this region \u2014 reward anticipation assessable from region response.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward anticipation"
+  }
+ }
+]

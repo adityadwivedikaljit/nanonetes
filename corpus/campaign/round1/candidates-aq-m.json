@@ -1,0 +1,82 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "aq-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Experimental pain evokes activity in the periaqueductal gray surrounding this aqueduct: the folder's PAG fcMRI study measured PAG responses evoked by experimental pain and their reduction under electroacupuncture. The decoded profile leads with pain (0.014) and carries periaqueductal (0.005), aversive and intensity terms.",
+    "evidence": {"kind": "on-disk", "doi": "10.1186/1744-8069-6-80"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "aq-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The folder holds an event-related fMRI monetary incentive delay study of reward anticipation to gain and loss cues. The decoded profile carries reward (0.011), anticipation (0.005), cues, expectancy and prediction terms - anticipation-phase reward processing recurs in studies decoding this midbrain region.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0045938"}
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "aq-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "A systematic review of 25 facial-emotion fMRI studies in the folder reports amygdala and insula responsiveness to negative and positive faces. The decoded profile carries emotional (0.008), emotion (0.006) and amygdala (0.005) - emotional face processing sits in this region's decoded neighborhood.",
+    "evidence": {"kind": "on-disk", "doi": "10.1186/2045-5380-1-10"}
+  },
+  {
+    "instrument": "igt",
+    "target": "aq-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The folder holds a risky-decision fMRI study (cautious vs risky choices with wins and losses; OFC, amygdala, insula and basal ganglia engaged). The profile carries decision (0.0014), risky (0.0011) and feedback (0.0024) alongside strong reward and aversive terms - affective decision-making under risk co-activates this region.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0012835"}
+  },
+  {
+    "instrument": "cyberball",
+    "target": "aq-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The folder holds a social-exclusion fMRI study using a ball-passing ostracism paradigm (medial prefrontal response modulated by exclusion, blunted in schizophrenia). The decoded profile carries social (0.003); no exclusion-specific term ranks high, so this rests on lexical and on-disk evidence only.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0042608"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "aq-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The decoded profile pairs reward (0.011) with aversive (0.004), unpleasant (0.003), negative (0.003) and pleasant (0.003) terms - a two-sided valence signature rather than one pole. Reward-versus-aversive processing is characteristic of midbrain salience circuitry where this region co-activates.",
+    "evidence": {"kind": "profile", "term": "aversive"}
+  },
+  {
+    "instrument": "gonogo",
+    "target": "aq-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The folder holds a go/no-go fMRI study - a novel go/no-go task built to independently manipulate goal maintenance, performance monitoring and response inhibition (PLoS ONE 2012); activations were distinct to each process, and response inhibition interacted with goal maintenance in dorsal anterior cingulate cortex. The decode carries response (0.006); no go/no-go-specific term ranks above threshold.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0040334"}
+  },
+  {
+    "instrument": "oddball",
+    "target": "aq-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The folder holds a visual-oddball fMRI study - 41 participants performed a choice-reaction oddball task (64 infrequent targets among 256 frequent checkerboards) under nicotine and placebo in a crossover design, BOLD and reaction time recorded throughout. The decode's deviance vocabulary stays below threshold; this row rests on the on-disk paper.",
+    "evidence": {"kind": "on-disk", "doi": "10.1007/s00213-010-2145-8"}
+  }
+]

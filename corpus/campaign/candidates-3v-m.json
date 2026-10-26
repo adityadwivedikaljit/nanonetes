@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "flanker",
+  "target": "3v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "An ANT-style flanker task (respond to a center arrow flanked by congruent/incongruent distractors) during fMRI: the incongruent-congruent contrast generated a BOLD signal increase in the left thalamus, with conflict engaging ACC/DLPFC cognitive-control networks; 'thalamus' (0.013) is the parcel's rank-2 decoded profile term.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.80"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "3v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "During a tracking stop task designed to elicit 50% failed inhibition, fMRI showed thalamus, cingulate and dorsomedial/ventrolateral prefrontal performance-monitoring activation; reduced under placebo in ADHD boys, upregulated and normalized by methylphenidate; 'thalamus' (0.013) is a decoded profile term.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.biopsych.2011.04.018"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "3v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Combined stop/shift fMRI: set-shifting engaged left inferior parietal cortex, with whole-brain analyses showing divergent caudate and thalamic activation between stopping (over-activation) and shifting (under-activation) in OCD patients; 'thalamic' (0.005) is a decoded profile term of this parcel.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1017/s0033291715002330"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "3v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "A review of 25 task-fMRI studies of facial emotion processing in MDD reports mood-congruent bias (hyperactivation to negative faces) in amygdala, insula and fusiform, with thalamic hyper-responsiveness to sad facial stimuli reported; 'fear' (0.003) and 'amygdala' (0.003) are decoded profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/2045-5380-1-10"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "3v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Cyberball fMRI in social anxiety disorder and matched controls: the exclusion-inclusion (ESE-ISE) contrast activated dACC, insula and thalamus (FDR-corrected), persisting into re-inclusion; 'thalamus' (0.013) is the parcel's rank-2 decoded profile term.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/s41598-017-00310-9"
+  }
+ }
+]

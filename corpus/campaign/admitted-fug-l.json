@@ -1,0 +1,106 @@
+[
+ {
+  "instrument": "oddball",
+  "target": "fug-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Novel vs familiar scenes and faces in this fMRI study drove a main effect of novelty in bilateral fusiform, including left fusiform gyrus [-38 -34 -20] (t=3.86, 50 voxels) \u2014 essentially this region's own centroid (MNI -34 -40 -20): delivered novel stimuli evoke the region's response.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/npp.2014.222"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "fug-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Delivered gambling pictures vs neutral pictures drove higher occipitotemporal activation in problem gamblers vs controls and heavy smokers (the abstract's own group contrast); the cue-reactivity table lists a fusiform gyrus cluster at (36, -45, -15), t=10.39 \u2014 reward-cue delivery engaging ventral visual territory.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1111/j.1369-1600.2010.00242.x"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "fug-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Social and monetary incentive-delay fMRI: correct-feedback > baseline ANOVA showed main-effect activation including left fusiform cortex (-28, -64, -12; 95 voxels), while the group-by-reward-type interaction localized to left dorsal striatum \u2014 a territory-level reward-receipt readout for this region.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/2040-2392-3-7"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "fug-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Working-memory binding fMRI: delay-period maintenance in a 3-item delayed-match-to-sample task (6-s retention of face/house/color/location conjunctions) activated left fusiform gyrus BA36 at (-44, -40, -20), t=4.25 \u2014 matching this region's y/z centroid; a territory-level WM-maintenance readout.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0010214"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "fug-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Affective Stroop fMRI (positive/neutral/negative images under varying cognitive load): left fusiform gyri showed significant diagnosis-by-condition-by-emotion interactions at (-37.5, -58.5, -12.5) and (-22.5, -55.5, -6.5) \u2014 emotional-content modulation in this region indexed by the emotion-Stroop probe.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2015.10.005"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "fug-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Masked and long-lag face-priming fMRI: face-vs-scramble localizers identified the left FFA in 15/16 participants, and long-lag priming of familiar faces modulated left mid-fusiform (-39, -47, -15, t=5.10) \u2014 fMRI face-identity repetition readouts index this region.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhn048"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "fug-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Canonical repetition suppression under masking: briefly flashed identical face primes (masked, unseen) reduced left mid-fusiform activity at (-36, -50, -10, t=4.17) relative to different-face primes \u2014 suppression independent of perceptual awareness, overlapping the long-lag priming cluster.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhn048"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "fug-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Same novelty paradigm: 115 images were pre-familiarized before scanning; familiar (repeated) stimuli elicited reliably lower fusiform response than novel ones (novel > familiar main effect, left fusiform -38, -34, -20) \u2014 familiarization/adaptation suppressing the region's evoked response.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/npp.2014.222"
+  }
+ }
+]

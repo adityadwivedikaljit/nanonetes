@@ -1,0 +1,38 @@
+[
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "cl-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Opened on-disk study of the auditory zone of the macaque claustrum: claustral neurons detected target sounds embedded in noisy backgrounds, responses scaled with target signal-to-noise ratio, and single-trial responses reflected auditory-scene change - deviance/novelty detection, the oddball construct's core.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.3389/fnsys.2014.00044"
+   }
+  },
+  "reasons": [
+   "doi 10.3389/fnsys.2014.00044 has no paper on disk in ClaustrumLeft/papers"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "gonogo",
+   "target": "cl-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "Opened on-disk systematic review associates claustral lesions with changes in motor abilities among its symptom array (cognitive, perceptual, motor); go/no-go response inhibition is a standard behavioral probe of motor-control integrity on that dimension.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1093/brain/awac114"
+   }
+  },
+  "reasons": [
+   "doi 10.1093/brain/awac114 has no paper on disk in ClaustrumLeft/papers"
+  ]
+ }
+]

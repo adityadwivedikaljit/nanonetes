@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "repetition-priming",
+  "target": "lgg-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Repetition suppression: fMRI adaptation to repeated stimuli reduces the tuned BOLD response across ventral visual association cortex; lingual banks are V2/V3 by the region's own functional record, and its decoded profile carries visual (0.0097), encoding (0.005), v1 (0.004).",
+  "evidence": {
+   "kind": "profile",
+   "term": "visual"
+  }
+ }
+]

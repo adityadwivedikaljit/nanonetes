@@ -1,0 +1,56 @@
+[
+ {
+  "row": {
+   "instrument": "pain-induction",
+   "target": "sg-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "Decoded profile associates sg-l with 'pain' (0.0032) and 'autonomic' (0.0037) \u2014 affective pain report readouts index the region's affective-autonomic function.",
+   "evidence": {
+    "kind": "profile",
+    "term": "pain"
+   }
+  },
+  "reasons": [
+   "profile term 'pain' not in the decoded profile (assoc 0.0032 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "sg-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Decoded profile holds 'salience' (association 0.0032) among sg-l's top-70 terms \u2014 salience/deviance fMRI readouts index the region's salience-processing function.",
+   "evidence": {
+    "kind": "profile",
+    "term": "salience"
+   }
+  },
+  "reasons": [
+   "profile term 'salience' not in the decoded profile (assoc 0.0032 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "simple-rt",
+   "target": "sg-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "Decoded profile associates sg-l with 'skin conductance' (0.0026) and 'arousal' (0.0016); response-speed readouts index autonomic arousal carried by medial orbitofrontal cortex.",
+   "evidence": {
+    "kind": "profile",
+    "term": "skin conductance"
+   }
+  },
+  "reasons": [
+   "profile term 'skin conductance' not in the decoded profile (assoc 0.0026 < 0.004)"
+  ]
+ }
+]

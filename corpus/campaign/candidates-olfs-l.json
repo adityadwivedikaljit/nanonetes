@@ -1,0 +1,119 @@
+[
+ {
+  "instrument": "face-identity",
+  "target": "olfs-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-fMRI: dynamically animated virtual-character faces with parametric direct-vs-averted gaze engaged medial orbitofrontal cortex in controls (figure-level FWE-corrected activation), matching this region's decoded 'gaze' term (rank 70).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2013.08.014"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "olfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Exclusion vs inclusion during Cyberball raised superior orbitofrontal/ACC VOI activity (main effect of ostracism F=14.91, p=0.001; peak region -12,44,-14, ~8 mm from this ROI at -12,38,-20) under control chemosensory cues.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2015.01475"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "olfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The region's own decode carries 'reward' (rank 4), 'value' (rank 12) and 'chosen' (rank 137) — held evidence that activity here indexes anticipated and chosen reward value, the assessor readout for reward anticipation.",
+  "evidence": {
+   "kind": "profile",
+   "term": "value"
+  }
+ },
+ {
+  "instrument": "gonogo",
+  "target": "olfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Decoded profile ranks 'impulsivity' 9th (0.0076) with 'impulsive' at rank 230 — the orbitofrontal/vmPFC impulsivity literature is this region's held evidence; go/no-go response-inhibition performance is indexed by activity here.",
+  "evidence": {
+   "kind": "profile",
+   "term": "impulsivity"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "olfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The region's decode carries 'fear' (rank 37), 'emotional' (rank 39) and 'disgust' (rank 79) — emotional-face content is held evidence at this orbitofrontal territory; activity here indexes facial-emotion processing.",
+  "evidence": {
+   "kind": "profile",
+   "term": "emotional"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "olfs-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "fMRI Balloon Analogue Risk Task: pumping risky balloons produced parametrically decreasing vmPFC BOLD ('deactivation in the vmPFC in both age groups'), the paper's own risky-decision deactivation in this territory.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnagi.2016.00210"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "olfs-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation ground: the region's decode carries 'default mode' (rank 147) and 'vmpfc' (rank 2) — default-network membership; graded working-memory load canonically deactivates this medial-orbitofrontal territory.",
+  "evidence": {
+   "kind": "profile",
+   "term": "default mode"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "olfs-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation ground: 'default mode' (rank 147) in the region's own decode marks default-network membership; Stroop conflict performance canonically deactivates medial orbitofrontal/vmPFC task-negative cortex.",
+  "evidence": {
+   "kind": "profile",
+   "term": "default mode"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "olfs-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation ground: 'default mode' (rank 147) and 'resting state' (rank 57) in the region's decode mark task-negative membership; set-shifting costs canonically deactivate this default-network territory.",
+  "evidence": {
+   "kind": "profile",
+   "term": "default mode"
+  }
+ }
+]

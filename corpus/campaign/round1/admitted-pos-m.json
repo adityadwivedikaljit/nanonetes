@@ -1,0 +1,93 @@
+[
+ {
+  "instrument": "reward-punishment",
+  "target": "pos-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In a wheel-of-fortune fMRI study (on-disk), outcome-phase activity in precuneus, lingual gyrus, caudate and pallidum scaled linearly with subjective incentive value across win/lose outcomes; pos-m's own decoded profile carries 'precuneus' (0.0036) and 'value' (0.0012) - a secondary BOLD assay of reward vs punishment outcome processing.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/1744-9081-4-55"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "pos-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "MEG/EEG of visual short-term memory (on-disk): a sustained posterior potential tracks the number of items held across the delay, with maintenance-specific generators localized to posterior intraparietal sulcus; pos-m's decoded profile carries 'delayed' (0.0022), 'delay' (0.0020) and 'manipulation' (0.0023) - secondary assay of WM maintenance load.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00018"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "pos-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Stop-signal-task fMRI (on-disk) shows warning stimuli activate posterior networks signaling the need for top-down control, with posterior cingulate activity predicting stop accuracy; pos-m's decoded profile carries 'monitoring' (0.0018) and 'executive' (0.0015) - a secondary BOLD assay of stop-signal preparation and control demands.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0130992"
+  }
+ },
+ {
+  "instrument": "gonogo",
+  "target": "pos-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In adolescent stop-signal fMRI (on-disk), withholding a pending response (prospective inhibition) engaged right IFG in controls with opposite sign in ADHD across task-specific and default-mode structures; pos-m's decoded profile itself carries 'nogo' (0.0020), tying posterior cortex to prepotent-response management.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.244"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "pos-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Dynamic emotional-face fMRI (on-disk) shows viewing mode alters social-brain activation and per-emotion amygdala connectivity; pos-m's decoded profile carries 'sad' (0.0022), 'emotion regulation' (0.0014) and 'emotionally' (0.0013), supporting pos-m as a secondary BOLD assay of facial-emotion perception demands.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/scan/nsx046"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "pos-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "On-disk risky-gains fMRI (n=208): choosing a safe cash-in (20 cents) vs a double-or-nothing gamble (40/80 cents) dissociated ACC, dorsal striatum and prefrontal activity, and post-punishment adjustment regressions carried positive cuneus clusters ([4 -78 21] CS; [-5 -80 12] OSU; 9.8-18.8 mm from pos-m's own coordinates [0 -78 30]) - a secondary BOLD assay of decision-making under risk.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0127010"
+  }
+ },
+ {
+  "instrument": "mental-rotation",
+  "target": "pos-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "pos-m's decoded profile carries 'visual' (0.0094) as its third-ranked term, while its spatial cluster ('mental' 0.0032, 'spatial' 0.0021, 'imagery' 0.0020) sits just below the grounding threshold; as mental rotation is a visual-spatial transformation task, this parieto-occipital site plausibly serves as a secondary BOLD assay of transformation demands.",
+  "evidence": {
+   "kind": "profile",
+   "term": "visual"
+  }
+ }
+]

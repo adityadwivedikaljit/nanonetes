@@ -1,0 +1,42 @@
+[
+  {
+    "instrument": "igt",
+    "target": "ptg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI risky-gains task (safe vs gamble choices): young stimulant users showed attenuated risk processing, including reduced subgenual ACC/BA25 (2,6,-8) activation for risky decisions versus controls; profile holds risky 0.004, decision 0.003, uncertainty 0.0025.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0127010"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "ptg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI reinforcement paradigm: ventral striatum activated during reward anticipation, and reliably predictable rewards engaged ventromedial prefrontal cortex with BOLD linked to memory formation; profile carries reward 0.012, reward anticipation 0.0022, incentive delay 0.001.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0016695"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "ptg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Decoded profile of record: 'reward' is the top-ranked cognitive term for the paraterminal gyrus (Neurosynth v7 meta-analytic association 0.011609, rank 1 of 250 terms, 801 studies touching the region). Reward contingency is thus the region's strongest decoded signature, grounding reward-punishment assessment here.",
+    "evidence": {"kind": "profile", "term": "reward"}
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "ptg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Dynamic-expression fMRI: angry-expression offsets drove ventral striatum; happy onset and angry offset drove dorsal striatum. Indirect ground: paper never names this region, but right caudate is its top co-activation (647) and profile holds happy 0.0018, expressions 0.001.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/scan/nsq039"}
+  }
+]

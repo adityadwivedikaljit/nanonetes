@@ -1,0 +1,102 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "ba10-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Placebo-analgesia fMRI with brief laser pain: left BA10 (MNI -6, 44, 34) among areas modulated during pain anticipation in both placebo-conditioning and post-conditioning stages (inclusive-mask overlap, Z>1.9 p=.05 corrected) - anticipation of nociceptive input task-evokes this territory.",
+  "evidence": {"kind": "on-disk", "doi": "10.1016/j.pain.2009.04.003"}
+ },
+ {
+  "instrument": "igt",
+  "target": "ba10-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Decision-Reward Uncertainty fMRI in adolescents: behavioral-risk trials evoked greater activation than reward-risk and no-risk conditions in bilateral frontal poles (with ACC, medial frontal gyrus, precuneus, insula) - risky decision-making under reward uncertainty recruits the frontal pole.",
+  "evidence": {"kind": "on-disk", "doi": "10.3389/fpsyt.2011.00068"}
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "ba10-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Action-selection race-model fMRI: fronto-polar cortex (10) showed greater activation for chosen than externally specified responses (peak -40, 52, 12, t=5.03, FDR p<.05, Table 1) - self-determined action selection engages this territory beyond race-model accumulation.",
+  "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2010.02.045"}
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "ba10-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Fair-Trade label valuation fMRI (n=40, willingness-to-pay bidding): FT>conventional labeling increased activation in ventral striatum, ACC and superior frontal gyrus described as 'part of the frontal pole/BA 10' - reward-labeled value processing task-evokes the pole.",
+  "evidence": {"kind": "on-disk", "doi": "10.3389/fnbeh.2015.00247"}
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "ba10-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Threat-assessment fMRI (pictures/sentences/sounds, concurrent SCR): 'threatening' vs 'harmless' judgments evoked mPFC/frontal pole (BA 10) and bilateral MidFG (BA 10/46), strongest for threatening sentences - emotionally charged content drives pole engagement.",
+  "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2012.00349"}
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "ba10-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Visuomotor choice fMRI with sliding-window entropy: frontopolar BOLD negatively correlated with Shannon entropy of action selection (bilateral FPC, 25-trial window) - the pole's response indexes how stereotyped vs free a participant's choices are, trial by trial.",
+  "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2014.12.021"}
+ },
+ {
+  "instrument": "igt",
+  "target": "ba10-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Frontal-pole ROI activity during behavioral- and reward-risk conditions correlated positively with age across the adolescent sample - pole engagement during risky choice indexes developmental maturation of risk processing, independent of ventral striatum (no age correlation).",
+  "evidence": {"kind": "on-disk", "doi": "10.3389/fpsyt.2011.00068"}
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ba10-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Anticipatory BA10 modulation appeared in sham-conditioning and placebo-analgesia stages versus told-inactive control; sham group's pain ratings fell significantly (p=.012) - pole response tracks the placebo modulation of pain anticipation, an index of the placebo state.",
+  "evidence": {"kind": "on-disk", "doi": "10.1016/j.pain.2009.04.003"}
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "ba10-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Trial-by-trial threatening-vs-harmless behavioral assessments, entered with phasic SCR regressors in a psycho-autonomic interaction design, evoked frontal-pole BA 10 activation - the pole's response indexes an individual's emotional-salience assessment coupling judgment and autonomic arousal.",
+  "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2012.00349"}
+ },
+ {
+  "instrument": "nback",
+  "target": "ba10-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Region's decoded Neurosynth association profile ranks 'working memory' 4th of 250 terms (association 0.008 across 843 studies) - rostral-prefrontal engagement tracks WM maintenance/manipulation, making nback-load response an index of WM recruitment at this branch-point territory.",
+  "evidence": {"kind": "profile", "term": "working memory"}
+ }
+]

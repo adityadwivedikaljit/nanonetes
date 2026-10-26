@@ -1,0 +1,42 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "cl-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Pain is cl-r's rank-1 decoded term (0.020; also painful, somatosensory, intensity). This folder's pCASL study of ongoing post-surgical pain reports right claustrum at t=4.31, MNI 32,0,8 — at cl-r's own coordinates (30,-2,6) — within the insula/thalamus/lentiform/somatosensory pain network.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0017096"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "cl-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile holds reward (0.007), feedback (0.007) and putamen (0.012) among top terms, and cl-r's largest co-activation is putamen (1,335 studies). The folder's fMRI conditioning study measured temporal-difference reward signals for predictable vs unexpectedly delayed juice delivery in midbrain and putamen.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/npp.2008.214"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "cl-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Reward-vs-punishment outcome processing maps onto the profile's reward (0.007) and feedback (0.007) terms with striatal/putamen terms alongside. The folder's fMRI study scanned participants during monetary gains, losses and non-losses, dissociating outcome valuation in the mOFC reward network.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0025307"}
+  },
+  {
+    "instrument": "igt",
+    "target": "cl-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Affective decision-making under risk with win/loss stakes: the folder's fMRI study of cautious-vs-risky choices found decision trials engaging basal ganglia, insula and cerebellum (its claustrum activation was left-hemisphere), matching cl-r's basal-ganglia (0.007), insula (0.011) and reward terms.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0012835"}
+  }
+]

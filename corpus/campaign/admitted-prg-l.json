@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "simple-rt",
+  "target": "prg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Repeated speeded presses train one motor program into an adapted state: the on-disk ALE meta-analysis of 70 motor-learning experiments reports training-related DECREASES in primary motor cortex activity as movements gain efficiency (reduced co-contraction; motor-training also lowers the cortex's TMS excitability threshold).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2012.11.020"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "prg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Trained choice responses shed errors and co-contraction with practice: the on-disk motor-learning meta-analysis treats practice-related decreases in motor-cortex activity (reported by ~1 in 3 of 70 experiments; decreases analyzed in its supplementary materials) as efficiency-driven adaptation of precentral drive.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2012.11.020"
+  }
+ }
+]

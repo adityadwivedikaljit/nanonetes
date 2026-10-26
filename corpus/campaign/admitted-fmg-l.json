@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "reward-punishment",
+  "target": "fmg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Decoded profile ranks 'food' 25th (assoc 0.004) beside 'orbitofrontal'/'ofc' terms; this orbital-surface convolution sits in canonical food-value/valence-outcome cortex engaged by reward-versus-punishment feedback.",
+  "evidence": {
+   "kind": "profile",
+   "term": "food"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "fmg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Decoded profile carries emotional-control terms 'reappraisal' (rank 24, 0.0042) and 'emotion regulation' (rank 185, 0.0016); attentional-bias tasks over emotional content probe this same circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reappraisal"
+  }
+ }
+]

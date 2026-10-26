@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "flanker",
+  "target": "sfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Attention Network Test flanker conflict: aMCI patients show a larger behavioral conflict effect with reduced executive-control activation in prefrontal and anterior cingulate cortex; whole-brain tables place superior frontal gyrus clusters (medial L BA32; R 46,24,44; R 10,22,56) among activated regions. Profile term 'conflict' (0.0012).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0054035"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "sfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Balloon Analogue Risk Task fMRI: parametric pumping activation (pumps > control) in bilateral striatum, anterior insula, dorsal ACC and superior frontal cortex (right SFG cluster); vmPFC value coding differs between young and older adults. 'Risk taking' (0.0024) and 'risk' (0.0022) are decoded profile terms of sfs-l.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnagi.2016.00210"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "sfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Decoded profile carries the memory vocabulary an n-back probe indexes \u2014 memory (rank 4, association 0.0072), behind only networks, network and self \u2014 with wm (0.0014), maintenance (0.0012) and executive (0.0010) further down, inside a default-network-tilted decode.",
+  "evidence": {
+   "kind": "profile",
+   "term": "memory"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "sfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "MVPA (Gaussian-process classifier) on fMRI separates appetitive vs aversive vs neutral tastes and pictures; the highest-discriminative-weight regions include superior frontal gyrus and superior frontal sulcus for pleasant-vs-neutral and superior frontal gyrus for unpleasant-vs-neutral, across both modalities.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0165295"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "sfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Simultaneous EEG-fMRI face-vs-car perceptual decision task: high-vs-low coherence activation clusters include superior frontal sulcus (left SFS peak -21,27,39), and categorical decision information is carried in superior frontal gyrus/DLPFC with intraparietal sulcus. 'Decision' is a decoded profile term (0.0043).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0033896"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "sfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Physical Stroop (number size-congruity) and number comparison in 6-7-year-olds born prematurely: overlapping fronto-parietal activation for automatic and intentional number processing, with left superior frontal gyrus (BA 10) among the frontal activations; behavioral size-congruity effects were significant.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1080/87565641.2014.939179"
+  }
+ }
+]

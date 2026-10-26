@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "forward-masking",
+   "target": "stg-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Masking degrades target speech detection: under high informational masking, task-evoked hemodynamics near STG covary with suppressed behavioral detection - cortical gating of masked background sound at STG.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.3389/fnins.2021.675326"
+   }
+  },
+  "reasons": [
+   "doi 10.3389/fnins.2021.675326 has no paper on disk in SuperiorTemporalGyrusLeft/papers"
+  ]
+ }
+]

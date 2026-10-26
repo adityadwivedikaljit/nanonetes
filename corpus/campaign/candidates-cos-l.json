@@ -1,0 +1,132 @@
+[
+  {
+    "instrument": "oddball",
+    "target": "cos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In a visual deviance-detection sequence (20% deviants among repeating standards, MEG source analysis), the posterior transverse collateral sulcus (pCoS) was an ROI and responded larger when deviance detection concerned lexically correct kanji compounds than pseudo-kanji — automatic visual deviance processing engages this sulcus.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnhum.2022.913945"
+    }
+  },
+  {
+    "instrument": "nback",
+    "target": "cos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "WM-binding fMRI shows the MTL is more active during maintenance of spatial associations (extrinsic intra-item and inter-item binding) than non-spatial or single items — demanding binding maintenance recruits this MTL territory; the region's top profile term is 'memory' (0.0208).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0010214"
+    }
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "cos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Affective Stroop (positive/neutral/negative images under varying cognitive load) yielded diagnosis-by-condition-by-emotion interactions: ADHD youth showed heightened responses to emotional images in temporal cortical regions during task trials — emotional content engages this ventral temporal flank; profile 'emotional' 0.0035.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.nicl.2015.10.005"
+    }
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "cos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: this sulcus's decoded terms include faces (0.0012), emotion (0.0029) and fear (0.0011) — task-evoking stimulus-category terms; facial-emotion delivery engages the ventral temporal affective flank already graded for this region in round 1 (fusiform BA37/19 territory claim).",
+    "evidence": {
+      "kind": "profile",
+      "term": "faces"
+    }
+  },
+  {
+    "instrument": "semantic-decision",
+    "target": "cos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Word-frequency effects specific to visually related words appeared in left fusiform, and word imageability modulated activation in object-processing areas — lexico-semantic access grounded in ventral temporal cortex; profile 'semantic' ranks 8th (0.0089): semantic decisions deliver into this sulcus's territory.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1111/j.1460-9568.2008.06143.x"
+    }
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "cos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Emotional-face fMRI readouts index the affective ventral-temporal flank beside this sulcus; profile holds faces (0.0012) and emotional (0.0035). Honest hedge: this sulcus sits scene-side of ventral temporal (scene-selective cortex lines its banks), so this is a secondary territory readout, not a face-patch claim.",
+    "evidence": {
+      "kind": "profile",
+      "term": "faces"
+    }
+  },
+  {
+    "instrument": "semantic-decision",
+    "target": "cos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Lexico-semantic word-frequency effects in left fusiform for visually related words make semantic-decision fMRI a secondary readout of this sulcus's semantic-object territory; the region's decoded profile holds semantic at rank 8 (0.0089) and words (0.0037).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1111/j.1460-9568.2008.06143.x"
+    }
+  },
+  {
+    "instrument": "stroop",
+    "target": "cos-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding incongruent-conflict performance suppresses this region's task-negative activity — its decoded profile holds default (0.0039) and default network (0.0038, rank 34), the deactivation signature of default-mode membership. Secondary deactivation readout for this sulcus.",
+    "evidence": {
+      "kind": "profile",
+      "term": "default network"
+    }
+  },
+  {
+    "instrument": "flanker",
+    "target": "cos-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: demanding flanking-distractor performance suppresses this default-mode-associated region; the profile holds default network (0.0038) — the canonical task-negative signature. Same deactivation mechanism as the stroop cell, carried across the demanding-executive family per platform convention.",
+    "evidence": {
+      "kind": "profile",
+      "term": "default network"
+    }
+  },
+  {
+    "instrument": "taskswitching",
+    "target": "cos-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: set-shifting cost demands suppress this region's task-negative activity — profile holds default network (0.0038) and default mode (0.0013), marking membership of the deactivating default system. Secondary readout; no repetition-suppression paradigm for this region exists on disk.",
+    "evidence": {
+      "kind": "profile",
+      "term": "default network"
+    }
+  }
+]

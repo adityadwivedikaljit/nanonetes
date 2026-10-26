@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "face-identity",
+  "target": "mog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Masked, invisible face primes repeating the same face reduce fMRI activity in occipital face-responsive cortex: the paper reports repetition suppression in fusiform and occipital regions (FFA and OFA) from briefly flashed identical primes, and subliminal face processing restricted to face-responsive occipital/temporal regions.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhn048"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "mog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Picture-word interference (Stroop-type distractor conflict): related distractors that speed naming yield fMRI repetition suppression peaking in left middle occipital gyrus (BA19, -39,-76,+4, Z=4.35); phonological distractors suppress right MOG (36,-78,+12, Z=6.39); the paper frames this suppression as priming-like.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.31"
+  }
+ }
+]

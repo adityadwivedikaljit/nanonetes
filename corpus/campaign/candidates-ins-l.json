@@ -1,0 +1,28 @@
+[
+  {
+    "instrument": "reward-prediction",
+    "target": "ins-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward prediction errors recruit the insula: this on-disk task-fMRI study reports that surprising non-rewards activated the frontoinsular cortex bilaterally while deactivating the ventral striatum, and the region's own decode carries reward (0.0046) and food (0.0048).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1002/brb3.80"
+    }
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "ins-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Intrinsic-alertness (arousal) fMRI places insula in the alertness network: right insula chiefly, with additional left-insula activation reported alongside left BA9/SMA — the authors attribute part of that left-frontal activation to phasic-alertness co-activation from the rest-task switch, so the right-homolog caveat rides this row.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0025453"
+    }
+  }
+]

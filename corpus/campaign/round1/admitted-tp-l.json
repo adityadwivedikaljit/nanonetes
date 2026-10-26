@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "facial-emotion",
+  "target": "tp-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "tp-l's decoded profile carries facial (0.0056), faces (0.0052) and emotion (0.0059) high \u2014 facial-emotion evaluation native to the pole. The direct pediatric-anxiety TP study is on disk under a harvest-route name (epmc-pmc8373898.xml, title-verified) the DOI check cannot resolve; ground is the region's decoded profile.",
+  "evidence": {
+   "kind": "profile",
+   "term": "facial"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "tp-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "tp-l's decoded profile ranks person (0.0061) and facial (0.0056) high \u2014 the person/familiar-face processing selectivity a face-identity assessor probes. The 'social switch' paper is on disk under a harvest-route name (epmc-pmc11295026.xml, title-verified) the DOI check cannot resolve; ground is the region's decoded profile.",
+  "evidence": {
+   "kind": "profile",
+   "term": "person"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "tp-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In fMRI sentencing of murder cases, left temporal pole appeared in the small-volume-corrected punishment/sympathy analysis (MNI -36,22,-32, t~3.2), tying aversive-punishment evaluation to the region's affective machinery rather than only dmPFC/insula.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/ncomms1757"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "tp-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Social vs basic emotions preferentially couple anterior temporal cortex with the mentalising network (arMPFC-ATC PPI in adults and adolescents); tp-l's decoded profile ranks social (0.017) and mentalizing (0.007) highest \u2014 the person-directed evaluation ostracism probes.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1111/j.1460-9568.2009.06674.x"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "tp-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "ALE of 97 neuroimaging studies finds left ATL likelier activated for written words and word retrieval; the region's profile pairs word (0.007) with emotional (0.012) and negative (0.007) terms \u2014 the affective-content bias on word processing that emotional Stroop measures.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhv024"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "tp-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "tp-l's held evidence: amygdala among top decoded terms (0.007) and 272 co-activation studies with left amygdala \u2014 somatic-marker circuitry Iowa Gambling performance leans on. No direct IGT task study in the folder; ground is the region's profile, not a task finding.",
+  "evidence": {
+   "kind": "profile",
+   "term": "amygdala"
+  }
+ }
+]

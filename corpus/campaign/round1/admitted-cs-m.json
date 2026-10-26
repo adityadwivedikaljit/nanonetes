@@ -1,0 +1,41 @@
+[
+ {
+  "instrument": "stroop",
+  "target": "cs-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "During Stroop color-word interference fMRI in hypertension, bilateral calcarine fissure cortex showed patient-vs-control group main effects (left t=6.62, 143 voxels; right t=6.43), framed by the authors as compensatory reorganization - calcarine engages the color-conflict component of Stroop.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1097/HJH.0000000000001293"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "cs-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In an adaptive stop-signal-task fMRI study of adolescents, calcarine gyrus BOLD (BA 17, peak 2, -82, 14, t=5.16, k=850) positively tracked the accumulating number of successful inhibitions (tracked during go trials) - the region's activity indexes the accumulated history of cancelled responses during stop-signal performance.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1162/jocn_a_01206"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "cs-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In chronic musculoskeletal pain patients imagining painful daily-activity photographs (PIT), intracalcarine cortex BOLD increased with anxiety ratings versus controls; the paper notes occipital/calcarine visual cortex is modulated by emotional visual stimuli.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0141133"
+  }
+ }
+]

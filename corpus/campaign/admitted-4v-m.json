@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "igt",
+  "target": "4v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Gambling-style risky choices (cautious 1-cent vs risky 5-cent-gain/10-cent-loss): controls robustly activated cerebellum during decisions and risky-choice losses engaged the brain stem \u2014 task drive in the hindbrain tissue roofing and flooring this ventricle; decode carries punishment (rank 184, 0.0016) and motivation (rank 141, 0.0018).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0012835"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "4v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Trauma-picture symptom provocation in PTSD raised BOLD signal variability (SD) in the cerebellar vermis \u2014 this ventricle's roof \u2014 alongside insula and ACC/mPFC; decode carries vermis (rank 21, 0.0038) with stress (rank 7, 0.0068) and fear (rank 12, 0.0045), the emotional-content drive an emotional-stroop probe indexes.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.2147/NDT.S87332"
+  }
+ },
+ {
+  "instrument": "gonogo",
+  "target": "4v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Continuous-performance task (respond to targets, withhold to non-targets): controls recruited the cerebellar attention network and pediatric ABI patients showed reduced left-cerebellar recruitment \u2014 response-withholding drive in the tissue roofing this ventricle; decode carries response (rank 71, 0.0024) and motor (rank 4, 0.0076).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1155/2015/104282"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "4v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Folder paper 'Relief as a Reward: Hedonic and Neural Responses to Safety from Pain' \u2014 fMRI, two purpose-made tasks, 18 volunteers: relief pleasantness hinges on violating negative expectation, with relief and appetitive reward activity converging in ventromedial prefrontal cortex \u2014 the reward-versus-adverse-outcome drive a reward-punishment probe indexes; decode carries pain (rank 2, 0.0136).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0017870"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "4v-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Decode carries fear (rank 12, 0.0045) with amygdala (rank 42, 0.0031) and stress (rank 7, 0.0068) \u2014 the emotional-face processing drive a facial-emotion probe indexes; the folder's grotesqueness-perception fMRI study reports enhanced social-emotional and subcortical face-processing activation when attention is cued to the eyes.",
+  "evidence": {
+   "kind": "profile",
+   "term": "fear"
+  }
+ }
+]

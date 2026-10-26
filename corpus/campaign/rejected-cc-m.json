@@ -1,0 +1,110 @@
+[
+ {
+  "row": {
+   "instrument": "reward-punishment",
+   "target": "cc-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward-contingency vocabulary is dense in the region's own profile \u2014 monetary 0.0037, value 0.0025, incentive 0.0025, gain 0.0017, punishment 0.0014, losses 0.0011, incentive delay 0.0011 \u2014 with caudate-right among its top co-activations (368), placing reward-vs-punishment contingencies inside its graded association evidence.",
+   "evidence": {
+    "kind": "profile",
+    "term": "monetary"
+   }
+  },
+  "reasons": [
+   "profile term 'monetary' not in the decoded profile (assoc 0.0037 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "stroop",
+   "target": "cc-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Conflict-control vocabulary is co-held (cognitive control 0.0011, controlled 0.0015, control 0.0015); on disk in mTBI, antisaccade deficits correlated with loss of corpus-callosum splenium white-matter integrity (rho=0.90) and with poor Stroop-type executive performance (r2=0.44), tying conflict processing to callosal circuit space.",
+   "evidence": {
+    "kind": "profile",
+    "term": "cognitive control"
+   }
+  },
+  "reasons": [
+   "profile term 'cognitive control' not in the decoded profile (assoc 0.0011 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "cc-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The paradigm's own vocabulary sits inside the region's decoded profile \u2014 oddball 0.0013 and novel 0.0012 \u2014 deviance-detection terms the corpus callosum's association evidence co-holds, indexing novelty/target-detection paradigms in its circuit space at this tier.",
+   "evidence": {
+    "kind": "profile",
+    "term": "oddball"
+   }
+  },
+  "reasons": [
+   "profile term 'oddball' not in the decoded profile (assoc 0.0013 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "taskswitching",
+   "target": "cc-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Set-shifting vocabulary is co-held in the region's profile \u2014 switching 0.0021 and set 0.0023 \u2014 placing shifting-cost paradigms within the region's own association evidence; no covered homolog exists, so the ground is this region's decoded profile alone.",
+   "evidence": {
+    "kind": "profile",
+    "term": "switching"
+   }
+  },
+  "reasons": [
+   "profile term 'switching' not in the decoded profile (assoc 0.0021 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "nback",
+   "target": "cc-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Working-memory vocabulary is co-held in the region's own profile \u2014 storage 0.0022 and load 0.0011 \u2014 so maintenance/manipulation-load paradigms sit within the region's decoded association evidence at this secondary tier.",
+   "evidence": {
+    "kind": "profile",
+    "term": "storage"
+   }
+  },
+  "reasons": [
+   "profile term 'storage' not in the decoded profile (assoc 0.0022 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "gonogo",
+   "target": "cc-m",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "In 189 four-and-a-half-year-olds, splenium size of the corpus callosum \u2014 but not other brain areas \u2014 predicted commission errors on a continuous performance test (r2=0.20), the prepotent-response-inhibition construct this instrument measures; the profile co-holds response inhibition 0.0014 and inhibitory control 0.0010.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1289/ehp.6173"
+   }
+  },
+  "reasons": [
+   "doi 10.1289/ehp.6173 has no paper on disk in CorpusCallosumMid/papers"
+  ]
+ }
+]

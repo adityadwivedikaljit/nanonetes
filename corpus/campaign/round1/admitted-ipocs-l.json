@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "mental-rotation",
+  "target": "ipocs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Mental rotation of the hand vs motor imagery in fMRI: FWE-corrected table shows MRot > MI in left postcentral gyrus BA 3 (x -42, y -19, z 47, Z 3.55), i.e. this region's own zone; decoded profile carries hand 0.010, imagery 0.005, spatial 0.006. Body-part rotation is an honest readout here.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s11682-017-9821-9"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ipocs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Electrical tooth-pain fMRI with pain-matrix ROIs: postcentral gyrus (SI) activated bilaterally, left cluster 970 voxels at -38,-36,54 (T 14.74), the somatotopic discriminative node of nociceptive processing; profile: somatosensory 0.006, tactile 0.005. This S1-boundary sulcus tracks acute pain load.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00012"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "ipocs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Race-model fMRI of free selection between actions: cumulative decision-unit activity tracks cingulate-motor and premotor cortex bordering this sensorimotor zone (profile: motor 0.018, action 0.010, premotor 0.008); lateral PFC tracked switching instead. Choice-RT probes the action-selection network this region adjoins; the paper names no postcentral activation itself.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2010.02.045"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "ipocs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Switching between novel and practiced tasks in fMRI: learning shrinks fronto-parietal activation, with inferior frontal junction and posterior parietal cortex showing joint univariate-plus-pattern effects; profile: task 0.010, parietal 0.009. Switch-cost processing rides the parietal zone this sulcus bounds; the paper does not name postcentral cortex directly.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2014.00339"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "ipocs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Decoded profile is sensorimotor-first (motor 0.018, movement 0.008, hand 0.010) at the S1/parietal-association boundary named in the master dossier. Simple-RT speed behaviorally indexes the motor readiness of this hand-dominant zone; motor is the profile's top decoded term.",
+  "evidence": {
+   "kind": "profile",
+   "term": "motor"
+  }
+ }
+]

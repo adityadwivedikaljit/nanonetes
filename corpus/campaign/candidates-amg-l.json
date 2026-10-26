@@ -1,0 +1,28 @@
+[
+  {
+    "instrument": "emotional-stroop",
+    "target": "amg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Attentional load suppresses the amygdala's response to threat: a six-letter identification task superimposed on spider/threat pictures yielded a main effect of load at the LEFT amygdala (MNI -25,-8,-12) \u2014 decreased activation under high vs low load regardless of picture category or anxiety group. The battery's attention-to-emotional-content instrument carries this load manipulation.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1186/2045-5380-1-12"
+    }
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "amg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Backward pattern masking suppresses the amygdala's fear response: BOLD signal decreased to pattern-masked fearful vs happy eye whites while face-masked controls increased \u2014 the paper concludes pattern-masked fear reliably produces amygdala BOLD decreases. The mask-interaction subregion is right-amygdalar; the right-homolog caveat rides this left row.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1093/scan/nsw110"
+    }
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "instrument": "oddball",
+    "target": "dt-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Profile-only ground, stated as such: this right-dentate decoded profile ranks novel 14th (0.0055) — the novelty signal oddball tasks isolate by embedding rare deviants in a periodic stream; oddball itself decodes at 0.0027, below the 0.004 bar, and no paper in the region folder runs an oddball or omission task here.",
+    "evidence": {
+      "kind": "profile",
+      "term": "novel"
+    }
+  },
+  {
+    "instrument": "nback",
+    "target": "dt-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "2-back fMRI in healthy elderly (with 0-back and alertness tasks): the 2-back main effect included right cerebellum at 24,-59,-36, near this region, and higher white-matter lesion load brought compensatory over-activation (reduced functional reserve). Registers 1 peak here (master study list). Profile carries wm (0.0070, rank 6), white matter (0.0057, rank 12), working memory (0.0055, rank 15).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0103359"
+    }
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "dt-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI reward task: midbrain activity carried the primary reward-prediction-error correlation; at lowered thresholds right cerebellar clusters also correlated with predicted reward value. Registers 1 peak in this region (master study list). Profile carries conditioning (0.0033, rank 60) and predictions (0.0026, rank 101).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0028337"
+    }
+  },
+  {
+    "instrument": "gonogo",
+    "target": "dt-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Developmental fMRI review of response inhibition: age-course studies show a typical inhibition network of inferior fronto-striato-thalamic and cerebellar regions whose activation correlates with faster motor inhibition speed. Profile carries response (0.0024, rank 117).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1007/s00787-012-0291-8"
+    }
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "dt-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Profile-only ground, stated as such: the decoded association ranks tapping 19th (0.0054) with finger tapping (0.0041), preparation (0.0044), force (0.0042) and arousal (0.0027) — the alertness-and-motor-responding lane that simple-RT indexes; no paper in the folder measures simple RT directly in this region.",
+    "evidence": {
+      "kind": "profile",
+      "term": "tapping"
+    }
+  }
+]

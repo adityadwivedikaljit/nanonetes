@@ -1,0 +1,28 @@
+[
+  {
+    "instrument": "emotional-stroop",
+    "target": "its-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Event-related fMRI of passive word viewing found a left inferior temporal cluster (peak -60,-34,-2) among the three most robust all-words>hash-mark-baseline clusters; emotion words engaged it like abstract verbs and animal names (word-category x group p>.9). Emotional-word delivery stimulates this lexical region, not selectively.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.neuroimage.2014.09.046"
+    }
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "its-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "MEG",
+    "observedEffect": "MEG beamformer source analysis (Bayle et al., PLoS ONE 2009, paper on disk) found the left inferior temporal sulcus (-50,-39,-6; t=4.82) more active for fearful than neutral centrally presented faces at 80-130 ms: its response discriminates fearful from neutral faces, supporting use of its response to assess facial emotion processing.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0008207"
+    }
+  }
+]

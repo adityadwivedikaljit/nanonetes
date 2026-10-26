@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "face-identity",
+  "target": "rn-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Pair-repetition priming fMRI with human and avatar faces: red nucleus (with caudate head, putamen, thalamus) was sensitive to the human-to-avatar direction of face-identity category change, dissociable from avatar-to-human regions (hippocampus, amygdala, insula).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00126"
+  }
+ }
+]

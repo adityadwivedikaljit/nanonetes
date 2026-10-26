@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "reward-punishment",
+  "target": "scg-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Delivering appetitive vs aversive food tastes and pictures during fMRI, subgenual anterior cingulate cortex emerged among regions discriminating appetitive-vs-neutral, aversive-vs-neutral and appetitive-vs-aversive taste classifications (Tables 2-4); 'reward' (0.028) is the parcel's rank-1 decoded profile term.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0165295"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "scg-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Gaussian-process-classifier fMRI in 25 healthy adults decoded taste condition at 73-86.5% accuracy (p=0.001), with subgenual anterior cingulate cortex listed among discriminative regions for appetitive-vs-neutral, aversive-vs-neutral and appetitive-vs-aversive contrasts \u2014 an fMRI readout of reward-vs-punishment processing here.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0165295"
+  }
+ }
+]

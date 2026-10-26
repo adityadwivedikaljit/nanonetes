@@ -1,0 +1,35 @@
+# GRADING BRIEF — Inferior frontal sulcus (ifs-l) — folder InferiorFrontalSulcusLeft
+evidence: 1,736 NS studies · 1,564 NQ · 269 papers on disk
+
+## decoded profile (top terms, association) — the region's OWN held evidence
+  memory  0.013
+  semantic  0.013
+  retrieval  0.010
+  task  0.010
+  wm  0.009
+  language  0.009
+  frontal  0.008
+  tasks  0.008
+  words  0.007
+  word  0.007
+  working memory  0.007
+  working  0.007
+  prefrontal  0.007
+  inferior  0.006
+  encoding  0.006
+  inferior frontal  0.005
+  phonological  0.005
+  sentences  0.005
+
+## top co-activations
+  ifgop-l  1,114
+  ifgtr-l  1,064
+  ips-l  1,041
+  pcg-m  793
+  cg-m  746
+  ifgor-l  726
+
+## no covered homolog — grade only from this region's own profile evidence
+
+## instrument constructs (id: construct)
+  stroop: incongruent conflict / selective attention · flanker: conflict monitoring (flanking distractors) · simon: spatial compatibility conflict · gonogo: response inhibition (prepotent go) · stopsignal: cancellation of an initiated response · nback: working memory maintenance/manipulation · taskswitching: set-shifting cost · igt: affective decision-making under risk (Iowa Gambling Task) · ravens: fluid reasoning · mental-rotation: spatial transformation · facial-emotion: facial emotion perception · face-identity: face identity processing · emotional-stroop: attentional bias to emotional content · cyberball: social exclusion / ostracism · reward-prediction: reward anticipation/prediction error · reward-punishment: reward vs punishment processing · pain-induction: nociceptive/affective pain · oddball: deviance detection (novelty/target) · simple-rt: arousal / response speed · choice-rt: decision under choice

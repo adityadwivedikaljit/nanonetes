@@ -1,0 +1,119 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "ch-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Attentional-analgesia fMRI: main effects of noxious thermal stimulation fell in bilateral Crus I and anterior cerebellar lobes, and the positive main effect of temperature peaked at 'Cerebellum: Left VI (74.8%); left Crus I (24.2%)' (-24,-70,-26) - left VI is this region's own decoded lobule term 'vi' (0.006242).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/jneurosci.2193-16.2016"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ch-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "RSVP deviance/target-detection fMRI (respond rapidly to target '5' among letter/number distractors, inhibit distractors): Task>Baseline main effects at 'Cerebellum: Left VI (23.4%); vermis VI (16.1%)' (-36,-20,16) and 'Left Crus I (94.5%)' (-40,-76,-26) - target-detection demands drive this hemisphere.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/jneurosci.2193-16.2016"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "ch-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The region's own decoded profile holds the task-evoking terms 'arousal' (association 0.006308, rank 11) and 'speed' (0.004949, rank 19) - exactly the content the battery's simple-rt construct (arousal / response speed) delivers to a cerebellar evidence base that is arousal- and speed-tagged.",
+  "evidence": {
+   "kind": "profile",
+   "term": "arousal"
+  }
+ },
+ {
+  "instrument": "mental-rotation",
+  "target": "ch-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The decoded profile carries 'imagined' (association 0.007099, rank 6) and 'imagery' (0.004905, rank 22) - mental-rotation instructions (imagine the object rotated) are imagery-based spatial-transformation demands, task-evoking for this hemisphere's own imagery-tagged evidence base.",
+  "evidence": {
+   "kind": "profile",
+   "term": "imagined"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ch-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Regions demonstrating a linear relationship with pain ratings included cerebellum (alongside S1, S2, supramarginal gyrus, precuneus and prefrontal cortex), and a positive relationship to pain ratings was observed within the cerebellum - cerebellar BOLD indexes perceived noxious intensity parametrically.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/jneurosci.2193-16.2016"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "ch-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Visual WM 0/1/2-back with simultaneous EEG-fMRI: main effect of WM load hit several cerebellar clusters, PPI connectivity scaled with load across SMA/DLPFC/IPL/thalamus/cerebellum, and the parametric WM-load effect peaked at lobules VI and VIIa crus I - cerebellar BOLD indexes WM maintenance load.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0052267"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ch-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "RSVP detection-task main effects: hard>easy 'revealed increased activity over an extended area of cerebrum and cerebellum bilaterally', with Task>Baseline clusters at left VI (-36,-20,16) and Left Crus I (94.5%) at (-40,-76,-26) - cerebellar BOLD is a measurable index of detection-task engagement and load.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/jneurosci.2193-16.2016"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "ch-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Assessor tie via the region's own decode: profile terms 'arousal' (0.006308, rank 11) and 'speed' (0.004949, rank 19) mark this hemisphere's evidence base as arousal/response-speed tagged, making cerebellar BOLD an admissible index of arousal-speed engagement for simple-rt recordings.",
+  "evidence": {
+   "kind": "profile",
+   "term": "arousal"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ch-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "During the RSVP detection task 'task-negative activity was observed in precuneus, FP, LOC, superior frontal gyrus, and cerebellum bilaterally' (task-induced deactivation in default-mode-aligned tissue), and the easy>hard negative task effect fell at left Crus II/left VIIb (-28,-68,-48) - load deepens the suppression; ch-l's top co-activation partner is DMN hub pcg-m (155).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/jneurosci.2193-16.2016"
+  }
+ }
+]

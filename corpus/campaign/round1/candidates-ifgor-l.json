@@ -1,0 +1,72 @@
+[
+  {
+    "instrument": "reward-punishment",
+    "target": "ifgor-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In an fMRI reversal-learning task, lateral orbitofrontal cortex — ROI'd as inferior orbitalis (BA47, the IFG orbital part), bilateral — responded most strongly at the point of reversal, when reward and punishment contingencies flipped.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2011.10.072"}
+  },
+  {
+    "instrument": "igt",
+    "target": "ifgor-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During fMRI choice between two risky lotteries, the gain>loss contrast peaked in left inferior frontal gyrus pars orbitalis (-36, 32, -14), essentially this region's own coordinates, while parietal cortex tracked which riskier option was chosen.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2013.05.023"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "ifgor-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In an fMRI study of social vs monetary reward processing, anticipating monetary reward engaged left inferior frontal gyrus pars orbitalis (-36, 34, -6, BA47), inside this region's territory.",
+    "evidence": {"kind": "on-disk", "doi": "10.1186/2040-2392-3-7"}
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "ifgor-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In fMRI of haptic recognition of basic facial expressions, left lateral orbitofrontal gyrus peaked at (-42, 32, -8) — this region's own MNI coordinates — for facial expressions compared with control objects.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2013.00007"}
+  },
+  {
+    "instrument": "face-identity",
+    "target": "ifgor-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In masked-priming fMRI, long-lag repetition suppression for familiar faces appeared in left inferior frontal gyrus (-36, 26, -6) alongside mid-fusiform cortex, even when faces were invisible to awareness.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/cercor/bhn048"}
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "ifgor-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Watching a confederate receive painful stimulation after a flanker task, the observed-pain network included left inferior frontal gyrus pars orbitalis (-46, 18, -14), with pain-matrix responses modulated by felt responsibility.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2015.03.034"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "ifgor-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In longitudinal fMRI of attending versus ignoring emotional pictures, inferior frontal gyrus and anterior cingulate activation increased across conditions from age 14 to 16, implicating IFG in coping with distracting emotional content.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.dcn.2015.05.001"}
+  }
+]

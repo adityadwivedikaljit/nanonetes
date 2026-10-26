@@ -1,0 +1,52 @@
+[
+  {
+    "instrument": "pain-induction",
+    "target": "to-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Chronic musculoskeletal pain patients imagining daily-activity photos showed cerebellar BOLD activation (Crus II, lobules V and VIIIb) that the authors tie to pain catastrophizing, alongside insula and anterior cingulate pain-processing responses.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0141133"}
+  },
+  {
+    "instrument": "igt",
+    "target": "to-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In a Balloon Analog Risk Task fMRI experiment, win outcomes evoked stronger BOLD than losses in left cerebellar posterior lobe (peak -24,-54,-54) during risky choices; simulated microgravity attenuated this win-loss separation.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnbeh.2014.00187"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "to-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In a risky-choice game with monetary wins and losses, controls recruited cerebellum during decisions; boys with antisocial substance disorder showed reduced win-related and amplified loss-related cerebellar BOLD activity.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0012835"}
+  },
+  {
+    "instrument": "nback",
+    "target": "to-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Resting-state degree centrality and ReHo in left posterior cerebellum (peaks -24,-59,-52 and -19,-53,-47) interacted with age to predict forward and backward digit span, indexing verbal working memory maintenance and manipulation.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.dcn.2015.07.007"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "to-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-only ground: the region's decoded profile ranks motor 3rd of 250 terms (0.0258), with coordination (0.0157) and performance (0.0085) beside it — the speeded-motor lane simple reaction time reads out; the region's cerebellar-tDCS meta-analysis (Oldrati et al. 2018) sits on disk under epmc-pmc5849643.xml, a filename the gate does not resolve to its DOI.",
+    "evidence": {"kind": "profile", "term": "motor"}
+  }
+]

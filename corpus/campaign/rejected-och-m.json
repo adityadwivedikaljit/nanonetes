@@ -1,0 +1,56 @@
+[
+ {
+  "row": {
+   "instrument": "simple-rt",
+   "target": "och-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The region's own profile holds 'light' (rank 53) among its task-evoking terms: simple-RT trials deliver brief light onsets whose retinal output must pass through the chiasm, the obligate relay of every visual trial.",
+   "evidence": {
+    "kind": "profile",
+    "term": "light"
+   }
+  },
+  "reasons": [
+   "profile term 'light' not in the decoded profile (assoc 0.0039 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "choice-rt",
+   "target": "och-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile term 'stimuli' (rank 92) is held evidence of stimulus-driven engagement at this region: choice-RT presents competing visual alternatives, each reaching cortex only through the retino-chiasmal pathway.",
+   "evidence": {
+    "kind": "profile",
+    "term": "stimuli"
+   }
+  },
+  "reasons": [
+   "profile term 'stimuli' not in the decoded profile (assoc 0.0030 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "och-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The decoded profile carries 'neutral stimuli' (rank 226): oddball streams of neutral visual standards with rare deviants traverse the chiasm on every trial, matching the region's held stimulus-viewing vocabulary.",
+   "evidence": {
+    "kind": "profile",
+    "term": "neutral stimuli"
+   }
+  },
+  "reasons": [
+   "profile term 'neutral stimuli' not in the decoded profile (assoc 0.0017 < 0.004)"
+  ]
+ }
+]

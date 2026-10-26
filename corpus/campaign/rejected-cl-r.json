@@ -1,0 +1,74 @@
+[
+ {
+  "row": {
+   "instrument": "gonogo",
+   "target": "cl-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Inhibition is a native family of the region's decode: inhibition (0.0023, rank 72), inhibitory (0.0017, rank 112) and response inhibition (0.00096) sit beside response (0.0035) \u2014 delivering prepotent-go suppression demands engages the inhibitory-control content this profile itself carries.",
+   "evidence": {
+    "kind": "profile",
+    "term": "inhibition"
+   }
+  },
+  "reasons": [
+   "profile term 'inhibition' not in the decoded profile (assoc 0.0023 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "cl-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Salience (0.002, rank 84), salience network (0.0011) and target (0.0017) sit in the decode beside insula (0.0108, rank 4), and the region's #2 co-activation is right insular cortex (953 studies) \u2014 delivering deviance/target detection engages the insular salience core this profile encodes.",
+   "evidence": {
+    "kind": "profile",
+    "term": "salience"
+   }
+  },
+  "reasons": [
+   "profile term 'salience' not in the decoded profile (assoc 0.0020 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "facial-emotion",
+   "target": "cl-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The profile carries disgust (0.0029, rank 51), fear (0.0026, rank 59) and anterior insula (0.0033, rank 36); delivering facial-emotion content \u2014 the canonical disgust/fear-faces driver of the anterior insula, this region's #2 co-activation partner \u2014 engages that affective core.",
+   "evidence": {
+    "kind": "profile",
+    "term": "disgust"
+   }
+  },
+  "reasons": [
+   "profile term 'disgust' not in the decoded profile (assoc 0.0029 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "mental-rotation",
+   "target": "cl-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The decode holds imagery (0.0033, rank 33) and motor imagery (0.0023, rank 71); imagined spatial-transformation demands \u2014 the imagery content the battery's mental-rotation instrument delivers \u2014 map onto this profile term, though the region's imagery terms skew motor.",
+   "evidence": {
+    "kind": "profile",
+    "term": "imagery"
+   }
+  },
+  "reasons": [
+   "profile term 'imagery' not in the decoded profile (assoc 0.0033 < 0.004)"
+  ]
+ }
+]

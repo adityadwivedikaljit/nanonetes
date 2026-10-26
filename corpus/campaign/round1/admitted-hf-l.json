@@ -1,0 +1,54 @@
+[
+ {
+  "instrument": "oddball",
+  "target": "hf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Hippocampal BOLD was greater for novel than familiar environments and objects during virtual navigation, with anterior hippocampus responding to both novelty types \u2014 the region indexes stimulus novelty, the signal oddball tasks measure.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/hipo.22264"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "hf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "During an N-back working memory task embedded in acute stress, anterior medial temporal lobe showed WM-related deactivation whose stress effect depended on COMT genotype \u2014 hippocampal engagement tracks working memory under stress context.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnint.2012.00016"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "hf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In a monetary incentive delay task with scene cues, repetition suppression for reward-predicting stimuli showed a reward-anticipation interaction specifically in anterior hippocampus \u2014 the region responds to reward-predicting value.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00144"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "hf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Uncertain visual threat \u2014 absence of threat information \u2014 increased hippocampal activity alongside amygdala and ventromedial PFC, anticipated in high trait-anxiety participants; engagement indexes processing of affectively loaded content.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neulet.2015.11.026"
+  }
+ }
+]

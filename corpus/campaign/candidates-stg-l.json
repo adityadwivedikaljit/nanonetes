@@ -1,0 +1,52 @@
+[
+  {
+    "instrument": "repetition-priming",
+    "target": "stg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression: repeated audiovisual letter-speech sound pairs elicit a significantly weaker BOLD response than unadapted response in left superior temporal gyrus/sulcus - fMR-adaptation on the canonical cortical suppression route.",
+    "evidence": { "kind": "on-disk", "doi": "10.1186/1471-2202-11-11" }
+  },
+  {
+    "instrument": "word-listening",
+    "target": "stg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Words presented repeatedly for passive and active listening yield repetition suppression of BOLD in bilateral BA 21/22 (STG/MTG); changing the intonation on each repetition abolishes the suppression.",
+    "evidence": { "kind": "on-disk", "doi": "10.1371/journal.pone.0082042" }
+  },
+  {
+    "instrument": "oddball",
+    "target": "stg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In speech oddball designs the repeated standard renders posterior superior temporal cortex refractory: deviance detection dissociates into an adaptation-based sensory component in posterior STG and a memory-based cognitive component.",
+    "evidence": { "kind": "on-disk", "doi": "10.1007/s00429-007-0167-8" }
+  },
+  {
+    "instrument": "melody-deviant",
+    "target": "stg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeated song presentation drives fMR-adaptation in lateral temporal areas, taken as the suppressed repeated-standards response; left hippocampal sclerosis weakens adaptation to repeated lyrics and melodies.",
+    "evidence": { "kind": "on-disk", "doi": "10.3389/fnhum.2014.00111" }
+  },
+  {
+    "instrument": "forward-masking",
+    "target": "stg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Masking degrades target speech detection: under high informational masking, task-evoked hemodynamics near STG covary with suppressed behavioral detection - cortical gating of masked background sound at STG.",
+    "evidence": { "kind": "on-disk", "doi": "10.3389/fnins.2021.675326" }
+  }
+]

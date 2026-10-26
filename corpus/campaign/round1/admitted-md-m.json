@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "md-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "pCASL perfusion fMRI of ongoing post-surgical pain shows reproducible rCBF increases in a network the paper names as including midbrain and brainstem; md-m's own profile carries pain (0.0022), nociceptive (0.0019) and intensity (0.0057), placing noxious-pain delivery in this relay's held evidence.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0017096"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "md-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "N-back training transferred to delayed matching-to-sample with greater cerebellar activation during maintenance; md-m's profile is led by cerebellar (0.026) and carries memory (0.0052), load (0.0031) and maintenance (0.0032), so WM-load probes index this region's cerebellar-linked engagement.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnsys.2015.00086"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "md-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "In a cautious-vs-risky choice task with win/loss outcomes, loss processing shifted activity in regions the paper names as brain stem and cerebellum; md-m's profile carries risky (0.0023), grounding IGT-style probes of affective decision-making under risk at this region.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0012835"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "md-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Breath-hold sympathoexcitation (MSNA bursts 29 to 49 per 100 heartbeats) tracked BOLD in insula, dorsal ACC and fastigial/dentate cerebellar nuclei; md-m's profile carries stress (0.0020), physiological (0.0017) and skin (0.0018), so simple-RT speed indexes an arousal state this region's held autonomic terms tie it to.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0082525"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "md-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Profile-only ground: md-m's decoded association carries responses (0.0042) and motor (0.0063), so choice-RT response-selection probes read out this region's held evidence rather than an opened paper; kept secondary/standard accordingly.",
+  "evidence": {
+   "kind": "profile",
+   "term": "responses"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "md-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "PTSD alpha-neurofeedback shifted amygdala connectivity away from periaqueductal gray (brainstem) toward prefrontal regulation, reducing arousal; md-m's profile carries threat (0.0045), so threat-biased attention probes (emotional Stroop) read out this region's threat-linked engagement.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2016.07.006"
+  }
+ }
+]

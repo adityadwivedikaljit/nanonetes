@@ -1,0 +1,82 @@
+[
+  {
+    "instrument": "igt",
+    "target": "pcun-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decision-Reward Uncertainty fMRI in adolescents: behavioral-risk trials evoked greater activation than reward-risk and no-risk conditions in precuneus, with ACC, frontal poles, inferior parietal lobe and insula.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fpsyt.2011.00068"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "pcun-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI anticipation task: anticipating a larger reward activated precuneus bilaterally, and the incentive conjunction of effort and reward anticipation converged in striatum, bilateral precuneus and right ACC.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0091008"}
+  },
+  {
+    "instrument": "mental-rotation",
+    "target": "pcun-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'spatial' 3rd (0.009) among pcun-m's own associations; mental rotation is the battery's spatial-transformation probe aimed at this task-evoking parietal term field.",
+    "evidence": {"kind": "profile", "term": "spatial"}
+  },
+  {
+    "instrument": "oddball",
+    "target": "pcun-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile ranks 'attention' 4th (0.0088) and 'attentional' 12th among pcun-m associations; oddball deviance detection is the battery probe engaging this attention term field.",
+    "evidence": {"kind": "profile", "term": "attention"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "pcun-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile holds 'attentional' (0.0040) among pcun-m associations; emotional-stroop is the battery's attentional-bias instrument aimed at this task-evoking term field.",
+    "evidence": {"kind": "profile", "term": "attentional"}
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "pcun-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Somatosensory needle-stimulation fMRI (acupuncture point vs controls): bilateral precuneus deactivated during stimulation while S2 seed connectivity to right precuneus increased - response indexed, not activation.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2015.00074"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "pcun-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Reward-feedback fMRI in ADHD children: larger-reward feedback improved visuospatial working memory with task-activity normalization in right precuneus/SPL (p<0.001); reward side only, no punishment condition in the study.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.dcn.2015.06.002"}
+  },
+  {
+    "instrument": "simple-rt",
+    "target": "pcun-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Parametric visual-attention BOLD study: precuneus (BA 7) deactivated progressively with increasing attentional load, and the paper itself describes the region as involved in alertness.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0006102"}
+  }
+]

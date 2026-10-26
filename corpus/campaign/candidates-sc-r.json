@@ -1,0 +1,52 @@
+[
+  {
+    "instrument": "nback",
+    "target": "sc-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Human SC fMRI (on-disk, J Neurosci): population activity in sc-r persists through the retention interval of memory-guided saccades and its pattern spatially encodes the remembered location — true working-memory content, dissociated from visual targets and saccade motor metrics.",
+    "evidence": {"kind": "on-disk", "doi": "10.1523/JNEUROSCI.2016-20.2020"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "sc-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk SC-pulvinar review: the subcortical rapid-detector system is sensitive to emotionally charged stimuli — snakes and fearful or aggressive facial expressions. Profile holds threat (0.005) and emotional terms; attentional bias to emotional content reads out this salience capture.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnins.2017.00067"}
+  },
+  {
+    "instrument": "face-identity",
+    "target": "sc-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk monkey recordings: 216 of 605 superficial-layer SC neurons responded to visual stimuli during face/non-face discrimination, separately encoding face-like patterns from 25 ms with stimulus categorization over the next 75 ms — coarse face processing via the subcortical route bypassing striate cortex.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnbeh.2014.00085"}
+  },
+  {
+    "instrument": "choice-rt",
+    "target": "sc-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk primate recordings: SC neurons detect extrafoveal real-life objects within their first stimulus-evoked bursts (<100 ms), even motor-related neurons — an express substrate for speeded responses in a region whose functional text holds that gaze targets are chosen and launched here.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/s41598-023-48979-5"}
+  },
+  {
+    "instrument": "igt",
+    "target": "sc-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk neuroanatomy: SC afferents carry event-onset signals about biologically significant events to dopaminergic substantia nigra neurons and the subthalamic nucleus; profile holds dopaminergic (0.004), mesolimbic and motivation terms, and sn-r is sc-r's second-densest co-activation (874).",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnana.2010.00132"}
+  }
+]

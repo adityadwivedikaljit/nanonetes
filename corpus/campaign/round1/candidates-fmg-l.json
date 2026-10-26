@@ -1,0 +1,62 @@
+[
+  {
+    "instrument": "taskswitching",
+    "target": "fmg-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI letter/digit task switching in OCD and depression: both patient groups failed to recruit anterior prefrontal cortex during switching while controls did; OCD switching additionally recruited putamen, anterior cingulate and insula.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0059600"}
+  },
+  {
+    "instrument": "ravens",
+    "target": "fmg-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "In nonverbal fluid-reasoning problems of the Raven's-matrices type, analogical demand (remapping rules onto novel features) recruited left rostrolateral prefrontal cortex, while rule complexity modulated a right frontoparietal network.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/cercor/bhq085"}
+  },
+  {
+    "instrument": "nback",
+    "target": "fmg-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Verbal working-memory fMRI with a modified Brown-Peterson paradigm (children 8-16): distinct encoding, maintenance and retrieval patterns, with retrieval engaging fronto-parietal executive-control regions under interference.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0179959"}
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "fmg-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Vicarious affective pain: watching a confederate receive a noxious shock during a flanker task, pain-matrix activation (anterior insula strongest) scaled with the participant's responsibility for the observed pain.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2015.03.034"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "fmg-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI BOLD during a monetary gambling task: ventral striatal activation tracked reward magnitude and value, while medial and lateral orbitofrontal activation was best predicted by reward uncertainty — expectation-phase reward signaling of the kind reward-prediction instruments probe.",
+    "evidence": {"kind": "on-disk", "doi": "10.1186/1471-2202-10-154"}
+  },
+  {
+    "instrument": "igt",
+    "target": "fmg-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The region's decoded profile carries 'orbitofrontal cortex' (association 0.0067), with 'orbitofrontal' (0.0081) and 'ofc' (0.0076) nearby — placing fmg-l amid the orbitofrontal decision-and-reward literature whose lesion-defined substrate the Iowa Gambling Task probes.",
+    "evidence": {"kind": "profile", "term": "orbitofrontal cortex"}
+  }
+]

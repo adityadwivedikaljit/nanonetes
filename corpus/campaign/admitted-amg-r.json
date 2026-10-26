@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "facial-emotion",
+  "target": "amg-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Within-block habituation trend to maximal fearful expressions in the right amygdala ROI (18,0,-18), consistent with the well-described amygdala habituation to repeated stimuli that the changing-identity design of this factorial fMRI study was built to bypass.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/1471-2202-5-45"
+  }
+ },
+ {
+  "instrument": "flanker",
+  "target": "amg-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Explicit right-amygdala ROI peak (27,-10,-11): main effect of perceptual load, F(1,31)=55.54, P<0.05 corrected - decreased amygdala activation to threat and neutral pictures under high vs low load in a concurrent letter-identification task.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/2045-5380-1-12"
+  }
+ }
+]

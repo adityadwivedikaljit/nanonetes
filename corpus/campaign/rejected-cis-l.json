@@ -1,0 +1,38 @@
+[
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "cis-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Decoded profile holds the task-evoking terms oddball (0.0011), novel (0.0016) and salience (0.0009): delivery of deviance-detection demands is a canonical driver of insular salience processing in this region's own evidence base.",
+   "evidence": {
+    "kind": "profile",
+    "term": "oddball"
+   }
+  },
+  "reasons": [
+   "profile term 'oddball' not in the decoded profile (assoc 0.0011 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "emotional-stroop",
+   "target": "cis-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Decoded profile links the region to emotional-content processing: emotional (0.0020), attention (0.0014), unpleasant (0.0022), aversive (0.0011) \u2014 delivery of attentional-bias-to-emotional-content tasks engages the region.",
+   "evidence": {
+    "kind": "profile",
+    "term": "emotional"
+   }
+  },
+  "reasons": [
+   "profile term 'emotional' not in the decoded profile (assoc 0.0020 < 0.004)"
+  ]
+ }
+]

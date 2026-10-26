@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "simple-rt",
+   "target": "sn-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "On-disk PD review of record: selective loss of dopaminergic substantia nigra pars compacta neurons produces the parkinsonian bradykinesia phenotype; behavioral response-speed measures index nigrostriatal dopaminergic integrity.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.3390/ijms18030551"
+   }
+  },
+  "reasons": [
+   "doi 10.3390/ijms18030551 has no paper on disk in SubstantiaNigraLeft/papers"
+  ]
+ }
+]

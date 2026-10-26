@@ -1,0 +1,62 @@
+[
+  {
+    "instrument": "ravens",
+    "target": "ifgor-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Fluid-reasoning fMRI on disk (problems of the Raven's-Matrices class) activated left posterior IFG BA47/44 (-30,24,-2, t=9.97), and inferior RLPFC clusters peaked in left BA47 (-46,40,0; -40,40,-10), scaling parametrically with relational complexity.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/cercor/bhq085"}
+  },
+  {
+    "instrument": "nback",
+    "target": "ifgor-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's own decoded profile holds the task-evoking terms encoding (0.006903, rank 6) and retrieval (0.006742, rank 7): the encode-then-compare operations every n-back trial demands sit within ifgor-l's held meta-analytic evidence.",
+    "evidence": {"kind": "profile", "term": "encoding"}
+  },
+  {
+    "instrument": "cyberball",
+    "target": "ifgor-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile carries social-cognitive vocabulary: social (0.005088, rank 14), tom (0.003755, rank 30), mentalizing (0.002427, rank 47) — placing social-exclusion processing, the content Cyberball isolates, inside the region's own held evidence.",
+    "evidence": {"kind": "profile", "term": "social"}
+  },
+  {
+    "instrument": "choice-rt",
+    "target": "ifgor-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile holds judgment/decision vocabulary: judgments (0.002901, rank 39), decision (0.001397, rank 126), decisions (0.001308, rank 140) — modest weights, so the row rests only on the region's own decoded terms; decision-under-choice demands are profile-evoking here.",
+    "evidence": {"kind": "profile", "term": "decision"}
+  },
+  {
+    "instrument": "stroop",
+    "target": "ifgor-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Weakest ground, stated plainly: profile carries incongruent (0.001023, rank 197) and inhibition (0.001091, rank 181) — congruency-conflict words inside ifgor-l's own decoded evidence but at low association; conflict-load delivery claims stay secondary on this basis.",
+    "evidence": {"kind": "profile", "term": "incongruent"}
+  },
+  {
+    "instrument": "gonogo",
+    "target": "ifgor-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "ROI analysis on the intentional-inhibition (White NoGo > Go) contrast found left IFG pars orbitalis (-42,39,-12) activated after 0-1 preceding go trials and deactivated after 2-3 (ROI values differ from zero, p<0.05) — task-history deactivation of this region, on disk.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2014.00027"}
+  }
+]

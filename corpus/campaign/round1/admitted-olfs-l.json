@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "igt",
+  "target": "olfs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Iowa Gambling Task performance covaried with frontal atrophy (frontopolar, anterior cingulate) in bvFTD; gambling decision-making deficits localize to frontal valuation territory matching this region's value/gambling/decision-making profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2013.01.011"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "olfs-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Cyberball exclusion raised orbitofrontal and anterior cingulate activity in healthy adults, and chemosensory anxiety cues abolished it \u2014 directly matching the region's social and olfactory profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2015.01475"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "olfs-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "During placebo analgesia of brief laser pain, anticipation engaged orbitofrontal cortex alongside left DLPFC and aMCC, and pain ratings fell \u2014 grounding the region's placebo and pain profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.pain.2009.04.003"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "olfs-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Processing of reliably predictable rewards activated ventromedial prefrontal cortex, whose BOLD tracked successful memory for those items; reward anticipation engaged ventral striatum \u2014 the reward/vmPFC core of this region's profile.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0016695"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "olfs-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Fair-Trade labeling of foods raised willingness-to-pay and reward/salience activity (ventral striatum, cingulate); subjective value correlated with ventromedial prefrontal BOLD \u2014 the value/reward terms of this region's profile.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnbeh.2015.00247"
+  }
+ }
+]

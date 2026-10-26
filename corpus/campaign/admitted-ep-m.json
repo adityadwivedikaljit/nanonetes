@@ -1,0 +1,54 @@
+[
+ {
+  "instrument": "stopsignal",
+  "target": "ep-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Stop-signal fMRI with prospective rewards: motivation effects for action inhibition in anterior caudate and pre-SMA, with a pre-SMA-rIFG inhibitory hierarchy; 'response inhibition' (0.001755) is a decoded term of this parcel and the thalamus co-activates (th-r 607).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/s41598-017-10539-z"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ep-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "3-stimulus visual oddball under MEG high-gamma: target detection evoked high-gamma in the left thalamus whose power predicted detection RT; 'thalamus' (0.014262) is this parcel's no. 1 decoded term and th-r/th-l are its top co-activations (607/562).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0059969"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "ep-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Free-choice action selection under a race model: pre-SMA, cingulate motor and premotor activity tracked prospective selection between responses; 'cingulate' (0.005813, no. 4) and 'response' (0.003866, no. 15) are decoded terms of this parcel, and cg-m co-activates (356).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2010.02.045"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "ep-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "7T event-related fMRI separating preceding attention from erotic emotional stimuli: emotional-arousal effects in the mediodorsal nucleus, attention/expectancy effects in intralaminar CM/Pf, and lateral-habenula activations during anticipation; 'emotion' (0.002620) is a decoded term of this parcel.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnana.2010.00138"
+  }
+ }
+]

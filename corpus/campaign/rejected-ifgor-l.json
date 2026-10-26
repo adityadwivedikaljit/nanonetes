@@ -1,0 +1,38 @@
+[
+ {
+  "row": {
+   "instrument": "choice-rt",
+   "target": "ifgor-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile holds judgment/decision vocabulary: judgments (0.002901, rank 39), decision (0.001397, rank 126), decisions (0.001308, rank 140) \u2014 modest weights, so the row rests only on the region's own decoded terms; decision-under-choice demands are profile-evoking here.",
+   "evidence": {
+    "kind": "profile",
+    "term": "decision"
+   }
+  },
+  "reasons": [
+   "profile term 'decision' not in the decoded profile (assoc 0.0014 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "stroop",
+   "target": "ifgor-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Weakest ground, stated plainly: profile carries incongruent (0.001023, rank 197) and inhibition (0.001091, rank 181) \u2014 congruency-conflict words inside ifgor-l's own decoded evidence but at low association; conflict-load delivery claims stay secondary on this basis.",
+   "evidence": {
+    "kind": "profile",
+    "term": "incongruent"
+   }
+  },
+  "reasons": [
+   "profile term 'incongruent' not in the decoded profile (assoc 0.0010 < 0.004)"
+  ]
+ }
+]

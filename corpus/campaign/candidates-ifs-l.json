@@ -1,0 +1,32 @@
+[
+  {
+    "instrument": "simon",
+    "target": "ifs-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's decoded profile carries 'interference' (rank 23, association 0.0043) — the conflict construct Simon paradigms measure as spatial-compatibility interference — so Simon-type conflict engagement is a task-evoking readout on that held ground; no Simon-named term exceeds threshold in this profile.",
+    "evidence": { "kind": "profile", "term": "interference" }
+  },
+  {
+    "instrument": "oddball",
+    "target": "ifs-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's decoded profile holds 'novel' (rank 208 of 250 terms, association 0.0010) — a task-evoking term for novelty/deviance detection — so oddball-type novelty probing reads out engagement the region's held evidence mentions, though thin; no oddball-named term exceeds threshold in this profile.",
+    "evidence": { "kind": "profile", "term": "novel" }
+  },
+  {
+    "instrument": "stopsignal",
+    "target": "ifs-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's decoded profile holds 'inhibition' (rank 230 of 250 terms, association 0.0009) — a task-evoking term for response-inhibition paradigms — so stop-signal cancellation probing reads out inhibitory engagement the region's held evidence mentions, though thin; no stop-signal-named term exceeds threshold.",
+    "evidence": { "kind": "profile", "term": "inhibition" }
+  }
+]

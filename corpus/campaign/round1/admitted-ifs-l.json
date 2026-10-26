@@ -1,0 +1,80 @@
+[
+ {
+  "instrument": "nback",
+  "target": "ifs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "ALE meta-analysis of working-memory/attention task-fMRI (n-Back and PASAT named in its keywords) reports altered DLPFC/VLPFC engagement in this left inferior frontal neighborhood; the region's own profile ranks memory 0.0135, wm 0.0095 and working memory 0.0068 among top terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neubiorev.2013.09.005"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "ifs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "A Stroop-type color-word conflict fMRI study (incongruent vs neutral trials, dissociating perceptual from response conflict) sits on disk in this region's papers folder, and its decoded profile ranks 'interference' 0.0043, so incongruent-conflict (Stroop) engagement is a task-fMRI readout the region's own held evidence supports.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/hbm.21020"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "ifs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "A set-shifting fMRI study (WCST-style planning and execution of a set shift with prefrontal engagement, L-Dopa manipulation in Parkinson's) sits on disk in this region's papers folder, so task-switching cost paradigms read out control processes the region's own held evidence covers.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0006154"
+  }
+ },
+ {
+  "instrument": "flanker",
+  "target": "ifs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The region's decoded profile carries 'interference' (0.0043) \u2014 the construct flanker paradigms measure as response interference from flanking distractors \u2014 so flanker-type engagement is a secondary fMRI readout on that ground; no flanker-named term exceeds threshold in this profile.",
+  "evidence": {
+   "kind": "profile",
+   "term": "interference"
+  }
+ },
+ {
+  "instrument": "gonogo",
+  "target": "ifs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "A NoGo response-inhibition fMRI study (prepotent-response withholding during functional magnetic resonance imaging, with inferior frontal gyrus activation on successful inhibition) sits on disk in this region's papers folder, so Go/No-Go probing reads out inhibition the region's own held evidence covers.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/npp.2012.264"
+  }
+ },
+ {
+  "instrument": "ravens",
+  "target": "ifs-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "A fluid-reasoning fMRI study (nonverbal matrix problems similar to Raven's Progressive Matrices, dissociable lateral-prefrontal contributions under manipulated reasoning demands) sits on disk in this region's papers folder, so Raven's-style assessment is a secondary readout the region's own held evidence covers.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhq085"
+  }
+ }
+]

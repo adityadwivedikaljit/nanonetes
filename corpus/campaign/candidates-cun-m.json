@@ -1,0 +1,54 @@
+[
+  {
+    "instrument": "nback",
+    "target": "cun-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Graded n-back fMRI (Table 6, within-group deactivation): controls deactivated bilateral cuneus (L+R, k=192, MNI 0,-78,30, T=4.64) at 0-back vs rest; at 1/2-back the deactivation shifted to PCC/precuneus. WM-task engagement suppresses the region.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1016/j.nicl.2012.11.005"
+    }
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "cun-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional color-word task fMRI (identify the font color of neutral vs highly aversive words): regions deactivated by task execution vs fixation included the task-negative cluster 'precuneus and cuneus' (Table 2) - performing the task suppresses the region.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnint.2012.00066"
+    }
+  },
+  {
+    "instrument": "gonogo",
+    "target": "cun-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: cuneus's decoded associations hold 'nogo' (rank 72, assoc 0.00184) alongside 'deactivation' (rank 43, 0.00226) and 'task' (rank 26) - response-inhibition co-literature pairs with task-induced deactivation in the region's own held evidence; graded from profile terms only.",
+    "evidence": {
+      "kind": "profile",
+      "term": "nogo"
+    }
+  },
+  {
+    "instrument": "igt",
+    "target": "cun-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: cuneus's decoded associations hold 'risk' (rank 50, assoc 0.00215) and 'risky' (rank 60, 0.00199) alongside 'deactivation' (rank 43) - risk-decision co-literature pairs with task-induced deactivation in the held profile; no opened on-disk paper grounds the suppression directly.",
+    "evidence": {
+      "kind": "profile",
+      "term": "risk"
+    }
+  }
+]

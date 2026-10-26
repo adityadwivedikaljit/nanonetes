@@ -1,0 +1,54 @@
+[
+ {
+  "instrument": "nback",
+  "target": "ips-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "WM-load assessor: in a spatial capacity WM fMRI task (delay/load manipulated), intraparietal activity tracked memory load, correlated with letter-number sequencing WM performance, and its reduced recruitment marked WM circuitry disruption.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2014.01.010"
+  }
+ },
+ {
+  "instrument": "flanker",
+  "target": "ips-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "ANT-R fMRI: the orienting-by-flanker-conflict effect was associated with greater activation in the area along and near the intraparietal sulcus; region indexes flanker conflict engagement, blunted in autism with weaker executive-control activation.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.90"
+  }
+ },
+ {
+  "instrument": "mental-rotation",
+  "target": "ips-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile evidence: ips-l's own decoded association profile (2,081 studies) carries task-evoking spatial-transformation vocabulary \u2014 spatial 0.0048, imagery 0.0037, mental 0.0027 \u2014 so region response indexes mental spatial-transformation demand.",
+  "evidence": {
+   "kind": "profile",
+   "term": "spatial"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "ips-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile evidence: ips-l's decoded profile carries target-detection terms \u2014 target 0.0043 (rank 18), cue 0.0024 (rank 57) \u2014 the region's held association with target processing makes its response an index of oddball target/deviance detection.",
+  "evidence": {
+   "kind": "profile",
+   "term": "target"
+  }
+ }
+]

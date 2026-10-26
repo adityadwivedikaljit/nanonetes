@@ -1,0 +1,119 @@
+[
+ {
+  "instrument": "igt",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Region profile carries decision-risk vocabulary (choices .0057, risk .0057, gambling .0029, losses .004); on-disk IGT study covaries frontal atrophy (frontopolar, anterior cingulate) with poor Iowa Gambling Task performance in dementia.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2013.01.011"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile term reward (.008) with the region's top term ofc (.022); on-disk fMRI gambling study finds medial/lateral orbitofrontal BOLD best predicted by reward uncertainty during monetary anticipation, alongside ventral-striatal magnitude coding.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/1471-2202-10-154"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile pairs reward (.008) with losses (.004) and threat (.0056); on-disk fMRI monetary-incentive-delay study during marijuana withdrawal dissociates reward-region responses to positive vs negative incentives, with amygdala reactivity under negative incentives.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0061470"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile is emotion-loaded (emotional .011, emotional valence .0019, bias .0025); on-disk fMRI shows parametrically revealed negative visual content and its arousal jointly modulate ventromedial prefrontal activity, i.e. content-locked emotional processing.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s00429-017-1576-y"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile carries placebo (.0034), pain (.0034) and disgust (.004); on-disk fMRI 'smell study' shows nocebo suggestion amplifies disgust with enhanced left orbitofrontal activation and piriform/insula connectivity in an olfactory context.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s11682-017-9675-1"
+  }
+ },
+ {
+  "instrument": "face-identity",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile carries person (.0055), faces (.0023), gaze (.0015) and asd (.009); on-disk fMRI of virtual-character faces shows direct-gaze duration drives person-perception/social-network engagement in controls, absent in high-functioning autism.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2013.08.014"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Region's second-ranked decoded term is social (.018) with distress (.0035) and partner (.0035); exclusion paradigms index this broad social-affective processing, though the profile holds no ostracism-specific evidence.",
+  "evidence": {
+   "kind": "profile",
+   "term": "social"
+  }
+ },
+ {
+  "instrument": "gonogo",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Profile carries impulsivity (.008, rank 11) and regulation (.005); go/no-go indexes prepotent-response control along this impulsive-control dimension, though no on-disk paper in the folder tests go/no-go directly.",
+  "evidence": {
+   "kind": "profile",
+   "term": "impulsivity"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "ob-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Profile carries arousal (.0047), autonomic (.004) and skin conductance (.0026) terms consistent with state/arousal coding; speeded-RT arousal indexing rests on these terms, with no task-specific on-disk paper.",
+  "evidence": {
+   "kind": "profile",
+   "term": "arousal"
+  }
+ }
+]

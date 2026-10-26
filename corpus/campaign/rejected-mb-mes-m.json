@@ -1,0 +1,38 @@
+[
+ {
+  "row": {
+   "instrument": "reward-prediction",
+   "target": "mb-mes-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Monetary instrumental-learning fMRI: healthy VTA encodes reward prediction error signals passed to striatum; unmedicated MDD showed blunted striatal RPE and reduced VTA-striatal connectivity to feedback.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1038/s41386-018-0032-x"
+   }
+  },
+  "reasons": [
+   "doi 10.1038/s41386-018-0032-x has no paper on disk in MidbrainMid/papers"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "reward-punishment",
+   "target": "mb-mes-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Optogenetically identified lateral VTA dopamine neurons in mice: aversive events inhibited most cells in low reward contexts; odor cues predicting reward and punishment drove integrated value-prediction-error responses.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.7554/eLife.17328"
+   }
+  },
+  "reasons": [
+   "doi 10.7554/elife.17328 has no paper on disk in MidbrainMid/papers"
+  ]
+ }
+]

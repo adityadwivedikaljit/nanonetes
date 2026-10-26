@@ -1,0 +1,38 @@
+[
+ {
+  "row": {
+   "instrument": "emotional-stroop",
+   "target": "pcun-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Decoded profile holds 'attentional' (0.0040) among pcun-m associations; emotional-stroop is the battery's attentional-bias instrument aimed at this task-evoking term field.",
+   "evidence": {
+    "kind": "profile",
+    "term": "attentional"
+   }
+  },
+  "reasons": [
+   "profile term 'attentional' not in the decoded profile (assoc 0.0040 < 0.004)"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "simple-rt",
+   "target": "pcun-m",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Parametric visual-attention BOLD study: precuneus (BA 7) deactivated progressively with increasing attentional load, and the paper itself describes the region as involved in alertness.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1371/journal.pone.0006102"
+   }
+  },
+  "reasons": [
+   "doi 10.1371/journal.pone.0006102 has no paper on disk in PrecuneusMid/papers"
+  ]
+ }
+]

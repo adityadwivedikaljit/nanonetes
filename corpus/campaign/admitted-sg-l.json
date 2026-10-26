@@ -1,0 +1,93 @@
+[
+ {
+  "instrument": "igt",
+  "target": "sg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Gambling-task fMRI of regret: first-person and observed unfavorable outcomes activated ventromedial prefrontal cortex (abstract); master.json records a peak of this DOI inside sg-l.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0007402"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "sg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Rewarding financial feedback after correct discriminations increased BOLD in striatum and orbitofrontal cortex (abstract); master.json lists this DOI with a peak inside sg-l.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1152/jn.00870.2009"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "sg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Children/adolescents evaluating in-group vs out-group faces in the scanner showed age-related bilateral orbitofrontal activation (abstract); the DOI-named file sits in the region's papers folder.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/scan/nsw134"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "sg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "sg-l's decoded Neurosynth profile ranks 'emotional' 4th (association 0.0107) beside 'orbitofrontal cortex' (0.0099) \u2014 emotional-content tasks are the region's own task-evoking evidence.",
+  "evidence": {
+   "kind": "profile",
+   "term": "emotional"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "sg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Decoded profile holds 'social' as sg-l's 2nd-highest association (0.0134) after 'ofc' (0.0192) \u2014 social-interaction tasks are the region's own task-evoking evidence.",
+  "evidence": {
+   "kind": "profile",
+   "term": "social"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "sg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "fMRI of financial gains and losses: stronger ventromedial prefrontal reactions to gains predicted attention to monetary amounts in subsequent risky-gamble choices (abstract); file in region folder.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/eneuro.0189-16.2016"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "sg-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Decoded profile ranks 'choices' 7th (0.0084) and 'decision' 16th (0.0068) \u2014 choice behavior and decision speed read out the region's valuation/decision function.",
+  "evidence": {
+   "kind": "profile",
+   "term": "choices"
+  }
+ }
+]

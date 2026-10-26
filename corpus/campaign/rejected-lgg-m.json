@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "lgg-m",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Standard-stream adaptation: in visual oddball designs the repeated standard suppresses stimulus-tuned early-visual responses until a deviant recovers them; lingual is ventral early visual cortex, its decoded profile holding visual (0.0097) and v1 (0.004).",
+   "evidence": {
+    "kind": "profile",
+    "term": "v1"
+   }
+  },
+  "reasons": [
+   "profile term 'v1' not in the decoded profile (assoc 0.0036 < 0.004)"
+  ]
+ }
+]

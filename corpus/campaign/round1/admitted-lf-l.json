@@ -1,0 +1,54 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "lf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "ASL perfusion fMRI in knee osteoarthritis patients: higher self-rated ongoing pain intensity tracked blood flow in left central operculum (-42,0,12) and mid-insula (-40,-2,2), the opercular/insular space of this region's profile whose top terms are pain, insula, somatosensory.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2016.06.022"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "lf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Tracking stop task (50% failed stops) in ADHD boys under fMRI: healthy controls engaged left/right inferior frontal cortex/anterior insula on failed stops, and single-dose methylphenidate restored IFC/anterior-insula plus left premotor activation in patients - matching frontal, premotor, action and insula profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.biopsych.2011.04.018"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "lf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Visual oddball fMRI in children with vs without ADHD: novel and target stimuli drove bilateral insula activation alongside medial frontal regions, and salience (novelty) processing differed in ADHD - consistent with this region's insula, frontal and tasks profile terms.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/hbm.22755"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "lf-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Young occasional stimulant users on a risky-gains gamble task (safe cash-out vs double-or-nothing; not IGT proper) showed attenuated BOLD across decisions in prefrontal cortex, insula and dorsal striatum, deepening with heavier use - affective decision-making under risk engaging this region's insula/IFG territory.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0127010"
+  }
+ }
+]

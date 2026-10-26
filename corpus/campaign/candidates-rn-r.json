@@ -1,0 +1,42 @@
+[
+  {
+    "instrument": "simple-rt",
+    "target": "rn-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task fMRI (finger tapping, n-back, memory recall) identified the RN as region of interest, with RN activation by finger tapping modulated by pacing of tapping speed - a simple motor-response engagement of the kind simple-RT probes.",
+    "evidence": { "kind": "on-disk", "doi": "10.1093/texcom/tgac037" }
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "rn-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-led ground, stated as such: the region's decoded association ranks fear 11th (0.0052), threat 12th (0.0052) and aversive 17th (0.0045), placing its literature in the aversive-content space the emotional Stroop's attentional-bias probe targets.",
+    "evidence": { "kind": "profile", "term": "fear" }
+  },
+  {
+    "instrument": "gonogo",
+    "target": "rn-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-led ground, stated as such: the decoded profile carries inhibition (rank 19, 0.0042), stop (rank 25, 0.0039) and response inhibition (rank 36, 0.0032) - the task-evoking terms of prepotent-response suppression that go/no-go delivers.",
+    "evidence": { "kind": "profile", "term": "inhibition" }
+  },
+  {
+    "instrument": "stroop",
+    "target": "rn-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile-led ground, stated as such: conflict is a decoded term of the region's association profile (rank 35, 0.0032), the evoking term of incongruent-conflict tasks, framing red-nucleus engagement under the selective-attention conflict the Stroop delivers.",
+    "evidence": { "kind": "profile", "term": "conflict" }
+  }
+]

@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "gonogo",
+  "target": "ifgtr-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Prepotent-go history suppresses left IFG: in the marble go/no-go task, activation in left inferior frontal gyrus during intentional inhibition decreased parametrically as the number of preceding green (Go) trials increased - a task-history-dependent attenuation of this region's response.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2014.00027"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "ifgtr-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Attachment-related stress induction (vs general stress) reduced mentalization-related activation in left inferior frontal gyrus during mental-state decoding from the eye region (RMET-R), with compromised behavioral performance - stressor-induced suppression of this region's task response.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2013.00816"
+  }
+ }
+]

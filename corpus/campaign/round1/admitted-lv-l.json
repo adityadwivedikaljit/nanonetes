@@ -1,0 +1,93 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "lv-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Pain is the region's top decoded term (pain 0.009; nociceptive 0.0016; noxious 0.0013); on disk, thermal noxious stimuli plus inert cream induced placebo analgesia, with dlPFC activation tracking pain-rating reduction and periaqueductal-grey coupling for descending nociceptive control.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/scan/nsx033"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "lv-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Region profile holds reward (0.0077), anticipation (0.0034) and reward anticipation (0.0019); adapted social and monetary incentive-delay tasks probed anticipation and receipt, with anticipation engaging reward circuitry and dorsal-striatum group effects at receipt.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/2040-2392-3-7"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "lv-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Region profile holds reward (0.0077) as its second-strongest decoded term, so valenced-outcome processing - reward vs punishment - is a construct this ROI's own association evidence supports assessing.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "lv-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Region profile holds working memory (0.0046), wm (0.0055) and stress (0.0036); on disk, a numerical n-back task under moderate acute stress shifted working-memory performance and task-related activity in a COMT-genotype-dependent way.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnint.2012.00016"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "lv-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Region profile holds executive (0.0044) among its above-threshold decoded terms, so incongruent-conflict resolution - resolving color-word interference between word reading and ink naming - is a construct this ROI's own association evidence supports assessing.",
+  "evidence": {
+   "kind": "profile",
+   "term": "executive"
+  }
+ },
+ {
+  "instrument": "stopsignal",
+  "target": "lv-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Region profile holds inhibition (0.0052); on disk, a stop-signal fMRI task showed 22q11.2 deletion carriers and idiopathic ADHD sharing a deficit in response-inhibition-related activation, with neural activity tracking self-reported cognitive impulsivity.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2015.08.006"
+  }
+ },
+ {
+  "instrument": "gonogo",
+  "target": "lv-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Region profile holds inhibition (0.0052) among its above-threshold decoded terms, so prepotent-response suppression - withholding a prepared response on no-go cues - is a construct this ROI's own association evidence supports assessing.",
+  "evidence": {
+   "kind": "profile",
+   "term": "inhibition"
+  }
+ }
+]

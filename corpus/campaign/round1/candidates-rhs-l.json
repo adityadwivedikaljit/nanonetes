@@ -1,0 +1,67 @@
+[
+  {
+    "instrument": "facial-emotion",
+    "target": "rhs-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI of dynamic angry and happy facial expressions: onset of angry and offset of happy jointly engaged bilateral lateral orbitofrontal cortex, left amygdala and left insula, while expression offsets drove ventral striatum; subjective valence and threat ratings tracked the direction of change.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1093/scan/nsq039"
+    }
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "rhs-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Same faces, dissociated motivation networks: angry-expression offsets engaged ventral striatum (reward-related) whereas happy onsets and angry offsets engaged left dorsal striatum, with threat-related lateral orbitofrontal-amygdala activity for angry onsets — reward- vs punishment-valence processing within one task.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1093/scan/nsq039"
+    }
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "rhs-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Emotion-in-motion fMRI: attention to social meaning amplified affective responses to valenced animated scenes (left amygdala among engaged regions), and individual emotional-awareness scores correlated with left temporal-polar activity — an attention-emotion engagement analogue, not a bias task.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1093/scan/nsq021"
+    }
+  },
+  {
+    "instrument": "igt",
+    "target": "rhs-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Costly social decisions: spending money to change another's payoff engaged putamen, orbitofrontal cortex and insula, and stronger amygdala responses to disadvantageous inequality predicted spending to reduce others' payoff — affective valuation guiding decisions (no explicit risk component in the task).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1002/hbm.22402"
+    }
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "rhs-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Co-activation basis only: this region's Neurosynth decode ranks 'pain' 22nd of 250 terms (association 0.0066) with 'aversive' and 'arousal' adjacent, making nociceptive/affective pain probes candidate stimulators; no direct pain task-activation paper exists in this region's folder.",
+    "evidence": {
+      "kind": "profile",
+      "term": "pain"
+    }
+  }
+]

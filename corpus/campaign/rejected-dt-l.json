@@ -1,0 +1,38 @@
+[
+ {
+  "row": {
+   "instrument": "oddball",
+   "target": "dt-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Missing-oddball rhythm task in monkeys: dentate nucleus neurons entrained to the repeated visual stimuli and carried periodic activity predicting the timing of the omitted stimulus; the decoded profile carries timing (0.008, rank 7) and unexpected (0.0026).",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1073/pnas.2221641120"
+   }
+  },
+  "reasons": [
+   "doi 10.1073/pnas.2221641120 has no paper on disk in DentateNucleusLeft/papers"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "choice-rt",
+   "target": "dt-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile-only ground, stated as such: the decoded association carries choice (0.0034, rank 56) and stimulus response (0.0023) alongside dual (0.0063, rank 9) \u2014 decision-under-choice vocabulary in this motor-timing nucleus's held evidence.",
+   "evidence": {
+    "kind": "profile",
+    "term": "choice"
+   }
+  },
+  "reasons": [
+   "profile term 'choice' not in the decoded profile (assoc 0.0034 < 0.004)"
+  ]
+ }
+]

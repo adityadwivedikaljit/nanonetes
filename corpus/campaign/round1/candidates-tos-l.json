@@ -1,0 +1,72 @@
+[
+  {
+    "instrument": "mental-rotation",
+    "target": "tos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMRI mental-rotation-of-the-hand task vs motor imagery: both evoked bilateral middle occipital gyrus (BA 18) plus premotor/SMA activation; tos-l profile carries rotation 0.0030 and spatial 0.0055 — its visuospatial-transformation signature.",
+    "evidence": {"kind": "on-disk", "doi": "10.1007/s11682-017-9821-9"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "tos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Posner-type cueing with cash incentives: incentive magnitude drove cue- and target-specific BOLD modulations across visual cortex, with an occipital results table (inferior/middle occipital); profile terms cues 0.0031, anticipation 0.0012, predicting 0.0017.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/neuro.09.004.2009"}
+  },
+  {
+    "instrument": "taskswitching",
+    "target": "tos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Event-related fMRI of cognitive set-shifting comparing high- vs average-IQ adults; activation tables include left superior occipital gyrus clusters, abstract centers prefrontal response selection and parietal feedback evaluation; profile task 0.0038, shifting 0.0013.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/cercor/bhp130"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "tos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Affective Stroop fMRI (emotional vs neutral images under varying cognitive load) in ADHD vs controls: load-dependent dorsomedial frontal under-recruitment tied to symptoms; a diagnosis-by-condition interaction included right middle occipital gyrus. Profile: emotional 0.0022, attentional 0.0019.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.nicl.2015.10.005"}
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "tos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Randomized crossover in schizophrenia using angry facial-emotion recognition during fMRI (raloxifene vs placebo; ROI gains in right hippocampus and left IFG); results tables include lingual and middle occipital regions. Profile: faces 0.0017, emotional 0.0022.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/tp.2016.59"}
+  },
+  {
+    "instrument": "flanker",
+    "target": "tos-l",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "tos-l's decoded profile carries attention 0.0041 — the selective-attention core of the flanker construct — alongside distractor 0.0022, distractors 0.0012, irrelevant 0.0027 and congruent 0.0015 — flanker-interference vocabulary at this visual site.",
+    "evidence": {"kind": "profile", "term": "attention"}
+  },
+  {
+    "instrument": "nback",
+    "target": "tos-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile's third-ranked term is memory 0.0065, with memory load 0.0013, maintenance 0.0021 and manipulation 0.0018 — n-back's load, maintenance and manipulation operations over visual items are the working-memory engagement this occipital evidence indexes.",
+    "evidence": {"kind": "profile", "term": "memory"}
+  }
+]

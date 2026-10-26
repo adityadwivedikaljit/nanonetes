@@ -1,0 +1,20 @@
+[
+ {
+  "row": {
+   "instrument": "mental-rotation",
+   "target": "egp-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Profile ground: imagery (0.004) and hand (0.005) sit among the region's decoded associations - the imagery-based spatial transformation this instrument probes; no on-disk mental-rotation paper names the right pallidum, so the ground rides the profile.",
+   "evidence": {
+    "kind": "profile",
+    "term": "imagery"
+   }
+  },
+  "reasons": [
+   "profile term 'imagery' not in the decoded profile (assoc 0.0037 < 0.004)"
+  ]
+ }
+]

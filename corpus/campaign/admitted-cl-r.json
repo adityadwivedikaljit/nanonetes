@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "choice-rt",
+  "target": "cl-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The decode holds response (0.0035, rank 30), responses (0.0033, rank 35) and feedback (0.0066, rank 11) with basal ganglia (0.0074) and putamen (0.0119; top co-activation, 1,335 studies) \u2014 speeded-response selection under per-trial feedback, the content choice-RT delivery exercises.",
+  "evidence": {
+   "kind": "profile",
+   "term": "feedback"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "cl-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Right-homolog of cl-l's admitted row: the region's rank-2 decoded term is motor (0.0189, rank 2) with movements (0.0089), movement (0.0085), hand (0.0053) and finger (0.0028); simple response time is the behavioral readout of the motor response speed this profile encodes.",
+  "evidence": {
+   "kind": "profile",
+   "term": "motor"
+  }
+ }
+]

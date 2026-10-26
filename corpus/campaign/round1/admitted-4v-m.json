@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "pain-induction",
+  "target": "4v-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Human fMRI of delayed-onset muscle soreness: painful stimulation activated S1/M1, cingulate, insula and thalamus, and movement of the affected limb additionally engaged the anterior cerebellum \u2014 the pain-by-movement pattern behind this region's top decode pairing cerebellar (rank 1) with pain (rank 2).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0047230"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "4v-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Decoded profile carries the working-memory vocabulary the n-back probe indexes \u2014 memory (rank 11, association 0.0047) with maintenance, manipulation and rehearsal terms \u2014 inside a cerebellar/brainstem-territory decode.",
+  "evidence": {
+   "kind": "profile",
+   "term": "memory"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "4v-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Profile carries stress-and-autonomic-arousal vocabulary \u2014 stress (rank 7, association 0.0068) with autonomic (rank 79), heart rate (rank 83) and speed (rank 74) \u2014 the arousal/response-speed readout a simple reaction-time probe captures behaviorally.",
+  "evidence": {
+   "kind": "profile",
+   "term": "stress"
+  }
+ },
+ {
+  "instrument": "oddball",
+  "target": "4v-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile carries the temporal-deviance vocabulary an oddball probe indexes \u2014 timing (rank 16, association 0.004) with events (rank 31), duration (rank 48) and unexpected (rank 80) \u2014 deviance detection grounded in this decode's timing signal.",
+  "evidence": {
+   "kind": "profile",
+   "term": "timing"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "4v-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Profile carries the reinforcement-learning vocabulary reward prediction errors drive \u2014 learning (rank 5, association 0.0072) with conditioning (rank 50) and anticipation (rank 52) \u2014 the ground this region's decode offers the reward-anticipation/prediction-error probe.",
+  "evidence": {
+   "kind": "profile",
+   "term": "learning"
+  }
+ }
+]
