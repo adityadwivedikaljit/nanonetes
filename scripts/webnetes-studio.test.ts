@@ -7,6 +7,8 @@
  *
  *   deno test --allow-read=.,.. scripts/webnetes-studio.test.ts
  */
+import { WORLDS } from "../shared/webnetes/worlds.ts";
+import { composePage } from "../shared/webnetes/layout/page-model.ts";
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import type { PageModel } from "../shared/webnetes/layout/page-model.ts";
 import {
@@ -148,4 +150,20 @@ Deno.test("load: a saved studio page comes back as the model; a foreign page is 
   assertEquals(r.model!.slots.main?.[0]?.kind, "ledger");
   const foreign = loadSite("anushka-s-kitchen", (_slug) => "<html><body>old generation</body></html>");
   assert(!foreign.ok && (foreign.reason ?? "").length > 5);
+});
+
+// ---------- OCP proof (SOLID O-application): the worlds are single-sourced ----------
+// One registry (shared/webnetes/worlds.ts) feeds both consumers: the layout
+// engine's palettes and the studio's templates. A world added in one place
+// and not the other is exactly the half-open drift this test forbids.
+Deno.test("worlds single-source: every WORLDS key composes and every world has a ready-made", () => {
+  for (const [domain, def] of Object.entries(WORLDS)) {
+    assert(def.label, `world "${domain}" has no label`);
+    const page = composePage({ title: "probe", theme: domain, layout: "single", slots: { main: [] } });
+    assert(page.includes(`data-theme-domain="${domain}"`), `composePage does not honor world "${domain}"`);
+  }
+  const templates = templatesHandler();
+  for (const domain of Object.keys(WORLDS)) {
+    assert(templates.some((t) => t.domain === domain), `no ready-made template for world "${domain}"`);
+  }
 });

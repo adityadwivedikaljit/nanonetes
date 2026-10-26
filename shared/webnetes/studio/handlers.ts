@@ -46,17 +46,11 @@ export function lawsHandler(html: string): { ok: boolean; violations: LawViolati
   return runAllLaws(html);
 }
 
-const DOMAIN_LABELS: Record<string, string> = {
-  beauty: "Beauty & Bridal",
-  interiors: "Interiors & Spaces",
-  wellness: "Nutrition & Mind",
-  coaching: "Coaching & Movement",
-  bakes: "Bakes & Cakes",
-  estates: "Real Estate",
-  atelier: "Fashion & Atelier",
-  education: "Tutors & Learning",
-  pets: "Pets & Care",
-};
+// the worlds are single-sourced (O of SOLID): labels come from the registry
+import { WORLDS } from "../worlds.ts";
+const DOMAIN_LABELS: Record<string, string> = Object.fromEntries(
+  Object.entries(WORLDS).map(([id, w]) => [id, w.label]),
+);
 
 const domainTitle = (domain: string): string => DOMAIN_LABELS[domain] ?? domain;
 

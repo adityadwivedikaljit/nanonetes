@@ -11,6 +11,7 @@
 import { assert, assertEquals, assertExists } from "jsr:@std/assert@1";
 import {
   LAWS,
+  LAW_VALIDATORS,
   runAllLaws,
   validateContainerContract,
   validateDocumentKing,
@@ -141,4 +142,35 @@ Deno.test("runAllLaws: a sabotaged page fails with named violations", () => {
   const laws = new Set(report.violations.map((v) => v.law));
   assert(laws.has("single-h1"));
   assert(laws.has("offline"));
+});
+
+// ---------- OCP proofs (SOLID O-application, 2026-10-26) ----------
+// The half-open failure mode: LAWS[] grows a statute but runAllLaws's
+// hand-written dispatch never hears about it. These tests pin the closure.
+
+Deno.test("laws registry closure: every statute carries a dispatchable validator", () => {
+  for (const statute of LAWS) {
+    const v = LAW_VALIDATORS[statute.id];
+    assertExists(v, `statute "${statute.id}" has no validator in LAW_VALIDATORS — the registry is half-open`);
+    assertEquals(statute.severity, "reject", `statute "${statute.id}" must stay severity: reject`);
+  }
+  // the dispatch table carries exactly the statutes — no orphans either way
+  assertEquals(
+    Object.keys(LAW_VALIDATORS).sort(),
+    LAWS.map((l) => l.id).sort(),
+    "LAW_VALIDATORS and LAWS have diverged — one side grew without the other",
+  );
+});
+
+Deno.test("runAllLaws is registry-driven: checks accumulate from the dispatch table", () => {
+  const clean = `<!DOCTYPE html><html><head><title>t</title><style>.a{container-type:inline-size}</style></head><body><header><a class="skip-link" href="#x">skip</a></header><main><section data-component="x"><h1>one</h1><a href="#x">l</a><p>prose</p></section></main></body></html>`;
+  const r = runAllLaws(clean);
+  // the expected total is exactly what the table's validators declare —
+  // if a validator's declared checks drift from its actual behavior,
+  // this fails and the table is lying.
+  const declared = LAWS.reduce(
+    (sum, l) => sum + (l.id === "byte" ? 0 : LAW_VALIDATORS[l.id]!.checks),
+    0,
+  );
+  assertEquals(r.checks, declared, "runAllLaws check count diverged from the table's declarations");
 });

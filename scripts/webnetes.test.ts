@@ -3,11 +3,12 @@
 // a clone re-identities fully and never touches its source (the freeze law).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   applyStorefront,
   discoverAdapter,
+  discoverAdapterWith,
   extractStorefront,
   reidentifyPremium,
   type WebnetesStorefront,
@@ -228,4 +229,54 @@ test("universal adapter: a word edit lands and inline markup survives on a bespo
   const out = adapter.apply(html, { ...edited, story }, slug);
   assert.ok(out.includes("EDITED-MARKER"), "the edit landed");
   assert.ok(!adapter.apply(out, sf, slug).includes("EDITED-MARKER"), "re-applying the original content removes it");
+});
+
+// ---------- the facade contract (S-refinement regression net) ----------
+// The engine is split into single-responsibility modules (S of SOLID);
+// shared/webnetes.ts remains THE public facade. This test pins the surface:
+// runtime symbols are checked live; type-only exports are pinned by the
+// type-checked import below (deno check fails if any type leaves the facade).
+test("facade parity: the public engine surface is complete and stable", async () => {
+  const runtimeSymbols = [
+    "decode", "encode", "minimalHrefEncode", "waGreeting", "WebnetesError",
+    "IDENTITY_FIELDS", "matchOnce", "extractSections",
+    "derive", "extractStorefront", "applyStorefront",
+    "shippedNavbarVariant", "shippedHeroVariant",
+    "extractGallery", "galleryHtml", "applyGallery",
+    "reidentifyPremium", "discoverAdapter", "webnetesStorefrontFromRaw",
+  ];
+  const typeOnly: Array<
+    import("../shared/webnetes.ts").Field |
+    import("../shared/webnetes.ts").SectionSpan |
+    import("../shared/webnetes.ts").WebnetesAdapter |
+    import("../shared/webnetes.ts").WebnetesStorefront
+  > = [];
+  void typeOnly;
+  const mod = await import("../shared/webnetes.ts");
+  for (const name of runtimeSymbols) {
+    assert.ok(name in mod, `facade no longer exports "${name}" — the public surface broke`);
+  }
+});
+
+
+// ---------- OCP proof (SOLID O-application): adapter dispatch is order-independent ----------
+// The old trapdoor: one ADAPTERS array where the universal fallback had to
+// stay LAST or it shadowed every family forever. The new contract: families
+// and fallback are separate, and discovery is a pure function whose result
+// cannot depend on family registration order.
+test("adapter dispatch: families are tried before the fallback, regardless of order", () => {
+  const mk = (family: string, claim: boolean): import("../shared/webnetes.ts").WebnetesAdapter => ({
+    family,
+    claims: () => claim,
+    extract: (() => { throw new Error("unused"); }) as never,
+    apply: (() => { throw new Error("unused"); }) as never,
+  });
+  const a = mk("family-a", false), b = mk("family-b", true), fb = mk("fallback", true);
+  const html = "<html></html>";
+  // fallback never consulted when a family claims — even with the fallback FIRST in any list
+  assert.equal(discoverAdapterWith([a, b], fb, html)?.family, "family-b");
+  assert.equal(discoverAdapterWith([b, a], fb, html)?.family, "family-b");
+  // no family claims → the fallback, whoever it is
+  assert.equal(discoverAdapterWith([a], fb, html)?.family, "fallback");
+  assert.equal(discoverAdapterWith([a], null, html), null, "no family, no fallback → null");
 });

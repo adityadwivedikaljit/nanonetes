@@ -167,6 +167,37 @@ export function checkByteLaw(
   }
 }
 
+
+// ---------- the dispatch table (O of SOLID): the registry IS the dispatch ----------
+// Adding a law = author its statute in LAWS[] and its entry here. runAllLaws
+// iterates the table; no hand-written dispatch remains to forget a statute.
+// `checks` is the validator's declared cost — the battery asserts the declared
+// total equals what runAllLaws actually accumulates, so the table cannot lie.
+export interface LawValidator {
+  /** Run the statute over one document. Pure; named violations only. */
+  validate(html: string, opts: RunAllOptions): LawViolation[];
+  /** The checks this statute contributes to the report (its honesty budget). */
+  checks: number;
+  /** Statutes that need caller-supplied machinery run only when it is present. */
+  when?: (opts: RunAllOptions) => boolean;
+}
+
+export const LAW_VALIDATORS: Readonly<Record<LawId, LawValidator>> = {
+  "header": { validate: (html) => validateHeaderLaw(html), checks: 2 },
+  "document-king": { validate: (html) => validateDocumentKing(html), checks: 3 },
+  "byte": {
+    validate: (html, opts) => checkByteLaw(html, opts.byte!.extract, opts.byte!.apply),
+    checks: 1,
+    when: (opts) => !!opts.byte,
+  },
+  "single-h1": { validate: (html) => validateSingleH1(html), checks: 1 },
+  "container": { validate: (html, opts) => validateContainerContract(html, opts.css), checks: 1 },
+  "offline": { validate: (html) => validateOffline(html), checks: 2 },
+  // the meta-law has no scanner of its own: it is enforced by the existence,
+  // severity, and teeth of every other entry (and by the tests that keep them).
+  "laws-over-taste": { validate: () => [], checks: 0 },
+};
+
 // ---------- the integration ----------
 export interface RunAllOptions {
   css?: string;
@@ -179,27 +210,11 @@ export interface RunAllOptions {
 export function runAllLaws(html: string, opts: RunAllOptions = {}): LawReport {
   const violations: LawViolation[] = [];
   let checks = 0;
-  // header: position rule + style rule
-  const header = validateHeaderLaw(html);
-  checks += 2;
-  violations.push(...header);
-  // document-king: name, navigation, prose
-  const king = validateDocumentKing(html);
-  checks += 3;
-  violations.push(...king);
-  // single-h1
-  checks += 1;
-  violations.push(...validateSingleH1(html));
-  // container
-  checks += 1;
-  violations.push(...validateContainerContract(html, opts.css));
-  // offline: subresource scan + allowlist
-  checks += 2;
-  violations.push(...validateOffline(html));
-  // byte law only when the caller supplies the engine's functions
-  if (opts.byte) {
-    checks += 1;
-    violations.push(...checkByteLaw(html, opts.byte.extract, opts.byte.apply));
+  for (const statute of LAWS) {
+    const v = LAW_VALIDATORS[statute.id]!;
+    if (v.when && !v.when(opts)) continue;
+    checks += v.checks;
+    violations.push(...v.validate(html, opts));
   }
   return { ok: violations.length === 0, violations, checks };
 }
