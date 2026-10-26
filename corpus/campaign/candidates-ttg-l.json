@@ -1,0 +1,28 @@
+[
+  {
+    "instrument": "repetition-priming",
+    "target": "ttg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression of the auditory-cortex response: repeated spoken words with a set pitch contour produced robust behavioral priming and significant BOLD RS in primary auditory cortex (BA 41) bilaterally, with BA 21/22 and Broca's area — the battery's repetition-priming paradigm delivered by stimulus repetition dampens the left transverse-temporal response to repeated items.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0082042"
+    }
+  },
+  {
+    "instrument": "word-listening",
+    "target": "ttg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Words presented repeatedly across passive and active listening blocks drove repetition suppression of BOLD in primary auditory cortex (BA 41) and BA 21/22 bilaterally; changing each repetition's intonation reduced priming and abolished the RS — repeated listening suppresses the left Heschl's-gyrus response.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0082042"
+    }
+  }
+]

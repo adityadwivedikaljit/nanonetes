@@ -1,0 +1,52 @@
+[
+  {
+    "instrument": "igt",
+    "target": "ptg-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Risky-gains fMRI (safe 20c cash-out vs double-or-nothing gambles): right subcallosal gyrus (27,4,-10) falls in a 2176-voxel cluster of the group-by-decision interaction for win-risky vs win-safe choices, i.e. the paraterminal rim is engaged by risky decision-making.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0127010"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "ptg-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile of record: 'reward' is the rank-1 term for the paraterminal gyrus (Neurosynth association 0.011609, first of 250 terms, 801 studies touching the region), making reward anticipation/prediction the region's strongest task-evoking signature.",
+    "evidence": {"kind": "profile", "term": "reward"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "ptg-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile: 'value' ranks 4th for this region (association 0.005725) behind reward, caudate and striatum - outcome valuation under gain/loss contingencies is a decoded, task-evoking signature of the septal-cortical rim.",
+    "evidence": {"kind": "profile", "term": "value"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "ptg-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Modified Stroop fMRI with pain-related, positive-emotional and neutral words: patients with chronic musculoskeletal pain vs controls showed a group-difference cluster in left subcallosal gyrus (0,18,0; z=4.11, Table 6), which the authors tie to pain-word salience and the subcallosal role in fear.",
+    "evidence": {"kind": "on-disk", "doi": "10.1186/s40359-016-0109-4"}
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "ptg-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The same task-fMRI reads region state: with HADS as covariate the left subcallosal gyrus cluster (0,18,0; z=4.11) separates chronic-pain patients from controls during emotional Stroop, so regional response indexes affective attentional-bias state rather than mere task activation.",
+    "evidence": {"kind": "on-disk", "doi": "10.1186/s40359-016-0109-4"}
+  }
+]

@@ -911,10 +911,11 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
       jsonPairs++;
     }
   }
-  // 1,541 since G8 batch 3 (2026-10-25): fleet round 2 — the short cells of the
-  // 5x3 law, 292 rows gate-validated + review-read (157 stimulators, 65
-  // inhibitors). 1,249 through batch 2; 994 through batch 1; 911 through G5.
-  deepStrictEqual(jsonPairs, 1541, "the json pair count of record (seed + families + the membership laws + G8 batches 1-3)");
+  // 1,582 since G8 batch 4 (2026-10-27): fleet round 3 — the finishers, 41 rows
+  // gate-validated + review-read (16 stimulators, 19 inhibitors, 6 assessors)
+  // across the 10 regions whose graders never flew. 1,541 through batch 3;
+  // 1,249 through batch 2; 994 through batch 1; 911 through G5.
+  deepStrictEqual(jsonPairs, 1582, "the json pair count of record (seed + families + the membership laws + G8 batches 1-4)");
   deepStrictEqual(Object.keys(j.parts).length, 112, "the json part count of record (every manifest region + the structure addresses ifgop/lc)");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });
@@ -965,8 +966,9 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   }
   // the full-bar regions of record — 4 through G8 batch 2; TEN after batch 3
   // (the fleet's short-cell round): ba9-l, ba10-l, ba25-m, cg-m-2, fp-m, scg-m
-  // joined ang-l, hi-l, hi-r, phg-l.
-  deepStrictEqual(full, 10, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
+  // joined ang-l, hi-l, hi-r, phg-l. TWELVE after batch 4 (the finishers,
+  // 2026-10-27): sma-m and tp-l cleared their inhibitor bars.
+  deepStrictEqual(full, 12, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
   ok(readiness["ang-l"]!.s >= bar && readiness["ang-l"]!.a >= bar && readiness["ang-l"]!.i >= bar, "ang-l meets 5×3");
   ok(readiness["hi-l"]!.i >= bar && readiness["phg-l"]!.i >= bar, "the DMN/limbic members carry the executive set's deactivation inhibitors");
   ok(readiness["hi-r"]!.s >= bar && readiness["hi-r"]!.a >= bar && readiness["hi-r"]!.i >= bar, "hi-r meets 5×3 (G8 batch 1 — the bilateral hippocampal formation's DMN membership)");
@@ -983,7 +985,7 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   // every short cell is short by a COMPUTED count — the gate re-derives the
   // worklist size so the frontier stays exact as laws grow
   const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
-  deepStrictEqual(shortCells.length, 102, "the named shortfall list (112 covered − 10 full, after G8 batch 3 — the stimulator/inhibitor frontier is closing)");
+  deepStrictEqual(shortCells.length, 100, "the named shortfall list (112 covered − 12 full, after G8 batch 4 promoted sma-m and tp-l — the stimulator/inhibitor frontier is closing)");
 });
 
 // ── Wave E7: THE CORPUS LAW (CEO order 2026-10-12: "get me 125 papers

@@ -50,14 +50,13 @@ for r in rows:
 block = f"""{BEGIN} (fleet round, 2026-10-23) ──
 // Rows admitted by scripts/validate_campaign_rows.py (instrument of record,
 // tier/credibility fixed, pair-key unused, DOI on disk or profile term
-// grounded) and read at Vidya's review gate before emission. The fleet law
+// grounded) and read at the review gate before emission. The fleet law
 // holds: secondary/standard-scientific only — primaries and highly-credible
 // remain the CEO's pen. Machine-emitted by scripts/emit_g8_batch.py from
 // {sys.argv[1]}.
-type FleetRow = {{ i: string; t: string; role: EfficacyRole; tier: RoleTier;
-              cred: CredibilityTier; via: CorrelateVia; fx: string;
-              src: {{ source: string; work: string; locator: string }} }};
-const batchRows{BATCH}: FleetRow[] = [
+{"" if "type FleetRow" in AUTH.read_text() else ("type FleetRow = { i: string; t: string; role: EfficacyRole; tier: RoleTier;\n"
+              "              cred: CredibilityTier; via: CorrelateVia; fx: string;\n"
+              "              src: { source: string; work: string; locator: string } };\n")}const batchRows{BATCH}: FleetRow[] = [
 {chr(10).join(lines)}
 ];
 

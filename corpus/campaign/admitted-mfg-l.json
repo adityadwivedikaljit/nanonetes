@@ -1,0 +1,41 @@
+[
+ {
+  "instrument": "taskswitching",
+  "target": "mfg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Twenty minutes of 1 Hz inhibitory rTMS at the individually fMRI-defined left dorsal PFC switch>repeat peak (within left MFG, BA9/46) reduced task-related connectivity of the stimulated left PFC during set-shifting vs sham; the whole-brain task-activity decrease fell in left temporal gyrus.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/s12868-015-0181-3"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "mfg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Six weeks of auditory n-back training in a stroke single case produced significant Pre>Post activation decrease in left middle frontal gyrus (BA45/46, peak -42,30,26, T=4.35, k=957) on the trained 2-back task \u2014 training-related neural efficiency; single-case evidence.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2016.01266"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "mfg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "In knee-osteoarthritis serial fMRI, two weeks of lidocaine patch analgesia yielded a session-1 vs session-2 contrast with significantly decreased evoked-pain activity in left middle frontal gyrus, alongside left anterior insula and bilateral thalamus.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1186/1744-8069-4-47"
+  }
+ }
+]

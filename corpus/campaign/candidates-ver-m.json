@@ -1,0 +1,32 @@
+[
+  {
+    "instrument": "reward-prediction",
+    "target": "ver-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Monetary Incentive Delay fMRI in schizophrenia patients and healthy controls: anticipation of reward or loss vs. neutral cues evoked bilateral cerebellar vermis activation (right vermis peak Talairach ~30, -63, -21), naming the region in the activation table.",
+    "evidence": {"kind": "on-disk", "doi": "10.1017/s0033291714002943"}
+  },
+  {
+    "instrument": "reward-punishment",
+    "target": "ver-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Event-related fMRI of a risky-decision game in antisocial-substance-disorder boys reports a uvula-vermis BOLD peak (2, -64, -38) among activations during processing of game wins and losses, so the vermis tracks reward-vs-punishment outcome signals.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0012835"}
+  },
+  {
+    "instrument": "face-identity",
+    "target": "ver-m",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Thatcher-illusion fMRI of face discrimination in autism: when participants attended to the eyes of upright faces, the activation table includes cerebellar vermis VIIIb (right 18,-50,-52; left -4,-60,-40), tying configural face processing to midline vermis activity.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0054313"}
+  }
+]

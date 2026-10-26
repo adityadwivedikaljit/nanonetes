@@ -1,0 +1,132 @@
+[
+ {
+  "instrument": "facial-emotion",
+  "target": "tp-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-evoking profile ground: the decoded profile carries 'facial' (assoc 0.005616) with 'faces' (0.00521) and 'expressions' (0.004829) close behind \u2014 emotional-face viewing tasks are a dominant driver of this region's activation literature.",
+  "evidence": {
+   "kind": "profile",
+   "term": "facial"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "tp-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-evoking profile ground: 'emotional' is the region's #2 decoded term (assoc 0.012492) and 'word' its #5 (0.00747) \u2014 processing emotional word content is among the strongest task-evoking signatures of this region.",
+  "evidence": {
+   "kind": "profile",
+   "term": "emotional"
+  }
+ },
+ {
+  "instrument": "cyberball",
+  "target": "tp-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "On-disk PPI fMRI: anterior temporal cortex couples more strongly with the mentalising system (arMPFC and pSTS/TPJ) during social than basic emotions \u2014 social-referential engagement of the same network ostracism taps.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1111/j.1460-9568.2009.06674.x"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "tp-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-evoking profile ground: the decoded profile carries 'affective' (assoc 0.006041) among its top terms \u2014 the affective-evaluation component of risky decision-making sits squarely within this region's task-evoking evidence.",
+  "evidence": {
+   "kind": "profile",
+   "term": "affective"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "tp-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-evoking profile ground: the decoded profile carries 'negative' (assoc 0.006504) in its top ten \u2014 the region's activation literature skews toward negative-valence content, the affective pole of reward-vs-punishment processing.",
+  "evidence": {
+   "kind": "profile",
+   "term": "negative"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "tp-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Direct task-induced deactivation on disk: the 2-back minus 0-back contrast (FDR-corrected) places the middle and superior temporal poles in the deactivation network, in healthy controls and fibromyalgia patients alike.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0037808"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "tp-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this region \u2014 the on-disk n-back finding (temporal poles inside the FDR-corrected 2-back deactivation network) generalizes across the executive paradigm set per the matrix's inhibitor convention.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0037808"
+  }
+ },
+ {
+  "instrument": "flanker",
+  "target": "tp-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this region \u2014 the on-disk n-back finding (temporal poles inside the FDR-corrected 2-back deactivation network) generalizes across the executive paradigm set per the matrix's inhibitor convention.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0037808"
+  }
+ },
+ {
+  "instrument": "simon",
+  "target": "tp-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this region \u2014 the on-disk n-back finding (temporal poles inside the FDR-corrected 2-back deactivation network) generalizes across the executive paradigm set per the matrix's inhibitor convention.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0037808"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "tp-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Task-induced deactivation: demanding executive performance suppresses this region \u2014 the on-disk n-back finding (temporal poles inside the FDR-corrected 2-back deactivation network) generalizes across the executive paradigm set per the matrix's inhibitor convention.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0037808"
+  }
+ }
+]

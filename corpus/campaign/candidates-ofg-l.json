@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "flanker",
+  "target": "ofg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Modified ANT flanker fMRI (incongruent flanking arrows): the left IFG/OFC (MNI -28, 30, -16; p=.01, k=146) appears among task-related deactivations during the difficult conflict task; concurrent thermal pain attenuated the deactivation (pain = more activity than no pain in this ROI).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.nicl.2015.01.003"
+  }
+ }
+]

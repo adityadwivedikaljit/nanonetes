@@ -1,0 +1,67 @@
+[
+ {
+  "instrument": "repetition-priming",
+  "target": "sma-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Grady et al. 2011 (on disk, opened): fMRI adaptation to repeated sound identity/location suppresses BOLD, and the paper's own peak table reports Supplementary motor area (6, -12, 60, z=4.7); the region's decoded list holds one peak of this repetition-suppression study.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2011.00024"
+  }
+ },
+ {
+  "instrument": "finger-sequence-learning",
+  "target": "sma-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The region's study list holds two peaks of Chouinard & Goodale 2009, 'FMRI adaptation during performance of learned arbitrary visuomotor conditional associations' \u2014 repetition of learned motor mappings adapts SMA; profile term 'execution' (0.006).",
+  "evidence": {
+   "kind": "profile",
+   "term": "execution"
+  }
+ },
+ {
+  "instrument": "antisaccade",
+  "target": "sma-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The region's study list holds two peaks of Van Pelt et al. 2010, 'Repetition suppression dissociates spatial frames of reference in human saccade generation' \u2014 repeated saccades yield fMRI repetition suppression here; profile term 'saccade' (0.004).",
+  "evidence": {
+   "kind": "profile",
+   "term": "saccade"
+  }
+ },
+ {
+  "instrument": "grip-force-tracking",
+  "target": "sma-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The region's study list holds two peaks of Tunik, Schmitt & Grafton 2007, 'BOLD coherence reveals segregated functional neural interactions when adapting to distinct torque perturbations' \u2014 force adaptation engages SMA; profile term 'force' (0.006).",
+  "evidence": {
+   "kind": "profile",
+   "term": "force"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "sma-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The region's study list holds one peak of Amann et al. 2011, 'Altered functional adaptation to attention and working memory tasks with increasing complexity in relapsing-remitting multiple sclerosis patients' \u2014 load-dependent adaptation; profile term 'task' (0.007).",
+  "evidence": {
+   "kind": "profile",
+   "term": "task"
+  }
+ }
+]
