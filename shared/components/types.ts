@@ -20,7 +20,7 @@
 //     properties (tokens). Same markup + another site's token file = the same
 //     component wearing another site's theme. No hardcoded colors, ever.
 
-import { WebnetesError } from "../webnetes.ts";
+import { WebnetesError } from "../webnetes/errors.ts";
 export { WebnetesError };
 
 /** The custom properties a component's markup consumes (its theme API). */

@@ -10,7 +10,6 @@
  * ever modified by composition.
  */
 import type { CitizenProps, RendersCitizen } from "../catalog/types.ts";
-import { citizen } from "../catalog/registry.ts";
 
 export const SLOT_IDS = ["header", "sidebar-left", "main", "sidebar-right", "footer"] as const;
 export type SlotId = (typeof SLOT_IDS)[number];
@@ -30,8 +29,15 @@ export interface PageModel {
   slots: Partial<Record<SlotId, SectionInstance[]>>;
 }
 
-/** the five named page tiers — page-level macro only; citizens use containers */
-export const MEDIA_TIERS = { xs: 480, sm: 768, md: 1024, lg: 1280, xl: 1536 } as const;
+/** the five named page tiers — page-level macro only; citizens use containers.
+ * Single-sourced in tiers.ts (D of SOLID); re-exported for existing importers. */
+export { MEDIA_TIERS } from "../tiers.ts";
+import { MEDIA_TIERS } from "../tiers.ts";
+
+/** The citizen lookup the layout depends on (D of SOLID): the engine holds
+ * the ABSTRACTION; the composition root (handlers, tests) binds the registry.
+ * This is the seam a sandboxed subset registry plugs into. */
+export type CitizenLookup = (kind: string) => RendersCitizen;
 
 /** the nine world palettes, single-sourced from the worlds registry (O of SOLID) */
 import { WORLDS, type WorldPalette } from "../worlds.ts";
@@ -53,10 +59,10 @@ function slotTag(id: SlotId): string {
   return "div";
 }
 
-function renderSections(sections: SectionInstance[] | undefined): string {
+function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup): string {
   return (sections ?? [])
     .map((s) => {
-      const c: RendersCitizen = citizen(s.kind);
+      const c = lookup(s.kind);
       const variant = s.variant ?? c.variants[0] ?? "";
       const inner = c.render(s.props, variant);
       return `<!--nn-section:${s.kind}:${variant}-->\n${inner}\n<!--/nn-section-->`;
@@ -64,7 +70,7 @@ function renderSections(sections: SectionInstance[] | undefined): string {
     .join("\n");
 }
 
-export function composePage(model: PageModel): string {
+export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const themeName = model.theme ?? "beauty";
   const t = THEMES[themeName] ?? THEMES.beauty!;
   const vars = (set: WorldPalette) =>
@@ -75,7 +81,7 @@ export function composePage(model: PageModel): string {
   const layout = GRID[model.layout] ?? GRID.single;
 
   const slotHtml = (id: SlotId) => {
-    const inner = renderSections(model.slots[id]);
+    const inner = renderSections(model.slots[id], lookup);
     if (!inner) return "";
     // slot boundaries are markers, not tags: citizens may contain their own
     // closing tags (a navbar renders </header>), so tags can never be the frame
@@ -208,7 +214,7 @@ ${footer}
 `;
 }
 
-export function extractPage(html: string): PageModel {
+export function extractPage(html: string, lookup: CitizenLookup): PageModel {
   const title = unesc(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
   const theme = html.match(/data-theme-domain="([a-z]+)"/)?.[1];
   const layout = (html.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single") as PageModel["layout"];
@@ -222,8 +228,8 @@ export function extractPage(html: string): PageModel {
       const variant = m[2] || undefined;
       const inner = m[3] ?? "";
       sections.push(variant
-      ? { kind, variant, props: citizen(kind).extract(inner) }
-      : { kind, props: citizen(kind).extract(inner) });
+      ? { kind, variant, props: lookup(kind).extract(inner) }
+      : { kind, props: lookup(kind).extract(inner) });
     }
     slots[id] = sections;
   }

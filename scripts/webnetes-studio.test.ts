@@ -8,6 +8,7 @@
  *   deno test --allow-read=.,.. scripts/webnetes-studio.test.ts
  */
 import { WORLDS } from "../shared/webnetes/worlds.ts";
+import { citizen } from "../shared/webnetes/catalog/registry.ts";
 import { composePage } from "../shared/webnetes/layout/page-model.ts";
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import type { PageModel } from "../shared/webnetes/layout/page-model.ts";
@@ -159,7 +160,7 @@ Deno.test("load: a saved studio page comes back as the model; a foreign page is 
 Deno.test("worlds single-source: every WORLDS key composes and every world has a ready-made", () => {
   for (const [domain, def] of Object.entries(WORLDS)) {
     assert(def.label, `world "${domain}" has no label`);
-    const page = composePage({ title: "probe", theme: domain, layout: "single", slots: { main: [] } });
+    const page = composePage({ title: "probe", theme: domain, layout: "single", slots: { main: [] } }, citizen);
     assert(page.includes(`data-theme-domain="${domain}"`), `composePage does not honor world "${domain}"`);
   }
   const templates = templatesHandler();

@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { composePage } from "../shared/webnetes/layout/page-model.ts";
 import {
   WebnetesError,
   applyStorefront,
@@ -347,5 +348,45 @@ test("LSP theorem across the registry: a gallery change renders OR throws — ne
       assert.ok(out.includes("data-webnetes-gallery"), `${slug}: ${adapter.family} rendered the gallery change`);
     }
     // either path is lawful; a silent unchanged pass would fail the assert above
+  }
+});
+
+// ---------- D proofs (SOLID D-application, 2026-10-27) ----------
+// Dependency direction is a LAW the type system alone cannot hold here, so
+// the battery reads the sources and asserts the arrows. Red-first: every
+// assertion below failed against the pre-D tree.
+
+const srcOf = (p: string) => readFileSync(join(ROOT, p), "utf8");
+
+test("D: the component contract depends only on the kernel — never the engine facade", () => {
+  const src = srcOf("shared/components/types.ts");
+  assert.ok(!src.includes('from "../webnetes.ts"'), "the contract must not import the engine facade (whole-engine pull-through)");
+});
+
+test("D: component implementations import specific engine modules, never the whole facade", () => {
+  for (const f of ["navbar.ts", "hero.ts", "gallery-band.ts", "parts.ts"]) {
+    const src = srcOf(`shared/components/${f}`);
+    assert.ok(!src.includes('from "../webnetes.ts"'), `${f} imports the whole facade — bind the specific module instead`);
+  }
+});
+
+test("D: the layout engine depends on the citizen ABSTRACTION, not the registry", () => {
+  const src = srcOf("shared/webnetes/layout/page-model.ts");
+  assert.ok(!src.includes("catalog/registry"), "page-model must not import the concrete registry — inject the lookup");
+  // the capability the inversion buys: a page composes through an injected fake
+  const fake = {
+    kind: "proof",
+    variants: ["rows"],
+    render: () => '<section data-component="proof"><h2 class="band-title">Fake</h2><p>injected</p></section>',
+    extract: () => ({}),
+  };
+  const page = composePage({ title: "probe", theme: "wellness", layout: "single", slots: { main: [{ kind: "proof", variant: "rows", props: {} }] } }, () => fake);
+  assert.ok(page.includes("injected"), "composePage renders through the injected lookup, not the registry");
+});
+
+test("D: the five tiers have ONE home", () => {
+  for (const p of ["shared/webnetes/layout/page-model.ts", "shared/webnetes/catalog/registry.ts"]) {
+    const src = srcOf(p);
+    assert.ok(!src.includes("const MEDIA_TIERS = {"), `${p} still defines MEDIA_TIERS locally — the tiers live in tiers.ts`);
   }
 });

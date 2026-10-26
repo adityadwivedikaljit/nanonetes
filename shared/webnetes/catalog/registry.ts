@@ -17,8 +17,9 @@ const esc = (s: string) => s.split("&").join("&"+"amp;").split("<").join("&"+"lt
 const unesc = (s: string) => s.split("&"+"quot;").join('"').split("&"+"lt;").join("<").split("&"+"gt;").join(">").split("&"+"amp;").join("&");
 const grp = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-/** the five named page tiers — the shared vocabulary, page level only */
-export const MEDIA_TIERS = { xs: 480, sm: 768, md: 1024, lg: 1280, xl: 1536 } as const;
+/** the five named page tiers — one home (tiers.ts); re-exported for importers */
+export { MEDIA_TIERS } from "../tiers.ts";
+import { MEDIA_TIERS } from "../tiers.ts";
 
 /** the shared spine: @layer + nesting + the container declaration (the doctrine) */
 const spine = (kind: string, body: string): string =>

@@ -17,7 +17,7 @@
 // site CSS is never touched).
 
 import { type WebnetesGallery, GALLERY_OFF } from "../models/webnetes.ts";
-import { applyGallery, extractGallery, galleryHtml } from "../webnetes.ts";
+import { applyGallery, extractGallery, galleryHtml } from "../webnetes/gallery.ts";
 import {
   type ComponentDefinition,
   type ThemeTokens,

@@ -6,7 +6,7 @@
  * ground laws on every draft — the color code's source of truth); the ready-
  * made path reads templatesHandler (nine canonical models, one per world).
  */
-import { CATALOG } from "../catalog/registry.ts";
+import { CATALOG, citizen } from "../catalog/registry.ts";
 import type { DescribesCitizen, PropSpec } from "../catalog/types.ts";
 import { composePage, extractPage, type PageModel, type SlotId } from "../layout/page-model.ts";
 import { runAllLaws, type LawViolation } from "../laws.ts";
@@ -38,7 +38,7 @@ export interface ComposeResult {
 }
 
 export function composeHandler(model: PageModel): ComposeResult {
-  const html = composePage(model);
+  const html = composePage(model, citizen);
   const report = runAllLaws(html);
   return { ok: report.ok, html, violations: report.violations, checks: report.checks };
 }
@@ -109,5 +109,5 @@ export function loadSite(slug: string, read: (slug: string) => string): { ok: bo
   if (!html.includes("<!--nn-slot:")) {
     return { ok: false, reason: `"${slug}" was not built by the studio — it opens read-only until it is` };
   }
-  return { ok: true, model: extractPage(html) };
+  return { ok: true, model: extractPage(html, citizen) };
 }

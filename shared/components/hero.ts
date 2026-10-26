@@ -24,7 +24,7 @@
 // element grammar untouched — a variant changes layout, never semantics — so
 // content editing works under every chrome.
 
-import { decode, encode } from "../webnetes.ts";
+import { decode, encode } from "../webnetes/encoding.ts";
 import {
   type ComponentDefinition,
   type ThemeTokens,

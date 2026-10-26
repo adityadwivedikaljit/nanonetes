@@ -11,11 +11,7 @@ export const encode = (s: string): string =>
 /** The aside templates encode ONLY spaces in the WhatsApp greeting. */
 export const minimalHrefEncode = (s: string): string => s.replaceAll(" ", "%20");
 
-export class WebnetesError extends Error {}
-
-export function fail(detail: string): never {
-  throw new WebnetesError(detail);
-}
+export { WebnetesError, fail } from "./errors.ts";
 
 /** URL-spaced name for the WhatsApp prefilled greeting (template idiom). */
 export const waGreeting = (name: string): string =>

@@ -14,7 +14,7 @@
 // THEME CONTRACT: the markup consumes --soft (and inherits the site's palette
 // through its classes); every site defines its tokens in its own <style>.
 
-import { decode, encode } from "../webnetes.ts";
+import { decode, encode } from "../webnetes/encoding.ts";
 import {
   type ComponentDefinition,
   type ThemeTokens,

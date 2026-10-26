@@ -21,8 +21,8 @@ export {
   encode,
   minimalHrefEncode,
   waGreeting,
-  WebnetesError,
 } from "./webnetes/encoding.ts";
+export { WebnetesError, fail } from "./webnetes/errors.ts";
 export {
   type Field,
   IDENTITY_FIELDS,

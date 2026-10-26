@@ -9,7 +9,8 @@
 // The engine stays pure: applyStorefront never reads parts. This layer reads
 // them and delegates to the citizens, which validate the vocabulary loudly.
 
-import { type WebnetesStorefront, applyStorefront } from "../webnetes.ts";
+import type { WebnetesStorefront } from "../models/webnetes.ts";
+import { applyStorefront } from "../webnetes/storefront.ts";
 import { getComponent } from "./catalog.ts";
 
 export function applyStorefrontWithParts(html: string, content: WebnetesStorefront, slug: string): string {
