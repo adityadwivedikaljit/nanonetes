@@ -16,9 +16,9 @@ const NAVBAR_STANDALONE = `<style>
 
 export const navbar: CitizenDef = (() => {
   const c = wrap("navbar", "Navigation", "Headers", ["site", "stack"], [
-    { name: "name", tier: "recommended", type: "text", label: "Business name" },
-    { name: "links", tier: "recommended", type: "list", label: "Nav items", item: { name: "link", tier: "recommended", type: "text", label: "Link" } },
-    { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)" },
+    { name: "name", tier: "recommended", type: "text", label: "Business name", description: "The business name the header opens every page with." },
+    { name: "links", tier: "recommended", type: "list", label: "Nav items", item: { name: "link", tier: "recommended", type: "text", label: "Link", description: "One menu entry — the label shown in the nav and the anchor it opens." }, description: "The menu across the top, in order — each entry's label and the section it scrolls to." },
+    { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)", description: "The small-caps craft line beside the name — the trade, in capitals." },
   ], () => ({
     brandHref: "#top",
     mark: "AK",

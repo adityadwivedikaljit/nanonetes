@@ -7,10 +7,10 @@ import { MEDIA_TIERS } from "../../tiers.ts";
 
 
 const feedSpecs: PropSpec[] = [
-  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
-  { name: "reels", tier: "recommended", type: "longtext", label: "Reel paths" },
-  { name: "quotes", tier: "recommended", type: "longtext", label: "Quotes" },
-  { name: "columns", tier: "advanced", type: "number", label: "Grid columns", range: [1, 3] },
+  { name: "heading", tier: "recommended", type: "text", label: "Band title", description: "The gallery's title, set above the reel grid." },
+  { name: "reels", tier: "recommended", type: "longtext", label: "Reel paths", description: "Reel paths from your media folder, one per line — each video shows 4:5 inside the grid." },
+  { name: "quotes", tier: "recommended", type: "longtext", label: "Quotes", description: "Captions worth keeping — each shows its text, the like count, and the month posted." },
+  { name: "columns", tier: "advanced", type: "number", label: "Grid columns", range: [1, 3], description: "How many columns the reel grid splits into — one stacked column up to three abreast." },
 ];
 export interface FeedProps {
   readonly heading: string;

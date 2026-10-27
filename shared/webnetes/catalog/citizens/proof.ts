@@ -7,9 +7,9 @@ import { MEDIA_TIERS } from "../../tiers.ts";
 
 
 const proofSpecs: PropSpec[] = [
-  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
-  { name: "stats", tier: "recommended", type: "enum", label: "Stat rows", options: ["two", "three"] },
-  { name: "numeralScale", tier: "advanced", type: "range", label: "Numeral size (rem)", range: [1.6, 3.4], step: 0.1, unit: "rem" },
+  { name: "heading", tier: "recommended", type: "text", label: "Band title", description: "The band's title, shown with the chapter marker." },
+  { name: "stats", tier: "recommended", type: "enum", label: "Stat rows", options: ["two", "three"], description: "How many rows the strip carries — two for a quiet practice, three when the numbers earn the space." },
+  { name: "numeralScale", tier: "advanced", type: "range", label: "Numeral size (rem)", range: [1.6, 3.4], step: 0.1, unit: "rem", description: "How large the stat numerals render, in rem." },
 ];
 export interface ProofProps {
   readonly heading: string;

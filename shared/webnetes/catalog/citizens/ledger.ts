@@ -6,9 +6,9 @@ import type { PropSpec, CitizenDef } from "../types.ts";
 
 
 const ledgerSpecs: PropSpec[] = [
-  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
-  { name: "items", tier: "recommended", type: "longtext", label: "Ledger entries" },
-  { name: "accentEdge", tier: "advanced", type: "enum", label: "Entry edge", options: ["bottom", "left"], law: "laws-over-taste" },
+  { name: "heading", tier: "recommended", type: "text", label: "Band title", description: "The promise line above the ledger — what the practice takes on." },
+  { name: "items", tier: "recommended", type: "longtext", label: "Ledger entries", description: "Each entry is a name over a line: the service in small caps, its one-sentence description below." },
+  { name: "accentEdge", tier: "advanced", type: "enum", label: "Entry edge", options: ["bottom", "left"], law: "laws-over-taste", description: "Where the accent rule sits — a hairline under each entry, or a bar down the name's left edge." },
 ];
 export interface LedgerProps {
   readonly heading: string;

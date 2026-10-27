@@ -6,9 +6,9 @@ import type { PropSpec, CitizenDef } from "../types.ts";
 
 
 const storySpecs: PropSpec[] = [
-  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
-  { name: "chapters", tier: "recommended", type: "longtext", label: "Chapters" },
-  { name: "chapterMarker", tier: "advanced", type: "enum", label: "Chapter marker", options: ["tick", "none"] },
+  { name: "heading", tier: "recommended", type: "text", label: "Band title", description: "The section's title, drawn above the chapters with the marker beneath it." },
+  { name: "chapters", tier: "recommended", type: "longtext", label: "Chapters", description: "The chapter bodies — each heading in small caps, its lines of prose beneath." },
+  { name: "chapterMarker", tier: "advanced", type: "enum", label: "Chapter marker", options: ["tick", "none"], description: "The short accent tick under the title — 'none' hides it for a quieter section." },
 ];
 export interface StoryProps {
   readonly heading: string;

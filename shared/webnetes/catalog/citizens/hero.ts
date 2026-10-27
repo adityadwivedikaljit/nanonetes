@@ -19,10 +19,10 @@ const HERO_ORNAMENT_BY_VARIANT: Record<string, string> = {
 
 export const hero: CitizenDef = (() => {
   const c = wrap("hero", "Hero Section", "Sections", ["atelier", "centered", "split", "editorial", "ledger"], [
-  { name: "headline", tier: "recommended", type: "text", label: "Headline" },
-  { name: "lede", tier: "recommended", type: "longtext", label: "Lede" },
-  { name: "variant", tier: "recommended", type: "enum", label: "Chrome", options: ["atelier", "centered", "split", "editorial", "ledger"] },
-  { name: "veil", tier: "advanced", type: "enum", label: "Veil", options: ["on", "off"] },
+  { name: "headline", tier: "recommended", type: "text", label: "Headline", description: "The page's opening line — the largest words on the site, set as the h1." },
+  { name: "lede", tier: "recommended", type: "longtext", label: "Lede", description: "The sentence under the headline — what you do, in one breath." },
+  { name: "variant", tier: "recommended", type: "enum", label: "Chrome", options: ["atelier", "centered", "split", "editorial", "ledger"], description: "Which chrome dresses the hero — the layout and ornament the headline sits in." },
+  { name: "veil", tier: "advanced", type: "enum", label: "Veil", options: ["on", "off"], description: "A soft accent glow layered behind the headline — 'off' keeps the background plain." },
 ], () => ({
   variant: "atelier",
   veil: false,

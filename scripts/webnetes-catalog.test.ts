@@ -278,6 +278,21 @@ Deno.test("PropType v2 migration proof: proof.numeralScale is a stepped range; n
   assertEquals(links.item?.name, "link");
 });
 
+// ---------- PKG-024: the teaching-data layer — every spec teaches ----------
+// A spec without a description is a control the inspector cannot explain.
+// Closure over the WHOLE spec tree: nested list items included (walkSpecs).
+
+Deno.test("closure: every spec of every manifest citizen carries a description (the teaching-data layer)", () => {
+  for (const e of citizenManifest()) {
+    for (const s of walkSpecs(e.propSpecs)) {
+      assert(
+        typeof s.description === "string" && s.description.length >= 10,
+        `citizen "${e.kind}" prop "${s.name}" carries no description — the inspector cannot teach it`,
+      );
+    }
+  }
+});
+
 Deno.test("LSP: drift errors carry the real slug, not a placeholder", () => {
   const drift = "<div>not navbar markup at all</div>";
   let msg = "";

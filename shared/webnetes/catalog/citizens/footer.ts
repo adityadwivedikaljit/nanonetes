@@ -6,9 +6,9 @@ import type { PropSpec, CitizenDef } from "../types.ts";
 
 
 const footerSpecs: PropSpec[] = [
-  { name: "mark", tier: "recommended", type: "text", label: "Footer mark" },
-  { name: "phone", tier: "recommended", type: "text", label: "Phone" },
-  { name: "igHandle", tier: "advanced", type: "text", label: "Instagram handle" },
+  { name: "mark", tier: "recommended", type: "text", label: "Footer mark", description: "The closing line of every page — the studio's name and city, in soft ink." },
+  { name: "phone", tier: "recommended", type: "text", label: "Phone", description: "The number shown at the close, linked to WhatsApp with the same digits." },
+  { name: "igHandle", tier: "advanced", type: "text", label: "Instagram handle", description: "The Instagram profile linked after the phone — the handle without the @." },
 ];
 export interface FooterProps {
   readonly mark: string;

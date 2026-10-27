@@ -40,6 +40,9 @@ export interface PropSpec {
   accept?: readonly string[];
   /** the ground law this prop touches, when it does (a real statute id — the compiler checks it) */
   law?: LawId;
+  /** the teaching copy the inspector shows under the field — what this changes
+   *  on the page, in product voice (≤200 chars; no lorem, no repetition) */
+  description?: string;
 }
 
 export type CitizenProps = Record<string, unknown>;

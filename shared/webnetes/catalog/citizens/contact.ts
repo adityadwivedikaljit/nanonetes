@@ -6,11 +6,11 @@ import type { PropSpec, CitizenDef } from "../types.ts";
 
 
 const contactSpecs: PropSpec[] = [
-  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
-  { name: "note", tier: "recommended", type: "longtext", label: "Intro note" },
-  { name: "cta", tier: "recommended", type: "text", label: "Button text" },
-  { name: "whatsapp", tier: "recommended", type: "text", label: "WhatsApp digits" },
-  { name: "fieldStyle", tier: "advanced", type: "enum", label: "Field style", options: ["underline", "boxed"], law: "laws-over-taste" },
+  { name: "heading", tier: "recommended", type: "text", label: "Band title", description: "The band's title above the booking form." },
+  { name: "note", tier: "recommended", type: "longtext", label: "Intro note", description: "The one-line promise under the title — what writing in earns the visitor." },
+  { name: "cta", tier: "recommended", type: "text", label: "Button text", description: "The submit button's text — the words the visitor presses to send the form." },
+  { name: "whatsapp", tier: "recommended", type: "text", label: "WhatsApp digits", description: "The number the WhatsApp link dials — digits only." },
+  { name: "fieldStyle", tier: "advanced", type: "enum", label: "Field style", options: ["underline", "boxed"], law: "laws-over-taste", description: "How the fields draw — a quiet underline, or a boxed outline with rounded corners." },
 ];
 export interface ContactProps {
   readonly heading: string;
