@@ -94,7 +94,91 @@
     box.append(revert);
   };
 
+  // PKG-017: the color widget. The 7 ROLE tokens every world palette carries
+  // (page-model's WorldPalette): picking one binds the prop to var(--role),
+  // so a recolor of the world flows through. Real hexes compose as literals.
+  const ROLES = ["paper", "ink", "soft", "accent", "accent-soft", "line", "card"];
+  // the current world's light palette, read from the composed preview's
+  // :root block (page-model emits `--paper:#…;--ink:#…;…` light-first) —
+  // the studio chrome has no palette of its own to sample
+  function worldPalette() {
+    const src = document.querySelector("#preview")?.srcdoc ?? "";
+    const pal = {};
+    for (const m of src.matchAll(/--(accent-soft|paper|ink|soft|accent|line|card):([^;}\n]+)/g)) {
+      if (!(m[1] in pal)) pal[m[1]] = m[2].trim();
+    }
+    return pal;
+  }
+  // a value for the swatch's background: var(--role) resolves through the
+  // world palette, a hex shows as-is, anything else gets no paint
+  function displayColor(value, pal) {
+    const v = String(value ?? "").trim();
+    const role = v.match(/^var\(--([a-z-]+)\)$/)?.[1];
+    if (role) return pal[role] ?? "";
+    return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v) ? v : "";
+  }
+  let openPop = null; // only one color popover open at a time
+  const closePop = () => {
+    if (!openPop) return;
+    openPop.pop.remove();
+    document.removeEventListener("click", openPop.onDoc);
+    openPop = null;
+  };
+  function colorInput(p, target) {
+    const btn = S.el("button", { class: "color-swatch", type: "button" });
+    const paintBtn = () => {
+      const v = String(target[p.name] ?? "");
+      btn.style.background = displayColor(v, worldPalette()) || "transparent";
+      btn.dataset.value = v;
+      btn.title = v;
+    };
+    paintBtn();
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation(); // the swatch's own click must not read as "outside"
+      if (openPop?.btn === btn) { closePop(); return; }
+      closePop();
+      const pal = worldPalette();
+      const pop = S.el("div", { class: "color-pop" });
+      const grid = S.el("div", { class: "role-grid" });
+      for (const role of ROLES) {
+        const chip = S.el("button", { class: "role-chip", type: "button", "data-role": role });
+        const dot = S.el("i");
+        dot.style.background = pal[role] ?? "transparent";
+        chip.append(dot, S.el("span", {}, role));
+        chip.addEventListener("click", () => {
+          target[p.name] = "var(--" + role + ")";
+          paintBtn(); S.scheduleCompose(); closePop();
+        });
+        grid.append(chip);
+      }
+      pop.append(grid);
+      const hexRow = S.el("div", { class: "hex-row" });
+      const hex = S.el("input", { class: "hex-input", type: "text", spellcheck: "false", placeholder: "#rrggbb" });
+      hex.value = String(target[p.name] ?? "").startsWith("#") ? String(target[p.name]) : "";
+      const apply = S.el("button", { class: "hex-apply", type: "button" }, "Apply");
+      apply.addEventListener("click", () => {
+        const v = hex.value.trim();
+        if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v)) { hex.classList.add("bad"); return; }
+        target[p.name] = v;
+        paintBtn(); S.scheduleCompose(); closePop();
+      });
+      hex.addEventListener("input", () => hex.classList.remove("bad"));
+      hex.addEventListener("keydown", (ev) => { if (ev.key === "Enter") apply.click(); });
+      hexRow.append(hex, apply);
+      pop.append(hexRow);
+      btn.closest(".prop").append(pop);
+      const onDoc = (ev) => {
+        if (!pop.contains(ev.target)) closePop();
+      };
+      document.addEventListener("click", onDoc);
+      openPop = { pop, btn, onDoc };
+      hex.focus();
+    });
+    return btn;
+  }
+
   function propInput(p, target, row) {
+    if (p.type === "color") return colorInput(p, target, row);
     if (p.type === "enum") {
       const sel = S.el("select");
       for (const o of p.options ?? []) {

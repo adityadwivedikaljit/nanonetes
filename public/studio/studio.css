@@ -114,7 +114,7 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
 #right .sel-name { font-family: Georgia, serif; font-size: 17px; margin-bottom: 2px; }
 #right .sel-kind { color: var(--faint); font-size: 11px; margin-bottom: 14px; }
 #right .none { color: var(--soft); font-size: 12.5px; }
-.prop { margin-bottom: 11px; }
+.prop { margin-bottom: 11px; position: relative; }
 .prop label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
 .prop input, .prop select { width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font: inherit; font-size: 12.5px; }
 .prop input:focus, .prop select:focus { outline: none; border-color: var(--accent); }
@@ -141,6 +141,21 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
 .var-card[aria-pressed="true"] .vlabel { color: var(--accent); font-weight: 600; }
 #right button.revert { display: block; width: 100%; text-align: center; background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 6px; padding: 7px 0; cursor: pointer; font-size: 12px; margin-top: 4px; }
 #right button.revert:hover { color: var(--ink); border-color: var(--line-2); }
+
+/* color widget (PKG-017): swatch button → popover (role grid, then hex+apply) */
+.color-swatch { display: block; width: 100%; height: 26px; border: 1px solid var(--line-2); border-radius: 6px; cursor: pointer; padding: 0; }
+.color-swatch:hover { border-color: var(--accent); }
+.color-pop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; background: var(--panel); border: 1px solid var(--line-2); border-radius: 8px; padding: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.4); }
+.color-pop .role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px solid var(--line); }
+.color-pop .role-chip { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 4px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; color: var(--soft); font-size: 9.5px; }
+.color-pop .role-chip:hover { border-color: var(--line); color: var(--ink); background: var(--panel-2); }
+.color-pop .role-chip i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-2); display: block; }
+.color-pop .hex-row { display: flex; gap: 6px; }
+.color-pop .hex-input { flex: 1; min-width: 0; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font: inherit; font-size: 12px; }
+.color-pop .hex-input:focus { outline: none; border-color: var(--accent); }
+.color-pop .hex-input.bad { border-color: var(--red); }
+.color-pop .hex-apply { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font-size: 11.5px; color: var(--soft); cursor: pointer; }
+.color-pop .hex-apply:hover { color: var(--ink); border-color: var(--accent); }
 
 /* first-run wizard modal */
 #wizard-overlay { position: fixed; inset: 0; background: rgba(8,9,10,.82); display: grid; place-items: center; z-index: 50; }
