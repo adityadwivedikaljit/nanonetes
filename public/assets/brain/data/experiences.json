@@ -194,6 +194,78 @@
      "hosted": "who5"
     }
    ]
+  },
+  {
+   "id": "stroop-conflict-gym",
+   "name": "Conflict gym (Stroop trainer)",
+   "format": "game",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "mfg-l",
+    "cg-m"
+   ],
+   "mechanism": "Incongruent-conflict resolution drives the dorsolateral control loop and anterior-cingulate conflict monitoring — both targets carry graded stroop stimulator levers in the matrix of record.",
+   "minutes": 6,
+   "sessions": 12,
+   "measurementPair": [
+    {
+     "instrument": "stroop",
+     "hosted": "stroop"
+    },
+    {
+     "instrument": "flanker",
+     "hosted": "flanker"
+    }
+   ]
+  },
+  {
+   "id": "braking-lab-stopsignal",
+   "name": "Braking lab (Stop-signal trainer)",
+   "format": "applet",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "mfg-l",
+    "sma-m"
+   ],
+   "mechanism": "Cancelling an already-launched response exercises the prepotent-response brake at its graded stop-signal levers — dorsolateral control plus supplementary-motor cancellation.",
+   "minutes": 5,
+   "sessions": 10,
+   "measurementPair": [
+    {
+     "instrument": "stopsignal",
+     "hosted": "stopsignal"
+    },
+    {
+     "instrument": "gonogo",
+     "hosted": "gonogo"
+    }
+   ]
+  },
+  {
+   "id": "set-shift-workout",
+   "name": "Set-shift circuit workout",
+   "format": "game",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "mfg-l",
+    "ba9-l"
+   ],
+   "mechanism": "Alternating task rules over bivalent stimuli works the dorsolateral set-shifting loop — both targets carry graded taskswitching stimulator levers in the matrix of record.",
+   "minutes": 6,
+   "sessions": 10,
+   "measurementPair": [
+    {
+     "instrument": "taskswitching",
+     "hosted": "switching"
+    },
+    {
+     "instrument": "stroop",
+     "hosted": "stroop"
+    }
+   ]
   }
  ],
  "pending": [
@@ -212,6 +284,16 @@
    "modality": "increase",
    "targets": [
     "hi-l"
+   ],
+   "gatedOn": "measurement-pair"
+  },
+  {
+   "id": "rs-habituation-studio",
+   "name": "Repetition-suppression habituation studio",
+   "modality": "decrease",
+   "targets": [
+    "tos-l",
+    "ttg-l"
    ],
    "gatedOn": "measurement-pair"
   }

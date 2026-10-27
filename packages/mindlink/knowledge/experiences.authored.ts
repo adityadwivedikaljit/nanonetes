@@ -112,6 +112,45 @@ export const shippedExperiences: readonly ExperienceProfile[] = [
     minutes: 15,
     sessions: 21,
   },
+  {
+    id: "stroop-conflict-gym",
+    name: "Conflict gym (Stroop trainer)",
+    format: "game",
+    action: "train",
+    modality: "increase",
+    targets: ["mfg-l", "cg-m"],
+    mechanism: "Incongruent-conflict resolution drives the dorsolateral control loop and anterior-cingulate conflict monitoring — both targets carry graded stroop stimulator levers in the matrix of record.",
+    groundingTargets: ["mfg-l", "cg-m"],
+    measurementPair: ["stroop", "flanker"],
+    minutes: 6,
+    sessions: 12,
+  },
+  {
+    id: "braking-lab-stopsignal",
+    name: "Braking lab (Stop-signal trainer)",
+    format: "applet",
+    action: "train",
+    modality: "increase",
+    targets: ["mfg-l", "sma-m"],
+    mechanism: "Cancelling an already-launched response exercises the prepotent-response brake at its graded stop-signal levers — dorsolateral control plus supplementary-motor cancellation.",
+    groundingTargets: ["mfg-l", "sma-m"],
+    measurementPair: ["stopsignal", "gonogo"],
+    minutes: 5,
+    sessions: 10,
+  },
+  {
+    id: "set-shift-workout",
+    name: "Set-shift circuit workout",
+    format: "game",
+    action: "train",
+    modality: "increase",
+    targets: ["mfg-l", "ba9-l"],
+    mechanism: "Alternating task rules over bivalent stimuli works the dorsolateral set-shifting loop — both targets carry graded taskswitching stimulator levers in the matrix of record.",
+    groundingTargets: ["mfg-l", "ba9-l"],
+    measurementPair: ["taskswitching", "stroop"],
+    minutes: 6,
+    sessions: 10,
+  },
 ];
 
 export const pendingExperiences: readonly PendingExperience[] = [
@@ -129,6 +168,13 @@ export const pendingExperiences: readonly PendingExperience[] = [
     targets: ["hi-l"],
     gatedOn: "measurement-pair", // consumer EEG theta is not a validated hippocampal readout — pending the iEEG tier
   },
+  {
+    id: "rs-habituation-studio",
+    name: "Repetition-suppression habituation studio",
+    modality: "decrease",
+    targets: ["tos-l", "ttg-l"],
+    gatedOn: "measurement-pair", // the targets carry graded repetition-suppression inhibitor levers (G8 batch 4), but no hosted habituation readout exists yet
+  },
 ];
 
 export const experienceRegistry = buildExperienceRegistry(
@@ -140,5 +186,10 @@ export const experienceRegistry = buildExperienceRegistry(
     }
   },
   new Set(["nback", "digitspan", "gonogo", "flanker", "rt", "sdmt", "bart", "igt",
-           "corsi", "stai6", "pss4", "isi", "who5"]),
+           "corsi", "stai6", "pss4", "isi", "who5",
+           // the full hosted battery vocabulary (public/assets/battery/tests/,
+           // 34 modules): every instrument here is physically runnable
+           "stroop", "simon", "stopsignal", "taskswitching", "trailmaking",
+           "ddt", "swls", "pss10", "dass21", "gad7", "phq9", "ess", "grit",
+           "k10", "audit", "sart", "iat", "brs", "rses", "aq10"]),
 );
