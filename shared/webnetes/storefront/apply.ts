@@ -26,11 +26,11 @@ export const APPLY_FIELDS: readonly ApplyField[] = [
   { name: "meta description", pattern: /<meta name="description" content="[^"]*"/, build: (c) => `<meta name="description" content="${encode(c.description)}"` },
   { name: "brandMark", pattern: /<span class="brand-mark">[^<]*<\/span>/, build: (c) => `<span class="brand-mark">${encode(c.identity.mark)}</span>` },
   { name: "name", pattern: /<span><strong>[\s\S]*?<\/strong><br>/, build: (c) => `<span><strong>${encode(c.identity.name)}</strong><br>` },
-  { name: "craftUpper", pattern: /<small class="mono" style="font-size:11px;color:var\(--soft\);letter-spacing:\.1em">[^<]*<\/small>/, build: (c, d) => `<small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">${encode(d.craftUpper)}</small>` },
-  { name: "kicker", pattern: /<p class="kicker">[\s\S]*?<\/p>/, build: (c, d) => `<p class="kicker">${d.kicker}</p>` },
+  { name: "craftUpper", pattern: /<small class="mono" style="font-size:11px;color:var\(--soft\);letter-spacing:\.1em">[^<]*<\/small>/, build: (_c, d) => `<small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">${encode(d.craftUpper)}</small>` },
+  { name: "kicker", pattern: /<p class="kicker">[\s\S]*?<\/p>/, build: (_c, d) => `<p class="kicker">${d.kicker}</p>` },
   { name: "headline", pattern: /<h1>[\s\S]*?<\/h1>/, build: (c) => `<h1>${encode(c.pitch.headline)}</h1>` },
   { name: "lede", pattern: /<p class="lede">[\s\S]*?<\/p>/, build: (c) => `<p class="lede">${encode(c.pitch.lede)}</p>` },
-  { name: "credentials", pattern: /<div class="facts mono">\s*<span>[\s\S]*?<\/span>/, build: (c, d) => `<div class="facts mono">\n      <span>${d.credentials}</span>` },
+  { name: "credentials", pattern: /<div class="facts mono">\s*<span>[\s\S]*?<\/span>/, build: (_c, d) => `<div class="facts mono">\n      <span>${d.credentials}</span>` },
 ];
 
 
