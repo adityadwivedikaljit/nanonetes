@@ -367,7 +367,7 @@ test("D: the component contract depends only on the kernel — never the engine 
 });
 
 test("D: component implementations import specific engine modules, never the whole facade", () => {
-  for (const f of ["navbar.ts", "hero.ts", "gallery-band.ts", "parts.ts"]) {
+  for (const f of ["navbar.ts", "hero.ts", "gallery-band.ts"]) {
     const src = srcOf(`shared/components/${f}`);
     assert.ok(!src.includes('from "../webnetes.ts"'), `${f} imports the whole facade — bind the specific module instead`);
   }
@@ -436,5 +436,20 @@ test("OCP: the apply field table covers every extracted identity field — closu
   const applyNames = APPLY_FIELDS.map((f) => f.name);
   for (const f of IDENTITY_FIELDS) {
     assert.ok(applyNames.includes(f.name), `field "${f.name}" is extracted but has no apply entry — the pipeline is half-open`);
+  }
+});
+
+// ---------- dependency law (SOLID D round 2): the components family's allowlist ----------
+// shared/components/ may import the KERNEL leaves (errors/encoding), the models,
+// and the one documented promotion leaf (webnetes/gallery.ts) — never the
+// engine's orchestration modules (storefront/adapters/clone/grammar) or the
+// facade. The orchestrator (parts) belongs to the engine family, above both.
+test("dependency law: components import kernel leaves and promotions only — never engine orchestration", () => {
+  const banned = ["../webnetes.ts", "../webnetes/storefront.ts", "../webnetes/adapters.ts", "../webnetes/clone.ts", "../webnetes/grammar.ts"];
+  for (const f of ["navbar.ts", "hero.ts", "gallery-band.ts", "types.ts", "catalog.ts"]) {
+    const src = readFileSync(join(ROOT, "shared/components", f), "utf8");
+    for (const b of banned) {
+      assert.ok(!src.includes(`from "${b}"`), `shared/components/${f} imports ${b} — orchestration must live above the components family`);
+    }
   }
 });

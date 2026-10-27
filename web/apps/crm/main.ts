@@ -49,7 +49,7 @@ import {
   WEBNETES_GALLERY_LAYOUTS,
   type WebnetesGalleryLayout,
 } from "../../../shared/models/webnetes.ts";
-import { applyStorefrontWithParts } from "../../../shared/components/parts.ts";
+import { applyStorefrontWithParts } from "../../../shared/webnetes/parts.ts";
 import { NAVBAR_VARIANTS } from "../../../shared/components/navbar.ts";
 import { HERO_VARIANTS } from "../../../shared/components/hero.ts";
 

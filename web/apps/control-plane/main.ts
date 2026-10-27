@@ -1566,6 +1566,6 @@ type EmbedSpec = {
 })();
 import { discoverAdapter, type WebnetesStorefront } from "../../../shared/webnetes.ts";
 import { WEBNETES_GALLERY_LAYOUTS, type WebnetesGallery, type WebnetesParts } from "../../../shared/models/webnetes.ts";
-import { applyStorefrontWithParts } from "../../../shared/components/parts.ts";
+import { applyStorefrontWithParts } from "../../../shared/webnetes/parts.ts";
 import { NAVBAR_VARIANTS } from "../../../shared/components/navbar.ts";
 import { HERO_VARIANTS } from "../../../shared/components/hero.ts";

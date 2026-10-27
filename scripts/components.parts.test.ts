@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { discoverAdapter, extractStorefront } from "../shared/webnetes.ts";
-import { applyStorefrontWithParts } from "../shared/components/parts.ts";
+import { applyStorefrontWithParts } from "../shared/webnetes/parts.ts";
 
 const ROOT = join(import.meta.dirname!, "..");
 const SLUG = "anushka-s-kitchen";

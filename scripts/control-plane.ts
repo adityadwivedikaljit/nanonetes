@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { flipContact, validateEdit, retirePlan, applyRetirement, reactivatePlan, logEntry, hideSection, showSection, editSectionText, swapSectionImage, hiddenSectionIds, validateSectionText, validateImageUpload, decodeImageData, setFeatureFlag, effectiveFlags, validateFeatureOp, FEATURE_KEYS, embedsOnPage, applyEmbed, removeEmbed, validateEmbedOp, buildEmbedBlock, syncEmbedRuntime, sectionInnerEnd } from "./lib/control-plane-lib.ts";
 import { discoverAdapter, extractStorefront, applyStorefront } from "../shared/webnetes.ts";
-import { applyStorefrontWithParts } from "../shared/components/parts.ts";
+import { applyStorefrontWithParts } from "../shared/webnetes/parts.ts";
 import { reidentifyPremium } from "../shared/webnetes.ts";
 import { webnetesStorefrontFromRaw } from "../shared/models/webnetes.ts";
 import { createDeployRunner } from "./deploy-runner.ts";

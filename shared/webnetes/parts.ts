@@ -1,4 +1,6 @@
-// shared/components/parts.ts — the palette's apply path.
+// shared/webnetes/parts.ts — the palette's apply path (D of SOLID round 2:
+// the orchestrator moved here — it composes the ENGINE's words pass with the
+// CATALOG's rotations, so it belongs to the engine family, above both).
 //
 // Content FIRST, structure LAST: the engine applies the storefront's words
 // (and the gallery band), then the catalog rotates the named parts. One
@@ -10,8 +12,8 @@
 // them and delegates to the citizens, which validate the vocabulary loudly.
 
 import type { WebnetesStorefront } from "../models/webnetes.ts";
-import { applyStorefront } from "../webnetes/storefront.ts";
-import { getComponent } from "./catalog.ts";
+import { applyStorefront } from "./storefront.ts";
+import { getComponent } from "../components/catalog.ts";
 
 export function applyStorefrontWithParts(html: string, content: WebnetesStorefront, slug: string): string {
   let out = applyStorefront(html, content, slug);
