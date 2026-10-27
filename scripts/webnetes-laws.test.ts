@@ -11,6 +11,7 @@
 import { assert, assertEquals, assertExists } from "jsr:@std/assert@1";
 import {
   LAWS,
+  LAW_BOOK,
   LAW_VALIDATORS,
   runAllLaws,
   validateContainerContract,
@@ -142,6 +143,27 @@ Deno.test("runAllLaws: a sabotaged page fails with named violations", () => {
   const laws = new Set(report.violations.map((v) => v.law));
   assert(laws.has("single-h1"));
   assert(laws.has("offline"));
+});
+
+// ---------- the UI-facing digest (PKG-006) ----------
+// LAW_BOOK is the studio's reading copy of the statutes: derived from the one
+// table, parallel to LAWS — if it drifts, the UI lies about the law.
+
+Deno.test("LAW_BOOK: the UI-facing digest mirrors the registry exactly", () => {
+  assertEquals(LAW_BOOK.length, 7, "LAW_BOOK must carry all seven statutes");
+  assertEquals(
+    LAW_BOOK.map((l) => l.id).sort(),
+    LAWS.map((l) => l.id).sort(),
+    "LAW_BOOK and LAWS have diverged — the digest is not derived from the table",
+  );
+  for (const entry of LAW_BOOK) {
+    const v = LAW_VALIDATORS[entry.id];
+    assertExists(v, `LAW_BOOK id "${entry.id}" is not a valid LawId in the registry`);
+    assertEquals(entry.name, v.statute.name, `${entry.id}: digest name drifted from the statute`);
+    assertEquals(entry.statement, v.statute.statement, `${entry.id}: digest statement drifted from the statute`);
+    assert(entry.name.length >= 5, `${entry.id} needs a real name (≥5 chars)`);
+    assert(entry.statement.length >= 40, `${entry.id} needs a stated statute (≥40 chars)`);
+  }
 });
 
 // ---------- OCP proofs (SOLID O-application, 2026-10-26) ----------

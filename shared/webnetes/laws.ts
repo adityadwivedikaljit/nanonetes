@@ -215,6 +215,15 @@ export const LAW_VALIDATORS: Readonly<Record<LawId, LawValidator>> = {
 export const LAWS: LawStatute[] = Object.values(LAW_VALIDATORS)
   .map((v) => v.statute);
 
+/** the UI-facing digest, DERIVED from the one table — parallel to LAWS.
+ * The studio reads this to render the law book; no validator semantics ride along. */
+export const LAW_BOOK: ReadonlyArray<{ id: LawId; name: string; statement: string }> =
+  Object.values(LAW_VALIDATORS).map((v) => ({
+    id: v.statute.id,
+    name: v.statute.name,
+    statement: v.statute.statement,
+  }));
+
 // ---------- the integration ----------
 export interface RunAllOptions {
   css?: string;
