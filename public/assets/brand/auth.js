@@ -248,6 +248,11 @@ function wireDialog() {
 const authListeners = [];
 onAuthStateChanged(auth, async (user) => {
   adminClaim = false;
+  // Render FIRST: the signed-in/out chip must never wait on network
+  // round-trips (the auth-e2e red of 2026-10-27 — claim read + SSO mint
+  // could outrun the battery's window and leave the user signed in with
+  // no chip rendered).
+  slotRender(user);
   if (user) {
     try {
       const token = await user.getIdTokenResult();
@@ -255,21 +260,21 @@ onAuthStateChanged(auth, async (user) => {
     } catch (e) {
       /* claim read failed: render without admin affordances */
     }
+    slotRender(user); // re-render with the claim known (admin affordances)
     // SSO cookie mint (backend-and-auth §3): the .nanonetes.com session cookie
     // can only be set by the same-site auth host. Mint it from the live
     // Firebase session once per sign-in, so every subdomain (crm, account,
     // workspace) inherits the session without re-authenticating.
-    try {
-      const fresh = await user.getIdToken();
-      await fetch((window.NN_AUTH_HOST || "https://auth.nanonetes.com") + "/api/me", {
+    // Fire-and-forget: a side-effect cookie — never a gate on the chip.
+    user.getIdToken().then((fresh) =>
+      fetch((window.NN_AUTH_HOST || "https://auth.nanonetes.com") + "/api/me", {
         method: "POST",
         headers: { authorization: "Bearer " + fresh },
         credentials: "include",
         keepalive: true,
-      });
-    } catch (e) { /* best-effort; bearer flows still work */ }
+      })
+    ).catch(() => { /* best-effort; bearer flows still work */ });
   }
-  slotRender(user);
   for (const cb of authListeners) {
     try { cb(user); } catch (e) { console.warn("[nn-auth] listener failed:", e); }
   }
