@@ -266,6 +266,26 @@
      "hosted": "stroop"
     }
    ]
+  },
+  {
+   "id": "rs-habituation-studio",
+   "name": "Habituation studio (repetition-priming readout)",
+   "format": "applet",
+   "action": "train",
+   "modality": "decrease",
+   "targets": [
+    "tos-l",
+    "ttg-l"
+   ],
+   "mechanism": "Repeated identical stimulation down-shifts the cortical response through repetition suppression — both targets carry graded repetition-priming inhibitor levers in the matrix of record (G8 batch 4), read by the hosted priming module.",
+   "minutes": 4,
+   "sessions": 8,
+   "measurementPair": [
+    {
+     "instrument": "repetition-priming",
+     "hosted": "priming"
+    }
+   ]
   }
  ],
  "pending": [
@@ -284,16 +304,6 @@
    "modality": "increase",
    "targets": [
     "hi-l"
-   ],
-   "gatedOn": "measurement-pair"
-  },
-  {
-   "id": "rs-habituation-studio",
-   "name": "Repetition-suppression habituation studio",
-   "modality": "decrease",
-   "targets": [
-    "tos-l",
-    "ttg-l"
    ],
    "gatedOn": "measurement-pair"
   }

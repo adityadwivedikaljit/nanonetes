@@ -24,6 +24,7 @@ const HOSTED: Record<string, string> = {
   rt: "rt",
   sdmt: "sdmt",
   trailmaking: "trailmaking",
+  "repetition-priming": "priming",
   bart: "bart",
   ddt: "ddt",
   swls: "swls",

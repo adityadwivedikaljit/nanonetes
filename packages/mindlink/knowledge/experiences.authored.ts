@@ -151,6 +151,19 @@ export const shippedExperiences: readonly ExperienceProfile[] = [
     minutes: 6,
     sessions: 10,
   },
+  {
+    id: "rs-habituation-studio",
+    name: "Habituation studio (repetition-priming readout)",
+    format: "applet",
+    action: "train",
+    modality: "decrease",
+    targets: ["tos-l", "ttg-l"],
+    mechanism: "Repeated identical stimulation down-shifts the cortical response through repetition suppression — both targets carry graded repetition-priming inhibitor levers in the matrix of record (G8 batch 4), read by the hosted priming module.",
+    groundingTargets: ["tos-l", "ttg-l"],
+    measurementPair: ["repetition-priming"],
+    minutes: 4,
+    sessions: 8,
+  },
 ];
 
 export const pendingExperiences: readonly PendingExperience[] = [
@@ -168,13 +181,6 @@ export const pendingExperiences: readonly PendingExperience[] = [
     targets: ["hi-l"],
     gatedOn: "measurement-pair", // consumer EEG theta is not a validated hippocampal readout — pending the iEEG tier
   },
-  {
-    id: "rs-habituation-studio",
-    name: "Repetition-suppression habituation studio",
-    modality: "decrease",
-    targets: ["tos-l", "ttg-l"],
-    gatedOn: "measurement-pair", // the targets carry graded repetition-suppression inhibitor levers (G8 batch 4), but no hosted habituation readout exists yet
-  },
 ];
 
 export const experienceRegistry = buildExperienceRegistry(
@@ -191,5 +197,5 @@ export const experienceRegistry = buildExperienceRegistry(
            // 34 modules): every instrument here is physically runnable
            "stroop", "simon", "stopsignal", "taskswitching", "trailmaking",
            "ddt", "swls", "pss10", "dass21", "gad7", "phq9", "ess", "grit",
-           "k10", "audit", "sart", "iat", "brs", "rses", "aq10"]),
+           "k10", "audit", "sart", "iat", "brs", "rses", "aq10", "repetition-priming"]),
 );

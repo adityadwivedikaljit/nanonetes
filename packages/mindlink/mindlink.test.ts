@@ -379,9 +379,10 @@ Deno.test("F seam law: an instrument profile is TYPED to addresses + modalities 
 Deno.test("G3 evidence law: every shipped experience carries mechanism, grounding, and a MEASUREMENT PAIR", () => {
   // 8 through the G3 wave; 11 since 2026-10-28 (stroop gym, braking lab,
   // set-shift workout — each grounded on graded stimulator rows of record);
-  // pendings 2 → 3 (rs habituation studio, gated on a hosted readout).
-  deepStrictEqual(experienceRegistry.shipped.length, 11);
-  deepStrictEqual(experienceRegistry.pending.length, 3);
+  // 12 with the habituation studio (the repetition-priming readout shipped,
+  // ungating the RS pending); pendings 3 → 2.
+  deepStrictEqual(experienceRegistry.shipped.length, 12);
+  deepStrictEqual(experienceRegistry.pending.length, 2);
   for (const x of experienceRegistry.shipped) {
     ok(x.mechanism.length >= 20, `${x.id}: mechanism stated`);
     ok(x.groundingTargets.length > 0, `${x.id}: grounded in F2 profiles`);
@@ -391,10 +392,9 @@ Deno.test("G3 evidence law: every shipped experience carries mechanism, groundin
       ok(entityAddressOk(t), `${x.id}: target ${t} on the ontology`);
     }
   }
-  // the honest boundary, named: the three pendings are gated on their
+  // the honest boundary, named: the two pendings are gated on their
   // measurement pairs, not silently absent
   deepStrictEqual(experienceRegistry.pending.map((p) => p.gatedOn), [
-    "measurement-pair",
     "measurement-pair",
     "measurement-pair",
   ]);
