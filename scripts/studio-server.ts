@@ -1,4 +1,4 @@
-#!/usr/bin/env -S deno run --allow-net=127.0.0.1:8772 --allow-read=.,..
+#!/usr/bin/env -S deno run --allow-net=127.0.0.1:8772 --allow-read=.,.. --allow-write=aside --allow-run=git
 /**
  * THE STUDIO SERVER — a thin shell over the pure handlers. No logic lives
  * here; it only carries bytes between the browser and the functions the
@@ -20,14 +20,16 @@ import {
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
 import type { VersionEntry } from "../shared/webnetes/studio/history.ts";
+import { igForSlug, validateMediaPayload, writeMedia } from "../shared/webnetes/studio/media.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-/** the real hands: write into the aside tree, commit through git */
+/** the real hands: write into the aside tree (text or bytes), commit through git */
 const realDeps = {
-  write: (path: string, data: string) => {
+  write: (path: string, data: string | Uint8Array) => {
     const file = join(ROOT, path);
     Deno.mkdirSync(dirname(file), { recursive: true });
-    Deno.writeTextFileSync(file, data);
+    if (typeof data === "string") Deno.writeTextFileSync(file, data);
+    else Deno.writeFileSync(file, data);
   },
   commit: (msg: string) => {
     new Deno.Command("git", { cwd: ROOT, args: ["add", "-A", "aside/"] }).outputSync();
@@ -40,6 +42,23 @@ const realRead = (slug: string): string => {
   } catch {
     return "";
   }
+};
+
+/** the real handle list: the directories under aside/<slug>/instagram/ */
+const realListHandles = (slug: string): string[] => {
+  try {
+    return [...Deno.readDirSync(join(ROOT, "aside", slug, "instagram"))]
+      .filter((e) => e.isDirectory)
+      .map((e) => e.name);
+  } catch {
+    return []; // a site with no instagram drop is simply a site with no handles
+  }
+};
+/** the real IG hands: the cross-fleet index, and one site's on-disk handles */
+const realIgDeps = {
+  readIgIndex: (): unknown =>
+    JSON.parse(Deno.readTextFileSync(join(ROOT, "workers/api/src/data/ig-index.json"))),
+  listHandles: realListHandles,
 };
 
 /** the real time machine: git reads the notarized past of the aside tree */
@@ -149,6 +168,30 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   if (req.method === "POST" && url.pathname === "/api/laws") {
     const { html } = await req.json() as { html: string };
     return json(lawsHandler(html));
+  }
+  // ---------- media: uploads land inside the site's own assets (PKG-007) ----------
+  if (req.method === "POST" && url.pathname === "/api/studio/media") {
+    const body = await req.json() as { slug?: unknown; filename?: unknown; dataBase64?: unknown };
+    try {
+      if (typeof body.slug !== "string") {
+        throw new TypeError(`illegal slug "${String(body.slug)}" — must be a string`);
+      }
+      const media = validateMediaPayload({ name: body.filename, dataBase64: body.dataBase64 });
+      return json({ ok: true, path: writeMedia(body.slug, media, realDeps).path });
+    } catch (e) {
+      // a lying payload/slug is a named 400 — the same convention as history
+      if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+      throw e;
+    }
+  }
+  if (req.method === "GET" && url.pathname.startsWith("/api/studio/ig/")) {
+    const slug = url.pathname.slice("/api/studio/ig/".length);
+    try {
+      return json(igForSlug(slug, realIgDeps));
+    } catch (e) {
+      if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+      throw e;
+    }
   }
   return json({ error: "not found" }, 404);
 });
