@@ -32,7 +32,13 @@ const realRead = (slug: string): string => {
   }
 };
 
-const STUDIO_HTML = new URL("../public/studio/index.html", import.meta.url).pathname;
+const STUDIO_DIR = new URL("../public/studio/", import.meta.url).pathname;
+const STUDIO_HTML = STUDIO_DIR + "index.html";
+const MIME: Record<string, string> = {
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".html": "text/html; charset=utf-8",
+};
 
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -41,6 +47,21 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   const url = new URL(req.url);
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
     return new Response(Deno.readTextFileSync(STUDIO_HTML), { headers: { "content-type": "text/html; charset=utf-8" } });
+  }
+  // the studio's own static assets (S round 2: the app is split by responsibility)
+  if (req.method === "GET" && url.pathname.startsWith("/studio/")) {
+    const rel = url.pathname.slice("/studio/".length);
+    const file = STUDIO_DIR + rel;
+    if (!file.startsWith(STUDIO_DIR) || !rel.match(/^([\w.-]+\/)?[\w.-]+\.[a-z]+$/)) {
+      return json({ error: "not found" }, 404);
+    }
+    try {
+      return new Response(Deno.readTextFileSync(file), {
+        headers: { "content-type": MIME[file.slice(file.lastIndexOf("."))] ?? "text/plain" },
+      });
+    } catch {
+      return json({ error: "not found" }, 404);
+    }
   }
   if (req.method === "GET" && url.pathname === "/api/citizens") return json(citizenManifest());
   if (req.method === "GET" && url.pathname === "/api/templates") return json(templatesHandler());

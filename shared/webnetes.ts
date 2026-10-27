@@ -43,6 +43,7 @@ export {
   shippedHeroVariant,
 } from "./webnetes/storefront.ts";
 export { reidentifyPremium } from "./webnetes/premium.ts";
+export { buildCloneContent, type CloneOpts } from "./webnetes/clone.ts";
 export {
   type AdapterScope,
   type WebnetesAdapter,

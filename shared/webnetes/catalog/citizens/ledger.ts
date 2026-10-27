@@ -1,0 +1,43 @@
+// shared/webnetes/catalog/citizens/ledger.ts — the services ledger — what the business takes on
+
+import { esc, unesc, spine, foot } from "../spine.ts";
+import type { PropSpec, CitizenDef } from "../types.ts";
+
+
+const ledgerSpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "items", tier: "recommended", type: "longtext", label: "Ledger entries" },
+  { name: "accentEdge", tier: "advanced", type: "enum", label: "Entry edge", options: ["bottom", "left"], law: "laws-over-taste" },
+];
+export const ledger: CitizenDef = {
+  kind: "ledger",
+  name: "Services List",
+  variants: ["ledger"],
+  propSpecs: ledgerSpecs,
+  defaults: () => ({ heading: "What we take on", items: [{ name: "Full homes", line: "Concept to handover, one accountable team." }] }),
+  render: (p) => {
+    const d = p as { heading: string; items: Array<{ name: string; line: string }>; accentEdge?: string };
+    const edge = d.accentEdge === "left"
+      ? `.nn-ledger dt{border-inline-start:3px solid var(--accent,currentColor);padding-inline-start:10px}`
+      : `.nn-ledger dd{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding-bottom:16px}`;
+    const rows = (d.items ?? []).map((i) =>
+      `      <dt>${esc(i.name)}</dt>\n      <dd>${esc(i.line)}</dd>`).join("\n");
+    return spine("ledger", `.nn-ledger {
+  margin: 22px 0 0;
+  display: grid;
+  & dt { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); padding-top: 16px; transition: color .2s; }
+  & dd { margin: 6px 0 0; }
+  /* a real :has: hovering an entry returns its name to full ink */
+  &:has(dd:hover) dt { color: var(--ink, currentColor); }
+  ${edge}
+}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <dl class="ledger nn-ledger">\n${rows}\n    </dl>\n${foot("ledger")}`;
+  },
+  extract: (html) => {
+    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const items = [...html.matchAll(/<dt>([^<]*)<\/dt>\n {6}<dd>([^<]*)<\/dd>/g)]
+      .map((m) => ({ name: unesc(m[1] ?? ""), line: unesc(m[2] ?? "") }));
+    return { heading, items };
+  },
+};
+

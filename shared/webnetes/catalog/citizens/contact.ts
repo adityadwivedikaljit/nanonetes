@@ -1,0 +1,51 @@
+// shared/webnetes/catalog/citizens/contact.ts — the quiet form — the booking contact band
+
+import { esc, unesc, spine, foot } from "../spine.ts";
+import type { PropSpec, CitizenDef } from "../types.ts";
+
+
+const contactSpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "note", tier: "recommended", type: "longtext", label: "Intro note" },
+  { name: "cta", tier: "recommended", type: "text", label: "Button text" },
+  { name: "whatsapp", tier: "recommended", type: "text", label: "WhatsApp digits" },
+  { name: "fieldStyle", tier: "advanced", type: "enum", label: "Field style", options: ["underline", "boxed"], law: "laws-over-taste" },
+];
+export const contact: CitizenDef = {
+  kind: "contact",
+  name: "Contact Form",
+  variants: ["form"],
+  propSpecs: contactSpecs,
+  defaults: () => ({ heading: "Say hello", note: "Write two lines — the reply comes the same day.", cta: "Say hello", whatsapp: "919876543210" }),
+  render: (p) => {
+    const d = p as { heading: string; note: string; cta: string; whatsapp: string; fieldStyle?: string };
+    return spine("contact", `.nn-contact {
+  & .book-form {
+    display: grid;
+    gap: 16px;
+    max-width: 520px;
+    margin-top: 24px;
+    & .form-label { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); transition: color .2s; }
+    & .form-field { width: 100%; margin-top: 6px; font: inherit; color: inherit; background: transparent; transition: border-color .25s; }
+    & .form-field {
+      ${d.fieldStyle === "boxed"
+        ? "border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px;"
+        : "border: none; border-bottom: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 0; padding: 10px 2px;"}
+    }
+    & .form-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 1px 0 var(--accent, currentColor); }
+    /* a real :has: the label above the focused field takes the accent */
+    & .form-label:has(+ .form-field:focus) { color: var(--accent, currentColor); }
+    & .form-submit { justify-self: start; margin-top: 4px; padding: 12px 28px; font: inherit; font-size: 15px; color: var(--paper, #fff); background: var(--accent, #333); border: 1px solid var(--accent, currentColor); border-radius: 100px; cursor: pointer; }
+  }
+  & .book-alt { color: var(--soft, rgba(0,0,0,.55)); font-size: .95rem; }
+}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <p>${esc(d.note)}</p>\n    <form class="book-form" novalidate>\n      <label class="form-label" for="nn-contact-name">Your name</label>\n      <input class="form-field" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>\n      <label class="form-label" for="nn-contact-need">What do you need</label>\n      <input class="form-field" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>\n      <output class="form-error" id="nn-contact-error" role="alert"></output>\n      <button class="form-submit" type="submit">${esc(d.cta)}</button>\n    </form>\n    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/${esc(d.whatsapp)}">WhatsApp us</a>.</p>\n${foot("contact")}`;
+  },
+  extract: (html) => ({
+    heading: unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? ""),
+    note: unesc(html.match(/<\/h2>\s*<p>([^<]+)<\/p>/)?.[1] ?? ""),
+    cta: unesc(html.match(/<button class="form-submit"[^>]*>([^<]+)<\/button>/)?.[1] ?? ""),
+    whatsapp: html.match(/https:\/\/wa\.me\/(\d+)/)?.[1] ?? "",
+  }),
+};
+

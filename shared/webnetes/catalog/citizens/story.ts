@@ -1,0 +1,44 @@
+// shared/webnetes/catalog/citizens/story.ts — the chapters — the narrative bands
+
+import { esc, unesc, spine, foot } from "../spine.ts";
+import type { PropSpec, CitizenDef } from "../types.ts";
+
+
+const storySpecs: PropSpec[] = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title" },
+  { name: "chapters", tier: "recommended", type: "longtext", label: "Chapters" },
+  { name: "chapterMarker", tier: "advanced", type: "enum", label: "Chapter marker", options: ["tick", "none"] },
+];
+export const story: CitizenDef = {
+  kind: "story",
+  name: "Text Section",
+  variants: ["chapters"],
+  propSpecs: storySpecs,
+  defaults: () => ({ heading: "How we work", chapters: [{ heading: "The making", lines: ["A measured survey first.", "Nothing is bought before the plan is agreed on paper."] }] }),
+  render: (p) => {
+    const d = p as { heading: string; chapters: Array<{ heading: string; lines: string[] }>; chapterMarker?: string };
+    const marker = d.chapterMarker === "none" ? "display:none" : `content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))`;
+    const body = (d.chapters ?? []).map((c) =>
+      `    <h3>${esc(c.heading)}</h3>\n${(c.lines ?? []).map((l) => `    <p>${esc(l)}</p>`).join("\n")}`).join("\n");
+    return spine("story", `.nn-story {
+  & .band-title {
+    &::after { ${marker} }
+    /* a real :has: a chapter heading directly after the title tightens the gap */
+    &:has(+ h3) { margin-block-end: 12px; }
+  }
+  & h3 { font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); margin: 26px 0 8px; }
+  & h3:first-of-type { margin-top: 0; }
+  & p { margin: 0 0 14px; line-height: 1.72; }
+}`)
++ `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n${body}\n${foot("story")}`;
+  },
+  extract: (html) => {
+    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?: {4}<p>[^<]*<\/p>\n?)+)/g)].map((m) => ({
+      heading: unesc(m[1] ?? ""),
+      lines: [...(m[2] ?? "").matchAll(/<p>([^<]*)<\/p>/g)].map((x) => unesc(x[1] ?? "")),
+    }));
+    return { heading, chapters };
+  },
+};
+

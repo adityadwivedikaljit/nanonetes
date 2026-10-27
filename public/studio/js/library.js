@@ -1,0 +1,120 @@
+// studio/js/library.js — the visual grid: live thumbnails (real composed
+// pages, never text), category tabs, variant cards, drag sources.
+(() => {
+  const S = window.Studio;
+  const { state } = S;
+
+  S.thumbHtml = async (c, variant, theme) => {
+    const r = await S.api.compose({
+      title: c.name, theme, layout: "single",
+      slots: { main: [{ kind: c.kind, variant, props: c.defaults }] },
+    });
+    return (r.html ?? "").replace('<html lang="en"', '<html lang="en" data-theme="light"');
+  };
+
+  const CITIZEN_CATS = {
+    navbar: "Headers", hero: "Sections", proof: "Sections", story: "Sections",
+    ledger: "Sections", feed: "Media", contact: "Forms", footer: "Footer",
+  };
+  const CATS = ["All", "Headers", "Sections", "Media", "Forms", "Footer"];
+  let libCat = "All";
+
+  S.fitFrame = (frame, wrap) => {
+    const w = wrap.clientWidth || 104;
+    frame.style.transform = "scale(" + (w / 480) + ")";
+  };
+
+  function renderCatTabs() {
+    const host = S.$("#cat-tabs");
+    if (!host) return;
+    host.replaceChildren();
+    for (const c of CATS) {
+      const b = S.el("button", { "aria-pressed": String(libCat === c) }, c);
+      b.addEventListener("click", () => { libCat = c; renderCatTabs(); renderLibrary(); });
+      host.append(b);
+    }
+  }
+
+  function makeThumb(citizen, variant, small) {
+    const wrap = S.el("div", { class: small ? "vthumb" : "thumb" });
+    const frame = S.el("iframe", { title: citizen.name + " " + variant });
+    wrap.append(frame);
+    (async () => {
+      const html = await S.thumbHtml(citizen, variant, state.model.theme ?? "beauty");
+      frame.srcdoc = html;
+      frame.addEventListener("load", () => S.fitFrame(frame, wrap), { once: true });
+    })();
+    return wrap;
+  }
+
+  S.pickVariant = (kind, variant) => {
+    state.selectedKind = kind;
+    state.selectedVariant = variant;
+    for (const sec of state.model.slots.main ?? []) if (sec.kind === kind) sec.variant = variant;
+    for (const sec of state.model.slots.header ?? []) if (sec.kind === kind) sec.variant = variant;
+    const c = state.citizens.find((x) => x.kind === kind);
+    if (c && !state.working[kind]) state.working[kind] = JSON.parse(JSON.stringify(c.defaults));
+    S.renderInspector();
+    S.scheduleCompose();
+    renderLibrary();
+  };
+
+  function renderLibrary() {
+    const host = S.$("#lib-host");
+    host.replaceChildren();
+    renderCatTabs();
+    const q = (S.$("#lib-search")?.value ?? "").toLowerCase();
+    const groups = {};
+    for (const c of state.citizens) {
+      if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q)) continue;
+      const cat = CITIZEN_CATS[c.kind] ?? "Sections";
+      if (libCat !== "All" && cat !== libCat) continue;
+      (groups[cat] ??= []).push(c);
+    }
+    for (const cat of CATS.slice(1)) {
+      const list = groups[cat];
+      if (!list) continue;
+      host.append(S.el("div", { class: "lib-cat" }, cat));
+      for (const c of list) {
+        const n = S.el("div", { class: "lib-item" + (state.selectedKind === c.kind ? " selected" : "") });
+        n.draggable = true;
+        const cap = S.el("div", { class: "cap" });
+        cap.append(S.el("span", { class: "kind" }, c.name));
+        n.append(cap);
+        if (c.variants.length <= 1) {
+          const big = makeThumb(c, c.variants[0] ?? "", false);
+          n.insertBefore(big, cap);
+        } else {
+          const vars = S.el("div", { class: "vars" });
+          for (const v of c.variants) {
+            const on = state.selectedKind === c.kind && state.selectedVariant === v;
+            const card = S.el("div", { class: "vcard", "aria-pressed": String(on) });
+            card.append(makeThumb(c, v, true));
+            card.append(S.el("div", { class: "vlabel" }, v));
+            card.addEventListener("click", (e) => { e.stopPropagation(); S.pickVariant(c.kind, v); });
+            vars.append(card);
+          }
+          n.append(vars);
+        }
+        n.addEventListener("click", () => { S.selectCitizen(c); renderLibrary(); });
+        n.addEventListener("dragstart", (e) => {
+          if (e.dataTransfer) {
+            e.dataTransfer.setData("text/nn-citizen", c.kind);
+            e.dataTransfer.effectAllowed = "copy";
+          }
+        });
+        host.append(n);
+      }
+    }
+  }
+
+  S.selectCitizen = (c) => {
+    state.selectedKind = c.kind;
+    state.selectedVariant = c.variants[0] ?? "";
+    if (!state.working[c.kind]) state.working[c.kind] = JSON.parse(JSON.stringify(c.defaults));
+    S.renderInspector();
+    S.scheduleCompose();
+  };
+
+  S.renderLibrary = renderLibrary;
+})();

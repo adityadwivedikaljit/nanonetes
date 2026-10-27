@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { composePage } from "../shared/webnetes/layout/page-model.ts";
+import { buildCloneContent } from "../shared/webnetes/clone.ts";
 import {
   WebnetesError,
   applyStorefront,
@@ -245,7 +246,7 @@ test("facade parity: the public engine surface is complete and stable", async ()
     "derive", "extractStorefront", "applyStorefront",
     "shippedNavbarVariant", "shippedHeroVariant",
     "extractGallery", "galleryHtml", "applyGallery",
-    "reidentifyPremium", "discoverAdapter", "webnetesStorefrontFromRaw",
+    "reidentifyPremium", "buildCloneContent", "discoverAdapter", "webnetesStorefrontFromRaw",
   ];
   const typeOnly: Array<
     import("../shared/webnetes.ts").Field |
@@ -389,4 +390,37 @@ test("D: the five tiers have ONE home", () => {
     const src = srcOf(p);
     assert.ok(!src.includes("const MEDIA_TIERS = {"), `${p} still defines MEDIA_TIERS locally — the tiers live in tiers.ts`);
   }
+});
+
+// ---------- S round 2 (S-B): the clone's content-building is DOMAIN logic ----------
+// The CLI shell parses args and touches the filesystem; building a clone's
+// storefront from its template is the engine's business and lives in shared,
+// where the battery can gate it. Red-first: buildCloneContent didn't exist.
+
+test("clone content-builder: inherits template truth, applies the clone's own facts", () => {
+  const html = readFileSync(join(ROOT, "aside", "anushka-s-kitchen", "index.html"), "utf8");
+  const tpl = discoverAdapter(html)!.extract(html, "anushka-s-kitchen");
+  const content = buildCloneContent(tpl, {
+    newSlug: "clone-probe",
+    name: "Probe Studio",
+    city: "Noida",
+    whatsapp: "9876512345",
+    craft: "Fine Furniture",
+  });
+  assert.equal(content.slug, "clone-probe");
+  assert.equal(content.identity.name, "Probe Studio");
+  assert.equal(content.identity.craft, "Fine Furniture");
+  assert.equal(content.identity.city, "Noida");
+  assert.equal(content.identity.mark, "PS", "the mark derives from the name's initials");
+  assert.equal(content.channel.routes[0]?.kind, "whatsapp");
+  assert.equal(content.channel.routes[0]?.value, "919876512345", "the number gets its 91 prefix");
+  // the greeting is the CLI's static one, carried verbatim (zero-behavior-change
+  // refactor); the name-personalized greeting remains apply's derive-time default
+  assert.equal(content.channel.routes[0]?.greeting, "Namaste! I found your page and would like to book a time.");
+  assert.equal(content.pitch.headline, tpl.pitch.headline, "the headline inherits when no override");
+  assert.deepEqual(content.story, tpl.story.map((s) => ({ ...s })), "story inherits 1:1");
+  assert.ok(content.description.includes("Probe Studio"), "the description re-derives for the clone");
+  // headline override path
+  const overridden = buildCloneContent(tpl, { newSlug: "c2", name: "N", city: "C", whatsapp: "9876512345", headline: "Custom" });
+  assert.equal(overridden.pitch.headline, "Custom");
 });

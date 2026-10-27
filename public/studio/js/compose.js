@@ -1,0 +1,57 @@
+// studio/js/compose.js — the single writer: debounce → compose through the
+// API → the laws badge → the truthful preview, with the click-select wiring
+// injected into the PREVIEW COPY ONLY.
+//
+// THE FOUND BUG (S round 2): scheduleCompose was CALLED 14 times and defined
+// NOWHERE — every interaction path died at a ReferenceError; only the initial
+// boot composed. The debounce below is the fix (the name's contract: batch
+// bursts, compose once).
+(() => {
+  const S = window.Studio;
+  const { state } = S;
+
+  let composeTimer = 0;
+  S.scheduleCompose = () => {
+    clearTimeout(composeTimer);
+    composeTimer = setTimeout(() => { void S.runCompose(); }, 120);
+  };
+
+  S.runCompose = async () => {
+    const slots = {};
+    for (const [slot, sections] of Object.entries(state.model.slots)) {
+      slots[slot] = (sections ?? []).map((sec) => {
+        const c = state.citizens.find((x) => x.kind === sec.kind);
+        const variant = sec.variant ?? (c ? c.variants[0] : "");
+        const draft = slot === "main" ? (state.working[sec.kind] ?? {}) : {};
+        const defaults = c ? c.defaults : {};
+        return { kind: sec.kind, variant, props: { ...defaults, ...(sec.props ?? {}), ...draft } };
+      });
+    }
+    state.model.slots = slots;
+    const r = await S.api.compose(state.model);
+    if (r.html) {
+      // the preview copy carries the selection wiring — never the saved bytes
+      const wired = r.html.replace("</body>",
+        '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");if(!el)return;document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});el.classList.add("nn-sel");var main=document.querySelector("[data-slot=main]");if(!main||!main.contains(el))return;var all=[].slice.call(main.querySelectorAll("[data-component]"));parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script></body>');
+      S.$("#preview").srcdoc = wired.replace("<html lang=\"en\"", "<html lang=\"en\" data-theme=\"light\"");
+      S.$("#preview").addEventListener("load", () => {
+        try { S.$("#preview").contentDocument.documentElement.style.scrollbarWidth = "thin"; } catch (err) {}
+      }, { once: true });
+    }
+    const badge = S.$("#laws-status");
+    badge.textContent = r.ok ? "laws · clean · " + r.checks : "laws · " + (r.violations ?? []).length + " violations";
+    badge.classList.toggle("bad", !r.ok);
+    S.renderLayers();
+  };
+
+  window.addEventListener("message", (e) => {
+    if (e.data && typeof e.data.nnSelect === "number") {
+      const main = state.model.slots.main ?? [];
+      const sec = main[e.data.nnSelect];
+      if (!sec) return;
+      state.selectedKind = sec.kind;
+      const c = state.citizens.find((x) => x.kind === sec.kind);
+      if (c) { state.working[sec.kind] = JSON.parse(JSON.stringify(sec.props)); S.renderInspector(); }
+    }
+  });
+})();

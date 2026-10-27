@@ -13,7 +13,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  type WebnetesRouteKind,
   type WebnetesStorefront,
   webnetesStorefrontFromRaw,
   discoverAdapter,
@@ -21,6 +20,7 @@ import {
   applyStorefront,
   WebnetesError,
   reidentifyPremium,
+  buildCloneContent,
 } from "../shared/webnetes.ts";
 
 const ROOT = join(import.meta.dirname!, "..");
@@ -64,31 +64,21 @@ function cliClone(args: string[]): void {
   if (!adapter) fail(`clone: template "${templateSlug}" is bespoke — no adapter claims it. Pick a claimed template (deno task webnetes lists them via check).`);
   const tpl = adapter.extract(sourceHtml, templateSlug);
 
-  const routes: { kind: WebnetesRouteKind; value: string; greeting?: string }[] = [
-    { kind: "whatsapp", value: whatsapp.length === 10 ? "91" + whatsapp : whatsapp, greeting: "Namaste! I found your page and would like to book a time." },
-  ];
-  for (const [flag, kind] of [["call", "call"], ["instagram", "instagram"], ["linkedin", "linkedin"], ["x", "x"], ["email", "email"]] as const) {
-    if (flags[flag]) routes.push({ kind, value: flags[flag]! });
-  }
-
-  const content: WebnetesStorefront = webnetesStorefrontFromRaw({
-    slug: newSlug,
-    identity: {
-      name,
-      craft: flags["craft"] || tpl.identity.craft,
-      city,
-      mark: flags["mark"] || name.split(/\s+/).map((w) => w[0] ?? "").join("").slice(0, 2).toUpperCase(),
-    },
-    channel: { routes, primary: "whatsapp" },
-    pitch: {
-      headline: flags["headline"] || tpl.pitch.headline,
-      lede: `${name} practises in ${city} — book a direct hour on WhatsApp, no forms, no waiting rooms.`,
-    },
-    story: tpl.story.map((sec) => ({ id: sec.id, heading: sec.heading, lines: [...sec.lines] })),
-    description: tpl.description
-      .replace(tpl.identity.name, name)
-      .replace(tpl.identity.craft, flags["craft"] || tpl.identity.craft)
-      .replace(tpl.identity.city, city),
+  // the DOMAIN decision lives in shared (S round 2): the shell only feeds it
+  // exactOptionalPropertyTypes: absent flags are ABSENT, not undefined
+  const content: WebnetesStorefront = buildCloneContent(tpl, {
+    newSlug,
+    name,
+    city,
+    whatsapp,
+    ...(flags["craft"] !== undefined ? { craft: flags["craft"] } : {}),
+    ...(flags["mark"] !== undefined ? { mark: flags["mark"] } : {}),
+    ...(flags["headline"] !== undefined ? { headline: flags["headline"] } : {}),
+    ...(flags["call"] !== undefined ? { call: flags["call"] } : {}),
+    ...(flags["instagram"] !== undefined ? { instagram: flags["instagram"] } : {}),
+    ...(flags["linkedin"] !== undefined ? { linkedin: flags["linkedin"] } : {}),
+    ...(flags["x"] !== undefined ? { x: flags["x"] } : {}),
+    ...(flags["email"] !== undefined ? { email: flags["email"] } : {}),
   });
 
   const newHtml = reidentifyPremium(adapter.apply(sourceHtml, content, newSlug), content);

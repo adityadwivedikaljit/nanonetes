@@ -1,0 +1,38 @@
+// shared/webnetes/catalog/citizens/footer.ts — the closing rule — the footer band
+
+import { esc, unesc, foot } from "../spine.ts";
+import type { PropSpec, CitizenDef } from "../types.ts";
+
+
+const footerSpecs: PropSpec[] = [
+  { name: "mark", tier: "recommended", type: "text", label: "Footer mark" },
+  { name: "phone", tier: "recommended", type: "text", label: "Phone" },
+  { name: "igHandle", tier: "advanced", type: "text", label: "Instagram handle" },
+];
+export const footer: CitizenDef = {
+  kind: "footer",
+  name: "Footer",
+  variants: ["closing"],
+  propSpecs: footerSpecs,
+  defaults: () => ({ mark: "The Studio · The City", phone: "+91 98765 43210", igHandle: "thestudio" }),
+  render: (p) => {
+    const d = p as { mark: string; phone: string; igHandle?: string };
+    const digits = d.phone.replace(/\D/g, "");
+    const ig = d.igHandle ? ` &middot; <a class="foot-ig" href="https://www.instagram.com/${esc(d.igHandle)}/">@${esc(d.igHandle)}</a>` : "";
+    return `<style>
+.nn-footer{container-type:inline-size;display:block;border-top:1px solid var(--line,rgba(0,0,0,.15));padding:34px 20px 52px;color:var(--soft,rgba(0,0,0,.55));font-size:13.5px}
+.nn-footer p{margin:0 0 8px}
+.nn-footer a{color:inherit}
+</style>
+<footer class="nn-footer" data-component="footer">
+  <p class="foot-mark">${esc(d.mark)}</p>
+  <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/${digits}">${esc(d.phone)}</a>${ig}</p>
+</footer>`;
+  },
+  extract: (html) => ({
+    mark: unesc(html.match(/class="foot-mark">([^<]*)<\/p>/)?.[1] ?? ""),
+    phone: unesc(html.match(/class="foot-tel"[^>]*>([^<]+)<\/a>/)?.[1] ?? ""),
+    igHandle: html.match(/class="foot-ig" href="https:\/\/www\.instagram\.com\/([^"/]+)\/">/)?.[1] ?? "",
+  }),
+};
+
