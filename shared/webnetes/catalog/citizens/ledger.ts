@@ -12,6 +12,7 @@ const ledgerSpecs: PropSpec[] = [
 export const ledger: CitizenDef = {
   kind: "ledger",
   name: "Services List",
+  category: "Sections",
   variants: ["ledger"],
   propSpecs: ledgerSpecs,
   defaults: () => ({ heading: "What we take on", items: [{ name: "Full homes", line: "Concept to handover, one accountable team." }] }),

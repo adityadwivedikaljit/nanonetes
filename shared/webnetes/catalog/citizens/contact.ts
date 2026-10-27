@@ -14,6 +14,7 @@ const contactSpecs: PropSpec[] = [
 export const contact: CitizenDef = {
   kind: "contact",
   name: "Contact Form",
+  category: "Forms",
   variants: ["form"],
   propSpecs: contactSpecs,
   defaults: () => ({ heading: "Say hello", note: "Write two lines — the reply comes the same day.", cta: "Say hello", whatsapp: "919876543210" }),

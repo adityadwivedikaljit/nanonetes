@@ -41,6 +41,9 @@ export interface RendersCitizen {
 export interface DescribesCitizen {
   readonly kind: string;
   readonly name: string;
+  /** The library tab this citizen files under (travels in the manifest —
+   * the studio never hardcodes the mapping; O of SOLID round 2). */
+  readonly category: string;
   readonly variants: readonly string[];
   readonly propSpecs: readonly PropSpec[];
   defaults(): CitizenProps;

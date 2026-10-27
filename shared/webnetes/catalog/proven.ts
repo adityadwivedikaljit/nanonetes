@@ -28,6 +28,7 @@ interface ProvenDef {
 export const wrap = (
   kind: string,
   name: string,
+  category: string,
   variants: readonly string[],
   propSpecs: readonly PropSpec[],
   defaults: () => CitizenProps,
@@ -35,6 +36,7 @@ export const wrap = (
 ): CitizenDef => ({
   kind,
   name,
+  category,
   variants,
   propSpecs,
   defaults,

@@ -15,7 +15,7 @@ const NAVBAR_STANDALONE = `<style>
 </style>`;
 
 export const navbar: CitizenDef = (() => {
-  const c = wrap("navbar", "Navigation", ["site", "stack"], [
+  const c = wrap("navbar", "Navigation", "Headers", ["site", "stack"], [
     { name: "name", tier: "recommended", type: "text", label: "Business name" },
     { name: "links", tier: "recommended", type: "longtext", label: "Nav items" },
     { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)" },

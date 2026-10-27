@@ -28,6 +28,32 @@ export function derive(c: WebnetesStorefront) {
   };
 }
 
+
+// ---------- the apply field table (O of SOLID, round 2): the pipeline IS data ----------
+// A new identity field = one entry here (+ its grammar.ts extract pattern) —
+// the hand-written replaceOnce sequence is gone. Order preserved from the
+// original hand-written pipeline; the WhatsApp and story passes stay
+// hand-written (structural, not field-shaped).
+
+export interface ApplyField {
+  /** The pipeline's name for the field (named drift reports cite it). */
+  name: string;
+  pattern: RegExp;
+  build: (content: WebnetesStorefront, d: ReturnType<typeof derive>) => string;
+}
+
+export const APPLY_FIELDS: readonly ApplyField[] = [
+  { name: "title", pattern: /<title>[\s\S]*?<\/title>/, build: (_c, d) => `<title>${d.title}</title>` },
+  { name: "meta description", pattern: /<meta name="description" content="[^"]*"/, build: (c) => `<meta name="description" content="${encode(c.description)}"` },
+  { name: "brandMark", pattern: /<span class="brand-mark">[^<]*<\/span>/, build: (c) => `<span class="brand-mark">${encode(c.identity.mark)}</span>` },
+  { name: "name", pattern: /<span><strong>[\s\S]*?<\/strong><br>/, build: (c) => `<span><strong>${encode(c.identity.name)}</strong><br>` },
+  { name: "craftUpper", pattern: /<small class="mono" style="font-size:11px;color:var\(--soft\);letter-spacing:\.1em">[^<]*<\/small>/, build: (c, d) => `<small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">${encode(d.craftUpper)}</small>` },
+  { name: "kicker", pattern: /<p class="kicker">[\s\S]*?<\/p>/, build: (c, d) => `<p class="kicker">${d.kicker}</p>` },
+  { name: "headline", pattern: /<h1>[\s\S]*?<\/h1>/, build: (c) => `<h1>${encode(c.pitch.headline)}</h1>` },
+  { name: "lede", pattern: /<p class="lede">[\s\S]*?<\/p>/, build: (c) => `<p class="lede">${encode(c.pitch.lede)}</p>` },
+  { name: "credentials", pattern: /<div class="facts mono">\s*<span>[\s\S]*?<\/span>/, build: (c, d) => `<div class="facts mono">\n      <span>${d.credentials}</span>` },
+];
+
 /** Pull a storefront's content out of its HTML. Read-only. */
 export function extractStorefront(html: string, slug: string): WebnetesStorefront {
   const identityValues = new Map(IDENTITY_FIELDS.map((f) => [f.name, decode(matchOnce(html, f, slug).value)]));
@@ -103,28 +129,11 @@ export function applyStorefront(html: string, content: WebnetesStorefront, slug:
     out = out.replace(pattern, replacement);
   };
 
-  // derived presentation (the derivation law)
-  replaceOnce(/<title>[\s\S]*?<\/title>/, `<title>${d.title}</title>`, "title");
-  replaceOnce(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${encode(content.description)}"`, "meta description");
-  replaceOnce(/<span class="brand-mark">[^<]*<\/span>/, `<span class="brand-mark">${encode(content.identity.mark)}</span>`, "brand mark");
-  replaceOnce(
-    /<span><strong>[\s\S]*?<\/strong><br>/,
-    `<span><strong>${encode(content.identity.name)}</strong><br>`,
-    "brand name",
-  );
-  replaceOnce(
-    /<small class="mono" style="font-size:11px;color:var\(--soft\);letter-spacing:\.1em">[^<]*<\/small>/,
-    `<small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">${encode(d.craftUpper)}</small>`,
-    "brand craft",
-  );
-  replaceOnce(/<p class="kicker">[\s\S]*?<\/p>/, `<p class="kicker">${d.kicker}</p>`, "kicker");
-  replaceOnce(/<h1>[\s\S]*?<\/h1>/, `<h1>${encode(content.pitch.headline)}</h1>`, "headline");
-  replaceOnce(/<p class="lede">[\s\S]*?<\/p>/, `<p class="lede">${encode(content.pitch.lede)}</p>`, "lede");
-  replaceOnce(
-    /<div class="facts mono">\s*<span>[\s\S]*?<\/span>/,
-    `<div class="facts mono">\n      <span>${d.credentials}</span>`,
-    "credentials",
-  );
+  // derived presentation (the derivation law) — the field TABLE drives the
+  // pipeline now (O of SOLID): a new field is a new entry, not an edit here
+  for (const f of APPLY_FIELDS) {
+    replaceOnce(f.pattern, f.build(content, d), f.name);
+  }
 
   // the channel: render the whatsapp route into the template's anchors.
   // This template generation anchors WhatsApp only — a content channel the

@@ -18,7 +18,7 @@ const HERO_ORNAMENT_BY_VARIANT: Record<string, string> = {
 };
 
 export const hero: CitizenDef = (() => {
-  const c = wrap("hero", "Hero Section", ["atelier", "centered", "split", "editorial", "ledger"], [
+  const c = wrap("hero", "Hero Section", "Sections", ["atelier", "centered", "split", "editorial", "ledger"], [
   { name: "headline", tier: "recommended", type: "text", label: "Headline" },
   { name: "lede", tier: "recommended", type: "longtext", label: "Lede" },
   { name: "variant", tier: "recommended", type: "enum", label: "Chrome", options: ["atelier", "centered", "split", "editorial", "ledger"] },

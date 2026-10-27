@@ -7,7 +7,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { composePage } from "../shared/webnetes/layout/page-model.ts";
 import { buildCloneContent } from "../shared/webnetes/clone.ts";
+import { APPLY_FIELDS } from "../shared/webnetes/storefront.ts";
 import {
+  IDENTITY_FIELDS,
   WebnetesError,
   applyStorefront,
   discoverAdapter,
@@ -423,4 +425,16 @@ test("clone content-builder: inherits template truth, applies the clone's own fa
   // headline override path
   const overridden = buildCloneContent(tpl, { newSlug: "c2", name: "N", city: "C", whatsapp: "9876512345", headline: "Custom" });
   assert.equal(overridden.pitch.headline, "Custom");
+});
+
+// ---------- OCP round 2 (SOLID O-application): the apply pipeline is a table ----------
+// The extract side is data-driven (IDENTITY_FIELDS) but the apply side was
+// NINE hand-written replaceOnce blocks — a new field meant editing the grammar
+// AND the pipeline (modify-not-extend, the laws-dispatcher pattern again).
+
+test("OCP: the apply field table covers every extracted identity field — closure both ways", () => {
+  const applyNames = APPLY_FIELDS.map((f) => f.name);
+  for (const f of IDENTITY_FIELDS) {
+    assert.ok(applyNames.includes(f.name), `field "${f.name}" is extracted but has no apply entry — the pipeline is half-open`);
+  }
 });

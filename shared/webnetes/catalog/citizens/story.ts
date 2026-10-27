@@ -12,6 +12,7 @@ const storySpecs: PropSpec[] = [
 export const story: CitizenDef = {
   kind: "story",
   name: "Text Section",
+  category: "Sections",
   variants: ["chapters"],
   propSpecs: storySpecs,
   defaults: () => ({ heading: "How we work", chapters: [{ heading: "The making", lines: ["A measured survey first.", "Nothing is bought before the plan is agreed on paper."] }] }),

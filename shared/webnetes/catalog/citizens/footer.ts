@@ -12,6 +12,7 @@ const footerSpecs: PropSpec[] = [
 export const footer: CitizenDef = {
   kind: "footer",
   name: "Footer",
+  category: "Footer",
   variants: ["closing"],
   propSpecs: footerSpecs,
   defaults: () => ({ mark: "The Studio · The City", phone: "+91 98765 43210", igHandle: "thestudio" }),

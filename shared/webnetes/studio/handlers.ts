@@ -14,6 +14,7 @@ import { runAllLaws, type LawViolation } from "../laws.ts";
 export interface ManifestCitizen {
   kind: string;
   name: string;
+  category: string;
   variants: readonly string[];
   propSpecs: readonly PropSpec[];
   defaults: Record<string, unknown>;
@@ -24,6 +25,7 @@ export function citizenManifest(): ManifestCitizen[] {
   return [...CATALOG.values()].map((c: DescribesCitizen) => ({
     kind: c.kind,
     name: c.name,
+    category: c.category,
     variants: c.variants,
     propSpecs: c.propSpecs,
     defaults: c.defaults(),

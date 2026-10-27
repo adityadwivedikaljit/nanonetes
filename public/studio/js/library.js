@@ -12,11 +12,9 @@
     return (r.html ?? "").replace('<html lang="en"', '<html lang="en" data-theme="light"');
   };
 
-  const CITIZEN_CATS = {
-    navbar: "Headers", hero: "Sections", proof: "Sections", story: "Sections",
-    ledger: "Sections", feed: "Media", contact: "Forms", footer: "Footer",
-  };
-  const CATS = ["All", "Headers", "Sections", "Media", "Forms", "Footer"];
+  // the category travels WITH the citizen (manifest) — the tabs derive
+  // (O of SOLID round 2): a new citizen files itself, no UI edit.
+  const tabsFor = () => ["All", ...[...new Set(state.citizens.map((c) => c.category ?? "Sections"))]];
   let libCat = "All";
 
   S.fitFrame = (frame, wrap) => {
@@ -28,7 +26,7 @@
     const host = S.$("#cat-tabs");
     if (!host) return;
     host.replaceChildren();
-    for (const c of CATS) {
+    for (const c of tabsFor()) {
       const b = S.el("button", { "aria-pressed": String(libCat === c) }, c);
       b.addEventListener("click", () => { libCat = c; renderCatTabs(); renderLibrary(); });
       host.append(b);
@@ -67,11 +65,11 @@
     const groups = {};
     for (const c of state.citizens) {
       if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q)) continue;
-      const cat = CITIZEN_CATS[c.kind] ?? "Sections";
+      const cat = c.category ?? "Sections";
       if (libCat !== "All" && cat !== libCat) continue;
       (groups[cat] ??= []).push(c);
     }
-    for (const cat of CATS.slice(1)) {
+    for (const cat of tabsFor().slice(1)) {
       const list = groups[cat];
       if (!list) continue;
       host.append(S.el("div", { class: "lib-cat" }, cat));

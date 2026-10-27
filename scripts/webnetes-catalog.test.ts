@@ -6,6 +6,7 @@
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import { CATALOG, citizen, citizenKinds } from "../shared/webnetes/catalog/registry.ts";
 import { heroDefinition } from "../shared/components/hero.ts";
+import { citizenManifest } from "../shared/webnetes/studio/handlers.ts";
 
 const CORE8 = ["navbar", "hero", "proof", "story", "ledger", "feed", "contact", "footer"];
 
@@ -163,5 +164,18 @@ Deno.test("ISP: the citizen contract is segregated by consumer — RendersCitize
     const asRender: R = c;
     const asDescribe: D = c;
     void asRender; void asDescribe;
+  }
+});
+
+// ---------- OCP round 2 (SOLID O-application): the category travels ----------
+// The studio hardcoded a citizen→category map in its UI — a new citizen
+// meant a UI EDIT (modify-not-extend). Now the category lives on the
+// citizen, rides the manifest, and the UI derives its tabs.
+
+Deno.test("OCP: every citizen declares its library category and the manifest carries it", () => {
+  const m = citizenManifest();
+  assertEquals(m.length, citizenKinds().length, "manifest ↔ registry drift");
+  for (const e of m) {
+    assert(e.category && e.category.length > 0, `citizen "${e.kind}" declares no category — the studio would need a UI edit to place it`);
   }
 });

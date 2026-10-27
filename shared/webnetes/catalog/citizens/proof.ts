@@ -13,6 +13,7 @@ const proofSpecs: PropSpec[] = [
 export const proof: CitizenDef = {
   kind: "proof",
   name: "Stats",
+  category: "Sections",
   variants: ["rows"],
   propSpecs: proofSpecs,
   defaults: () => ({ heading: "The practice", stats: [{ value: "8,145", label: "people follow the work" }, { value: "73", label: "reels published" }] }),

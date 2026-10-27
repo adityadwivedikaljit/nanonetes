@@ -14,6 +14,7 @@ const feedSpecs: PropSpec[] = [
 export const feed: CitizenDef = {
   kind: "feed",
   name: "Gallery",
+  category: "Media",
   variants: ["grid"],
   propSpecs: feedSpecs,
   defaults: () => ({ heading: "From the feed", reels: [], quotes: [{ text: "A caption worth reading, from the real feed.", likes: 12, when: "Jul 2026" }] }),
