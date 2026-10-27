@@ -9,7 +9,7 @@ import { MEDIA_TIERS } from "../../tiers.ts";
 const proofSpecs: PropSpec[] = [
   { name: "heading", tier: "recommended", type: "text", label: "Band title" },
   { name: "stats", tier: "recommended", type: "enum", label: "Stat rows", options: ["two", "three"] },
-  { name: "numeralScale", tier: "advanced", type: "number", label: "Numeral size (rem)", range: [1.6, 3.4] },
+  { name: "numeralScale", tier: "advanced", type: "range", label: "Numeral size (rem)", range: [1.6, 3.4], step: 0.1, unit: "rem" },
 ];
 export interface ProofProps {
   readonly heading: string;

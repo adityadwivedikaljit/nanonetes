@@ -8,6 +8,7 @@ import { CATALOG, citizen, citizenKinds } from "../shared/webnetes/catalog/regis
 import { heroDefinition } from "../shared/components/hero.ts";
 import { citizenManifest } from "../shared/webnetes/studio/handlers.ts";
 import { LAWS } from "../shared/webnetes/laws.ts";
+import type { PropSpec, PropType } from "../shared/webnetes/catalog/types.ts";
 
 const CORE8 = ["navbar", "hero", "proof", "story", "ledger", "feed", "contact", "footer"];
 
@@ -219,6 +220,63 @@ Deno.test("OCP/ISP closure: every law-bound prop spec references a real statute"
 // The wrapped citizens' extract hardcoded the pseudo-slug "catalog" into
 // every drift error (proven.ts), while native citizens report their real
 // context. Same interface, differently-informed failures.
+
+// ---------- PropType v2 closure (color/range/list/media) — red-first ----------
+// The PropType union grows in v2. The manifest must only ever carry known
+// types, and each new type carries a structural co-field the studio needs:
+// range→step, list→item (recursive), media→accept.
+
+// compile-time closure: this record fails to typecheck the moment the
+// PropType union grows without this runtime list growing with it
+const PROP_TYPE_UNION: Record<PropType, true> = {
+  text: true,
+  longtext: true,
+  url: true,
+  number: true,
+  enum: true,
+  color: true,
+  range: true,
+  list: true,
+  media: true,
+};
+const KNOWN_PROP_TYPES: readonly string[] = Object.keys(PROP_TYPE_UNION);
+
+const walkSpecs = (specs: readonly PropSpec[]): PropSpec[] =>
+  specs.flatMap((s) => [s, ...(s.item ? walkSpecs([s.item]) : [])]);
+
+Deno.test("PropType v2: every prop spec type across the manifest is a known PropType", () => {
+  for (const e of citizenManifest()) {
+    for (const s of walkSpecs(e.propSpecs)) {
+      assert(KNOWN_PROP_TYPES.includes(s.type), `citizen "${e.kind}" prop "${s.name}" carries unknown type "${s.type}"`);
+    }
+  }
+});
+
+Deno.test("PropType v2: range specs carry step, list specs carry item, media specs carry accept", () => {
+  for (const e of citizenManifest()) {
+    for (const s of walkSpecs(e.propSpecs)) {
+      if (s.type === "range") assert(s.step !== undefined, `${e.kind}.${s.name} is a range without a step`);
+      if (s.type === "list") assert(s.item !== undefined, `${e.kind}.${s.name} is a list without an item spec`);
+      if (s.type === "media") {
+        assert(s.accept !== undefined && s.accept.length > 0, `${e.kind}.${s.name} is media without an accept list`);
+      }
+    }
+  }
+});
+
+Deno.test("PropType v2 migration proof: proof.numeralScale is a stepped range; navbar.links is a list of link items", () => {
+  const m = citizenManifest();
+  const numeral = m.find((e) => e.kind === "proof")!.propSpecs.find((p) => p.name === "numeralScale")!;
+  assertEquals(numeral.type, "range", "numeralScale must be a range");
+  assertEquals(numeral.step, 0.1);
+  assertEquals(numeral.unit, "rem");
+  assertEquals(numeral.range?.[0], 1.6, "the range bounds must survive the migration");
+  assertEquals(numeral.range?.[1], 3.4, "the range bounds must survive the migration");
+  const links = m.find((e) => e.kind === "navbar")!.propSpecs.find((p) => p.name === "links")!;
+  assertEquals(links.type, "list", "links must be a list");
+  assertEquals(links.item?.type, "text");
+  assertEquals(links.item?.name, "link");
+});
 
 Deno.test("LSP: drift errors carry the real slug, not a placeholder", () => {
   const drift = "<div>not navbar markup at all</div>";

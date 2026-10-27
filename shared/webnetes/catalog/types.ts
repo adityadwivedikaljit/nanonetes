@@ -8,7 +8,16 @@
  */
 export type PropTier = "recommended" | "advanced" | "berserk";
 
-export type PropType = "text" | "longtext" | "url" | "number" | "enum";
+export type PropType =
+  | "text"
+  | "longtext"
+  | "url"
+  | "number"
+  | "enum"
+  | "color"
+  | "range"
+  | "list"
+  | "media";
 
 import type { LawId } from "../laws.ts";
 
@@ -19,8 +28,16 @@ export interface PropSpec {
   label: string;
   /** inclusive bounds for number props (the guardrail, not the cage) */
   range?: readonly [number, number];
+  /** the increment a range value moves in (the granular nudge) */
+  step?: number;
+  /** the unit a range value is expressed in (e.g. "rem") */
+  unit?: string;
   /** the choices for enum props */
   options?: readonly string[];
+  /** the row spec for list props — recursive, so a list of lists is legal */
+  item?: PropSpec;
+  /** the media kinds a media prop accepts (e.g. "image/*", ".mp4") */
+  accept?: readonly string[];
   /** the ground law this prop touches, when it does (a real statute id — the compiler checks it) */
   law?: LawId;
 }
