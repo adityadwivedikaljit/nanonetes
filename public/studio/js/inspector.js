@@ -264,9 +264,97 @@
     return wrap;
   }
 
+  // PKG-019: the list control — repeater rows for a list-typed prop. A spec
+  // with item: PropSpec renders one row per array entry in the draft, each
+  // row editing the item through the item spec's own control. navbar.links'
+  // items are {label, href} objects (navbarDefinition's extract maps every
+  // nav <a> to {href, label}), so the row binds the item control to the
+  // shape's own text field when the spec name isn't a real field (the row
+  // stays honest to the real data), plus a second input for the href when
+  // the shape has one. Per-row ↑ ↓ ✕; the "+ Add" bar sits BELOW the rows
+  // (P17/BL-028 grammar: list-level CRUD below, not per-row scatter).
+  function listInput(p, target) {
+    if (!Array.isArray(target[p.name])) target[p.name] = [];
+    const arr = target[p.name];
+    const itemSpec = p.item ?? { name: "item", tier: "recommended", type: "text", label: "Item" };
+    // the field a row edits: the item spec's name when the entries carry it,
+    // else the shape's own text field — navbar's item spec says "link" but
+    // the real entries are {label, href}, so the row follows the data
+    const primaryField = (item) => {
+      const keys = Object.keys(item);
+      if (keys.includes(itemSpec.name)) return itemSpec.name;
+      return ["label", "title", "text", "name"].find((k) => keys.includes(k)) ?? keys[0];
+    };
+    // a fresh entry clones the shape of the last object entry (keys, empty
+    // values); a list of strings just grows another string
+    const blank = () => {
+      const proto = [...arr].reverse().find((it) => it && typeof it === "object" && !Array.isArray(it));
+      if (proto) {
+        const o = {};
+        for (const k of Object.keys(proto)) o[k] = "";
+        return o;
+      }
+      return "";
+    };
+    const wrap = S.el("div", { class: "list-ctl" });
+    const rowsBox = S.el("div", { class: "list-rows" });
+    wrap.append(rowsBox);
+    const renderRows = () => {
+      rowsBox.replaceChildren();
+      arr.forEach((item, i) => {
+        const rowEl = S.el("div", { class: "list-row" });
+        if (item && typeof item === "object" && !Array.isArray(item)) {
+          const field = primaryField(item);
+          const ctrl = propInput({ ...itemSpec, name: field }, item, rowEl);
+          ctrl.classList.add("list-main");
+          ctrl.placeholder = itemSpec.label ?? field;
+          rowEl.append(ctrl);
+          const hrefField = Object.keys(item).find((k) => k !== field && /href/i.test(k));
+          if (hrefField) {
+            const href = propInput({ ...itemSpec, name: hrefField, type: "text" }, item, rowEl);
+            href.classList.add("list-href");
+            href.placeholder = hrefField;
+            rowEl.append(href);
+          }
+        } else {
+          // string entries: one input bound to the array slot itself
+          const inp = S.el("input", { type: "text", class: "list-main" });
+          inp.placeholder = itemSpec.label ?? "Item";
+          inp.value = String(item ?? "");
+          inp.addEventListener("input", () => { arr[i] = inp.value; S.scheduleCompose(); });
+          rowEl.append(inp);
+        }
+        const ops = S.el("span", { class: "list-ops" });
+        const up = S.el("button", { class: "list-up", type: "button", title: "Move up" }, "↑");
+        const down = S.el("button", { class: "list-down", type: "button", title: "Move down" }, "↓");
+        const del = S.el("button", { class: "list-del", type: "button", title: "Remove" }, "✕");
+        up.disabled = i === 0;
+        down.disabled = i === arr.length - 1;
+        up.addEventListener("click", () => {
+          [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; renderRows(); S.scheduleCompose();
+        });
+        down.addEventListener("click", () => {
+          [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; renderRows(); S.scheduleCompose();
+        });
+        del.addEventListener("click", () => { arr.splice(i, 1); renderRows(); S.scheduleCompose(); });
+        ops.append(up, down, del);
+        rowEl.append(ops);
+        rowsBox.append(rowEl);
+      });
+    };
+    renderRows();
+    const addBar = S.el("div", { class: "list-addbar" });
+    const add = S.el("button", { class: "list-add", type: "button" }, "+ Add");
+    add.addEventListener("click", () => { arr.push(blank()); renderRows(); S.scheduleCompose(); });
+    addBar.append(add);
+    wrap.append(addBar);
+    return wrap;
+  }
+
   function propInput(p, target, row) {
     if (p.type === "color") return colorInput(p, target, row);
     if (p.type === "range") return rangeInput(p, target);
+    if (p.type === "list") return listInput(p, target);
     if (p.type === "enum") {
       const sel = S.el("select");
       for (const o of p.options ?? []) {
