@@ -35,6 +35,7 @@ export const TESTS = {
   cpt:           { mod: "/assets/battery/tests/cpt.js",           group: "Attention & cognitive control" },
   arithmetic:    { mod: "/assets/battery/tests/arithmetic.js",    group: "Working memory & speed" },
   wcst:          { mod: "/assets/battery/tests/wcst.js",          group: "Attention & cognitive control" },
+  cyberball:     { mod: "/assets/battery/tests/cyberball.js",     group: "Decision-making & risk" },
   igt:           { mod: "/assets/battery/tests/igt.js",           group: "Decision-making & risk" },
   ddt:           { mod: "/assets/battery/tests/ddt.js",           group: "Decision-making & risk" },
   bart:          { mod: "/assets/battery/tests/bart.js",          group: "Decision-making & risk" },
