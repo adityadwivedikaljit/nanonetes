@@ -30,6 +30,8 @@ export const HOSTED: Record<string, string> = {
   arithmetic: "arithmetic",
   wcst: "wcst",
   cyberball: "cyberball",
+  tol: "tol",
+  ravens: "ravens",
   bart: "bart",
   ddt: "ddt",
   iat: "iat",
