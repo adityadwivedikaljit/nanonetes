@@ -8,7 +8,18 @@
  */
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { citizenManifest, composeHandler, lawsHandler, loadSite, saveSite, templatesHandler } from "../shared/webnetes/studio/handlers.ts";
+import {
+  citizenManifest,
+  composeHandler,
+  historyList,
+  historyRead,
+  historyRestore,
+  lawsHandler,
+  loadSite,
+  saveSite,
+  templatesHandler,
+} from "../shared/webnetes/studio/handlers.ts";
+import type { VersionEntry } from "../shared/webnetes/studio/history.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 /** the real hands: write into the aside tree, commit through git */
@@ -29,6 +40,43 @@ const realRead = (slug: string): string => {
   } catch {
     return "";
   }
+};
+
+/** the real time machine: git reads the notarized past of the aside tree */
+const realGitLog = (slug: string): VersionEntry[] => {
+  try {
+    const out = new Deno.Command("git", {
+      cwd: ROOT,
+      args: ["log", "--format=%H|%aI|%s", "--", `aside/${slug}/index.html`],
+    }).outputSync();
+    if (!out.success) return []; // no history yet is an empty history, honestly
+    return new TextDecoder().decode(out.stdout)
+      .split("\n")
+      .filter((line) => /^[0-9a-f]{40}\|/.test(line))
+      .map((line) => {
+        const [hash = "", date = "", ...rest] = line.split("|"); // the subject may carry "|"
+        return { hash, date, msg: rest.join("|") };
+      });
+  } catch {
+    return [];
+  }
+};
+const realGitShow = (slug: string, hash: string): string => {
+  try {
+    const out = new Deno.Command("git", {
+      cwd: ROOT,
+      args: ["show", `${hash}:aside/${slug}/index.html`],
+    }).outputSync();
+    return out.success ? new TextDecoder().decode(out.stdout) : "";
+  } catch {
+    return "";
+  }
+};
+/** a restore reuses the save hands — old bytes come from git, the write lands where save writes */
+const realRestoreDeps = {
+  read: realGitShow,
+  write: realDeps.write,
+  commit: realDeps.commit,
 };
 
 const STUDIO_DIR = new URL("../public/studio/", import.meta.url).pathname;
@@ -71,6 +119,26 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   if (req.method === "GET" && url.pathname.startsWith("/api/site/")) {
     const slug = url.pathname.slice("/api/site/".length);
     return json(loadSite(slug, realRead));
+  }
+  // ---------- history: time travel over the notarization (PKG-004) ----------
+  if (req.method === "GET" && url.pathname.startsWith("/api/history/")) {
+    const rest = url.pathname.slice("/api/history/".length);
+    const slash = rest.indexOf("/");
+    const slug = slash === -1 ? rest : rest.slice(0, slash);
+    const hash = slash === -1 ? undefined : rest.slice(slash + 1);
+    try {
+      // the list of a site's notarized moments, newest first — or the bytes of one
+      return hash === undefined ? json(historyList(slug, realGitLog)) : json(historyRead(slug, hash, realGitShow));
+    } catch (e) {
+      // a lying slug/hash is a named 400, the compose boundary's own convention
+      if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+      throw e;
+    }
+  }
+  if (req.method === "POST" && url.pathname.startsWith("/api/history/") && url.pathname.endsWith("/restore")) {
+    const slug = url.pathname.slice("/api/history/".length, -"/restore".length);
+    const { hash } = await req.json() as { hash: string };
+    return json(historyRestore(slug, hash, realRestoreDeps));
   }
   if (req.method === "POST" && url.pathname === "/api/compose") {
     // raw JSON in; a model that never validates is a named 400, not a silent compose

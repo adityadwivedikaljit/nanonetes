@@ -11,6 +11,14 @@ import type { DescribesCitizen, PropSpec } from "../catalog/types.ts";
 import { composePage, extractPage, type PageModel, type SlotId } from "../layout/page-model.ts";
 import { pageModelFromRaw } from "../layout/validate.ts";
 import { runAllLaws, type LawViolation } from "../laws.ts";
+import {
+  listVersions,
+  readVersion,
+  restoreVersion,
+  type RestoreDeps,
+  type RestoreResult,
+  type VersionEntry,
+} from "./history.ts";
 
 export interface ManifestCitizen {
   kind: string;
@@ -161,4 +169,22 @@ export function loadSite(slug: string, read: (slug: string) => string): { ok: bo
     return { ok: false, reason: `"${slug}" was not built by the studio — it opens read-only until it is` };
   }
   return { ok: true, model: extractPage(html, citizen, slug) };
+}
+
+// ---------- history: time travel over the git notarization (PKG-004) ----------
+// pure delegation, deps injected — the server wires the real git hands
+
+/** the notarized moments of a site, newest first (the injected gitLog supplies them) */
+export function historyList(slug: string, gitLog: (slug: string) => VersionEntry[]): VersionEntry[] {
+  return listVersions(slug, gitLog);
+}
+
+/** the bytes of a site as they were at `hash` (the injected gitShow supplies them) */
+export function historyRead(slug: string, hash: string, gitShow: (slug: string, hash: string) => string): string {
+  return readVersion(slug, hash, gitShow);
+}
+
+/** put a site back the way it was — refusals are named, zero writes */
+export function historyRestore(slug: string, hash: string, deps: RestoreDeps): RestoreResult {
+  return restoreVersion(slug, hash, deps);
 }
