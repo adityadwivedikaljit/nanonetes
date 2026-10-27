@@ -29,6 +29,8 @@ export const TESTS = {
   priming:       { mod: "/assets/battery/tests/priming.js",       group: "Memory & adaptation" },
   oddball:       { mod: "/assets/battery/tests/oddball.js",       group: "Attention & cognitive control" },
   reward:        { mod: "/assets/battery/tests/reward.js",        group: "Decision-making & risk" },
+  estroop:       { mod: "/assets/battery/tests/estroop.js",       group: "Attention & cognitive control" },
+  mrotation:     { mod: "/assets/battery/tests/mrotation.js",     group: "Working memory & speed" },
   igt:           { mod: "/assets/battery/tests/igt.js",           group: "Decision-making & risk" },
   ddt:           { mod: "/assets/battery/tests/ddt.js",           group: "Decision-making & risk" },
   bart:          { mod: "/assets/battery/tests/bart.js",          group: "Decision-making & risk" },

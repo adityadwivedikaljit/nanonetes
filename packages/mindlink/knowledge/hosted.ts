@@ -23,6 +23,8 @@ export const HOSTED: Record<string, string> = {
   oddball: "oddball",
   "reward-prediction": "reward",
   "reward-punishment": "reward",
+  "emotional-stroop": "estroop",
+  "mental-rotation": "mrotation",
   bart: "bart",
   ddt: "ddt",
   iat: "iat",
