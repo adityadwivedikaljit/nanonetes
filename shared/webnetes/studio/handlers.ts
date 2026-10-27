@@ -109,13 +109,50 @@ export interface SaveDeps {
   commit: (msg: string) => void;
 }
 
-export function saveSite(slug: string, html: string, deps: SaveDeps): { ok: boolean; error?: string } {
+/** what the client sees of the law run: the verdict and the count — the named violations stay in the server's log */
+export interface SaveLawReport {
+  ok: boolean;
+  checks: number;
+  violationsCount: number;
+}
+
+export type SaveResult =
+  | { ok: true; slug: string; lawReport: SaveLawReport }
+  | { ok: false; error: string };
+
+export function saveSite(slug: string, model: unknown, deps: SaveDeps): SaveResult {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { ok: false, error: `illegal slug "${slug}"` };
+  // the boundary first: the wire carries unknown — a named TypeError out on the
+  // first lie, so the studio points the author at the field, not at a stack
+  let page: PageModel;
+  try {
+    page = pageModelFromRaw(model);
+  } catch (e) {
+    if (e instanceof TypeError) return { ok: false, error: e.message };
+    throw e;
+  }
+  // the server composes — the saved bytes are the engine's output, never the
+  // browser's preview copy (the nn-sel wiring script never crosses the wire)
+  const html = composePage(page, citizen);
   // the studio saves only what the studio composes — foreign pages are read-only
+  // (the guard now checks the SERVER-COMPOSED output)
   if (!html.includes("<!--nn-slot:")) return { ok: false, error: "refusing to save: not a studio-composed page (no slot markers)" };
+  const report = runAllLaws(html);
+  // the save is honest, not blocked: violations ship with the bytes, and their
+  // named detail stays in the server's log — the client gets the count only
+  if (!report.ok) {
+    console.error(
+      `[studio] save "${slug}" carries ${report.violations.length} law violation(s), saved anyway:` +
+        report.violations.map((v) => `\n  ${v.law}: ${v.message}`).join(""),
+    );
+  }
   deps.write(`aside/${slug}/index.html`, html);
   deps.commit(`studio: ${slug} updated from the studio`);
-  return { ok: true };
+  return {
+    ok: true,
+    slug,
+    lawReport: { ok: report.ok, checks: report.checks, violationsCount: report.violations.length },
+  };
 }
 
 export function loadSite(slug: string, read: (slug: string) => string): { ok: boolean; model?: PageModel; reason?: string } {

@@ -65,8 +65,8 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   if (req.method === "GET" && url.pathname === "/api/citizens") return json(citizenManifest());
   if (req.method === "GET" && url.pathname === "/api/templates") return json(templatesHandler());
   if (req.method === "POST" && url.pathname === "/api/save") {
-    const { slug, html } = await req.json() as { slug: string; html: string };
-    return json(saveSite(slug, html, realDeps));
+    const { slug, model } = await req.json() as { slug: string; model: unknown };
+    return json(saveSite(slug, model, realDeps));
   }
   if (req.method === "GET" && url.pathname.startsWith("/api/site/")) {
     const slug = url.pathname.slice("/api/site/".length);

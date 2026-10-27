@@ -9,7 +9,7 @@
  */
 import { WORLDS } from "../shared/webnetes/worlds.ts";
 import { citizen } from "../shared/webnetes/catalog/registry.ts";
-import { composePage } from "../shared/webnetes/layout/page-model.ts";
+import { composePage, extractPage } from "../shared/webnetes/layout/page-model.ts";
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import type { PageModel } from "../shared/webnetes/layout/page-model.ts";
 import {
@@ -113,26 +113,81 @@ const deps = {
   commit: (msg: string) => { const last = captured[captured.length - 1]; if (last) last.msg = msg; },
 };
 
-Deno.test("save: a studio page lands at aside/<slug>/index.html with a commit", () => {
-  const html = composeHandler({
-    title: "Save me", theme: "pets", layout: "single",
-    slots: { main: [{ kind: "proof", variant: "rows", props: { heading: "Saved", stats: [{ value: "1", label: "save" }] } }] },
-  } as never).html!;
+const saveModel: PageModel = {
+  title: "Save me",
+  theme: "pets",
+  layout: "single" as const,
+  slots: {
+    main: [
+      { kind: "hero", variant: "atelier", props: { variant: "atelier", veil: false, kicker: "K", headline: "H", lede: "L", credentials: "C", actions: [{ cls: "btn primary", href: "#main", label: "Begin" }] } },
+      { kind: "proof", variant: "rows", props: { heading: "Saved", stats: [{ value: "1", label: "save" }] } },
+    ],
+  },
+};
+
+Deno.test("save: a studio model lands at aside/<slug>/index.html with a commit", () => {
   captured.length = 0;
-  const r = saveSite("zz-save-test", html, deps);
+  const r = saveSite("zz-save-test", JSON.parse(JSON.stringify(saveModel)), deps);
   assert(r.ok, JSON.stringify(r));
   assertEquals(captured.length, 1);
   assert(captured[0]!.path.endsWith("aside/zz-save-test/index.html"), captured[0]!.path);
   assert(captured[0]?.msg.includes("zz-save-test"), "commit message names the slug");
 });
 
-Deno.test("save: refuses non-studio pages (no slot markers) and illegal slugs", () => {
+Deno.test("save: refuses illegal slugs — nothing written on refusal", () => {
   captured.length = 0;
-  const noMarkers = saveSite("some-slug", "<html><body>hand-made</body></html>", deps);
-  assert(!noMarkers.ok && (noMarkers.error ?? "").includes("studio"));
-  const badSlug = saveSite("Not A Slug", "<!--nn-slot:main--><!--/nn-slot:main-->", deps);
+  const badSlug = saveSite("Not A Slug", JSON.parse(JSON.stringify(saveModel)), deps);
   assert(!badSlug.ok && (badSlug.error ?? "").toLowerCase().includes("slug"));
   assertEquals(captured.length, 0, "nothing written on refusal");
+});
+
+// ---------- PKG-003 save-the-model: the server composes, notarizes, saves ----------
+Deno.test("save: a valid model writes SERVER-COMPOSED bytes — the preview wiring never crosses", () => {
+  captured.length = 0;
+  // the OLD path shipped #preview.srcdoc: the compose output with the client's
+  // nn-sel selection wiring injected into the preview copy. Simulate that
+  // round-trip honestly — compose → wire → extract the model back → save it.
+  const preview = composeHandler(saveModel).html!.replace(
+    "</body>",
+    "<script>document.querySelectorAll('[data-component].nn-sel')</script></body>",
+  );
+  assert(preview.includes("nn-sel"), "the preview copy carries the wiring — the old save shipped it");
+  const roundTripped = extractPage(preview, citizen);
+  const r = saveSite("zz-compose-test", roundTripped, deps);
+  assert(r.ok, JSON.stringify(r));
+  const saved = captured[0]!.data;
+  assert(!saved.includes("nn-sel"), "the preview's selection wiring must not reach disk");
+  assert(!/<script/i.test(saved), "the saved page needs no script to mean (document-king)");
+  assert(saved.includes("<!--nn-slot:"), "the saved bytes are studio-composed (slot markers present)");
+  assertEquals(saved, composeHandler(saveModel).html, "saved bytes are exactly the server's composition");
+  assert(r.lawReport && r.lawReport.ok, "a lawful model saves with a clean law report");
+});
+
+Deno.test("save: laws actually ran — a document-king violation saves, honestly reported", () => {
+  captured.length = 0;
+  // a proof-only page: no h1, no in-page link, no prose — document-king bites
+  const r = saveSite("zz-law-test", {
+    title: "Honest save",
+    theme: "pets",
+    layout: "single",
+    slots: { main: [{ kind: "proof", variant: "rows", props: { heading: "Saved", stats: [{ value: "1", label: "save" }] } }] },
+  }, deps);
+  assert(r.ok, "the save is honest, not blocked: " + JSON.stringify(r));
+  assertEquals(captured.length, 1, "the bytes still land");
+  assert(r.lawReport, "the law report travels to the client");
+  assert(!r.lawReport.ok, "document-king flagged the proof-only page");
+  assert(r.lawReport.violationsCount >= 1, "the client gets the count");
+});
+
+Deno.test("save: a malformed model is refused by name with zero writes", () => {
+  captured.length = 0;
+  const r = saveSite("zz-bad-model", { title: 42, layout: "single" }, deps);
+  assert(!r.ok);
+  assert((r.error ?? "").includes("title"), `the refusal names the offending field: ${r.error}`);
+  assertEquals(captured.length, 0, "zero writes on refusal");
+  const garbage = saveSite("zz-bad-model", "not even an object", deps);
+  assert(!garbage.ok && (garbage.error ?? "").length > 3, "a non-object model is named too");
+  assertEquals(captured.length, 0, "still zero writes");
 });
 
 Deno.test("load: a saved studio page comes back as the model; a foreign page is named", () => {

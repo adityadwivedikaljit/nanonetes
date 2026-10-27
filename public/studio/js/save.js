@@ -1,5 +1,6 @@
-// studio/js/save.js — save/load: the composed bytes walk the plane route;
-// the server refuses foreign pages and illegal slugs by name.
+// studio/js/save.js — save/load: the MODEL walks the plane route and the
+// server composes the bytes (the preview's wiring script never crosses);
+// the server refuses malformed models and illegal slugs by name.
 (() => {
   const S = window.Studio;
   const { state } = S;
@@ -10,10 +11,16 @@
     const slug = (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
     if (!slug) { S.flash("type a slug first"); return; }
     await S.runCompose();
-    const html = S.$("#preview").srcdoc || "";
-    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, html }) }).then((x) => x.json());
-    S.flash(r.ok ? "saved aside/" + slug + "/index.html — committed" : "save refused: " + (r.error ?? ""));
-    S.$("#saved-state").textContent = r.ok ? "saved · " + new Date().toLocaleTimeString() : "";
+    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, model: window.__studioState.model }) }).then((x) => x.json());
+    if (r.ok) {
+      const lr = r.lawReport ?? { ok: false, checks: 0, violationsCount: 0 };
+      const badge = S.$("#laws-status");
+      badge.textContent = lr.ok ? "laws · clean · " + lr.checks : "laws · " + lr.violationsCount + " violations";
+      badge.classList.toggle("bad", !lr.ok);
+      S.flash(lr.ok ? "saved · laws clean·" + lr.checks : "saved · " + lr.violationsCount + " violations");
+    } else {
+      S.flash("save refused: " + (r.error ?? ""));
+    }
   };
 
   S.loadSlug = async (slug) => {
