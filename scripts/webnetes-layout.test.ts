@@ -119,6 +119,51 @@ Deno.test("extract: the model survives — title, theme, layout, slots, props", 
   assertEquals(back.slots.footer?.[0]?.kind, "footer");
 });
 
+// ---------- marker v2: deterministic ids + studio labels ----------
+Deno.test("marker v2: two hero instances in main get distinct ids (hero-1, hero-2)", () => {
+  const hero = model.slots.main?.[0];
+  assert(hero, "fixture has a hero");
+  const twins: PageModel = { ...model, slots: { ...model.slots, main: [hero, { ...hero }] } };
+  const html = composePage(twins, L);
+  // the id segment is always present and unlabeled markers end right after it
+  const markers = [...html.matchAll(/<!--nn-section:hero:[a-z-]*:id="hero-\d+"-->/g)].map((m) => m[0]);
+  assertEquals(markers.length, 2, "both heroes carry a v2 marker with an id");
+  assert(markers[0] !== markers[1], "the two hero markers differ");
+  const ids = [...html.matchAll(/<!--nn-section:hero:[a-z-]*:id="([^"]+)"/g)].map((m) => m[1]);
+  assertEquals(ids, ["hero-1", "hero-2"]);
+});
+
+Deno.test("marker v2: a labeled hero rides the marker and survives the round trip", () => {
+  const hero = model.slots.main?.[0];
+  assert(hero, "fixture has a hero");
+  const labeled: PageModel = {
+    ...model,
+    slots: { ...model.slots, main: [{ ...hero, label: "My Hero" }] },
+  };
+  const html = composePage(labeled, L);
+  assertMatch(html, /<!--nn-section:hero:[a-z-]*:id="hero-1" label="My%20Hero"-->/);
+  const back = extractPage(html, L);
+  assertEquals(back.slots.main?.[0]?.id, "hero-1");
+  assertEquals(back.slots.main?.[0]?.label, "My Hero");
+  // studio metadata must not disturb the page byte law
+  assertEquals(composePage(back, L), html);
+});
+
+Deno.test("marker v2: legacy 3-part markers still extract (no throw, no id/label)", () => {
+  const html = composePage(model, L);
+  const legacy = html.replace(
+    /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="[^"]*")?(?: label="[^"]*")?-->/g,
+    "<!--nn-section:$1:$2-->",
+  );
+  const back = extractPage(legacy, L); // must not throw
+  assertEquals(back.slots.header?.[0]?.kind, "navbar");
+  assertEquals(back.slots.main?.length ?? 0, 3);
+  const hero = back.slots.main?.[0];
+  assertEquals(hero?.kind, "hero");
+  assertEquals(hero?.id, undefined);
+  assertEquals(hero?.label, undefined);
+});
+
 // ---------- ground laws on composed pages ----------
 Deno.test("ground laws: a hero-bearing composed page passes them all", () => {
   const html = composePage(model, L);

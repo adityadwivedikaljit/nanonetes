@@ -19,6 +19,12 @@ export type PageLayout = "single" | "with-left-sidebar" | "with-right-sidebar" |
 export interface SectionInstance {
   kind: string;
   variant?: string | undefined;
+  /** studio metadata recovered from the v2 marker: `:id="hero-1"` — deterministic
+   * (kind + 1-based occurrence within its slot), always present on compose. */
+  readonly id?: string;
+  /** studio metadata recovered from the v2 marker: `label="…"` (URL-encoded user
+   * text) — emitted on compose only when the instance carries a label. */
+  readonly label?: string;
   props: CitizenProps;
 }
 
@@ -60,12 +66,19 @@ function slotTag(id: SlotId): string {
 }
 
 function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup): string {
+  // marker v2: nn-section:kind:variant:id="kind-N"[ label="…"] — the id is a
+  // deterministic function of the instance's place (kind + 1-based occurrence
+  // within this slot); the label rides the marker so it survives the round trip.
+  const ordinals = new Map<string, number>();
   return (sections ?? [])
     .map((s) => {
       const c = lookup(s.kind);
       const variant = s.variant ?? c.variants[0] ?? "";
+      const n = (ordinals.get(s.kind) ?? 0) + 1;
+      ordinals.set(s.kind, n);
+      const label = s.label === undefined ? "" : ` label="${encodeURIComponent(s.label)}"`;
       const inner = c.render(s.props, variant);
-      return `<!--nn-section:${s.kind}:${variant}-->\n${inner}\n<!--/nn-section-->`;
+      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}-->\n${inner}\n<!--/nn-section-->`;
     })
     .join("\n");
 }
@@ -223,13 +236,29 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     const region = html.match(new RegExp(`<!--nn-slot:${id}-->([\\s\\S]*?)<!--/nn-slot:${id}-->`))?.[1];
     if (region === undefined) continue;
     const sections: SectionInstance[] = [];
-    for (const m of region.matchAll(/<!--nn-section:([a-z-]+):([a-z-]*)-->\n([\s\S]*?)\n<!--\/nn-section-->/g)) {
+    // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
+    // 3-part form (kind:variant only) still extracts — id/label simply absent.
+    for (const m of region.matchAll(
+      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
+    )) {
       const kind = m[1] ?? "";
       const variant = m[2] || undefined;
-      const inner = m[3] ?? "";
-      sections.push(variant
-      ? { kind, variant, props: lookup(kind).extract(inner, slug) }
-      : { kind, props: lookup(kind).extract(inner, slug) });
+      const id = m[3] || undefined;
+      const labelEnc = m[4];
+      const inner = m[5] ?? "";
+      const props = lookup(kind).extract(inner, slug);
+      // legacy markers keep the exact legacy shape — no undefined keys synthesized
+      if (id === undefined && labelEnc === undefined) {
+        sections.push(variant ? { kind, variant, props } : { kind, props });
+      } else {
+        sections.push({
+          kind,
+          ...(variant ? { variant } : {}),
+          ...(id !== undefined ? { id } : {}),
+          ...(labelEnc !== undefined ? { label: decodeURIComponent(labelEnc) } : {}),
+          props,
+        });
+      }
     }
     slots[id] = sections;
   }
