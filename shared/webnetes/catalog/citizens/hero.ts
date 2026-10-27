@@ -2,9 +2,9 @@
 // citizen: the five chromes through the proven definition, wearing the
 // per-variant ornament scene (the graphics the pages were missing).
 
-import type { CitizenDef, CitizenProps, PropSpec } from "../types.ts";
+import type { CitizenDef } from "../types.ts";
 import { heroDefinition } from "../../../components/hero.ts";
-import { markAndType, wrap } from "../proven.ts";
+import { wrap } from "../proven.ts";
 
 /** the ornament scenes — pure SVG, themable, the graphics the pages were missing */
 const ORNAMENTS: Record<string, string> = {

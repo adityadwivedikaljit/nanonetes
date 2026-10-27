@@ -1,6 +1,6 @@
 // shared/webnetes/catalog/citizens/footer.ts — the closing rule — the footer band
 
-import { esc, unesc, foot } from "../spine.ts";
+import { esc, unesc } from "../spine.ts";
 import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 

@@ -228,8 +228,8 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       const variant = m[2] || undefined;
       const inner = m[3] ?? "";
       sections.push(variant
-      ? { kind, variant, props: lookup(kind).extract(inner) }
-      : { kind, props: lookup(kind).extract(inner) });
+      ? { kind, variant, props: lookup(kind).extract(inner, slug) }
+      : { kind, props: lookup(kind).extract(inner, slug) });
     }
     slots[id] = sections;
   }

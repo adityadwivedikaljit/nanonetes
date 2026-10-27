@@ -1,9 +1,9 @@
 // shared/webnetes/catalog/citizens/navbar.ts — the delegating Navigation
 // citizen: the family's bytes + a standalone dress so thumbnails read.
 
-import type { CitizenDef, CitizenProps, PropSpec } from "../types.ts";
+import type { CitizenDef } from "../types.ts";
 import { navbarDefinition } from "../../../components/navbar.ts";
-import { markAndType, wrap } from "../proven.ts";
+import { wrap } from "../proven.ts";
 
 const NAVBAR_STANDALONE = `<style>
 [data-component="navbar"]{border-bottom:1px solid var(--line,rgba(0,0,0,.15));padding:14px 20px;display:flex;align-items:baseline;gap:14px}

@@ -5,7 +5,6 @@
 import { decode, fail } from "../encoding.ts";
 import { IDENTITY_FIELDS, extractSections, matchOnce } from "../grammar.ts";
 import { extractGallery } from "../gallery.ts";
-import { derive } from "./derive.ts";
 import { type WebnetesRouteKind, type WebnetesStorefront, webnetesStorefrontFromRaw } from "../../models/webnetes.ts";
 
 /** Pull a storefront's content out of its HTML. Read-only. */
