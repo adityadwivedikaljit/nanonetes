@@ -1,0 +1,80 @@
+// shared/webnetes/layout/validate.ts — THE PAGE-MODEL BOUNDARY (PKG-002).
+//
+// pageModelFromRaw is the door the studio's compose endpoint stands on:
+// `unknown` JSON in, a typed PageModel out — or a TypeError whose message
+// NAMES the offending field path ("slots.main[0].kind: expected a string …"),
+// so the studio can point the author at the exact lie instead of failing
+// somewhere inside composition. Parse, don't assert: every check is built
+// from the shared/parse.ts toolbox (the same toolbox webnetesStorefrontFromRaw
+// uses), and every violation — ParseError inside, TypeError out — leaves this
+// file as a TypeError with a named path, the shape the HTTP layer maps to 400.
+import { arrayOf, optString, reqObj, reqString, stringOf, ParseError } from "../../parse.ts";
+import { SLOT_IDS, type PageLayout, type PageModel } from "./page-model.ts";
+import { WORLDS } from "../worlds.ts";
+
+/** The five page layouts the engine's grid knows (page-model's PageLayout, as data). */
+const PAGE_LAYOUTS: readonly PageLayout[] = [
+  "single",
+  "with-left-sidebar",
+  "with-right-sidebar",
+  "both-sidebars",
+];
+
+function parseSlots(x: unknown): PageModel["slots"] {
+  const slots = reqObj(x, "slots");
+  // a foreign slot id cannot live in a PageModel (the engine holds exactly
+  // SLOT_IDS) — name it rather than silently dropping the author's work
+  for (const key of Object.keys(slots)) {
+    if (!SLOT_IDS.some((s) => s === key)) {
+      throw new TypeError(`slots.${key}: unknown slot id (expected one of ${SLOT_IDS.join(" | ")})`);
+    }
+  }
+  const out: PageModel["slots"] = {};
+  for (const id of SLOT_IDS) {
+    const raw = slots[id];
+    if (raw === undefined) continue; // absent slot stays absent
+    out[id] = arrayOf(raw, `slots.${id}`).map((rawSection, i) => {
+      const sec = reqObj(rawSection, `slots.${id}[${i}]`);
+      // every label below is the FULL field path — a bare "kind:" would leave
+      // the studio pointing at the wrong section in a long page
+      const kind = stringOf(sec["kind"], `slots.${id}[${i}].kind`, { max: 60 });
+      const variant = sec["variant"] === undefined
+        ? undefined
+        : stringOf(sec["variant"], `slots.${id}[${i}].variant`, { max: 40 });
+      const props = reqObj(sec["props"], `slots.${id}[${i}].props`);
+      return variant === undefined ? { kind, props } : { kind, variant, props };
+    });
+  }
+  return out;
+}
+
+/**
+ * Parse the studio's compose payload into a PageModel. Throws a TypeError
+ * with a named field path on the first violation (the HTTP layer maps that
+ * to a 400); never throws anything else for bad input.
+ */
+export function pageModelFromRaw(x: unknown): PageModel {
+  try {
+    const o = reqObj(x, "page");
+    const title = reqString(o, "title", { max: 200 });
+    // the theme is optional, but when present it must be a WORLDS key — the
+    // palette registry is the only door (membership checked like parseChannel's)
+    const themeName = optString(o, "theme", { max: 40 });
+    if (themeName !== undefined && !Object.keys(WORLDS).includes(themeName)) {
+      throw new TypeError(`theme: "${themeName}" is not a known world`);
+    }
+    const layoutName = reqString(o, "layout", { max: 20 });
+    const layout = PAGE_LAYOUTS.find((l) => l === layoutName);
+    if (!layout) {
+      throw new TypeError(
+        `layout: "${layoutName}" is not a known layout (expected one of ${PAGE_LAYOUTS.join(" | ")})`,
+      );
+    }
+    return { title, theme: themeName, layout, slots: parseSlots(o["slots"]) };
+  } catch (e) {
+    // the toolbox speaks ParseError; the contract here (and the 400 mapping)
+    // speaks TypeError — translate, keeping the named field path intact
+    if (e instanceof ParseError) throw new TypeError(e.message);
+    throw e;
+  }
+}

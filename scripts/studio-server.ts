@@ -9,7 +9,6 @@
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { citizenManifest, composeHandler, lawsHandler, loadSite, saveSite, templatesHandler } from "../shared/webnetes/studio/handlers.ts";
-import type { PageModel } from "../shared/webnetes/layout/page-model.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 /** the real hands: write into the aside tree, commit through git */
@@ -74,9 +73,10 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     return json(loadSite(slug, realRead));
   }
   if (req.method === "POST" && url.pathname === "/api/compose") {
-    const model = await req.json() as PageModel;
+    // raw JSON in; a model that never validates is a named 400, not a silent compose
+    const model = await req.json();
     const r = composeHandler(model);
-    return json(r);
+    return json(r, r.ok === false && r.error !== undefined ? 400 : 200);
   }
   if (req.method === "POST" && url.pathname === "/api/laws") {
     const { html } = await req.json() as { html: string };

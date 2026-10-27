@@ -9,6 +9,7 @@
 import { CATALOG, citizen } from "../catalog/registry.ts";
 import type { DescribesCitizen, PropSpec } from "../catalog/types.ts";
 import { composePage, extractPage, type PageModel, type SlotId } from "../layout/page-model.ts";
+import { pageModelFromRaw } from "../layout/validate.ts";
 import { runAllLaws, type LawViolation } from "../laws.ts";
 
 export interface ManifestCitizen {
@@ -37,10 +38,21 @@ export interface ComposeResult {
   html?: string;
   violations?: LawViolation[];
   checks?: number;
+  /** named parse failure — present only when the raw model never validated */
+  error?: string;
 }
 
-export function composeHandler(model: PageModel): ComposeResult {
-  const html = composePage(model, citizen);
+export function composeHandler(model: unknown): ComposeResult {
+  // the boundary first: raw JSON in (the wire carries unknown), a named
+  // TypeError out on the first lie — reported, not composed
+  let page: PageModel;
+  try {
+    page = pageModelFromRaw(model);
+  } catch (e) {
+    if (e instanceof TypeError) return { ok: false, error: e.message };
+    throw e;
+  }
+  const html = composePage(page, citizen);
   const report = runAllLaws(html);
   return { ok: report.ok, html, violations: report.violations, checks: report.checks };
 }
