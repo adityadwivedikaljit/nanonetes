@@ -28,6 +28,7 @@ export const HOSTED: Record<string, string> = {
   antisaccade: "antisaccade",
   cpt: "cpt",
   arithmetic: "arithmetic",
+  wcst: "wcst",
   bart: "bart",
   ddt: "ddt",
   iat: "iat",
