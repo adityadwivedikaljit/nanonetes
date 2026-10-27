@@ -117,11 +117,18 @@ def region_page(reg, m, folder, pages_sorted):
 
     # levers — moved UP (the product's spine)
     corr = m.get("mindlink", {}).get("correlates", [])
+    try:
+        hosted = json.loads((ROOT / "public" / "assets" / "brain" / "data" / "hosted-instruments.json").read_text()).get("hosted", {})
+    except Exception:
+        hosted = {}  # render enhancement only — a missing crosswalk renders text, never dead links
     page.append('<section><h2>The Levers — graded instruments & the levers to come</h2>')
     if corr:
         page.append('<table><tr><th>Instrument</th><th>Role</th><th>Tier</th><th>Credibility</th><th>Via</th><th>Observed effect</th></tr>')
         for c in corr:
-            page.append(f'<tr><td>{esc(c.get("instrument",""))}</td><td>{esc(c.get("role",""))}</td><td>{esc(c.get("tier",""))}</td>'
+            inst = c.get("instrument", "")
+            mod = hosted.get(inst)
+            inst_cell = f'<a href="/battery/#{mod}" title="run the hosted instrument">{esc(inst)} ↗</a>' if mod else esc(inst)
+            page.append(f'<tr><td>{inst_cell}</td><td>{esc(c.get("role",""))}</td><td>{esc(c.get("tier",""))}</td>'
                         f'<td>{esc(c.get("credibility",""))}</td><td>{esc(c.get("via",""))}</td><td>{esc((c.get("observedEffect") or "")[:110])}</td></tr>')
         page.append('</table>')
     else:

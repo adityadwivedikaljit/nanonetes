@@ -7,41 +7,11 @@
 //
 // Run: deno run --allow-read --allow-write scripts/gen-experiences-index.ts
 import { shippedExperiences, pendingExperiences } from "../packages/mindlink/knowledge/experiences.authored.ts";
+import { HOSTED } from "../packages/mindlink/knowledge/hosted.ts";
 
-/** Battery module that hosts each measurement instrument (same crosswalk
-    as gen-correlates-index.ts — one hosted vocabulary across surfaces). */
-const HOSTED: Record<string, string> = {
-  stroop: "stroop",
-  flanker: "flanker",
-  simon: "simon",
-  gonogo: "gonogo",
-  stopsignal: "stopsignal",
-  nback: "nback",
-  igt: "igt",
-  taskswitching: "switching",
-  corsi: "corsi",
-  digitspan: "digitspan",
-  rt: "rt",
-  sdmt: "sdmt",
-  trailmaking: "trailmaking",
-  "repetition-priming": "priming",
-  bart: "bart",
-  ddt: "ddt",
-  swls: "swls",
-  who5: "who5",
-  pss10: "pss10",
-  stai6: "stai6",
-  dass21: "dass21",
-  gad7: "gad7",
-  phq9: "phq9",
-  isi: "isi",
-  ess: "ess",
-  grit: "grit",
-  k10: "k10",
-  audit: "audit",
-  sart: "sart",
-  iat: "iat",
-};
+/** (the hosted crosswalk lives in knowledge/hosted.ts — one home; this
+    script also emits it as hosted-instruments.json for the dossier
+    builder's run-links) */
 
 const doc = {
   generated: "gen-experiences-index.ts (G7)",
@@ -70,6 +40,10 @@ await Deno.writeTextFile(
   "public/assets/brain/data/experiences.json",
   JSON.stringify(doc, null, 1) + "\n",
 );
+await Deno.writeTextFile(
+  "public/assets/brain/data/hosted-instruments.json",
+  JSON.stringify({ generated: "gen-experiences-index.ts (G7) from knowledge/hosted.ts", hosted: HOSTED }, null, 1) + "\n",
+);
 console.log(
-  `experiences.json: ${doc.shipped.length} shipped + ${doc.pending.length} named pendings`,
+  `experiences.json: ${doc.shipped.length} shipped + ${doc.pending.length} named pendings; hosted-instruments.json: ${Object.keys(HOSTED).length} instruments`,
 );
