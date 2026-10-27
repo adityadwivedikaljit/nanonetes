@@ -21,6 +21,8 @@ export const HOSTED: Record<string, string> = {
   trailmaking: "trailmaking",
   "repetition-priming": "priming",
   oddball: "oddball",
+  "reward-prediction": "reward",
+  "reward-punishment": "reward",
   bart: "bart",
   ddt: "ddt",
   iat: "iat",
