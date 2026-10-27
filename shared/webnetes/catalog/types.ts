@@ -10,6 +10,8 @@ export type PropTier = "recommended" | "advanced" | "berserk";
 
 export type PropType = "text" | "longtext" | "url" | "number" | "enum";
 
+import type { LawId } from "../laws.ts";
+
 export interface PropSpec {
   name: string;
   tier: PropTier;
@@ -19,8 +21,8 @@ export interface PropSpec {
   range?: readonly [number, number];
   /** the choices for enum props */
   options?: readonly string[];
-  /** the ground law this prop touches, when it does */
-  law?: string;
+  /** the ground law this prop touches, when it does (a real statute id — the compiler checks it) */
+  law?: LawId;
 }
 
 export type CitizenProps = Record<string, unknown>;

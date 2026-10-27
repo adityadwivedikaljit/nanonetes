@@ -47,7 +47,9 @@
       box.append(S.el("div", { class: "insp-sec" }, title));
       for (const p of props) {
         const row = S.el("div", { class: "prop tier-" + p.tier });
-        row.append(S.el("label", {}, p.label));
+        const lb = S.el("label", {}, p.label);
+        if (p.law) lb.append(S.el("span", { class: "law-hint" }, "⚖ " + p.law));
+        row.append(lb);
         row.append(propInput(p, live, row));
         box.append(row);
       }
@@ -62,7 +64,9 @@
       const body = S.el("div", { class: "tier-body" });
       for (const p of byTier[tier]) {
         const row = S.el("div", { class: "prop tier-" + p.tier });
-        row.append(S.el("label", {}, p.label));
+        const lb = S.el("label", {}, p.label);
+        if (p.law) lb.append(S.el("span", { class: "law-hint" }, "⚖ " + p.law));
+        row.append(lb);
         row.append(propInput(p, live, row));
         body.append(row);
       }

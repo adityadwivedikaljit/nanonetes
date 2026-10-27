@@ -7,6 +7,7 @@ import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import { CATALOG, citizen, citizenKinds } from "../shared/webnetes/catalog/registry.ts";
 import { heroDefinition } from "../shared/components/hero.ts";
 import { citizenManifest } from "../shared/webnetes/studio/handlers.ts";
+import { LAWS } from "../shared/webnetes/laws.ts";
 
 const CORE8 = ["navbar", "hero", "proof", "story", "ledger", "feed", "contact", "footer"];
 
@@ -202,5 +203,14 @@ Deno.test("LSP: an unknown variant fails loudly for every citizen", () => {
     let threw: unknown = null;
     try { c.render(c.defaults(), "bogus-variant"); } catch (e) { threw = e; }
     assert(threw instanceof Error, `citizen "${k}" silently ignored an unknown variant`);
+  }
+});
+
+Deno.test("OCP/ISP closure: every law-bound prop spec references a real statute", () => {
+  const ids = new Set(LAWS.map((l) => l.id));
+  for (const e of citizenManifest()) {
+    for (const p of e.propSpecs) {
+      if (p.law) assert(ids.has(p.law), `prop "${e.kind}.${p.name}" binds law "${p.law}" — no such statute`);
+    }
   }
 });

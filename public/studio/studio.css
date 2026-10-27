@@ -118,6 +118,7 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
 .prop label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
 .prop input, .prop select { width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font: inherit; font-size: 12.5px; }
 .prop input:focus, .prop select:focus { outline: none; border-color: var(--accent); }
+.prop label .law-hint { margin-left: 6px; color: var(--faint); font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 10px; }
 .prop.tier-advanced label { color: var(--ink); }
 .prop.tier-advanced label::after { content: "advanced"; color: var(--faint); text-transform: lowercase; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
 .prop.tier-berserk { background: rgba(212,105,92,.07); border: 1px solid rgba(212,105,92,.3); border-radius: 6px; padding: 8px; }
