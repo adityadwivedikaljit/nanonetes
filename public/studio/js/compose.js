@@ -22,9 +22,23 @@
       slots[slot] = (sections ?? []).map((sec) => {
         const c = state.citizens.find((x) => x.kind === sec.kind);
         const variant = sec.variant ?? (c ? c.variants[0] : "");
-        const draft = slot === "main" ? (state.working[sec.kind] ?? {}) : {};
+        // PKG-013: the draft key is the INSTANCE id, not the kind. A section
+        // missing an id is a fresh placement — it adopts the kind's prototype
+        // draft (the pre-place edit) once, then owns its deterministic id.
+        let draft = {};
+        if (slot === "main") {
+          if (sec.id) draft = state.working[sec.id] ?? {};
+          else draft = state.working[S.protoKey(sec.kind)] ?? {};
+        }
         const defaults = c ? c.defaults : {};
-        return { kind: sec.kind, variant, props: { ...defaults, ...(sec.props ?? {}), ...draft } };
+        const out = {
+          id: sec.id ?? S.nextInstanceId(sec.kind),
+          kind: sec.kind,
+          variant,
+          props: { ...defaults, ...(sec.props ?? {}), ...draft },
+        };
+        if (sec.label) out.label = sec.label; // preserved for the layers wave
+        return out;
       });
     }
     state.model.slots = slots;
@@ -49,9 +63,16 @@
       const main = state.model.slots.main ?? [];
       const sec = main[e.data.nnSelect];
       if (!sec) return;
+      // PKG-013: the canvas selection binds the INSTANCE — the marker index
+      // resolves to the section's stable id (assigned here if a placement
+      // slipped through uncomposed), and the working entry re-seeds from the
+      // placed props so the inspector edits that section and only that one.
+      const id = sec.id ?? S.nextInstanceId(sec.kind);
+      sec.id = id;
       state.selectedKind = sec.kind;
+      state.selectedId = id;
       const c = state.citizens.find((x) => x.kind === sec.kind);
-      if (c) { state.working[sec.kind] = JSON.parse(JSON.stringify(sec.props)); S.renderInspector(); }
+      if (c) { state.working[id] = JSON.parse(JSON.stringify(sec.props)); S.renderInspector(); }
     }
   });
 })();

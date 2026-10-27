@@ -38,7 +38,41 @@
       if (sections.length === 0) g.append(S.el("div", { class: "layer-empty" }, "empty — drop citizens here"));
       sections.forEach((sec, i) => {
         const row = S.el("div", { class: "layer-row" });
-        row.append(S.el("span", { class: "name" }, sec.kind));
+        // PKG-015: the row displays the instance label when it has one, the
+        // kind otherwise — and a double-click on the row turns the name into
+        // an inline input. Enter or blur commits sec.label; Escape cancels;
+        // an empty commit drops the label so the kind fallback shows again.
+        // The commit rides scheduleCompose, so the marker v2 label lands in
+        // the composed bytes (the PKG-001 ground).
+        const name = S.el("span", { class: "name" }, sec.label ?? sec.kind);
+        row.addEventListener("dblclick", (e) => {
+          if (e.target.closest("button") || row.querySelector("input")) return;
+          const input = S.el("input", {
+            class: "name",
+            value: sec.label ?? "",
+            style: "font:inherit;color:inherit;background:transparent;border:none;outline:none;padding:0;min-width:0",
+          });
+          name.replaceWith(input);
+          input.focus();
+          input.select();
+          let settled = false;
+          const settle = (cancel) => {
+            if (settled) return; // Enter fires before the removal blur — one commit only
+            settled = true;
+            if (cancel) { S.renderLayers(); return; }
+            const v = input.value.trim();
+            if (v) sec.label = v;
+            else delete sec.label; // empty commit → the kind fallback returns
+            S.renderLayers();
+            S.scheduleCompose();
+          };
+          input.addEventListener("keydown", (e2) => {
+            if (e2.key === "Enter") { e2.preventDefault(); settle(false); }
+            else if (e2.key === "Escape") { e2.preventDefault(); settle(true); }
+          });
+          input.addEventListener("blur", () => settle(false));
+        });
+        row.append(name);
         const up = S.el("button", {}, "↑");
         up.addEventListener("click", () => { if (i > 0) { sections.splice(i - 1, 0, sections.splice(i, 1)[0] ?? {}); S.renderLayers(); S.scheduleCompose(); } });
         const down = S.el("button", {}, "↓");

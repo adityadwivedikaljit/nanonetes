@@ -45,13 +45,28 @@
     return wrap;
   }
 
+  // PKG-013: the draft binds to the first placed INSTANCE of the kind —
+  // or, with nothing placed, the kind's prototype scratch (compose.js
+  // adopts it when the citizen is finally placed)
+  S.bindKindSelection = (kind) => {
+    const c = state.citizens.find((x) => x.kind === kind);
+    const placed = (state.model.slots.main ?? []).find((s) => s.kind === kind);
+    if (placed?.id) {
+      state.selectedId = placed.id;
+      if (!state.working[placed.id]) state.working[placed.id] = JSON.parse(JSON.stringify(placed.props));
+    } else {
+      state.selectedId = null;
+      const pk = S.protoKey(kind);
+      if (!state.working[pk] && c) state.working[pk] = JSON.parse(JSON.stringify(c.defaults));
+    }
+  };
+
   S.pickVariant = (kind, variant) => {
     state.selectedKind = kind;
     state.selectedVariant = variant;
     for (const sec of state.model.slots.main ?? []) if (sec.kind === kind) sec.variant = variant;
     for (const sec of state.model.slots.header ?? []) if (sec.kind === kind) sec.variant = variant;
-    const c = state.citizens.find((x) => x.kind === kind);
-    if (c && !state.working[kind]) state.working[kind] = JSON.parse(JSON.stringify(c.defaults));
+    S.bindKindSelection(kind);
     S.renderInspector();
     S.scheduleCompose();
     renderLibrary();
@@ -109,7 +124,7 @@
   S.selectCitizen = (c) => {
     state.selectedKind = c.kind;
     state.selectedVariant = c.variants[0] ?? "";
-    if (!state.working[c.kind]) state.working[c.kind] = JSON.parse(JSON.stringify(c.defaults));
+    S.bindKindSelection(c.kind);
     S.renderInspector();
     S.scheduleCompose();
   };

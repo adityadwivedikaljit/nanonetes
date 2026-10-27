@@ -9,10 +9,20 @@
     const kind = state.selectedKind;
     const c = state.citizens.find((x) => x.kind === kind);
     if (!c) { box.replaceChildren(S.el("p", { class: "none" }, "Click a section in the page, or pick one from the library.")); return; }
+    // PKG-013: the inspector binds to the selected INSTANCE — the drafts key
+    // by instance id. A selection whose instance is gone (or a library pick
+    // with nothing placed) falls back to the kind's prototype scratch.
+    const placed = state.selectedId
+      ? (state.model.slots.main ?? []).find((s) => s.id === state.selectedId)
+      : null;
+    const key = placed ? state.selectedId : S.protoKey(kind);
+    if (!state.working[key]) {
+      state.working[key] = JSON.parse(JSON.stringify(placed?.props ?? c.defaults));
+    }
+    const live = state.working[key];
     box.replaceChildren();
     box.append(S.el("div", { class: "sel-name" }, c.name));
-    box.append(S.el("div", { class: "sel-kind" }, c.kind));
-    const live = state.working[kind] ?? {};
+    box.append(S.el("div", { class: "sel-kind" }, c.kind + (placed ? " · #" + key : "")));
 
     if (c.variants.length > 1) {
       box.append(S.el("div", { class: "insp-sec" }, "Layout"));
@@ -78,7 +88,7 @@
 
     const revert = S.el("button", { class: "revert" }, "⟲ Reset to defaults");
     revert.addEventListener("click", () => {
-      state.working[kind] = JSON.parse(JSON.stringify(c.defaults));
+      state.working[key] = JSON.parse(JSON.stringify(c.defaults));
       S.renderInspector(); S.scheduleCompose();
     });
     box.append(revert);

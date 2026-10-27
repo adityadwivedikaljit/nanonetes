@@ -42,7 +42,16 @@ function parseSlots(x: unknown): PageModel["slots"] {
         ? undefined
         : stringOf(sec["variant"], `slots.${id}[${i}].variant`, { max: 40 });
       const props = reqObj(sec["props"], `slots.${id}[${i}].props`);
-      return variant === undefined ? { kind, props } : { kind, variant, props };
+      // instance identity rides the boundary too (marker v2): id is
+      // deterministic-but-carried, label is user text — dropping either
+      // silently would break the Loom's round-trip (wave-integration stitch)
+      const section: Record<string, unknown> = { kind, props };
+      if (variant !== undefined) section["variant"] = variant;
+      const sid = sec["id"] === undefined ? undefined : stringOf(sec["id"], `slots.${id}[${i}].id`, { max: 60 });
+      if (sid !== undefined) section["id"] = sid;
+      const label = sec["label"] === undefined ? undefined : stringOf(sec["label"], `slots.${id}[${i}].label`, { max: 200 });
+      if (label !== undefined) section["label"] = label;
+      return section as { kind: string; variant?: string; props: Record<string, unknown>; id?: string; label?: string };
     });
   }
   return out;
