@@ -53,6 +53,16 @@ mkdir -p "$STAGE"
 cp -r public "$STAGE/public"
 # Lead-intel dirs (instagram/) are internal — stripped from staging, never deployed.
 find "$STAGE/public" -depth -type d -name instagram -exec rm -rf {} +
+# Cloudflare Pages refuses any file over 25 MiB. Oversized solids are stripped
+# from staging LOUDLY (they stay in the repo; region-context.html loads each
+# subject solid per-key in try/catch, so a stripped solid loses one mesh,
+# never the page or its glass context).
+OVERSIZED=$(find "$STAGE/public" -type f -size +25M)
+if [ -n "$OVERSIZED" ]; then
+  echo "-- staging: files over the 25 MiB Pages cap (stripped here, kept in repo) --"
+  echo "$OVERSIZED"
+  find "$STAGE/public" -type f -size +25M -delete
+fi
 cp -r roster "$STAGE/roster"
 grep -rl "@@V@@" "$STAGE/public" | xargs sed -i "s/@@V@@/$STAMP/g"
 
