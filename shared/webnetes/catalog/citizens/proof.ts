@@ -11,6 +11,13 @@ const proofSpecs: PropSpec[] = [
   { name: "stats", tier: "recommended", type: "enum", label: "Stat rows", options: ["two", "three"] },
   { name: "numeralScale", tier: "advanced", type: "number", label: "Numeral size (rem)", range: [1.6, 3.4] },
 ];
+export interface ProofProps {
+  readonly heading: string;
+  readonly stats: Array<{ value: string;
+  readonly label: string }>;
+  readonly numeralScale?: number;
+}
+
 export const proof: CitizenDef = {
   kind: "proof",
   name: "Stats",
@@ -20,7 +27,9 @@ export const proof: CitizenDef = {
   defaults: () => ({ heading: "The practice", stats: [{ value: "8,145", label: "people follow the work" }, { value: "73", label: "reels published" }] }),
   render: (p, v) => {
     if (v !== undefined && v !== "rows") throw new WebnetesError(`citizen "proof": unknown variant "${v}" (known: "rows")`);
-    const d = p as { heading: string; stats: Array<{ value: string; label: string }>; numeralScale?: number };
+    // the single boundary cast: the registry stores CitizenProps; the citizen's own
+    // shape is ProofProps (see the interface above) — defaults() guarantees it at registration
+    const d = p as unknown as ProofProps;
     const rows = (d.stats ?? []).map((s) =>
       `    <p class="proof-row"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></p>`).join("\n");
     return spine("proof", `.nn-proof {

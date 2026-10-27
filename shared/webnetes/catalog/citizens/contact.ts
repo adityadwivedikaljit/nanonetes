@@ -12,6 +12,14 @@ const contactSpecs: PropSpec[] = [
   { name: "whatsapp", tier: "recommended", type: "text", label: "WhatsApp digits" },
   { name: "fieldStyle", tier: "advanced", type: "enum", label: "Field style", options: ["underline", "boxed"], law: "laws-over-taste" },
 ];
+export interface ContactProps {
+  readonly heading: string;
+  readonly note: string;
+  readonly cta: string;
+  readonly whatsapp: string;
+  readonly fieldStyle?: string;
+}
+
 export const contact: CitizenDef = {
   kind: "contact",
   name: "Contact Form",
@@ -21,7 +29,9 @@ export const contact: CitizenDef = {
   defaults: () => ({ heading: "Say hello", note: "Write two lines — the reply comes the same day.", cta: "Say hello", whatsapp: "919876543210" }),
   render: (p, v) => {
     if (v !== undefined && v !== "form") throw new WebnetesError(`citizen "contact": unknown variant "${v}" (known: "form")`);
-    const d = p as { heading: string; note: string; cta: string; whatsapp: string; fieldStyle?: string };
+    // the single boundary cast: the registry stores CitizenProps; the citizen's own
+    // shape is ContactProps (see the interface above) — defaults() guarantees it at registration
+    const d = p as unknown as ContactProps;
     return spine("contact", `.nn-contact {
   & .book-form {
     display: grid;

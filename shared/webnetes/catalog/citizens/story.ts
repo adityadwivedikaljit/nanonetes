@@ -10,6 +10,13 @@ const storySpecs: PropSpec[] = [
   { name: "chapters", tier: "recommended", type: "longtext", label: "Chapters" },
   { name: "chapterMarker", tier: "advanced", type: "enum", label: "Chapter marker", options: ["tick", "none"] },
 ];
+export interface StoryProps {
+  readonly heading: string;
+  readonly chapters: Array<{ heading: string;
+  readonly lines: string[] }>;
+  readonly chapterMarker?: string;
+}
+
 export const story: CitizenDef = {
   kind: "story",
   name: "Text Section",
@@ -19,7 +26,9 @@ export const story: CitizenDef = {
   defaults: () => ({ heading: "How we work", chapters: [{ heading: "The making", lines: ["A measured survey first.", "Nothing is bought before the plan is agreed on paper."] }] }),
   render: (p, v) => {
     if (v !== undefined && v !== "chapters") throw new WebnetesError(`citizen "story": unknown variant "${v}" (known: "chapters")`);
-    const d = p as { heading: string; chapters: Array<{ heading: string; lines: string[] }>; chapterMarker?: string };
+    // the single boundary cast: the registry stores CitizenProps; the citizen's own
+    // shape is StoryProps (see the interface above) — defaults() guarantees it at registration
+    const d = p as unknown as StoryProps;
     const marker = d.chapterMarker === "none" ? "display:none" : `content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))`;
     const body = (d.chapters ?? []).map((c) =>
       `    <h3>${esc(c.heading)}</h3>\n${(c.lines ?? []).map((l) => `    <p>${esc(l)}</p>`).join("\n")}`).join("\n");

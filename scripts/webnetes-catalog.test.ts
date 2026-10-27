@@ -214,3 +214,16 @@ Deno.test("OCP/ISP closure: every law-bound prop spec references a real statute"
     }
   }
 });
+
+// ---------- LSP round 3 (SOLID L-application): drift errors carry context ----------
+// The wrapped citizens' extract hardcoded the pseudo-slug "catalog" into
+// every drift error (proven.ts), while native citizens report their real
+// context. Same interface, differently-informed failures.
+
+Deno.test("LSP: drift errors carry the real slug, not a placeholder", () => {
+  const drift = "<div>not navbar markup at all</div>";
+  let msg = "";
+  try { citizen("navbar").extract(drift, "probe-site"); } catch (e) { msg = String((e as Error).message); }
+  assert(msg.includes("probe-site"), `the drift error must carry the real slug — got: ${msg}`);
+  assert(!msg.includes('"catalog"'), "the placeholder slug leaked into a drift error");
+});

@@ -12,6 +12,16 @@ const feedSpecs: PropSpec[] = [
   { name: "quotes", tier: "recommended", type: "longtext", label: "Quotes" },
   { name: "columns", tier: "advanced", type: "number", label: "Grid columns", range: [1, 3] },
 ];
+export interface FeedProps {
+  readonly heading: string;
+  readonly reels?: string[];
+  readonly reelLabels?: string[];
+  readonly quotes?: Array<{ text: string;
+  readonly likes: number;
+  readonly when: string }>;
+  readonly columns?: number;
+}
+
 export const feed: CitizenDef = {
   kind: "feed",
   name: "Gallery",
@@ -21,7 +31,9 @@ export const feed: CitizenDef = {
   defaults: () => ({ heading: "From the feed", reels: [], quotes: [{ text: "A caption worth reading, from the real feed.", likes: 12, when: "Jul 2026" }] }),
   render: (p, v) => {
     if (v !== undefined && v !== "grid") throw new WebnetesError(`citizen "feed": unknown variant "${v}" (known: "grid")`);
-    const d = p as { heading: string; reels?: string[]; reelLabels?: string[]; quotes?: Array<{ text: string; likes: number; when: string }>; columns?: number };
+    // the single boundary cast: the registry stores CitizenProps; the citizen's own
+    // shape is FeedProps (see the interface above) — defaults() guarantees it at registration
+    const d = p as unknown as FeedProps;
     const vids = (d.reels ?? []).map((src, i) =>
       `        <figure class="reel">\n          <video controls muted playsinline preload="metadata" aria-label="${esc(d.reelLabels?.[i] || `Reel ${i + 1}`)}">\n            <source src="${esc(src)}" type="video/mp4">\n          </video>\n        </figure>`).join("\n");
     const qs = (d.quotes ?? []).map((q) =>

@@ -41,6 +41,6 @@ export const wrap = (
   propSpecs,
   defaults,
   render: (p, v) => markAndType(kind, def.render(p, v)),
-  extract: (html) => def.extract(html, "catalog") as CitizenProps,
+  extract: (html, slug) => def.extract(html, slug ?? "catalog") as CitizenProps,
 });
 

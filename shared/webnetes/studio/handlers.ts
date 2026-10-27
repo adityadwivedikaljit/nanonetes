@@ -111,5 +111,5 @@ export function loadSite(slug: string, read: (slug: string) => string): { ok: bo
   if (!html.includes("<!--nn-slot:")) {
     return { ok: false, reason: `"${slug}" was not built by the studio — it opens read-only until it is` };
   }
-  return { ok: true, model: extractPage(html, citizen) };
+  return { ok: true, model: extractPage(html, citizen, slug) };
 }

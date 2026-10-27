@@ -214,7 +214,7 @@ ${footer}
 `;
 }
 
-export function extractPage(html: string, lookup: CitizenLookup): PageModel {
+export function extractPage(html: string, lookup: CitizenLookup, slug?: string): PageModel {
   const title = unesc(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
   const theme = html.match(/data-theme-domain="([a-z]+)"/)?.[1];
   const layout = (html.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single") as PageModel["layout"];

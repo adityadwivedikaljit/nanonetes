@@ -37,7 +37,9 @@ export interface RendersCitizen {
   readonly kind: string;
   readonly variants: readonly string[];
   render(props: CitizenProps, variant?: string): string;
-  extract(html: string): CitizenProps;
+  /** slug, when the caller knows it, rides into drift errors (L of SOLID:
+   *  same interface, equally-informed failures). */
+  extract(html: string, slug?: string): CitizenProps;
 }
 
 export interface DescribesCitizen {

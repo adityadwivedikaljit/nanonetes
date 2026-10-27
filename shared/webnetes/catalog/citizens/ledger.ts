@@ -10,6 +10,13 @@ const ledgerSpecs: PropSpec[] = [
   { name: "items", tier: "recommended", type: "longtext", label: "Ledger entries" },
   { name: "accentEdge", tier: "advanced", type: "enum", label: "Entry edge", options: ["bottom", "left"], law: "laws-over-taste" },
 ];
+export interface LedgerProps {
+  readonly heading: string;
+  readonly items: Array<{ name: string;
+  readonly line: string }>;
+  readonly accentEdge?: string;
+}
+
 export const ledger: CitizenDef = {
   kind: "ledger",
   name: "Services List",
@@ -19,7 +26,9 @@ export const ledger: CitizenDef = {
   defaults: () => ({ heading: "What we take on", items: [{ name: "Full homes", line: "Concept to handover, one accountable team." }] }),
   render: (p, v) => {
     if (v !== undefined && v !== "ledger") throw new WebnetesError(`citizen "ledger": unknown variant "${v}" (known: "ledger")`);
-    const d = p as { heading: string; items: Array<{ name: string; line: string }>; accentEdge?: string };
+    // the single boundary cast: the registry stores CitizenProps; the citizen's own
+    // shape is LedgerProps (see the interface above) — defaults() guarantees it at registration
+    const d = p as unknown as LedgerProps;
     const edge = d.accentEdge === "left"
       ? `.nn-ledger dt{border-inline-start:3px solid var(--accent,currentColor);padding-inline-start:10px}`
       : `.nn-ledger dd{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding-bottom:16px}`;

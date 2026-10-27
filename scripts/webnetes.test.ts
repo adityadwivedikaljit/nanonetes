@@ -453,3 +453,37 @@ test("dependency law: components import kernel leaves and promotions only — ne
     }
   }
 });
+
+// ---------- OCP round 3 (SOLID O-application): the channel table ----------
+// The latent silent-drop: an anushka apply with an instagram/call route
+// succeeded while silently omitting it. The table makes every channel an
+// entry — rendered where the template has anchors, refused loudly where it
+// cannot.
+
+test("OCP: a route the template cannot render refuses LOUDLY — never a silent drop", () => {
+  const html = readFileSync(join(ROOT, "aside", "anushka-s-kitchen", "index.html"), "utf8");
+  const adapter = discoverAdapter(html)!;
+  const c = adapter.extract(html, "anushka-s-kitchen");
+  const withIg = { ...c, channel: { ...c.channel, routes: [...c.channel.routes, { kind: "instagram" as const, value: "@probe" }] } };
+  let threw: unknown = null;
+  try { adapter.apply(html, withIg as WebnetesStorefront, "anushka-s-kitchen"); } catch (e) { threw = e; }
+  assert.ok(threw instanceof WebnetesError, `must refuse loudly (got ${threw ? "a foreign throw" : "a SILENT success"})`);
+  assert.ok(String((threw as Error).message).includes("instagram"), "the refusal must name the unrenderable route kind");
+});
+
+test("OCP: the universal adapter's honored set is pinned data, carried in refusals", () => {
+  const src = readFileSync(join(ROOT, "shared/webnetes/universal-adapter.ts"), "utf8");
+  assert.ok(src.includes("UNIVERSAL_HONORED"), "the honored set must be declared as data");
+  // the refusal message carries the set (a drifted refusal would omit it)
+  const html = readFileSync(join(ROOT, "aside", "ask-your-diet", "index.html"), "utf8");
+  const adapter = discoverAdapter(html)!;
+  const c = adapter.extract(html, "ask-your-diet");
+  const mutated = { ...c, gallery: { ...c.gallery, enabled: true, images: [{ src: "assets/x.jpg", alt: "x" }] } };
+  try {
+    adapter.apply(html, mutated, "ask-your-diet");
+    throw new Error("expected the refusal");
+  } catch (e) {
+    const msg = String((e as Error).message);
+    assert.ok(msg.includes("honored set is ["), "the refusal must carry the honored set");
+  }
+});

@@ -10,6 +10,12 @@ const footerSpecs: PropSpec[] = [
   { name: "phone", tier: "recommended", type: "text", label: "Phone" },
   { name: "igHandle", tier: "advanced", type: "text", label: "Instagram handle" },
 ];
+export interface FooterProps {
+  readonly mark: string;
+  readonly phone: string;
+  readonly igHandle?: string;
+}
+
 export const footer: CitizenDef = {
   kind: "footer",
   name: "Footer",
@@ -19,7 +25,9 @@ export const footer: CitizenDef = {
   defaults: () => ({ mark: "The Studio · The City", phone: "+91 98765 43210", igHandle: "thestudio" }),
   render: (p, v) => {
     if (v !== undefined && v !== "closing") throw new WebnetesError(`citizen "footer": unknown variant "${v}" (known: "closing")`);
-    const d = p as { mark: string; phone: string; igHandle?: string };
+    // the single boundary cast: the registry stores CitizenProps; the citizen's own
+    // shape is FooterProps (see the interface above) — defaults() guarantees it at registration
+    const d = p as unknown as FooterProps;
     const digits = d.phone.replace(/\D/g, "");
     const ig = d.igHandle ? ` &middot; <a class="foot-ig" href="https://www.instagram.com/${esc(d.igHandle)}/">@${esc(d.igHandle)}</a>` : "";
     return `<style>

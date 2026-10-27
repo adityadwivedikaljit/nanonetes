@@ -42,22 +42,6 @@ export interface LawReport {
   checks: number;
 }
 
-export const LAWS: LawStatute[] = [
-  { id: "header", name: "The Header Stands Full Width", severity: "reject",
-    statement: "The header, if present, stands at the top of the body and takes the full width of the screen; its height is free, its width is grammar." },
-  { id: "document-king", name: "The Document Stays King", severity: "reject",
-    statement: "No script is ever required for a page to render its meaning; the static markup carries the name, the voice, the way in." },
-  { id: "byte", name: "The Byte Law", severity: "reject",
-    statement: "An edit that changes nothing writes nothing, and every edit proves its own incision: apply(extract(html)) is html, byte for byte." },
-  { id: "single-h1", name: "One Announcement", severity: "reject",
-    statement: "A page announces itself exactly once — one h1, no more, no fewer." },
-  { id: "container", name: "Every Component Is a Container", severity: "reject",
-    statement: "Every declared component declares container-type: inline-size — the pot before the weather." },
-  { id: "offline", name: "The Offline Law", severity: "reject",
-    statement: "No external subresources; a page's meaning survives an airplane. WhatsApp and Instagram profile links are channels, not subresources." },
-  { id: "laws-over-taste", name: "Laws Override Taste", severity: "reject",
-    statement: "The laws reject; taste merely colors. Everything not forbidden is allowed, and the forbidden is small, argued, and tested." },
-];
 
 const vi = (law: LawId, message: string): LawViolation => ({ law, message });
 
@@ -173,7 +157,13 @@ export function checkByteLaw(
 // iterates the table; no hand-written dispatch remains to forget a statute.
 // `checks` is the validator's declared cost — the battery asserts the declared
 // total equals what runAllLaws actually accumulates, so the table cannot lie.
+// ---------- the ONE table (O of SOLID round 2): statute + validator together ----------
+// Adding a law = adding ONE entry. LAWS derives from the table, so the
+// registry, the dispatch, and the check-accounting cannot diverge.
+
 export interface LawValidator {
+  /** The statute, carried with its enforcement — never registered apart. */
+  statute: LawStatute;
   /** Run the statute over one document. Pure; named violations only. */
   validate(html: string, opts: RunAllOptions): LawViolation[];
   /** The checks this statute contributes to the report (its honesty budget). */
@@ -183,20 +173,47 @@ export interface LawValidator {
 }
 
 export const LAW_VALIDATORS: Readonly<Record<LawId, LawValidator>> = {
-  "header": { validate: (html) => validateHeaderLaw(html), checks: 2 },
-  "document-king": { validate: (html) => validateDocumentKing(html), checks: 3 },
+  "header": {
+    statute: { id: "header", name: "The Header Stands Full Width", statement: "The header, if present, stands at the top of the body and takes the full width of the screen; its height is free, its width is grammar.", severity: "reject" as const },
+    validate: (html) => validateHeaderLaw(html),
+    checks: 2,
+  },
+  "document-king": {
+    statute: { id: "document-king", name: "The Document Stays King", statement: "No script is ever required for a page to render its meaning; the static markup carries the name, the voice, the way in.", severity: "reject" as const },
+    validate: (html) => validateDocumentKing(html),
+    checks: 3,
+  },
   "byte": {
+    statute: { id: "byte", name: "The Byte Law", statement: "An edit that changes nothing writes nothing, and every edit proves its own incision: apply(extract(html)) is html, byte for byte.", severity: "reject" as const },
     validate: (html, opts) => checkByteLaw(html, opts.byte!.extract, opts.byte!.apply),
     checks: 1,
     when: (opts) => !!opts.byte,
   },
-  "single-h1": { validate: (html) => validateSingleH1(html), checks: 1 },
-  "container": { validate: (html, opts) => validateContainerContract(html, opts.css), checks: 1 },
-  "offline": { validate: (html) => validateOffline(html), checks: 2 },
-  // the meta-law has no scanner of its own: it is enforced by the existence,
-  // severity, and teeth of every other entry (and by the tests that keep them).
-  "laws-over-taste": { validate: () => [], checks: 0 },
+  "single-h1": {
+    statute: { id: "single-h1", name: "One Announcement", statement: "A page announces itself exactly once \u2014 one h1, no more, no fewer.", severity: "reject" as const },
+    validate: (html) => validateSingleH1(html),
+    checks: 1,
+  },
+  "container": {
+    statute: { id: "container", name: "Every Component Is a Container", statement: "Every declared component declares container-type: inline-size \u2014 the pot before the weather.", severity: "reject" as const },
+    validate: (html, opts) => validateContainerContract(html, opts.css),
+    checks: 1,
+  },
+  "offline": {
+    statute: { id: "offline", name: "The Offline Law", statement: "No external subresources; a page's meaning survives an airplane. WhatsApp and Instagram profile links are channels, not subresources.", severity: "reject" as const },
+    validate: (html) => validateOffline(html),
+    checks: 2,
+  },
+  "laws-over-taste": {
+    statute: { id: "laws-over-taste", name: "Laws Override Taste", statement: "The laws reject; taste merely colors. Everything not forbidden is allowed, and the forbidden is small, argued, and tested.", severity: "reject" as const },
+    validate: () => [],
+    checks: 0,
+  },
 };
+
+/** the statutes, DERIVED from the one table — registration is the only act. */
+export const LAWS: LawStatute[] = Object.values(LAW_VALIDATORS)
+  .map((v) => v.statute);
 
 // ---------- the integration ----------
 export interface RunAllOptions {
