@@ -286,6 +286,89 @@
      "hosted": "priming"
     }
    ]
+  },
+  {
+   "id": "novelty-orienting-drill",
+   "name": "Novelty-orienting drill (oddball trainer)",
+   "format": "applet",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "tos-l",
+    "cg-m",
+    "smg-l"
+   ],
+   "mechanism": "Rare-target detection with novel baits trains the orienting-and-update circuit — all three targets carry graded oddball stimulator levers in the matrix of record.",
+   "minutes": 4,
+   "sessions": 8,
+   "measurementPair": [
+    {
+     "instrument": "oddball",
+     "hosted": "oddball"
+    }
+   ]
+  },
+  {
+   "id": "planning-studio-tol",
+   "name": "Planning studio (Tower of London)",
+   "format": "game",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "mfg-l",
+    "ang-l"
+   ],
+   "mechanism": "Minimum-move planning problems train prefrontal lookahead — both targets carry graded tol stimulator levers in the matrix of record.",
+   "minutes": 6,
+   "sessions": 10,
+   "measurementPair": [
+    {
+     "instrument": "tol",
+     "hosted": "tol"
+    }
+   ]
+  },
+  {
+   "id": "pattern-induction-practice",
+   "name": "Pattern-induction practice (matrices)",
+   "format": "game",
+   "action": "train",
+   "modality": "increase",
+   "targets": [
+    "ang-l",
+    "ba9-l",
+    "ips-l"
+   ],
+   "mechanism": "Abstract rule induction over generated matrices trains fluid-reasoning circuitry — all three targets carry graded ravens stimulator levers in the matrix of record.",
+   "minutes": 6,
+   "sessions": 10,
+   "measurementPair": [
+    {
+     "instrument": "ravens",
+     "hosted": "ravens"
+    }
+   ]
+  },
+  {
+   "id": "bias-retuning-estroop",
+   "name": "Bias retuning (emotional Stroop)",
+   "format": "applet",
+   "action": "train",
+   "modality": "decrease",
+   "targets": [
+    "tp-l",
+    "ptg-m",
+    "amg-l"
+   ],
+   "mechanism": "Repeated ink-naming under emotional interference retrains attentional bias toward the neutral — all three targets carry graded emotional-stroop stimulator levers in the matrix of record.",
+   "minutes": 5,
+   "sessions": 12,
+   "measurementPair": [
+    {
+     "instrument": "estroop",
+     "hosted": null
+    }
+   ]
   }
  ],
  "pending": [

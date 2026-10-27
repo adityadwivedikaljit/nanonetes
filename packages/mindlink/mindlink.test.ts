@@ -380,8 +380,10 @@ Deno.test("G3 evidence law: every shipped experience carries mechanism, groundin
   // 8 through the G3 wave; 11 since 2026-10-28 (stroop gym, braking lab,
   // set-shift workout — each grounded on graded stimulator rows of record);
   // 12 with the habituation studio (the repetition-priming readout shipped,
-  // ungating the RS pending); pendings 3 → 2.
-  deepStrictEqual(experienceRegistry.shipped.length, 12);
+  // ungating the RS pending); 16 with the hosted-instrument wave (oddball
+  // novelty drill, planning studio, pattern induction, bias retuning);
+  // pendings steady at 2.
+  deepStrictEqual(experienceRegistry.shipped.length, 16);
   deepStrictEqual(experienceRegistry.pending.length, 2);
   for (const x of experienceRegistry.shipped) {
     ok(x.mechanism.length >= 20, `${x.id}: mechanism stated`);
