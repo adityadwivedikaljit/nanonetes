@@ -1,6 +1,7 @@
 // shared/webnetes/catalog/citizens/contact.ts — the quiet form — the booking contact band
 
 import { esc, unesc, spine, foot } from "../spine.ts";
+import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 
 
@@ -18,7 +19,8 @@ export const contact: CitizenDef = {
   variants: ["form"],
   propSpecs: contactSpecs,
   defaults: () => ({ heading: "Say hello", note: "Write two lines — the reply comes the same day.", cta: "Say hello", whatsapp: "919876543210" }),
-  render: (p) => {
+  render: (p, v) => {
+    if (v !== undefined && v !== "form") throw new WebnetesError(`citizen "contact": unknown variant "${v}" (known: "form")`);
     const d = p as { heading: string; note: string; cta: string; whatsapp: string; fieldStyle?: string };
     return spine("contact", `.nn-contact {
   & .book-form {
@@ -42,11 +44,14 @@ export const contact: CitizenDef = {
 }`)
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <p>${esc(d.note)}</p>\n    <form class="book-form" novalidate>\n      <label class="form-label" for="nn-contact-name">Your name</label>\n      <input class="form-field" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>\n      <label class="form-label" for="nn-contact-need">What do you need</label>\n      <input class="form-field" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>\n      <output class="form-error" id="nn-contact-error" role="alert"></output>\n      <button class="form-submit" type="submit">${esc(d.cta)}</button>\n    </form>\n    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/${esc(d.whatsapp)}">WhatsApp us</a>.</p>\n${foot("contact")}`;
   },
-  extract: (html) => ({
+  extract: (html) => {
+    if (!html.includes('class="book-form"')) throw new WebnetesError(`citizen "contact" extract: the class="book-form" anchor is missing — this markup is not this citizen's render`);
+    return ({
     heading: unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? ""),
     note: unesc(html.match(/<\/h2>\s*<p>([^<]+)<\/p>/)?.[1] ?? ""),
     cta: unesc(html.match(/<button class="form-submit"[^>]*>([^<]+)<\/button>/)?.[1] ?? ""),
     whatsapp: html.match(/https:\/\/wa\.me\/(\d+)/)?.[1] ?? "",
-  }),
+  });
+  },
 };
 

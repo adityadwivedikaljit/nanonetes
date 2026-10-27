@@ -1,6 +1,7 @@
 // shared/webnetes/catalog/citizens/story.ts — the chapters — the narrative bands
 
 import { esc, unesc, spine, foot } from "../spine.ts";
+import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 
 
@@ -16,7 +17,8 @@ export const story: CitizenDef = {
   variants: ["chapters"],
   propSpecs: storySpecs,
   defaults: () => ({ heading: "How we work", chapters: [{ heading: "The making", lines: ["A measured survey first.", "Nothing is bought before the plan is agreed on paper."] }] }),
-  render: (p) => {
+  render: (p, v) => {
+    if (v !== undefined && v !== "chapters") throw new WebnetesError(`citizen "story": unknown variant "${v}" (known: "chapters")`);
     const d = p as { heading: string; chapters: Array<{ heading: string; lines: string[] }>; chapterMarker?: string };
     const marker = d.chapterMarker === "none" ? "display:none" : `content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))`;
     const body = (d.chapters ?? []).map((c) =>
@@ -34,6 +36,7 @@ export const story: CitizenDef = {
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n${body}\n${foot("story")}`;
   },
   extract: (html) => {
+    if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "story" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);
     const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
     const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?: {4}<p>[^<]*<\/p>\n?)+)/g)].map((m) => ({
       heading: unesc(m[1] ?? ""),

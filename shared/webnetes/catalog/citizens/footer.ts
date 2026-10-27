@@ -1,6 +1,7 @@
 // shared/webnetes/catalog/citizens/footer.ts — the closing rule — the footer band
 
 import { esc, unesc, foot } from "../spine.ts";
+import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 
 
@@ -16,7 +17,8 @@ export const footer: CitizenDef = {
   variants: ["closing"],
   propSpecs: footerSpecs,
   defaults: () => ({ mark: "The Studio · The City", phone: "+91 98765 43210", igHandle: "thestudio" }),
-  render: (p) => {
+  render: (p, v) => {
+    if (v !== undefined && v !== "closing") throw new WebnetesError(`citizen "footer": unknown variant "${v}" (known: "closing")`);
     const d = p as { mark: string; phone: string; igHandle?: string };
     const digits = d.phone.replace(/\D/g, "");
     const ig = d.igHandle ? ` &middot; <a class="foot-ig" href="https://www.instagram.com/${esc(d.igHandle)}/">@${esc(d.igHandle)}</a>` : "";
@@ -30,10 +32,13 @@ export const footer: CitizenDef = {
   <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/${digits}">${esc(d.phone)}</a>${ig}</p>
 </footer>`;
   },
-  extract: (html) => ({
+  extract: (html) => {
+    if (!html.includes('class="foot-mark"')) throw new WebnetesError(`citizen "footer" extract: the class="foot-mark" anchor is missing — this markup is not this citizen's render`);
+    return ({
     mark: unesc(html.match(/class="foot-mark">([^<]*)<\/p>/)?.[1] ?? ""),
     phone: unesc(html.match(/class="foot-tel"[^>]*>([^<]+)<\/a>/)?.[1] ?? ""),
     igHandle: html.match(/class="foot-ig" href="https:\/\/www\.instagram\.com\/([^"/]+)\/">/)?.[1] ?? "",
-  }),
+  });
+  },
 };
 

@@ -179,3 +179,28 @@ Deno.test("OCP: every citizen declares its library category and the manifest car
     assert(e.category && e.category.length > 0, `citizen "${e.kind}" declares no category — the studio would need a UI edit to place it`);
   }
 });
+
+// ---------- LSP round 2 (SOLID L-application): one error contract per interface ----------
+// The three delegating citizens fail LOUDLY on drifted markup (failComponent);
+// the five local band extracts returned silent empties (`?? ""` fallbacks) —
+// same CitizenDef interface, two behavioral contracts, the adapter
+// violation's shape. Both batteries below pin the uniform contract:
+// foreign markup → a named WebnetesError; unknown variant → named throw.
+
+Deno.test("LSP: every citizen's extract fails loudly on foreign markup", () => {
+  const drift = "<div>some other component's markup entirely</div>";
+  for (const k of citizenKinds()) {
+    let threw: unknown = null;
+    try { citizen(k).extract(drift); } catch (e) { threw = e; }
+    assert(threw instanceof Error, `citizen "${k}" extracted foreign markup SILENTLY — the named-drift law is not uniform`);
+  }
+});
+
+Deno.test("LSP: an unknown variant fails loudly for every citizen", () => {
+  for (const k of citizenKinds()) {
+    const c = citizen(k);
+    let threw: unknown = null;
+    try { c.render(c.defaults(), "bogus-variant"); } catch (e) { threw = e; }
+    assert(threw instanceof Error, `citizen "${k}" silently ignored an unknown variant`);
+  }
+});

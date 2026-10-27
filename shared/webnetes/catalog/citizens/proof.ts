@@ -1,6 +1,7 @@
 // shared/webnetes/catalog/citizens/proof.ts — the stat strip — the practice's numbers, proof-in-public
 
 import { esc, unesc, spine, foot } from "../spine.ts";
+import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 import { MEDIA_TIERS } from "../../tiers.ts";
 
@@ -17,7 +18,8 @@ export const proof: CitizenDef = {
   variants: ["rows"],
   propSpecs: proofSpecs,
   defaults: () => ({ heading: "The practice", stats: [{ value: "8,145", label: "people follow the work" }, { value: "73", label: "reels published" }] }),
-  render: (p) => {
+  render: (p, v) => {
+    if (v !== undefined && v !== "rows") throw new WebnetesError(`citizen "proof": unknown variant "${v}" (known: "rows")`);
     const d = p as { heading: string; stats: Array<{ value: string; label: string }>; numeralScale?: number };
     const rows = (d.stats ?? []).map((s) =>
       `    <p class="proof-row"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></p>`).join("\n");
@@ -39,6 +41,7 @@ export const proof: CitizenDef = {
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n${rows}\n${foot("proof")}`;
   },
   extract: (html) => {
+    if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "proof" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);
     const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
     const stats = [...html.matchAll(/<p class="proof-row"><strong>([^<]*)<\/strong><span>([^<]*)<\/span><\/p>/g)]
       .map((m) => ({ value: unesc(m[1] ?? ""), label: unesc(m[2] ?? "") }));

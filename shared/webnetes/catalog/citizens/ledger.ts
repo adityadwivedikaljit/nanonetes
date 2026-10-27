@@ -1,6 +1,7 @@
 // shared/webnetes/catalog/citizens/ledger.ts — the services ledger — what the business takes on
 
 import { esc, unesc, spine, foot } from "../spine.ts";
+import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 
 
@@ -16,7 +17,8 @@ export const ledger: CitizenDef = {
   variants: ["ledger"],
   propSpecs: ledgerSpecs,
   defaults: () => ({ heading: "What we take on", items: [{ name: "Full homes", line: "Concept to handover, one accountable team." }] }),
-  render: (p) => {
+  render: (p, v) => {
+    if (v !== undefined && v !== "ledger") throw new WebnetesError(`citizen "ledger": unknown variant "${v}" (known: "ledger")`);
     const d = p as { heading: string; items: Array<{ name: string; line: string }>; accentEdge?: string };
     const edge = d.accentEdge === "left"
       ? `.nn-ledger dt{border-inline-start:3px solid var(--accent,currentColor);padding-inline-start:10px}`
@@ -35,6 +37,7 @@ export const ledger: CitizenDef = {
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <dl class="ledger nn-ledger">\n${rows}\n    </dl>\n${foot("ledger")}`;
   },
   extract: (html) => {
+    if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "ledger" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);
     const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
     const items = [...html.matchAll(/<dt>([^<]*)<\/dt>\n {6}<dd>([^<]*)<\/dd>/g)]
       .map((m) => ({ name: unesc(m[1] ?? ""), line: unesc(m[2] ?? "") }));

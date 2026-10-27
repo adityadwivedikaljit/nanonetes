@@ -1,6 +1,7 @@
 // shared/webnetes/catalog/citizens/feed.ts — the harvest band — reels and quotes from the real feed
 
 import { esc, unesc, grp, spine, foot } from "../spine.ts";
+import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 import { MEDIA_TIERS } from "../../tiers.ts";
 
@@ -18,7 +19,8 @@ export const feed: CitizenDef = {
   variants: ["grid"],
   propSpecs: feedSpecs,
   defaults: () => ({ heading: "From the feed", reels: [], quotes: [{ text: "A caption worth reading, from the real feed.", likes: 12, when: "Jul 2026" }] }),
-  render: (p) => {
+  render: (p, v) => {
+    if (v !== undefined && v !== "grid") throw new WebnetesError(`citizen "feed": unknown variant "${v}" (known: "grid")`);
     const d = p as { heading: string; reels?: string[]; reelLabels?: string[]; quotes?: Array<{ text: string; likes: number; when: string }>; columns?: number };
     const vids = (d.reels ?? []).map((src, i) =>
       `        <figure class="reel">\n          <video controls muted playsinline preload="metadata" aria-label="${esc(d.reelLabels?.[i] || `Reel ${i + 1}`)}">\n            <source src="${esc(src)}" type="video/mp4">\n          </video>\n        </figure>`).join("\n");
@@ -39,6 +41,7 @@ export const feed: CitizenDef = {
 + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n  <div class="reel-grid">\n${vids}\n  </div>\n${qs}\n${foot("feed")}`;
   },
   extract: (html) => {
+    if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "feed" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);
     const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
     const reels = [...html.matchAll(/<source src="([^"]+)" type="video\/mp4">/g)].map((m) => m[1] ?? "");
     const reelLabels = [...html.matchAll(/aria-label="([^"]*)">/g)].map((m) => unesc(m[1] ?? ""));
