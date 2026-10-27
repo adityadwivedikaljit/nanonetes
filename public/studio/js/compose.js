@@ -16,6 +16,21 @@
     composeTimer = setTimeout(() => { void S.runCompose(); }, 120);
   };
 
+  // PKG-035: the blank invitation — studio chrome over the iframe, never in
+  // the composed bytes. While model.slots.main is empty the canvas carries the
+  // invitation (the page's serif on the world's paper); the first placed
+  // section hides it. Every state change funnels through runCompose, so the
+  // toggle rides it.
+  S.renderInvitation = () => {
+    const frame = S.$("#canvas-frame");
+    if (!frame) return null;
+    const blank = (state.model.slots.main ?? []).length === 0;
+    const inv = frame.querySelector(".blank-invite");
+    if (blank && !inv) frame.append(S.el("div", { class: "blank-invite" }, "This page is yours. Drag the first section from the Shelf."));
+    else if (!blank && inv) inv.remove();
+    return { blank, shown: !!frame.querySelector(".blank-invite") };
+  };
+
   S.runCompose = async () => {
     const slots = {};
     for (const [slot, sections] of Object.entries(state.model.slots)) {
@@ -55,6 +70,9 @@
     const badge = S.$("#laws-status");
     badge.textContent = r.ok ? "laws · clean · " + r.checks : "laws · " + (r.violations ?? []).length + " violations";
     badge.classList.toggle("bad", !r.ok);
+    // PKG-035: the invitation tracks slots.main through this one funnel —
+    // shown while main is empty, hidden the moment a section exists.
+    S.renderInvitation();
     S.renderLayers();
   };
 
@@ -75,4 +93,9 @@
       if (c) { state.working[id] = JSON.parse(JSON.stringify(sec.props)); S.renderInspector(); }
     }
   });
+
+  // PKG-035: the boot sweep — the first-run wizard path never composes, so the
+  // blank state is judged at load too (demo/template/slug boots re-judge in
+  // runCompose on their first compose).
+  S.renderInvitation();
 })();

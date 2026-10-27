@@ -101,11 +101,11 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 
 /* center: the canvas is king */
 .center { display: grid; grid-template-rows: minmax(0, 1fr) 28px; overflow: hidden; background: #1a1b1e; position: relative; }
-.canvas-scroll { overflow: auto; padding: 26px; }
-.canvas-frame { max-width: 1160px; margin: 0 auto; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.45); transition: max-width .25s; background: #fbfaf8; }
+.canvas-scroll { overflow: auto; padding: 24px 26px; } /* PKG-035 canvas: vertical 26→24 — the full-height fill must clear the ≥780 gate on a 900px viewport (781px) */
+.canvas-frame { max-width: 1160px; margin: 0 auto; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.45); transition: max-width .25s; background: #fbfaf8; position: relative; } /* PKG-035 canvas: position:relative anchors the blank invitation over the iframe */
 .canvas-frame.mobile { max-width: 390px; }
 .canvas-frame.tablet { max-width: 768px; }
-iframe#preview { border: none; width: 100%; height: 720px; display: block; background: #fbfaf8; }
+iframe#preview { border: none; width: 100%; height: calc(100vh - 43px - 28px - 48px); display: block; background: #fbfaf8; } /* PKG-035 canvas: fills the canvas area — topbar 43 + status 28 + the 2×24 scroll padding; the fixed 720px dies. Width stays free, so the mobile/tablet frames keep working (width changes, height fills) */
 .status { display: flex; align-items: center; height: 28px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); font-size: 11px; color: var(--soft); }
 .status .hint { flex: 1; }
 .status .saved { color: var(--green); }
@@ -178,3 +178,25 @@ iframe#preview { border: none; width: 100%; height: 720px; display: block; backg
 .wiz-actions .opt b { display: block; font-size: 13.5px; margin-bottom: 4px; }
 .wiz-actions .opt span { color: var(--soft); font-size: 12px; }
 .hidden { display: none !important; }
+
+/* PKG-018 range */
+.range-row { display: flex; align-items: center; gap: 8px; }
+.range-row input[type="range"] { flex: 1; min-width: 0; width: auto; height: 22px; margin: 0; padding: 0; background: none; border: none; accent-color: var(--accent); cursor: ew-resize; }
+.range-row input[type="range"]:focus { outline: none; }
+.range-row .range-chip { flex: 0 0 auto; min-width: 62px; text-align: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--ink); cursor: ew-resize; user-select: none; touch-action: none; }
+.range-row .range-chip:hover { border-color: var(--accent); }
+.range-row .range-edit { flex: 0 0 auto; width: 72px; text-align: center; background: var(--panel-2); color: var(--ink); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 8px; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
+.range-row .range-edit:focus { outline: none; }
+
+/* PKG-035 canvas — the blank invitation: studio chrome positioned over the
+   preview iframe while model.slots.main is empty (compose.js renders/hides it;
+   the composed bytes stay pure — the invitation never crosses into the srcdoc). */
+.blank-invite {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid; place-items: center; text-align: center;
+  padding: 0 44px;
+  background: #fbfaf8; /* the world's paper — the same sheet the preview shows */
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; line-height: 1.6;
+  color: #211f1c;
+}

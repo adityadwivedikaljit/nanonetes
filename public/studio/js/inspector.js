@@ -177,8 +177,96 @@
     return btn;
   }
 
+  // PKG-018: the range widget — a real slider (min/max from spec.range, step
+  // from spec.step) with a live value chip beside it ("<value> <unit>"). The
+  // chip is itself a control (BL-007): press + horizontal travel scrubs the
+  // value by step (6px of travel per step), a press that stays put is a click
+  // and becomes a type-in field (Enter/blur commits, Escape cancels,
+  // out-of-bounds snaps back inside).
+  const DRAG_PX_PER_STEP = 6;
+  const fmtNum = (v) => String(Number(Number(v).toFixed(4)));
+  function clampSnap(p, v) {
+    const [min, max] = p.range ?? [0, 100];
+    const step = p.step || 1;
+    const snapped = Math.round((v - min) / step) * step + min;
+    return Math.min(max, Math.max(min, Number(snapped.toFixed(4))));
+  }
+  function rangeInput(p, target) {
+    const [min, max] = p.range ?? [0, 100];
+    const step = p.step || 1;
+    const unit = p.unit ?? "";
+    // the value the widget shows: the draft's number when one is set,
+    // otherwise the bounds midpoint (the compose side renders its own
+    // fallback — proof's 2.6 — until the first edit lands)
+    const effective = () => {
+      const n = Number(target[p.name]);
+      return Number.isFinite(n) ? clampSnap(p, n) : clampSnap(p, (min + max) / 2);
+    };
+    const wrap = S.el("div", { class: "range-row" });
+    const slider = S.el("input", { type: "range", min: String(min), max: String(max), step: String(step) });
+    const chip = S.el("button", { class: "range-chip", type: "button", title: "drag to scrub · click to type" });
+    const show = (v) => { chip.textContent = fmtNum(v) + (unit ? " " + unit : ""); };
+    const setVal = (v) => {
+      target[p.name] = v;
+      show(v);
+      slider.value = String(v);
+      S.scheduleCompose();
+    };
+    show(effective());
+    slider.value = String(effective());
+
+    // dragging the slider writes through live — the chip tracks every tick
+    slider.addEventListener("input", () => setVal(clampSnap(p, Number(slider.value))));
+
+    // one pointer story on the chip: a press that travels scrubs, a press
+    // that stays is a click and opens the type-in editor
+    chip.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const startX = e.clientX;
+      const startVal = effective();
+      let moved = false;
+      const onMove = (ev) => {
+        const dx = ev.clientX - startX;
+        if (!moved && Math.abs(dx) < 3) return; // dead-zone: still a click
+        moved = true;
+        setVal(clampSnap(p, startVal + Math.round(dx / DRAG_PX_PER_STEP) * step));
+      };
+      const onUp = () => {
+        removeEventListener("pointermove", onMove);
+        removeEventListener("pointerup", onUp);
+        if (moved) return;
+        const edit = S.el("input", { class: "range-edit", type: "text", inputmode: "decimal", spellcheck: "false" });
+        edit.value = fmtNum(effective());
+        chip.replaceWith(edit);
+        edit.focus();
+        edit.select();
+        let done = false;
+        const close = (commit) => {
+          if (done) return;
+          done = true;
+          if (commit) {
+            const n = Number(edit.value.trim());
+            if (edit.value.trim() !== "" && Number.isFinite(n)) setVal(clampSnap(p, n));
+          }
+          edit.replaceWith(chip);
+        };
+        edit.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") close(true);
+          else if (ev.key === "Escape") close(false);
+        });
+        edit.addEventListener("blur", () => close(true));
+      };
+      addEventListener("pointermove", onMove);
+      addEventListener("pointerup", onUp);
+    });
+
+    wrap.append(slider, chip);
+    return wrap;
+  }
+
   function propInput(p, target, row) {
     if (p.type === "color") return colorInput(p, target, row);
+    if (p.type === "range") return rangeInput(p, target);
     if (p.type === "enum") {
       const sel = S.el("select");
       for (const o of p.options ?? []) {
