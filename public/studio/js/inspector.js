@@ -24,26 +24,15 @@
     box.append(S.el("div", { class: "sel-name" }, c.name));
     box.append(S.el("div", { class: "sel-kind" }, c.kind + (placed ? " · #" + key : "")));
 
+    // PKG-020: the variant choice has ONE renderer. The Layout section and the
+    // Appearance variant-enum row (hero's "Chrome" — its options ARE the
+    // citizen's variants) both come here, so one decision never wears two
+    // costumes. The pressed card reads the truth compose uses: the placed
+    // section's variant, else the selection, else the first variant.
+    const curVariant = placed?.variant ?? state.selectedVariant ?? c.variants[0] ?? "";
     if (c.variants.length > 1) {
       box.append(S.el("div", { class: "insp-sec" }, "Layout"));
-      const cards = S.el("div", { class: "var-cards" });
-      for (const v of c.variants) {
-        const on = state.selectedVariant === v;
-        const card = S.el("div", { class: "var-card", "aria-pressed": String(on) });
-        const thumb = S.el("div", { class: "vthumb" });
-        const frame = S.el("iframe", { title: v });
-        thumb.append(frame);
-        (async () => {
-          const html = await S.thumbHtml(c, v, state.model.theme ?? "beauty");
-          frame.srcdoc = html;
-          frame.addEventListener("load", () => S.fitFrame(frame, thumb), { once: true });
-        })();
-        card.append(thumb);
-        card.append(S.el("div", { class: "vlabel" }, v.charAt(0).toUpperCase() + v.slice(1)));
-        card.addEventListener("click", () => S.pickVariant(c.kind, v));
-        cards.append(card);
-      }
-      box.append(cards);
+      box.append(variantCards(c, live, curVariant));
     }
 
     const byTier = { recommended: [], advanced: [], berserk: [] };
@@ -60,7 +49,7 @@
         const lb = S.el("label", {}, p.label);
         if (p.law) lb.append(S.el("span", { class: "law-hint" }, "⚖ " + p.law));
         row.append(lb);
-        row.append(propInput(p, live, row));
+        row.append(propInput(p, live, row, c, curVariant));
         box.append(row);
       }
     };
@@ -77,7 +66,7 @@
         const lb = S.el("label", {}, p.label);
         if (p.law) lb.append(S.el("span", { class: "law-hint" }, "⚖ " + p.law));
         row.append(lb);
-        row.append(propInput(p, live, row));
+        row.append(propInput(p, live, row, c, curVariant));
         body.append(row);
       }
       d.append(body);
@@ -351,11 +340,53 @@
     return wrap;
   }
 
-  function propInput(p, target, row) {
+  // PKG-020: the variant enum — an enum whose options ARE the citizen's
+  // variants — is the same choice the Layout section describes, so it earns
+  // the same treatment. Plain enums (fieldStyle, accentEdge, veil) keep their
+  // dropdowns: cards only where a picture helps.
+  const isVariantEnum = (p, cit) =>
+    p.type === "enum" && (p.options?.length ?? 0) > 1 &&
+    p.options.length === cit.variants.length &&
+    p.options.every((o) => cit.variants.includes(o));
+
+  // PKG-020: THE one card renderer for the variant choice — the Layout section
+  // and the Appearance variant-enum row both come here. Miniatures ride the
+  // library's thumbHtml pipeline (real composed pages, never text); a click
+  // mirrors the choice into the draft's variant prop and rotates the compose
+  // through S.pickVariant (every placed section of the kind + the selection).
+  function variantCards(c, target, curVariant) {
+    const vp = c.propSpecs.find((p) => isVariantEnum(p, c));
+    const cards = S.el("div", { class: "var-cards" });
+    for (const v of c.variants) {
+      const on = curVariant === v;
+      const card = S.el("div", { class: "var-card", "aria-pressed": String(on) });
+      const thumb = S.el("div", { class: "vthumb" });
+      const frame = S.el("iframe", { title: v });
+      thumb.append(frame);
+      (async () => {
+        const html = await S.thumbHtml(c, v, state.model.theme ?? "beauty");
+        frame.srcdoc = html;
+        frame.addEventListener("load", () => S.fitFrame(frame, thumb), { once: true });
+      })();
+      card.append(thumb);
+      card.append(S.el("div", { class: "vlabel" }, v.charAt(0).toUpperCase() + v.slice(1)));
+      card.addEventListener("click", () => {
+        if (vp && target) target[vp.name] = v; // the draft mirrors the choice
+        S.pickVariant(c.kind, v); // the rotation itself: placed sections + compose
+      });
+      cards.append(card);
+    }
+    return cards;
+  }
+
+  function propInput(p, target, row, c, curVariant) {
     if (p.type === "color") return colorInput(p, target, row);
     if (p.type === "range") return rangeInput(p, target);
     if (p.type === "list") return listInput(p, target);
     if (p.type === "enum") {
+      // PKG-020: the variant enum renders through the SAME card renderer the
+      // Layout section uses — one visual language, no dropdown for the choice
+      if (c && isVariantEnum(p, c)) return variantCards(c, target, curVariant);
       const sel = S.el("select");
       for (const o of p.options ?? []) {
         const oEl = S.el("option", { value: o }, o);
