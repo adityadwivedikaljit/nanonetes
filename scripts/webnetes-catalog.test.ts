@@ -300,3 +300,200 @@ Deno.test("LSP: drift errors carry the real slug, not a placeholder", () => {
   assert(msg.includes("probe-site"), `the drift error must carry the real slug — got: ${msg}`);
   assert(!msg.includes('"catalog"'), "the placeholder slug leaked into a drift error");
 });
+
+// ---------- PKG-025: the catalog battery extensions ----------
+// Four laws over the landed control surfaces, at the spec level (the CDP
+// probes own the pixel side). Each law is a function returning violation
+// strings so it can be negative-controlled: a law that cannot fail is a
+// comment, not a law. Every battery below (1) watches its law REJECT a
+// deliberately broken specimen — the red, on every run — then (2) asserts
+// the real manifest complies — the green.
+
+const rangeSanityViolations = (s: PropSpec): string[] => {
+  const v: string[] = [];
+  if (s.type !== "range") return v;
+  if (!s.range) return [`${s.name}: range without bounds`];
+  const [min, max] = s.range;
+  if (!(min < max)) v.push(`${s.name}: range bounds not sane (min ${min} ≥ max ${max})`);
+  if (s.step === undefined) v.push(`${s.name}: range without a step`);
+  else if (!(s.step > 0)) v.push(`${s.name}: range step not sane (${s.step})`);
+  return v;
+};
+
+// the item control edits scalar values (text inputs, chips, pickers); a
+// list/media item spec inside a list of non-arrays is a shape lie
+const SCALAR_ITEM_TYPES = ["text", "longtext", "url", "number", "enum", "color"];
+
+const listShapeViolations = (spec: PropSpec, real: unknown): string[] => {
+  const v: string[] = [];
+  if (!Array.isArray(real)) return [`${spec.name}: the list prop's real value is not an array (got ${typeof real})`];
+  const item = spec.item;
+  if (!item) return [`${spec.name}: list without an item spec`];
+  for (let i = 0; i < real.length; i++) {
+    const entry: unknown = real[i];
+    if (entry !== null && typeof entry === "object" && !Array.isArray(entry)) {
+      if (!SCALAR_ITEM_TYPES.includes(item.type)) {
+        v.push(`${spec.name}[${i}]: object entries need a scalar item spec, got "${item.type}"`);
+      }
+      const keys = Object.keys(entry as Record<string, unknown>);
+      // the shipped PKG-019 row grammar: the item spec's name when the entry
+      // carries it, else the shape's own text field, else the first key —
+      // plus the href-ish field when the shape has one. navbar.links' item
+      // spec says "link" but the real entries are {label, href}: the row
+      // follows the data.
+      const primary = keys.includes(item.name)
+        ? item.name
+        : (["label", "title", "text", "name"].find((k) => keys.includes(k)) ?? keys[0]);
+      const hrefField = keys.find((k) => k !== primary && /href/i.test(k));
+      const bound = [primary, hrefField].filter((f): f is string => typeof f === "string");
+      // the subset law: the row binds only fields the extract shape carries —
+      // never a phantom key outside the real data
+      for (const f of bound) {
+        if (!keys.includes(f)) {
+          v.push(`${spec.name}[${i}]: the row binds "${f}" — outside the real shape {${keys.join(", ")}}`);
+        } else if (typeof (entry as Record<string, unknown>)[f] !== "string") {
+          v.push(`${spec.name}[${i}]: the row binds "${f}" to a ${typeof (entry as Record<string, unknown>)[f]} — the item control edits strings only`);
+        }
+      }
+    } else if (typeof entry === "string") {
+      if (!SCALAR_ITEM_TYPES.includes(item.type)) {
+        v.push(`${spec.name}[${i}]: string entries need a scalar item spec, got "${item.type}"`);
+      }
+    } else if (Array.isArray(entry)) {
+      if (item.type !== "list") v.push(`${spec.name}[${i}]: array entries need a list item spec, got "${item.type}"`);
+    }
+  }
+  return v;
+};
+
+const mediaViolations = (s: PropSpec): string[] => {
+  const v: string[] = [];
+  if (s.type !== "media") return v;
+  if (!s.accept || s.accept.length === 0) return [`${s.name}: media without an accept list`];
+  for (const a of s.accept) {
+    if (typeof a !== "string" || a.length === 0) v.push(`${s.name}: accept carries an empty entry`);
+  }
+  return v;
+};
+
+const duplicateDescriptionViolations = (specs: readonly PropSpec[]): string[] => {
+  const v: string[] = [];
+  const seen = new Map<string, string[]>();
+  for (const s of walkSpecs(specs)) {
+    if (typeof s.description !== "string") continue; // presence is PKG-024's law, not this one
+    const key = s.description.trim();
+    const hits = seen.get(key) ?? [];
+    hits.push(s.name);
+    seen.set(key, hits);
+  }
+  for (const [text, props] of seen) {
+    if (props.length > 1) v.push(`${props.join(", ")} carry identical description "${text.slice(0, 48)}..."`);
+  }
+  return v;
+};
+
+// (a) range sanity — proof.numeralScale is the only range spec today; the
+// law walks the whole spec tree (nested items included) so the next range
+// lands inside the guardrail, not outside it.
+Deno.test("PKG-025 (a): range sanity — every range spec's bounds are sane (min < max, step > 0)", () => {
+  const broken: PropSpec[] = [
+    { name: "badOrder", tier: "recommended", type: "range", label: "B", range: [3.4, 1.6], step: 0.1 },
+    { name: "deadStep", tier: "recommended", type: "range", label: "D", range: [1.6, 3.4], step: 0 },
+    { name: "noBounds", tier: "recommended", type: "range", label: "N", step: 0.1 },
+  ];
+  // the red, witnessed: the law must reject each broken specimen
+  const rejected = broken.flatMap(rangeSanityViolations);
+  assertEquals(rejected.length, 3, `the law must fail all three broken specimens — got: ${JSON.stringify(rejected)}`);
+  assert(rejected.some((m) => m.includes("badOrder")), "inverted bounds escaped the law");
+  assert(rejected.some((m) => m.includes("deadStep")), "a dead step escaped the law");
+  assert(rejected.some((m) => m.includes("noBounds")), "missing bounds escaped the law");
+  // the green: the real manifest
+  for (const e of citizenManifest()) {
+    const v = walkSpecs(e.propSpecs).flatMap(rangeSanityViolations);
+    assertEquals(v, [], `citizen "${e.kind}": ${v.join("; ")}`);
+  }
+});
+
+// (b) the list-shape law — a list spec's item shape must match its
+// citizen's REAL extract output. navbar.links: extract returns {label, href}
+// objects, so the item spec's fields (the row's bound fields, resolved the
+// way the shipped grammar resolves them) are a subset of that real shape.
+// Top-level lists only — the recursive list-of-lists case has no consumer
+// yet; when one lands, the entry-array branch already expects a list item.
+Deno.test("PKG-025 (b): the list-shape law — a list spec's item shape matches its citizen's extract output", () => {
+  const textItem: PropSpec = { name: "link", tier: "recommended", type: "text", label: "Link" };
+  const broken: Array<[PropSpec, unknown]> = [
+    [{ name: "links", tier: "recommended", type: "list", label: "L", item: textItem }, "not-an-array"],
+    [{ name: "links", tier: "recommended", type: "list", label: "L", item: textItem }, [{ href: "#x", label: 42 }]],
+    [{
+      name: "rows",
+      tier: "recommended",
+      type: "list",
+      label: "R",
+      item: { name: "row", tier: "recommended", type: "list", label: "Row", item: textItem },
+    }, ["a", "b"]],
+  ];
+  // the red, witnessed: the law must reject each broken specimen
+  const rejected = broken.map(([s, real]) => listShapeViolations(s, real));
+  for (const [i, v] of rejected.entries()) {
+    assert(v.length > 0, `broken specimen ${i} escaped the list-shape law`);
+  }
+  assert(rejected[0]![0]!.includes("not an array"), "a non-array list value escaped the law");
+  assert(rejected[1]!.some((m) => m.includes("edits strings only")), "a non-string bound field escaped the law");
+  assert(rejected[2]!.some((m) => m.includes("scalar item spec")), "a list-item spec over string entries escaped the law");
+  // the green: every citizen's real extract output, for every list prop
+  for (const e of citizenManifest()) {
+    const listSpecs = e.propSpecs.filter((s) => s.type === "list");
+    if (!listSpecs.length) continue;
+    const real = citizen(e.kind).extract(citizen(e.kind).render(citizen(e.kind).defaults(), citizen(e.kind).variants[0])) as Record<string, unknown>;
+    for (const s of listSpecs) {
+      const v = listShapeViolations(s, real[s.name]);
+      assertEquals(v, [], `${e.kind}.${s.name}: ${v.join("; ")}`);
+    }
+  }
+});
+
+// (c) the media law — every media spec carries a non-empty accept list.
+// VACUOUS TODAY: zero media specs exist across the manifest; this battery
+// is the guard for the first one that lands (it will be checked, not
+// grandfathered). The control proves the law is armed.
+Deno.test("PKG-025 (c): the media law holds (vacuously — zero media specs today), armed for the first that lands", () => {
+  const broken: PropSpec[] = [
+    { name: "reel", tier: "recommended", type: "media", label: "R" },
+    { name: "reel2", tier: "recommended", type: "media", label: "R", accept: [] },
+  ];
+  // the red, witnessed: the law must reject media without accept
+  const rejected = broken.flatMap(mediaViolations);
+  assertEquals(rejected.length, 2, `the law must fail both broken specimens — got: ${JSON.stringify(rejected)}`);
+  // the green, vacuous: no media spec exists, so nothing may violate
+  let mediaCount = 0;
+  for (const e of citizenManifest()) {
+    for (const s of walkSpecs(e.propSpecs)) {
+      const v = mediaViolations(s);
+      assertEquals(v, [], `${e.kind}.${s.name}: ${v.join("; ")}`);
+      if (s.type === "media") mediaCount++;
+    }
+  }
+  assertEquals(mediaCount, 0, "a media spec landed — the law now checks it for real; update this battery's vacuity note");
+});
+
+// (d) description uniqueness per citizen — PKG-024's copy was original, so
+// this is GREEN ON ARRIVAL: a regression guard pinning that no two props of
+// one citizen ever carry identical teaching copy (duplicated descriptions
+// would read as a bug in the inspector, not as consistency).
+Deno.test("PKG-025 (d): descriptions are unique per citizen — no duplicated copy across one citizen's props", () => {
+  const dup = "One menu entry — the label shown in the nav and the anchor it opens.";
+  const broken: PropSpec[] = [
+    { name: "a", tier: "recommended", type: "text", label: "A", description: dup },
+    { name: "b", tier: "recommended", type: "text", label: "B", description: `  ${dup} ` },
+  ];
+  // the red, witnessed (on the control — the real manifest was green on
+  // arrival): the law must reject duplicated copy, even whitespace-shifted
+  const rejected = duplicateDescriptionViolations(broken);
+  assertEquals(rejected.length, 1, `the law must fail the duplicated specimen — got: ${JSON.stringify(rejected)}`);
+  // the green: the real manifest, per citizen
+  for (const e of citizenManifest()) {
+    const v = duplicateDescriptionViolations(e.propSpecs);
+    assertEquals(v, [], `citizen "${e.kind}": ${v.join("; ")}`);
+  }
+});
