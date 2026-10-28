@@ -40,11 +40,12 @@
         // PKG-013: the draft key is the INSTANCE id, not the kind. A section
         // missing an id is a fresh placement — it adopts the kind's prototype
         // draft (the pre-place edit) once, then owns its deterministic id.
+        // PKG-095: slot-agnostic — the per-slot guard died. The instance id is
+        // the only key, so a navbar (header slot) or footer draft composes
+        // exactly like a main-slot one (the J2 finding's remaining half).
         let draft = {};
-        if (slot === "main") {
-          if (sec.id) draft = state.working[sec.id] ?? {};
-          else draft = state.working[S.protoKey(sec.kind)] ?? {};
-        }
+        if (sec.id) draft = state.working[sec.id] ?? {};
+        else draft = state.working[S.protoKey(sec.kind)] ?? {};
         const defaults = c ? c.defaults : {};
         const out = {
           id: sec.id ?? S.nextInstanceId(sec.kind),
