@@ -46,9 +46,8 @@
       box.append(S.el("div", { class: "insp-sec" }, title));
       for (const p of props) {
         const row = S.el("div", { class: "prop tier-" + p.tier });
-        const lb = S.el("label", {}, p.label);
-        if (p.law) lb.append(S.el("span", { class: "law-hint" }, "⚖ " + p.law));
-        row.append(lb);
+        row.append(propLabel(p));
+        attachReset(row, p, live, c);
         row.append(propInput(p, live, row, c, curVariant));
         box.append(row);
       }
@@ -58,14 +57,30 @@
 
     const tierBox = (tier, label) => {
       if (byTier[tier].length === 0) return;
+      // PKG-023: the disclosure remembers — per citizen, state.tierMemory[kind]
+      // = {advanced: bool, berserk: bool}, toggled on the summary click (the
+      // details' own toggle event — click and keyboard both land here), read
+      // on every render so a selection round-trip keeps the drawer where the
+      // citizen left it.
+      state.tierMemory ??= {};
+      const mem = (state.tierMemory[c.kind] ??= {});
       const d = S.el("details", { class: "tierbox", "data-broken": "false" });
+      d.open = mem[tier] ?? false;
       d.append(S.el("summary", {}, label));
+      // The memory write must be SYNCHRONOUS with the gesture: renderInspector
+      // can run in the same task as the click (a scripted round-trip does),
+      // and the details' toggle event only lands as a queued task — after the
+      // rebuild already read the stale memory. During click dispatch the open
+      // attribute still holds the PRE-toggle value, so the post-toggle truth
+      // is !d.open. The toggle listener stays as the catch-all for
+      // programmatic opens/closes (it rewrites the same truth, idempotently).
+      d.querySelector("summary").addEventListener("click", () => { mem[tier] = !d.open; });
+      d.addEventListener("toggle", () => { mem[tier] = d.open; });
       const body = S.el("div", { class: "tier-body" });
       for (const p of byTier[tier]) {
         const row = S.el("div", { class: "prop tier-" + p.tier });
-        const lb = S.el("label", {}, p.label);
-        if (p.law) lb.append(S.el("span", { class: "law-hint" }, "⚖ " + p.law));
-        row.append(lb);
+        row.append(propLabel(p));
+        attachReset(row, p, live, c);
         row.append(propInput(p, live, row, c, curVariant));
         body.append(row);
       }
@@ -82,6 +97,44 @@
     });
     box.append(revert);
   };
+
+  // PKG-022: the one label builder — text, the ⚖ law hint, and the ? affordance
+  // whose tooltip SPEAKS the spec's description (PKG-024's copy, hover or focus)
+  function propLabel(p) {
+    const lb = S.el("label", {}, p.label);
+    if (p.law) lb.append(S.el("span", { class: "law-hint" }, "⚖ " + p.law));
+    if (p.description) {
+      const help = S.el("button", { class: "prop-help", type: "button", "aria-label": p.label + " — what is this?" });
+      help.append(S.el("span", { class: "q" }, "?"));
+      help.append(S.el("span", { class: "tip", role: "tooltip" }, p.description));
+      lb.append(help);
+    }
+    return lb;
+  }
+
+  // PKG-022: the per-value Reset (WX-014's blue-Reset-per-field law) — a field
+  // whose value differs from its default carries a small ⟲ beside it; clicking
+  // restores that ONE field (deep-cloned — objects/lists too) and recomposes.
+  // The button hides itself the moment the value matches the default again;
+  // widgets call row.__syncReset() after every edit to keep that honest live.
+  const sameAsDefault = (p, live, c) => {
+    const cur = live[p.name], def = c?.defaults?.[p.name];
+    return JSON.stringify(cur === undefined ? null : cur) === JSON.stringify(def === undefined ? null : def);
+  };
+  function attachReset(row, p, live, c) {
+    if (!c) return;
+    const btn = S.el("button", { class: "prop-reset", type: "button", title: "Reset to default" }, "⟲");
+    const sync = () => { btn.hidden = sameAsDefault(p, live, c); };
+    btn.addEventListener("click", () => {
+      const def = c.defaults?.[p.name];
+      if (def === undefined) delete live[p.name];
+      else live[p.name] = JSON.parse(JSON.stringify(def));
+      S.renderInspector(); S.scheduleCompose();
+    });
+    row.__syncReset = sync;
+    sync();
+    row.append(btn);
+  }
 
   // PKG-017: the color widget. The 7 ROLE tokens every world palette carries
   // (page-model's WorldPalette): picking one binds the prop to var(--role),
@@ -113,7 +166,7 @@
     document.removeEventListener("click", openPop.onDoc);
     openPop = null;
   };
-  function colorInput(p, target) {
+  function colorInput(p, target, row) {
     const btn = S.el("button", { class: "color-swatch", type: "button" });
     const paintBtn = () => {
       const v = String(target[p.name] ?? "");
@@ -136,7 +189,7 @@
         chip.append(dot, S.el("span", {}, role));
         chip.addEventListener("click", () => {
           target[p.name] = "var(--" + role + ")";
-          paintBtn(); S.scheduleCompose(); closePop();
+          paintBtn(); S.scheduleCompose(); row?.__syncReset?.(); closePop();
         });
         grid.append(chip);
       }
@@ -149,7 +202,7 @@
         const v = hex.value.trim();
         if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v)) { hex.classList.add("bad"); return; }
         target[p.name] = v;
-        paintBtn(); S.scheduleCompose(); closePop();
+        paintBtn(); S.scheduleCompose(); row?.__syncReset?.(); closePop();
       });
       hex.addEventListener("input", () => hex.classList.remove("bad"));
       hex.addEventListener("keydown", (ev) => { if (ev.key === "Enter") apply.click(); });
@@ -180,7 +233,7 @@
     const snapped = Math.round((v - min) / step) * step + min;
     return Math.min(max, Math.max(min, Number(snapped.toFixed(4))));
   }
-  function rangeInput(p, target) {
+  function rangeInput(p, target, row) {
     const [min, max] = p.range ?? [0, 100];
     const step = p.step || 1;
     const unit = p.unit ?? "";
@@ -199,7 +252,7 @@
       target[p.name] = v;
       show(v);
       slider.value = String(v);
-      S.scheduleCompose();
+      S.scheduleCompose(); row?.__syncReset?.();
     };
     show(effective());
     slider.value = String(effective());
@@ -262,7 +315,7 @@
   // stays honest to the real data), plus a second input for the href when
   // the shape has one. Per-row ↑ ↓ ✕; the "+ Add" bar sits BELOW the rows
   // (P17/BL-028 grammar: list-level CRUD below, not per-row scatter).
-  function listInput(p, target) {
+  function listInput(p, target, row) {
     if (!Array.isArray(target[p.name])) target[p.name] = [];
     const arr = target[p.name];
     const itemSpec = p.item ?? { name: "item", tier: "recommended", type: "text", label: "Item" };
@@ -290,6 +343,7 @@
     wrap.append(rowsBox);
     const renderRows = () => {
       rowsBox.replaceChildren();
+      row?.__syncReset?.(); // any add/remove/reorder below re-lands here
       arr.forEach((item, i) => {
         const rowEl = S.el("div", { class: "list-row" });
         if (item && typeof item === "object" && !Array.isArray(item)) {
@@ -310,7 +364,7 @@
           const inp = S.el("input", { type: "text", class: "list-main" });
           inp.placeholder = itemSpec.label ?? "Item";
           inp.value = String(item ?? "");
-          inp.addEventListener("input", () => { arr[i] = inp.value; S.scheduleCompose(); });
+          inp.addEventListener("input", () => { arr[i] = inp.value; S.scheduleCompose(); row?.__syncReset?.(); });
           rowEl.append(inp);
         }
         const ops = S.el("span", { class: "list-ops" });
@@ -379,10 +433,28 @@
     return cards;
   }
 
+  // PKG-021: longtext — a growing textarea (min 2 rows, auto-grows to the
+  // content, prose line-height). The draft carries the raw multi-line string;
+  // the compose side's encode() writes the breaks verbatim into the bytes and
+  // entity-encodes the specials — the esc/encode discipline, honored end to end.
+  function longtextInput(p, target, row) {
+    const ta = S.el("textarea", { class: "longtext", rows: "2", spellcheck: "false" });
+    ta.value = String(target[p.name] ?? "");
+    const grow = () => {
+      ta.style.height = "auto";
+      if (ta.scrollHeight > 0) ta.style.height = ta.scrollHeight + "px";
+    };
+    ta.addEventListener("input", () => { target[p.name] = ta.value; grow(); S.scheduleCompose(); row?.__syncReset?.(); });
+    // the row enters the document after renderInspector appends it — the first
+    // paint is when scrollHeight means something, so the initial grow waits a frame
+    requestAnimationFrame(grow);
+    return ta;
+  }
+
   function propInput(p, target, row, c, curVariant) {
     if (p.type === "color") return colorInput(p, target, row);
-    if (p.type === "range") return rangeInput(p, target);
-    if (p.type === "list") return listInput(p, target);
+    if (p.type === "range") return rangeInput(p, target, row);
+    if (p.type === "list") return listInput(p, target, row);
     if (p.type === "enum") {
       // PKG-020: the variant enum renders through the SAME card renderer the
       // Layout section uses — one visual language, no dropdown for the choice
@@ -393,7 +465,7 @@
         if (String(target[p.name] ?? "") === o) oEl.setAttribute("selected", "");
         sel.append(oEl);
       }
-      sel.addEventListener("change", () => { target[p.name] = sel.value; S.scheduleCompose(); });
+      sel.addEventListener("change", () => { target[p.name] = sel.value; S.scheduleCompose(); row?.__syncReset?.(); });
       return sel;
     }
     if (p.type === "number") {
@@ -404,13 +476,22 @@
         const v = Number(inp.value);
         const broken = p.range && (v < p.range[0] || v > p.range[1]);
         row.classList.toggle("law-broken", !!broken);
-        target[p.name] = v; S.scheduleCompose();
+        target[p.name] = v; S.scheduleCompose(); row?.__syncReset?.();
       });
+      return inp;
+    }
+    if (p.type === "longtext") return longtextInput(p, target, row);
+    // PKG-021: a url-typed prop is an url input — the browser's own url
+    // semantics (validation, the accent focus) on a field that carries a link
+    if (p.type === "url") {
+      const inp = S.el("input", { type: "url", spellcheck: "false", placeholder: "https://…" });
+      inp.value = String(target[p.name] ?? "");
+      inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); row?.__syncReset?.(); });
       return inp;
     }
     const inp = S.el("input", { type: "text" });
     inp.value = String(target[p.name] ?? "");
-    inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); });
+    inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); row?.__syncReset?.(); });
     return inp;
   }
 })();

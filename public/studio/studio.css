@@ -216,3 +216,41 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 43px - 28px - 4
 .list-addbar { margin-top: 2px; }
 .list-add { display: block; width: 100%; color: var(--soft); font-size: 12px; padding: 4px 0; }
 .list-add:hover { color: var(--ink); }
+
+/* PKG-021 longtext — the growing textarea: same dressing as the text input,
+   prose leading, no resize handle (the box grows itself) */
+.prop textarea.longtext {
+  width: 100%; background: var(--panel-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px;
+  font: inherit; font-size: 12.5px; line-height: 1.55;
+  resize: none; overflow: hidden; display: block;
+}
+.prop textarea.longtext:focus { outline: none; border-color: var(--accent); }
+
+/* PKG-022 tooltips — the ? affordance on every prop label (hover/focus speaks
+   the spec's description) + the per-value ⟲ (WX-014's blue-Reset-per-field law) */
+.prop label { padding-right: 30px; }
+.prop-help {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 13px; height: 13px; margin-left: 6px; padding: 0; vertical-align: 1px;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2);
+  color: var(--faint); font-size: 9px; line-height: 1; cursor: help;
+}
+.prop-help:hover, .prop-help:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+.prop-help .q { display: block; }
+.prop-help .tip {
+  position: absolute; top: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 230px; padding: 6px 9px;
+  background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 6px;
+  color: var(--ink); font-size: 11.5px; font-weight: 400; letter-spacing: 0;
+  text-transform: none; line-height: 1.5; text-align: left;
+  opacity: 0; visibility: hidden; pointer-events: none; z-index: 30;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+.prop-help:hover .tip, .prop-help:focus .tip { opacity: 1; visibility: visible; }
+.prop-reset {
+  position: absolute; top: 0; right: 0; padding: 0 2px; line-height: 1.4;
+  color: var(--faint); font-size: 12px;
+}
+.prop-reset:hover { color: var(--accent); }
+.prop-reset[hidden] { display: none; }
