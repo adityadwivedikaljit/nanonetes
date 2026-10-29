@@ -79,7 +79,27 @@ export function pageModelFromRaw(x: unknown): PageModel {
         `layout: "${layoutName}" is not a known layout (expected one of ${PAGE_LAYOUTS.join(" | ")})`,
       );
     }
-    return { title, theme: themeName, layout, slots: parseSlots(o["slots"]) };
+    // IRIS-C1: description + palette ride the boundary too — the Mirror's
+    // Page section and Role editor write them; dropping them here would
+    // silently erase every page-meta and re-skin on each compose
+    const description = optString(o, "description", { max: 400 });
+    let palette: Record<string, string> | undefined;
+    if (o["palette"] !== undefined && o["palette"] !== null) {
+      const rawPal = reqObj(o["palette"], "palette");
+      palette = {};
+      for (const [k, v] of Object.entries(rawPal)) {
+        if (typeof v !== "string") throw new TypeError(`palette.${k}: expected a string, got ${typeof v}`);
+        palette[k] = v;
+      }
+    }
+    return {
+      title,
+      theme: themeName,
+      layout,
+      slots: parseSlots(o["slots"]),
+      ...(description !== undefined ? { description } : {}),
+      ...(palette !== undefined ? { palette } : {}),
+    };
   } catch (e) {
     // the toolbox speaks ParseError; the contract here (and the 400 mapping)
     // speaks TypeError — translate, keeping the named field path intact

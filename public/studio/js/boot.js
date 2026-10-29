@@ -26,6 +26,13 @@
   }
   S.$("#btn-save").addEventListener("click", S.saveSlug);
   S.$("#revert-all").addEventListener("click", () => { state.working = {}; S.seedWorking(); S.renderInspector(); S.scheduleCompose(); S.flash("reverted to defaults"); });
+  // PKG-031: the unload guard — a dirty studio asks before the tab dies.
+  // Chrome shows the real dialog only with user activation; the behavior the
+  // package owns (preventDefault iff dirty) is what the probe pins with a
+  // synthetic cancelable beforeunload.
+  addEventListener("beforeunload", (e) => {
+    if (S.isDirty()) { e.preventDefault(); e.returnValue = ""; }
+  });
 
   const wantsWizard = !new URLSearchParams(location.search).get("slug");
   Promise.all([S.api.citizens(), S.api.templates()]).then(async ([citizens, templates]) => {

@@ -46,9 +46,13 @@
         let draft = {};
         if (sec.id) draft = state.working[sec.id] ?? {};
         else draft = state.working[S.protoKey(sec.kind)] ?? {};
+        // IRIS-C5: assign the id INTO the model section before building the
+        // output — same-pass assignments must be visible to the next
+        // nextInstanceId scan, or two fresh heroes collide on one id.
+        if (!sec.id) sec.id = S.nextInstanceId(sec.kind);
         const defaults = c ? c.defaults : {};
         const out = {
-          id: sec.id ?? S.nextInstanceId(sec.kind),
+          id: sec.id,
           kind: sec.kind,
           variant,
           props: { ...defaults, ...(sec.props ?? {}), ...draft },
@@ -58,11 +62,21 @@
       });
     }
     state.model.slots = slots;
+    // PKG-027: the journal's rhythm — snapshot-on-compose. One entry per
+    // compose whose significant editor state (model + drafts) drifted since
+    // the last snapshot; the engine, the drift guard and the diff label live
+    // in state.js. Every mutation site already funnels here through
+    // scheduleCompose — addToSlot, remove, reorder, rename, variant pick,
+    // prop-edit bursts, theme change, reset — so the journal rides the one
+    // writer instead of patching every file. The first entry ever is the
+    // boot base; a per-site S.record(label) (the integrator's semantic-label
+    // path) pre-empts the generic diff label without double-entry.
+    S.recordCompose();
     const r = await S.api.compose(state.model);
     if (r.html) {
       // the preview copy carries the selection wiring — never the saved bytes
       const wired = r.html.replace("</body>",
-        '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");if(!el)return;document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});el.classList.add("nn-sel");var main=document.querySelector("[data-slot=main]");if(!main||!main.contains(el))return;var all=[].slice.call(main.querySelectorAll("[data-component]"));parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script></body>');
+        '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");var main=document.querySelector("[data-slot=main]");if(!main||!main.contains(el)){parent.postMessage({nnSelect:null},"*");return;}var all=[].slice.call(main.querySelectorAll("[data-component]"));parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script></body>');
       S.$("#preview").srcdoc = wired.replace("<html lang=\"en\"", "<html lang=\"en\" data-theme=\"light\"");
       S.$("#preview").addEventListener("load", () => {
         try { S.$("#preview").contentDocument.documentElement.style.scrollbarWidth = "thin"; } catch (err) {}
@@ -75,6 +89,12 @@
     // shown while main is empty, hidden the moment a section exists.
     S.renderInvitation();
     S.renderLayers();
+    // PKG-031/032: the dirty state and the draft autosave ride the one writer
+    // — compare + re-arm per compose, after the model is canonical (the drafts
+    // have merged into slots[*].props), so a headline edit reads as dirty
+    // exactly like a placement does.
+    S.dirtyCheck();
+    S.scheduleDraftSave();
   };
 
   window.addEventListener("message", (e) => {
