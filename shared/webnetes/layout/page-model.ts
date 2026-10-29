@@ -30,6 +30,13 @@ export interface SectionInstance {
 
 export interface PageModel {
   title: string;
+  /** the page's meta description (PKG-029) — composePage emits
+   * <meta name="description"> when present; extractPage recovers it. */
+  description?: string | undefined;
+  /** per-role palette overrides (PKG-030, the Role editor's Apply) — merged
+   * after the world's light vars in :root, so a role override re-skins the
+   * page without touching the nine-world registry. */
+  palette?: Record<string, string> | undefined;
   theme?: string | undefined;
   layout: PageLayout;
   slots: Partial<Record<SlotId, SectionInstance[]>>;
@@ -88,6 +95,18 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const t = THEMES[themeName] ?? THEMES.beauty!;
   const vars = (set: WorldPalette) =>
     Object.entries(set).map(([k, v]) => `--${k}:${v}`).join(";");
+  // PKG-030: the Role editor's override — merged after the world's light vars
+  // in :root (last write wins), so a role recolor re-skins the page without
+  // touching the nine-world registry. An entry equal to the world's own value
+  // is no override at all — dropped, so the byte law survives the extract
+  // side's diff (extract can only recover what differs from the world).
+  const overrides = model.palette
+    ? Object.entries(model.palette)
+      .filter(([k, v]) =>
+        k in t.light && v !== t.light[k as keyof WorldPalette]
+      )
+      .map(([k, v]) => `--${k}:${v}`)
+    : [];
   const tierRules = (Object.entries(MEDIA_TIERS) as Array<[string, number]>)
     .map(([_tier, px], i) => `@media (max-width:${px}px){.nn-page{--nn-pad:${18 - i * 2}px}}`)
     .join("\n");
@@ -118,12 +137,12 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(model.title)}</title>
-<meta name="theme-color" content="${t.light.paper}">
+${model.description ? `<meta name="description" content="${esc(model.description)}">\n` : ""}<meta name="theme-color" content="${t.light.paper}">
 <style>
 @layer nn-page {
   :root {
     color-scheme: light;
-    ${vars(t.light)}
+    ${vars(t.light)}${overrides.length ? ";" + overrides.join(";") : ""}
     --body: Georgia, "Iowan Old Style", serif;
     --display: Georgia, "Iowan Old Style", serif;
     --label: system-ui, "Segoe UI", sans-serif;
@@ -229,8 +248,23 @@ ${footer}
 
 export function extractPage(html: string, lookup: CitizenLookup, slug?: string): PageModel {
   const title = unesc(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+  // PKG-029: the page's own identity survives the round trip — the meta
+  // description is recovered when the bytes carry it (compose only ever
+  // emits it for a non-empty description, so absent stays absent)
+  const descRaw = html.match(/<meta name="description" content="([^"]*)">/)?.[1];
   const theme = html.match(/data-theme-domain="([a-z]+)"/)?.[1];
   const layout = (html.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single") as PageModel["layout"];
+  // PKG-030: the Role editor's override is recovered by diffing the :root
+  // block against the world's own light palette — compose only ever merges
+  // what differs, so the diff is exact and the byte law round-trips.
+  const t = THEMES[theme ?? "beauty"] ?? THEMES.beauty!;
+  const palette: Record<string, string> = {};
+  const rootBlock = html.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  for (const m of rootBlock.matchAll(/--([a-z-]+):([^;}\n]+)/g)) {
+    const key = m[1] ?? "";
+    const value = (m[2] ?? "").trim();
+    if (key in t.light && value !== t.light[key as keyof WorldPalette]) palette[key] = value;
+  }
   const slots: Partial<Record<SlotId, SectionInstance[]>> = {};
   for (const id of SLOT_IDS) {
     const region = html.match(new RegExp(`<!--nn-slot:${id}-->([\\s\\S]*?)<!--/nn-slot:${id}-->`))?.[1];
@@ -262,7 +296,14 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     }
     slots[id] = sections;
   }
-  return { title, theme, layout, slots };
+  return {
+    title,
+    ...(descRaw !== undefined ? { description: unesc(descRaw) } : {}),
+    ...(Object.keys(palette).length ? { palette } : {}),
+    theme,
+    layout,
+    slots,
+  };
 }
 
 function unesc(s: string): string {

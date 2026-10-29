@@ -8,7 +8,11 @@
     const box = S.$("#inspector");
     const kind = state.selectedKind;
     const c = state.citizens.find((x) => x.kind === kind);
-    if (!c) { box.replaceChildren(S.el("p", { class: "none" }, "Click a section in the page, or pick one from the library.")); return; }
+    // PKG-029: with no selection the Mirror edits the PAGE itself — the
+    // static "click a section" prompt is gone; the page's own identity
+    // (title, meta description, slug) is reachable exactly when nothing
+    // else is selected.
+    if (!c) { renderPageEditor(); return; }
     // PKG-013: the inspector binds to the selected INSTANCE — the drafts key
     // by instance id. A selection whose instance is gone (or a library pick
     // with nothing placed) falls back to the kind's prototype scratch.
@@ -21,7 +25,12 @@
     }
     const live = state.working[key];
     box.replaceChildren();
-    box.append(S.el("div", { class: "sel-name" }, c.name));
+    // issue #3 (instance-bound end-to-end): the header binds the INSTANCE —
+    // the placed section's label leads when it carries one (the Layers
+    // rename's twin in the Mirror), the citizen name stays the fallback for
+    // unlabeled placements and the library's prototype scratch; the kind
+    // line keeps the ground truth (kind · #id).
+    box.append(S.el("div", { class: "sel-name" }, placed?.label || c.name));
     box.append(S.el("div", { class: "sel-kind" }, c.kind + (placed ? " · #" + key : "")));
 
     // PKG-020: the variant choice has ONE renderer. The Layout section and the
@@ -98,6 +107,143 @@
     box.append(revert);
   };
 
+  // PKG-029: deselect — the selection clears and the PAGE editor returns.
+  // The wire: clicks in the preview that miss every [data-component] post
+  // {nnSelect:null} (compose.js owns that script) and the message handler
+  // routes them here; the probe (and the boot call, COO-requested) may also
+  // invoke S.deselect() directly. The preview's .nn-sel highlight is cleared
+  // too — no selection, no frame.
+  S.deselect = () => {
+    state.selectedKind = null;
+    state.selectedId = null;
+    state.selectedVariant = null;
+    try {
+      const doc = S.$("#preview")?.contentDocument;
+      doc?.querySelectorAll("[data-component].nn-sel").forEach((x) => x.classList.remove("nn-sel"));
+    } catch { /* the preview copy is not always reachable — the highlight is cosmetic */ }
+    S.renderInspector();
+  };
+
+  // PKG-029: the PAGE editor — the no-selection Mirror. Title binds
+  // model.title (the top bar's model name follows), the meta description
+  // textarea binds model.description (the longtext widget, page-level),
+  // the slug field mirrors the top bar's (either edits the one truth), and
+  // while the page has no sections a hint opens the Shelf.
+  function renderPageEditor() {
+    const box = S.$("#inspector");
+    box.replaceChildren();
+    box.append(S.el("div", { class: "sel-name" }, "Page"));
+    box.append(S.el("div", { class: "sel-kind" }, "the page itself"));
+
+    box.append(S.el("div", { class: "insp-sec" }, "Page"));
+
+    // Title — the page's announcement; compose carries it into <title> live.
+    const titleRow = S.el("div", { class: "prop" });
+    titleRow.append(S.el("label", {}, "Title"));
+    const title = S.el("input", { type: "text", placeholder: "The page's name" });
+    title.value = String(state.model.title ?? "");
+    title.addEventListener("input", () => {
+      state.model.title = title.value;
+      const nm = S.$("#model-name");
+      if (nm) nm.textContent = title.value;
+      S.scheduleCompose();
+    });
+    titleRow.append(title);
+    box.append(titleRow);
+
+    // Meta description — the page-level longtext; composePage emits it as
+    // <meta name="description"> when non-empty (the PKG-029 model ground).
+    const descRow = S.el("div", { class: "prop" });
+    descRow.append(S.el("label", {}, "Meta description"));
+    descRow.append(longtextInput(
+      { name: "description", tier: "recommended", type: "longtext", label: "Meta description" },
+      state.model,
+      descRow,
+    ));
+    box.append(descRow);
+
+    // Slug — a mirror of the top bar's field, not a second truth: typing in
+    // either lands in both. The mirror also adopts the URL's slug on first
+    // render when the top bar was never filled (the ?slug boot path).
+    const slugRow = S.el("div", { class: "prop" });
+    slugRow.append(S.el("label", {}, "Slug"));
+    const top = S.$("#slug-input");
+    if (top && !top.value) {
+      const q = new URLSearchParams(location.search).get("slug");
+      if (q) top.value = q;
+    }
+    const slug = S.el("input", { type: "text", class: "page-slug", spellcheck: "false", placeholder: "page-slug" });
+    slug.value = top?.value ?? "";
+    slug.addEventListener("input", () => { if (top && top.value !== slug.value) top.value = slug.value; });
+    if (top && !top.dataset.slugMirrored) {
+      top.dataset.slugMirrored = "1";
+      top.addEventListener("input", () => {
+        const m = S.$("#inspector input.page-slug");
+        if (m && m.value !== top.value) m.value = top.value;
+      });
+    }
+    slugRow.append(slug);
+    box.append(slugRow);
+
+    // PKG-030: the Role editor — beneath the Page section, one row per role
+    // of the current world (swatch + name). A row's click opens the LANDED
+    // PKG-017 color popover anchored in the row; Apply writes a model.palette
+    // override (the engine merges it after the world's vars — the PKG-030
+    // model ground), and "Reset palette" clears the override so the world's
+    // own colors return.
+    box.append(S.el("div", { class: "insp-sec" }, "Roles"));
+    const roleList = S.el("div", { class: "role-list" });
+    for (const role of ROLES) roleList.append(roleRow(role));
+    box.append(roleList);
+    const reset = S.el("button", { class: "palette-reset", type: "button" }, "Reset palette");
+    reset.addEventListener("click", () => {
+      if (!state.model.palette) return;
+      delete state.model.palette;
+      S.renderInspector(); S.scheduleCompose();
+    });
+    box.append(reset);
+
+    // the first-section hint: only while main is empty — a door to the
+    // Shelf (the Add tab), not a dead prompt.
+    if ((state.model.slots.main ?? []).length === 0) {
+      const hint = S.el("button", { class: "page-hint", type: "button" }, "Add your first section — open the Shelf");
+      hint.addEventListener("click", () => S.$("#tab-add-btn")?.click());
+      box.append(hint);
+    }
+  }
+
+  // PKG-030: one Role row — the swatch shows the role's EFFECTIVE color (the
+  // override when one is set, the world's own otherwise), the click opens the
+  // landed PKG-017 popover bound to the palette entry. Apply (or a role chip,
+  // which binds this role to another's var) writes model.palette[role]; the
+  // engine merges it after the world's vars (the PKG-030 model ground).
+  function roleRow(role) {
+    const row = S.el("div", { class: "role-row", "data-role": role });
+    const btn = S.el("button", { class: "role-swatch", type: "button" });
+    const paint = () => {
+      const world = worldPalette()[role] ?? "";
+      const cur = String(state.model.palette?.[role] ?? "").trim();
+      const eff = cur || world;
+      btn.style.background = swatchPaint(eff, worldPalette()) || "transparent";
+      btn.dataset.value = eff;
+      btn.title = role + " · " + eff;
+    };
+    paint();
+    row.append(btn, S.el("span", { class: "role-name" }, role));
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation(); // the swatch's own click must not read as "outside"
+      if (openPop?.btn === btn) { closePop(); return; }
+      closePop();
+      colorPopover(btn, row,
+        () => state.model.palette?.[role] ?? "",
+        (v) => {
+          (state.model.palette ??= {})[role] = v;
+          paint(); S.scheduleCompose();
+        });
+    });
+    return row;
+  }
+
   // PKG-022: the one label builder — text, the ⚖ law hint, and the ? affordance
   // whose tooltip SPEAKS the spec's description (PKG-024's copy, hover or focus)
   function propLabel(p) {
@@ -159,6 +305,16 @@
     if (role) return pal[role] ?? "";
     return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v) ? v : "";
   }
+  // PKG-030: the Role editor's paint — resolves var(--role) through the
+  // palette and passes hex AND rgb/rgba through (the world's accent-soft and
+  // line are rgba — the role swatches must show them; displayColor's landed
+  // hex-only contract stays untouched for the PKG-017 widget)
+  function swatchPaint(value, pal) {
+    const v = String(value ?? "").trim();
+    const role = v.match(/^var\(--([a-z-]+)\)$/)?.[1];
+    const c = role ? pal[role] ?? "" : v;
+    return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c) || /^rgba?\(/i.test(c) ? c : "";
+  }
   let openPop = null; // only one color popover open at a time
   const closePop = () => {
     if (!openPop) return;
@@ -179,44 +335,56 @@
       e.stopPropagation(); // the swatch's own click must not read as "outside"
       if (openPop?.btn === btn) { closePop(); return; }
       closePop();
-      const pal = worldPalette();
-      const pop = S.el("div", { class: "color-pop" });
-      const grid = S.el("div", { class: "role-grid" });
-      for (const role of ROLES) {
-        const chip = S.el("button", { class: "role-chip", type: "button", "data-role": role });
-        const dot = S.el("i");
-        dot.style.background = pal[role] ?? "transparent";
-        chip.append(dot, S.el("span", {}, role));
-        chip.addEventListener("click", () => {
-          target[p.name] = "var(--" + role + ")";
-          paintBtn(); S.scheduleCompose(); row?.__syncReset?.(); closePop();
+      colorPopover(btn, btn.closest(".prop"),
+        () => target[p.name],
+        (v) => {
+          target[p.name] = v;
+          paintBtn(); S.scheduleCompose(); row?.__syncReset?.();
         });
-        grid.append(chip);
-      }
-      pop.append(grid);
-      const hexRow = S.el("div", { class: "hex-row" });
-      const hex = S.el("input", { class: "hex-input", type: "text", spellcheck: "false", placeholder: "#rrggbb" });
-      hex.value = String(target[p.name] ?? "").startsWith("#") ? String(target[p.name]) : "";
-      const apply = S.el("button", { class: "hex-apply", type: "button" }, "Apply");
-      apply.addEventListener("click", () => {
-        const v = hex.value.trim();
-        if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v)) { hex.classList.add("bad"); return; }
-        target[p.name] = v;
-        paintBtn(); S.scheduleCompose(); row?.__syncReset?.(); closePop();
-      });
-      hex.addEventListener("input", () => hex.classList.remove("bad"));
-      hex.addEventListener("keydown", (ev) => { if (ev.key === "Enter") apply.click(); });
-      hexRow.append(hex, apply);
-      pop.append(hexRow);
-      btn.closest(".prop").append(pop);
-      const onDoc = (ev) => {
-        if (!pop.contains(ev.target)) closePop();
-      };
-      document.addEventListener("click", onDoc);
-      openPop = { pop, btn, onDoc };
-      hex.focus();
     });
     return btn;
+  }
+
+  // PKG-030: the popover builder, now ONE for both consumers — the citizen
+  // color prop (PKG-017) and the Role editor's palette rows. The 7 role chips
+  // (→ var(--role)) first, then HEX + Apply; onPick writes the choice (the
+  // caller paints and composes); the popover anchors inside `anchor`, an
+  // outside click closes it, typing does not.
+  function colorPopover(btn, anchor, getValue, onPick) {
+    const pal = worldPalette();
+    const pop = S.el("div", { class: "color-pop" });
+    const grid = S.el("div", { class: "role-grid" });
+    for (const role of ROLES) {
+      const chip = S.el("button", { class: "role-chip", type: "button", "data-role": role });
+      const dot = S.el("i");
+      dot.style.background = pal[role] ?? "transparent";
+      chip.append(dot, S.el("span", {}, role));
+      chip.addEventListener("click", () => { onPick("var(--" + role + ")"); closePop(); });
+      grid.append(chip);
+    }
+    pop.append(grid);
+    const hexRow = S.el("div", { class: "hex-row" });
+    const hex = S.el("input", { class: "hex-input", type: "text", spellcheck: "false", placeholder: "#rrggbb" });
+    const cur = String(getValue() ?? "");
+    hex.value = cur.startsWith("#") ? cur : "";
+    const apply = S.el("button", { class: "hex-apply", type: "button" }, "Apply");
+    apply.addEventListener("click", () => {
+      const v = hex.value.trim();
+      if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v)) { hex.classList.add("bad"); return; }
+      onPick(v); closePop();
+    });
+    hex.addEventListener("input", () => hex.classList.remove("bad"));
+    hex.addEventListener("keydown", (ev) => { if (ev.key === "Enter") apply.click(); });
+    hexRow.append(hex, apply);
+    pop.append(hexRow);
+    anchor.append(pop);
+    const onDoc = (ev) => {
+      if (!pop.contains(ev.target)) closePop();
+    };
+    document.addEventListener("click", onDoc);
+    openPop = { pop, btn, onDoc };
+    hex.focus();
+    return pop;
   }
 
   // PKG-018: the range widget — a real slider (min/max from spec.range, step

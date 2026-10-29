@@ -20,6 +20,9 @@ import { citizen as byKind } from "../shared/webnetes/catalog/registry.ts";
 const L = byKind;
 import { runAllLaws } from "../shared/webnetes/laws.ts";
 import { citizenKinds } from "../shared/webnetes/catalog/registry.ts";
+// issue #3: the studio's own save→load hands (the same pure handlers the
+// server routes stand on) — the instance-bound ground rides them
+import { loadSite, saveSite } from "../shared/webnetes/studio/handlers.ts";
 
 const model: PageModel = {
   title: "The Catalog House",
@@ -119,6 +122,63 @@ Deno.test("extract: the model survives — title, theme, layout, slots, props", 
   assertEquals(back.slots.footer?.[0]?.kind, "footer");
 });
 
+// ---------- PKG-029: the page's own identity — title, description, palette ----------
+Deno.test("page identity: composePage emits <meta name=description> when the model carries one", () => {
+  const described: PageModel = { ...model, description: "Rooms that hold lives — measured, made, handed over." };
+  const html = composePage(described, L);
+  assertMatch(html, /<meta name="description" content="Rooms that hold lives — measured, made, handed over\.">/);
+});
+
+Deno.test("page identity: no description in the model, no meta in the bytes", () => {
+  const html = composePage(model, L); // the fixture carries no description
+  assert(!/<meta name="description"/.test(html), "the meta must be absent when no description is set");
+});
+
+Deno.test("page identity: extract recovers the description and the byte law holds with one", () => {
+  const described: PageModel = { ...model, description: 'Measured & "handed over" <always>' };
+  const html = composePage(described, L);
+  const back = extractPage(html, L);
+  assertEquals(back.description, 'Measured & "handed over" <always>');
+  assertEquals(composePage(back, L), html);
+});
+
+// ---------- PKG-030: the Role editor's palette override ----------
+Deno.test("palette override: composePage merges it after the world vars in :root", () => {
+  // the fixture's world is beauty — its light accent is #9c5a4c
+  const recolored: PageModel = { ...model, palette: { accent: "#B7C7A9" } };
+  const html = composePage(recolored, L);
+  const root = html.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  assertMatch(root, /--accent:#9c5a4c/, "the world's own accent still stands");
+  assertMatch(root, /--accent:#B7C7A9/, "the override lands in :root");
+  assert(
+    root.indexOf("--accent:#9c5a4c") < root.indexOf("--accent:#B7C7A9"),
+    "the override is merged AFTER the world vars — last write wins",
+  );
+});
+
+Deno.test("palette override: an entry equal to the world's own value is no override at all", () => {
+  const same: PageModel = { ...model, palette: { accent: "#9c5a4c" } };
+  assertEquals(composePage(same, L), composePage(model, L));
+});
+
+Deno.test("palette override: no palette in the model, the world vars appear exactly once", () => {
+  const html = composePage(model, L); // the fixture carries no palette
+  const root = html.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  assertEquals([...root.matchAll(/--accent:/g)].length, 1);
+});
+
+Deno.test("palette override: extract recovers the override", () => {
+  const recolored: PageModel = { ...model, palette: { accent: "#B7C7A9", ink: "#101010" } };
+  const back = extractPage(composePage(recolored, L), L);
+  assertEquals(back.palette, { accent: "#B7C7A9", ink: "#101010" });
+});
+
+Deno.test("palette override: the byte law holds with one", () => {
+  const recolored: PageModel = { ...model, palette: { accent: "#B7C7A9", soft: "rgba(30,30,30,.2)" } };
+  const html = composePage(recolored, L);
+  assertEquals(composePage(extractPage(html, L), L), html);
+});
+
 // ---------- marker v2: deterministic ids + studio labels ----------
 Deno.test("marker v2: two hero instances in main get distinct ids (hero-1, hero-2)", () => {
   const hero = model.slots.main?.[0];
@@ -162,6 +222,63 @@ Deno.test("marker v2: legacy 3-part markers still extract (no throw, no id/label
   assertEquals(hero?.kind, "hero");
   assertEquals(hero?.id, undefined);
   assertEquals(hero?.label, undefined);
+});
+
+// ---------- instance-bound end-to-end (issue #3): two heroes are two full citizens ----------
+// The labeled two-hero fixture — distinct ids, distinct labels, distinct props:
+// exactly the shape a labeled save produces and a load must hand back whole.
+const heroPrime = {
+  kind: "hero", variant: "atelier", id: "hero-1", label: "Hero Prime",
+  props: { variant: "atelier", veil: false, kicker: "PRIME", headline: "Rooms that hold lives.", lede: "Measured, made, handed over.", credentials: "SINCE 2012", actions: [{ cls: "btn primary", href: "#main", label: "Begin" }] },
+};
+const heroSecond = {
+  kind: "hero", variant: "centered", id: "hero-2", label: "Hero Second",
+  props: { variant: "centered", veil: false, kicker: "SECOND", headline: "The second voice.", lede: "Two heroes, two stories.", credentials: "ALSO HERE", actions: [{ cls: "btn", href: "#main", label: "Hear" }] },
+};
+const twins: PageModel = {
+  ...model,
+  slots: {
+    ...model.slots,
+    main: [heroPrime, model.slots.main![1]!, heroSecond],
+  },
+};
+
+Deno.test("instance-bound: two heroes with distinct labels and props compose to distinct labeled markers", () => {
+  const html = composePage(twins, L);
+  assertMatch(html, /<!--nn-section:hero:atelier:id="hero-1" label="Hero%20Prime"-->/);
+  assertMatch(html, /<!--nn-section:hero:centered:id="hero-2" label="Hero%20Second"-->/);
+  assert(html.includes("Rooms that hold lives."), "hero-1's own headline is in the bytes");
+  assert(html.includes("The second voice."), "hero-2's own headline is in the bytes");
+});
+
+Deno.test("instance-bound: the studio's save→load path hands back ids, labels, and both props whole", () => {
+  const captured: { path: string; data: string }[] = [];
+  const deps = { write: (path: string, data: string) => { captured.push({ path, data }); }, commit: (_msg: string) => {} };
+  const saved = saveSite("zz-instance-test", JSON.parse(JSON.stringify(twins)), deps);
+  assert(saved.ok, JSON.stringify(saved));
+  assertEquals(captured.length, 1);
+  const back = loadSite("zz-instance-test", () => captured[0]!.data);
+  assert(back.ok && back.model, JSON.stringify(back));
+  const m = back.model!;
+  const first = m.slots.main?.[0];
+  const last = m.slots.main?.[2];
+  assertEquals(first?.id, "hero-1");
+  assertEquals(first?.label, "Hero Prime");
+  assertEquals((first?.props as { headline: string }).headline, "Rooms that hold lives.");
+  assertEquals(last?.id, "hero-2");
+  assertEquals(last?.label, "Hero Second");
+  assertEquals((last?.props as { headline: string }).headline, "The second voice.");
+});
+
+Deno.test("instance-bound: the loaded two-hero model recomposes byte-identical (the load→compose leg)", () => {
+  const html = composePage(twins, L);
+  const captured: { path: string; data: string }[] = [];
+  const deps = { write: (path: string, data: string) => { captured.push({ path, data }); }, commit: (_msg: string) => {} };
+  const saved = saveSite("zz-instance-test", JSON.parse(JSON.stringify(twins)), deps);
+  assert(saved.ok, JSON.stringify(saved));
+  const back = loadSite("zz-instance-test", () => captured[0]!.data);
+  assert(back.ok && back.model);
+  assertEquals(composePage(back.model!, L), html);
 });
 
 // ---------- ground laws on composed pages ----------
