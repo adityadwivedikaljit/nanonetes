@@ -60,6 +60,33 @@ def region_folder(rid):
     return None
 
 
+_CONTENT_DOI_INDEX = {}  # folder → {doi-or-stem variant: filename}
+
+
+def folder_doi_index(pdir):
+    """Alias resolution for harvest-named evidence: some papers on disk carry
+    epmc-/oa- filename prefixes instead of their DOI stem, but carry the true
+    DOI inside the file head. Index each paper file's head once per folder so
+    alias-named evidence resolves without renaming evidence files."""
+    key = str(pdir)
+    if key in _CONTENT_DOI_INDEX:
+        return _CONTENT_DOI_INDEX[key]
+    idx = {}
+    if pdir.exists():
+        for p in pdir.iterdir():
+            idx.setdefault(p.stem.lower(), p.name)
+            if p.suffix.lower() not in (".xml", ".pdf"):
+                continue  # manifests/tsvs list DOIs but are not evidence — only papers resolve
+            try:
+                head = p.read_text(errors="ignore")[:40000].lower()
+            except Exception:
+                continue
+            for m in re.finditer(r"10\.\d{4,5}/[a-z0-9._/-]+", head):
+                idx.setdefault(m.group(0).rstrip(".,;)"), p.name)
+    _CONTENT_DOI_INDEX[key] = idx
+    return idx
+
+
 def validate(rid, instruments, existing_pairs):
     folder = region_folder(rid)
     if not folder:
@@ -109,7 +136,7 @@ def validate(rid, instruments, existing_pairs):
             safe = doi.replace("/", "_")  # papers dirs name files doi with '/' -> '_'
             if not doi.startswith("10."):
                 reasons.append(f"doi '{doi}' malformed")
-            elif safe not in on_disk:
+            elif safe not in on_disk and doi not in folder_doi_index(pdir):
                 reasons.append(f"doi {doi} has no paper on disk in {folder}/papers")
         elif kind == "profile":
             term = str(ev.get("term", "")).strip().lower()
