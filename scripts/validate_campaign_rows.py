@@ -82,7 +82,12 @@ def folder_doi_index(pdir):
             except Exception:
                 continue
             for m in re.finditer(r"10\.\d{4,5}/[a-z0-9._/-]+", head):
-                idx.setdefault(m.group(0).rstrip(".,;)"), p.name)
+                raw = m.group(0).rstrip(".,;)")
+                # Frontiers-style landing URLs embed the DOI as doi/abstract|full|pdf —
+                # register both the raw form and the clean DOI prefix
+                clean = re.sub(r"/(abstract|full|pdf|correction|annotation|figure[0-9]*)$", "", raw)
+                idx.setdefault(raw, p.name)
+                idx.setdefault(clean, p.name)
     _CONTENT_DOI_INDEX[key] = idx
     return idx
 
@@ -93,6 +98,14 @@ def validate(rid, instruments, existing_pairs):
         return [], [{"error": f"unknown region id {rid}"}]
     pdir = REGIONS / folder / "papers"
     on_disk = {p.stem for p in pdir.iterdir()} if pdir.exists() else set()
+    # harvest-name aliases: epmc-/oa-/pmc- prefixed files carry the doi-suffix
+    # stem after the prefix — register stripped forms so oa-10.1038_ncomms6547
+    # resolves to doi 10.1038/ncomms6547 (safe form 10.1038_ncomms6547)
+    if pdir.exists():
+        for p in pdir.iterdir():
+            stripped = re.sub(r"^(epmc-pmc\d+|epmc-|oa-|pmc-)", "", p.stem)
+            if stripped != p.stem:
+                on_disk.add(stripped)
     mp = REGIONS / folder / "master.json"
     master = json.load(open(mp))
     terms = {t["term"]: t.get("association", 0) for t in master.get("tags", {}).get("terms", [])}
