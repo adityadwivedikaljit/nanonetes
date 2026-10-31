@@ -1,41 +1,15 @@
 [
  {
-  "instrument": "forward-masking",
+  "instrument": "cpt",
   "target": "ba17-m",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "High-field fMRI: invisible peripheral stimuli continuously suppressed by a flashing mask in the other eye still evoked retinotopic V1 activity, which foveal attentional load strongly modulated — interocular masking suppresses the stimulus below awareness in V1's own territory.",
+  "via": "fMRI",
+  "observedEffect": "High attentional load in a continuous RSVP letter-stream monitoring task suppresses retinotopic V1 (calcarine) BOLD responses to simultaneously presented invisible task-irrelevant stimuli (Bahrami, Lavie & Rees 2007).",
   "evidence": {
    "kind": "on-disk",
    "doi": "10.1016/j.cub.2007.01.070"
-  }
- },
- {
-  "instrument": "repetition-priming",
-  "target": "ba17-m",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "V1 population responses carry a one-back fading memory: responses to an image contain as much information about the image shown immediately before, and a new stimulus — akin to the masking effect in iconic memory — erases or only weakly masks the predecessor's trace in rapid letter sequences.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pbio.1000260"
-  }
- },
- {
-  "instrument": "contrast-detection",
-  "target": "ba17-m",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Adaptation to prolonged high-contrast input suppresses V1 firing: intrinsic Ca2+- and Na+-activated K+ currents reduce single-neuron responses and temporally decorrelate spike trains over 100 ms to ~20 s (ferret V1 in vitro matched to V1 adaptation data).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1152/jn.00242.2003"
   }
  },
  {
@@ -44,11 +18,37 @@
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "During working-memory delays, V1 held layer-specific persistent activity; a visual mask erased the V1 memory activity (it reappeared at a later point) — masking suppresses V1's fragile stimulus-specific working-memory signal.",
+  "via": "iEEG",
+  "observedEffect": "During delayed-response working-memory maintenance, a brief checkerboard mask transiently abolishes the V1 multi-unit memory trace of the remembered contour; persistent activity reappears after mask offset (macaque V1).",
   "evidence": {
    "kind": "on-disk",
    "doi": "10.1038/ncomms13804"
+  }
+ },
+ {
+  "instrument": "repetition-priming",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Repeating picture descriptions suppresses left calcarine V1 (BA 17): \"The left calcarine sulcus (BA 17) exhibited suppression as well\" in the sense-and-reference repetition conjunction \u2014 Calcarine_L -8,-92,6, K=329, cluster p=0.003, T=4.08 (fMRI adaptation).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2011.00384"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "MEG",
+  "observedEffect": "Viewing emotional faces (Ekman set) induces significant 3-30 Hz power decreases in intracalcarine V1 vs passive baseline: right ICC 14,-76,8 t=-7.29 (250-450 ms, ASD) and left ICC/SCC -20,-70,14 t=-9.16 (450-650 ms, TD) \u2014 task-locked desynchronization, honestly not BOLD.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0041326"
   }
  }
 ]

@@ -1,80 +1,28 @@
 [
  {
-  "instrument": "simple-rt",
-  "target": "ce-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "An imperative stimulus demanding a maximal-speed response is the canonical driver of the hand-knob motor bank ce-l marks: the region's strongest decoded terms are motor (0.0255) with execution (0.0028) and force (0.0039) beside it, and speeded release recruits exactly this bank.",
-  "evidence": {
-   "kind": "profile",
-   "term": "motor"
-  }
- },
- {
-  "instrument": "gonogo",
-  "target": "ce-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "The go-heavy stream keeps the prepotent response machinery loaded: every go trial ends in a speeded key-press executed by the contralateral hand-knob M1 within ce-l; the profile holds motor (0.0255), hand (0.0069) and finger (0.0035) as its task-evoking terms.",
-  "evidence": {
-   "kind": "profile",
-   "term": "motor"
-  }
- },
- {
-  "instrument": "taskswitching",
-  "target": "ce-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "In the on-disk event-related set-shifting fMRI, response-selection events showed group-differential activation at left precentral gyrus (-54,-12,47, BA 6) in the Average-IQ>High-IQ RS2+ contrast, adjacent ce-l's MNI (-46,-14,44); profile holds premotor (0.0094) and execution (0.0028).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1093/cercor/bhp130"
-  }
- },
- {
-  "instrument": "oddball",
-  "target": "ce-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Table 1 of the on-disk EEG-fMRI study lists regions activated during P300-BCI target-detection operations: left precentral gyrus, BA 4, Z 3.99 at (-44,-12,53) - the motor bank ce-l marks - under the green/blue flicker condition whose targets evoke the P300 stream.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3389/fneur.2012.00113"
-  }
- },
- {
-  "instrument": "reward-punishment",
-  "target": "ce-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Whole-brain analysis of the positive-vs-negative reinforcement-valence contrast found a group difference in left precentral gyrus (cluster centroid -61,-7,22, the inferior precentral stretch ~2 cm from ce-l's hand-knob MNI) - an adjacency row, position named honestly.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1038/npp.2008.214"
-  }
- },
- {
-  "instrument": "stopsignal",
+  "instrument": "tactile-adaptation",
   "target": "ce-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Successful cancellation transiently suppresses the initiated motor program at the hand-knob M1 ce-l contains: corticomotor suppression during stopping is the canonical paradigm-driven suppression of this structure; the profile anchors m1 (0.0038) and motor (0.0255).",
+  "observedEffect": "Sustained pressure to the right index fingertip drove exponentially decreasing BOLD over 15 s in contralateral left postcentral gyrus S1 clusters (-51,-21,18; -39,-3,9) - cortical tactile adaptation to sustained SA-I afferent input.",
   "evidence": {
-   "kind": "profile",
-   "term": "m1"
+   "kind": "on-disk",
+   "doi": "10.1186/s12868-015-0207-x"
+  }
+ },
+ {
+  "instrument": "repetition-priming",
+  "target": "ce-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Repeating environmental sounds (identical or semantically related exemplars) suppressed BOLD in left postcentral gyrus BA3 (-45,-21,45; b 5.96 to 1.35) and left precentral BA4/6 - fMRI repetition suppression in left sensorimotor cortex.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhp230"
   }
  }
 ]

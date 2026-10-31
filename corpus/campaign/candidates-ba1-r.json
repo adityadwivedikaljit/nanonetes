@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "instrument": "cpt",
+  "target": "ba1-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Sustained auditory/visual target-detection fMRI (CPT-form): fatigue-induced deactivation (PreE>PostE) of right postcentral gyrus as time on the detection task accumulated \u2014 task-induced attenuation of right S1 under sustained performance, verbatim in the on-disk tables.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0056606"
+  }
+ }
+]

@@ -1,12 +1,12 @@
 [
  {
-  "instrument": "repetition-priming",
+  "instrument": "oddball",
   "target": "lgg-m",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Repetition suppression: fMRI adaptation to repeated stimuli reduces the tuned BOLD response across ventral visual association cortex; lingual banks are V2/V3 by the region's own functional record, and its decoded profile carries visual (0.0097), encoding (0.005), v1 (0.004).",
+  "observedEffect": "Standard-stream adaptation: in visual oddball designs the repeatedly presented standard suppresses stimulus-tuned responses in ventromedial occipital (V2/V3-class) cortex until a deviant recovers them; the region's decoded profile carries visual (0.0097) as its own functional record.",
   "evidence": {
    "kind": "profile",
    "term": "visual"

@@ -1,80 +1,54 @@
 [
  {
-  "instrument": "igt",
+  "instrument": "antisaccade",
   "target": "pcun-m",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Decision-Reward Uncertainty fMRI in adolescents: behavioral-risk trials evoked greater activation than reward-risk and no-risk conditions in precuneus, with ACC, frontal poles, inferior parietal lobe and insula.",
+  "observedEffect": "ALE meta-analysis of antisaccade fMRI/PET (Jamadar et al. 2013, Table 4): antisaccade > prosaccade converges on right precuneus BA 7 (14,-66,48), and antisaccade > fixation on right IPS/precuneus BA 7 (26,-62,48) \u2014 task-evoked pcun-m engagement grounding stimulation aimed at oculomotor-inhibitory control.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.3389/fpsyt.2011.00068"
+   "doi": "10.3389/fpsyg.2013.00749"
   }
  },
  {
-  "instrument": "reward-prediction",
+  "instrument": "nback",
   "target": "pcun-m",
-  "role": "stimulator",
+  "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "fMRI anticipation task: anticipating a larger reward activated precuneus bilaterally, and the incentive conjunction of effort and reward anticipation converged in striatum, bilateral precuneus and right ACC.",
+  "via": "fMRI",
+  "observedEffect": "n-back fMRI in schizophrenia (Sapara et al. 2014, Table 2): precuneus BA 7 peaks at MNI 6,-52,50 (T=4.33) for 2-back > rest and 2,-52,50 for 2-back > 1-back in preserved- vs poor-insight patients; pcun-m BOLD under working-memory load is the assessor signal.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0091008"
+   "doi": "10.1016/j.schres.2013.11.026"
   }
  },
  {
   "instrument": "mental-rotation",
   "target": "pcun-m",
-  "role": "stimulator",
+  "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile ranks 'spatial' 3rd (0.009) among pcun-m's own associations; mental rotation is the battery's spatial-transformation probe aimed at this task-evoking parietal term field.",
+  "via": "fMRI",
+  "observedEffect": "Mental-rotation-task fMRI (Zheng et al. 2023, Table 3): rotation vs comparison engaged precuneus BA 7 (left, 491-voxel cluster; bilateral precuneus in controls, Fig. 3b), and left-precuneus activation tracked MRT accuracy (r=-0.621) \u2014 pcun-m BOLD during rotation is the assessor signal.",
   "evidence": {
-   "kind": "profile",
-   "term": "spatial"
+   "kind": "on-disk",
+   "doi": "10.1186/s40001-023-01224-1"
   }
  },
  {
-  "instrument": "oddball",
-  "target": "pcun-m",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile ranks 'attention' 4th (0.0088) and 'attentional' 12th among pcun-m associations; oddball deviance detection is the battery probe engaging this attention term field.",
-  "evidence": {
-   "kind": "profile",
-   "term": "attention"
-  }
- },
- {
-  "instrument": "pain-induction",
+  "instrument": "gonogo",
   "target": "pcun-m",
   "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "fMRI",
-  "observedEffect": "Somatosensory needle-stimulation fMRI (acupuncture point vs controls): bilateral precuneus deactivated during stimulation while S2 seed connectivity to right precuneus increased - response indexed, not activation.",
+  "observedEffect": "Go/no-go fMRI (Lee et al. 2015, Table 2): correct no-go vs rest recruited precuneus/posterior cingulate BA 7, with bilateral precuneus (7) rows listed for the patient groups and absent in controls; pcun-m BOLD on no-go trials is the assessor signal.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.3389/fnhum.2015.00074"
-  }
- },
- {
-  "instrument": "reward-punishment",
-  "target": "pcun-m",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Reward-feedback fMRI in ADHD children: larger-reward feedback improved visuospatial working memory with task-activity normalization in right precuneus/SPL (p<0.001); reward side only, no punishment condition in the study.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1016/j.dcn.2015.06.002"
+   "doi": "10.1016/j.pnpbp.2015.03.005"
   }
  }
 ]

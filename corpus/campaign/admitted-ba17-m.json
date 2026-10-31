@@ -1,1 +1,54 @@
-[]
+[
+ {
+  "instrument": "cpt",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "High attentional load in a continuous RSVP letter-stream monitoring task suppresses retinotopic V1 (calcarine) BOLD responses to simultaneously presented invisible task-irrelevant stimuli (Bahrami, Lavie & Rees 2007).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.cub.2007.01.070"
+  }
+ },
+ {
+  "instrument": "nback",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "iEEG",
+  "observedEffect": "During delayed-response working-memory maintenance, a brief checkerboard mask transiently abolishes the V1 multi-unit memory trace of the remembered contour; persistent activity reappears after mask offset (macaque V1).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/ncomms13804"
+  }
+ },
+ {
+  "instrument": "repetition-priming",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Repeating picture descriptions suppresses left calcarine V1 (BA 17): \"The left calcarine sulcus (BA 17) exhibited suppression as well\" in the sense-and-reference repetition conjunction \u2014 Calcarine_L -8,-92,6, K=329, cluster p=0.003, T=4.08 (fMRI adaptation).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2011.00384"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "ba17-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "MEG",
+  "observedEffect": "Viewing emotional faces (Ekman set) induces significant 3-30 Hz power decreases in intracalcarine V1 vs passive baseline: right ICC 14,-76,8 t=-7.29 (250-450 ms, ASD) and left ICC/SCC -20,-70,14 t=-9.16 (450-650 ms, TD) \u2014 task-locked desynchronization, honestly not BOLD.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0041326"
+  }
+ }
+]

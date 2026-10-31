@@ -1,80 +1,15 @@
 [
  {
-  "instrument": "pain-induction",
+  "instrument": "reward-punishment",
   "target": "ba11-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Task-fMRI of spontaneous empathic response to short videos of facial expressions of pain: left orbitofrontal cortex among PAIN>NO-PAIN within-group activations in both ASD and control groups (Table 2 of the on-disk study).",
+  "observedEffect": "Monetary gain/lose feedback contingencies (main effect of contingency, factorial ANOVA): left orbitofrontal cortex BA 11 peak (17,-34,42), t=4.14, beside ventral striatum, amygdala and sgACC peaks in the same table \u2014 the region's own Table 1 row, read from the on-disk full text.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1038/tp.2013.113"
-  }
- },
- {
-  "instrument": "facial-emotion",
-  "target": "ba11-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Same fMRI paradigm: viewing facial expressions of pain in others evoked left orbitofrontal cortex activation (PAIN>NO-PAIN contrast) in both groups - emotional face content task-evokes this territory alongside the pain-perception network.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1038/tp.2013.113"
-  }
- },
- {
-  "instrument": "emotional-stroop",
-  "target": "ba11-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Profile-only ground: the region's decoded Neurosynth association holds task-evoking terms 'emotional' (0.0057) and 'threat' (0.0052); emotional-content bias paradigms are among tasks evoking this territory. No on-disk emotional-Stroop fMRI paper names BA11-L.",
-  "evidence": {
-   "kind": "profile",
-   "term": "emotional"
-  }
- },
- {
-  "instrument": "igt",
-  "target": "ba11-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "behavioral",
-  "observedEffect": "bvFTD/AD/controls: IGT scored inside the VMPFC task composite; that composite correlated with orbitofrontal-cortex atrophy (left OFC peaks, Table 2) and bvFTD were most impaired on VMPFC-mediated functions - OFC integrity indexes IGT-type decision-making.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0087778"
-  }
- },
- {
-  "instrument": "pain-induction",
-  "target": "ba11-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Left OFC BOLD under PAIN>NO-PAIN indexes perceived pain in others; activation levels comparable between ASD and controls, so empathic-pain signal in this region acts as a group-comparable fMRI readout.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1038/tp.2013.113"
-  }
- },
- {
-  "instrument": "facial-emotion",
-  "target": "ba11-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Parametric fMRI with computer-generated neutral-expression faces: OFC BOLD scaled linearly with rated facial attractiveness (affective face value, not expression) - a face-affect readout; the ratings, not expressions, drove the signal.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1038/srep35905"
+   "doi": "10.3389/fnhum.2014.00656"
   }
  }
 ]

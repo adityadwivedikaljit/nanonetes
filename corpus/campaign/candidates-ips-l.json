@@ -1,42 +1,15 @@
 [
-  {
-    "instrument": "nback",
-    "target": "ips-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "WM-load assessor: in a spatial capacity WM fMRI task (delay/load manipulated), intraparietal activity tracked memory load, correlated with letter-number sequencing WM performance, and its reduced recruitment marked WM circuitry disruption.",
-    "evidence": {"kind": "on-disk", "doi": "10.1016/j.nicl.2014.01.010"}
-  },
-  {
-    "instrument": "flanker",
-    "target": "ips-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "ANT-R fMRI: the orienting-by-flanker-conflict effect was associated with greater activation in the area along and near the intraparietal sulcus; region indexes flanker conflict engagement, blunted in autism with weaker executive-control activation.",
-    "evidence": {"kind": "on-disk", "doi": "10.1002/brb3.90"}
-  },
-  {
-    "instrument": "mental-rotation",
-    "target": "ips-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "Profile evidence: ips-l's own decoded association profile (2,081 studies) carries task-evoking spatial-transformation vocabulary — spatial 0.0048, imagery 0.0037, mental 0.0027 — so region response indexes mental spatial-transformation demand.",
-    "evidence": {"kind": "profile", "term": "spatial"}
-  },
-  {
-    "instrument": "oddball",
-    "target": "ips-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "Profile evidence: ips-l's decoded profile carries target-detection terms — target 0.0043 (rank 18), cue 0.0024 (rank 57) — the region's held association with target processing makes its response an index of oddball target/deviance detection.",
-    "evidence": {"kind": "profile", "term": "target"}
+ {
+  "instrument": "repetition-priming",
+  "target": "ips-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Crossmodal visuo-tactile object repetition suppression in left anterior IPS (Table 1 left-hemisphere peak -30 -59 35, t(9)=6.01, p=0.0002 for VT-diff>VT-same): when an object seen as a picture is followed by tactile exploration of the same object rather than a different one, left intraparietal sulcus BOLD is suppressed; peak ~14mm from this region's MNI center.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s00221-009-1949-4"
   }
+ }
 ]

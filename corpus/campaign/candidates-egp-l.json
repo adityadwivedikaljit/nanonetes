@@ -1,62 +1,15 @@
 [
-  {
-    "instrument": "stroop",
-    "target": "egp-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Modified response-conflict fMRI (categorize houses/buildings with congruent/incongruent overlaid words) under monetary reward cues: incentive cues transiently activated left lateral globus pallidus (-20,-5,2; Z=3.63; reward-cue > baseline-context trials) alongside DLPFC and caudate; 'control' (0.005) is a decoded profile term.",
-    "evidence": {"kind": "on-disk", "doi": "10.3758/s13415-015-0366-3"}
-  },
-  {
-    "instrument": "nback",
-    "target": "egp-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Cued working-memory filtering fMRI (delayed match-to-sample with distractor-predictive cues): high > low WM load during encoding+delay engaged left pallidum (-18,-10,2; t=3.82) alongside IPS and thalamus; the paper's Table 2 flags this cluster as not surviving cluster-level correction.",
-    "evidence": {"kind": "on-disk", "doi": "10.1016/j.dcn.2016.02.004"}
-  },
-  {
-    "instrument": "taskswitching",
-    "target": "egp-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Attention-switching fMRI (verbal/visuospatial WM under switching demands): switching engaged left thalamus and lentiform nucleus (globus pallidus/putamen), with cocaine-dependent users showing hypoactivation in these clusters versus healthy controls; 'set-shifting cost' matches the region's control/feedback profile terms.",
-    "evidence": {"kind": "on-disk", "doi": "10.1111/j.1460-9568.2005.04027.x"}
-  },
-  {
-    "instrument": "simple-rt",
-    "target": "egp-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "ALE meta-analysis of audiomotor entrainment: the basal ganglia (left putamen; left globus pallidus ALE peak -18,-8,2, value 24.4) activated during finger tapping and preferentially during self-paced versus externally-paced tapping, matching the parcel's top decoded terms motor (0.022) and movement (0.010).",
-    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2014.00776"}
-  },
-  {
-    "instrument": "emotional-stroop",
-    "target": "egp-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "7T picture-anticipation fMRI: anticipation of erotic versus emotional pictures increased activation in the left pallidum together with right caudate head and right putamen, alongside paraventricular thalamic nuclei; 'reward' (0.007) and 'imagery' (0.007) are decoded profile terms, and this paradigm is graded emotional-stroop for the fleet's ep-m parcel.",
-    "evidence": {"kind": "on-disk", "doi": "10.3389/fnana.2010.00138"}
-  },
-  {
-    "instrument": "reward-prediction",
-    "target": "egp-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Task-induced deactivation: in the reward-cue response-conflict study, left lateral globus pallidum showed greater deactivation on reward-cue (RC) than baseline-context (BCXT) and reward-context (RCXT) trials during the target phase (Time Point 7); the table bolds the region as deactivated and its Fig. 6 timecourse dips below baseline.",
-    "evidence": {"kind": "on-disk", "doi": "10.3758/s13415-015-0366-3"}
+ {
+  "instrument": "sentence-comprehension",
+  "target": "egp-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Miniature-German acquisition fMRI: participants repeatedly listened to sentences with novel words and a novel sentence structure; learning-related decrease of activation in the pallidum bilaterally (part of the basal-ganglia language-learning network), reported verbatim in the on-disk Frontiers full text \u2014 attenuation over repeated sentence comprehension.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2014.01209"
   }
+ }
 ]

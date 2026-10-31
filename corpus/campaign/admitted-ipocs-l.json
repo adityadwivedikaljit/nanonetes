@@ -1,67 +1,28 @@
 [
  {
-  "instrument": "flanker",
+  "instrument": "tactile-adaptation",
   "target": "ipocs-l",
-  "role": "stimulator",
+  "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Attention Network Test-Revised flanker conflict (incongruent > congruent) in healthy controls activated left postcentral gyrus (BA 2; MNI -38 -34 42, Z=3.10; -36 -38 58, Z=2.92; Table 3 conflict-related activation).",
+  "via": "fMRI",
+  "observedEffect": "7T fMRI suppressive interactions in left (contralateral) S1 during physical brush touch: touches repeated on the same finger (IF-IF, MF-MF) versus different fingers suppress left area 2 activity (SI peak -54 -26 39, t=7.47, 123 voxels, Table 1 'SI physical touch'), the canonical same-receptive-field repetition-suppression architecture of S1.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1002/brb3.90"
+   "doi": "10.1007/s00429-012-0489-z"
   }
  },
  {
-  "instrument": "simon",
+  "instrument": "texture-roughness",
   "target": "ipocs-l",
-  "role": "stimulator",
+  "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Multi-Source Interference Task, described by its authors as conflict from flanker plus spatial interference: interference-minus-neutral blocks peaked in left postcentral gyrus (MNI -42 -37 49, t=21.84) within a left superior/inferior parietal cluster.",
+  "via": "fMRI",
+  "observedEffect": "7T fMRI suppressive interaction during observed touch under a roughness-comparison task ('Which paintbrush is rougher?'): two clusters peak in left area 2 (-55 -26 46, t=4.54; -36 -36 44, t=4.51 - the latter in this region's own zone, 6mm from the region center); same-finger observed touch repeats suppress BOLD, single-subject SI located in left area 2.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1016/j.dcn.2017.04.009"
-  }
- },
- {
-  "instrument": "nback",
-  "target": "ipocs-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Number-updating working-memory task, substitution > no-substitution (FWE-corrected): left inferior parietal lobule / left postcentral gyrus cluster (peak -36 -46 46, t=11.14), alongside left precentral and frontal operculum clusters.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1111/sjop.12171"
-  }
- },
- {
-  "instrument": "facial-emotion",
-  "target": "ipocs-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Event-related fMRI of incidental processing of fearful and disgusted facial expressions: healthy controls activated left postcentral gyrus significantly more than children with 22q11.2 deletion syndrome (controls > 22q11DS).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1186/1866-1955-7-1"
-  }
- },
- {
-  "instrument": "reward-punishment",
-  "target": "ipocs-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Gambling task with real monetary wins and losses: regret outcome contrasts (I-play minus I-follow; Other-plays minus Other-follows) activated postcentral gyrus (L -46 -30 42, Z=3.20; R sensorimotor cortex 4a/1, 40 -14 52).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0007402"
+   "doi": "10.1007/s00429-012-0489-z"
   }
  }
 ]

@@ -1,15 +1,15 @@
 [
  {
-  "instrument": "nback",
+  "instrument": "simple-rt",
   "target": "cun-m",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Graded n-back fMRI (Table 6, within-group deactivation): controls deactivated bilateral cuneus (L+R, k=192, MNI 0,-78,30, T=4.64) at 0-back vs rest; at 1/2-back the deactivation shifted to PCC/precuneus. WM-task engagement suppresses the region.",
+  "observedEffect": "Cued target-detection fMRI (N=37 healthy subjects; speeded button-press RT to a cued visual target): main-effect task-induced deactivation (Table 2) centered in right cuneus (T=12.42, k=754, MNI 9,-88,28) and left cuneus (T=10.04 at -3,-88,19; T=8.80 at -6,-79,31) - performing the speeded detection task suppresses the region.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1016/j.nicl.2012.11.005"
+   "doi": "10.1371/journal.pone.0072576"
   }
  }
 ]

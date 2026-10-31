@@ -1,6 +1,6 @@
 {
  "generated": "gen-correlates-index.ts (G6)",
- "pairs": 1627,
+ "pairs": 1664,
  "parts": {
   "fp-m": [
    {
@@ -1516,6 +1516,16 @@
     "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Repeating the identical picture holds right precentral image-selective voxels in a suppressed state: this fMRI-adaptation study's image-selective ROI set includes right precentral gyrus (44, 2, 34; 243 voxels, t=5.77), and that tuning type stayed adapted to identical repeats (Deviant Level 1 below Levels 2-5, t(17)>4.84).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "pcl-m": [
@@ -1736,6 +1746,46 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Habituation to repeated stimulation: six blocks of acupuncture at leg point ST36 drove a cumulative attenuation of the bilateral paracentral lobule response, positive in block 1 and negative by block 6 (attenuated cumulative peak z = -3.76, 71% overlap with first-block activation), which the authors localize to medial M1/S1.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stimulation-evoked deactivation: passive needle stimulation of right lower-leg points (ST36 plus two control points) significantly deactivated right paracentral lobule proper during stimulation (peaks 6,-30,68, T=-18.25; 6,-33,62; 6,-33,60), alongside precuneus and parahippocampal deactivation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-condition deactivation of PCL proper: during the 2-back condition, right paracentral lobule (BA 4; peak 3,-33,75) showed significantly reduced activation after acute aerobic exercise versus the rested control session (Control>Exercise, Z=5.08); no between-session difference at 0- or 1-back.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: in alcohol-cue conditioning, the CS+ predicting an infusion that failed to arrive evoked negative BOLD below implicit baseline, with the [CS->CS+] contrast peaking in right paracentral lobule (4,-34,64, Z=4.06; 4,-26,62, Z=3.79), framed by the authors as a negative prediction error.",
     "flagged": null,
     "hosted": null
    }
@@ -2864,6 +2914,26 @@
     "observedEffect": "Whole-brain analysis of the positive-vs-negative reinforcement-valence contrast found a group difference in left precentral gyrus (cluster centroid -61,-7,22, the inferior precentral stretch ~2 cm from ce-l's hand-knob MNI) - an adjacency row, position named honestly.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Sustained pressure to the right index fingertip drove exponentially decreasing BOLD over 15 s in contralateral left postcentral gyrus S1 clusters (-51,-21,18; -39,-3,9) - cortical tactile adaptation to sustained SA-I afferent input.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeating environmental sounds (identical or semantically related exemplars) suppressed BOLD in left postcentral gyrus BA3 (-45,-21,45; b 5.96 to 1.35) and left precentral BA4/6 - fMRI repetition suppression in left sensorimotor cortex.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "pog-l": [
@@ -3128,6 +3198,16 @@
     "observedEffect": "During nonverbal fluid-reasoning problems, increasing rule complexity parametrically modulated a right-lateralized dorsal frontoparietal network including superior parietal cortex and precuneus, dissociable from analogical-demand regions.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Novel-character learning fMRI: the spacing-effect and repetition-suppression tables label 'Left superior occipital gyrus/superior parietal lobule' with repetition-decrease peaks (-24,64,42 Z 5.29; -38,-54,50 Z 4.70) — the authors' own joint SOG/SPL label, read from the on-disk tables.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "pcun-m": [
@@ -3320,6 +3400,46 @@
     "observedEffect": "Reward-feedback fMRI in ADHD children: larger-reward feedback improved visuospatial working memory with task-activity normalization in right precuneus/SPL (p<0.001); reward side only, no punishment condition in the study.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "antisaccade",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "ALE meta-analysis of antisaccade fMRI/PET (Jamadar et al. 2013, Table 4): antisaccade > prosaccade converges on right precuneus BA 7 (14,-66,48), and antisaccade > fixation on right IPS/precuneus BA 7 (26,-62,48) — task-evoked pcun-m engagement grounding stimulation aimed at oculomotor-inhibitory control.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "n-back fMRI in schizophrenia (Sapara et al. 2014, Table 2): precuneus BA 7 peaks at MNI 6,-52,50 (T=4.33) for 2-back > rest and 2,-52,50 for 2-back > 1-back in preserved- vs poor-insight patients; pcun-m BOLD under working-memory load is the assessor signal.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Mental-rotation-task fMRI (Zheng et al. 2023, Table 3): rotation vs comparison engaged precuneus BA 7 (left, 491-voxel cluster; bilateral precuneus in controls, Fig. 3b), and left-precuneus activation tracked MRT accuracy (r=-0.621) — pcun-m BOLD during rotation is the assessor signal.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Go/no-go fMRI (Lee et al. 2015, Table 2): correct no-go vs rest recruited precuneus/posterior cingulate BA 7, with bilateral precuneus (7) rows listed for the patient groups and absent in controls; pcun-m BOLD on no-go trials is the assessor signal.",
+    "flagged": null,
+    "hosted": "gonogo"
    }
   ],
   "smg-l": [
@@ -3600,6 +3720,26 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Central executive network of record: the instrument drives this network (its primary members are CEO-graded elsewhere in this matrix), and this member is inside that network of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cyberball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Cyberball fMRI: left SMG (BA40, -39 -36 18) deactivated during implicit social exclusion vs inclusion in healthy controls, while explicit exclusion activated it; suicide-attempters deactivated in both exclusion conditions.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Lexical decision deactivated the supramarginal gyrus that was strongly activated during naturalistic story reading; negative activations typical of the default-mode network included the anterior supramarginal gyrus.",
     "flagged": null,
     "hosted": null
    }
@@ -4276,6 +4416,26 @@
     "observedEffect": "Gambling task with real monetary wins and losses: regret outcome contrasts (I-play minus I-follow; Other-plays minus Other-follows) activated postcentral gyrus (L -46 -30 42, Z=3.20; R sensorimotor cortex 4a/1, 40 -14 52).",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "tactile-adaptation",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "7T fMRI suppressive interactions in left (contralateral) S1 during physical brush touch: touches repeated on the same finger (IF-IF, MF-MF) versus different fingers suppress left area 2 activity (SI peak -54 -26 39, t=7.47, 123 voxels, Table 1 'SI physical touch'), the canonical same-receptive-field repetition-suppression architecture of S1.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "texture-roughness",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "7T fMRI suppressive interaction during observed touch under a roughness-comparison task ('Which paintbrush is rougher?'): two clusters peak in left area 2 (-55 -26 46, t=4.54; -36 -36 44, t=4.51 - the latter in this region's own zone, 6mm from the region center); same-finger observed touch repeats suppress BOLD, single-subject SI located in left area 2.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ips-l": [
@@ -4386,6 +4546,16 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Profile evidence: ips-l's decoded profile carries target-detection terms — target 0.0043 (rank 18), cue 0.0024 (rank 57) — the region's held association with target processing makes its response an index of oddball target/deviance detection.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Crossmodal visuo-tactile object repetition suppression in left anterior IPS (Table 1 left-hemisphere peak -30 -59 35, t(9)=6.01, p=0.0002 for VT-diff>VT-same): when an object seen as a picture is followed by tactile exploration of the same object rather than a different one, left intraparietal sulcus BOLD is suppressed; peak ~14mm from this region's MNI center.",
     "flagged": null,
     "hosted": null
    }
@@ -5440,6 +5610,46 @@
     "observedEffect": "Brain-behavior readout: final adapted response times for reward maximization were predicted by feedback-related activation, with inferior temporal lobe activation positively tracking optimized clock RTs for both feedback types - regional activity indexes behavioral adaptation.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Semantic relatedness judgment on homonym triplets (double-prime fMRI: retrieving two meanings vs one): left mid-ITG BA 20 peaks (-48,-24,-20) Z 4.13 and (-60,-24,-24) Z 5.43 tracked the number of meanings retrieved - the paper's stated role of left inferior temporal cortex in the storage of meaning.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "fMRI readout in the same double-prime paradigm: the conjunction of multiple-meaning contrasts (RRa vs RR, Rd and Rs, exclusively masked by the unambiguous double-related condition) returned left ITG BA 20 (-60,-24,-24) Z 3.69 - mid-ITG responded consistently when several semantic representations were activated.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Lexical decision ERP (word/nonword discrimination on flora and fauna names): electromagnetic source localization placed the living-word category effect in left inferior temporal gyrus - BA37 and BA20 at 170-220 ms, and left inferior temporal BA20 again in the N400 window (470-530 ms).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Visuospatial 2-back fMRI group readout (pre-chemotherapy breast-cancer patients vs matched controls, Table 4 'patients < controls'): controls showed greater left inferior temporal gyrus activation (-50,-22,-18, T 6.68, pFWE<0.05) during 2-back vs rest - itg-l WM-load recruitment discriminates the groups.",
+    "flagged": null,
+    "hosted": "nback"
    }
   ],
   "ttg-l": [
@@ -6186,6 +6396,46 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Same novelty paradigm: 115 images were pre-familiarized before scanning; familiar (repeated) stimuli elicited reliably lower fusiform response than novel ones (novel > familiar main effect, left fusiform -38, -34, -20) — familiarization/adaptation suppressing the region's evoked response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "lexical-decision",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Decoded profile of left fusiform is dominated by task-evoking word-processing terms (words 0.012, reading 0.012, word 0.009, semantic 0.012); written-word lexical decisions engage the left mid-fusiform word-form system (VWFA) anchored in this region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "rhyming-judgment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During fMRI rhyme judgment on spoken words overlaid with tones, selective attention to speech left the left mid-fusiform (VWFA ROI -35,-58,-15) significantly less deactivated than neighboring left fusiform ROIs (t11=3.43 vs anterior), a topographic tuning absent under tone-triplet matching.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In fMRI masked face priming (forward mask, 50 ms subliminal prime, backward mask, then fame judgment on the target), left mid-fusiform showed repetition suppression to primed targets (peak -36,-50,-10, Z=4.17) while prime visibility was at chance (d'=0.16).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Left mid-fusiform suppression under masked face priming generalized across view changes (within- vs cross-view priming, all Fs<1): same-identity primes reduced target-evoked response even when the prime image differed; after extrapolating BOLD to zero prime discriminability, suppression held in 3 of 4 face fROIs (marginally in left FFA).",
     "flagged": null,
     "hosted": null
    }
@@ -7324,6 +7574,16 @@
     "observedEffect": "Graded n-back fMRI (Table 6, within-group deactivation): controls deactivated bilateral cuneus (L+R, k=192, MNI 0,-78,30, T=4.64) at 0-back vs rest; at 1/2-back the deactivation shifted to PCC/precuneus. WM-task engagement suppresses the region.",
     "flagged": null,
     "hosted": "nback"
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Cued target-detection fMRI (N=37 healthy subjects; speeded button-press RT to a cued visual target): main-effect task-induced deactivation (Table 2) centered in right cuneus (T=12.42, k=754, MNI 9,-88,28) and left cuneus (T=10.04 at -3,-88,19; T=8.80 at -6,-79,31) - performing the speeded detection task suppresses the region.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "lgg-m": [
@@ -7476,6 +7736,16 @@
     "observedEffect": "Repetition suppression: fMRI adaptation to repeated stimuli reduces the tuned BOLD response across ventral visual association cortex; lingual banks are V2/V3 by the region's own functional record, and its decoded profile carries visual (0.0097), encoding (0.005), v1 (0.004).",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Standard-stream adaptation: in visual oddball designs the repeatedly presented standard suppresses stimulus-tuned responses in ventromedial occipital (V2/V3-class) cortex until a deviant recovers them; the region's decoded profile carries visual (0.0097) as its own functional record.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "sog-l": [
@@ -7626,6 +7896,16 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Repeated scene cue pictures in a monetary incentive delay task produced significant BOLD repetition suppression at left superior occipital gyrus BA 19 (−33,−82,28; T=8.47, whole-brain FWE-corrected) — matching the region's own MNI (−28,−78,26).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression of the scene-cue response: repeating indoor/outdoor picture cues across three presentations in a monetary-incentive-delay task produced a main-effect BOLD decrease peaking in left superior occipital gyrus BA19 (−33,−82,28; T=8.47, whole-brain FWE-corrected) — fMRI adaptation to repeated stimuli on the battery's repetition-priming trials.",
     "flagged": null,
     "hosted": null
    }
@@ -10882,6 +11162,16 @@
     "observedEffect": "Parametric fMRI with computer-generated neutral-expression faces: OFC BOLD scaled linearly with rated facial attractiveness (affective face value, not expression) - a face-affect readout; the ratings, not expressions, drove the signal.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Monetary gain/lose feedback contingencies (main effect of contingency, factorial ANOVA): left orbitofrontal cortex BA 11 peak (17,-34,42), t=4.14, beside ventral striatum, amygdala and sgACC peaks in the same table — the region's own Table 1 row, read from the on-disk full text.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ba1-r": [
@@ -10992,6 +11282,16 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Sustained auditory/visual target-detection fMRI (CPT-form): fatigue-induced deactivation (PreE>PostE) of right postcentral gyrus as time on the detection task accumulated — task-induced attenuation of right S1 under sustained performance, verbatim in the on-disk tables.",
     "flagged": null,
     "hosted": null
    }
@@ -11144,6 +11444,46 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "cpt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "High attentional load in a continuous RSVP letter-stream monitoring task suppresses retinotopic V1 (calcarine) BOLD responses to simultaneously presented invisible task-irrelevant stimuli (Bahrami, Lavie & Rees 2007).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "iEEG",
+    "observedEffect": "During delayed-response working-memory maintenance, a brief checkerboard mask transiently abolishes the V1 multi-unit memory trace of the remembered contour; persistent activity reappears after mask offset (macaque V1).",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Repeating picture descriptions suppresses left calcarine V1 (BA 17): \"The left calcarine sulcus (BA 17) exhibited suppression as well\" in the sense-and-reference repetition conjunction — Calcarine_L -8,-92,6, K=329, cluster p=0.003, T=4.08 (fMRI adaptation).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "MEG",
+    "observedEffect": "Viewing emotional faces (Ekman set) induces significant 3-30 Hz power decreases in intracalcarine V1 vs passive baseline: right ICC 14,-76,8 t=-7.29 (250-450 ms, ASD) and left ICC/SCC -20,-70,14 t=-9.16 (450-650 ms, TD) — task-locked desynchronization, honestly not BOLD.",
     "flagged": null,
     "hosted": null
    }
@@ -12268,6 +12608,16 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Task-induced deactivation: in the reward-cue response-conflict study, left lateral globus pallidum showed greater deactivation on reward-cue (RC) than baseline-context (BCXT) and reward-context (RCXT) trials during the target phase (Time Point 7); the table bolds the region as deactivated and its Fig. 6 timecourse dips below baseline.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Miniature-German acquisition fMRI: participants repeatedly listened to sentences with novel words and a novel sentence structure; learning-related decrease of activation in the pallidum bilaterally (part of the basal-ganglia language-learning network), reported verbatim in the on-disk Frontiers full text — attenuation over repeated sentence comprehension.",
     "flagged": null,
     "hosted": null
    }
@@ -16382,6 +16732,26 @@
     "observedEffect": "Canonical task-induced deactivation: in an n-back fMRI study, BOLD was less in the 2-back than the 0-back condition within a deactivation network that explicitly included the insula, alongside temporal poles, hippocampus, ventral mPFC, PCC and sensorimotor cortex.",
     "flagged": null,
     "hosted": "nback"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Acupuncture needle stimulation of the hand: when the rubber-hand illusion abolished ownership of the stimulated hand, right anterior insula BOLD to the identical stimulus fell (0.32 to 0.23% signal change, t=2.517, p<0.05; activation peaks 44,2,8 and 56,20,0 MNI; SII unchanged).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional-conflict attention task (threat/neutral faces superimposed on scenes): model-based high task effort - the paper's own adaptation term - decreased right anterior insula BOLD (t=-6.17, 153 voxels, center of mass 39,16,7 MNI) alongside dACC and left anterior insula.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cl-r": [

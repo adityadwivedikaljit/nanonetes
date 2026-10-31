@@ -1,54 +1,15 @@
 [
  {
-  "instrument": "mental-rotation",
+  "instrument": "repetition-priming",
   "target": "spl-l",
-  "role": "assessor",
+  "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Healthy controls performing a mental-rotation task showed significant loci of activation in left superior parietal gyrus (MNI -24,-60,63); the paper calls superior parietal cortex the core region of spatial manipulation, with graded activation by rotation angle.",
+  "via": "delivery",
+  "observedEffect": "Novel-character learning fMRI: the spacing-effect and repetition-suppression tables label 'Left superior occipital gyrus/superior parietal lobule' with repetition-decrease peaks (-24,64,42 Z 5.29; -38,-54,50 Z 4.70) \u2014 the authors' own joint SOG/SPL label, read from the on-disk tables.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1155/2013/543842"
-  }
- },
- {
-  "instrument": "flanker",
-  "target": "spl-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "In the ANT-R, the flanker conflict contrast (incongruent minus congruent flankers) engaged bilateral superior parietal lobule in healthy controls; the paper places the orienting system for visual events in SPL and the frontal eye fields.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1002/brb3.90"
-  }
- },
- {
-  "instrument": "nback",
-  "target": "spl-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Elderly subjects performing 0- and 2-back fMRI tasks: the 0-back main effect included left superior parietal (-32,-59,59) and the 2-back main effect recruited bilateral inferior/superior parietal, engaging SPL across working-memory load.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0103359"
-  }
- },
- {
-  "instrument": "ravens",
-  "target": "spl-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "During nonverbal fluid-reasoning problems, increasing rule complexity parametrically modulated a right-lateralized dorsal frontoparietal network including superior parietal cortex and precuneus, dissociable from analogical-demand regions.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1093/cercor/bhq085"
+   "doi": "10.1371/journal.pone.0013204"
   }
  }
 ]

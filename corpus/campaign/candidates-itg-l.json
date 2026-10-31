@@ -1,132 +1,54 @@
 [
   {
-    "instrument": "facial-emotion",
+    "instrument": "semantic-decision",
     "target": "itg-l",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Thatcher-illusion fMRI: cuing attention to the eyes vs mouth of upright faces raised activation in social-emotional face-processing areas including left posterior inferior temporal cortex (table peaks -48,-54,-20 and -44,-62,-22) - explicit facial-attention drive of itg-l.",
+    "observedEffect": "Semantic relatedness judgment on homonym triplets (double-prime fMRI: retrieving two meanings vs one): left mid-ITG BA 20 peaks (-48,-24,-20) Z 4.13 and (-60,-24,-24) Z 5.43 tracked the number of meanings retrieved - the paper's stated role of left inferior temporal cortex in the storage of meaning.",
     "evidence": {
       "kind": "on-disk",
-      "doi": "10.1371/journal.pone.0054313"
+      "doi": "10.1093/cercor/bhq148"
     }
   },
   {
-    "instrument": "face-identity",
-    "target": "itg-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Visual-speech-priming fMRI: video primes of a face articulating (vs matched non-speech primes) significantly enhanced BOLD in bilateral posterior inferior temporal gyrus (p<0.05 FDR); the paper notes ITG is activated by observation of face gestures and speaking faces.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.3389/fnins.2017.00107"
-    }
-  },
-  {
-    "instrument": "emotional-stroop",
-    "target": "itg-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Alcohol-cue craving fMRI with real-time neurofeedback in AUD: inferior temporal gyrus was among the craving-related regions (with ACC, insula, medial frontal gyrus) whose activity fell significantly as patients learned down-regulation; the region's own profile carries craving (0.0058, rank 7).",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1371/journal.pone.0133034"
-    }
-  },
-  {
-    "instrument": "reward-prediction",
-    "target": "itg-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Slot-machine fMRI: receipt of unexpected reward engaged inferior temporal gyrus alongside orbitofrontal cortex and ventral striatum in healthy participants - reward-expectation-violation content drives itg-l (activation reduced in both patient groups).",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1038/npp.2015.370"
-    }
-  },
-  {
-    "instrument": "reward-punishment",
-    "target": "itg-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Feedback-learning fMRI (reward 'Go' vs negative-outcome 'NoGo' feedback types): optimized response times in the slow clock correlated positively with inferior temporal lobe activation for BOTH feedback types - feedback-valence processing engages itg-l.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.3389/fnins.2014.00401"
-    }
-  },
-  {
-    "instrument": "face-identity",
-    "target": "itg-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "behavioral",
-    "observedEffect": "bvFTD psychophysics: of three face tests, familiarity categorization and famous face-name matching were selectively impaired, and familiarity recognition tracked grey-matter volume of the left ventral anterior temporal lobe - behavioral readout of itg-l's familiarity/identity function.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1016/j.nicl.2016.03.001"
-    }
-  },
-  {
-    "instrument": "facial-emotion",
+    "instrument": "semantic-decision",
     "target": "itg-l",
     "role": "assessor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "fMRI",
-    "observedEffect": "ASD vs matched controls on Thatcherized faces: eye-region attention improved discrimination accuracy and enhanced activation across social-emotional face circuitry including left posterior inferior temporal cortex - fMRI readout localizing itg-l in atypical facial-attention processing.",
+    "observedEffect": "fMRI readout in the same double-prime paradigm: the conjunction of multiple-meaning contrasts (RRa vs RR, Rd and Rs, exclusively masked by the unambiguous double-related condition) returned left ITG BA 20 (-60,-24,-24) Z 3.69 - mid-ITG responded consistently when several semantic representations were activated.",
     "evidence": {
       "kind": "on-disk",
-      "doi": "10.1371/journal.pone.0054313"
+      "doi": "10.1093/cercor/bhq148"
     }
   },
   {
-    "instrument": "reward-prediction",
+    "instrument": "lexical-decision",
+    "target": "itg-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Lexical decision ERP (word/nonword discrimination on flora and fauna names): electromagnetic source localization placed the living-word category effect in left inferior temporal gyrus - BA37 and BA20 at 170-220 ms, and left inferior temporal BA20 again in the N400 window (470-530 ms).",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1186/1744-9081-5-33"
+    }
+  },
+  {
+    "instrument": "nback",
     "target": "itg-l",
     "role": "assessor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "fMRI",
-    "observedEffect": "Group readout of the slot-machine fMRI (24 depression, 21 schizophrenia, 21 controls): BOTH patient groups showed reduced inferior temporal gyrus activation during unexpected reward receipt vs controls - patient-control discrimination via itg-l reward response.",
+    "observedEffect": "Visuospatial 2-back fMRI group readout (pre-chemotherapy breast-cancer patients vs matched controls, Table 4 'patients < controls'): controls showed greater left inferior temporal gyrus activation (-50,-22,-18, T 6.68, pFWE<0.05) during 2-back vs rest - itg-l WM-load recruitment discriminates the groups.",
     "evidence": {
       "kind": "on-disk",
-      "doi": "10.1038/npp.2015.370"
-    }
-  },
-  {
-    "instrument": "reward-punishment",
-    "target": "itg-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "Brain-behavior readout: final adapted response times for reward maximization were predicted by feedback-related activation, with inferior temporal lobe activation positively tracking optimized clock RTs for both feedback types - regional activity indexes behavioral adaptation.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.3389/fnins.2014.00401"
-    }
-  },
-  {
-    "instrument": "emotional-stroop",
-    "target": "itg-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "Regulation readout: AUD patients achieved significant reduction of craving-related activity (inferior temporal gyrus among the regions) by neurofeedback training end while healthy subjects showed no significant reduction - fMRI index of itg-l's emotional/craving-bias regulation capacity.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1371/journal.pone.0133034"
+      "doi": "10.3389/fnhum.2011.00122"
     }
   }
 ]

@@ -1,32 +1,22 @@
 [
   {
-    "instrument": "lexical-decision",
-    "target": "smg-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Task-induced deactivation: in naturalistic story-reading vs lexical-decision fMRI, the supramarginal and angular gyri were strongly activated during story reading but deactivated during lexical decision; negative activations typical of the default mode network explicitly included the anterior supramarginal gyrus.",
-    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0124388"}
-  },
-  {
     "instrument": "cyberball",
     "target": "smg-l",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Task-state suppression at the region itself: in Cyberball social-exclusion fMRI, healthy controls' left supramarginal gyrus (-39,-36,18) was activated during explicit exclusion but deactivated during implicit exclusion (told they would not participate) relative to inclusion.",
+    "observedEffect": "Cyberball fMRI: left SMG (BA40, -39 -36 18) deactivated during implicit social exclusion vs inclusion in healthy controls, while explicit exclusion activated it; suicide-attempters deactivated in both exclusion conditions.",
     "evidence": {"kind": "on-disk", "doi": "10.1038/s41598-017-00211-x"}
   },
   {
-    "instrument": "arithmetic",
+    "instrument": "lexical-decision",
     "target": "smg-l",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Task-induced deactivation: in nonsymbolic number-magnitude comparison fMRI (finger patterns), controls showed significant deactivation below baseline in bilateral (intra)parietal regions during number but not spatial processing; dyscalculic children instead recruited IPS/SMG cortices more strongly.",
-    "evidence": {"kind": "on-disk", "doi": "10.1186/1744-9081-5-35"}
+    "observedEffect": "Lexical decision deactivated the supramarginal gyrus that was strongly activated during naturalistic story reading; negative activations typical of the default-mode network included the anterior supramarginal gyrus.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0124388"}
   }
 ]

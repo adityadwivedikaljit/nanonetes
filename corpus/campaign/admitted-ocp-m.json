@@ -1,15 +1,1 @@
-[
- {
-  "instrument": "motion-discrimination",
-  "target": "ocp-m",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Sparse moving-dot fMRI: striate-cortex responses were suppressed for coherent versus incoherent global motion \u2014 extra-classical receptive-field effects on V1 mediated by backward, predictive-coding connections.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1016/j.neuroimage.2006.10.017"
-  }
- }
-]
+[]

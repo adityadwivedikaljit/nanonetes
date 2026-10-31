@@ -6,10 +6,49 @@
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Prolonged repeated acupuncture stimulation (6 blocks): bilateral paracentral lobule (BA 6) activated in block 1, then attenuated cumulatively to below baseline (cumulative z = -3.76; 71% activated/habituated volume overlap), a bimodal habituation the authors localize to medial M1/SI.",
+    "observedEffect": "Habituation to repeated stimulation: six blocks of acupuncture at leg point ST36 drove a cumulative attenuation of the bilateral paracentral lobule response, positive in block 1 and negative by block 6 (attenuated cumulative peak z = -3.76, 71% overlap with first-block activation), which the authors localize to medial M1/S1.",
     "evidence": {
       "kind": "on-disk",
       "doi": "10.1371/journal.pone.0097502"
+    }
+  },
+  {
+    "instrument": "tactile-detection",
+    "target": "pcl-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stimulation-evoked deactivation: passive needle stimulation of right lower-leg points (ST36 plus two control points) significantly deactivated right paracentral lobule proper during stimulation (peaks 6,-30,68, T=-18.25; 6,-33,62; 6,-33,60), alongside precuneus and parahippocampal deactivation.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fnhum.2015.00074"
+    }
+  },
+  {
+    "instrument": "nback",
+    "target": "pcl-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-condition deactivation of PCL proper: during the 2-back condition, right paracentral lobule (BA 4; peak 3,-33,75) showed significantly reduced activation after acute aerobic exercise versus the rested control session (Control>Exercise, Z=5.08); no between-session difference at 0- or 1-back.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0099222"
+    }
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "pcl-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation: in alcohol-cue conditioning, the CS+ predicting an infusion that failed to arrive evoked negative BOLD below implicit baseline, with the [CS->CS+] contrast peaking in right paracentral lobule (4,-34,64, Z=4.06; 4,-26,62, Z=3.79), framed by the authors as a negative prediction error.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1007/s00213-011-2526-7"
     }
   }
 ]
