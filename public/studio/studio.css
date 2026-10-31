@@ -323,3 +323,11 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 43px - 28px - 4
 .kiln-tile.is-reel { opacity: .45; cursor: not-allowed; }
 .kiln-tile.is-reel img::after { content: ""; }
 .kiln-reel-glyph { flex: 1; display: flex; align-items: center; justify-content: center; aspect-ratio: 1/1; color: var(--faint); font-size: 18px; background: var(--bg); }
+
+/* RHEA hover — the .nn-hover outline lives INSIDE the preview's injected style
+   (public/studio/js/compose.js, NN_PREVIEW_STYLE): the preview is a srcdoc
+   iframe and studio.css cannot reach into it. The studio chrome carries no
+   hover state of its own. */
+/* RHEA inplace — the status strip's in-place-edit hint (compose.js posts the
+   session open/close); accent ink like the unsaved mark, quiet enough to ignore. */
+#status-edit-hint { color: var(--accent); margin-right: 12px; letter-spacing: .04em; }

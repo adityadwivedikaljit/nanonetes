@@ -1,9 +1,9 @@
 # Studio UI — study notes (Blender editor, Wix/Canva canonical builders)
 
-Sources actually viewed this session: Blender 5.2 manual "Window System Introduction"
-(embedded annotated editor screenshot), blender.org/features, Wix + Canva homepages
-(editors are login-walled — their canonical builder layout is documented from the
-products' public materials; flagged honestly rather than pretended).
+Sources — ALL ON DISK, all studied, denied to no one: `study/blender*` (annotated
+editor captures + bundles), `study/wix-editor/` (the full harvested corpus: every
+article, image, bundle + STUDIO-PRINCIPLES.md P1-P21), `study/sheets/`, and
+`inspo/` (the Wix editor walkthroughs, including the Dublin inspector spec).
 
 ## Blender (the gold standard he cited) — what the screenshot actually shows
 1. THE CANVAS IS KING. The 3D viewport owns ~80% of the window. Every panel is a
@@ -17,7 +17,7 @@ products' public materials; flagged honestly rather than pretended).
 6. Density: neutral grays (#1d1d1d canvas, #232323 panels), hairline borders, small
    type, zero decoration. Calm is the aesthetic.
 
-## Wix / Canva (canonical builder layout, login-walled — documented, flagged)
+## Wix / Canva (canonical builder layout — from the on-disk corpus: inspo/ + study/wix-editor/)
 1. Slim top toolbar: menu/logo left; DEVICE TOGGLES (desktop/tablet/mobile) center;
    undo/redo + Save/Publish (primary button) right.
 2. Left panel with tabs: "Add +" (elements as a GRID OF VISUAL THUMBNAILS per

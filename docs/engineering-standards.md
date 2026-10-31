@@ -315,3 +315,12 @@ exception lives in the §12.7 residue registry with a named closure condition.
 7. **The audit command is canonical** and runs at every Phase-6-anniversary or on
    demand: the find in §11 must list only §12.7 entries. A new untyped file appearing
    anywhere in platform scope is a gate-0-relevant incident: report it, don't absorb it.
+
+## §Fleet — the fleet organisation law (v2.1, 2026-10-31, by order of the CEO)
+
+1. **Everyone is an employee.** Every agent is an employee of Nanonetes — an incarnation of Aditi, the COO — with a unique id `aditi-<family>-<n>`, eternally concatenated with its run id in EVERY record it writes: commit messages, feed lines, context sections, evidence files, reports. There are no subhumans.
+2. **The documentation duty** — after work turns green, in order, all of it: (1) screenshots of the change, captured AND looked at by the employee — a frontend change unseen did not happen; (2) the evidence file `release/evidence/<emp-id>.md` (red transcript → change → probe output → gate counts → screenshot paths); (3) commit ONLY the files the employee personally changed, signed `[<emp-id> @ <run-id>]`, then `git push origin HEAD`; (4) one feed post in the grammar — the feed is the org's social medium, other employees learn from it; (5) an append-only context section.
+3. **The visual law** — whenever the frontend is edited, the relevant images are looked at, at all costs: by the employee before reporting, by the COO after — regularly, and on every big event (wave completions, deploys).
+4. **The corpus is owned by every employee** — `study/wix-editor/` (articles, images, bundles, STUDIO-PRINCIPLES.md P1–P21), `study/blender*`, `study/sheets`, `inspo/`. Nothing is inaccessible; "login walled" is not in the fleet's vocabulary.
+5. **The org chart lives on GitHub labels** — `div-*` (division), `wave-*` (campaign wave), `fleet:aditi` (the workforce), `status:green` (landed + verified). An outsider can read the company's structure from the issue tracker alone.
+6. **The execution law** — when the tooling is withdrawn, the COO executes each package herself as the employee of record: same ids, same duties — and nothing is documented until she has verified it in code AND by screenshot with the studio running in the browser.
