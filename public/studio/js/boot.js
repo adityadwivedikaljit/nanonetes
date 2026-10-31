@@ -76,16 +76,84 @@
   // The keys: ⌘Z/ctrl+Z undo, ⇧⌘Z/ctrl+shift+Z redo, ⌘S save (the natural
   // sibling). Guard: when typing in an input/textarea/select, the NATIVE
   // text undo wins (Wix and JetBrains both defer inside fields).
+  //
+  // ---------- PKG-041: the selection verbs join the layer ----------
+  // Escape deselects (S.deselect — PKG-029's own wire), Delete/Backspace
+  // deletes the selected instance through the Journal (S.deleteSection), ↑/↓
+  // moves the selected section one neighbour (S.moveSection — the canvas
+  // drop's reorder arithmetic), ⌘D duplicates it (S.duplicateSection). The
+  // guard widens with them: contenteditable counts as typing too, and when
+  // nothing is selected the movement/delete keys are left to the browser
+  // (no preventDefault, no journal noise).
+  //
+  // THE FRAME BOUNDARY (found RED, by the probe): the canvas is the srcdoc
+  // iframe — after a canvas click, keyboard focus lives in the FRAME's
+  // document, and this parent listener never sees those keys (⌘Z from
+  // PKG-028 only worked while the focus sat on the chrome). So the layer
+  // speaks two documents: a tiny same-origin forwarder is injected into the
+  // preview on every compose (the srcdoc swap fires "load"), and it
+  // re-dispatches verb-eligible keydowns onto the parent window — the ONE
+  // verb implementation stays here. The forwarder preventDefaults only when
+  // the parent actually consumed the key (window.__nnKeysConsumed), so
+  // arrow-scrolling and native selection inside the composed site survive
+  // whenever no verb fires.
   window.addEventListener("keydown", (e) => {
-    const tag = (e.target?.tagName ?? "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    let handled = false;
+    window.__nnKeysConsumed = false;
+    const finish = () => { window.__nnKeysConsumed = handled; };
+    const t = e.target;
+    const tag = (t?.tagName ?? "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || t?.isContentEditable) { finish(); return; }
+    const ST = window.Studio;
     const mod = e.metaKey || e.ctrlKey;
-    if (!mod) return;
-    const k = e.key.toLowerCase();
-    if (k === "z" && !e.shiftKey) { e.preventDefault(); window.Studio.undo(); }
-    else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); window.Studio.redo(); }
-    else if (k === "s") { e.preventDefault(); window.Studio.saveSlug(); }
+    if (mod) {
+      const k = e.key.toLowerCase();
+      if (k === "z" && !e.shiftKey) { e.preventDefault(); ST.undo(); handled = true; }
+      else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); ST.redo(); handled = true; }
+      else if (k === "s") { e.preventDefault(); ST.saveSlug(); handled = true; }
+      else if (k === "d") { e.preventDefault(); if (ST.state.selectedId) { ST.duplicateSection(ST.state.selectedId); handled = true; } }
+      finish();
+      return;
+    }
+    if (e.key === "Escape") { e.preventDefault(); ST.deselect(); handled = true; }
+    else if (e.key === "Delete" || e.key === "Backspace") {
+      if (ST.state.selectedId) { e.preventDefault(); ST.deleteSection(ST.state.selectedId); handled = true; }
+    }
+    else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      if (ST.state.selectedId) { e.preventDefault(); ST.moveSection(ST.state.selectedId, e.key === "ArrowUp" ? -1 : 1); handled = true; }
+    }
+    finish();
   });
+  // the frame half of the layer: one forwarder per composed preview. Injected
+  // on the iframe's load (compose.js replaces srcdoc on every compose — each
+  // replacement fires load), guarded against double-injection. Same-origin
+  // (srcdoc), so the script can reach the parent directly.
+  const previewFrame = document.querySelector("#preview"); // outside the IIFE — S is not in scope here (the PKG-028 lesson, relearned)
+  const wireFrameKeys = () => {
+    try {
+      const doc = previewFrame?.contentDocument;
+      if (!doc || !doc.documentElement || doc.querySelector("script[data-nn-keys]")) return;
+      const sc = doc.createElement("script");
+      sc.setAttribute("data-nn-keys", "1");
+      sc.textContent =
+        'document.addEventListener("keydown",function(e){' +
+        'var t=e.target,tag=((t&&t.tagName)||"").toLowerCase();' +
+        'if(tag==="input"||tag==="textarea"||tag==="select"||(t&&t.isContentEditable))return;' +
+        'var k=e.key,mod=e.metaKey||e.ctrlKey;' +
+        'var verb=(k==="Escape"||k==="Delete"||k==="Backspace"||k==="ArrowUp"||k==="ArrowDown")||' +
+        '(mod&&(k==="z"||k==="Z"||k==="y"||k==="Y"||k==="s"||k==="S"||k==="d"||k==="D"));' +
+        'if(!verb)return;' +
+        'parent.window.__nnKeysConsumed=false;' +
+        'parent.dispatchEvent(new KeyboardEvent("keydown",{key:k,code:e.code,metaKey:e.metaKey,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,altKey:e.altKey,bubbles:true,cancelable:true}));' +
+        'if(parent.window.__nnKeysConsumed)e.preventDefault();' +
+        "},true);";
+      doc.documentElement.append(sc);
+    } catch { /* the frame copy is not always reachable — keys then stay chrome-only */ }
+  };
+  if (previewFrame) {
+    previewFrame.addEventListener("load", wireFrameKeys);
+    wireFrameKeys(); // a compose may already have landed before boot.js parsed
+  }
   // the Journal affordance: a status-bar button + the entries panel
   const status = document.querySelector(".status");
   if (status && !document.querySelector("#journal-btn")) {

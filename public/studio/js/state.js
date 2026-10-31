@@ -388,5 +388,78 @@ window.Studio = window.Studio || {};
     S.jumpRestore(st.journal[index].after);
     return true;
   };
+
+  // ---------- PKG-041: the keyboard verbs (Delete / arrows / ⌘D) ----------
+  // Escape stays in inspector.js (S.deselect — the selection's own domain).
+  // Every verb resolves the selection to a REAL section (kind + id, any
+  // slot), mutates the model, then journals through S.record — the semantic
+  // label path the journal header documents: called AFTER the mutation
+  // commits, with the compose-time drift guard recording nothing twice. The
+  // entry's `before` is the previous entry's `after`, i.e. the pre-mutation
+  // editor state — the snapshot lands before the delete by construction, so
+  // undo restores it. scheduleCompose is the one writer: recompose + dirty +
+  // autosave ride the same funnel as every canvas and library gesture.
+
+  // the selection resolved to its living section — { slot, index, arr, sec }
+  S.findSection = (id) => {
+    for (const [slot, sections] of Object.entries(S.state.model.slots ?? {})) {
+      const arr = sections ?? [];
+      const index = arr.findIndex((sec) => sec?.id === id);
+      if (index >= 0) return { slot, index, arr, sec: arr[index] };
+    }
+    return null;
+  };
+
+  // Delete/Backspace: the instance and its draft die together; the journal
+  // entry keeps the pre-delete state as `before`. The selection goes with it
+  // — a selected instance that no longer exists is not a state.
+  S.deleteSection = (id) => {
+    const hit = S.findSection(id);
+    if (!hit) return false;
+    hit.arr.splice(hit.index, 1);
+    delete S.state.working[id];
+    S.record("delete: " + hit.sec.kind + " (" + id + ")");
+    if (typeof S.deselect === "function") S.deselect();
+    S.scheduleCompose();
+    return true;
+  };
+
+  // ArrowUp/ArrowDown: the selected section swaps one position with its
+  // neighbour in its own slot — remove-then-insert, the same arithmetic the
+  // canvas drop uses (compose.js nnReorder), so the composed order is exactly
+  // what the line showed. A boundary is a no-op with no journal entry.
+  S.moveSection = (id, dir) => {
+    const hit = S.findSection(id);
+    if (!hit) return false;
+    const to = hit.index + dir;
+    if (to < 0 || to >= hit.arr.length) return false;
+    const [moved] = hit.arr.splice(hit.index, 1);
+    hit.arr.splice(to, 0, moved);
+    S.record("move: " + hit.sec.kind + " (" + id + ") " + (dir < 0 ? "↑" : "↓"));
+    S.scheduleCompose();
+    return true;
+  };
+
+  // ⌘D: a full copy right after the source — a fresh max-scanned id
+  // (nextInstanceId never collides with add/remove cycles), the source's
+  // composed props as the clone's draft (a duplicate is a copy, not a reset —
+  // Wix's ⌘D), and the selection moves to the clone so the next key
+  // (Delete, arrows) acts on the thing the user is looking at.
+  S.duplicateSection = (id) => {
+    const hit = S.findSection(id);
+    if (!hit) return null;
+    const fresh = S.nextInstanceId(hit.sec.kind);
+    const clone = JSON.parse(JSON.stringify(hit.sec));
+    clone.id = fresh;
+    hit.arr.splice(hit.index + 1, 0, clone);
+    S.state.working[fresh] = JSON.parse(JSON.stringify(hit.sec.props ?? {}));
+    S.record("duplicate: " + hit.sec.kind + " (" + id + ") → " + fresh);
+    S.state.selectedKind = hit.sec.kind;
+    S.state.selectedId = fresh;
+    S.state.selectedVariant = null;
+    if (typeof S.renderInspector === "function") S.renderInspector();
+    S.scheduleCompose();
+    return fresh;
+  };
 })();
 
