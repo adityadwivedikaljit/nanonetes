@@ -218,4 +218,35 @@ window.Studio = window.Studio || {};
     S.jumpRestore(st.journal[st.journalIndex].after);
     return true;
   };
+  // ---------- PKG-028: the Journal panel (jump-to-entry) ----------
+  S.renderJournal = () => {
+    const panel = document.querySelector("#journal-panel");
+    if (!panel) return;
+    panel.replaceChildren();
+    const st = S.state;
+    if (!st.journal.length) {
+      panel.append(S.el("p", { style: "color:var(--faint);font-size:11px;margin:4px" }, "The Journal is empty — every edit lands here, undoable."));
+      return;
+    }
+    // newest first, the current entry highlighted
+    for (let i = st.journal.length - 1; i >= 0; i--) {
+      const entry = st.journal[i];
+      const row = S.el("button", {
+        style: "display:flex;gap:8px;width:100%;text-align:left;padding:5px 6px;border-radius:5px;font-size:11.5px;color:" +
+          (i === st.journalIndex ? "var(--accent)" : "var(--soft)") +
+          ";background:" + (i === st.journalIndex ? "var(--bg)" : "transparent"),
+      }, (i + 1) + " · " + (entry.label || "edit"));
+      row.addEventListener("click", () => { S.jumpTo(i); panel.style.display = "none"; });
+      panel.append(row);
+    }
+  };
+
+  S.jumpTo = (index) => {
+    const st = S.state;
+    if (index < 0 || index >= st.journal.length) return false;
+    st.journalIndex = index;
+    S.jumpRestore(st.journal[index].after);
+    return true;
+  };
 })();
+

@@ -71,3 +71,35 @@
   // S round 2: the two dead helpers (thumbHtmlFor/thumbHtml2) from the old
   // monolith were deleted here — void-kept placeholders, never called.
 })();
+
+  // ---------- PKG-028: the keyboard layer + the Journal affordance ----------
+  // The keys: ⌘Z/ctrl+Z undo, ⇧⌘Z/ctrl+shift+Z redo, ⌘S save (the natural
+  // sibling). Guard: when typing in an input/textarea/select, the NATIVE
+  // text undo wins (Wix and JetBrains both defer inside fields).
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target?.tagName ?? "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    const mod = e.metaKey || e.ctrlKey;
+    if (!mod) return;
+    const k = e.key.toLowerCase();
+    if (k === "z" && !e.shiftKey) { e.preventDefault(); window.Studio.undo(); }
+    else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); window.Studio.redo(); }
+    else if (k === "s") { e.preventDefault(); window.Studio.saveSlug(); }
+  });
+  // the Journal affordance: a status-bar button + the entries panel
+  const status = document.querySelector(".status");
+  if (status && !document.querySelector("#journal-btn")) {
+    const btn = document.createElement("button");
+    btn.id = "journal-btn";
+    btn.textContent = "⟲ Journal";
+    btn.style.cssText = "background:none;border:1px solid var(--line);border-radius:5px;color:var(--soft);font-size:10px;padding:2px 8px;cursor:pointer";
+    const panel = document.createElement("div");
+    panel.id = "journal-panel";
+    panel.style.cssText = "display:none;position:absolute;bottom:32px;right:12px;background:var(--panel);border:1px solid var(--line-2);border-radius:8px;padding:8px;max-height:300px;overflow:auto;z-index:60;min-width:240px";
+    status.style.position = "relative";
+    btn.addEventListener("click", () => {
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+      if (panel.style.display === "block") window.Studio.renderJournal();
+    });
+    status.append(btn, panel);
+  }
