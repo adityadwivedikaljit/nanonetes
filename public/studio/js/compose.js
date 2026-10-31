@@ -50,6 +50,8 @@
     // shows where it will land.
     ".nn-ghost{position:fixed!important;z-index:9999;pointer-events:none;opacity:.4;outline:2px solid var(--accent,currentColor);box-sizing:border-box}" +
     ".nn-drag-src{opacity:.35}" +
+    ".nn-insert.nn-snap{height:3px}" +
+    ".nn-drop-target{outline:2px solid var(--accent,currentColor);outline-offset:-2px}" +
     "body.nn-dragging{user-select:none}" +
     ".nn-insert{position:absolute;height:2px;background:var(--accent,currentColor);z-index:9998;pointer-events:none}";
 
@@ -167,6 +169,16 @@
     "drag.to=to;var lineY;" +
     "if(to===0)lineY=others.length?others[0].getBoundingClientRect().top:drag.c.getBoundingClientRect().top;" +
     "else lineY=others[to-1].getBoundingClientRect().bottom;" +
+    // PKG-038: nearest edge within 12px snaps — the line thickens onto the
+    // edge and the target section highlights; the drop uses the snapped index
+    "var prevT=document.querySelector('.nn-drop-target');if(prevT)prevT.classList.remove('nn-drop-target');" +
+    "var best=null,bd=1e9;" +
+    "for(var k=0;k<others.length;k++){var rr=others[k].getBoundingClientRect();" +
+    "var dt=Math.abs(e.clientY-rr.top),db=Math.abs(e.clientY-rr.bottom);" +
+    "if(dt<12&&dt<bd){bd=dt;best={el:others[k],y:rr.top,idx:k}}" +
+    "if(db<12&&db<bd){bd=db;best={el:others[k],y:rr.bottom,idx:k+1}}}" +
+    "if(best){lineY=best.y;drag.to=best.idx;drag.line.classList.add('nn-snap');best.el.classList.add('nn-drop-target')}" +
+    "else drag.line.classList.remove('nn-snap');" +
     "drag.inside=e.clientY>=sr.top&&e.clientY<=sr.bottom;" +
     "drag.line.style.display=drag.inside?'block':'none';" +
     "drag.line.style.top=(lineY+(window.scrollY||0))+'px';" +
@@ -174,12 +186,14 @@
     "document.addEventListener('mouseup',function(e){" +
     "if(!drag)return;var d=drag;drag=null;" +
     "document.body.classList.remove('nn-dragging');" +
+    "var t1=document.querySelector('.nn-drop-target');if(t1)t1.classList.remove('nn-drop-target');" +
     "if(d.ghost)d.ghost.remove();if(d.line)d.line.remove();if(d.c)d.c.classList.remove('nn-drag-src');" +
     "if(!d.started)return;" +
     "if(d.inside&&typeof d.to==='number'&&d.to!==d.from)" +
     "parent.postMessage({nnReorder:{slot:d.slotName,from:d.from,to:d.to}},'*')});" +
     "document.addEventListener('keydown',function(e){" +
     "if(e.key==='Escape'&&drag){document.body.classList.remove('nn-dragging');" +
+    "var t2=document.querySelector('.nn-drop-target');if(t2)t2.classList.remove('nn-drop-target');" +
     "if(drag.ghost)drag.ghost.remove();" +
     "if(drag.line)drag.line.remove();if(drag.c)drag.c.classList.remove('nn-drag-src');drag=null}});" +
     "})();";
