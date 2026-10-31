@@ -1,0 +1,1405 @@
+{
+ "parts": {
+  "g-and-s-frontomargin-l": {
+   "name": "G_and_S_frontomargin",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1729,
+   "file": "g-and-s-frontomargin-l.glb"
+  },
+  "g-and-s-occipital-inf-l": {
+   "name": "G_and_S_occipital_inf",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2401,
+   "file": "g-and-s-occipital-inf-l.glb"
+  },
+  "g-and-s-paracentral-l": {
+   "name": "G_and_S_paracentral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4323,
+   "file": "g-and-s-paracentral-l.glb"
+  },
+  "g-and-s-subcentral-l": {
+   "name": "G_and_S_subcentral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4983,
+   "file": "g-and-s-subcentral-l.glb"
+  },
+  "g-and-s-transv-frontopol-l": {
+   "name": "G_and_S_transv_frontopol",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1149,
+   "file": "g-and-s-transv-frontopol-l.glb"
+  },
+  "g-and-s-cingul-ant-l": {
+   "name": "G_and_S_cingul-Ant",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4115,
+   "file": "g-and-s-cingul-ant-l.glb"
+  },
+  "g-and-s-cingul-mid-ant-l": {
+   "name": "G_and_S_cingul-Mid-Ant",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3712,
+   "file": "g-and-s-cingul-mid-ant-l.glb"
+  },
+  "g-and-s-cingul-mid-post-l": {
+   "name": "G_and_S_cingul-Mid-Post",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4569,
+   "file": "g-and-s-cingul-mid-post-l.glb"
+  },
+  "g-cingul-post-dorsal-l": {
+   "name": "G_cingul-Post-dorsal",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2033,
+   "file": "g-cingul-post-dorsal-l.glb"
+  },
+  "g-cingul-post-ventral-l": {
+   "name": "G_cingul-Post-ventral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 870,
+   "file": "g-cingul-post-ventral-l.glb"
+  },
+  "g-cuneus-l": {
+   "name": "G_cuneus",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2683,
+   "file": "g-cuneus-l.glb"
+  },
+  "g-front-inf-opercular-l": {
+   "name": "G_front_inf-Opercular",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3368,
+   "file": "g-front-inf-opercular-l.glb"
+  },
+  "g-front-inf-orbital-l": {
+   "name": "G_front_inf-Orbital",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 796,
+   "file": "g-front-inf-orbital-l.glb"
+  },
+  "g-front-inf-triangul-l": {
+   "name": "G_front_inf-Triangul",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1860,
+   "file": "g-front-inf-triangul-l.glb"
+  },
+  "g-front-middle-l": {
+   "name": "G_front_middle",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 8039,
+   "file": "g-front-middle-l.glb"
+  },
+  "g-front-sup-l": {
+   "name": "G_front_sup",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 16327,
+   "file": "g-front-sup-l.glb"
+  },
+  "g-ins-lg-and-s-cent-ins-l": {
+   "name": "G_Ins_lg_and_S_cent_ins",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1295,
+   "file": "g-ins-lg-and-s-cent-ins-l.glb"
+  },
+  "g-insular-short-l": {
+   "name": "G_insular_short",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1643,
+   "file": "g-insular-short-l.glb"
+  },
+  "g-occipital-middle-l": {
+   "name": "G_occipital_middle",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3886,
+   "file": "g-occipital-middle-l.glb"
+  },
+  "g-occipital-sup-l": {
+   "name": "G_occipital_sup",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2568,
+   "file": "g-occipital-sup-l.glb"
+  },
+  "g-oc-temp-lat-fusifor-l": {
+   "name": "G_oc-temp_lat-fusifor",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3206,
+   "file": "g-oc-temp-lat-fusifor-l.glb"
+  },
+  "g-oc-temp-med-lingual-l": {
+   "name": "G_oc-temp_med-Lingual",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4742,
+   "file": "g-oc-temp-med-lingual-l.glb"
+  },
+  "g-oc-temp-med-parahip-l": {
+   "name": "G_oc-temp_med-Parahip",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4492,
+   "file": "g-oc-temp-med-parahip-l.glb"
+  },
+  "g-orbital-l": {
+   "name": "G_orbital",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4630,
+   "file": "g-orbital-l.glb"
+  },
+  "g-pariet-inf-angular-l": {
+   "name": "G_pariet_inf-Angular",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5859,
+   "file": "g-pariet-inf-angular-l.glb"
+  },
+  "g-pariet-inf-supramar-l": {
+   "name": "G_pariet_inf-Supramar",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7661,
+   "file": "g-pariet-inf-supramar-l.glb"
+  },
+  "g-parietal-sup-l": {
+   "name": "G_parietal_sup",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 8089,
+   "file": "g-parietal-sup-l.glb"
+  },
+  "g-postcentral-l": {
+   "name": "G_postcentral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6624,
+   "file": "g-postcentral-l.glb"
+  },
+  "g-precentral-l": {
+   "name": "G_precentral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7302,
+   "file": "g-precentral-l.glb"
+  },
+  "g-precuneus-l": {
+   "name": "G_precuneus",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6609,
+   "file": "g-precuneus-l.glb"
+  },
+  "g-rectus-l": {
+   "name": "G_rectus",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2221,
+   "file": "g-rectus-l.glb"
+  },
+  "g-subcallosal-l": {
+   "name": "G_subcallosal",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 378,
+   "file": "g-subcallosal-l.glb"
+  },
+  "g-temp-sup-g-t-transv-l": {
+   "name": "G_temp_sup-G_T_transv",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1311,
+   "file": "g-temp-sup-g-t-transv-l.glb"
+  },
+  "g-temp-sup-lateral-l": {
+   "name": "G_temp_sup-Lateral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5202,
+   "file": "g-temp-sup-lateral-l.glb"
+  },
+  "g-temp-sup-plan-polar-l": {
+   "name": "G_temp_sup-Plan_polar",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1485,
+   "file": "g-temp-sup-plan-polar-l.glb"
+  },
+  "g-temp-sup-plan-tempo-l": {
+   "name": "G_temp_sup-Plan_tempo",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2673,
+   "file": "g-temp-sup-plan-tempo-l.glb"
+  },
+  "g-temporal-inf-l": {
+   "name": "G_temporal_inf",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4783,
+   "file": "g-temporal-inf-l.glb"
+  },
+  "g-temporal-middle-l": {
+   "name": "G_temporal_middle",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5585,
+   "file": "g-temporal-middle-l.glb"
+  },
+  "lat-fis-ant-horizont-l": {
+   "name": "Lat_Fis-ant-Horizont",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 672,
+   "file": "lat-fis-ant-horizont-l.glb"
+  },
+  "lat-fis-ant-vertical-l": {
+   "name": "Lat_Fis-ant-Vertical",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 896,
+   "file": "lat-fis-ant-vertical-l.glb"
+  },
+  "lat-fis-post-l": {
+   "name": "Lat_Fis-post",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3830,
+   "file": "lat-fis-post-l.glb"
+  },
+  "pole-occipital-l": {
+   "name": "Pole_occipital",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3863,
+   "file": "pole-occipital-l.glb"
+  },
+  "pole-temporal-l": {
+   "name": "Pole_temporal",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3143,
+   "file": "pole-temporal-l.glb"
+  },
+  "s-calcarine-l": {
+   "name": "S_calcarine",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5898,
+   "file": "s-calcarine-l.glb"
+  },
+  "s-central-l": {
+   "name": "S_central",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 9441,
+   "file": "s-central-l.glb"
+  },
+  "s-cingul-marginalis-l": {
+   "name": "S_cingul-Marginalis",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3652,
+   "file": "s-cingul-marginalis-l.glb"
+  },
+  "s-circular-insula-ant-l": {
+   "name": "S_circular_insula_ant",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1649,
+   "file": "s-circular-insula-ant-l.glb"
+  },
+  "s-circular-insula-inf-l": {
+   "name": "S_circular_insula_inf",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4687,
+   "file": "s-circular-insula-inf-l.glb"
+  },
+  "s-circular-insula-sup-l": {
+   "name": "S_circular_insula_sup",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5862,
+   "file": "s-circular-insula-sup-l.glb"
+  },
+  "s-collat-transv-ant-l": {
+   "name": "S_collat_transv_ant",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2164,
+   "file": "s-collat-transv-ant-l.glb"
+  },
+  "s-collat-transv-post-l": {
+   "name": "S_collat_transv_post",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 570,
+   "file": "s-collat-transv-post-l.glb"
+  },
+  "s-front-inf-l": {
+   "name": "S_front_inf",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4118,
+   "file": "s-front-inf-l.glb"
+  },
+  "s-front-middle-l": {
+   "name": "S_front_middle",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2576,
+   "file": "s-front-middle-l.glb"
+  },
+  "s-front-sup-l": {
+   "name": "S_front_sup",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5802,
+   "file": "s-front-sup-l.glb"
+  },
+  "s-interm-prim-jensen-l": {
+   "name": "S_interm_prim-Jensen",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 785,
+   "file": "s-interm-prim-jensen-l.glb"
+  },
+  "s-intrapariet-and-p-trans-l": {
+   "name": "S_intrapariet_and_P_trans",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 8484,
+   "file": "s-intrapariet-and-p-trans-l.glb"
+  },
+  "s-oc-middle-and-lunatus-l": {
+   "name": "S_oc_middle_and_Lunatus",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1779,
+   "file": "s-oc-middle-and-lunatus-l.glb"
+  },
+  "s-oc-sup-and-transversal-l": {
+   "name": "S_oc_sup_and_transversal",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2352,
+   "file": "s-oc-sup-and-transversal-l.glb"
+  },
+  "s-occipital-ant-l": {
+   "name": "S_occipital_ant",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1480,
+   "file": "s-occipital-ant-l.glb"
+  },
+  "s-oc-temp-lat-l": {
+   "name": "S_oc-temp_lat",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1663,
+   "file": "s-oc-temp-lat-l.glb"
+  },
+  "s-oc-temp-med-and-lingual-l": {
+   "name": "S_oc-temp_med_and_Lingual",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4479,
+   "file": "s-oc-temp-med-and-lingual-l.glb"
+  },
+  "s-orbital-lateral-l": {
+   "name": "S_orbital_lateral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 636,
+   "file": "s-orbital-lateral-l.glb"
+  },
+  "s-orbital-med-olfact-l": {
+   "name": "S_orbital_med-olfact",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1487,
+   "file": "s-orbital-med-olfact-l.glb"
+  },
+  "s-orbital-h-shaped-l": {
+   "name": "S_orbital-H_Shaped",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2070,
+   "file": "s-orbital-h-shaped-l.glb"
+  },
+  "s-parieto-occipital-l": {
+   "name": "S_parieto_occipital",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4229,
+   "file": "s-parieto-occipital-l.glb"
+  },
+  "s-pericallosal-l": {
+   "name": "S_pericallosal",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4247,
+   "file": "s-pericallosal-l.glb"
+  },
+  "s-postcentral-l": {
+   "name": "S_postcentral",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 8512,
+   "file": "s-postcentral-l.glb"
+  },
+  "s-precentral-inf-part-l": {
+   "name": "S_precentral-inf-part",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3557,
+   "file": "s-precentral-inf-part-l.glb"
+  },
+  "s-precentral-sup-part-l": {
+   "name": "S_precentral-sup-part",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3491,
+   "file": "s-precentral-sup-part-l.glb"
+  },
+  "s-suborbital-l": {
+   "name": "S_suborbital",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1329,
+   "file": "s-suborbital-l.glb"
+  },
+  "s-subparietal-l": {
+   "name": "S_subparietal",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2548,
+   "file": "s-subparietal-l.glb"
+  },
+  "s-temporal-inf-l": {
+   "name": "S_temporal_inf",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1932,
+   "file": "s-temporal-inf-l.glb"
+  },
+  "s-temporal-sup-l": {
+   "name": "S_temporal_sup",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 12721,
+   "file": "s-temporal-sup-l.glb"
+  },
+  "s-temporal-transverse-l": {
+   "name": "S_temporal_transverse",
+   "hemi": "L",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1025,
+   "file": "s-temporal-transverse-l.glb"
+  },
+  "g-and-s-frontomargin-r": {
+   "name": "G_and_S_frontomargin",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1539,
+   "file": "g-and-s-frontomargin-r.glb"
+  },
+  "g-and-s-occipital-inf-r": {
+   "name": "G_and_S_occipital_inf",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2611,
+   "file": "g-and-s-occipital-inf-r.glb"
+  },
+  "g-and-s-paracentral-r": {
+   "name": "G_and_S_paracentral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4328,
+   "file": "g-and-s-paracentral-r.glb"
+  },
+  "g-and-s-subcentral-r": {
+   "name": "G_and_S_subcentral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4018,
+   "file": "g-and-s-subcentral-r.glb"
+  },
+  "g-and-s-transv-frontopol-r": {
+   "name": "G_and_S_transv_frontopol",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1525,
+   "file": "g-and-s-transv-frontopol-r.glb"
+  },
+  "g-and-s-cingul-ant-r": {
+   "name": "G_and_S_cingul-Ant",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5410,
+   "file": "g-and-s-cingul-ant-r.glb"
+  },
+  "g-and-s-cingul-mid-ant-r": {
+   "name": "G_and_S_cingul-Mid-Ant",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4192,
+   "file": "g-and-s-cingul-mid-ant-r.glb"
+  },
+  "g-and-s-cingul-mid-post-r": {
+   "name": "G_and_S_cingul-Mid-Post",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4491,
+   "file": "g-and-s-cingul-mid-post-r.glb"
+  },
+  "g-cingul-post-dorsal-r": {
+   "name": "G_cingul-Post-dorsal",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1676,
+   "file": "g-cingul-post-dorsal-r.glb"
+  },
+  "g-cingul-post-ventral-r": {
+   "name": "G_cingul-Post-ventral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1067,
+   "file": "g-cingul-post-ventral-r.glb"
+  },
+  "g-cuneus-r": {
+   "name": "G_cuneus",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2700,
+   "file": "g-cuneus-r.glb"
+  },
+  "g-front-inf-opercular-r": {
+   "name": "G_front_inf-Opercular",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2919,
+   "file": "g-front-inf-opercular-r.glb"
+  },
+  "g-front-inf-orbital-r": {
+   "name": "G_front_inf-Orbital",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 497,
+   "file": "g-front-inf-orbital-r.glb"
+  },
+  "g-front-inf-triangul-r": {
+   "name": "G_front_inf-Triangul",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2062,
+   "file": "g-front-inf-triangul-r.glb"
+  },
+  "g-front-middle-r": {
+   "name": "G_front_middle",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7620,
+   "file": "g-front-middle-r.glb"
+  },
+  "g-front-sup-r": {
+   "name": "G_front_sup",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 15213,
+   "file": "g-front-sup-r.glb"
+  },
+  "g-ins-lg-and-s-cent-ins-r": {
+   "name": "G_Ins_lg_and_S_cent_ins",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1346,
+   "file": "g-ins-lg-and-s-cent-ins-r.glb"
+  },
+  "g-insular-short-r": {
+   "name": "G_insular_short",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1198,
+   "file": "g-insular-short-r.glb"
+  },
+  "g-occipital-middle-r": {
+   "name": "G_occipital_middle",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3843,
+   "file": "g-occipital-middle-r.glb"
+  },
+  "g-occipital-sup-r": {
+   "name": "G_occipital_sup",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3061,
+   "file": "g-occipital-sup-r.glb"
+  },
+  "g-oc-temp-lat-fusifor-r": {
+   "name": "G_oc-temp_lat-fusifor",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3290,
+   "file": "g-oc-temp-lat-fusifor-r.glb"
+  },
+  "g-oc-temp-med-lingual-r": {
+   "name": "G_oc-temp_med-Lingual",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4257,
+   "file": "g-oc-temp-med-lingual-r.glb"
+  },
+  "g-oc-temp-med-parahip-r": {
+   "name": "G_oc-temp_med-Parahip",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4126,
+   "file": "g-oc-temp-med-parahip-r.glb"
+  },
+  "g-orbital-r": {
+   "name": "G_orbital",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5472,
+   "file": "g-orbital-r.glb"
+  },
+  "g-pariet-inf-angular-r": {
+   "name": "G_pariet_inf-Angular",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6153,
+   "file": "g-pariet-inf-angular-r.glb"
+  },
+  "g-pariet-inf-supramar-r": {
+   "name": "G_pariet_inf-Supramar",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7995,
+   "file": "g-pariet-inf-supramar-r.glb"
+  },
+  "g-parietal-sup-r": {
+   "name": "G_parietal_sup",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6353,
+   "file": "g-parietal-sup-r.glb"
+  },
+  "g-postcentral-r": {
+   "name": "G_postcentral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5896,
+   "file": "g-postcentral-r.glb"
+  },
+  "g-precentral-r": {
+   "name": "G_precentral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7273,
+   "file": "g-precentral-r.glb"
+  },
+  "g-precuneus-r": {
+   "name": "G_precuneus",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7382,
+   "file": "g-precuneus-r.glb"
+  },
+  "g-rectus-r": {
+   "name": "G_rectus",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1708,
+   "file": "g-rectus-r.glb"
+  },
+  "g-subcallosal-r": {
+   "name": "G_subcallosal",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 374,
+   "file": "g-subcallosal-r.glb"
+  },
+  "g-temp-sup-g-t-transv-r": {
+   "name": "G_temp_sup-G_T_transv",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1003,
+   "file": "g-temp-sup-g-t-transv-r.glb"
+  },
+  "g-temp-sup-lateral-r": {
+   "name": "G_temp_sup-Lateral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4752,
+   "file": "g-temp-sup-lateral-r.glb"
+  },
+  "g-temp-sup-plan-polar-r": {
+   "name": "G_temp_sup-Plan_polar",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1288,
+   "file": "g-temp-sup-plan-polar-r.glb"
+  },
+  "g-temp-sup-plan-tempo-r": {
+   "name": "G_temp_sup-Plan_tempo",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1863,
+   "file": "g-temp-sup-plan-tempo-r.glb"
+  },
+  "g-temporal-inf-r": {
+   "name": "G_temporal_inf",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4285,
+   "file": "g-temporal-inf-r.glb"
+  },
+  "g-temporal-middle-r": {
+   "name": "G_temporal_middle",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5965,
+   "file": "g-temporal-middle-r.glb"
+  },
+  "lat-fis-ant-horizont-r": {
+   "name": "Lat_Fis-ant-Horizont",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 864,
+   "file": "lat-fis-ant-horizont-r.glb"
+  },
+  "lat-fis-ant-vertical-r": {
+   "name": "Lat_Fis-ant-Vertical",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 514,
+   "file": "lat-fis-ant-vertical-r.glb"
+  },
+  "lat-fis-post-r": {
+   "name": "Lat_Fis-post",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4961,
+   "file": "lat-fis-post-r.glb"
+  },
+  "pole-occipital-r": {
+   "name": "Pole_occipital",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5370,
+   "file": "pole-occipital-r.glb"
+  },
+  "pole-temporal-r": {
+   "name": "Pole_temporal",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3461,
+   "file": "pole-temporal-r.glb"
+  },
+  "s-calcarine-r": {
+   "name": "S_calcarine",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5273,
+   "file": "s-calcarine-r.glb"
+  },
+  "s-central-r": {
+   "name": "S_central",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 9207,
+   "file": "s-central-r.glb"
+  },
+  "s-cingul-marginalis-r": {
+   "name": "S_cingul-Marginalis",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4598,
+   "file": "s-cingul-marginalis-r.glb"
+  },
+  "s-circular-insula-ant-r": {
+   "name": "S_circular_insula_ant",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1712,
+   "file": "s-circular-insula-ant-r.glb"
+  },
+  "s-circular-insula-inf-r": {
+   "name": "S_circular_insula_inf",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4321,
+   "file": "s-circular-insula-inf-r.glb"
+  },
+  "s-circular-insula-sup-r": {
+   "name": "S_circular_insula_sup",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4645,
+   "file": "s-circular-insula-sup-r.glb"
+  },
+  "s-collat-transv-ant-r": {
+   "name": "S_collat_transv_ant",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2011,
+   "file": "s-collat-transv-ant-r.glb"
+  },
+  "s-collat-transv-post-r": {
+   "name": "S_collat_transv_post",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 729,
+   "file": "s-collat-transv-post-r.glb"
+  },
+  "s-front-inf-r": {
+   "name": "S_front_inf",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4466,
+   "file": "s-front-inf-r.glb"
+  },
+  "s-front-middle-r": {
+   "name": "S_front_middle",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3799,
+   "file": "s-front-middle-r.glb"
+  },
+  "s-front-sup-r": {
+   "name": "S_front_sup",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 5454,
+   "file": "s-front-sup-r.glb"
+  },
+  "s-interm-prim-jensen-r": {
+   "name": "S_interm_prim-Jensen",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1382,
+   "file": "s-interm-prim-jensen-r.glb"
+  },
+  "s-intrapariet-and-p-trans-r": {
+   "name": "S_intrapariet_and_P_trans",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 8220,
+   "file": "s-intrapariet-and-p-trans-r.glb"
+  },
+  "s-oc-middle-and-lunatus-r": {
+   "name": "S_oc_middle_and_Lunatus",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1537,
+   "file": "s-oc-middle-and-lunatus-r.glb"
+  },
+  "s-oc-sup-and-transversal-r": {
+   "name": "S_oc_sup_and_transversal",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2803,
+   "file": "s-oc-sup-and-transversal-r.glb"
+  },
+  "s-occipital-ant-r": {
+   "name": "S_occipital_ant",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1047,
+   "file": "s-occipital-ant-r.glb"
+  },
+  "s-oc-temp-lat-r": {
+   "name": "S_oc-temp_lat",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1691,
+   "file": "s-oc-temp-lat-r.glb"
+  },
+  "s-oc-temp-med-and-lingual-r": {
+   "name": "S_oc-temp_med_and_Lingual",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3950,
+   "file": "s-oc-temp-med-and-lingual-r.glb"
+  },
+  "s-orbital-lateral-r": {
+   "name": "S_orbital_lateral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 598,
+   "file": "s-orbital-lateral-r.glb"
+  },
+  "s-orbital-med-olfact-r": {
+   "name": "S_orbital_med-olfact",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1744,
+   "file": "s-orbital-med-olfact-r.glb"
+  },
+  "s-orbital-h-shaped-r": {
+   "name": "S_orbital-H_Shaped",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2337,
+   "file": "s-orbital-h-shaped-r.glb"
+  },
+  "s-parieto-occipital-r": {
+   "name": "S_parieto_occipital",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4164,
+   "file": "s-parieto-occipital-r.glb"
+  },
+  "s-pericallosal-r": {
+   "name": "S_pericallosal",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 4195,
+   "file": "s-pericallosal-r.glb"
+  },
+  "s-postcentral-r": {
+   "name": "S_postcentral",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7950,
+   "file": "s-postcentral-r.glb"
+  },
+  "s-precentral-inf-part-r": {
+   "name": "S_precentral-inf-part",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3534,
+   "file": "s-precentral-inf-part-r.glb"
+  },
+  "s-precentral-sup-part-r": {
+   "name": "S_precentral-sup-part",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3624,
+   "file": "s-precentral-sup-part-r.glb"
+  },
+  "s-suborbital-r": {
+   "name": "S_suborbital",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 746,
+   "file": "s-suborbital-r.glb"
+  },
+  "s-subparietal-r": {
+   "name": "S_subparietal",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3408,
+   "file": "s-subparietal-r.glb"
+  },
+  "s-temporal-inf-r": {
+   "name": "S_temporal_inf",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1875,
+   "file": "s-temporal-inf-r.glb"
+  },
+  "s-temporal-sup-r": {
+   "name": "S_temporal_sup",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 15107,
+   "file": "s-temporal-sup-r.glb"
+  },
+  "s-temporal-transverse-r": {
+   "name": "S_temporal_transverse",
+   "hemi": "R",
+   "source": "aparc.a2009s",
+   "cite": "Destrieux, Fischl, Dale & Halgren 2010 (aparc.a2009s); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 733,
+   "file": "s-temporal-transverse-r.glb"
+  },
+  "aseg-l-lateral-ventricle": {
+   "name": "L lateral ventricle",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 470476,
+   "file": "aseg-l-lateral-ventricle.glb"
+  },
+  "aseg-l-inferior-lateral-ventricle": {
+   "name": "L inferior lateral ventricle",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 20950,
+   "file": "aseg-l-inferior-lateral-ventricle.glb"
+  },
+  "aseg-l-caudate": {
+   "name": "L caudate",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 42914,
+   "file": "aseg-l-caudate.glb"
+  },
+  "aseg-l-putamen": {
+   "name": "L putamen",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7380,
+   "file": "aseg-l-putamen.glb"
+  },
+  "aseg-l-pallidum": {
+   "name": "L pallidum",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6160,
+   "file": "aseg-l-pallidum.glb"
+  },
+  "aseg-3rd-ventricle": {
+   "name": "3rd ventricle",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7976,
+   "file": "aseg-3rd-ventricle.glb"
+  },
+  "aseg-4th-ventricle": {
+   "name": "4th ventricle",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2776,
+   "file": "aseg-4th-ventricle.glb"
+  },
+  "aseg-brain-stem": {
+   "name": "brain stem",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3244,
+   "file": "aseg-brain-stem.glb"
+  },
+  "aseg-l-hippocampus": {
+   "name": "L hippocampus",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3812,
+   "file": "aseg-l-hippocampus.glb"
+  },
+  "aseg-l-amygdala": {
+   "name": "L amygdala",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 18444,
+   "file": "aseg-l-amygdala.glb"
+  },
+  "aseg-csf": {
+   "name": "CSF",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7458,
+   "file": "aseg-csf.glb"
+  },
+  "aseg-l-accumbens": {
+   "name": "L accumbens",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2874,
+   "file": "aseg-l-accumbens.glb"
+  },
+  "aseg-l-ventral-dc": {
+   "name": "L ventral DC",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3718,
+   "file": "aseg-l-ventral-dc.glb"
+  },
+  "aseg-l-vessel": {
+   "name": "L vessel",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1718,
+   "file": "aseg-l-vessel.glb"
+  },
+  "aseg-l-choroid-plexus": {
+   "name": "L choroid plexus",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6746,
+   "file": "aseg-l-choroid-plexus.glb"
+  },
+  "aseg-r-lateral-ventricle": {
+   "name": "R lateral ventricle",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 19566,
+   "file": "aseg-r-lateral-ventricle.glb"
+  },
+  "aseg-r-inferior-lateral-ventricle": {
+   "name": "R inferior lateral ventricle",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2064,
+   "file": "aseg-r-inferior-lateral-ventricle.glb"
+  },
+  "aseg-r-caudate": {
+   "name": "R caudate",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7308,
+   "file": "aseg-r-caudate.glb"
+  },
+  "aseg-r-putamen": {
+   "name": "R putamen",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6354,
+   "file": "aseg-r-putamen.glb"
+  },
+  "aseg-r-pallidum": {
+   "name": "R pallidum",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7648,
+   "file": "aseg-r-pallidum.glb"
+  },
+  "aseg-3rd-ventricle-r": {
+   "name": "3rd ventricle R",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2792,
+   "file": "aseg-3rd-ventricle-r.glb"
+  },
+  "aseg-4th-ventricle-r": {
+   "name": "4th ventricle R",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 7514,
+   "file": "aseg-4th-ventricle-r.glb"
+  },
+  "aseg-r-brain-stem": {
+   "name": "R brain stem",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3138,
+   "file": "aseg-r-brain-stem.glb"
+  },
+  "aseg-r-accumbens": {
+   "name": "R accumbens",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1694,
+   "file": "aseg-r-accumbens.glb"
+  },
+  "aseg-r-ventral-dc": {
+   "name": "R ventral DC",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 6782,
+   "file": "aseg-r-ventral-dc.glb"
+  },
+  "aseg-r-choroid-plexus": {
+   "name": "R choroid plexus",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 3738,
+   "file": "aseg-r-choroid-plexus.glb"
+  },
+  "aseg-corpus-callosum-posterior": {
+   "name": "corpus callosum (posterior)",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2260,
+   "file": "aseg-corpus-callosum-posterior.glb"
+  },
+  "aseg-corpus-callosum-mid-posterior": {
+   "name": "corpus callosum (mid-posterior)",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1302,
+   "file": "aseg-corpus-callosum-mid-posterior.glb"
+  },
+  "aseg-corpus-callosum-central": {
+   "name": "corpus callosum (central)",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1182,
+   "file": "aseg-corpus-callosum-central.glb"
+  },
+  "aseg-corpus-callosum-mid-anterior": {
+   "name": "corpus callosum (mid-anterior)",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 1318,
+   "file": "aseg-corpus-callosum-mid-anterior.glb"
+  },
+  "aseg-corpus-callosum-anterior": {
+   "name": "corpus callosum (anterior)",
+   "source": "aseg",
+   "cite": "Fischl et al. 2002 (aseg); FreeSurfer fsaverage (MNE mirror)",
+   "tris": 2022,
+   "file": "aseg-corpus-callosum-anterior.glb"
+  }
+ }
+}

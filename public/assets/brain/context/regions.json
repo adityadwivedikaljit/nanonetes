@@ -1,0 +1,3524 @@
+{
+ "meta": {
+  "scale": 0.011111111111111112,
+  "cortex": "FreeSurfer fsaverage pial surface, 164k resolution (surfer.nmr.mgh.harvard.edu); folding is a 21-subject population average",
+  "structures": "Mai, Majtanik & Paxinos, Atlas of the Human Brain, 4th ed. (2016) - index of structures & page references",
+  "axis": "scene X=x_ras, Y=z_ras, Z=-y_ras, units mm/90"
+ },
+ "lobes": [
+  {
+   "key": "frontal",
+   "label": "Frontal",
+   "color": "#7fb2d9",
+   "desc": "Motor control, executive function, language production, olfaction"
+  },
+  {
+   "key": "parietal",
+   "label": "Parietal",
+   "color": "#d9c97f",
+   "desc": "Somatosensory integration, spatial attention, numeracy"
+  },
+  {
+   "key": "temporal",
+   "label": "Temporal",
+   "color": "#d98f7f",
+   "desc": "Hearing, language comprehension, memory, emotion"
+  },
+  {
+   "key": "occipital",
+   "label": "Occipital",
+   "color": "#9f7fd9",
+   "desc": "Visual processing"
+  },
+  {
+   "key": "limbic",
+   "label": "Limbic",
+   "color": "#7fd9a6",
+   "desc": "Emotion, memory formation, autonomic control"
+  },
+  {
+   "key": "insula",
+   "label": "Insula",
+   "color": "#d97fa6",
+   "desc": "Interoception, taste, pain, salience"
+  },
+  {
+   "key": "cerebellum",
+   "label": "Cerebellum",
+   "color": "#c9a06a",
+   "desc": "Motor coordination, balance, motor learning"
+  },
+  {
+   "key": "brainstem",
+   "label": "Brainstem",
+   "color": "#a8b8a0",
+   "desc": "Arousal, cranial nerves, vital reflexes, conduction"
+  }
+ ],
+ "regions": [
+  {
+   "id": "fp-m",
+   "name": "Frontal pole",
+   "abbr": "FP",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Most anterior tip of the cerebrum; anterior prefrontal cortex supports planning, self-referential thought and personality.",
+   "pos": [
+    -0.0602,
+    0.1064,
+    -0.725
+   ],
+   "normal": [
+    0.1953511747923721,
+    0.016521515768695354,
+    -0.9805941862074977
+   ],
+   "mni": [
+    0,
+    66,
+    12
+   ],
+   "pages": "96",
+   "desc": ""
+  },
+  {
+   "id": "sfg-l",
+   "name": "Superior frontal gyrus",
+   "abbr": "SFG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Dorsal prefrontal strip involved in working memory and self-awareness; continuous over the midline.",
+   "pos": [
+    -0.2126,
+    0.5952,
+    -0.3408
+   ],
+   "normal": [
+    0.042504478925990186,
+    0.6830811593504338,
+    -0.7291045871558465
+   ],
+   "mni": [
+    -20,
+    30,
+    52
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "mfg-l",
+   "name": "Middle frontal gyrus",
+   "abbr": "MFG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Contains the dorsolateral prefrontal cortex - core of executive control, working memory and decision making.",
+   "pos": [
+    -0.4285,
+    0.3557,
+    -0.3819
+   ],
+   "normal": [
+    -0.2781956078918144,
+    0.39930207180943644,
+    -0.8735931886172165
+   ],
+   "mni": [
+    -38,
+    34,
+    34
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ifgop-l",
+   "name": "Inferior frontal gyrus, opercular part",
+   "abbr": "IFGOp",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Brodmann area 44; with the triangular part forms Broca's area, orchestrating speech production.",
+   "pos": [
+    -0.5688,
+    0.1901,
+    -0.1329
+   ],
+   "normal": [
+    -0.6854832332232983,
+    0.2094391733222905,
+    -0.6973148282144935
+   ],
+   "mni": [
+    -50,
+    14,
+    16
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ifgtr-l",
+   "name": "Inferior frontal gyrus, triangular part",
+   "abbr": "IFGTr",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Brodmann area 45; the second pillar of Broca's area, critical for speech and syntactic processing.",
+   "pos": [
+    -0.5283,
+    0.0466,
+    -0.2667
+   ],
+   "normal": [
+    -0.5205682667649686,
+    -0.0810317102242038,
+    -0.8499662002547262
+   ],
+   "mni": [
+    -48,
+    26,
+    8
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ifgor-l",
+   "name": "Inferior frontal gyrus, orbital part",
+   "abbr": "IFGOr",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Ventrolateral prefrontal cortex; contributes to response inhibition and taste/olfactory orbitofrontal circuits.",
+   "pos": [
+    -0.4718,
+    -0.085,
+    -0.3323
+   ],
+   "normal": [
+    -0.37784267261048965,
+    -0.29166439752042367,
+    -0.8787302168319983
+   ],
+   "mni": [
+    -42,
+    30,
+    -8
+   ],
+   "pages": "20-23, 95-97, 112~160, 406~413",
+   "desc": ""
+  },
+  {
+   "id": "prg-l",
+   "name": "Precentral gyrus",
+   "abbr": "PrG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "The primary motor cortex (M1, BA4) - a somatotopic 'homunculus' whose giant pyramidal cells launch voluntary movement.",
+   "pos": [
+    -0.4633,
+    0.5741,
+    0.147
+   ],
+   "normal": [
+    -0.4114138531919521,
+    0.9065075796510563,
+    -0.09477684019281676
+   ],
+   "mni": [
+    -42,
+    -14,
+    52
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "prg-r",
+   "name": "Precentral gyrus, face/tongue region",
+   "abbr": "PrG",
+   "side": "R",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Ventrolateral M1 controlling face, tongue and larynx - essential for speech articulation.",
+   "pos": [
+    0.6379,
+    0.3076,
+    0.0396
+   ],
+   "normal": [
+    0.9567417314191292,
+    0.23514149676439602,
+    -0.17132931990913375
+   ],
+   "mni": [
+    56,
+    -2,
+    28
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "pcl-m",
+   "name": "Paracentral lobule",
+   "abbr": "PCL",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Medial continuation of pre- and postcentral gyri controlling the contralateral leg and foot; also micturition control.",
+   "pos": [
+    0.0317,
+    0.7595,
+    0.2523
+   ],
+   "normal": [
+    0.380085566498531,
+    0.9218631408980738,
+    0.07552027272877761
+   ],
+   "mni": [
+    0,
+    -22,
+    68
+   ],
+   "pages": "14, 16, 17, 59-65, 97, 208~310, 402-404, 409, 30, 31",
+   "desc": ""
+  },
+  {
+   "id": "sma-m",
+   "name": "Supplementary motor area",
+   "abbr": "SMA",
+   "side": "M",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Medial BA6; plans and sequences voluntary movement, especially internally generated action sequences.",
+   "pos": [
+    -0.0386,
+    0.6826,
+    0.0511
+   ],
+   "normal": [
+    0.31928451476357667,
+    0.919914556511263,
+    -0.22762822178032655
+   ],
+   "mni": [
+    0,
+    -8,
+    62
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ofg-l",
+   "name": "Orbitofrontal gyri",
+   "abbr": "OFG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Orbitofrontal cortex evaluates reward, taste and smell; damage disinhibits social behaviour.",
+   "pos": [
+    -0.2654,
+    -0.1985,
+    -0.4254
+   ],
+   "normal": [
+    -0.031167005856377064,
+    -0.4210769963630526,
+    -0.9064892613152228
+   ],
+   "mni": [
+    -24,
+    38,
+    -18
+   ],
+   "pages": "45-51, 76-84",
+   "desc": ""
+  },
+  {
+   "id": "sg-l",
+   "name": "Straight gyrus (gyrus rectus)",
+   "abbr": "SG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Medial orbitofrontal strip bordering the olfactory sulcus; part of reward and olfactory processing.",
+   "pos": [
+    -0.104,
+    -0.2669,
+    -0.491
+   ],
+   "normal": [
+    0.17754192298910734,
+    -0.4537482424365902,
+    -0.8732647926414047
+   ],
+   "mni": [
+    -10,
+    45,
+    -22
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "fmg-l",
+   "name": "Frontomarginal gyrus",
+   "abbr": "FMG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "frontal",
+   "node": "Transverse gyrus at the frontal margin, part of the frontopolar prefrontal network.",
+   "pos": [
+    -0.3382,
+    -0.0718,
+    -0.6547
+   ],
+   "normal": [
+    -0.10795982702701526,
+    -0.18638173941382613,
+    -0.9765277891393431
+   ],
+   "mni": [
+    -30,
+    58,
+    -8
+   ],
+   "pages": "95-97, 102~118, 406~411",
+   "desc": ""
+  },
+  {
+   "id": "olfs-l",
+   "name": "Olfactory sulcus",
+   "abbr": "olfs",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "frontal",
+   "node": "Groove separating gyrus rectus from orbital gyri; lodges the olfactory bulb and tract.",
+   "pos": [
+    -0.1297,
+    -0.2513,
+    -0.4138
+   ],
+   "normal": [
+    0.16100150171232427,
+    -0.48203126858513473,
+    -0.8612342146899309
+   ],
+   "mni": [
+    -12,
+    38,
+    -20
+   ],
+   "pages": "97, 112~169 238, 240, 252",
+   "desc": ""
+  },
+  {
+   "id": "sfs-l",
+   "name": "Superior frontal sulcus",
+   "abbr": "sfs",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "frontal",
+   "node": "Separates superior from middle frontal gyrus; landmark for the frontal eye field boundary.",
+   "pos": [
+    -0.2599,
+    0.4703,
+    -0.2424
+   ],
+   "normal": [
+    -0.027388399895896268,
+    0.6528905174722429,
+    -0.7569569655838894
+   ],
+   "mni": [
+    -24,
+    22,
+    42
+   ],
+   "pages": "95, 96, 108~223",
+   "desc": ""
+  },
+  {
+   "id": "ifs-l",
+   "name": "Inferior frontal sulcus",
+   "abbr": "ifs",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "frontal",
+   "node": "Separates middle from inferior frontal gyrus; its depth borders BA44/45.",
+   "pos": [
+    -0.4705,
+    0.2393,
+    -0.307
+   ],
+   "normal": [
+    -0.3955830349428283,
+    0.2592364716766616,
+    -0.8810848507482446
+   ],
+   "mni": [
+    -42,
+    28,
+    22
+   ],
+   "pages": "95, 96, 112~167",
+   "desc": ""
+  },
+  {
+   "id": "ce-l",
+   "name": "Central sulcus",
+   "abbr": "ce",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "frontal",
+   "node": "The Rolandic fissure dividing frontal from parietal lobe - border between motor (M1) and somatosensory (S1) cortex.",
+   "pos": [
+    -0.5158,
+    0.4926,
+    0.1575
+   ],
+   "normal": [
+    -0.5584821469259893,
+    0.8254303588110298,
+    -0.08223390005364237
+   ],
+   "mni": [
+    -46,
+    -14,
+    44
+   ],
+   "pages": "55, 95-97, 214~299",
+   "desc": ""
+  },
+  {
+   "id": "pog-l",
+   "name": "Postcentral gyrus",
+   "abbr": "PoG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "parietal",
+   "node": "Primary somatosensory cortex (S1, BA3-1-2) - the body map for touch, vibration and position sense.",
+   "pos": [
+    -0.4571,
+    0.6216,
+    0.283
+   ],
+   "normal": [
+    -0.3685336018623239,
+    0.9177882461896916,
+    0.1478097407291963
+   ],
+   "mni": [
+    -44,
+    -28,
+    56
+   ],
+   "pages": "11-23, 55-66, 73-84, 95-97, 220~309, 402~414",
+   "desc": ""
+  },
+  {
+   "id": "spl-l",
+   "name": "Superior parietal lobule",
+   "abbr": "SPL",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "parietal",
+   "node": "Spatial attention and visuomotor integration; BA5/7. Right-sided dominance for spatial neglect circuits.",
+   "pos": [
+    -0.2577,
+    0.6833,
+    0.5707
+   ],
+   "normal": [
+    -0.01958758868568966,
+    0.8459697720998551,
+    0.5328709703697506
+   ],
+   "mni": [
+    -26,
+    -52,
+    58
+   ],
+   "pages": "404, 409-413",
+   "desc": ""
+  },
+  {
+   "id": "pcun-m",
+   "name": "Precuneus",
+   "abbr": "PCun",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "parietal",
+   "node": "Medial parietal hub of the default-mode network - self-referential thought, episodic memory and consciousness level.",
+   "pos": [
+    0.036,
+    0.5734,
+    0.6545
+   ],
+   "normal": [
+    0.388241588494665,
+    0.6691248956642646,
+    0.6336721099791488
+   ],
+   "mni": [
+    0,
+    -58,
+    52
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "smg-l",
+   "name": "Supramarginal gyrus",
+   "abbr": "SMG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "parietal",
+   "node": "BA40; phonological word processing (language) and praxis; lesions cause neglect or apraxia.",
+   "pos": [
+    -0.6328,
+    0.3548,
+    0.4602
+   ],
+   "normal": [
+    -0.7222104644731949,
+    0.4902621833978099,
+    0.48790884039482635
+   ],
+   "mni": [
+    -56,
+    -42,
+    34
+   ],
+   "pages": "15-21, 60-65, 73-75, 95, 96, 228~327, 402- 25, 29, 55, 57 405, 411-414",
+   "desc": ""
+  },
+  {
+   "id": "ang-l",
+   "name": "Angular gyrus",
+   "abbr": "AnG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "parietal",
+   "node": "BA39; multimodal hub for reading, arithmetic and semantic association - a classic Gerstmann region.",
+   "pos": [
+    -0.5059,
+    0.412,
+    0.7292
+   ],
+   "normal": [
+    -0.3885428740235669,
+    0.47640155129935724,
+    0.7887179451268194
+   ],
+   "mni": [
+    -46,
+    -62,
+    38
+   ],
+   "pages": "34-40, 45, 47, 76-79",
+   "desc": ""
+  },
+  {
+   "id": "ipocs-l",
+   "name": "Postcentral sulcus",
+   "abbr": "ipocs",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "parietal",
+   "node": "Posterior border of S1; with the intraparietal sulcus outlines the superior parietal lobule.",
+   "pos": [
+    -0.4524,
+    0.5281,
+    0.389
+   ],
+   "normal": [
+    -0.4001503127541646,
+    0.8394833864072678,
+    0.3676239534482621
+   ],
+   "mni": [
+    -40,
+    -34,
+    48
+   ],
+   "pages": "232~239, 264~287",
+   "desc": ""
+  },
+  {
+   "id": "ips-l",
+   "name": "Intraparietal sulcus",
+   "abbr": "ips",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "parietal",
+   "node": "Deep groove hiding visuomotor areas (AIP, LIP) for grasping and saccades; divides intra- parietal lobules.",
+   "pos": [
+    -0.3607,
+    0.5082,
+    0.5616
+   ],
+   "normal": [
+    -0.20621657732841142,
+    0.7373626093993464,
+    0.6432504220711729
+   ],
+   "mni": [
+    -32,
+    -50,
+    46
+   ],
+   "pages": "95, 96, 298~341",
+   "desc": ""
+  },
+  {
+   "id": "pos-m",
+   "name": "Parieto-occipital sulcus",
+   "abbr": "pos",
+   "side": "M",
+   "kind": "sulcus",
+   "lobe": "occipital",
+   "node": "Deep medial groove separating parietal precuneus from occipital cuneus.",
+   "pos": [
+    0.029,
+    0.3214,
+    0.876
+   ],
+   "normal": [
+    0.3559970833686643,
+    0.3006517170968284,
+    0.8848020239803551
+   ],
+   "mni": [
+    0,
+    -78,
+    30
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "tp-l",
+   "name": "Temporal pole",
+   "abbr": "TP",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Anterior tip of the temporal lobe; semantic and social-emotional processing, part of the limbic network.",
+   "pos": [
+    -0.4702,
+    -0.2842,
+    -0.2034
+   ],
+   "normal": [
+    -0.380974619115806,
+    -0.6316363488483147,
+    -0.6751991279638451
+   ],
+   "mni": [
+    -42,
+    22,
+    -24
+   ],
+   "pages": "26, 27, 49, 50, 51, 96, 407, 408, 410-412",
+   "desc": ""
+  },
+  {
+   "id": "stg-l",
+   "name": "Superior temporal gyrus",
+   "abbr": "STG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Auditory association cortex; posterior part (BA22, Wernicke) decodes spoken language.",
+   "pos": [
+    -0.6213,
+    0.0656,
+    0.1565
+   ],
+   "normal": [
+    -0.9919474050133533,
+    -0.066398992550058,
+    -0.10784952237080968
+   ],
+   "mni": [
+    -56,
+    -14,
+    6
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "sts-l",
+   "name": "Superior temporal sulcus",
+   "abbr": "sts",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "temporal",
+   "node": "Multimodal social-perception corridor - biological motion, voices and gaze direction.",
+   "pos": [
+    -0.5807,
+    0.0525,
+    0.3004
+   ],
+   "normal": [
+    -0.9507340240487316,
+    -0.10830206039815996,
+    0.29047457587475556
+   ],
+   "mni": [
+    -54,
+    -30,
+    2
+   ],
+   "pages": "95, 96, 151~307, 354~371",
+   "desc": ""
+  },
+  {
+   "id": "mtg-l",
+   "name": "Middle temporal gyrus",
+   "abbr": "MTG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Lexical-semantic access and motion perception (MT/V5 in its posterior ascending limb).",
+   "pos": [
+    -0.6377,
+    0.0409,
+    0.4436
+   ],
+   "normal": [
+    -0.8431290908971045,
+    -0.10698052994421572,
+    0.5269615757300306
+   ],
+   "mni": [
+    -58,
+    -40,
+    2
+   ],
+   "pages": "408, 412-414",
+   "desc": ""
+  },
+  {
+   "id": "itg-l",
+   "name": "Inferior temporal gyrus",
+   "abbr": "ITG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "High-order visual cortex for object and face identity, feeding into the fusiform region.",
+   "pos": [
+    -0.6155,
+    -0.232,
+    0.4381
+   ],
+   "normal": [
+    -0.6781382374340462,
+    -0.5893171562408692,
+    0.43912847811320554
+   ],
+   "mni": [
+    -52,
+    -40,
+    -22
+   ],
+   "pages": "22-27, 49-64, 73-79, 95-97, 156~375, 425",
+   "desc": ""
+  },
+  {
+   "id": "ttg-l",
+   "name": "Transverse temporal gyrus (Heschl)",
+   "abbr": "TTG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Primary auditory cortex (BA41/42) buried in the Sylvian fissure - tonotopic map of sound.",
+   "pos": [
+    -0.5082,
+    0.1011,
+    0.2251
+   ],
+   "normal": [
+    -0.9938591038665879,
+    0.038529696124162446,
+    0.10372822266906215
+   ],
+   "mni": [
+    -46,
+    -20,
+    10
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "pte-l",
+   "name": "Planum temporale",
+   "abbr": "PTe",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Cortical plane behind Heschl's gyrus; strongly left-dominant, integral to Wernicke's language area.",
+   "pos": [
+    -0.5565,
+    0.1225,
+    0.3831
+   ],
+   "normal": [
+    -0.8565917736091045,
+    0.0867319162044586,
+    0.5086532297122581
+   ],
+   "mni": [
+    -50,
+    -34,
+    12
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ppo-l",
+   "name": "Planum polare",
+   "abbr": "PPo",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Anterior supratemporal plane; voice and pitch-pattern processing.",
+   "pos": [
+    -0.4729,
+    -0.0867,
+    -0.0663
+   ],
+   "normal": [
+    -0.5842227628749308,
+    -0.4531449216837348,
+    -0.6733078369446062
+   ],
+   "mni": [
+    -44,
+    6,
+    -8
+   ],
+   "pages": "55, 56, 148~249, 406-408, 412-414",
+   "desc": ""
+  },
+  {
+   "id": "fug-l",
+   "name": "Fusiform gyrus",
+   "abbr": "FuG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Occipitotemporal hub for face and body recognition ('fusiform face area') and word form (visual word form area).",
+   "pos": [
+    -0.3647,
+    -0.1931,
+    0.4233
+   ],
+   "normal": [
+    -0.3157383811762763,
+    -0.7426937846590932,
+    0.5905211400796224
+   ],
+   "mni": [
+    -34,
+    -40,
+    -20
+   ],
+   "pages": "23, 49-64, 75-80, 95-97, 166~375, 406-408, 410- 215 412",
+   "desc": ""
+  },
+  {
+   "id": "phg-l",
+   "name": "Parahippocampal gyrus",
+   "abbr": "PHG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "Cortical gateway to the hippocampus - encodes spatial context and feeds episodic memory circuits.",
+   "pos": [
+    -0.2897,
+    -0.1913,
+    0.2564
+   ],
+   "normal": [
+    -0.15665384993907155,
+    -0.966829511209893,
+    0.20174307312248993
+   ],
+   "mni": [
+    -26,
+    -24,
+    -18
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ec-l",
+   "name": "Entorhinal cortex",
+   "abbr": "EC",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "BA28; the perforant-path relay between neocortex and hippocampus - grid cells and memory gateway; earliest Alzheimer pathology.",
+   "pos": [
+    -0.2832,
+    -0.233,
+    0.0791
+   ],
+   "normal": [
+    -0.11300141002923728,
+    -0.933163724845273,
+    -0.3412274079910638
+   ],
+   "mni": [
+    -24,
+    -8,
+    -22
+   ],
+   "pages": "179, 181-183",
+   "desc": ""
+  },
+  {
+   "id": "un-l",
+   "name": "Uncus",
+   "abbr": "Un",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "Hooked anteromedial fold over the amygdala; marks the amygdala-hippocampus transition, clinically key in uncal herniation.",
+   "pos": [
+    -0.2817,
+    -0.2109,
+    0.0206
+   ],
+   "normal": [
+    -0.10720464126174253,
+    -0.8576866749514998,
+    -0.5028724813534555
+   ],
+   "mni": [
+    -24,
+    0,
+    -20
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "its-l",
+   "name": "Inferior temporal sulcus",
+   "abbr": "its",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "temporal",
+   "node": "Separates middle from inferior temporal gyrus along the ventral visual stream.",
+   "pos": [
+    -0.5714,
+    -0.0762,
+    0.3879
+   ],
+   "normal": [
+    -0.7909620016086235,
+    -0.40356936491283607,
+    0.45990311992323996
+   ],
+   "mni": [
+    -50,
+    -38,
+    -12
+   ],
+   "pages": "96, 97, 156~371",
+   "desc": ""
+  },
+  {
+   "id": "cos-l",
+   "name": "Collateral sulcus",
+   "abbr": "cos",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "temporal",
+   "node": "Deep medial groove bounding the parahippocampal/fusiform region - landmark for entorhinal cortex.",
+   "pos": [
+    -0.3128,
+    -0.1432,
+    0.3272
+   ],
+   "normal": [
+    -0.24907974237269875,
+    -0.8471520448148624,
+    0.4693534860907579
+   ],
+   "mni": [
+    -28,
+    -30,
+    -14
+   ],
+   "pages": "97, 268~385",
+   "desc": ""
+  },
+  {
+   "id": "rhs-l",
+   "name": "Rhinal sulcus",
+   "abbr": "rhs",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "temporal",
+   "node": "Anterior continuation bounding the entorhinal region from temporal neocortex.",
+   "pos": [
+    -0.312,
+    -0.189,
+    -0.0101
+   ],
+   "normal": [
+    -0.19157642598498256,
+    -0.7882388390477756,
+    -0.5847888555910035
+   ],
+   "mni": [
+    -26,
+    2,
+    -18
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ocp-m",
+   "name": "Occipital pole",
+   "abbr": "OcP",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "occipital",
+   "node": "Posterior tip of the cerebrum; central vision is represented at its occipital crest.",
+   "pos": [
+    -0.0392,
+    0.0963,
+    1.0797
+   ],
+   "normal": [
+    0.22611690344222415,
+    0.006010185733459549,
+    0.9740816308940177
+   ],
+   "mni": [
+    0,
+    -98,
+    8
+   ],
+   "pages": "96, 97",
+   "desc": ""
+  },
+  {
+   "id": "cun-m",
+   "name": "Cuneus",
+   "abbr": "Cun",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "occipital",
+   "node": "Wedge above the calcarine sulcus; upper visual field (BA18/19).",
+   "pos": [
+    -0.0219,
+    0.3116,
+    0.8989
+   ],
+   "normal": [
+    0.28913258912645173,
+    0.28738873990876823,
+    0.9131320047390108
+   ],
+   "mni": [
+    0,
+    -80,
+    28
+   ],
+   "pages": "20, 63-68, 80, 81, 82, 84, 97",
+   "desc": ""
+  },
+  {
+   "id": "lgg-m",
+   "name": "Lingual gyrus",
+   "abbr": "LgG",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "occipital",
+   "node": "Below the calcarine sulcus; lower visual field and colour processing (BA18).",
+   "pos": [
+    -0.0752,
+    -0.0868,
+    0.8165
+   ],
+   "normal": [
+    0.25353447922595285,
+    -0.2668649082429969,
+    0.9297867436095665
+   ],
+   "mni": [
+    0,
+    -72,
+    -8
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "sog-l",
+   "name": "Superior occipital gyrus",
+   "abbr": "SOG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "occipital",
+   "node": "Dorsolateral occipital visual association cortex (BA19).",
+   "pos": [
+    -0.2913,
+    0.2784,
+    0.8715
+   ],
+   "normal": [
+    -0.06748244938201316,
+    0.2674673737313846,
+    0.9612009795119021
+   ],
+   "mni": [
+    -28,
+    -78,
+    26
+   ],
+   "pages": "95-97, 394, 399, 404-406, 410-412",
+   "desc": ""
+  },
+  {
+   "id": "mog-l",
+   "name": "Middle occipital gyrus",
+   "abbr": "MOG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "occipital",
+   "node": "Lateral occipital complex - object shape perception.",
+   "pos": [
+    -0.4465,
+    0.1122,
+    0.8775
+   ],
+   "normal": [
+    -0.2853104247925473,
+    0.030068594038224407,
+    0.9579633819500936
+   ],
+   "mni": [
+    -40,
+    -76,
+    8
+   ],
+   "pages": "95, 96, 370~388, 404-406, 411-413 97, 172~181, 407, 409",
+   "desc": ""
+  },
+  {
+   "id": "iog-l",
+   "name": "Inferior occipital gyrus",
+   "abbr": "IOG",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "occipital",
+   "node": "Ventrolateral occipital cortex; early face-sensitive responses (OFA).",
+   "pos": [
+    -0.4649,
+    -0.132,
+    0.8148
+   ],
+   "normal": [
+    -0.3190332045959093,
+    -0.3218340193571874,
+    0.8914262046572684
+   ],
+   "mni": [
+    -38,
+    -74,
+    -12
+   ],
+   "pages": "95-97, 342~399, 405-407, 410-413",
+   "desc": ""
+  },
+  {
+   "id": "cs-m",
+   "name": "Calcarine sulcus",
+   "abbr": "cs",
+   "side": "M",
+   "kind": "sulcus",
+   "lobe": "occipital",
+   "node": "Houses primary visual cortex V1 (BA17) - retinotopic map of the contralateral visual field.",
+   "pos": [
+    0.0326,
+    0.1095,
+    0.8938
+   ],
+   "normal": [
+    0.36905703461469025,
+    0.024876384444498238,
+    0.9290737703209475
+   ],
+   "mni": [
+    0,
+    -80,
+    8
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "tos-l",
+   "name": "Transverse occipital sulcus",
+   "abbr": "tos",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "occipital",
+   "node": "Landmark separating occipital from temporal/parietal cortex on the lateral surface.",
+   "pos": [
+    -0.4751,
+    0.1662,
+    0.8937
+   ],
+   "normal": [
+    -0.31342370261818586,
+    0.1021745494717165,
+    0.9441006006127519
+   ],
+   "mni": [
+    -40,
+    -80,
+    18
+   ],
+   "pages": "95, 96, 382-385",
+   "desc": ""
+  },
+  {
+   "id": "cg-m",
+   "name": "Cingulate gyrus, anterior",
+   "abbr": "CG",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "Anterior cingulate cortex (BA24/32) - conflict monitoring, motivation and the emotional gating of pain.",
+   "pos": [
+    0.0228,
+    0.4088,
+    -0.1246
+   ],
+   "normal": [
+    0.5077893643098641,
+    0.6051674782972694,
+    -0.6131250155597209
+   ],
+   "mni": [
+    0,
+    12,
+    38
+   ],
+   "pages": "16-25, 49-63, 80-84, 97, 118~322, 403-410",
+   "desc": ""
+  },
+  {
+   "id": "cg-m-2",
+   "name": "Cingulate gyrus, posterior",
+   "abbr": "CG",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "Posterior cingulate/retrosplenial cortex (BA23/31) - core default-mode memory-and-navigation hub.",
+   "pos": [
+    -0.0347,
+    0.434,
+    0.4275
+   ],
+   "normal": [
+    0.45194417570958323,
+    0.7410150547696918,
+    0.496631805915465
+   ],
+   "mni": [
+    0,
+    -40,
+    38
+   ],
+   "pages": "16-25, 49-63, 80-84, 97, 118~322, 403-410",
+   "desc": ""
+  },
+  {
+   "id": "icg-m",
+   "name": "Isthmus of cingulate gyrus",
+   "abbr": "ICG",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "Narrow cingulate tail bridging into the parahippocampal gyrus (retrosplenial region).",
+   "pos": [
+    0.0155,
+    0.2226,
+    0.6499
+   ],
+   "normal": [
+    0.48240325656633154,
+    0.24492323340354547,
+    0.8410111222768404
+   ],
+   "mni": [
+    0,
+    -58,
+    20
+   ],
+   "pages": "298~333",
+   "desc": ""
+  },
+  {
+   "id": "ptg-m",
+   "name": "Paraterminal gyrus",
+   "abbr": "PTG",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "Thin gyro strip ahead of the lamina terminalis - septal/hypothalamic limbic interface.",
+   "pos": [
+    0.0038,
+    0.0873,
+    -0.1339
+   ],
+   "normal": [
+    0.5987626070054342,
+    -0.008595145297408905,
+    -0.8008804304822115
+   ],
+   "mni": [
+    0,
+    12,
+    8
+   ],
+   "pages": "52, 53, 97, 168, 171~180, 407",
+   "desc": ""
+  },
+  {
+   "id": "scg-m",
+   "name": "Subcallosal gyrus",
+   "abbr": "SCG",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Subgenual BA25 region beneath the rostrum of the corpus callosum - autonomic/depression stimulation target.",
+   "pos": [
+    -0.0081,
+    -0.037,
+    -0.1805
+   ],
+   "normal": [
+    0.5088476157232199,
+    -0.2758138053363936,
+    -0.8154758419221578
+   ],
+   "mni": [
+    0,
+    16,
+    -4
+   ],
+   "pages": "149, 166",
+   "desc": ""
+  },
+  {
+   "id": "pcg-m",
+   "name": "Paracingulate gyrus",
+   "abbr": "PCg",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "limbic",
+   "node": "Variant medial-frontal fold within the cingulate zone; social cognition and mentalizing.",
+   "pos": [
+    -0.042,
+    0.4485,
+    -0.3123
+   ],
+   "normal": [
+    0.3085138575174166,
+    0.5462741611360415,
+    -0.7787192951216999
+   ],
+   "mni": [
+    0,
+    30,
+    40
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "hf-l",
+   "name": "Hippocampal fissure",
+   "abbr": "hf",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "limbic",
+   "node": "Transverse fissure between dentate gyrus and parahippocampal gyrus, marking the hippocampal formation.",
+   "pos": [
+    -0.2909,
+    -0.1296,
+    0.2474
+   ],
+   "normal": [
+    -0.2032408070353264,
+    -0.9549933408090514,
+    0.21605761584817215
+   ],
+   "mni": [
+    -26,
+    -22,
+    -12
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ins-l",
+   "name": "Insular cortex",
+   "abbr": "Ins",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "insula",
+   "node": "Insula_L",
+   "pos": [
+    -0.4,
+    0.0444,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -36,
+    -2,
+    4
+   ],
+   "pages": "",
+   "desc": "Fifth/sixth lobe hidden in the Sylvian fissure: interoception, taste, pain, emotion and salience network hub."
+  },
+  {
+   "id": "lf-l",
+   "name": "Lateral (Sylvian) fissure",
+   "abbr": "lf",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "temporal",
+   "node": "Great cleft separating frontal/parietal opercula from the temporal lobe; roofed by the insula.",
+   "pos": [
+    -0.496,
+    0.0672,
+    -0.0205
+   ],
+   "normal": [
+    -0.7543713495476597,
+    -0.07081285195590806,
+    -0.6526173511174164
+   ],
+   "mni": [
+    -46,
+    4,
+    8
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "cis-l",
+   "name": "Circular insular sulcus",
+   "abbr": "cis",
+   "side": "L",
+   "kind": "sulcus",
+   "lobe": "temporal",
+   "node": "Ring-shaped groove outlining the insula from the opercula.",
+   "pos": [
+    -0.4439,
+    0.0512,
+    0.0787
+   ],
+   "normal": [
+    -0.8473911357688111,
+    -0.16809384257144078,
+    -0.5036593323964246
+   ],
+   "mni": [
+    -34,
+    -4,
+    4
+   ],
+   "pages": "150~287",
+   "desc": ""
+  },
+  {
+   "id": "ba4-r",
+   "name": "BA 4 - primary motor",
+   "abbr": "BA4",
+   "side": "R",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Gigantopyramidal (Betz cell) motor strip; somatotopic execution of voluntary movement.",
+   "pos": [
+    0.4429,
+    0.6258,
+    0.2174
+   ],
+   "normal": [
+    0.7887562627036567,
+    0.6142822000039398,
+    0.022824040047274785
+   ],
+   "mni": [
+    40,
+    -20,
+    56
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba6-l",
+   "name": "BA 6 - premotor/SMA",
+   "abbr": "BA6",
+   "side": "L",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Premotor planning belt anterior to M1; prepares and sequences actions.",
+   "pos": [
+    -0.3395,
+    0.6472,
+    0.12
+   ],
+   "normal": [
+    -0.16763864123680244,
+    0.9764144974448614,
+    -0.1360588664651348
+   ],
+   "mni": [
+    -30,
+    -8,
+    58
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba8-l",
+   "name": "BA 8 - frontal eye field",
+   "abbr": "BA8",
+   "side": "L",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Voluntary gaze control - triggers contralateral saccades.",
+   "pos": [
+    -0.3109,
+    0.5607,
+    -0.1265
+   ],
+   "normal": [
+    -0.11644914059997671,
+    0.8176169718443305,
+    -0.5638635340271919
+   ],
+   "mni": [
+    -28,
+    8,
+    50
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba9-l",
+   "name": "BA 9 - dorsolateral prefrontal",
+   "abbr": "BA9",
+   "side": "L",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Cognitive control, working memory, emotion regulation.",
+   "pos": [
+    -0.4441,
+    0.401,
+    -0.33
+   ],
+   "normal": [
+    -0.31082336963317847,
+    0.4817158046867609,
+    -0.8193526203075591
+   ],
+   "mni": [
+    -40,
+    30,
+    36
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba10-l",
+   "name": "BA 10 - frontopolar",
+   "abbr": "BA10",
+   "side": "L",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Highest-order prefrontal area: multitasking, future simulation, introspection.",
+   "pos": [
+    -0.3812,
+    0.153,
+    -0.5915
+   ],
+   "normal": [
+    -0.17082270867796687,
+    0.07736229913691361,
+    -0.9822599843586081
+   ],
+   "mni": [
+    -32,
+    56,
+    14
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba11-l",
+   "name": "BA 11 - orbitofrontal",
+   "abbr": "BA11",
+   "side": "L",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Reward valuation and social-emotional decision making.",
+   "pos": [
+    -0.2689,
+    -0.1933,
+    -0.4541
+   ],
+   "normal": [
+    -0.03502972592476372,
+    -0.39947687924900616,
+    -0.9160737640862284
+   ],
+   "mni": [
+    -28,
+    42,
+    -22
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba44-l",
+   "name": "BA 44 - Broca (opercular)",
+   "abbr": "BA44",
+   "side": "L",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Pars opercularis; speech motor planning; also action-observation mirror system.",
+   "pos": [
+    -0.5792,
+    0.2029,
+    -0.1394
+   ],
+   "normal": [
+    -0.6864914811671573,
+    0.22945300495228727,
+    -0.6899860613108704
+   ],
+   "mni": [
+    -52,
+    12,
+    18
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba45-l",
+   "name": "BA 45 - Broca (triangular)",
+   "abbr": "BA45",
+   "side": "L",
+   "kind": "area",
+   "lobe": "frontal",
+   "node": "Pars triangularis; syntactic and semantic selection in speech.",
+   "pos": [
+    -0.5657,
+    0.1322,
+    -0.3089
+   ],
+   "normal": [
+    -0.534951561831521,
+    0.06874531523011718,
+    -0.8420812954388242
+   ],
+   "mni": [
+    -50,
+    24,
+    10
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba1-r",
+   "name": "BA 1-3 - primary somatosensory",
+   "abbr": "BA1",
+   "side": "R",
+   "kind": "area",
+   "lobe": "parietal",
+   "node": "Postcentral body map receiving touch and proprioception from the thalamus (VPL/VPM).",
+   "pos": [
+    0.4285,
+    0.6533,
+    0.3031
+   ],
+   "normal": [
+    0.7615725943483794,
+    0.6369551946491577,
+    0.11956280168569258
+   ],
+   "mni": [
+    42,
+    -30,
+    58
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba17-m",
+   "name": "BA 17 - primary visual (V1)",
+   "abbr": "BA17",
+   "side": "M",
+   "kind": "area",
+   "lobe": "occipital",
+   "node": "Striate cortex along the calcarine sulcus; cortical entry of vision with retinotopic map.",
+   "pos": [
+    -0.1352,
+    0.0671,
+    0.8871
+   ],
+   "normal": [
+    0.15573562934941212,
+    -0.03401089727006174,
+    0.9872130836947147
+   ],
+   "mni": [
+    -12,
+    -80,
+    6
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba18-m",
+   "name": "BA 18/19 - visual association",
+   "abbr": "BA18",
+   "side": "M",
+   "kind": "area",
+   "lobe": "occipital",
+   "node": "Extrastriate belts for motion, form and colour streams.",
+   "pos": [
+    -0.1638,
+    0.2634,
+    0.8368
+   ],
+   "normal": [
+    0.12021572376115545,
+    0.25868959140502784,
+    0.9584507681979713
+   ],
+   "mni": [
+    -14,
+    -74,
+    24
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba20-l",
+   "name": "BA 20 - inferior temporal",
+   "abbr": "BA20",
+   "side": "L",
+   "kind": "area",
+   "lobe": "temporal",
+   "node": "Object-identity processing in the ventral visual stream.",
+   "pos": [
+    -0.5269,
+    -0.306,
+    0.3975
+   ],
+   "normal": [
+    -0.5370394785229946,
+    -0.7533216012147541,
+    0.3795986876307518
+   ],
+   "mni": [
+    -50,
+    -36,
+    -24
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba21-l",
+   "name": "BA 21 - middle temporal",
+   "abbr": "BA21",
+   "side": "L",
+   "kind": "area",
+   "lobe": "temporal",
+   "node": "Lexical retrieval and visual-motion association.",
+   "pos": [
+    -0.6385,
+    0.0106,
+    0.4091
+   ],
+   "normal": [
+    -0.8674387438019103,
+    -0.17646350275284906,
+    0.46519958936735856
+   ],
+   "mni": [
+    -58,
+    -38,
+    0
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba22-l",
+   "name": "BA 22 - Wernicke",
+   "abbr": "BA22",
+   "side": "L",
+   "kind": "area",
+   "lobe": "temporal",
+   "node": "Posterior superior temporal language comprehension cortex.",
+   "pos": [
+    -0.6393,
+    0.1225,
+    0.3645
+   ],
+   "normal": [
+    -0.9187016553760866,
+    0.07353732407721718,
+    0.38804578386680144
+   ],
+   "mni": [
+    -58,
+    -34,
+    10
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba37-l",
+   "name": "BA 37 - occipitotemporal",
+   "abbr": "BA37",
+   "side": "L",
+   "kind": "area",
+   "lobe": "temporal",
+   "node": "Fusiform/temporal visual word-form and face/name association zone.",
+   "pos": [
+    -0.5226,
+    -0.1653,
+    0.5976
+   ],
+   "normal": [
+    -0.5059044961941443,
+    -0.46512135705091423,
+    0.7264452931540442
+   ],
+   "mni": [
+    -46,
+    -54,
+    -16
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba39-l",
+   "name": "BA 39 - angular",
+   "abbr": "BA39",
+   "side": "L",
+   "kind": "area",
+   "lobe": "parietal",
+   "node": "Cross-modal reading/writing and number hub.",
+   "pos": [
+    -0.5065,
+    0.4259,
+    0.7345
+   ],
+   "normal": [
+    -0.3831197010023212,
+    0.4889641769421855,
+    0.7836665926088358
+   ],
+   "mni": [
+    -46,
+    -62,
+    40
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba40-l",
+   "name": "BA 40 - supramarginal",
+   "abbr": "BA40",
+   "side": "L",
+   "kind": "area",
+   "lobe": "parietal",
+   "node": "Phonological storage and praxis planning.",
+   "pos": [
+    -0.6698,
+    0.4144,
+    0.4918
+   ],
+   "normal": [
+    -0.6975936898194801,
+    0.5300432106603759,
+    0.4820967109998606
+   ],
+   "mni": [
+    -58,
+    -44,
+    36
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba41-l",
+   "name": "BA 41/42 - auditory core+belt",
+   "abbr": "BA41",
+   "side": "L",
+   "kind": "area",
+   "lobe": "temporal",
+   "node": "Heschl's gyri: primary hearing and its immediate belt.",
+   "pos": [
+    -0.5059,
+    0.1132,
+    0.2445
+   ],
+   "normal": [
+    -0.9808423079947043,
+    0.0836716997754842,
+    0.1759187696191139
+   ],
+   "mni": [
+    -46,
+    -22,
+    10
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba24-m",
+   "name": "BA 24/32 - anterior cingulate",
+   "abbr": "BA24",
+   "side": "M",
+   "kind": "area",
+   "lobe": "limbic",
+   "node": "Error/conflict monitoring and motivation circuit.",
+   "pos": [
+    0.0287,
+    0.3691,
+    -0.1951
+   ],
+   "normal": [
+    0.49300054921199565,
+    0.503053829999462,
+    -0.709850197294854
+   ],
+   "mni": [
+    0,
+    18,
+    34
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba25-m",
+   "name": "BA 25 - subgenual cingulate",
+   "abbr": "BA25",
+   "side": "M",
+   "kind": "area",
+   "lobe": "temporal",
+   "node": "Subcallosal depression hub - target of DBS for treatment-resistant depression.",
+   "pos": [
+    0.0104,
+    0.0015,
+    -0.1951
+   ],
+   "normal": [
+    0.5340959254486692,
+    -0.18761169892481147,
+    -0.8243442198776404
+   ],
+   "mni": [
+    0,
+    18,
+    0
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba28-l",
+   "name": "BA 28 - entorhinal",
+   "abbr": "BA28",
+   "side": "L",
+   "kind": "area",
+   "lobe": "limbic",
+   "node": "Memory gateway between neocortex and hippocampus.",
+   "pos": [
+    -0.2616,
+    -0.28,
+    0.1054
+   ],
+   "normal": [
+    -0.04605459033858114,
+    -0.9694751482021569,
+    -0.24082547981297858
+   ],
+   "mni": [
+    -24,
+    -8,
+    -24
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ba23-m",
+   "name": "BA 23/31 - posterior cingulate",
+   "abbr": "BA23",
+   "side": "M",
+   "kind": "area",
+   "lobe": "limbic",
+   "node": "Retrosplenial/default-mode core for episodic memory and orientation.",
+   "pos": [
+    -0.0185,
+    0.3596,
+    0.4872
+   ],
+   "normal": [
+    0.49562291909094475,
+    0.5907119559652301,
+    0.6367238861166612
+   ],
+   "mni": [
+    0,
+    -44,
+    34
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "cd-l",
+   "name": "Caudate nucleus",
+   "abbr": "Cd",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Caudate_L",
+   "pos": [
+    -0.1556,
+    0.1333,
+    -0.1556
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -14,
+    14,
+    12
+   ],
+   "pages": "",
+   "desc": "C-shaped striatal head-body-tail arcing over the ventricle; initiation and habit gating of action."
+  },
+  {
+   "id": "pu-l",
+   "name": "Putamen",
+   "abbr": "Pu",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Putamen_L",
+   "pos": [
+    -0.2889,
+    0.0444,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -26,
+    -2,
+    4
+   ],
+   "pages": "23, 52-57, 78-80, 151~277, 405-407, 411, 436",
+   "desc": "Lateral striatal vault; motor habit learning - most affected by dopamine loss in Parkinson's disease."
+  },
+  {
+   "id": "egp-l",
+   "name": "Globus pallidus, external segment",
+   "abbr": "EGP",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Pallidum_L",
+   "pos": [
+    -0.2222,
+    0.0222,
+    0.0667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -20,
+    -6,
+    2
+   ],
+   "pages": "54, 55, 179~251, 406, 410, 411 223 95, 96, 97, 127~151",
+   "desc": "Outer pallidal segment - the basal ganglia's main inhibitory relay in motor loops."
+  },
+  {
+   "id": "th-l",
+   "name": "Thalamus",
+   "abbr": "Th",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Thalamus_L",
+   "pos": [
+    -0.1222,
+    0.0889,
+    0.1778
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -11,
+    -16,
+    8
+   ],
+   "pages": "20-23, 81, 83, 84, 436",
+   "desc": "The brain's grand relay - gates sensory, motor and limbic traffic to cortex; pulvinar faces the occipital lobe."
+  },
+  {
+   "id": "hi-l",
+   "name": "Hippocampus",
+   "abbr": "Hi",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Hippocampus_L",
+   "pos": [
+    -0.2889,
+    -0.1444,
+    0.2222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -26,
+    -20,
+    -13
+   ],
+   "pages": "",
+   "desc": "Seahorse-shaped memory encoder; converts short-term experience into long-term episodic memory (HM's famous lesion)."
+  },
+  {
+   "id": "amg-l",
+   "name": "Amygdala",
+   "abbr": "Amg",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Amygdala_L",
+   "pos": [
+    -0.2333,
+    -0.1556,
+    0.0667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -21,
+    -6,
+    -14
+   ],
+   "pages": "26, 27, 54-57, 78-80, 239~251, 407, 435 197, 199, 435",
+   "desc": "Almond-shaped threat and salience detector wiring fear conditioning and emotional memory."
+  },
+  {
+   "id": "cl-l",
+   "name": "Claustrum",
+   "abbr": "Cl",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "insula",
+   "node": "Insula_L",
+   "pos": [
+    -0.3333,
+    0.0667,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -30,
+    -2,
+    6
+   ],
+   "pages": "",
+   "desc": "Thin gray sheet between putamen and insula; proposed to bind consciousness and attention."
+  },
+  {
+   "id": "rn-l",
+   "name": "Red nucleus",
+   "abbr": "RN",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "RedNucleus_L",
+   "pos": [
+    -0.0778,
+    -0.0889,
+    0.2
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -7,
+    -18,
+    -8
+   ],
+   "pages": "",
+   "desc": "Ruber midbrain nucleus of the rubrospinal motor pathway; iron-rich, reddish in fresh cuts."
+  },
+  {
+   "id": "sn-l",
+   "name": "Substantia nigra",
+   "abbr": "SN",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "SubstantiaNigra_L",
+   "pos": [
+    -0.0778,
+    -0.1333,
+    0.2222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -7,
+    -20,
+    -12
+   ],
+   "pages": "",
+   "desc": "Dopamine factory of the midbrain; its pars compacta degenerates in Parkinson's disease."
+  },
+  {
+   "id": "dt-l",
+   "name": "Dentate nucleus",
+   "abbr": "Dt",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "cerebellum",
+   "node": "Dentate_L",
+   "pos": [
+    -0.2,
+    -0.4222,
+    0.6222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -18,
+    -56,
+    -38
+   ],
+   "pages": "60",
+   "desc": "Toothed lateral cerebellar nucleus - output gateway for coordinated, planned movement."
+  },
+  {
+   "id": "lv-l",
+   "name": "Lateral ventricle",
+   "abbr": "LV",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "LateralVentricle_L",
+   "pos": [
+    -0.1778,
+    0.2,
+    0.0889
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -16,
+    -8,
+    18
+   ],
+   "pages": "18~26, 53, 58, 59, 203~211, 229~287",
+   "desc": "C-shaped CSF cavity with frontal horn, body, atrium, occipital and temporal horns; lined by ependyma and choroid plexus."
+  },
+  {
+   "id": "3v-m",
+   "name": "Third ventricle",
+   "abbr": "3V",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Ventricle_3rd",
+   "pos": [
+    0.0,
+    0.0778,
+    0.1333
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    -12,
+    7
+   ],
+   "pages": "95, 96, 108~119, 139",
+   "desc": "Midline slit between the thalami, housing the choroid plexus and hypothalamic walls."
+  },
+  {
+   "id": "aq-m",
+   "name": "Cerebral aqueduct",
+   "abbr": "Aq",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "Aqueduct",
+   "pos": [
+    0.0,
+    -0.0444,
+    0.2889
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    -26,
+    -4
+   ],
+   "pages": "",
+   "desc": "Sylvius' narrow channel linking third to fourth ventricle; blocked in aqueductal stenosis."
+  },
+  {
+   "id": "4v-m",
+   "name": "Fourth ventricle",
+   "abbr": "4V",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "Ventricle_4th",
+   "pos": [
+    0.0,
+    -0.1778,
+    0.4667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    -42,
+    -16
+   ],
+   "pages": "120~136",
+   "desc": "Tent-shaped cavity between pons and cerebellum draining CSF into the subarachnoid space."
+  },
+  {
+   "id": "cc-m",
+   "name": "Corpus callosum",
+   "abbr": "CC",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "CorpusCallosum",
+   "pos": [
+    0.0,
+    0.1556,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    0,
+    14
+   ],
+   "pages": "",
+   "desc": "The 200-million-fibre bridge joining the hemispheres; rostrum, genu, body and splenium."
+  },
+  {
+   "id": "fx-m",
+   "name": "Fornix",
+   "abbr": "fx",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Fornix",
+   "pos": [
+    0.0,
+    0.1333,
+    0.1333
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    -12,
+    12
+   ],
+   "pages": "21, 23, 54, 55, 59, 84, 193~223, 406, 407, 409, 417~431",
+   "desc": "Hippocampus' output arch to the mammillary bodies and septum - Papez circuit highway."
+  },
+  {
+   "id": "mb-l",
+   "name": "Mammillary body",
+   "abbr": "Mb",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "MammillaryBodies",
+   "pos": [
+    -0.0667,
+    -0.1333,
+    0.1667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -6,
+    -15,
+    -12
+   ],
+   "pages": "",
+   "desc": "Paired hypothalamic relay of the Papez memory circuit; damaged in Wernicke-Korsakoff syndrome."
+  },
+  {
+   "id": "ob-l",
+   "name": "Olfactory bulb & tract",
+   "abbr": "OB",
+   "side": "L",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "OlfactorySystem",
+   "pos": [
+    -0.1,
+    -0.2667,
+    -0.4667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    -9,
+    42,
+    -24
+   ],
+   "pages": "47 174~209, 407",
+   "desc": "Cranial nerve I relay - the only sense reaching cortex without a thalamic stop."
+  },
+  {
+   "id": "och-m",
+   "name": "Optic chiasm",
+   "abbr": "OCh",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "occipital",
+   "node": "OpticChiasm",
+   "pos": [
+    0.0,
+    -0.1556,
+    -0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    2,
+    -14
+   ],
+   "pages": "",
+   "desc": "Nasal retinal fibres cross here so each hemisphere sees the opposite visual field."
+  },
+  {
+   "id": "pit-m",
+   "name": "Pituitary gland & infundibulum",
+   "abbr": "Pit",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Pituitary",
+   "pos": [
+    0.0,
+    -0.2889,
+    0.0333
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    -3,
+    -26
+   ],
+   "pages": "",
+   "desc": "Master endocrine gland hanging from the hypothalamus by the infundibular stalk, seated in the sella turcica."
+  },
+  {
+   "id": "ep-m",
+   "name": "Pineal gland",
+   "abbr": "Ep",
+   "side": "M",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Pineal",
+   "pos": [
+    0.0,
+    0.0889,
+    0.2889
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    0,
+    -26,
+    8
+   ],
+   "pages": "",
+   "desc": "Melatonin-secreting 'third eye' that paces circadian rhythm, tucked above the colliculi."
+  },
+  {
+   "id": "ch-l",
+   "name": "Cerebellar hemisphere",
+   "abbr": "CH",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "cerebellum",
+   "node": "Lateral cerebellum coordinates movement timing and precision; also active in cognition.",
+   "pos": [
+    -0.4683,
+    -0.5266,
+    0.7346
+   ],
+   "normal": [
+    -0.2643565713427099,
+    -0.7276687463605856,
+    0.6329405965475279
+   ],
+   "mni": [
+    -34,
+    -62,
+    -44
+   ],
+   "pages": "57-60",
+   "desc": ""
+  },
+  {
+   "id": "ver-m",
+   "name": "Vermis of cerebellum",
+   "abbr": "Ver",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "brainstem",
+   "node": "Midline cerebellar strip governing posture, gait and trunk coordination.",
+   "pos": [
+    -0.0,
+    -0.4056,
+    0.6778
+   ],
+   "normal": [
+    0.3330491537112193,
+    -0.6776899874069128,
+    0.655602426917914
+   ],
+   "mni": [
+    0,
+    -60,
+    -38
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "to-l",
+   "name": "Cerebellar tonsil",
+   "abbr": "To",
+   "side": "L",
+   "kind": "surface",
+   "lobe": "cerebellum",
+   "node": "Inferomedial cerebellar lobule; herniates through the foramen magnum in Chiari malformation.",
+   "pos": [
+    -0.2065,
+    -0.6289,
+    0.5857
+   ],
+   "normal": [
+    0.04578761177567241,
+    -0.879233992667592,
+    0.4741846483656818
+   ],
+   "mni": [
+    -20,
+    -52,
+    -56
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "mb-mes-m",
+   "name": "Midbrain (mesencephalon)",
+   "abbr": "Mb-Mes",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "temporal",
+   "node": "Upper brainstem: colliculi, substantia nigra, red nuclei, cranial nerves III-IV.",
+   "pos": [
+    0.0023,
+    -0.1122,
+    0.241
+   ],
+   "normal": [
+    0.7645085246648226,
+    -0.6303276641327725,
+    0.13495833262062398
+   ],
+   "mni": [
+    0,
+    -22,
+    -10
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "pons-m",
+   "name": "Pons",
+   "abbr": "Pons",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "brainstem",
+   "node": "'Bridge' bulge carrying cerebellar peduncles and cranial nerves V-VIII; hosts arousal and respiratory centres.",
+   "pos": [
+    -0.0,
+    -0.2896,
+    0.2936
+   ],
+   "normal": [
+    0.5280246617366747,
+    -0.8233810174921339,
+    0.20792704641649765
+   ],
+   "mni": [
+    0,
+    -28,
+    -24
+   ],
+   "pages": "27, 29, 55-57, 82, 84, 235~263",
+   "desc": ""
+  },
+  {
+   "id": "md-m",
+   "name": "Medulla oblongata",
+   "abbr": "Md",
+   "side": "M",
+   "kind": "surface",
+   "lobe": "brainstem",
+   "node": "Lower brainstem with pyramids, olives and nuclei IX-XII; cardiac, respiratory and swallowing reflex centres.",
+   "pos": [
+    -0.0,
+    -0.3426,
+    0.4757
+   ],
+   "normal": [
+    0.4281092188813227,
+    -0.7605743620818933,
+    0.4881077098884475
+   ],
+   "mni": [
+    0,
+    -48,
+    -28
+   ],
+   "pages": "31",
+   "desc": ""
+  },
+  {
+   "id": "sc-r",
+   "name": "Superior colliculus",
+   "abbr": "SC",
+   "side": "R",
+   "kind": "surface",
+   "lobe": "brainstem",
+   "node": "Paired tectal bumps steering reflexive gaze toward salient targets.",
+   "pos": [
+    0.0566,
+    -0.1444,
+    0.305
+   ],
+   "normal": [
+    0.7580064127021273,
+    -0.5932686813350421,
+    0.27103237823077964
+   ],
+   "mni": [
+    5,
+    -26,
+    -13
+   ],
+   "pages": "",
+   "desc": ""
+  },
+  {
+   "id": "ic-r",
+   "name": "Inferior colliculus",
+   "abbr": "IC",
+   "side": "R",
+   "kind": "surface",
+   "lobe": "brainstem",
+   "node": "Auditory tectum - relay of the inferior brachium to the medial geniculate body.",
+   "pos": [
+    0.055,
+    -0.1706,
+    0.3635
+   ],
+   "normal": [
+    0.6945605033590446,
+    -0.6073853181931611,
+    0.3855759100579586
+   ],
+   "mni": [
+    5,
+    -32,
+    -16
+   ],
+   "pages": "275, 280, 281, 283, 287, 426",
+   "desc": ""
+  },
+  {
+   "id": "th-r",
+   "name": "Thalamus",
+   "abbr": "Th",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Thalamus_R",
+   "pos": [
+    0.1222,
+    0.0889,
+    0.1778
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    11,
+    -16,
+    8
+   ],
+   "pages": "20-23, 81, 83, 84, 436",
+   "desc": "The brain's grand relay - gates sensory, motor and limbic traffic to cortex; pulvinar faces the occipital lobe."
+  },
+  {
+   "id": "cd-r",
+   "name": "Caudate nucleus",
+   "abbr": "Cd",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Caudate_R",
+   "pos": [
+    0.1556,
+    0.1333,
+    -0.1556
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    14,
+    14,
+    12
+   ],
+   "pages": "",
+   "desc": "C-shaped striatal head-body-tail arcing over the ventricle; initiation and habit gating of action."
+  },
+  {
+   "id": "pu-r",
+   "name": "Putamen",
+   "abbr": "Pu",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Putamen_R",
+   "pos": [
+    0.2889,
+    0.0444,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    26,
+    -2,
+    4
+   ],
+   "pages": "23, 52-57, 78-80, 151~277, 405-407, 411, 436",
+   "desc": "Lateral striatal vault; motor habit learning - most affected by dopamine loss in Parkinson's disease."
+  },
+  {
+   "id": "egp-r",
+   "name": "Globus pallidus, external segment",
+   "abbr": "EGP",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "frontal",
+   "node": "Pallidum_R",
+   "pos": [
+    0.2222,
+    0.0222,
+    0.0667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    20,
+    -6,
+    2
+   ],
+   "pages": "54, 55, 179~251, 406, 410, 411 223 95, 96, 97, 127~151",
+   "desc": "Outer pallidal segment - the basal ganglia's main inhibitory relay in motor loops."
+  },
+  {
+   "id": "hi-r",
+   "name": "Hippocampus",
+   "abbr": "Hi",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Hippocampus_R",
+   "pos": [
+    0.2889,
+    -0.1444,
+    0.2222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    26,
+    -20,
+    -13
+   ],
+   "pages": "",
+   "desc": "Seahorse-shaped memory encoder; converts short-term experience into long-term episodic memory (HM's famous lesion)."
+  },
+  {
+   "id": "amg-r",
+   "name": "Amygdala",
+   "abbr": "Amg",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "limbic",
+   "node": "Amygdala_R",
+   "pos": [
+    0.2333,
+    -0.1556,
+    0.0667
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    21,
+    -6,
+    -14
+   ],
+   "pages": "26, 27, 54-57, 78-80, 239~251, 407, 435 197, 199, 435",
+   "desc": "Almond-shaped threat and salience detector wiring fear conditioning and emotional memory."
+  },
+  {
+   "id": "rn-r",
+   "name": "Red nucleus",
+   "abbr": "RN",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "RedNucleus_R",
+   "pos": [
+    0.0778,
+    -0.0889,
+    0.2
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    7,
+    -18,
+    -8
+   ],
+   "pages": "",
+   "desc": "Ruber midbrain nucleus of the rubrospinal motor pathway; iron-rich, reddish in fresh cuts."
+  },
+  {
+   "id": "sn-r",
+   "name": "Substantia nigra",
+   "abbr": "SN",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "brainstem",
+   "node": "SubstantiaNigra_R",
+   "pos": [
+    0.0778,
+    -0.1333,
+    0.2222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    7,
+    -20,
+    -12
+   ],
+   "pages": "",
+   "desc": "Dopamine factory of the midbrain; its pars compacta degenerates in Parkinson's disease."
+  },
+  {
+   "id": "dt-r",
+   "name": "Dentate nucleus",
+   "abbr": "Dt",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "cerebellum",
+   "node": "Dentate_R",
+   "pos": [
+    0.2,
+    -0.4222,
+    0.6222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    18,
+    -56,
+    -38
+   ],
+   "pages": "60",
+   "desc": "Toothed lateral cerebellar nucleus - output gateway for coordinated, planned movement."
+  },
+  {
+   "id": "ins-r",
+   "name": "Insular cortex",
+   "abbr": "Ins",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "insula",
+   "node": "Insula_R",
+   "pos": [
+    0.4,
+    0.0444,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    36,
+    -2,
+    4
+   ],
+   "pages": "",
+   "desc": "Fifth/sixth lobe hidden in the Sylvian fissure: interoception, taste, pain, emotion and salience network hub."
+  },
+  {
+   "id": "cl-r",
+   "name": "Claustrum",
+   "abbr": "Cl",
+   "side": "R",
+   "kind": "internal",
+   "lobe": "insula",
+   "node": "Insula_R",
+   "pos": [
+    0.3333,
+    0.0667,
+    0.0222
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "mni": [
+    30,
+    -2,
+    6
+   ],
+   "pages": "",
+   "desc": "Thin gray sheet between putamen and insula; proposed to bind consciousness and attention."
+  }
+ ],
+ "nodes": [
+  {
+   "name": "Cortex_L",
+   "color": "#c99a88",
+   "opacity": 1.0,
+   "roughness": 0.52,
+   "ghost": false,
+   "desc": "Cerebral cortex, left hemisphere (fsaverage pial surface)"
+  },
+  {
+   "name": "Cortex_R",
+   "color": "#c99a88",
+   "opacity": 1.0,
+   "roughness": 0.52,
+   "ghost": false,
+   "desc": "Cerebral cortex, right hemisphere (fsaverage pial surface)"
+  },
+  {
+   "name": "Cerebellum",
+   "color": "#b98f82",
+   "opacity": 1.0,
+   "roughness": 0.55,
+   "ghost": false,
+   "desc": "Cerebellum - hemispheres, vermis, tonsils with folia"
+  },
+  {
+   "name": "Brainstem",
+   "color": "#bd9686",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": false,
+   "desc": "Brainstem - midbrain, pons, medulla, tectum"
+  },
+  {
+   "name": "Ventricles",
+   "color": "#7db4d4",
+   "opacity": 0.5,
+   "roughness": 0.25,
+   "ghost": true,
+   "desc": "Ventricular system - lateral (with horns), 3rd, aqueduct, 4th"
+  },
+  {
+   "name": "CorpusCallosum",
+   "color": "#e8dcc4",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Corpus callosum - rostrum, genu, body, splenium"
+  },
+  {
+   "name": "Caudate_L",
+   "color": "#7fada0",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Caudate nucleus - head, body, tail"
+  },
+  {
+   "name": "Caudate_R",
+   "color": "#7fada0",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Caudate nucleus - head, body, tail"
+  },
+  {
+   "name": "Putamen_L",
+   "color": "#93ab8a",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Putamen"
+  },
+  {
+   "name": "Putamen_R",
+   "color": "#93ab8a",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Putamen"
+  },
+  {
+   "name": "Pallidum_L",
+   "color": "#a29a6e",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Globus pallidus"
+  },
+  {
+   "name": "Pallidum_R",
+   "color": "#a29a6e",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Globus pallidus"
+  },
+  {
+   "name": "Thalamus_L",
+   "color": "#d2ab74",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Thalamus with pulvinar"
+  },
+  {
+   "name": "Thalamus_R",
+   "color": "#d2ab74",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Thalamus with pulvinar"
+  },
+  {
+   "name": "Hippocampus_L",
+   "color": "#a28cc2",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Hippocampus - head, body, tail"
+  },
+  {
+   "name": "Hippocampus_R",
+   "color": "#a28cc2",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Hippocampus - head, body, tail"
+  },
+  {
+   "name": "Amygdala_L",
+   "color": "#cf8a7c",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Amygdala"
+  },
+  {
+   "name": "Amygdala_R",
+   "color": "#cf8a7c",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Amygdala"
+  },
+  {
+   "name": "Fornix",
+   "color": "#c6b496",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Fornix - crura, body, columns"
+  },
+  {
+   "name": "MammillaryBodies",
+   "color": "#cf9d85",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Mammillary bodies"
+  },
+  {
+   "name": "OlfactorySystem",
+   "color": "#93c2a2",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Olfactory bulbs and tracts (CN I)"
+  },
+  {
+   "name": "OpticChiasm",
+   "color": "#d4c49e",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Optic nerves, chiasm and tracts (CN II)"
+  },
+  {
+   "name": "Pituitary",
+   "color": "#c48a8a",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Pituitary gland and infundibular stalk"
+  },
+  {
+   "name": "Pineal",
+   "color": "#b8989f",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Pineal gland"
+  },
+  {
+   "name": "Insula_L",
+   "color": "#cf8f9c",
+   "opacity": 1.0,
+   "roughness": 0.55,
+   "ghost": true,
+   "desc": "Insular cortex (in depth of Sylvian fissure)"
+  },
+  {
+   "name": "Insula_R",
+   "color": "#cf8f9c",
+   "opacity": 1.0,
+   "roughness": 0.55,
+   "ghost": true,
+   "desc": "Insular cortex (in depth of Sylvian fissure)"
+  },
+  {
+   "name": "RedNucleus_L",
+   "color": "#c47f6e",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Red nucleus"
+  },
+  {
+   "name": "RedNucleus_R",
+   "color": "#c47f6e",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Red nucleus"
+  },
+  {
+   "name": "SubstantiaNigra_L",
+   "color": "#52525c",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Substantia nigra"
+  },
+  {
+   "name": "SubstantiaNigra_R",
+   "color": "#52525c",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Substantia nigra"
+  },
+  {
+   "name": "Dentate_L",
+   "color": "#d0b894",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Dentate nucleus"
+  },
+  {
+   "name": "Dentate_R",
+   "color": "#d0b894",
+   "opacity": 1.0,
+   "roughness": 0.5,
+   "ghost": true,
+   "desc": "Dentate nucleus"
+  }
+ ],
+ "views": {
+  "hero": {
+   "pos": [
+    -2.35,
+    0.5,
+    -1.55
+   ],
+   "target": [
+    0,
+    0.0,
+    0
+   ]
+  },
+  "front": {
+   "pos": [
+    0,
+    0.02,
+    -3.15
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "left": {
+   "pos": [
+    -3.2,
+    0.05,
+    0.35
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "right": {
+   "pos": [
+    3.2,
+    0.05,
+    0.35
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "top": {
+   "pos": [
+    0,
+    3.5,
+    -0.25
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ]
+  },
+  "back": {
+   "pos": [
+    0,
+    0.25,
+    3.15
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "ghost": {
+   "pos": [
+    -2.0,
+    0.22,
+    -1.75
+   ],
+   "target": [
+    0,
+    -0.05,
+    0.04
+   ]
+  }
+ }
+}
