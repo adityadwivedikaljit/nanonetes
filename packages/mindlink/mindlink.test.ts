@@ -920,11 +920,13 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
       jsonPairs++;
     }
   }
-  // 1,582 since G8 batch 4 (2026-10-27): fleet round 3 — the finishers, 41 rows
-  // gate-validated + review-read (16 stimulators, 19 inhibitors, 6 assessors)
-  // across the 10 regions whose graders never flew. 1,541 through batch 3;
-  // 1,249 through batch 2; 994 through batch 1; 911 through G5.
-  deepStrictEqual(jsonPairs, 1582, "the json pair count of record (seed + families + the membership laws + G8 batches 1-4)");
+  // 1,627 since G8 batch 5 (2026-10-28): round-4 campaign milestone merge —
+  // 45 rows across 25 regions flown by the sequential grader chain
+  // (36 inhibitors, 5 assessors, 4 stimulators; 100% on-disk DOI grounds;
+  // zero pair-key collisions; tos-l promoted to the full 5x3 bar).
+  // 1,582 through batch 4; 1,541 through batch 3; 1,249 through batch 2;
+  // 994 through batch 1; 911 through G5.
+  deepStrictEqual(jsonPairs, 1627, "the json pair count of record (seed + families + the membership laws + G8 batches 1-5)");
   deepStrictEqual(Object.keys(j.parts).length, 112, "the json part count of record (every manifest region + the structure addresses ifgop/lc)");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });
@@ -976,8 +978,11 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   // the full-bar regions of record — 4 through G8 batch 2; TEN after batch 3
   // (the fleet's short-cell round): ba9-l, ba10-l, ba25-m, cg-m-2, fp-m, scg-m
   // joined ang-l, hi-l, hi-r, phg-l. TWELVE after batch 4 (the finishers,
-  // 2026-10-27): sma-m and tp-l cleared their inhibitor bars.
-  deepStrictEqual(full, 12, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
+  // 2026-10-27): sma-m and tp-l cleared their inhibitor bars. TWENTY-FOUR
+  // after batch 5 (round-4 milestone merge, 2026-10-28): the sequential
+  // grader chain's 45 rows promoted sfg-l, stg-l, mtg-l, ba6-l, ifgtr-l,
+  // ofg-l, sg-l, mog-l, tos-l, cg-m, icg-m, amg-l to the bar.
+  deepStrictEqual(full, 24, `regions meeting the full 5×3 bar: ${Object.entries(readiness).filter(([, r]) => r.s >= bar && r.a >= bar && r.i >= bar).map(([id]) => id).join(", ")}`);
   ok(readiness["ang-l"]!.s >= bar && readiness["ang-l"]!.a >= bar && readiness["ang-l"]!.i >= bar, "ang-l meets 5×3");
   ok(readiness["hi-l"]!.i >= bar && readiness["phg-l"]!.i >= bar, "the DMN/limbic members carry the executive set's deactivation inhibitors");
   ok(readiness["hi-r"]!.s >= bar && readiness["hi-r"]!.a >= bar && readiness["hi-r"]!.i >= bar, "hi-r meets 5×3 (G8 batch 1 — the bilateral hippocampal formation's DMN membership)");
@@ -994,7 +999,7 @@ Deno.test("5×3 readiness: the bar is computed per region per category — met, 
   // every short cell is short by a COMPUTED count — the gate re-derives the
   // worklist size so the frontier stays exact as laws grow
   const shortCells = Object.entries(readiness).filter(([, r]) => r.s < bar || r.a < bar || r.i < bar);
-  deepStrictEqual(shortCells.length, 100, "the named shortfall list (112 covered − 12 full, after G8 batch 4 promoted sma-m and tp-l — the stimulator/inhibitor frontier is closing)");
+  deepStrictEqual(shortCells.length, 88, "the named shortfall list (112 covered − 24 full, after G8 batch 5's round-4 merge doubled the bar — the stimulator/inhibitor frontier is closing)");
 });
 
 // ── Wave E7: THE CORPUS LAW (CEO order 2026-10-12: "get me 125 papers

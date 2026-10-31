@@ -1,6 +1,6 @@
 {
  "generated": "gen-correlates-index.ts (G6)",
- "pairs": 1582,
+ "pairs": 1627,
  "parts": {
   "fp-m": [
    {
@@ -354,6 +354,46 @@
     "observedEffect": "Profile ground: 'default' (w=0.0083, rank 3) and 'dmn' (w=0.0063, rank 10) decode sfg-l as default-mode tissue; DMN members canonically deactivate below rest under demanding n-back effort (task-induced deactivation).",
     "flagged": null,
     "hosted": "nback"
+   },
+   {
+    "instrument": "flanker",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "In healthy controls on the Attention Network Test, the flanker-conflict contrast (incongruent>congruent) activated left medial superior frontal gyrus (BA 32; MNI -8,36,44; Z=2.65, p=0.004) in the executive-control analysis.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "During a self-paced Stroop task, congruent blocks deactivated left dorsal medial frontal cortex (BA 8; -18,24,50; T=10.19, k=8966); a superior frontal cortex ROI showed deactivation across rest/congruent/incongruent contrasts (F(3,147)=9.5, p<0.001).",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional face matching (Hariri paradigm) deactivated left superior frontal cortex (BA 8; -20,25,44; T=11.30, k=4304 vs rest), with demand-specific deactivation at -18,26,44 (T=7.74) for face matching minus shape matching blocks.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Needle somatosensory stimulation at acupuncture point ST36 and two non-acupoint control points deactivated left superior frontal gyrus at all three sites (BA 9: -8,56,25, T=-15.54; BA 8: -25,28,49, T=-12.64), alongside insula/S2 activation.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "mfg-l": [
@@ -646,6 +686,16 @@
     "observedEffect": "In knee-osteoarthritis serial fMRI, two weeks of lidocaine patch analgesia yielded a session-1 vs session-2 contrast with significantly decreased evoked-pain activity in left middle frontal gyrus, alongside left anterior insula and bilateral thalamus.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Double-blind ketamine (NMDA blockade) vs placebo during probabilistic instrumental contingency learning with monetary gains and losses significantly reduced the confidence-modulated BOLD response in bilateral lateral prefrontal cortex; the placebo-vs-ketamine contrast includes a left middle frontal peak (-42,16,42).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ifgop-l": [
@@ -836,6 +886,26 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Overt picture-description fMRI: left inferior frontal gyrus showed selective suppression to repetition of sense - repeating the sentence's semantic structure drove a BOLD response decrease (fMRI adaptation), the brief's named repetition-priming inhibitor channel for this cortical region.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Content-independent fMR adaptation in left IFG pars opercularis (MNI -52, 8, 10, Table 2): linear BOLD decrement as the same grammatical operation — noun/verb morphological transformation — was repeated across trials.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Repetition suppression across repeating blocks in left IFG (authors' BA44/45 ROI; cluster -48, 16, 4) during auditory semantic categorization of repeated spoken words; RS abolished when the words' intonation changed on each repetition.",
     "flagged": null,
     "hosted": null
    }
@@ -1048,6 +1118,26 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Attachment-related stress induction (vs general stress) reduced mentalization-related activation in left inferior frontal gyrus during mental-state decoding from the eye region (RMET-R), with compromised behavioral performance - stressor-induced suppression of this region's task response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Auditory change-detection fMRI (rare deviant and novel sounds embedded in a stream of repeated standards): left inferior frontal gyrus (BA 44/45) responded more to the rare deviant and novel sounds than to the repetitive standard tones - stimulus repetition attenuates this region's response, the repetition-suppression substrate of deviance detection.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Auditory semantic categorization of spoken words: ROI analysis of left inferior frontal gyrus (BA 44/45, Broca's area) showed significant repetition suppression of the BOLD response across repeated presentations of the same words (repeating-blocks effect F(2,32)=8.69, p=0.01); changing each word's intonation across repetitions abolished the suppression.",
     "flagged": null,
     "hosted": null
    }
@@ -2002,6 +2092,46 @@
     "observedEffect": "Modified ANT flanker fMRI (incongruent flanking arrows): the left IFG/OFC (MNI -28, 30, -16; p=.01, k=146) appears among task-related deactivations during the difficult conflict task; concurrent thermal pain attenuated the deactivation (pain = more activity than no pain in this ROI).",
     "flagged": null,
     "hosted": "flanker"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional-intensity judgment of pictures: negative vs neutral valence deactivated left orbitofrontal gyrus (peak -26,38,-18, Z=3.36) in low-persistence subjects relative to high-persistence, left OFC activity lower during aversive-valence processing.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Verbal short-term memory probe-recognition (2/4/6-letter lists): left OFC deactivated load-dependently during early maintenance (F(2,42)=40.40, p<.0001) and sat below baseline across all conditions during late maintenance.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "igt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Balloon Analogue Risk Task in adolescents: risky choices made after punishment feedback (explosion) decreased activation in left lateral OFC (BA 11) and subgenual ACC, whereas OFC rose after positive feedback.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Monetary Incentive Delay in cannabis users: loss anticipation attenuated left frontal-pole/orbitofrontal response versus gain (peak -18,40,-16, Z=3.83; left orbitofrontal gyrus -8,40,-16, Z=3.16; NEUTRAL>LOSS also reached threshold).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "sg-l": [
@@ -2204,6 +2334,36 @@
     "observedEffect": "Decoded profile ranks 'choices' 7th (0.0084) and 'decision' 16th (0.0068) — choice behavior and decision speed read out the region's valuation/decision function.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Loss-chasing gambling game: decisions to chase (vs quit) a lost bet increased BOLD along left ventromedial gyrus rectus, peaks [-6,50,-16] Z=4.15 and [-6,38,-18] (its Table 1) - chase/quit choices read out sg-l's risky-decision function.",
+    "flagged": null,
+    "hosted": "igt"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Cyberball fMRI: exclusion > inclusion (sports-cues session) yielded a left cluster the authors label rectal gyrus (with superior orbital and anterior cingulate), peak [-16,46,-8], T=7.39 (its Table 2) - exclusion distress readouts index sg-l's social function.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Natural reading of emotional adjectives: left gyrus rectus responded to negative ([-9,54,-21], Z=3.12) and positive ([-3,45,-21], Z=2.90) vs neutral words (its Table 1) - emotional-content readouts index sg-l's affective-word processing.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "fmg-l": [
@@ -2398,6 +2558,26 @@
     "observedEffect": "fMRI Balloon Analogue Risk Task: pumping risky balloons produced parametrically decreasing vmPFC BOLD ('deactivation in the vmPFC in both age groups'), the paper's own risky-decision deactivation in this territory.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "cyberball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Chemosensory anxiety cues abolished the Cyberball ostracism response at this territory: under control sweat, exclusion activated left rectal/superior orbital gyrus (-16,46,-8, T=7.39); under anxiety sweat the same contrast showed no suprathreshold activation and the smell-by-ostracism interaction peaked in medial orbitofrontal/ACC (-12,44,-14, T=-7.22), ~8 mm from this ROI (-12,38,-20).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Punishment-state suppression: in fMRI loss-chasing gambling, decisions to quit chasing losses deactivated left ventromedial PFC along the gyrus rectus — the orbitomedial cortex bounding this region's olfactory sulcus — chase-vs-quit peaks -6,50,-16 and -6,38,-18 (~6 mm from this ROI at -12,38,-20); quitting dropped gyrus rectus activity below even the control condition.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "sfs-l": [
@@ -2804,6 +2984,36 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Co-engaged through the Somatosensory system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "grip-force-tracking",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During visually guided grip-force matching (5%/10% MVC targets), social-evaluative observation decreased right pSTS connectivity with a left postcentral gyrus BA3/4 cluster (MNI -41,-24,48, Z=4.87; observed < unobserved PPI), attenuating left S1 coupling while force was tracked.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Concurrent paintbrush touch to index plus middle finger evoked less left S1 activity (Area 2 peak MNI -54,-26,39, t=7.47) than the summed single-digit responses - a suppressive interaction (receptive-field shrinkage) during double-digit tactile detection.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "bimanual-coordination",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "During bimanual visuomotor coordination practice, left S1 activity fell from training day 1 to day 3 under a blocked schedule (young adults L S1 Z=6.27; older adults L S1 likewise; Blocked>random clusters included L S1), a repetition-driven attenuation of S1 response.",
     "flagged": null,
     "hosted": null
    }
@@ -4784,6 +4994,16 @@
     "observedEffect": "Repeated song presentation drives fMR-adaptation in lateral temporal areas, taken as the suppressed repeated-standards response; left hippocampal sclerosis weakens adaptation to repeated lyrics and melodies.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression: during living/manmade categorization of environmental sounds, left STG (BA22) BOLD fell for repeated acoustically identical exemplars and equally for semantically related ones, alongside reaction-time priming - auditory what-pathway suppression.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "sts-l": [
@@ -5006,6 +5226,26 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "fMRI while low-back-pain subjects viewed a picture triggering visualization of the painful event: left middle temporal gyrus (Lt, -60, -35, -5, area 21) appeared among activated pain-affect regions alongside insula, SMA, thalamus and posterior cingulate.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "semantic-decision",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Semantic relatedness judgments on visually presented word pairs (free-association strength manipulated) versus a perceptual control: whole-brain fMRI Table 2 lists left middle temporal gyrus, BA 21 (z=5.38 at -63,-48,0) for Related-Perceptual, with weaker association strength driving greater left MTG activation.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Auditory word-monitoring fMRI of spoken prose: for healthy controls, the anomalous-prose minus random-word-order contrast (Table 4) lists left posterior middle temporal gyrus, BA 21 (z=4.00 at -66,-33,-3; further peaks -60,-45,3 and -51,-30,-6) among regions engaged during syntactic sentence comprehension.",
     "flagged": null,
     "hosted": null
    }
@@ -5532,6 +5772,16 @@
     "observedEffect": "Words presented repeatedly across passive and active listening blocks drove repetition suppression of BOLD in primary auditory cortex (BA 41) and BA 21/22 bilaterally; changing each repetition's intonation reduced priming and abolished the RS — repeated listening suppresses the left Heschl's-gyrus response.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Passive syllable oddball (800 standards vs 100+100 deviants per session): MMNm source activity in left transverse temporal cortex (-45, -22, 7) was significantly lower for the repeatedly presented standard than for the deviants (post-hoc D2>S, FDR) — the oddball's standard repetition carries the stimulus-specific-adaptation attenuation of the left auditory-cortex response.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "pte-l": [
@@ -5742,6 +5992,16 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Associative semantic priming: related vs unrelated word pairs yielded neural suppression in bilateral superior temporal gyri during semantic categorization, independent of linguistic task - priming-based response reduction in this region's STG substrate.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "sound-localization",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "fMR-adaptation during passive listening to lateralized complex tones: left planum temporale adapts to repetition from one spatial location (peak -60,-26,4); release from adaptation on location change, and spatial tuning not invariant to spectral content.",
     "flagged": null,
     "hosted": null
    }
@@ -6440,6 +6700,16 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Visual food stimuli attenuate central nociceptive processing: parahippocampal activation at P2 latency — described in-paper as part of the entorhinal cortex/emotion network — is weaker while participants view food photographs during pain.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "7T laminar fMRI of incidental scene encoding: the novelty contrast (novel images vs repetitions of one prefamiliarized scene) activated superficial entorhinal cortex, and no HC/EC cluster appeared for the inverse familiarity contrast — repetition attenuates the EC response.",
     "flagged": null,
     "hosted": null
    }
@@ -7520,6 +7790,36 @@
     "observedEffect": "Picture-word interference (Stroop-type distractor conflict): related distractors that speed naming yield fMRI repetition suppression peaking in left middle occipital gyrus (BA19, -39,-76,+4, Z=4.35); phonological distractors suppress right MOG (36,-78,+12, Z=6.39); the paper frames this suppression as priming-like.",
     "flagged": null,
     "hosted": "stroop"
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Duration adaptation: a gray-circle adaptor repeated at fixed duration attenuated BOLD in left MOG to adaptor-similar test stimuli (whole-brain cluster MOG L, MNI -42,-80,24; left-MOG condition effect p=0.030), alongside a behavioral negative aftereffect on judged duration.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Backwards masking (17 ms face + 170 ms mask): the awareness-by-diagnosis interaction localized to three middle occipital clusters (R BA18, L BA17/18, L BA19); healthy volunteers showed greater occipital activation for aware than for masked, non-aware emotional faces - masking suppresses the occipital face response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "finger-sequence-learning",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Practice-driven attenuation: in the 2x6 finger button-press sequence task (motor>follow), the left MOG BA18/19 cluster (28 voxels, -28,-77,17, T=5.35) fell to 16 voxels, T=4.11 by the late learning stage as the same visual sequence cues were practiced repeatedly; right MOG dropped to zero.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "iog-l": [
@@ -7834,6 +8134,26 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "One-back fMRI-adaptation experiment on scene and object pathways: scene-selective transverse occipital sulcus showed strong sensitivity to mirror reversals, i.e. its repetition suppression is broken by a spatial transformation of the viewed scene rather than by pixel change alone.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Visual oddball fMRI with one repeatedly presented rare scene picture: healthy controls' novelty response in left middle/inferior occipital gyrus (novel>standard, -36,-72,-16) vanished for the repeated rare picture (only ADHD children kept activating left middle occipital gyrus), i.e. stimulus repetition suppressed the occipital novelty response.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "arithmetic",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Serial-7 subtraction fMRI (calculation single-task, young and old adults): whole-brain analysis showed left superior and bilateral middle occipital gyri deactivated below baseline during calculation, and the dual-task deactivation pattern was similar - arithmetic load suppresses lateral occipital response.",
     "flagged": null,
     "hosted": null
    }
@@ -8168,6 +8488,26 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Analgesic suppression: optimal-intensity electroacupuncture during acute noxious heat pain significantly deactivated left dorsal anterior cingulate cortex (BA 32, -10,28,17, t=-4.20), suppressing the region's heat-pain activation rather than adding to it.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-switching fMRI in healthy postmenopausal women: the control > task-switching comparison showed relative deactivation of a large anterior medial frontal-cortex region consistent with the default-mode network — task-induced suppression of this midline zone — while switching itself engaged anterior cingulate BA24.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "visual-search",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Demanding conjunction visual search deactivated subgenual rostral ACC (together with posterior cingulate) relative to pop-out search in healthy adults; the authors note deactivation of these midline areas under demanding cognition is a common finding (Gusnard & Raichle).",
     "flagged": null,
     "hosted": null
    }
@@ -8524,6 +8864,36 @@
     "observedEffect": "Task-induced deactivation: working-memory maintenance and manipulation load canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), so nback suppresses this member.",
     "flagged": null,
     "hosted": "nback"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Risky-gamble fMRI, Table 3 contrast 'RP > 0' (parametric reward prediction, anticipation phase): 671-voxel cluster, t=6.07, FWE p<0.001, peak MNI (3,-52,20) — precuneus-labeled but falls at isthmus coordinates, ~2 mm from the region center.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simon",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Simon-task fMRI, Table 4 (rule cues vs position cues): 663-voxel cluster labeled posterior cingulate BA23 peaking at (7,-57,18), t=4.76 (Talairach) — sits at isthmus coordinates around the splenium waist.",
+    "flagged": null,
+    "hosted": "simon"
+   },
+   {
+    "instrument": "igt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Risky-decision fMRI, Table 5 before risky responses, females > males contrast: cingulate BA31 subcluster, t=3.5, at (-6,-50,28) with posterior cingulate BA23/30 sub-peak at (-4,-50,22) — task-engaged isthmus-coordinate medial parietal cortex.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "ptg-m": [
@@ -9126,6 +9496,16 @@
     "observedEffect": "Intrinsic-alertness (arousal) fMRI places insula in the alertness network: right insula chiefly, with additional left-insula activation reported alongside left BA9/SMA — the authors attribute part of that left-frontal activation to phasic-alertness co-activation from the rest-task switch, so the right-homolog caveat rides this row.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeated identical thermode heat pain (~47C, right volar forearm) under rt-fMRI neurofeedback: left AIC target activation fell from the first run to later runs in successful regulators, with a significant contralateral right anterior insula decrease (p<0.05); pain ratings also fell.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "lf-l": [
@@ -9592,6 +9972,16 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "The region's study list holds one peak of 'Somatosensory-motor adaptation of orofacial actions in posterior parietal and ventral premotor cortices' (2012) — somatosensory adaptation engages this ventral premotor territory; profile term 'movements' (0.012).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "picture-naming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition suppression of the speaking response: in overt picture description fMRI, repeating the described situation (reference) or the semantic structure (sense) each produced BOLD repetition suppression in left precentral gyrus and left SMA (both BA 6) - fMRI adaptation of left BA6 to repeated utterance content, carried by the battery's picture-naming repeated picture-driven production trials.",
     "flagged": null,
     "hosted": null
    }
@@ -11302,6 +11692,16 @@
     "observedEffect": "In oddball speech sequences the repeating standards exert frequency-specific adaptation on posterior auditory cortex (posterior STG, BA 22/42, within this region's belt span); the deviant's full response is release from that adaptation - the sensory suppression half of deviance detection.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "sentence-comprehension",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Auditory sentence comprehension with speaker inference: sentences whose voice contradicts sentence content elicit reduced activation in left anterior transverse temporal (Heschl's) gyrus, BA 41, versus speaker-congruent sentences.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ba25-m": [
@@ -12564,6 +12964,36 @@
     "credibility": "standard-scientific",
     "via": "delivery",
     "observedEffect": "Backward pattern masking suppresses the amygdala's fear response: BOLD signal decreased to pattern-masked fearful vs happy eye whites while face-masked controls increased — the paper concludes pattern-masked fear reliably produces amygdala BOLD decreases. The mask-interaction subregion is right-amygdalar; the right-homolog caveat rides this left row.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "face-identity",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repeating one facial identity at constant emotion attenuates the amygdala response: in the factorial identity-by-emotion design, the left amygdala peak (-15, 0, -15) is largest when constant emotion appears across varying identities and smallest when the same identity repeats.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stimulus repetition suppresses the amygdala novelty response: snakes and flowers evoked more anatomical amygdala-ROI activity when novel than when repeated (F(1,17)=9.155, p=0.008), and the whole-brain novelty-effect peaks include left amygdala.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Painful knee stimulation activated left amygdala (-20, -6, -18) in osteoarthritis patients before treatment; after two weeks of lidocaine-patch treatment, significant left amygdala activity was no longer observed - peripheral blockade attenuated evoked pain-related amygdala activity.",
     "flagged": null,
     "hosted": null
    }
@@ -15574,6 +16004,26 @@
     "observedEffect": "Explicit right-amygdala ROI peak (27,-10,-11): main effect of perceptual load, F(1,31)=55.54, P<0.05 corrected - decreased amygdala activation to threat and neutral pictures under high vs low load in a concurrent letter-identification task.",
     "flagged": null,
     "hosted": "flanker"
+   },
+   {
+    "instrument": "nback",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-induced deactivation under working-memory load: in a 0-/2-back n-back battery, 2-back minus 0-back BOLD deactivation (FDR P<0.01) included a right amygdala cluster in healthy controls at (24,-4,-19), k=49, T=5.63, with a right-lateral cluster (36,0,-24) in fibromyalgia patients.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "oddball",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Repetition attenuation of the amygdala novelty response: novel images evoked more amygdala activity than repeated images (F(1,17)=9.155, P=0.008, bilateral anatomical ROI), and whole-brain novel>repeated clusters included right amygdala/substantia innominata (829 voxels) alongside left amygdala (349 voxels).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "rn-r": [
