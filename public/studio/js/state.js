@@ -16,6 +16,10 @@ window.Studio = window.Studio || {};
     working: {},
     model: { title: "Untitled", theme: "beauty", layout: "single", slots: { main: [] } },
     wizard: { theme: "beauty", domain: null, features: [], fork: null, done: false },
+    // PKG-027: the in-session command journal — one entry per committed
+    // mutation (snapshot-on-compose; the engine below, the compose-time
+    // wire in compose.js runCompose)
+    journal: [], journalIndex: -1,
   };
   window.__studioState = S.state;
 
@@ -61,5 +65,157 @@ window.Studio = window.Studio || {};
     for (const sec of S.state.model.slots.main ?? []) {
       if (sec?.id) S.state.working[sec.id] = JSON.parse(JSON.stringify(sec.props));
     }
+  };
+
+  // ---- PKG-027: the in-session command journal (the undo/redo core) ----
+  //
+  // Rhythm: SNAPSHOT-ON-COMPOSE (the brief's escape hatch, taken). The compose
+  // funnel is the one writer every mutation already rides — addToSlot, remove,
+  // reorder, rename, variant pick, prop-edit bursts, theme change, reset all
+  // end in scheduleCompose → runCompose — so one entry per drifted compose
+  // journals every site without patching their files. The label is a shallow
+  // slot diff ("edit: main +1/-0/~0 (hero), drafts ~1"). Per-site
+  // S.record(label) stays the integrator's upgrade path for semantic labels:
+  // call it AFTER the mutation commits, and the compose-time drift guard
+  // records nothing twice (the derived fields are comparison-stripped, see
+  // journalBare).
+  //
+  // Entry shape: { label, before, after } — full editor-state snapshots
+  // { model, working }. The brief sketched model-only snapshots, but the
+  // per-instance drafts live OUTSIDE the model (state.working, PKG-013) and
+  // merge into the composed bytes at compose time — a model-only snapshot
+  // cannot undo a headline edit. working is JSON too; snapshotting both is
+  // the same cost, and undo/redo restore the editor whole.
+  //
+  // Bounds: undo at index 0 (the base) is a no-op; redo at the end (or on an
+  // empty journal) is a no-op. A new entry after an undo truncates the redo
+  // chain — the standard branch rule.
+
+  // the full editor state in one deep snapshot (model + per-instance drafts)
+  S.journalSnap = () => ({
+    model: JSON.parse(JSON.stringify(S.state.model)),
+    working: JSON.parse(JSON.stringify(S.state.working)),
+  });
+
+  // the SIGNIFICANT state for drift comparison: sec.props and sec.id are
+  // DERIVED data — props re-merge from defaults ⊕ working at every compose,
+  // and ids re-derive deterministically (nextInstanceId is max-scanned).
+  // Stripping them from the comparison keeps real edits visible (kinds,
+  // variants, labels, order, theme/layout/title, working) while compose
+  // normalization noise (a placement's id materializing, the props merge)
+  // never journals a phantom entry.
+  S.journalBare = (snap) => {
+    const model = JSON.parse(JSON.stringify(snap.model));
+    for (const sections of Object.values(model.slots ?? {}))
+      for (const sec of sections ?? []) { delete sec.props; delete sec.id; }
+    return { model, working: snap.working };
+  };
+
+  S.sameSnap = (a, b) => JSON.stringify(S.journalBare(a)) === JSON.stringify(S.journalBare(b));
+
+  // the human label: a shallow positional slot diff (added/removed/changed
+  // counts, added kinds named), plus title/theme/layout and draft churn
+  S.editLabel = (prev, next) => {
+    const a = S.journalBare(prev), b = S.journalBare(next);
+    const parts = [];
+    const names = [...new Set([...Object.keys(a.model.slots ?? {}), ...Object.keys(b.model.slots ?? {})])];
+    for (const name of names) {
+      const p = a.model.slots?.[name] ?? [], q = b.model.slots?.[name] ?? [];
+      let added = 0, removed = 0, changed = 0;
+      const kinds = [];
+      for (let i = 0; i < Math.max(p.length, q.length); i++) {
+        const x = p[i], y = q[i];
+        if (x && !y) removed++;
+        else if (!x && y) { added++; kinds.push(y.kind); }
+        else if (x && y && JSON.stringify(x) !== JSON.stringify(y)) changed++;
+      }
+      if (added || removed || changed) {
+        let bit = name + " +" + added + "/-" + removed + "/~" + changed;
+        if (kinds.length) bit += " (" + [...new Set(kinds)].join(", ") + ")";
+        parts.push(bit);
+      }
+    }
+    const pm = a.model, nm = b.model;
+    if ((pm.title ?? "") !== (nm.title ?? "")) parts.push('title "' + (pm.title ?? "") + '"→"' + (nm.title ?? "") + '"');
+    if ((pm.theme ?? "") !== (nm.theme ?? "")) parts.push("theme " + (pm.theme ?? "") + "→" + (nm.theme ?? ""));
+    if ((pm.layout ?? "") !== (nm.layout ?? "")) parts.push("layout " + (pm.layout ?? "") + "→" + (nm.layout ?? ""));
+    const pw = a.working ?? {}, nw = b.working ?? {};
+    let drafts = 0;
+    for (const k of new Set([...Object.keys(pw), ...Object.keys(nw)]))
+      if (JSON.stringify(pw[k] ?? null) !== JSON.stringify(nw[k] ?? null)) drafts++;
+    if (drafts) parts.push("drafts ~" + drafts);
+    return parts.join(", ") || "touched";
+  };
+
+  // record one entry, called AFTER a mutation commits. No-drift guard: if the
+  // editor state equals the current entry's after, nothing happened — no
+  // entry. The branch rule truncates any abandoned redo chain first.
+  S.record = (label) => {
+    const st = S.state;
+    const after = S.journalSnap();
+    const prev = st.journalIndex >= 0 ? st.journal[st.journalIndex].after : null;
+    if (prev && S.sameSnap(prev, after)) return false;
+    if (st.journalIndex < st.journal.length - 1) st.journal.length = st.journalIndex + 1;
+    st.journal.push({
+      label,
+      // the first entry ever is the base: its before IS its after, so undo
+      // at index 0 (blocked anyway) would restore the same state
+      before: prev ? JSON.parse(JSON.stringify(prev)) : JSON.parse(JSON.stringify(after)),
+      after,
+    });
+    st.journalIndex = st.journal.length - 1;
+    return true;
+  };
+
+  // the compose-time driver (compose.js calls it once per compose, after the
+  // slots normalize and before the bytes compose — literally "before
+  // composing"). The first entry ever is the base; every later one is an
+  // "edit:" with the shallow diff as its label.
+  S.recordCompose = () => {
+    const st = S.state;
+    const prev = st.journalIndex >= 0 ? st.journal[st.journalIndex].after : null;
+    const now = S.journalSnap();
+    if (prev && S.sameSnap(prev, now)) return false;
+    return S.record(prev == null
+      ? "base: " + (st.model.title || "untitled")
+      : "edit: " + S.editLabel(prev, now));
+  };
+
+  S.canUndo = () => S.state.journalIndex > 0;
+  S.canRedo = () => S.state.journalIndex < S.state.journal.length - 1;
+
+  // the shared restore tail: recompose FIRST — the drift guard runs while the
+  // state exactly equals the restored snapshot, so a jump never journals —
+  // then the panels that read state outside the composed bytes. The panels
+  // are other packages' files: called, never edited (the inspector refresh is
+  // best-effort — a selection whose instance the jump removed is its domain).
+  S.jumpRestore = (snap) => {
+    const st = S.state;
+    st.model = JSON.parse(JSON.stringify(snap.model));
+    st.working = JSON.parse(JSON.stringify(snap.working));
+    if (typeof S.runCompose === "function") void S.runCompose();
+    if (typeof S.renderLibrary === "function") S.renderLibrary();
+    try { if (typeof S.renderInspector === "function") S.renderInspector(); } catch { /* the inspector owns selection edge cases */ }
+  };
+
+  // undo: step back one entry, restore its before, recompose. At the base
+  // (index 0, or an empty journal) it is a no-op by definition.
+  S.undo = () => {
+    const st = S.state;
+    if (st.journalIndex <= 0) return false;
+    const snap = st.journal[st.journalIndex].before;
+    st.journalIndex -= 1;
+    S.jumpRestore(snap);
+    return true;
+  };
+
+  // redo: step forward one entry, restore its after, recompose. At the end
+  // it is a no-op — a chain the branch rule truncated stays gone.
+  S.redo = () => {
+    const st = S.state;
+    if (st.journalIndex >= st.journal.length - 1) return false;
+    st.journalIndex += 1;
+    S.jumpRestore(st.journal[st.journalIndex].after);
+    return true;
   };
 })();
