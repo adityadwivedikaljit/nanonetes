@@ -7,6 +7,60 @@
 
   S.flash = (msg) => { S.$("#saved-state").textContent = msg; };
 
+  // ---- PKG-031: the dirty state — lastSavedModel vs the composed model ----
+  //
+  // The compare point is the compose funnel: runCompose merges the drafts into
+  // slots[*].props and rewrites state.model, so one JSON equality per compose
+  // catches structural edits AND prop edits. The first compose ever seeds the
+  // baseline (the same "first entry is the base" rhythm as the journal), a
+  // successful real save re-baselines, and a draft save never does — a draft
+  // is not a save.
+  let lastSavedModel = null;
+  const markSaved = () => {
+    lastSavedModel = JSON.stringify(state.model);
+    state.dirty = false;
+    S.$("#dirty-state").classList.add("hidden");
+  };
+  S.isDirty = () => !!state.dirty;
+  S.dirtyCheck = () => {
+    const cur = JSON.stringify(state.model);
+    if (lastSavedModel === null) { lastSavedModel = cur; state.dirty = false; return false; }
+    state.dirty = cur !== lastSavedModel;
+    S.$("#dirty-state").classList.toggle("hidden", !state.dirty);
+    return state.dirty;
+  };
+
+  // ---- PKG-032: the draft autosave — a 2s-debounced shadow save ----
+  //
+  // Armed from the same compose funnel (bursts keep pushing the timer). The
+  // draft key is "draft-" + the slug, NEVER the real slug — an autosave can
+  // never overwrite a published site. The save slug law is mirrored client-
+  // side so a doomed post (no slug, or an illegal one) is skipped silently —
+  // the real Save button is where refusals surface. Stateful only in time:
+  // nothing here touches the model.
+  const DRAFT_LAW = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  let draftTimer = 0;
+  S.scheduleDraftSave = () => {
+    clearTimeout(draftTimer);
+    if (!S.isDirty()) return;
+    draftTimer = setTimeout(() => { void S.saveDraft(); }, 2000);
+  };
+  S.saveDraft = async () => {
+    if (!S.isDirty()) return;
+    const slug = (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
+    const key = "draft-" + slug;
+    if (!DRAFT_LAW.test(key)) return;
+    let r;
+    try {
+      r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: key, model: state.model }) }).then((x) => x.json());
+    } catch {
+      S.flash("draft save failed — offline?");
+      return;
+    }
+    if (r.ok) S.flash("draft saved " + new Date().toTimeString().slice(0, 5));
+    else S.flash("draft save refused: " + (r.error ?? ""));
+  };
+
   S.saveSlug = async () => {
     const slug = (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
     if (!slug) { S.flash("type a slug first"); return; }
@@ -18,6 +72,7 @@
       badge.textContent = lr.ok ? "laws · clean · " + lr.checks : "laws · " + lr.violationsCount + " violations";
       badge.classList.toggle("bad", !lr.ok);
       S.flash(lr.ok ? "saved · laws clean·" + lr.checks : "saved · " + lr.violationsCount + " violations");
+      markSaved(); // PKG-031: the real save is the re-baseline — dirty clears here and only here
     } else {
       S.flash("save refused: " + (r.error ?? ""));
     }
