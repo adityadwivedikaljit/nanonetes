@@ -22,6 +22,14 @@ export default {
     const suffix = "." + APEX;
     const candidate = host.endsWith(suffix) ? host.slice(0, -suffix.length) : null;
 
+    // The studio's boot APIs are prebuilt static JSON (deploy-time artifacts
+    // from scripts/studio-boot-api.ts): the same bytes the local studio
+    // server serves, CDN-cached, zero compute on the edge.
+    if (url.pathname === "/api/citizens" || url.pathname === "/api/templates") {
+      const file = "/assets/studio/" + url.pathname.slice(5) + ".json";
+      return env.ASSETS.fetch(new Request(new URL(file, url.origin), request));
+    }
+
     if (candidate === null || candidate === "" || candidate === "www") {
       return env.ASSETS.fetch(request);
     }

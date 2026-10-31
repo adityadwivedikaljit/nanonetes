@@ -26,7 +26,10 @@ window.Studio = window.Studio || {};
   S.api = {
     citizens: () => fetch("/api/citizens").then((r) => r.json()),
     templates: () => fetch("/api/templates").then((r) => r.json()),
-    compose: (model) => fetch("/api/compose", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(model) }).then((r) => r.json()),
+    // the composer is in the browser (js/engine.js = the server's own
+    // composeHandler bundled): one composer, two runtimes — the edge has no
+    // server to POST to, and the local server keeps the route for the CLI
+    compose: (model) => Promise.resolve(window.StudioEngine.composeHandler(model)),
   };
 
   S.el = (tag, attrs = {}, text = "") => {
@@ -281,7 +284,9 @@ window.Studio = window.Studio || {};
       status("loading history…", FAINT);
       let r;
       try {
-        r = await fetch("/api/history/" + encodeURIComponent(slug)).then((x) => x.json());
+        const hr = await fetch("/api/history/" + encodeURIComponent(slug));
+        if (!hr.ok) throw new Error("history unavailable on this deployment (no persistence backend)");
+        r = await hr.json();
       } catch {
         if (box.isConnected) status("history fetch failed — offline?", ERR);
         return;
@@ -312,7 +317,9 @@ window.Studio = window.Studio || {};
       preview.replaceChildren(S.el("p", { style: FAINT }, "loading preview…"));
       let html;
       try {
-        html = await fetch("/api/history/" + encodeURIComponent(slug) + "/" + encodeURIComponent(v.hash)).then((x) => x.json());
+        const pr = await fetch("/api/history/" + encodeURIComponent(slug) + "/" + encodeURIComponent(v.hash));
+        if (!pr.ok) throw new Error("version preview unavailable on this deployment");
+        html = await pr.json();
       } catch {
         if (box.isConnected) preview.replaceChildren(S.el("p", { style: ERR }, "preview fetch failed — offline?"));
         return;

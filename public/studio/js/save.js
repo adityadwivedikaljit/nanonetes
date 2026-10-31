@@ -52,7 +52,9 @@
     if (!DRAFT_LAW.test(key)) return;
     let r;
     try {
-      r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: key, model: state.model }) }).then((x) => x.json());
+      const dr = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: key, model: state.model }) });
+      if (!dr.ok) return; // edge mode: no persistence backend — the draft lives in this tab only
+      r = await dr.json();
     } catch {
       S.flash("draft save failed — offline?");
       return;
@@ -65,7 +67,9 @@
     const slug = (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
     if (!slug) { S.flash("type a slug first"); return; }
     await S.runCompose();
-    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, model: window.__studioState.model }) }).then((x) => x.json());
+    const sr = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, model: window.__studioState.model }) });
+    if (!sr.ok) return { ok: false, error: "save unavailable on this deployment (no persistence backend)" };
+    const r = await sr.json();
     if (r.ok) {
       const lr = r.lawReport ?? { ok: false, checks: 0, violationsCount: 0 };
       const badge = S.$("#laws-status");
@@ -79,7 +83,9 @@
   };
 
   S.loadSlug = async (slug) => {
-    const r = await fetch("/api/site/" + encodeURIComponent(slug)).then((x) => x.json());
+    const lr = await fetch("/api/site/" + encodeURIComponent(slug));
+    if (!lr.ok) return { ok: false, error: "site load unavailable on this deployment (no persistence backend)" };
+    const r = await lr.json();
     const sb = S.$("#laws-status");
     if (!r.ok || !r.model) { sb.textContent = r.reason ?? "load failed"; sb.classList.add("bad"); return; }
     state.model = r.model;
