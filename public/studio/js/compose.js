@@ -37,8 +37,21 @@
   // before click"). In-place edit: the element under the caret carries a solid
   // accent outline, and the caret itself takes the accent.
   const NN_PREVIEW_STYLE =
+    // the builder law: canvas text is NEVER selectable by drag — a drag moves
+    // sections, it never highlights words. Editing is explicit (double-click
+    // → contenteditable, which re-enables selection for itself).
+    "[data-component]{user-select:none}" +
+    "[data-component] [contenteditable=\"true\"]{user-select:text}" +
     "[data-component].nn-hover{outline:1px dashed color-mix(in srgb,var(--accent,currentColor) 40%,transparent);outline-offset:2px}" +
-    '[data-component] [contenteditable="true"]{outline:1px solid var(--accent,currentColor);outline-offset:2px;caret-color:var(--accent,currentColor);cursor:text}';
+    '[data-component] [contenteditable="true"]{outline:1px solid var(--accent,currentColor);outline-offset:2px;caret-color:var(--accent,currentColor);cursor:text}' +
+    // PKG-037: the drag pipeline — the ghost is the section lifted (40%, the
+    // source dims in place), the insertion line is a 2px accent bar at the
+    // drop index. The Wix reference: pick up, the element follows, a line
+    // shows where it will land.
+    ".nn-ghost{position:fixed!important;z-index:9999;pointer-events:none;opacity:.4;outline:2px solid var(--accent,currentColor);box-sizing:border-box}" +
+    ".nn-drag-src{opacity:.35}" +
+    "body.nn-dragging{user-select:none}" +
+    ".nn-insert{position:absolute;height:2px;background:var(--accent,currentColor);z-index:9998;pointer-events:none}";
 
   // PKG-036/PKG-040: the canvas wiring injected beside the selection script —
   // the hover pair (class on the closest [data-component], cleared on leaving
@@ -115,6 +128,60 @@
     "else if(ev.key==='Escape'){ev.preventDefault();finish(true)}}" +
     "function onBlur(){finish(false)}" +
     "el.addEventListener('keydown',onKey);el.addEventListener('blur',onBlur)});" +
+    // PKG-037: the drag pipeline — mousedown arms a section, 6px of movement
+    // starts the drag (the ghost lifts, the source dims, the insertion line
+    // appears), the line tracks the drop index (others' midpoints), and the
+    // drop posts {nnReorder:{slot,from,to}} — `to` counted in the
+    // source-removed space so the parent's splice is exact. Escape cancels;
+    // a drop outside the slot is a no-op; a plain click (no threshold) never
+    // starts a drag, so click-select is untouched.
+    "var drag=null;" +
+    "function sectionsIn(slot){return [].slice.call(slot.querySelectorAll('[data-component]'))}" +
+    "document.addEventListener('mousedown',function(e){" +
+    "if(editing||e.button!==0)return;var c=comp(e.target);if(!c)return;" +
+    "var slot=c.closest('[data-slot]')||document.querySelector('[data-slot=main]');if(!slot)return;" +
+    "var from=sectionsIn(slot).indexOf(c);if(from<0)return;" +
+    "drag={from:from,slot:slot,slotName:(slot.getAttribute&&slot.getAttribute('data-slot'))||'main'," +
+    "x0:e.clientX,y0:e.clientY,dy:e.clientY-c.getBoundingClientRect().top,started:false,c:c}});" +
+    "document.addEventListener('mousemove',function(e){" +
+    "if(!drag)return;" +
+    "if(!drag.started){" +
+    "if(Math.abs(e.clientX-drag.x0)<6&&Math.abs(e.clientY-drag.y0)<6)return;" +
+    "drag.started=true;e.preventDefault();" +
+    // the Wix reference: a drag never paints a text selection — suppress it
+    // from drag start (NOT on mousedown: the frame must keep focus so Escape
+    // reaches this document)
+    "document.body.classList.add('nn-dragging');" +
+    "try{document.getSelection().removeAllRanges()}catch(_){}" +
+    "var g=drag.c.cloneNode(true);g.className+=' nn-ghost';" +
+    "g.style.width=drag.c.getBoundingClientRect().width+'px';document.body.appendChild(g);drag.ghost=g;" +
+    "var l=document.createElement('div');l.className='nn-insert';document.body.appendChild(l);drag.line=l;" +
+    "if(hoverEl){hoverEl.classList.remove('nn-hover');hoverEl=null}" +
+    "drag.c.classList.add('nn-drag-src')}" +
+    "drag.ghost.style.left=(e.clientX-24)+'px';drag.ghost.style.top=(e.clientY-drag.dy)+'px';" +
+    "var others=[];var all=sectionsIn(drag.slot);" +
+    "for(var i=0;i<all.length;i++){if(all[i]!==drag.c)others.push(all[i])}" +
+    "var sr=drag.slot.getBoundingClientRect();var to=0;" +
+    "for(var j=0;j<others.length;j++){var r=others[j].getBoundingClientRect();" +
+    "if(e.clientY>r.top+r.height/2)to=j+1}" +
+    "drag.to=to;var lineY;" +
+    "if(to===0)lineY=others.length?others[0].getBoundingClientRect().top:drag.c.getBoundingClientRect().top;" +
+    "else lineY=others[to-1].getBoundingClientRect().bottom;" +
+    "drag.inside=e.clientY>=sr.top&&e.clientY<=sr.bottom;" +
+    "drag.line.style.display=drag.inside?'block':'none';" +
+    "drag.line.style.top=(lineY+(window.scrollY||0))+'px';" +
+    "drag.line.style.left=sr.left+'px';drag.line.style.width=sr.width+'px'});" +
+    "document.addEventListener('mouseup',function(e){" +
+    "if(!drag)return;var d=drag;drag=null;" +
+    "document.body.classList.remove('nn-dragging');" +
+    "if(d.ghost)d.ghost.remove();if(d.line)d.line.remove();if(d.c)d.c.classList.remove('nn-drag-src');" +
+    "if(!d.started)return;" +
+    "if(d.inside&&typeof d.to==='number'&&d.to!==d.from)" +
+    "parent.postMessage({nnReorder:{slot:d.slotName,from:d.from,to:d.to}},'*')});" +
+    "document.addEventListener('keydown',function(e){" +
+    "if(e.key==='Escape'&&drag){document.body.classList.remove('nn-dragging');" +
+    "if(drag.ghost)drag.ghost.remove();" +
+    "if(drag.line)drag.line.remove();if(drag.c)drag.c.classList.remove('nn-drag-src');drag=null}});" +
     "})();";
 
   S.runCompose = async () => {
@@ -251,6 +318,22 @@
       // inspector inputs re-read the draft the canvas just moved
       if (state.selectedId === id) S.renderInspector();
       S.scheduleCompose(); // the one writer: recompose + journal + dirty + autosave
+    }
+    // PKG-037: the drop — { nnReorder: { slot, from, to } }. `to` is counted
+    // in the source-removed space (the child counts others' midpoints), so
+    // remove-then-insert is the exact inverse of what the line showed. The
+    // reorder goes through the one writer — the journal snapshots it like
+    // every other mutation.
+    if (e.data && e.data.nnReorder && typeof e.data.nnReorder === "object") {
+      const slotName = typeof e.data.nnReorder.slot === "string" ? e.data.nnReorder.slot : "main";
+      const arr = state.model.slots[slotName];
+      const from = e.data.nnReorder.from;
+      const to = e.data.nnReorder.to;
+      if (!Array.isArray(arr) || !Number.isInteger(from) || !Number.isInteger(to)) return;
+      if (from < 0 || to < 0 || from >= arr.length || to > arr.length - 1 || from === to) return;
+      const [moved] = arr.splice(from, 1);
+      arr.splice(to, 0, moved);
+      S.scheduleCompose(); // recompose + journal + dirty + autosave
     }
   });
 
