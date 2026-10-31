@@ -1,0 +1,28 @@
+# Webnetes Studio — Feature Release Index
+
+The release record of the studio: one row per feature, one markdown + its screenshots per shipped feature, in this folder. Campaign of record: **dwfrun-2a80997c** (the fleet law — engineering-standards.md §Fleet). Live at https://nanonetes.pages.dev/studio/.
+
+## GREEN — shipped, verified, deployed
+
+| Feature | What it is | Report | Shots |
+| --- | --- | --- | --- |
+| FEATURE-001 | The Page section — title, slug and meta editable in the inspector | evidence at release/evidence (W2 close) | wave-2 close pairs |
+| FEATURE-002 | The Role editor — palette and typography roles | evidence at release/evidence (W2 close) | wave-2 close pairs |
+| FEATURE-003 | Instance-bound editing end-to-end (the Loom) | a1ad52c…091e6a8 line | probe-instances |
+| FEATURE-004 | The Image citizen — first media-typed prop | MEERA-5..7.md | MEERA shots |
+| FEATURE-005 | The Kiln — media manager shelf | MEERA-5..7.md | MEERA shots |
+| FEATURE-011 | Hover affordance on sections | [FEATURE-011-hover-outline.md](FEATURE-011-hover-outline.md) | in this folder |
+| FEATURE-015 | Canvas drag: ghost, insertion line, drop reorder | [FEATURE-015-drag-ghost.md](FEATURE-015-drag-ghost.md) | in this folder |
+| FEATURE-016 | In-place text editing | [FEATURE-016-inplace-edit.md](FEATURE-016-inplace-edit.md) | in this folder |
+| FEATURE-017 | Snap guides + drop targets | [FEATURE-017-snap-guides.md](FEATURE-017-snap-guides.md) | in this folder |
+| FEATURE-018 | The undo/redo core (snapshot-on-compose) | 9fc25e3 line | probe-journal |
+| FEATURE-019 | ⌘Z/⇧⌘Z keys + the Journal dropdown | dd548be line | wave-2 close pairs |
+| FEATURE-020 | Dirty indicator + beforeunload guard | 5aa8b2f line | wave-2 close pairs |
+| FEATURE-021 | Autosave draft | 5aa8b2f line | probe-dirty |
+| FEATURE-022 | Journal history: list, preview, restore | [FEATURE-022-history-journal.md](FEATURE-022-history-journal.md) | in this folder |
+
+## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
+
+FEATURE-006 (IG picker wiring) · FEATURE-007 (gallery layout thumbnails) · FEATURE-008 (eye/lock) · FEATURE-009 (layers row reorder) · FEATURE-010 (layers row menu) · FEATURE-012 (multi-select + marquee) · FEATURE-013 (the verb bar) · FEATURE-014 (measurement chips) · FEATURE-023 (wizard teeth) · FEATURE-024 (wizard spine) · FEATURE-025 (welcome gallery) · FEATURE-029 (header/footer compose) · FEATURE-030 (⌘K palette) · FEATURE-031 (canvas context menu) · FEATURE-026/027/028 (QA: a11y, perf, zero-error sweep)
+
+Every GREEN row is probe-verified red-first, screenshot-looked-at, committed with its evidence, and deployed to nanonetes.pages.dev. The edge composer ships the whole engine to the browser — the live studio composes with zero console errors.
