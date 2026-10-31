@@ -315,6 +315,7 @@ function citizenModel(kind: string): { kind: string; variant: string; props: Rec
     feed: { variant: "grid", props: { heading: "The feed", quotes: [{ text: "A real caption.", likes: 5, when: "Jul 2026" }] } },
     contact: { variant: "form", props: { heading: "Say hello", note: "Two lines.", cta: "Go", whatsapp: "919876543210" } },
     footer: { variant: "closing", props: { mark: "All Citizens · Now", phone: "+91 98765 43210" } },
+    image: { variant: "frame", props: { src: "", alt: "The work, named.", shape: "arch", focal: "" } },
   };
   return { kind, ...table[kind]! };
 }

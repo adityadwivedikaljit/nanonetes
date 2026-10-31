@@ -24,7 +24,7 @@ import {
 // ---------- the library manifest: what the left panel reads ----------
 Deno.test("manifest: the core eight with their schemas, defaults, and variants", () => {
   const m = citizenManifest();
-  assertEquals(m.length, 8);
+  assertEquals(m.length, 9); // the image citizen landed (issue #4) — the core eight plus one
   for (const c of m) {
     assert(c.kind.length >= 3);
     assert(c.name.length >= 3);
@@ -33,7 +33,7 @@ Deno.test("manifest: the core eight with their schemas, defaults, and variants",
     assert(c.defaults && typeof c.defaults === "object");
   }
   const kinds = m.map((c) => c.kind);
-  for (const k of ["navbar", "hero", "proof", "story", "ledger", "feed", "contact", "footer"]) {
+  for (const k of ["navbar", "hero", "proof", "story", "ledger", "feed", "contact", "footer", "image"]) {
     assert(kinds.includes(k), k);
   }
 });

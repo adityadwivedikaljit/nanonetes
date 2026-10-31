@@ -193,5 +193,83 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
       throw e;
     }
   }
+  // ---------- media-list: the Kiln's grid (MEERA-5) — a site's own uploads ----------
+  if (req.method === "GET" && url.pathname === "/api/studio/media-list") {
+    const slug = url.searchParams.get("slug") ?? "";
+    try {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
+      const dir = join(ROOT, "aside", slug, "assets", "studio");
+      const files: Array<{ name: string; path: string; mtime: number }> = [];
+      try {
+        for (const e of Deno.readDirSync(dir)) {
+          if (!e.isFile) continue;
+          const st = Deno.statSync(join(dir, e.name));
+          files.push({ name: e.name, path: `assets/studio/${e.name}`, mtime: st.mtime?.getTime() ?? 0 });
+        }
+      } catch {
+        // no studio dir yet is simply no uploads yet — an honest empty grid
+      }
+      files.sort((a, b) => b.mtime - a.mtime); // newest first — the kiln's fresh work on top
+      return json({ ok: true, slug, files });
+    } catch (e) {
+      if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+      throw e;
+    }
+  }
+  // ---------- media bytes: the Kiln's thumbnails, by slug + bare name ----------
+  if (req.method === "GET" && url.pathname === "/api/studio/media") {
+    const slug = url.searchParams.get("slug") ?? "";
+    const name = url.searchParams.get("name") ?? "";
+    // the same grammar guards the write side enforces: the slug law, and a
+    // bare file name — separators (and with them "../" traversal) refused
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+    if (!/^[A-Za-z0-9.-]+$/.test(name) || name.includes("..")) {
+      return json({ ok: false, error: `illegal media name "${name}"` }, 400);
+    }
+    const types: Record<string, string> = {
+      ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif",
+    };
+    const ext = name.slice(name.lastIndexOf(".")).toLowerCase();
+    try {
+      const bytes = Deno.readFileSync(join(ROOT, "aside", slug, "assets", "studio", name));
+      return new Response(bytes, { headers: { "content-type": types[ext] ?? "application/octet-stream" } });
+    } catch {
+      return json({ ok: false, error: "not found" }, 404);
+    }
+  }
+  // ---------- the preview's site-relative media (MEERA-5/6): the srcdoc canvas
+  // resolves site-relative paths against the studio origin, so the studio
+  // serves the two media shapes — studio uploads (assets/studio/<name>) and
+  // the instagram harvest (instagram/<handle>/…/<file>) — by UNIQUE match
+  // across the fleet. A name living in two sites' trees is refused by name,
+  // never guessed. ----------
+  {
+    const rel = url.pathname.match(/^\/(assets\/studio\/[A-Za-z0-9.-]+|instagram\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)+)$/)?.[1];
+    if (req.method === "GET" && rel) {
+      const types: Record<string, string> = {
+        ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+        ".webp": "image/webp", ".gif": "image/gif", ".mp4": "video/mp4",
+      };
+      const hits: string[] = [];
+      try {
+        for (const site of Deno.readDirSync(join(ROOT, "aside"))) {
+          if (!site.isDirectory) continue;
+          try {
+            Deno.statSync(join(ROOT, "aside", site.name, ...rel.split("/")));
+            hits.push(site.name);
+          } catch { /* not in this site's tree */ }
+        }
+      } catch { /* no aside tree, no media */ }
+      if (hits.length === 1) {
+        const ext = rel.slice(rel.lastIndexOf(".")).toLowerCase();
+        const bytes = Deno.readFileSync(join(ROOT, "aside", hits[0]!, ...rel.split("/")));
+        return new Response(bytes, { headers: { "content-type": types[ext] ?? "application/octet-stream" } });
+      }
+      return json(
+        { ok: false, error: hits.length === 0 ? "not found" : `ambiguous media path "${rel}" — it lives in ${hits.length} sites' trees` },
+        404,
+      );
+    }
+  }
   return json({ error: "not found" }, 404);
 });

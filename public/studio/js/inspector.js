@@ -47,8 +47,12 @@
     const byTier = { recommended: [], advanced: [], berserk: [] };
     for (const p of c.propSpecs) (byTier[p.tier] ??= []).push(p);
     const isContent = (p) => p.type === "text" || p.type === "longtext";
-    const content = byTier.recommended.filter(isContent);
-    const appearance = byTier.recommended.filter((p) => !isContent(p));
+    // issue #7: a spec may declare the variant it applies to (whenVariant —
+    // the gallery's playback toggles own the carousel); the row shows only
+    // when the selection wears that variant
+    const appliesHere = (p) => !p.whenVariant || p.whenVariant === curVariant;
+    const content = byTier.recommended.filter(isContent).filter(appliesHere);
+    const appearance = byTier.recommended.filter((p) => !isContent(p)).filter(appliesHere);
 
     const section = (title, props) => {
       if (!props.length) return;
@@ -58,6 +62,7 @@
         row.append(propLabel(p));
         attachReset(row, p, live, c);
         row.append(propInput(p, live, row, c, curVariant));
+        markRequired(row, p, live);
         box.append(row);
       }
     };
@@ -65,7 +70,8 @@
     section("Appearance", appearance);
 
     const tierBox = (tier, label) => {
-      if (byTier[tier].length === 0) return;
+      const here = byTier[tier].filter(appliesHere);
+      if (here.length === 0) return;
       // PKG-023: the disclosure remembers — per citizen, state.tierMemory[kind]
       // = {advanced: bool, berserk: bool}, toggled on the summary click (the
       // details' own toggle event — click and keyboard both land here), read
@@ -86,11 +92,12 @@
       d.querySelector("summary").addEventListener("click", () => { mem[tier] = !d.open; });
       d.addEventListener("toggle", () => { mem[tier] = d.open; });
       const body = S.el("div", { class: "tier-body" });
-      for (const p of byTier[tier]) {
+      for (const p of here) {
         const row = S.el("div", { class: "prop tier-" + p.tier });
         row.append(propLabel(p));
         attachReset(row, p, live, c);
         row.append(propInput(p, live, row, c, curVariant));
+        markRequired(row, p, live);
         body.append(row);
       }
       d.append(body);
@@ -387,6 +394,241 @@
     return pop;
   }
 
+  // the entry law (issue #4): a required prop (image.alt — the honesty law)
+  // carries a visible "· required" marker beside its label, and an empty
+  // value paints the row with the landed law-broken dressing, live
+  function markRequired(row, p, live) {
+    if (!p.required) return;
+    const lb = row.querySelector("label");
+    if (lb && !lb.querySelector(".req")) lb.append(S.el("span", { class: "req" }, "· required"));
+    const ctl = row.querySelector("input, textarea");
+    const sync = () => row.classList.toggle("law-broken", String(live[p.name] ?? "").trim() === "");
+    if (ctl) ctl.addEventListener("input", sync);
+    sync();
+  }
+
+  // ---- MEERA-5: the Kiln — the media manager shelf ----
+  // A media-typed prop renders as the site-relative path input (honest direct
+  // manipulation) beside a small preview chip and the "Manage media" door;
+  // focusing the input opens the Kiln too. The panel reuses the PKG-017
+  // popover dressing and its one-open-at-a-time discipline (openPop/closePop).
+  // Minimal-honest: grid + upload + click-to-assign — nothing smarter.
+
+  // the page's own slug (the top bar's one truth): uploads land inside that
+  // site's asset tree, never anywhere else
+  const studioSlug = () =>
+    (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
+
+  function mediaInput(p, target, row) {
+    const wrap = S.el("div", { class: "media-ctl" });
+    const thumb = S.el("img", { class: "media-thumb", alt: "" });
+    const inp = S.el("input", { type: "text", class: "media-path", spellcheck: "false", placeholder: "assets/studio/…" });
+    const paint = () => {
+      inp.value = String(target[p.name] ?? "");
+      const m = inp.value.trim().match(/^assets\/studio\/([A-Za-z0-9.-]+)$/);
+      if (m && studioSlug()) {
+        thumb.src = "/api/studio/media?slug=" + encodeURIComponent(studioSlug()) + "&name=" + encodeURIComponent(m[1]);
+        thumb.hidden = false;
+      } else thumb.hidden = true;
+    };
+    const openKiln = () => kilnPanel(btn, wrap, p, target, row);
+    inp.addEventListener("input", () => { target[p.name] = inp.value; paint(); S.scheduleCompose(); row?.__syncReset?.(); });
+    inp.addEventListener("focus", openKiln); // the focused media prop IS the Kiln's door
+    const btn = S.el("button", { class: "media-manage", type: "button" }, "Manage media");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation(); // the door's own click must not read as "outside"
+      if (openPop?.btn === btn) { closePop(); return; }
+      closePop();
+      openKiln();
+    });
+    paint();
+    wrap.append(thumb, inp, btn);
+    return wrap;
+  }
+
+  function kilnPanel(btn, anchor, p, target, row) {
+    const pop = S.el("div", { class: "kiln-pop" });
+    const tabs = S.el("div", { class: "kiln-tabs" });
+    const closeBtn = S.el("button", { class: "kiln-close", type: "button", title: "Close" }, "✕");
+    closeBtn.addEventListener("click", () => closePop());
+    // the two sources of a page's media: its own uploads, and the site's
+    // Instagram harvest (MEERA-6) — the tabs carry both doors
+    const upTab = S.el("button", { class: "kiln-tab on", type: "button" }, "Uploads");
+    const igTab = S.el("button", { class: "kiln-tab", type: "button" }, "Instagram");
+    const body = S.el("div", { class: "kiln-body" });
+    const igBody = S.el("div", { class: "kiln-body", hidden: true });
+    upTab.addEventListener("click", () => {
+      upTab.classList.add("on"); igTab.classList.remove("on");
+      body.hidden = false; igBody.hidden = true;
+    });
+    igTab.addEventListener("click", () => {
+      igTab.classList.add("on"); upTab.classList.remove("on");
+      body.hidden = true; igBody.hidden = false;
+      void loadIg(); // the harvest reads when the author asks for it
+    });
+    tabs.append(upTab, igTab, closeBtn);
+    pop.append(tabs, body, igBody);
+
+    const assign = (path, alt) => {
+      target[p.name] = path;
+      // captions become alt text (the IG picker's law, MEERA-6): fill alt only
+      // when the draft's own is still empty — the author's words win
+      if (alt && p.name === "src" && !String(target.alt ?? "").trim()) {
+        target.alt = alt;
+        S.renderInspector();
+      }
+      S.scheduleCompose();
+      row?.__syncReset?.();
+      closePop();
+    };
+
+    const slug = studioSlug();
+    const errBox = S.el("div", { class: "kiln-err", hidden: true });
+    const grid = S.el("div", { class: "kiln-grid" });
+    const file = S.el("input", { type: "file", accept: (p.accept ?? ["image/*"]).join(","), class: "kiln-file", hidden: true });
+    const upBtn = S.el("button", { class: "kiln-upbtn", type: "button" }, "↑ Upload a picture");
+    upBtn.addEventListener("click", () => file.click());
+    file.addEventListener("change", async () => {
+      const f = file.files?.[0];
+      file.value = "";
+      if (!f) return;
+      errBox.hidden = true;
+      const b64 = await new Promise((res) => {
+        const r = new FileReader();
+        r.onload = () => res(String(r.result).slice(String(r.result).indexOf(",") + 1));
+        r.readAsDataURL(f);
+      });
+      try {
+        const r = await fetch("/api/studio/media", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ slug, filename: f.name, dataBase64: b64 }),
+        }).then((x) => x.json());
+        if (!r.ok) throw new Error(r.error ?? "upload refused");
+        await load(); // the tile appears; the click is the assign — the deliberate act
+      } catch (e) {
+        errBox.textContent = "upload refused: " + String(e.message ?? e).slice(0, 140);
+        errBox.hidden = false;
+      }
+    });
+    const uploadRow = S.el("div", { class: "kiln-upload" });
+    uploadRow.append(upBtn, file);
+
+    const load = async () => {
+      grid.replaceChildren();
+      body.replaceChildren(errBox, uploadRow, grid);
+      if (!slug) {
+        grid.append(S.el("div", { class: "kiln-empty" }, "Name the page first (the slug) — uploads land in the page's own asset tree."));
+        return;
+      }
+      grid.append(S.el("div", { class: "kiln-empty" }, "Opening the kiln…"));
+      let files = [];
+      try {
+        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(slug)).then((x) => x.json());
+        if (!r.ok) throw new Error(r.error ?? "the list refused");
+        files = r.files ?? [];
+      } catch (e) {
+        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "The kiln could not be read: " + String(e.message ?? e).slice(0, 120)));
+        return;
+      }
+      if (!files.length) {
+        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "Nothing in the kiln yet — upload the first picture."));
+        return;
+      }
+      grid.replaceChildren();
+      for (const f of files) {
+        const tile = S.el("button", { class: "kiln-tile", type: "button", title: f.path });
+        const img = S.el("img", { alt: f.name });
+        img.src = "/api/studio/media?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(f.name);
+        tile.append(img, S.el("span", { class: "kiln-name" }, f.name));
+        tile.addEventListener("click", () => assign(f.path));
+        grid.append(tile);
+      }
+    };
+    void load();
+
+    // ---- MEERA-6: the Instagram tab — the harvest's door ----
+    // GET /api/studio/ig/<slug> reads the cross-fleet index filtered to the
+    // handles that actually live under aside/<slug>/instagram/. The profile
+    // header carries the handle; the grid carries the entry's media — images
+    // assign their site-relative path (captions become alt when the draft's
+    // alt is empty), reels wear the badge and refuse: an mp4 is not a picture,
+    // the Gallery band owns them.
+    const igEmpty = (msg) => {
+      const g = S.el("div", { class: "kiln-grid" });
+      g.append(S.el("div", { class: "kiln-empty" }, msg));
+      return g;
+    };
+    const loadIg = async () => {
+      igBody.replaceChildren();
+      if (!slug) {
+        igBody.append(igEmpty("Name the page first (the slug) — the Instagram picker reads that site's harvest."));
+        return;
+      }
+      igBody.append(igEmpty("Opening the harvest…"));
+      let data;
+      try {
+        data = await fetch("/api/studio/ig/" + encodeURIComponent(slug)).then((x) => x.json());
+      } catch (e) {
+        igBody.replaceChildren(igEmpty("The harvest could not be read: " + String(e.message ?? e).slice(0, 120)));
+        return;
+      }
+      const entries = Object.values(data?.bySlug ?? {});
+      if (!entries.length) {
+        igBody.replaceChildren(igEmpty("No Instagram connected to this page — the harvest holds nothing under this slug."));
+        return;
+      }
+      igBody.replaceChildren();
+      const e0 = entries[0];
+      const head = S.el("div", { class: "kiln-ig-head" });
+      if (e0.pic) {
+        const im = S.el("img", { alt: e0.handle ?? "profile" });
+        im.src = "/" + e0.pic;
+        head.append(im);
+      }
+      const id = S.el("div", { class: "kiln-ig-id" });
+      id.append(S.el("strong", {}, "@" + (e0.handle ?? "?")));
+      id.append(S.el("span", {}, (e0.businessName ?? "") + (entries.length > 1 ? " · " + entries.length + " profiles" : "")));
+      head.append(id);
+      igBody.append(head);
+      const igGrid = S.el("div", { class: "kiln-grid" });
+      igBody.append(igGrid);
+      const media = e0.media ?? {};
+      const tiles = [];
+      if (e0.pic) tiles.push({ path: e0.pic, alt: e0.businessName || e0.handle || "", kind: "image" });
+      for (const path of media.images ?? []) tiles.push({ path, kind: "image" });
+      for (const path of media.reels ?? []) tiles.push({ path, kind: "reel" });
+      for (const t of tiles) {
+        const tile = S.el("button", {
+          class: "kiln-tile" + (t.kind === "reel" ? " is-reel" : ""),
+          type: "button",
+          title: t.kind === "reel" ? "a reel — place it in the Gallery band, not an Image" : t.path,
+        });
+        if (t.kind === "reel") {
+          // an <img> of an mp4 is a lie that renders broken — the reel tile
+          // carries its glyph and name, and refuses the click
+          tile.append(S.el("span", { class: "kiln-reel-glyph" }, "▶"), S.el("span", { class: "kiln-name" }, String(t.path).split("/").pop()));
+          tile.disabled = true;
+        } else {
+          const im = S.el("img", { alt: t.alt || String(t.path).split("/").pop() });
+          im.src = "/" + t.path;
+          tile.append(im, S.el("span", { class: "kiln-name" }, String(t.path).split("/").pop()));
+          tile.addEventListener("click", () => assign(t.path, t.alt));
+        }
+        igGrid.append(tile);
+      }
+    };
+
+    anchor.append(pop);
+    // clicks outside the panel close it — but the media control itself (the
+    // path input, the door) is home territory, not "outside"
+    const onDoc = (ev) => {
+      if (!pop.contains(ev.target) && !anchor.contains(ev.target)) closePop();
+    };
+    document.addEventListener("click", onDoc);
+    openPop = { pop, btn, onDoc };
+  }
+
   // PKG-018: the range widget — a real slider (min/max from spec.range, step
   // from spec.step) with a live value chip beside it ("<value> <unit>"). The
   // chip is itself a control (BL-007): press + horizontal travel scrubs the
@@ -623,6 +865,8 @@
     if (p.type === "color") return colorInput(p, target, row);
     if (p.type === "range") return rangeInput(p, target, row);
     if (p.type === "list") return listInput(p, target, row);
+    // MEERA-5: a media prop is the site-relative path input + the Kiln door
+    if (p.type === "media") return mediaInput(p, target, row);
     if (p.type === "enum") {
       // PKG-020: the variant enum renders through the SAME card renderer the
       // Layout section uses — one visual language, no dropdown for the choice

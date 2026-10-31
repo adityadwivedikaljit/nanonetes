@@ -40,7 +40,7 @@ for (const k of CORE8) {
 }
 
 // ---------- per-citizen render + extract round-trip ----------
-for (const k of ["proof", "story", "ledger", "feed", "contact", "footer"]) {
+for (const k of ["proof", "story", "ledger", "feed", "contact", "footer", "image"]) {
   Deno.test(`catalog[${k}]: render → extract → render is byte-identical`, () => {
     const c = citizen(k)!;
     const props = c.defaults();
@@ -93,7 +93,7 @@ Deno.test("catalog × ground laws: every citizen's render passes offline + singl
 });
 
 Deno.test("catalog: CATALOG exposes list and lookup without duplication", () => {
-  assertEquals(CATALOG.size, 8);
+  assertEquals(CATALOG.size, 9);
 });
 
 // ---------- the theme law: every citizen under all nine palettes ----------
@@ -111,7 +111,7 @@ const PALETTES: Record<string, { paper: string; ink: string; accent: string }> =
 };
 
 for (const domain of DOMAINS) {
-  Deno.test(`theme law[${domain}]: all eight citizens render and pass the ground laws`, async () => {
+  Deno.test(`theme law[${domain}]: all nine citizens render and pass the ground laws`, async () => {
     const { runAllLaws } = await import("../shared/webnetes/laws.ts");
     const p = PALETTES[domain]!;
     const tokens = `<style>:root{--paper:${p.paper};--ink:${p.ink};--accent:${p.accent};--accent-soft:${p.accent}22;--line:${p.ink}22;--card:${p.paper};--body:Georgia,serif;--display:Georgia,serif;--label:system-ui,sans-serif}</style>`;
@@ -133,7 +133,7 @@ for (const domain of DOMAINS) {
       assertEquals(report.violations, [], `${domain}×${k}: ${report.violations.map((v) => v.message).join("; ")}`);
       renders++;
     }
-    assertEquals(renders, 8);
+    assertEquals(renders, 9);
   });
 }
 
@@ -276,6 +276,96 @@ Deno.test("PropType v2 migration proof: proof.numeralScale is a stepped range; n
   assertEquals(links.type, "list", "links must be a list");
   assertEquals(links.item?.type, "text");
   assertEquals(links.item?.name, "link");
+});
+
+// ---------- the Gallery layout picker (issue #7) — red-first ----------
+// Layouts are a choice the author makes BY EYE: grid | masonry | carousel as
+// the feed's variants (the PKG-020 path renders them as real thumbnail cards
+// in the Mirror's Layout section and the Shelf's variant cards — no new UI
+// code, one visual language). The playback toggles are enum props that apply
+// to the carousel alone: the byte law makes them DORMANT in other layouts'
+// bytes (a toggle that changes nothing writes nothing).
+
+Deno.test("catalog[feed]: the layouts are variants — grid, masonry, carousel", () => {
+  const c = citizen("feed")!;
+  assertEquals([...c.variants], ["grid", "masonry", "carousel"]);
+  for (const v of c.variants) {
+    const html = c.render({ ...c.defaults(), reels: ["instagram/x/reels/A.mp4", "instagram/x/reels/B.mp4"] }, v);
+    assertMatch(html, /data-component="feed"/);
+    assertMatch(html, /container-type\s*:\s*inline-size/);
+    assert(html.includes("instagram/x/reels/A.mp4"), `${v}: the reels render`);
+  }
+  let threw = "";
+  try { c.render(c.defaults(), "slideshow-of-doom"); } catch (e) { threw = String(e); }
+  assert(threw.includes("slideshow-of-doom"), "an unknown layout fails loudly by name");
+});
+
+Deno.test("catalog[feed]: masonry flows the reels through CSS columns; carousel is a scroll-snap strip", () => {
+  const c = citizen("feed")!;
+  const masonry = c.render({ ...c.defaults(), reels: ["instagram/x/reels/A.mp4"], columns: 2 }, "masonry");
+  assertMatch(masonry, /column-count:\s*var\(--nn-feed-cols\)/, "masonry consumes the shared column variable");
+  assertMatch(masonry, /break-inside:\s*avoid/, "a reel never splits across columns");
+  const carousel = c.render({ ...c.defaults(), reels: ["instagram/x/reels/A.mp4"] }, "carousel");
+  assertMatch(carousel, /scroll-snap-type:\s*x mandatory/, "the strip snaps");
+  assertMatch(carousel, /overflow-x:\s*auto/, "the strip scrolls without script — the meaning survives");
+});
+
+Deno.test("catalog[feed]: the playback toggles are carousel-only enums, dormant in other layouts' bytes", () => {
+  const c = citizen("feed")!;
+  const play = c.propSpecs.find((p) => p.name === "autoplay")!;
+  const arrows = c.propSpecs.find((p) => p.name === "arrows")!;
+  for (const p of [play, arrows]) {
+    assertEquals(p.type, "enum");
+    assertEquals([...(p.options ?? [])], ["off", "on"]);
+    assertEquals(p.whenVariant, "carousel", `${p.name} must declare the variant it applies to`);
+  }
+  // the dormancy law: a toggle that changes nothing writes nothing
+  const plain = c.render(c.defaults(), "grid");
+  const noisy = c.render({ ...c.defaults(), autoplay: "on", arrows: "on" }, "grid");
+  assertEquals(noisy, plain, "grid bytes ignore the carousel toggles entirely");
+  const mason = c.render(c.defaults(), "masonry");
+  assertEquals(c.render({ ...c.defaults(), autoplay: "on", arrows: "on" }, "masonry"), mason);
+});
+
+Deno.test("catalog[feed]: the carousel honors the toggles — arrows ride the strip, autoplay is wired", () => {
+  const c = citizen("feed")!;
+  const html = c.render({ ...c.defaults(), autoplay: "on", arrows: "on" }, "carousel");
+  assertMatch(html, /class="car car-play"/, "the autoplay marker rides the strip's wrapper");
+  assertMatch(html, /car-arrow car-prev/, "the prev arrow is a real button");
+  assertMatch(html, /car-arrow car-next/, "the next arrow is a real button");
+  assertMatch(html, /<script>/, "the enhancement script rides the bytes — the strip still works without it");
+  // toggles off: no arrows, no autoplay marker, no script
+  const off = c.render(c.defaults(), "carousel");
+  assert(!off.includes("car-arrow"), "no arrows when the toggle is off");
+  assert(!off.includes("car-play"), "no autoplay marker when the toggle is off");
+  assert(!off.includes("<script>"), "no script when nothing needs it");
+});
+
+Deno.test("catalog[feed]: the carousel round trip is byte-identical with the toggles on", () => {
+  const c = citizen("feed")!;
+  const props = { ...c.defaults(), reels: ["instagram/x/reels/A.mp4", "instagram/x/reels/B.mp4"], autoplay: "on", arrows: "on", columns: 2 };
+  const html = c.render(props, "carousel");
+  const back = c.extract(html);
+  assertEquals(back.autoplay, "on");
+  assertEquals(back.arrows, "on");
+  assertEquals(c.render(back, "carousel"), html);
+});
+
+Deno.test("catalog[feed]: extract recovers the column count — the layout's own variable", () => {
+  const c = citizen("feed")!;
+  for (const v of c.variants) {
+    const html = c.render({ ...c.defaults(), columns: 3 }, v);
+    assertEquals(c.extract(html).columns, 3, `${v}: columns must survive the round trip`);
+    assertEquals(c.render(c.extract(html), v), html);
+  }
+});
+
+Deno.test("catalog[feed]: the reel labels anchor on the video tag — an arrow's aria-label is not a reel label", () => {
+  const c = citizen("feed")!;
+  const html = c.render({ ...c.defaults(), reels: ["instagram/x/reels/A.mp4"], autoplay: "on", arrows: "on" }, "carousel");
+  const back = c.extract(html);
+  assertEquals(back.reelLabels, ["Reel 1"], "the arrow buttons' aria-labels must not leak into reelLabels");
+  assertEquals(c.render(back, "carousel"), html);
 });
 
 // ---------- PKG-024: the teaching-data layer — every spec teaches ----------
@@ -454,10 +544,11 @@ Deno.test("PKG-025 (b): the list-shape law — a list spec's item shape matches 
 });
 
 // (c) the media law — every media spec carries a non-empty accept list.
-// VACUOUS TODAY: zero media specs exist across the manifest; this battery
-// is the guard for the first one that lands (it will be checked, not
-// grandfathered). The control proves the law is armed.
-Deno.test("PKG-025 (c): the media law holds (vacuously — zero media specs today), armed for the first that lands", () => {
+// The image citizen's src landed as the FIRST media spec (issue #4): the
+// vacuity note is retired — the law now checks the real manifest for real,
+// and the battery guards against a second media spec arriving without its
+// accept list.
+Deno.test("PKG-025 (c): the media law holds — every media spec carries an accept list (the image.src is the first)", () => {
   const broken: PropSpec[] = [
     { name: "reel", tier: "recommended", type: "media", label: "R" },
     { name: "reel2", tier: "recommended", type: "media", label: "R", accept: [] },
@@ -465,7 +556,7 @@ Deno.test("PKG-025 (c): the media law holds (vacuously — zero media specs toda
   // the red, witnessed: the law must reject media without accept
   const rejected = broken.flatMap(mediaViolations);
   assertEquals(rejected.length, 2, `the law must fail both broken specimens — got: ${JSON.stringify(rejected)}`);
-  // the green, vacuous: no media spec exists, so nothing may violate
+  // the green: the real manifest — every media spec carries a non-empty accept
   let mediaCount = 0;
   for (const e of citizenManifest()) {
     for (const s of walkSpecs(e.propSpecs)) {
@@ -474,7 +565,71 @@ Deno.test("PKG-025 (c): the media law holds (vacuously — zero media specs toda
       if (s.type === "media") mediaCount++;
     }
   }
-  assertEquals(mediaCount, 0, "a media spec landed — the law now checks it for real; update this battery's vacuity note");
+  assert(mediaCount >= 1, "the image citizen's src media spec is missing — the first media spec must land with it");
+});
+
+// ---------- the Image citizen (issue #4) — its own laws, red-first ----------
+// A site builder that cannot place a single picture is not a site builder.
+// The image citizen's laws: the honesty law (alt REQUIRED at entry), the
+// shape grammar (free | arch | circle — the arch carries the premium
+// grammar), the site-relative src law (the offline statute bites external
+// srcs), and the media-typed prop contract (the Kiln's door).
+
+Deno.test("catalog[image]: the picture renders as a figure with the shape grammar", () => {
+  const c = citizen("image")!;
+  const html = c.render(c.defaults(), c.variants[0]);
+  assertMatch(html, /<figure class="pic shape-arch/, "the default shape is the arch — the premium grammar leads");
+  assertMatch(html, /999px 999px/, "the arch mask must be the full-round top");
+  assert(html.includes('data-component="image"'));
+  const circle = c.render({ ...c.defaults(), shape: "circle" }, c.variants[0]);
+  assertMatch(circle, /shape-circle/);
+  assertMatch(circle, /border-radius:\s*50%/, "the circle mask is a coin");
+  const free = c.render({ ...c.defaults(), shape: "free" }, c.variants[0]);
+  assertMatch(free, /shape-free/);
+});
+
+Deno.test("catalog[image]: the honesty law — alt is REQUIRED at entry, and the name never leaves the bytes", () => {
+  const c = citizen("image")!;
+  const alt = c.propSpecs.find((p) => p.name === "alt")!;
+  assertEquals(alt.required, true, "the alt spec must carry required — the inspector refuses an unnamed picture");
+  assert((c.defaults().alt as string).trim().length > 0, "the default alt must already speak");
+  // the empty-src placeholder still carries the name (aria-label): the
+  // picture's name survives even before the picture arrives
+  const empty = c.extract(c.render(c.defaults(), c.variants[0]));
+  assert(String(empty.alt).trim().length > 0, "the placeholder's aria-label keeps alt in the bytes");
+  // a real picture carries alt on the img
+  const placed = c.extract(c.render({ ...c.defaults(), src: "assets/studio/room.jpg", alt: "The morning room" }, c.variants[0]));
+  assertEquals(placed.alt, "The morning room");
+});
+
+Deno.test("catalog[image]: a real src renders the img lazy, and extract reads it back byte-identically", () => {
+  const c = citizen("image")!;
+  const props = { ...c.defaults(), src: "assets/studio/room.jpg", alt: "The morning room", shape: "free" };
+  const html = c.render(props, c.variants[0]);
+  assertMatch(html, /<img src="assets\/studio\/room\.jpg" alt="The morning room" loading="lazy">/);
+  const back = c.extract(html);
+  assertEquals(c.render(back, c.variants[0]), html);
+});
+
+Deno.test("catalog[image]: the focal point rides object-position and survives the round trip", () => {
+  const c = citizen("image")!;
+  const props = { ...c.defaults(), src: "assets/studio/face.jpg", alt: "A face", focal: "50% 30%" };
+  const html = c.render(props, c.variants[0]);
+  assertMatch(html, /style="object-position: 50% 30%"/);
+  assertEquals(c.extract(html).focal, "50% 30%");
+  assertEquals(c.render(c.extract(html), c.variants[0]), html);
+  // no focal → no style attribute, and the round trip stays silent about it
+  const bare = c.render({ ...c.defaults(), src: "assets/studio/a.png", alt: "A" }, c.variants[0]);
+  assert(!bare.includes("object-position"));
+  assertEquals(c.render(c.extract(bare), c.variants[0]), bare);
+});
+
+Deno.test("catalog[image]: the site-relative src law — the offline statute bites an external src", async () => {
+  const { validateOffline } = await import("../shared/webnetes/laws.ts");
+  const c = citizen("image")!;
+  const html = c.render({ ...c.defaults(), src: "https://cdn.example.com/room.jpg", alt: "A room" }, c.variants[0]);
+  const v = validateOffline(html);
+  assert(v.some((x) => x.law === "offline"), "an https src must trip the offline law — pictures live on the site");
 });
 
 // (d) description uniqueness per citizen — PKG-024's copy was original, so

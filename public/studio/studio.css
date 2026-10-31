@@ -286,3 +286,40 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 43px - 28px - 4
   margin-top: 8px;
 }
 #right button.palette-reset:hover { color: var(--ink); border-color: var(--line-2); }
+
+/* ---- MEERA kiln (issues #4-#7) — append-only below this line ---- */
+/* the entry law's marker: a required prop names itself in red beside its label */
+.prop label .req { color: var(--red); font-size: 10px; letter-spacing: .04em; margin-left: 4px; }
+/* the media control (issue #5): path input + preview chip + the Manage media door */
+.media-ctl { display: flex; align-items: center; gap: 6px; position: relative; }
+.media-ctl .media-path { flex: 1; min-width: 0; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font: inherit; font-size: 12px; }
+.media-ctl .media-path:focus { outline: none; border-color: var(--accent); }
+.media-ctl .media-thumb { width: 26px; height: 26px; object-fit: cover; border-radius: 5px; border: 1px solid var(--line-2); flex: none; background: var(--panel-2); }
+.media-ctl .media-manage { flex: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 11.5px; color: var(--soft); }
+.media-ctl .media-manage:hover { color: var(--ink); border-color: var(--accent); }
+/* the Kiln panel — the PKG-017 popover dressing, wider for the grid */
+.kiln-pop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; background: var(--panel); border: 1px solid var(--line-2); border-radius: 8px; padding: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.4); }
+.kiln-tabs { display: flex; align-items: center; gap: 2px; margin-bottom: 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.kiln-tabs .kiln-tab { font-size: 11.5px; color: var(--soft); padding: 3px 8px; border-radius: 5px; }
+.kiln-tabs .kiln-tab.on { color: var(--ink); background: var(--panel-2); }
+.kiln-tabs .kiln-close { margin-inline-start: auto; color: var(--faint); font-size: 12px; padding: 2px 6px; }
+.kiln-tabs .kiln-close:hover { color: var(--ink); }
+.kiln-upload { display: flex; margin-bottom: 8px; }
+.kiln-upbtn { flex: 1; text-align: center; border: 1px dashed var(--line-2); border-radius: 6px; padding: 6px 0; color: var(--soft); font-size: 12px; }
+.kiln-upbtn:hover { color: var(--ink); border-color: var(--accent); }
+.kiln-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 240px; overflow: auto; }
+.kiln-tile { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel-2); }
+.kiln-tile:hover { border-color: var(--accent); }
+.kiln-tile img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+.kiln-tile .kiln-name { font-size: 9.5px; color: var(--soft); padding: 0 5px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kiln-empty { grid-column: 1 / -1; color: var(--faint); font-size: 11.5px; line-height: 1.5; padding: 8px 2px; }
+.kiln-err { color: var(--red); font-size: 11px; margin-bottom: 6px; }
+/* the Instagram tab (issue #6): profile head + the harvest grid */
+.kiln-ig-head { display: flex; align-items: center; gap: 8px; padding: 2px 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.kiln-ig-head img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-2); }
+.kiln-ig-head .kiln-ig-id { display: flex; flex-direction: column; min-width: 0; }
+.kiln-ig-head strong { font-size: 12px; font-weight: 600; }
+.kiln-ig-head .kiln-ig-id span { font-size: 10.5px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kiln-tile.is-reel { opacity: .45; cursor: not-allowed; }
+.kiln-tile.is-reel img::after { content: ""; }
+.kiln-reel-glyph { flex: 1; display: flex; align-items: center; justify-content: center; aspect-ratio: 1/1; color: var(--faint); font-size: 18px; background: var(--bg); }

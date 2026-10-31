@@ -38,6 +38,14 @@ export interface PropSpec {
   item?: PropSpec;
   /** the media kinds a media prop accepts (e.g. "image/*", ".mp4") */
   accept?: readonly string[];
+  /** the entry law: a prop the Mirror refuses to leave empty (the honesty
+   *  law lives at entry — the battery checks it, the inspector marks it) */
+  required?: true;
+  /** the variant whose bytes this prop applies to (e.g. the gallery's
+   *  playback toggles own the carousel) — the Mirror hides the row for
+   *  every other variant, and the render side keeps the other variants'
+   *  bytes byte-identical without it (the dormancy law) */
+  whenVariant?: string;
   /** the ground law this prop touches, when it does (a real statute id — the compiler checks it) */
   law?: LawId;
   /** the teaching copy the inspector shows under the field — what this changes
