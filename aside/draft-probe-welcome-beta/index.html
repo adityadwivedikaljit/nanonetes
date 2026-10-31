@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-domain="beauty" data-layout="single">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probe Welcome Beta (draft)</title>
+<meta name="theme-color" content="#faf6f1">
+<style>
+@layer nn-page {
+  :root {
+    color-scheme: light;
+    --paper:#faf6f1;--ink:#2b2420;--soft:#6f6259;--accent:#9c5a4c;--accent-soft:rgba(156,90,76,.14);--line:rgba(43,36,32,.16);--card:#fffdf9
+    --body: Georgia, "Iowan Old Style", serif;
+    --display: Georgia, "Iowan Old Style", serif;
+    --label: system-ui, "Segoe UI", sans-serif;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --paper:#191412;--ink:#ede4da;--soft:#a89a8e;--accent:#d29486;--accent-soft:rgba(210,148,134,.13);--line:rgba(237,228,218,.18);--card:#221b18
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; --paper:#191412;--ink:#ede4da;--soft:#a89a8e;--accent:#d29486;--accent-soft:rgba(210,148,134,.13);--line:rgba(237,228,218,.18);--card:#221b18 }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17.5px/1.72 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .nn-page { --nn-pad: 20px; max-width: 1160px; margin: 0 auto; padding: 0 var(--nn-pad); }
+  .nn-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .nn-slot { min-width: 0; }
+  @media (max-width: 768px) {
+    .nn-shell { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* the host chrome: the FULL premium dressing the family grammar assumes */
+  @layer nn-chrome {
+    body { font-family: var(--body, Georgia, serif); font-size: 17.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    header.site {
+      display: flex; align-items: baseline; gap: 14px; width: 100%;
+      padding: 18px 0 14px; border-bottom: 1px solid var(--line);
+    }
+    header.site .brand { text-decoration: none; font-family: var(--display, Georgia, serif); font-size: 1.05rem; }
+    header.site .brand strong { font-weight: 650; color: var(--ink); }
+    header.site .small.mono {
+      font-family: var(--label, system-ui, sans-serif); font-size: 11px;
+      color: var(--soft); letter-spacing: .1em;
+    }
+    header.site .site-nav { margin-inline-start: auto; display: flex; gap: 4px; }
+    header.site .site-nav a {
+      text-decoration: none; font-family: var(--label, system-ui, sans-serif);
+      font-size: .72rem; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--soft); padding: 6px 9px; transition: color .2s;
+    }
+    header.site .site-nav a:hover { color: var(--accent); }
+    section.hero {
+      display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(32px, 5.5vw, 64px);
+      align-items: center; padding: clamp(56px, 10vh, 104px) 0 clamp(44px, 7vh, 72px);
+      background:
+        radial-gradient(ellipse 80% 60% at 85% 10%, var(--accent-soft, rgba(0,0,0,.05)) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, var(--accent-soft, rgba(0,0,0,.04)) 0%, transparent 55%);
+    }
+    section.hero > :first-child { grid-column: 1; }
+    section.hero .kicker {
+      font-family: var(--label, system-ui, sans-serif); font-size: .72rem;
+      letter-spacing: .28em; text-transform: uppercase; color: var(--accent);
+      margin: 0 0 16px;
+    }
+    section.hero h1 {
+      font-family: var(--display, Georgia, serif); font-weight: 400;
+      font-size: clamp(2.3rem, 5.6vw, 3.5rem); line-height: 1.12;
+      letter-spacing: -.01em; margin: 0 0 14px; color: var(--ink);
+    }
+    section.hero .lede {
+      font-family: var(--display, Georgia, serif); font-style: italic;
+      font-size: clamp(1.12rem, 2vw, 1.35rem); margin: 0 0 10px; color: var(--ink);
+    }
+    section.hero .facts.mono {
+      font-family: var(--label, system-ui, sans-serif); font-size: .72rem;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0;
+    }
+    section.hero .hero-art { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    section.hero .hero-art svg { position: absolute; }
+    section.hero .hero-text { position: relative; z-index: 1; }
+    section.hero { position: relative; overflow: hidden; }
+    section.hero .actions { display: flex; gap: 12px; margin-top: 22px; }
+    section.hero .actions a {
+      display: inline-block; padding: 12px 28px; border-radius: 100px;
+      background: var(--accent); color: var(--paper); border: 1px solid var(--accent);
+      font-family: var(--label, system-ui, sans-serif); font-size: .85rem;
+      text-decoration: none; transition: transform .25s, box-shadow .25s;
+    }
+    section.hero .actions a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px var(--accent);
+    }
+    @media (max-width: 480px) { section.hero { grid-template-columns: 1fr; } }
+  }
+  @media (max-width:480px){.nn-page{--nn-pad:18px}}
+@media (max-width:768px){.nn-page{--nn-pad:16px}}
+@media (max-width:1024px){.nn-page{--nn-pad:14px}}
+@media (max-width:1280px){.nn-page{--nn-pad:12px}}
+@media (max-width:1536px){.nn-page{--nn-pad:10px}}
+}
+</style>
+</head>
+<body>
+<div class="nn-page">
+<!--nn-slot:header-->
+<header class="nn-slot" data-slot="header">
+<!--nn-section:navbar:site:id="navbar-1"-->
+<style>
+[data-component="navbar"]{border-bottom:1px solid var(--line,rgba(0,0,0,.15));padding:14px 20px;display:flex;align-items:baseline;gap:14px}
+[data-component="navbar"] .brand{text-decoration:none;font-family:var(--display,Georgia,serif);font-size:1.05rem}
+[data-component="navbar"] .brand strong{font-weight:650}
+[data-component="navbar"] nav{margin-inline-start:auto;display:flex;gap:10px}
+[data-component="navbar"] nav a{text-decoration:none;font-family:var(--label,system-ui,sans-serif);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft,rgba(0,0,0,.6))}
+[data-component="navbar"] nav a:hover{color:var(--accent,currentColor)}
+</style><style>[data-component="navbar"]{container-type:inline-size;display:block}</style>
+<div data-component="navbar">
+<header class="site">
+  <a class="brand" href="#top"><span class="brand-mark">AK</span>
+    <span><strong>Anushka&#x27;s Kitchen</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">LUXURY CAKES</small></span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="#story">Story</a>
+  </nav>
+</header>
+</div>
+<!--/nn-section-->
+</header>
+<!--/nn-slot:header-->
+<!--nn-slot:main-->
+<main class="nn-slot" data-slot="main">
+<!--nn-section:hero:atelier:id="hero-1"-->
+<style>[data-component="hero"]{container-type:inline-size;display:block}</style>
+<div data-component="hero">
+<section class="hero atelier">
+      <div class="hero-art"><svg viewBox="0 0 400 500" style="right:4%;top:12%;width:min(38%,340px);opacity:.9" aria-hidden="true"><path d="M200 40 C 90 40 40 140 40 250 L 40 460 L 360 460 L 360 250 C 360 140 310 40 200 40 Z" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".55"/><path d="M200 80 C 120 80 80 160 80 255 L 80 460" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".35"/><circle cx="200" cy="190" r="52" fill="var(--accent)" opacity=".12"/><circle cx="200" cy="190" r="26" fill="var(--accent)" opacity=".2"/></svg></div>
+      <style>section.hero.atelier{display:flex;flex-direction:column;gap:30px;max-width:760px}</style>
+    <p class="kicker">THE MAKING</p>
+    <h1>Rooms that hold lives.</h1>
+    <p class="lede">Measured, made, handed over.</p>
+    <div class="facts mono">
+      <span>SINCE 2012</span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#contact">Begin with a plan</a>
+    </div>
+  </section>
+</div>
+<!--/nn-section-->
+<!--nn-section:proof:rows:id="proof-1"-->
+<style>
+@layer nn-proof {
+  .nn-proof {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-proof {
+.nn-proof {
+  & .proof-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line, rgba(0,0,0,.12));
+    margin: 0;
+    & strong { font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1; min-width: 3.2ch; }
+    & span { font-family: var(--label, system-ui, sans-serif); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); }
+  }
+  /* a real :has: hover any row and the chapter marker takes the accent */
+  &:has(.proof-row:hover) .band-title::after { background: var(--accent, currentColor); flex-basis: 72px; }
+  @media (max-width: 480px) { & .proof-row { gap: 10px; } }
+}
+}
+</style>
+<section class="nn-proof" data-component="proof">
+  <h2 class="band-title">The practice</h2>
+    <p class="proof-row"><strong>8,145</strong><span>people follow the work</span></p>
+    <p class="proof-row"><strong>73</strong><span>reels published</span></p>
+</section>
+<!--/nn-section-->
+<!--nn-section:story:chapters:id="story-1"-->
+<style>
+@layer nn-story {
+  .nn-story {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-story {
+.nn-story {
+  & .band-title {
+    &::after { content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15)) }
+    /* a real :has: a chapter heading directly after the title tightens the gap */
+    &:has(+ h3) { margin-block-end: 12px; }
+  }
+  & h3 { font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); margin: 26px 0 8px; }
+  & h3:first-of-type { margin-top: 0; }
+  & p { margin: 0 0 14px; line-height: 1.72; }
+}
+}
+</style>
+<section class="nn-story" data-component="story">
+  <h2 class="band-title">How we work</h2>
+    <h3>The making</h3>
+    <p>A measured survey first.</p>
+    <p>Nothing is bought before the plan is agreed on paper.</p>
+</section>
+<!--/nn-section-->
+<!--nn-section:ledger:ledger:id="ledger-1"-->
+<style>
+@layer nn-ledger {
+  .nn-ledger {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-ledger {
+.nn-ledger {
+  margin: 22px 0 0;
+  display: grid;
+  & dt { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent, inherit); padding-top: 16px; transition: color .2s; }
+  & dd { margin: 6px 0 0; }
+  /* a real :has: hovering an entry returns its name to full ink */
+  &:has(dd:hover) dt { color: var(--ink, currentColor); }
+  .nn-ledger dd{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding-bottom:16px}
+}
+}
+</style>
+<section class="nn-ledger" data-component="ledger">
+  <h2 class="band-title">What we take on</h2>
+    <dl class="ledger nn-ledger">
+      <dt>Full homes</dt>
+      <dd>Concept to handover, one accountable team.</dd>
+    </dl>
+</section>
+<!--/nn-section-->
+<!--nn-section:feed:grid:id="feed-1"-->
+<style>
+@layer nn-feed {
+  .nn-feed {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-feed {
+.nn-feed {
+  & .reel-grid {
+    --nn-feed-cols: 2;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(var(--nn-feed-cols), 1fr);
+    @container (max-width: 559px) { & { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { & { gap: 12px; } }
+  }
+  & .reel { margin: 0; }
+  & video { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; border-radius: 4px; border: 1px solid var(--line, rgba(0,0,0,.12)); background: var(--card, transparent); }
+  & .reel-quote { margin: 22px 0 0; & blockquote { margin: 0 0 6px; font-style: italic; } & figcaption { font-family: var(--label, system-ui, sans-serif); font-size: 11.5px; letter-spacing: .12em; color: var(--soft, rgba(0,0,0,.55)); } }
+}
+}
+</style>
+<section class="nn-feed" data-component="feed">
+  <h2 class="band-title">From the feed</h2>
+  <div class="reel-grid">
+
+  </div>
+      <figure class="reel-quote">
+        <blockquote><p>A caption worth reading, from the real feed.</p></blockquote>
+        <figcaption>&#9825; 12 &middot; Jul 2026</figcaption>
+      </figure>
+</section>
+<!--/nn-section-->
+<!--nn-section:contact:form:id="contact-1"-->
+<style>
+@layer nn-contact {
+  .nn-contact {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-contact {
+.nn-contact {
+  & .book-form {
+    display: grid;
+    gap: 16px;
+    max-width: 520px;
+    margin-top: 24px;
+    & .form-label { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); transition: color .2s; }
+    & .form-field { width: 100%; margin-top: 6px; font: inherit; color: inherit; background: transparent; transition: border-color .25s; }
+    & .form-field {
+      border: none; border-bottom: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 0; padding: 10px 2px;
+    }
+    & .form-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 1px 0 var(--accent, currentColor); }
+    /* a real :has: the label above the focused field takes the accent */
+    & .form-label:has(+ .form-field:focus) { color: var(--accent, currentColor); }
+    & .form-submit { justify-self: start; margin-top: 4px; padding: 12px 28px; font: inherit; font-size: 15px; color: var(--paper, #fff); background: var(--accent, #333); border: 1px solid var(--accent, currentColor); border-radius: 100px; cursor: pointer; }
+  }
+  & .book-alt { color: var(--soft, rgba(0,0,0,.55)); font-size: .95rem; }
+}
+}
+</style>
+<section class="nn-contact" data-component="contact">
+  <h2 class="band-title">Say hello</h2>
+    <p>Write two lines — the reply comes the same day.</p>
+    <form class="book-form" novalidate>
+      <label class="form-label" for="nn-contact-name">Your name</label>
+      <input class="form-field" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>
+      <label class="form-label" for="nn-contact-need">What do you need</label>
+      <input class="form-field" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>
+      <output class="form-error" id="nn-contact-error" role="alert"></output>
+      <button class="form-submit" type="submit">Say hello</button>
+    </form>
+    <p class="book-alt">Prefer to write directly? <a href="https://wa.me/919876543210">WhatsApp us</a>.</p>
+</section>
+<!--/nn-section-->
+</main>
+<!--/nn-slot:main-->
+<!--nn-slot:footer-->
+<div class="nn-slot" data-slot="footer">
+<!--nn-section:footer:closing:id="footer-1"-->
+<style>
+.nn-footer{container-type:inline-size;display:block;border-top:1px solid var(--line,rgba(0,0,0,.15));padding:34px 20px 52px;color:var(--soft,rgba(0,0,0,.55));font-size:13.5px}
+.nn-footer p{margin:0 0 8px}
+.nn-footer a{color:inherit}
+</style>
+<footer class="nn-footer" data-component="footer">
+  <p class="foot-mark">The Studio · The City</p>
+  <p class="foot-links">WhatsApp <a class="foot-tel" href="https://wa.me/919876543210">+91 98765 43210</a> &middot; <a class="foot-ig" href="https://www.instagram.com/thestudio/">@thestudio</a></p>
+</footer>
+<!--/nn-section-->
+</div>
+<!--/nn-slot:footer-->
+</div>
+</body>
+</html>
