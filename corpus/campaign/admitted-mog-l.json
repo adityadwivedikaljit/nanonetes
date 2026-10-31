@@ -1,28 +1,41 @@
 [
  {
-  "instrument": "face-identity",
+  "instrument": "repetition-priming",
   "target": "mog-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Masked, invisible face primes repeating the same face reduce fMRI activity in occipital face-responsive cortex: the paper reports repetition suppression in fusiform and occipital regions (FFA and OFA) from briefly flashed identical primes, and subliminal face processing restricted to face-responsive occipital/temporal regions.",
+  "observedEffect": "Duration adaptation: a gray-circle adaptor repeated at fixed duration attenuated BOLD in left MOG to adaptor-similar test stimuli (whole-brain cluster MOG L, MNI -42,-80,24; left-MOG condition effect p=0.030), alongside a behavioral negative aftereffect on judged duration.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1093/cercor/bhn048"
+   "doi": "10.1523/JNEUROSCI.0078-20.2020"
   }
  },
  {
-  "instrument": "stroop",
+  "instrument": "facial-emotion",
   "target": "mog-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Picture-word interference (Stroop-type distractor conflict): related distractors that speed naming yield fMRI repetition suppression peaking in left middle occipital gyrus (BA19, -39,-76,+4, Z=4.35); phonological distractors suppress right MOG (36,-78,+12, Z=6.39); the paper frames this suppression as priming-like.",
+  "observedEffect": "Backwards masking (17 ms face + 170 ms mask): the awareness-by-diagnosis interaction localized to three middle occipital clusters (R BA18, L BA17/18, L BA19); healthy volunteers showed greater occipital activation for aware than for masked, non-aware emotional faces - masking suppresses the occipital face response.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1002/brb3.31"
+   "doi": "10.1016/j.dcn.2013.09.007"
+  }
+ },
+ {
+  "instrument": "finger-sequence-learning",
+  "target": "mog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Practice-driven attenuation: in the 2x6 finger button-press sequence task (motor>follow), the left MOG BA18/19 cluster (28 voxels, -28,-77,17, T=5.35) fell to 16 voxels, T=4.11 by the late learning stage as the same visual sequence cues were practiced repeatedly; right MOG dropped to zero.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1016/j.neuroimage.2006.04.205"
   }
  }
 ]

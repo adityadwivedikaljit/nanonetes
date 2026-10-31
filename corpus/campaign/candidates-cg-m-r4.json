@@ -1,0 +1,22 @@
+[
+  {
+    "instrument": "taskswitching",
+    "target": "cg-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-switching fMRI in healthy postmenopausal women: the control > task-switching comparison showed relative deactivation of a large anterior medial frontal-cortex region consistent with the default-mode network — task-induced suppression of this midline zone — while switching itself engaged anterior cingulate BA24.",
+    "evidence": { "kind": "on-disk", "doi": "10.1038/srep44917" }
+  },
+  {
+    "instrument": "visual-search",
+    "target": "cg-m",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Demanding conjunction visual search deactivated subgenual rostral ACC (together with posterior cingulate) relative to pop-out search in healthy adults; the authors note deactivation of these midline areas under demanding cognition is a common finding (Gusnard & Raichle).",
+    "evidence": { "kind": "on-disk", "doi": "10.1093/cercor/bhl068" }
+  }
+]

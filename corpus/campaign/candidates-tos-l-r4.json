@@ -1,0 +1,22 @@
+[
+ {
+  "instrument": "oddball",
+  "target": "tos-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Visual oddball fMRI with one repeatedly presented rare scene picture: healthy controls' novelty response in left middle/inferior occipital gyrus (novel>standard, -36,-72,-16) vanished for the repeated rare picture (only ADHD children kept activating left middle occipital gyrus), i.e. stimulus repetition suppressed the occipital novelty response.",
+  "evidence": {"kind": "on-disk", "doi": "10.1002/hbm.22755"}
+ },
+ {
+  "instrument": "arithmetic",
+  "target": "tos-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Serial-7 subtraction fMRI (calculation single-task, young and old adults): whole-brain analysis showed left superior and bilateral middle occipital gyri deactivated below baseline during calculation, and the dual-task deactivation pattern was similar - arithmetic load suppresses lateral occipital response.",
+  "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0189025"}
+ }
+]

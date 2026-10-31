@@ -1,1 +1,41 @@
-[]
+[
+ {
+  "instrument": "grip-force-tracking",
+  "target": "pog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "During visually guided grip-force matching (5%/10% MVC targets), social-evaluative observation decreased right pSTS connectivity with a left postcentral gyrus BA3/4 cluster (MNI -41,-24,48, Z=4.87; observed < unobserved PPI), attenuating left S1 coupling while force was tracked.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/srep19305"
+  }
+ },
+ {
+  "instrument": "tactile-detection",
+  "target": "pog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Concurrent paintbrush touch to index plus middle finger evoked less left S1 activity (Area 2 peak MNI -54,-26,39, t=7.47) than the summed single-digit responses - a suppressive interaction (receptive-field shrinkage) during double-digit tactile detection.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s00429-012-0489-z"
+  }
+ },
+ {
+  "instrument": "bimanual-coordination",
+  "target": "pog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "During bimanual visuomotor coordination practice, left S1 activity fell from training day 1 to day 3 under a blocked schedule (young adults L S1 Z=6.27; older adults L S1 likewise; Blocked>random clusters included L S1), a repetition-driven attenuation of S1 response.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1523/jneurosci.2640-17.2018"
+  }
+ }
+]

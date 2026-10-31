@@ -2,79 +2,27 @@
  {
   "instrument": "oddball",
   "target": "tos-l",
-  "role": "stimulator",
+  "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Visual oddball fMRI (four stimulus classes: frequent standard, unique novels, repeated rare, motor target): novelty-related BOLD overlapped inferior and middle occipital gyrus in both ADHD and comparison boys (Table 2) - this occipital neighborhood is evoked by visual deviants and targets.",
+  "observedEffect": "Visual oddball fMRI with one repeatedly presented rare scene picture: healthy controls' novelty response in left middle/inferior occipital gyrus (novel>standard, -36,-72,-16) vanished for the repeated rare picture (only ADHD children kept activating left middle occipital gyrus), i.e. stimulus repetition suppressed the occipital novelty response.",
   "evidence": {
    "kind": "on-disk",
    "doi": "10.1002/hbm.22755"
   }
  },
  {
-  "instrument": "choice-rt",
-  "target": "tos-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "fMRI race-model study of free action selection (chosen vs cue-specified trials): bilateral middle occipital gyrus (z 3.48 / 3.34) appears in the table of regions whose activity correlated with the model's accumulating decision units (Table 2).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1016/j.neuroimage.2010.02.045"
-  }
- },
- {
-  "instrument": "oddball",
-  "target": "tos-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "The same oddball design dissociates item novelty, contextual rareness and task relevance: novelty-related responses overlapped inferior/middle occipital gyrus in both groups, while only healthy controls habituated to the repeated rare picture - occipital BOLD indexes deviance detection, not mere rarity.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1002/hbm.22755"
-  }
- },
- {
-  "instrument": "reward-prediction",
+  "instrument": "arithmetic",
   "target": "tos-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Monetary incentive delay task with complex scene cues repeated three times: stimulus repetition drove pronounced repetition suppression in ventral visual stream areas (PPA), and the whole-brain reward-anticipation table lists left superior occipital gyrus BA19 - repeated reward-predicting cues suppress occipital response.",
+  "observedEffect": "Serial-7 subtraction fMRI (calculation single-task, young and old adults): whole-brain analysis showed left superior and bilateral middle occipital gyri deactivated below baseline during calculation, and the dual-task deactivation pattern was similar - arithmetic load suppresses lateral occipital response.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.3389/fnhum.2011.00144"
-  }
- },
- {
-  "instrument": "face-identity",
-  "target": "tos-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Event-related fMRI adaptation to face/house/chair exemplars repeated after 3-7 intervening stimuli: exemplar-specific suppression (first vs repeated presentation) overlapped category-selective lateral occipital/fusiform sites, with left transverse occipital sulcus among the study's object-selective activations (objects vs scrambled).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1093/cercor/bhn210"
-  }
- },
- {
-  "instrument": "mental-rotation",
-  "target": "tos-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "One-back fMRI-adaptation experiment on scene and object pathways: scene-selective transverse occipital sulcus showed strong sensitivity to mirror reversals, i.e. its repetition suppression is broken by a spatial transformation of the viewed scene rather than by pixel change alone.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1523/jneurosci.1935-11.2011"
+   "doi": "10.1371/journal.pone.0189025"
   }
  }
 ]

@@ -1,0 +1,28 @@
+[
+  {
+    "instrument": "repetition-priming",
+    "target": "ifgop-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Content-independent fMR adaptation in left IFG pars opercularis (MNI -52, 8, 10, Table 2): linear BOLD decrement as the same grammatical operation — noun/verb morphological transformation — was repeated across trials.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.3389/fpsyg.2012.00026"
+    }
+  },
+  {
+    "instrument": "semantic-decision",
+    "target": "ifgop-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Repetition suppression across repeating blocks in left IFG (authors' BA44/45 ROI; cluster -48, 16, 4) during auditory semantic categorization of repeated spoken words; RS abolished when the words' intonation changed on each repetition.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1371/journal.pone.0082042"
+    }
+  }
+]

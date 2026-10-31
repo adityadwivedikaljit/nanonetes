@@ -1,42 +1,15 @@
 [
-  {
-    "instrument": "repetition-priming",
-    "target": "ba6-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "fMRI repetition-suppression design (Ortigue et al. 2009, EEG/fMRI): fMRI activity to repeated action intentions is suppressed (reported in inferior frontal, aIPS, right STS nodes), and the region's own study list holds one peak of this study in ba6-l.",
-    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0006962"}
-  },
-  {
-    "instrument": "finger-sequence-learning",
-    "target": "ba6-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "The region's study list holds three peaks of 'FMRI adaptation during performance of learned arbitrary visuomotor conditional associations' (2009) — repeated execution of learned motor mappings adapts this dorsal premotor cortex; profile term 'execution' (0.006).",
-    "evidence": {"kind": "profile", "term": "execution"}
-  },
-  {
-    "instrument": "simple-rt",
-    "target": "ba6-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "The region's study list holds one peak of 'Short-term adaptation to a simple motor task: a physiological process preserved in multiple sclerosis' (2009) — a simple repeated motor response short-term-adapts this premotor/SMA cortex; profile term 'task' (0.011).",
-    "evidence": {"kind": "profile", "term": "task"}
-  },
-  {
-    "instrument": "tactile-adaptation",
-    "target": "ba6-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "The region's study list holds one peak of 'Somatosensory-motor adaptation of orofacial actions in posterior parietal and ventral premotor cortices' (2012) — somatosensory adaptation engages this ventral premotor territory; profile term 'movements' (0.012).",
-    "evidence": {"kind": "profile", "term": "movements"}
+ {
+  "instrument": "picture-naming",
+  "target": "ba6-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Repetition suppression of the speaking response: in overt picture description fMRI, repeating the described situation (reference) or the semantic structure (sense) each produced BOLD repetition suppression in left precentral gyrus and left SMA (both BA 6) - fMRI adaptation of left BA6 to repeated utterance content, carried by the battery's picture-naming repeated picture-driven production trials.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fpsyg.2011.00384"
   }
+ }
 ]

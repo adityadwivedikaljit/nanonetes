@@ -1,28 +1,15 @@
 [
  {
-  "instrument": "face-identity",
+  "instrument": "oddball",
   "target": "ec-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Repetition suppression: the ATL face-patch network \u2014 whose ventromedial left patch corresponds to entorhinal cortex (famous-face peak -26,-6,-29) \u2014 shows decreased response to stimulus repetition; 'strong repetition suppression' to familiar faces is reported across these patches.",
+  "observedEffect": "7T laminar fMRI of incidental scene encoding: the novelty contrast (novel images vs repetitions of one prefamiliarized scene) activated superficial entorhinal cortex, and no HC/EC cluster appeared for the inverse familiarity contrast \u2014 repetition attenuates the EC response.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.3389/fnhum.2013.00017"
-  }
- },
- {
-  "instrument": "pain-induction",
-  "target": "ec-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Visual food stimuli attenuate central nociceptive processing: parahippocampal activation at P2 latency \u2014 described in-paper as part of the entorhinal cortex/emotion network \u2014 is weaker while participants view food photographs during pain.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1152/jn.00504.2014"
+   "doi": "10.1038/ncomms6547"
   }
  }
 ]

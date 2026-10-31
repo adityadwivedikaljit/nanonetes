@@ -1,28 +1,41 @@
 [
   {
-    "instrument": "emotional-stroop",
+    "instrument": "face-identity",
     "target": "amg-l",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Attentional load suppresses the amygdala's response to threat: a six-letter identification task superimposed on spider/threat pictures yielded a main effect of load at the LEFT amygdala (MNI -25,-8,-12) \u2014 decreased activation under high vs low load regardless of picture category or anxiety group. The battery's attention-to-emotional-content instrument carries this load manipulation.",
+    "observedEffect": "Repeating one facial identity at constant emotion attenuates the amygdala response: in the factorial identity-by-emotion design, the left amygdala peak (-15, 0, -15) is largest when constant emotion appears across varying identities and smallest when the same identity repeats.",
     "evidence": {
       "kind": "on-disk",
-      "doi": "10.1186/2045-5380-1-12"
+      "doi": "10.1186/1471-2202-5-45"
     }
   },
   {
-    "instrument": "facial-emotion",
+    "instrument": "oddball",
     "target": "amg-l",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Backward pattern masking suppresses the amygdala's fear response: BOLD signal decreased to pattern-masked fearful vs happy eye whites while face-masked controls increased \u2014 the paper concludes pattern-masked fear reliably produces amygdala BOLD decreases. The mask-interaction subregion is right-amygdalar; the right-homolog caveat rides this left row.",
+    "observedEffect": "Stimulus repetition suppresses the amygdala novelty response: snakes and flowers evoked more anatomical amygdala-ROI activity when novel than when repeated (F(1,17)=9.155, p=0.008), and the whole-brain novelty-effect peaks include left amygdala.",
     "evidence": {
       "kind": "on-disk",
-      "doi": "10.1093/scan/nsw110"
+      "doi": "10.1371/journal.pone.0063220"
+    }
+  },
+  {
+    "instrument": "pain-induction",
+    "target": "amg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Painful knee stimulation activated left amygdala (-20, -6, -18) in osteoarthritis patients before treatment; after two weeks of lidocaine-patch treatment, significant left amygdala activity was no longer observed - peripheral blockade attenuated evoked pain-related amygdala activity.",
+    "evidence": {
+      "kind": "on-disk",
+      "doi": "10.1186/1744-8069-4-47"
     }
   }
 ]

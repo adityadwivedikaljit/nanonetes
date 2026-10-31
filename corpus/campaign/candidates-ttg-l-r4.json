@@ -1,0 +1,12 @@
+[
+  {
+    "instrument": "oddball",
+    "target": "ttg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Passive syllable oddball (800 standards vs 100+100 deviants per session): MMNm source activity in left transverse temporal cortex (-45, -22, 7) was significantly lower for the repeatedly presented standard than for the deviants (post-hoc D2>S, FDR) — the oddball's standard repetition carries the stimulus-specific-adaptation attenuation of the left auditory-cortex response.",
+    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2014.00743"}
+  }
+]

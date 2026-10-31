@@ -1,28 +1,22 @@
 [
   {
-    "instrument": "nback",
+    "instrument": "taskswitching",
     "target": "cg-m",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Task-induced deactivation: in graded-load working-memory fMRI (a 1-back variant), the control/default-mode contrast activated left anterior cingulate (BA 32, -3,43,1, t=3.62) during no-task conditions relative to task, while dorsal cingulate BA 32 rose linearly with load.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1002/brb3.128"
-    }
+    "observedEffect": "Task-switching fMRI in healthy postmenopausal women: the control > task-switching comparison showed relative deactivation of a large anterior medial frontal-cortex region consistent with the default-mode network — task-induced suppression of this midline zone — while switching itself engaged anterior cingulate BA24.",
+    "evidence": { "kind": "on-disk", "doi": "10.1038/srep44917" }
   },
   {
-    "instrument": "pain-induction",
+    "instrument": "visual-search",
     "target": "cg-m",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Analgesic suppression: optimal-intensity electroacupuncture during acute noxious heat pain significantly deactivated left dorsal anterior cingulate cortex (BA 32, -10,28,17, t=-4.20), suppressing the region's heat-pain activation rather than adding to it.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1186/1744-8069-7-45"
-    }
+    "observedEffect": "Demanding conjunction visual search deactivated subgenual rostral ACC (together with posterior cingulate) relative to pop-out search in healthy adults; the authors note deactivation of these midline areas under demanding cognition is a common finding (Gusnard & Raichle).",
+    "evidence": { "kind": "on-disk", "doi": "10.1093/cercor/bhl068" }
   }
 ]

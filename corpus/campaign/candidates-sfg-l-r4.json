@@ -1,0 +1,42 @@
+[
+ {
+  "instrument": "flanker",
+  "target": "sfg-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "In healthy controls on the Attention Network Test, the flanker-conflict contrast (incongruent>congruent) activated left medial superior frontal gyrus (BA 32; MNI -8,36,44; Z=2.65, p=0.004) in the executive-control analysis.",
+  "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0054035"}
+ },
+ {
+  "instrument": "stroop",
+  "target": "sfg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "During a self-paced Stroop task, congruent blocks deactivated left dorsal medial frontal cortex (BA 8; -18,24,50; T=10.19, k=8966); a superior frontal cortex ROI showed deactivation across rest/congruent/incongruent contrasts (F(3,147)=9.5, p<0.001).",
+  "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0022964"}
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "sfg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Emotional face matching (Hariri paradigm) deactivated left superior frontal cortex (BA 8; -20,25,44; T=11.30, k=4304 vs rest), with demand-specific deactivation at -18,26,44 (T=7.74) for face matching minus shape matching blocks.",
+  "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0022964"}
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "sfg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Needle somatosensory stimulation at acupuncture point ST36 and two non-acupoint control points deactivated left superior frontal gyrus at all three sites (BA 9: -8,56,25, T=-15.54; BA 8: -25,28,49, T=-12.64), alongside insula/S2 activation.",
+  "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2015.00074"}
+ }
+]

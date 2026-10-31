@@ -1,41 +1,15 @@
 [
  {
-  "instrument": "repetition-priming",
+  "instrument": "sound-localization",
   "target": "pte-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Repetition suppression: the same spoken words repeated across three listening blocks cut BOLD response in primary auditory cortex (BA41) and temporal areas (BA21/22) bilaterally alongside behavioral priming; changing intonation on each repetition abolished the suppression.",
+  "observedEffect": "fMR-adaptation during passive listening to lateralized complex tones: left planum temporale adapts to repetition from one spatial location (peak -60,-26,4); release from adaptation on location change, and spatial tuning not invariant to spectral content.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0082042"
-  }
- },
- {
-  "instrument": "word-listening",
-  "target": "pte-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Passive and active listening to repeated word sets drove repetition suppression of BOLD in BA41 and BA21/22 bilaterally - canonical auditory adaptation, with RS abolished when every repetition carried a new pitch contour.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0082042"
-  }
- },
- {
-  "instrument": "semantic-decision",
-  "target": "pte-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Associative semantic priming: related vs unrelated word pairs yielded neural suppression in bilateral superior temporal gyri during semantic categorization, independent of linguistic task - priming-based response reduction in this region's STG substrate.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1002/brb3.133"
+   "doi": "10.3389/fnhum.2014.00524/abstract"
   }
  }
 ]

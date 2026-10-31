@@ -1,106 +1,41 @@
 [
  {
-  "instrument": "reward-punishment",
+  "instrument": "reward-prediction",
   "target": "icg-m",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Risky-gamble fMRI: posterior cingulate reactions to monetary losses correlated with increased attention to probabilities, alongside gain processing - reward-vs-punishment outcomes engaging this posteromedial zone (eNeuro 2016 gain/loss study).",
+  "observedEffect": "Risky-gamble fMRI, Table 3 contrast 'RP > 0' (parametric reward prediction, anticipation phase): 671-voxel cluster, t=6.07, FWE p<0.001, peak MNI (3,-52,20) \u2014 precuneus-labeled but falls at isthmus coordinates, ~2 mm from the region center.",
   "evidence": {
    "kind": "on-disk",
    "doi": "10.1523/eneuro.0189-16.2016"
   }
  },
  {
-  "instrument": "facial-emotion",
+  "instrument": "simon",
   "target": "icg-m",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "The region's own decoded profile carries social (0.0073): affective-social stimulus processing is task-evoking for this posteromedial DMN zone, and facial-emotion is the battery's social-affective probe.",
-  "evidence": {
-   "kind": "profile",
-   "term": "social"
-  }
- },
- {
-  "instrument": "stopsignal",
-  "target": "icg-m",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Stop-signal fMRI: warning-phase activity in posterior cingulate predicted stop accuracy in healthy adults - the region's preparedness response indexed cancellation of an initiated response (PLOS ONE 2015 SST study).",
+  "observedEffect": "Simon-task fMRI, Table 4 (rule cues vs position cues): 663-voxel cluster labeled posterior cingulate BA23 peaking at (7,-57,18), t=4.76 (Talairach) \u2014 sits at isthmus coordinates around the splenium waist.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0130992"
+   "doi": "10.3389/fpsyg.2013.00047"
   }
  },
  {
-  "instrument": "stroop",
+  "instrument": "igt",
   "target": "icg-m",
-  "role": "inhibitor",
+  "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Task-induced deactivation: demanding incongruent-conflict performance canonically suppresses posteromedial default-mode cortex; this region's profile ranks dmn first (0.0152), so stroop is a paradigm that suppresses it.",
+  "observedEffect": "Risky-decision fMRI, Table 5 before risky responses, females > males contrast: cingulate BA31 subcluster, t=3.5, at (-6,-50,28) with posterior cingulate BA23/30 sub-peak at (-4,-50,22) \u2014 task-engaged isthmus-coordinate medial parietal cortex.",
   "evidence": {
-   "kind": "profile",
-   "term": "dmn"
-  }
- },
- {
-  "instrument": "flanker",
-  "target": "icg-m",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Task-induced deactivation: flanking-distractor conflict load canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), making this region a member the flanker paradigm suppresses.",
-  "evidence": {
-   "kind": "profile",
-   "term": "dmn"
-  }
- },
- {
-  "instrument": "simon",
-  "target": "icg-m",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Task-induced deactivation: spatial-compatibility conflict performance canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), so the simon paradigm suppresses this member.",
-  "evidence": {
-   "kind": "profile",
-   "term": "dmn"
-  }
- },
- {
-  "instrument": "gonogo",
-  "target": "icg-m",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Task-induced deactivation: sustained prepotent-response inhibition canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), so gonogo suppresses this member.",
-  "evidence": {
-   "kind": "profile",
-   "term": "dmn"
-  }
- },
- {
-  "instrument": "nback",
-  "target": "icg-m",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Task-induced deactivation: working-memory maintenance and manipulation load canonically suppresses posteromedial default-mode cortex; profile carries dmn (0.0152, rank 1), so nback suppresses this member.",
-  "evidence": {
-   "kind": "profile",
-   "term": "dmn"
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0132322"
   }
  }
 ]

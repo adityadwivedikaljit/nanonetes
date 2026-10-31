@@ -1,0 +1,12 @@
+[
+  {
+    "instrument": "reward-prediction",
+    "target": "mfg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Double-blind ketamine (NMDA blockade) vs placebo during probabilistic instrumental contingency learning with monetary gains and losses significantly reduced the confidence-modulated BOLD response in bilateral lateral prefrontal cortex; the placebo-vs-ketamine contrast includes a left middle frontal peak (-42,16,42).",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/mp.2015.73"}
+  }
+]

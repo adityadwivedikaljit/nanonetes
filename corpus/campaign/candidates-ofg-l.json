@@ -1,15 +1,42 @@
 [
- {
-  "instrument": "flanker",
-  "target": "ofg-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Modified ANT flanker fMRI (incongruent flanking arrows): the left IFG/OFC (MNI -28, 30, -16; p=.01, k=146) appears among task-related deactivations during the difficult conflict task; concurrent thermal pain attenuated the deactivation (pain = more activity than no pain in this ROI).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1016/j.nicl.2015.01.003"
+  {
+    "instrument": "reward-punishment",
+    "target": "ofg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional-intensity judgment of pictures: negative vs neutral valence deactivated left orbitofrontal gyrus (peak -26,38,-18, Z=3.36) in low-persistence subjects relative to high-persistence, left OFC activity lower during aversive-valence processing.",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0112999"}
+  },
+  {
+    "instrument": "nback",
+    "target": "ofg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Verbal short-term memory probe-recognition (2/4/6-letter lists): left OFC deactivated load-dependently during early maintenance (F(2,42)=40.40, p<.0001) and sat below baseline across all conditions during late maintenance.",
+    "evidence": {"kind": "on-disk", "doi": "10.1093/cercor/bhr174"}
+  },
+  {
+    "instrument": "igt",
+    "target": "ofg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Balloon Analogue Risk Task in adolescents: risky choices made after punishment feedback (explosion) decreased activation in left lateral OFC (BA 11) and subgenual ACC, whereas OFC rose after positive feedback.",
+    "evidence": {"kind": "on-disk", "doi": "10.1016/j.neuroimage.2016.12.041"}
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "ofg-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Monetary Incentive Delay in cannabis users: loss anticipation attenuated left frontal-pole/orbitofrontal response versus gain (peak -18,40,-16, Z=3.83; left orbitofrontal gyrus -8,40,-16, Z=3.16; NEUTRAL>LOSS also reached threshold).",
+    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0061470"}
   }
- }
 ]

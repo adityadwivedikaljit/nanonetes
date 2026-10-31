@@ -1,80 +1,54 @@
 [
  {
-  "instrument": "stopsignal",
+  "instrument": "flanker",
   "target": "sfg-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Healthy adolescent controls withholding a response ahead of the stop signal (prospective inhibition) recruited left superior frontal gyrus (x=-19, y=64, z=19; Z=12.99, P<0.0001); ADHD adolescents instead deactivated left SFG BA8 (Z=-4.41) on the same task.",
+  "observedEffect": "In healthy controls on the Attention Network Test, the flanker-conflict contrast (incongruent>congruent) activated left medial superior frontal gyrus (BA 32; MNI -8,36,44; Z=2.65, p=0.004) in the executive-control analysis.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1002/brb3.244"
+   "doi": "10.1371/journal.pone.0054035"
   }
  },
  {
-  "instrument": "reward-punishment",
-  "target": "sfg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "During fMRI with appetitive, aversive and neutral sights and tastes, superior frontal gyrus was listed first among the highest discriminative regions for appetitive x neutral, aversive x neutral and appetitive x aversive, with left SFG entries at (-4,53,21) and (-2,53,-9) in the classifier tables.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0165295"
-  }
- },
- {
-  "instrument": "emotional-stroop",
-  "target": "sfg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Profile ground: decoded terms 'negative' (w=0.0066, rank 8) and 'positive' (w=0.0054, rank 12) tie sfg-l's held evidence to valenced content; the emotional-stroop delivers exactly this content class - negative/positive distractors biasing attention.",
-  "evidence": {
-   "kind": "profile",
-   "term": "negative"
-  }
- },
- {
-  "instrument": "nback",
-  "target": "sfg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Profile ground: 'memory' is the 4th decoded term (w=0.0073) of sfg-l's held evidence; the n-back is the battery's working-memory maintenance/manipulation instrument, the process class the region's own decoded profile associates with it.",
-  "evidence": {
-   "kind": "profile",
-   "term": "memory"
-  }
- },
- {
-  "instrument": "stopsignal",
+  "instrument": "stroop",
   "target": "sfg-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "ICA/fALFF of the stop-signal task (76 subjects): left superior frontal cortex showed greater low-frequency activity at rest than during task residual (x=-15, 26, 52, t=8.62; RESIDUAL>RESTING: none) - effort-related task deactivation of this DMN region.",
+  "observedEffect": "During a self-paced Stroop task, congruent blocks deactivated left dorsal medial frontal cortex (BA 8; -18,24,50; T=10.19, k=8966); a superior frontal cortex ROI showed deactivation across rest/congruent/incongruent contrasts (F(3,147)=9.5, p<0.001).",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.3389/fpsyg.2012.00172"
+   "doi": "10.1371/journal.pone.0022964"
   }
  },
  {
-  "instrument": "nback",
+  "instrument": "facial-emotion",
   "target": "sfg-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Profile ground: 'default' (w=0.0083, rank 3) and 'dmn' (w=0.0063, rank 10) decode sfg-l as default-mode tissue; DMN members canonically deactivate below rest under demanding n-back effort (task-induced deactivation).",
+  "observedEffect": "Emotional face matching (Hariri paradigm) deactivated left superior frontal cortex (BA 8; -20,25,44; T=11.30, k=4304 vs rest), with demand-specific deactivation at -18,26,44 (T=7.74) for face matching minus shape matching blocks.",
   "evidence": {
-   "kind": "profile",
-   "term": "default"
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0022964"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "sfg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Needle somatosensory stimulation at acupuncture point ST36 and two non-acupoint control points deactivated left superior frontal gyrus at all three sites (BA 9: -8,56,25, T=-15.54; BA 8: -25,28,49, T=-12.64), alongside insula/S2 activation.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2015.00074"
   }
  }
 ]

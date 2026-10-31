@@ -1,28 +1,28 @@
 [
   {
-    "instrument": "facial-emotion",
+    "instrument": "nback",
     "target": "amg-r",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Within-block habituation trend to maximal fearful expressions in the right amygdala ROI (18,0,-18), consistent with the well-described amygdala habituation to repeated stimuli that the changing-identity design of this factorial fMRI study was built to bypass.",
+    "observedEffect": "Task-induced deactivation under working-memory load: in a 0-/2-back n-back battery, 2-back minus 0-back BOLD deactivation (FDR P<0.01) included a right amygdala cluster in healthy controls at (24,-4,-19), k=49, T=5.63, with a right-lateral cluster (36,0,-24) in fibromyalgia patients.",
     "evidence": {
       "kind": "on-disk",
-      "doi": "10.1186/1471-2202-5-45"
+      "doi": "10.1371/journal.pone.0037808"
     }
   },
   {
-    "instrument": "flanker",
+    "instrument": "oddball",
     "target": "amg-r",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Explicit right-amygdala ROI peak (27,-10,-11): main effect of perceptual load, F(1,31)=55.54, P<0.05 corrected - decreased amygdala activation to threat and neutral pictures under high vs low load in a concurrent letter-identification task.",
+    "observedEffect": "Repetition attenuation of the amygdala novelty response: novel images evoked more amygdala activity than repeated images (F(1,17)=9.155, P=0.008, bilateral anatomical ROI), and whole-brain novel>repeated clusters included right amygdala/substantia innominata (829 voxels) alongside left amygdala (349 voxels).",
     "evidence": {
       "kind": "on-disk",
-      "doi": "10.1186/2045-5380-1-12"
+      "doi": "10.1371/journal.pone.0063220"
     }
   }
 ]

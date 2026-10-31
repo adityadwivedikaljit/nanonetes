@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "row": {
+   "instrument": "word-listening",
+   "target": "ba22-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Repeated spoken words across passive and active listening blocks drove repetition suppression of BOLD in BA41 and BA21/22 bilaterally (left STG-MTG RS in monotone and fixed-pitch conditions), abolished when intonation changed on each repetition.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1371/journal.pone.0082042"
+   }
+  },
+  "reasons": [
+   "pair-key already in the matrix or duplicated in this batch"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "picture-naming",
+   "target": "ba22-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "In fMRI picture naming, items facilitated days earlier by an auditory repetition task showed a repetition-suppression effect in left superior temporal gyrus (peak MNI -63,-27,9; Z=4.20) relative to short-term facilitated items - RS in this region's phonological substrate.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1186/1471-2202-13-21"
+   }
+  },
+  "reasons": [
+   "pair-key already in the matrix or duplicated in this batch"
+  ]
+ },
+ {
+  "row": {
+   "instrument": "semantic-decision",
+   "target": "ba22-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "fMRI associative semantic priming on concrete nouns (related vs unrelated) produced neural suppression in bilateral superior temporal gyri, independently of whether the task was semantic categorization or silent meaning reflection - adaptation of this region's semantic response.",
+   "evidence": {
+    "kind": "on-disk",
+    "doi": "10.1002/brb3.133"
+   }
+  },
+  "reasons": [
+   "pair-key already in the matrix or duplicated in this batch"
+  ]
+ }
+]
