@@ -226,7 +226,6 @@ window.Studio = window.Studio || {};
     const st = S.state;
     if (!st.journal.length) {
       panel.append(S.el("p", { style: "color:var(--faint);font-size:11px;margin:4px" }, "The Journal is empty — every edit lands here, undoable."));
-      return;
     }
     // newest first, the current entry highlighted
     for (let i = st.journal.length - 1; i >= 0; i--) {
@@ -239,6 +238,140 @@ window.Studio = window.Studio || {};
       row.addEventListener("click", () => { S.jumpTo(i); panel.style.display = "none"; });
       panel.append(row);
     }
+    // NIA (issue #22): the notarized past rides below the session journal —
+    // two memories in one panel: the undo chain (this session) and git (forever)
+    panel.append(S.renderHistorySection());
+  };
+
+  // ---------- NIA (issue #22): the HISTORY surface ----------
+  // The session journal above is memory; this is the git notarization the
+  // server already keeps (every save is a commit — PKG-004). The History
+  // toggle lists a site's versions newest-first (hash · date · msg), one
+  // click previews the exact bytes, and Restore puts them back — the
+  // reversal notarized as its own moment, never a rewrite. A lying slug or
+  // hash comes back named from the server and is shown named, inline.
+  S.historySlug = () =>
+    (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+
+  S.renderHistorySection = () => {
+    const FAINT = "color:var(--faint);font-size:11px;margin:4px 0";
+    const ERR = "color:var(--accent);font-size:11px;margin:4px 0;word-break:break-word";
+    // the save slug law, mirrored client-side (save.js's own convention): a
+    // doomed request never leaves the browser — the refusal is named inline,
+    // and the server's law stays the backstop
+    const SLUG_LAW = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+    const wrap = S.el("div", { style: "margin-top:8px;border-top:1px solid var(--line);padding-top:6px" });
+    const toggle = S.el("button", {
+      class: "hist-toggle",
+      style: "display:block;width:100%;text-align:left;padding:4px 6px;border-radius:5px;font-size:11.5px;color:var(--soft)",
+    }, "History ▸");
+    const box = S.el("div", { class: "hist-box", style: "display:none;margin-top:4px" });
+    // the preview sub-panel always rides last in the box: a version row's
+    // bytes + the restore button, without ever displacing the list
+    const preview = S.el("div", { class: "hist-preview" });
+    const status = (msg, style) => {
+      box.replaceChildren(S.el("p", { style }, msg), preview);
+      preview.replaceChildren();
+    };
+    // the site's notarized moments, newest first (the server owns the order)
+    const list = async () => {
+      const slug = S.historySlug();
+      if (!slug) { status("type a slug first", FAINT); return; }
+      if (!SLUG_LAW.test(slug)) { status("history refused: illegal slug \"" + slug + "\"", ERR); return; }
+      status("loading history…", FAINT);
+      let r;
+      try {
+        r = await fetch("/api/history/" + encodeURIComponent(slug)).then((x) => x.json());
+      } catch {
+        if (box.isConnected) status("history fetch failed — offline?", ERR);
+        return;
+      }
+      if (!box.isConnected) return; // the panel re-rendered under us — the stale answer is dropped
+      if (!Array.isArray(r)) { status("history refused: " + (r.error ?? "unknown error"), ERR); return; }
+      if (!r.length) { status("No versions yet — save first.", FAINT); return; }
+      box.replaceChildren();
+      for (const v of r) {
+        const row = S.el("button", {
+          class: "hist-row",
+          "data-hash": v.hash,
+          style: "display:block;width:100%;text-align:left;padding:4px 6px;border-radius:5px;font-size:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis",
+        }, v.hash.slice(0, 7) + " · " + String(v.date ?? "").replace("T", " ").slice(0, 16) + " · " + (v.msg || ""));
+        row.addEventListener("click", () => void read(v));
+        box.append(row);
+      }
+      box.append(preview);
+      preview.replaceChildren();
+    };
+    // one version's exact bytes: the preview sub-panel + the restore button
+    const read = async (v) => {
+      const slug = S.historySlug();
+      if (!SLUG_LAW.test(slug)) {
+        preview.replaceChildren(S.el("p", { style: ERR }, "preview refused: illegal slug \"" + slug + "\""));
+        return;
+      }
+      preview.replaceChildren(S.el("p", { style: FAINT }, "loading preview…"));
+      let html;
+      try {
+        html = await fetch("/api/history/" + encodeURIComponent(slug) + "/" + encodeURIComponent(v.hash)).then((x) => x.json());
+      } catch {
+        if (box.isConnected) preview.replaceChildren(S.el("p", { style: ERR }, "preview fetch failed — offline?"));
+        return;
+      }
+      if (!box.isConnected) return;
+      if (typeof html !== "string") {
+        preview.replaceChildren(S.el("p", { style: ERR }, "preview refused: " + (html.error ?? "unknown error")));
+        return;
+      }
+      preview.replaceChildren(
+        S.el("p", { class: "hist-bytes", style: "font-size:11px;color:var(--soft);margin:6px 0 2px" },
+          v.hash.slice(0, 7) + " · " + html.length + " chars"),
+        S.el("pre", {
+          class: "hist-excerpt",
+          style: "font-size:10px;color:var(--faint);white-space:pre-wrap;word-break:break-all;margin:2px 0;max-height:80px;overflow:auto",
+        }, html.slice(0, 200)),
+      );
+      const restore = S.el("button", {
+        class: "hist-restore",
+        style: "display:block;width:100%;margin-top:4px;padding:5px 6px;border-radius:5px;font-size:11.5px;color:var(--accent);text-align:left",
+      }, "Restore this version");
+      restore.addEventListener("click", () => void restoreTo(v.hash));
+      preview.append(restore);
+    };
+    // time travel: old bytes from git, written where save writes, the
+    // reversal its own commit — then the studio reopens on the restored site
+    const restoreTo = async (hash) => {
+      const slug = S.historySlug();
+      if (!SLUG_LAW.test(slug)) {
+        preview.replaceChildren(S.el("p", { style: ERR }, "restore refused: illegal slug \"" + slug + "\""));
+        return;
+      }
+      preview.replaceChildren(S.el("p", { style: FAINT }, "restoring…"));
+      let r;
+      try {
+        r = await fetch("/api/history/" + encodeURIComponent(slug) + "/restore", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ hash }),
+        }).then((x) => x.json());
+      } catch {
+        if (box.isConnected) preview.replaceChildren(S.el("p", { style: ERR }, "restore failed — offline?"));
+        return;
+      }
+      if (!box.isConnected) return;
+      if (r && r.ok) {
+        location.href = location.pathname + "?slug=" + encodeURIComponent(slug);
+        return; // the reload is the feedback
+      }
+      preview.replaceChildren(S.el("p", { style: ERR }, "restore refused: " + (r?.error ?? "unknown error")));
+    };
+    toggle.addEventListener("click", () => {
+      const open = box.style.display === "none";
+      box.style.display = open ? "block" : "none";
+      toggle.textContent = open ? "History ▾" : "History ▸";
+      if (open) void list();
+    });
+    wrap.append(toggle, box);
+    return wrap;
   };
 
   S.jumpTo = (index) => {
