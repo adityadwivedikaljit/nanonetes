@@ -56,17 +56,19 @@ else
 fi
 
 # --- profiled Chrome (:9222) ---
-if curl -s -o /dev/null --max-time 2 http://127.0.0.1:9222/json/version; then
-  echo "chrome :9222 — already up"
-else
-  echo "chrome :9222 — launching profiled, headed…"
-  DISPLAY="${DISPLAY:-:1}" nohup "${NN_BROWSER:-$HOME/dev/workspace/browser/nn-chrome.sh}" > /tmp/nn-gates-chrome.log 2>&1 &
-  SPAWNED_CHROME=1
-  if ! wait_url http://127.0.0.1:9222/json/version 20; then
-    echo "GATE FAIL: Chrome/CDP did not come up — see /tmp/nn-gates-chrome.log"
-    exit 1
-  fi
+# DETERMINISTIC: every deploy meets a FRESH browser. A long-lived instance
+# wedges under the fleet's probe traffic (about:blank still answers while
+# Network.enable times out) and aborts the gates. The restart costs seconds;
+# the failure class is gone. The proven nn-chrome.sh launcher does the work.
+pkill -f "[r]emote-debugging-port=9222" 2>/dev/null || true
+sleep 2
+DISPLAY="${DISPLAY:-:1}" nohup "${NN_BROWSER:-$HOME/dev/workspace/browser/nn-chrome.sh}" > /tmp/nn-gates-chrome.log 2>&1 &
+SPAWNED_CHROME=1
+if ! wait_url http://127.0.0.1:9222/json/version 25; then
+  echo "GATE FAIL: Chrome/CDP did not come up — see /tmp/nn-gates-chrome.log"
+  exit 1
 fi
+echo "chrome :9222 — fresh"
 
 # --- gate 1: section gates (semantics, overflow, contact dormancy, ids) ---
 echo "-- gate: section-gates (every roster site, TS) --"
