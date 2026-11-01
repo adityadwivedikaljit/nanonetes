@@ -428,6 +428,22 @@ window.Studio = window.Studio || {};
   // neighbour in its own slot — remove-then-insert, the same arithmetic the
   // canvas drop uses (compose.js nnReorder), so the composed order is exactly
   // what the line showed. A boundary is a no-op with no journal entry.
+  // ISSUE-9: the absolute reorder — the ONE path every reorder gesture calls
+  // (the canvas drop, the keyboard arrows via moveSection, the layers row
+  // drag). `to` is counted in the source-removed space, the same arithmetic
+  // the canvas drop uses, so every surface shows the same final order. One
+  // journal entry; scheduleCompose is the one writer.
+  S.reorderSection = (id, to) => {
+    const hit = S.findSection(id);
+    if (!hit) return false;
+    if (!Number.isInteger(to) || to < 0 || to > hit.arr.length - 1 || to === hit.index) return false;
+    const [moved] = hit.arr.splice(hit.index, 1);
+    hit.arr.splice(to, 0, moved);
+    S.record("move: " + hit.sec.kind + " (" + id + ") → " + to);
+    S.scheduleCompose();
+    return true;
+  };
+
   S.moveSection = (id, dir) => {
     const hit = S.findSection(id);
     if (!hit) return false;

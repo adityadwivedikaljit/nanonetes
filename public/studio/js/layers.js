@@ -73,12 +73,59 @@
           input.addEventListener("blur", () => settle(false));
         });
         row.append(name);
+        // ISSUE-9: the buttons delegate to the journaled helpers — no raw
+        // splices in the panel, so every reorder/delete journals identically
+        // no matter which surface drove it.
         const up = S.el("button", {}, "↑");
-        up.addEventListener("click", () => { if (i > 0) { sections.splice(i - 1, 0, sections.splice(i, 1)[0] ?? {}); S.renderLayers(); S.scheduleCompose(); } });
+        up.addEventListener("click", () => { S.moveSection(sec.id ?? sec.kind, -1); S.renderLayers(); });
         const down = S.el("button", {}, "↓");
-        down.addEventListener("click", () => { if (i < sections.length - 1) { sections.splice(i + 1, 0, sections.splice(i, 1)[0] ?? {}); S.renderLayers(); S.scheduleCompose(); } });
+        down.addEventListener("click", () => { S.moveSection(sec.id ?? sec.kind, 1); S.renderLayers(); });
         const x = S.el("button", {}, "✕");
-        x.addEventListener("click", () => { sections.splice(i, 1); S.renderLayers(); S.scheduleCompose(); });
+        x.addEventListener("click", () => { S.deleteSection(sec.id ?? sec.kind); S.renderLayers(); });
+        // ISSUE-9: the row drag — mousedown on the name area, a 4px threshold
+        // starts it (a plain click never drags): the row dims, a 2px accent
+        // insertion line sits between rows, and the drop reorders through
+        // S.reorderSection (the one journaled path). Panel-local; the buttons
+        // and the rename input are untouched.
+        row.addEventListener("mousedown", (e) => {
+          if (e.button !== 0 || e.target.closest("button") || row.querySelector("input")) return;
+          e.preventDefault();
+          const startY = e.clientY;
+          const rows = [...g.querySelectorAll(".layer-row")];
+          const mine = rows.indexOf(row);
+          let started = false, line = null;
+          const cleanup = () => {
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+            row.classList.remove("nn-drag-src");
+            if (line) line.remove();
+          };
+          const onMove = (ev) => {
+            if (!started) {
+              if (Math.abs(ev.clientY - startY) < 4) return;
+              started = true;
+              row.classList.add("nn-drag-src");
+              line = S.el("div", { class: "layer-insert" });
+            }
+            const midY = (r) => r.getBoundingClientRect().top + r.height / 2;
+            const others = rows.filter((r) => r !== row);
+            let to = 0, ref = others[0] ?? null;
+            for (const r of others) { if (ev.clientY > midY(r)) to++; }
+            ref = others[to] ?? null;
+            if (ref) g.insertBefore(line, ref);
+            else g.append(line);
+            row.__dropTo = to;
+          };
+          const onUp = () => {
+            const to = row.__dropTo;
+            cleanup();
+            if (!started) return;
+            if (typeof to === "number" && sec.id) S.reorderSection(sec.id, to);
+            S.renderLayers();
+          };
+          document.addEventListener("mousemove", onMove);
+          document.addEventListener("mouseup", onUp);
+        });
         row.append(up, down, x);
         g.append(row);
       });

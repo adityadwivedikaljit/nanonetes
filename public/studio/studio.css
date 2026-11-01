@@ -375,3 +375,7 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 4
 /* RHEA inplace — the status strip's in-place-edit hint (compose.js posts the
    session open/close); accent ink like the unsaved mark, quiet enough to ignore. */
 #status-edit-hint { color: var(--accent); margin-right: 12px; letter-spacing: .04em; }
+
+/* ISSUE-9: the layers row drag */
+.layer-insert{height:2px;background:var(--accent,#116dff);margin:1px 0;pointer-events:none}
+.layer-row.nn-drag-src{opacity:.35}
