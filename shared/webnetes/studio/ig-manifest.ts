@@ -17,7 +17,7 @@ export async function walkIgProfiles(root: string): Promise<IgProfileRow[]> {
   let sites: Deno.DirEntry[] = [];
   try { sites = []; for await (const e of Deno.readDir(root)) if (e.isDirectory) sites.push(e); } catch { return rows; }
   for (const site of sites) {
-    let handles: Deno.DirEntry[] = [];
+    const handles: Deno.DirEntry[] = [];
     const igRoot = `${root}/${site.name}/instagram`;
     try { for await (const e of Deno.readDir(igRoot)) if (e.isDirectory) handles.push(e); } catch { continue; }
     for (const h of handles) {
