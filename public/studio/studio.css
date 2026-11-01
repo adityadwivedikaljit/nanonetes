@@ -389,3 +389,14 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 4
 .layer-row.nn-hidden-row .name{opacity:.4;text-decoration:line-through}
 .layer-row .row-eye,.layer-row .row-lock{all:unset;cursor:pointer;font-size:11px;color:var(--soft,#8a8a8a);padding:0 2px}
 .layer-row .row-eye:hover,.layer-row .row-lock:hover{color:var(--accent,#116dff)}
+
+/* ISSUE-7: the gallery card — layout thumbs (three across, choose-by-eye) and
+   the carousel's playback toggles on the card itself */
+.lib-item .gally{margin-top:6px}
+.lib-item .gally .gally-thumbs{grid-template-columns:repeat(3,1fr)}
+.lib-item .gplay{display:flex;gap:6px;margin-top:6px}
+.lib-item .gplay .gtoggle{all:unset;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:10px;color:var(--soft,#8a8a8a);background:var(--panel,#fff);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:7px;padding:4px 6px;cursor:pointer;box-shadow:var(--shadow-1,0 1px 2px rgba(0,0,0,.05));transition:box-shadow .15s,border-color .15s,color .15s}
+.lib-item .gplay .gtoggle:hover{border-color:var(--accent,#116dff)}
+.lib-item .gplay .gtoggle[aria-pressed="true"]{border-color:var(--accent,#116dff);color:var(--accent,#116dff);font-weight:600;box-shadow:0 0 0 2px var(--accent-soft,rgba(17,109,255,.15)),var(--shadow-1,0 1px 2px rgba(0,0,0,.05))}
+.lib-item .gplay .gtoggle .dot{width:6px;height:6px;border-radius:50%;background:var(--line,rgba(0,0,0,.12));transition:background .15s}
+.lib-item .gplay .gtoggle[aria-pressed="true"] .dot{background:var(--accent,#116dff)}

@@ -4,10 +4,13 @@
   const S = window.Studio;
   const { state } = S;
 
-  S.thumbHtml = async (c, variant, theme) => {
+  // ISSUE-7: an optional props override — the gallery's layout thumbs compose
+  // with reel tiles so the layouts show by eye; every other caller (the
+  // inspector's variant cards) keeps composing with the citizen's defaults.
+  S.thumbHtml = async (c, variant, theme, props) => {
     const r = await S.api.compose({
       title: c.name, theme, layout: "single",
-      slots: { main: [{ kind: c.kind, variant, props: c.defaults }] },
+      slots: { main: [{ kind: c.kind, variant, props: props ?? c.defaults }] },
     });
     return (r.html ?? "").replace('<html lang="en"', '<html lang="en" data-theme="light"');
   };
@@ -33,12 +36,12 @@
     }
   }
 
-  function makeThumb(citizen, variant, small) {
+  function makeThumb(citizen, variant, small, props) {
     const wrap = S.el("div", { class: small ? "vthumb" : "thumb" });
     const frame = S.el("iframe", { title: citizen.name + " " + variant });
     wrap.append(frame);
     (async () => {
-      const html = await S.thumbHtml(citizen, variant, state.model.theme ?? "beauty");
+      const html = await S.thumbHtml(citizen, variant, state.model.theme ?? "beauty", props);
       frame.srcdoc = html;
       frame.addEventListener("load", () => S.fitFrame(frame, wrap), { once: true });
     })();
@@ -72,6 +75,78 @@
     renderLibrary();
   };
 
+  // ISSUE-7: the gallery card — the layout choice as THUMBNAILS (WX-017's
+  // choose-by-eye) and the carousel's playback toggles on the same card.
+  // Named layouts, never codenames (the studio doctrine); the thumbs compose
+  // with reel tiles so grid, masonry and carousel LOOK different — the
+  // defaults' empty reels made all three thumbs render identically. Every
+  // write rides the ONE draft/model-update path every editor uses: the layout
+  // rotates through S.pickVariant (the placed sections + the compose), the
+  // playback props write state.working → S.scheduleCompose (recompose +
+  // journal + dirty + autosave — the one writer).
+  const LAYOUT_LABELS = { grid: "Grid", masonry: "Masonry", carousel: "Carousel" };
+  // schematic tiles: the thumbs show the LAYOUT's shape, so they compose with
+  // four reel figures. The paths are empty strings on purpose — a source with
+  // no URL fetches nothing (zero console noise) and renders the framed 4:5
+  // tile box itself, which is the point (Wix's own layout thumbs are miniature
+  // schematics, never real media); the real page keeps the draft's own reels.
+  const THUMB_REELS = ["", "", "", ""];
+
+  // the gallery's draft: the placed INSTANCE's key (PKG-013) when one is
+  // placed — minting the id the state layer itself mints when missing —
+  // else the kind's prototype scratch compose adopts on placement
+  function galleryDraft(c) {
+    const placed = (state.model.slots.main ?? []).find((s) => s.kind === c.kind);
+    if (placed && !placed.id) placed.id = S.nextInstanceId(c.kind);
+    const key = placed?.id ?? S.protoKey(c.kind);
+    if (!state.working[key]) {
+      state.working[key] = JSON.parse(JSON.stringify(placed?.props ?? c.defaults));
+    }
+    return { placed, key, live: state.working[key] };
+  }
+
+  function galleryPicker(c) {
+    const { placed, live } = galleryDraft(c);
+    // the pressed card reads the truth compose uses: the placed section's
+    // variant, else the selection, else the first variant (PKG-020's law)
+    const cur = placed?.variant ?? state.selectedVariant ?? c.variants[0] ?? "grid";
+    const box = S.el("div", { class: "gally" });
+    const thumbs = S.el("div", { class: "vars gally-thumbs" });
+    for (const v of c.variants) {
+      const on = cur === v;
+      const card = S.el("div", { class: "vcard", "aria-pressed": String(on) });
+      card.append(makeThumb(c, v, true, { ...c.defaults, reels: [...THUMB_REELS] }));
+      card.append(S.el("div", { class: "vlabel" }, LAYOUT_LABELS[v] ?? v));
+      card.addEventListener("click", (e) => { e.stopPropagation(); S.pickVariant(c.kind, v); });
+      thumbs.append(card);
+    }
+    box.append(thumbs);
+    // the playback toggles: carousel-only (the whenVariant law, on the card) —
+    // a toggle that changes nothing in the current layout renders nothing
+    if (cur === "carousel") {
+      const row = S.el("div", { class: "gplay" });
+      for (const t of [
+        { name: "autoplay", label: "Autoplay", hint: "Carousel only — the strip drifts a reel at a time until the visitor hovers or focuses it." },
+        { name: "arrows", label: "Arrows", hint: "Carousel only — prev and next arrows ride the strip; wheel and touch always scroll." },
+      ]) {
+        const on = String(live[t.name] ?? "off") === "on";
+        const b = S.el("button", { class: "gtoggle", type: "button", "aria-pressed": String(on), title: t.hint });
+        b.append(S.el("i", { class: "dot" }), S.el("span", {}, t.label));
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const w = state.working[galleryDraft(c).key];
+          w[t.name] = String(w[t.name] ?? "off") === "on" ? "off" : "on";
+          S.scheduleCompose();
+          if (state.selectedKind === c.kind) S.renderInspector(); // the Mirror never lies stale
+          renderLibrary();
+        });
+        row.append(b);
+      }
+      box.append(row);
+    }
+    return box;
+  }
+
   function renderLibrary() {
     const host = S.$("#lib-host");
     host.replaceChildren();
@@ -94,7 +169,10 @@
         const cap = S.el("div", { class: "cap" });
         cap.append(S.el("span", { class: "kind" }, c.name));
         n.append(cap);
-        if (c.variants.length <= 1) {
+        if (c.kind === "feed") {
+          // the gallery's dedicated card: layout thumbs + playback toggles
+          n.insertBefore(galleryPicker(c), cap);
+        } else if (c.variants.length <= 1) {
           const big = makeThumb(c, c.variants[0] ?? "", false);
           n.insertBefore(big, cap);
         } else {
