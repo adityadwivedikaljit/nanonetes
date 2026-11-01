@@ -11,6 +11,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-003 | Instance-bound editing end-to-end (the Loom) | a1ad52c…091e6a8 line | probe-instances |
 | FEATURE-004 | The Image citizen — first media-typed prop | MEERA-5..7.md | MEERA shots |
 | FEATURE-005 | The Kiln — media manager shelf | MEERA-5..7.md | MEERA shots |
+| FEATURE-008 | Eye and lock per row | [FEATURE-008-eye-lock.md](FEATURE-008-eye-lock.md) | in this folder |
 | FEATURE-009 | Layers panel row drag-reorder | [FEATURE-009-layers-row-reorder.md](FEATURE-009-layers-row-reorder.md) | in this folder |
 | FEATURE-010 | Layers per-row context menu | [FEATURE-010-layers-row-menu.md](FEATURE-010-layers-row-menu.md) | in this folder |
 | FEATURE-011 | Hover affordance on sections | [FEATURE-011-hover-outline.md](FEATURE-011-hover-outline.md) | in this folder |

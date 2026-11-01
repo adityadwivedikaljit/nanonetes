@@ -112,6 +112,27 @@
           input.addEventListener("blur", () => settle(false));
         });
         row.append(name);
+        // ISSUE-8: the eye and the lock — the eye flags the instance hidden
+        // (the composer skips hidden instances: the section leaves the
+        // preview and the shipped bytes, the row grays out); the lock flags
+        // it locked (every mutation surface refuses while it keeps
+        // rendering). Both are model flags: journaled, recomposed, saved.
+        const eye = S.el("button", { class: "row-eye", title: "eye — hide/show", "aria-pressed": sec.hidden ? "true" : "false" }, sec.hidden ? "◌" : "◉");
+        eye.addEventListener("click", () => {
+          if (sec.hidden) delete sec.hidden; else sec.hidden = true;
+          S.record((sec.hidden ? "hide: " : "show: ") + sec.kind + " (" + (sec.id ?? "?") + ")");
+          S.renderLayers();
+          S.scheduleCompose();
+        });
+        const lock = S.el("button", { class: "row-lock", title: "lock — refuse edits", "aria-pressed": sec.locked ? "true" : "false" }, sec.locked ? "▣" : "▢");
+        lock.addEventListener("click", () => {
+          if (sec.locked) delete sec.locked; else sec.locked = true;
+          S.record((sec.locked ? "lock: " : "unlock: ") + sec.kind + " (" + (sec.id ?? "?") + ")");
+          S.renderLayers();
+          S.scheduleCompose();
+        });
+        if (sec.hidden) row.classList.add("nn-hidden-row");
+        row.append(eye, lock);
         // ISSUE-9: the buttons delegate to the journaled helpers — no raw
         // splices in the panel, so every reorder/delete journals identically
         // no matter which surface drove it.

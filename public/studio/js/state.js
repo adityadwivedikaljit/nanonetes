@@ -416,6 +416,7 @@ window.Studio = window.Studio || {};
   S.deleteSection = (id) => {
     const hit = S.findSection(id);
     if (!hit) return false;
+    if (hit.sec.locked) return false; // ISSUE-8: locked refuses every mutation
     hit.arr.splice(hit.index, 1);
     delete S.state.working[id];
     S.record("delete: " + hit.sec.kind + " (" + id + ")");
@@ -436,6 +437,7 @@ window.Studio = window.Studio || {};
   S.reorderSection = (id, to) => {
     const hit = S.findSection(id);
     if (!hit) return false;
+    if (hit.sec.locked) return false; // ISSUE-8: locked refuses every mutation
     if (!Number.isInteger(to) || to < 0 || to > hit.arr.length - 1 || to === hit.index) return false;
     const [moved] = hit.arr.splice(hit.index, 1);
     hit.arr.splice(to, 0, moved);

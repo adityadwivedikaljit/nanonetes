@@ -319,3 +319,80 @@ function citizenModel(kind: string): { kind: string; variant: string; props: Rec
   };
   return { kind, ...table[kind]! };
 }
+
+// ---------- ISSUE-8: the eye (hidden) and the lock ----------
+// The eye parks an instance out of the composed bytes while the model keeps
+// it; the lock is pure editor state and never touches the bytes. These are
+// the ENGINE laws — the studio half (payload filter, lock map, rendered-index
+// remap, the row toggles) is gated live by browser/cdp/probe-eye.mjs.
+
+Deno.test("hide: a hidden instance contributes no bytes — the model keeps it", () => {
+  const hero = model.slots.main?.[0];
+  assert(hero, "fixture has a hero");
+  const parked: PageModel = {
+    ...model,
+    slots: {
+      ...model.slots,
+      main: [{ ...hero, hidden: true }, ...(model.slots.main ?? []).slice(1)],
+    },
+  };
+  const html = composePage(parked, L);
+  assert(!html.includes("nn-section:hero"), "the hero's marker must be absent from the bytes");
+  assert(html.includes("nn-section:proof"), "the sections after it still render");
+  assertEquals(parked.slots.main?.length, 3, "the model retains the hidden instance");
+});
+
+Deno.test("hide: hidden instances consume no ordinals — rendered marker ids stay dense", () => {
+  const hero = model.slots.main?.[0];
+  assert(hero, "fixture has a hero");
+  const parked: PageModel = {
+    ...model,
+    slots: { ...model.slots, main: [hero, { ...hero, hidden: true }, { ...hero }] },
+  };
+  const html = composePage(parked, L);
+  const ids = [...html.matchAll(/<!--nn-section:hero:[a-z-]*:id="([^"]+)"/g)].map((m) => m[1]);
+  assertEquals(ids, ["hero-1", "hero-2"], "the two RENDERED heroes are hero-1, hero-2 — the parked one consumed no ordinal");
+});
+
+Deno.test("hide: the page byte law survives a hidden instance", () => {
+  const hero = model.slots.main?.[0];
+  assert(hero, "fixture has a hero");
+  const parked: PageModel = {
+    ...model,
+    slots: {
+      ...model.slots,
+      main: [{ ...hero, hidden: true }, ...(model.slots.main ?? []).slice(1)],
+    },
+  };
+  const html = composePage(parked, L);
+  assertEquals(composePage(extractPage(html, L), L), html);
+});
+
+Deno.test("hide: extract never recovers a hidden instance — it was never in the bytes", () => {
+  const hero = model.slots.main?.[0];
+  assert(hero, "fixture has a hero");
+  const parked: PageModel = {
+    ...model,
+    slots: {
+      ...model.slots,
+      main: [{ ...hero, hidden: true }, ...(model.slots.main ?? []).slice(1)],
+    },
+  };
+  const back = extractPage(composePage(parked, L), L);
+  assertEquals(back.slots.main?.length, 2);
+  for (const sec of back.slots.main ?? []) {
+    assertEquals(sec.hidden, undefined, "extract cannot invent hidden state");
+    assertEquals(sec.locked, undefined, "extract cannot invent lock state");
+  }
+});
+
+Deno.test("lock: a locked instance composes byte-identical — the lock is editor-side", () => {
+  const locked: PageModel = {
+    ...model,
+    slots: {
+      ...model.slots,
+      main: (model.slots.main ?? []).map((s, i) => (i === 0 ? { ...s, locked: true } : s)),
+    },
+  };
+  assertEquals(composePage(locked, L), composePage(model, L));
+});

@@ -51,7 +51,19 @@ function parseSlots(x: unknown): PageModel["slots"] {
       if (sid !== undefined) section["id"] = sid;
       const label = sec["label"] === undefined ? undefined : stringOf(sec["label"], `slots.${id}[${i}].label`, { max: 200 });
       if (label !== undefined) section["label"] = label;
-      return section as { kind: string; variant?: string; props: Record<string, unknown>; id?: string; label?: string };
+      // ISSUE-8: the editor flags ride the boundary like every carried field —
+      // a boolean true only; anything else is a lie the validator refuses
+      const hidden = sec["hidden"];
+      if (hidden !== undefined) {
+        if (hidden !== true) throw new TypeError(`slots.${id}[${i}].hidden: expected true when present`);
+        section["hidden"] = true;
+      }
+      const locked = sec["locked"];
+      if (locked !== undefined) {
+        if (locked !== true) throw new TypeError(`slots.${id}[${i}].locked: expected true when present`);
+        section["locked"] = true;
+      }
+      return section as { kind: string; variant?: string; props: Record<string, unknown>; id?: string; label?: string; hidden?: true; locked?: true };
     });
   }
   return out;

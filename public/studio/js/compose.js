@@ -96,9 +96,13 @@
     "return null}" +
     // PKG-036: hover affordance — one .nn-hover at a time, moved by the
     // pointer, never flickering while it travels inside one section
+    // ISSUE-8: a locked section gives no affordance — hover, drag and
+    // selection all refuse (the parent refuses the mutations again).
+    "function lockedAt(el){var sl=el.closest('[data-slot]')||document.querySelector('[data-slot=main]');" +
+    "var all=[].slice.call(sl.querySelectorAll('[data-component]'));var li=(window.__NN_LOCKED||{})[sl.getAttribute('data-slot')||'main']||[];return li.indexOf(all.indexOf(el))>=0}" +
     "document.addEventListener('mouseover',function(e){var el=comp(e.target);" +
     "if(el!==hoverEl){if(hoverEl)hoverEl.classList.remove('nn-hover');" +
-    "if(el&&!editing)el.classList.add('nn-hover');" +
+    "if(el&&!editing&&!lockedAt(el))el.classList.add('nn-hover');" +
     "hoverEl=el}});" +
     "document.addEventListener('mouseout',function(e){var to=comp(e.relatedTarget);" +
     "if(hoverEl&&to!==hoverEl){hoverEl.classList.remove('nn-hover');hoverEl=null}});" +
@@ -141,6 +145,7 @@
     "function sectionsIn(slot){return [].slice.call(slot.querySelectorAll('[data-component]'))}" +
     "document.addEventListener('mousedown',function(e){" +
     "if(editing||e.button!==0)return;var c=comp(e.target);if(!c)return;" +
+    "if(lockedAt(c))return;" +
     "var slot=c.closest('[data-slot]')||document.querySelector('[data-slot=main]');if(!slot)return;" +
     "var from=sectionsIn(slot).indexOf(c);if(from<0)return;" +
     "drag={from:from,slot:slot,slotName:(slot.getAttribute&&slot.getAttribute('data-slot'))||'main'," +
@@ -225,6 +230,11 @@
           props: { ...defaults, ...(sec.props ?? {}), ...draft },
         };
         if (sec.label) out.label = sec.label; // preserved for the layers wave
+        // ISSUE-8: the editor flags ride the compose — hidden and locked are
+        // MODEL state, and the one writer rebuilds the slots every pass, so
+        // dropping them here would silently unhide/unlock on every edit
+        if (sec.hidden) out.hidden = true;
+        if (sec.locked) out.locked = true;
         return out;
       });
     }
@@ -242,8 +252,18 @@
     const r = await S.api.compose(state.model);
     if (r.html) {
       // the preview copy carries the selection wiring — never the saved bytes
+      // ISSUE-8: the locked map rides the preview copy ONLY (never the saved
+      // bytes) — the child refuses hover, drag and selection on locked
+      // sections by slot index; the parent refuses the mutations again.
+      const lockedMap = {};
+      for (const [slotName, sections] of Object.entries(state.model.slots)) {
+        const idx = [];
+        (sections ?? []).forEach((sec, si) => { if (sec.locked) idx.push(si); });
+        if (idx.length) lockedMap[slotName] = idx;
+      }
       const wired = r.html.replace("</body>",
-        '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");var main=document.querySelector("[data-slot=main]");if(!main||!main.contains(el)){parent.postMessage({nnSelect:null},"*");return;}var all=[].slice.call(main.querySelectorAll("[data-component]"));parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script>'
+        '<script>window.__NN_LOCKED=' + JSON.stringify(lockedMap) + ';</script>'
+        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script>'
         + "<style>" + NN_PREVIEW_STYLE + "</style>"
         + "<script>" + NN_CANVAS_WIRING + "<\/script>"
         + "</body>");
@@ -276,6 +296,7 @@
       // resolves to the section's stable id (assigned here if a placement
       // slipped through uncomposed), and the working entry re-seeds from the
       // placed props so the inspector edits that section and only that one.
+      if (sec.locked) return; // ISSUE-8: a locked section never takes the selection
       const id = sec.id ?? S.nextInstanceId(sec.kind);
       sec.id = id;
       state.selectedKind = sec.kind;
@@ -345,6 +366,7 @@
       const to = e.data.nnReorder.to;
       if (!Array.isArray(arr) || !Number.isInteger(from) || !Number.isInteger(to)) return;
       if (from < 0 || to < 0 || from >= arr.length || to > arr.length - 1 || from === to) return;
+      if (arr[from]?.locked) return; // ISSUE-8: a locked section never moves
       const [moved] = arr.splice(from, 1);
       arr.splice(to, 0, moved);
       S.scheduleCompose(); // recompose + journal + dirty + autosave

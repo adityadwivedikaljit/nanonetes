@@ -25,6 +25,18 @@ export interface SectionInstance {
   /** studio metadata recovered from the v2 marker: `label="…"` (URL-encoded user
    * text) — emitted on compose only when the instance carries a label. */
   readonly label?: string;
+  /** studio draft state (ISSUE-8): true = the instance is parked out of the
+   * composed bytes. composePage renders NOTHING for it — no marker, no html —
+   * while the instance itself stays in the model (the layers row ghosts it and
+   * the drafts survive). The marker ordinals count only RENDERED sections, so
+   * the ids stay dense and the page byte law composePage(extractPage(html)) ===
+   * html holds: a shipped page never contains a hidden instance, so extract can
+   * never recover one. Editor-side only — extractPage never emits it. */
+  hidden?: boolean;
+  /** studio draft state (ISSUE-8): true = the instance refuses selection and
+   * edits in the studio (canvas click, double-click edit, drag, context menu).
+   * Pure editor state — composePage output is byte-identical with it set. */
+  locked?: boolean;
   props: CitizenProps;
 }
 
@@ -76,9 +88,14 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
   // marker v2: nn-section:kind:variant:id="kind-N"[ label="…"] — the id is a
   // deterministic function of the instance's place (kind + 1-based occurrence
   // within this slot); the label rides the marker so it survives the round trip.
+  // ISSUE-8: a hidden instance contributes nothing — skipped BEFORE the ordinal
+  // bump, so the rendered markers stay dense (hero-1 is the first RENDERED
+  // hero) and the byte law survives: extract only ever sees rendered sections,
+  // and recomposing them reproduces the bytes exactly.
   const ordinals = new Map<string, number>();
   return (sections ?? [])
     .map((s) => {
+      if (s.hidden) return null;
       const c = lookup(s.kind);
       const variant = s.variant ?? c.variants[0] ?? "";
       const n = (ordinals.get(s.kind) ?? 0) + 1;
@@ -87,6 +104,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const inner = c.render(s.props, variant);
       return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}-->\n${inner}\n<!--/nn-section-->`;
     })
+    .filter((x): x is string => x !== null)
     .join("\n");
 }
 
