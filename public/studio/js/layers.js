@@ -1,8 +1,47 @@
 // studio/js/layers.js — the slot tree: five groups as drop zones, per-section
-// reorder/remove, and the sidebar auto-upgrade. Includes the canvas drop wire.
+// reorder/remove, per-row context menu, and the sidebar auto-upgrade.
+// Includes the canvas drop wire.
 (() => {
   const S = window.Studio;
   const { state } = S;
+
+  // ISSUE-10: the per-row context menu — one at a time, Escape or a
+  // click-outside dismisses, and every action goes through the journaled
+  // helpers (no drift from the keyboard or the canvas).
+  let closeMenu = null;
+  const openMenu = (e, sec, row) => {
+    if (closeMenu) closeMenu();
+    const menu = S.el("div", { class: "layer-menu", role: "menu" });
+    const item = (label, fn) => {
+      const b = S.el("button", { type: "button" }, label);
+      b.addEventListener("click", () => { closeMenu(); fn(); });
+      menu.append(b);
+    };
+    item("Rename", () => row.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })));
+    item("Duplicate", () => { S.duplicateSection(sec.id ?? sec.kind); S.renderLayers(); });
+    item("Delete", () => { S.deleteSection(sec.id ?? sec.kind); S.renderLayers(); });
+    item("Select", () => {
+      const id = sec.id ?? S.nextInstanceId(sec.kind);
+      sec.id = id;
+      state.selectedKind = sec.kind;
+      state.selectedId = id;
+      state.working[id] = JSON.parse(JSON.stringify(sec.props ?? {}));
+      S.renderInspector();
+    });
+    menu.style.left = Math.min(e.clientX, window.innerWidth - 170) + "px";
+    menu.style.top = Math.min(e.clientY, window.innerHeight - 160) + "px";
+    document.body.append(menu);
+    const onKey = (ev) => { if (ev.key === "Escape") closeMenu(); };
+    const onDown = (ev) => { if (!menu.contains(ev.target)) closeMenu(); };
+    closeMenu = () => {
+      menu.remove();
+      document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("mousedown", onDown, true);
+      closeMenu = null;
+    };
+    document.addEventListener("keydown", onKey, true);
+    document.addEventListener("mousedown", onDown, true);
+  };
 
   S.addToSlot = (slot, kind) => {
     const c = state.citizens.find((x) => x.kind === kind);
@@ -127,6 +166,7 @@
           document.addEventListener("mouseup", onUp);
         });
         row.append(up, down, x);
+        row.addEventListener("contextmenu", (e) => { e.preventDefault(); openMenu(e, sec, row); });
         g.append(row);
       });
       host.append(g);

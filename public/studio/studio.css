@@ -379,3 +379,8 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 4
 /* ISSUE-9: the layers row drag */
 .layer-insert{height:2px;background:var(--accent,#116dff);margin:1px 0;pointer-events:none}
 .layer-row.nn-drag-src{opacity:.35}
+
+/* ISSUE-10: the layers context menu */
+.layer-menu{position:fixed;z-index:9999;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-2,0 4px 14px rgba(0,0,0,.12));padding:4px;display:flex;flex-direction:column;min-width:150px}
+.layer-menu button{all:unset;cursor:pointer;font:inherit;font-size:12.5px;color:#111;padding:7px 10px;border-radius:6px;text-align:left}
+.layer-menu button:hover{background:#f2f6ff;color:var(--accent,#116dff)}

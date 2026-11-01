@@ -12,6 +12,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-004 | The Image citizen — first media-typed prop | MEERA-5..7.md | MEERA shots |
 | FEATURE-005 | The Kiln — media manager shelf | MEERA-5..7.md | MEERA shots |
 | FEATURE-009 | Layers panel row drag-reorder | [FEATURE-009-layers-row-reorder.md](FEATURE-009-layers-row-reorder.md) | in this folder |
+| FEATURE-010 | Layers per-row context menu | [FEATURE-010-layers-row-menu.md](FEATURE-010-layers-row-menu.md) | in this folder |
 | FEATURE-011 | Hover affordance on sections | [FEATURE-011-hover-outline.md](FEATURE-011-hover-outline.md) | in this folder |
 | FEATURE-015 | Canvas drag: ghost, insertion line, drop reorder | [FEATURE-015-drag-ghost.md](FEATURE-015-drag-ghost.md) | in this folder |
 | FEATURE-016 | In-place text editing | [FEATURE-016-inplace-edit.md](FEATURE-016-inplace-edit.md) | in this folder |
