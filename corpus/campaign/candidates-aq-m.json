@@ -6,47 +6,27 @@
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "On-disk 7T fMRI N-back working-memory study (N=87): mild and moderate cognitive demand each elicited a well-defined ventrolateral PAG BOLD response, resolved against the adjacent cerebral aqueduct this region tracks; the decoded profile carries memory (0.0012) and load (0.0010) terms.",
+    "observedEffect": "On-disk 7T fMRI N-back working-memory study (N=87): mild and moderate cognitive demand each elicited a well-defined ventrolateral PAG BOLD response, resolved against the adjacent cerebral aqueduct this region tracks; the decoded profile carries midbrain (0.008) beside emotional and threat terms.",
     "evidence": {"kind": "on-disk", "doi": "10.1523/JNEUROSCI.1757-23.2024"}
   },
   {
-    "instrument": "gonogo",
+    "instrument": "reward-prediction",
     "target": "aq-m",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Decoded profile of this midbrain region carries nogo (0.0010) itself alongside response inhibition (0.0029), inhibition (0.0021) and stop (0.0019) - go/no-go response-inhibition content recurs among the studies whose terms decode the periaqueductal tissue around this aqueduct.",
-    "evidence": {"kind": "profile", "term": "nogo"}
+    "observedEffect": "On-disk passive-conditioning fMRI study (N=36) eliciting reward temporal-difference errors: a main effect of TDE valence for the entire sample showed activations to positive prediction errors (unexpected juice delivery) in the right midbrain flanking this aqueduct; the profile carries reward (0.011), anticipation (0.005), conditioning (0.004).",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/npp.2008.214"}
   },
   {
-    "instrument": "emotional-stroop",
-    "target": "aq-m",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Decoded profile ranks fear third (0.0105) and carries threat (0.0063), aversive (0.0040), emotional (0.0077) and emotion (0.0061) terms - the emotional-distractor content an emotional Stroop manipulates recurs across the studies whose associations decode this region.",
-    "evidence": {"kind": "profile", "term": "fear"}
-  },
-  {
-    "instrument": "reward-punishment",
-    "target": "aq-m",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Profile carries reward second (0.0113) beside aversive (0.0040), unpleasant (0.0032) and valence (0.0027) - both poles of reward-vs-punishment processing recur in the associations decoding this region, whose surrounding PAG anchors the brainstem's aversive/autonomic axis.",
-    "evidence": {"kind": "profile", "term": "reward"}
-  },
-  {
-    "instrument": "simple-rt",
+    "instrument": "reward-prediction",
     "target": "aq-m",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Two hours of speeded divided-attention tasks induced fatigue; fMRI then showed significant Pre>Post BOLD deactivation in the midbrain located near the periaqueductal gray and cuneiform of the reticular activation formation at this aqueduct - task-induced deactivation under sustained arousal demand.",
-    "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0056606"}
+    "observedEffect": "The same conditioning study's valence main effect ran both ways: negative temporal-difference errors (unexpected reward omission) deactivated the right midbrain relative to baseline, with ROI deactivations including midbrain robust in patients - task-induced deactivation of the midbrain tissue surrounding this aqueduct.",
+    "evidence": {"kind": "on-disk", "doi": "10.1038/npp.2008.214"}
   }
 ]

@@ -1,1 +1,41 @@
-[]
+[
+ {
+  "instrument": "repetition-priming",
+  "target": "ba4-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Picture-word interference fMRI reports repetition suppression with right-hemisphere signal-decrease peaks in precentral gyrus BA 4: distractors sharing phonological or semantic feature overlap with the picture name drive lower BOLD than the unrelated distractor (conjunction table peak Right precentral gyrus (4), Z=3.45).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1002/brb3.31"
+  }
+ },
+ {
+  "instrument": "tactile-detection",
+  "target": "ba4-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Stimulation-evoked deactivation: passive needle somatosensory stimulation at ST36 and two control leg points deactivated right precentral gyrus BA 4 for every point (peaks 25,-21,60, T=-15.75; 44,-11,49, T=-11.41; 14,-24,68, T=-11.34) while insula/S2 activated.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fnhum.2015.00074"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "ba4-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Poffenberger simple-RT fMRI (speeded four-finger key press, response hand blocked): the M1 ROI ipsilateral to the responding hand - right M1 during right-hand blocks - consistently yielded a negative BOLD signal (Fig. 6) and was excluded from the latency analysis as suppressed.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s00221-005-0232-6"
+  }
+ }
+]

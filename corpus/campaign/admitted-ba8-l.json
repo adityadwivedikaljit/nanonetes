@@ -2,40 +2,66 @@
  {
   "instrument": "nback",
   "target": "ba8-l",
-  "role": "stimulator",
+  "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "1/2/3-back fMRI in a population cohort: the task main effect defined the working-memory network in bilateral middle frontal gyrus and superior parietal lobule, with per-condition BOLD extracted from middle-frontal-gyrus VOIs and frontoparietal DCM; profile co-holds working memory (0.0080), wm (0.0081), load (0.0052).",
+  "via": "iEEG",
+  "observedEffect": "Simultaneous LFP and unit recordings in macaque FEF and ACC during memory-guided saccades: theta (3-9 Hz) and beta (12-30 Hz) phase synchronization rises during the delay while target locations are held in working memory, and ACC-FEF coherence predicts correct versus error performance.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1093/cercor/bhv181"
+   "doi": "10.1038/ncomms13967"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "ba8-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Single-pulse TMS over left or right FEF during a perceptual choice task perturbed choice performance only when applied during evidence integration, not at later categorization - a causal FEF contribution to decision formation under choice.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/s41598-020-64064-7"
   }
  },
  {
   "instrument": "taskswitching",
   "target": "ba8-l",
-  "role": "stimulator",
+  "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Set-shifting fMRI: the shift>repeat task main effect engaged bilateral middle frontal gyrus (with inferior parietal cortex and precuneus) at baseline session, before any manipulation; profile co-holds switching (0.0030), task (0.0094), difficulty (0.0035).",
+  "via": "behavioral",
+  "observedEffect": "Continuous theta-burst stimulation over right FEF increased saccadic reaction times on switch trials relative to non-switch trials (greater SRT difference versus S1-control cTBS on switch trials), probing FEF's role in the set-shifting cost of interleaved pro- and anti-saccade blocks.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1186/s12868-015-0181-3"
+   "doi": "10.3389/fnhum.2015.00613"
   }
  },
  {
-  "instrument": "reward-prediction",
+  "instrument": "contrast-detection",
   "target": "ba8-l",
   "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Fast event-related rewarded antisaccade: stage-wise activations (cue anticipation, reward feedback, saccade response) included the superior precentral sulcus, putative human FEF, collapsed across incentive; reward-signaling effects localized to ventral striatum, not FEF.",
+  "via": "behavioral",
+  "observedEffect": "Pre-target TMS over right FEF enhanced conscious detection of low-contrast near-threshold visual stimuli in detection and categorization tasks, demonstrating a causal FEF contribution to boosting near-threshold visual detection.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1093/cercor/bhp225"
+   "doi": "10.1371/journal.pone.0036232"
+  }
+ },
+ {
+  "instrument": "repetition-priming",
+  "target": "ba8-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Spatial priming of pop-out: repeating a target's location or feature yields bilateral repetition suppression of BOLD in the frontal eye fields (Yoshida et al. as cited), and TMS over left FEF abolishes the location-repetition latency benefit on stay trials.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1162/jocn.2007.19.7.1140"
   }
  }
 ]
