@@ -49,6 +49,7 @@
     // Phase 4a: bundle web/apps → public/assets/app (gitignored output; deploy.sh builds after gates)
     "build-web": "deno run --allow-read=. --allow-write=public/assets/app --allow-env --allow-sys --allow-run scripts/build-web.ts",
     "studio-engine": "deno run --allow-read=. --allow-write=public/studio/js --allow-env --allow-sys --allow-run scripts/build-studio-engine.ts",
+    "ig-manifest": "deno run --allow-read=. --allow-write=public/studio scripts/studio-ig-manifest.ts",
 
     // regenerate router map + brand roster from roster/sites.json
     "sync": "deno run --allow-read=. --allow-write=roster,public/assets/brand scripts/sync-manifest.ts",

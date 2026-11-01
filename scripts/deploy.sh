@@ -64,6 +64,11 @@ if [ -n "$OVERSIZED" ]; then
   find "$STAGE/public" -type f -size +25M -delete
 fi
 cp -r roster "$STAGE/roster"
+# The studio's boot APIs as deploy-time JSON (the live studio boots from these
+# — /api/citizens, /api/templates answered by the edge router from CDN files).
+deno run --allow-read=. --allow-write="$STAGE/public/assets/studio" scripts/studio-boot-api.ts "$STAGE/public/assets/studio"
+# The Instagram picker's profiles (the harvest baked — same artifact law).
+deno run --allow-read=. --allow-write="$STAGE/public/assets/studio" scripts/studio-ig-manifest.ts "$STAGE/public/studio" || true
 grep -rl "@@V@@" "$STAGE/public" | xargs sed -i "s/@@V@@/$STAMP/g"
 
 $WRANGLER pages deploy "$STAGE/public" --project-name nanonetes --commit-dirty=true

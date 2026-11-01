@@ -147,6 +147,59 @@
     return box;
   }
 
+  // ISSUE-6: the Instagram picker — the 39 captured profiles, baked into
+  // /assets/studio/ig-profiles.json at deploy time (the citizens.json
+  // pattern), so the edge serves them straight from the CDN. Picking a
+  // profile attaches its real reel paths to the SELECTED feed instance, or
+  // places a fresh feed carrying them when nothing is selected — through the
+  // journaled path, so ⌘Z undoes it. This is the catalog surface; the
+  // inspector's Kiln view stays the slug-scoped media manager.
+  let igPromise = null;
+  const igProfiles = () => {
+    if (!igPromise) igPromise = fetch("/studio/ig-profiles.json").then((r) => r.json()).catch(() => []);
+    return igPromise;
+  };
+  function attachReels(profile) {
+    const reels = (profile.reels ?? []).slice(0, 6);
+    const patch = { reels, heading: profile.business };
+    const hit = S.findSection ? S.findSection(state.selectedId) : null;
+    if (hit && hit.sec.kind === "feed") {
+      const id = state.selectedId;
+      state.working[id] = { ...(state.working[id] ?? {}), ...patch };
+      S.record("ig: attached " + profile.handle + " (" + reels.length + " reels) → " + id);
+      S.renderInspector(); // the Mirror keeps step
+    } else {
+      const list = state.model.slots.main ?? (state.model.slots.main = []);
+      const c = state.citizens.find((x) => x.kind === "feed");
+      const sec = { kind: "feed", variant: c?.variants[0] ?? "", props: JSON.parse(JSON.stringify(c?.defaults ?? {})) };
+      sec.id = S.nextInstanceId("feed"); // pre-assign (the IRIS-C5 pattern)
+      list.push(sec);
+      state.working[sec.id] = { ...patch };
+      S.record("ig: placed feed with " + profile.handle + " (" + reels.length + " reels)");
+    }
+    S.scheduleCompose();
+  }
+  function renderIgPicker(host) {
+    const box = S.el("div", { class: "lib-cat" }, "Instagram — captured profiles");
+    const grid = S.el("div", { class: "ig-profiles" });
+    box.append(grid);
+    host.append(box);
+    igProfiles().then((rows) => {
+      if (!rows.length) {
+        grid.append(S.el("div", { class: "layer-empty" }, "the harvest holds no profiles yet"));
+        return;
+      }
+      for (const p of rows) {
+        const card = S.el("button", { class: "ig-profile", type: "button", title: p.business + " — attach " + (p.reels?.length ?? 0) + " reels" });
+        card.append(S.el("span", { class: "ig-handle" }, "@" + p.handle));
+        card.append(S.el("span", { class: "ig-meta" }, p.business + (p.city ? " · " + p.city : "")));
+        card.append(S.el("span", { class: "ig-count" }, (p.followers ?? 0) + " followers" + (p.reels?.length ? " · " + p.reels.length + " reels" : "")));
+        card.addEventListener("click", () => attachReels(p));
+        grid.append(card);
+      }
+    });
+  }
+
   function renderLibrary() {
     const host = S.$("#lib-host");
     host.replaceChildren();
@@ -159,6 +212,7 @@
       if (libCat !== "All" && cat !== libCat) continue;
       (groups[cat] ??= []).push(c);
     }
+    if ((libCat === "All" || libCat === "Media")) renderIgPicker(host);
     for (const cat of tabsFor().slice(1)) {
       const list = groups[cat];
       if (!list) continue;
