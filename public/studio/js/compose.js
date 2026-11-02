@@ -263,7 +263,7 @@
       }
       const wired = r.html.replace("</body>",
         '<script>window.__NN_LOCKED=' + JSON.stringify(lockedMap) + ';</script>'
-        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");parent.postMessage({nnSelect:all.indexOf(el)},"*")});<\/script>'
+        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");parent.postMessage({nnSelect:all.indexOf(el),slot:(sl.getAttribute("data-slot")||"main")},"*")});<\/script>'
         + "<style>" + NN_PREVIEW_STYLE + "</style>"
         + "<script>" + NN_CANVAS_WIRING + "<\/script>"
         + "</body>");
@@ -289,7 +289,11 @@
 
   window.addEventListener("message", (e) => {
     if (e.data && typeof e.data.nnSelect === "number") {
-      const main = state.model.slots.main ?? [];
+      // ISSUE-29: the slot rides the message — header/footer citizens take
+      // selection with identical dignity to main (the click handler already
+      // scoped `all` to the click's own slot)
+      const slotName = typeof e.data.slot === "string" ? e.data.slot : "main";
+      const main = state.model.slots[slotName] ?? [];
       const sec = main[e.data.nnSelect];
       if (!sec) return;
       // PKG-013: the canvas selection binds the INSTANCE — the marker index
