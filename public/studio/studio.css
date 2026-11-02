@@ -408,3 +408,40 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 4
 .ig-profile .ig-handle{font-weight:600;font-size:12px;color:#111}
 .ig-profile .ig-meta{font-size:11px;color:var(--soft,#666)}
 .ig-profile .ig-count{font-size:10.5px;color:var(--accent,#116dff)}
+
+/* ISSUE-24 — the wizard spine: the 4-dot progress spine, the accordion step
+   panels (Back/Next per step, answers preserved in state), the chips dressed
+   once, and the live draft showing blurred behind the sheet. The backdrop is
+   the real preview (compose.js's one writer feeds it); the overlay only
+   dims + blurs — the composed bytes are never touched. UI law: hairlines,
+   one accent, no new boxes. */
+#wizard-overlay{background:rgba(31,36,48,.5);backdrop-filter:blur(7px) saturate(.9);-webkit-backdrop-filter:blur(7px) saturate(.9)}
+.wiz-spine{display:flex;align-items:flex-start;margin:4px 0 18px}
+.wiz-dot{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;color:var(--faint);position:relative;cursor:pointer}
+.wiz-dot .wiz-pin{width:10px;height:10px;border-radius:50%;border:2px solid var(--line-2);background:var(--panel);transition:border-color .15s,background .15s,box-shadow .15s}
+.wiz-dot .wiz-lab{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.wiz-dot:not(:first-child)::before{content:"";position:absolute;top:5px;right:calc(50% + 14px);left:calc(-50% + 14px);height:1px;background:var(--line-2)}
+.wiz-dot:hover{color:var(--ink)}
+.wiz-dot:hover .wiz-pin{border-color:var(--soft)}
+.wiz-dot.wiz-done{color:var(--soft)}
+.wiz-dot.wiz-done .wiz-pin{background:var(--accent);border-color:var(--accent)}
+.wiz-dot[aria-current="step"]{color:var(--accent)}
+.wiz-dot[aria-current="step"] .wiz-pin{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.wiz-panel + .wiz-panel{border-top:1px solid var(--line)}
+.wiz-head{display:flex;align-items:baseline;gap:8px;width:100%;padding:12px 2px}
+.wiz-panel:first-of-type .wiz-head{padding-top:0}
+.wiz-head h3{margin:0}
+.wiz-head:hover .wiz-sum{color:var(--soft)}
+.wiz-sum{margin-left:auto;color:var(--faint);font-size:11.5px;transition:color .15s}
+.wiz-body.wiz-fold{display:none}
+.wiz-body{padding-bottom:14px}
+.wiz-panel:last-of-type .wiz-body{padding-bottom:0}
+.wiz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wiz-chip{border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:12.5px;color:var(--ink);background:var(--panel-2);transition:border-color .15s,color .15s,background .15s}
+.wiz-chip:hover{border-color:var(--line-2);color:var(--ink)}
+.wiz-chip[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.wiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.wiz-back,.wiz-next{border:1px solid var(--line);border-radius:7px;padding:6px 14px;font-size:12.5px;color:var(--soft);background:var(--panel);transition:border-color .15s,color .15s}
+.wiz-back:hover{color:var(--ink);border-color:var(--line-2)}
+.wiz-next{color:var(--accent);border-color:var(--accent);font-weight:600}
+.wiz-next:hover{background:var(--accent-soft)}
