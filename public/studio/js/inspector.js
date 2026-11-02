@@ -116,7 +116,80 @@
       S.renderInspector(); S.scheduleCompose();
     });
     box.append(revert);
+    renderDesignGroup(box, key);
   };
+
+  // ISSUE-48: the DESIGN group — per-element design properties on the RIGHT,
+  // for every citizen. Writes the instance's `style` in the MODEL (journaled,
+  // marker-carried, byte-law round trip), recomposes deterministic inline
+  // styles. This is the Wix grammar: one element, many properties — not five
+  // pre-cooked variants.
+  function renderDesignGroup(box, key) {
+    const hit = S.findSection ? S.findSection(state.selectedId) : null;
+    if (!hit) return; // a prototype pick has no model instance to style yet
+    const sec = hit.sec;
+    sec.style ??= {};
+    const st = sec.style;
+
+    const grp = S.el("div", { class: "lib-cat" }, "DESIGN");
+    const body = S.el("div", { class: "design-group" });
+
+    // ALIGN — the three-way segmented control
+    const alignRow = S.el("div", { class: "style-row", "data-style": "align" });
+    alignRow.append(S.el("span", { class: "style-label" }, "ALIGN"));
+    const seg = S.el("div", { class: "style-seg" });
+    for (const a of ["left", "center", "right"]) {
+      const b = S.el("button", { type: "button", "aria-pressed": String((st.align ?? "left") === a) }, a);
+      b.addEventListener("click", () => {
+        st.align = a;
+        S.record("style: align " + a + " → " + hit.sec.kind + " (" + key + ")");
+        S.renderInspector(); S.scheduleCompose();
+      });
+      seg.append(b);
+    }
+    alignRow.append(seg);
+    body.append(alignRow);
+
+    // numeric rows: WIDTH (boxed), PADDING, TEXT SIZE, TEXT WEIGHT
+    const numRow = (label, field, min, max, unit) => {
+      const row = S.el("div", { class: "style-row", "data-style": field });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const inp = S.el("input", { type: "number", min: String(min), max: String(max), value: st[field] ?? "", placeholder: "—" });
+      inp.addEventListener("change", () => {
+        const v = inp.value === "" ? undefined : Number(inp.value);
+        if (v === undefined) delete st[field]; else st[field] = v;
+        S.record("style: " + field + " " + (v ?? "reset") + " → " + key);
+        S.scheduleCompose();
+      });
+      row.append(inp);
+      row.append(S.el("span", { class: "style-unit" }, unit));
+      return row;
+    };
+    body.append(numRow("WIDTH", "width", 200, 2000, "px boxed"));
+    body.append(numRow("PADDING", "pad", 0, 400, "px"));
+    body.append(numRow("TEXT SIZE", "fontSize", 10, 200, "px"));
+    body.append(numRow("TEXT WEIGHT", "fontWeight", 100, 900, ""));
+
+    // color rows: TEXT COLOR, BACKGROUND
+    const colorRow = (label, field) => {
+      const row = S.el("div", { class: "style-row", "data-style": field });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const inp = S.el("input", { type: "text", value: st[field] ?? "", placeholder: "#hex | name", spellcheck: "false" });
+      inp.addEventListener("change", () => {
+        const v = inp.value.trim();
+        if (!v) delete st[field]; else st[field] = v;
+        S.record("style: " + field + " " + (v || "reset") + " → " + key);
+        S.scheduleCompose();
+      });
+      row.append(inp);
+      return row;
+    };
+    body.append(colorRow("TEXT COLOR", "textColor"));
+    body.append(colorRow("BACKGROUND", "bg"));
+
+    grp.append(body);
+    box.append(grp);
+  }
 
   // PKG-029: deselect — the selection clears and the PAGE editor returns.
   // The wire: clicks in the preview that miss every [data-component] post
@@ -853,12 +926,21 @@
   // entity-encodes the specials — the esc/encode discipline, honored end to end.
   function longtextInput(p, target, row) {
     const ta = S.el("textarea", { class: "longtext", rows: "2", spellcheck: "false" });
-    ta.value = String(target[p.name] ?? "");
+    // ISSUE-28: a structured value (the feed's quotes are objects) renders as
+    // JSON — never [object Object] — and the write parses back: a valid JSON
+    // edit restores the structure, a plain-text edit lands as the string it
+    // is. The composed page only ever reads the shape the citizen declares.
+    const raw = target[p.name];
+    ta.value = typeof raw === "string" ? raw : JSON.stringify(raw ?? "", null, 1);
     const grow = () => {
       ta.style.height = "auto";
       if (ta.scrollHeight > 0) ta.style.height = ta.scrollHeight + "px";
     };
-    ta.addEventListener("input", () => { target[p.name] = ta.value; grow(); S.scheduleCompose(); row?.__syncReset?.(); });
+    ta.addEventListener("input", () => {
+      try { target[p.name] = JSON.parse(ta.value); }
+      catch { target[p.name] = ta.value; }
+      grow(); S.scheduleCompose(); row?.__syncReset?.();
+    });
     // the row enters the document after renderInspector appends it — the first
     // paint is when scrollHeight means something, so the initial grow waits a frame
     requestAnimationFrame(grow);

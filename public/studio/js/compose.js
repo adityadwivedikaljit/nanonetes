@@ -242,9 +242,13 @@
         if (sec.label) out.label = sec.label; // preserved for the layers wave
         // ISSUE-8: the editor flags ride the compose — hidden and locked are
         // MODEL state, and the one writer rebuilds the slots every pass, so
-        // dropping them here would silently unhide/unlock on every edit
+        // dropping them here would silently unhide/unlock on every edit.
+        // ISSUE-48: the DESIGN style and the freeform size ride the same way —
+        // the §88 law: the writer carries EVERY deliberate model field.
         if (sec.hidden) out.hidden = true;
         if (sec.locked) out.locked = true;
+        if (sec.style) out.style = sec.style;
+        if (sec.size) out.size = sec.size;
         return out;
       });
     }

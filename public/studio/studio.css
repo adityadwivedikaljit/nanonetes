@@ -468,3 +468,13 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 4
 .cmdk-list{max-height:46vh;overflow:auto;padding:6px}
 .cmdk-item{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;font-size:13px;color:#111;padding:9px 12px;border-radius:8px}
 .cmdk-item[aria-selected="true"]{background:#f2f6ff;color:var(--accent,#116dff)}
+
+/* ISSUE-48: the DESIGN group */
+.design-group{display:flex;flex-direction:column;gap:6px}
+.style-row{display:flex;align-items:center;gap:6px}
+.style-label{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--soft,#8a8a8a);width:86px;flex:none}
+.style-row input{all:unset;width:74px;background:var(--panel-2,#fff);border:1px solid var(--line,#e8e6e2);border-radius:6px;padding:4px 6px;font:inherit;font-size:12px;color:inherit}
+.style-unit{font-size:10px;color:var(--soft,#8a8a8a)}
+.style-seg{display:flex;gap:3px}
+.style-seg button{all:unset;cursor:pointer;font-size:11px;padding:4px 9px;border-radius:6px;border:1px solid var(--line,#e8e6e2);color:inherit}
+.style-seg button[aria-pressed="true"]{background:var(--accent,#116dff);color:#fff;border-color:var(--accent,#116dff)}

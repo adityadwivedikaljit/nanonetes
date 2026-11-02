@@ -37,6 +37,22 @@ export interface SectionInstance {
    * edits in the studio (canvas click, double-click edit, drag, context menu).
    * Pure editor state — composePage output is byte-identical with it set. */
   locked?: boolean;
+  /** ISSUE-48: the instance's DESIGN style — the right panel's per-element
+   * design properties (align, boxed width, padding, typography, colors).
+   * Carried in the marker (v3) as an encoded token so the byte law survives:
+   * extract reads it back into the model. Deterministic emission order. */
+  style?: {
+    align?: "left" | "center" | "right";
+    width?: number;
+    pad?: number;
+    fontSize?: number;
+    fontWeight?: number;
+    textColor?: string;
+    bg?: string;
+  };
+  /** ISSUE-38: the freeform size — px; carried in the marker (v3) so the
+   * byte law survives the round trip: extract reads it back into the model. */
+  size?: { w?: number; h?: number };
   props: CitizenProps;
 }
 
@@ -101,8 +117,30 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const n = (ordinals.get(s.kind) ?? 0) + 1;
       ordinals.set(s.kind, n);
       const label = s.label === undefined ? "" : ` label="${encodeURIComponent(s.label)}"`;
-      const inner = c.render(s.props, variant);
-      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}-->\n${inner}\n<!--/nn-section-->`;
+      // ISSUE-48: size + DESIGN style ride the marker (v3) — encoded, so the
+      // byte law survives: extract reads them back into the model.
+      const w = s.size?.w === undefined ? "" : ` w="${s.size.w}"`;
+      const h = s.size?.h === undefined ? "" : ` h="${s.size.h}"`;
+      const stEnc = s.style === undefined ? "" : ` style="${encodeURIComponent(JSON.stringify(s.style))}"`;
+      // the DESIGN style emits as deterministic inline styles on the section's
+      // own tag: the right panel's per-element properties reach the page.
+      const stl: string[] = [];
+      if (s.style?.align) stl.push(`text-align:${s.style.align}`);
+      if (s.style?.width !== undefined) stl.push(`max-width:${s.style.width}px`, "margin-inline:auto");
+      if (s.style?.pad !== undefined) stl.push(`padding:${s.style.pad}px`);
+      if (s.style?.fontSize !== undefined) stl.push(`font-size:${s.style.fontSize}px`);
+      if (s.style?.fontWeight !== undefined) stl.push(`font-weight:${s.style.fontWeight}`);
+      if (s.style?.textColor) stl.push(`color:${s.style.textColor}`);
+      if (s.style?.bg) stl.push(`background:${s.style.bg}`);
+      const styleAttr = stl.length ? ` style="${stl.join(";")}"` : "";
+      // the style lands on the citizen's own ROOT tag (one deterministic
+      // injection point — the citizens stay untouched):
+      const inner0 = c.render(s.props, variant);
+      // the first CONTENT tag (never the citizen's own <style> block)
+      const inner = styleAttr
+        ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)/, `$1${styleAttr}`)
+        : inner0;
+      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}-->\n${inner}\n<!--/nn-section-->`;
     })
     .filter((x): x is string => x !== null)
     .join("\n");
@@ -291,16 +329,26 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
     // 3-part form (kind:variant only) still extracts — id/label simply absent.
     for (const m of region.matchAll(
-      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
+      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
     )) {
       const kind = m[1] ?? "";
       const variant = m[2] || undefined;
       const id = m[3] || undefined;
       const labelEnc = m[4];
-      const inner = m[5] ?? "";
+      const wEnc = m[5];
+      const hEnc = m[6];
+      const stEnc = m[7];
+      const inner = m[8] ?? "";
       const props = lookup(kind).extract(inner, slug);
+      // ISSUE-48: size + style ride the marker back into the model — the byte
+      // law holds because compose emits exactly what extract reads.
+      const carried: Record<string, unknown> = {};
+      if (wEnc !== undefined) carried.size = { w: Number(wEnc), ...(hEnc !== undefined ? { h: Number(hEnc) } : {}) };
+      if (stEnc !== undefined) {
+        try { carried.style = JSON.parse(decodeURIComponent(stEnc)); } catch { /* a corrupt token is dropped, never composed */ }
+      }
       // legacy markers keep the exact legacy shape — no undefined keys synthesized
-      if (id === undefined && labelEnc === undefined) {
+      if (id === undefined && labelEnc === undefined && Object.keys(carried).length === 0) {
         sections.push(variant ? { kind, variant, props } : { kind, props });
       } else {
         sections.push({
@@ -308,6 +356,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
           ...(variant ? { variant } : {}),
           ...(id !== undefined ? { id } : {}),
           ...(labelEnc !== undefined ? { label: decodeURIComponent(labelEnc) } : {}),
+          ...carried,
           props,
         });
       }

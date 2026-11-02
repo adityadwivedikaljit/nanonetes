@@ -63,6 +63,35 @@ function parseSlots(x: unknown): PageModel["slots"] {
         if (locked !== true) throw new TypeError(`slots.${id}[${i}].locked: expected true when present`);
         section["locked"] = true;
       }
+      // ISSUE-48: the DESIGN style rides the boundary — validated shape or a
+      // named TypeError; the composed page reads exactly what this admits.
+      const style = sec["style"];
+      if (style !== undefined) {
+        const so = reqObj(style, `slots.${id}[${i}].style`);
+        const out: Record<string, unknown> = {};
+        const ALIGN = ["left", "center", "right"];
+        if (so["align"] !== undefined) {
+          const a = stringOf(so["align"], `slots.${id}[${i}].style.align`, { max: 6 });
+          if (!ALIGN.includes(a)) throw new TypeError(`slots.${id}[${i}].style.align: expected left|center|right`);
+          out["align"] = a;
+        }
+        for (const [k, max] of [["width", 2000], ["pad", 400], ["fontSize", 200], ["fontWeight", 900]] as const) {
+          const v = so[k];
+          if (v !== undefined) {
+            if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a sane positive number`);
+            out[k] = v;
+          }
+        }
+        for (const k of ["textColor", "bg"]) {
+          const v = so[k];
+          if (v !== undefined) {
+            const cs = stringOf(v, `slots.${id}[${i}].style.${k}`, { max: 60 });
+            if (!/^#[0-9a-fA-F]{3,8}$|^[a-z]+$/.test(cs)) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a color`);
+            out[k] = cs;
+          }
+        }
+        if (Object.keys(out).length) section["style"] = out;
+      }
       return section as { kind: string; variant?: string; props: Record<string, unknown>; id?: string; label?: string; hidden?: true; locked?: true };
     });
   }

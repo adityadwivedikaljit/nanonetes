@@ -295,16 +295,11 @@
           const big = makeThumb(c, c.variants[0] ?? "", false);
           n.insertBefore(big, cap);
         } else {
-          const vars = S.el("div", { class: "vars" });
-          for (const v of c.variants) {
-            const on = state.selectedKind === c.kind && state.selectedVariant === v;
-            const card = S.el("div", { class: "vcard", "aria-pressed": String(on) });
-            card.append(makeThumb(c, v, true));
-            card.append(S.el("div", { class: "vlabel" }, v));
-            card.addEventListener("click", (e) => { e.stopPropagation(); S.pickVariant(c.kind, v); });
-            vars.append(card);
-          }
-          n.append(vars);
+          // ISSUE-48: ONE card per element — the variants live in the right
+          // panel's LAYOUT group (the Wix grammar: one hero, its layout is a
+          // property). The shelf is an ingredient shelf, not a menu of dishes.
+          const big = makeThumb(c, c.variants[0] ?? "", false);
+          n.insertBefore(big, cap);
         }
         n.addEventListener("click", () => { S.selectCitizen(c); renderLibrary(); });
         n.addEventListener("dragstart", (e) => {
