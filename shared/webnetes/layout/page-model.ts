@@ -49,6 +49,13 @@ export interface SectionInstance {
     fontWeight?: number;
     textColor?: string;
     bg?: string;
+    fontFamily?: string;
+    borderColor?: string;
+    borderWidth?: number;
+    radius?: number;
+    shadowBlur?: number;
+    /** percent, 0-100 */
+    opacity?: number;
   };
   /** ISSUE-38: the freeform size — px; carried in the marker (v3) so the
    * byte law survives the round trip: extract reads it back into the model. */
@@ -132,6 +139,11 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.style?.fontWeight !== undefined) stl.push(`font-weight:${s.style.fontWeight}`);
       if (s.style?.textColor) stl.push(`color:${s.style.textColor}`);
       if (s.style?.bg) stl.push(`background:${s.style.bg}`);
+      if (s.style?.fontFamily) stl.push(`font-family:${s.style.fontFamily}`);
+      if (s.style?.borderWidth) stl.push(`border:${s.style.borderWidth}px solid ${s.style.borderColor ?? "currentColor"}`);
+      if (s.style?.radius !== undefined) stl.push(`border-radius:${s.style.radius}px`);
+      if (s.style?.shadowBlur) stl.push(`box-shadow:0 2px ${s.style.shadowBlur}px rgba(0,0,0,.16)`);
+      if (s.style?.opacity !== undefined) stl.push(`opacity:${s.style.opacity / 100}`);
       const styleAttr = stl.length ? ` style="${stl.join(";")}"` : "";
       // the style lands on the citizen's own ROOT tag (one deterministic
       // injection point — the citizens stay untouched):

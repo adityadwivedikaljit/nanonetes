@@ -171,13 +171,16 @@
     body.append(numRow("TEXT WEIGHT", "fontWeight", 100, 900, ""));
 
     // color rows: TEXT COLOR, BACKGROUND
+    const COLOR_LAW = /^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/;
     const colorRow = (label, field) => {
       const row = S.el("div", { class: "style-row", "data-style": field });
       row.append(S.el("span", { class: "style-label" }, label));
       const inp = S.el("input", { type: "text", value: st[field] ?? "", placeholder: "#hex | name", spellcheck: "false" });
       inp.addEventListener("change", () => {
         const v = inp.value.trim();
-        if (!v) delete st[field]; else st[field] = v;
+        if (!v) { delete st[field]; }
+        else if (!COLOR_LAW.test(v)) { inp.value = st[field] ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; } // the editor refuses the same lie the wire refuses
+        else { st[field] = v; }
         S.record("style: " + field + " " + (v || "reset") + " → " + key);
         S.scheduleCompose();
       });
@@ -186,6 +189,22 @@
     };
     body.append(colorRow("TEXT COLOR", "textColor"));
     body.append(colorRow("BACKGROUND", "bg"));
+    body.append(colorRow("BORDER", "borderColor"));
+    body.append(numRow("BORDER WIDTH", "borderWidth", 0, 40, "px"));
+    body.append(numRow("CORNERS", "radius", 0, 200, "px"));
+    body.append(numRow("SHADOW", "shadowBlur", 0, 100, "px blur"));
+    body.append(numRow("OPACITY", "opacity", 0, 100, "%"));
+    const fontRow = S.el("div", { class: "style-row", "data-style": "fontFamily" });
+    fontRow.append(S.el("span", { class: "style-label" }, "FONT"));
+    const finp = S.el("input", { type: "text", value: st.fontFamily ?? "", placeholder: "Georgia, serif", spellcheck: "false" });
+    finp.addEventListener("change", () => {
+      const v = finp.value.trim();
+      if (!v) delete st.fontFamily; else st.fontFamily = v;
+      S.record("style: font " + (v || "reset") + " → " + key);
+      S.scheduleCompose();
+    });
+    fontRow.append(finp);
+    body.append(fontRow);
 
     grp.append(body);
     box.append(grp);

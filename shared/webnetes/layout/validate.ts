@@ -82,13 +82,31 @@ function parseSlots(x: unknown): PageModel["slots"] {
             out[k] = v;
           }
         }
-        for (const k of ["textColor", "bg"]) {
+        for (const k of ["textColor", "bg", "borderColor"]) {
           const v = so[k];
           if (v !== undefined) {
             const cs = stringOf(v, `slots.${id}[${i}].style.${k}`, { max: 60 });
-            if (!/^#[0-9a-fA-F]{3,8}$|^[a-z]+$/.test(cs)) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a color`);
+            if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/.test(cs)) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a color`);
             out[k] = cs;
           }
+        }
+        for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]] as const) {
+          const v = so[k];
+          if (v !== undefined) {
+            if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a sane number`);
+            out[k] = v;
+          }
+        }
+        const op = so["opacity"];
+        if (op !== undefined) {
+          if (typeof op !== "number" || !Number.isFinite(op) || op < 0 || op > 100) throw new TypeError(`slots.${id}[${i}].style.opacity: expected 0-100`);
+          out["opacity"] = op;
+        }
+        const ff = so["fontFamily"];
+        if (ff !== undefined) {
+          const fs = stringOf(ff, `slots.${id}[${i}].style.fontFamily`, { max: 80 });
+          if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`slots.${id}[${i}].style.fontFamily: expected a font family list`);
+          out["fontFamily"] = fs;
         }
         if (Object.keys(out).length) section["style"] = out;
       }
