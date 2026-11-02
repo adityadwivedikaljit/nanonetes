@@ -1,3 +1,9 @@
+## THE CHROME LAW (CEO decision, 2026-11-01 — overrides typography-only for the EDITOR chrome)
+
+The studio's editor chrome is **Wix-exact**: icon toolbar, colored panels, cards, shadows — the Wix editor look, from the on-disk captures (study/wix/, study/blender-proper/). The COMPOSED SITES keep their own design — the chrome law styles the editor, never user content. The typography-only law below remains the law for composed pages and non-studio deliverables.
+
+---
+
 # Studio UI — study notes (Blender editor, Wix/Canva canonical builders)
 
 Sources — ALL ON DISK, all studied, denied to no one: `study/blender*` (annotated
