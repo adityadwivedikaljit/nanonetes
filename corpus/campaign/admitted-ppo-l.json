@@ -1,28 +1,15 @@
 [
  {
-  "instrument": "cyberball",
+  "instrument": "pain-induction",
   "target": "ppo-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Decoded profile ranks empathy 3rd (0.0061) beside empathic (0.0022) and top-ranked pain (0.0205) \u2014 the social-pain/affective complex that ostracism tasks probe is this region's own held, task-evoking evidence.",
+  "observedEffect": "Pain processing is the left planum polare's strongest profile association at 0.0205 with insula coupling, a task-evoking ground for nociceptive delivery through auditory-cortex pain circuitry.",
   "evidence": {
    "kind": "profile",
-   "term": "empathy"
-  }
- },
- {
-  "instrument": "emotional-stroop",
-  "target": "ppo-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile ranks fear 10th (0.0041) with affective (0.0030), aversive (0.0023) and reappraisal (0.0021) \u2014 emotional-content stimulation is the region's own task-evoking evidence for attention-to-emotion delivery.",
-  "evidence": {
-   "kind": "profile",
-   "term": "fear"
+   "term": "pain"
   }
  }
 ]

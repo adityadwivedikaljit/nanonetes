@@ -1,54 +1,12 @@
 [
- {
-  "instrument": "face-identity",
-  "target": "rhs-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Task fMRI of face memory: successful encoding of fearful vs neutral faces engaged entorhinal and parahippocampal cortices, while the paper models perirhinal — the rhinal-sulcus cortex — as the item-identification and familiarity-based-recognition node of MTL recognition memory.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3389/fnhum.2013.00901"
+  {
+    "instrument": "facial-emotion",
+    "target": "rhs-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional processing is verified in the left rhinal sulcus's decoded profile at 0.0247 with faces at 0.0143 and amygdala coupling at 0.048, a task-evoking ground for facial-emotion delivery.",
+    "evidence": { "kind": "profile", "term": "emotional" }
   }
- },
- {
-  "instrument": "reward-prediction",
-  "target": "rhs-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Region's decoded profile holds 'reward' for rhs-l (association 0.006598, rank 20 of 250 terms, Neurosynth v7) - a task-evoking profile term: reward anticipation and prediction-error delivery probe the valence circuitry this region co-decodes beside its top co-activation amygdala.",
-  "evidence": {
-   "kind": "profile",
-   "term": "reward"
-  }
- },
- {
-  "instrument": "simple-rt",
-  "target": "rhs-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Region's decoded profile holds 'arousal' for rhs-l (association 0.006301, rank 24 of 250 terms, Neurosynth v7) - a task-evoking profile term: simple response-time delivery probes arousal and response speed in a region whose profile carries autonomic-limbic co-terms (arousal, skin conductance).",
-  "evidence": {
-   "kind": "profile",
-   "term": "arousal"
-  }
- },
- {
-  "instrument": "cyberball",
-  "target": "rhs-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Region's decoded profile holds 'social' for rhs-l (association 0.008961, rank 8 of 250 terms, Neurosynth v7) - a task-evoking profile term: social-exclusion delivery probes the social-affective processing this rhinal-amygdala circuit carries.",
-  "evidence": {
-   "kind": "profile",
-   "term": "social"
-  }
- }
 ]

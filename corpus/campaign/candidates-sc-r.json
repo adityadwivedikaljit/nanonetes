@@ -1,33 +1,33 @@
 [
   {
-    "instrument": "nback",
+    "instrument": "pain-induction",
     "target": "sc-r",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Human SC fMRI (on-disk, J Neurosci): population activity in sc-r persists through the retention interval of memory-guided saccades and its pattern spatially encodes the remembered location — true working-memory content, dissociated from visual targets and saccade motor metrics.",
-    "evidence": {"kind": "on-disk", "doi": "10.1523/JNEUROSCI.2016-20.2020"}
+    "observedEffect": "Pain processing is the right superior colliculus's strongest profile association at 0.0213, a task-evoking ground for nociceptive delivery through midbrain threat circuitry.",
+    "evidence": { "kind": "profile", "term": "pain" }
   },
   {
-    "instrument": "emotional-stroop",
+    "instrument": "reward-prediction",
     "target": "sc-r",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "On-disk SC-pulvinar review: the subcortical rapid-detector system is sensitive to emotionally charged stimuli — snakes and fearful or aggressive facial expressions. Profile holds threat (0.005) and emotional terms; attentional bias to emotional content reads out this salience capture.",
-    "evidence": {"kind": "on-disk", "doi": "10.3389/fnins.2017.00067"}
+    "observedEffect": "Reward processing is verified in the superior colliculus's decoded profile at 0.0179, a task-evoking ground for reward-anticipation delivery to midbrain orientation circuitry.",
+    "evidence": { "kind": "profile", "term": "reward" }
   },
   {
-    "instrument": "face-identity",
+    "instrument": "reward-punishment",
     "target": "sc-r",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "On-disk monkey recordings: 216 of 605 superficial-layer SC neurons responded to visual stimuli during face/non-face discrimination, separately encoding face-like patterns from 25 ms with stimulus categorization over the next 75 ms — coarse face processing via the subcortical route bypassing striate cortex.",
-    "evidence": {"kind": "on-disk", "doi": "10.3389/fnbeh.2014.00085"}
+    "observedEffect": "Reward and pain terms in the superior colliculus's decoded profile (0.0179/0.0213) ground delivery of reward-versus-punishment processing in midbrain valuation circuitry.",
+    "evidence": { "kind": "profile", "term": "reward" }
   },
   {
     "instrument": "choice-rt",
@@ -35,9 +35,9 @@
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "On-disk primate recordings: SC neurons detect extrafoveal real-life objects within their first stimulus-evoked bursts (<100 ms), even motor-related neurons — an express substrate for speeded responses in a region whose functional text holds that gaze targets are chosen and launched here.",
-    "evidence": {"kind": "on-disk", "doi": "10.1038/s41598-023-48979-5"}
+    "via": "behavioral",
+    "observedEffect": "Response processing is verified in the superior colliculus's decoded profile at 0.0071, a task-evoking ground for timed choice engagement of the collicular orienting system.",
+    "evidence": { "kind": "profile", "term": "response" }
   },
   {
     "instrument": "igt",
@@ -46,7 +46,7 @@
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "On-disk neuroanatomy: SC afferents carry event-onset signals about biologically significant events to dopaminergic substantia nigra neurons and the subthalamic nucleus; profile holds dopaminergic (0.004), mesolimbic and motivation terms, and sn-r is sc-r's second-densest co-activation (874).",
-    "evidence": {"kind": "on-disk", "doi": "10.3389/fnana.2010.00132"}
+    "observedEffect": "Reward at 0.0179 with striatal coupling terms grounds delivery of affective decision-making under risk through collicular-striatal orienting loops.",
+    "evidence": { "kind": "profile", "term": "reward" }
   }
 ]

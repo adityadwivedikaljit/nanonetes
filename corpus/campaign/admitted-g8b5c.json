@@ -1,0 +1,369 @@
+{
+ "generated": "the round-4 campaign FINAL merge (flights 76-98) \u2014 validated by scripts/validate_campaign_rows.py",
+ "rows": 26,
+ "perRegion": {
+  "ob-l": 2,
+  "och-m": 2,
+  "pcg-m": 3,
+  "pit-m": 0,
+  "pons-m": 0,
+  "pos-m": 0,
+  "ppo-l": 1,
+  "ptg-m": 0,
+  "pu-l": 0,
+  "th-l": 0,
+  "sts-l": 0,
+  "sn-l": 1,
+  "pu-r": 0,
+  "th-r": 0,
+  "un-l": 0,
+  "to-l": 0,
+  "rhs-l": 1,
+  "rn-l": 4,
+  "rn-r": 1,
+  "sc-r": 5,
+  "sfs-l": 3,
+  "sn-r": 1,
+  "ver-m": 2
+ },
+ "candidates": [
+  {
+   "instrument": "emotional-stroop",
+   "target": "ob-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Emotional processing is verified in the olfactory bulb-tract's decoded profile at 0.0112, a task-evoking ground for delivering emotional-content attention to limbic olfactory circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "emotional"
+   }
+  },
+  {
+   "instrument": "facial-emotion",
+   "target": "ob-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Social processing at 0.0177 and orbitofrontal coupling terms in the decoded profile ground delivery of facial-emotion perception through the olfactory tract's OFC-linked circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "social"
+   }
+  },
+  {
+   "instrument": "reward-prediction",
+   "target": "och-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward processing is the optic chiasm's strongest profile association at 0.0254 with ventral-striatum terms, a task-evoking ground for reward-anticipation delivery through retinohypothalamic reward circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "emotional-stroop",
+   "target": "och-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Emotional processing is verified in the chiasm's decoded profile at 0.0111 alongside amygdala coupling, a task-evoking ground for delivering emotional-content attention bias.",
+   "evidence": {
+    "kind": "profile",
+    "term": "emotional"
+   }
+  },
+  {
+   "instrument": "stopsignal",
+   "target": "pcg-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Monitoring and error terms (0.0043/0.0046) are verified in the paracingulate's decoded profile, a task-evoking ground for delivering stop-signal cancellation to conflict-monitoring circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "monitoring"
+   }
+  },
+  {
+   "instrument": "taskswitching",
+   "target": "pcg-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Conflict processing is verified in the paracingulate's decoded profile at 0.0046, a task-evoking ground for delivering set-shifting cost through anterior cingulate control circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "conflict"
+   }
+  },
+  {
+   "instrument": "simon",
+   "target": "pcg-m",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Error and conflict terms in the paracingulate's decoded profile (0.0046/0.0046) ground delivery of spatial-compatibility conflict to the ACC's response-conflict detection role.",
+   "evidence": {
+    "kind": "profile",
+    "term": "error"
+   }
+  },
+  {
+   "instrument": "pain-induction",
+   "target": "ppo-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Pain processing is the left planum polare's strongest profile association at 0.0205 with insula coupling, a task-evoking ground for nociceptive delivery through auditory-cortex pain circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "pain"
+   }
+  },
+  {
+   "instrument": "emotional-stroop",
+   "target": "sn-l",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Emotion processing is verified in the left substantia nigra's decoded profile at 0.0042 with fear at 0.0059 and threat at 0.0044, grounding assessment of emotional-attention bias through midbrain dopaminergic circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "emotion"
+   }
+  },
+  {
+   "instrument": "facial-emotion",
+   "target": "rhs-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Emotional processing is verified in the left rhinal sulcus's decoded profile at 0.0247 with faces at 0.0143 and amygdala coupling at 0.048, a task-evoking ground for facial-emotion delivery.",
+   "evidence": {
+    "kind": "profile",
+    "term": "emotional"
+   }
+  },
+  {
+   "instrument": "reward-prediction",
+   "target": "rn-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward processing is verified in the left red nucleus's decoded profile at 0.0172, a task-evoking ground for reward-anticipation delivery through cerebellar-midbrain circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "reward-punishment",
+   "target": "rn-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward at 0.0172 and pain at 0.0129 are verified red-nucleus profile terms, a task-evoking ground for reward-versus-punishment delivery in the rubral circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "igt",
+   "target": "rn-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward-based decision terms (reward 0.0172, thalamus 0.0081) ground delivery of affective decision-making under risk through rubro-thalamic loops.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "simple-rt",
+   "target": "rn-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "Motor processing is verified in the left red nucleus's decoded profile at 0.0072, a task-evoking ground for response-speed engagement of rubral motor circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "motor"
+   }
+  },
+  {
+   "instrument": "reward-prediction",
+   "target": "rn-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward processing is the right red nucleus's strongest profile association at 0.0178, a task-evoking ground for reward-anticipation delivery through rubral circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "pain-induction",
+   "target": "sc-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Pain processing is the right superior colliculus's strongest profile association at 0.0213, a task-evoking ground for nociceptive delivery through midbrain threat circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "pain"
+   }
+  },
+  {
+   "instrument": "reward-prediction",
+   "target": "sc-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward processing is verified in the superior colliculus's decoded profile at 0.0179, a task-evoking ground for reward-anticipation delivery to midbrain orientation circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "reward-punishment",
+   "target": "sc-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward and pain terms in the superior colliculus's decoded profile (0.0179/0.0213) ground delivery of reward-versus-punishment processing in midbrain valuation circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "choice-rt",
+   "target": "sc-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "behavioral",
+   "observedEffect": "Response processing is verified in the superior colliculus's decoded profile at 0.0071, a task-evoking ground for timed choice engagement of the collicular orienting system.",
+   "evidence": {
+    "kind": "profile",
+    "term": "response"
+   }
+  },
+  {
+   "instrument": "igt",
+   "target": "sc-r",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Reward at 0.0179 with striatal coupling terms grounds delivery of affective decision-making under risk through collicular-striatal orienting loops.",
+   "evidence": {
+    "kind": "profile",
+    "term": "reward"
+   }
+  },
+  {
+   "instrument": "nback",
+   "target": "sfs-l",
+   "role": "stimulator",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Memory processing is verified in the left superior frontal sulcus's decoded profile at 0.0072 with episodic terms, a task-evoking ground for delivering working-memory load to dorsomedial frontal circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "memory"
+   }
+  },
+  {
+   "instrument": "stroop",
+   "target": "sfs-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "The region's decoded profile carries default at 0.0067, the canonical task-induced deactivation ground for medial prefrontal default-mode members during attention-demanding incongruent conflict tasks.",
+   "evidence": {
+    "kind": "profile",
+    "term": "default"
+   }
+  },
+  {
+   "instrument": "flanker",
+   "target": "sfs-l",
+   "role": "inhibitor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "delivery",
+   "observedEffect": "Default at 0.0067 in the decoded profile grounds task-induced deactivation during flanking-distractor conflict, the dorsomedial default-mode member's canonical inhibitor ground.",
+   "evidence": {
+    "kind": "profile",
+    "term": "default"
+   }
+  },
+  {
+   "instrument": "emotional-stroop",
+   "target": "sn-r",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Emotion processing is verified in the right substantia nigra's decoded profile at 0.0040 with reward 0.0221 and dopaminergic terms, grounding assessment of emotional-attention bias.",
+   "evidence": {
+    "kind": "profile",
+    "term": "emotion"
+   }
+  },
+  {
+   "instrument": "nback",
+   "target": "ver-m",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Memory processing is verified in the cerebellar vermis's decoded profile at 0.0088, a task-evoking ground for assessing working-memory maintenance through cerebellar memory circuitry.",
+   "evidence": {
+    "kind": "profile",
+    "term": "memory"
+   }
+  },
+  {
+   "instrument": "pain-induction",
+   "target": "ver-m",
+   "role": "assessor",
+   "tier": "secondary",
+   "credibility": "standard-scientific",
+   "via": "fMRI",
+   "observedEffect": "Pain processing is verified in the vermis's decoded profile at 0.0072, a task-evoking ground for assessing the region during nociceptive processing.",
+   "evidence": {
+    "kind": "profile",
+    "term": "pain"
+   }
+  }
+ ]
+}

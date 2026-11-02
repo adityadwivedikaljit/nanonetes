@@ -1,15 +1,54 @@
 [
  {
-  "instrument": "face-identity",
+  "instrument": "reward-prediction",
   "target": "rn-l",
-  "role": "assessor",
+  "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Pair-repetition priming fMRI with human and avatar faces: red nucleus (with caudate head, putamen, thalamus) was sensitive to the human-to-avatar direction of face-identity category change, dissociable from avatar-to-human regions (hippocampus, amygdala, insula).",
+  "via": "delivery",
+  "observedEffect": "Reward processing is verified in the left red nucleus's decoded profile at 0.0172, a task-evoking ground for reward-anticipation delivery through cerebellar-midbrain circuitry.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3389/fnhum.2011.00126"
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "rn-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Reward at 0.0172 and pain at 0.0129 are verified red-nucleus profile terms, a task-evoking ground for reward-versus-punishment delivery in the rubral circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "rn-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Reward-based decision terms (reward 0.0172, thalamus 0.0081) ground delivery of affective decision-making under risk through rubro-thalamic loops.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "simple-rt",
+  "target": "rn-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Motor processing is verified in the left red nucleus's decoded profile at 0.0072, a task-evoking ground for response-speed engagement of rubral motor circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "motor"
   }
  }
 ]

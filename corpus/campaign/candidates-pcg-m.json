@@ -1,54 +1,32 @@
 [
   {
-    "instrument": "reward-punishment",
-    "target": "pcg-m",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Angling Risk Task fMRI (n=23): the mean risky-choice contrast activated a preSMA/SMA/paracingulate/ACC cluster (936 voxels, peak z=4.68, -4,0,54), and the mean-Loss contrast (losing accumulated earnings) activated ACC spreading through the paracingulate and preSMA — reward accumulation and punishment loss drive the region.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.3389/fnins.2013.00173"
-    }
-  },
-  {
-    "instrument": "reward-punishment",
-    "target": "pcg-m",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "ART/BART fMRI (n=23): the parametric risky-choice contrast (activation rising across pumps within a round) fell in a paracingulate cluster spreading to preSMA/ACC/vmPFC and striatum (7505 voxels, peak z=4.67, 14,8,4), so paracingulate BOLD indexes reward-stakes tracking during risky choice.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.3389/fnins.2013.00173"
-    }
-  },
-  {
     "instrument": "stopsignal",
     "target": "pcg-m",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Stop-signal fMRI with prospective reward motivation (n=18): both the stop-signal task and its unconditioned-signal control activated anterior cingulate cortex alongside pre-SMA, right IFG and medial frontal gyrus — action-cancellation control engages the region's acc/anterior-cingulate profile territory (acc 0.006).",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1038/s41598-017-10539-z"
-    }
+    "observedEffect": "Monitoring and error terms (0.0043/0.0046) are verified in the paracingulate's decoded profile, a task-evoking ground for delivering stop-signal cancellation to conflict-monitoring circuitry.",
+    "evidence": { "kind": "profile", "term": "monitoring" }
   },
   {
-    "instrument": "oddball",
+    "instrument": "taskswitching",
     "target": "pcg-m",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Visual oddball fMRI (N=39, nicotine/placebo crossover): BOLD activation to infrequent target stimuli included anterior cingulate cortex alongside middle frontal gyrus, insula and IFG, and ACC BOLD correlated with mean reaction time — deviance detection engages the region's anterior-cingulate profile territory.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1007/s00213-010-2145-8"
-    }
+    "observedEffect": "Conflict processing is verified in the paracingulate's decoded profile at 0.0046, a task-evoking ground for delivering set-shifting cost through anterior cingulate control circuitry.",
+    "evidence": { "kind": "profile", "term": "conflict" }
+  },
+  {
+    "instrument": "simon",
+    "target": "pcg-m",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Error and conflict terms in the paracingulate's decoded profile (0.0046/0.0046) ground delivery of spatial-compatibility conflict to the ACC's response-conflict detection role.",
+    "evidence": { "kind": "profile", "term": "error" }
   }
 ]

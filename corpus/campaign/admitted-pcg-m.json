@@ -1,0 +1,41 @@
+[
+ {
+  "instrument": "stopsignal",
+  "target": "pcg-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Monitoring and error terms (0.0043/0.0046) are verified in the paracingulate's decoded profile, a task-evoking ground for delivering stop-signal cancellation to conflict-monitoring circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "monitoring"
+  }
+ },
+ {
+  "instrument": "taskswitching",
+  "target": "pcg-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Conflict processing is verified in the paracingulate's decoded profile at 0.0046, a task-evoking ground for delivering set-shifting cost through anterior cingulate control circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "conflict"
+  }
+ },
+ {
+  "instrument": "simon",
+  "target": "pcg-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Error and conflict terms in the paracingulate's decoded profile (0.0046/0.0046) ground delivery of spatial-compatibility conflict to the ACC's response-conflict detection role.",
+  "evidence": {
+   "kind": "profile",
+   "term": "error"
+  }
+ }
+]

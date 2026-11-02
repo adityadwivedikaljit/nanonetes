@@ -1,52 +1,12 @@
 [
   {
-    "instrument": "stroop",
+    "instrument": "pain-induction",
     "target": "ppo-l",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Selective attention to audiovisual dialogues vs an attended-fixation control enhanced BOLD in left planum polare (abstract, N=15 fMRI; on disk as epmc-pmc7235384.xml, DOI in its front matter) — attention-to-sound delivery engages the region directly.",
-    "evidence": {"kind": "on-disk", "doi": "10.3389/fnins.2020.00436"}
-  },
-  {
-    "instrument": "cyberball",
-    "target": "ppo-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Decoded profile ranks empathy 3rd (0.0061) beside empathic (0.0022) and top-ranked pain (0.0205) — the social-pain/affective complex that ostracism tasks probe is this region's own held, task-evoking evidence.",
-    "evidence": {"kind": "profile", "term": "empathy"}
-  },
-  {
-    "instrument": "reward-prediction",
-    "target": "ppo-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Decoded profile carries anticipation (0.0027, rank 25) with expectancy (0.0016) and feedback (0.0028) — anticipatory/expectancy stimulation of the incentive-delay type indexes task-evoking evidence the region itself holds.",
-    "evidence": {"kind": "profile", "term": "anticipation"}
-  },
-  {
-    "instrument": "emotional-stroop",
-    "target": "ppo-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Decoded profile ranks fear 10th (0.0041) with affective (0.0030), aversive (0.0023) and reappraisal (0.0021) — emotional-content stimulation is the region's own task-evoking evidence for attention-to-emotion delivery.",
-    "evidence": {"kind": "profile", "term": "fear"}
-  },
-  {
-    "instrument": "simple-rt",
-    "target": "ppo-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Decoded profile carries arousal (0.0019, rank 55) with tapping (0.0017) and sensation (0.0014) — arousal/speed-of-response delivery indexes stimulus-evoked reactivity the region's own profile holds.",
-    "evidence": {"kind": "profile", "term": "arousal"}
+    "observedEffect": "Pain processing is the left planum polare's strongest profile association at 0.0205 with insula coupling, a task-evoking ground for nociceptive delivery through auditory-cortex pain circuitry.",
+    "evidence": { "kind": "profile", "term": "pain" }
   }
 ]

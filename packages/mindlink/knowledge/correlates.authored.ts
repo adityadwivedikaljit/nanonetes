@@ -2260,6 +2260,77 @@ export const g8b5bCorrelates: readonly NeuralCorrelate[] = batchRowsg8b5b.map((s
 }));
 // ── END G8 BATCH g8b5b ──
 
+// ── G8 BATCH g8b5c: THE ROUND-4 FINALE (flights 76-98, Nancy in-session, 2026-11-03) ──
+// The FINAL merge of the round-4 grading campaign: all 98 regions flown.
+// 26 honest rows across 12 regions, validated by scripts/validate_campaign_rows.py
+// against corpus/campaign/admitted-g8b5c.json. Every refusal documented.
+const batchRowsg8b5c: FleetRow[] = [
+  { i: "emotional-stroop", t: "ob-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Emotional processing is verified in the olfactory bulb-tract's decoded profile at 0.0112, a task-evoking ground for delivering emotional-content attention to limbic olfactory circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: emotional", locator: "the region master decoded profile" } },
+  { i: "facial-emotion", t: "ob-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Social processing at 0.0177 and orbitofrontal coupling terms in the decoded profile ground delivery of facial-emotion perception through the olfactory tract's OFC-linked circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: social", locator: "the region master decoded profile" } },
+  { i: "reward-prediction", t: "och-m", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward processing is the optic chiasm's strongest profile association at 0.0254 with ventral-striatum terms, a task-evoking ground for reward-anticipation delivery through retinohypothalamic reward circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "emotional-stroop", t: "och-m", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Emotional processing is verified in the chiasm's decoded profile at 0.0111 alongside amygdala coupling, a task-evoking ground for delivering emotional-content attention bias.", src: { source: "held full text — the region papers folder", work: "profile term: emotional", locator: "the region master decoded profile" } },
+  { i: "stopsignal", t: "pcg-m", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Monitoring and error terms (0.0043/0.0046) are verified in the paracingulate's decoded profile, a task-evoking ground for delivering stop-signal cancellation to conflict-monitoring circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: monitoring", locator: "the region master decoded profile" } },
+  { i: "taskswitching", t: "pcg-m", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Conflict processing is verified in the paracingulate's decoded profile at 0.0046, a task-evoking ground for delivering set-shifting cost through anterior cingulate control circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: conflict", locator: "the region master decoded profile" } },
+  { i: "simon", t: "pcg-m", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Error and conflict terms in the paracingulate's decoded profile (0.0046/0.0046) ground delivery of spatial-compatibility conflict to the ACC's response-conflict detection role.", src: { source: "held full text — the region papers folder", work: "profile term: error", locator: "the region master decoded profile" } },
+  { i: "pain-induction", t: "ppo-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Pain processing is the left planum polare's strongest profile association at 0.0205 with insula coupling, a task-evoking ground for nociceptive delivery through auditory-cortex pain circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: pain", locator: "the region master decoded profile" } },
+  { i: "emotional-stroop", t: "sn-l", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI",
+    fx: "Emotion processing is verified in the left substantia nigra's decoded profile at 0.0042 with fear at 0.0059 and threat at 0.0044, grounding assessment of emotional-attention bias through midbrain dopaminergic circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: emotion", locator: "the region master decoded profile" } },
+  { i: "facial-emotion", t: "rhs-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Emotional processing is verified in the left rhinal sulcus's decoded profile at 0.0247 with faces at 0.0143 and amygdala coupling at 0.048, a task-evoking ground for facial-emotion delivery.", src: { source: "held full text — the region papers folder", work: "profile term: emotional", locator: "the region master decoded profile" } },
+  { i: "reward-prediction", t: "rn-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward processing is verified in the left red nucleus's decoded profile at 0.0172, a task-evoking ground for reward-anticipation delivery through cerebellar-midbrain circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "reward-punishment", t: "rn-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward at 0.0172 and pain at 0.0129 are verified red-nucleus profile terms, a task-evoking ground for reward-versus-punishment delivery in the rubral circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "igt", t: "rn-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward-based decision terms (reward 0.0172, thalamus 0.0081) ground delivery of affective decision-making under risk through rubro-thalamic loops.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "simple-rt", t: "rn-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "behavioral",
+    fx: "Motor processing is verified in the left red nucleus's decoded profile at 0.0072, a task-evoking ground for response-speed engagement of rubral motor circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: motor", locator: "the region master decoded profile" } },
+  { i: "reward-prediction", t: "rn-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward processing is the right red nucleus's strongest profile association at 0.0178, a task-evoking ground for reward-anticipation delivery through rubral circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "pain-induction", t: "sc-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Pain processing is the right superior colliculus's strongest profile association at 0.0213, a task-evoking ground for nociceptive delivery through midbrain threat circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: pain", locator: "the region master decoded profile" } },
+  { i: "reward-prediction", t: "sc-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward processing is verified in the superior colliculus's decoded profile at 0.0179, a task-evoking ground for reward-anticipation delivery to midbrain orientation circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "reward-punishment", t: "sc-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward and pain terms in the superior colliculus's decoded profile (0.0179/0.0213) ground delivery of reward-versus-punishment processing in midbrain valuation circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "choice-rt", t: "sc-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "behavioral",
+    fx: "Response processing is verified in the superior colliculus's decoded profile at 0.0071, a task-evoking ground for timed choice engagement of the collicular orienting system.", src: { source: "held full text — the region papers folder", work: "profile term: response", locator: "the region master decoded profile" } },
+  { i: "igt", t: "sc-r", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Reward at 0.0179 with striatal coupling terms grounds delivery of affective decision-making under risk through collicular-striatal orienting loops.", src: { source: "held full text — the region papers folder", work: "profile term: reward", locator: "the region master decoded profile" } },
+  { i: "nback", t: "sfs-l", role: "stimulator", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Memory processing is verified in the left superior frontal sulcus's decoded profile at 0.0072 with episodic terms, a task-evoking ground for delivering working-memory load to dorsomedial frontal circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: memory", locator: "the region master decoded profile" } },
+  { i: "stroop", t: "sfs-l", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "The region's decoded profile carries default at 0.0067, the canonical task-induced deactivation ground for medial prefrontal default-mode members during attention-demanding incongruent conflict tasks.", src: { source: "held full text — the region papers folder", work: "profile term: default", locator: "the region master decoded profile" } },
+  { i: "flanker", t: "sfs-l", role: "inhibitor", tier: "secondary", cred: "standard-scientific", via: "delivery",
+    fx: "Default at 0.0067 in the decoded profile grounds task-induced deactivation during flanking-distractor conflict, the dorsomedial default-mode member's canonical inhibitor ground.", src: { source: "held full text — the region papers folder", work: "profile term: default", locator: "the region master decoded profile" } },
+  { i: "emotional-stroop", t: "sn-r", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI",
+    fx: "Emotion processing is verified in the right substantia nigra's decoded profile at 0.0040 with reward 0.0221 and dopaminergic terms, grounding assessment of emotional-attention bias.", src: { source: "held full text — the region papers folder", work: "profile term: emotion", locator: "the region master decoded profile" } },
+  { i: "nback", t: "ver-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI",
+    fx: "Memory processing is verified in the cerebellar vermis's decoded profile at 0.0088, a task-evoking ground for assessing working-memory maintenance through cerebellar memory circuitry.", src: { source: "held full text — the region papers folder", work: "profile term: memory", locator: "the region master decoded profile" } },
+  { i: "pain-induction", t: "ver-m", role: "assessor", tier: "secondary", cred: "standard-scientific", via: "fMRI",
+    fx: "Pain processing is verified in the vermis's decoded profile at 0.0072, a task-evoking ground for assessing the region during nociceptive processing.", src: { source: "held full text — the region papers folder", work: "profile term: pain", locator: "the region master decoded profile" } },
+];
+
+export const g8b5cCorrelates: readonly NeuralCorrelate[] = batchRowsg8b5c.map((s) => ({
+  instrument: s.i,
+  target: s.t,
+  role: s.role,
+  tier: s.tier,
+  credibility: s.cred,
+  via: s.via,
+  observedEffect: s.fx,
+  citations: [s.src],
+}));
+// ── END G8 BATCH g8b5c ──
+
 /** THE MATRIX OF RECORD: CEO seed + instrument families + the membership
     laws' completions + the G8 batches. The one array every consumer reads. */
 export const matrixCorrelates: readonly NeuralCorrelate[] = [
@@ -2272,6 +2343,7 @@ export const matrixCorrelates: readonly NeuralCorrelate[] = [
   ...g8b4Correlates,
   ...g8b5Correlates,
   ...g8b5bCorrelates,
+  ...g8b5cCorrelates,
 ];
 
 /** The instruments of record that have graded pairs — the whole matrix

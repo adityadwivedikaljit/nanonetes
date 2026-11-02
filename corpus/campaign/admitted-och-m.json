@@ -1,28 +1,28 @@
 [
  {
-  "instrument": "face-identity",
+  "instrument": "reward-prediction",
   "target": "och-m",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "'Pictures' (rank 14) is the region's strongest visual-delivery term: face-identity trials present face images whose light crosses the chiasm, consistent with the held picture-viewing evidence.",
+  "observedEffect": "Reward processing is the optic chiasm's strongest profile association at 0.0254 with ventral-striatum terms, a task-evoking ground for reward-anticipation delivery through retinohypothalamic reward circuitry.",
   "evidence": {
    "kind": "profile",
-   "term": "pictures"
+   "term": "reward"
   }
  },
  {
-  "instrument": "cyberball",
+  "instrument": "emotional-stroop",
   "target": "och-m",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Profile term 'social' (rank 12) marks this region's held social-task evidence: cyberball is delivered as on-screen visual play whose display frames cross the retino-chiasmal relay throughout exclusion and inclusion blocks.",
+  "observedEffect": "Emotional processing is verified in the chiasm's decoded profile at 0.0111 alongside amygdala coupling, a task-evoking ground for delivering emotional-content attention bias.",
   "evidence": {
    "kind": "profile",
-   "term": "social"
+   "term": "emotional"
   }
  }
 ]

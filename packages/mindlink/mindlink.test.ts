@@ -924,7 +924,7 @@ Deno.test("G7 THE AUDIT: correlates.json equals the authored matrix, pair for pa
   // the first merge's 45 + the post-merge flights' 37 net-new (ba17-m pcl-m ce-l
   // spl-l smg-l ipocs-l ips-l fug-l mog-l; 3 internal dedups). Full-bar 24.
   // 1,627 through the first merge; 1,582 through batch 4; 1,541 through batch 3.
-  deepStrictEqual(jsonPairs, 1725, "the json pair count of record (seed + families + the membership laws + G8 batches 1-5 + the round-4 chain g8b5b)");
+  deepStrictEqual(jsonPairs, 1751, "the json pair count of record (seed + families + the completion laws + G8 batches 1-5 + the round-4 chain g8b5b + g8b5c finale)");
   deepStrictEqual(Object.keys(j.parts).length, 112, "the json part count of record (every manifest region + the structure addresses ifgop/lc)");
   deepStrictEqual(emitted, authored, "emitted pairs === authored pairs (set equality under the pair-key law)");
 });

@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "instrument": "pain-induction",
+  "target": "sc-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Pain processing is the right superior colliculus's strongest profile association at 0.0213, a task-evoking ground for nociceptive delivery through midbrain threat circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pain"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "sc-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Reward processing is verified in the superior colliculus's decoded profile at 0.0179, a task-evoking ground for reward-anticipation delivery to midbrain orientation circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "sc-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Reward and pain terms in the superior colliculus's decoded profile (0.0179/0.0213) ground delivery of reward-versus-punishment processing in midbrain valuation circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "sc-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Response processing is verified in the superior colliculus's decoded profile at 0.0071, a task-evoking ground for timed choice engagement of the collicular orienting system.",
+  "evidence": {
+   "kind": "profile",
+   "term": "response"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "sc-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Reward at 0.0179 with striatal coupling terms grounds delivery of affective decision-making under risk through collicular-striatal orienting loops.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ }
+]

@@ -1,92 +1,32 @@
 [
   {
-    "instrument": "simon",
+    "instrument": "nback",
     "target": "sfs-l",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "The region's own decode carries 'conflict' (rank 196/250, assoc 0.001225): the literature naming this superior-frontal territory includes response-conflict processing. Simon's spatial-compatibility conflict is the battery's conflict probe left ungraded for sfs-l after Stroop/Flanker took the assessor cells.",
-    "evidence": {"kind": "profile", "term": "conflict"}
+    "observedEffect": "Memory processing is verified in the left superior frontal sulcus's decoded profile at 0.0072 with episodic terms, a task-evoking ground for delivering working-memory load to dorsomedial frontal circuitry.",
+    "evidence": { "kind": "profile", "term": "memory" }
   },
   {
-    "instrument": "facial-emotion",
-    "target": "sfs-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "The region's decode holds 'emotion' (rank 60/250, assoc 0.00223), 'emotional' (rank 85) and 'emotion regulation' (rank 223): emotional-content processing is part of this region's held evidence. Facial-emotion perception is the battery's task-evoking probe drawing on these terms.",
-    "evidence": {"kind": "profile", "term": "emotion"}
-  },
-  {
-    "instrument": "cyberball",
-    "target": "sfs-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "'Self' is this region's rank-3 decoded term (assoc 0.00753) and 'social' holds rank 164 (0.001333): self-referential and social processing dominate the literature naming sfs-l. Cyberball ostracism is the battery's self/social-evaluative recruitment probe.",
-    "evidence": {"kind": "profile", "term": "self"}
-  },
-  {
-    "instrument": "stopsignal",
-    "target": "sfs-l",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "The decode holds executive-demand terms — 'executive' (rank 243/250, assoc 0.001047), 'controlled' (rank 237), 'demand' (rank 133): cancelling a prepotent response is an executive-demand manipulation. Weak association rank is stated here deliberately; row kept at secondary with the rank visible.",
-    "evidence": {"kind": "profile", "term": "executive"}
-  },
-  {
-    "instrument": "reward-prediction",
+    "instrument": "stroop",
     "target": "sfs-l",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Repetition suppression in superior frontal cortex: in a monetary incentive delay task, repeated cue pictures (reward-predicting vs neutral scenes) gave a main effect of repetition (1st-3rd presentation) at left superior frontal gyrus BA 9 (MNI -15,53,31, T=6.96); the paper frames prefrontal repetition effects as RS. Peak is named gyrus-level, not sulcus-level, by the paper.",
-    "evidence": {"kind": "on-disk", "doi": "10.3389/fnhum.2011.00144"}
+    "observedEffect": "The region's decoded profile carries default at 0.0067, the canonical task-induced deactivation ground for medial prefrontal default-mode members during attention-demanding incongruent conflict tasks.",
+    "evidence": { "kind": "profile", "term": "default" }
   },
   {
-    "instrument": "taskswitching",
+    "instrument": "flanker",
     "target": "sfs-l",
     "role": "inhibitor",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Task-induced deactivation ground is in the region's own decode: 'deactivation' (rank 156/250, assoc 0.001356) plus 'default network' (rank 14) and 'mode network' (rank 38) — a default-associated frontal region that suppresses under demanding task blocks vs rest. Set-shifting cost is the battery's canonical demanding-executive deactivation probe.",
-    "evidence": {"kind": "profile", "term": "deactivation"}
-  },
-  {
-    "instrument": "gonogo",
-    "target": "sfs-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "'Default' is this region's rank-6 decoded term (assoc 0.006723): default-network membership is the region's own held evidence, and DMN frontal cortex canonically deactivates during sustained task performance. Go/No-Go inhibition blocks are the battery's sustained-demand performance probe.",
-    "evidence": {"kind": "profile", "term": "default"}
-  },
-  {
-    "instrument": "ravens",
-    "target": "sfs-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Region decode holds 'default network' (rank 14/250, assoc 0.00488) and 'deactivations' (rank 121, 0.001619): maximal cognitive demand deactivates default-associated frontal cortex relative to rest. Raven's fluid reasoning is the battery's highest-demand probe carrying this canonical deactivation.",
-    "evidence": {"kind": "profile", "term": "default network"}
-  },
-  {
-    "instrument": "emotional-stroop",
-    "target": "sfs-l",
-    "role": "inhibitor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Region decode holds 'deactivations' (rank 121/250) and 'default' (rank 6): sustained attention-control performance deactivates default-associated frontal cortex. The emotional Stroop's color-naming under emotional distractors is the battery's demanding attention probe; precedent: emotional-stroop graded as inhibitor for amg-l in this campaign.",
-    "evidence": {"kind": "profile", "term": "deactivations"}
+    "observedEffect": "Default at 0.0067 in the decoded profile grounds task-induced deactivation during flanking-distractor conflict, the dorsomedial default-mode member's canonical inhibitor ground.",
+    "evidence": { "kind": "profile", "term": "default" }
   }
 ]

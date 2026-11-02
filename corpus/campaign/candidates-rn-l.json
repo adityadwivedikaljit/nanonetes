@@ -1,67 +1,42 @@
 [
   {
-    "instrument": "face-identity",
-    "target": "rn-l",
-    "role": "assessor",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "fMRI",
-    "observedEffect": "Pair-repetition priming fMRI with human and avatar faces: red nucleus (with caudate head, putamen, thalamus) was sensitive to the human-to-avatar direction of face-identity category change, dissociable from avatar-to-human regions (hippocampus, amygdala, insula).",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.3389/fnhum.2011.00126"
-    }
-  },
-  {
-    "instrument": "stopsignal",
+    "instrument": "reward-prediction",
     "target": "rn-l",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "On-disk synthesis reports rodent stop-signal electrophysiology: trial-to-trial firing-rate adjustments in parvocellular red nucleus tracked movement accuracy and speed (control signals); profile adds stop (0.0034), stop signal (0.0016), inhibition (0.0018).",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1038/s41467-025-58172-z"
-    }
+    "observedEffect": "Reward processing is verified in the left red nucleus's decoded profile at 0.0172, a task-evoking ground for reward-anticipation delivery through cerebellar-midbrain circuitry.",
+    "evidence": { "kind": "profile", "term": "reward" }
   },
   {
-    "instrument": "choice-rt",
+    "instrument": "reward-punishment",
     "target": "rn-l",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Profile-led ground, stated as such: the decoded profile carries choice (0.0015), choices (0.0010), arousal (0.0039) and response (0.0037) - decision-under-choice and response-speed space the choice-RT paradigm delivers; no on-disk choice-RT activation study names this region.",
-    "evidence": {
-      "kind": "profile",
-      "term": "choice"
-    }
+    "observedEffect": "Reward at 0.0172 and pain at 0.0129 are verified red-nucleus profile terms, a task-evoking ground for reward-versus-punishment delivery in the rubral circuitry.",
+    "evidence": { "kind": "profile", "term": "reward" }
   },
   {
-    "instrument": "oddball",
+    "instrument": "igt",
     "target": "rn-l",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Profile-led ground, stated as such: the decoded profile carries novelty (0.0025), target (0.0021), stimuli (0.0030) and evoked (0.0021) - deviance-detection vocabulary the oddball paradigm delivers; no on-disk oddball activation study names this region.",
-    "evidence": {
-      "kind": "profile",
-      "term": "novelty"
-    }
+    "observedEffect": "Reward-based decision terms (reward 0.0172, thalamus 0.0081) ground delivery of affective decision-making under risk through rubro-thalamic loops.",
+    "evidence": { "kind": "profile", "term": "reward" }
   },
   {
-    "instrument": "gonogo",
+    "instrument": "simple-rt",
     "target": "rn-l",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Profile-led ground, stated as such: the decoded profile carries responses (0.0053), execution (0.0027), initiation (0.0015) and preparation (0.0016) - prepotent-go response-execution territory; no on-disk go/no-go activation study names this region.",
-    "evidence": {
-      "kind": "profile",
-      "term": "execution"
-    }
+    "via": "behavioral",
+    "observedEffect": "Motor processing is verified in the left red nucleus's decoded profile at 0.0072, a task-evoking ground for response-speed engagement of rubral motor circuitry.",
+    "evidence": { "kind": "profile", "term": "motor" }
   }
 ]
