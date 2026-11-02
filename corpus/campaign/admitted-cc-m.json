@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "instrument": "reward-prediction",
+  "target": "cc-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Reward anticipation is the region's third decoded term (0.006) beside striatal co-holds: anticipation and prediction-error tasks drive exactly the striatal-anticipation signal this tract's profile encodes, so the anticipation task evokes the reward space the region's own evidence holds.",
+  "evidence": {
+   "kind": "profile",
+   "term": "anticipation"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "cc-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Reward is the region's top decoded term (0.008) with striatal and caudate co-holds: tasks contrasting rewarded against punished outcomes evoke the incentive-processing space this tract's profile co-holds, making reward-punishment processing a direct evoker of that held space.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "cc-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "The region's profile co-holds thalamus (0.005), the supraspinal nociceptive relay pain tasks engage; delivering noxious stimuli evokes the thalamic-cingulate pain circuitry beside which this tract's decoded evidence sits.",
+  "evidence": {
+   "kind": "profile",
+   "term": "thalamus"
+  }
+ },
+ {
+  "instrument": "stroop",
+  "target": "cc-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "In acute mTBI, corpus callosum white-matter diffusivity tracked antisaccade latency, which correlated with Stroop color-word interference scores (r2=0.439) - callosal integrity indexing interference-control performance.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.3389/fneur.2015.00271"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "cc-m",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Caudate is the region's second decoded term (0.008): fMRI reward-versus-punishment tasks read out caudate feedback signals, so this instrument assesses the striatal incentive processing the region's own profile co-holds.",
+  "evidence": {
+   "kind": "profile",
+   "term": "caudate"
+  }
+ }
+]

@@ -1,28 +1,28 @@
 [
  {
-  "instrument": "taskswitching",
+  "instrument": "reward-prediction",
   "target": "cd-l",
-  "role": "stimulator",
+  "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Event-related fMRI of cognitive set-shifting (High-IQ vs Average-IQ, n=28 healthy adults) lists the left caudate nucleus (-14, 17, 3) among regions with IQ-group activation differences.",
+  "via": "fMRI",
+  "observedEffect": "Task-induced deactivation: in this folder's first-person-shooter fMRI study, the caudate nucleus deactivated whenever the player missed an expected reward (eliminated instead of rewarded) - the paper reads this as negative reward prediction error suppressing striatal activity.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1093/cercor/bhp130"
+   "doi": "10.1186/1471-2202-12-66"
   }
  },
  {
-  "instrument": "nback",
+  "instrument": "reward-punishment",
   "target": "cd-l",
-  "role": "stimulator",
+  "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Adapted Brown-Peterson verbal working-memory fMRI (children/adolescents, n=16, ages 8-16) reports the caudate nucleus among regions activated during active retrieval vs baseline.",
+  "via": "fMRI",
+  "observedEffect": "Task-induced deactivation: relative to ongoing gameplay, failure (punishment) events produced a relative deactivation of the caudate nucleus together with medial orbitofrontal cortex in this folder's shooter-game fMRI study of affective evaluation.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0179959"
+   "doi": "10.1186/1471-2202-12-66"
   }
  }
 ]
