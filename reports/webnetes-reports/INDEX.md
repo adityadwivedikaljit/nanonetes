@@ -25,6 +25,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-021 | Autosave draft | 5aa8b2f line | probe-dirty |
 | FEATURE-022 | Journal history: list, preview, restore | [FEATURE-022-history-journal.md](FEATURE-022-history-journal.md) | in this folder |
 | FEATURE-032 | The studio chrome, Wix-exact | [FEATURE-032-wix-chrome.md](FEATURE-032-wix-chrome.md) | in this folder |
+| FEATURE-023 | Wizard teeth — the business/features answers shape the draft | [FEATURE-023-wizard-teeth.md](FEATURE-023-wizard-teeth.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
