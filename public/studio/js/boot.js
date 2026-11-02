@@ -113,7 +113,8 @@
     const mod = e.metaKey || e.ctrlKey;
     if (mod) {
       const k = e.key.toLowerCase();
-      if (k === "z" && !e.shiftKey) { e.preventDefault(); ST.undo(); handled = true; }
+      if (k === "k") { e.preventDefault(); ST.toggleCmdk(); handled = true; } // ISSUE-30
+      else if (k === "z" && !e.shiftKey) { e.preventDefault(); ST.undo(); handled = true; }
       else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); ST.redo(); handled = true; }
       else if (k === "s") { e.preventDefault(); ST.saveSlug(); handled = true; }
       else if (k === "d") { e.preventDefault(); if (ST.state.selectedId) { ST.duplicateSection(ST.state.selectedId); handled = true; } }
