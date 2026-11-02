@@ -53,7 +53,9 @@
     ".nn-insert.nn-snap{height:3px}" +
     ".nn-drop-target{outline:2px solid var(--accent,currentColor);outline-offset:-2px}" +
     "body.nn-dragging{user-select:none}" +
-    ".nn-insert{position:absolute;height:2px;background:var(--accent,currentColor);z-index:9998;pointer-events:none}";
+    ".nn-insert{position:absolute;height:2px;background:var(--accent,currentColor);z-index:9998;pointer-events:none}" +
+    ".nn-rs-handle{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--accent,currentColor);border-radius:50%;z-index:9999}" +
+    ".nn-rs-handle.n,.nn-rs-handle.s{cursor:ns-resize}.nn-rs-handle.e,.nn-rs-handle.w{cursor:ew-resize}";
 
   // PKG-036/PKG-040: the canvas wiring injected beside the selection script —
   // the hover pair (class on the closest [data-component], cleared on leaving
@@ -277,7 +279,7 @@
       }
       const wired = r.html.replace("</body>",
         '<script>window.__NN_LOCKED=' + JSON.stringify(lockedMap) + ';</script>'
-        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");parent.postMessage({nnSelect:all.indexOf(el),slot:(sl.getAttribute("data-slot")||"main")},"*")});<\/script>'
+        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");renderHandles(el);parent.postMessage({nnSelect:all.indexOf(el),slot:(sl.getAttribute("data-slot")||"main")},"*")});\nwindow.renderHandles=function(el){document.querySelectorAll(".nn-rs-handle").forEach(function(h){h.remove()});if(!el)return;var r=el.getBoundingClientRect();var dirs=["nw","n","ne","e","se","s","sw","w"];var pos={nw:[r.left,r.top],n:[r.left+r.width/2,r.top],ne:[r.right,r.top],e:[r.right,r.top+r.height/2],se:[r.right,r.bottom],s:[r.left+r.width/2,r.bottom],sw:[r.left,r.bottom],w:[r.left,r.top+r.height/2]};for(var i=0;i<8;i++){var h=document.createElement("div");h.className="nn-rs-handle "+dirs[i];h.dataset.dir=dirs[i];var xy=pos[dirs[i]];h.style.left=(xy[0]+window.scrollX-5)+"px";h.style.top=(xy[1]+window.scrollY-5)+"px";document.body.appendChild(h);h.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();startResize(el,this.dataset.dir,ev)})}};\nwindow.startResize=function(el,dir,ev){var r=el.getBoundingClientRect();var sx=ev.clientX,sy=ev.clientY,sw=r.width,sh=r.height,nw=sw,nh=sh;function onMove(e){if(dir.indexOf("e")>=0)nw=Math.max(240,sw+e.clientX-sx);if(dir.indexOf("s")>=0)nh=Math.max(160,sh+e.clientY-sy);if(dir.indexOf("w")>=0)nw=Math.max(240,sw-(e.clientX-sx));if(dir.indexOf("n")>=0)nh=Math.max(160,sh-(e.clientY-sy));el.style.width=nw+"px";el.style.height=nh+"px";window.renderHandles(el)}function onUp(){document.removeEventListener("mousemove",onMove);document.removeEventListener("mouseup",onUp);var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));parent.postMessage({nnResize:{slot:(sl.getAttribute("data-slot")||"main"),index:all.indexOf(el),w:Math.round(nw),h:Math.round(nh)}},"*")}document.addEventListener("mousemove",onMove);document.addEventListener("mouseup",onUp)};<\/script>'
         + "<style>" + NN_PREVIEW_STYLE + "</style>"
         + "<script>" + NN_CANVAS_WIRING + "<\/script>"
         + "</body>");
@@ -378,6 +380,16 @@
     // remove-then-insert is the exact inverse of what the line showed. The
     // reorder goes through the one writer — the journal snapshots it like
     // every other mutation.
+    if (e.data && e.data.nnResize && typeof e.data.nnResize === "object") {
+      const slotName = typeof e.data.nnResize.slot === "string" ? e.data.nnResize.slot : "main";
+      const arr = state.model.slots[slotName] ?? [];
+      const sec = arr[e.data.nnResize.index];
+      const w = e.data.nnResize.w, h = e.data.nnResize.h;
+      if (!sec || !Number.isFinite(w) || !Number.isFinite(h)) return;
+      sec.size = { w, h };
+      S.record("resize: " + sec.kind + " \u2192 " + w + "x" + h);
+      S.scheduleCompose();
+    }
     if (e.data && e.data.nnReorder && typeof e.data.nnReorder === "object") {
       const slotName = typeof e.data.nnReorder.slot === "string" ? e.data.nnReorder.slot : "main";
       const arr = state.model.slots[slotName];

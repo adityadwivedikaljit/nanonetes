@@ -63,6 +63,20 @@ function parseSlots(x: unknown): PageModel["slots"] {
         if (locked !== true) throw new TypeError(`slots.${id}[${i}].locked: expected true when present`);
         section["locked"] = true;
       }
+      // ISSUE-38: the freeform size rides the boundary — sane px or refused
+      const size = sec["size"];
+      if (size !== undefined) {
+        const so2 = reqObj(size, `slots.${id}[${i}].size`);
+        const outS: Record<string, number> = {};
+        for (const k of ["w", "h"] as const) {
+          const n = so2[k];
+          if (n !== undefined) {
+            if (typeof n !== "number" || !Number.isFinite(n) || n < 120 || n > 5000) throw new TypeError(`slots.${id}[${i}].size.${k}: expected 120-5000`);
+            outS[k] = n;
+          }
+        }
+        if (Object.keys(outS).length) section["size"] = outS;
+      }
       // ISSUE-48: the DESIGN style rides the boundary — validated shape or a
       // named TypeError; the composed page reads exactly what this admits.
       const style = sec["style"];

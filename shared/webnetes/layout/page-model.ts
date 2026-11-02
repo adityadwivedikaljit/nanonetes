@@ -132,6 +132,8 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // the DESIGN style emits as deterministic inline styles on the section's
       // own tag: the right panel's per-element properties reach the page.
       const stl: string[] = [];
+      if (s.size?.w !== undefined) stl.push(`width:${s.size.w}px`, "margin-inline:auto");
+      if (s.size?.h !== undefined) stl.push(`height:${s.size.h}px`);
       if (s.style?.align) stl.push(`text-align:${s.style.align}`);
       if (s.style?.width !== undefined) stl.push(`max-width:${s.style.width}px`, "margin-inline:auto");
       if (s.style?.pad !== undefined) stl.push(`padding:${s.style.pad}px`);
