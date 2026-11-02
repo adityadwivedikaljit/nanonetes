@@ -1,0 +1,28 @@
+[
+ {
+  "instrument": "cyberball",
+  "target": "smg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Cyberball fMRI: left SMG (BA40, -39 -36 18) deactivated during implicit social exclusion vs inclusion in healthy controls, while explicit exclusion activated it; suicide-attempters deactivated in both exclusion conditions.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1038/s41598-017-00211-x"
+  }
+ },
+ {
+  "instrument": "lexical-decision",
+  "target": "smg-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Lexical decision deactivated the supramarginal gyrus that was strongly activated during naturalistic story reading; negative activations typical of the default-mode network included the anterior supramarginal gyrus.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0124388"
+  }
+ }
+]

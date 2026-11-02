@@ -1,132 +1,22 @@
 [
- {
-  "instrument": "flanker",
-  "target": "fmg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Task-fMRI review: in cross-dimensional visual search, dimension change-related activation was observed on the banks of the left frontomarginal gyrus; the region is recruited when contextual interference is implicitly detected during visual search.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3390/brainsci2020254"
+  {
+    "instrument": "taskswitching",
+    "target": "fmg-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Rule processing is verified in the left frontomarginal gyrus's decoded profile at 0.0043, a task-evoking ground for delivering rule-switching load to lateral prefrontal circuitry.",
+    "evidence": { "kind": "profile", "term": "rule" }
+  },
+  {
+    "instrument": "ravens",
+    "target": "fmg-l",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Relational processing is verified in the region's decoded profile at 0.0071 alongside lateral prefrontal terms, a task-evoking ground for fluid-reasoning matrix delivery.",
+    "evidence": { "kind": "profile", "term": "relational" }
   }
- },
- {
-  "instrument": "reward-punishment",
-  "target": "fmg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile ranks 'food' 25th (assoc 0.004) beside 'orbitofrontal'/'ofc' terms; this orbital-surface convolution sits in canonical food-value/valence-outcome cortex engaged by reward-versus-punishment feedback.",
-  "evidence": {
-   "kind": "profile",
-   "term": "food"
-  }
- },
- {
-  "instrument": "facial-emotion",
-  "target": "fmg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile carries the facial-emotion terms 'happy faces' (rank 201, 0.0015) and 'emotion' (rank 46, 0.0031), implicating polar-orbital cortex in evaluating facial-expression valence.",
-  "evidence": {
-   "kind": "profile",
-   "term": "happy faces"
-  }
- },
- {
-  "instrument": "emotional-stroop",
-  "target": "fmg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile carries emotional-control terms 'reappraisal' (rank 24, 0.0042) and 'emotion regulation' (rank 185, 0.0016); attentional-bias tasks over emotional content probe this same circuitry.",
-  "evidence": {
-   "kind": "profile",
-   "term": "reappraisal"
-  }
- },
- {
-  "instrument": "gonogo",
-  "target": "fmg-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile includes 'inhibitory control' (rank 245, 0.0014) - the task domain go/no-go paradigms operationalize; rostral prefrontal/orbital cortex participates in controlled restraint of prepotent responses.",
-  "evidence": {
-   "kind": "profile",
-   "term": "inhibitory control"
-  }
- },
- {
-  "instrument": "stroop",
-  "target": "fmg-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "The region's own decoded profile carries 'default network' (rank 55, 0.0029) with 'resting' terms: a task-negative polar-orbital node, canonically deactivated as demanding conflict tasks like the Stroop recruit control networks.",
-  "evidence": {
-   "kind": "profile",
-   "term": "default network"
-  }
- },
- {
-  "instrument": "simon",
-  "target": "fmg-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Profile term 'default' (rank 77, 0.0025) marks task-negative association; demand-dependent deactivation of default cortex during spatial-compatibility conflict (Simon) is the canonical task-negative response.",
-  "evidence": {
-   "kind": "profile",
-   "term": "default"
-  }
- },
- {
-  "instrument": "stopsignal",
-  "target": "fmg-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Profile carries 'resting' (rank 94, 0.0023); effortful response cancellation suppresses default-mode activity demand-dependently, so this task-negative polar node deactivates under stop-signal demand.",
-  "evidence": {
-   "kind": "profile",
-   "term": "resting"
-  }
- },
- {
-  "instrument": "mental-rotation",
-  "target": "fmg-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Profile carries 'resting state' (rank 162, 0.0018); sustained effortful visuospatial transformation is a canonical default-mode deactivator, opposing this region's task-negative resting association.",
-  "evidence": {
-   "kind": "profile",
-   "term": "resting state"
-  }
- },
- {
-  "instrument": "choice-rt",
-  "target": "fmg-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded 'default network'/'resting state' terms mark the region task-negative; as choice difficulty rises, demand networks recruit while default cortex is correspondingly suppressed in a load-dependent way.",
-  "evidence": {
-   "kind": "profile",
-   "term": "default network"
-  }
- }
 ]

@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "instrument": "repetition-priming",
+  "target": "iog-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The on-disk RS table reports a left midfusiform/inferior occipital gyrus cluster at (-46, -62, -10, Z=6.01) showing significant repetition suppression (first presentation exceeding repeats).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0013204"
+  }
+ }
+]

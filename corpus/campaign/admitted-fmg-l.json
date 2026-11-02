@@ -1,28 +1,28 @@
 [
  {
-  "instrument": "reward-punishment",
+  "instrument": "taskswitching",
   "target": "fmg-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Decoded profile ranks 'food' 25th (assoc 0.004) beside 'orbitofrontal'/'ofc' terms; this orbital-surface convolution sits in canonical food-value/valence-outcome cortex engaged by reward-versus-punishment feedback.",
+  "observedEffect": "Rule processing is verified in the left frontomarginal gyrus's decoded profile at 0.0043, a task-evoking ground for delivering rule-switching load to lateral prefrontal circuitry.",
   "evidence": {
    "kind": "profile",
-   "term": "food"
+   "term": "rule"
   }
  },
  {
-  "instrument": "emotional-stroop",
+  "instrument": "ravens",
   "target": "fmg-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Decoded profile carries emotional-control terms 'reappraisal' (rank 24, 0.0042) and 'emotion regulation' (rank 185, 0.0016); attentional-bias tasks over emotional content probe this same circuitry.",
+  "observedEffect": "Relational processing is verified in the region's decoded profile at 0.0071 alongside lateral prefrontal terms, a task-evoking ground for fluid-reasoning matrix delivery.",
   "evidence": {
    "kind": "profile",
-   "term": "reappraisal"
+   "term": "relational"
   }
  }
 ]

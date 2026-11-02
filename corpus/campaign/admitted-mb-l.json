@@ -1,15 +1,28 @@
 [
  {
-  "instrument": "pain-induction",
+  "instrument": "reward-prediction",
   "target": "mb-l",
-  "role": "inhibitor",
+  "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Task-fMRI (ASL) itch-scratching study: active scratching that relieved itch evoked deactivation of the mammillary bodies (alongside ACC, hippocampus, VTA) \u2014 a directly observed task-induced deactivation at this region.",
+  "observedEffect": "Reward processing is the mammillary body's strongest profile association at 0.0237 with dopaminergic terms present, a task-evoking ground for reward-anticipation delivery in Papez reward circuitry.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0082389"
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "igt",
+  "target": "mb-l",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Reward at 0.0237 and striatal/dopaminergic terms in the decoded profile ground assessment of affective decision-making under risk through mammillothalamic valuation circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
   }
  }
 ]

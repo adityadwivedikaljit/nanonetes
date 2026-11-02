@@ -1,25 +1,38 @@
 [
  {
-  "instrument": "choice-rt",
+  "instrument": "reward-prediction",
   "target": "cl-r",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "The decode holds response (0.0035, rank 30), responses (0.0033, rank 35) and feedback (0.0066, rank 11) with basal ganglia (0.0074) and putamen (0.0119; top co-activation, 1,335 studies) \u2014 speeded-response selection under per-trial feedback, the content choice-RT delivery exercises.",
+  "observedEffect": "The right claustrum's decoded profile carries reward processing at 0.0067, a task-evoking ground for delivering reward-anticipation paradigms to the mirror of the salience-coupled claustrum.",
   "evidence": {
    "kind": "profile",
-   "term": "feedback"
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "cl-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Pain processing is the right claustrum's second-strongest profile association at 0.0200, a task-evoking ground for nociceptive delivery paradigms, mirroring the admitted left-claustrum row.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pain"
   }
  },
  {
   "instrument": "simple-rt",
   "target": "cl-r",
-  "role": "assessor",
+  "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "behavioral",
-  "observedEffect": "Right-homolog of cl-l's admitted row: the region's rank-2 decoded term is motor (0.0189, rank 2) with movements (0.0089), movement (0.0085), hand (0.0053) and finger (0.0028); simple response time is the behavioral readout of the motor response speed this profile encodes.",
+  "observedEffect": "Motor processing is the region's strongest profile association at 0.0189, a task-evoking ground for simple response-speed engagement of the claustrum's reported motor-salience circuitry.",
   "evidence": {
    "kind": "profile",
    "term": "motor"

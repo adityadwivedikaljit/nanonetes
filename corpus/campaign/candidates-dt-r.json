@@ -1,32 +1,22 @@
 [
   {
-    "instrument": "igt",
+    "instrument": "nback",
     "target": "dt-r",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Task fMRI in 81 adolescents repeatedly choosing cautious (1 cent) vs risky (win 5 or lose 10 cents) responses: the groups' activity-differences table for activity before risky responses lists the right dentate (MNI 14, -58, -32, T=3.2) among its cerebellar structures, under regions showing gender-by-group interaction.",
-    "evidence": { "kind": "on-disk", "doi": "10.1371/journal.pone.0132322" }
+    "observedEffect": "Working memory is the right dentate's verified profile association at 0.0070, the cerebellar-nucleus ground for delivering WM maintenance-and-manipulation load.",
+    "evidence": { "kind": "profile", "term": "wm" }
   },
   {
-    "instrument": "pain-induction",
+    "instrument": "oddball",
     "target": "dt-r",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Source-imaged laser-evoked potentials (128-channel EEG, n=14, fed/fasted): noxious laser stimulation engaged a right cerebellar source (MNI 18, -50, -35, peaking ~404 ms) that tracked pain ratings; this activation was attenuated in the context of appetitive food photographs.",
-    "evidence": { "kind": "on-disk", "doi": "10.1152/jn.00504.2014" }
-  },
-  {
-    "instrument": "reward-punishment",
-    "target": "dt-r",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Neurosynth decode of the region's held evidence ranks 'valence' (rank 62, a=0.0032) among its top terms: studies manipulating affective valence — the reward-vs-punishment axis — co-activate the right dentate.",
-    "evidence": { "kind": "profile", "term": "valence" }
+    "observedEffect": "Novelty processing is verified in the right dentate's decoded profile at 0.0055, a task-evoking ground for deviance-detection delivery to the cerebellar timing circuitry.",
+    "evidence": { "kind": "profile", "term": "novel" }
   }
 ]

@@ -1,0 +1,15 @@
+[
+ {
+  "instrument": "repetition-priming",
+  "target": "prg-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Repeating the identical picture holds right precentral image-selective voxels in a suppressed state: this fMRI-adaptation study's image-selective ROI set includes right precentral gyrus (44, 2, 34; 243 voxels, t=5.77), and that tuning type stayed adapted to identical repeats (Deviant Level 1 below Levels 2-5, t(17)>4.84).",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1093/cercor/bhq113"
+  }
+ }
+]

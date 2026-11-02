@@ -1,6 +1,6 @@
 {
  "generated": "gen-correlates-index.ts (G6)",
- "pairs": 1664,
+ "pairs": 1725,
  "parts": {
   "fp-m": [
    {
@@ -1252,6 +1252,36 @@
     "observedEffect": "ROI analysis on the intentional-inhibition (White NoGo > Go) contrast found left IFG pars orbitalis (-42,39,-12) activated after 0-1 preceding go trials and deactivated after 2-3 (ROI values differ from zero, p<0.05) — task-history deactivation of this region, on disk.",
     "flagged": null,
     "hosted": "gonogo"
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The on-disk table reports repetition suppression for familiar faces in the left inferior frontal gyrus cluster at (-36, 26, -6), the orbital-region adaptation ground for attenuated response to repeated faces.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "EEG",
+    "observedEffect": "The on-disk fMRI-EEG study reports suppression of activity to repeated intentions in the inferior frontal lobe, with EEG global field power reduced for repeated intentions, an electrophysiological adaptation ground.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Emotional processing is verified in the left orbital IFG's decoded profile at 0.0052, a task-evoking ground for delivering emotional-content attention bias to orbitofrontal emotion circuitry.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "prg-l": [
@@ -2496,6 +2526,26 @@
     "observedEffect": "Decoded profile carries emotional-control terms 'reappraisal' (rank 24, 0.0042) and 'emotion regulation' (rank 185, 0.0016); attentional-bias tasks over emotional content probe this same circuitry.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Rule processing is verified in the left frontomarginal gyrus's decoded profile at 0.0043, a task-evoking ground for delivering rule-switching load to lateral prefrontal circuitry.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "ravens",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Relational processing is verified in the region's decoded profile at 0.0071 alongside lateral prefrontal terms, a task-evoking ground for fluid-reasoning matrix delivery.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "olfs-l": [
@@ -2802,6 +2852,26 @@
     "observedEffect": "The region's decoded profile carries 'interference' (rank 23, association 0.0043) — the conflict construct Simon paradigms measure as spatial-compatibility interference — so Simon-type conflict engagement is a task-evoking readout on that held ground; no Simon-named term exceeds threshold in this profile.",
     "flagged": null,
     "hosted": "simon"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Working memory is verified in the left inferior frontal sulcus's decoded profile at 0.0095 (wm) alongside working-memory at 0.0068, the executive-sulcus ground for delivering WM load.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Task-set processing is verified in the region's decoded profile at 0.0096, a task-evoking ground for delivering set-shifting cost through the frontal executive sulcus.",
+    "flagged": null,
+    "hosted": "switching"
    }
   ],
   "ce-l": [
@@ -8242,6 +8312,16 @@
     "observedEffect": "Co-engaged through the Visual system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The on-disk RS table reports a left midfusiform/inferior occipital gyrus cluster at (-46, -62, -10, Z=6.01) showing significant repetition suppression (first presentation exceeding repeats).",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "cs-m": [
@@ -8282,6 +8362,36 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "During food-product valuation (WTP bidding) fMRI, right calcarine gyrus BOLD was parametrically modulated by willingness-to-pay (cluster 2312, t=6.20, peak 15,-82,10; label-increment effect L calcarine t=3.88) - the region's response indexes the subjective value of anticipated food reward.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Crossmodal repetition suppression was reported in an occipital network explicitly including the calcarine sulcus, the canonical fMR-adaptation ground for attenuated response to repeated stimuli.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The on-disk literature reports that calcarine regions of the visual cortex are modulated by emotional visual stimuli with increased responses, grounding delivery of emotional-content attention tasks.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The decoded profile carries visual imagery at 0.0058, a task-evoking ground for assessing the region during spatial-transformation imagery that recruits early visual cortex.",
     "flagged": null,
     "hosted": null
    }
@@ -9662,6 +9772,16 @@
     "observedEffect": "Task-induced deactivation of a default-mode member: the paper states the default mode network 'includes the medial temporal lobe' and that its regions 'frequently deactivate during active tasks' - demanding externally oriented cognition suppresses the region; the battery's conflict task carries that attentional load.",
     "flagged": null,
     "hosted": "stroop"
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The on-disk study's title reports hippocampal repetition suppression modulated by motivational salience, the canonical fMRI-adaptation ground for attenuated response to repeated stimuli.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ins-l": [
@@ -9970,6 +10090,16 @@
     "observedEffect": "Event-related fMRI of risky decisions (cautious 1-cent vs risky gain-5/lose-10-cent choices) finds insula among regions robustly activated in controls; abstinent antisocial-substance-disorder boys show insular hypoactivation.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Surprising non-rewards (negative prediction errors in a decision task) activated the frontoinsular cortex bilaterally, the folder's on-disk report of salience/preference signals at the insular boundary.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ba4-r": [
@@ -10092,6 +10222,36 @@
     "observedEffect": "Co-engaged through the Motor system of record: the paradigm engages this system (its core members are graded elsewhere in this matrix), and this member is inside that system of record.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Picture-word interference fMRI reports repetition suppression with right-hemisphere signal-decrease peaks in precentral gyrus BA 4: distractors sharing phonological or semantic feature overlap with the picture name drive lower BOLD than the unrelated distractor (conjunction table peak Right precentral gyrus (4), Z=3.45).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "tactile-detection",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Stimulation-evoked deactivation: passive needle somatosensory stimulation at ST36 and two control leg points deactivated right precentral gyrus BA 4 for every point (peaks 25,-21,60, T=-15.75; 44,-11,49, T=-11.41; 14,-24,68, T=-11.34) while insula/S2 activated.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Poffenberger simple-RT fMRI (speeded four-finger key press, response hand blocked): the M1 ROI ipsilateral to the responding hand - right M1 during right-hand blocks - consistently yielded a negative BOLD signal (Fig. 6) and was excluded from the latency analysis as suppressed.",
+    "flagged": null,
+    "hosted": "rt"
    }
   ],
   "ba6-l": [
@@ -10334,6 +10494,56 @@
     "credibility": "standard-scientific",
     "via": "fMRI",
     "observedEffect": "Fast event-related rewarded antisaccade: stage-wise activations (cue anticipation, reward feedback, saccade response) included the superior precentral sulcus, putative human FEF, collapsed across incentive; reward-signaling effects localized to ventral striatum, not FEF.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "iEEG",
+    "observedEffect": "Simultaneous LFP and unit recordings in macaque FEF and ACC during memory-guided saccades: theta (3-9 Hz) and beta (12-30 Hz) phase synchronization rises during the delay while target locations are held in working memory, and ACC-FEF coherence predicts correct versus error performance.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Single-pulse TMS over left or right FEF during a perceptual choice task perturbed choice performance only when applied during evidence integration, not at later categorization - a causal FEF contribution to decision formation under choice.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Continuous theta-burst stimulation over right FEF increased saccadic reaction times on switch trials relative to non-switch trials (greater SRT difference versus S1-control cTBS on switch trials), probing FEF's role in the set-shifting cost of interleaved pro- and anti-saccade blocks.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "contrast-detection",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Pre-target TMS over right FEF enhanced conscious detection of low-contrast near-threshold visual stimuli in detection and categorization tasks, demonstrating a causal FEF contribution to boosting near-threshold visual detection.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Spatial priming of pop-out: repeating a target's location or feature yields bilateral repetition suppression of BOLD in the frontal eye fields (Yoshida et al. as cited), and TMS over left FEF abolishes the location-repetition latency benefit on stay trials.",
     "flagged": null,
     "hosted": null
    }
@@ -12386,6 +12596,26 @@
     "observedEffect": "Adapted Brown-Peterson verbal working-memory fMRI (children/adolescents, n=16, ages 8-16) reports the caudate nucleus among regions activated during active retrieval vs baseline.",
     "flagged": null,
     "hosted": "nback"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Task-induced deactivation: in this folder's first-person-shooter fMRI study, the caudate nucleus deactivated whenever the player missed an expected reward (eliminated instead of rewarded) - the paper reads this as negative reward prediction error suppressing striatal activity.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Task-induced deactivation: relative to ongoing gameplay, failure (punishment) events produced a relative deactivation of the caudate nucleus together with medial orbitofrontal cortex in this folder's shooter-game fMRI study of affective evaluation.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "pu-l": [
@@ -13428,6 +13658,16 @@
     "observedEffect": "Opened on-disk fMRI study of belief evaluation found left claustrum (BA 13) in its condition-by-certainty interaction - claustral tracking of decision certainty when judging propositions; decision-under-uncertainty probes such as the Iowa Gambling Task assay this certainty dimension.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The claustrum's decoded profile carries reward processing at 0.0058, a task-evoking ground for delivering reward-anticipation paradigms to a region co-activated with striatal and insular salience circuitry.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "rn-l": [
@@ -13664,6 +13904,26 @@
     "observedEffect": "Lottery-choice fMRI delivering two simultaneous gain/loss lotteries: cerebellar activity correlated with the combined variance of the two options (cerebellum L -27,-58,-44); the decoded profile carries risky (0.0047, rank 28) and choice (0.0034).",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Timing is the dentate nucleus's clearest profile association at 0.0080, the cerebellar deep-nucleus ground for engaging timed response selection under choice.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "The decoded profile carries dual-task processing at 0.0063, a task-evoking ground for engaging the dentate's cerebellar contribution to executive set management.",
+    "flagged": null,
+    "hosted": "switching"
    }
   ],
   "lv-l": [
@@ -13960,6 +14220,36 @@
     "observedEffect": "Two hours of speeded divided-attention tasks induced fatigue; fMRI then showed significant Pre>Post BOLD deactivation in the midbrain located near the periaqueductal gray and cuneiform of the reticular activation formation at this aqueduct - task-induced deactivation under sustained arousal demand.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk 7T fMRI N-back working-memory study (N=87): mild and moderate cognitive demand each elicited a well-defined ventrolateral PAG BOLD response, resolved against the adjacent cerebral aqueduct this region tracks; the decoded profile carries midbrain (0.008) beside emotional and threat terms.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "On-disk passive-conditioning fMRI study (N=36) eliciting reward temporal-difference errors: a main effect of TDE valence for the entire sample showed activations to positive prediction errors (unexpected juice delivery) in the right midbrain flanking this aqueduct; the profile carries reward (0.011), anticipation (0.005), conditioning (0.004).",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The same conditioning study's valence main effect ran both ways: negative temporal-difference errors (unexpected reward omission) deactivated the right midbrain relative to baseline, with ROI deactivations including midbrain robust in patients - task-induced deactivation of the midbrain tissue surrounding this aqueduct.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "4v-m": [
@@ -14104,6 +14394,56 @@
     "observedEffect": "fMRI of noxious heat pain showed activation of supraspinal pain areas that electroacupuncture preferentially deactivated; the region's profile co-holds pain and nociceptive terms beside cingulate/thalamic co-activations, indexing affective-nociceptive processing.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Reward anticipation is the region's third decoded term (0.006) beside striatal co-holds: anticipation and prediction-error tasks drive exactly the striatal-anticipation signal this tract's profile encodes, so the anticipation task evokes the reward space the region's own evidence holds.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Reward is the region's top decoded term (0.008) with striatal and caudate co-holds: tasks contrasting rewarded against punished outcomes evoke the incentive-processing space this tract's profile co-holds, making reward-punishment processing a direct evoker of that held space.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The region's profile co-holds thalamus (0.005), the supraspinal nociceptive relay pain tasks engage; delivering noxious stimuli evokes the thalamic-cingulate pain circuitry beside which this tract's decoded evidence sits.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "In acute mTBI, corpus callosum white-matter diffusivity tracked antisaccade latency, which correlated with Stroop color-word interference scores (r2=0.439) - callosal integrity indexing interference-control performance.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Caudate is the region's second decoded term (0.008): fMRI reward-versus-punishment tasks read out caudate feedback signals, so this instrument assesses the striatal incentive processing the region's own profile co-holds.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "fx-m": [
@@ -14166,6 +14506,36 @@
     "observedEffect": "In an event-related fMRI monetary gambling task (choose between two risky options; unexpected large gains/losses), the standard-trial GAIN vs fixation contrast reported a fornix activation peak (MNI −24,−40,12, T=13.30; Table 2); the region's decoded profile co-holds monetary 0.0022 and risky 0.0013.",
     "flagged": null,
     "hosted": "igt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward processing is verified in the fornix's decoded profile at 0.0086 with anticipation at 0.0054, a task-evoking ground for reward-anticipation delivery along the Papez-circuit tract.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Pain processing is the fornix's second-strongest profile association at 0.0096, a task-evoking ground for nociceptive delivery paradigms engaging thalamoforniceal circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Feedback processing is verified in the fornix's decoded profile at 0.0043, a task-evoking ground for reward-versus-punishment delivery engaging limbic-loop feedback circuitry.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "mb-l": [
@@ -14258,6 +14628,26 @@
     "observedEffect": "Task-fMRI (ASL) itch-scratching study: active scratching that relieved itch evoked deactivation of the mammillary bodies (alongside ACC, hippocampus, VTA) — a directly observed task-induced deactivation at this region.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward processing is the mammillary body's strongest profile association at 0.0237 with dopaminergic terms present, a task-evoking ground for reward-anticipation delivery in Papez reward circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "igt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Reward at 0.0237 and striatal/dopaminergic terms in the decoded profile ground assessment of affective decision-making under risk through mammillothalamic valuation circuitry.",
+    "flagged": null,
+    "hosted": "igt"
    }
   ],
   "ob-l": [
@@ -14696,6 +15086,16 @@
     "observedEffect": "7T event-related fMRI separating preceding attention from erotic emotional stimuli: emotional-arousal effects in the mediodorsal nucleus, attention/expectancy effects in intralaminar CM/Pf, and lateral-habenula activations during anticipation; 'emotion' (0.002620) is a decoded term of this parcel.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "reward-punishment",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward processing is verified in the pineal region's decoded profile at 0.0053 alongside thalamic and sleep circuitry, a task-evoking ground for reward-versus-punishment delivery paradigms.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ch-l": [
@@ -14798,6 +15198,56 @@
     "observedEffect": "During the RSVP detection task 'task-negative activity was observed in precuneus, FP, LOC, superior frontal gyrus, and cerebellum bilaterally' (task-induced deactivation in default-mode-aligned tissue), and the easy>hard negative task effect fell at left Crus II/left VIIb (-28,-68,-48) - load deepens the suppression; ch-l's top co-activation partner is DMN hub pcg-m (155).",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "mental-rotation",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Assessor tie via the region's own decode: profile terms 'imagined' (association 0.007099, rank 6) and 'imagery' (0.004905, rank 22) mark this hemisphere's evidence base as imagery-tagged, making cerebellar BOLD an admissible fMRI index of imagined spatial-transformation engagement during mental-rotation recordings.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "stroop",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "This hemisphere's own decode is default-mode-tagged: 'default' (association 0.004244, rank 32) with 'networks' (0.008), and its top co-activation partner is DMN hub pcg-m (155). Stroop's sustained selective-attention and incongruency-conflict demand is a canonical task-induced-deactivation paradigm that suppresses default-mode-aligned tissue.",
+    "flagged": null,
+    "hosted": "stroop"
+   },
+   {
+    "instrument": "flanker",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Profile ground: 'default' (association 0.004244, rank 32) in this hemisphere's own decode marks it default-mode-aligned, corroborated by top co-activation with DMN hub pcg-m (155). Flanker's sustained conflict monitoring under flanking distractors is a canonical cognitive-demand paradigm whose control-network costs are paid by task-induced deactivation of default-mode tissue.",
+    "flagged": null,
+    "hosted": "flanker"
+   },
+   {
+    "instrument": "taskswitching",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The decode tags this hemisphere DMN-aligned - 'default' (association 0.004244, rank 32) alongside 'networks' (0.008) - and default-mode hub pcg-m is its strongest co-activation partner (155). Taskswitching's set-shifting executive demand is a canonical suppressor of default-mode-aligned tissue (task-induced deactivation), not a driver of this region.",
+    "flagged": null,
+    "hosted": "switching"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "'default' (association 0.004244, rank 32) places this hemisphere in the default-mode-aligned class whose canonical response to sustained attentional demand is task-induced deactivation; gonogo's continuous vigilance and response-inhibition demand loads control circuits and suppresses DMN tissue, matching the task-negative cerebellar response this folder's own RSVP fMRI paper reports.",
+    "flagged": null,
+    "hosted": "gonogo"
    }
   ],
   "ver-m": [
@@ -15044,6 +15494,56 @@
     "observedEffect": "Two-hour divided-attention fatigue paradigm (RT and accuracy analyzed): significant fatigue-induced midbrain deactivation (Pre>Post), larger under high attentional load — sustained task effort suppresses midbrain BOLD.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward processing is the midbrain's strongest profile association at 0.0188, the dopaminergic ground for delivering reward-anticipation paradigms to substantia-nigra and VTA circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Fear at 0.0082 and threat at 0.0073 are verified midbrain profile terms, a task-evoking ground for delivering facial-emotion perception to amygdala-coupled midbrain threat circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Threat encoding at 0.0073 in the midbrain's decoded profile grounds assessment of attentional bias to emotional content through brainstem threat-modulation circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Response processing is verified in the midbrain's decoded profile at 0.0060, a task-evoking ground for assessing timed choice behavior through brainstem response circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "gonogo",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The midbrain's decoded profile carries response inhibition-relevant terms (response 0.0060, responses 0.0053), grounding assessment of prepotent-response control in basal-ganglia midbrain loops.",
+    "flagged": null,
+    "hosted": "gonogo"
    }
   ],
   "pons-m": [
@@ -15342,6 +15842,56 @@
     "observedEffect": "Profile-only ground: responses (0.0059), threat (0.0067) and fear (0.0051) decode for this region — a defensive sound-driven midbrain relay whose behavioral output speed the simple reaction-time probe reads; the folder's corticofugal sound-driven-defense evidence is filed under oa- filenames the gate does not resolve.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "repetition-priming",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "iEEG",
+    "observedEffect": "The on-disk study's title reports stimulus-specific adaptation in the inferior colliculus, with gabazine experiments localizing GABAergic control of the attenuated response to repeated stimuli.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward processing is verified in the right inferior colliculus's decoded profile at 0.006, a task-evoking ground for delivering reward-anticipation paradigms to midbrain salience circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "facial-emotion",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Emotion processing is verified in the region's decoded profile at 0.006 with threat at 0.007, a task-evoking ground for assessing the colliculus during facial-emotion perception.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "emotional-stroop",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Threat encoding at 0.007 and fear at 0.005 are verified profile terms, grounding assessment of attentional bias to emotional content in midbrain threat circuitry.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "choice-rt",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Response processing is verified in the region's decoded profile at 0.004, a task-evoking ground for assessing timed choice behavior through midbrain response circuitry.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "th-r": [
@@ -15740,6 +16290,16 @@
     "observedEffect": "Profile ground: motor (0.013), movements (0.008) and response (0.004) top the region's own associations - the speeded-response faculty simple/choice RT measures; no on-disk RT-task activation paper names the right pallidum, so the ground rides the profile.",
     "flagged": null,
     "hosted": "rt"
+   },
+   {
+    "instrument": "gonogo",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Inhibition processing is verified in the right external pallidum's decoded profile at 0.005, a task-evoking ground for delivering prepotent-response inhibition load to basal-ganglia circuitry.",
+    "flagged": null,
+    "hosted": "gonogo"
    }
   ],
   "hi-r": [
@@ -16620,6 +17180,26 @@
     "observedEffect": "Source-imaged laser-evoked potentials (128-channel EEG, n=14, fed/fasted): noxious laser stimulation engaged a right cerebellar source (MNI 18, -50, -35, peaking ~404 ms) that tracked pain ratings; this activation was attenuated in the context of appetitive food photographs.",
     "flagged": null,
     "hosted": null
+   },
+   {
+    "instrument": "nback",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Working memory is the right dentate's verified profile association at 0.0070, the cerebellar-nucleus ground for delivering WM maintenance-and-manipulation load.",
+    "flagged": null,
+    "hosted": "nback"
+   },
+   {
+    "instrument": "oddball",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Novelty processing is verified in the right dentate's decoded profile at 0.0055, a task-evoking ground for deviance-detection delivery to the cerebellar timing circuitry.",
+    "flagged": null,
+    "hosted": null
    }
   ],
   "ins-r": [
@@ -16812,6 +17392,36 @@
     "credibility": "standard-scientific",
     "via": "behavioral",
     "observedEffect": "Right-homolog of cl-l's admitted row: the region's rank-2 decoded term is motor (0.0189, rank 2) with movements (0.0089), movement (0.0085), hand (0.0053) and finger (0.0028); simple response time is the behavioral readout of the motor response speed this profile encodes.",
+    "flagged": null,
+    "hosted": "rt"
+   },
+   {
+    "instrument": "reward-prediction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "The right claustrum's decoded profile carries reward processing at 0.0067, a task-evoking ground for delivering reward-anticipation paradigms to the mirror of the salience-coupled claustrum.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "pain-induction",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Pain processing is the right claustrum's second-strongest profile association at 0.0200, a task-evoking ground for nociceptive delivery paradigms, mirroring the admitted left-claustrum row.",
+    "flagged": null,
+    "hosted": null
+   },
+   {
+    "instrument": "simple-rt",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Motor processing is the region's strongest profile association at 0.0189, a task-evoking ground for simple response-speed engagement of the claustrum's reported motor-salience circuitry.",
     "flagged": null,
     "hosted": "rt"
    }

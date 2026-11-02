@@ -1,67 +1,12 @@
 [
   {
-    "instrument": "nback",
+    "instrument": "gonogo",
     "target": "egp-r",
     "role": "stimulator",
     "tier": "secondary",
     "credibility": "standard-scientific",
     "via": "delivery",
-    "observedEffect": "Visuospatial working-memory fMRI: healthy controls activated the right putamen and medial globus pallidus beside substantia nigra, and the paper cites globus pallidus involvement in working-memory-guided movement sequencing; pallidum laterality is not attributed in text, so the peak rides as a homolog caveat.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1155/2015/703512"
-    }
-  },
-  {
-    "instrument": "facial-emotion",
-    "target": "egp-r",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Thatcher-illusion face task (attend eyes vs mouth, upright vs inverted): neurotypical controls showed right-hemisphere pallidum activation at 18,0,-4 and 16,2,-4 in the attend-to-mouth contrast - peaks beside this region's own MNI (20,-6,2); abstract names increased subcortical face-processing activation.",
-    "evidence": {
-      "kind": "on-disk",
-      "doi": "10.1371/journal.pone.0054313"
-    }
-  },
-  {
-    "instrument": "stopsignal",
-    "target": "egp-r",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Profile ground: the region's decoded associations carry inhibition (0.005) and response (0.004) - the initiated-response cancellation this instrument probes; on-disk stop-signal mentions are reference-list citations only, so the ground is profile-level, not a named right-GPe activation.",
-    "evidence": {
-      "kind": "profile",
-      "term": "inhibition"
-    }
-  },
-  {
-    "instrument": "simple-rt",
-    "target": "egp-r",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Profile ground: motor (0.013), movements (0.008) and response (0.004) top the region's own associations - the speeded-response faculty simple/choice RT measures; no on-disk RT-task activation paper names the right pallidum, so the ground rides the profile.",
-    "evidence": {
-      "kind": "profile",
-      "term": "response"
-    }
-  },
-  {
-    "instrument": "mental-rotation",
-    "target": "egp-r",
-    "role": "stimulator",
-    "tier": "secondary",
-    "credibility": "standard-scientific",
-    "via": "delivery",
-    "observedEffect": "Profile ground: imagery (0.004) and hand (0.005) sit among the region's decoded associations - the imagery-based spatial transformation this instrument probes; no on-disk mental-rotation paper names the right pallidum, so the ground rides the profile.",
-    "evidence": {
-      "kind": "profile",
-      "term": "imagery"
-    }
+    "observedEffect": "Inhibition processing is verified in the right external pallidum's decoded profile at 0.005, a task-evoking ground for delivering prepotent-response inhibition load to basal-ganglia circuitry.",
+    "evidence": { "kind": "profile", "term": "inhibition" }
   }
 ]

@@ -1,15 +1,41 @@
 [
  {
-  "instrument": "igt",
+  "instrument": "reward-prediction",
   "target": "fx-m",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "In an event-related fMRI monetary gambling task (choose between two risky options; unexpected large gains/losses), the standard-trial GAIN vs fixation contrast reported a fornix activation peak (MNI \u221224,\u221240,12, T=13.30; Table 2); the region's decoded profile co-holds monetary 0.0022 and risky 0.0013.",
+  "observedEffect": "Reward processing is verified in the fornix's decoded profile at 0.0086 with anticipation at 0.0054, a task-evoking ground for reward-anticipation delivery along the Papez-circuit tract.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3389/neuro.09.019.2008"
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "pain-induction",
+  "target": "fx-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Pain processing is the fornix's second-strongest profile association at 0.0096, a task-evoking ground for nociceptive delivery paradigms engaging thalamoforniceal circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "pain"
+  }
+ },
+ {
+  "instrument": "reward-punishment",
+  "target": "fx-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Feedback processing is verified in the fornix's decoded profile at 0.0043, a task-evoking ground for reward-versus-punishment delivery engaging limbic-loop feedback circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "feedback"
   }
  }
 ]

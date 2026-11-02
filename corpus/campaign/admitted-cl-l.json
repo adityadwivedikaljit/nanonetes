@@ -1,54 +1,15 @@
 [
  {
-  "instrument": "taskswitching",
+  "instrument": "reward-prediction",
   "target": "cl-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Opened on-disk fMRI reversal-learning study (participants learn a stimulus-outcome association then update their response when contingencies change) lists claustrum among activated regions in its tables; contingency updating and set-shifting is the task-switching construct's core operation.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3389/fnint.2013.00037"
-  }
- },
- {
-  "instrument": "mental-rotation",
-  "target": "cl-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "The region's decoded profile carries imagery (0.005) among its top terms (master.json rank 17); mental rotation is a spatial-transformation task run through mental imagery, so delivered rotation trials engage a region whose own held signature includes imagery.",
+  "observedEffect": "The claustrum's decoded profile carries reward processing at 0.0058, a task-evoking ground for delivering reward-anticipation paradigms to a region co-activated with striatal and insular salience circuitry.",
   "evidence": {
    "kind": "profile",
-   "term": "imagery"
-  }
- },
- {
-  "instrument": "choice-rt",
-  "target": "cl-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Rank-1 decoded terms are motor (0.019), movements (0.008) with execution, hand and SMA follow-ons (master.json ranks 1-23); speeded choice decisions demanding timed motor responses are the stimulation profile of a motor-decoded region.",
-  "evidence": {
-   "kind": "profile",
-   "term": "motor"
-  }
- },
- {
-  "instrument": "igt",
-  "target": "cl-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Opened on-disk fMRI study of belief evaluation found left claustrum (BA 13) in its condition-by-certainty interaction - claustral tracking of decision certainty when judging propositions; decision-under-uncertainty probes such as the Iowa Gambling Task assay this certainty dimension.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0124596"
+   "term": "reward"
   }
  }
 ]

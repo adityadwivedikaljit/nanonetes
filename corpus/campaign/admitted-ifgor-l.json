@@ -1,54 +1,41 @@
 [
  {
-  "instrument": "ravens",
-  "target": "ifgor-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Fluid-reasoning fMRI on disk (problems of the Raven's-Matrices class) activated left posterior IFG BA47/44 (-30,24,-2, t=9.97), and inferior RLPFC clusters peaked in left BA47 (-46,40,0; -40,40,-10), scaling parametrically with relational complexity.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1093/cercor/bhq085"
-  }
- },
- {
-  "instrument": "nback",
-  "target": "ifgor-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "The region's own decoded profile holds the task-evoking terms encoding (0.006903, rank 6) and retrieval (0.006742, rank 7): the encode-then-compare operations every n-back trial demands sit within ifgor-l's held meta-analytic evidence.",
-  "evidence": {
-   "kind": "profile",
-   "term": "encoding"
-  }
- },
- {
-  "instrument": "cyberball",
-  "target": "ifgor-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile carries social-cognitive vocabulary: social (0.005088, rank 14), tom (0.003755, rank 30), mentalizing (0.002427, rank 47) \u2014 placing social-exclusion processing, the content Cyberball isolates, inside the region's own held evidence.",
-  "evidence": {
-   "kind": "profile",
-   "term": "social"
-  }
- },
- {
-  "instrument": "gonogo",
+  "instrument": "repetition-priming",
   "target": "ifgor-l",
   "role": "inhibitor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "ROI analysis on the intentional-inhibition (White NoGo > Go) contrast found left IFG pars orbitalis (-42,39,-12) activated after 0-1 preceding go trials and deactivated after 2-3 (ROI values differ from zero, p<0.05) \u2014 task-history deactivation of this region, on disk.",
+  "via": "fMRI",
+  "observedEffect": "The on-disk table reports repetition suppression for familiar faces in the left inferior frontal gyrus cluster at (-36, 26, -6), the orbital-region adaptation ground for attenuated response to repeated faces.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.3389/fnhum.2014.00027"
+   "doi": "10.1093/cercor/bhn048"
+  }
+ },
+ {
+  "instrument": "repetition-priming",
+  "target": "ifgor-l",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "EEG",
+  "observedEffect": "The on-disk fMRI-EEG study reports suppression of activity to repeated intentions in the inferior frontal lobe, with EEG global field power reduced for repeated intentions, an electrophysiological adaptation ground.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0006962"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "ifgor-l",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Emotional processing is verified in the left orbital IFG's decoded profile at 0.0052, a task-evoking ground for delivering emotional-content attention bias to orbitofrontal emotion circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "emotional"
   }
  }
 ]

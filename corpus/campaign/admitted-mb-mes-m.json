@@ -1,67 +1,67 @@
 [
  {
-  "instrument": "oddball",
+  "instrument": "reward-prediction",
   "target": "mb-mes-m",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "delivery",
-  "observedEffect": "Human fMRI: bilateral substantia nigra shows normal reactivity to stimulus novelty (novel vs familiar scenes and faces), attenuated under experimental inflammation \u2014 novelty deviance drives midbrain BOLD.",
+  "observedEffect": "Reward processing is the midbrain's strongest profile association at 0.0188, the dopaminergic ground for delivering reward-anticipation paradigms to substantia-nigra and VTA circuitry.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1038/npp.2014.222"
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "mb-mes-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Fear at 0.0082 and threat at 0.0073 are verified midbrain profile terms, a task-evoking ground for delivering facial-emotion perception to amygdala-coupled midbrain threat circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "fear"
   }
  },
  {
   "instrument": "emotional-stroop",
   "target": "mb-mes-m",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Emotional-conflict fMRI (incongruent face/word pairs): conflict after incongruence activated temporomesial cortex and brainstem, the most robust cluster locating to the upper pons and midbrain area ('Midbrain, pons' in tables).",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0005537"
-  }
- },
- {
-  "instrument": "igt",
-  "target": "mb-mes-m",
   "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "fMRI",
-  "observedEffect": "Risky-decision fMRI (cautious vs gain-5c/lose-10c choices): controls robustly activated an explicitly labeled Midbrain (SN/VTA) ROI (t up to 12.6); antisocial-substance-disorder boys hypoactivated during decisions.",
+  "observedEffect": "Threat encoding at 0.0073 in the midbrain's decoded profile grounds assessment of attentional bias to emotional content through brainstem threat-modulation circuitry.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0012835"
+   "kind": "profile",
+   "term": "threat"
   }
  },
  {
-  "instrument": "nback",
+  "instrument": "choice-rt",
   "target": "mb-mes-m",
   "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "behavioral",
-  "observedEffect": "n-back working-memory performance indexes dopaminergically modulated maintenance; decoded profile holds dopaminergic (0.0051, rank 14) and learning (0.0050, rank 15) among this region's association terms.",
+  "observedEffect": "Response processing is verified in the midbrain's decoded profile at 0.0060, a task-evoking ground for assessing timed choice behavior through brainstem response circuitry.",
   "evidence": {
    "kind": "profile",
-   "term": "dopaminergic"
+   "term": "response"
   }
  },
  {
-  "instrument": "simple-rt",
+  "instrument": "gonogo",
   "target": "mb-mes-m",
-  "role": "inhibitor",
+  "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Two-hour divided-attention fatigue paradigm (RT and accuracy analyzed): significant fatigue-induced midbrain deactivation (Pre>Post), larger under high attentional load \u2014 sustained task effort suppresses midbrain BOLD.",
+  "via": "fMRI",
+  "observedEffect": "The midbrain's decoded profile carries response inhibition-relevant terms (response 0.0060, responses 0.0053), grounding assessment of prepotent-response control in basal-ganglia midbrain loops.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0056606"
+   "kind": "profile",
+   "term": "response"
   }
  }
 ]

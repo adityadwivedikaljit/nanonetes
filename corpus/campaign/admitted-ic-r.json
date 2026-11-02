@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "instrument": "repetition-priming",
+  "target": "ic-r",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "iEEG",
+  "observedEffect": "The on-disk study's title reports stimulus-specific adaptation in the inferior colliculus, with gabazine experiments localizing GABAergic control of the attenuated response to repeated stimuli.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0034297"
+  }
+ },
+ {
+  "instrument": "reward-prediction",
+  "target": "ic-r",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "delivery",
+  "observedEffect": "Reward processing is verified in the right inferior colliculus's decoded profile at 0.006, a task-evoking ground for delivering reward-anticipation paradigms to midbrain salience circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "reward"
+  }
+ },
+ {
+  "instrument": "facial-emotion",
+  "target": "ic-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Emotion processing is verified in the region's decoded profile at 0.006 with threat at 0.007, a task-evoking ground for assessing the colliculus during facial-emotion perception.",
+  "evidence": {
+   "kind": "profile",
+   "term": "emotion"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "ic-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Threat encoding at 0.007 and fear at 0.005 are verified profile terms, grounding assessment of attentional bias to emotional content in midbrain threat circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "threat"
+  }
+ },
+ {
+  "instrument": "choice-rt",
+  "target": "ic-r",
+  "role": "assessor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "behavioral",
+  "observedEffect": "Response processing is verified in the region's decoded profile at 0.004, a task-evoking ground for assessing timed choice behavior through midbrain response circuitry.",
+  "evidence": {
+   "kind": "profile",
+   "term": "response"
+  }
+ }
+]

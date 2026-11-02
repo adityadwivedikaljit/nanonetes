@@ -1,41 +1,12 @@
 [
- {
-  "instrument": "face-identity",
-  "target": "iog-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Face-identity repetition is the canonical fMRI-adaptation (repetition-suppression) paradigm for the occipital face area in inferior occipital cortex: repeated identity yields reduced BOLD. Profile ground: 'repetition' (rank 46, 0.002576), 'priming' (57), 'adaptation' (105), 'repeated' (107) beside 'face' (2), 'faces' (3), 'identity' (44), 'ffa' (15); no opened on-disk paper reports the suppression directly.",
-  "evidence": {
-   "kind": "profile",
-   "term": "repetition"
+  {
+    "instrument": "repetition-priming",
+    "target": "iog-l",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "The on-disk RS table reports a left midfusiform/inferior occipital gyrus cluster at (-46, -62, -10, Z=6.01) showing significant repetition suppression (first presentation exceeding repeats).",
+    "evidence": { "kind": "on-disk", "doi": "10.1371/journal.pone.0013204" }
   }
- },
- {
-  "instrument": "facial-emotion",
-  "target": "iog-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Adaptation canon: repeating the same emotional expression (battery's facial-emotion instrument delivered with repeated emotional faces) reduces face-responsive occipital response. Profile: 'expressions' (rank 179, 0.001094), 'facial' (84), 'fearful' (134), 'disgust' (206) beside 'repetition' (46), 'adaptation' (105); graded from profile terms only - no on-disk suppression paper opened.",
-  "evidence": {
-   "kind": "profile",
-   "term": "expressions"
-  }
- },
- {
-  "instrument": "mental-rotation",
-  "target": "iog-l",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Neural-priming form of repetition suppression: repeating the battery's mental-rotation transformation on the same 3-D object (practice) reduces occipital visual-cortex response. Profile: 'rotation' (rank 106, 0.001597) with 'practice' (109), '3d' (242) beside 'repetition' (46), 'repeated' (107), 'priming' (57); graded from profile terms only - no on-disk suppression paper opened.",
-  "evidence": {
-   "kind": "profile",
-   "term": "rotation"
-  }
- }
 ]

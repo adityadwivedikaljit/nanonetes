@@ -1,15 +1,41 @@
 [
  {
-  "instrument": "reward-prediction",
+  "instrument": "repetition-priming",
+  "target": "cs-m",
+  "role": "inhibitor",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "Crossmodal repetition suppression was reported in an occipital network explicitly including the calcarine sulcus, the canonical fMR-adaptation ground for attenuated response to repeated stimuli.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1007/s00221-009-1949-4"
+  }
+ },
+ {
+  "instrument": "emotional-stroop",
+  "target": "cs-m",
+  "role": "stimulator",
+  "tier": "secondary",
+  "credibility": "standard-scientific",
+  "via": "fMRI",
+  "observedEffect": "The on-disk literature reports that calcarine regions of the visual cortex are modulated by emotional visual stimuli with increased responses, grounding delivery of emotional-content attention tasks.",
+  "evidence": {
+   "kind": "on-disk",
+   "doi": "10.1371/journal.pone.0141133"
+  }
+ },
+ {
+  "instrument": "mental-rotation",
   "target": "cs-m",
   "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "fMRI",
-  "observedEffect": "During food-product valuation (WTP bidding) fMRI, right calcarine gyrus BOLD was parametrically modulated by willingness-to-pay (cluster 2312, t=6.20, peak 15,-82,10; label-increment effect L calcarine t=3.88) - the region's response indexes the subjective value of anticipated food reward.",
+  "observedEffect": "The decoded profile carries visual imagery at 0.0058, a task-evoking ground for assessing the region during spatial-transformation imagery that recruits early visual cortex.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3389/fnbeh.2015.00247"
+   "kind": "profile",
+   "term": "imagery"
   }
  }
 ]

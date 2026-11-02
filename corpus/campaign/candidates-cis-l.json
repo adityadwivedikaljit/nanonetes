@@ -1,80 +1,15 @@
 [
  {
-  "instrument": "simple-rt",
+  "instrument": "reward-prediction",
   "target": "cis-l",
   "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Task-fMRI of paced finger tapping (sensorimotor synchronization to auditory tempo changes) reports left insular cortex activation (MNI -45, 2, -5), adjacent to this ROI at (-34, -4, 4), matching decoded terms tapping/paced/movements.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.3389/fnhum.2013.00380"
-  }
- },
- {
-  "instrument": "nback",
-  "target": "cis-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Delivering verbal working memory (modified Brown-Peterson encoding/maintenance/retrieval) in fMRI shows left insula BA13 activation at MNI -30, 13, 10 during encoding, with inferior frontal clusters extending to insula at retrieval.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0179959"
-  }
- },
- {
-  "instrument": "oddball",
-  "target": "cis-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile holds the task-evoking terms oddball (0.0011), novel (0.0016) and salience (0.0009): delivery of deviance-detection demands is a canonical driver of insular salience processing in this region's own evidence base.",
-  "evidence": {
-   "kind": "profile",
-   "term": "oddball"
-  }
- },
- {
-  "instrument": "emotional-stroop",
-  "target": "cis-l",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Decoded profile links the region to emotional-content processing: emotional (0.0020), attention (0.0014), unpleasant (0.0022), aversive (0.0011) \u2014 delivery of attentional-bias-to-emotional-content tasks engages the region.",
-  "evidence": {
-   "kind": "profile",
-   "term": "emotional"
-  }
- },
- {
-  "instrument": "facial-emotion",
-  "target": "cis-l",
-  "role": "assessor",
   "tier": "secondary",
   "credibility": "standard-scientific",
   "via": "fMRI",
-  "observedEffect": "Event-related fMRI while participants view static neutral, happy and angry facial expressions at high/low intensity reports increased activation to angry versus happy faces in insula, indexing facial-emotion perception.",
+  "observedEffect": "Surprising non-rewards (negative prediction errors in a decision task) activated the frontoinsular cortex bilaterally, the folder's on-disk report of salience/preference signals at the insular boundary.",
   "evidence": {
    "kind": "on-disk",
-   "doi": "10.3389/fnhum.2016.00646"
-  }
- },
- {
-  "instrument": "igt",
-  "target": "cis-l",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Event-related fMRI of risky decisions (cautious 1-cent vs risky gain-5/lose-10-cent choices) finds insula among regions robustly activated in controls; abstinent antisocial-substance-disorder boys show insular hypoactivation.",
-  "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1371/journal.pone.0012835"
+   "doi": "10.1002/brb3.80"
   }
  }
 ]

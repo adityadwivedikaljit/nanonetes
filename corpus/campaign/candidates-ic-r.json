@@ -1,82 +1,52 @@
 [
- {
-  "instrument": "stopsignal",
-  "target": "ic-r",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "The region's own decode carries the task's signature terms: response inhibition (association 0.002986, rank 42), stop signal (0.001236, rank 223) and stop (0.001486, rank 172), plus preparation (0.001198). The canonical stop-signal cancel cue is a brief auditory tone, relayed through this midbrain nucleus before cancellation can begin.",
-  "evidence": {"kind": "profile", "term": "stop signal"}
- },
- {
-  "instrument": "emotional-stroop",
-  "target": "ic-r",
-  "role": "stimulator",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Threat and fear content is the region's deepest decode theme beside pain: threat (0.006715, rank 6), fear (0.005067, rank 13), emotional (0.003218, rank 34), unpleasant (0.0018) and aversive (0.001772) - the affective-distractor stream the emotional Stroop delivers drives this defensive, amygdala-linked (0.009065) midbrain relay.",
-  "evidence": {"kind": "profile", "term": "emotional"}
- },
- {
-  "instrument": "reward-prediction",
-  "target": "ic-r",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Cue-driven anticipation is held in the region's own decode: anticipation (0.00326, rank 31), anticipatory (0.002268, rank 76), expectancy (0.002157, rank 87), prediction error (0.001576, rank 158) beside cues (0.002739) and BOLD terms (bold 0.002676) - anticipation-phase task-BOLD at this relay indexes reward prediction.",
-  "evidence": {"kind": "profile", "term": "anticipation"}
- },
- {
-  "instrument": "igt",
-  "target": "ic-r",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "The decode pairs this region with the deck's stakes: risky (0.002047, rank 97), punishment (0.002088, rank 93), expectancy (0.002157, rank 87) and prediction error (0.001576, rank 158), with BOLD-derived terms (bold 0.002676, activations 0.002325) - task-BOLD here tracks affective decision-making under risk and its punish-and-reward outcomes.",
-  "evidence": {"kind": "profile", "term": "risky"}
- },
- {
-  "instrument": "nback",
-  "target": "ic-r",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "The region's own decode holds working-memory load terms: wm (0.002955, rank 44), sustained (0.002941, rank 46) and rehearsal (0.001356, rank 197), beside BOLD terms (bold 0.002676, blood oxygen 0.001225) - n-back task-BOLD at this midbrain relay serves as a measurable index of sustained WM maintenance demand.",
-  "evidence": {"kind": "profile", "term": "wm"}
- },
- {
-  "instrument": "facial-emotion",
-  "target": "ic-r",
-  "role": "assessor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "fMRI",
-  "observedEffect": "Face-content terms decode for this region: facial expressions (0.001204, rank 232), expressions (0.001658, rank 144), faces (0.001518, rank 166) and gaze (0.001432), with bold (0.002676) and the amygdala association (0.009065) beside them - facial-emotion task-BOLD here indexes emotional face processing through its limbic-linked midbrain role.",
-  "evidence": {"kind": "profile", "term": "facial expressions"}
- },
- {
-  "instrument": "oddball",
-  "target": "ic-r",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "This region's own on-disk corpus documents SSA in the inferior colliculus: 'a reduction in the responsiveness of a neuron to a common or repetitive sound while the neuron remains highly sensitive to rare sounds' (Ayala & Malmierca, Front. Neural Circuits) - the oddball's repeated standards adapt this relay; only the deviant recovers (deviance detection).",
-  "evidence": {"kind": "on-disk", "doi": "10.3389/fncir.2012.00089"}
- },
- {
-  "instrument": "simple-rt",
-  "target": "ic-r",
-  "role": "inhibitor",
-  "tier": "secondary",
-  "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "From this region's opened corpus (Perez-Gonzalez et al., PLoS ONE): IC neurons 'adapt to repetitive stimuli, while maintaining responsiveness to rare stimuli', with GABAA-mediated inhibition acting as gain control that enhances SSA - the simple-RT battery's repeated brief tones are such a high-probability stream, so relay responses decrement across trials.",
-  "evidence": {"kind": "on-disk", "doi": "10.1371/journal.pone.0034297"}
- }
+  {
+    "instrument": "repetition-priming",
+    "target": "ic-r",
+    "role": "inhibitor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "iEEG",
+    "observedEffect": "The on-disk study's title reports stimulus-specific adaptation in the inferior colliculus, with gabazine experiments localizing GABAergic control of the attenuated response to repeated stimuli.",
+    "evidence": { "kind": "on-disk", "doi": "10.1371/journal.pone.0034297" }
+  },
+  {
+    "instrument": "reward-prediction",
+    "target": "ic-r",
+    "role": "stimulator",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "delivery",
+    "observedEffect": "Reward processing is verified in the right inferior colliculus's decoded profile at 0.006, a task-evoking ground for delivering reward-anticipation paradigms to midbrain salience circuitry.",
+    "evidence": { "kind": "profile", "term": "reward" }
+  },
+  {
+    "instrument": "facial-emotion",
+    "target": "ic-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Emotion processing is verified in the region's decoded profile at 0.006 with threat at 0.007, a task-evoking ground for assessing the colliculus during facial-emotion perception.",
+    "evidence": { "kind": "profile", "term": "emotion" }
+  },
+  {
+    "instrument": "emotional-stroop",
+    "target": "ic-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "fMRI",
+    "observedEffect": "Threat encoding at 0.007 and fear at 0.005 are verified profile terms, grounding assessment of attentional bias to emotional content in midbrain threat circuitry.",
+    "evidence": { "kind": "profile", "term": "threat" }
+  },
+  {
+    "instrument": "choice-rt",
+    "target": "ic-r",
+    "role": "assessor",
+    "tier": "secondary",
+    "credibility": "standard-scientific",
+    "via": "behavioral",
+    "observedEffect": "Response processing is verified in the region's decoded profile at 0.004, a task-evoking ground for assessing timed choice behavior through midbrain response circuitry.",
+    "evidence": { "kind": "profile", "term": "response" }
+  }
 ]

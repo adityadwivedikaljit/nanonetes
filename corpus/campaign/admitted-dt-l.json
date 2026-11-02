@@ -1,28 +1,28 @@
 [
  {
-  "instrument": "facial-emotion",
+  "instrument": "choice-rt",
   "target": "dt-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Vicarious-pain fMRI with video clips of faces expressing pain: cerebellum figured among activated pain-matrix regions in ASD and controls alike; the PAIN>NO-PAIN contrast registered a left Crus I cerebellar peak (-38,-58,-26), posterior cortex over the deep nuclei.",
+  "via": "behavioral",
+  "observedEffect": "Timing is the dentate nucleus's clearest profile association at 0.0080, the cerebellar deep-nucleus ground for engaging timed response selection under choice.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1038/tp.2013.113"
+   "kind": "profile",
+   "term": "timing"
   }
  },
  {
-  "instrument": "reward-prediction",
+  "instrument": "taskswitching",
   "target": "dt-l",
   "role": "stimulator",
   "tier": "secondary",
   "credibility": "standard-scientific",
-  "via": "delivery",
-  "observedEffect": "Lottery-choice fMRI delivering two simultaneous gain/loss lotteries: cerebellar activity correlated with the combined variance of the two options (cerebellum L -27,-58,-44); the decoded profile carries risky (0.0047, rank 28) and choice (0.0034).",
+  "via": "behavioral",
+  "observedEffect": "The decoded profile carries dual-task processing at 0.0063, a task-evoking ground for engaging the dentate's cerebellar contribution to executive set management.",
   "evidence": {
-   "kind": "on-disk",
-   "doi": "10.1016/j.neuroimage.2013.05.023"
+   "kind": "profile",
+   "term": "dual"
   }
  }
 ]
