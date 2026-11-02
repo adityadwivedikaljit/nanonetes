@@ -158,7 +158,7 @@ list.replaceChildren(frag);
 /* the count is the data's count — rendered, never typed */
 document.getElementById("inst-count").innerHTML =
   `<strong>${slugs.length}</strong> hosted instruments · ` +
-  `<strong>${matrix.pairs}</strong> graded instrument–region pairs across ` +
+  `<strong>${matrix.pairs.toLocaleString("en-US")}</strong> graded instrument–region pairs across ` +
   `<strong>${Object.keys(matrix.parts).length}</strong> regions`;
 
 /* the honest pendings: matrix instrument ids with no hosted module */

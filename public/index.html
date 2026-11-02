@@ -572,11 +572,11 @@
     practice platform that carries both into clinical work.</p>
     <div class="hero-actions">
       <a class="btn solid" href="/brain/">Explore the Brain&nbsp;↗</a>
-      <a class="btn ghost" href="/battery/">Open the instruments</a>
+      <a class="btn ghost" href="/instruments/">Open the instruments</a>
     </div>
     <p class="hero-note">
       <span>919-structure atlas, live in the browser</span>
-      <span>33 instruments, millisecond timing</span>
+      <span id="hero-instrument-count">instruments, millisecond timing</span>
       <span>trial-level CSV export</span>
     </p>
   </section>
@@ -663,6 +663,9 @@
   try {
     const HOSTED = (await (await fetch("/assets/brain/data/hosted-instruments.json")).json()).hosted;
     const slugs = [...new Set(Object.values(HOSTED))];
+    // the hero ticker count is the data's count — never hand-typed
+    const heroCount = document.getElementById("hero-instrument-count");
+    if (heroCount) heroCount.textContent = `${slugs.length} instruments, millisecond timing`;
     const metas = await Promise.all(slugs.map(async (s) => {
       try { return (await import(`/assets/battery/tests/${s}.js`)).default; } catch { return null; }
     }));
