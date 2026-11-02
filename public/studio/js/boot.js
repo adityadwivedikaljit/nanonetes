@@ -34,6 +34,11 @@
     if (S.isDirty()) { e.preventDefault(); e.returnValue = ""; }
   });
 
+  // ISSUE-25: the Sites affordance — the welcome gallery, one click from boot.
+  const sitesBtn = S.el("button", { id: "btn-sites", class: "ibtn sites-btn", title: "Your sites", "aria-label": "Your sites" }, "▦");
+  sitesBtn.addEventListener("click", () => S.renderWelcomeGallery());
+  document.querySelector(".top-left")?.append(sitesBtn);
+
   const wantsWizard = !new URLSearchParams(location.search).get("slug");
   Promise.all([S.api.citizens(), S.api.templates()]).then(async ([citizens, templates]) => {
     state.citizens = citizens;

@@ -147,6 +147,71 @@
     return box;
   }
 
+  // ISSUE-25: the welcome gallery — the nine ready-mades with honest status
+  // (domain + section count, never a fabricated version count) and a recents
+  // list the gallery records itself on click-through (localStorage, the only
+  // edge-safe client-side store). Clicking a ready-made boots that template
+  // in place; clicking a recent navigates to ?slug=<name>.
+  // the store is read FRESH every time — an externally-cleared store must
+  // show its honest empty state, never a cached ghost list
+  const readRecents = () => {
+    try { return JSON.parse(localStorage.getItem("nn-recent-sites") ?? "[]"); } catch { return []; }
+  };
+  const recordRecent = (slug) => {
+    const r = readRecents().filter((x) => x.slug !== slug);
+    r.unshift({ slug, at: new Date().toISOString() });
+    try { localStorage.setItem("nn-recent-sites", JSON.stringify(r.slice(0, 8))); } catch { /* private mode: the gallery still works */ }
+  };
+  S.renderWelcomeGallery = () => {
+    document.querySelector(".welcome-gallery")?.remove();
+    const g = S.el("div", { class: "welcome-gallery", role: "dialog", "aria-label": "Sites" });
+    const head = S.el("div", { class: "wg-head" });
+    head.append(S.el("div", { class: "wg-title" }, "Your sites"));
+    const close = S.el("button", { class: "wg-close", title: "Close", "aria-label": "Close" }, "✕");
+    close.addEventListener("click", () => g.remove());
+    head.append(close);
+    g.append(head);
+
+    g.append(S.el("div", { class: "wg-cat" }, "Ready mades"));
+    const madeGrid = S.el("div", { class: "wg-grid" });
+    for (const t of state.templates ?? []) {
+      const sections = Object.values(t.model?.slots ?? {}).reduce((n, s) => n + (s?.length ?? 0), 0);
+      const card = S.el("button", { class: "wg-made", type: "button" });
+      card.append(S.el("span", { class: "wg-name" }, t.name));
+      card.append(S.el("span", { class: "wg-status" }, `ready made · ${t.domain} · ${sections} sections`));
+      card.addEventListener("click", () => {
+        recordRecent((t.model?.title ?? t.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || t.domain);
+        g.remove();
+        state.model = JSON.parse(JSON.stringify(t.model));
+        state.wizard.theme = state.model.theme ?? "beauty";
+        const sel = S.$("#theme-select"); if (sel) sel.value = state.model.theme;
+        S.seedWorking();
+        S.$("#model-name").textContent = t.name;
+        void S.runCompose();
+      });
+      madeGrid.append(card);
+    }
+    g.append(madeGrid);
+
+    g.append(S.el("div", { class: "wg-cat" }, "Recent sites"));
+    const r = readRecents();
+    if (!r.length) {
+      g.append(S.el("div", { class: "wg-empty" }, "No recent sites yet — open one and it lands here."));
+    } else {
+      const list = S.el("div", { class: "wg-recents" });
+      for (const it of r) {
+        const row = S.el("button", { class: "wg-recent", type: "button" });
+        const when = it.at ? new Date(it.at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+        row.append(S.el("span", { class: "wg-name" }, it.slug));
+        row.append(S.el("span", { class: "wg-status" }, when ? `last opened ${when}` : "recent"));
+        row.addEventListener("click", () => { recordRecent(it.slug); location.href = "/?slug=" + encodeURIComponent(it.slug); });
+        list.append(row);
+      }
+      g.append(list);
+    }
+    document.body.append(g);
+  };
+
   // ISSUE-6: the Instagram picker — the 39 captured profiles, baked into
   // /assets/studio/ig-profiles.json at deploy time (the citizens.json
   // pattern), so the edge serves them straight from the CDN. Picking a
