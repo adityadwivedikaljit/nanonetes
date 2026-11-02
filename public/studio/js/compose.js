@@ -203,7 +203,17 @@
     "if(drag.line)drag.line.remove();if(drag.c)drag.c.classList.remove('nn-drag-src');drag=null}});" +
     "})();";
 
+  // ISSUE-27: the change signature — a stable digest of the model + drafts.
+  // runCompose skips everything when the signature is unchanged (a redundant
+  // compose costs ~0ms instead of the full compose round-trip); any mutation
+  // (every edit path funnels through scheduleCompose AFTER changing state)
+  // yields a different signature and composes for real.
+  S.__composeSignature = () => JSON.stringify([state.model, state.working]);
+  let lastSig = null;
+
   S.runCompose = async () => {
+    const sig = S.__composeSignature();
+    if (lastSig !== null && sig === lastSig) return; // memo hit: nothing changed
     const slots = {};
     for (const [slot, sections] of Object.entries(state.model.slots)) {
       slots[slot] = (sections ?? []).map((sec) => {
@@ -285,6 +295,7 @@
     // exactly like a placement does.
     S.dirtyCheck();
     S.scheduleDraftSave();
+    lastSig = sig; // the baseline: only a real compose updates it
   };
 
   window.addEventListener("message", (e) => {
