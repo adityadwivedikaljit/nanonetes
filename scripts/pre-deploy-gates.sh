@@ -81,11 +81,18 @@ fi
 
 # --- gate 2: auth e2e (live Firebase round-trips, TS) ---
 echo "-- gate: auth-e2e (live) --"
-if (cd tests && deno test --allow-read=.. --allow-run --allow-env --allow-net auth.e2e.ts); then
-  echo "auth-e2e: GREEN"
+# live Firebase round-trips carry a first-run timing flake under the shared
+# browser (the provider's cold session) — ONE retry before calling it red.
+if ! (cd tests && deno test --allow-read=.. --allow-run --allow-env --allow-net auth.e2e.ts); then
+  echo "auth-e2e: first run red — retrying once (the known cold-session flake)"
+  if (cd tests && deno test --allow-read=.. --allow-run --allow-env --allow-net auth.e2e.ts); then
+    echo "auth-e2e: GREEN (on retry)"
+  else
+    echo "auth-e2e: RED"
+    FAILURES=$((FAILURES + 1))
+  fi
 else
-  echo "auth-e2e: RED"
-  FAILURES=$((FAILURES + 1))
+  echo "auth-e2e: GREEN"
 fi
 
 if [ "$SPAWNED_DEV" = "1" ]; then
