@@ -136,73 +136,19 @@
     "else if(ev.key==='Escape'){ev.preventDefault();finish(true)}}" +
     "function onBlur(){finish(false)}" +
     "el.addEventListener('keydown',onKey);el.addEventListener('blur',onBlur)});" +
-    // PKG-037: the drag pipeline — mousedown arms a section, 6px of movement
-    // starts the drag (the ghost lifts, the source dims, the insertion line
-    // appears), the line tracks the drop index (others' midpoints), and the
-    // drop posts {nnReorder:{slot,from,to}} — `to` counted in the
-    // source-removed space so the parent's splice is exact. Escape cancels;
-    // a drop outside the slot is a no-op; a plain click (no threshold) never
-    // starts a drag, so click-select is untouched.
-    "var drag=null;" +
-    "function sectionsIn(slot){return [].slice.call(slot.querySelectorAll('[data-component]'))}" +
-    "document.addEventListener('mousedown',function(e){" +
-    "if(editing||e.button!==0)return;var c=comp(e.target);if(!c)return;" +
-    "if(lockedAt(c))return;" +
-    "var slot=c.closest('[data-slot]')||document.querySelector('[data-slot=main]');if(!slot)return;" +
-    "var from=sectionsIn(slot).indexOf(c);if(from<0)return;" +
-    "drag={from:from,slot:slot,slotName:(slot.getAttribute&&slot.getAttribute('data-slot'))||'main'," +
-    "x0:e.clientX,y0:e.clientY,dy:e.clientY-c.getBoundingClientRect().top,started:false,c:c}});" +
-    "document.addEventListener('mousemove',function(e){" +
-    "if(!drag)return;" +
-    "if(!drag.started){" +
-    "if(Math.abs(e.clientX-drag.x0)<6&&Math.abs(e.clientY-drag.y0)<6)return;" +
-    "drag.started=true;e.preventDefault();" +
-    // the Wix reference: a drag never paints a text selection — suppress it
-    // from drag start (NOT on mousedown: the frame must keep focus so Escape
-    // reaches this document)
-    "document.body.classList.add('nn-dragging');" +
-    "try{document.getSelection().removeAllRanges()}catch(_){}" +
-    "var g=drag.c.cloneNode(true);g.className+=' nn-ghost';" +
-    "g.style.width=drag.c.getBoundingClientRect().width+'px';document.body.appendChild(g);drag.ghost=g;" +
-    "var l=document.createElement('div');l.className='nn-insert';document.body.appendChild(l);drag.line=l;" +
-    "if(hoverEl){hoverEl.classList.remove('nn-hover');hoverEl=null}" +
-    "drag.c.classList.add('nn-drag-src')}" +
-    "drag.ghost.style.left=(e.clientX-24)+'px';drag.ghost.style.top=(e.clientY-drag.dy)+'px';" +
-    "var others=[];var all=sectionsIn(drag.slot);" +
-    "for(var i=0;i<all.length;i++){if(all[i]!==drag.c)others.push(all[i])}" +
-    "var sr=drag.slot.getBoundingClientRect();var to=0;" +
-    "for(var j=0;j<others.length;j++){var r=others[j].getBoundingClientRect();" +
-    "if(e.clientY>r.top+r.height/2)to=j+1}" +
-    "drag.to=to;var lineY;" +
-    "if(to===0)lineY=others.length?others[0].getBoundingClientRect().top:drag.c.getBoundingClientRect().top;" +
-    "else lineY=others[to-1].getBoundingClientRect().bottom;" +
-    // PKG-038: nearest edge within 12px snaps — the line thickens onto the
-    // edge and the target section highlights; the drop uses the snapped index
-    "var prevT=document.querySelector('.nn-drop-target');if(prevT)prevT.classList.remove('nn-drop-target');" +
-    "var best=null,bd=1e9;" +
-    "for(var k=0;k<others.length;k++){var rr=others[k].getBoundingClientRect();" +
-    "var dt=Math.abs(e.clientY-rr.top),db=Math.abs(e.clientY-rr.bottom);" +
-    "if(dt<12&&dt<bd){bd=dt;best={el:others[k],y:rr.top,idx:k}}" +
-    "if(db<12&&db<bd){bd=db;best={el:others[k],y:rr.bottom,idx:k+1}}}" +
-    "if(best){lineY=best.y;drag.to=best.idx;drag.line.classList.add('nn-snap');best.el.classList.add('nn-drop-target')}" +
-    "else drag.line.classList.remove('nn-snap');" +
-    "drag.inside=e.clientY>=sr.top&&e.clientY<=sr.bottom;" +
-    "drag.line.style.display=drag.inside?'block':'none';" +
-    "drag.line.style.top=(lineY+(window.scrollY||0))+'px';" +
-    "drag.line.style.left=sr.left+'px';drag.line.style.width=sr.width+'px'});" +
-    "document.addEventListener('mouseup',function(e){" +
-    "if(!drag)return;var d=drag;drag=null;" +
-    "document.body.classList.remove('nn-dragging');" +
-    "var t1=document.querySelector('.nn-drop-target');if(t1)t1.classList.remove('nn-drop-target');" +
-    "if(d.ghost)d.ghost.remove();if(d.line)d.line.remove();if(d.c)d.c.classList.remove('nn-drag-src');" +
-    "if(!d.started)return;" +
-    "if(d.inside&&typeof d.to==='number'&&d.to!==d.from)" +
-    "parent.postMessage({nnReorder:{slot:d.slotName,from:d.from,to:d.to}},'*')});" +
-    "document.addEventListener('keydown',function(e){" +
-    "if(e.key==='Escape'&&drag){document.body.classList.remove('nn-dragging');" +
-    "var t2=document.querySelector('.nn-drop-target');if(t2)t2.classList.remove('nn-drop-target');" +
-    "if(drag.ghost)drag.ghost.remove();" +
-    "if(drag.line)drag.line.remove();if(drag.c)drag.c.classList.remove('nn-drag-src');drag=null}});" +
+    // ISSUE-38b: the freeform drag — mousedown arms a section, 6px of
+    // movement starts the MOVE (the source dims, selection-suppressed), the
+    // element tracks the cursor via relative left/top, and the drop posts
+    // {nnMove:{slot,index,dx,dy}} → the parent writes pos offsets. Escape
+    // cancels; a plain click (no threshold) never starts a drag, so
+    // click-select is untouched. Reordering lives in the Layers panel.
+    'var drag=null;' +
+    'document.addEventListener("mousedown",function(e){if(editing||e.button!==0)return;var c=comp(e.target);if(!c)return;var slot=c.closest("[data-slot]")||document.querySelector("[data-slot=main]");if(!slot)return;var all=[].slice.call(slot.querySelectorAll("[data-component]"));var idx=all.indexOf(c);if(idx<0)return;drag={slotName:(slot.getAttribute&&slot.getAttribute("data-slot"))||"main",index:idx,x0:e.clientX,y0:e.clientY,started:false,c:c}});' +
+    'document.addEventListener("mousemove",function(e){if(!drag)return;' +
+    'if(!drag.started){if(Math.abs(e.clientX-drag.x0)<6&&Math.abs(e.clientY-drag.y0)<6)return;drag.started=true;e.preventDefault();document.body.classList.add("nn-dragging");try{document.getSelection().removeAllRanges()}catch(_){}if(hoverEl){hoverEl.classList.remove("nn-hover");hoverEl=null}drag.c.classList.add("nn-drag-src");drag.ox=e.clientX;drag.oy=e.clientY}' +
+    'var dx=e.clientX-drag.ox,dy=e.clientY-drag.oy;drag.c.style.position="relative";drag.c.style.left=dx+"px";drag.c.style.top=dy+"px";drag.dx=dx;drag.dy=dy});' +
+    'document.addEventListener("mouseup",function(){if(!drag)return;var d=drag;drag=null;document.body.classList.remove("nn-dragging");if(!d.started)return;if(d.dx||d.dy)parent.postMessage({nnMove:{slot:d.slotName,index:d.index,dx:Math.round(d.dx)||0,dy:Math.round(d.dy)||0}},"*")});' +
+    'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});' +
     "})();";
 
   // ISSUE-27: the change signature — a stable digest of the model + drafts.
@@ -251,6 +197,7 @@
         if (sec.locked) out.locked = true;
         if (sec.style) out.style = sec.style;
         if (sec.size) out.size = sec.size;
+        if (sec.pos) out.pos = sec.pos;
         return out;
       });
     }
@@ -374,6 +321,18 @@
       // inspector inputs re-read the draft the canvas just moved
       if (state.selectedId === id) S.renderInspector();
       S.scheduleCompose(); // the one writer: recompose + journal + dirty + autosave
+    }
+    // ISSUE-38b: the freeform move
+    if (e.data && e.data.nnMove && typeof e.data.nnMove === "object") {
+      const slotName = typeof e.data.nnMove.slot === "string" ? e.data.nnMove.slot : "main";
+      const arr = state.model.slots[slotName] ?? [];
+      const sec = arr[e.data.nnMove.index];
+      const dx = e.data.nnMove.dx, dy = e.data.nnMove.dy;
+      if (!sec || !Number.isFinite(dx) || !Number.isFinite(dy)) return;
+      const prev = sec.pos ?? { x: 0, y: 0 };
+      sec.pos = { x: prev.x + dx, y: prev.y + dy };
+      S.record("move: " + sec.kind + " to " + sec.pos.x + "," + sec.pos.y);
+      S.scheduleCompose();
     }
     // PKG-037: the drop — { nnReorder: { slot, from, to } }. `to` is counted
     // in the source-removed space (the child counts others' midpoints), so

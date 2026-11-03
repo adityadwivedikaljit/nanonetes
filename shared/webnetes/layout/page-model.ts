@@ -60,6 +60,9 @@ export interface SectionInstance {
   /** ISSUE-38: the freeform size — px; carried in the marker (v3) so the
    * byte law survives the round trip: extract reads it back into the model. */
   size?: { w?: number; h?: number };
+  /** ISSUE-38b: the freeform offset — px from the flow position; marker v3
+   * carries px/py the same way; compose emits position:relative + left/top. */
+  pos?: { x: number; y: number };
   props: CitizenProps;
 }
 
@@ -129,11 +132,13 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const w = s.size?.w === undefined ? "" : ` w="${s.size.w}"`;
       const h = s.size?.h === undefined ? "" : ` h="${s.size.h}"`;
       const stEnc = s.style === undefined ? "" : ` style="${encodeURIComponent(JSON.stringify(s.style))}"`;
+      const pEnc = s.pos === undefined ? "" : ` pos="${encodeURIComponent(JSON.stringify(s.pos))}"`;
       // the DESIGN style emits as deterministic inline styles on the section's
       // own tag: the right panel's per-element properties reach the page.
       const stl: string[] = [];
       if (s.size?.w !== undefined) stl.push(`width:${s.size.w}px`, "margin-inline:auto");
       if (s.size?.h !== undefined) stl.push(`height:${s.size.h}px`);
+      if (s.pos) stl.push("position:relative", `left:${s.pos.x}px`, `top:${s.pos.y}px`);
       if (s.style?.align) stl.push(`text-align:${s.style.align}`);
       if (s.style?.width !== undefined) stl.push(`max-width:${s.style.width}px`, "margin-inline:auto");
       if (s.style?.pad !== undefined) stl.push(`padding:${s.style.pad}px`);
@@ -154,7 +159,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const inner = styleAttr
         ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)/, `$1${styleAttr}`)
         : inner0;
-      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}-->\n${inner}\n<!--/nn-section-->`;
+      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}-->\n${inner}\n<!--/nn-section-->`;
     })
     .filter((x): x is string => x !== null)
     .join("\n");
@@ -343,7 +348,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
     // 3-part form (kind:variant only) still extracts — id/label simply absent.
     for (const m of region.matchAll(
-      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
+      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
     )) {
       const kind = m[1] ?? "";
       const variant = m[2] || undefined;
@@ -352,7 +357,8 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       const wEnc = m[5];
       const hEnc = m[6];
       const stEnc = m[7];
-      const inner = m[8] ?? "";
+      const pEnc = m[8];
+      const inner = m[9] ?? "";
       const props = lookup(kind).extract(inner, slug);
       // ISSUE-48: size + style ride the marker back into the model — the byte
       // law holds because compose emits exactly what extract reads.
@@ -360,6 +366,9 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       if (wEnc !== undefined) carried.size = { w: Number(wEnc), ...(hEnc !== undefined ? { h: Number(hEnc) } : {}) };
       if (stEnc !== undefined) {
         try { carried.style = JSON.parse(decodeURIComponent(stEnc)); } catch { /* a corrupt token is dropped, never composed */ }
+      }
+      if (pEnc !== undefined) {
+        try { carried.pos = JSON.parse(decodeURIComponent(pEnc)); } catch { /* same: corrupt is dropped */ }
       }
       // legacy markers keep the exact legacy shape — no undefined keys synthesized
       if (id === undefined && labelEnc === undefined && Object.keys(carried).length === 0) {

@@ -77,6 +77,15 @@ function parseSlots(x: unknown): PageModel["slots"] {
         }
         if (Object.keys(outS).length) section["size"] = outS;
       }
+      // ISSUE-38b: the freeform offset rides the boundary — sane px or refused
+      const posRaw = sec["pos"];
+      if (posRaw !== undefined) {
+        const po = reqObj(posRaw, `slots.${id}[${i}].pos`);
+        const px = po["x"], py = po["y"];
+        const sane = (n: unknown) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= 4000;
+        if (!sane(px) || !sane(py)) throw new TypeError(`slots.${id}[${i}].pos: expected x/y within \u00b14000`);
+        section["pos"] = { x: px, y: py };
+      }
       // ISSUE-48: the DESIGN style rides the boundary — validated shape or a
       // named TypeError; the composed page reads exactly what this admits.
       const style = sec["style"];
