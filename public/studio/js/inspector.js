@@ -155,6 +155,23 @@
     body.append(posRow("X", "x", sec.pos, "pos", -4000, 4000));
     body.append(posRow("Y", "y", sec.pos, "pos", -4000, 4000));
     body.append(posRow("Z ORDER", "z", st, "z", 0, 999));
+    // ISSUE-48: FULL vs BOXED — a boxed width sets style.width; FULL clears
+    // it (the section spans its band again). The W row reads the boxed px.
+    const fullRow = S.el("div", { class: "style-row", "data-style": "boxed" });
+    fullRow.append(S.el("span", { class: "style-label" }, "SPAN"));
+    const spanSeg = S.el("div", { class: "style-seg" });
+    for (const [label, boxed] of [["FULL", false], ["BOXED", true]]) {
+      const b = S.el("button", { type: "button", "aria-pressed": String(boxed === (st.width !== undefined)) }, label);
+      b.addEventListener("click", () => {
+        if (boxed) { st.width = 720; }
+        else { delete st.width; }
+        S.record("style: span " + label.toLowerCase() + " → " + key);
+        S.renderInspector(); S.scheduleCompose();
+      });
+      spanSeg.append(b);
+    }
+    fullRow.append(spanSeg);
+    body.append(fullRow);
     body.append(posRow("W", "w", sec.size, "size", 120, 5000));
     body.append(posRow("H", "h", sec.size, "size", 60, 5000));
 
