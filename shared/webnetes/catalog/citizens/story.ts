@@ -1,6 +1,6 @@
 // shared/webnetes/catalog/citizens/story.ts — the chapters — the narrative bands
 
-import { esc, unesc, spine, foot } from "../spine.ts";
+import { esc, unesc, mdLinks, unmdLinks, spine, foot } from "../spine.ts";
 import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 
@@ -31,7 +31,7 @@ export const story: CitizenDef = {
     const d = p as unknown as StoryProps;
     const marker = d.chapterMarker === "none" ? "display:none" : `content:"";height:1px;flex:0 0 44px;background:var(--accent-soft,rgba(0,0,0,.15))`;
     const body = (d.chapters ?? []).map((c) =>
-      `    <h3>${esc(c.heading)}</h3>\n${(c.lines ?? []).map((l) => `    <p>${esc(l)}</p>`).join("\n")}`).join("\n");
+      `    <h3>${esc(c.heading)}</h3>\n${(c.lines ?? []).map((l) => `    <p>${mdLinks(esc(l))}</p>`).join("\n")}`).join("\n");
     return spine("story", `.nn-story {
   & .band-title {
     &::after { ${marker} }
