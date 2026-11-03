@@ -90,7 +90,7 @@ for (const [rid, rows] of regionsSorted) {
   for (const role of roles) {
     const a = document.createElement("a");
     a.className = `role-link role-${role}`;
-    a.href = `/region-context.html?region=${encodeURIComponent(rid)}`;
+    a.href = `/regions/${encodeURIComponent(rid)}/`;
     a.textContent = `${roleWord(role).charAt(0).toUpperCase() + roleWord(role).slice(1)} the ${regionNames[rid] || rid}`;
     links.appendChild(a);
   }
