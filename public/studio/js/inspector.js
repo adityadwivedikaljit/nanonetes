@@ -218,6 +218,7 @@
     body.append(numRow("CORNERS", "radius", 0, 200, "px"));
     body.append(numRow("SHADOW", "shadowBlur", 0, 100, "px blur"));
     body.append(numRow("OPACITY", "opacity", 0, 100, "%"));
+    body.append(numRow("MARGIN", "margin", 0, 400, "px below"));
     const fontRow = S.el("div", { class: "style-row", "data-style": "fontFamily" });
     fontRow.append(S.el("span", { class: "style-label" }, "FONT"));
     const finp = S.el("input", { type: "text", value: st.fontFamily ?? "", placeholder: "Georgia, serif", spellcheck: "false" });

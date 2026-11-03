@@ -118,6 +118,11 @@ function parseSlots(x: unknown): PageModel["slots"] {
           if (typeof z !== "number" || !Number.isInteger(z) || z < 0 || z > 999) throw new TypeError(`slots.${id}[${i}].style.z: expected an integer 0-999`);
           out["z"] = z;
         }
+        const mg = so["margin"];
+        if (mg !== undefined) {
+          if (typeof mg !== "number" || !Number.isFinite(mg) || mg < 0 || mg > 400) throw new TypeError(`slots.${id}[${i}].style.margin: expected 0-400`);
+          out["margin"] = mg;
+        }
         for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]] as const) {
           const v = so[k];
           if (v !== undefined) {
