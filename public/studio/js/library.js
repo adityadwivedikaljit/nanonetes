@@ -147,6 +147,57 @@
     return box;
   }
 
+  // ISSUE-39 ground: the Pages registry — a per-site list of page names in
+  // localStorage (nn-pages-<site>), honest and edge-safe like the recents.
+  // The site's home page is the slug itself; further pages live as
+  // <site>~<name> slugs. The store epic (#39's server slice) will lift these
+  // into the saved artifact; the editor UX stands on this registry today.
+  const siteKey = () => {
+    const s = new URLSearchParams(location.search).get("slug") ?? "";
+    return s.includes("~") ? s.split("~")[0] : s;
+  };
+  const readPages = () => {
+    try { return JSON.parse(localStorage.getItem("nn-pages-" + siteKey()) ?? "[]"); } catch { return []; }
+  };
+  const writePages = (list) => {
+    try { localStorage.setItem("nn-pages-" + siteKey(), JSON.stringify(list)); } catch { /* private mode */ }
+  };
+  S.renderPagesPanel = (host) => {
+    const site = siteKey();
+    if (!site) return;
+    // the host provides its own heading — this renders rows + add only
+    const grid = host.classList?.contains("pages-list") ? host : S.el("div", { class: "pages-list" });
+    if (grid !== host) host.append(grid);
+    const row = (name) => {
+      const r = S.el("button", { class: "page-row", type: "button" });
+      r.append(S.el("span", { class: "wg-name" }, name));
+      r.addEventListener("click", () => {
+        location.href = "/?slug=" + encodeURIComponent(name === "home" ? site : site + "~" + name);
+      });
+      const del = S.el("span", { class: "page-del", title: "Remove this page from the list" }, "\u00d7");
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        writePages(readPages().filter((x) => x !== name));
+        S.renderPagesPanel(host);
+      });
+      r.append(del);
+      grid.append(r);
+    };
+    row("home");
+    for (const n of readPages()) row(n);
+    const add = S.el("button", { class: "page-add", type: "button" }, "+ Add a page");
+    add.addEventListener("click", () => {
+      const name = prompt("The new page's name (lowercase, dashes):");
+      if (!name) return;
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (!slug) return;
+      const list = readPages();
+      if (!list.includes(slug)) { list.push(slug); writePages(list); }
+      S.renderPagesPanel(host);
+    });
+    grid.append(add);
+  };
+
   // ISSUE-25: the welcome gallery — the nine ready-mades with honest status
   // (domain + section count, never a fabricated version count) and a recents
   // list the gallery records itself on click-through (localStorage, the only
@@ -192,6 +243,14 @@
       madeGrid.append(card);
     }
     g.append(madeGrid);
+
+    // ISSUE-39: the open site's pages (when a site is open)
+    if (siteKey()) {
+      g.append(S.el("div", { class: "wg-cat" }, "Pages of this site"));
+      const pg = S.el("div", { class: "pages-list" });
+      g.append(pg);
+      S.renderPagesPanel(pg);
+    }
 
     g.append(S.el("div", { class: "wg-cat" }, "Recent sites"));
     const r = readRecents();
