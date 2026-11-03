@@ -134,6 +134,30 @@
     const grp = S.el("div", { class: "lib-cat" }, "DESIGN");
     const body = S.el("div", { class: "design-group" });
 
+    // ISSUE-32d: the POSITION rows — X/Y (the freeform offsets), Z (the
+    // stacking order), W/H (the freeform size) — numeric, reading and
+    // writing pos/size/z directly on the instance.
+    const posRow = (label, field, target, journalWord, min, max) => {
+      const row = S.el("div", { class: "style-row", "data-pos": field });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const inp = S.el("input", { type: "number", value: target?.[field] ?? "", placeholder: "—" });
+      inp.addEventListener("change", () => {
+        const v = inp.value === "" ? undefined : Number(inp.value);
+        if (v === undefined) delete target[field]; else target[field] = v;
+        S.record(journalWord + ": " + field + " " + (v ?? "reset") + " → " + key);
+        S.scheduleCompose();
+      });
+      row.append(inp);
+      return row;
+    };
+    sec.pos ??= { x: 0, y: 0 };
+    sec.size ??= {};
+    body.append(posRow("X", "x", sec.pos, "pos", -4000, 4000));
+    body.append(posRow("Y", "y", sec.pos, "pos", -4000, 4000));
+    body.append(posRow("Z ORDER", "z", st, "z", 0, 999));
+    body.append(posRow("W", "w", sec.size, "size", 120, 5000));
+    body.append(posRow("H", "h", sec.size, "size", 60, 5000));
+
     // ALIGN — the three-way segmented control
     const alignRow = S.el("div", { class: "style-row", "data-style": "align" });
     alignRow.append(S.el("span", { class: "style-label" }, "ALIGN"));

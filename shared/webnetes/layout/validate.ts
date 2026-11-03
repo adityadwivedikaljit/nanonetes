@@ -113,6 +113,11 @@ function parseSlots(x: unknown): PageModel["slots"] {
             out[k] = cs;
           }
         }
+        const z = so["z"];
+        if (z !== undefined) {
+          if (typeof z !== "number" || !Number.isInteger(z) || z < 0 || z > 999) throw new TypeError(`slots.${id}[${i}].style.z: expected an integer 0-999`);
+          out["z"] = z;
+        }
         for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]] as const) {
           const v = so[k];
           if (v !== undefined) {

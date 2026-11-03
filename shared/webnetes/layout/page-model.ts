@@ -56,6 +56,8 @@ export interface SectionInstance {
     shadowBlur?: number;
     /** percent, 0-100 */
     opacity?: number;
+    /** the stacking order (z-index) */
+    z?: number;
   };
   /** ISSUE-38: the freeform size — px; carried in the marker (v3) so the
    * byte law survives the round trip: extract reads it back into the model. */
@@ -151,6 +153,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.style?.radius !== undefined) stl.push(`border-radius:${s.style.radius}px`);
       if (s.style?.shadowBlur) stl.push(`box-shadow:0 2px ${s.style.shadowBlur}px rgba(0,0,0,.16)`);
       if (s.style?.opacity !== undefined) stl.push(`opacity:${s.style.opacity / 100}`);
+      if (s.style?.z !== undefined) stl.push(`z-index:${s.style.z}`);
       const styleAttr = stl.length ? ` style="${stl.join(";")}"` : "";
       // the style lands on the citizen's own ROOT tag (one deterministic
       // injection point — the citizens stay untouched):
