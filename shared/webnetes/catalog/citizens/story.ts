@@ -47,9 +47,11 @@ export const story: CitizenDef = {
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "story" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);
     const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?: {4}<p>[^<]*<\/p>\n?)+)/g)].map((m) => ({
+    // ISSUE-48: a line may carry inline elements (the link convention's
+    // anchors) — the p-body matches any content up to its closing tag
+    const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?: {4}<p>[\s\S]*?<\/p>\n?)+)/g)].map((m) => ({
       heading: unesc(m[1] ?? ""),
-      lines: [...(m[2] ?? "").matchAll(/<p>([^<]*)<\/p>/g)].map((x) => unesc(x[1] ?? "")),
+      lines: [...(m[2] ?? "").matchAll(/<p>([\s\S]*?)<\/p>/g)].map((x) => unesc(unmdLinks(x[1] ?? ""))),
     }));
     return { heading, chapters };
   },
