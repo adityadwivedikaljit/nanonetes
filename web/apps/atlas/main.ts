@@ -137,6 +137,9 @@ const regions: EnginePart[] = [];
 let mode: Mode = (qs.get('mode') as Mode | null) ?? 'photoreal';
 let labelDensity: LabelDensity = (qs.get('labels') as LabelDensity | null) ?? 'key';
 let selected: EnginePart | null = null;
+// ONE VIEW (CEO 2026-11-03): regions hide/show by eye, double-click solos.
+const hiddenParts = new Set<string>();
+let soloAbbr: string | null = null;
 let lobesGlb: THREE.Object3D | null = null;
 const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
 let clipAxis: ClipAxisName = 'none';
@@ -223,37 +226,136 @@ function collectMeshes(root: THREE.Object3D, map: Map<string, THREE.Object3D & {
   root.traverse((o: THREE.Object3D) => { if (o.isMesh) map.set(o.name, o); });
 }
 
-// ---------------------------------------------------------------- modes ----
+// ------------------------------------------------------ volume stage ----
+// THE VOXEL BRAIN (CEO 2026-11-03): one raymarched 3D-texture stage replaces
+// the surface meshes. Every voxel carries its structure's label
+// (gen-brain-volume.py); the shader colors it through the LUT; per-region
+// visibility is a label mask — isolate/hide works at the voxel level.
+let volumeState: {
+  mask: Uint8Array;
+  maskTex: THREE.DataTexture;
+  byRegionId: Map<string, number[]>;
+} | null = null;
+
+async function mountVolumeStage(): Promise<void> {
+  const meta = await (await fetch('/assets/brain/volume/volume.json?v=@@V@@')).json();
+  const lo = new Uint8Array(await (await fetch('/assets/brain/volume/labels-u8.lo.bin?v=@@V@@')).arrayBuffer());
+  const [dx, dy, dz] = meta.dims as [number, number, number];
+
+  const texture = new THREE.Data3DTexture(lo, dx, dy, dz);
+  texture.format = THREE.RedFormat;
+  texture.type = THREE.UnsignedByteType;
+  texture.minFilter = texture.magFilter = THREE.NearestFilter;
+  texture.unpackAlignment = 1;
+  texture.needsUpdate = true;
+
+  const lutData = new Uint8Array(256 * 4);
+  const byRegionId = new Map<string, number[]>();
+  for (let i = 0; i < meta.lut.length; i++) {
+    const e = meta.lut[i];
+    const c = new THREE.Color(e.color);
+    lutData[i * 4] = Math.round(c.r * 255); lutData[i * 4 + 1] = Math.round(c.g * 255);
+    lutData[i * 4 + 2] = Math.round(c.b * 255); lutData[i * 4 + 3] = 255;
+    if (e.regionId) {
+      const arr = byRegionId.get(e.regionId) || [];
+      arr.push(e.id); byRegionId.set(e.regionId, arr);
+    }
+  }
+  const lutTex = new THREE.DataTexture(lutData, 256, 1, THREE.RGBAFormat);
+  lutTex.minFilter = lutTex.magFilter = THREE.NearestFilter;
+  lutTex.needsUpdate = true;
+
+  const mask = new Uint8Array(256).fill(255);
+  const maskTex = new THREE.DataTexture(mask, 256, 1, THREE.RedFormat);
+  maskTex.minFilter = maskTex.magFilter = THREE.NearestFilter;
+  maskTex.needsUpdate = true;
+
+  const bb = meta.bboxVox as [[number, number], [number, number], [number, number]];
+  const sizeVox = [bb[0][1] - bb[0][0] + 1, bb[1][1] - bb[1][0] + 1, bb[2][1] - bb[2][0] + 1] as const;
+  const SCALE = 1.55 / Math.max(sizeVox[0], sizeVox[1], sizeVox[2]);
+  const boxSize = new THREE.Vector3(sizeVox[0] * SCALE, sizeVox[1] * SCALE, sizeVox[2] * SCALE);
+  const centerVox = [(bb[0][0] + bb[0][1]) / 2, (bb[1][0] + bb[1][1]) / 2, (bb[2][0] + bb[2][1]) / 2] as const;
+  const centerOff = new THREE.Vector3(
+    (centerVox[0] - dx / 2) * SCALE, (centerVox[1] - dy / 2) * SCALE, (centerVox[2] - dz / 2) * SCALE);
+
+  const material = new THREE.ShaderMaterial({
+    glslVersion: THREE.GLSL3,
+    uniforms: {
+      map: { value: texture },
+      lut: { value: lutTex },
+      mask: { value: maskTex },
+      boxMin: { value: boxSize.clone().multiplyScalar(-0.5) },
+      boxMax: { value: boxSize.clone().multiplyScalar(0.5) },
+      steps: { value: 420 },
+    },
+    vertexShader: `out vec3 vOrigin; out vec3 vDirection;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vOrigin = cameraPosition;
+        vDirection = wp.xyz - cameraPosition;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `precision highp float; precision highp sampler3D;
+      in vec3 vOrigin; in vec3 vDirection;
+      out vec4 fragColor;
+      uniform sampler3D map; uniform sampler2D lut; uniform sampler2D mask;
+      uniform vec3 boxMin; uniform vec3 boxMax; uniform int steps;
+      vec2 hitBox(vec3 ro, vec3 rd) {
+        vec3 inv = 1.0 / rd;
+        vec3 t0 = (boxMin - ro) * inv, t1 = (boxMax - ro) * inv;
+        vec3 tsm = min(t0, t1), tbg = max(t0, t1);
+        return vec2(max(max(tsm.x, tsm.y), tsm.z), min(min(tbg.x, tbg.y), tbg.z));
+      }
+      void main() {
+        vec3 rd = normalize(vDirection);
+        vec2 hit = hitBox(vOrigin, rd);
+        if (hit.x >= hit.y) discard;
+        float span = hit.y - max(hit.x, 0.0);
+        float step = span / float(steps);
+        vec3 acc = vec3(0.0); float alpha = 0.0;
+        for (int i = 0; i < 512; i++) {
+          if (float(i) >= float(steps)) break;
+          vec3 pos = vOrigin + rd * (max(hit.x, 0.0) + float(i) * step);
+          vec3 tc = (pos - boxMin) / (boxMax - boxMin);
+          if (any(lessThan(tc, vec3(0.0))) || any(greaterThan(tc, vec3(1.0)))) continue;
+          float lv = texture(map, tc).r * 255.0;
+          int id = int(floor(lv + 0.5));
+          if (id <= 0) continue;
+          float m = texelFetch(mask, ivec2(id - 1, 0), 0).r;
+          if (m < 0.5) continue;
+          vec3 col = texelFetch(lut, ivec2(id - 1, 0), 0).rgb;
+          float a = 0.32;
+          acc += (1.0 - alpha) * col * a;
+          alpha += (1.0 - alpha) * a;
+          if (alpha > 0.97) break;
+        }
+        if (alpha < 0.02) discard;
+        fragColor = vec4(acc, alpha);
+      }`,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.BackSide,
+  });
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
+  mesh.scale.copy(boxSize);
+  mesh.position.copy(centerOff.multiplyScalar(-1));
+  mesh.renderOrder = 5;
+  scene.add(mesh);
+  volumeState = { mask, maskTex, byRegionId };
+
+  // THE ONE VIEW: surfaces stand down the moment the volume stands up.
+  applyRegionVisibility();
+  invalidate();
+}
+
+// ------------------------------------------------------------------ modes ----
 function applyMode(): void {
-  const ghost = mode === 'ghost';
-  const regions_ = mode === 'regions';
-  for (const [name, mesh] of nodeMeshes) {
-    const isSurface = name.startsWith('Cortex') || name === 'Cerebellum' || name === 'Brainstem';
-    const mat = mesh.material;
-    if (isSurface) {
-      mat.transparent = ghost;
-      mat.opacity = ghost ? parseFloat(($('ghostOpacity') as HTMLInputElement).value) : 1.0;
-      mat.depthWrite = !ghost;
-    } else {
-      mesh.visible = ghost;
-    }
-    mat.needsUpdate = true;
-  }
-  if (lobesGlb) {
-    lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = regions_; });
-    for (const n of ['Cortex_L', 'Cortex_R']) {
-      if (nodeMeshes.has(n)) nodeMeshes.get(n).visible = !regions_;
-    }
-  }
-  $('ghostCtl').classList.toggle('hidden', !ghost);
-  $('lobeLegend').classList.toggle('hidden', !regions_);
-  document.querySelectorAll<HTMLButtonElement>('#modes button').forEach((b) =>
-    b.classList.toggle('active', b.dataset.mode === mode));
-  $('modeNote').textContent = {
-    photoreal: 'Photoreal — natural cortical folding with sulcal shading. Hover a marker or pick from the index.',
-    regions: 'Regions — schematic lobar paint. Boundaries are approximate teaching boundaries.',
-    ghost: 'Ghost — translucent cortex reveals the deep nuclei, ventricles and pathways.',
-  }[mode];
+  // ONE VIEW (CEO): surfaces never show — the voxel volume owns the stage.
+  for (const [, mesh] of nodeMeshes) mesh.visible = false;
+  if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = false; });
+  $('ghostCtl').classList.toggle('hidden', true);
+  $('lobeLegend').classList.toggle('hidden', true);
+  $('modeNote').textContent = 'One view — the whole brain, rendered as voxels. Pick a region from the index: the eye hides or shows it; double-click shows only that structure.';
   invalidate();
 }
 
@@ -329,6 +431,51 @@ function buildMarkers(): void {
   applyLabelDensity();
 }
 
+function applyRegionVisibility(): void {
+  // the ONE-VIEW law at the voxel level: hidden set wins, solo narrows away.
+  if (volumeState) {
+    const m = volumeState.mask;
+    for (let i = 0; i < 256; i++) m[i] = 255;
+    if (soloAbbr) {
+      for (const [rid, ids] of volumeState.byRegionId) {
+        const on = rid === soloAbbr;
+        ids.forEach((x) => { m[x] = on ? 255 : 0; });
+      }
+    } else if (hiddenParts.size) {
+      for (const [rid, ids] of volumeState.byRegionId) {
+        if (hiddenParts.has(rid)) ids.forEach((x) => { m[x] = 0; });
+      }
+    }
+    volumeState.maskTex.needsUpdate = true;
+  }
+  for (const r of regions) {
+    const vis = soloAbbr ? r.abbr === soloAbbr : !hiddenParts.has(r.id);
+    if (r.marker) r.marker.visible = vis;
+    if (r.labelObj) r.labelObj.visible = vis;
+  }
+  if (selected && selected.marker) selected.marker.visible = true;
+  const btn = document.getElementById('showAll');
+  if (btn) btn.textContent = soloAbbr ? `Showing only ${soloAbbr}` : hiddenParts.size ? `${hiddenParts.size} hidden` : 'Full brain';
+  invalidate();
+}
+
+function toggleHide(abbr: string): void {
+  soloAbbr = null;
+  const ids = regions.filter((r) => r.abbr === abbr).map((r) => r.id);
+  const anyHidden = ids.some((id) => hiddenParts.has(id));
+  for (const id of ids) { if (anyHidden) hiddenParts.delete(id); else hiddenParts.add(id); }
+  applyLabelDensity();
+  applyRegionVisibility();
+}
+
+function soloStructure(abbr: string): void {
+  soloAbbr = soloAbbr === abbr ? null : abbr;
+  hiddenParts.clear();
+  applyMode();
+  applyLabelDensity();
+  applyRegionVisibility();
+}
+
 function applyLabelDensity(): void {
   for (const r of regions) {
     let show;
@@ -341,7 +488,7 @@ function applyLabelDensity(): void {
     r.marker.visible = show;
   }
   if (selected) selected.marker.visible = true;
-  invalidate();
+  applyRegionVisibility();
 }
 
 // Reusable temps: updateLabelFade runs every rendered frame for every visible
@@ -763,6 +910,7 @@ function buildIndex(): void {
   $('idxCount').textContent = `· ${STRUCTURES!.length} structures`;
   const box = $('indexTree');
   box.innerHTML = '';
+  const meshed = new Set(regions.map((r) => r.abbr));
   const cats = new Map<string, StructureEntry[]>();
   for (const s of STRUCTURES!) {
     if (!cats.has(s.category)) cats.set(s.category, [] as StructureEntry[]);
@@ -788,7 +936,17 @@ function buildIndex(): void {
       const nm = document.createElement('span');
       nm.textContent = s.name;
       it.append(a, nm);
+      if (meshed.has(s.abbr)) {
+        const eye = document.createElement('button');
+        eye.className = 'eye';
+        eye.type = 'button';
+        eye.setAttribute('aria-label', `hide or show ${s.name}`);
+        eye.textContent = '👁';
+        eye.addEventListener('click', (ev) => { ev.stopPropagation(); toggleHide(s.abbr); });
+        it.append(eye);
+      }
       it.addEventListener('click', () => selectStructure(s));
+      it.addEventListener('dblclick', () => soloStructure(s.abbr));
       box2.append(it);
     }
     det.append(sum, box2);
@@ -853,27 +1011,18 @@ searchBox.addEventListener('input', (): void => {
 });
 
 // controls wiring
-document.querySelectorAll<HTMLButtonElement>('#modes button').forEach((b) =>
-  b.addEventListener('click', () => { mode = (b.dataset.mode as Mode); applyMode(); applyLabelDensity(); }));
-
-document.querySelectorAll<HTMLButtonElement>('#labelDensity button').forEach((b) =>
-  b.addEventListener('click', () => {
-    labelDensity = b.dataset.d as LabelDensity;
-    document.querySelectorAll<HTMLButtonElement>('#labelDensity button').forEach((x) => x.classList.toggle('active', x === b));
-    applyLabelDensity();
-  }));
-
-document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((b) =>
-  b.addEventListener('click', () => {
-    clipAxis = b.dataset.a as ClipAxisName;
-    document.querySelectorAll<HTMLButtonElement>('#clipAxis button').forEach((x) => x.classList.toggle('active', x === b));
-    ($('clipPos') as HTMLInputElement).disabled = clipAxis === 'none';
-    applyClip();
-  }));
-$('clipPos').addEventListener('input', applyClip);
-$('ghostOpacity').addEventListener('input', applyMode);
-
+// ONE VIEW: the modes/Labels/Cut controls no longer exist in the UI. The
+// hidden #clipPos/#ghostOpacity inputs stay because applyMode/applyClip read
+// them once at init — the engine keeps its shape, the panel keeps its calm.
 $('resetCam').addEventListener('click', () => applyView('hero'));
+
+document.getElementById('showAll')?.addEventListener('click', () => {
+  hiddenParts.clear();
+  soloAbbr = null;
+  applyMode();
+  applyLabelDensity();
+  applyRegionVisibility();
+});
 
 addEventListener('resize', () => {
   sizeToStage();
@@ -1047,6 +1196,7 @@ function mountLobes(glb: THREE.Object3D): void {
 async function streamFullCortex(): Promise<void> {
   try {
     lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
+  if (!volumeState) mountVolumeStage().catch((e) => console.error('volume stage:', e));
     mountLobes(lobesGlb);
     applyMode();
 
@@ -1126,6 +1276,7 @@ async function main(): Promise<void> {
   if (SHOT) {
     setMsg('Loading deep structures…');
     lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
+  if (!volumeState) mountVolumeStage().catch((e) => console.error('volume stage:', e));
     mountLobes(lobesGlb);
   }
 

@@ -72,7 +72,7 @@
 <!-- LEFT PANE — Structure: navigate the anatomy (search, hierarchy, plates) -->
 <aside id="panel" aria-label="Atlas structure and search">
   <p class="pane-title">Structure</p>
-  <div id="modeNote" class="note">Photoreal — full cortex with natural folding. Hover a marker, or pick a region from the index.</div>
+  <div id="modeNote" class="note">One view — the whole brain, rendered as voxels. Pick a region from the index: the eye hides or shows it; double-click shows only that structure.</div>
   <div id="lobeLegend" class="legend hidden"></div>
   <input id="search" type="search" placeholder="Search 900+ structures or regions…" autocomplete="off" spellcheck="false">
   <div id="searchResults" class="results hidden"></div>
@@ -87,32 +87,18 @@
 <!-- RIGHT PANE — Display: how the anatomy is rendered -->
 <aside id="controls" aria-label="Display controls">
   <p class="pane-title">Display</p>
-  <div class="modes" id="modes">
-    <button data-mode="photoreal" class="active">Photoreal</button>
-    <button data-mode="regions">Regions</button>
-    <button data-mode="ghost">Ghost</button>
+  <!-- ONE VIEW (CEO 2026-11-03): the CUT row, reveal-slices slider, Labels
+       row and mode row are gone from the UI. The engine hard-requires
+       #clipPos/#ghostOpacity (applyClip/applyMode read them), so the inputs
+       stay in the markup hidden — absent as UI, alive for the engine. -->
+  <div class="ctl" id="clipCtl" hidden>
+    <input id="clipPos" type="range" min="-0.8" max="0.8" step="0.005" value="0" hidden tabindex="-1" aria-hidden="true">
+  </div>
+  <div class="ctl hidden" id="ghostCtl" hidden>
+    <input id="ghostOpacity" type="range" min="0.04" max="0.6" step="0.01" value="0.15" hidden tabindex="-1" aria-hidden="true">
   </div>
   <div class="ctl">
-    <label>Labels</label>
-    <div class="seg" id="labelDensity">
-      <button data-d="key" class="active">Key</button>
-      <button data-d="all">All</button>
-      <button data-d="none">Off</button>
-    </div>
-  </div>
-  <div class="ctl" id="clipCtl">
-    <label>Cut <span class="hint">reveal slices</span></label>
-    <div class="seg" id="clipAxis">
-      <button data-a="none" class="active">Off</button>
-      <button data-a="x">Sag.</button>
-      <button data-a="y">Axial</button>
-      <button data-a="z">Cor.</button>
-    </div>
-    <input id="clipPos" type="range" min="-0.8" max="0.8" step="0.005" value="0" disabled>
-  </div>
-  <div class="ctl hidden" id="ghostCtl">
-    <label>Cortex opacity</label>
-    <input id="ghostOpacity" type="range" min="0.04" max="0.6" step="0.01" value="0.15">
+    <button id="showAll" type="button" style="width:100%;text-align:left;padding:6px 10px;">Full brain</button>
   </div>
   <div class="ctl">
     <label>Orientation</label>
