@@ -239,8 +239,8 @@ let volumeState: {
 } | null = null;
 
 async function mountVolumeStage(): Promise<void> {
-  const meta = await (await fetch('/assets/brain/volume/volume.json?v=@@V@@')).json();
-  const lo = new Uint8Array(await (await fetch('/assets/brain/volume/labels-u8.lo.bin?v=@@V@@')).arrayBuffer());
+  const meta = await (await fetch('/assets/brain/volume/volume.json?v=3')).json();
+  const lo = new Uint8Array(await (await fetch('/assets/brain/volume/labels-u8.lo.bin?v=3')).arrayBuffer());
   const [dx, dy, dz] = meta.dims as [number, number, number];
 
   const texture = new THREE.Data3DTexture(lo, dx, dy, dz);
