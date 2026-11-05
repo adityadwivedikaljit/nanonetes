@@ -128,10 +128,14 @@
     const hit = S.findSection ? S.findSection(state.selectedId) : null;
     if (!hit) return; // a prototype pick has no model instance to style yet
     const sec = hit.sec;
-    sec.style ??= {};
-    const st = sec.style;
+    // ISSUE-40: the active breakpoint owns the edits — desktop writes style,
+    // tablet/mobile write the bp overrides (compose emits the @media blocks)
+    const bpName = (state.activeBp ?? "desktop");
+    if (bpName !== "desktop") { sec.bp ??= {}; sec.bp[bpName] ??= {}; }
+    const st = bpName === "desktop" ? sec.style ??= {} : sec.bp[bpName];
+    const bpTag = bpName === "desktop" ? "" : " (" + bpName + ")";
 
-    const grp = S.el("div", { class: "lib-cat" }, "DESIGN");
+    const grp = S.el("div", { class: "lib-cat" }, "DESIGN" + bpTag);
     const body = S.el("div", { class: "design-group" });
 
     // ISSUE-32d: the POSITION rows — X/Y (the freeform offsets), Z (the

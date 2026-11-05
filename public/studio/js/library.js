@@ -336,7 +336,6 @@
       if (libCat !== "All" && cat !== libCat) continue;
       (groups[cat] ??= []).push(c);
     }
-    if ((libCat === "All" || libCat === "Media")) renderIgPicker(host);
     for (const cat of tabsFor().slice(1)) {
       const list = groups[cat];
       if (!list) continue;
@@ -370,6 +369,10 @@
         host.append(n);
       }
     }
+    // ISSUE-6/48: the picker sits BELOW the elements — the shelf is an
+    // ingredient shelf first; the harvest connections live underneath.
+    if ((libCat === "All" || libCat === "Media")) renderIgPicker(host);
+
   }
 
   S.selectCitizen = (c) => {

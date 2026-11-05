@@ -4,6 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Webnetes Studio</title>
+<script>
+/* THE THEME LAW (CEO 2026-11-04): default = the system's preference; an
+   explicit choice (the brand toggle or here) persists in localStorage and
+   wins — logged in or not. Same key the brand uses (same origin), and the
+   studio follows live: a toggle on a brand tab updates an open studio tab
+   via the storage event; the system default tracks the OS live. */
+(function () {
+  var k = "nanonetes-theme";
+  var mq = matchMedia("(prefers-color-scheme: dark)");
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  function current() {
+    var saved = null;
+    try { saved = localStorage.getItem(k); } catch (e) {}
+    return saved === "dark" || saved === "light" ? saved : (mq.matches ? "dark" : "light");
+  }
+  apply(current());
+  mq.addEventListener("change", function () { try { if (!localStorage.getItem(k)) apply(current()); } catch (e) {} });
+  window.addEventListener("storage", function (e) { if (e.key === k) apply(current()); });
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23116dff'/%3E%3Cpath d='M4 11V5l4 4 4-4v6' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/studio/studio.css">
 </head>

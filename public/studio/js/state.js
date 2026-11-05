@@ -12,7 +12,7 @@ window.Studio = window.Studio || {};
   const S = window.Studio;
   S.$ = (s) => document.querySelector(s);
   S.state = {
-    citizens: [], templates: [], selectedKind: null, selectedId: null, selectedVariant: null,
+    citizens: [], templates: [], selectedKind: null, selectedId: null, selectedVariant: null, activeBp: "desktop",
     working: {},
     model: { title: "Untitled", theme: "beauty", layout: "single", slots: { main: [] } },
     wizard: { theme: "beauty", domain: null, features: [], fork: null, done: false },
