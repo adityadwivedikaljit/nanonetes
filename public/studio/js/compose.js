@@ -55,7 +55,9 @@
     "body.nn-dragging{user-select:none}" +
     ".nn-insert{position:absolute;height:2px;background:var(--accent,currentColor);z-index:9998;pointer-events:none}" +
     ".nn-rs-handle{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--accent,currentColor);border-radius:50%;z-index:9999}" +
-    ".nn-rs-handle.n,.nn-rs-handle.s{cursor:ns-resize}.nn-rs-handle.e,.nn-rs-handle.w{cursor:ew-resize}";
+    ".nn-rs-handle.n,.nn-rs-handle.s{cursor:ns-resize}.nn-rs-handle.e,.nn-rs-handle.w{cursor:ew-resize}" +
+    ".nn-focus{outline:2px solid var(--accent,currentColor)!important;outline-offset:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent,currentColor) 14%,transparent)!important}" +
+    ".nn-focus-flash{animation:nn-flash 1.4s ease-out 1}@keyframes nn-flash{0%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent,currentColor) 26%,transparent)}100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent,currentColor) 12%,transparent)}}";
 
   // PKG-036/PKG-040: the canvas wiring injected beside the selection script —
   // the hover pair (class on the closest [data-component], cleared on leaving
@@ -148,7 +150,7 @@
     'if(!drag.started){if(Math.abs(e.clientX-drag.x0)<6&&Math.abs(e.clientY-drag.y0)<6)return;drag.started=true;e.preventDefault();document.body.classList.add("nn-dragging");try{document.getSelection().removeAllRanges()}catch(_){}if(hoverEl){hoverEl.classList.remove("nn-hover");hoverEl=null}drag.c.classList.add("nn-drag-src");drag.ox=e.clientX;drag.oy=e.clientY}' +
     'var dx=e.clientX-drag.ox,dy=e.clientY-drag.oy;drag.c.style.position="relative";drag.c.style.left=dx+"px";drag.c.style.top=dy+"px";drag.dx=dx;drag.dy=dy});' +
     'document.addEventListener("mouseup",function(){if(!drag)return;var d=drag;drag=null;document.body.classList.remove("nn-dragging");if(!d.started)return;if(d.dx||d.dy)parent.postMessage({nnMove:{slot:d.slotName,index:d.index,dx:Math.round(d.dx)||0,dy:Math.round(d.dy)||0}},"*")});' +
-    'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});' +
+    'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});\nwindow.addEventListener("message",function(e){var d=e.data||{};if(d.nnFocusApply){var sl=document.querySelector("[data-slot="+d.nnFocusApply.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnFocusApply.index];if(!el)return;el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("nn-focus","nn-focus-flash");void el.offsetWidth;el.classList.add("nn-focus","nn-focus-flash");setTimeout(function(){el.classList.remove("nn-focus-flash")},1500)}});' +
     "})();";
 
   // ISSUE-27: the change signature — a stable digest of the model + drafts.
@@ -230,9 +232,11 @@
         + "<style>" + NN_PREVIEW_STYLE + "</style>"
         + "<script>" + NN_CANVAS_WIRING + "<\/script>"
         + "</body>");
+      const __prevFocus = state.focusTarget;
       S.$("#preview").srcdoc = wired.replace("<html lang=\"en\"", "<html lang=\"en\" data-theme=\"light\"");
       S.$("#preview").addEventListener("load", () => {
         try { S.$("#preview").contentDocument.documentElement.style.scrollbarWidth = "thin"; } catch (err) {}
+        const __f = S.$("#preview"); if (__prevFocus) setTimeout(() => __f.contentWindow.postMessage({ nnFocusApply: __prevFocus }, "*"), 150);
       }, { once: true });
     }
     const badge = S.$("#laws-status");
@@ -249,6 +253,15 @@
     S.dirtyCheck();
     S.scheduleDraftSave();
     lastSig = sig; // the baseline: only a real compose updates it
+  };
+
+  // ISSUE-64: the focus link — a panel edit names the instance it touched;
+  // the preview scrolls to it and flashes where/what changed, now and after
+  // every recompose of this focus target.
+  S.focusPreview = (slot, index) => {
+    state.focusTarget = { slot, index };
+    const f = S.$("#preview");
+    f?.contentWindow?.postMessage({ nnFocusApply: { slot, index } }, "*");
   };
 
   window.addEventListener("message", (e) => {

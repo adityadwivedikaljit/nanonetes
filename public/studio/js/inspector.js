@@ -4,6 +4,14 @@
   const S = window.Studio;
   const { state } = S;
 
+  // ISSUE-64: the panel-to-canvas focus link — resolve the selected
+  // instance to slot+index and tell the preview to scroll+flash it.
+  S.focusSelected = () => {
+    if (!state.selectedId) return;
+    const hit = S.findSection ? S.findSection(state.selectedId) : null;
+    if (hit) S.focusPreview(hit.slot, hit.index);
+  };
+
   S.renderInspector = () => {
     const box = S.$("#inspector");
     const kind = state.selectedKind;
@@ -129,7 +137,7 @@
     const revert = S.el("button", { class: "revert" }, "⟲ Reset to defaults");
     revert.addEventListener("click", () => {
       state.working[key] = JSON.parse(JSON.stringify(c.defaults));
-      S.renderInspector(); S.scheduleCompose();
+      S.renderInspector(); S.scheduleCompose(); S.focusSelected();
     });
     box.append(revert);
     renderDesignGroup(box, key);
@@ -162,7 +170,7 @@
         const v = inp.value === "" ? undefined : Number(inp.value);
         if (v === undefined) delete target[field]; else target[field] = v;
         S.record("style: " + field + " " + (v ?? "reset") + " → " + key);
-        S.scheduleCompose();
+        S.scheduleCompose(); S.focusSelected();
       });
       row.append(inp);
       if (unit) row.append(S.el("span", { class: "style-unit" }, unit));
@@ -179,7 +187,7 @@
         else if (!COLOR_LAW.test(v)) { inp.value = st[field] ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; }
         else { st[field] = v; }
         S.record("style: " + field + " " + (v || "reset") + " → " + key);
-        S.scheduleCompose();
+        S.scheduleCompose(); S.focusSelected();
       });
       row.append(inp);
       return row;
@@ -194,7 +202,7 @@
       b2.addEventListener("click", () => {
         if (boxed) st.width = 720; else delete st.width;
         S.record("style: span " + lab.toLowerCase() + " → " + key);
-        S.renderInspector(); S.scheduleCompose();
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
       });
       spanSeg.append(b2);
     }
@@ -215,7 +223,7 @@
       b3.addEventListener("click", () => {
         st.align = a;
         S.record("style: align " + a + " → " + key);
-        S.renderInspector(); S.scheduleCompose();
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
       });
       aSeg.append(b3);
     }
@@ -228,7 +236,7 @@
       const v = finp.value.trim();
       if (!v) delete st.fontFamily; else st.fontFamily = v;
       S.record("style: font " + (v || "reset") + " → " + key);
-      S.scheduleCompose();
+      S.scheduleCompose(); S.focusSelected();
     });
     fontRow.append(finp);
     body.append(fontRow);
@@ -293,7 +301,7 @@
       state.model.title = title.value;
       const nm = S.$("#model-name");
       if (nm) nm.textContent = title.value;
-      S.scheduleCompose();
+      S.scheduleCompose(); S.focusSelected();
     });
     titleRow.append(title);
     box.append(titleRow);
@@ -346,7 +354,7 @@
     reset.addEventListener("click", () => {
       if (!state.model.palette) return;
       delete state.model.palette;
-      S.renderInspector(); S.scheduleCompose();
+      S.renderInspector(); S.scheduleCompose(); S.focusSelected();
     });
     box.append(reset);
 
@@ -385,7 +393,7 @@
         () => state.model.palette?.[role] ?? "",
         (v) => {
           (state.model.palette ??= {})[role] = v;
-          paint(); S.scheduleCompose();
+          paint(); S.scheduleCompose(); S.focusSelected();
         });
     });
     return row;
@@ -422,7 +430,7 @@
       const def = c.defaults?.[p.name];
       if (def === undefined) delete live[p.name];
       else live[p.name] = JSON.parse(JSON.stringify(def));
-      S.renderInspector(); S.scheduleCompose();
+      S.renderInspector(); S.scheduleCompose(); S.focusSelected();
     });
     row.__syncReset = sync;
     sync();
@@ -486,7 +494,7 @@
         () => target[p.name],
         (v) => {
           target[p.name] = v;
-          paintBtn(); S.scheduleCompose(); row?.__syncReset?.();
+          paintBtn(); S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.();
         });
     });
     return btn;
@@ -572,7 +580,7 @@
       } else thumb.hidden = true;
     };
     const openKiln = () => kilnPanel(btn, wrap, p, target, row);
-    inp.addEventListener("input", () => { target[p.name] = inp.value; paint(); S.scheduleCompose(); row?.__syncReset?.(); });
+    inp.addEventListener("input", () => { target[p.name] = inp.value; paint(); S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
     inp.addEventListener("focus", openKiln); // the focused media prop IS the Kiln's door
     const btn = S.el("button", { class: "media-manage", type: "button" }, "Manage media");
     btn.addEventListener("click", (e) => {
@@ -617,7 +625,7 @@
         target.alt = alt;
         S.renderInspector();
       }
-      S.scheduleCompose();
+      S.scheduleCompose(); S.focusSelected();
       row?.__syncReset?.();
       closePop();
     };
@@ -802,7 +810,7 @@
       target[p.name] = v;
       show(v);
       slider.value = String(v);
-      S.scheduleCompose(); row?.__syncReset?.();
+      S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.();
     };
     show(effective());
     slider.value = String(effective());
@@ -928,7 +936,7 @@
               mode = m; auto = true;
               for (const c of kindSel.children) c.setAttribute("aria-pressed", String(c.dataset.m === m));
               syncHref();
-              S.scheduleCompose();
+              S.scheduleCompose(); S.focusSelected();
             };
             for (const [m, lab, title] of [["section", "\u00a7 Section", "scrolls to a section on this page"], ["page", "\u2261 Page", "opens another page of this site"]]) {
               const chip = S.el("button", { class: "link-kind-chip", type: "button", "aria-pressed": String(mode === m), title: title, dataset: { m } });
@@ -953,7 +961,7 @@
           const inp = S.el("input", { type: "text", class: "list-main" });
           inp.placeholder = itemSpec.label ?? "Item";
           inp.value = String(item ?? "");
-          inp.addEventListener("input", () => { arr[i] = inp.value; S.scheduleCompose(); row?.__syncReset?.(); });
+          inp.addEventListener("input", () => { arr[i] = inp.value; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
           rowEl.append(inp);
         }
         const ops = S.el("span", { class: "list-ops" });
@@ -963,12 +971,12 @@
         up.disabled = i === 0;
         down.disabled = i === arr.length - 1;
         up.addEventListener("click", () => {
-          [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; renderRows(); S.scheduleCompose();
+          [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; renderRows(); S.scheduleCompose(); S.focusSelected();
         });
         down.addEventListener("click", () => {
-          [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; renderRows(); S.scheduleCompose();
+          [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; renderRows(); S.scheduleCompose(); S.focusSelected();
         });
-        del.addEventListener("click", () => { arr.splice(i, 1); renderRows(); S.scheduleCompose(); });
+        del.addEventListener("click", () => { arr.splice(i, 1); renderRows(); S.scheduleCompose(); S.focusSelected(); });
         ops.append(up, down, del);
         rowEl.append(ops);
         rowsBox.append(rowEl);
@@ -977,7 +985,7 @@
     renderRows();
     const addBar = S.el("div", { class: "list-addbar" });
     const add = S.el("button", { class: "list-add", type: "button" }, "+ Add");
-    add.addEventListener("click", () => { arr.push(blank()); renderRows(); S.scheduleCompose(); });
+    add.addEventListener("click", () => { arr.push(blank()); renderRows(); S.scheduleCompose(); S.focusSelected(); });
     addBar.append(add);
     wrap.append(addBar);
     return wrap;
@@ -1041,7 +1049,7 @@
     ta.addEventListener("input", () => {
       try { target[p.name] = JSON.parse(ta.value); }
       catch { target[p.name] = ta.value; }
-      grow(); S.scheduleCompose(); row?.__syncReset?.();
+      grow(); S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.();
     });
     // the row enters the document after renderInspector appends it — the first
     // paint is when scrollHeight means something, so the initial grow waits a frame
@@ -1065,7 +1073,7 @@
         if (String(target[p.name] ?? "") === o) oEl.setAttribute("selected", "");
         sel.append(oEl);
       }
-      sel.addEventListener("change", () => { target[p.name] = sel.value; S.scheduleCompose(); row?.__syncReset?.(); });
+      sel.addEventListener("change", () => { target[p.name] = sel.value; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
       return sel;
     }
     if (p.type === "number") {
@@ -1076,7 +1084,7 @@
         const v = Number(inp.value);
         const broken = p.range && (v < p.range[0] || v > p.range[1]);
         row.classList.toggle("law-broken", !!broken);
-        target[p.name] = v; S.scheduleCompose(); row?.__syncReset?.();
+        target[p.name] = v; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.();
       });
       return inp;
     }
@@ -1086,12 +1094,12 @@
     if (p.type === "url") {
       const inp = S.el("input", { type: "url", spellcheck: "false", placeholder: "https://…" });
       inp.value = String(target[p.name] ?? "");
-      inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); row?.__syncReset?.(); });
+      inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
       return inp;
     }
     const inp = S.el("input", { type: "text" });
     inp.value = String(target[p.name] ?? "");
-    inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); row?.__syncReset?.(); });
+    inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
     return inp;
   }
 })();
