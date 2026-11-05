@@ -196,6 +196,8 @@
     const s = new URLSearchParams(location.search).get("slug") ?? "";
     return s.includes("~") ? s.split("~")[0] : s;
   };
+  // ISSUE-64: the known pages of the open site — for link pickers
+  S.knownPages = () => ["home", ...readPages().map((x) => x.slug)];
   const readPages = () => {
     try { return JSON.parse(localStorage.getItem("nn-pages-" + siteKey()) ?? "[]"); } catch { return []; }
   };

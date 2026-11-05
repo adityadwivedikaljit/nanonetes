@@ -585,3 +585,12 @@ nav.rail button[aria-pressed="true"] { background: var(--accent-soft); color: va
 #inspector .gplay { display: flex; gap: 6px; margin-top: 8px; }
 #inspector .gplay .gtoggle { all: unset; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 10.5px; color: var(--soft); background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 5px 6px; cursor: pointer; }
 #inspector .gplay .gtoggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+
+/* ISSUE-64: the smart link rows (nav items) */
+.list-linkwrap { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.link-kind { display: flex; gap: 2px; }
+.link-kind-chip { all: unset; cursor: pointer; font-size: 9px; font-weight: 600; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; color: var(--faint, #98a0ac); border: 1px solid transparent; }
+.link-kind-chip:hover { color: var(--ink); }
+.link-kind-chip[aria-pressed="true"] { color: var(--accent, #116dff); background: var(--accent-soft, rgba(17,109,255,.1)); }
+.list-linkwrap .list-href { width: 100%; font-size: 11px; color: var(--soft); }

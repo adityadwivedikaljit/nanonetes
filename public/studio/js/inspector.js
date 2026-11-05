@@ -922,10 +922,49 @@
           rowEl.append(ctrl);
           const hrefField = Object.keys(item).find((k) => k !== field && /href/i.test(k));
           if (hrefField) {
+            // ISSUE-64: the link row — the CEO's nav UX. Typing the label
+            // auto-fills the target (slugified) UNTIL the target is touched
+            // by hand; a Section/Page toggle chooses #anchor vs /page, the
+            // page mode offering the site's known pages.
+            const slug = (s) => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            const hrefWrap = S.el("span", { class: "list-link" });
+            const kindSel = S.el("span", { class: "link-kind" });
             const href = propInput({ ...itemSpec, name: hrefField, type: "text" }, item, rowEl);
             href.classList.add("list-href");
-            href.placeholder = hrefField;
-            rowEl.append(href);
+            const modeOf = (v) => String(v ?? "").startsWith("#") ? "section" : "page";
+            let mode = modeOf(item[hrefField]);
+            let auto = !item[hrefField] || item[hrefField] === "#" + slug(item[field]);
+            const syncHref = () => {
+              const label = item[field] ?? "";
+              if (auto) {
+                if (mode === "section") item[hrefField] = label.trim() ? "#" + slug(label) : "";
+                else item[hrefField] = label.trim() ? "/" + (slug(label) === "home" ? "" : slug(label)) : "";
+                href.value = item[hrefField] ?? "";
+              }
+            };
+            const setMode = (m) => {
+              mode = m; auto = true;
+              for (const c of kindSel.children) c.setAttribute("aria-pressed", String(c.dataset.m === m));
+              syncHref();
+              S.scheduleCompose();
+            };
+            for (const [m, lab, title] of [["section", "\u00a7 Section", "scrolls to a section on this page"], ["page", "\u2261 Page", "opens another page of this site"]]) {
+              const chip = S.el("button", { class: "link-kind-chip", type: "button", "aria-pressed": String(mode === m), title: title, dataset: { m } });
+              chip.textContent = lab;
+              chip.addEventListener("click", (e) => { e.stopPropagation(); setMode(m); });
+              kindSel.append(chip);
+            }
+            ctrl.addEventListener("input", syncHref);
+            href.addEventListener("input", () => { auto = false; });
+            const datalist = S.el("datalist");
+            datalist.id = "pages-" + Math.random().toString(36).slice(2, 7);
+            href.setAttribute("list", datalist.id);
+            for (const pg of (window.Studio.knownPages ? window.Studio.knownPages() : [])) {
+              const o = S.el("option"); o.value = "/" + (pg === "home" ? "" : pg); datalist.append(o);
+            }
+            hrefWrap.append(kindSel, href, datalist);
+            hrefWrap.classList.add("list-linkwrap");
+            rowEl.append(hrefWrap);
           }
         } else {
           // string entries: one input bound to the array slot itself
