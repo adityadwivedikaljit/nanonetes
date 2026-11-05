@@ -18,7 +18,7 @@
       "_doc": "FAQ/questions sections. OFF removes the section (SPA views included) and repairs nav anchors; deep links to a removed view are redirected by the stamped NN-FEATURES runtime."
     },
     "testimonialsSlot": {
-      "enabled": true,
+      "enabled": false,
       "_doc": "Testimonials slot, reserved for US-board builds (no current site carries one — verified fleet-wide, so the default OFF is byte-inert today). Flip ON (or per-site) when a build ships a testimonials section."
     },
     "blogLink": {
