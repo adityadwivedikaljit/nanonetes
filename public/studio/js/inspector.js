@@ -144,8 +144,7 @@
     const hit = S.findSection ? S.findSection(state.selectedId) : null;
     if (!hit) return; // a prototype pick has no model instance to style yet
     const sec = hit.sec;
-    // ISSUE-40: the active breakpoint owns the edits — desktop writes style,
-    // tablet/mobile write the bp overrides (compose emits the @media blocks)
+    // ISSUE-40: the active breakpoint owns the edits
     const bpName = (state.activeBp ?? "desktop");
     if (bpName !== "desktop") { sec.bp ??= {}; sec.bp[bpName] ??= {}; }
     const st = bpName === "desktop" ? sec.style ??= {} : sec.bp[bpName];
@@ -153,85 +152,22 @@
 
     const grp = S.el("div", { class: "lib-cat" }, "DESIGN" + bpTag);
     const body = S.el("div", { class: "design-group" });
+    const subHead = (t) => body.append(S.el("div", { class: "style-sub-head" }, t));
 
-    // ISSUE-32d: the POSITION rows — X/Y (the freeform offsets), Z (the
-    // stacking order), W/H (the freeform size) — numeric, reading and
-    // writing pos/size/z directly on the instance.
-    const posRow = (label, field, target, journalWord, min, max) => {
-      const row = S.el("div", { class: "style-row", "data-pos": field });
+    const numRow = (label, field, target, min, max, unit) => {
+      const row = S.el("div", { class: "style-row", "data-style": field });
       row.append(S.el("span", { class: "style-label" }, label));
-      const inp = S.el("input", { type: "number", value: target?.[field] ?? "", placeholder: "—" });
+      const inp = S.el("input", { type: "number", min: String(min), max: String(max), value: target?.[field] ?? "", placeholder: "—" });
       inp.addEventListener("change", () => {
         const v = inp.value === "" ? undefined : Number(inp.value);
         if (v === undefined) delete target[field]; else target[field] = v;
-        S.record(journalWord + ": " + field + " " + (v ?? "reset") + " → " + key);
-        S.scheduleCompose();
-      });
-      row.append(inp);
-      return row;
-    };
-    sec.pos ??= { x: 0, y: 0 };
-    sec.size ??= {};
-    body.append(posRow("X", "x", sec.pos, "pos", -4000, 4000));
-    body.append(posRow("Y", "y", sec.pos, "pos", -4000, 4000));
-    body.append(posRow("Z ORDER", "z", st, "z", 0, 999));
-    // ISSUE-48: FULL vs BOXED — a boxed width sets style.width; FULL clears
-    // it (the section spans its band again). The W row reads the boxed px.
-    const fullRow = S.el("div", { class: "style-row", "data-style": "boxed" });
-    fullRow.append(S.el("span", { class: "style-label" }, "SPAN"));
-    const spanSeg = S.el("div", { class: "style-seg" });
-    for (const [label, boxed] of [["FULL", false], ["BOXED", true]]) {
-      const b = S.el("button", { type: "button", "aria-pressed": String(boxed === (st.width !== undefined)) }, label);
-      b.addEventListener("click", () => {
-        if (boxed) { st.width = 720; }
-        else { delete st.width; }
-        S.record("style: span " + label.toLowerCase() + " → " + key);
-        S.renderInspector(); S.scheduleCompose();
-      });
-      spanSeg.append(b);
-    }
-    fullRow.append(spanSeg);
-    body.append(fullRow);
-    body.append(posRow("W", "w", sec.size, "size", 120, 5000));
-    body.append(posRow("H", "h", sec.size, "size", 60, 5000));
-
-    // ALIGN — the three-way segmented control
-    const alignRow = S.el("div", { class: "style-row", "data-style": "align" });
-    alignRow.append(S.el("span", { class: "style-label" }, "ALIGN"));
-    const seg = S.el("div", { class: "style-seg" });
-    for (const a of ["left", "center", "right"]) {
-      const b = S.el("button", { type: "button", "aria-pressed": String((st.align ?? "left") === a) }, a);
-      b.addEventListener("click", () => {
-        st.align = a;
-        S.record("style: align " + a + " → " + hit.sec.kind + " (" + key + ")");
-        S.renderInspector(); S.scheduleCompose();
-      });
-      seg.append(b);
-    }
-    alignRow.append(seg);
-    body.append(alignRow);
-
-    // numeric rows: WIDTH (boxed), PADDING, TEXT SIZE, TEXT WEIGHT
-    const numRow = (label, field, min, max, unit) => {
-      const row = S.el("div", { class: "style-row", "data-style": field });
-      row.append(S.el("span", { class: "style-label" }, label));
-      const inp = S.el("input", { type: "number", min: String(min), max: String(max), value: st[field] ?? "", placeholder: "—" });
-      inp.addEventListener("change", () => {
-        const v = inp.value === "" ? undefined : Number(inp.value);
-        if (v === undefined) delete st[field]; else st[field] = v;
         S.record("style: " + field + " " + (v ?? "reset") + " → " + key);
         S.scheduleCompose();
       });
       row.append(inp);
-      row.append(S.el("span", { class: "style-unit" }, unit));
+      if (unit) row.append(S.el("span", { class: "style-unit" }, unit));
       return row;
     };
-    body.append(numRow("WIDTH", "width", 200, 2000, "px boxed"));
-    body.append(numRow("PADDING", "pad", 0, 400, "px"));
-    body.append(numRow("TEXT SIZE", "fontSize", 10, 200, "px"));
-    body.append(numRow("TEXT WEIGHT", "fontWeight", 100, 900, ""));
-
-    // color rows: TEXT COLOR, BACKGROUND
     const COLOR_LAW = /^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/;
     const colorRow = (label, field) => {
       const row = S.el("div", { class: "style-row", "data-style": field });
@@ -240,7 +176,7 @@
       inp.addEventListener("change", () => {
         const v = inp.value.trim();
         if (!v) { delete st[field]; }
-        else if (!COLOR_LAW.test(v)) { inp.value = st[field] ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; } // the editor refuses the same lie the wire refuses
+        else if (!COLOR_LAW.test(v)) { inp.value = st[field] ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; }
         else { st[field] = v; }
         S.record("style: " + field + " " + (v || "reset") + " → " + key);
         S.scheduleCompose();
@@ -248,14 +184,43 @@
       row.append(inp);
       return row;
     };
-    body.append(colorRow("TEXT COLOR", "textColor"));
-    body.append(colorRow("BACKGROUND", "bg"));
-    body.append(colorRow("BORDER", "borderColor"));
-    body.append(numRow("BORDER WIDTH", "borderWidth", 0, 40, "px"));
-    body.append(numRow("CORNERS", "radius", 0, 200, "px"));
-    body.append(numRow("SHADOW", "shadowBlur", 0, 100, "px blur"));
-    body.append(numRow("OPACITY", "opacity", 0, 100, "%"));
-    body.append(numRow("MARGIN", "margin", 0, 400, "px below"));
+
+    subHead("LAYOUT & SIZE");
+    const spanRow = S.el("div", { class: "style-row", "data-style": "boxed" });
+    spanRow.append(S.el("span", { class: "style-label" }, "SPAN"));
+    const spanSeg = S.el("div", { class: "style-seg" });
+    for (const [lab, boxed] of [["FULL", false], ["BOXED", true]]) {
+      const b2 = S.el("button", { type: "button", "aria-pressed": String(boxed === (st.width !== undefined)) }, lab);
+      b2.addEventListener("click", () => {
+        if (boxed) st.width = 720; else delete st.width;
+        S.record("style: span " + lab.toLowerCase() + " → " + key);
+        S.renderInspector(); S.scheduleCompose();
+      });
+      spanSeg.append(b2);
+    }
+    spanRow.append(spanSeg);
+    body.append(spanRow);
+    body.append(numRow("W", "w", sec.size ?? (sec.size = {}), 120, 5000, "px"));
+    body.append(numRow("H", "h", sec.size, 60, 5000, "px"));
+    body.append(numRow("X", "x", sec.pos ?? (sec.pos = { x: 0, y: 0 }), -4000, 4000, "px"));
+    body.append(numRow("Y", "y", sec.pos, -4000, 4000, "px"));
+    body.append(numRow("Z ORDER", "z", st, 0, 999, ""));
+
+    subHead("TEXT");
+    const alignRow = S.el("div", { class: "style-row", "data-style": "align" });
+    alignRow.append(S.el("span", { class: "style-label" }, "ALIGN"));
+    const aSeg = S.el("div", { class: "style-seg" });
+    for (const a of ["left", "center", "right"]) {
+      const b3 = S.el("button", { type: "button", "aria-pressed": String((st.align ?? "left") === a) }, a);
+      b3.addEventListener("click", () => {
+        st.align = a;
+        S.record("style: align " + a + " → " + key);
+        S.renderInspector(); S.scheduleCompose();
+      });
+      aSeg.append(b3);
+    }
+    alignRow.append(aSeg);
+    body.append(alignRow);
     const fontRow = S.el("div", { class: "style-row", "data-style": "fontFamily" });
     fontRow.append(S.el("span", { class: "style-label" }, "FONT"));
     const finp = S.el("input", { type: "text", value: st.fontFamily ?? "", placeholder: "Georgia, serif", spellcheck: "false" });
@@ -267,6 +232,23 @@
     });
     fontRow.append(finp);
     body.append(fontRow);
+    body.append(numRow("TEXT SIZE", "fontSize", st, 10, 200, "px"));
+    body.append(numRow("TEXT WEIGHT", "fontWeight", st, 100, 900, ""));
+    body.append(colorRow("TEXT COLOR", "textColor"));
+
+    subHead("SPACING");
+    body.append(numRow("PADDING", "pad", st, 0, 400, "px"));
+    body.append(numRow("MARGIN", "margin", st, 0, 400, "px below"));
+
+    subHead("FILL & BORDER");
+    body.append(colorRow("BACKGROUND", "bg"));
+    body.append(colorRow("BORDER", "borderColor"));
+    body.append(numRow("BORDER WIDTH", "borderWidth", st, 0, 40, "px"));
+    body.append(numRow("CORNERS", "radius", st, 0, 200, "px"));
+
+    subHead("EFFECTS");
+    body.append(numRow("SHADOW", "shadowBlur", st, 0, 100, "px blur"));
+    body.append(numRow("OPACITY", "opacity", st, 0, 100, "%"));
 
     grp.append(body);
     box.append(grp);

@@ -594,3 +594,9 @@ nav.rail button[aria-pressed="true"] { background: var(--accent-soft); color: va
 .link-kind-chip:hover { color: var(--ink); }
 .link-kind-chip[aria-pressed="true"] { color: var(--accent, #116dff); background: var(--accent-soft, rgba(17,109,255,.1)); }
 .list-linkwrap .list-href { width: 100%; font-size: 11px; color: var(--soft); }
+
+
+/* ISSUE-64: the DESIGN group's sub-sections — Wix's grouping grammar */
+.style-sub-head { font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--soft, #8a8a8a); margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
+.design-group .style-row:first-of-type { margin-top: 0; }
+.style-sub-head + .style-row { margin-top: 0; }
