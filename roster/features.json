@@ -28,7 +28,6 @@
   },
   "sites": {
     "rachna-khanna-singh": {
-      "booking": false,
       "testimonialsSlot": {
         "enabled": true
       }
