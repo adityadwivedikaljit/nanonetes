@@ -98,7 +98,7 @@
     <input id="ghostOpacity" type="range" min="0.04" max="0.6" step="0.01" value="0.15" hidden tabindex="-1" aria-hidden="true">
   </div>
   <div class="ctl">
-    <button id="showAll" type="button" style="width:100%;text-align:left;padding:6px 10px;">Full brain</button>
+    <button id="showAll" type="button" style="width:100%;text-align:left;padding:6px 10px;display:none;">Full brain</button>
   </div>
   <div class="ctl">
     <label>Orientation</label>
@@ -136,8 +136,11 @@
     <div class="kn"><label>Function</label><p id="knFunc"></p></div>
     <div class="kn" id="knCites"></div>
   </div>
-  <button id="infoFly">Fly to structure</button>
-  <button id="infoBack" class="hidden">← Full brain</button>
+  <a id="infoPageLink" class="info-page-link" href="#">Open the full region page →</a>
+  <div class="info-actions">
+    <button id="infoFly">Fly to structure</button>
+    <button id="infoBack" class="hidden">← Full brain</button>
+  </div>
 </div>
 
 <div id="tooltip" class="hidden"></div>

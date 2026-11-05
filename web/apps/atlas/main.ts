@@ -137,9 +137,10 @@ const regions: EnginePart[] = [];
 let mode: Mode = (qs.get('mode') as Mode | null) ?? 'photoreal'; // setMode() serves the Clinic/Slices deep views
 const labelDensity: LabelDensity = (qs.get('labels') as LabelDensity | null) ?? 'key';
 let selected: EnginePart | null = null;
-// ONE VIEW (CEO 2026-11-03): regions hide/show by eye, double-click solos.
-const hiddenParts = new Set<string>();
-let soloAbbr: string | null = null;
+// ONE VIEW + SELECTION (CEO): click selects regions (multi); the selected
+// render SOLID, everything else drops to a ghost volume for context; nothing
+// selected = the full solid brain. Re-click unselects.
+const selection = new Map<string, EnginePart>();
 let lobesGlb: THREE.Object3D | null = null;
 const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
 let clipAxis: ClipAxisName = 'none'; // setClip() serves the Slices deep view
@@ -313,6 +314,7 @@ async function mountVolumeStage(): Promise<void> {
         float span = hit.y - max(hit.x, 0.0);
         float step = span / float(steps);
         vec3 acc = vec3(0.0); float alpha = 0.0;
+        vec3 selCol = vec3(0.0); bool selSeen = false;
         for (int i = 0; i < 512; i++) {
           if (float(i) >= float(steps)) break;
           vec3 pos = vOrigin + rd * (max(hit.x, 0.0) + float(i) * step);
@@ -322,13 +324,20 @@ async function mountVolumeStage(): Promise<void> {
           int id = int(floor(lv + 0.5));
           if (id <= 0) continue;
           float m = texelFetch(mask, ivec2(id - 1, 0), 0).r;
-          if (m < 0.5) continue;
+          if (m < 0.02) continue;
           vec3 col = texelFetch(lut, ivec2(id - 1, 0), 0).rgb;
-          float a = 0.32;
+          if (m > 0.5) {
+            // SELECTED: the promoted layer — solid, and it wins over the ghost
+            // accumulated in front of it (a person must SEE the region).
+            selCol = col; selSeen = true;
+            break;
+          }
+          float a = 0.05;
           acc += (1.0 - alpha) * col * a;
           alpha += (1.0 - alpha) * a;
-          if (alpha > 0.97) break;
+          if (alpha > 0.95) break;
         }
+        if (selSeen) { fragColor = vec4(selCol, 0.92); return; }
         if (alpha < 0.02) discard;
         fragColor = vec4(acc, alpha);
       }`,
@@ -342,6 +351,20 @@ async function mountVolumeStage(): Promise<void> {
   mesh.renderOrder = 5;
   scene.add(mesh);
   volumeState = { mask, maskTex, byRegionId };
+  (globalThis as unknown as Record<string, unknown>).__VV = { ok: true, cents: Object.keys(meta.regionCentroids || {}).length };
+
+  // Labels live ON the volumetric mesh: every region's marker moves to its
+  // voxel centroid (regions without voxels keep their anchor marker hidden).
+  const world = new THREE.Vector3();
+  for (const r of regions) {
+    const c = (meta.regionCentroids || {})[r.id] as [number, number, number] | undefined;
+    if (!c) { if (r.marker) r.marker.visible = false; continue; }
+    const local = new THREE.Vector3(
+      (c[0] + 0.5) / dx - 0.5, (c[1] + 0.5) / dy - 0.5, (c[2] + 0.5) / dz - 0.5);
+    world.copy(local.multiply(boxSize)).add(mesh.position);
+    if (r.marker) r.marker.position.copy(world);
+    if (r.labelObj) r.labelObj.position.copy(world);
+  }
 
   // THE ONE VIEW: surfaces stand down the moment the volume stands up.
   applyRegionVisibility();
@@ -432,48 +455,49 @@ function buildMarkers(): void {
 }
 
 function applyRegionVisibility(): void {
-  // the ONE-VIEW law at the voxel level: hidden set wins, solo narrows away.
+  // SELECTION law at the voxel level: selected = solid (255), the rest = ghost
+  // (64) so a person reads where the region sits in the whole brain; empty
+  // selection = the full solid brain.
+  const hasSel = selection.size > 0;
   if (volumeState) {
     const m = volumeState.mask;
-    for (let i = 0; i < 256; i++) m[i] = 255;
-    if (soloAbbr) {
-      for (const [rid, ids] of volumeState.byRegionId) {
-        const on = rid === soloAbbr;
-        ids.forEach((x) => { m[x] = on ? 255 : 0; });
-      }
-    } else if (hiddenParts.size) {
-      for (const [rid, ids] of volumeState.byRegionId) {
-        if (hiddenParts.has(rid)) ids.forEach((x) => { m[x] = 0; });
-      }
+    for (let i = 0; i < 256; i++) m[i] = hasSel ? 64 : 255;
+    for (const [rid, ids] of volumeState.byRegionId) {
+      if (selection.has(rid)) ids.forEach((x) => { m[x] = 255; });
     }
     volumeState.maskTex.needsUpdate = true;
   }
   for (const r of regions) {
-    const vis = soloAbbr ? r.abbr === soloAbbr : !hiddenParts.has(r.id);
-    if (r.marker) r.marker.visible = vis;
-    if (r.labelObj) r.labelObj.visible = vis;
+    const sel = selection.has(r.id);
+    if (r.marker) r.marker.visible = hasSel ? sel : true;
+    if (r.labelObj) r.labelObj.visible = hasSel ? sel : true;
   }
   if (selected && selected.marker) selected.marker.visible = true;
   const btn = document.getElementById('showAll');
-  if (btn) btn.textContent = soloAbbr ? `Showing only ${soloAbbr}` : hiddenParts.size ? `${hiddenParts.size} hidden` : 'Full brain';
+  if (btn) {
+    btn.textContent = selection.size === 1
+      ? `Full brain — 1 region selected`
+      : selection.size > 1
+        ? `Full brain — ${selection.size} regions selected`
+        : 'Full brain';
+    btn.style.display = selection.size ? '' : 'none';
+  }
   invalidate();
 }
 
-function toggleHide(abbr: string): void {
-  soloAbbr = null;
-  const ids = regions.filter((r) => r.abbr === abbr).map((r) => r.id);
-  const anyHidden = ids.some((id) => hiddenParts.has(id));
-  for (const id of ids) { if (anyHidden) hiddenParts.delete(id); else hiddenParts.add(id); }
-  applyLabelDensity();
-  applyRegionVisibility();
-}
-
-function soloStructure(abbr: string): void {
-  soloAbbr = soloAbbr === abbr ? null : abbr;
-  hiddenParts.clear();
-  applyMode();
-  applyLabelDensity();
-  applyRegionVisibility();
+function toggleSelect(r: EnginePart): void {
+  if (selection.has(r.id) && selected === r) {
+    selection.delete(r.id);
+    if (selected === r) selected = null;
+    r.marker!.scale.setScalar(1);
+    r.labelEl?.classList.remove('sel');
+    applyRegionVisibility();
+    $('info').classList.add('hidden');
+    invalidate();
+    return;
+  }
+  selection.set(r.id, r);
+  select(r, { fly: true });
 }
 
 function applyLabelDensity(): void {
@@ -652,54 +676,41 @@ function applyIsolation(): void {
 }
 
 function isolatePart(r: EnginePart): void {
+  // isolation IS the volume mask now (CEO: the region must show as its 3D
+  // volume, with the ghost brain for context) — no mesh swap, no flight.
   isolated = r;
-  isolatedObj = partObject3d(r);
-  applyIsolation();
-  void (async () => {
-    const obj = await partGlb(r);
-    if (obj && obj !== isolatedObj) {
-      isolatedObj = obj;
-      applyIsolation();
-    }
-    // frame the part (async upgrade may swap the object — re-frame if so)
-    const target = isolatedObj ?? obj;
-    if (target) {
-      const box = new THREE.Box3().setFromObject(target);
-      const s = new THREE.Sphere(); box.getBoundingSphere(s);
-      controls.target.copy(s.center);
-      const dir = new THREE.Vector3().subVectors(camera.position, s.center).normalize();
-      if (dir.lengthSq() < 1e-9) dir.set(0.4, 0.3, 1).normalize();
-      camera.position.copy(s.center).addScaledVector(dir, Math.max(s.radius * 2.6, 0.35));
-    } else {
-      flyToRegion(r);   // pending part — fly to its anchor
-    }
-    flyAnim = null;   // the isolation framing IS the pose — no marker flight overrides it
-    $('infoBack').classList.remove('hidden');
-    $('modeNote').textContent = `Isolated: ${r.name} — its own 3D of record. ← Full brain returns the assembly.`;
-    invalidate();
-  })();
+  applyRegionVisibility();
 }
 
-function restoreAssembly(): void {
-  isolated = null;
-  isolatedObj = null;
-  for (const obj of remoteParts.values()) { scene.remove(obj); }
-  remoteParts.clear();
-  patchCache.clear();   // re-extracted from live geometry next time
-  for (const q of regions) { if (q.marker) q.marker.visible = true; if (q.labelObj) q.labelObj.visible = true; }
-  applyMode();
-  applyClip();
-  applyLabelDensity();
-  $('infoBack').classList.add('hidden');
+function select(r: EnginePart, { fly = true } = {}): void {
+  selection.set(r.id, r);
+  selected = r;
+  r.marker!.scale.setScalar(1.7);
+  r.labelEl?.classList.add('sel');
+
+  $('info').classList.remove('hidden');
+  $('infoAbbr').textContent = r.abbr;
+  $('infoSide').textContent = r.side === 'M' ? 'midline' : r.side + ' hemisphere';
+  const lobeChip = $('infoLobe');
+  lobeChip.textContent = r.lobe || '';
+  lobeChip.style.background = (LOBE_HEX[r.lobe] || '#666') + '55';
+  $('infoName').textContent = r.name;
+  $('infoCat').textContent = `atlas category: ${catOf(r)}`;
+  $('infoDesc').textContent = r.desc || '';
+  $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
+  $('info').dataset.id = r.id;
+  const pageLink = document.getElementById('infoPageLink') as HTMLAnchorElement | null;
+  if (pageLink) pageLink.href = `/regions/${r.id}/`;
+  void renderKnowledge(r.id);
+  document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
+  isolatePart(r);
   invalidate();
+  if (fly) flyToRegion(r);
 }
 
-$('infoBack').addEventListener('click', restoreAssembly);
-
-// ── E5: MindLink knowledge in the card (generated sidecar of record) ──
-interface KnowledgeCite { source: string; work: string; locator?: string }
-interface KnowledgeEntry { name?: string; anatomical?: { text: string; citations: KnowledgeCite[] } | null; functional?: { text: string; citations: KnowledgeCite[] } | null }
+interface KnowledgeEntry { anatomical?: { text?: string; citations?: { source: string; locator?: string }[] }; functional?: { text?: string; citations?: { source: string; locator?: string }[] }; }
 let KNOWLEDGE: Record<string, KnowledgeEntry> | null = null;
+
 async function renderKnowledge(id: string): Promise<void> {
   if (KNOWLEDGE === null) {
     try {
@@ -720,7 +731,7 @@ async function renderKnowledge(id: string): Promise<void> {
   box.classList.remove('hidden');
 }
 
-// ── G6 THE INTERLINK: the part's instruments, linked to the battery ──
+// ── THE INSTRUMENT STORY: grouped by role, linked to pages and runs ──
 interface CorrelateEntry {
   instrument: string; role: string; tier: string; credibility: string; via: string;
   observedEffect: string; flagged: string[] | null; hosted: string | null;
@@ -747,57 +758,45 @@ async function renderInstruments(id: string, box: HTMLElement): Promise<void> {
     const tr = (e: CorrelateEntry) => (e.tier === "primary" ? 0 : e.tier === "secondary" ? 1 : e.tier === "tertiary" ? 2 : 3);
     return rank(a) - rank(b) || tr(a) - tr(b);
   });
-  for (const c of mine) {
-    const li = document.createElement('li');
-    li.className = `inst ${c.role} ${c.tier}`;
-    const flag = c.flagged?.length ? ' ⚑' : '';
-    const link = c.hosted
-      ? `<a href="/battery/#${c.hosted}"><strong>${c.instrument}</strong></a>`
-      : `<strong>${c.instrument}</strong>`;
-    li.innerHTML = `${link} <span class="inst-role">${c.role} · ${c.tier} · ${c.credibility}${flag}</span><br><span class="inst-fx">${c.observedEffect}</span>`;
-    list.append(li);
+  const groups: Record<string, CorrelateEntry[] | undefined> = { stimulates: [], assesses: [], inhibits: [] };
+  for (const c of mine) (groups[c.role] ?? groups.assesses)!.push(c);
+  for (const role of ["stimulates", "assesses", "inhibits"] as const) {
+    const rows = groups[role]!;
+    if (!rows.length) continue;
+    const gh = document.createElement('div');
+    gh.className = `inst-group g-${role}`;
+    gh.innerHTML = `<label class="g-head">${role.charAt(0).toUpperCase() + role.slice(1)}</label>`;
+    for (const c of rows) {
+      const li = document.createElement('li');
+      li.className = `inst ${c.role} ${c.tier}`;
+      const det = document.createElement('details');
+      det.className = 'inst-det';
+      det.innerHTML = `<summary><strong>${c.instrument}</strong> <span class="inst-role">${c.via}</span></summary><span class="inst-fx">${c.observedEffect}</span>`;
+      li.append(det);
+      const links = document.createElement('span');
+      links.className = 'inst-links';
+      links.innerHTML = `<a class="inst-page" href="/instruments/${c.instrument}/">page</a>` +
+        (c.hosted ? ` <a class="inst-run" href="/battery/#${c.hosted}">run</a>` : '');
+      li.append(links);
+      gh.append(li);
+    }
+    list.append(gh);
   }
   if (!mine.length) {
     const li = document.createElement('li');
     li.className = 'inst none';
-    li.textContent = 'No graded instruments touch this part yet — the matrix records it as open.';
+    li.textContent = 'No graded instruments yet — this region awaits its grading flight.';
     list.append(li);
   }
 }
 
-// ── E5 end ──
-
-// -------------------------------------------------------------- selection --
-function select(r: EnginePart, { fly = true } = {}): void {
-  if (selected) {
-    selected.marker.scale.setScalar(1);
-    selected.labelEl!.classList.remove('sel');
-    const nm = selected.node && nodeMeshes.get(selected.node);
-    if (nm) nm.material.emissive.setHex(0x000000);
-    document.querySelectorAll('.tree .item.selected').forEach((e) => e.classList.remove('selected'));
-  }
-  selected = r;
-  r.marker.scale.setScalar(1.7);
-  r.labelEl!.classList.add('sel');
-  const nm = r.node && nodeMeshes.get(r.node);
-  if (nm) nm.material.emissive.set(nm.material.color).multiplyScalar(0.35);
-
-  $('info').classList.remove('hidden');
-  $('infoAbbr').textContent = r.abbr;
-  $('infoSide').textContent = r.side === 'M' ? 'midline' : r.side + ' hemisphere';
-  const lobeChip = $('infoLobe');
-  lobeChip.textContent = r.lobe || '';
-  lobeChip.style.background = (LOBE_HEX[r.lobe] || '#666') + '55';
-  $('infoName').textContent = r.name;
-  $('infoCat').textContent = `atlas category: ${catOf(r)}`;
-  $('infoDesc').textContent = r.desc || '';
-  $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
-  $('info').dataset.id = r.id;
-  void renderKnowledge(r.id);
-  document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
-  invalidate();
-  if (fly || isolated) flyToRegion(r);
-  isolatePart(r);
+function restoreAssembly(): void {
+  selection.clear();
+  selected = null;
+  isolated = null;
+  applyMode();
+  applyLabelDensity();
+  applyRegionVisibility();
 }
 
 function catOf(r: EnginePart): string {
@@ -942,11 +941,10 @@ function buildIndex(): void {
         eye.type = 'button';
         eye.setAttribute('aria-label', `hide or show ${s.name}`);
         eye.textContent = '👁';
-        eye.addEventListener('click', (ev) => { ev.stopPropagation(); toggleHide(s.abbr); });
+        eye.addEventListener('click', (ev) => { ev.stopPropagation(); const m0 = regions.find((x) => x.abbr === s.abbr); if (m0) toggleSelect(m0); });
         it.append(eye);
       }
-      it.addEventListener('click', () => selectStructure(s));
-      it.addEventListener('dblclick', () => soloStructure(s.abbr));
+      it.addEventListener('click', () => { const m0 = regions.find((x) => x.abbr === s.abbr); if (m0) toggleSelect(m0); else selectStructure(s); });
       box2.append(it);
     }
     det.append(sum, box2);
@@ -1017,11 +1015,12 @@ searchBox.addEventListener('input', (): void => {
 $('resetCam').addEventListener('click', () => applyView('hero'));
 
 document.getElementById('showAll')?.addEventListener('click', () => {
-  hiddenParts.clear();
-  soloAbbr = null;
+  selection.clear();
+  selected = null;
   applyMode();
   applyLabelDensity();
   applyRegionVisibility();
+  $('info').classList.add('hidden');
 });
 
 addEventListener('resize', () => {
@@ -1348,7 +1347,6 @@ async function main(): Promise<void> {
   }
 }
 
-import { initViews } from "./views.ts";
 const ready = main().catch((e) => {
   setMsg('Failed: ' + e.message);
   console.error(e);
@@ -1406,4 +1404,4 @@ const ready = main().catch((e) => {
     applyClip();
   },
 };
-initViews((globalThis as unknown as { NN_ENGINE: Parameters<typeof initViews>[0] }).NN_ENGINE);
+// ONE VIEW (CEO): the multi-view tab system (Explore/Anatomy/Slices/...) stands down — views.ts remains for reference, nothing mounts it.

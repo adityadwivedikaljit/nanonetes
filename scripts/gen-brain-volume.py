@@ -204,6 +204,15 @@ def main() -> None:
         used_regions.add(rid)
     print(f"spatial join: {len(cands)} candidate regions, {len(flat)} hits, {len(mni_join)} assigned")
 
+    # label centroids (dense id -> voxel centroid) for label placement + stealing
+    lab_ids = np.unique(vol)
+    lab_cent = {}
+    for li in lab_ids:
+        if li == 0:
+            continue
+        pts = np.argwhere(vol == li)
+        lab_cent[int(li)] = [float(pts[:, i].mean()) for i in range(3)]
+
     lut = []
     for lab, d in dense.items():
         if d == 0:
@@ -215,6 +224,74 @@ def main() -> None:
                     "regionId": region_id_for(lab, name) or mni_join.get(d),
                     "voxels": counts.get(lab, 0)})
 
+    # COVERAGE GUARANTEE: every region owns >=1 label. Unjoined regions CARVE
+    # their territory: the voxels of the nearest label within a shrinking
+    # radius of the region's MNI become a NEW dense id owned by the region.
+    by_reg = {}
+    for e in lut:
+        rid = e.get("regionId")
+        if rid:
+            by_reg.setdefault(rid, []).append(e)
+    next_dense = max(dense.values()) + 1
+    unjoined = sorted((r for r in regions_doc["regions"] if r["id"] not in by_reg),
+                      key=lambda r: -int((r.get("mni") or [0, 0, 0])[2]))
+    carved = 0
+    for r in unjoined:
+        m = r.get("mni") or [0, 0, 0]
+        c = voxel_of_mni(m)
+        radius = 9
+        while radius >= 3:
+            x0, x1 = max(0, c[0] - radius), min(dims[0], c[0] + radius + 1)
+            y0, y1 = max(0, c[1] - radius), min(dims[1], c[1] + radius + 1)
+            z0, z1 = max(0, c[2] - radius), min(dims[2], c[2] + radius + 1)
+            sub = vol[x0:x1, y0:y1, z0:z1]
+            present = [int(v) for v in np.unique(sub) if v != 0]
+            if not present:
+                radius -= 2
+                continue
+            # the nearest present label by centroid distance
+            best, bestd = None, 1e18
+            for pl in present:
+                cent = lab_cent.get(pl)
+                if cent is None:
+                    continue
+                d2 = sum((cent[i] - c[i]) ** 2 for i in range(3))
+                if d2 < bestd:
+                    best, bestd = pl, d2
+            mask = (sub == best)
+            n = int(mask.sum())
+            if n < 40:
+                radius -= 2
+                continue
+            new_d = next_dense
+            next_dense += 1
+            sub[mask] = new_d
+            pts = np.argwhere(vol == new_d)
+            cent = [float(pts[:, i].mean()) for i in range(3)]
+            lab_cent[new_d] = cent
+            parent = next(e for e in lut if e["id"] == best)
+            entry = {"id": new_d, "src": parent["src"], "name": r["name"] + " (carved)",
+                     "color": parent["color"], "group": parent["group"],
+                     "regionId": r["id"], "voxels": n}
+            lut.append(entry)
+            by_reg.setdefault(r["id"], []).append(entry)
+            carved += 1
+            break
+        else:
+            continue
+    print(f"coverage: {len(by_reg)} / {len(regions_doc['regions'])} regions own labels ({carved} carved)")
+
+    # per-region voxel centroid (for label placement on the volume itself)
+    region_centroids = {}
+    for rid, entries in by_reg.items():
+        pts = []
+        for e in entries:
+            cent = lab_cent.get(e["id"])
+            if cent:
+                pts.append(cent)
+        if pts:
+            region_centroids[rid] = [round(sum(p[i] for p in pts) / len(pts), 1) for i in range(3)]
+
     meta = {
         "generated": "gen-brain-volume.py — the voxel brain of record (CEO 2026-11-03)",
         "source": "corpus/fsaverage/fsaverage/mri/aparc.a2009s+aseg.mgz",
@@ -222,6 +299,7 @@ def main() -> None:
         "spacing_mm": [round(float(z), 4) for z in zooms],
         "labels": n_labels - 1,
         "bboxVox": bbox,
+        "regionCentroids": region_centroids,
         "lut": lut,
     }
     (OUT / "volume.json").write_text(json.dumps(meta, indent=1))

@@ -238,3 +238,29 @@ html[data-theme="light"] #infoKnowledge { border-top-color: rgba(0,0,0,.12); }
 #infoKnowledge .inst-list .inst-role { display: block; font-size: .62rem; opacity: .6; letter-spacing: .04em; }
 #infoKnowledge .inst-list .inst-fx { opacity: .85; }
 #infoKnowledge .inst-list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── THE REGION CARD REDESIGN (CEO 2026-11-04): readable, scrollable, grouped ── */
+#info { display: flex; flex-direction: column; max-height: min(78vh, 720px); overflow: hidden; }
+#infoKnowledge { overflow-y: auto; flex: 1 1 auto; min-height: 0; scrollbar-width: thin; scrollbar-color: #3a3a42 transparent; padding-right: 4px; }
+.inst-group { margin: 14px 0 6px; }
+.inst-group .g-head { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: #8FDAA7; border-bottom: 1px solid #2a2a2e; padding-bottom: 3px; margin-bottom: 6px; }
+.inst-group.g-stimulates .g-head { color: #8FAFDA; }
+.inst-group.g-inhibits .g-head { color: #DA8FAF; }
+.inst-group li { list-style: none; padding: 7px 0; border-bottom: 1px solid #222226; }
+.inst-det summary { cursor: pointer; font-size: 14px; color: var(--ink, #e8e8e3); list-style: none; }
+.inst-det summary::before { content: "▸ "; color: #8b8b83; }
+.inst-det[open] summary::before { content: "▾ "; }
+.inst-det .inst-fx { display: block; font-size: 12.5px; color: #9a9a90; margin: 5px 0 0; line-height: 1.45; }
+.inst-role { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 10.5px; color: #8b8b83; }
+.inst-links { display: inline-flex; gap: 8px; margin-left: 8px; }
+.inst-links a { font-size: 11.5px; color: #8FAFDA; text-decoration: none; border: 1px solid #2a2a2e; padding: 2px 8px; border-radius: 3px; }
+.inst-links a:hover { border-color: #8FAFDA; }
+.info-page-link { display: block; margin: 12px 0 4px; font-size: 13.5px; color: #8FAFDA; text-decoration: none; border: 1px solid #2a2a2e; padding: 8px 12px; border-radius: 4px; }
+.info-page-link:hover { border-color: #8FAFDA; }
+.info-actions { display: flex; gap: 8px; margin: 8px 0 0; }
+.info-actions button { flex: 1; font-size: 12.5px; padding: 7px 6px; background: #1c1c22; color: #c8c8c2; border: 1px solid #2a2a2e; border-radius: 4px; cursor: pointer; }
+.info-actions button:hover { border-color: #8b8b83; color: #e8e8e3; }
+.eye { background: none; border: none; cursor: pointer; font-size: 13px; opacity: 0.55; padding: 2px 4px; }
+.eye:hover { opacity: 1; }
+html[data-theme="light"] .info-actions button { background: #f2f0ea; color: #3f3f39; }
+html[data-theme="light"] .info-page-link, html[data-theme="light"] .inst-links a { color: #2D5DA8; }
