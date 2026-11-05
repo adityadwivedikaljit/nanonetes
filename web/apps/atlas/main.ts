@@ -594,7 +594,6 @@ const partsIndex = new Map<string, { file: string; name?: string; tris?: number 
 fetch('/assets/brain/parts/parts-index.json').then(r2 => r2.json()).then((j: { parts: Record<string, { file: string }> }) => {
   for (const [pid, meta] of Object.entries(j.parts)) partsIndex.set(pid, meta);
 }).catch(() => { /* parts index optional until parts exist */ });
-const remoteParts = new Map<string, THREE.Object3D>();
 
 
 function partObject3d(r: EnginePart): THREE.Object3D | null {
