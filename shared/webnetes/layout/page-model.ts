@@ -67,6 +67,13 @@ export interface SectionInstance {
   /** ISSUE-38b: the freeform offset — px from the flow position; marker v3
    * carries px/py the same way; compose emits position:relative + left/top. */
   pos?: { x: number; y: number };
+  /** ISSUE-40: per-breakpoint style overrides — the device toggles switch
+   * the editing context; edits on tablet/mobile land here (the same token
+   * subset as style). compose emits @media blocks keyed off MEDIA_TIERS. */
+  bp?: {
+    tablet?: { align?: "left" | "center" | "right"; width?: number; pad?: number; fontSize?: number; fontWeight?: number; textColor?: string; bg?: string; opacity?: number; margin?: number };
+    mobile?: { align?: "left" | "center" | "right"; width?: number; pad?: number; fontSize?: number; fontWeight?: number; textColor?: string; bg?: string; opacity?: number; margin?: number };
+  };
   props: CitizenProps;
 }
 
@@ -137,6 +144,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const h = s.size?.h === undefined ? "" : ` h="${s.size.h}"`;
       const stEnc = s.style === undefined ? "" : ` style="${encodeURIComponent(JSON.stringify(s.style))}"`;
       const pEnc = s.pos === undefined ? "" : ` pos="${encodeURIComponent(JSON.stringify(s.pos))}"`;
+      const bEnc = s.bp === undefined ? "" : ` bp="${encodeURIComponent(JSON.stringify(s.bp))}"`;
       // the DESIGN style emits as deterministic inline styles on the section's
       // own tag: the right panel's per-element properties reach the page.
       const stl: string[] = [];
@@ -165,7 +173,33 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const inner = styleAttr
         ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)/, `$1${styleAttr}`)
         : inner0;
-      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}-->\n${inner}\n<!--/nn-section-->`;
+      // ISSUE-40: the per-breakpoint overrides emit as scoped @media blocks —
+      // the section's marker id is the scope, deterministic and round-tripped.
+      const bpCss: string[] = [];
+      const bpStyle = (o: { align?: string; width?: number; pad?: number; fontSize?: number; fontWeight?: number; textColor?: string; bg?: string; opacity?: number; margin?: number } | undefined): string[] => {
+        const t: string[] = [];
+        if (!o) return t;
+        if (o.align) t.push(`text-align:${o.align}`);
+        if (o.width !== undefined) t.push(`max-width:${o.width}px`, "margin-inline:auto");
+        if (o.pad !== undefined) t.push(`padding:${o.pad}px`);
+        if (o.fontSize !== undefined) t.push(`font-size:${o.fontSize}px`);
+        if (o.fontWeight !== undefined) t.push(`font-weight:${o.fontWeight}`);
+        if (o.textColor) t.push(`color:${o.textColor}`);
+        if (o.bg) t.push(`background:${o.bg}`);
+        if (o.opacity !== undefined) t.push(`opacity:${o.opacity / 100}`);
+        if (o.margin !== undefined) t.push(`margin-bottom:${o.margin}px`);
+        return t;
+      };
+      const mkBp = (o: Parameters<typeof bpStyle>[0], px: number): string => {
+        const decls = bpStyle(o);
+        return decls.length ? `@media (max-width:${px}px){#${s.kind}-${n}{${decls.join(";")}}}` : "";
+      };
+      // the breakpoints ARE the device toggles' widths (768 tablet, 390
+      // mobile) — the editing context and the emitted query always agree
+      if (s.bp?.tablet) bpCss.push(mkBp(s.bp.tablet, 768));
+      if (s.bp?.mobile) bpCss.push(mkBp(s.bp.mobile, 390));
+      const bpBlock = bpCss.length ? `<style>${bpCss.join("")}</style>` : "";
+      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${bEnc}-->\n${bpBlock}${inner}\n<!--/nn-section-->`;
     })
     .filter((x): x is string => x !== null)
     .join("\n");
@@ -354,7 +388,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
     // 3-part form (kind:variant only) still extracts — id/label simply absent.
     for (const m of region.matchAll(
-      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
+      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: bp="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
     )) {
       const kind = m[1] ?? "";
       const variant = m[2] || undefined;
@@ -364,7 +398,8 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       const hEnc = m[6];
       const stEnc = m[7];
       const pEnc = m[8];
-      const inner = m[9] ?? "";
+      const bEnc = m[9];
+      const inner = m[10] ?? "";
       const props = lookup(kind).extract(inner, slug);
       // ISSUE-48: size + style ride the marker back into the model — the byte
       // law holds because compose emits exactly what extract reads.
@@ -375,6 +410,9 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       }
       if (pEnc !== undefined) {
         try { carried.pos = JSON.parse(decodeURIComponent(pEnc)); } catch { /* same: corrupt is dropped */ }
+      }
+      if (bEnc !== undefined) {
+        try { carried.bp = JSON.parse(decodeURIComponent(bEnc)); } catch { /* same: corrupt is dropped */ }
       }
       // legacy markers keep the exact legacy shape — no undefined keys synthesized
       if (id === undefined && labelEnc === undefined && Object.keys(carried).length === 0) {

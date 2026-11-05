@@ -21,9 +21,9 @@ export const navbar: CitizenDef = (() => {
     { name: "craftUpper", tier: "advanced", type: "text", label: "Craft line (small caps)", description: "The small-caps craft line beside the name — the trade, in capitals." },
   ], () => ({
     brandHref: "#top",
-    mark: "AK",
-    name: "Anushka's Kitchen",
-    craftUpper: "LUXURY CAKES",
+    mark: "YM",
+    name: "Your Business Name",
+    craftUpper: "YOUR CRAFT LINE",
     navLabel: "Site",
     links: [{ label: "Story", href: "#story" }],
   }), navbarDefinition);

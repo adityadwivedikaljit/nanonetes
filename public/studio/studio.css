@@ -319,6 +319,10 @@ iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 4
   box-shadow: var(--shadow-2);
 }
 .prop-help:hover .tip, .prop-help:focus .tip { opacity: 1; visibility: visible; }
+/* ISSUE-64: the tooltip opens INSIDE the panel — anchored to the prop, not
+   the icon, so the right panel's boundary never clips it */
+.prop-help { position: static; }
+.prop-help .tip { left: 10px; top: 20px; transform: none; }
 .prop-reset {
   position: absolute; top: 0; right: 0; padding: 0 2px; line-height: 1.4;
   color: var(--faint); font-size: 12px;

@@ -16,13 +16,20 @@
     // PKG-013: the inspector binds to the selected INSTANCE — the drafts key
     // by instance id. A selection whose instance is gone (or a library pick
     // with nothing placed) falls back to the kind's prototype scratch.
-    // ISSUE-29: the placed lookup spans EVERY slot (S.findSection) — a
-    // header/footer citizen edits its own instance draft with identical
-    // dignity to main; the main-only scan sent navbar/footer edits to the
-    // prototype scratch (@proto:*) where nothing composed ever read them.
-    const placed = state.selectedId
-      ? (S.findSection(state.selectedId)?.sec ?? null)
-      : null;
+    // ISSUE-29 + the CEO's nav-items/craft-line report: the placed lookup
+    // spans EVERY slot, and a SHELF pick (selectedKind set, no selectedId)
+    // binds the FIRST placed instance of that kind — the panel edits the
+    // element on the page, never a ghost scratch. Only a kind with nothing
+    // placed falls back to the prototype scratch (the pre-place defaults).
+    let placed = null;
+    if (state.selectedId) {
+      placed = S.findSection(state.selectedId)?.sec ?? null;
+    } else if (kind) {
+      for (const sections of Object.values(state.model.slots ?? {})) {
+        const hit = (sections ?? []).find((x) => x.kind === kind);
+        if (hit) { placed = hit; break; }
+      }
+    }
     const key = placed ? state.selectedId : S.protoKey(kind);
     if (!state.working[key]) {
       state.working[key] = JSON.parse(JSON.stringify(placed?.props ?? c.defaults));
