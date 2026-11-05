@@ -134,7 +134,7 @@ let DATA: AtlasDoc | null = null;
 let STRUCTURES: StructureEntry[] | null = null;
 const nodeMeshes = new Map<string, THREE.Object3D & { material: THREE.MeshPhysicalMaterial }>();
 const regions: EnginePart[] = [];
-const mode: Mode = (qs.get('mode') as Mode | null) ?? 'photoreal';
+let mode: Mode = (qs.get('mode') as Mode | null) ?? 'photoreal'; // setMode() serves the Clinic/Slices deep views
 const labelDensity: LabelDensity = (qs.get('labels') as LabelDensity | null) ?? 'key';
 let selected: EnginePart | null = null;
 // ONE VIEW (CEO 2026-11-03): regions hide/show by eye, double-click solos.
@@ -142,7 +142,7 @@ const hiddenParts = new Set<string>();
 let soloAbbr: string | null = null;
 let lobesGlb: THREE.Object3D | null = null;
 const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
-const clipAxis: ClipAxisName = 'none';
+let clipAxis: ClipAxisName = 'none'; // setClip() serves the Slices deep view
 
 const MAJOR = new Set(['FP','SFG','MFG','PrG','PoG','SPL','PCun','AnG','SMG','TP','STG',
   'MTG','ITG','FuG','PHG','TTG','OcP','Cun','LgG','CG','EC','Ins','ce','lf','cs',
