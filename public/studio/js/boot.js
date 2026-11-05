@@ -13,6 +13,16 @@
       for (const x of document.querySelectorAll(".top .device button")) x.setAttribute("aria-pressed", "false");
       b.setAttribute("aria-pressed", "true");
       S.$("#canvas-frame").className = "canvas-frame" + (b.dataset.w === "100%" ? "" : " " + (b.dataset.w === "768px" ? "tablet" : "mobile"));
+      // ISSUE-40: the toggles switch the EDITING CONTEXT — design edits on
+      // tablet/mobile land in the instance's bp overrides, not the desktop
+      // style. The chrome shows which context edits land in.
+      S.state.activeBp = b.dataset.w === "768px" ? "tablet" : b.dataset.w === "390px" ? "mobile" : "desktop";
+      let chip = S.$("#bp-chip");
+      if (S.state.activeBp !== "desktop") {
+        if (!chip) { chip = S.el("span", { id: "bp-chip", class: "bp-chip" }); S.$("#model-name")?.after(chip); }
+        chip.textContent = "editing " + S.state.activeBp;
+      } else chip?.remove();
+      S.renderInspector();
     });
   }
   S.$("#tab-add-btn").addEventListener("click", () => setTab("add"));
@@ -35,9 +45,8 @@
   });
 
   // ISSUE-25: the Sites affordance — the welcome gallery, one click from boot.
-  const sitesBtn = S.el("button", { id: "btn-sites", class: "ibtn sites-btn", title: "Your sites", "aria-label": "Your sites" }, "▦");
-  sitesBtn.addEventListener("click", () => S.renderWelcomeGallery());
-  document.querySelector(".top-left")?.append(sitesBtn);
+  const sitesBtn = document.querySelector("#btn-sites"); // static in the rail
+  sitesBtn?.addEventListener("click", () => S.renderWelcomeGallery());
 
   const wantsWizard = !new URLSearchParams(location.search).get("slug");
   Promise.all([S.api.citizens(), S.api.templates()]).then(async ([citizens, templates]) => {
