@@ -105,7 +105,47 @@
     return { placed, key, live: state.working[key] };
   }
 
-  function galleryPicker(c) {
+  // ISSUE-64: the gallery's LAYOUT group for the inspector — the same
+  // choose-by-eye thumbs + playback toggles, bound to the PLACED instance's
+  // draft (called from inspector.js's LAYOUT group for a selected gallery).
+  S.galleryLayoutCards = (liveTarget, curVariant, onPick) => galleryLayoutCards(liveTarget, curVariant, onPick);
+  function galleryLayoutCards(liveTarget, curVariant, onPick) {
+    const box = S.el("div", { class: "gally" });
+    const thumbs = S.el("div", { class: "vars gally-thumbs" });
+    for (const v of ["grid", "masonry", "carousel"]) {
+      const on = curVariant === v;
+      const card = S.el("div", { class: "vcard", "aria-pressed": String(on) });
+      const gal = state.citizens.find((x) => x.kind === "feed");
+      if (gal) card.append(makeThumb(gal, v, true, { ...gal.defaults, reels: [...THUMB_REELS] }));
+      card.append(S.el("div", { class: "vlabel" }, LAYOUT_LABELS[v] ?? v));
+      card.addEventListener("click", (e) => { e.stopPropagation(); onPick(v); });
+      thumbs.append(card);
+    }
+    box.append(thumbs);
+    // the playback toggles: carousel-only (the whenVariant law) — they write
+    // the placed draft through the caller's live target
+    if (curVariant === "carousel" && liveTarget) {
+      const row = S.el("div", { class: "gplay" });
+      for (const t of [
+        { name: "autoplay", label: "Autoplay" },
+        { name: "arrows", label: "Arrows" },
+      ]) {
+        const on = String(liveTarget[t.name] ?? "off") === "on";
+        const b = S.el("button", { class: "gtoggle", type: "button", "aria-pressed": String(on) });
+        b.append(S.el("i", { class: "dot" }), S.el("span", {}, t.label));
+        b.addEventListener("click", () => {
+          liveTarget[t.name] = on ? "off" : "on";
+          S.record("gallery: " + t.name + " " + (on ? "off" : "on"));
+          S.scheduleCompose();
+        });
+        row.append(b);
+      }
+      box.append(row);
+    }
+    return box;
+  }
+
+  function legacyGalleryPicker(c) {
     const { placed, live } = galleryDraft(c);
     // the pressed card reads the truth compose uses: the placed section's
     // variant, else the selection, else the first variant (PKG-020's law)
@@ -347,8 +387,11 @@
         cap.append(S.el("span", { class: "kind" }, c.name));
         n.append(cap);
         if (c.kind === "feed") {
-          // the gallery's dedicated card: layout thumbs + playback toggles
-          n.insertBefore(galleryPicker(c), cap);
+          // ISSUE-64: the tile is uniform like every element — the layout
+          // thumbs + playback toggles live in the INSPECTOR's LAYOUT group
+          // for the placed gallery (one configuration surface, no clutter)
+          const big = makeThumb(c, c.variants[0] ?? "", false);
+          n.insertBefore(big, cap);
         } else if (c.variants.length <= 1) {
           const big = makeThumb(c, c.variants[0] ?? "", false);
           n.insertBefore(big, cap);

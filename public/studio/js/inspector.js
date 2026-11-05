@@ -53,6 +53,15 @@
     if (c.variants.length > 1) {
       box.append(S.el("div", { class: "insp-sec" }, "Layout"));
       box.append(variantCards(c, live, curVariant));
+      // ISSUE-64: the gallery's layout thumbs — choose-by-eye in the panel
+      if (c.kind === "feed" && S.galleryLayoutCards) {
+        const cur = placed?.variant ?? curVariant;
+        const cards = S.galleryLayoutCards(live, cur, (v) => {
+          S.pickVariant(c.kind, v);
+          S.renderInspector();
+        });
+        box.append(cards);
+      }
     }
 
     const byTier = { recommended: [], advanced: [], berserk: [] };
