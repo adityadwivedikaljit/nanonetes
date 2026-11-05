@@ -107,7 +107,7 @@ def main() -> None:
     bbox = [[int(nz[:, i].min()), int(nz[:, i].max())] for i in range(3)] if len(nz) else [[0, 0], [0, 0], [0, 0]]
     dims = vol.shape
     lo = (vol & 0xFF).astype(np.uint8)
-    (OUT / "labels-u8.lo.bin").write_bytes(lo.tobytes(order="C"))
+    (OUT / "labels-u8-v3.bin").write_bytes(lo.tobytes(order="C"))
 
     regions_doc = json.load(open(_primary / "public" / "assets" / "brain" / "data" / "regions.json"))
     known_ids = {r["id"] for r in regions_doc["regions"]}
@@ -302,7 +302,7 @@ def main() -> None:
         "regionCentroids": region_centroids,
         "lut": lut,
     }
-    (OUT / "volume.json").write_text(json.dumps(meta, indent=1))
+    (OUT / "volume-v3.json").write_text(json.dumps(meta, indent=1))
     print(f"wrote volume.json ({len(lut)} LUT entries), labels-u8.lo.bin ({lo.size / 1e6:.1f} MB)")
     joined = sorted({e["regionId"] for e in lut if e.get("regionId")})
     print(f"regions with voxel labels: {len(joined)}")
