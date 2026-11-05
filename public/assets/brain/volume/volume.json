@@ -1,0 +1,1750 @@
+{
+ "generated": "gen-brain-volume.py \u2014 the voxel brain of record (CEO 2026-11-03)",
+ "source": "corpus/fsaverage/fsaverage/mri/aparc.a2009s+aseg.mgz",
+ "dims": [
+  256,
+  256,
+  256
+ ],
+ "spacing_mm": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "labels": 191,
+ "bboxVox": [
+  [
+   59,
+   197
+  ],
+  [
+   24,
+   197
+  ],
+  [
+   57,
+   205
+  ]
+ ],
+ "lut": [
+  {
+   "id": 1,
+   "src": 2,
+   "name": "Cerebral white matter",
+   "color": "#E8E2D8",
+   "group": "white",
+   "regionId": "sfs-l",
+   "voxels": 275064
+  },
+  {
+   "id": 2,
+   "src": 41,
+   "name": "Cerebellum vermis",
+   "color": "#8FDADA",
+   "group": "cerebellum",
+   "regionId": "ver-m",
+   "voxels": 273957
+  },
+  {
+   "id": 3,
+   "src": 47,
+   "name": "Tonsil (L)",
+   "color": "#8FDADA",
+   "group": "cerebellum",
+   "regionId": "to-l",
+   "voxels": 64662
+  },
+  {
+   "id": 4,
+   "src": 8,
+   "name": "Cerebellum (R)",
+   "color": "#8FDADA",
+   "group": "cerebellum",
+   "regionId": null,
+   "voxels": 64385
+  },
+  {
+   "id": 5,
+   "src": 16,
+   "name": "Pallidum (R)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "egp-r",
+   "voxels": 26629
+  },
+  {
+   "id": 6,
+   "src": 4,
+   "name": "Ventricle (R)",
+   "color": "#8FAFDA",
+   "group": "ventricle",
+   "regionId": "cg-m",
+   "voxels": 21472
+  },
+  {
+   "id": 7,
+   "src": 43,
+   "name": "Ventricle IV",
+   "color": "#8FAFDA",
+   "group": "ventricle",
+   "regionId": "4v-m",
+   "voxels": 19705
+  },
+  {
+   "id": 8,
+   "src": 11116,
+   "name": "Structure 11116",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 14034
+  },
+  {
+   "id": 9,
+   "src": 7,
+   "name": "Cerebellum (L)",
+   "color": "#8FDADA",
+   "group": "cerebellum",
+   "regionId": "ch-l",
+   "voxels": 13233
+  },
+  {
+   "id": 10,
+   "src": 46,
+   "name": "Optic chiasm",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": "och-m",
+   "voxels": 13189
+  },
+  {
+   "id": 11,
+   "src": 12116,
+   "name": "Structure 12116",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 12722
+  },
+  {
+   "id": 12,
+   "src": 10,
+   "name": "Thalamus (L)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "th-l",
+   "voxels": 8610
+  },
+  {
+   "id": 13,
+   "src": 49,
+   "name": "Thalamus (R)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "th-r",
+   "voxels": 8589
+  },
+  {
+   "id": 14,
+   "src": 12,
+   "name": "Caudate (R)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "cd-r",
+   "voxels": 7242
+  },
+  {
+   "id": 15,
+   "src": 51,
+   "name": "Ventral DC (R)",
+   "color": "#9ADAB0",
+   "group": "brainstem",
+   "regionId": "sn-r",
+   "voxels": 6872
+  },
+  {
+   "id": 16,
+   "src": 12124,
+   "name": "Structure 12124",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 6123
+  },
+  {
+   "id": 17,
+   "src": 12174,
+   "name": "Structure 12174",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 6040
+  },
+  {
+   "id": 18,
+   "src": 11115,
+   "name": "Structure 11115",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 5913
+  },
+  {
+   "id": 19,
+   "src": 12115,
+   "name": "Structure 12115",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 5565
+  },
+  {
+   "id": 20,
+   "src": 12138,
+   "name": "Structure 12138",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 5501
+  },
+  {
+   "id": 21,
+   "src": 53,
+   "name": "Substantia nigra (L)",
+   "color": "#9ADAB0",
+   "group": "brainstem",
+   "regionId": "sn-l",
+   "voxels": 5387
+  },
+  {
+   "id": 22,
+   "src": 12129,
+   "name": "Structure 12129",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 5204
+  },
+  {
+   "id": 23,
+   "src": 17,
+   "name": "Hippocampus (L)",
+   "color": "#DA8FAF",
+   "group": "limbic",
+   "regionId": "hi-l",
+   "voxels": 5165
+  },
+  {
+   "id": 24,
+   "src": 11129,
+   "name": "Structure 11129",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 5157
+  },
+  {
+   "id": 25,
+   "src": 28,
+   "name": "Operculum (L)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "ins-l",
+   "voxels": 5142
+  },
+  {
+   "id": 26,
+   "src": 60,
+   "name": "Ventral DC (mid)",
+   "color": "#9ADAB0",
+   "group": "brainstem",
+   "regionId": "mb-mes-m",
+   "voxels": 5076
+  },
+  {
+   "id": 27,
+   "src": 11124,
+   "name": "Structure 11124",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 5000
+  },
+  {
+   "id": 28,
+   "src": 11138,
+   "name": "Structure 11138",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 4906
+  },
+  {
+   "id": 29,
+   "src": 11174,
+   "name": "Structure 11174",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 4652
+  },
+  {
+   "id": 30,
+   "src": 11134,
+   "name": "Structure 11134",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 4484
+  },
+  {
+   "id": 31,
+   "src": 12144,
+   "name": "Structure 12144",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 4475
+  },
+  {
+   "id": 32,
+   "src": 12137,
+   "name": "Structure 12137",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 4344
+  },
+  {
+   "id": 33,
+   "src": 11137,
+   "name": "Structure 11137",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "its-l",
+   "voxels": 4259
+  },
+  {
+   "id": 34,
+   "src": 11144,
+   "name": "Structure 11144",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "tp-l",
+   "voxels": 4131
+  },
+  {
+   "id": 35,
+   "src": 11126,
+   "name": "Structure 11126",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba40-l",
+   "voxels": 4086
+  },
+  {
+   "id": 36,
+   "src": 12126,
+   "name": "Structure 12126",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3913
+  },
+  {
+   "id": 37,
+   "src": 12134,
+   "name": "Structure 12134",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3906
+  },
+  {
+   "id": 38,
+   "src": 50,
+   "name": "Ventral DC (L)",
+   "color": "#9ADAB0",
+   "group": "brainstem",
+   "regionId": "sn-l",
+   "voxels": 3852
+  },
+  {
+   "id": 39,
+   "src": 12106,
+   "name": "Structure 12106",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3809
+  },
+  {
+   "id": 40,
+   "src": 11130,
+   "name": "Structure 11130",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "pcun-m",
+   "voxels": 3727
+  },
+  {
+   "id": 41,
+   "src": 12122,
+   "name": "Structure 12122",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3645
+  },
+  {
+   "id": 42,
+   "src": 12130,
+   "name": "Structure 12130",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3630
+  },
+  {
+   "id": 43,
+   "src": 11,
+   "name": "Caudate (L)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "cd-l",
+   "voxels": 3627
+  },
+  {
+   "id": 44,
+   "src": 11127,
+   "name": "Structure 11127",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3436
+  },
+  {
+   "id": 45,
+   "src": 12146,
+   "name": "Structure 12146",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba4-r",
+   "voxels": 3428
+  },
+  {
+   "id": 46,
+   "src": 11122,
+   "name": "Structure 11122",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3423
+  },
+  {
+   "id": 47,
+   "src": 11146,
+   "name": "Structure 11146",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3387
+  },
+  {
+   "id": 48,
+   "src": 12143,
+   "name": "Structure 12143",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3266
+  },
+  {
+   "id": 49,
+   "src": 11123,
+   "name": "Structure 11123",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3244
+  },
+  {
+   "id": 50,
+   "src": 11125,
+   "name": "Structure 11125",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3199
+  },
+  {
+   "id": 51,
+   "src": 12123,
+   "name": "Structure 12123",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3150
+  },
+  {
+   "id": 52,
+   "src": 11128,
+   "name": "Structure 11128",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3126
+  },
+  {
+   "id": 53,
+   "src": 11121,
+   "name": "Structure 11121",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3055
+  },
+  {
+   "id": 54,
+   "src": 11106,
+   "name": "Structure 11106",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 3018
+  },
+  {
+   "id": 55,
+   "src": 12128,
+   "name": "Structure 12128",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2950
+  },
+  {
+   "id": 56,
+   "src": 11104,
+   "name": "Structure 11104",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2931
+  },
+  {
+   "id": 57,
+   "src": 12125,
+   "name": "Structure 12125",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2883
+  },
+  {
+   "id": 58,
+   "src": 12127,
+   "name": "Structure 12127",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2746
+  },
+  {
+   "id": 59,
+   "src": 11103,
+   "name": "Structure 11103",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2693
+  },
+  {
+   "id": 60,
+   "src": 12121,
+   "name": "Structure 12121",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2637
+  },
+  {
+   "id": 61,
+   "src": 11155,
+   "name": "Structure 11155",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "sfg-l",
+   "voxels": 2620
+  },
+  {
+   "id": 62,
+   "src": 12119,
+   "name": "Structure 12119",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2580
+  },
+  {
+   "id": 63,
+   "src": 11149,
+   "name": "Structure 11149",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2571
+  },
+  {
+   "id": 64,
+   "src": 11131,
+   "name": "Structure 11131",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2554
+  },
+  {
+   "id": 65,
+   "src": 11112,
+   "name": "Structure 11112",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba44-l",
+   "voxels": 2537
+  },
+  {
+   "id": 66,
+   "src": 11150,
+   "name": "Structure 11150",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2497
+  },
+  {
+   "id": 67,
+   "src": 12112,
+   "name": "Structure 12112",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2471
+  },
+  {
+   "id": 68,
+   "src": 11142,
+   "name": "Structure 11142",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "pu-l",
+   "voxels": 2432
+  },
+  {
+   "id": 69,
+   "src": 11145,
+   "name": "Structure 11145",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba18-m",
+   "voxels": 2428
+  },
+  {
+   "id": 70,
+   "src": 12104,
+   "name": "Structure 12104",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "prg-r",
+   "voxels": 2396
+  },
+  {
+   "id": 71,
+   "src": 11119,
+   "name": "Structure 11119",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "tos-l",
+   "voxels": 2370
+  },
+  {
+   "id": 72,
+   "src": 12145,
+   "name": "Structure 12145",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2332
+  },
+  {
+   "id": 73,
+   "src": 12108,
+   "name": "Structure 12108",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2309
+  },
+  {
+   "id": 74,
+   "src": 11157,
+   "name": "Structure 11157",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "spl-l",
+   "voxels": 2300
+  },
+  {
+   "id": 75,
+   "src": 12107,
+   "name": "Structure 12107",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "pcg-m",
+   "voxels": 2276
+  },
+  {
+   "id": 76,
+   "src": 12142,
+   "name": "Structure 12142",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "pu-r",
+   "voxels": 2274
+  },
+  {
+   "id": 77,
+   "src": 11168,
+   "name": "Structure 11168",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2270
+  },
+  {
+   "id": 78,
+   "src": 12103,
+   "name": "Structure 12103",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2263
+  },
+  {
+   "id": 79,
+   "src": 11143,
+   "name": "Structure 11143",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2238
+  },
+  {
+   "id": 80,
+   "src": 15,
+   "name": "Pallidum (L)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "egp-l",
+   "voxels": 2237
+  },
+  {
+   "id": 81,
+   "src": 12149,
+   "name": "Structure 12149",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ins-r",
+   "voxels": 2233
+  },
+  {
+   "id": 82,
+   "src": 54,
+   "name": "Substantia nigra (R)",
+   "color": "#9ADAB0",
+   "group": "brainstem",
+   "regionId": "sn-r",
+   "voxels": 2228
+  },
+  {
+   "id": 83,
+   "src": 11108,
+   "name": "Structure 11108",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "sma-m",
+   "voxels": 2152
+  },
+  {
+   "id": 84,
+   "src": 12105,
+   "name": "Structure 12105",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2086
+  },
+  {
+   "id": 85,
+   "src": 12150,
+   "name": "Structure 12150",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2077
+  },
+  {
+   "id": 86,
+   "src": 12155,
+   "name": "Structure 12155",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2055
+  },
+  {
+   "id": 87,
+   "src": 12120,
+   "name": "Structure 12120",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2053
+  },
+  {
+   "id": 88,
+   "src": 11162,
+   "name": "Structure 11162",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "cos-l",
+   "voxels": 2043
+  },
+  {
+   "id": 89,
+   "src": 11118,
+   "name": "Structure 11118",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 2025
+  },
+  {
+   "id": 90,
+   "src": 12102,
+   "name": "Structure 12102",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1976
+  },
+  {
+   "id": 91,
+   "src": 12162,
+   "name": "Structure 12162",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1964
+  },
+  {
+   "id": 92,
+   "src": 14,
+   "name": "Putamen (R)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "pu-r",
+   "voxels": 1941
+  },
+  {
+   "id": 93,
+   "src": 18,
+   "name": "Amygdala (L)",
+   "color": "#DA8FAF",
+   "group": "limbic",
+   "regionId": "amg-l",
+   "voxels": 1941
+  },
+  {
+   "id": 94,
+   "src": 12166,
+   "name": "Structure 12166",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1935
+  },
+  {
+   "id": 95,
+   "src": 12168,
+   "name": "Structure 12168",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba1-r",
+   "voxels": 1933
+  },
+  {
+   "id": 96,
+   "src": 12141,
+   "name": "Structure 12141",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1904
+  },
+  {
+   "id": 97,
+   "src": 11107,
+   "name": "Structure 11107",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1898
+  },
+  {
+   "id": 98,
+   "src": 12157,
+   "name": "Structure 12157",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1893
+  },
+  {
+   "id": 99,
+   "src": 12111,
+   "name": "Structure 12111",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "pos-m",
+   "voxels": 1879
+  },
+  {
+   "id": 100,
+   "src": 12165,
+   "name": "Structure 12165",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1868
+  },
+  {
+   "id": 101,
+   "src": 11111,
+   "name": "Structure 11111",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "cun-m",
+   "voxels": 1814
+  },
+  {
+   "id": 102,
+   "src": 12131,
+   "name": "Structure 12131",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "scg-m",
+   "voxels": 1806
+  },
+  {
+   "id": 103,
+   "src": 52,
+   "name": "Structure 52",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 1804
+  },
+  {
+   "id": 104,
+   "src": 11166,
+   "name": "Structure 11166",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1804
+  },
+  {
+   "id": 105,
+   "src": 24,
+   "name": "Hippocampus (R)",
+   "color": "#DA8FAF",
+   "group": "limbic",
+   "regionId": "hi-r",
+   "voxels": 1792
+  },
+  {
+   "id": 106,
+   "src": 11101,
+   "name": "Structure 11101",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba10-l",
+   "voxels": 1783
+  },
+  {
+   "id": 107,
+   "src": 13,
+   "name": "Putamen (L)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "pu-l",
+   "voxels": 1765
+  },
+  {
+   "id": 108,
+   "src": 12167,
+   "name": "Structure 12167",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1752
+  },
+  {
+   "id": 109,
+   "src": 12147,
+   "name": "Structure 12147",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1750
+  },
+  {
+   "id": 110,
+   "src": 11167,
+   "name": "Structure 11167",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1643
+  },
+  {
+   "id": 111,
+   "src": 11153,
+   "name": "Structure 11153",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba9-l",
+   "voxels": 1636
+  },
+  {
+   "id": 112,
+   "src": 12101,
+   "name": "Structure 12101",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1620
+  },
+  {
+   "id": 113,
+   "src": 12118,
+   "name": "Structure 12118",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1588
+  },
+  {
+   "id": 114,
+   "src": 11135,
+   "name": "Structure 11135",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ppo-l",
+   "voxels": 1578
+  },
+  {
+   "id": 115,
+   "src": 12154,
+   "name": "Structure 12154",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1561
+  },
+  {
+   "id": 116,
+   "src": 12153,
+   "name": "Structure 12153",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1551
+  },
+  {
+   "id": 117,
+   "src": 11105,
+   "name": "Structure 11105",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "fp-m",
+   "voxels": 1530
+  },
+  {
+   "id": 118,
+   "src": 11120,
+   "name": "Structure 11120",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1520
+  },
+  {
+   "id": 119,
+   "src": 11165,
+   "name": "Structure 11165",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1495
+  },
+  {
+   "id": 120,
+   "src": 11169,
+   "name": "Structure 11169",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1491
+  },
+  {
+   "id": 121,
+   "src": 12169,
+   "name": "Structure 12169",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1485
+  },
+  {
+   "id": 122,
+   "src": 11136,
+   "name": "Structure 11136",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "smg-l",
+   "voxels": 1484
+  },
+  {
+   "id": 123,
+   "src": 11147,
+   "name": "Structure 11147",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1474
+  },
+  {
+   "id": 124,
+   "src": 12135,
+   "name": "Structure 12135",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1463
+  },
+  {
+   "id": 125,
+   "src": 11109,
+   "name": "Structure 11109",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba23-m",
+   "voxels": 1453
+  },
+  {
+   "id": 126,
+   "src": 11102,
+   "name": "Structure 11102",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "mog-l",
+   "voxels": 1452
+  },
+  {
+   "id": 127,
+   "src": 11170,
+   "name": "Structure 11170",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba6-l",
+   "voxels": 1426
+  },
+  {
+   "id": 128,
+   "src": 11141,
+   "name": "Structure 11141",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1415
+  },
+  {
+   "id": 129,
+   "src": 12109,
+   "name": "Structure 12109",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "cg-m-2",
+   "voxels": 1412
+  },
+  {
+   "id": 130,
+   "src": 12170,
+   "name": "Structure 12170",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1392
+  },
+  {
+   "id": 131,
+   "src": 12117,
+   "name": "Structure 12117",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1343
+  },
+  {
+   "id": 132,
+   "src": 11117,
+   "name": "Structure 11117",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "lf-l",
+   "voxels": 1315
+  },
+  {
+   "id": 133,
+   "src": 11154,
+   "name": "Structure 11154",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1306
+  },
+  {
+   "id": 134,
+   "src": 251,
+   "name": "Structure 251",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 1301
+  },
+  {
+   "id": 135,
+   "src": 12114,
+   "name": "Structure 12114",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1289
+  },
+  {
+   "id": 136,
+   "src": 12159,
+   "name": "Structure 12159",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1247
+  },
+  {
+   "id": 137,
+   "src": 11114,
+   "name": "Structure 11114",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1223
+  },
+  {
+   "id": 138,
+   "src": 12172,
+   "name": "Structure 12172",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1190
+  },
+  {
+   "id": 139,
+   "src": 11172,
+   "name": "Structure 11172",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1110
+  },
+  {
+   "id": 140,
+   "src": 255,
+   "name": "Structure 255",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 1090
+  },
+  {
+   "id": 141,
+   "src": 11151,
+   "name": "Structure 11151",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1088
+  },
+  {
+   "id": 142,
+   "src": 11171,
+   "name": "Structure 11171",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1062
+  },
+  {
+   "id": 143,
+   "src": 12136,
+   "name": "Structure 12136",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1055
+  },
+  {
+   "id": 144,
+   "src": 12148,
+   "name": "Structure 12148",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 1011
+  },
+  {
+   "id": 145,
+   "src": 11173,
+   "name": "Structure 11173",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba21-l",
+   "voxels": 1007
+  },
+  {
+   "id": 146,
+   "src": 11159,
+   "name": "Structure 11159",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "sog-l",
+   "voxels": 1003
+  },
+  {
+   "id": 147,
+   "src": 11148,
+   "name": "Structure 11148",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 978
+  },
+  {
+   "id": 148,
+   "src": 12164,
+   "name": "Structure 12164",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 977
+  },
+  {
+   "id": 149,
+   "src": 11133,
+   "name": "Structure 11133",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 971
+  },
+  {
+   "id": 150,
+   "src": 12151,
+   "name": "Structure 12151",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 930
+  },
+  {
+   "id": 151,
+   "src": 11164,
+   "name": "Structure 11164",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 914
+  },
+  {
+   "id": 152,
+   "src": 63,
+   "name": "Para Hippocampal (L)",
+   "color": "#DA8FAF",
+   "group": "limbic",
+   "regionId": "phg-l",
+   "voxels": 817
+  },
+  {
+   "id": 153,
+   "src": 11161,
+   "name": "Structure 11161",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 784
+  },
+  {
+   "id": 154,
+   "src": 26,
+   "name": "Insula (L)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": "ins-l",
+   "voxels": 778
+  },
+  {
+   "id": 155,
+   "src": 12173,
+   "name": "Structure 12173",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 774
+  },
+  {
+   "id": 156,
+   "src": 31,
+   "name": "Line of Depth (R)",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 766
+  },
+  {
+   "id": 157,
+   "src": 58,
+   "name": "Accumbens (L)",
+   "color": "#DA9F8F",
+   "group": "subcortical",
+   "regionId": null,
+   "voxels": 757
+  },
+  {
+   "id": 158,
+   "src": 12110,
+   "name": "Structure 12110",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 752
+  },
+  {
+   "id": 159,
+   "src": 12133,
+   "name": "Structure 12133",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 717
+  },
+  {
+   "id": 160,
+   "src": 11158,
+   "name": "Structure 11158",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 701
+  },
+  {
+   "id": 161,
+   "src": 12161,
+   "name": "Structure 12161",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 692
+  },
+  {
+   "id": 162,
+   "src": 12158,
+   "name": "Structure 12158",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 682
+  },
+  {
+   "id": 163,
+   "src": 12171,
+   "name": "Structure 12171",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 628
+  },
+  {
+   "id": 164,
+   "src": 254,
+   "name": "Structure 254",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": "ba24-m",
+   "voxels": 565
+  },
+  {
+   "id": 165,
+   "src": 5,
+   "name": "Hypointensity",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 548
+  },
+  {
+   "id": 166,
+   "src": 253,
+   "name": "Structure 253",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 537
+  },
+  {
+   "id": 167,
+   "src": 11113,
+   "name": "Structure 11113",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ifgtr-l",
+   "voxels": 529
+  },
+  {
+   "id": 168,
+   "src": 11110,
+   "name": "Structure 11110",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 519
+  },
+  {
+   "id": 169,
+   "src": 12132,
+   "name": "Structure 12132",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ba25-m",
+   "voxels": 509
+  },
+  {
+   "id": 170,
+   "src": 11160,
+   "name": "Structure 11160",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 491
+  },
+  {
+   "id": 171,
+   "src": 44,
+   "name": "Aqueduct",
+   "color": "#8FAFDA",
+   "group": "ventricle",
+   "regionId": "aq-m",
+   "voxels": 471
+  },
+  {
+   "id": 172,
+   "src": 252,
+   "name": "Structure 252",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 470
+  },
+  {
+   "id": 173,
+   "src": 11140,
+   "name": "Structure 11140",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ifs-l",
+   "voxels": 466
+  },
+  {
+   "id": 174,
+   "src": 11163,
+   "name": "Structure 11163",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 411
+  },
+  {
+   "id": 175,
+   "src": 11132,
+   "name": "Structure 11132",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": "ptg-m",
+   "voxels": 410
+  },
+  {
+   "id": 176,
+   "src": 11175,
+   "name": "Structure 11175",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 409
+  },
+  {
+   "id": 177,
+   "src": 12175,
+   "name": "Structure 12175",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 401
+  },
+  {
+   "id": 178,
+   "src": 12139,
+   "name": "Structure 12139",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 393
+  },
+  {
+   "id": 179,
+   "src": 12163,
+   "name": "Structure 12163",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 352
+  },
+  {
+   "id": 180,
+   "src": 12160,
+   "name": "Structure 12160",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 342
+  },
+  {
+   "id": 181,
+   "src": 12113,
+   "name": "Structure 12113",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 334
+  },
+  {
+   "id": 182,
+   "src": 12156,
+   "name": "Structure 12156",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 330
+  },
+  {
+   "id": 183,
+   "src": 12140,
+   "name": "Structure 12140",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 280
+  },
+  {
+   "id": 184,
+   "src": 11139,
+   "name": "Structure 11139",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 274
+  },
+  {
+   "id": 185,
+   "src": 12152,
+   "name": "Structure 12152",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 250
+  },
+  {
+   "id": 186,
+   "src": 11152,
+   "name": "Structure 11152",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 238
+  },
+  {
+   "id": 187,
+   "src": 11156,
+   "name": "Structure 11156",
+   "color": "#C8B8A8",
+   "group": "cortex",
+   "regionId": null,
+   "voxels": 207
+  },
+  {
+   "id": 188,
+   "src": 85,
+   "name": "Vessels (L)",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": null,
+   "voxels": 103
+  },
+  {
+   "id": 189,
+   "src": 30,
+   "name": "Line of Depth (L)",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": "cis-l",
+   "voxels": 55
+  },
+  {
+   "id": 190,
+   "src": 62,
+   "name": "Corpus callosum",
+   "color": "#E8E2D8",
+   "group": "white",
+   "regionId": "cc-m",
+   "voxels": 43
+  },
+  {
+   "id": 191,
+   "src": 77,
+   "name": "CP (L)",
+   "color": "#B8B8B0",
+   "group": "other",
+   "regionId": "ch-l",
+   "voxels": 14
+  }
+ ]
+}
