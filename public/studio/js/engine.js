@@ -73,7 +73,7 @@ ${n}
     padding: 14px 0;
     border-bottom: 1px solid var(--line, rgba(0,0,0,.12));
     margin: 0;
-    & strong { font-weight: 400; font-size: clamp(1.9rem, 3.6vw, ${r.numeralScale??2.6}rem); line-height: 1; min-width: 3.2ch; }
+    & strong { font-weight: 400; font-size: ${r.numeralScale??2.6}rem; line-height: 1; min-width: 3.2ch; }
     & span { font-family: var(--label, system-ui, sans-serif); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); }
   }
   /* a real :has: hover any row and the chapter marker takes the accent */
