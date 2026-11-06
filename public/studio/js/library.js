@@ -216,13 +216,20 @@
       r.addEventListener("click", () => {
         location.href = "/?slug=" + encodeURIComponent(name === "home" ? site : site + "~" + name);
       });
-      const del = S.el("span", { class: "page-del", title: "Remove this page from the list" }, "\u00d7");
-      del.addEventListener("click", (e) => {
-        e.stopPropagation();
-        writePages(readPages().filter((x) => x !== name));
-        S.renderPagesPanel(host);
-      });
-      r.append(del);
+      if (name !== "home") {
+        // home is the site itself — its removal is a file-tree decision,
+        // never a panel click; the × exists for real pages only
+        const del = S.el("span", { class: "page-del", title: "Delete this page and its saved model" }, "\u00d7");
+        del.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          // the saved model goes with the listing — an unlisted page that
+          // still exists on disk is a lie the next boot would tell
+          try { await fetch("/api/site/" + encodeURIComponent(site + "~" + name), { method: "DELETE" }); } catch { /* edge mode: no backend — the listing is all there is */ }
+          writePages(readPages().filter((x) => x !== name));
+          S.renderPagesPanel(host);
+        });
+        r.append(del);
+      }
       grid.append(r);
     };
     row("home");

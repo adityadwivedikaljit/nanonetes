@@ -140,6 +140,23 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     const slug = url.pathname.slice("/api/site/".length);
     return json(loadSite(slug, realRead));
   }
+  // ---------- page delete: unlisting a page takes its bytes with it ----------
+  if (req.method === "DELETE" && url.pathname.startsWith("/api/site/")) {
+    const slug = url.pathname.slice("/api/site/".length);
+    if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+    // a bare slug IS the site — deletion here is a page-level act; a whole
+    // site's removal is a file-tree decision, never a panel click
+    if (!slug.includes("~")) return json({ ok: false, error: "refusing to delete a whole site (the home page)" }, 400);
+    const file = join(ROOT, "aside", slug, "index.html");
+    try {
+      Deno.removeSync(file);
+    } catch {
+      return json({ ok: false, error: `page "${slug}" has no saved model` }, 404);
+    }
+    realDeps.commit(`studio: ${slug} deleted from the studio`);
+    try { Deno.removeSync(join(ROOT, "aside", slug)); } catch { /* non-empty or gone — nothing to sweep */ }
+    return json({ ok: true, slug });
+  }
   // ---------- history: time travel over the notarization (PKG-004) ----------
   if (req.method === "GET" && url.pathname.startsWith("/api/history/")) {
     const rest = url.pathname.slice("/api/history/".length);
