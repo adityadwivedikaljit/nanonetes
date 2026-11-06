@@ -54,6 +54,20 @@ document.getElementById("region-meta").innerHTML =
   ` — the counts are the data's counts.`;
 if (lobeLine) document.getElementById("region-lobe").textContent = lobeLine;
 
+// THE DOOR BACK TO THE VOLUME — the same region, isolated in the 3D atlas.
+// Two-way linkage is the point: instrument → region → brain → instrument.
+{
+  const atlas = document.createElement("a");
+  atlas.href = `/brain/?region=${encodeURIComponent(ID)}`;
+  atlas.textContent = "View in the 3D atlas ↗";
+  atlas.style.cssText =
+    "display:inline-block;margin:4px 0 18px;padding:8px 13px;border-radius:8px;" +
+    "border:1px solid color-mix(in srgb, " + ACCENT + " 45%, transparent);" +
+    "background:color-mix(in srgb, " + ACCENT + " 12%, transparent);" +
+    "color:inherit;font-size:13.5px;text-decoration:none;";
+  document.getElementById("region-lobe")?.after(atlas);
+}
+
 // WHAT IT DOES — the functional text, falling back to the node line
 const does = document.getElementById("region-does");
 const fn = kn.functional && kn.functional.text;
