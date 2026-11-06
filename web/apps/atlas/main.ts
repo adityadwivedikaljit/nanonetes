@@ -141,6 +141,16 @@ let selected: EnginePart | null = null;
 // ONE VIEW (CEO 2026-11-03): regions hide/show by eye, double-click solos.
 const hiddenParts = new Set<string>();
 let soloAbbr: string | null = null;
+/** the region ids whose VOXELS are lit; the rest of the brain stays as ghost */
+const selectionIds = new Set<string>();
+function setSelection(ids: readonly string[], additive = false): void {
+  if (!additive) selectionIds.clear();
+  for (const id of ids) {
+    if (additive && selectionIds.has(id)) selectionIds.delete(id);
+    else selectionIds.add(id);
+  }
+  applyRegionVisibility();
+}
 let lobesGlb: THREE.Object3D | null = null;
 const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
 let clipAxis: ClipAxisName = 'none'; // setClip() serves the Slices deep view
@@ -251,8 +261,11 @@ const MM_PER_UNIT = 90;          // regions.json meta.scale — the scene's rule
 const VS = 1 / MM_PER_UNIT;      // world units per 1 mm voxel
 
 interface VolumeState {
+  uniforms: Record<string, { value: unknown }>;
   mask: Uint8Array;
   maskTex: THREE.DataTexture;
+  sel: Uint8Array;
+  selTex: THREE.DataTexture;
   byRegionId: Map<string, number[]>;
   labels: Uint8Array;
   dims: [number, number, number];
@@ -420,7 +433,8 @@ renderer.domElement.addEventListener('pointerup', (ev: PointerEvent) => {
   if (!hit) return;
   const reg = volumeState.byId[hit.id]?.regionId;
   const part = reg ? DATA?.regions.find((r) => r.id === reg) : null;
-  if (part) select(part, { fly: true });
+  // shift-click accumulates: more than one region can be lit at a time
+  if (part) select(part, { fly: true, add: ev.shiftKey });
 });
 
 // ------------------------------------------------- regions with a page ----
@@ -571,6 +585,13 @@ async function mountVolumeStage(): Promise<void> {
   maskTex.minFilter = maskTex.magFilter = THREE.NearestFilter;
   maskTex.needsUpdate = true;
 
+  // the selection is its own 256-entry mask: hiding is about what exists,
+  // selection is about what is LIT — the ghost pass reads them differently
+  const sel = new Uint8Array(256).fill(0);
+  const selTex = new THREE.DataTexture(sel, 256, 1, THREE.RedFormat);
+  selTex.minFilter = selTex.magFilter = THREE.NearestFilter;
+  selTex.needsUpdate = true;
+
   const bb = meta.bboxVox as [[number, number], [number, number], [number, number]];
   const centerVox: [number, number, number] = [
     (bb[0][0] + bb[0][1]) / 2, (bb[1][0] + bb[1][1]) / 2, (bb[2][0] + bb[2][1]) / 2,
@@ -578,19 +599,22 @@ async function mountVolumeStage(): Promise<void> {
   // world extents: volume x -> X, volume z -> Y, volume y -> Z
   const boxSize = new THREE.Vector3(dx * VS, dz * VS, dy * VS);
 
-  const material = new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3,
-    uniforms: {
+  const uniforms: Record<string, THREE.IUniform> = {
       map: { value: texture },
       dens: { value: densTex },
       lut: { value: lutTex },
       mask: { value: maskTex },
+      sel: { value: selTex },
+      selOn: { value: 0 },
       boxMin: { value: boxSize.clone().multiplyScalar(-0.5) },
       boxMax: { value: boxSize.clone().multiplyScalar(0.5) },
       dims: { value: new THREE.Vector3(dx, dy, dz) },
       cen: { value: new THREE.Vector3(centerVox[0], centerVox[1], centerVox[2]) },
       vs: { value: VS },
-    },
+  };
+  const material = new THREE.ShaderMaterial({
+    glslVersion: THREE.GLSL3,
+    uniforms,
     vertexShader: `out vec3 vOrigin; out vec3 vDirection;
       void main() {
         vec4 wp = modelMatrix * vec4(position, 1.0);
@@ -602,7 +626,8 @@ async function mountVolumeStage(): Promise<void> {
       in vec3 vOrigin; in vec3 vDirection;
       out vec4 fragColor;
       uniform sampler3D map; uniform sampler3D dens;
-      uniform sampler2D lut; uniform sampler2D mask;
+      uniform sampler2D lut; uniform sampler2D mask; uniform sampler2D sel;
+      uniform float selOn;
       uniform vec3 boxMin; uniform vec3 boxMax;
       uniform vec3 dims; uniform vec3 cen; uniform float vs;
 
@@ -612,7 +637,6 @@ async function mountVolumeStage(): Promise<void> {
         vec3 tsm = min(t0, t1), tbg = max(t0, t1);
         return vec2(max(max(tsm.x, tsm.y), tsm.z), min(min(tbg.x, tbg.y), tbg.z));
       }
-      // world -> normalised volume coordinate (RAS volume, scene X=R, Y=S, Z=-A)
       vec3 texco(vec3 w) {
         vec3 v = vec3(w.x / vs + cen.x, -w.z / vs + cen.y, w.y / vs + cen.z);
         return v / dims;
@@ -626,68 +650,115 @@ async function mountVolumeStage(): Promise<void> {
         if (!inside(t)) return 0;
         return int(floor(texture(map, t).r * 255.0 + 0.5));
       }
-      bool shown(int id) {
-        return id > 0 && texelFetch(mask, ivec2(id - 1, 0), 0).r > 0.5;
+      bool shown(int id) { return id > 0 && texelFetch(mask, ivec2(id - 1, 0), 0).r > 0.5; }
+      bool picked(int id) { return selOn > 0.5 && id > 0 && texelFetch(sel, ivec2(id - 1, 0), 0).r > 0.5; }
+      float pk(vec3 p) { return picked(labelAt(p)) ? 1.0 : 0.0; }
+
+      // key + fill + specular + rim, with an ambient term driven by the field
+      vec3 shade(vec3 base, vec3 n, vec3 rd, float ao) {
+        vec3 L1 = normalize(vec3(-0.45, 0.72, -0.50));
+        vec3 L2 = normalize(vec3(0.62, 0.18, 0.58));
+        vec3 V = -rd;
+        float d1 = max(dot(n, L1), 0.0);
+        float d2 = max(dot(n, L2), 0.0);
+        vec3 H = normalize(L1 + V);
+        float spec = pow(max(dot(n, H), 0.0), 44.0) * 0.20;
+        float rim = pow(1.0 - max(dot(n, V), 0.0), 2.6);
+        vec3 col = base * (0.26 * ao + 0.60 * d1 + 0.15 * d2);
+        col += vec3(spec) * (0.35 + 0.65 * ao);
+        col += base * rim * 0.22;
+        return col;
       }
 
       void main() {
         vec3 rd = normalize(vDirection);
-        vec2 hit = hitBox(vOrigin, rd);
-        if (hit.x >= hit.y) discard;
-        float t0 = max(hit.x, 0.0);
-        float span = hit.y - t0;
+        vec2 hb = hitBox(vOrigin, rd);
+        if (hb.x >= hb.y) discard;
+        float t0 = max(hb.x, 0.0);
+        float span = hb.y - t0;
         if (span <= 0.0) discard;
 
-        // the field is 2 mm and blurred; march coarse, then BISECT the crossing
         float stepLen = vs * 2.2;
         int n = int(clamp(span / stepLen, 24.0, 420.0));
         float dt = span / float(n);
-        vec3 key = normalize(vec3(-0.42, 0.72, -0.55));
+        bool haveSel = selOn > 0.5;
+
         float tPrev = t0;
+        vec3 nrm = -rd;
+        bool surfaced = false;
+
+        // the ghost: the whole brain at low opacity, so a deep structure has a
+        // place in space (the CEO's 'wireframe or opacity' context)
+        vec3 ghost = vec3(0.0);
+        float ga = 0.0;
 
         for (int i = 0; i <= 420; i++) {
           if (i > n) break;
           float t = t0 + float(i) * dt;
           vec3 pos = vOrigin + rd * t;
-          if (densAt(pos) <= 0.5) { tPrev = t; continue; }
 
-          // the silhouette comes from the FIELD, not from the sampling grid —
-          // this is the end of the voxel staircase
-          float lo = tPrev, hi = t;
-          for (int k = 0; k < 5; k++) {
-            float mid = 0.5 * (lo + hi);
-            if (densAt(vOrigin + rd * mid) > 0.5) hi = mid; else lo = mid;
+          if (!surfaced) {
+            if (densAt(pos) <= 0.5) { tPrev = t; continue; }
+            float lo = tPrev, hi = t;
+            for (int k = 0; k < 5; k++) {
+              float mid = 0.5 * (lo + hi);
+              if (densAt(vOrigin + rd * mid) > 0.5) hi = mid; else lo = mid;
+            }
+            vec3 p = vOrigin + rd * hi;
+            float e = vs * 1.7;
+            vec3 g = vec3(
+              densAt(p + vec3(e, 0.0, 0.0)) - densAt(p - vec3(e, 0.0, 0.0)),
+              densAt(p + vec3(0.0, e, 0.0)) - densAt(p - vec3(0.0, e, 0.0)),
+              densAt(p + vec3(0.0, 0.0, e)) - densAt(p - vec3(0.0, 0.0, e)));
+            if (dot(g, g) > 1e-6) nrm = -normalize(g);
+            surfaced = true;
+
+            int sid = labelAt(p);
+            if (sid == 0) { for (int k = 1; k <= 3; k++) { sid = labelAt(p + rd * (vs * float(k))); if (sid > 0) break; } }
+            if (!shown(sid)) { tPrev = hi + dt; continue; }
+
+            if (!haveSel) {
+              // AO from the field itself: tight in a sulcus, open on a gyrus
+              float e2 = vs * 2.4;
+              float occ = densAt(p + nrm * e2) + densAt(p + nrm * e2 * 2.0) + densAt(p + nrm * e2 * 3.0);
+              float ao = clamp(1.0 - occ * 0.42, 0.32, 1.0);
+              vec3 base = texelFetch(lut, ivec2(sid - 1, 0), 0).rgb;
+              fragColor = vec4(shade(base, nrm, rd, ao), 1.0);
+              return;
+            }
+            if (picked(sid)) {
+              vec3 base = texelFetch(lut, ivec2(sid - 1, 0), 0).rgb;
+              vec3 c = shade(base * 1.12, nrm, rd, 1.0);
+              fragColor = vec4(ghost + c * (1.0 - ga), 1.0);
+              return;
+            }
+            tPrev = hi + dt;
+            continue;
           }
-          vec3 p = vOrigin + rd * hi;
 
-          int id = labelAt(p);
-          if (id == 0) {
-            for (int k = 1; k <= 3; k++) { id = labelAt(p + rd * (vs * float(k))); if (id > 0) break; }
+          // inside the brain: is this voxel one of the selected regions?
+          int id = labelAt(pos);
+          if (id <= 0 || !shown(id)) continue;
+          if (picked(id)) {
+            float e = vs * 1.1;
+            vec3 gs = vec3(
+              pk(pos + vec3(e, 0.0, 0.0)) - pk(pos - vec3(e, 0.0, 0.0)),
+              pk(pos + vec3(0.0, e, 0.0)) - pk(pos - vec3(0.0, e, 0.0)),
+              pk(pos + vec3(0.0, 0.0, e)) - pk(pos - vec3(0.0, 0.0, e)));
+            vec3 nS = dot(gs, gs) < 1e-6 ? nrm : -normalize(gs);
+            vec3 base = texelFetch(lut, ivec2(id - 1, 0), 0).rgb;
+            vec3 c = shade(base * 1.15, nS, rd, 1.0);
+            fragColor = vec4(ghost + c * (1.0 - ga), 1.0);
+            return;
           }
-          if (!shown(id)) { tPrev = hi + dt; continue; }
-
-          // smooth normal straight from the blurred field
-          float e = vs * 1.7;
-          vec3 g = vec3(
-            densAt(p + vec3(e, 0.0, 0.0)) - densAt(p - vec3(e, 0.0, 0.0)),
-            densAt(p + vec3(0.0, e, 0.0)) - densAt(p - vec3(0.0, e, 0.0)),
-            densAt(p + vec3(0.0, 0.0, e)) - densAt(p - vec3(0.0, 0.0, e)));
-          vec3 nrm = dot(g, g) < 1e-6 ? -rd : -normalize(g);
-
-          vec3 base = texelFetch(lut, ivec2(id - 1, 0), 0).rgb;
-          float lum = dot(base, vec3(0.299, 0.587, 0.114));
-          base = mix(base, vec3(lum) * 1.04 + vec3(0.040, 0.034, 0.028), 0.34);
-
-          float diff = max(dot(nrm, key), 0.0);
-          float wrap = 0.5 + 0.5 * dot(nrm, key);
-          float rim = pow(1.0 - max(dot(nrm, -rd), 0.0), 2.2);
-          vec3 col = base * (0.46 + 0.66 * diff + 0.12 * wrap);
-          col += base * rim * 0.18;
-          col *= 1.0 - 0.18 * clamp((hi - t0) / span, 0.0, 1.0);
-          fragColor = vec4(col, 1.0);
-          return;
+          float a = 0.011;
+          ghost += (1.0 - ga) * vec3(0.52, 0.58, 0.66) * a;
+          ga += (1.0 - ga) * a;
+          if (ga > 0.85) break;
         }
-        discard;
+
+        if (ga < 0.01) discard;
+        fragColor = vec4(ghost / max(ga, 1e-3), clamp(ga + 0.04, 0.0, 1.0));
       }`,
     transparent: true,
     depthWrite: false,
@@ -706,7 +777,7 @@ async function mountVolumeStage(): Promise<void> {
       lobe: parcelHex[String(e.id)]?.lobe ?? e.group,
     };
   }
-  volumeState = { mask, maskTex, byRegionId, labels: lo, dims, bbox: bb, centerVox, rgba: lutData, lut: meta.lut, byId };
+  volumeState = { uniforms: uniforms as Record<string, { value: unknown }>, mask, maskTex, sel, selTex, byRegionId, labels: lo, dims, bbox: bb, centerVox, rgba: lutData, lut: meta.lut, byId };
 
   // the markers have been waiting for this: their anchors are the voxels
   if (cents && cents.regions) placeMarkersOnVolume(cents as CentroidDoc, centerVox);
@@ -802,23 +873,27 @@ function buildMarkers(): void {
 }
 
 function applyRegionVisibility(): void {
-  // the ONE-VIEW law at the voxel level: hidden set wins, solo narrows away.
+  // two masks, two meanings: `mask` = does this tissue exist (hide/show),
+  // `sel` = is it the thing you asked to see (the ghost pass lights it)
   if (volumeState) {
-    const m = volumeState.mask;
+    const v = volumeState;
+    const m = v.mask;
     for (let i = 0; i < 256; i++) m[i] = 255;
-    if (soloAbbr) {
-      // soloAbbr is a STRUCTURE abbr; the mask is keyed by region id
-      const soloIds = new Set(regions.filter((r) => r.abbr === soloAbbr).map((r) => r.id));
-      for (const [rid, ids] of volumeState.byRegionId) {
-        const on = soloIds.has(rid);
-        ids.forEach((x) => { m[x] = on ? 255 : 0; });
-      }
-    } else if (hiddenParts.size) {
-      for (const [rid, ids] of volumeState.byRegionId) {
+    if (hiddenParts.size) {
+      for (const [rid, ids] of v.byRegionId) {
         if (hiddenParts.has(rid)) ids.forEach((x) => { m[x] = 0; });
       }
     }
-    volumeState.maskTex.needsUpdate = true;
+    const sm = v.sel;
+    for (let i = 0; i < 256; i++) sm[i] = 0;
+    for (const rid of selectionIds) {
+      const ids = v.byRegionId.get(rid);
+      if (ids) ids.forEach((x) => { sm[x] = 255; });
+    }
+    v.maskTex.needsUpdate = true;
+    v.selTex.needsUpdate = true;
+    const u = v.uniforms.selOn;
+    if (u) u.value = selectionIds.size ? 1 : 0;
   }
   for (const r of regions) {
     const vis = soloAbbr ? r.abbr === soloAbbr : !hiddenParts.has(r.id);
@@ -846,6 +921,10 @@ function toggleHide(abbr: string): void {
 
 function soloStructure(abbr: string): void {
   soloAbbr = soloAbbr === abbr ? null : abbr;
+  if (volumeState) {
+    const ids = regions.filter((r) => r.abbr === abbr).map((r) => r.id);
+    setSelection(ids, !!soloAbbr);
+  }
   hiddenParts.clear();
   applyMode();
   applyLabelDensity();
@@ -1074,6 +1153,7 @@ function restoreAssembly(): void {
   isolated = null;
   soloAbbr = null;
   hiddenParts.clear();
+  selectionIds.clear();
   isolatedObj = null;
   for (const obj of remoteParts.values()) { scene.remove(obj); }
   remoteParts.clear();
@@ -1160,7 +1240,7 @@ async function renderInstruments(id: string, box: HTMLElement): Promise<void> {
 // ── E5 end ──
 
 // -------------------------------------------------------------- selection --
-function select(r: EnginePart, { fly = true } = {}): void {
+function select(r: EnginePart, { fly = true, add = false } = {}): void {
   if (selected) {
     selected.marker.scale.setScalar(1);
     selected.labelEl!.classList.remove('sel');
@@ -1186,6 +1266,7 @@ function select(r: EnginePart, { fly = true } = {}): void {
   $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
   $('info').dataset.id = r.id;
   updatePageLink(r);
+  setSelection([r.id], add);
   void renderKnowledge(r.id);
   document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
   invalidate();
@@ -1429,6 +1510,7 @@ $('resetCam').addEventListener('click', () => applyView('hero'));
 document.getElementById('showAll')?.addEventListener('click', () => {
   hiddenParts.clear();
   soloAbbr = null;
+  selectionIds.clear();
   applyMode();
   applyLabelDensity();
   applyRegionVisibility();
