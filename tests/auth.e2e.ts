@@ -114,15 +114,27 @@ console.log("\n== auth.e2e against", BASE, "==\n");
 console.log("[1] page contracts (/, /battery/, /brain/)");
 for (const path of ["/", "/battery/", "/brain/"]) {
   await open(page, path);
-  const c = await page.evaluate(() => ({
-    slot: !!document.getElementById("auth-slot"),
-    dialog: !!document.getElementById("auth-dialog"),
-    controls: ["auth-google", "auth-email", "auth-password", "auth-submit", "auth-altmode", "auth-forgot", "auth-close"]
-      .every((id) => !!document.getElementById(id)),
-    cfg: !!window.NN_FIREBASE,
-    auth: !!window.NN_AUTH,
-    signin: !!document.querySelector(".auth-signin"),
-  }));
+  // WAIT for the injection instead of betting on open()'s fixed sleep — a
+  // cold Chrome + cold dev server can still be executing the module graph
+  // when networkidle2 settles (the exact shape of the flaky first run).
+  const ready = await page.waitForFunction(
+    () => !!window.NN_FIREBASE && !!window.NN_AUTH
+      && !!document.getElementById("auth-slot") && !!document.getElementById("auth-dialog"),
+    { timeout: 30000 },
+  ).then(() => true).catch(() => false);
+  const c = ready
+    ? await page.evaluate(() => ({
+      slot: !!document.getElementById("auth-slot"),
+      dialog: !!document.getElementById("auth-dialog"),
+      controls: ["auth-google", "auth-email", "auth-password", "auth-submit", "auth-altmode", "auth-forgot", "auth-close"]
+        .every((id) => !!document.getElementById(id)),
+      cfg: !!window.NN_FIREBASE,
+      auth: !!window.NN_AUTH,
+      // the UI injected in EITHER state: .auth-signin when out, the chip when in —
+      // a signed-in persistent profile must not read as a missing contract
+      signin: !!document.querySelector(".auth-signin") || !!document.querySelector(".auth-account"),
+    }))
+    : { slot: false, dialog: false, controls: false, cfg: false, auth: false, signin: false };
   ok(path + " auth contract", c.slot && c.dialog && c.controls && c.cfg && c.auth, JSON.stringify(c));
 }
 
