@@ -552,34 +552,27 @@ async function mountVolumeStage(): Promise<void> {
       arr.push(e.id); byRegionId.set(e.regionId, arr);
     }
   }
-  // the 2D map keeps the parcel-level palette; the 3D sculpture uses the LOBE
-  // colour with a whisper of per-parcel value — a coherent body, not a quilt
-  const lobeHex: Record<string, string> = (parcels?.palette ?? {}) as Record<string, string>;
+  // ONE palette everywhere: the 3D stage wears the SAME parcel hues as the
+  // 2D map, but lifted to one bright value — the CEO chose a coloured atlas,
+  // and the 2D parcellation is the look he already called beautiful. The 3D
+  // was wearing a lobe-only chord that flattened neighbouring gyri into one
+  // field, and then a dim one; this keeps the parcel identity, bright.
   const lut3d = new Uint8Array(256 * 4);
   const tmpCol = new THREE.Color();
   for (let i = 0; i < meta.lut.length; i++) {
     const e = meta.lut[i];
-    const lobe = parcelHex[String(e.id)]?.lobe ?? '';
-    const baseHex = (lobe && lobeHex[lobe]) ? lobeHex[lobe]! : e.color;
-    tmpCol.set(baseHex);
-    // the lobes keep their true pastel hue, held at one bright value — the
-    // brain must read as a coloured parcellation, not a monochrome shadow
+    tmpCol.set(parcelHex[String(e.id)]?.hex ?? e.color);
     const hsl = { h: 0, s: 0, l: 0 };
     tmpCol.getHSL(hsl);
-    const jitter = 0.97 + 0.06 * ((Math.sin(e.id * 12.9898) * 43758.5453) % 1 + 1) % 1;
-    tmpCol.setHSL(hsl.h, Math.min(0.88, hsl.s * 1.05), 0.62);
-    let f = 1.0;
-    if (e.group === 'white') f *= 0.80;          // marrow, not chalk
-    if (e.group === 'ventricle') f *= 0.92;
-    lut3d[i * 4] = Math.min(255, Math.round(tmpCol.r * 255 * f));
-    lut3d[i * 4 + 1] = Math.min(255, Math.round(tmpCol.g * 255 * f));
-    lut3d[i * 4 + 2] = Math.min(255, Math.round(tmpCol.b * 255 * f));
+    tmpCol.setHSL(hsl.h, Math.min(0.85, hsl.s * 1.08), 0.63);
+    lut3d[i * 4] = Math.min(255, Math.round(tmpCol.r * 255));
+    lut3d[i * 4 + 1] = Math.min(255, Math.round(tmpCol.g * 255));
+    lut3d[i * 4 + 2] = Math.min(255, Math.round(tmpCol.b * 255));
     lut3d[i * 4 + 3] = 255;
   }
   const lutTex = new THREE.DataTexture(lut3d, 256, 1, THREE.RGBAFormat);
   lutTex.minFilter = lutTex.magFilter = THREE.NearestFilter;
   lutTex.needsUpdate = true;
-
   const mask = new Uint8Array(256).fill(255);
   const maskTex = new THREE.DataTexture(mask, 256, 1, THREE.RedFormat);
   maskTex.minFilter = maskTex.magFilter = THREE.NearestFilter;
