@@ -27,6 +27,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-032 | The studio chrome, Wix-exact | [FEATURE-032-wix-chrome.md](FEATURE-032-wix-chrome.md) | in this folder |
 | FEATURE-024 | The wizard spine: 4-dot progress, Back that preserves, live backdrop | [FEATURE-024-wizard-spine.md](FEATURE-024-wizard-spine.md) | in this folder |
 | FEATURE-048 | The Image embed law — upload works with no server, no slug; data-URL embed, honest row label, note that outlives the pop | [FEATURE-048-image-embed.md](FEATURE-048-image-embed.md) | in this folder |
+| FEATURE-049 | The multi-page store slice — site~page saves, loads and versions as its own site; media stays site-scoped | [FEATURE-049-multipage-store.md](FEATURE-049-multipage-store.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
