@@ -796,7 +796,7 @@ function applyMode(): void {
   if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = false; });
   $('ghostCtl').classList.toggle('hidden', true);
   $('lobeLegend').classList.toggle('hidden', true);
-  $('modeNote').textContent = 'One view — the whole brain, rendered as voxels. Pick a region from the index: the eye hides or shows it; double-click shows only that structure.';
+  $('modeNote').textContent = 'Pick a region — hover the brain to name it, click to light it. Shift-click adds.';
   invalidate();
 }
 
