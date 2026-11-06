@@ -17,7 +17,7 @@
 })();
 </script>
 <title>Instruments — Nanonetes</title>
-<meta name="description" content="The full hosted battery, generated from the data of record: every instrument with what it measures, how long it takes, and the brain regions its graded matrix rows engage.">
+<meta name="description" content="Every instrument, graded against the brain: what it measures, how long it takes, whether it assesses, inhibits or stimulates a region, and which regions it engages. Search and filter the whole catalogue.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317171B'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%238FAFDA' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#17171B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,17 +26,56 @@
 <link rel="stylesheet" href="/assets/brand/style.css?v=@@V@@">
 <link rel="stylesheet" href="/assets/battery/battery.css?v=@@V@@">
 <style>
-  /* instruments-catalog specifics — the battery's own classes carry the rest */
-  .inst-count { color: var(--ink-soft, #8b8b83); font-size: 14px; margin: 6px 0 0; }
-  .inst-count strong { color: inherit; font-family: "Spline Sans Mono", ui-monospace, monospace; font-weight: 500; }
-  .matrix-note { font-size: 13px; color: var(--ink-soft, #8b8b83); margin-top: 4px; }
-  .matrix-note a { color: inherit; }
-  .test-matrix { display: block; font-size: 12.5px; color: var(--ink-soft, #8b8b83); margin-top: 2px; }
-  .test-matrix .role { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 11.5px; }
-  .named-only { margin-top: 26px; }
-  .named-only summary { cursor: pointer; color: var(--ink-soft, #8b8b83); font-size: 13.5px; }
-  .named-only ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; }
-  .named-only li { font-size: 13px; color: var(--ink-soft, #8b8b83); }
+  /* the catalogue: one filterable list, chips on every row */
+  .cat-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin: 26px 0 6px; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--rule, #C8C8C0); background: color-mix(in srgb, var(--paper, #ECECE8) 60%, transparent);
+  }
+  .cat-controls input[type="search"] {
+    flex: 1 1 260px; min-width: 200px; font: inherit; font-size: 14px; color: inherit;
+    background: transparent; border: 0; outline: 0; padding: 6px 2px;
+  }
+  .cat-controls input::placeholder { color: var(--soft, #57574F); opacity: .7; }
+  .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: color-mix(in srgb, var(--ink, #1D1D1B) 7%, transparent); }
+  .seg button {
+    font: inherit; font-size: 12px; padding: 5px 10px; border: 0; border-radius: 6px;
+    background: transparent; color: var(--soft, #57574F); cursor: pointer;
+  }
+  .seg button.active { background: var(--paper, #ECECE8); color: var(--ink, #1D1D1B); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .cat-controls select {
+    font: inherit; font-size: 12px; padding: 5px 8px; border-radius: 7px; color: inherit;
+    background: transparent; border: 1px solid var(--rule, #C8C8C0);
+  }
+  .cat-count { font: 11.5px/1 "Spline Sans Mono", ui-monospace, monospace; color: var(--soft, #57574F); margin-left: auto; }
+  .test-row {
+    display: flex; gap: 18px; align-items: flex-start; justify-content: space-between;
+    padding: 16px 2px; border-bottom: 1px solid var(--rule, #C8C8C0);
+  }
+  .test-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-items: flex-start; }
+  .test-row .test-name { display: inline-block; text-align: left; font-size: 17px; }
+  .test-name { font-size: 17px; color: inherit; text-decoration: none; }
+  .test-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .test-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+  .run { font: 11px/1 "Spline Sans Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em;
+         padding: 7px 11px; border-radius: 7px; text-decoration: none; color: var(--ink, #1D1D1B);
+         border: 1px solid var(--ink, #1D1D1B); }
+  .run:hover { background: var(--ink, #1D1D1B); color: var(--paper, #ECECE8); }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+  .chip {
+    font: 10.5px/1 "Spline Sans Mono", ui-monospace, monospace; letter-spacing: .04em;
+    padding: 4px 8px; border-radius: 20px; border: 1px solid currentColor; text-decoration: none; opacity: .85;
+  }
+  .chip.assessor { color: #2D5DA8; }
+  .chip.inhibitor { color: #C6392E; }
+  .chip.stimulator { color: #237A46; }
+  .chip.region { color: var(--soft, #57574F); }
+  .chip:hover { opacity: 1; }
+  .empty { padding: 30px 0; color: var(--soft, #57574F); font-size: 14px; }
+  @media (max-width: 720px) {
+    .test-row { flex-direction: column; gap: 10px; }
+    .test-side { flex-direction: row; align-items: center; }
+  }
 </style>
 </head>
 <body>
@@ -49,7 +88,8 @@
   <nav class="site-nav" id="site-nav" aria-label="Site">
     <a href="/">Home</a>
     <a href="/brain/">Brain</a>
-    <a href="/battery/">Run the battery</a>
+    <a href="/instruments/" aria-current="page">Instruments</a>
+    <a href="/regions/">Regions</a>
     <a href="/#contact">Contact</a>
   </nav>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
@@ -63,10 +103,29 @@
   <section class="battery-hero" aria-labelledby="choose-title">
     <h1 id="choose-title">The instruments</h1>
     <p class="inst-count" id="inst-count">Counting from the data of record…</p>
-    <p class="battery-lede">Every instrument below is served from the generated
-    crosswalk and the graded correlate matrix — the counts on this page are the
-    data's counts. Pick one to run it in the browser; results stay yours.</p>
+    <p class="battery-lede">Every instrument is graded against the brain: each row of the correlate
+    matrix says whether it <strong>assesses</strong>, <strong>inhibits</strong> or <strong>stimulates</strong> a region —
+    and how. Search it, filter it, then run one in the browser. Results stay yours.</p>
+
+    <div class="cat-controls" role="search">
+      <input id="q" type="search" placeholder="Search instruments, measures, regions…" autocomplete="off" spellcheck="false" aria-label="Search instruments">
+      <div class="seg" id="roleFilter" role="group" aria-label="Role">
+        <button type="button" data-role="" class="active">All</button>
+        <button type="button" data-role="assessor">Assesses</button>
+        <button type="button" data-role="inhibitor">Inhibits</button>
+        <button type="button" data-role="stimulator">Stimulates</button>
+      </div>
+      <select id="sortBy" aria-label="Sort">
+        <option value="group">Group</option>
+        <option value="name">Name</option>
+        <option value="pairs">Most graded pairs</option>
+      </select>
+      <span class="cat-count" id="shown"></span>
+    </div>
+
     <ol class="test-index" id="test-index"></ol>
+    <p class="empty" id="empty" hidden>Nothing matches that filter — clear the search to see all instruments.</p>
+
     <details class="named-only" id="named-only" hidden>
       <summary>Named in the matrix, not yet hosted <span id="named-count"></span></summary>
       <ul id="named-list"></ul>
@@ -85,25 +144,25 @@
 /* THE DATA OF RECORD, never hand-typed:
    - hosted-instruments.json — the generated instrument→battery-module crosswalk
    - correlates.json — the graded matrix (pairs + per-region instrument rows)
-   - /assets/battery/tests/<slug>.js — each module's own metadata
-   Anything the JSONs don't say, the page doesn't claim. */
+   - regions.json — region display names (for the region chips)
+   - /assets/battery/tests/<slug>.js — each module's own metadata */
 const crosswalkDoc = await (await fetch("/assets/brain/data/hosted-instruments.json")).json();
-const HOSTED = crosswalkDoc.hosted;                     // matrix instrument id → battery slug
-const matrix = await (await fetch("/assets/brain/data/correlates.json")).json();
+const HOSTED = crosswalkDoc.hosted;
+// the small index the catalogue actually needs (1 KB, not the 772 KB matrix)
+const INDEX = await (await fetch("/assets/brain/data/instruments-index.json")).json();
+const regionsDoc = await (await fetch("/assets/brain/data/regions.json")).json();
+const REGION_NAME = {};
+for (const r of regionsDoc.regions) REGION_NAME[r.id] = r.name;
 
-/* invert the matrix: slug → { regions:Set, roles:Set, pairCount } via every
-   crosswalk key that resolves to it */
+/* slug → { regions:Map<rid,pairs>, roles:Set, pairs } from the small index */
 const bySlug = new Map();
-for (const [regionId, rows] of Object.entries(matrix.parts)) {
-  for (const row of rows) {
-    const slug = HOSTED[row.instrument];
-    if (!slug) continue;
-    let agg = bySlug.get(slug);
-    if (!agg) bySlug.set(slug, agg = { regions: new Set(), roles: new Set(), pairs: 0 });
-    agg.pairs += 1;
-    agg.regions.add(regionId);
-    agg.roles.add(row.role);
-  }
+for (const [slug, a] of Object.entries(INDEX.instruments || {})) {
+  bySlug.set(slug, {
+    roles: new Set(a.roles || []),
+    regions: new Map(a.top.map(([rid, n]) => [rid, n])),
+    regionCount: a.regions,
+    pairs: a.pairs,
+  });
 }
 const ROLE_LABEL = { assessor: "assesses", inhibitor: "inhibits", stimulator: "stimulates" };
 
@@ -113,65 +172,151 @@ const importMeta = async (slug) => {
 };
 
 const list = document.getElementById("test-index");
-const frag = document.createDocumentFragment();
+const shown = document.getElementById("shown");
+const empty = document.getElementById("empty");
 const slugs = [...new Set(Object.values(HOSTED))].sort((a, b) => a.localeCompare(b));
-const metas = await Promise.all(slugs.map(importMeta));
 
-const rows = slugs.map((slug, i) => ({ slug, meta: metas[i], agg: bySlug.get(slug) }))
-  .sort((a, b) => (a.meta?.group ?? "").localeCompare(b.meta?.group ?? "") || (a.meta?.name ?? a.slug).localeCompare(b.meta?.name ?? b.slug));
+// PHASE 1 — the list is up before a single module is imported. The crosswalk
+// and the matrix already say which instrument engages which region, with which
+// role; the module metadata (name, minutes, measures) arrives behind it and
+// patches the rows in place. Nobody waits on 51 dynamic imports to read a list.
+const rows = slugs.map((slug) => {
+  const agg = bySlug.get(slug);
+  const topRegions = agg ? [...agg.regions.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
+  return {
+    slug, meta: null, agg, topRegions,
+    name: slug, group: "Instruments", measures: "", minutes: null, mode: null,
+    haystack: [slug, ...topRegions.map(([rid]) => REGION_NAME[rid] || rid)].join(" ").toLowerCase(),
+  };
+});
 
-let group = null;
-for (const { slug, meta, agg } of rows) {
-  if ((meta?.group ?? "Instruments") !== group) {
-    group = meta?.group ?? "Instruments";
+function patchMeta(slug, meta) {
+  const row = rows.find((r) => r.slug === slug);
+  if (!row || !meta) return;
+  row.meta = meta;
+  row.name = meta.name || slug;
+  row.group = meta.group || "Instruments";
+  row.measures = meta.measures || "";
+  row.minutes = meta.minutes ?? null;
+  row.mode = meta.mode ?? null;
+  row.haystack = [row.name, row.measures, row.group,
+    ...row.topRegions.map(([rid]) => REGION_NAME[rid] || rid)].join(" ").toLowerCase();
+  scheduleRender();
+}
+
+let renderQueued = 0;
+function scheduleRender() {
+  if (renderQueued) return;
+  renderQueued = requestAnimationFrame(() => { renderQueued = 0; render(); });
+}
+
+let role = "", query = "", sortBy = "group";
+
+function sortRows(a, b) {
+  if (sortBy === "name") return a.name.localeCompare(b.name);
+  if (sortBy === "pairs") return (b.agg ? b.agg.pairs : 0) - (a.agg ? a.agg.pairs : 0);
+  return a.group.localeCompare(b.group) || a.name.localeCompare(b.name);
+}
+
+function roleChips(agg) {
+  if (!agg) return "";
+  return ["assessor", "inhibitor", "stimulator"]
+    .filter((r) => agg.roles.has(r))
+    .map((r) => `<span class="chip ${r}">${ROLE_LABEL[r]}</span>`).join("");
+}
+
+function render() {
+  const visible = rows
+    .filter((r) => (!role || (r.agg && r.agg.roles.has(role))) && (!query || r.haystack.includes(query)))
+    .sort(sortRows);
+
+  const frag = document.createDocumentFragment();
+  let group = null;
+  for (const r of visible) {
+    if (sortBy === "group" && r.group !== group) {
+      group = r.group;
+      const li = document.createElement("li");
+      li.className = "group-row";
+      li.setAttribute("role", "presentation");
+      li.textContent = group;
+      frag.append(li);
+    }
     const li = document.createElement("li");
-    li.className = "group-row";
-    li.setAttribute("role", "presentation");
-    li.textContent = group;
+    li.className = "test-row";
+
+    const main = document.createElement("div");
+    main.className = "test-main";
+    main.innerHTML =
+      `<a class="test-name" href="/instruments/${r.slug}/">${r.name}</a>` +
+      `<span class="test-measures">${r.measures}</span>` +
+      `<span class="cat-chips">${roleChips(r.agg)}` +
+      (r.agg ? `<span class="chip region">${r.agg.regionCount} regions \u00b7 ${r.agg.pairs} graded pairs</span>` : "") +
+      `</span>`;
+
+    const side = document.createElement("div");
+    side.className = "test-side";
+    side.innerHTML =
+      `<span class="mono" style="font-size:11.5px;opacity:.7">${r.minutes ? "≈ " + r.minutes + " min" : ""}${r.mode === "scale" ? " · self-report" : r.mode ? " · performance" : ""}</span>` +
+      `<a class="run" href="/instruments/run/#${r.slug}" aria-label="Run ${r.name}">Run ↗</a>`;
+
+    li.append(main, side);
     frag.append(li);
   }
-  const li = document.createElement("li");
-  const a = document.createElement("a");
-  a.className = "test-card";
-  a.href = `/battery/#${slug}`;
-  const name = document.createElement("span");
-  name.className = "test-name";
-  name.textContent = meta ? meta.name : slug;
-  const measures = document.createElement("span");
-  measures.className = "test-measures";
-  measures.textContent = meta ? meta.measures : "";
-  const matrixLine = document.createElement("span");
-  matrixLine.className = "test-matrix";
-  if (agg) {
-    const roles = [...agg.roles].map((r) => ROLE_LABEL[r] ?? r).join(", ");
-    matrixLine.innerHTML = `<span class="role">${agg.pairs}</span> graded pairs across <span class="role">${agg.regions.size}</span> regions — ${roles}`;
-  }
-  const metaLine = document.createElement("span");
-  metaLine.className = "test-meta mono";
-  metaLine.textContent = meta ? `≈ ${meta.minutes} min · ${meta.mode === "scale" ? "self-report" : "performance"}` : "";
-  a.append(name, measures, matrixLine, metaLine);
-  li.append(a);
-  frag.append(li);
+  list.replaceChildren(frag);
+  empty.hidden = visible.length > 0;
+  shown.textContent = `${visible.length} of ${rows.length}`;
 }
-list.replaceChildren(frag);
+
+document.getElementById("q").addEventListener("input", (e) => {
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
+document.getElementById("roleFilter").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-role]");
+  if (!btn) return;
+  role = btn.dataset.role;
+  document.querySelectorAll("#roleFilter button").forEach((b) => b.classList.toggle("active", b === btn));
+  render();
+});
+document.getElementById("sortBy").addEventListener("change", (e) => {
+  sortBy = e.target.value;
+  render();
+});
+globalThis.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== document.getElementById("q")) {
+    e.preventDefault();
+    document.getElementById("q").focus();
+  }
+});
 
 /* the count is the data's count — rendered, never typed */
 document.getElementById("inst-count").innerHTML =
-  `<strong>${slugs.length}</strong> hosted instruments · ` +
-  `<strong>${matrix.pairs.toLocaleString("en-US")}</strong> graded instrument–region pairs across ` +
-  `<strong>${Object.keys(matrix.parts).length}</strong> regions`;
+  `<strong>${rows.length}</strong> hosted instruments · ` +
+  `<strong>${Number(INDEX.pairs).toLocaleString("en-US")}</strong> graded instrument–region pairs across ` +
+  `<strong>${INDEX.regionCount}</strong> regions`;
 
 /* the honest pendings: matrix instrument ids with no hosted module */
-const named = Object.keys(matrix.parts).length
-  ? [...new Set(Object.values(matrix.parts).flat().map((r) => r.instrument))].filter((id) => !HOSTED[id]).sort()
-  : [];
+const named = (INDEX.unhosted || []).slice().sort();
 if (named.length) {
-  const det = document.getElementById("named-only");
-  det.hidden = false;
+  document.getElementById("named-only").hidden = false;
   document.getElementById("named-count").textContent = `· ${named.length}`;
   document.getElementById("named-list").replaceChildren(
     ...named.map((id) => { const li = document.createElement("li"); li.textContent = id; return li; }));
 }
+
+render();
+
+// PHASE 2 — metadata streams in, six at a time, and each arrival re-renders
+(async () => {
+  let i = 0;
+  const workers = Array.from({ length: 6 }, async () => {
+    while (i < slugs.length) {
+      const slug = slugs[i++];
+      patchMeta(slug, await importMeta(slug));
+    }
+  });
+  await Promise.all(workers);
+})();
 </script>
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 </body>

@@ -127,7 +127,7 @@ def region_page(reg, m, folder, pages_sorted):
         for c in corr:
             inst = c.get("instrument", "")
             mod = hosted.get(inst)
-            inst_cell = f'<a href="/battery/#{mod}" title="run the hosted instrument">{esc(inst)} ↗</a>' if mod else esc(inst)
+            inst_cell = f'<a href="/instruments/run/#{mod}" title="run the hosted instrument">{esc(inst)} ↗</a>' if mod else esc(inst)
             page.append(f'<tr><td>{inst_cell}</td><td>{esc(c.get("role",""))}</td><td>{esc(c.get("tier",""))}</td>'
                         f'<td>{esc(c.get("credibility",""))}</td><td>{esc(c.get("via",""))}</td><td>{esc((c.get("observedEffect") or "")[:110])}</td></tr>')
         page.append('</table>')

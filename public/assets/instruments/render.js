@@ -51,7 +51,7 @@ if (d) {
   if (d.brief) document.getElementById("inst-how").textContent = d.brief;
   const run = document.getElementById("inst-run");
   run.style.display = "";
-  run.href = `/battery/#${moduleKey}`;
+  run.href = `/instruments/run/#${moduleKey}`;
 }
 
 // neural correlates: every graded region, its roles, its evidence in plain words
@@ -68,21 +68,34 @@ const regionsSorted = [...byRegion.entries()].sort((a, b) => b[1].length - a[1].
 for (const [rid, rows] of regionsSorted) {
   const card = document.createElement("article");
   card.className = "inst-region";
+  // the region is a CHIP with a door, not a bare h3
   const h3 = document.createElement("h3");
-  h3.textContent = regionNames[rid] || rid;
+  const chip = document.createElement("a");
+  chip.className = "region-chip";
+  chip.href = `/regions/${encodeURIComponent(rid)}/`;
+  chip.textContent = `${regionNames[rid] || rid} ↗`;
+  h3.appendChild(chip);
   card.appendChild(h3);
   const roles = [...new Set(rows.map((r) => r.role))];
   const rolesLine = document.createElement("p");
   rolesLine.className = "inst-roles";
-  rolesLine.innerHTML = rows.map((r) =>
-    `<span class="role role-${r.role}">${roleWord(r.role)} · ${r.via}</span>`
-  ).join(" ");
+  // one chip per graded role: WHO this instrument is to this region, and how
+  const seenRoles = new Set();
+  rolesLine.innerHTML = rows
+    .filter((r) => { const k = r.role + "·" + r.via; if (seenRoles.has(k)) return false; seenRoles.add(k); return true; })
+    .map((r) => `<span class="role-chip ${r.role}"><b>${roleWord(r.role)}</b> · ${r.via}</span>`)
+    .join("");
   card.appendChild(rolesLine);
-  for (const r of rows.slice(0, 3)) {
+  const fxSeen = new Set();
+  for (const r of rows) {
+    const text = (r.observedEffect || "").trim();
+    if (!text || fxSeen.has(text)) continue;
+    fxSeen.add(text);
     const fx = document.createElement("p");
     fx.className = "inst-fx";
-    fx.textContent = r.observedEffect;
+    fx.textContent = text;
     card.appendChild(fx);
+    if (fxSeen.size >= 3) break;
   }
   // the assess / inhibit / stimulate deep links — into the brain viewer, centered on this region
   const links = document.createElement("p");

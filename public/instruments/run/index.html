@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "nanonetes-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Instruments — Nanonetes</title>
+<meta name="description" content="Browser psychometrics: classic laboratory tasks and self-report scales, timed in milliseconds. Nomenclature follows Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed.).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101014'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%23F5F5F1' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ECECE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/brand/style.css?v=@@V@@">
+<link rel="stylesheet" href="/assets/battery/battery.css?v=@@V@@">
+</head>
+<body>
+<script>
+  /* embed mode: this page is mounted inside a practitioner site (B7 item 21) —
+     the parent page provides the context, so our site chrome steps aside
+     (battery.css .embed — same mechanism as the brain's ?embed=1) */
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.documentElement.classList.add("embed");
+    document.body.classList.add("embed");
+  }
+</script>
+
+<header class="site-head">
+  <a class="wordmark" href="/">nanonetes</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+  <div class="auth-slot" id="auth-slot"></div>
+</header>
+
+<main id="app">
+
+  <section class="battery-hero" id="choose" aria-labelledby="choose-title">
+    <h1 id="choose-title">The instruments</h1>
+    <p class="battery-lede">Classic laboratory paradigms and validated self-report
+    scales, implemented in the browser. Every task states the brain regions it
+    engages; every result is yours alone — computed locally, exportable as CSV,
+    remembered only in this browser.</p>
+    <p class="battery-note">Region nomenclature follows
+    <strong>Mai, Majtanik &amp; Paxinos, <cite>Atlas of the Human Brain</cite>, 4th ed. (2016)</strong>.
+    Functional descriptions summarise established systems neuroscience, and are
+    educational context — not diagnostic claims.</p>
+    <ol class="test-index" id="test-index"></ol>
+  </section>
+
+  <section class="battery-exp" id="experiences" aria-labelledby="exp-title">
+    <h2 id="exp-title">Digital experiences</h2>
+    <p class="exp-lede">Beyond measurement: experiences that act on the brain.
+    Each one states the regions it touches, the mechanism, and the instrument
+    that reads its effect. An experience without its measurement pair is
+    named here, not shipped.</p>
+    <ol class="test-index" id="exp-index"></ol>
+  </section>
+
+  <section class="battery-brief" id="brief" hidden aria-labelledby="brief-title">
+    <nav class="crumb" aria-label="Back"><a href="/instruments/">← All instruments</a></nav>
+    <h2 id="brief-title"></h2>
+    <dl class="brief-facts" id="brief-facts"></dl>
+    <div class="brief-body" id="brief-body"></div>
+    <p class="brief-regions-label">Cortical and subcortical engagement</p>
+    <ul class="region-chips" id="brief-regions"></ul>
+    <div class="brief-actions">
+      <button class="btn solid" id="begin-btn" type="button">Begin</button>
+      <a class="btn ghost" href="/instruments/">Choose another</a>
+    </div>
+  </section>
+
+  <section class="battery-run" id="run" hidden aria-label="Task in progress">
+    <div class="run-head">
+      <span class="run-name" id="run-name"></span>
+      <span class="run-progress mono" id="run-progress"></span>
+    </div>
+    <div class="run-stage" id="stage" aria-live="off"></div>
+    <div class="run-foot mono" id="run-foot"></div>
+  </section>
+
+  <section class="battery-results" id="results" hidden aria-labelledby="results-title">
+    <nav class="crumb" aria-label="Back"><a href="/instruments/">← All instruments</a></nav>
+    <h2 id="results-title">Result</h2>
+    <dl class="result-metrics" id="result-metrics"></dl>
+    <p class="result-note" id="result-note"></p>
+    <details class="result-data">
+      <summary>Trial-by-trial data</summary>
+      <div class="table-scroll"><table class="battery-table" id="trial-table"></table></div>
+    </details>
+    <div class="result-actions">
+      <span class="result-sync mono" id="result-sync" role="status"></span>
+      <button class="btn ghost" id="csv-btn" type="button">Download CSV</button>
+      <button class="btn ghost" id="again-btn2" type="button">Run again</button>
+      <a class="btn solid" href="/instruments/">Choose another instrument</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>nanonetes — neurotechnology · psychological technology</span>
+  <span>© 2026 · results stay in this browser unless you sign in to keep them</span>
+</footer>
+
+<dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+  <h2 class="auth-title" id="auth-title">Sign in to nanonetes</h2>
+  <p class="auth-sub">One account for the instruments and the brain.</p>
+  <button class="auth-google" type="button" id="auth-google">Continue with Google</button>
+  <p class="auth-or" aria-hidden="true">or with email</p>
+  <form class="auth-email-form" id="auth-email-form" novalidate>
+    <label class="auth-field-label" for="auth-email">Email</label>
+    <input class="auth-field" type="email" id="auth-email" name="email" autocomplete="email" required>
+    <label class="auth-field-label" for="auth-password">Password</label>
+    <input class="auth-field" type="password" id="auth-password" name="password" autocomplete="current-password" minlength="8" required>
+    <output class="auth-error" id="auth-error" role="alert" for="auth-email-form"></output>
+    <button class="auth-submit" type="submit" id="auth-submit">Sign in</button>
+    <button class="auth-altmode" type="button" id="auth-altmode">Create an account instead</button>
+    <button class="auth-forgot" type="button" id="auth-forgot">Forgot password?</button>
+  </form>
+  <button class="auth-close" type="button" id="auth-close" aria-label="Close sign-in">Close</button>
+</dialog>
+
+<script src="/assets/brand/nav.js?v=@@V@@"></script>
+<script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
+<script src="/assets/brand/nn-results.js?v=@@V@@"></script>
+<script type="module" src="/assets/battery/engine.js?v=@@V@@"></script>
+<script type="module" src="/assets/battery/experiences.js?v=@@V@@"></script>
+<script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
+</body>
+</html>

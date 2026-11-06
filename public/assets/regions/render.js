@@ -135,7 +135,7 @@ for (const [inst, irows] of [...story.entries()].sort((a, b) => b[1].length - a[
   run.className = "region-runlink";
   if (mod) {
     const rl = document.createElement("a");
-    rl.href = `/battery/#${mod}`;
+    rl.href = `/instruments/run/#${mod}`;
     rl.className = "role-link";
     rl.textContent = `Run ${inst} in your browser`;
     run.appendChild(rl);

@@ -450,3 +450,19 @@ html.embed body { padding: 0; }
 .exp-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
 .exp-links a:hover { text-decoration-color: var(--ink); }
 .exp-links a.exp-unhosted { color: var(--soft); text-decoration-style: dashed; cursor: default; }
+
+/* ---------- instrument pages: region + role chips ---------- */
+.region-chip {
+  display: inline-block; font-size: 19px; color: inherit; text-decoration: none;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ink, #1D1D1B) 30%, transparent);
+}
+.region-chip:hover { border-bottom-color: currentColor; }
+.role-chip {
+  display: inline-block; font: 10.5px/1 "Spline Sans Mono", ui-monospace, monospace;
+  letter-spacing: .05em; text-transform: uppercase; padding: 5px 9px; margin: 0 5px 4px 0;
+  border-radius: 20px; border: 1px solid currentColor; opacity: .9;
+}
+.role-chip b { font-weight: 600; }
+.role-chip.assessor { color: #2D5DA8; }
+.role-chip.inhibitor { color: #C6392E; }
+.role-chip.stimulator { color: #237A46; }

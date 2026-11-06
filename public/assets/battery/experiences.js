@@ -43,7 +43,7 @@ if (list) {
       e.measurementPair.forEach((m, i) => {
         if (i) reads.append(" · ");
         const a = document.createElement("a");
-        if (m.hosted) a.href = `/battery/#${m.hosted}`;
+        if (m.hosted) a.href = `/instruments/run/#${m.hosted}`;
         else a.classList.add("exp-unhosted");
         a.textContent = m.instrument;
         reads.append(a);
