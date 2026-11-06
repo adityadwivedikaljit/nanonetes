@@ -101,6 +101,13 @@
     <button id="showAll" type="button" style="width:100%;text-align:left;padding:6px 10px;">Full brain</button>
   </div>
   <div class="ctl">
+    <label>Scene</label>
+    <div class="seg" id="sceneMode">
+      <button type="button" data-scene="3d" class="active">3D</button>
+      <button type="button" data-scene="slices">Slices</button>
+    </div>
+  </div>
+  <div class="ctl">
     <label>Orientation</label>
     <div class="seg wrap" id="views">
       <button data-view="hero" class="active" title="Hero angle">Hero</button>
@@ -112,7 +119,7 @@
     </div>
   </div>
   <div class="ctl">
-    <label>View</label>
+    <label>Camera</label>
     <button id="resetCam" class="toggle" title="Reset camera">⌂ Reset</button>
   </div>
 </aside>

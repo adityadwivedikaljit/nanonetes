@@ -1,0 +1,779 @@
+{
+"generated": "gen-volume-parcel-colors.py",
+"palette": {
+"frontal": "#6f9fc9",
+"parietal": "#c9b96f",
+"temporal": "#c98a6f",
+"occipital": "#9a7fc9",
+"limbic": "#7fc9a6",
+"insula": "#d97fa6",
+"cerebellum": "#c9a06a",
+"brainstem": "#a8b8a0"
+},
+"labels": {
+"1": {
+"hex": "#E4DCCC",
+"lobe": "white"
+},
+"2": {
+"hex": "#E4DCCC",
+"lobe": "white"
+},
+"3": {
+"hex": "#C9A06A",
+"lobe": "cerebellum"
+},
+"4": {
+"hex": "#C9A06A",
+"lobe": "cerebellum"
+},
+"5": {
+"hex": "#A8B8A0",
+"lobe": "brainstem"
+},
+"6": {
+"hex": "#9FB6D4",
+"lobe": "ventricle"
+},
+"7": {
+"hex": "#9FB6D4",
+"lobe": "ventricle"
+},
+"8": {
+"hex": "#85a8d7",
+"lobe": "frontal"
+},
+"9": {
+"hex": "#D9CFC2",
+"lobe": "white"
+},
+"10": {
+"hex": "#D9CFC2",
+"lobe": "white"
+},
+"11": {
+"hex": "#8dd3b7",
+"lobe": "limbic"
+},
+"12": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"13": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"14": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"15": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"16": {
+"hex": "#d6a382",
+"lobe": "temporal"
+},
+"17": {
+"hex": "#d97fa6",
+"lobe": "insula"
+},
+"18": {
+"hex": "#5e98bb",
+"lobe": "frontal"
+},
+"19": {
+"hex": "#8bd1b4",
+"lobe": "limbic"
+},
+"20": {
+"hex": "#d578a3",
+"lobe": "insula"
+},
+"21": {
+"hex": "#C99AA8",
+"lobe": "subcortical"
+},
+"22": {
+"hex": "#74a1cc",
+"lobe": "frontal"
+},
+"23": {
+"hex": "#C99AA8",
+"lobe": "subcortical"
+},
+"24": {
+"hex": "#7fa6d4",
+"lobe": "frontal"
+},
+"25": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"26": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"27": {
+"hex": "#cf9678",
+"lobe": "temporal"
+},
+"28": {
+"hex": "#c27d66",
+"lobe": "temporal"
+},
+"29": {
+"hex": "#d7d084",
+"lobe": "parietal"
+},
+"30": {
+"hex": "#ca8d71",
+"lobe": "temporal"
+},
+"31": {
+"hex": "#9ca894",
+"lobe": "brainstem"
+},
+"32": {
+"hex": "#b1c4ab",
+"lobe": "brainstem"
+},
+"33": {
+"hex": "#c5836a",
+"lobe": "temporal"
+},
+"34": {
+"hex": "#b76a59",
+"lobe": "temporal"
+},
+"35": {
+"hex": "#cdc175",
+"lobe": "parietal"
+},
+"36": {
+"hex": "#c0aa63",
+"lobe": "parietal"
+},
+"37": {
+"hex": "#e393af",
+"lobe": "insula"
+},
+"38": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"39": {
+"hex": "#bb705d",
+"lobe": "temporal"
+},
+"40": {
+"hex": "#d0c67a",
+"lobe": "parietal"
+},
+"41": {
+"hex": "#9078c3",
+"lobe": "occipital"
+},
+"42": {
+"hex": "#d8d286",
+"lobe": "parietal"
+},
+"43": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"44": {
+"hex": "#bea761",
+"lobe": "parietal"
+},
+"45": {
+"hex": "#7ea5d3",
+"lobe": "frontal"
+},
+"46": {
+"hex": "#967cc6",
+"lobe": "occipital"
+},
+"47": {
+"hex": "#5b97b9",
+"lobe": "frontal"
+},
+"48": {
+"hex": "#a487cf",
+"lobe": "occipital"
+},
+"49": {
+"hex": "#75c199",
+"lobe": "limbic"
+},
+"50": {
+"hex": "#d6cf83",
+"lobe": "parietal"
+},
+"51": {
+"hex": "#a9b9a1",
+"lobe": "brainstem"
+},
+"52": {
+"hex": "#5e98bc",
+"lobe": "frontal"
+},
+"53": {
+"hex": "#d19b7b",
+"lobe": "temporal"
+},
+"54": {
+"hex": "#699dc5",
+"lobe": "frontal"
+},
+"55": {
+"hex": "#88a9d9",
+"lobe": "frontal"
+},
+"56": {
+"hex": "#cd9174",
+"lobe": "temporal"
+},
+"57": {
+"hex": "#bfa962",
+"lobe": "parietal"
+},
+"58": {
+"hex": "#d4cc80",
+"lobe": "parietal"
+},
+"59": {
+"hex": "#6d9ec8",
+"lobe": "frontal"
+},
+"60": {
+"hex": "#816cb9",
+"lobe": "occipital"
+},
+"61": {
+"hex": "#79a3d0",
+"lobe": "frontal"
+},
+"62": {
+"hex": "#8f77c2",
+"lobe": "occipital"
+},
+"63": {
+"hex": "#d7a685",
+"lobe": "temporal"
+},
+"64": {
+"hex": "#cb8e72",
+"lobe": "temporal"
+},
+"65": {
+"hex": "#6099bd",
+"lobe": "frontal"
+},
+"66": {
+"hex": "#7da5d2",
+"lobe": "frontal"
+},
+"67": {
+"hex": "#6b9dc6",
+"lobe": "frontal"
+},
+"68": {
+"hex": "#5a97b8",
+"lobe": "frontal"
+},
+"69": {
+"hex": "#a386ce",
+"lobe": "occipital"
+},
+"70": {
+"hex": "#649bc1",
+"lobe": "frontal"
+},
+"71": {
+"hex": "#b191d6",
+"lobe": "occipital"
+},
+"72": {
+"hex": "#9a7fc9",
+"lobe": "occipital"
+},
+"73": {
+"hex": "#5e98bb",
+"lobe": "frontal"
+},
+"74": {
+"hex": "#d1c67a",
+"lobe": "parietal"
+},
+"75": {
+"hex": "#78c49d",
+"lobe": "limbic"
+},
+"76": {
+"hex": "#86a9d8",
+"lobe": "frontal"
+},
+"77": {
+"hex": "#ccbe73",
+"lobe": "parietal"
+},
+"78": {
+"hex": "#72be95",
+"lobe": "limbic"
+},
+"79": {
+"hex": "#ad8fd4",
+"lobe": "occipital"
+},
+"80": {
+"hex": "#9FB6D4",
+"lobe": "ventricle"
+},
+"81": {
+"hex": "#cb699e",
+"lobe": "insula"
+},
+"82": {
+"hex": "#C99AA8",
+"lobe": "subcortical"
+},
+"83": {
+"hex": "#669bc2",
+"lobe": "frontal"
+},
+"84": {
+"hex": "#84a7d6",
+"lobe": "frontal"
+},
+"85": {
+"hex": "#a9b9a1",
+"lobe": "brainstem"
+},
+"86": {
+"hex": "#6fbc91",
+"lobe": "limbic"
+},
+"87": {
+"hex": "#aa8cd2",
+"lobe": "occipital"
+},
+"88": {
+"hex": "#c5836a",
+"lobe": "temporal"
+},
+"89": {
+"hex": "#5996b7",
+"lobe": "frontal"
+},
+"90": {
+"hex": "#cda870",
+"lobe": "cerebellum"
+},
+"91": {
+"hex": "#9fac97",
+"lobe": "brainstem"
+},
+"92": {
+"hex": "#9FB6D4",
+"lobe": "ventricle"
+},
+"93": {
+"hex": "#C99AA8",
+"lobe": "subcortical"
+},
+"94": {
+"hex": "#826dba",
+"lobe": "occipital"
+},
+"95": {
+"hex": "#d0c579",
+"lobe": "parietal"
+},
+"96": {
+"hex": "#a2b09a",
+"lobe": "brainstem"
+},
+"97": {
+"hex": "#95d8bf",
+"lobe": "limbic"
+},
+"98": {
+"hex": "#cbbd72",
+"lobe": "parietal"
+},
+"99": {
+"hex": "#8771bd",
+"lobe": "occipital"
+},
+"100": {
+"hex": "#d39e7e",
+"lobe": "temporal"
+},
+"101": {
+"hex": "#957bc6",
+"lobe": "occipital"
+},
+"102": {
+"hex": "#b86c5a",
+"lobe": "temporal"
+},
+"103": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"104": {
+"hex": "#8c75c1",
+"lobe": "occipital"
+},
+"105": {
+"hex": "#9FB6D4",
+"lobe": "ventricle"
+},
+"106": {
+"hex": "#709fc9",
+"lobe": "frontal"
+},
+"107": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"108": {
+"hex": "#8bd1b4",
+"lobe": "limbic"
+},
+"109": {
+"hex": "#79c49e",
+"lobe": "limbic"
+},
+"110": {
+"hex": "#97d9c1",
+"lobe": "limbic"
+},
+"111": {
+"hex": "#74a1cc",
+"lobe": "frontal"
+},
+"112": {
+"hex": "#bf7862",
+"lobe": "temporal"
+},
+"113": {
+"hex": "#b3c7ad",
+"lobe": "brainstem"
+},
+"114": {
+"hex": "#c7876d",
+"lobe": "temporal"
+},
+"115": {
+"hex": "#6cb98d",
+"lobe": "limbic"
+},
+"116": {
+"hex": "#aec0a7",
+"lobe": "brainstem"
+},
+"117": {
+"hex": "#669cc2",
+"lobe": "frontal"
+},
+"118": {
+"hex": "#b394d7",
+"lobe": "occipital"
+},
+"119": {
+"hex": "#cb8d71",
+"lobe": "temporal"
+},
+"120": {
+"hex": "#6099bd",
+"lobe": "frontal"
+},
+"121": {
+"hex": "#7da5d2",
+"lobe": "frontal"
+},
+"122": {
+"hex": "#c6b36a",
+"lobe": "parietal"
+},
+"123": {
+"hex": "#6ab78a",
+"lobe": "limbic"
+},
+"124": {
+"hex": "#76a2ce",
+"lobe": "frontal"
+},
+"125": {
+"hex": "#74c098",
+"lobe": "limbic"
+},
+"126": {
+"hex": "#b091d5",
+"lobe": "occipital"
+},
+"127": {
+"hex": "#6f9fc9",
+"lobe": "frontal"
+},
+"128": {
+"hex": "#bba15d",
+"lobe": "parietal"
+},
+"129": {
+"hex": "#8ad1b3",
+"lobe": "limbic"
+},
+"130": {
+"hex": "#689cc4",
+"lobe": "frontal"
+},
+"131": {
+"hex": "#e599b1",
+"lobe": "insula"
+},
+"132": {
+"hex": "#cc8f73",
+"lobe": "temporal"
+},
+"133": {
+"hex": "#619abe",
+"lobe": "frontal"
+},
+"134": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"135": {
+"hex": "#a6b59e",
+"lobe": "brainstem"
+},
+"136": {
+"hex": "#7f6bb8",
+"lobe": "occipital"
+},
+"137": {
+"hex": "#77a2cf",
+"lobe": "frontal"
+},
+"138": {
+"hex": "#75c19a",
+"lobe": "limbic"
+},
+"139": {
+"hex": "#d6cf83",
+"lobe": "parietal"
+},
+"140": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"141": {
+"hex": "#bc735f",
+"lobe": "temporal"
+},
+"142": {
+"hex": "#d29b7c",
+"lobe": "temporal"
+},
+"143": {
+"hex": "#699dc5",
+"lobe": "frontal"
+},
+"144": {
+"hex": "#b9cdb3",
+"lobe": "brainstem"
+},
+"145": {
+"hex": "#cd9175",
+"lobe": "temporal"
+},
+"146": {
+"hex": "#8a73bf",
+"lobe": "occipital"
+},
+"147": {
+"hex": "#d4a180",
+"lobe": "temporal"
+},
+"148": {
+"hex": "#c8886e",
+"lobe": "temporal"
+},
+"149": {
+"hex": "#ba6f5c",
+"lobe": "temporal"
+},
+"150": {
+"hex": "#afc1a8",
+"lobe": "brainstem"
+},
+"151": {
+"hex": "#77c39c",
+"lobe": "limbic"
+},
+"152": {
+"hex": "#B9A8C9",
+"lobe": "subcortical"
+},
+"153": {
+"hex": "#cb8e72",
+"lobe": "temporal"
+},
+"154": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"155": {
+"hex": "#b2c5ab",
+"lobe": "brainstem"
+},
+"156": {
+"hex": "#B9A8C9",
+"lobe": "subcortical"
+},
+"157": {
+"hex": "#C98A8A",
+"lobe": "subcortical"
+},
+"158": {
+"hex": "#86ceaf",
+"lobe": "limbic"
+},
+"159": {
+"hex": "#649bc1",
+"lobe": "frontal"
+},
+"160": {
+"hex": "#b192d6",
+"lobe": "occipital"
+},
+"161": {
+"hex": "#a8b8a0",
+"lobe": "brainstem"
+},
+"162": {
+"hex": "#836ebb",
+"lobe": "occipital"
+},
+"163": {
+"hex": "#d1997b",
+"lobe": "temporal"
+},
+"164": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"165": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"166": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"167": {
+"hex": "#bf7762",
+"lobe": "temporal"
+},
+"168": {
+"hex": "#ae8fd4",
+"lobe": "occipital"
+},
+"169": {
+"hex": "#c7876d",
+"lobe": "temporal"
+},
+"170": {
+"hex": "#806cb9",
+"lobe": "occipital"
+},
+"171": {
+"hex": "#8FAFDA",
+"lobe": "ventricle"
+},
+"172": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"173": {
+"hex": "#84a8d6",
+"lobe": "frontal"
+},
+"174": {
+"hex": "#ca8c71",
+"lobe": "temporal"
+},
+"175": {
+"hex": "#70bc92",
+"lobe": "limbic"
+},
+"176": {
+"hex": "#d2c87c",
+"lobe": "parietal"
+},
+"177": {
+"hex": "#6a9dc5",
+"lobe": "frontal"
+},
+"178": {
+"hex": "#97a18f",
+"lobe": "brainstem"
+},
+"179": {
+"hex": "#cd9275",
+"lobe": "temporal"
+},
+"180": {
+"hex": "#8b74c0",
+"lobe": "occipital"
+},
+"181": {
+"hex": "#b4c8ae",
+"lobe": "brainstem"
+},
+"182": {
+"hex": "#c8b86e",
+"lobe": "parietal"
+},
+"183": {
+"hex": "#9aa592",
+"lobe": "brainstem"
+},
+"184": {
+"hex": "#d0987a",
+"lobe": "temporal"
+},
+"185": {
+"hex": "#c39662",
+"lobe": "cerebellum"
+},
+"186": {
+"hex": "#b595d8",
+"lobe": "occipital"
+},
+"187": {
+"hex": "#cbbd72",
+"lobe": "parietal"
+},
+"188": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"189": {
+"hex": "#B8B8B0",
+"lobe": "other"
+},
+"190": {
+"hex": "#E8E2D8",
+"lobe": "white"
+},
+"191": {
+"hex": "#B8B8B0",
+"lobe": "other"
+}
+}
+}

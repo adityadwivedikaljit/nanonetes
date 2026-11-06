@@ -238,3 +238,28 @@ html[data-theme="light"] #infoKnowledge { border-top-color: rgba(0,0,0,.12); }
 #infoKnowledge .inst-list .inst-role { display: block; font-size: .62rem; opacity: .6; letter-spacing: .04em; }
 #infoKnowledge .inst-list .inst-fx { opacity: .85; }
 #infoKnowledge .inst-list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 2D slice view (the parcellation map) ---------- */
+.slice-stage { position: fixed; inset: 0; z-index: 10; display: none; background: var(--bg); }
+.slice-stage.on { display: block; }
+.slice-canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.slice-tip {
+  position: absolute; left: 0; top: 0; pointer-events: none; z-index: 3;
+  display: flex; flex-direction: column; gap: 3px; padding: 7px 10px;
+  background: rgba(12, 14, 18, 0.94); border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 7px; white-space: nowrap; will-change: transform;
+}
+.slice-tip[hidden] { display: none; }
+.slice-tip .n { font-size: 12.5px; line-height: 1.2; color: #f1eeea; }
+.slice-tip .r { font: 10.5px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: #9aa3ad; }
+.slice-hud {
+  position: absolute; left: 50%; bottom: 18px; translate: -50% 0; z-index: 2;
+  display: flex; align-items: center; gap: 14px; padding: 7px 10px;
+  background: rgba(15, 18, 23, 0.86); border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px; backdrop-filter: blur(10px);
+}
+.slice-hud .seg { background: rgba(0, 0, 0, 0.35); }
+.slice-meta { font: 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+.slice-hint { font: 10.5px var(--mono); color: rgba(154, 163, 173, 0.7); }
+.slice-hud .seg { flex: 0 0 auto; }
+.slice-hud .seg button { flex: 0 0 auto; padding: 4px 10px; }
