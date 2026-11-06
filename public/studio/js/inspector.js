@@ -1056,13 +1056,13 @@
   // content, prose line-height). The draft carries the raw multi-line string;
   // the compose side's encode() writes the breaks verbatim into the bytes and
   // entity-encodes the specials — the esc/encode discipline, honored end to end.
-  function longtextInput(p, target, row) {
+  function longtextInput(p, target, row, c) {
     const ta = S.el("textarea", { class: "longtext", rows: "2", spellcheck: "false" });
     // ISSUE-28: a structured value (the feed's quotes are objects) renders as
     // JSON — never [object Object] — and the write parses back: a valid JSON
     // edit restores the structure, a plain-text edit lands as the string it
     // is. The composed page only ever reads the shape the citizen declares.
-    const raw = target[p.name];
+    const raw = effVal(p, target, c);
     ta.value = typeof raw === "string" ? raw : JSON.stringify(raw ?? "", null, 1);
     const grow = () => {
       ta.style.height = "auto";
@@ -1079,6 +1079,17 @@
     return ta;
   }
 
+  // the effective value: what the canvas actually renders — the draft when one
+  // is set, otherwise the citizen's own default. The panel shows the truth;
+  // an empty input over a defaulting canvas is a lie (the Contact Form's
+  // BUTTON TEXT read "" while the page said "Say hello").
+  function effVal(p, target, c) {
+    const v = target[p.name];
+    if (v !== undefined && v !== null) return v;
+    const def = c?.defaults?.[p.name];
+    return def !== undefined && def !== null ? def : "";
+  }
+
   function propInput(p, target, row, c, curVariant) {
     if (p.type === "color") return colorInput(p, target, row);
     if (p.type === "range") return rangeInput(p, target, row);
@@ -1092,7 +1103,7 @@
       const sel = S.el("select");
       for (const o of p.options ?? []) {
         const oEl = S.el("option", { value: o }, o);
-        if (String(target[p.name] ?? "") === o) oEl.setAttribute("selected", "");
+        if (String(effVal(p, target, c)) === o) oEl.setAttribute("selected", "");
         sel.append(oEl);
       }
       sel.addEventListener("change", () => { target[p.name] = sel.value; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
@@ -1110,17 +1121,17 @@
       });
       return inp;
     }
-    if (p.type === "longtext") return longtextInput(p, target, row);
+    if (p.type === "longtext") return longtextInput(p, target, row, c);
     // PKG-021: a url-typed prop is an url input — the browser's own url
     // semantics (validation, the accent focus) on a field that carries a link
     if (p.type === "url") {
       const inp = S.el("input", { type: "url", spellcheck: "false", placeholder: "https://…" });
-      inp.value = String(target[p.name] ?? "");
+      inp.value = String(effVal(p, target, c));
       inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
       return inp;
     }
     const inp = S.el("input", { type: "text" });
-    inp.value = String(target[p.name] ?? "");
+    inp.value = String(effVal(p, target, c));
     inp.addEventListener("input", () => { target[p.name] = inp.value; S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
     return inp;
   }
