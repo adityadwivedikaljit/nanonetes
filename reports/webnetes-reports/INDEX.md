@@ -29,6 +29,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-048 | The Image embed law — upload works with no server, no slug; data-URL embed, honest row label, note that outlives the pop | [FEATURE-048-image-embed.md](FEATURE-048-image-embed.md) | in this folder |
 | FEATURE-049 | The multi-page store slice — site~page saves, loads and versions as its own site; media stays site-scoped | [FEATURE-049-multipage-store.md](FEATURE-049-multipage-store.md) | in this folder |
 | FEATURE-050 | The visible form — boxed contact fields by default, per-instance field style via element class, panel shows effective defaults | [FEATURE-050-contact-form.md](FEATURE-050-contact-form.md) | in this folder |
+| FEATURE-051 | Per-breakpoint design — the device toggle IS the editing context; full-parity bp overrides, wire-safe, inherited values dimmed | [FEATURE-051-breakpoints.md](FEATURE-051-breakpoints.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
