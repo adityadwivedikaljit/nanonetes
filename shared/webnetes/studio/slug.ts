@@ -8,4 +8,7 @@ export const PAGE_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*(~[a-z0-9]+(-[a-z0-9]+)*)?$/;
 
 /** the site a slug belongs to — media and IG live in the site's tree, never a page's */
-export const siteOf = (slug: string): string => slug.split("~")[0];
+export const siteOf = (slug: string): string => {
+  const i = slug.indexOf("~");
+  return i === -1 ? slug : slug.slice(0, i);
+};
