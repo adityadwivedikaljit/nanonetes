@@ -200,6 +200,9 @@
         if (sec.style) out.style = sec.style;
         if (sec.size) out.size = sec.size;
         if (sec.pos) out.pos = sec.pos;
+        // ISSUE-40: the bp overrides ride the rebuild — the §88 law, third
+        // time it has bitten: the writer carries EVERY deliberate model field
+        if (sec.bp) out.bp = sec.bp;
         return out;
       });
     }

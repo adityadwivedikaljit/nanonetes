@@ -152,24 +152,36 @@
     const hit = S.findSection ? S.findSection(state.selectedId) : null;
     if (!hit) return; // a prototype pick has no model instance to style yet
     const sec = hit.sec;
-    // ISSUE-40: the active breakpoint owns the edits
+    // ISSUE-40: the active breakpoint owns the edits. On tablet/mobile every
+    // row writes the bp override; a VOID means "inherits the desktop value" —
+    // the panel shows the effective value, dimmed until it is set here.
     const bpName = (state.activeBp ?? "desktop");
-    if (bpName !== "desktop") { sec.bp ??= {}; sec.bp[bpName] ??= {}; }
-    const st = bpName === "desktop" ? sec.style ??= {} : sec.bp[bpName];
-    const bpTag = bpName === "desktop" ? "" : " (" + bpName + ")";
+    const onBp = bpName !== "desktop";
+    if (onBp) { sec.bp ??= {}; sec.bp[bpName] ??= {}; }
+    const st = onBp ? sec.bp[bpName] : sec.style ??= {};
+    const baseStyle = sec.style ?? {};
+    const bpTag = onBp ? " (" + bpName + ")" : "";
+    const effStyle = (f) => (st[f] !== undefined ? st[f] : baseStyle[f]);
+    // the freeform size/pos follow the same law: per-bp when one is active
+    const sizeT = onBp ? (sec.bp[bpName].size ??= {}) : (sec.size ?? (sec.size = {}));
+    const posT = onBp ? (sec.bp[bpName].pos ??= { x: 0, y: 0 }) : (sec.pos ?? (sec.pos = { x: 0, y: 0 }));
+    const baseSize = sec.size ?? {};
+    const basePos = sec.pos ?? { x: 0, y: 0 };
 
     const grp = S.el("div", { class: "lib-cat" }, "DESIGN" + bpTag);
     const body = S.el("div", { class: "design-group" });
     const subHead = (t) => body.append(S.el("div", { class: "style-sub-head" }, t));
 
-    const numRow = (label, field, target, min, max, unit) => {
+    const numRow = (label, field, target, min, max, unit, effV) => {
       const row = S.el("div", { class: "style-row", "data-style": field });
       row.append(S.el("span", { class: "style-label" }, label));
-      const inp = S.el("input", { type: "number", min: String(min), max: String(max), value: target?.[field] ?? "", placeholder: "—" });
+      const inherited = target?.[field] === undefined && effV !== undefined && effV !== "";
+      const inp = S.el("input", { type: "number", min: String(min), max: String(max), value: target?.[field] ?? (effV ?? ""), placeholder: "—" });
+      if (inherited) inp.classList.add("bp-inherited");
       inp.addEventListener("change", () => {
         const v = inp.value === "" ? undefined : Number(inp.value);
         if (v === undefined) delete target[field]; else target[field] = v;
-        S.record("style: " + field + " " + (v ?? "reset") + " → " + key);
+        S.record("style: " + field + " " + (v ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
         S.scheduleCompose(); S.focusSelected();
       });
       row.append(inp);
@@ -180,49 +192,50 @@
     const colorRow = (label, field) => {
       const row = S.el("div", { class: "style-row", "data-style": field });
       row.append(S.el("span", { class: "style-label" }, label));
-      const inp = S.el("input", { type: "text", value: st[field] ?? "", placeholder: "#hex | name", spellcheck: "false" });
+      const eff = effStyle(field);
+      const inp = S.el("input", { type: "text", value: eff ?? "", placeholder: "#hex | name", spellcheck: "false" });
+      if (st[field] === undefined && eff) inp.classList.add("bp-inherited");
       inp.addEventListener("change", () => {
         const v = inp.value.trim();
         if (!v) { delete st[field]; }
-        else if (!COLOR_LAW.test(v)) { inp.value = st[field] ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; }
+        else if (!COLOR_LAW.test(v)) { inp.value = effStyle(field) ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; }
         else { st[field] = v; }
-        S.record("style: " + field + " " + (v || "reset") + " → " + key);
+        S.record("style: " + field + " " + (v || "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
         S.scheduleCompose(); S.focusSelected();
       });
       row.append(inp);
       return row;
     };
-
     subHead("LAYOUT & SIZE");
     const spanRow = S.el("div", { class: "style-row", "data-style": "boxed" });
     spanRow.append(S.el("span", { class: "style-label" }, "SPAN"));
     const spanSeg = S.el("div", { class: "style-seg" });
     for (const [lab, boxed] of [["FULL", false], ["BOXED", true]]) {
-      const b2 = S.el("button", { type: "button", "aria-pressed": String(boxed === (st.width !== undefined)) }, lab);
+      const b2 = S.el("button", { type: "button", "aria-pressed": String(boxed === (effStyle("width") !== undefined)) }, lab);
       b2.addEventListener("click", () => {
         if (boxed) st.width = 720; else delete st.width;
-        S.record("style: span " + lab.toLowerCase() + " → " + key);
+        S.record("style: span " + lab.toLowerCase() + (bpTag ? " @" + bpName : "") + " → " + key);
         S.renderInspector(); S.scheduleCompose(); S.focusSelected();
       });
       spanSeg.append(b2);
     }
     spanRow.append(spanSeg);
     body.append(spanRow);
-    body.append(numRow("W", "w", sec.size ?? (sec.size = {}), 120, 5000, "px"));
-    body.append(numRow("H", "h", sec.size, 60, 5000, "px"));
-    body.append(numRow("X", "x", sec.pos ?? (sec.pos = { x: 0, y: 0 }), -4000, 4000, "px"));
-    body.append(numRow("Y", "y", sec.pos, -4000, 4000, "px"));
-    body.append(numRow("Z ORDER", "z", st, 0, 999, ""));
+    body.append(numRow("W", "w", sizeT, 120, 5000, "px", baseSize.w));
+    body.append(numRow("H", "h", sizeT, 60, 5000, "px", baseSize.h));
+    body.append(numRow("X", "x", posT, -4000, 4000, "px", basePos.x));
+    body.append(numRow("Y", "y", posT, -4000, 4000, "px", basePos.y));
+    body.append(numRow("Z ORDER", "z", st, 0, 999, "", effStyle("z")));
 
     subHead("TEXT");
     const alignRow = S.el("div", { class: "style-row", "data-style": "align" });
     alignRow.append(S.el("span", { class: "style-label" }, "ALIGN"));
     const aSeg = S.el("div", { class: "style-seg" });
     for (const a of ["left", "center", "right"]) {
-      const b3 = S.el("button", { type: "button", "aria-pressed": String((st.align ?? "left") === a) }, a);
+      const b3 = S.el("button", { type: "button", "aria-pressed": String((effStyle("align") ?? "left") === a) }, a);
       b3.addEventListener("click", () => {
         st.align = a;
-        S.record("style: align " + a + " → " + key);
+        S.record("style: align " + a + (bpTag ? " @" + bpName : "") + " → " + key);
         S.renderInspector(); S.scheduleCompose(); S.focusSelected();
       });
       aSeg.append(b3);
@@ -231,32 +244,33 @@
     body.append(alignRow);
     const fontRow = S.el("div", { class: "style-row", "data-style": "fontFamily" });
     fontRow.append(S.el("span", { class: "style-label" }, "FONT"));
-    const finp = S.el("input", { type: "text", value: st.fontFamily ?? "", placeholder: "Georgia, serif", spellcheck: "false" });
+    const finp = S.el("input", { type: "text", value: effStyle("fontFamily") ?? "", placeholder: "Georgia, serif", spellcheck: "false" });
+    if (st.fontFamily === undefined && effStyle("fontFamily")) finp.classList.add("bp-inherited");
     finp.addEventListener("change", () => {
       const v = finp.value.trim();
       if (!v) delete st.fontFamily; else st.fontFamily = v;
-      S.record("style: font " + (v || "reset") + " → " + key);
+      S.record("style: font " + (v || "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
       S.scheduleCompose(); S.focusSelected();
     });
     fontRow.append(finp);
     body.append(fontRow);
-    body.append(numRow("TEXT SIZE", "fontSize", st, 10, 200, "px"));
-    body.append(numRow("TEXT WEIGHT", "fontWeight", st, 100, 900, ""));
+    body.append(numRow("TEXT SIZE", "fontSize", st, 10, 200, "px", effStyle("fontSize")));
+    body.append(numRow("TEXT WEIGHT", "fontWeight", st, 100, 900, "", effStyle("fontWeight")));
     body.append(colorRow("TEXT COLOR", "textColor"));
 
     subHead("SPACING");
-    body.append(numRow("PADDING", "pad", st, 0, 400, "px"));
-    body.append(numRow("MARGIN", "margin", st, 0, 400, "px below"));
+    body.append(numRow("PADDING", "pad", st, 0, 400, "px", effStyle("pad")));
+    body.append(numRow("MARGIN", "margin", st, 0, 400, "px below", effStyle("margin")));
 
     subHead("FILL & BORDER");
     body.append(colorRow("BACKGROUND", "bg"));
     body.append(colorRow("BORDER", "borderColor"));
-    body.append(numRow("BORDER WIDTH", "borderWidth", st, 0, 40, "px"));
-    body.append(numRow("CORNERS", "radius", st, 0, 200, "px"));
+    body.append(numRow("BORDER WIDTH", "borderWidth", st, 0, 40, "px", effStyle("borderWidth")));
+    body.append(numRow("CORNERS", "radius", st, 0, 200, "px", effStyle("radius")));
 
     subHead("EFFECTS");
-    body.append(numRow("SHADOW", "shadowBlur", st, 0, 100, "px blur"));
-    body.append(numRow("OPACITY", "opacity", st, 0, 100, "%"));
+    body.append(numRow("SHADOW", "shadowBlur", st, 0, 100, "px blur", effStyle("shadowBlur")));
+    body.append(numRow("OPACITY", "opacity", st, 0, 100, "%", effStyle("opacity")));
 
     grp.append(body);
     box.append(grp);

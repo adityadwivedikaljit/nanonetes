@@ -16,6 +16,19 @@ export type SlotId = (typeof SLOT_IDS)[number];
 
 export type PageLayout = "single" | "with-left-sidebar" | "with-right-sidebar" | "both-sidebars";
 
+/** ISSUE-40: one breakpoint's override — every field style carries, plus the
+ * freeform size/pos (the device toggles are the editing context AND the media
+ * query widths: 768 tablet, 390 mobile). */
+export interface BpOverride {
+  align?: "left" | "center" | "right";
+  width?: number; pad?: number; fontSize?: number; fontWeight?: number;
+  textColor?: string; bg?: string; opacity?: number; margin?: number;
+  fontFamily?: string; borderColor?: string; borderWidth?: number;
+  radius?: number; shadowBlur?: number; z?: number;
+  size?: { w?: number; h?: number };
+  pos?: { x?: number; y?: number };
+}
+
 export interface SectionInstance {
   kind: string;
   variant?: string | undefined;
@@ -68,11 +81,13 @@ export interface SectionInstance {
    * carries px/py the same way; compose emits position:relative + left/top. */
   pos?: { x: number; y: number };
   /** ISSUE-40: per-breakpoint style overrides — the device toggles switch
-   * the editing context; edits on tablet/mobile land here (the same token
-   * subset as style). compose emits @media blocks keyed off MEDIA_TIERS. */
+   * the editing context; edits on tablet/mobile land here. FULL PARITY with
+   * style (plus the freeform size/pos): a design row that writes a field the
+   * bp layer cannot emit is the writer's lie, the silent kind. compose emits
+   * scoped @media blocks at the device toggles' own widths. */
   bp?: {
-    tablet?: { align?: "left" | "center" | "right"; width?: number; pad?: number; fontSize?: number; fontWeight?: number; textColor?: string; bg?: string; opacity?: number; margin?: number };
-    mobile?: { align?: "left" | "center" | "right"; width?: number; pad?: number; fontSize?: number; fontWeight?: number; textColor?: string; bg?: string; opacity?: number; margin?: number };
+    tablet?: BpOverride;
+    mobile?: BpOverride;
   };
   props: CitizenProps;
 }
@@ -176,7 +191,9 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // ISSUE-40: the per-breakpoint overrides emit as scoped @media blocks —
       // the section's marker id is the scope, deterministic and round-tripped.
       const bpCss: string[] = [];
-      const bpStyle = (o: { align?: string; width?: number; pad?: number; fontSize?: number; fontWeight?: number; textColor?: string; bg?: string; opacity?: number; margin?: number } | undefined): string[] => {
+      // full parity with the base style/size/pos emission — every field the
+      // DESIGN group writes has an @media voice, or the row is a lie
+      const bpStyle = (o: BpOverride | undefined): string[] => {
         const t: string[] = [];
         if (!o) return t;
         if (o.align) t.push(`text-align:${o.align}`);
@@ -186,11 +203,19 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         if (o.fontWeight !== undefined) t.push(`font-weight:${o.fontWeight}`);
         if (o.textColor) t.push(`color:${o.textColor}`);
         if (o.bg) t.push(`background:${o.bg}`);
+        if (o.fontFamily) t.push(`font-family:${o.fontFamily}`);
+        if (o.borderWidth) t.push(`border:${o.borderWidth}px solid ${o.borderColor ?? "currentColor"}`);
+        if (o.radius !== undefined) t.push(`border-radius:${o.radius}px`);
+        if (o.shadowBlur) t.push(`box-shadow:0 2px ${o.shadowBlur}px rgba(0,0,0,.16)`);
         if (o.opacity !== undefined) t.push(`opacity:${o.opacity / 100}`);
+        if (o.z !== undefined) t.push(`z-index:${o.z}`);
         if (o.margin !== undefined) t.push(`margin-bottom:${o.margin}px`);
+        if (o.size?.w !== undefined) t.push(`width:${o.size.w}px`, "margin-inline:auto");
+        if (o.size?.h !== undefined) t.push(`height:${o.size.h}px`);
+        if (o.pos) t.push("position:relative", `left:${o.pos.x ?? 0}px`, `top:${o.pos.y ?? 0}px`);
         return t;
       };
-      const mkBp = (o: Parameters<typeof bpStyle>[0], px: number): string => {
+      const mkBp = (o: BpOverride | undefined, px: number): string => {
         const decls = bpStyle(o);
         return decls.length ? `@media (max-width:${px}px){#${s.kind}-${n}{${decls.join(";")}}}` : "";
       };

@@ -143,6 +143,99 @@ function parseSlots(x: unknown): PageModel["slots"] {
         }
         if (Object.keys(out).length) section["style"] = out;
       }
+      // ISSUE-40: the per-breakpoint overrides ride the boundary like every
+      // carried field — the same shape law as style (plus pos/size), or a
+      // named TypeError. A bp the validator strips is a breakpoint edit that
+      // dies on save — the silent kind of lie this door exists to refuse.
+      const bpRaw = sec["bp"];
+      if (bpRaw !== undefined) {
+        const bo = reqObj(bpRaw, `slots.${id}[${i}].bp`);
+        const outBp: Record<string, unknown> = {};
+        const bpStyle = (o: Record<string, unknown>, path: string): Record<string, unknown> => {
+          const out: Record<string, unknown> = {};
+          const ALIGN = ["left", "center", "right"];
+          if (o["align"] !== undefined) {
+            const a = stringOf(o["align"], `${path}.align`, { max: 6 });
+            if (!ALIGN.includes(a)) throw new TypeError(`${path}.align: expected left|center|right`);
+            out["align"] = a;
+          }
+          for (const [k, max] of [["width", 2000], ["pad", 400], ["fontSize", 200], ["fontWeight", 900]] as const) {
+            const v = o[k];
+            if (v !== undefined) {
+              if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`${path}.${k}: expected a sane positive number`);
+              out[k] = v;
+            }
+          }
+          for (const k of ["textColor", "bg", "borderColor"]) {
+            const v = o[k];
+            if (v !== undefined) {
+              const cs = stringOf(v, `${path}.${k}`, { max: 60 });
+              if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/.test(cs)) throw new TypeError(`${path}.${k}: expected a color`);
+              out[k] = cs;
+            }
+          }
+          const z = o["z"];
+          if (z !== undefined) {
+            if (typeof z !== "number" || !Number.isInteger(z) || z < 0 || z > 999) throw new TypeError(`${path}.z: expected an integer 0-999`);
+            out["z"] = z;
+          }
+          const mg = o["margin"];
+          if (mg !== undefined) {
+            if (typeof mg !== "number" || !Number.isFinite(mg) || mg < 0 || mg > 400) throw new TypeError(`${path}.margin: expected 0-400`);
+            out["margin"] = mg;
+          }
+          for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]] as const) {
+            const v = o[k];
+            if (v !== undefined) {
+              if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`${path}.${k}: expected a sane number`);
+              out[k] = v;
+            }
+          }
+          const op = o["opacity"];
+          if (op !== undefined) {
+            if (typeof op !== "number" || !Number.isFinite(op) || op < 0 || op > 100) throw new TypeError(`${path}.opacity: expected 0-100`);
+            out["opacity"] = op;
+          }
+          const ff = o["fontFamily"];
+          if (ff !== undefined) {
+            const fs = stringOf(ff, `${path}.fontFamily`, { max: 80 });
+            if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`${path}.fontFamily: expected a font family list`);
+            out["fontFamily"] = fs;
+          }
+          if (Object.keys(out).length) return out;
+          return {};
+        };
+        for (const bpn of ["tablet", "mobile"] as const) {
+          const raw = bo[bpn];
+          if (raw === undefined) continue;
+          const bpo = reqObj(raw, `slots.${id}[${i}].bp.${bpn}`);
+          const out: Record<string, unknown> = bpStyle(bpo, `slots.${id}[${i}].bp.${bpn}`);
+          // the per-bp size/pos: the same sane laws as the freeform layer
+          const sz = bpo["size"];
+          if (sz !== undefined) {
+            const so2 = reqObj(sz, `slots.${id}[${i}].bp.${bpn}.size`);
+            const outS: Record<string, number> = {};
+            for (const k of ["w", "h"] as const) {
+              const n = so2[k];
+              if (n !== undefined) {
+                if (typeof n !== "number" || !Number.isFinite(n) || n < 120 || n > 5000) throw new TypeError(`slots.${id}[${i}].bp.${bpn}.size.${k}: expected 120-5000`);
+                outS[k] = n;
+              }
+            }
+            if (Object.keys(outS).length) out["size"] = outS;
+          }
+          const ps = bpo["pos"];
+          if (ps !== undefined) {
+            const po = reqObj(ps, `slots.${id}[${i}].bp.${bpn}.pos`);
+            const px = po["x"], py = po["y"];
+            const sane = (n: unknown) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= 4000;
+            if (!sane(px) || !sane(py)) throw new TypeError(`slots.${id}[${i}].bp.${bpn}.pos: expected x/y within \u00b14000`);
+            out["pos"] = { x: px, y: py };
+          }
+          if (Object.keys(out).length) outBp[bpn] = out;
+        }
+        if (Object.keys(outBp).length) section["bp"] = outBp;
+      }
       return section as { kind: string; variant?: string; props: Record<string, unknown>; id?: string; label?: string; hidden?: true; locked?: true };
     });
   }
