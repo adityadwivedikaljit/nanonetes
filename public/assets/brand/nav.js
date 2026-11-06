@@ -78,15 +78,33 @@ if (tbtn) tbtn.addEventListener("click", () => {
     child.style.animationDelay = (0.14 * i) + "s";
   });
 
-  // (b) reveal sections once on first intersection
+  // (b) reveal sections once on first intersection.
+  // A section that starts [hidden] has no layout box, so the observer never
+  // fires for it — on the instrument runner the brief/run/results sections are
+  // shown later by the engine and stayed at opacity 0 (unreadable). Hidden
+  // sections are watched for their 'hidden' attribute instead, and revealed the
+  // moment the engine shows them.
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
     }
   }, { threshold: 0.12 });
+  const watch = new MutationObserver((muts) => {
+    for (const m of muts) {
+      const t = m.target;
+      if (t instanceof HTMLElement && !t.hidden && t.classList.contains("reveal")) {
+        t.classList.add("in");
+        watch.unobserve(t);
+      }
+    }
+  });
   document.querySelectorAll("section, footer").forEach((s) => {
     s.classList.add("reveal");
-    io.observe(s);
+    if (s.hidden) {
+      watch.observe(s, { attributes: true, attributeFilter: ["hidden"] });
+    } else {
+      io.observe(s);
+    }
   });
 
   // (c) the wordmark's dot breathes (it lives on .wordmark::before)

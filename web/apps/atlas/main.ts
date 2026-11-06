@@ -906,11 +906,17 @@ function applyRegionVisibility(): void {
     if (r.labelObj) r.labelObj.visible = anchored && vis && (labelDensity !== 'none' || r === selected);
   }
   if (selected && selected.marker && selected.marker.userData.anchored !== false) selected.marker.visible = true;
-  const btn = document.getElementById('showAll');
+  const btn = document.getElementById('showAll') as HTMLButtonElement | null;
   if (btn) {
-    btn.textContent = selectionIds.size
-      ? `${selectionIds.size} lit · ghost brain`
-      : hiddenParts.size ? `${hiddenParts.size} hidden` : 'Full brain';
+    const active = selectionIds.size > 0 || hiddenParts.size > 0;
+    // no selection, nothing hidden -> there is nothing to "return" from; a
+    // 'Full brain' button that only says 'you are here' is noise (CEO note)
+    btn.hidden = !active;
+    if (active) {
+      btn.textContent = selectionIds.size
+        ? `${selectionIds.size} lit · ghost brain`
+        : `${hiddenParts.size} hidden`;
+    }
   }
   invalidate();
 }
@@ -1185,14 +1191,38 @@ async function renderInstruments(id: string, box: HTMLElement): Promise<void> {
     const tr = (e: CorrelateEntry) => (e.tier === "primary" ? 0 : e.tier === "secondary" ? 1 : e.tier === "tertiary" ? 2 : 3);
     return rank(a) - rank(b) || tr(a) - tr(b);
   });
-  for (const c of mine) {
+  // A fifth of the matrix rows carry the network-template sentence instead of
+  // a finding ("Co-engaged through the X network of record…"). Printed raw it
+  // reads as nonsense; collapsed it is honest structure: the instrument drives
+  // that network, this region is a member, and no pair-level finding is on
+  // record. Real findings lead.
+  const NETWORK_RE = /Co-engaged through the (.+?) network of record/;
+  const effectOf = (c: CorrelateEntry): { text: string; generic: boolean } => {
+    const t = (c.observedEffect ?? '').trim();
+    const m = t.match(NETWORK_RE);
+    if (m) {
+      return { generic: true, text: `Member of the ${m[1]} network — the instrument drives it; no pair-level finding is on record.` };
+    }
+    return { generic: false, text: t || 'No effect note on record for this pair.' };
+  };
+  const esc = (v: string) => v.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch] as string));
+  const ranked = mine.slice().sort((a, b) => {
+    const g = (e: CorrelateEntry) => (effectOf(e).generic ? 1 : 0);
+    return g(a) - g(b) || 0;
+  });
+  for (const c of ranked) {
     const li = document.createElement('li');
     li.className = `inst ${c.role} ${c.tier}`;
     const flag = c.flagged?.length ? ' ⚑' : '';
-    const link = c.hosted
-      ? `<a href="/battery/#${c.hosted}"><strong>${c.instrument}</strong></a>`
-      : `<strong>${c.instrument}</strong>`;
-    li.innerHTML = `${link} <span class="inst-role">${c.role} · ${c.tier} · ${c.credibility}${flag}</span><br><span class="inst-fx">${c.observedEffect}</span>`;
+    const eff = effectOf(c);
+    const name = c.hosted
+      ? `<a class="inst-name" href="/instruments/${esc(c.hosted)}/">${esc(c.instrument)}</a>`
+      : `<span class="inst-name">${esc(c.instrument)}</span>`;
+    const run = c.hosted ? `<a class="inst-run" href="/instruments/run/#${esc(c.hosted)}" title="run it">run ↗</a>` : '';
+    li.innerHTML =
+      `<div class="inst-head">${name}<span class="inst-chip ${c.role}">${esc(c.role)}</span>` +
+      `<span class="inst-meta">${esc(c.tier)} · ${esc(c.credibility)}${flag}</span>${run}</div>` +
+      `<p class="inst-fx${eff.generic ? ' generic' : ''}">${esc(eff.text)}</p>`;
     list.append(li);
   }
   if (!mine.length) {
@@ -1291,16 +1321,6 @@ document.querySelectorAll<HTMLButtonElement>('#views button').forEach((b) =>
 
 // -------------------------------------------------------------------- ui ---
 function buildLegend(): void {
-  // the lobe key: the 3D stage colours by LOBE, so the colours must be legible
-  const key = document.getElementById('lobeKey');
-  if (key) {
-    const names: Record<string, string> = {
-      frontal: 'Frontal', parietal: 'Parietal', temporal: 'Temporal', occipital: 'Occipital',
-      limbic: 'Limbic', insula: 'Insula', cerebellum: 'Cerebellum', brainstem: 'Brainstem',
-    };
-    key.innerHTML = Object.entries(names).map(([k, label]) =>
-      `<span class="lk"><i style="background:${LOBE_HEX[k]}"></i>${label}</span>`).join('');
-  }
   const el = $('lobeLegend');
   el.innerHTML = '';
   for (const l of DATA!.lobes) {

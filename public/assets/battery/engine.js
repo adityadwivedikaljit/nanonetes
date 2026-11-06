@@ -4,7 +4,7 @@
    CSV export, and local run history — all client-side, nothing uploaded.
    Region names resolve against /assets/brain/regions.json (Mai et al. nomenclature). */
 
-export const REGIONS_URL = "/assets/brain/regions.json";
+export const REGIONS_URL = "/assets/brain/data/region-chips.json";
 let regionIndex = null;
 async function regions() {
   if (!regionIndex) {
@@ -222,13 +222,14 @@ function regionChips(container, regionIds) {
   const unique = [...new Set(regionIds)];
   regions().then((idx) => {
     const frag = document.createDocumentFragment();
+    const chips = idx.chips || idx;
     for (const rid of unique) {
-      const r = idx[rid] || { name: rid, abbrev: rid, area: "" };
+      const r = chips[rid] || { name: rid, abbrev: rid, area: "", fn: "", href: "/brain/" };
       frag.append(
         el("li", {},
           el("a", {
-            class: "region-chip", href: `/brain/?region=${encodeURIComponent(rid)}`,
-            title: (r.area ? r.area + " — " : "") + (r.function || ""),
+            class: "region-chip", href: r.href || "/brain/",
+            title: (r.area ? r.area + " — " : "") + (r.fn || ""),
           },
             el("strong", {}, r.abbrev || rid), " ", r.name || "")));
     }
