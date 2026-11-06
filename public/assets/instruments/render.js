@@ -50,7 +50,9 @@ if (d) {
   if (d.measures) document.getElementById("inst-measures").textContent = d.measures;
   if (d.brief) document.getElementById("inst-how").textContent = d.brief;
   const run = document.getElementById("inst-run");
-  run.style.display = "";
+  // the stylesheet hides .inst-run by default; clearing the inline style
+  // re-applies display:none (that is why the run button never appeared)
+  run.style.display = "inline-flex";
   run.href = `/instruments/run/#${moduleKey}`;
 }
 
