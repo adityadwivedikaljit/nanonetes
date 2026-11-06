@@ -6,7 +6,10 @@
 // client-side, so the edge serves it straight from the CDN.
 import { walkIgProfiles } from "../shared/webnetes/studio/ig-manifest.ts";
 
+// the output dir comes from argv[1] when given (the deploy re-stamps it into
+// staging with a narrow --allow-write); bare runs keep the committed artifact
+const outDir = Deno.args[0] ?? "public/studio";
 const out = await walkIgProfiles("aside");
-await Deno.mkdir("public/studio", { recursive: true });
-await Deno.writeTextFile("public/studio/ig-profiles.json", JSON.stringify(out));
-console.log(`ig manifest → public/studio/ig-profiles.json (${out.length} profiles)`);
+await Deno.mkdir(outDir, { recursive: true });
+await Deno.writeTextFile(`${outDir}/ig-profiles.json`, JSON.stringify(out));
+console.log(`ig manifest → ${outDir}/ig-profiles.json (${out.length} profiles)`);

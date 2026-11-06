@@ -68,7 +68,11 @@ cp -r roster "$STAGE/roster"
 # — /api/citizens, /api/templates answered by the edge router from CDN files).
 deno run --allow-read=. --allow-write="$STAGE/public/assets/studio" scripts/studio-boot-api.ts "$STAGE/public/assets/studio"
 # The Instagram picker's profiles (the harvest baked — same artifact law).
-deno run --allow-read=. --allow-write="$STAGE/public/assets/studio" scripts/studio-ig-manifest.ts "$STAGE/public/studio" || true
+# The bake writes $STAGE/public/studio (its argv); if it fails the wholesale
+# copy still ships the committed artifact — but it must be seen, not swallowed.
+if ! deno run --allow-read=. --allow-write="$STAGE/public/studio" scripts/studio-ig-manifest.ts "$STAGE/public/studio"; then
+  echo "⚠ ig-manifest bake failed — staging ships the committed public/studio/ig-profiles.json copy"
+fi
 grep -rl "@@V@@" "$STAGE/public" | xargs sed -i "s/@@V@@/$STAMP/g"
 
 $WRANGLER pages deploy "$STAGE/public" --project-name nanonetes --commit-dirty=true
