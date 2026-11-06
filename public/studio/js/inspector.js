@@ -572,14 +572,18 @@
     const thumb = S.el("img", { class: "media-thumb", alt: "" });
     const inp = S.el("input", { type: "text", class: "media-path", spellcheck: "false", placeholder: "assets/studio/…" });
     const paint = () => {
-      inp.value = String(target[p.name] ?? "");
-      const m = inp.value.trim().match(/^assets\/studio\/([A-Za-z0-9.-]+)$/);
-      if (m && studioSlug()) {
+      const v = String(target[p.name] ?? "").trim();
+      // an embedded picture travels as a data URL — the input shows what it
+      // means, never the base64 wall; the thumbnail beside it shows the truth
+      inp.value = v.startsWith("data:image/") ? "(embedded picture, " + Math.round(v.length / 1024) + " KB — click to replace)" : v;
+      const m = v.match(/^assets\/studio\/([A-Za-z0-9.-]+)$/);
+      if (v.startsWith("data:image/")) { thumb.src = v; thumb.hidden = false; }
+      else if (m && studioSlug()) {
         thumb.src = "/api/studio/media?slug=" + encodeURIComponent(studioSlug()) + "&name=" + encodeURIComponent(m[1]);
         thumb.hidden = false;
       } else thumb.hidden = true;
     };
-    const openKiln = () => kilnPanel(btn, wrap, p, target, row);
+    const openKiln = () => kilnPanel(btn, wrap, p, target, row, paint);
     inp.addEventListener("input", () => { target[p.name] = inp.value; paint(); S.scheduleCompose(); S.focusSelected(); row?.__syncReset?.(); });
     inp.addEventListener("focus", openKiln); // the focused media prop IS the Kiln's door
     const btn = S.el("button", { class: "media-manage", type: "button" }, "Manage media");
@@ -594,7 +598,7 @@
     return wrap;
   }
 
-  function kilnPanel(btn, anchor, p, target, row) {
+  function kilnPanel(btn, anchor, p, target, row, repaint) {
     const pop = S.el("div", { class: "kiln-pop" });
     const tabs = S.el("div", { class: "kiln-tabs" });
     const closeBtn = S.el("button", { class: "kiln-close", type: "button", title: "Close" }, "✕");
@@ -626,7 +630,7 @@
         S.renderInspector();
       }
       S.scheduleCompose(); S.focusSelected();
-      row?.__syncReset?.();
+      row?.__syncReset?.(); repaint?.();
       closePop();
     };
 
@@ -641,12 +645,19 @@
       file.value = "";
       if (!f) return;
       errBox.hidden = true;
-      const b64 = await new Promise((res) => {
+      if (f.size > 400 * 1024) {
+        errBox.textContent = "over 400 KB — use a smaller image (the page stays light)";
+        errBox.hidden = false;
+        return;
+      }
+      const dataUrl = await new Promise((res) => {
         const r = new FileReader();
-        r.onload = () => res(String(r.result).slice(String(r.result).indexOf(",") + 1));
+        r.onload = () => res(String(r.result));
         r.readAsDataURL(f);
       });
+      const b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
       try {
+        // the server path first: the file lands in the site's own asset tree
         const r = await fetch("/api/studio/media", {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -655,8 +666,19 @@
         if (!r.ok) throw new Error(r.error ?? "upload refused");
         await load(); // the tile appears; the click is the assign — the deliberate act
       } catch (e) {
-        errBox.textContent = "upload refused: " + String(e.message ?? e).slice(0, 140);
-        errBox.hidden = false;
+        // the edge/embedded path: no backend answers — the picture travels
+        // INSIDE the page as a data URL (the offline law's own medium),
+        // assigned straight to the prop; the image works everywhere.
+        target[p.name] = dataUrl;
+        S.record("media: embedded " + f.name + " (" + Math.round(f.size / 1024) + " KB) into the page");
+        S.scheduleCompose(); S.focusSelected?.(); row?.__syncReset?.(); repaint?.();
+        closePop();
+        // the reassurance outlives the pop: it lands on the row itself, where
+        // the author's eyes already are
+        const note = S.el("div", { class: "media-note" }, "No media server here — the picture is embedded in the page itself (works everywhere).");
+        note.style.color = "var(--green, #2ba45e)";
+        anchor.append(note);
+        setTimeout(() => note.remove(), 6000);
       }
     });
     const uploadRow = S.el("div", { class: "kiln-upload" });
@@ -666,7 +688,7 @@
       grid.replaceChildren();
       body.replaceChildren(errBox, uploadRow, grid);
       if (!slug) {
-        grid.append(S.el("div", { class: "kiln-empty" }, "Name the page first (the slug) — uploads land in the page's own asset tree."));
+        grid.append(S.el("div", { class: "kiln-empty" }, "Server uploads need the page's name (the slug). Upload a picture above works anyway — it embeds in the page itself."));
         return;
       }
       grid.append(S.el("div", { class: "kiln-empty" }, "Opening the kiln…"));

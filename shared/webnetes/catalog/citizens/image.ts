@@ -31,7 +31,7 @@ const imageSpecs: PropSpec[] = [
     label: "Picture",
     accept: ["image/jpeg", "image/png", "image/webp", "image/gif"],
     description:
-      "The picture's site-relative path — assets/studio/… from the Kiln, or instagram/… from the harvest. No https:// links: a picture lives on the site.",
+      "The picture: upload from your device (embedded, works everywhere), a site path (assets/studio/… or instagram/…), or a data URL. No https:// links — the offline law keeps the page alive on a plane.",
   },
   {
     name: "alt",
