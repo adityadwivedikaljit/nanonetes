@@ -311,3 +311,9 @@ html[data-theme="light"] #infoKnowledge { border-top-color: rgba(0,0,0,.12); }
 #info .inst-fx { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: color-mix(in srgb, var(--text) 82%, var(--text-dim)); }
 #info .inst-fx.generic { opacity: .62; font-style: italic; }
 #info .inst-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+#info .inst.more button {
+  width: 100%; text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  color: var(--text-dim); font: 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase;
+  padding: 8px 10px; border-radius: 8px; cursor: pointer;
+}
+#info .inst.more button:hover { color: var(--text); border-color: rgba(255,255,255,.16); }

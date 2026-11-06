@@ -1210,7 +1210,7 @@ async function renderInstruments(id: string, box: HTMLElement): Promise<void> {
     const g = (e: CorrelateEntry) => (effectOf(e).generic ? 1 : 0);
     return g(a) - g(b) || 0;
   });
-  for (const c of ranked) {
+  const renderOne = (c: CorrelateEntry): HTMLLIElement => {
     const li = document.createElement('li');
     li.className = `inst ${c.role} ${c.tier}`;
     const flag = c.flagged?.length ? ' ⚑' : '';
@@ -1223,6 +1223,24 @@ async function renderInstruments(id: string, box: HTMLElement): Promise<void> {
       `<div class="inst-head">${name}<span class="inst-chip ${c.role}">${esc(c.role)}</span>` +
       `<span class="inst-meta">${esc(c.tier)} · ${esc(c.credibility)}${flag}</span>${run}</div>` +
       `<p class="inst-fx${eff.generic ? ' generic' : ''}">${esc(eff.text)}</p>`;
+    return li;
+  };
+  // the card is a panel, not a document: four instruments, then the full list
+  // on demand (the old wall of rows buried the anatomy and the page link)
+  const LIMIT = 4;
+  for (const c of ranked.slice(0, LIMIT)) list.append(renderOne(c));
+  if (mine.length > LIMIT) {
+    const rest = ranked.slice(LIMIT);
+    const li = document.createElement('li');
+    li.className = 'inst more';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = `Show all ${mine.length} instruments ↓`;
+    btn.onclick = () => {
+      li.remove();
+      for (const c of rest) list.append(renderOne(c));
+    };
+    li.append(btn);
     list.append(li);
   }
   if (!mine.length) {
