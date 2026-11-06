@@ -228,6 +228,31 @@
     body.append(numRow("Z ORDER", "z", st, 0, 999, "", effStyle("z")));
 
     subHead("TEXT");
+    // ISSUE-41: the text-token binding — a base-layer concept (the class on
+    // the root tag), so it writes sec.style even on a bp context. Binding
+    // applies the style: the inline font props yield to the token.
+    const tsSelRow = S.el("div", { class: "style-row", "data-style": "ts" });
+    tsSelRow.append(S.el("span", { class: "style-label" }, "TEXT STYLE"));
+    const tsTarget = sec.style ?? (sec.style = {});
+    const tsel = S.el("select");
+    tsel.append(S.el("option", { value: "" }, "—"));
+    for (const tk of state.model.design?.textStyles ?? []) {
+      const o = S.el("option", { value: tk.name }, tk.name);
+      if (tsTarget.ts === tk.name) o.setAttribute("selected", "");
+      tsel.append(o);
+    }
+    tsel.addEventListener("change", () => {
+      if (!tsel.value) { delete tsTarget.ts; }
+      else {
+        tsTarget.ts = tsel.value;
+        for (const f of ["fontFamily", "fontSize", "fontWeight", "textColor"]) delete st[f];
+        for (const f of ["fontFamily", "fontSize", "fontWeight", "textColor"]) delete tsTarget[f];
+      }
+      S.record("style: text style " + (tsel.value || "unbound") + (bpTag ? " @" + bpName : "") + " → " + key);
+      S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+    });
+    tsSelRow.append(tsel);
+    body.append(tsSelRow);
     const alignRow = S.el("div", { class: "style-row", "data-style": "align" });
     alignRow.append(S.el("span", { class: "style-label" }, "ALIGN"));
     const aSeg = S.el("div", { class: "style-seg" });
@@ -372,6 +397,97 @@
     });
     box.append(reset);
 
+    // ISSUE-41: the design tokens — the site's named text styles and swatches.
+    // Edit a token once, every bound instance moves; the color popover binds
+    // swatches as var(--sw-slug), the DESIGN group binds text styles by name.
+    const design = () => (state.model.design ??= {});
+    box.append(S.el("div", { class: "insp-sec" }, "Text styles"));
+    const tsList = S.el("div", { class: "role-list" });
+    const stripBindings = (name) => {
+      for (const arr of Object.values(state.model.slots)) {
+        for (const sec of arr ?? []) {
+          if (sec.style?.ts === name) delete sec.style.ts;
+        }
+      }
+    };
+    for (const [idx, tk] of (design().textStyles ?? []).entries()) tsList.append(tokenRow("ts", idx, tk, stripBindings));
+    box.append(tsList);
+    const tsAdd = S.el("button", { class: "palette-reset", type: "button" }, "+ Add a text style");
+    tsAdd.addEventListener("click", () => {
+      const d = design();
+      d.textStyles ??= [];
+      d.textStyles.push({ name: "Style " + (d.textStyles.length + 1), fontSize: 18, fontWeight: 400 });
+      S.renderInspector(); S.scheduleCompose();
+    });
+    box.append(tsAdd);
+
+    box.append(S.el("div", { class: "insp-sec" }, "Swatches"));
+    const swList = S.el("div", { class: "role-list" });
+    for (const [idx, sw] of (design().swatches ?? []).entries()) swList.append(tokenRow("sw", idx, sw, null));
+    box.append(swList);
+    const swAdd = S.el("button", { class: "palette-reset", type: "button" }, "+ Add a swatch");
+    swAdd.addEventListener("click", () => {
+      const d = design();
+      d.swatches ??= [];
+      d.swatches.push({ name: "Swatch " + (d.swatches.length + 1), color: "#116dff" });
+      S.renderInspector(); S.scheduleCompose();
+    });
+    box.append(swAdd);
+
+    // one token row shape for both kinds: the swatch/name summary, the click
+    // expands the edit form, the × removes (and strips the style's bindings)
+    function tokenRow(kind, idx, tok, onRemove) {
+      const isTs = kind === "ts";
+      const row = S.el("div", { class: "token-row" });
+      const head = S.el("div", { class: "role-row" });
+      const dot = S.el("i", { class: "token-dot" });
+      const paint = () => {
+        dot.style.background = isTs ? "transparent" : (tok.color || "transparent");
+        dot.style.border = isTs ? "1px solid var(--line)" : "none";
+        dot.textContent = isTs ? "Aa" : "";
+      };
+      paint();
+      const name = S.el("span", { class: "role-name" }, tok.name);
+      const sum = S.el("span", { class: "token-sum" }, isTs
+        ? [tok.fontSize ? tok.fontSize + "px" : "", tok.fontWeight ?? "", tok.fontFamily ?? ""].filter(Boolean).join(" · ")
+        : tok.color);
+      head.append(dot, name, sum);
+      const form = S.el("div", { class: "token-form", hidden: true });
+      const field = (label, key, type, ph) => {
+        const fr = S.el("div", { class: "style-row" });
+        fr.append(S.el("span", { class: "style-label" }, label));
+        const inp = S.el("input", { type, value: tok[key] ?? "", placeholder: ph || "", spellcheck: "false" });
+        inp.addEventListener("change", () => {
+          const v = inp.value.trim();
+          if (!v) delete tok[key]; else tok[key] = type === "number" ? Number(v) : v;
+          S.record("design: " + kind + " " + tok.name + "." + key + " = " + (v || "reset"));
+          S.renderInspector(); S.scheduleCompose();
+        });
+        fr.append(inp);
+        return fr;
+      };
+      form.append(field("NAME", "name", "text"));
+      if (isTs) {
+        form.append(field("SIZE", "fontSize", "number", "px"), field("WEIGHT", "fontWeight", "number", "100-900"), field("FONT", "fontFamily", "text", "Georgia, serif"), field("COLOR", "textColor", "text", "#hex | name"), field("LINE HT", "lineHeight", "number", "0.5-4"));
+      } else {
+        form.append(field("COLOR", "color", "text", "#hex | name"));
+      }
+      head.addEventListener("click", () => { form.hidden = !form.hidden; });
+      const del = S.el("span", { class: "page-del", title: "Remove this token" }, "\u00d7");
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const d = design();
+        if (isTs) { d.textStyles?.splice(idx, 1); onRemove?.(tok.name); }
+        else d.swatches?.splice(idx, 1);
+        if (isTs && !d.textStyles?.length) delete d.textStyles;
+        if (!isTs && !d.swatches?.length) delete d.swatches;
+        S.renderInspector(); S.scheduleCompose();
+      });
+      head.append(del);
+      row.append(head, form);
+      return row;
+    }
+
     // the first-section hint: only while main is empty — a door to the
     // Shelf (the Add tab), not a dead prompt.
     if ((state.model.slots.main ?? []).length === 0) {
@@ -455,6 +571,8 @@
   // (page-model's WorldPalette): picking one binds the prop to var(--role),
   // so a recolor of the world flows through. Real hexes compose as literals.
   const ROLES = ["paper", "ink", "soft", "accent", "accent-soft", "line", "card"];
+  // ISSUE-41: the token slug — slug.ts's law, mirrored (plain-JS bundle)
+  const tokenSlug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // the current world's light palette, read from the composed preview's
   // :root block (page-model emits `--paper:#…;--ink:#…;…` light-first) —
   // the studio chrome has no palette of its own to sample
@@ -529,6 +647,18 @@
       dot.style.background = pal[role] ?? "transparent";
       chip.append(dot, S.el("span", {}, role));
       chip.addEventListener("click", () => { onPick("var(--" + role + ")"); closePop(); });
+      grid.append(chip);
+    }
+    // ISSUE-41: the site's own swatches bind as var(--sw-slug) — recoloring
+    // the swatch recolors every property bound to it
+    for (const sw of state.model.design?.swatches ?? []) {
+      const slug = tokenSlug(sw.name);
+      if (!slug) continue;
+      const chip = S.el("button", { class: "role-chip", type: "button", "data-swatch": slug, title: sw.name + " \u00b7 " + sw.color });
+      const dot = S.el("i");
+      dot.style.background = sw.color;
+      chip.append(dot, S.el("span", {}, sw.name));
+      chip.addEventListener("click", () => { onPick("var(--sw-" + slug + ")"); closePop(); });
       grid.append(chip);
     }
     pop.append(grid);

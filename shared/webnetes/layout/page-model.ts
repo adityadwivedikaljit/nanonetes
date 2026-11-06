@@ -55,6 +55,9 @@ export interface SectionInstance {
    * Carried in the marker (v3) as an encoded token so the byte law survives:
    * extract reads it back into the model. Deterministic emission order. */
   style?: {
+    /** ISSUE-41: the bound text token's NAME — compose emits the matching
+     * .nn-ts-<slug> class on this section's root tag. */
+    ts?: string;
     align?: "left" | "center" | "right";
     width?: number;
     pad?: number;
@@ -92,6 +95,34 @@ export interface SectionInstance {
   props: CitizenProps;
 }
 
+/** ISSUE-41: one named text style — the site's type token. An instance binds
+ * it via style.ts; compose emits the .nn-ts-<slug> classes and the binding
+ * rides the class, so editing the token re-skins every bound instance. */
+export interface TextToken {
+  name: string;
+  fontFamily?: string;
+  fontSize?: number;
+  fontWeight?: number;
+  textColor?: string;
+  lineHeight?: number;
+}
+/** ISSUE-41: one named color — compose emits --sw-<slug> vars; the color
+ * popover binds them as var(--sw-slug), so recoloring the swatch recolors
+ * every bound property. */
+export interface SwatchToken {
+  name: string;
+  color: string;
+}
+export interface PageDesign {
+  textStyles?: TextToken[];
+  swatches?: SwatchToken[];
+}
+
+/** ISSUE-41: the token slug — deterministic, the class/var name and the
+ * collision law's key. Shared by compose, the validator and the panel. */
+export const tokenSlug = (name: string): string =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export interface PageModel {
   title: string;
   /** the page's meta description (PKG-029) — composePage emits
@@ -101,6 +132,10 @@ export interface PageModel {
    * after the world's light vars in :root, so a role override re-skins the
    * page without touching the nine-world registry. */
   palette?: Record<string, string> | undefined;
+  /** ISSUE-41: the site's design tokens — named text styles and swatches.
+   * composePage emits the .nn-ts-* classes and --sw-* vars; extractPage
+   * recovers the field from the html tag's data-design attribute. */
+  design?: PageDesign | undefined;
   theme?: string | undefined;
   layout: PageLayout;
   slots: Partial<Record<SlotId, SectionInstance[]>>;
@@ -184,9 +219,21 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // the style lands on the citizen's own ROOT tag (one deterministic
       // injection point — the citizens stay untouched):
       const inner0 = c.render(s.props, variant);
+      // ISSUE-41: a bound text style rides the ROOT tag's class — the
+      // .nn-ts-<slug> rules cascade from there; the instance's own inline
+      // overrides still win over the class
+      const tsSlug = s.style?.ts ? tokenSlug(String(s.style.ts)) : null;
       // the first CONTENT tag (never the citizen's own <style> block)
-      const inner = styleAttr
-        ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)/, `$1${styleAttr}`)
+      const inner = (styleAttr || tsSlug)
+        ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)([^>]*)/, (_m, tag: string, rest: string) => {
+            let attrs = rest;
+            if (tsSlug) {
+              const cm = attrs.match(/\s*class="([^"]*)"/);
+              if (cm) attrs = attrs.replace(cm[0], ` class="${cm[1]} nn-ts-${tsSlug}"`);
+              else attrs = ` class="nn-ts-${tsSlug}"` + attrs;
+            }
+            return tag + (styleAttr ?? "") + attrs;
+          })
         : inner0;
       // ISSUE-40: the per-breakpoint overrides emit as scoped @media blocks —
       // the section's marker id is the scope, deterministic and round-tripped.
@@ -247,6 +294,32 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
       )
       .map(([k, v]) => `--${k}:${v}`)
     : [];
+  // ISSUE-41: the design tokens. The swatches become --sw-* vars beside the
+  // palette overrides; the text styles become .nn-ts-* classes emitted AFTER
+  // every citizen's own <style> (end of body) — at equal specificity the last
+  // rule wins, so a token beats a citizen's default and loses to the
+  // instance's inline overrides. The source of truth rides data-design.
+  const design = model.design;
+  const swatchVars = design?.swatches?.length
+    ? design.swatches.map((s) => `--sw-${tokenSlug(s.name)}:${s.color}`).join(";")
+    : "";
+  const tsBlock = design?.textStyles?.length
+    ? "<style data-nn-ts>" + design.textStyles.map((tk) => {
+        const decls: string[] = [];
+        if (tk.fontFamily) decls.push(`font-family:${tk.fontFamily}`);
+        if (tk.fontSize !== undefined) decls.push(`font-size:${tk.fontSize}px`);
+        if (tk.fontWeight !== undefined) decls.push(`font-weight:${tk.fontWeight}`);
+        if (tk.textColor) decls.push(`color:${tk.textColor}`);
+        if (tk.lineHeight !== undefined) decls.push(`line-height:${tk.lineHeight}`);
+        if (!decls.length) return "";
+        const slug = tokenSlug(tk.name);
+        // the ROOT only: the citizens keep their craft (their own typography
+        // rules win), the token is the default layer the root's text and
+        // inheriting children follow, and the instance's inline overrides
+        // always beat the class
+        return `.nn-ts-${slug}{${decls.join(";")}}`;
+      }).filter(Boolean).join("") + "</style>"
+    : "";
   const tierRules = (Object.entries(MEDIA_TIERS) as Array<[string, number]>)
     .map(([_tier, px], i) => `@media (max-width:${px}px){.nn-page{--nn-pad:${18 - i * 2}px}}`)
     .join("\n");
@@ -272,7 +345,7 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const footer = slotHtml("footer");
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}">
+<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -282,7 +355,7 @@ ${model.description ? `<meta name="description" content="${esc(model.description
 @layer nn-page {
   :root {
     color-scheme: light;
-    ${vars(t.light)}${overrides.length ? ";" + overrides.join(";") : ""}
+    ${vars(t.light)}${overrides.length ? ";" + overrides.join(";") : ""}${swatchVars ? ";" + swatchVars : ""}
     --body: Georgia, "Iowan Old Style", serif;
     --display: Georgia, "Iowan Old Style", serif;
     --label: system-ui, "Segoe UI", sans-serif;
@@ -381,6 +454,7 @@ ${header}
 ${shell}
 ${footer}
 </div>
+${tsBlock}
 </body>
 </html>
 `;
@@ -394,6 +468,13 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
   const descRaw = html.match(/<meta name="description" content="([^"]*)">/)?.[1];
   const theme = html.match(/data-theme-domain="([a-z]+)"/)?.[1];
   const layout = (html.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single") as PageModel["layout"];
+  // ISSUE-41: the design tokens ride the html tag — the source of truth, not
+  // the emitted CSS (the classes/vars are the cascade's mechanism, re-derived)
+  let design: PageModel["design"] = undefined;
+  const designRaw = html.match(/ data-design="([^"]*)"/)?.[1];
+  if (designRaw) {
+    try { design = JSON.parse(decodeURIComponent(designRaw)) as PageModel["design"]; } catch { /* corrupt is absent — the tokens are a loss the author can rebuild */ }
+  }
   // PKG-030: the Role editor's override is recovered by diffing the :root
   // block against the world's own light palette — compose only ever merges
   // what differs, so the diff is exact and the byte law round-trips.
@@ -459,6 +540,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     title,
     ...(descRaw !== undefined ? { description: unesc(descRaw) } : {}),
     ...(Object.keys(palette).length ? { palette } : {}),
+    ...(design && (design.textStyles?.length || design.swatches?.length) ? { design } : {}),
     theme,
     layout,
     slots,

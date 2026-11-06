@@ -98,6 +98,10 @@ function parseSlots(x: unknown): PageModel["slots"] {
           if (!ALIGN.includes(a)) throw new TypeError(`slots.${id}[${i}].style.align: expected left|center|right`);
           out["align"] = a;
         }
+        // ISSUE-41: the bound text token's name — a reference, not a value
+        if (so["ts"] !== undefined) {
+          out["ts"] = stringOf(so["ts"], `slots.${id}[${i}].style.ts`, { max: 60 });
+        }
         for (const [k, max] of [["width", 2000], ["pad", 400], ["fontSize", 200], ["fontWeight", 900]] as const) {
           const v = so[k];
           if (v !== undefined) {
@@ -109,7 +113,7 @@ function parseSlots(x: unknown): PageModel["slots"] {
           const v = so[k];
           if (v !== undefined) {
             const cs = stringOf(v, `slots.${id}[${i}].style.${k}`, { max: 60 });
-            if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/.test(cs)) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a color`);
+            if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$|^var\(--[a-z0-9-]+\)$/.test(cs)) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a color, a role var, or a swatch var`);
             out[k] = cs;
           }
         }
@@ -277,6 +281,69 @@ export function pageModelFromRaw(x: unknown): PageModel {
         palette[k] = v;
       }
     }
+  let designOut: Record<string, unknown> | undefined;
+  // ISSUE-41: the design tokens ride the boundary — named text styles and
+  // swatches with the same shape laws as the instance style, plus the token
+  // slug collision law (two styles slugging the same would silently share a
+  // class). A reference to a missing token is not a wire lie — compose just
+  // binds nothing — but a malformed token is refused by name.
+  const designRaw2 = o["design"];
+  if (designRaw2 !== undefined && designRaw2 !== null) {
+    const d = reqObj(designRaw2, "design");
+    const outD: Record<string, unknown> = {};
+    const slugs = new Set<string>();
+    const slugOf = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (d["textStyles"] !== undefined) {
+      const arr = arrayOf(d["textStyles"], "design.textStyles");
+      outD["textStyles"] = arr.map((raw, j) => {
+        const t = reqObj(raw, `design.textStyles[${j}]`);
+        const name = stringOf(t["name"], `design.textStyles[${j}].name`, { max: 60 });
+        const slug = slugOf(name);
+        if (!slug) throw new TypeError(`design.textStyles[${j}].name: expected a name with letters or digits`);
+        if (slugs.has("ts:" + slug)) throw new TypeError(`design.textStyles[${j}].name: "${name}" collides with another token`);
+        slugs.add("ts:" + slug);
+        const outT: Record<string, unknown> = { name };
+        if (t["fontFamily"] !== undefined) {
+          const fs = stringOf(t["fontFamily"], `design.textStyles[${j}].fontFamily`, { max: 80 });
+          if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`design.textStyles[${j}].fontFamily: expected a font family list`);
+          outT["fontFamily"] = fs;
+        }
+        for (const [k, max] of [["fontSize", 200], ["fontWeight", 900]] as const) {
+          const v = t[k];
+          if (v !== undefined) {
+            if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`design.textStyles[${j}].${k}: expected a sane positive number`);
+            outT[k] = v;
+          }
+        }
+        if (t["lineHeight"] !== undefined) {
+          const v = t["lineHeight"];
+          if (typeof v !== "number" || !Number.isFinite(v) || v < 0.5 || v > 4) throw new TypeError(`design.textStyles[${j}].lineHeight: expected 0.5-4`);
+          outT["lineHeight"] = v;
+        }
+        if (t["textColor"] !== undefined) {
+          const cs = stringOf(t["textColor"], `design.textStyles[${j}].textColor`, { max: 60 });
+          if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$|^var\(--[a-z0-9-]+\)$/.test(cs)) throw new TypeError(`design.textStyles[${j}].textColor: expected a color, a role var, or a swatch var`);
+          outT["textColor"] = cs;
+        }
+        return outT;
+      });
+    }
+    if (d["swatches"] !== undefined) {
+      const arr = arrayOf(d["swatches"], "design.swatches");
+      outD["swatches"] = arr.map((raw, j) => {
+        const t = reqObj(raw, `design.swatches[${j}]`);
+        const name = stringOf(t["name"], `design.swatches[${j}].name`, { max: 60 });
+        const slug = slugOf(name);
+        if (!slug) throw new TypeError(`design.swatches[${j}].name: expected a name with letters or digits`);
+        if (slugs.has("sw:" + slug)) throw new TypeError(`design.swatches[${j}].name: "${name}" collides with another token`);
+        slugs.add("sw:" + slug);
+        const cs = stringOf(t["color"], `design.swatches[${j}].color`, { max: 60 });
+        if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/.test(cs)) throw new TypeError(`design.swatches[${j}].color: expected a literal color`);
+        return { name, color: cs };
+      });
+    }
+    if (Object.keys(outD).length) designOut = outD;
+  }
     return {
       title,
       theme: themeName,
@@ -284,6 +351,7 @@ export function pageModelFromRaw(x: unknown): PageModel {
       slots: parseSlots(o["slots"]),
       ...(description !== undefined ? { description } : {}),
       ...(palette !== undefined ? { palette } : {}),
+      ...(designOut !== undefined ? { design: designOut } : {}),
     };
   } catch (e) {
     // the toolbox speaks ParseError; the contract here (and the 400 mapping)
