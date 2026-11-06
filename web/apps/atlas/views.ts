@@ -572,9 +572,13 @@ function buildTabs() {
 /** Init from main.ts after the engine is constructed; views boot on ready. */
 export function initViews(engine: EngineHandle): void {
   E = engine;
+  // THE VOLUME ERA: the analytic-view strip (explore / atlas / boundaries /
+  // graph / slices / pathways / clinic) drove the retired surface meshes — in
+  // the voxel atlas those views have nothing to act on. The strip was dead UI
+  // over a working stage ("useless options with no purpose"), so it is not
+  // built; the stage keeps one view, and Slices is a scene toggle in DISPLAY.
+  // The module stays for the day a view has something real to do.
   void E.ready.then(() => {
-    buildTabs();
-    const v = new URLSearchParams(location.search).get("view");
-    if (v && VIEWS.includes(v)) activate(v, { push: false });
+    /* buildTabs(); */
   });
 }

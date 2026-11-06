@@ -656,11 +656,13 @@ async function mountVolumeStage(): Promise<void> {
         float d2 = max(dot(n, L2), 0.0);
         float wrap = 0.5 + 0.5 * d1;
         vec3 H = normalize(L1 + V);
-        float spec = pow(max(dot(n, H), 0.0), 40.0) * 0.26;
+        // matte tissue, not ceramic: a low, broad sheen and a stronger
+        // ambient-occlusion term so the folds read by shade rather than gloss
+        float spec = pow(max(dot(n, H), 0.0), 16.0) * 0.075;
         float rim = pow(1.0 - max(dot(n, V), 0.0), 2.4);
         // two-tone: warm key + cool fill, a wrap so nothing goes dead-black,
         // and the AO only ever softens — never extinguishes — the surface
-        vec3 col = base * (0.36 * ao + 0.56 * d1 + 0.20 * d2 + 0.08 * wrap);
+        vec3 col = base * (0.40 * ao + 0.50 * d1 + 0.18 * d2 + 0.08 * wrap);
         col += base * 0.10;                       // a gentle global bounce
         col += vec3(spec) * (0.4 + 0.6 * ao);
         col += base * rim * 0.28;
@@ -718,7 +720,7 @@ async function mountVolumeStage(): Promise<void> {
               // AO from the field itself: tight in a sulcus, open on a gyrus
               float e2 = vs * 2.4;
               float occ = densAt(p + nrm * e2) + densAt(p + nrm * e2 * 2.0) + densAt(p + nrm * e2 * 3.0);
-              float ao = clamp(1.0 - occ * 0.42, 0.32, 1.0);
+              float ao = clamp(1.0 - occ * 0.52, 0.24, 1.0);
               vec3 base = texelFetch(lut, ivec2(sid - 1, 0), 0).rgb;
               fragColor = vec4(shade(base, nrm, rd, ao), 1.0);
               return;
