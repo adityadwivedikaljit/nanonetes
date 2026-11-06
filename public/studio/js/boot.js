@@ -57,6 +57,8 @@
     const boot = new URLSearchParams(location.search).get("slug");
     const demo = new URLSearchParams(location.search).get("demo");
     if (boot) {
+      const inp = S.$("#slug-input");
+      if (inp && !inp.value) inp.value = boot; // the top bar tells the truth
       await S.loadSlug(boot);
     } else if (demo) {
       const t = state.templates.find((x) => x.domain === demo) ?? state.templates[0];

@@ -7,6 +7,7 @@
  * made path reads templatesHandler (nine canonical models, one per world).
  */
 import { CATALOG, citizen } from "../catalog/registry.ts";
+import { SLUG_RE } from "./slug.ts";
 import type { DescribesCitizen, PropSpec } from "../catalog/types.ts";
 import { composePage, extractPage, type PageModel, type SlotId } from "../layout/page-model.ts";
 import { pageModelFromRaw } from "../layout/validate.ts";
@@ -129,7 +130,7 @@ export type SaveResult =
   | { ok: false; error: string };
 
 export function saveSite(slug: string, model: unknown, deps: SaveDeps): SaveResult {
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { ok: false, error: `illegal slug "${slug}"` };
+  if (!SLUG_RE.test(slug)) return { ok: false, error: `illegal slug "${slug}"` };
   // the boundary first: the wire carries unknown — a named TypeError out on the
   // first lie, so the studio points the author at the field, not at a stack
   let page: PageModel;

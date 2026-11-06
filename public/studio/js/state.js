@@ -263,7 +263,7 @@ window.Studio = window.Studio || {};
     // the save slug law, mirrored client-side (save.js's own convention): a
     // doomed request never leaves the browser — the refusal is named inline,
     // and the server's law stays the backstop
-    const SLUG_LAW = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+    const SLUG_LAW = /^[a-z0-9]+(-[a-z0-9]+)*(~[a-z0-9]+(-[a-z0-9]+)*)?$/; // slug.ts, mirrored
     const wrap = S.el("div", { style: "margin-top:8px;border-top:1px solid var(--line);padding-top:6px" });
     const toggle = S.el("button", {
       class: "hist-toggle",

@@ -21,6 +21,7 @@ import {
 } from "../shared/webnetes/studio/handlers.ts";
 import type { VersionEntry } from "../shared/webnetes/studio/history.ts";
 import { igForSlug, validateMediaPayload, writeMedia } from "../shared/webnetes/studio/media.ts";
+import { SLUG_RE, siteOf } from "../shared/webnetes/studio/slug.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 /** the real hands: write into the aside tree (text or bytes), commit through git */
@@ -197,8 +198,8 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   if (req.method === "GET" && url.pathname === "/api/studio/media-list") {
     const slug = url.searchParams.get("slug") ?? "";
     try {
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
-      const dir = join(ROOT, "aside", slug, "assets", "studio");
+      if (!SLUG_RE.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
+      const dir = join(ROOT, "aside", siteOf(slug), "assets", "studio");
       const files: Array<{ name: string; path: string; mtime: number }> = [];
       try {
         for (const e of Deno.readDirSync(dir)) {
@@ -222,7 +223,7 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     const name = url.searchParams.get("name") ?? "";
     // the same grammar guards the write side enforces: the slug law, and a
     // bare file name — separators (and with them "../" traversal) refused
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+    if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
     if (!/^[A-Za-z0-9.-]+$/.test(name) || name.includes("..")) {
       return json({ ok: false, error: `illegal media name "${name}"` }, 400);
     }
@@ -231,7 +232,7 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     };
     const ext = name.slice(name.lastIndexOf(".")).toLowerCase();
     try {
-      const bytes = Deno.readFileSync(join(ROOT, "aside", slug, "assets", "studio", name));
+      const bytes = Deno.readFileSync(join(ROOT, "aside", siteOf(slug), "assets", "studio", name));
       return new Response(bytes, { headers: { "content-type": types[ext] ?? "application/octet-stream" } });
     } catch {
       return json({ ok: false, error: "not found" }, 404);

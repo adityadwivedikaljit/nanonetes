@@ -565,7 +565,7 @@
   // the page's own slug (the top bar's one truth): uploads land inside that
   // site's asset tree, never anywhere else
   const studioSlug = () =>
-    (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
+    (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
 
   function mediaInput(p, target, row) {
     const wrap = S.el("div", { class: "media-ctl" });

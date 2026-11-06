@@ -26,8 +26,7 @@ export interface IgDeps {
   listHandles: (slug: string) => string[];
 }
 
-/** the slug grammar every studio route enforces (the same law as saveSite) */
-const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+import { SLUG_RE, siteOf } from "./slug.ts";
 /** a bare file name: ASCII letters, digits, dots and hyphens — no separators */
 const NAME_RE = /^[A-Za-z0-9.-]+$/;
 /** the extensions an upload may carry (verified again via magic bytes below) */
@@ -114,7 +113,7 @@ export function writeMedia(
   deps: MediaWriteDeps,
 ): { path: string } {
   if (!SLUG_RE.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
-  deps.write(`aside/${slug}/assets/studio/${media.name}`, media.bytes);
+  deps.write(`aside/${siteOf(slug)}/assets/studio/${media.name}`, media.bytes);
   return { path: `assets/studio/${media.name}` };
 }
 
@@ -128,7 +127,7 @@ export function writeMedia(
  */
 export function igForSlug(slug: string, deps: IgDeps): unknown {
   if (!SLUG_RE.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
-  const handles = new Set(deps.listHandles(slug));
+  const handles = new Set(deps.listHandles(siteOf(slug)));
   const index = deps.readIgIndex();
   const bySlug = (index as { bySlug?: unknown }).bySlug;
   if (typeof bySlug !== "object" || bySlug === null) {

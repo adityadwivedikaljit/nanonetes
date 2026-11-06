@@ -38,7 +38,7 @@
   // side so a doomed post (no slug, or an illegal one) is skipped silently —
   // the real Save button is where refusals surface. Stateful only in time:
   // nothing here touches the model.
-  const DRAFT_LAW = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  const DRAFT_LAW = /^[a-z0-9]+(-[a-z0-9]+)*(~[a-z0-9]+(-[a-z0-9]+)*)?$/; // slug.ts, mirrored
   let draftTimer = 0;
   S.scheduleDraftSave = () => {
     clearTimeout(draftTimer);
@@ -47,7 +47,7 @@
   };
   S.saveDraft = async () => {
     if (!S.isDirty()) return;
-    const slug = (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
+    const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
     const key = "draft-" + slug;
     if (!DRAFT_LAW.test(key)) return;
     let r;
@@ -64,7 +64,7 @@
   };
 
   S.saveSlug = async () => {
-    const slug = (S.$("#slug-input")?.value ?? new URLSearchParams(location.search).get("slug") ?? "").trim();
+    const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
     if (!slug) { S.flash("type a slug first"); return; }
     await S.runCompose();
     const sr = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, model: window.__studioState.model }) });

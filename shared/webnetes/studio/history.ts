@@ -15,8 +15,7 @@ export interface VersionEntry {
   msg: string;
 }
 
-/** the slug grammar every studio route enforces (the same law as saveSite) */
-const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+import { SLUG_RE } from "./slug.ts";
 /** a git object name: short (7) to full (40) lowercase hex */
 const HASH_RE = /^[0-9a-f]{7,40}$/;
 
