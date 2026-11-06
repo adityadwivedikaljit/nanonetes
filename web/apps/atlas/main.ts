@@ -763,7 +763,10 @@ async function mountVolumeStage(): Promise<void> {
       }`,
     transparent: true,
     depthWrite: false,
-    side: THREE.BackSide,
+    // DOUBLE-sided: the fly-to parks the camera INSIDE the volume box for
+    // subcortical targets, and a BackSide-only box renders nothing from in
+    // there (the blank stage the CEO's deep link showed)
+    side: THREE.DoubleSide,
   });
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
   mesh.scale.copy(boxSize);
