@@ -555,7 +555,7 @@ function activate(name: string, { push = true } = {}): void {
   E.invalidate();   // view enter/leave mutates state outside the engine's own paths
 }
 
-function buildTabs() {
+function _buildTabs() { // parked: the strip call is commented out below — kept for the lane that re-enables it (lint: no-unused-vars)
   const tabs = document.createElement("nav");
   tabs.id = "viewTabs";
   tabs.setAttribute("aria-label", "Analytic views");
