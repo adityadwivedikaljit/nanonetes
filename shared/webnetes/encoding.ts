@@ -8,6 +8,17 @@ export const decode = (s: string): string =>
 export const encode = (s: string): string =>
   s.replaceAll("&", "&amp;").replaceAll("'", "&#x27;").replaceAll('"', "&quot;");
 
+/** ISSUE-48: the links-in-text convention — "[label](https://url)" in a
+ * long-text prop becomes an anchor on render, and an anchor in extracted
+ * markup becomes the convention text. One source of truth: the components
+ * (hero) and the catalog (story, contact) both live under this module. */
+export const mdLinks = (escaped: string): string =>
+  escaped.replace(/\[([^\]]+)\]\((https?:[^\s)'"<>]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+
+/** the reverse: an anchor in extracted markup becomes the convention text. */
+export const unmdLinks = (html: string): string =>
+  html.replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)");
+
 /** The aside templates encode ONLY spaces in the WhatsApp greeting. */
 export const minimalHrefEncode = (s: string): string => s.replaceAll(" ", "%20");
 

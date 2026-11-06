@@ -24,7 +24,7 @@
 // element grammar untouched — a variant changes layout, never semantics — so
 // content editing works under every chrome.
 
-import { decode, encode } from "../webnetes/encoding.ts";
+import { decode, encode, mdLinks, unmdLinks } from "../webnetes/encoding.ts";
 import {
   type ComponentDefinition,
   type ThemeTokens,
@@ -110,7 +110,8 @@ export function extractHero(html: string, slug: string): HeroProps {
     veil: region.includes('class="hero-veil"'),
     kicker: decode(once(KICKER_RE, "kicker")),
     headline: decode(once(HEADLINE_RE, "headline")),
-    lede: decode(once(LEDE_RE, "lede")),
+    // ISSUE-48: the links-in-text convention — anchors become the markdown
+    lede: decode(unmdLinks(once(LEDE_RE, "lede"))),
     credentials: decode(once(CREDENTIALS_RE, "credentials")),
     actions,
   };
@@ -126,7 +127,7 @@ export function renderHeroShipped(p: HeroProps): string {
     `<section class="hero ${p.variant}">\n` + veil +
     `    <p class="kicker">${encode(p.kicker)}</p>\n` +
     `    <h1>${encode(p.headline)}</h1>\n` +
-    `    <p class="lede">${encode(p.lede)}</p>\n` +
+    `    <p class="lede">${mdLinks(encode(p.lede))}</p>\n` +
     `    <div class="facts mono">\n` +
     `      <span>${encode(p.credentials)}</span>\n` +
     `    </div>\n` +

@@ -12,12 +12,7 @@ export const esc = (s: string) => s.split("&").join("&"+"amp;").split("<").join(
  * constrained to https? with no quotes/angle brackets so the anchor is safe),
  * extract converts anchors back to the convention. The convention lives
  * INSIDE the text prop: it survives esc/unesc and the byte law untouched. */
-export const mdLinks = (escaped: string) =>
-  escaped.replace(/\[([^\]]+)\]\((https?:[^\s)'"<>]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
-
-/** the reverse: an anchor in extracted markup becomes the convention text. */
-export const unmdLinks = (html: string) =>
-  html.replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)");
+export { mdLinks, unmdLinks } from "../encoding.ts";
 
 export const unesc = (s: string) => s.split("&"+"quot;").join('"').split("&"+"lt;").join("<").split("&"+"gt;").join(">").split("&"+"amp;").join("&");
 export const grp = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");

@@ -127,8 +127,18 @@ const ALLOWED_EXTERNAL = ["https://wa.me/", "https://www.instagram.com/", "https
 
 export function validateOffline(html: string): LawViolation[] {
   const out: LawViolation[] = [];
-  for (const m of html.matchAll(/(?:src|href)="(https?:\/\/[^"]+)"/gi)) {
+  // the statute's own words: no external SUBRESOURCES — things the page FETCHES
+  // (script/img/iframe src, <link> stylesheets). An anchor's href is
+  // navigation, not a fetch: the page's meaning survives an airplane, the
+  // click just goes somewhere. The channels (wa.me, instagram) were always
+  // anchors — the old blanket href sweep refused a business's own external
+  // links while allowing the channels', incoherent with its own statement.
+  for (const m of html.matchAll(/\b(?:src|href)="(https?:\/\/[^"]+)"/gi)) {
     const url = m[1] ?? "";
+    const tagStart = Math.max(html.lastIndexOf("<a ", m.index ?? 0), html.lastIndexOf("<a\t", m.index ?? 0));
+    const tagEnd = html.indexOf(">", m.index ?? 0);
+    const inAnchor = tagStart !== -1 && tagEnd !== -1 && html.slice(tagStart, tagEnd).startsWith("<a ");
+    if (inAnchor) continue; // navigation — the airplane keeps the meaning
     if (ALLOWED_EXTERNAL.some((a) => url.startsWith(a))) continue;
     out.push(vi("offline", `external subresource: ${url.slice(0, 80)}`));
   }
