@@ -483,3 +483,21 @@ html.embed body { padding: 0; }
 .region-papers li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 12.5px "Spline Sans Mono", ui-monospace, monospace; }
 .region-papers a { color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
 .region-papers a:hover { opacity: 1; }
+
+/* the rotatable voxel model on a region page */
+.region-model {
+  height: 360px; width: 100%; max-width: 860px; border-radius: 10px;
+  border: 1px solid var(--line, #2a2a2e);
+  background:
+    radial-gradient(80% 70% at 50% 35%, color-mix(in srgb, var(--region-accent, #8FAFDA) 10%, transparent), transparent 70%),
+    #0c0e11;
+  overflow: hidden; touch-action: none;
+}
+.region-figure-3d {
+  font: 11px/1 "Spline Sans Mono", ui-monospace, monospace; letter-spacing: .05em;
+  text-transform: uppercase; color: inherit; background: transparent; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 20px; padding: 5px 10px; margin-left: 6px;
+}
+.region-figure-3d:hover { border-color: currentColor; }
+.region-figure-3d:disabled { opacity: .6; cursor: default; }

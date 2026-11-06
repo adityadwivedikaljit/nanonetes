@@ -66,21 +66,53 @@ if (lobeLine) document.getElementById("region-lobe").textContent = lobeLine;
 
 // THE FIGURE — three 1 mm slices through the region's own centre, generated
 // from the label volume (scripts/gen-region-figures.py). Static, lazy, alt-texted.
+// The 3D model is one click away and loads only then: the region's own voxels,
+// ~12 KB, no label volume on a text page.
 {
   const slot = document.getElementById("region-sits-block");
   if (slot) {
     const fig = document.createElement("figure");
     fig.className = "region-figure";
+
     const img = document.createElement("img");
     img.src = `/assets/regions/figures/${encodeURIComponent(ID)}.png`;
     img.alt = `${meta.name || ID}: axial, coronal and sagittal 1 mm slices through the region's centre, the region lit in its lobe colour against the rest of the brain in grey.`;
     img.loading = "lazy";
     img.decoding = "async";
     img.width = 1548; img.height = 512;
-    img.onerror = () => fig.remove();
+    img.onerror = () => img.remove();
+
+    const stage = document.createElement("div");
+    stage.className = "region-model";
+    stage.hidden = true;
+
     const cap = document.createElement("figcaption");
     cap.textContent = "axial · coronal · sagittal through the region's centre — 1 mm voxels; the region is lit, the rest of the brain is grey";
-    fig.append(img, cap);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "region-figure-3d";
+    btn.textContent = "Rotate it in 3D ▸";
+    btn.onclick = async () => {
+      btn.disabled = true;
+      btn.textContent = "Loading the voxels…";
+      try {
+        const mod = window.__regionModelMod || (window.__regionModelMod = await import("/assets/regions/model-view.js"));
+        img.style.display = "none";
+        stage.hidden = false;
+        await mod.mountRegionModel(stage, ID, typeof ACCENT === "string" ? ACCENT : null);
+        cap.textContent = "the region's own 1 mm boundary voxels — drag to orbit, scroll to zoom";
+        btn.hidden = true;
+      } catch (err) {
+        console.warn("3D model unavailable:", err);
+        btn.disabled = false;
+        btn.textContent = "3D unavailable here";
+      }
+    };
+    cap.append(" ");
+    cap.append(btn);
+
+    fig.append(img, stage, cap);
     slot.after(fig);
   }
 }
