@@ -260,7 +260,7 @@ interface VolumeState {
   centerVox: [number, number, number];
   rgba: Uint8Array;
   lut: { id: number; name: string; color: string; group: string; regionId: string | null }[];
-  byId: { name: string; regionId: string | null }[];
+  byId: { name: string; regionId: string | null; lobe: string }[];
 }
 let volumeState: VolumeState | null = null;
 
@@ -370,9 +370,11 @@ function showTip3d(ev: PointerEvent, id: number): void {
   // the generator never named the 150 cortical parcels ("Structure 11153") —
   // when the label is nameless, the JOINED REGION is the honest name to show
   const unnamed = /^Structure \d+$/.test(rawName);
-  const head = unnamed && regionName ? regionName : rawName;
+  const lobe = entry?.lobe ?? '';
+  const lobeName = lobe && lobe !== 'other' ? `${lobe[0]!.toUpperCase()}${lobe.slice(1)} cortex` : 'Cortex';
+  const head = unnamed ? (regionName ?? lobeName) : rawName;
   const sub = unnamed
-    ? (regionName ? 'parcel of record' : 'unnamed parcel · no region join')
+    ? (regionName ? 'parcel of record' : 'parcel · not in the region index')
     : (regionName ?? 'unjoined parcel');
   tip3d.innerHTML = '';
   const n = document.createElement('span'); n.className = 'n'; n.textContent = head;
@@ -681,8 +683,14 @@ async function mountVolumeStage(): Promise<void> {
   mesh.renderOrder = 5;
   scene.add(mesh);
 
-  const byId: { name: string; regionId: string | null }[] = [];
-  for (const e of meta.lut) byId[e.id] = { name: e.name, regionId: e.group === 'white' ? null : e.regionId };
+  const byId: { name: string; regionId: string | null; lobe: string }[] = [];
+  for (const e of meta.lut) {
+    byId[e.id] = {
+      name: e.name,
+      regionId: e.group === 'white' ? null : e.regionId,
+      lobe: parcelHex[String(e.id)]?.lobe ?? e.group,
+    };
+  }
   volumeState = { mask, maskTex, byRegionId, labels: lo, dims, bbox: bb, centerVox, rgba: lutData, lut: meta.lut, byId };
 
   // the markers have been waiting for this: their anchors are the voxels
