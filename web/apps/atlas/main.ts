@@ -1271,7 +1271,10 @@ function flyToRegion(r: EnginePart): void {
     : new THREE.Vector3(...r.normal);
   // the volume is drawn at true size (mm/90), so the old close-up distances
   // parked the camera inside the cortex. Frame the region from outside.
-  const dist = r.kind === 'internal' ? 1.10 : 1.25;
+  // park the camera far enough OUT that the ghost brain is visible around
+  // the structure — flying to a subcortical region used to fill the frame
+  // with voxels and nothing else
+  const dist = r.kind === 'internal' ? 1.80 : 1.55;
   flyTo(tgt.clone().add(dir.multiplyScalar(dist)).toArray(), tgt.toArray(), 900);
 }
 
