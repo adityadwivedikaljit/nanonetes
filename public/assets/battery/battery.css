@@ -501,3 +501,4 @@ html.embed body { padding: 0; }
 }
 .region-figure-3d:hover { border-color: currentColor; }
 .region-figure-3d:disabled { opacity: .6; cursor: default; }
+.region-fx.generic, .inst-fx.generic { opacity: .6; font-style: italic; }

@@ -14,6 +14,17 @@ const corr = await (await fetch("/assets/brain/data/correlates.json")).json();
 const regionsDoc = await (await fetch("/assets/brain/data/regions.json")).json();
 
 const moduleKey = crosswalk.hosted && crosswalk.hosted[ID] ? crosswalk.hosted[ID] : crosswalk[ID];
+
+// a fifth of the matrix rows carry the network template instead of a finding;
+// printed raw it reads as nonsense, so it is collapsed to honest structure
+const NETWORK_RE = /Co-engaged through the (.+?) network of record/;
+function effectOf(row) {
+  const t = (row.observedEffect || "").trim();
+  const m = t.match(NETWORK_RE);
+  if (m) return { text: `Member of the ${m[1]} network — the instrument drives it; no pair-level finding is on record.`, generic: true };
+  return { text: t || "No effect note on record for this pair.", generic: false };
+}
+
 const regionNames = {}, regionNodes = {};
 for (const r of regionsDoc.regions) { regionNames[r.id] = r.name; regionNodes[r.id] = r.node || ""; }
 
@@ -90,12 +101,12 @@ for (const [rid, rows] of regionsSorted) {
   card.appendChild(rolesLine);
   const fxSeen = new Set();
   for (const r of rows) {
-    const text = (r.observedEffect || "").trim();
-    if (!text || fxSeen.has(text)) continue;
-    fxSeen.add(text);
+    const eff = effectOf(r);
+    if (!eff.text || fxSeen.has(eff.text)) continue;
+    fxSeen.add(eff.text);
     const fx = document.createElement("p");
-    fx.className = "inst-fx";
-    fx.textContent = text;
+    fx.className = "inst-fx" + (eff.generic ? " generic" : "");
+    fx.textContent = eff.text;
     card.appendChild(fx);
     if (fxSeen.size >= 3) break;
   }
