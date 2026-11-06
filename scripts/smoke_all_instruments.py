@@ -38,16 +38,17 @@ def main():
     HOSTED = hosted.get("hosted", hosted)
     slugs = sorted({s for s in HOSTED.values() if s})[:LIMIT]
 
-    req = urllib.request.Request(f"http://127.0.0.1:{PORT}/json/new?about:blank", method="PUT")
-    tid = json.loads(urllib.request.urlopen(req, timeout=10).read())["id"]
-    cdp = C.CDP("127.0.0.1", PORT, tid)
-    cdp.send("Runtime.enable")
-    cdp.send("Page.enable")
-    cdp.send("Emulation.setDeviceMetricsOverride", {"width": 1200, "height": 800, "deviceScaleFactor": 1, "mobile": False})
-    cdp.send("Page.addScriptToEvaluateOnNewDocument", {"source": COLLECT})
-
     results = []
     for i, slug in enumerate(slugs, 1):
+        # a FRESH tab per instrument: reusing one tab across 51 navigations
+        # produced phantom failures (state from the previous run leaking in)
+        req = urllib.request.Request(f"http://127.0.0.1:{PORT}/json/new?about:blank", method="PUT")
+        tid = json.loads(urllib.request.urlopen(req, timeout=10).read())["id"]
+        cdp = C.CDP("127.0.0.1", PORT, tid)
+        cdp.send("Runtime.enable")
+        cdp.send("Page.enable")
+        cdp.send("Emulation.setDeviceMetricsOverride", {"width": 1200, "height": 800, "deviceScaleFactor": 1, "mobile": False})
+        cdp.send("Page.addScriptToEvaluateOnNewDocument", {"source": COLLECT})
         cdp.send("Page.navigate", {"url": f"{BASE}/instruments/run/#{slug}"})
         time.sleep(4.2)
         begin = cdp.evaluate("""(() => {
@@ -76,6 +77,10 @@ def main():
         ok = begin != "no-button" and ("run" in (d.get("shown") or []) or "results" in (d.get("shown") or [])) and not d.get("errs")
         results.append({"slug": slug, "begin": begin, "ok": ok, **d})
         print(f"[{i}/{len(slugs)}] {slug:24s} {'OK ' if ok else 'FAIL'} begin={begin!r} shown={d.get('shown')} errs={d.get('errs')}", flush=True)
+        try:
+            urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json/close/{tid}", timeout=5).read()
+        except Exception:
+            pass
 
     bad = [r for r in results if not r["ok"]]
     print(f"\n=== {len(results) - len(bad)}/{len(results)} started cleanly ===")

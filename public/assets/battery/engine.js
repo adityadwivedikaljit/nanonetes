@@ -277,7 +277,17 @@ async function renderBrief(id) {
   body.replaceChildren(...meta.brief.map((p) => el("p", {}, p)));
   if (meta.safety) body.append(el("p", { class: "safety-note" }, meta.safety));
   regionChips($("brief-regions"), meta.regions);
-  $("begin-btn").onclick = () => runTest(id);
+  // a rejection inside a run must never read as "the instrument is broken":
+  // it is caught, logged with its stack, and the brief stays up to retry
+  $("begin-btn").onclick = () => {
+    $("begin-btn").disabled = true;
+    runTest(id)
+      .catch((err) => {
+        console.error("[battery] run failed:", err && err.stack || err);
+        show("brief");
+      })
+      .finally(() => { $("begin-btn").disabled = false; });
+  };
   show("brief");
   return meta;
 }
