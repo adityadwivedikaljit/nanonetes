@@ -562,12 +562,12 @@ async function mountVolumeStage(): Promise<void> {
     const lobe = parcelHex[String(e.id)]?.lobe ?? '';
     const baseHex = (lobe && lobeHex[lobe]) ? lobeHex[lobe]! : e.color;
     tmpCol.set(baseHex);
-    // one calm chord: pull the saturation down and hold every lobe at the
-    // same value, so the brain reads as one object, not a beach ball
+    // the lobes keep their true pastel hue, held at one bright value — the
+    // brain must read as a coloured parcellation, not a monochrome shadow
     const hsl = { h: 0, s: 0, l: 0 };
     tmpCol.getHSL(hsl);
     const jitter = 0.97 + 0.06 * ((Math.sin(e.id * 12.9898) * 43758.5453) % 1 + 1) % 1;
-    tmpCol.setHSL(hsl.h, hsl.s * 0.74, hsl.l * jitter);
+    tmpCol.setHSL(hsl.h, Math.min(0.88, hsl.s * 1.05), 0.62);
     let f = 1.0;
     if (e.group === 'white') f *= 0.80;          // marrow, not chalk
     if (e.group === 'ventricle') f *= 0.92;
@@ -661,12 +661,16 @@ async function mountVolumeStage(): Promise<void> {
         vec3 V = -rd;
         float d1 = max(dot(n, L1), 0.0);
         float d2 = max(dot(n, L2), 0.0);
+        float wrap = 0.5 + 0.5 * d1;
         vec3 H = normalize(L1 + V);
-        float spec = pow(max(dot(n, H), 0.0), 44.0) * 0.20;
-        float rim = pow(1.0 - max(dot(n, V), 0.0), 2.6);
-        vec3 col = base * (0.26 * ao + 0.60 * d1 + 0.15 * d2);
-        col += vec3(spec) * (0.35 + 0.65 * ao);
-        col += base * rim * 0.22;
+        float spec = pow(max(dot(n, H), 0.0), 40.0) * 0.26;
+        float rim = pow(1.0 - max(dot(n, V), 0.0), 2.4);
+        // two-tone: warm key + cool fill, a wrap so nothing goes dead-black,
+        // and the AO only ever softens — never extinguishes — the surface
+        vec3 col = base * (0.36 * ao + 0.56 * d1 + 0.20 * d2 + 0.08 * wrap);
+        col += base * 0.10;                       // a gentle global bounce
+        col += vec3(spec) * (0.4 + 0.6 * ao);
+        col += base * rim * 0.28;
         return col;
       }
 
