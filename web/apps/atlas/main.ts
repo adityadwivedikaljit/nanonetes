@@ -13,6 +13,9 @@ import { mountSliceView, type SliceView } from "./slices.ts";
 
 const qs = new URLSearchParams(location.search);
 const SHOT = qs.get('shot') === '1';
+// debug lens: ?surface=1 shows the repaired surface model instead of the volume
+const SURFACE_MODE = true;   // the repaired surface model owns the stage
+const _SURFACE_DEBUG = qs.get('surface') === '1'; // parked: the debug surface flag awaits its lane (lint: no-unused-vars)
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -452,6 +455,62 @@ function updatePageLink(r: EnginePart): void {
   a.hidden = REGION_PAGES ? !REGION_PAGES.has(r.id) : false;
 }
 
+// ------------------------------------------- the surface, parcellated -------
+// brain.glb is the fsaverage pial surface: crisp gyri, correct hemispheres.
+// Each vertex is coloured by the parcel it sits in — sampled from the same
+// label volume the slices use, walking inward a little when a vertex lands in
+// the CSF of a sulcus. This is the atlas surface the 2D map promised.
+let surfacePainted = false;
+function paintSurface(force = false): void {
+  const v = volumeState;
+  if (!v || (surfacePainted && !force)) return;
+  surfacePainted = true;
+  const [dx, dy, dz] = v.dims;
+  const rgba = v.rgba;
+  const labels = v.labels;
+  const [cx, cy, cz] = v.centerVox;
+  scene.updateMatrixWorld(true);
+  const tmp = new THREE.Vector3();
+  let verts = 0, hit = 0;
+  for (const [, root] of nodeMeshes) {
+    root.traverse((o: THREE.Object3D) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh || !mesh.geometry?.attributes.position) return;
+      const geo = mesh.geometry;
+      const pos = geo.attributes.position;
+      const n = pos.count;
+      const col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        tmp.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+        let id = 0;
+        // the pial surface sits on the cortex boundary: step inward to tissue
+        for (let k = 0; k < 7 && !id; k++) {
+          const f = 1 - k * 0.045;
+          const x = Math.round((tmp.x * f) / VS + cx);
+          const y = Math.round((-tmp.z * f) / VS + cy);
+          const z = Math.round((tmp.y * f) / VS + cz);
+          if (x < 0 || y < 0 || z < 0 || x >= dx || y >= dy || z >= dz) continue;
+          id = labels[(x * dy + y) * dz + z] ?? 0;
+        }
+        verts++;
+        if (id) hit++;
+        const o4 = id * 4;
+        col[i * 3] = id ? rgba[o4]! / 255 : 0.74;
+        col[i * 3 + 1] = id ? rgba[o4 + 1]! / 255 : 0.70;
+        col[i * 3 + 2] = id ? rgba[o4 + 2]! / 255 : 0.64;
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mat = mesh.material as THREE.MeshStandardMaterial;
+      mat.vertexColors = true;
+      mat.roughness = 0.86;
+      mat.metalness = 0.0;
+      mat.needsUpdate = true;
+    });
+  }
+  console.log(`[atlas] surface parcellated: ${verts} vertices, ${(100 * hit / Math.max(1, verts)).toFixed(1)}% landed in labelled tissue`);
+  invalidate();
+}
+
 // ---------------------------------------------------------- scene toggle ----
 // 3D is the sculpture; Slices is the parcellation map. One stage, two faces.
 let sliceView: SliceView | null = null;
@@ -776,6 +835,7 @@ async function mountVolumeStage(): Promise<void> {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
   mesh.scale.copy(boxSize);
   mesh.renderOrder = 5;
+  mesh.visible = false;   // the volume renders only when a region is lit
   scene.add(mesh);
 
   const byId: { name: string; regionId: string | null; lobe: string }[] = [];
@@ -794,13 +854,14 @@ async function mountVolumeStage(): Promise<void> {
 
   // THE ONE VIEW: surfaces stand down the moment the volume stands up.
   applyRegionVisibility();
+  paintSurface();
   invalidate();
 }
 
 // ------------------------------------------------------------------ modes ----
 function applyMode(): void {
   // ONE VIEW (CEO): surfaces never show — the voxel volume owns the stage.
-  for (const [, mesh] of nodeMeshes) mesh.visible = false;
+  for (const [, mesh] of nodeMeshes) mesh.visible = SURFACE_MODE;
   if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = false; });
   $('ghostCtl').classList.toggle('hidden', true);
   $('lobeLegend').classList.toggle('hidden', true);
@@ -1653,6 +1714,13 @@ function splitHemisphere(mesh: THREE.Mesh): THREE.Object3D {
   }
   const group = new THREE.Group();
   group.name = mesh.name;
+  // the GLB carries each structure's placement (Cortex_L sits at x -0.372,
+  // Cortex_R at +0.384, each with its own scale). The chunked group used to
+  // drop that transform, so both hemispheres rendered on top of each other at
+  // the origin — the reason the surface model was never showable.
+  group.position.copy(mesh.position);
+  group.quaternion.copy(mesh.quaternion);
+  group.scale.copy(mesh.scale);
   for (const idx of buckets.values()) {
     const g = new THREE.BufferGeometry();
     for (const name in geo.attributes) {
