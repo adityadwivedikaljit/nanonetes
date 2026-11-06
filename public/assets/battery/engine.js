@@ -379,5 +379,11 @@ async function route(attempt = 0) {
       el("li", { class: "group-row" }, "The battery could not load on this connection — pull to refresh and try again."));
   }
 }
-window.addEventListener("hashchange", route);
-route();
+/* The orchestrator boots only where its own sections exist: test modules are
+   imported for their metadata on data-driven pages (the instruments catalog,
+   the landing list), and route() there would reach for #choose and crash the
+   page's console. Inert off /battery/, unchanged on it. */
+if (document.getElementById("choose")) {
+  window.addEventListener("hashchange", route);
+  route();
+}

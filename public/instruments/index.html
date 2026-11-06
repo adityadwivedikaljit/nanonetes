@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var k = "nanonetes-theme";
+  function apply(t) { document.documentElement.setAttribute("data-theme", t); }
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var s = null; try { s = localStorage.getItem(k); } catch (err) {}
+    if (!s) apply(e.matches ? "dark" : "light");
+  });
+})();
+</script>
+<title>Instruments — Nanonetes</title>
+<meta name="description" content="The full hosted battery, generated from the data of record: every instrument with what it measures, how long it takes, and the brain regions its graded matrix rows engage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317171B'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%238FAFDA' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#17171B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/brand/style.css?v=@@V@@">
+<link rel="stylesheet" href="/assets/battery/battery.css?v=@@V@@">
+<style>
+  /* instruments-catalog specifics — the battery's own classes carry the rest */
+  .inst-count { color: var(--ink-soft, #8b8b83); font-size: 14px; margin: 6px 0 0; }
+  .inst-count strong { color: inherit; font-family: "Spline Sans Mono", ui-monospace, monospace; font-weight: 500; }
+  .matrix-note { font-size: 13px; color: var(--ink-soft, #8b8b83); margin-top: 4px; }
+  .matrix-note a { color: inherit; }
+  .test-matrix { display: block; font-size: 12.5px; color: var(--ink-soft, #8b8b83); margin-top: 2px; }
+  .test-matrix .role { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 11.5px; }
+  .named-only { margin-top: 26px; }
+  .named-only summary { cursor: pointer; color: var(--ink-soft, #8b8b83); font-size: 13.5px; }
+  .named-only ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .named-only li { font-size: 13px; color: var(--ink-soft, #8b8b83); }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="wordmark" href="/">nanonetes</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <span class="lines" aria-hidden="true"></span>
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/brain/">Brain</a>
+    <a href="/battery/">Run the battery</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg class="ic-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    <svg class="ic-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+  <div class="auth-slot" id="auth-slot"></div>
+</header>
+
+<main>
+  <section class="battery-hero" aria-labelledby="choose-title">
+    <h1 id="choose-title">The instruments</h1>
+    <p class="inst-count" id="inst-count">Counting from the data of record…</p>
+    <p class="battery-lede">Every instrument below is served from the generated
+    crosswalk and the graded correlate matrix — the counts on this page are the
+    data's counts. Pick one to run it in the browser; results stay yours.</p>
+    <ol class="test-index" id="test-index"></ol>
+    <details class="named-only" id="named-only" hidden>
+      <summary>Named in the matrix, not yet hosted <span id="named-count"></span></summary>
+      <ul id="named-list"></ul>
+    </details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>nanonetes — neurotechnology · psychological technology</span>
+  <span>© 2026 · generated from the correlate matrix of record</span>
+</footer>
+
+<script src="/assets/brand/nav.js?v=@@V@@"></script>
+<script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
+<script type="module">
+/* THE DATA OF RECORD, never hand-typed:
+   - hosted-instruments.json — the generated instrument→battery-module crosswalk
+   - correlates.json — the graded matrix (pairs + per-region instrument rows)
+   - /assets/battery/tests/<slug>.js — each module's own metadata
+   Anything the JSONs don't say, the page doesn't claim. */
+const crosswalkDoc = await (await fetch("/assets/brain/data/hosted-instruments.json")).json();
+const HOSTED = crosswalkDoc.hosted;                     // matrix instrument id → battery slug
+const matrix = await (await fetch("/assets/brain/data/correlates.json")).json();
+
+/* invert the matrix: slug → { regions:Set, roles:Set, pairCount } via every
+   crosswalk key that resolves to it */
+const bySlug = new Map();
+for (const [regionId, rows] of Object.entries(matrix.parts)) {
+  for (const row of rows) {
+    const slug = HOSTED[row.instrument];
+    if (!slug) continue;
+    let agg = bySlug.get(slug);
+    if (!agg) bySlug.set(slug, agg = { regions: new Set(), roles: new Set(), pairs: 0 });
+    agg.pairs += 1;
+    agg.regions.add(regionId);
+    agg.roles.add(row.role);
+  }
+}
+const ROLE_LABEL = { assessor: "assesses", inhibitor: "inhibits", stimulator: "stimulates" };
+
+const importMeta = async (slug) => {
+  try { return (await import(`/assets/battery/tests/${slug}.js`)).default; }
+  catch { return null; }
+};
+
+const list = document.getElementById("test-index");
+const frag = document.createDocumentFragment();
+const slugs = [...new Set(Object.values(HOSTED))].sort((a, b) => a.localeCompare(b));
+const metas = await Promise.all(slugs.map(importMeta));
+
+const rows = slugs.map((slug, i) => ({ slug, meta: metas[i], agg: bySlug.get(slug) }))
+  .sort((a, b) => (a.meta?.group ?? "").localeCompare(b.meta?.group ?? "") || (a.meta?.name ?? a.slug).localeCompare(b.meta?.name ?? b.slug));
+
+let group = null;
+for (const { slug, meta, agg } of rows) {
+  if ((meta?.group ?? "Instruments") !== group) {
+    group = meta?.group ?? "Instruments";
+    const li = document.createElement("li");
+    li.className = "group-row";
+    li.setAttribute("role", "presentation");
+    li.textContent = group;
+    frag.append(li);
+  }
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.className = "test-card";
+  a.href = `/battery/#${slug}`;
+  const name = document.createElement("span");
+  name.className = "test-name";
+  name.textContent = meta ? meta.name : slug;
+  const measures = document.createElement("span");
+  measures.className = "test-measures";
+  measures.textContent = meta ? meta.measures : "";
+  const matrixLine = document.createElement("span");
+  matrixLine.className = "test-matrix";
+  if (agg) {
+    const roles = [...agg.roles].map((r) => ROLE_LABEL[r] ?? r).join(", ");
+    matrixLine.innerHTML = `<span class="role">${agg.pairs}</span> graded pairs across <span class="role">${agg.regions.size}</span> regions — ${roles}`;
+  }
+  const metaLine = document.createElement("span");
+  metaLine.className = "test-meta mono";
+  metaLine.textContent = meta ? `≈ ${meta.minutes} min · ${meta.mode === "scale" ? "self-report" : "performance"}` : "";
+  a.append(name, measures, matrixLine, metaLine);
+  li.append(a);
+  frag.append(li);
+}
+list.replaceChildren(frag);
+
+/* the count is the data's count — rendered, never typed */
+document.getElementById("inst-count").innerHTML =
+  `<strong>${slugs.length}</strong> hosted instruments · ` +
+  `<strong>${matrix.pairs.toLocaleString("en-US")}</strong> graded instrument–region pairs across ` +
+  `<strong>${Object.keys(matrix.parts).length}</strong> regions`;
+
+/* the honest pendings: matrix instrument ids with no hosted module */
+const named = Object.keys(matrix.parts).length
+  ? [...new Set(Object.values(matrix.parts).flat().map((r) => r.instrument))].filter((id) => !HOSTED[id]).sort()
+  : [];
+if (named.length) {
+  const det = document.getElementById("named-only");
+  det.hidden = false;
+  document.getElementById("named-count").textContent = `· ${named.length}`;
+  document.getElementById("named-list").replaceChildren(
+    ...named.map((id) => { const li = document.createElement("li"); li.textContent = id; return li; }));
+}
+</script>
+<script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
+</body>
+</html>
