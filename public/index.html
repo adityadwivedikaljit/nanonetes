@@ -444,21 +444,21 @@
     & span::before { content: "— "; color: var(--signal); }
   }
 
-  /* ---- battery ---- */
-  .battery-head {
+  /* ---- instruments ---- */
+  .inst-head {
     max-inline-size: 52ch;
     margin-block-end: clamp(1.8rem, 4vw, 3rem);
     & h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
     & p { color: var(--soft); margin-top: .6rem; }
   }
-  /* ---- battery: separated groups, whole-row links, show-more with fade ---- */
-  .battery-groups {
+  /* ---- instruments: separated groups, whole-row links, show-more with fade ---- */
+  .inst-groups {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
     gap: 1.2rem;
     align-items: start;
   }
-  .battery-group {
+  .inst-group {
     background: var(--raise);
     border: 1px solid var(--rule);
     border-radius: 1rem;
@@ -513,7 +513,7 @@
     &:hover { text-decoration: underline; text-underline-offset: 3px; }
     &:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
   }
-  .battery-foot {
+  .inst-foot {
     margin-block-start: 1.2rem;
     font-size: .88rem;
     color: var(--soft);
@@ -584,27 +584,27 @@
 
   
 
-  <section class="battery-section" id="battery" aria-labelledby="battery-title">
-    <div class="battery-head">
-      <h2 id="battery-title">The instruments</h2>
+  <section class="inst-section" id="instruments" aria-labelledby="inst-title">
+    <div class="inst-head">
+      <h2 id="inst-title">The instruments</h2>
       <p>Every instrument states the brain regions it engages. Parameters are documented
       like reagents; your run history stays yours.</p>
     </div>
-    <div class="battery-groups" id="battery-groups">
+    <div class="inst-groups" id="inst-groups">
       <noscript><p class="group-note">The instrument list is generated from the data of record — enable JavaScript to load it, or open <a href="/instruments/">the instruments page</a>.</p></noscript>
     </div>
     <p class="inst-data-count" id="inst-data-count" style="color:#8b8b83;font-size:13.5px;margin:14px 0 0"></p>
-    <p class="battery-foot"><a href="/instruments/">The full instruments page →</a> — every hosted instrument,
+    <p class="inst-foot"><a href="/instruments/">The full instruments page →</a> — every hosted instrument,
     generated from the graded correlate matrix. Peripheral signals ride the same sampling timeline: webcam-based
     pupillometry first, OpenBCI-class EEG on the roadmap. Batteries import and export in
     the dialects of the open ecosystems — PsyToolkit, jsPsych, PEBL, lab.js, PCIbex.</p>
-    <p class="battery-foot">Peripheral signals ride the same sampling timeline: webcam-based
+    <p class="inst-foot">Peripheral signals ride the same sampling timeline: webcam-based
     pupillometry first, OpenBCI-class EEG on the roadmap. Batteries import and export in
     the dialects of the open ecosystems — PsyToolkit, jsPsych, PEBL, lab.js, PCIbex.</p>
   </section>
 
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="battery-head">
+    <div class="inst-head">
       <h2 id="contact-title">Three ways in</h2>
       <p>Whether you practise, research, or invest — there is a door here for you.</p>
     </div>
@@ -657,9 +657,9 @@
 <script>
 /* THE INSTRUMENTS SECTION IS THE DATA'S: rendered from hosted-instruments.json
    (the generated crosswalk) + correlates.json (the graded matrix) + each
-   battery module's own metadata. No hand-typed counts, no hand-typed list. */
+   the instrument module's own metadata. No hand-typed counts, no hand-typed list. */
 (async () => {
-  const groupsEl = document.getElementById("battery-groups");
+  const groupsEl = document.getElementById("inst-groups");
   if (!groupsEl) return;
   try {
     const HOSTED = (await (await fetch("/assets/brain/data/hosted-instruments.json")).json()).hosted;
@@ -678,7 +678,7 @@
       if (meta.group !== group) {
         group = meta.group;
         article = document.createElement("article");
-        article.className = "battery-group";
+        article.className = "inst-group";
         const h = document.createElement("h3");
         h.textContent = group;
         const li = document.createElement("ul");
@@ -690,7 +690,7 @@
       const item = document.createElement("li");
       const a = document.createElement("a");
       a.className = "instrument-row";
-      a.href = `/battery/#${slug}`;
+      a.href = `/instruments/run/#${slug}`;
       const name = document.createElement("span");
       name.className = "instrument-name";
       name.textContent = meta.name;
@@ -718,13 +718,13 @@
 
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
 <script>
-/* battery groups: show the first three instruments, fade out below the cut,
+/* instrument groups: show the first three instruments, fade out below the cut,
    "Show N more" reveals the rest (Aditya's order, 2026-10-01). Rows past the
    fold are inert so keyboard/touch can't land on invisible links. */
 (function () {
   "use strict";
   var VISIBLE = 3;
-  var groups = document.querySelectorAll(".battery-group");
+  var groups = document.querySelectorAll(".inst-group");
   Array.prototype.forEach.call(groups, function (group) {
     var list = group.querySelector(".instrument-list");
     if (!list) return;
