@@ -17,7 +17,17 @@ const crosswalk = await (await fetch("/assets/brain/data/hosted-instruments.json
 
 const meta = regionsDoc.regions.find((r) => r.id === ID) || {};
 const kn = knowledge.parts[ID] || {};
-const rows = corr.parts[ID] || [];
+// The matrix was hand-joined from two campaign merges (g8b5b + g8b5c) and
+// carries duplicate rows for the same instrument+role+effect. The page must
+// read as one story — dedupe on the row's identity before rendering.
+const rawRows = corr.parts[ID] || [];
+const seenRows = new Set();
+const rows = rawRows.filter((row) => {
+  const k = [row.instrument, row.role, row.tier, row.credibility, row.observedEffect, row.hosted].join("|");
+  if (seenRows.has(k)) return false;
+  seenRows.add(k);
+  return true;
+});
 const hosted = crosswalk.hosted || crosswalk;
 
 // the region's theme — a hue per lobe/system, applied subtly
@@ -116,7 +126,10 @@ for (const [inst, irows] of [...story.entries()].sort((a, b) => b[1].length - a[
   card.appendChild(h3);
   const chips = document.createElement("p");
   chips.className = "region-roles";
-  chips.innerHTML = irows.map((r) => `<span class="role role-${r.role}">${roleWord(r.role)} · ${r.via}</span>`).join(" ");
+  const chipSeen = new Set();
+  chips.innerHTML = irows
+    .filter((r) => { const k = r.role + "·" + r.via; if (chipSeen.has(k)) return false; chipSeen.add(k); return true; })
+    .map((r) => `<span class="role role-${r.role}">${roleWord(r.role)} · ${r.via}</span>`).join(" ");
   card.appendChild(chips);
   const run = document.createElement("p");
   run.className = "region-runlink";
@@ -128,11 +141,17 @@ for (const [inst, irows] of [...story.entries()].sort((a, b) => b[1].length - a[
     run.appendChild(rl);
   }
   card.appendChild(run);
-  for (const r of irows.slice(0, 3)) {
+  // the same effect text arrives once per graded role — say it once
+  const fxSeen = new Set();
+  for (const r of irows) {
+    const text = (r.observedEffect || "").trim();
+    if (!text || fxSeen.has(text)) continue;
+    fxSeen.add(text);
     const fx = document.createElement("p");
     fx.className = "region-fx";
-    fx.textContent = r.observedEffect;
+    fx.textContent = text;
     card.appendChild(fx);
+    if (fxSeen.size >= 3) break;
   }
   storySec.appendChild(card);
 }
