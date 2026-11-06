@@ -423,6 +423,21 @@ renderer.domElement.addEventListener('pointerup', (ev: PointerEvent) => {
   if (part) select(part, { fly: true });
 });
 
+// ------------------------------------------------- regions with a page ----
+// Not every part-address has a generated page; the card's door only appears
+// for the ones that do (a 404 is worse than no link).
+let REGION_PAGES: Set<string> | null = null;
+fetch('/regions/manifest.json').then((r) => r.ok ? r.json() : null)
+  .then((d) => { if (d?.regions) REGION_PAGES = new Set(d.regions as string[]); })
+  .catch(() => { REGION_PAGES = new Set(); });
+
+function updatePageLink(r: EnginePart): void {
+  const a = document.getElementById('infoPage') as HTMLAnchorElement | null;
+  if (!a) return;
+  a.href = `/regions/${r.id}/`;
+  a.hidden = REGION_PAGES ? !REGION_PAGES.has(r.id) : false;
+}
+
 // ---------------------------------------------------------- scene toggle ----
 // 3D is the sculpture; Slices is the parcellation map. One stage, two faces.
 let sliceView: SliceView | null = null;
@@ -1170,6 +1185,7 @@ function select(r: EnginePart, { fly = true } = {}): void {
   $('infoDesc').textContent = r.desc || '';
   $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
   $('info').dataset.id = r.id;
+  updatePageLink(r);
   void renderKnowledge(r.id);
   document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
   invalidate();
@@ -1182,7 +1198,12 @@ function catOf(r: EnginePart): string {
   return g + (r.kind === 'area' ? ' (cytoarchitectonic area)' : r.kind === 'sulcus' ? ' (sulcus)' : '');
 }
 
-$('infoClose').addEventListener('click', () => { $('info').classList.add('hidden'); });
+$('infoClose').addEventListener('click', () => { $('info').classList.add('hidden'); restoreAssembly(); });
+globalThis.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape') return;
+  const card = document.getElementById('info');
+  if (card && !card.classList.contains('hidden')) { card.classList.add('hidden'); restoreAssembly(); }
+});
 $('infoFly').addEventListener('click', () => { if (selected) flyToRegion(selected); });
 
 // ---------------------------------------------------------------- camera ---

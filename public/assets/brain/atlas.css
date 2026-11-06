@@ -281,3 +281,12 @@ html[data-theme="light"] #infoKnowledge { border-top-color: rgba(0,0,0,.12); }
 .lobe-key .lk { display: inline-flex; align-items: center; gap: 5px; font: 10.5px var(--mono); letter-spacing: 0.03em; color: var(--text-dim); }
 .lobe-key .lk i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset; }
 #lobeKeyCtl { margin-bottom: 2px; }
+
+/* the door from the atlas to the region's own page */
+#info .info-page {
+  display: block; margin: 10px 0 4px; padding: 9px 12px; border-radius: 8px;
+  background: rgba(217, 143, 127, 0.16); border: 1px solid rgba(217, 143, 127, 0.34);
+  color: #f0d9d2; font-size: 12.5px; letter-spacing: 0.01em; text-decoration: none;
+}
+#info .info-page:hover { background: rgba(217, 143, 127, 0.24); color: #fff; }
+#info .info-page[hidden] { display: none; }

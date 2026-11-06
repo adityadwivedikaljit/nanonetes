@@ -822,3 +822,14 @@ dialog.auth-dialog::backdrop {
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
 }
+
+/* the nav is sticky everywhere: the atlas, the instrument pages and the
+   region pages are long reads, and the door back must never scroll away */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--paper, #ECECE8) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}

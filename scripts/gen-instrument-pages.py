@@ -76,7 +76,7 @@ TEMPLATE = """<!DOCTYPE html>
     <a href="/">Home</a>
     <a href="/brain/">Brain</a>
     <a href="/instruments/">Instruments</a>
-    <a href="/battery/">Run the battery</a>
+    <a href="/regions/">Regions</a>
     <a href="/#contact">Contact</a>
   </nav>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
