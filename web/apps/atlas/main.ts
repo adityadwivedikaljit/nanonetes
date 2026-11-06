@@ -136,7 +136,7 @@ let STRUCTURES: StructureEntry[] | null = null;
 const nodeMeshes = new Map<string, THREE.Object3D & { material: THREE.MeshPhysicalMaterial }>();
 const regions: EnginePart[] = [];
 let mode: Mode = (qs.get('mode') as Mode | null) ?? 'photoreal'; // setMode() serves the Clinic/Slices deep views
-const labelDensity: LabelDensity = (qs.get('labels') as LabelDensity | null) ?? 'key';
+const labelDensity: LabelDensity = (qs.get('labels') as LabelDensity | null) ?? 'none';
 let selected: EnginePart | null = null;
 // ONE VIEW (CEO 2026-11-03): regions hide/show by eye, double-click solos.
 const hiddenParts = new Set<string>();
@@ -313,6 +313,114 @@ function pullBackForVolume(): void {
   invalidate();
 }
 
+// ---------------------------------------------------- hover: name the voxel ----
+// The marker dots are anchors, not labels: pointing anywhere on the brain
+// marches one ray through the LABEL volume on the CPU (a few hundred array
+// reads — cheaper than raycasting a million triangles) and names the parcel
+// under the cursor, the way the 2D map does.
+const tip3d = document.createElement('div');
+tip3d.className = 'tip3d';
+tip3d.hidden = true;
+document.body.appendChild(tip3d);
+const _pickRay = new THREE.Raycaster();
+const _pickNdc = new THREE.Vector2();
+
+interface PickHit { id: number; point: THREE.Vector3 }
+function pickVolume(clientX: number, clientY: number): PickHit | null {
+  const v = volumeState;
+  if (!v) return null;
+  const rect = renderer.domElement.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  _pickNdc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+  _pickRay.setFromCamera(_pickNdc, camera);
+  const o = _pickRay.ray.origin, d = _pickRay.ray.direction;
+  const hx = v.dims[0] * VS * 0.5, hy = v.dims[2] * VS * 0.5, hz = v.dims[1] * VS * 0.5;
+  let tmin = 0, tmax = Infinity;
+  for (const [oo, dd, h] of [[o.x, d.x, hx], [o.y, d.y, hy], [o.z, d.z, hz]] as [number, number, number][]) {
+    if (Math.abs(dd) < 1e-9) { if (Math.abs(oo) > h) return null; continue; }
+    let ta = (-h - oo) / dd, tb = (h - oo) / dd;
+    if (ta > tb) { const q = ta; ta = tb; tb = q; }
+    tmin = Math.max(tmin, ta); tmax = Math.min(tmax, tb);
+  }
+  if (tmin > tmax) return null;
+  const [dx, dy, dz] = v.dims;
+  const mask = v.mask;
+  const stepLen = VS * 1.2;
+  const p = new THREE.Vector3();
+  for (let t = tmin; t <= tmax; t += stepLen) {
+    p.copy(o).addScaledVector(d, t);
+    const vx = Math.round(p.x / VS + v.centerVox[0]);
+    const vy = Math.round(-p.z / VS + v.centerVox[1]);
+    const vz = Math.round(p.y / VS + v.centerVox[2]);
+    if (vx < 0 || vy < 0 || vz < 0 || vx >= dx || vy >= dy || vz >= dz) continue;
+    const id = v.labels[(vx * dy + vy) * dz + vz] ?? 0;
+    if (!id || (mask[id] ?? 0) < 128) continue;
+    return { id, point: p.clone() };
+  }
+  return null;
+}
+
+function showTip3d(ev: PointerEvent, id: number): void {
+  const v = volumeState;
+  if (!v) return;
+  const entry = v.byId[id];
+  const rawName = entry?.name ?? `label ${id}`;
+  const reg = entry?.regionId;
+  const regionName = reg ? DATA?.regions.find((r) => r.id === reg)?.name ?? reg : null;
+  // the generator never named the 150 cortical parcels ("Structure 11153") —
+  // when the label is nameless, the JOINED REGION is the honest name to show
+  const unnamed = /^Structure \d+$/.test(rawName);
+  const head = unnamed && regionName ? regionName : rawName;
+  const sub = unnamed
+    ? (regionName ? 'parcel of record' : 'unnamed parcel · no region join')
+    : (regionName ?? 'unjoined parcel');
+  tip3d.innerHTML = '';
+  const n = document.createElement('span'); n.className = 'n'; n.textContent = head;
+  const r = document.createElement('span'); r.className = 'r'; r.textContent = sub;
+  tip3d.append(n, r);
+  tip3d.hidden = false;
+  const x = Math.min(innerWidth - 240, ev.clientX + 16);
+  const y = Math.min(innerHeight - 70, ev.clientY + 16);
+  tip3d.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+let hoverFrame = 0;
+let lastPointer: PointerEvent | null = null;
+function queueHover(ev: PointerEvent): void {
+  lastPointer = ev;
+  if (hoverFrame) return;
+  hoverFrame = requestAnimationFrame(() => {
+    hoverFrame = 0;
+    const e = lastPointer;
+    if (!e || !volumeState || dragMoved) return;
+    const hit = pickVolume(e.clientX, e.clientY);
+    if (hit) showTip3d(e, hit.id); else tip3d.hidden = true;
+  });
+}
+
+let dragMoved = false;
+let downAt: { x: number; y: number } | null = null;
+renderer.domElement.addEventListener('pointerdown', (ev: PointerEvent) => {
+  downAt = { x: ev.clientX, y: ev.clientY };
+  dragMoved = false;
+});
+renderer.domElement.addEventListener('pointermove', (ev: PointerEvent) => {
+  if (downAt && Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y) > 4) dragMoved = true;
+  queueHover(ev);
+});
+renderer.domElement.addEventListener('pointerleave', () => { tip3d.hidden = true; lastPointer = null; });
+renderer.domElement.addEventListener('pointerup', (ev: PointerEvent) => {
+  const wasDrag = dragMoved;
+  downAt = null;
+  dragMoved = false;
+  if (wasDrag || !volumeState) return;
+  const hit = pickVolume(ev.clientX, ev.clientY);
+  if (!hit) return;
+  const reg = volumeState.byId[hit.id]?.regionId;
+  const part = reg ? DATA?.regions.find((r) => r.id === reg) : null;
+  if (part) select(part, { fly: true });
+});
+
 // ---------------------------------------------------------- scene toggle ----
 // 3D is the sculpture; Slices is the parcellation map. One stage, two faces.
 let sliceView: SliceView | null = null;
@@ -375,6 +483,15 @@ async function mountVolumeStage(): Promise<void> {
     fetch('/assets/brain/volume/parcel-colors.json?v=@@V@@').then((r) => r.json()).catch(() => null),
   ]);
   const lo = new Uint8Array(await (await fetch('/assets/brain/volume/labels-u8.lo.bin?v=@@V@@')).arrayBuffer());
+  // the smooth field behind the sculpted surface (2 mm, blurred tissue mask)
+  const densRaw = new Uint8Array(await (await fetch('/assets/brain/volume/density-128.bin?v=@@V@@')).arrayBuffer());
+  const densTex = new THREE.Data3DTexture(densRaw, 128, 128, 128);
+  densTex.format = THREE.RedFormat;
+  densTex.type = THREE.UnsignedByteType;
+  densTex.minFilter = densTex.magFilter = THREE.LinearFilter;
+  densTex.unpackAlignment = 1;
+  densTex.wrapS = densTex.wrapT = densTex.wrapR = THREE.ClampToEdgeWrapping;
+  densTex.needsUpdate = true;
   const dims = meta.dims as [number, number, number];
   const [dx, dy, dz] = dims;
 
@@ -404,7 +521,31 @@ async function mountVolumeStage(): Promise<void> {
       arr.push(e.id); byRegionId.set(e.regionId, arr);
     }
   }
-  const lutTex = new THREE.DataTexture(lutData, 256, 1, THREE.RGBAFormat);
+  // the 2D map keeps the parcel-level palette; the 3D sculpture uses the LOBE
+  // colour with a whisper of per-parcel value — a coherent body, not a quilt
+  const lobeHex: Record<string, string> = (parcels?.palette ?? {}) as Record<string, string>;
+  const lut3d = new Uint8Array(256 * 4);
+  const tmpCol = new THREE.Color();
+  for (let i = 0; i < meta.lut.length; i++) {
+    const e = meta.lut[i];
+    const lobe = parcelHex[String(e.id)]?.lobe ?? '';
+    const baseHex = (lobe && lobeHex[lobe]) ? lobeHex[lobe]! : e.color;
+    tmpCol.set(baseHex);
+    // one calm chord: pull the saturation down and hold every lobe at the
+    // same value, so the brain reads as one object, not a beach ball
+    const hsl = { h: 0, s: 0, l: 0 };
+    tmpCol.getHSL(hsl);
+    const jitter = 0.97 + 0.06 * ((Math.sin(e.id * 12.9898) * 43758.5453) % 1 + 1) % 1;
+    tmpCol.setHSL(hsl.h, hsl.s * 0.74, hsl.l * jitter);
+    let f = 1.0;
+    if (e.group === 'white') f *= 0.80;          // marrow, not chalk
+    if (e.group === 'ventricle') f *= 0.92;
+    lut3d[i * 4] = Math.min(255, Math.round(tmpCol.r * 255 * f));
+    lut3d[i * 4 + 1] = Math.min(255, Math.round(tmpCol.g * 255 * f));
+    lut3d[i * 4 + 2] = Math.min(255, Math.round(tmpCol.b * 255 * f));
+    lut3d[i * 4 + 3] = 255;
+  }
+  const lutTex = new THREE.DataTexture(lut3d, 256, 1, THREE.RGBAFormat);
   lutTex.minFilter = lutTex.magFilter = THREE.NearestFilter;
   lutTex.needsUpdate = true;
 
@@ -424,6 +565,7 @@ async function mountVolumeStage(): Promise<void> {
     glslVersion: THREE.GLSL3,
     uniforms: {
       map: { value: texture },
+      dens: { value: densTex },
       lut: { value: lutTex },
       mask: { value: maskTex },
       boxMin: { value: boxSize.clone().multiplyScalar(-0.5) },
@@ -442,7 +584,8 @@ async function mountVolumeStage(): Promise<void> {
     fragmentShader: `precision highp float; precision highp sampler3D;
       in vec3 vOrigin; in vec3 vDirection;
       out vec4 fragColor;
-      uniform sampler3D map; uniform sampler2D lut; uniform sampler2D mask;
+      uniform sampler3D map; uniform sampler3D dens;
+      uniform sampler2D lut; uniform sampler2D mask;
       uniform vec3 boxMin; uniform vec3 boxMax;
       uniform vec3 dims; uniform vec3 cen; uniform float vs;
 
@@ -452,23 +595,22 @@ async function mountVolumeStage(): Promise<void> {
         vec3 tsm = min(t0, t1), tbg = max(t0, t1);
         return vec2(max(max(tsm.x, tsm.y), tsm.z), min(min(tbg.x, tbg.y), tbg.z));
       }
-
-      // world -> normalised volume coordinate. The volume is RAS; the scene is
-      // X=R, Y=S, Z=-A. This swizzle is what stands the brain up correctly and
-      // keeps every marker on the surface it belongs to.
+      // world -> normalised volume coordinate (RAS volume, scene X=R, Y=S, Z=-A)
       vec3 texco(vec3 w) {
         vec3 v = vec3(w.x / vs + cen.x, -w.z / vs + cen.y, w.y / vs + cen.z);
         return v / dims;
       }
-      bool insideBox(vec3 t) {
+      bool inside(vec3 t) {
         return t.x >= 0.0 && t.x <= 1.0 && t.y >= 0.0 && t.y <= 1.0 && t.z >= 0.0 && t.z <= 1.0;
       }
-      float occupied(vec3 w) {
+      float densAt(vec3 w) { vec3 t = texco(w); return inside(t) ? texture(dens, t).r : 0.0; }
+      int labelAt(vec3 w) {
         vec3 t = texco(w);
-        if (!insideBox(t)) return 0.0;
-        int id = int(floor(texture(map, t).r * 255.0 + 0.5));
-        if (id <= 0) return 0.0;
-        return texelFetch(mask, ivec2(id - 1, 0), 0).r > 0.5 ? 1.0 : 0.0;
+        if (!inside(t)) return 0;
+        return int(floor(texture(map, t).r * 255.0 + 0.5));
+      }
+      bool shown(int id) {
+        return id > 0 && texelFetch(mask, ivec2(id - 1, 0), 0).r > 0.5;
       }
 
       void main() {
@@ -479,73 +621,56 @@ async function mountVolumeStage(): Promise<void> {
         float span = hit.y - t0;
         if (span <= 0.0) discard;
 
-        int n = int(clamp(span / (vs * 0.5), 48.0, 1024.0));
+        // the field is 2 mm and blurred; march coarse, then BISECT the crossing
+        float stepLen = vs * 2.2;
+        int n = int(clamp(span / stepLen, 24.0, 420.0));
         float dt = span / float(n);
         vec3 key = normalize(vec3(-0.42, 0.72, -0.55));
+        float tPrev = t0;
 
-        vec3 acc = vec3(0.0);
-        float alpha = 0.0;
-        vec3 nrm = -rd;
-        bool lit = false;
-
-        for (int i = 0; i < 1024; i++) {
-          if (i >= n || alpha > 0.96) break;
+        for (int i = 0; i <= 420; i++) {
+          if (i > n) break;
           float t = t0 + float(i) * dt;
           vec3 pos = vOrigin + rd * t;
-          vec3 tc = texco(pos);
-          if (!insideBox(tc)) continue;
-          int id = int(floor(texture(map, tc).r * 255.0 + 0.5));
-          if (id <= 0) continue;
-          if (texelFetch(mask, ivec2(id - 1, 0), 0).r < 0.5) continue;
+          if (densAt(pos) <= 0.5) { tPrev = t; continue; }
 
-          // One normal per ray: the surface it first touches owns the light.
-          // Per-voxel normals at 1 mm turn the cortex into television static.
-          if (!lit) {
-            float e = vs * 1.35;
-            vec3 g = vec3(
-              occupied(pos + vec3(e, 0.0, 0.0)) - occupied(pos - vec3(e, 0.0, 0.0)),
-              occupied(pos + vec3(0.0, e, 0.0)) - occupied(pos - vec3(0.0, e, 0.0)),
-              occupied(pos + vec3(0.0, 0.0, e)) - occupied(pos - vec3(0.0, 0.0, e)));
-            // gradient points toward tissue (inward); the surface normal is
-            // its negation — getting this backwards lit the brain from behind
-            if (dot(g, g) > 1e-4) nrm = -normalize(g);
-            lit = true;
+          // the silhouette comes from the FIELD, not from the sampling grid —
+          // this is the end of the voxel staircase
+          float lo = tPrev, hi = t;
+          for (int k = 0; k < 5; k++) {
+            float mid = 0.5 * (lo + hi);
+            if (densAt(vOrigin + rd * mid) > 0.5) hi = mid; else lo = mid;
           }
+          vec3 p = vOrigin + rd * hi;
+
+          int id = labelAt(p);
+          if (id == 0) {
+            for (int k = 1; k <= 3; k++) { id = labelAt(p + rd * (vs * float(k))); if (id > 0) break; }
+          }
+          if (!shown(id)) { tPrev = hi + dt; continue; }
+
+          // smooth normal straight from the blurred field
+          float e = vs * 1.7;
+          vec3 g = vec3(
+            densAt(p + vec3(e, 0.0, 0.0)) - densAt(p - vec3(e, 0.0, 0.0)),
+            densAt(p + vec3(0.0, e, 0.0)) - densAt(p - vec3(0.0, e, 0.0)),
+            densAt(p + vec3(0.0, 0.0, e)) - densAt(p - vec3(0.0, 0.0, e)));
+          vec3 nrm = dot(g, g) < 1e-6 ? -rd : -normalize(g);
 
           vec3 base = texelFetch(lut, ivec2(id - 1, 0), 0).rgb;
-          // deterministic per-structure tint so neighbouring parcels separate
-          float hsh = fract(sin(float(id) * 12.9898) * 43758.5453);
-          base *= 0.94 + 0.12 * hsh;
-
-          // the palette is built vivid (the 2D slices want true colours); the
-          // 3D surface wants a brain, not stained glass — pull most of the
-          // saturation out and let the shading carry the form
           float lum = dot(base, vec3(0.299, 0.587, 0.114));
-          // THE LOOK: the 3D stage is the SCULPTURE (tissue-toned, lit), the
-          // 2D slice view is the PARCELLATION MAP (true colours). Pure parcel
-          // colour in 3D read as a beach ball; here the hue only whispers.
-          base = mix(base, vec3(0.80, 0.74, 0.66), 0.80);
-          base *= 0.96 + 0.08 * lum;
+          base = mix(base, vec3(lum) * 1.04 + vec3(0.040, 0.034, 0.028), 0.34);
 
           float diff = max(dot(nrm, key), 0.0);
           float wrap = 0.5 + 0.5 * dot(nrm, key);
-          vec3 col = base * (0.44 + 0.70 * diff + 0.12 * wrap);
-          // grazing angles darken a touch: gives the mass an edge instead of
-          // letting it float as a flat paint splash
-          col *= 0.80 + 0.20 * max(dot(nrm, -rd), 0.0);
-          col *= 1.0 - 0.16 * clamp((t - t0) / span, 0.0, 1.0);
-
-          // the first visible voxel carries the silhouette; the next few add
-          // depth without turning the brain back into fog
-          float a = alpha < 0.02 ? 0.88 : 0.10;
-          acc += (1.0 - alpha) * col * a;
-          alpha += (1.0 - alpha) * a;
+          float rim = pow(1.0 - max(dot(nrm, -rd), 0.0), 2.2);
+          vec3 col = base * (0.46 + 0.66 * diff + 0.12 * wrap);
+          col += base * rim * 0.18;
+          col *= 1.0 - 0.18 * clamp((hi - t0) / span, 0.0, 1.0);
+          fragColor = vec4(col, 1.0);
+          return;
         }
-        if (alpha < 0.02) discard;
-        float rim = pow(1.0 - max(dot(nrm, -rd), 0.0), 2.2);
-        acc += rim * 0.10 * (1.0 - alpha);
-        // straight (non-premultiplied) colour: three blends with alpha itself
-        fragColor = vec4(acc / max(alpha, 1e-3), alpha);
+        discard;
       }`,
     transparent: true,
     depthWrite: false,
@@ -679,7 +804,7 @@ function applyRegionVisibility(): void {
     // Internal structures live inside the opaque volume — their dot only shows
     // when they are the selection (the fly-to lands on them).
     if (r.marker) r.marker.visible = anchored && vis && (r.kind !== 'internal' || r === selected);
-    if (r.labelObj) r.labelObj.visible = anchored && vis;
+    if (r.labelObj) r.labelObj.visible = anchored && vis && (labelDensity !== 'none' || r === selected);
   }
   if (selected && selected.marker && selected.marker.userData.anchored !== false) selected.marker.visible = true;
   const btn = document.getElementById('showAll');
@@ -1087,6 +1212,16 @@ document.querySelectorAll<HTMLButtonElement>('#views button').forEach((b) =>
 
 // -------------------------------------------------------------------- ui ---
 function buildLegend(): void {
+  // the lobe key: the 3D stage colours by LOBE, so the colours must be legible
+  const key = document.getElementById('lobeKey');
+  if (key) {
+    const names: Record<string, string> = {
+      frontal: 'Frontal', parietal: 'Parietal', temporal: 'Temporal', occipital: 'Occipital',
+      limbic: 'Limbic', insula: 'Insula', cerebellum: 'Cerebellum', brainstem: 'Brainstem',
+    };
+    key.innerHTML = Object.entries(names).map(([k, label]) =>
+      `<span class="lk"><i style="background:${LOBE_HEX[k]}"></i>${label}</span>`).join('');
+  }
   const el = $('lobeLegend');
   el.innerHTML = '';
   for (const l of DATA!.lobes) {
@@ -1442,7 +1577,6 @@ function mountLobes(glb: THREE.Object3D): void {
 async function streamFullCortex(): Promise<void> {
   try {
     lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
-  if (!volumeState) mountVolumeStage().catch((e) => console.error('volume stage:', e));
     mountLobes(lobesGlb);
     applyMode();
 
@@ -1522,7 +1656,6 @@ async function main(): Promise<void> {
   if (SHOT) {
     setMsg('Loading deep structures…');
     lobesGlb = await loadModel('/assets/brain/models/lobes.glb');
-  if (!volumeState) mountVolumeStage().catch((e) => console.error('volume stage:', e));
     mountLobes(lobesGlb);
   }
 
@@ -1550,6 +1683,8 @@ async function main(): Promise<void> {
   buildLegend();
   buildTree();
   buildIndex();
+  // THE STAGE: the volume mounts for every visitor, SHOT or not
+  if (!volumeState) mountVolumeStage().catch((e) => console.error('volume stage:', e));
   applyMode();
   applyClip();
 
@@ -1588,7 +1723,10 @@ async function main(): Promise<void> {
 
   $('loading').remove();
   invalidate();          // first frame renders here; the loop sleeps after it
-  if (!SHOT) {
+  // The surface models are DEAD WEIGHT in the volume era: 5.2 MB of cortex +
+  // lobes that applyMode() would immediately hide. Never fetch them.
+  const SURFACE_MODELS = false;
+  if (!SHOT && SURFACE_MODELS) {
     streamFullCortex();  // background: full cortex + lobar paint; no await —
     precompileVariants();
   }

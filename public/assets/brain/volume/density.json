@@ -1,0 +1,11 @@
+{
+ "generated": "gen-volume-density.py from labels-u8.lo.bin",
+ "dims": [
+  128,
+  128,
+  128
+ ],
+ "source": "labels-u8.lo.bin",
+ "blur": "2x box r=1 at 256 (\u2248\u03c3 0.7 mm), block-mean 2x downsample, scaled to u8",
+ "covers": "the same box as the label volume (normalised coords are shared)"
+}
