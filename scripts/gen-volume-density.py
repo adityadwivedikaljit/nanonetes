@@ -43,21 +43,36 @@ def box_blur(a: np.ndarray, r: int) -> np.ndarray:
     return a
 
 
-# two box passes ≈ gaussian; r=2 at 256 ≈ σ 1.3 mm
-smooth = box_blur(box_blur(mask, 1), 1)
+# a single light box pass: enough to make the field continuous, not enough to
+# melt the gyri together
+smooth = box_blur(mask, 1)
 
-# 2x downsample (256³ -> 128³) by block mean
-d = smooth.reshape(128, 2, 128, 2, 128, 2).mean(axis=(1, 3, 5))
+
+def interp_axis(a: np.ndarray, axis: int, n: int) -> np.ndarray:
+    """linear interpolation along one axis (trilinear = three of these)"""
+    m = a.shape[axis]
+    pos = np.linspace(0, m - 1, n, dtype=np.float32)
+    lo = np.floor(pos).astype(np.int64)
+    hi = np.minimum(lo + 1, m - 1)
+    w = (pos - lo).astype(np.float32)
+    shape = [1, 1, 1]
+    shape[axis] = n
+    w = w.reshape(shape)
+    return np.take(a, lo, axis=axis) * (1 - w) + np.take(a, hi, axis=axis) * w
+
+
+DS = 160                                  # 1.6 mm/texel: crisp folds, 4 MB
+d = interp_axis(interp_axis(interp_axis(smooth, 0, DS), 1, DS), 2, DS)
 d = np.clip(d * 255.0, 0, 255).astype(np.uint8)
 
-(VOL / "density-128.bin").write_bytes(d.tobytes())
+(VOL / "density-160.bin").write_bytes(d.tobytes())
 doc = {
     "generated": "gen-volume-density.py from labels-u8.lo.bin",
-    "dims": [128, 128, 128],
+    "dims": [160, 160, 160],
     "source": "labels-u8.lo.bin",
     "blur": "2x box r=1 at 256 (≈σ 0.7 mm), block-mean 2x downsample, scaled to u8",
     "covers": "the same box as the label volume (normalised coords are shared)",
 }
 (VOL / "density.json").write_text(json.dumps(doc, indent=1) + "\n")
-print(f"density: {d.shape} -> {VOL / 'density-128.bin'} ({(VOL / 'density-128.bin').stat().st_size} bytes)")
+print(f"density: {d.shape} -> {VOL / 'density-160.bin'} ({(VOL / 'density-160.bin').stat().st_size} bytes)")
 print("occupancy at 0.5:", float(((d / 255.0) > 0.5).mean()))

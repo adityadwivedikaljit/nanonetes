@@ -514,9 +514,15 @@ async function mountVolumeStage(): Promise<void> {
     fetch('/assets/brain/volume/parcel-colors.json?v=@@V@@').then((r) => r.json()).catch(() => null),
   ]);
   const lo = new Uint8Array(await (await fetch('/assets/brain/volume/labels-u8.lo.bin?v=@@V@@')).arrayBuffer());
-  // the smooth field behind the sculpted surface (2 mm, blurred tissue mask)
-  const densRaw = new Uint8Array(await (await fetch('/assets/brain/volume/density-128.bin?v=@@V@@')).arrayBuffer());
-  const densTex = new THREE.Data3DTexture(densRaw, 128, 128, 128);
+  // the field behind the sculpted surface: 1.6 mm, one light blur pass — fine
+  // enough to keep the gyri apart, smooth enough to bisect an isosurface
+  const [densMeta, densBuf] = await Promise.all([
+    fetch('/assets/brain/volume/density.json?v=@@V@@').then((r) => r.json()).catch(() => null),
+    fetch('/assets/brain/volume/density-160.bin?v=@@V@@').then((r) => r.arrayBuffer()),
+  ]);
+  const densRaw = new Uint8Array(densBuf);
+  const dd = (densMeta?.dims ?? [160, 160, 160]) as [number, number, number];
+  const densTex = new THREE.Data3DTexture(densRaw, dd[0], dd[1], dd[2]);
   densTex.format = THREE.RedFormat;
   densTex.type = THREE.UnsignedByteType;
   densTex.minFilter = densTex.magFilter = THREE.LinearFilter;
