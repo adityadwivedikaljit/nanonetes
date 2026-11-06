@@ -58,6 +58,15 @@ export interface SectionInstance {
     /** ISSUE-41: the bound text token's NAME — compose emits the matching
      * .nn-ts-<slug> class on this section's root tag. */
     ts?: string;
+    /** ISSUE-43: the horizontal dock — where a boxed element sits in its
+     * slot. Emitted as the margin-inline pair; a FULL span has no width to
+     * dock, the field is inert until a width exists. */
+    dock?: "left" | "center" | "right";
+    /** ISSUE-43: stretch — the element fills the slot's width (max-width:100%). */
+    stretch?: true;
+    /** ISSUE-43: per-side padding — replaces the uniform pad when present
+     * (padding: t r b l; unset sides are 0). The box-model visual edits these. */
+    padSides?: { t?: number; r?: number; b?: number; l?: number };
     align?: "left" | "center" | "right";
     width?: number;
     pad?: number;
@@ -203,7 +212,16 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.pos) stl.push("position:relative", `left:${s.pos.x}px`, `top:${s.pos.y}px`);
       if (s.style?.align) stl.push(`text-align:${s.style.align}`);
       if (s.style?.width !== undefined) stl.push(`max-width:${s.style.width}px`, "margin-inline:auto");
-      if (s.style?.pad !== undefined) stl.push(`padding:${s.style.pad}px`);
+      else if (s.style?.stretch) stl.push("max-width:100%", "margin-inline:auto");
+      if (s.style?.padSides) {
+        const ps = s.style.padSides;
+        stl.push(`padding:${ps.t ?? 0}px ${ps.r ?? 0}px ${ps.b ?? 0}px ${ps.l ?? 0}px`);
+      } else if (s.style?.pad !== undefined) stl.push(`padding:${s.style.pad}px`);
+      // ISSUE-43: the dock rides the margin-inline pair (a width must exist
+      // for the margins to bite — a FULL span simply has nothing to dock)
+      if (s.style?.dock === "left" && (s.style.width !== undefined || s.style.stretch)) stl.push("margin-left:0", "margin-right:auto");
+      else if (s.style?.dock === "right" && (s.style.width !== undefined || s.style.stretch)) stl.push("margin-left:auto", "margin-right:0");
+      else if (s.style?.dock === "center" && (s.style.width !== undefined || s.style.stretch)) stl.push("margin-inline:auto");
       if (s.style?.fontSize !== undefined) stl.push(`font-size:${s.style.fontSize}px`);
       if (s.style?.fontWeight !== undefined) stl.push(`font-weight:${s.style.fontWeight}`);
       if (s.style?.textColor) stl.push(`color:${s.style.textColor}`);

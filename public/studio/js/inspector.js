@@ -172,7 +172,7 @@
     const body = S.el("div", { class: "design-group" });
     const subHead = (t) => body.append(S.el("div", { class: "style-sub-head" }, t));
 
-    const numRow = (label, field, target, min, max, unit, effV) => {
+    const numRow = (label, field, target, min, max, unit, effV, repaint) => {
       const row = S.el("div", { class: "style-row", "data-style": field });
       row.append(S.el("span", { class: "style-label" }, label));
       const inherited = target?.[field] === undefined && effV !== undefined && effV !== "";
@@ -182,6 +182,7 @@
         const v = inp.value === "" ? undefined : Number(inp.value);
         if (v === undefined) delete target[field]; else target[field] = v;
         S.record("style: " + field + " " + (v ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
+        repaint?.();
         S.scheduleCompose(); S.focusSelected();
       });
       row.append(inp);
@@ -210,10 +211,15 @@
     const spanRow = S.el("div", { class: "style-row", "data-style": "boxed" });
     spanRow.append(S.el("span", { class: "style-label" }, "SPAN"));
     const spanSeg = S.el("div", { class: "style-seg" });
-    for (const [lab, boxed] of [["FULL", false], ["BOXED", true]]) {
-      const b2 = S.el("button", { type: "button", "aria-pressed": String(boxed === (effStyle("width") !== undefined)) }, lab);
+    for (const [lab, kind] of [["FULL", "full"], ["BOXED", "boxed"], ["STRETCH", "stretch"]]) {
+      const pressed = kind === "boxed" ? effStyle("width") !== undefined
+        : kind === "stretch" ? effStyle("stretch") === true
+        : effStyle("width") === undefined && !effStyle("stretch");
+      const b2 = S.el("button", { type: "button", "aria-pressed": String(pressed) }, lab);
       b2.addEventListener("click", () => {
-        if (boxed) st.width = 720; else delete st.width;
+        if (kind === "boxed") { st.width = 720; delete st.stretch; }
+        else if (kind === "stretch") { st.stretch = true; delete st.width; }
+        else { delete st.width; delete st.stretch; }
         S.record("style: span " + lab.toLowerCase() + (bpTag ? " @" + bpName : "") + " → " + key);
         S.renderInspector(); S.scheduleCompose(); S.focusSelected();
       });
@@ -221,6 +227,22 @@
     }
     spanRow.append(spanSeg);
     body.append(spanRow);
+    // ISSUE-43: the horizontal dock — where the element sits in its slot.
+    // It bites when a width exists (BOXED/STRETCH); the hint says so.
+    const dockRow = S.el("div", { class: "style-row", "data-style": "dock", title: "Where the element sits in its slot — bites when the span is BOXED or STRETCH" });
+    dockRow.append(S.el("span", { class: "style-label" }, "DOCK"));
+    const dockSeg = S.el("div", { class: "style-seg" });
+    for (const d of ["left", "center", "right"]) {
+      const b3 = S.el("button", { type: "button", "aria-pressed": String((effStyle("dock") ?? "center") === d) }, d.toUpperCase());
+      b3.addEventListener("click", () => {
+        st.dock = d;
+        S.record("style: dock " + d + (bpTag ? " @" + bpName : "") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+      });
+      dockSeg.append(b3);
+    }
+    dockRow.append(dockSeg);
+    body.append(dockRow);
     body.append(numRow("W", "w", sizeT, 120, 5000, "px", baseSize.w));
     body.append(numRow("H", "h", sizeT, 60, 5000, "px", baseSize.h));
     body.append(numRow("X", "x", posT, -4000, 4000, "px", basePos.x));
@@ -284,8 +306,64 @@
     body.append(colorRow("TEXT COLOR", "textColor"));
 
     subHead("SPACING");
-    body.append(numRow("PADDING", "pad", st, 0, 400, "px", effStyle("pad")));
-    body.append(numRow("MARGIN", "margin", st, 0, 400, "px below", effStyle("margin")));
+    // ISSUE-43: the box-model visual — the element's box drawn to scale, the
+    // padding and margin bands shaded, each band's click focuses its row's
+    // input. The numbers stay the law; the picture just tells the truth.
+    const boxVis = S.el("div", { class: "box-vis", title: "The element's box — margin outside, padding inside. Click a band to edit it." });
+    const visRepaint = () => {
+      const padV = st.padSides ? st.padSides : (st.pad !== undefined ? { t: st.pad, r: st.pad, b: st.pad, l: st.pad } : (baseStyle.pad !== undefined ? { t: baseStyle.pad, r: baseStyle.pad, b: baseStyle.pad, l: baseStyle.pad } : null));
+      const mgV = st.margin ?? baseStyle.margin ?? 0;
+      const scale = (v) => Math.min(1, v / 60);
+      const pt = scale(padV?.t ?? 0), pr = scale(padV?.r ?? 0), pb = scale(padV?.b ?? 0), pl = scale(padV?.l ?? 0);
+      boxVis.replaceChildren();
+      const marginBand = S.el("div", { class: "box-vis-band box-vis-margin" });
+      marginBand.style.padding = (scale(mgV) * 14) + "px";
+      const borderBand = S.el("div", { class: "box-vis-border" });
+      const padBand = S.el("div", { class: "box-vis-pad" });
+      padBand.style.padding = `${Math.max(pt * 14, 2)}px ${Math.max(pr * 14, 2)}px ${Math.max(pb * 14, 2)}px ${Math.max(pl * 14, 2)}px`;
+      const core = S.el("div", { class: "box-vis-core" }, "element");
+      padBand.append(core);
+      borderBand.append(padBand);
+      marginBand.append(borderBand);
+      boxVis.append(marginBand);
+      marginBand.addEventListener("click", () => {
+        const row = [...body.querySelectorAll(".style-row")].find((r) => (r.querySelector(".style-label")?.textContent || "") === "MARGIN");
+        row?.querySelector("input")?.focus();
+      });
+      padBand.addEventListener("click", () => {
+        const row = [...body.querySelectorAll(".style-row")].find((r) => (r.dataset.style === "pad" || r.dataset.style === "padSides"));
+        row?.querySelector("input,select,button")?.focus();
+      });
+    };
+    visRepaint();
+    body.append(boxVis);
+    const repaintHook = () => visRepaint();
+    body.append(numRow("PADDING", "pad", st, 0, 400, "px", effStyle("pad"), repaintHook));
+    // per-side padding: the four edits replace the uniform pad — the box
+    // model editor's honest grammar (clearing every side returns to uniform)
+    const padSidesRow = S.el("div", { class: "style-row", "data-style": "padSides" });
+    padSidesRow.append(S.el("span", { class: "style-label" }, "PER SIDE"));
+    const sidesSeg = S.el("div", { class: "style-seg box-sides" });
+    for (const [k, lab] of [["t", "T"], ["r", "R"], ["b", "B"], ["l", "L"]]) {
+      const inp = S.el("input", { type: "number", min: "0", max: "400", value: st.padSides?.[k] ?? "", placeholder: lab, title: { t: "top", r: "right", b: "bottom", l: "left" }[k] });
+      inp.addEventListener("change", () => {
+        const v = inp.value === "" ? undefined : Number(inp.value);
+        if (v === undefined && st.padSides) {
+          delete st.padSides[k];
+          if (!Object.keys(st.padSides).length) delete st.padSides;
+        } else if (v !== undefined) {
+          st.padSides ??= {};
+          delete st.pad;
+          st.padSides[k] = v;
+        }
+        S.record("style: padding " + k + " " + (v ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+      });
+      sidesSeg.append(inp);
+    }
+    padSidesRow.append(sidesSeg);
+    body.append(padSidesRow);
+    body.append(numRow("MARGIN", "margin", st, 0, 400, "px below", effStyle("margin"), repaintHook));
 
     subHead("FILL & BORDER");
     body.append(colorRow("BACKGROUND", "bg"));

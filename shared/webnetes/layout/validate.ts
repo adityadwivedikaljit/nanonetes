@@ -102,6 +102,30 @@ function parseSlots(x: unknown): PageModel["slots"] {
         if (so["ts"] !== undefined) {
           out["ts"] = stringOf(so["ts"], `slots.${id}[${i}].style.ts`, { max: 60 });
         }
+        // ISSUE-43: the dock enum; stretch is a true-only flag like the
+        // editor flags; padSides carries the same 0-400 law the uniform pad
+        // carries, per side
+        if (so["dock"] !== undefined) {
+          const dk = stringOf(so["dock"], `slots.${id}[${i}].style.dock`, { max: 6 });
+          if (!["left", "center", "right"].includes(dk)) throw new TypeError(`slots.${id}[${i}].style.dock: expected left|center|right`);
+          out["dock"] = dk;
+        }
+        if (so["stretch"] !== undefined) {
+          if (so["stretch"] !== true) throw new TypeError(`slots.${id}[${i}].style.stretch: expected true when present`);
+          out["stretch"] = true;
+        }
+        if (so["padSides"] !== undefined) {
+          const ps = reqObj(so["padSides"], `slots.${id}[${i}].style.padSides`);
+          const outPs: Record<string, number> = {};
+          for (const k of ["t", "r", "b", "l"] as const) {
+            const v = ps[k];
+            if (v !== undefined) {
+              if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 400) throw new TypeError(`slots.${id}[${i}].style.padSides.${k}: expected 0-400`);
+              outPs[k] = v;
+            }
+          }
+          if (Object.keys(outPs).length) out["padSides"] = outPs;
+        }
         for (const [k, max] of [["width", 2000], ["pad", 400], ["fontSize", 200], ["fontWeight", 900]] as const) {
           const v = so[k];
           if (v !== undefined) {
