@@ -466,3 +466,20 @@ html.embed body { padding: 0; }
 .role-chip.assessor { color: #2D5DA8; }
 .role-chip.inhibitor { color: #C6392E; }
 .role-chip.stimulator { color: #237A46; }
+
+/* ---------- region pages: the volumetric figure + papers of record ---------- */
+.region-figure { margin: 18px 0 26px; }
+.region-figure img {
+  width: 100%; max-width: 860px; height: auto; display: block; border-radius: 10px;
+  border: 1px solid var(--line, #2a2a2e); background: #0d0f12;
+}
+.region-figure figcaption {
+  margin-top: 8px; font: 11.5px/1.4 "Spline Sans Mono", ui-monospace, monospace;
+  letter-spacing: .02em; color: var(--ink-soft, #8b8b83);
+}
+.region-papers { margin: 34px 0 0; }
+.region-papers h2 { font-size: 24px; margin: 0 0 6px; }
+.region-papers ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.region-papers li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 12.5px "Spline Sans Mono", ui-monospace, monospace; }
+.region-papers a { color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
+.region-papers a:hover { opacity: 1; }

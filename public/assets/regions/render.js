@@ -64,6 +64,58 @@ document.getElementById("region-meta").innerHTML =
   ` — the counts are the data's counts.`;
 if (lobeLine) document.getElementById("region-lobe").textContent = lobeLine;
 
+// THE FIGURE — three 1 mm slices through the region's own centre, generated
+// from the label volume (scripts/gen-region-figures.py). Static, lazy, alt-texted.
+{
+  const slot = document.getElementById("region-sits-block");
+  if (slot) {
+    const fig = document.createElement("figure");
+    fig.className = "region-figure";
+    const img = document.createElement("img");
+    img.src = `/assets/regions/figures/${encodeURIComponent(ID)}.png`;
+    img.alt = `${meta.name || ID}: axial, coronal and sagittal 1 mm slices through the region's centre, the region lit in its lobe colour against the rest of the brain in grey.`;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 1548; img.height = 512;
+    img.onerror = () => fig.remove();
+    const cap = document.createElement("figcaption");
+    cap.textContent = "axial · coronal · sagittal through the region's centre — 1 mm voxels; the region is lit, the rest of the brain is grey";
+    fig.append(img, cap);
+    slot.after(fig);
+  }
+}
+
+// THE PAPERS OF RECORD — the DOIs behind this region's graded rows.
+(async () => {
+  try {
+    const doc = await (await fetch("/assets/brain/data/region-papers.json")).json();
+    const rows = (doc.regions || {})[ID] || [];
+    if (!rows.length) return;
+    const sec = document.createElement("section");
+    sec.className = "region-papers";
+    sec.innerHTML = `<h2>Papers of record</h2><p class="region-note">Every DOI below is carried by an admitted row of the correlate matrix for this region.</p>`;
+    const ul = document.createElement("ul");
+    for (const r of rows) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `https://doi.org/${r.doi}`;
+      a.rel = "noopener";
+      a.target = "_blank";
+      a.textContent = r.doi;
+      li.append(a);
+      if (r.instrument) {
+        const chip = document.createElement("span");
+        chip.className = "role-chip " + (r.role || "");
+        chip.innerHTML = `<b>${r.instrument}</b>${r.role ? " · " + r.role : ""}`;
+        li.append(chip);
+      }
+      ul.append(li);
+    }
+    sec.append(ul);
+    document.getElementById("region-story")?.after(sec);
+  } catch { /* no papers index — the page stands without it */ }
+})();
+
 // THE DOOR BACK TO THE VOLUME — the same region, isolated in the 3D atlas.
 // Two-way linkage is the point: instrument → region → brain → instrument.
 {
