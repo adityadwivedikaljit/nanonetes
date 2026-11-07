@@ -32,6 +32,15 @@ copy keeps `#3d2b1f`.
   the click inserts below the last section.
 - **The CSS**: `.assets-grid`, `.asset-tile`, the kind label in accent.
 
+## The named libraries (the organizational layer, `288ad48`)
+
+Their panel showed the grammar: *"Add to: Saved Assets / Library A · Pastel
+Designs / Create New Library"*. Ours now: the save verb asks which library
+(the existing ones listed, a new name created on the spot); the shelf
+groups by library with the named headers; the ADD tab reads fresh on every
+open (the stale-shelf bug — it rendered once at boot while every other tab
+re-read).
+
 ## Probe gates
 
 1. **save** — the named asset in the library, the customized style inside.
