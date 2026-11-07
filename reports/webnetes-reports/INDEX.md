@@ -34,6 +34,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-053 | Layout controls — DOCK, STRETCH, per-side padding and the live box-model visual | [FEATURE-053-layout-controls.md](FEATURE-053-layout-controls.md) | in this folder |
 | FEATURE-054 | Links in text — the hero lede and contact note carry the convention; the offline law's scope corrected to subresources | [FEATURE-054-links-in-text.md](FEATURE-054-links-in-text.md) | in this folder |
 | FEATURE-055 | Canvas chrome — px rulers in the gutters (document coordinates, selection bands, pointer readout) + the 12-column grid overlay | [FEATURE-055-canvas-chrome.md](FEATURE-055-canvas-chrome.md) | in this folder |
+| FEATURE-056 | Media manager upgrades — shelves (folders), the MEDIA library tab with the usage truth, the replace click | [FEATURE-056-media-library.md](FEATURE-056-media-library.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
