@@ -324,3 +324,40 @@ exception lives in the §12.7 residue registry with a named closure condition.
 4. **The corpus is owned by every employee** — `study/wix-editor/` (articles, images, bundles, STUDIO-PRINCIPLES.md P1–P21), `study/blender*`, `study/sheets`, `inspo/`. Nothing is inaccessible; "login walled" is not in the fleet's vocabulary.
 5. **The org chart lives on GitHub labels** — `div-*` (division), `wave-*` (campaign wave), `fleet:aditi` (the workforce), `status:green` (landed + verified). An outsider can read the company's structure from the issue tracker alone.
 6. **The execution law** — when the tooling is withdrawn, the COO executes each package herself as the employee of record: same ids, same duties — and nothing is documented until she has verified it in code AND by screenshot with the studio running in the browser.
+
+## §Studio — the model-field and probe laws (v1, 2026-11-07, after the twelve-package day)
+
+1. **THE FIVE-PLACE LAW (§88, hardened after four strikes).** A new deliberate
+   field on the page model lands in FIVE places in ONE commit, each named:
+   (1) the type (`page-model.ts`), (2) the validator (`validate.ts` — the wire
+   strips what the door doesn't carry), (3) the writer's rebuild (`compose.js`
+   — the slots are rebuilt every pass; a field the rebuild drops dies on the
+   next compose), (4) the emit, (5) the extract. And a round-trip test asserts
+   the field survives compose → extract → validate → compose byte-exactly.
+   Four strikes on record: style, pos, bp, bind.
+2. **THE CANONICAL-ORDER LAW.** The style marker's JSON is key-order-sensitive
+   and the validator is the canonicalizer. Test models pass `pageModelFromRaw`
+   BEFORE composing, or the byte law reads false on an artifact. The real
+   pipeline always validates first.
+3. **THE DRAFT IS THE WRITER'S INPUT.** The compose merge is
+   `{...defaults, ...props, ...draft}` — a model-only prop edit loses to the
+   selection-seeded draft on the very next compose. Programmatic prop edits
+   write the draft AND the model.
+4. **THE SEED LAW.** Binding a collection to a list prop seeds the
+   collection's fields from the list's first item — EVERY key the citizen
+   renders (a missing `cls` is a crash, loudly). A programmatic bind
+   replicates the full seed.
+5. **THE INHERITED-VALUE LAW.** On a breakpoint context, a void means
+   "inherits desktop": the panel shows the desktop value dimmed until the
+   author sets it here.
+6. **THE PROBE LAWS.** (a) Click inside the element's visible intersection
+   (tall placeholders put `top+24` off-viewport). (b) Name the exact child —
+   selector lists return the wrapper. (c) Drive `S.saveSlug()`, never a raw
+   fetch — the dirty guard blocks navigation and the re-baseline is the test.
+   (d) Element queries are slot-scoped when the demo already contains the
+   kind. (e) Verify bundle content by distinctive runtime strings — the
+   engine is minified; source identifiers die.
+7. **LAWS-OVER-TASTE SCOPE CHECK.** A statute's words are its scope: the
+   offline law refuses SUBRESOURCES (script/img/iframe src, link stylesheets)
+   — an anchor's href is navigation, not a fetch. When code and statement
+   disagree, fix the code to the statement, then test both directions.
