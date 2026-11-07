@@ -27,12 +27,15 @@
   }
   S.$("#tab-add-btn").addEventListener("click", () => setTab("add"));
   S.$("#tab-layers-btn").addEventListener("click", () => setTab("layers"));
+  S.$("#tab-media-btn").addEventListener("click", () => setTab("media"));
   function setTab(t) {
-    S.$("#tab-add-btn").setAttribute("aria-pressed", String(t === "add"));
-    S.$("#tab-layers-btn").setAttribute("aria-pressed", String(t === "layers"));
-    S.$("#tab-add").classList.toggle("hidden", t !== "add");
-    S.$("#tab-layers").classList.toggle("hidden", t !== "layers");
+    for (const k of ["add", "layers", "media"]) {
+      const btn = S.$("#tab-" + k + "-btn");
+      if (btn) btn.setAttribute("aria-pressed", String(t === k));
+      S.$("#tab-" + k)?.classList.toggle("hidden", t !== k);
+    }
     if (t === "layers") S.renderLayers();
+    if (t === "media") S.renderMediaLibrary?.();
   }
   S.$("#btn-save").addEventListener("click", S.saveSlug);
   // ISSUE-42: the grid overlay's door — the toggle persists (localStorage)

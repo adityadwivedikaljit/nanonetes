@@ -189,13 +189,14 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   }
   // ---------- media: uploads land inside the site's own assets (PKG-007) ----------
   if (req.method === "POST" && url.pathname === "/api/studio/media") {
-    const body = await req.json() as { slug?: unknown; filename?: unknown; dataBase64?: unknown };
+    const body = await req.json() as { slug?: unknown; filename?: unknown; dataBase64?: unknown; folder?: unknown };
     try {
       if (typeof body.slug !== "string") {
         throw new TypeError(`illegal slug "${String(body.slug)}" — must be a string`);
       }
       const media = validateMediaPayload({ name: body.filename, dataBase64: body.dataBase64 });
-      return json({ ok: true, path: writeMedia(body.slug, media, realDeps).path });
+      const folder = body.folder === undefined ? undefined : String(body.folder);
+      return json({ ok: true, path: writeMedia(body.slug, media, realDeps, folder).path });
     } catch (e) {
       // a lying payload/slug is a named 400 — the same convention as history
       if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
@@ -216,19 +217,27 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     const slug = url.searchParams.get("slug") ?? "";
     try {
       if (!SLUG_RE.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
-      const dir = join(ROOT, "aside", siteOf(slug), "assets", "studio");
+      // ISSUE-45: the folders ride the list — the site's own shelves, one
+      // level deep; the optional folder filter reads that shelf only
+      const folder = url.searchParams.get("folder") ?? "";
+      if (folder && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(folder)) throw new TypeError(`illegal folder "${folder}"`);
+      const base = join(ROOT, "aside", siteOf(slug), "assets", "studio");
+      const dir = folder ? join(base, folder) : base;
       const files: Array<{ name: string; path: string; mtime: number }> = [];
+      const folders: string[] = [];
       try {
         for (const e of Deno.readDirSync(dir)) {
+          if (e.isDirectory && !folder) { folders.push(e.name); continue; }
           if (!e.isFile) continue;
           const st = Deno.statSync(join(dir, e.name));
-          files.push({ name: e.name, path: `assets/studio/${e.name}`, mtime: st.mtime?.getTime() ?? 0 });
+          files.push({ name: e.name, path: folder ? `assets/studio/${folder}/${e.name}` : `assets/studio/${e.name}`, mtime: st.mtime?.getTime() ?? 0 });
         }
       } catch {
         // no studio dir yet is simply no uploads yet — an honest empty grid
       }
       files.sort((a, b) => b.mtime - a.mtime); // newest first — the kiln's fresh work on top
-      return json({ ok: true, slug, files });
+      folders.sort();
+      return json({ ok: true, slug, folder, files, folders });
     } catch (e) {
       if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
       throw e;
@@ -241,7 +250,8 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     // the same grammar guards the write side enforces: the slug law, and a
     // bare file name — separators (and with them "../" traversal) refused
     if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
-    if (!/^[A-Za-z0-9.-]+$/.test(name) || name.includes("..")) {
+    // ISSUE-45: the name may carry ONE folder shelf — never a traversal
+    if (!/^(?:[a-z0-9]+(-[a-z0-9]+)*\/)?[A-Za-z0-9.-]+$/.test(name) || name.includes("..")) {
       return json({ ok: false, error: `illegal media name "${name}"` }, 400);
     }
     const types: Record<string, string> = {
@@ -249,7 +259,9 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     };
     const ext = name.slice(name.lastIndexOf(".")).toLowerCase();
     try {
-      const bytes = Deno.readFileSync(join(ROOT, "aside", siteOf(slug), "assets", "studio", name));
+      const slash = name.indexOf("/");
+      const rel = slash === -1 ? join("assets", "studio", name) : join("assets", "studio", name.slice(0, slash), name.slice(slash + 1));
+      const bytes = Deno.readFileSync(join(ROOT, "aside", siteOf(slug), rel));
       return new Response(bytes, { headers: { "content-type": types[ext] ?? "application/octet-stream" } });
     } catch {
       return json({ ok: false, error: "not found" }, 404);

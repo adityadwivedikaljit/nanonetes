@@ -107,14 +107,24 @@ export function validateMediaPayload(x: unknown): ValidatedMedia {
  * studio references it by. An illegal slug is a named TypeError — nothing
  * is written.
  */
+/** ISSUE-45: the folder law — one level, lowercase kebab, optional. A folder
+ * is a shelf inside the site's own asset tree, never a traversal. */
+export const FOLDER_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
 export function writeMedia(
   slug: string,
   media: ValidatedMedia,
   deps: MediaWriteDeps,
+  folder?: string,
 ): { path: string } {
   if (!SLUG_RE.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
-  deps.write(`aside/${siteOf(slug)}/assets/studio/${media.name}`, media.bytes);
-  return { path: `assets/studio/${media.name}` };
+  let dir = "assets/studio";
+  if (folder !== undefined && folder !== "") {
+    if (!FOLDER_RE.test(folder)) throw new TypeError(`illegal folder "${folder}"`);
+    dir += `/${folder}`;
+  }
+  deps.write(`aside/${siteOf(slug)}/${dir}/${media.name}`, media.bytes);
+  return { path: `${dir}/${media.name}` };
 }
 
 /**

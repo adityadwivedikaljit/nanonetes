@@ -798,7 +798,7 @@
       // an embedded picture travels as a data URL — the input shows what it
       // means, never the base64 wall; the thumbnail beside it shows the truth
       inp.value = v.startsWith("data:image/") ? "(embedded picture, " + Math.round(v.length / 1024) + " KB — click to replace)" : v;
-      const m = v.match(/^assets\/studio\/([A-Za-z0-9.-]+)$/);
+      const m = v.match(/^assets\/studio\/((?:[a-z0-9]+(-[a-z0-9]+)*\/)?[A-Za-z0-9.-]+)$/);
       if (v.startsWith("data:image/")) { thumb.src = v; thumb.hidden = false; }
       else if (m && studioSlug()) {
         thumb.src = "/api/studio/media?slug=" + encodeURIComponent(studioSlug()) + "&name=" + encodeURIComponent(m[1]);
@@ -862,6 +862,58 @@
     const file = S.el("input", { type: "file", accept: (p.accept ?? ["image/*"]).join(","), class: "kiln-file", hidden: true });
     const upBtn = S.el("button", { class: "kiln-upbtn", type: "button" }, "↑ Upload a picture");
     upBtn.addEventListener("click", () => file.click());
+    const uploadRow = S.el("div", { class: "kiln-upload" });
+    uploadRow.append(upBtn, file);
+
+    // ISSUE-45: the kiln reads shelves — the folder chips filter the grid,
+    // the upload lands in the selected shelf, the tiles carry the folder in
+    // their site-relative path (the props keep one path grammar)
+    let kilnFolder = "";
+    const chips = S.el("div", { class: "kiln-folders" });
+    const drawChips = (folders) => {
+      chips.replaceChildren();
+      for (const [lab, val] of [["All", ""], ...folders.map((f) => [f, f])]) {
+        const ch = S.el("button", { class: "kiln-folder" + (kilnFolder === val ? " on" : ""), type: "button" }, lab);
+        ch.addEventListener("click", () => { kilnFolder = val; void load(); });
+        chips.append(ch);
+      }
+    };
+    const load = async () => {
+      grid.replaceChildren();
+      body.replaceChildren(errBox, uploadRow, chips, grid);
+      if (!slug) {
+        grid.append(S.el("div", { class: "kiln-empty" }, "Server uploads need the page's name (the slug). Upload a picture above works anyway — it embeds in the page itself."));
+        return;
+      }
+      grid.append(S.el("div", { class: "kiln-empty" }, "Opening the kiln…"));
+      let files = [], folders = [];
+      try {
+        const q = "/api/studio/media-list?slug=" + encodeURIComponent(slug) + (kilnFolder ? "&folder=" + encodeURIComponent(kilnFolder) : "");
+        const r = await fetch(q).then((x) => x.json());
+        if (!r.ok) throw new Error(r.error ?? "the list refused");
+        files = r.files ?? [];
+        folders = r.folders ?? [];
+      } catch (e) {
+        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "The kiln could not be read: " + String(e.message ?? e).slice(0, 120)));
+        return;
+      }
+      drawChips(folders);
+      if (!files.length && !folders.length) {
+        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "Nothing in the kiln yet — upload the first picture."));
+        return;
+      }
+      grid.replaceChildren();
+      for (const f of files) {
+        const tile = S.el("button", { class: "kiln-tile", type: "button", title: f.path });
+        const img = S.el("img", { alt: f.name });
+        img.src = "/api/studio/media?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(f.path.replace("assets/studio/", ""));
+        tile.append(img, S.el("span", { class: "kiln-name" }, f.name));
+        tile.addEventListener("click", () => assign(f.path));
+        grid.append(tile);
+      }
+    };
+    // the upload POSTs the selected shelf with the file
+    upBtn.title = kilnFolder ? "Upload into " + kilnFolder : "Upload to the site's shelf";
     file.addEventListener("change", async () => {
       const f = file.files?.[0];
       file.value = "";
@@ -879,64 +931,24 @@
       });
       const b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
       try {
-        // the server path first: the file lands in the site's own asset tree
         const r = await fetch("/api/studio/media", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ slug, filename: f.name, dataBase64: b64 }),
+          body: JSON.stringify({ slug, folder: kilnFolder || undefined, filename: f.name, dataBase64: b64 }),
         }).then((x) => x.json());
         if (!r.ok) throw new Error(r.error ?? "upload refused");
-        await load(); // the tile appears; the click is the assign — the deliberate act
+        await load();
       } catch (e) {
-        // the edge/embedded path: no backend answers — the picture travels
-        // INSIDE the page as a data URL (the offline law's own medium),
-        // assigned straight to the prop; the image works everywhere.
         target[p.name] = dataUrl;
         S.record("media: embedded " + f.name + " (" + Math.round(f.size / 1024) + " KB) into the page");
         S.scheduleCompose(); S.focusSelected?.(); row?.__syncReset?.(); repaint?.();
         closePop();
-        // the reassurance outlives the pop: it lands on the row itself, where
-        // the author's eyes already are
         const note = S.el("div", { class: "media-note" }, "No media server here — the picture is embedded in the page itself (works everywhere).");
         note.style.color = "var(--green, #2ba45e)";
         anchor.append(note);
         setTimeout(() => note.remove(), 6000);
       }
     });
-    const uploadRow = S.el("div", { class: "kiln-upload" });
-    uploadRow.append(upBtn, file);
-
-    const load = async () => {
-      grid.replaceChildren();
-      body.replaceChildren(errBox, uploadRow, grid);
-      if (!slug) {
-        grid.append(S.el("div", { class: "kiln-empty" }, "Server uploads need the page's name (the slug). Upload a picture above works anyway — it embeds in the page itself."));
-        return;
-      }
-      grid.append(S.el("div", { class: "kiln-empty" }, "Opening the kiln…"));
-      let files = [];
-      try {
-        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(slug)).then((x) => x.json());
-        if (!r.ok) throw new Error(r.error ?? "the list refused");
-        files = r.files ?? [];
-      } catch (e) {
-        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "The kiln could not be read: " + String(e.message ?? e).slice(0, 120)));
-        return;
-      }
-      if (!files.length) {
-        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "Nothing in the kiln yet — upload the first picture."));
-        return;
-      }
-      grid.replaceChildren();
-      for (const f of files) {
-        const tile = S.el("button", { class: "kiln-tile", type: "button", title: f.path });
-        const img = S.el("img", { alt: f.name });
-        img.src = "/api/studio/media?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(f.name);
-        tile.append(img, S.el("span", { class: "kiln-name" }, f.name));
-        tile.addEventListener("click", () => assign(f.path));
-        grid.append(tile);
-      }
-    };
     void load();
 
     // ---- MEERA-6: the Instagram tab — the harvest's door ----

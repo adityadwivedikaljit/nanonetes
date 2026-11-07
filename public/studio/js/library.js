@@ -247,6 +247,91 @@
     grid.append(add);
   };
 
+  // ISSUE-45: the media library — the site's shelves in one view: the
+  // folder chips, the tiles with their usage truth (N× on the page), the
+  // upload into the selected shelf, and the replace click (a selected
+  // section with a picture takes the tile's path).
+  S.renderMediaLibrary = async (hostArg) => {
+    const host = hostArg ?? S.$("#media-host");
+    if (!host) return;
+    const slug = new URLSearchParams(location.search).get("slug") ?? S.$("#slug-input")?.value ?? "";
+    host.replaceChildren(S.el("div", { class: "kiln-empty" }, "Opening the shelves…"));
+    let files = [], folders = [];
+    try {
+      const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(slug)).then((x) => x.json());
+      if (r.ok) { files = r.files ?? []; folders = r.folders ?? []; }
+    } catch { /* edge mode: the honest empty state below */ }
+    // the usage truth: which paths the page actually carries
+    const used = {};
+    for (const arr of Object.values(state.model.slots)) {
+      for (const sec of arr ?? []) {
+        for (const v of Object.values(sec.props ?? {})) {
+          if (typeof v === "string" && v.startsWith("assets/studio/")) used[v] = (used[v] ?? 0) + 1;
+        }
+      }
+    }
+    const selHasPicture = (() => {
+      const sec = (state.model.slots.main ?? []).find((x) => x.id === state.selectedId);
+      return !!(sec && Object.values(sec.props ?? {}).some((v) => typeof v === "string" && (v.startsWith("assets/studio/") || v.startsWith("data:image/"))));
+    })();
+    host.replaceChildren();
+    host.append(S.el("div", { class: "insp-sec" }, "Media library"));
+    const hint = S.el("div", { class: "kiln-empty" }, selHasPicture
+      ? "Click a tile to swap it into the selected element."
+      : "Select a section with a picture, then click a tile to swap it.");
+    hint.style.marginBottom = "6px";
+    host.append(hint);
+    let folder = "";
+    const chips = S.el("div", { class: "kiln-folders" });
+    const grid = S.el("div", { class: "kiln-grid" });
+    const draw = async () => {
+      chips.replaceChildren();
+      for (const [lab, val] of [["All", ""], ...folders.map((f) => [f, f])]) {
+        const ch = S.el("button", { class: "kiln-folder" + (folder === val ? " on" : ""), type: "button" }, lab);
+        ch.addEventListener("click", () => { folder = val; void draw(); });
+        chips.append(ch);
+      }
+      grid.replaceChildren();
+      // the shelf's own read: the list endpoint filters server-side
+      try {
+        const q = "/api/studio/media-list?slug=" + encodeURIComponent(slug) + (folder ? "&folder=" + encodeURIComponent(folder) : "");
+        const r = await fetch(q).then((x) => x.json());
+        if (r.ok) { files = r.files ?? []; folders = r.folders ?? []; }
+      } catch { /* the honest empty state below */ }
+      const shown = files;
+      if (!shown.length) { grid.append(S.el("div", { class: "kiln-empty" }, "Nothing on this shelf yet.")); return; }
+      for (const f of shown) {
+        const n = used[f.path] ?? 0;
+        const tile = S.el("button", { class: "kiln-tile", type: "button", title: f.path });
+        const img = S.el("img", { alt: f.name });
+        img.src = "/api/studio/media?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(f.path.replace("assets/studio/", ""));
+        tile.append(img, S.el("span", { class: "kiln-name" }, f.name + (n ? ` · ${n}×` : "")));
+        tile.addEventListener("click", () => {
+          const sec = (state.model.slots.main ?? []).find((x) => x.id === state.selectedId);
+          if (!sec) return;
+          // the media-typed props (the citizen's own spec) — a fresh picture
+          // (src "") is as replaceable as a filled one
+          const c = state.citizens.find((x) => x.kind === sec.kind);
+          const mediaKeys = (c?.propSpecs ?? []).filter((p) => p.type === "media").map((p) => p.name);
+          const filled = mediaKeys.find((k) => typeof sec.props?.[k] === "string" && sec.props[k]);
+          const key = filled ?? mediaKeys[0];
+          if (!key) return;
+          // THE DRAFT IS THE WRITER'S INPUT: the rebuild merges
+          // {...defaults, ...props, ...draft} — a model-only write loses to
+          // the selection-seeded draft on the very next compose. Write both.
+          sec.props[key] = f.path;
+          state.working[sec.id] = { ...state.working[sec.id], [key]: f.path };
+          S.record("media: replaced " + key + " with " + f.path);
+          S.scheduleCompose(); S.renderInspector();
+          void S.renderMediaLibrary();
+        });
+        grid.append(tile);
+      }
+    };
+    draw();
+    host.append(chips, grid);
+  };
+
   // ISSUE-25: the welcome gallery — the nine ready-mades with honest status
   // (domain + section count, never a fabricated version count) and a recents
   // list the gallery records itself on click-through (localStorage, the only
