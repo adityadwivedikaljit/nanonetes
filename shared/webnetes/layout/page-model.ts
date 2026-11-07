@@ -149,6 +149,10 @@ export interface PageModel {
    * composePage emits the .nn-ts-* classes and --sw-* vars; extractPage
    * recovers the field from the html tag's data-design attribute. */
   design?: PageDesign | undefined;
+  /** ISSUE-47: the author's own head/body bytes, verbatim between the
+   * nn-head/nn-body markers. The laws still judge the composed page — a
+   * custom external script earns its violation honestly. */
+  custom?: { head?: string; body?: string } | undefined;
   theme?: string | undefined;
   layout: PageLayout;
   slots: Partial<Record<SlotId, SectionInstance[]>>;
@@ -400,6 +404,9 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(model.title)}</title>
+${model.custom?.head ? `<!--nn-head-->
+${model.custom.head}
+<!--/nn-head-->` : ""}
 ${model.description ? `<meta name="description" content="${esc(model.description)}">\n` : ""}<meta name="theme-color" content="${t.light.paper}">
 <style>
 @layer nn-page {
@@ -505,7 +512,10 @@ ${header}
 ${shell}
 ${footer}
 </div>
-${tsBlock}${fxScript}
+${tsBlock}${fxScript}${model.custom?.body ? `
+<!--nn-body-->
+${model.custom.body}
+<!--/nn-body-->` : ""}
 </body>
 </html>
 `;
@@ -521,6 +531,12 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
   const layout = (html.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single") as PageModel["layout"];
   // ISSUE-41: the design tokens ride the html tag — the source of truth, not
   // the emitted CSS (the classes/vars are the cascade's mechanism, re-derived)
+  // ISSUE-47: the author's own bytes — the verbatim slices between the
+  // markers, no decoding (they are code, not prose)
+  let custom: PageModel["custom"] = undefined;
+  const headRaw = html.match(/<!--nn-head-->\n?([\s\S]*?)\n?<!--\/nn-head-->/)?.[1];
+  const bodyRaw = html.match(/<!--nn-body-->\n?([\s\S]*?)\n?<!--\/nn-body-->/)?.[1];
+  if (headRaw !== undefined || bodyRaw !== undefined) custom = { ...(headRaw !== undefined ? { head: headRaw } : {}), ...(bodyRaw !== undefined ? { body: bodyRaw } : {}) };
   let design: PageModel["design"] = undefined;
   const designRaw = html.match(/ data-design="([^"]*)"/)?.[1];
   if (designRaw) {
@@ -592,6 +608,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     ...(descRaw !== undefined ? { description: unesc(descRaw) } : {}),
     ...(Object.keys(palette).length ? { palette } : {}),
     ...(design && (design.textStyles?.length || design.swatches?.length) ? { design } : {}),
+    ...(custom && (custom.head || custom.body) ? { custom } : {}),
     theme,
     layout,
     slots,

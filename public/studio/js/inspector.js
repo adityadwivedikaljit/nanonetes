@@ -505,6 +505,31 @@
     const roleList = S.el("div", { class: "role-list" });
     for (const role of ROLES) roleList.append(roleRow(role));
     box.append(roleList);
+    // ISSUE-47: the author's own head/body bytes — verbatim between the
+    // markers, the laws still judge the composed page. Mono boxes, honest.
+    box.append(S.el("div", { class: "insp-sec" }, "Custom code"));
+    const customWrap = S.el("div", { class: "custom-code" });
+    const customField = (label, key, ph) => {
+      const lab = S.el("div", { class: "custom-label" }, label);
+      const ta = S.el("textarea", { class: "custom-ta", spellcheck: "false", placeholder: ph, rows: 3 });
+      ta.value = String(state.model.custom?.[key] ?? "");
+      ta.addEventListener("change", () => {
+        const v = ta.value;
+        state.model.custom ??= {};
+        if (!v.trim()) { delete state.model.custom[key]; if (!Object.keys(state.model.custom).length) delete state.model.custom; }
+        else state.model.custom[key] = v;
+        S.record("custom: " + key + " " + (v.trim() ? v.length + " bytes" : "cleared"));
+        S.scheduleCompose();
+      });
+      customWrap.append(lab, ta);
+    };
+    customField("HEAD — meta, fonts, verification", "head", "<meta …> or <style>…</style>");
+    customField("BODY — end-of-page snippets", "body", "<script>…</script>");
+    const customNote = S.el("div", { class: "kiln-empty" }, "Your own bytes, verbatim. The page's laws still judge what they carry — an external script earns its violation honestly.");
+    customNote.style.marginTop = "4px";
+    customWrap.append(customNote);
+    box.append(customWrap);
+
     const reset = S.el("button", { class: "palette-reset", type: "button" }, "Reset palette");
     reset.addEventListener("click", () => {
       if (!state.model.palette) return;

@@ -320,6 +320,23 @@ export function pageModelFromRaw(x: unknown): PageModel {
         palette[k] = v;
       }
     }
+  // ISSUE-47: the author's own head/body bytes — strings, size-capped, no
+  // format law (they are code, the author's own); the composed page's laws
+  // still judge what they carry
+  let customOut: Record<string, string> | undefined;
+  const customRaw = o["custom"];
+  if (customRaw !== undefined && customRaw !== null) {
+    const co = reqObj(customRaw, "custom");
+    const outC: Record<string, string> = {};
+    for (const k of ["head", "body"] as const) {
+      const v = co[k];
+      if (v !== undefined) {
+        const s = stringOf(v, `custom.${k}`, { max: 65536 });
+        if (s.trim()) outC[k] = s;
+      }
+    }
+    if (Object.keys(outC).length) customOut = outC;
+  }
   let designOut: Record<string, unknown> | undefined;
   // ISSUE-41: the design tokens ride the boundary — named text styles and
   // swatches with the same shape laws as the instance style, plus the token
@@ -391,6 +408,7 @@ export function pageModelFromRaw(x: unknown): PageModel {
       ...(description !== undefined ? { description } : {}),
       ...(palette !== undefined ? { palette } : {}),
       ...(designOut !== undefined ? { design: designOut } : {}),
+      ...(customOut !== undefined ? { custom: customOut } : {}),
     };
   } catch (e) {
     // the toolbox speaks ParseError; the contract here (and the 400 mapping)
