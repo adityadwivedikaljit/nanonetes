@@ -184,6 +184,13 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 #nn-elem-toolbar button:hover { background: rgba(255,255,255,.16); }
 .autosaved { font-size: 11.5px; color: var(--soft); margin-right: 10px; white-space: nowrap; }
 .bp-wh { font-size: 11.5px; color: var(--soft); margin-left: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* G4: the page switcher in the top bar */
+.page-switch { position: relative; margin-left: 12px; }
+.page-switch button { all: unset; cursor: pointer; font-size: 12.5px; color: var(--ink); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); }
+.page-switch button:hover { border-color: var(--accent); }
+.page-switch-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 200; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-3); min-width: 160px; max-height: 260px; overflow: auto; }
+.page-switch-row { all: unset; cursor: pointer; display: block; width: 100%; box-sizing: border-box; padding: 7px 12px; font-size: 12.5px; color: var(--ink); }
+.page-switch-row:hover { background: var(--accent-soft); }
 /* ISSUE-45: the kiln's shelves + the media library tab */
 .kiln-folders { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
 .kiln-folder { all: unset; cursor: pointer; font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); }

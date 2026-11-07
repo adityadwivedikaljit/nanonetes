@@ -52,6 +52,36 @@
     if (t === "media") S.renderMediaLibrary?.();
   }
   S.$("#btn-save").addEventListener("click", S.saveSlug);
+  // G4: the page switcher in the top bar — Wix Studio's `Home ⌄` grammar.
+  // The site's pages (the registry + home) in a dropdown; the click navigates.
+  const psBtn = S.$("#page-switch-btn");
+  const psList = S.$("#page-switch-list");
+  const psRender = () => {
+    const current = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+    const site = current.includes("~") ? current.split("~")[0] : (current || "home");
+    S.$("#page-switch-current").textContent = current.includes("~") ? current.split("~")[1] : "Home";
+    psList.replaceChildren();
+    const row = (label, target) => {
+      const b = S.el("button", { class: "page-switch-row", type: "button", role: "option" }, label);
+      b.addEventListener("click", () => {
+        psList.classList.add("hidden");
+        if (target !== null) location.href = "/?slug=" + encodeURIComponent(target);
+      });
+      psList.append(b);
+    };
+    row("Home", site);
+    for (const pg of (S.knownPages ? S.knownPages() : [])) {
+      if (pg === "home") continue;
+      row(pg, site + "~" + pg);
+    }
+  };
+  psBtn?.addEventListener("click", () => {
+    if (psList.classList.contains("hidden")) { psRender(); psList.classList.remove("hidden"); }
+    else psList.classList.add("hidden");
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#page-switch")) psList?.classList.add("hidden");
+  });
   // ISSUE-42: the grid overlay's door — the toggle persists (localStorage)
   S.$("#btn-grid")?.addEventListener("click", () => S.setGridOverlay(!S.gridOverlay()));
   S.$("#revert-all").addEventListener("click", () => { state.working = {}; S.seedWorking(); S.renderInspector(); S.scheduleCompose(); S.flash("reverted to defaults"); });

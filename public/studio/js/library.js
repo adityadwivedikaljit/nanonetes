@@ -197,7 +197,9 @@
     return s.includes("~") ? s.split("~")[0] : s;
   };
   // ISSUE-64: the known pages of the open site — for link pickers
-  S.knownPages = () => ["home", ...readPages().map((x) => x.slug)];
+    // the registry's canonical shape is STRINGS (the panel pushes slugs);
+  // tolerate object shapes defensively — a mapped-null page lies in pickers
+  S.knownPages = () => ["home", ...readPages().map((x) => typeof x === "string" ? x : (x?.slug ?? null)).filter(Boolean)];
   const readPages = () => {
     try { return JSON.parse(localStorage.getItem("nn-pages-" + siteKey()) ?? "[]"); } catch { return []; }
   };
