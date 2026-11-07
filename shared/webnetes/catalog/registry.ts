@@ -15,11 +15,12 @@ import { feed } from "./citizens/feed.ts";
 import { contact } from "./citizens/contact.ts";
 import { footer } from "./citizens/footer.ts";
 import { image } from "./citizens/image.ts";
+import { text, button, box } from "./citizens/basics.ts";
 
 export { MEDIA_TIERS } from "../tiers.ts";
 
 const BY_KIND = new Map<string, CitizenDef>(
-  [navbar, hero, proof, story, ledger, feed, contact, footer, image].map((c) => [c.kind, c]),
+  [navbar, hero, proof, story, ledger, feed, contact, footer, image, text, button, box].map((c) => [c.kind, c]),
 );
 
 export const CATALOG = BY_KIND;

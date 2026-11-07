@@ -621,7 +621,9 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       // ISSUE-48: size + style ride the marker back into the model — the byte
       // law holds because compose emits exactly what extract reads.
       const carried: Record<string, unknown> = {};
-      if (wEnc !== undefined) carried.size = { w: Number(wEnc), ...(hEnc !== undefined ? { h: Number(hEnc) } : {}) };
+      if (wEnc !== undefined || hEnc !== undefined) {
+        carried.size = { ...(wEnc !== undefined ? { w: Number(wEnc) } : {}), ...(hEnc !== undefined ? { h: Number(hEnc) } : {}) };
+      }
       if (stEnc !== undefined) {
         try { carried.style = JSON.parse(decodeURIComponent(stEnc)); } catch { /* a corrupt token is dropped, never composed */ }
       }
