@@ -114,6 +114,21 @@ function parseSlots(x: unknown): PageModel["slots"] {
           if (so["stretch"] !== true) throw new TypeError(`slots.${id}[${i}].style.stretch: expected true when present`);
           out["stretch"] = true;
         }
+        // ISSUE-44: the motion — the entrance enum + the reveal flag
+        if (so["fx"] !== undefined) {
+          const fxo = reqObj(so["fx"], `slots.${id}[${i}].style.fx`);
+          const outFx: Record<string, unknown> = {};
+          if (fxo["entrance"] !== undefined) {
+            const en = stringOf(fxo["entrance"], `slots.${id}[${i}].style.fx.entrance`, { max: 6 });
+            if (!["rise", "fade", "zoom"].includes(en)) throw new TypeError(`slots.${id}[${i}].style.fx.entrance: expected rise|fade|zoom`);
+            outFx["entrance"] = en;
+          }
+          if (fxo["reveal"] !== undefined) {
+            if (fxo["reveal"] !== true) throw new TypeError(`slots.${id}[${i}].style.fx.reveal: expected true when present`);
+            outFx["reveal"] = true;
+          }
+          if (Object.keys(outFx).length) out["fx"] = outFx;
+        }
         if (so["padSides"] !== undefined) {
           const ps = reqObj(so["padSides"], `slots.${id}[${i}].style.padSides`);
           const outPs: Record<string, number> = {};

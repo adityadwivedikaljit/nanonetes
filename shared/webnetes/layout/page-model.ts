@@ -67,6 +67,10 @@ export interface SectionInstance {
     /** ISSUE-43: per-side padding — replaces the uniform pad when present
      * (padding: t r b l; unset sides are 0). The box-model visual edits these. */
     padSides?: { t?: number; r?: number; b?: number; l?: number };
+    /** ISSUE-44: the motion — a load entrance and/or a scroll reveal. A
+     * base-layer choice (not per-bp); the reveal hides NOTHING until script
+     * runs (the document-king law: meaning never depends on it). */
+    fx?: { entrance?: "rise" | "fade" | "zoom"; reveal?: true };
     align?: "left" | "center" | "right";
     width?: number;
     pad?: number;
@@ -234,6 +238,9 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.style?.z !== undefined) stl.push(`z-index:${s.style.z}`);
       if (s.style?.margin !== undefined) stl.push(`margin-bottom:${s.style.margin}px`);
       const styleAttr = stl.length ? ` style="${stl.join(";")}"` : "";
+      // ISSUE-44: the motion class rides the root tag beside the token class
+      const fxCls = s.style?.fx?.entrance ? ` nn-fx-${s.style.fx.entrance}` : "";
+      const revealAttr = s.style?.fx?.reveal ? " data-nn-reveal" : "";
       // the style lands on the citizen's own ROOT tag (one deterministic
       // injection point — the citizens stay untouched):
       const inner0 = c.render(s.props, variant);
@@ -242,7 +249,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // overrides still win over the class
       const tsSlug = s.style?.ts ? tokenSlug(String(s.style.ts)) : null;
       // the first CONTENT tag (never the citizen's own <style> block)
-      const inner = (styleAttr || tsSlug)
+      const inner = (styleAttr || tsSlug || fxCls || revealAttr)
         ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)([^>]*)/, (_m, tag: string, rest: string) => {
             let attrs = rest;
             if (tsSlug) {
@@ -250,7 +257,12 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
               if (cm) attrs = attrs.replace(cm[0], ` class="${cm[1]} nn-ts-${tsSlug}"`);
               else attrs = ` class="nn-ts-${tsSlug}"` + attrs;
             }
-            return tag + (styleAttr ?? "") + attrs;
+            if (fxCls) {
+              const cm = attrs.match(/\s*class="([^"]*)"/);
+              if (cm) attrs = attrs.replace(cm[0], ` class="${cm[1]}${fxCls}"`);
+              else attrs = ` class="${fxCls.trim()}"` + attrs;
+            }
+            return tag + (styleAttr ?? "") + attrs + revealAttr;
           })
         : inner0;
       // ISSUE-40: the per-breakpoint overrides emit as scoped @media blocks —
@@ -320,6 +332,26 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const design = model.design;
   const swatchVars = design?.swatches?.length
     ? design.swatches.map((s) => `--sw-${tokenSlug(s.name)}:${s.color}`).join(";")
+    : "";
+  // ISSUE-44: the motion layer — the keyframes for the entrances in use, the
+  // reveal's no-JS-safe CSS, and the observer script. The document-king law:
+  // the reveal hides NOTHING until script runs (the hidden class is ADDED by
+  // the script, then removed as the section scrolls in); reduced-motion
+  // users get none of it.
+  const slotsForFx = Object.values(model.slots).flat();
+  const entrances = new Set(slotsForFx.map((s) => s.style?.fx?.entrance).filter((e): e is NonNullable<typeof e> => !!e));
+  const anyReveal = slotsForFx.some((s) => s.style?.fx?.reveal);
+  const FX_CSS: Record<string, string> = {
+    rise: "@keyframes nn-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}",
+    fade: "@keyframes nn-fade{from{opacity:0}to{opacity:1}}",
+    zoom: "@keyframes nn-zoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}",
+  };
+  const fxStyles = [...entrances].map((e) => `[class*=nn-fx-${e}]{animation:nn-${e} .7s ease-out both}`).join("");
+  const fxBlock = entrances.size || anyReveal
+    ? `<style data-nn-fx>@media (prefers-reduced-motion: no-preference){${[...entrances].map((e) => FX_CSS[e] ?? "").join("")}${fxStyles}}${anyReveal ? `[data-nn-reveal]{will-change:opacity,transform}` : ""}</style>`
+    : "";
+  const fxScript = anyReveal
+    ? `<script data-nn-fx>(function(){var els=[].slice.call(document.querySelectorAll("[data-nn-reveal]"));if(!els.length)return;if(!("IntersectionObserver" in window))return;var hidden="nn-reveal-hidden";var css=document.createElement("style");css.textContent="."+hidden+"{opacity:0;transform:translateY(24px)}."+hidden+"[class*=nn-fx-]{animation:none}";document.head.appendChild(css);els.forEach(function(el){el.classList.add(hidden)});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove(hidden);io.unobserve(en.target)}})},{threshold:.18});els.forEach(function(el){io.observe(el)})})();</script>`
     : "";
   const tsBlock = design?.textStyles?.length
     ? "<style data-nn-ts>" + design.textStyles.map((tk) => {
@@ -463,6 +495,7 @@ ${model.description ? `<meta name="description" content="${esc(model.description
     @media (max-width: ${MEDIA_TIERS.xs}px) { section.hero { grid-template-columns: 1fr; } }
   }
   ${tierRules}
+  ${fxBlock}
 }
 </style>
 </head>
@@ -472,7 +505,7 @@ ${header}
 ${shell}
 ${footer}
 </div>
-${tsBlock}
+${tsBlock}${fxScript}
 </body>
 </html>
 `;

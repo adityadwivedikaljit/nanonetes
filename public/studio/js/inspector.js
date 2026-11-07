@@ -374,6 +374,44 @@
     subHead("EFFECTS");
     body.append(numRow("SHADOW", "shadowBlur", st, 0, 100, "px blur", effStyle("shadowBlur")));
     body.append(numRow("OPACITY", "opacity", st, 0, 100, "%", effStyle("opacity")));
+    // ISSUE-44: the motion — a load entrance and/or a scroll reveal. A
+    // base-layer choice: the rows write sec.style.fx even on a bp context.
+    const fxTarget = sec.style ?? (sec.style = {});
+    const fxRow = S.el("div", { class: "style-row", "data-style": "fx" });
+    fxRow.append(S.el("span", { class: "style-label" }, "ENTRANCE"));
+    const fxSeg = S.el("div", { class: "style-seg" });
+    for (const [lab, val] of [["NONE", ""], ["RISE", "rise"], ["FADE", "fade"], ["ZOOM", "zoom"]]) {
+      const pressed = (fxTarget.fx?.entrance ?? "") === val;
+      const b = S.el("button", { type: "button", "aria-pressed": String(pressed) }, lab);
+      b.addEventListener("click", () => {
+        fxTarget.fx ??= {};
+        if (!val) delete fxTarget.fx.entrance; else fxTarget.fx.entrance = val;
+        if (!Object.keys(fxTarget.fx).length) delete fxTarget.fx;
+        S.record("style: entrance " + (val || "none") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+      });
+      fxSeg.append(b);
+    }
+    fxRow.append(fxSeg);
+    body.append(fxRow);
+    const rvRow = S.el("div", { class: "style-row", "data-style": "fx-reveal", title: "The section fades in as it scrolls into view — script adds the hidden state only when it runs (the page's meaning never waits on it)" });
+    rvRow.append(S.el("span", { class: "style-label" }, "REVEAL"));
+    const rvSeg = S.el("div", { class: "style-seg" });
+    for (const [lab, val] of [["OFF", ""], ["ON", "on"]]) {
+      const pressed = (fxTarget.fx?.reveal === true) === (val === "on");
+      const b = S.el("button", { type: "button", "aria-pressed": String(pressed) }, lab);
+      b.addEventListener("click", () => {
+        fxTarget.fx ??= {};
+        if (!val) delete fxTarget.fx.reveal; else fxTarget.fx.reveal = true;
+        if (!Object.keys(fxTarget.fx).length) delete fxTarget.fx;
+        S.record("style: reveal " + (val ? "on" : "off") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+      });
+      rvSeg.append(b);
+    }
+    rvSeg.style.marginLeft = "auto";
+    rvRow.append(rvSeg);
+    body.append(rvRow);
 
     grp.append(body);
     box.append(grp);
