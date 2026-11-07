@@ -71,7 +71,7 @@ const box: CitizenDef = {
   variants: ["area"],
   propSpecs: [],
   defaults: () => ({}),
-  render: (p, v) => {
+  render: (_p, v) => {
     if (v !== undefined && v !== "area") throw new WebnetesError(`citizen "box": unknown variant "${v}" (known: "area")`);
     return spine("box", `& { min-height: 120px; }
 `)
