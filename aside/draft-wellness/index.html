@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nutrition &amp; Mind · Gurgaon</title>
+
 <meta name="theme-color" content="#f5f7f2">
 <style>
 @layer nn-page {
@@ -31,7 +32,7 @@
   }
   .nn-page { --nn-pad: 20px; max-width: 1160px; margin: 0 auto; padding: 0 var(--nn-pad); }
   .nn-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
-  .nn-slot { min-width: 0; }
+  .nn-slot { min-width: 0; position: relative; } /* ISSUE-38: the containing block for the absolutized */
   @media (max-width: 768px) {
     .nn-shell { grid-template-columns: minmax(0, 1fr); }
   }
@@ -103,6 +104,7 @@
 @media (max-width:1024px){.nn-page{--nn-pad:14px}}
 @media (max-width:1280px){.nn-page{--nn-pad:12px}}
 @media (max-width:1536px){.nn-page{--nn-pad:10px}}
+  
 }
 </style>
 </head>
@@ -121,8 +123,8 @@
 </style><style>[data-component="navbar"]{container-type:inline-size;display:block}</style>
 <div data-component="navbar">
 <header class="site">
-  <a class="brand" href="#top"><span class="brand-mark">AK</span>
-    <span><strong>Anushka&#x27;s Kitchen</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">LUXURY CAKES</small></span></a>
+  <a class="brand" href="#top"><span class="brand-mark">YM</span>
+    <span><strong>Your Business Name</strong><br><small class="mono" style="font-size:11px;color:var(--soft);letter-spacing:.1em">YOUR CRAFT LINE</small></span></a>
   <nav class="site-nav" aria-label="Site">
     <a href="#story">Story</a>
   </nav>
@@ -140,7 +142,7 @@
       <div class="hero-art"><svg viewBox="0 0 400 500" style="right:4%;top:12%;width:min(38%,340px);opacity:.9" aria-hidden="true"><path d="M200 40 C 90 40 40 140 40 250 L 40 460 L 360 460 L 360 250 C 360 140 310 40 200 40 Z" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".55"/><path d="M200 80 C 120 80 80 160 80 255 L 80 460" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".35"/><circle cx="200" cy="190" r="52" fill="var(--accent)" opacity=".12"/><circle cx="200" cy="190" r="26" fill="var(--accent)" opacity=".2"/></svg></div>
       <style>section.hero.atelier{display:flex;flex-direction:column;gap:30px;max-width:760px}</style>
     <p class="kicker">THE MAKING</p>
-    <h1>DIRTY-PROBE</h1>
+    <h1>Rooms that hold lives.</h1>
     <p class="lede">Measured, made, handed over.</p>
     <div class="facts mono">
       <span>SINCE 2012</span>
@@ -151,7 +153,7 @@
   </section>
 </div>
 <!--/nn-section-->
-<!--nn-section:proof:rows:id="proof-1"-->
+<!--nn-section:proof:rows:id="proof-1" style="%7B%22pad%22%3A60%2C%22bg%22%3A%22%233d2b1f%22%7D" pos="%7B%22x%22%3A0%2C%22y%22%3A0%7D"-->
 <style>
 @layer nn-proof {
   .nn-proof {
@@ -184,7 +186,7 @@
     padding: 14px 0;
     border-bottom: 1px solid var(--line, rgba(0,0,0,.12));
     margin: 0;
-    & strong { font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1; min-width: 3.2ch; }
+    & strong { font-weight: 400; font-size: 2.6rem; line-height: 1; min-width: 3.2ch; }
     & span { font-family: var(--label, system-ui, sans-serif); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); }
   }
   /* a real :has: hover any row and the chapter marker takes the accent */
@@ -193,7 +195,7 @@
 }
 }
 </style>
-<section class="nn-proof" data-component="proof">
+<section style="position:relative;left:0px;top:0px;padding:60px;background:#3d2b1f" class="nn-proof" data-component="proof">
   <h2 class="band-title">The practice</h2>
     <p class="proof-row"><strong>8,145</strong><span>people follow the work</span></p>
     <p class="proof-row"><strong>73</strong><span>reels published</span></p>
@@ -371,9 +373,10 @@
     margin-top: 24px;
     & .form-label { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); transition: color .2s; }
     & .form-field { width: 100%; margin-top: 6px; font: inherit; color: inherit; background: transparent; transition: border-color .25s; }
-    & .form-field {
-      border: none; border-bottom: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 0; padding: 10px 2px;
-    }
+    /* both variants live in the sheet, the ELEMENT carries the choice — a
+       per-instance style must never fight another instance's block */
+    & .form-field.is-boxed { border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); }
+    & .form-field.is-underline { border: none; border-bottom: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 0; padding: 10px 2px; }
     & .form-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 1px 0 var(--accent, currentColor); }
     /* a real :has: the label above the focused field takes the accent */
     & .form-label:has(+ .form-field:focus) { color: var(--accent, currentColor); }
@@ -388,9 +391,9 @@
     <p>Write two lines — the reply comes the same day.</p>
     <form class="book-form" novalidate>
       <label class="form-label" for="nn-contact-name">Your name</label>
-      <input class="form-field" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>
+      <input class="form-field is-boxed" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>
       <label class="form-label" for="nn-contact-need">What do you need</label>
-      <input class="form-field" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>
+      <input class="form-field is-boxed" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>
       <output class="form-error" id="nn-contact-error" role="alert"></output>
       <button class="form-submit" type="submit">Say hello</button>
     </form>
@@ -415,5 +418,6 @@
 </div>
 <!--/nn-slot:footer-->
 </div>
+
 </body>
 </html>
