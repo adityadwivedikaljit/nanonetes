@@ -46,6 +46,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-065 | The Wix Studio parity set — the floating element toolbar, the Autosaved word, the breakpoint W/H readout (from the LOOKED-at panels) | [FEATURE-065-parity.md](FEATURE-065-parity.md) | in this folder |
 | FEATURE-066 | G4 — the page switcher in the top bar (Home ⌄); the knownPages shape-law bug fixed | [FEATURE-066-pageswitch.md](FEATURE-066-pageswitch.md) | in this folder |
 | FEATURE-067 | G5 — the asset libraries: save a customized section as a snapshot, insert an independent copy | [FEATURE-067-assets.md](FEATURE-067-assets.md) | in this folder |
+| FEATURE-068 | The parity wave's regression sweep — G1-G5 stacked on the full system, saved, reloaded, zero console errors | [FEATURE-068-regression2.md](FEATURE-068-regression2.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
