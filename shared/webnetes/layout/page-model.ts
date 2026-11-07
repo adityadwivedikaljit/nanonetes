@@ -105,6 +105,10 @@ export interface SectionInstance {
     tablet?: BpOverride;
     mobile?: BpOverride;
   };
+  /** ISSUE-46: the content bindings — prop name → collection name. compose
+   * resolves bound list props from the collection's records; the marker
+   * carries the map so the round-trip keeps it. */
+  bind?: Record<string, string>;
   props: CitizenProps;
 }
 
@@ -136,6 +140,15 @@ export interface PageDesign {
 export const tokenSlug = (name: string): string =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** ISSUE-46: one content collection — the site's repeated content as data.
+ * The fields ARE the schema (the panel edits columns); a bound list renders
+ * the records verbatim, so editing a record edits every bound section. */
+export interface ContentCollection {
+  name: string;
+  fields: string[];
+  records: Array<Record<string, string>>;
+}
+
 export interface PageModel {
   title: string;
   /** the page's meta description (PKG-029) — composePage emits
@@ -153,6 +166,9 @@ export interface PageModel {
    * nn-head/nn-body markers. The laws still judge the composed page — a
    * custom external script earns its violation honestly. */
   custom?: { head?: string; body?: string } | undefined;
+  /** ISSUE-46: the content collections — named record lists the sections'
+   * list props bind to (the section's bind token names the collection). */
+  collections?: ContentCollection[] | undefined;
   theme?: string | undefined;
   layout: PageLayout;
   slots: Partial<Record<SlotId, SectionInstance[]>>;
@@ -188,7 +204,7 @@ function slotTag(id: SlotId): string {
   return "div";
 }
 
-function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup): string {
+function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup, collections?: ContentCollection[]): string {
   // marker v2: nn-section:kind:variant:id="kind-N"[ label="…"] — the id is a
   // deterministic function of the instance's place (kind + 1-based occurrence
   // within this slot); the label rides the marker so it survives the round trip.
@@ -212,6 +228,9 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const stEnc = s.style === undefined ? "" : ` style="${encodeURIComponent(JSON.stringify(s.style))}"`;
       const pEnc = s.pos === undefined ? "" : ` pos="${encodeURIComponent(JSON.stringify(s.pos))}"`;
       const bEnc = s.bp === undefined ? "" : ` bp="${encodeURIComponent(JSON.stringify(s.bp))}"`;
+      // ISSUE-46: the binding rides the marker (the round-trip keeps it) and
+      // the bound lists resolve FROM the collections before render
+      const bindEnc = s.bind === undefined || Object.keys(s.bind).length === 0 ? "" : ` bind="${encodeURIComponent(JSON.stringify(s.bind))}"`;
       // the DESIGN style emits as deterministic inline styles on the section's
       // own tag: the right panel's per-element properties reach the page.
       const stl: string[] = [];
@@ -247,7 +266,25 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const revealAttr = s.style?.fx?.reveal ? " data-nn-reveal" : "";
       // the style lands on the citizen's own ROOT tag (one deterministic
       // injection point — the citizens stay untouched):
-      const inner0 = c.render(s.props, variant);
+      // ISSUE-46: the bound list props render the collection's records —
+      // edit a record, every bound section moves. Undefined values stringify
+      // (the citizens esc() their text; a missing field is an empty one).
+      let effectiveProps = s.props;
+      if (s.bind && collections) {
+        const resolved: Record<string, unknown> = { ...s.props };
+        for (const [prop, collName] of Object.entries(s.bind)) {
+          const coll = collections.find((x) => x.name === collName);
+          if (coll && Array.isArray(resolved[prop])) {
+            resolved[prop] = coll.records.map((r) => {
+              const out: Record<string, string> = {};
+              for (const [k, v] of Object.entries(r)) out[k] = String(v ?? "");
+              return out;
+            });
+          }
+        }
+        effectiveProps = resolved as typeof s.props;
+      }
+      const inner0 = c.render(effectiveProps, variant);
       // ISSUE-41: a bound text style rides the ROOT tag's class — the
       // .nn-ts-<slug> rules cascade from there; the instance's own inline
       // overrides still win over the class
@@ -305,7 +342,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.bp?.tablet) bpCss.push(mkBp(s.bp.tablet, 768));
       if (s.bp?.mobile) bpCss.push(mkBp(s.bp.mobile, 390));
       const bpBlock = bpCss.length ? `<style>${bpCss.join("")}</style>` : "";
-      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${bEnc}-->\n${bpBlock}${inner}\n<!--/nn-section-->`;
+      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${bEnc}${bindEnc}-->\n${bpBlock}${inner}\n<!--/nn-section-->`;
     })
     .filter((x): x is string => x !== null)
     .join("\n");
@@ -380,7 +417,7 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const layout = GRID[model.layout] ?? GRID.single;
 
   const slotHtml = (id: SlotId) => {
-    const inner = renderSections(model.slots[id], lookup);
+    const inner = renderSections(model.slots[id], lookup, model.collections);
     if (!inner) return "";
     // slot boundaries are markers, not tags: citizens may contain their own
     // closing tags (a navbar renders </header>), so tags can never be the frame
@@ -399,7 +436,7 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const footer = slotHtml("footer");
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}>
+<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}${model.collections?.length ? ` data-collections="${encodeURIComponent(JSON.stringify(model.collections))}"` : ""}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -538,6 +575,12 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
   const bodyRaw = html.match(/<!--nn-body-->\n?([\s\S]*?)\n?<!--\/nn-body-->/)?.[1];
   if (headRaw !== undefined || bodyRaw !== undefined) custom = { ...(headRaw !== undefined ? { head: headRaw } : {}), ...(bodyRaw !== undefined ? { body: bodyRaw } : {}) };
   let design: PageModel["design"] = undefined;
+  // ISSUE-46: the collections ride the html tag beside the design
+  let collections: PageModel["collections"] = undefined;
+  const collRaw = html.match(/ data-collections="([^"]*)"/)?.[1];
+  if (collRaw) {
+    try { collections = JSON.parse(decodeURIComponent(collRaw)) as PageModel["collections"]; } catch { /* corrupt is absent */ }
+  }
   const designRaw = html.match(/ data-design="([^"]*)"/)?.[1];
   if (designRaw) {
     try { design = JSON.parse(decodeURIComponent(designRaw)) as PageModel["design"]; } catch { /* corrupt is absent — the tokens are a loss the author can rebuild */ }
@@ -561,7 +604,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
     // 3-part form (kind:variant only) still extracts — id/label simply absent.
     for (const m of region.matchAll(
-      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: bp="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
+      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: bp="([^"]*)")?(?: bind="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
     )) {
       const kind = m[1] ?? "";
       const variant = m[2] || undefined;
@@ -572,7 +615,8 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       const stEnc = m[7];
       const pEnc = m[8];
       const bEnc = m[9];
-      const inner = m[10] ?? "";
+      const bindEnc = m[10];
+      const inner = m[11] ?? "";
       const props = lookup(kind).extract(inner, slug);
       // ISSUE-48: size + style ride the marker back into the model — the byte
       // law holds because compose emits exactly what extract reads.
@@ -586,6 +630,9 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       }
       if (bEnc !== undefined) {
         try { carried.bp = JSON.parse(decodeURIComponent(bEnc)); } catch { /* same: corrupt is dropped */ }
+      }
+      if (bindEnc !== undefined) {
+        try { carried.bind = JSON.parse(decodeURIComponent(bindEnc)); } catch { /* corrupt is dropped */ }
       }
       // legacy markers keep the exact legacy shape — no undefined keys synthesized
       if (id === undefined && labelEnc === undefined && Object.keys(carried).length === 0) {
@@ -609,6 +656,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     ...(Object.keys(palette).length ? { palette } : {}),
     ...(design && (design.textStyles?.length || design.swatches?.length) ? { design } : {}),
     ...(custom && (custom.head || custom.body) ? { custom } : {}),
+    ...(collections?.length ? { collections } : {}),
     theme,
     layout,
     slots,

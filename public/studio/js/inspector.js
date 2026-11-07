@@ -575,6 +575,68 @@
     });
     box.append(swAdd);
 
+    // ISSUE-46: the content collections — the site's repeated content as
+    // data. The fields are the schema; the records the rows; a bound list
+    // renders them and edits write through.
+    box.append(S.el("div", { class: "insp-sec" }, "Collections"));
+    const colls = () => (state.model.collections ??= []);
+    const collList = S.el("div", { class: "role-list" });
+    for (const [idx, col] of colls().entries()) collList.append(collRow(idx, col));
+    box.append(collList);
+    const collAdd = S.el("button", { class: "palette-reset", type: "button" }, "+ Add a collection");
+    collAdd.addEventListener("click", () => {
+      const list = colls();
+      list.push({ name: "Collection " + (list.length + 1), fields: ["title", "text"], records: [{ title: "", text: "" }] });
+      S.renderInspector();
+    });
+    box.append(collAdd);
+
+    function collRow(idx, col) {
+      const row = S.el("div", { class: "token-row" });
+      const head = S.el("div", { class: "role-row" });
+      head.append(
+        S.el("span", { class: "role-name" }, col.name),
+        S.el("span", { class: "token-sum" }, `${col.records.length} record${col.records.length === 1 ? "" : "s"} · ${col.fields.length} fields`),
+      );
+      const form = S.el("div", { class: "token-form", hidden: true });
+      const nameInp = S.el("input", { type: "text", value: col.name, spellcheck: "false" });
+      nameInp.addEventListener("change", () => { if (nameInp.value.trim()) col.name = nameInp.value.trim(); S.renderInspector(); });
+      form.append(nameInp);
+      for (const [ri, rec] of col.records.entries()) {
+        const rRow = S.el("div", { class: "coll-record" });
+        for (const f of col.fields) {
+          const inp = S.el("input", { type: "text", value: rec[f] ?? "", placeholder: f, spellcheck: "false" });
+          inp.addEventListener("input", () => { rec[f] = inp.value; S.scheduleCompose(); });
+          rRow.append(inp);
+        }
+        const rDel = S.el("span", { class: "page-del", title: "Remove this record" }, "\u00d7");
+        rDel.addEventListener("click", (e) => { e.stopPropagation(); col.records.splice(ri, 1); S.renderInspector(); S.scheduleCompose(); });
+        rRow.append(rDel);
+        form.append(rRow);
+      }
+      const rAdd = S.el("button", { class: "palette-reset", type: "button" }, "+ Add a record");
+      rAdd.addEventListener("click", () => { col.records.push(Object.fromEntries(col.fields.map((f) => [f, ""]))); S.renderInspector(); });
+      form.append(rAdd);
+      const del = S.el("span", { class: "page-del", title: "Remove this collection" }, "\u00d7");
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        // the bindings die with the collection — a bound section falls back
+        // to its own stored items
+        for (const arr2 of Object.values(state.model.slots)) {
+          for (const sec of arr2 ?? []) {
+            if (sec.bind) { for (const k of Object.keys(sec.bind)) if (sec.bind[k] === col.name) delete sec.bind[k]; if (!Object.keys(sec.bind).length) delete sec.bind; }
+          }
+        }
+        colls().splice(idx, 1);
+        if (!colls().length) delete state.model.collections;
+        S.renderInspector(); S.scheduleCompose();
+      });
+      head.append(del);
+      head.addEventListener("click", () => { form.hidden = !form.hidden; });
+      row.append(head, form);
+      return row;
+    }
+
     // one token row shape for both kinds: the swatch/name summary, the click
     // expands the edit form, the × removes (and strips the style's bindings)
     function tokenRow(kind, idx, tok, onRemove) {
@@ -1194,7 +1256,15 @@
   // (P17/BL-028 grammar: list-level CRUD below, not per-row scatter).
   function listInput(p, target, row) {
     if (!Array.isArray(target[p.name])) target[p.name] = [];
-    const arr = target[p.name];
+    // ISSUE-46: the content binding — a bound list renders the collection's
+    // records and edits WRITE THROUGH to them (the collection is the source
+    // of truth; every bound section moves together)
+    const secHit = S.findSection ? S.findSection(state.selectedId) : null;
+    if (secHit && !secHit.sec.bind) secHit.sec.bind = {};
+    const bindMap = secHit?.sec.bind ?? {};
+    const boundName = bindMap[p.name];
+    const boundColl = boundName ? (state.model.collections ?? []).find((x) => x.name === boundName) : null;
+    const arr = boundColl ? boundColl.records : target[p.name];
     const itemSpec = p.item ?? { name: "item", tier: "recommended", type: "text", label: "Item" };
     // the field a row edits: the item spec's name when the entries carry it,
     // else the shape's own text field — navbar's item spec says "link" but
@@ -1216,8 +1286,36 @@
       return "";
     };
     const wrap = S.el("div", { class: "list-ctl" });
+    const bindRow = S.el("div", { class: "list-row list-bind" });
+    bindRow.append(S.el("span", { class: "style-label" }, "CMS"));
+    const bindSel = S.el("select");
+    bindSel.append(S.el("option", { value: "" }, "— not bound —"));
+    for (const col of state.model.collections ?? []) {
+      const o = S.el("option", { value: col.name }, col.name + " · " + col.records.length);
+      if (boundName === col.name) o.setAttribute("selected", "");
+      bindSel.append(o);
+    }
+    bindSel.addEventListener("change", () => {
+      if (!secHit) return;
+      if (!bindSel.value) { delete bindMap[p.name]; }
+      else {
+        bindMap[p.name] = bindSel.value;
+        const col = (state.model.collections ?? []).find((x) => x.name === bindSel.value);
+        if (col) {
+          // the collection's schema follows the list's first item — the
+          // fields the citizen actually renders
+          const proto = [...target[p.name]].reverse().find((it) => it && typeof it === "object" && !Array.isArray(it));
+          col.fields = proto ? Object.keys(proto) : (col.fields.length ? col.fields : ["value"]);
+          if (!col.records.length) col.records = col.fields.map((f) => ({ [f]: "" }));
+        }
+      }
+      if (secHit.sec.bind && !Object.keys(secHit.sec.bind).length) delete secHit.sec.bind;
+      S.record("cms: " + p.name + (bindSel.value ? " bound to " + bindSel.value : " unbound"));
+      S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+    });
+    bindRow.append(bindSel);
     const rowsBox = S.el("div", { class: "list-rows" });
-    wrap.append(rowsBox);
+    wrap.append(bindRow, rowsBox);
     const renderRows = () => {
       rowsBox.replaceChildren();
       row?.__syncReset?.(); // any add/remove/reorder below re-lands here

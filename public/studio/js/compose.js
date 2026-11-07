@@ -203,6 +203,8 @@
         // ISSUE-40: the bp overrides ride the rebuild — the §88 law, third
         // time it has bitten: the writer carries EVERY deliberate model field
         if (sec.bp) out.bp = sec.bp;
+        // ISSUE-46: the content bindings ride too — §88, fourth strike
+        if (sec.bind) out.bind = sec.bind;
         return out;
       });
     }

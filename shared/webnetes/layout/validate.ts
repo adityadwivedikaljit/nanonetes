@@ -9,7 +9,7 @@
 // uses), and every violation — ParseError inside, TypeError out — leaves this
 // file as a TypeError with a named path, the shape the HTTP layer maps to 400.
 import { arrayOf, optString, reqObj, reqString, stringOf, ParseError } from "../../parse.ts";
-import { SLOT_IDS, type PageLayout, type PageModel } from "./page-model.ts";
+import { SLOT_IDS, type ContentCollection, type PageLayout, type PageModel } from "./page-model.ts";
 import { WORLDS } from "../worlds.ts";
 
 /** The five page layouts the engine's grid knows (page-model's PageLayout, as data). */
@@ -279,6 +279,17 @@ function parseSlots(x: unknown): PageModel["slots"] {
         }
         if (Object.keys(outBp).length) section["bp"] = outBp;
       }
+      // ISSUE-46: the content bindings — prop name → collection name, both
+      // honest strings; the compose resolves what the names name
+      const bindRaw = sec["bind"];
+      if (bindRaw !== undefined) {
+        const bo = reqObj(bindRaw, `slots.${id}[${i}].bind`);
+        const outBind: Record<string, string> = {};
+        for (const [k, v] of Object.entries(bo)) {
+          outBind[stringOf(k, `slots.${id}[${i}].bind key`, { max: 60 })] = stringOf(v, `slots.${id}[${i}].bind.${k}`, { max: 60 });
+        }
+        if (Object.keys(outBind).length) section["bind"] = outBind;
+      }
       return section as { kind: string; variant?: string; props: Record<string, unknown>; id?: string; label?: string; hidden?: true; locked?: true };
     });
   }
@@ -323,6 +334,35 @@ export function pageModelFromRaw(x: unknown): PageModel {
   // ISSUE-47: the author's own head/body bytes — strings, size-capped, no
   // format law (they are code, the author's own); the composed page's laws
   // still judge what they carry
+  // ISSUE-46: the content collections — the schema (fields) and the records
+  // (rows of strings); names unique, sizes sane. The values are the authors'.
+  let collectionsFinal: ContentCollection[] | undefined;
+  const collRaw2 = o["collections"];
+  if (collRaw2 !== undefined && collRaw2 !== null) {
+    const arr = arrayOf(collRaw2, "collections");
+    const names = new Set<string>();
+    const collectionsOut: ContentCollection[] = arr.map((raw, j) => {
+      const co = reqObj(raw, `collections[${j}]`);
+      const name = stringOf(co["name"], `collections[${j}].name`, { max: 60 });
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (!slug) throw new TypeError(`collections[${j}].name: expected a name with letters or digits`);
+      if (names.has(slug)) throw new TypeError(`collections[${j}].name: "${name}" collides with another collection`);
+      names.add(slug);
+      const fields = arrayOf(co["fields"] ?? [], `collections[${j}].fields`).map((f, k) => stringOf(f, `collections[${j}].fields[${k}]`, { max: 30 }));
+      if (fields.length === 0 || fields.length > 12) throw new TypeError(`collections[${j}].fields: expected 1-12 fields`);
+      const records = arrayOf(co["records"] ?? [], `collections[${j}].records`).slice(0, 200).map((r, k) => {
+        const ro = reqObj(r, `collections[${j}].records[${k}]`);
+        const outR: Record<string, string> = {};
+        for (const f of fields) {
+          const v = ro[f];
+          outR[f] = v === undefined ? "" : stringOf(v, `collections[${j}].records[${k}].${f}`, { max: 2000 });
+        }
+        return outR;
+      });
+      return { name, fields, records };
+    });
+    if (collectionsOut.length) collectionsFinal = collectionsOut;
+  }
   let customOut: Record<string, string> | undefined;
   const customRaw = o["custom"];
   if (customRaw !== undefined && customRaw !== null) {
@@ -409,6 +449,7 @@ export function pageModelFromRaw(x: unknown): PageModel {
       ...(palette !== undefined ? { palette } : {}),
       ...(designOut !== undefined ? { design: designOut } : {}),
       ...(customOut !== undefined ? { custom: customOut } : {}),
+      ...(collectionsFinal !== undefined ? { collections: collectionsFinal } : {}),
     };
   } catch (e) {
     // the toolbox speaks ParseError; the contract here (and the 400 mapping)

@@ -187,6 +187,10 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .custom-code { display: grid; gap: 4px; margin-bottom: 8px; }
 .custom-label { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
 .custom-ta { width: 100%; box-sizing: border-box; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: 11.5px/1.5 ui-monospace, monospace; resize: vertical; }
+.coll-record { display: flex; gap: 4px; align-items: center; }
+.coll-record input { flex: 1; min-width: 0; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 11.5px; }
+.list-bind { align-items: center; }
+.list-bind select { max-width: 200px; }
 .canvas-frame.mobile { max-width: 390px; }
 .canvas-frame.tablet { max-width: 768px; }
 iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 48px - 22px); display: block; /* ISSUE-42: minus the ruler gutter */ background: var(--paper); } /* PKG-035 canvas: fills the canvas area — topbar 49 + status 28 + the 2×24 scroll padding; the fixed 720px dies. Width stays free, so the mobile/tablet frames keep working (width changes, height fills) */
