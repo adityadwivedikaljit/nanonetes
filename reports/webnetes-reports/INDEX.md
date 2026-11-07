@@ -39,6 +39,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-058 | Custom code — the author's own head/body bytes, verbatim, laws still judging | [FEATURE-058-custom-code.md](FEATURE-058-custom-code.md) | in this folder |
 | FEATURE-059 | CMS-lite — content collections bound to repeated sections, edit-once-update-everywhere | [FEATURE-059-cms.md](FEATURE-059-cms.md) | in this folder |
 | FEATURE-060 | The standalone basics — Text, Button, Box as first-class shelf citizens (category Basics) | [FEATURE-060-basics.md](FEATURE-060-basics.md) | in this folder |
+| FEATURE-061 | Absolute mode — FREE/ABSOLUTE pulls an element out of the flow to its X/Y inside the slot (#38 complete) | [FEATURE-061-absolute.md](FEATURE-061-absolute.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
