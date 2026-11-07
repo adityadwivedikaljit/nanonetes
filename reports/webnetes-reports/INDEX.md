@@ -33,6 +33,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-052 | The design tokens — named text styles and swatches, edit-once-update-everywhere, the var() wire fix | [FEATURE-052-design-tokens.md](FEATURE-052-design-tokens.md) | in this folder |
 | FEATURE-053 | Layout controls — DOCK, STRETCH, per-side padding and the live box-model visual | [FEATURE-053-layout-controls.md](FEATURE-053-layout-controls.md) | in this folder |
 | FEATURE-054 | Links in text — the hero lede and contact note carry the convention; the offline law's scope corrected to subresources | [FEATURE-054-links-in-text.md](FEATURE-054-links-in-text.md) | in this folder |
+| FEATURE-055 | Canvas chrome — px rulers in the gutters (document coordinates, selection bands, pointer readout) + the 12-column grid overlay | [FEATURE-055-canvas-chrome.md](FEATURE-055-canvas-chrome.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
