@@ -153,7 +153,7 @@
   </section>
 </div>
 <!--/nn-section-->
-<!--nn-section:proof:rows:id="proof-1" style="%7B%22pad%22%3A60%2C%22bg%22%3A%22%233d2b1f%22%7D" pos="%7B%22x%22%3A0%2C%22y%22%3A0%7D"-->
+<!--nn-section:proof:rows:id="proof-1" style="%7B%22pad%22%3A60%2C%22bg%22%3A%22%23111111%22%7D" pos="%7B%22x%22%3A0%2C%22y%22%3A0%7D"-->
 <style>
 @layer nn-proof {
   .nn-proof {
@@ -195,7 +195,7 @@
 }
 }
 </style>
-<section style="position:relative;left:0px;top:0px;padding:60px;background:#3d2b1f" class="nn-proof" data-component="proof">
+<section style="position:relative;left:0px;top:0px;padding:60px;background:#111111" class="nn-proof" data-component="proof">
   <h2 class="band-title">The practice</h2>
     <p class="proof-row"><strong>8,145</strong><span>people follow the work</span></p>
     <p class="proof-row"><strong>73</strong><span>reels published</span></p>
@@ -398,6 +398,54 @@
       <button class="form-submit" type="submit">Say hello</button>
     </form>
     <p class="book-alt">Prefer to write directly? <a href="https://wa.me/919876543210">WhatsApp us</a>.</p>
+</section>
+<!--/nn-section-->
+<!--nn-section:proof:rows:id="proof-2" style="%7B%22pad%22%3A60%2C%22bg%22%3A%22%233d2b1f%22%7D" pos="%7B%22x%22%3A0%2C%22y%22%3A0%7D"-->
+<style>
+@layer nn-proof {
+  .nn-proof {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-proof {
+.nn-proof {
+  & .proof-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line, rgba(0,0,0,.12));
+    margin: 0;
+    & strong { font-weight: 400; font-size: 2.6rem; line-height: 1; min-width: 3.2ch; }
+    & span { font-family: var(--label, system-ui, sans-serif); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); }
+  }
+  /* a real :has: hover any row and the chapter marker takes the accent */
+  &:has(.proof-row:hover) .band-title::after { background: var(--accent, currentColor); flex-basis: 72px; }
+  @media (max-width: 480px) { & .proof-row { gap: 10px; } }
+}
+}
+</style>
+<section style="position:relative;left:0px;top:0px;padding:60px;background:#3d2b1f" class="nn-proof" data-component="proof">
+  <h2 class="band-title">The practice</h2>
+    <p class="proof-row"><strong>8,145</strong><span>people follow the work</span></p>
+    <p class="proof-row"><strong>73</strong><span>reels published</span></p>
 </section>
 <!--/nn-section-->
 </main>
