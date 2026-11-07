@@ -963,6 +963,108 @@
     return wrap;
   }
 
+  // ISSUE-45/crop: the crop editor — the picture drawn on a canvas, the
+  // crop rect dragged to move, its corner dragged to resize, the aspect
+  // presets locking the shape. Apply re-encodes the crop via canvas and
+  // hands the data URL back; the wire path stays exactly the upload's.
+  function cropEditor(dataUrl, mime, onApply, onCancel) {
+    const pop = S.el("div", { class: "crop-pop" });
+    const canvas = S.el("canvas", { class: "crop-canvas" });
+    const img = new Image();
+    img.onload = () => {
+      // the display: the image fit into 420×300, the crop rect 80% centered
+      const scale = Math.min(420 / img.width, 300 / img.height, 1);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      crop = { x: canvas.width * 0.1, y: canvas.height * 0.1, w: canvas.width * 0.8, h: canvas.height * 0.8 };
+      draw();
+    };
+    img.src = dataUrl;
+    let crop = null;
+    let aspect = null; // null = free
+    const draw = () => {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(0,0,0,.45)";
+      ctx.fillRect(0, 0, canvas.width, crop.y);
+      ctx.fillRect(0, crop.y + crop.h, canvas.width, canvas.height - crop.y - crop.h);
+      ctx.fillRect(0, crop.y, crop.x, crop.h);
+      ctx.fillRect(crop.x + crop.w, crop.y, canvas.width - crop.x - crop.w, crop.h);
+      ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#116dff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(crop.x, crop.y, crop.w, crop.h);
+      // the SE handle
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.fillRect(crop.x + crop.w - 5, crop.y + crop.h - 5, 10, 10);
+      canvas.dataset.crop = JSON.stringify({ ...crop, ready: true }); // the probe's window
+    };
+    let drag = null; // {mode:"move"|"size", sx, sy, orig}
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!crop) return; // the image is still decoding
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const nearSE = Math.abs(x - (crop.x + crop.w)) < 12 && Math.abs(y - (crop.y + crop.h)) < 12;
+      drag = { mode: nearSE ? "size" : "move", sx: x, sy: y, orig: { ...crop } };
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag || !crop) return;
+      const r = canvas.getBoundingClientRect();
+      const dx = e.clientX - r.left - drag.sx, dy = e.clientY - r.top - drag.sy;
+      if (drag.mode === "move") {
+        crop.x = Math.max(0, Math.min(canvas.width - crop.w, drag.orig.x + dx));
+        crop.y = Math.max(0, Math.min(canvas.height - crop.h, drag.orig.y + dy));
+      } else {
+        crop.w = Math.max(12, Math.min(canvas.width - crop.x, drag.orig.w + dx));
+        if (aspect) crop.h = Math.round(crop.w / aspect); else crop.h = Math.max(12, Math.min(canvas.height - crop.y, drag.orig.h + dy));
+        if (aspect) crop.w = Math.round(crop.h * aspect);
+        // the rect never leaves the canvas — both dimensions clamp
+        crop.w = Math.min(crop.w, canvas.width - crop.x);
+        crop.h = Math.min(crop.h, canvas.height - crop.y);
+        crop.x = Math.max(0, Math.min(canvas.width - crop.w, crop.x));
+        crop.y = Math.max(0, Math.min(canvas.height - crop.h, crop.y));
+      }
+      draw();
+    });
+    canvas.addEventListener("pointerup", () => { drag = null; });
+    const chips = S.el("div", { class: "style-seg crop-aspects" });
+    for (const [lab, a] of [["FREE", null], ["1:1", 1], ["4:3", 4 / 3], ["16:9", 16 / 9]]) {
+      const b = S.el("button", { type: "button", "aria-pressed": String(aspect === a) }, lab);
+      b.addEventListener("click", () => {
+        aspect = a;
+        for (const c2 of chips.children) c2.setAttribute("aria-pressed", String(c2 === b));
+        if (a && crop) {
+          // the aspect re-shape clamps BOTH dimensions into the canvas — an
+          // out-of-bounds source rect silently clips back to the whole image
+          crop.w = Math.min(crop.w, canvas.width, Math.round(canvas.height * a));
+          crop.h = Math.round(crop.w / a);
+          crop.x = Math.max(0, Math.min(canvas.width - crop.w, crop.x));
+          crop.y = Math.max(0, Math.min(canvas.height - crop.h, crop.y));
+          draw();
+        }
+      });
+      chips.append(b);
+    }
+    const actions = S.el("div", { class: "crop-actions" });
+    const apply = S.el("button", { class: "crop-apply", type: "button" }, "✂ Apply crop");
+    apply.addEventListener("click", () => {
+      if (!crop) return;
+      const out = document.createElement("canvas");
+      const kx = img.width / canvas.width, ky = img.height / canvas.height;
+      out.width = Math.round(crop.w * kx);
+      out.height = Math.round(crop.h * ky);
+      out.getContext("2d").drawImage(img, crop.x * kx, crop.y * ky, crop.w * kx, crop.h * ky, 0, 0, out.width, out.height);
+      onApply(out.toDataURL(mime || "image/png"));
+      pop.remove();
+    });
+    const cancel = S.el("button", { class: "crop-cancel", type: "button" }, "Keep as-is");
+    cancel.addEventListener("click", () => { pop.remove(); onCancel(); });
+    actions.append(apply, cancel);
+    pop.append(S.el("div", { class: "crop-title" }, "Crop the picture"), canvas, chips, actions);
+    document.body.append(pop);
+  }
+
   function kilnPanel(btn, anchor, p, target, row, repaint) {
     const pop = S.el("div", { class: "kiln-pop" });
     const tabs = S.el("div", { class: "kiln-tabs" });
@@ -1072,7 +1174,11 @@
         r.onload = () => res(String(r.result));
         r.readAsDataURL(f);
       });
-      const b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+      // ISSUE-45/crop: the crop step — the author shapes the picture before
+      // it lands; "Keep as-is" rides the original bytes
+      const ship = (shipUrl) => {
+        const b64 = shipUrl.slice(shipUrl.indexOf(",") + 1);
+        return (async () => {
       try {
         const r = await fetch("/api/studio/media", {
           method: "POST",
@@ -1082,7 +1188,7 @@
         if (!r.ok) throw new Error(r.error ?? "upload refused");
         await load();
       } catch (e) {
-        target[p.name] = dataUrl;
+        target[p.name] = shipUrl; // the CROPPED bytes embed — the original never rides
         S.record("media: embedded " + f.name + " (" + Math.round(f.size / 1024) + " KB) into the page");
         S.scheduleCompose(); S.focusSelected?.(); row?.__syncReset?.(); repaint?.();
         closePop();
@@ -1091,6 +1197,9 @@
         anchor.append(note);
         setTimeout(() => note.remove(), 6000);
       }
+        })();
+      };
+      cropEditor(dataUrl, f.type || "image/png", (croppedUrl) => ship(croppedUrl), () => ship(dataUrl));
     });
     void load();
 
