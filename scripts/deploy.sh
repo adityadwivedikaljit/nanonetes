@@ -35,6 +35,7 @@ fi
 # Phase 4a: bundle the platform frontends (web/apps → public/assets/app).
 # After the gates, before staging — the bundle is a build artifact, never committed.
 deno task build-web
+deno task edge-worker
 
 WRANGLER="npx -y wrangler"
 
@@ -75,6 +76,7 @@ if ! deno run --allow-read=. --allow-write="$STAGE/public/studio" scripts/studio
 fi
 grep -rl "@@V@@" "$STAGE/public" | xargs sed -i "s/@@V@@/$STAMP/g"
 
+# the edge worker: the typed source bundles into public/_worker.js
 $WRANGLER pages deploy "$STAGE/public" --project-name nanonetes --commit-dirty=true
 echo
 echo "Live at: https://nanonetes.pages.dev  (+ your custom domains once attached)"
