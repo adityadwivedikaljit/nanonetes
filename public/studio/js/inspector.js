@@ -243,6 +243,24 @@
     }
     dockRow.append(dockSeg);
     body.append(dockRow);
+    // ISSUE-38: absolute mode — the element leaves the flow and sits at its
+    // X/Y inside the slot; the freeform canvas's last degree of freedom
+    const absRow = S.el("div", { class: "style-row", "data-style": "absolutized", title: "Pull the element out of the flow — it sits exactly at its X/Y inside the slot" });
+    absRow.append(S.el("span", { class: "style-label" }, "FREE"));
+    const absSeg = S.el("div", { class: "style-seg" });
+    for (const [lab, val] of [["FLOW", ""], ["ABSOLUTE", "on"]]) {
+      const pressed = (effStyle("absolutized") === true) === (val === "on");
+      const b = S.el("button", { type: "button", "aria-pressed": String(pressed) }, lab);
+      b.addEventListener("click", () => {
+        st.absolutized = val ? true : undefined;
+        if (!val) delete st.absolutized;
+        S.record("style: " + (val ? "absolute — out of the flow" : "back in the flow") + (bpTag ? " @" + bpName : "") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+      });
+      absSeg.append(b);
+    }
+    absRow.append(absSeg);
+    body.append(absRow);
     body.append(numRow("W", "w", sizeT, 120, 5000, "px", baseSize.w));
     body.append(numRow("H", "h", sizeT, 60, 5000, "px", baseSize.h));
     body.append(numRow("X", "x", posT, -4000, 4000, "px", basePos.x));

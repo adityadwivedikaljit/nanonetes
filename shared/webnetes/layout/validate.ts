@@ -114,6 +114,11 @@ function parseSlots(x: unknown): PageModel["slots"] {
           if (so["stretch"] !== true) throw new TypeError(`slots.${id}[${i}].style.stretch: expected true when present`);
           out["stretch"] = true;
         }
+        // ISSUE-38: absolute mode is a true-only flag like the others
+        if (so["absolutized"] !== undefined) {
+          if (so["absolutized"] !== true) throw new TypeError(`slots.${id}[${i}].style.absolutized: expected true when present`);
+          out["absolutized"] = true;
+        }
         // ISSUE-44: the motion — the entrance enum + the reveal flag
         if (so["fx"] !== undefined) {
           const fxo = reqObj(so["fx"], `slots.${id}[${i}].style.fx`);

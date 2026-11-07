@@ -71,6 +71,9 @@ export interface SectionInstance {
      * base-layer choice (not per-bp); the reveal hides NOTHING until script
      * runs (the document-king law: meaning never depends on it). */
     fx?: { entrance?: "rise" | "fade" | "zoom"; reveal?: true };
+    /** ISSUE-38: absolute mode — the element leaves the flow and sits at its
+     * pos inside the slot. The slot is the containing block. */
+    absolutized?: true;
     align?: "left" | "center" | "right";
     width?: number;
     pad?: number;
@@ -236,7 +239,8 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const stl: string[] = [];
       if (s.size?.w !== undefined) stl.push(`width:${s.size.w}px`, "margin-inline:auto");
       if (s.size?.h !== undefined) stl.push(`height:${s.size.h}px`);
-      if (s.pos) stl.push("position:relative", `left:${s.pos.x}px`, `top:${s.pos.y}px`);
+      if (s.pos) stl.push(s.style?.absolutized ? "position:absolute" : "position:relative", `left:${s.pos.x}px`, `top:${s.pos.y}px`);
+      else if (s.style?.absolutized) stl.push("position:absolute", "left:0px", "top:0px");
       if (s.style?.align) stl.push(`text-align:${s.style.align}`);
       if (s.style?.width !== undefined) stl.push(`max-width:${s.style.width}px`, "margin-inline:auto");
       else if (s.style?.stretch) stl.push("max-width:100%", "margin-inline:auto");
@@ -471,7 +475,7 @@ ${model.description ? `<meta name="description" content="${esc(model.description
   }
   .nn-page { --nn-pad: 20px; max-width: 1160px; margin: 0 auto; padding: 0 var(--nn-pad); }
   .nn-shell { display: grid; grid-template-columns: ${layout}; gap: 28px; align-items: start; }
-  .nn-slot { min-width: 0; }
+  .nn-slot { min-width: 0; position: relative; } /* ISSUE-38: the containing block for the absolutized */
   @media (max-width: ${MEDIA_TIERS.sm}px) {
     .nn-shell { grid-template-columns: minmax(0, 1fr); }
   }
