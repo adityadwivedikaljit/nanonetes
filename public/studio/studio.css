@@ -172,10 +172,15 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 /* center: the canvas is king — the page floats on the cool gray stage */
 .center { display: grid; grid-template-rows: minmax(0, 1fr) 28px; overflow: hidden; background: var(--bg); position: relative; }
 .canvas-scroll { overflow: auto; padding: 24px 26px; } /* PKG-035 canvas: vertical 26→24 — the full-height fill must clear the ≥780 gate on a 900px viewport (781px) */
-.canvas-frame { max-width: 1160px; margin: 0 auto; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-3); transition: max-width .25s; background: var(--paper); position: relative; } /* PKG-035 canvas: position:relative anchors the blank invitation over the iframe */
+.canvas-frame { max-width: 1160px; margin: 0 auto; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-3); transition: max-width .25s; background: var(--paper); position: relative; padding: 22px 0 0 22px; box-sizing: border-box; } /* PKG-035 canvas: position:relative anchors the blank invitation over the iframe; ISSUE-42: the 22px gutters carry the rulers */
+.nn-ruler-x { position: absolute; top: 0; left: 22px; right: 0; height: 22px; width: calc(100% - 22px); background: var(--panel); border-bottom: 1px solid var(--line); }
+.nn-ruler-y { position: absolute; top: 22px; left: 0; bottom: 0; height: calc(100% - 22px); width: 22px; background: var(--panel); border-right: 1px solid var(--line); }
+.nn-ruler-corner { position: absolute; top: 0; left: 0; width: 22px; height: 22px; background: var(--panel); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.nn-ruler-chip { position: absolute; bottom: 8px; left: 30px; z-index: 20; font-size: 10.5px; font-family: var(--label, system-ui); color: var(--soft); background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; pointer-events: none; }
+#btn-grid[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
 .canvas-frame.mobile { max-width: 390px; }
 .canvas-frame.tablet { max-width: 768px; }
-iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 48px); display: block; background: var(--paper); } /* PKG-035 canvas: fills the canvas area — topbar 49 + status 28 + the 2×24 scroll padding; the fixed 720px dies. Width stays free, so the mobile/tablet frames keep working (width changes, height fills) */
+iframe#preview { border: none; width: 100%; height: calc(100vh - 49px - 28px - 48px - 22px); display: block; /* ISSUE-42: minus the ruler gutter */ background: var(--paper); } /* PKG-035 canvas: fills the canvas area — topbar 49 + status 28 + the 2×24 scroll padding; the fixed 720px dies. Width stays free, so the mobile/tablet frames keep working (width changes, height fills) */
 .status { display: flex; align-items: center; height: 28px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); font-size: 11px; color: var(--soft); }
 .status .hint { flex: 1; }
 .status .saved { color: var(--green); }

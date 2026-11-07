@@ -35,6 +35,8 @@
     if (t === "layers") S.renderLayers();
   }
   S.$("#btn-save").addEventListener("click", S.saveSlug);
+  // ISSUE-42: the grid overlay's door — the toggle persists (localStorage)
+  S.$("#btn-grid")?.addEventListener("click", () => S.setGridOverlay(!S.gridOverlay()));
   S.$("#revert-all").addEventListener("click", () => { state.working = {}; S.seedWorking(); S.renderInspector(); S.scheduleCompose(); S.flash("reverted to defaults"); });
   // PKG-031: the unload guard — a dirty studio asks before the tab dies.
   // Chrome shows the real dialog only with user activation; the behavior the
