@@ -237,6 +237,48 @@
   <figure class="pic shape-arch pic-empty" role="img" aria-label="The picture's name, in one honest line."></figure>
 </section>
 <!--/nn-section-->
+<!--nn-section:image:frame:id="image-4"-->
+<style>
+@layer nn-image {
+  .nn-image {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-image {
+.nn-image {
+  & .pic { margin: 0; }
+  & .pic img, & .pic.pic-empty { width: 100%; display: block; object-fit: cover; }
+  & .shape-free img, & .shape-free.pic-empty { aspect-ratio: 4/3; border-radius: 6px; border: 1px solid var(--line, rgba(0,0,0,.12)); }
+  & .shape-arch img, & .shape-arch.pic-empty { aspect-ratio: 3/4; border-radius: 999px 999px 6px 6px; border: 1px solid var(--line, rgba(0,0,0,.12)); }
+  & .shape-circle img, & .shape-circle.pic-empty { aspect-ratio: 1/1; border-radius: 50%; border: 1px solid var(--line, rgba(0,0,0,.12)); }
+  & .pic-empty {
+    background: repeating-linear-gradient(45deg, transparent 0 9px, var(--accent-soft, rgba(0,0,0,.05)) 9px 18px);
+  }
+  @media (max-width: 480px) { & .pic { margin-inline: 2px; } }
+}
+}
+</style>
+<section class="nn-image" data-component="image">
+  <figure class="pic shape-arch pic-empty" role="img" aria-label="The picture's name, in one honest line."></figure>
+</section>
+<!--/nn-section-->
 </main>
 <!--/nn-slot:main-->
 
