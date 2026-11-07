@@ -56,6 +56,7 @@
     }
     if (t === "layers") S.renderLayers();
     if (t === "media") S.renderMediaLibrary?.();
+    if (t === "add") S.renderLibrary(); // the assets shelf reads fresh, like every other tab
   }
   S.$("#btn-save").addEventListener("click", S.saveSlug);
   // G4: the page switcher in the top bar — Wix Studio's `Home ⌄` grammar.

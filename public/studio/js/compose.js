@@ -302,15 +302,22 @@
         const key = "nn-assets-" + site;
         let libs;
         try { libs = JSON.parse(localStorage.getItem(key) ?? "[]"); } catch { libs = []; }
-        libs[0] ??= { name: "Saved Assets", assets: [] };
+        if (!libs.length) libs.push({ name: "Saved Assets", assets: [] });
         const snap = JSON.parse(JSON.stringify(sec));
         delete snap.id;
+        // their grammar: the named libraries — "Add to" picks one, or a new
+        // library is created on the spot
+        const libNames = libs.map((l) => l.name);
+        const libName = prompt("Save to which library?\n(" + libNames.join(" · ") + " — or type a new name)", libNames[0]);
+        if (!libName) return;
+        let lib = libs.find((l) => l.name === libName.trim());
+        if (!lib) { lib = { name: libName.trim(), assets: [] }; libs.push(lib); }
         const name = prompt("The asset's name:", sec.kind + " asset");
         if (!name) return;
-        libs[0].assets.push({ name, model: snap, savedAt: Date.now() });
+        lib.assets.push({ name, model: snap, savedAt: Date.now() });
         try { localStorage.setItem(key, JSON.stringify(libs)); } catch { /* private mode */ }
-        S.record("assets: saved " + name + " (" + sec.kind + ")");
-        S.flash("saved to the site's assets");
+        S.record("assets: saved " + name + " into " + lib.name + " (" + sec.kind + ")");
+        S.flash("saved to " + lib.name);
         return;
       } else if (verb === "delete") {
         if (sec.locked) return;
