@@ -38,7 +38,13 @@
       + `W ${Math.round(f.clientWidth)} px · H ${Math.round(f.clientHeight)} px`;
   }
   S.drawBpWh = drawBpWh;
+  // the layout settles after boot — draw deferred, then on every real resize
+  requestAnimationFrame(() => requestAnimationFrame(drawBpWh));
+  setTimeout(drawBpWh, 400);
+  setTimeout(drawBpWh, 1200); // the canvas settle is slower than the CSS
+  S.$("#preview")?.addEventListener("load", () => setTimeout(drawBpWh, 200));
   new ResizeObserver(drawBpWh).observe(S.$("#preview"));
+  window.addEventListener("resize", drawBpWh);
   S.$("#tab-add-btn").addEventListener("click", () => setTab("add"));
   S.$("#tab-layers-btn").addEventListener("click", () => setTab("layers"));
   S.$("#tab-media-btn").addEventListener("click", () => setTab("media"));
