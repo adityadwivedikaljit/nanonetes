@@ -42,6 +42,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-061 | Absolute mode — FREE/ABSOLUTE pulls an element out of the flow to its X/Y inside the slot (#38 complete) | [FEATURE-061-absolute.md](FEATURE-061-absolute.md) | in this folder |
 | FEATURE-062 | Crop — the editor between the file-pick and the upload; the cropped bytes embed (the one-variable lie caught) | [FEATURE-062-crop.md](FEATURE-062-crop.md) | in this folder |
 | FEATURE-063 | The regression sweep — twelve packages in one page, stacked, saved, reloaded, zero console errors | [FEATURE-063-regression.md](FEATURE-063-regression.md) | in this folder |
+| FEATURE-064 | The edge save — the studio's Save works on production: KV + the admin-token gate, the demo's money moment real | [FEATURE-064-edge-save.md](FEATURE-064-edge-save.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 

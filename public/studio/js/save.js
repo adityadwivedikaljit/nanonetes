@@ -52,7 +52,7 @@
     if (!DRAFT_LAW.test(key)) return;
     let r;
     try {
-      const dr = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: key, model: state.model }) });
+      const dr = await fetch("/api/save", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ slug: key, model: state.model }) });
       if (!dr.ok) return; // edge mode: no persistence backend — the draft lives in this tab only
       r = await dr.json();
     } catch {
@@ -63,19 +63,42 @@
     else S.flash("draft save refused: " + (r.error ?? ""));
   };
 
+  // the auth header: the edge save gate verifies the owner's Firebase token —
+  // an anonymous save is refused by name, not silently
+  const authHeaders = async () => {
+    const headers = { "content-type": "application/json" };
+    try {
+      const tok = await window.NN_AUTH?.user?.getIdToken?.();
+      if (tok) headers.authorization = "Bearer " + tok;
+    } catch { /* signed out: the save posts bare and the gate answers honestly */ }
+    return headers;
+  };
+
   S.saveSlug = async () => {
     const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
     if (!slug) { S.flash("type a slug first"); return; }
     await S.runCompose();
-    const sr = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, model: window.__studioState.model }) });
+    const sr = await fetch("/api/save", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ slug, model: window.__studioState.model }) });
+    if (sr.status === 401) {
+      const e = await sr.json().catch(() => ({}));
+      S.flash(e.error ?? "log in as the site's owner to save");
+      return { ok: false, error: e.error ?? "unauthorized" };
+    }
     if (!sr.ok) return { ok: false, error: "save unavailable on this deployment (no persistence backend)" };
     const r = await sr.json();
     if (r.ok) {
-      const lr = r.lawReport ?? { ok: false, checks: 0, violationsCount: 0 };
       const badge = S.$("#laws-status");
-      badge.textContent = lr.ok ? "laws · clean · " + lr.checks : "laws · " + lr.violationsCount + " violations";
-      badge.classList.toggle("bad", !lr.ok);
-      S.flash(lr.ok ? "saved · laws clean·" + lr.checks : "saved · " + lr.violationsCount + " violations");
+      if (r.lawReport) {
+        const lr = r.lawReport;
+        badge.textContent = lr.ok ? "laws · clean · " + lr.checks : "laws · " + lr.violationsCount + " violations";
+        badge.classList.toggle("bad", !lr.ok);
+        S.flash(lr.ok ? "saved · laws clean·" + lr.checks : "saved · " + lr.violationsCount + " violations");
+      } else {
+        // the edge runs no law battery — the badge says where the save lives
+        badge.textContent = "saved · edge";
+        badge.classList.remove("bad");
+        S.flash("saved · edge (the laws judge on the full deployment)");
+      }
       markSaved(); // PKG-031: the real save is the re-baseline — dirty clears here and only here
     } else {
       S.flash("save refused: " + (r.error ?? ""));

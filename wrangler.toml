@@ -1,3 +1,9 @@
 name = "nanonetes"
 compatibility_date = "2026-09-08"
 pages_build_output_dir = "public"
+
+# ISSUE: the edge save — the studio's own sites in KV (the auth gate lives
+# in the worker: a verified Firebase admin token, never an open write)
+[[kv_namespaces]]
+binding = "STUDIO_SITES"
+id = "38d54899fedf47afb90fa7c988e7564e"
