@@ -37,6 +37,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-056 | Media manager upgrades — shelves (folders), the MEDIA library tab with the usage truth, the replace click | [FEATURE-056-media-library.md](FEATURE-056-media-library.md) | in this folder |
 | FEATURE-057 | Motion — ENTRANCE (rise/fade/zoom) and the scroll REVEAL, no-JS-safe, reduced-motion honored | [FEATURE-057-motion.md](FEATURE-057-motion.md) | in this folder |
 | FEATURE-058 | Custom code — the author's own head/body bytes, verbatim, laws still judging | [FEATURE-058-custom-code.md](FEATURE-058-custom-code.md) | in this folder |
+| FEATURE-059 | CMS-lite — content collections bound to repeated sections, edit-once-update-everywhere | [FEATURE-059-cms.md](FEATURE-059-cms.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
