@@ -43,6 +43,21 @@
     document.addEventListener("mousedown", onDown, true);
   };
 
+  // G5: insert a saved asset — the stored section model verbatim (a fresh
+  // id assigned by the writer), an independent copy that keeps its look
+  S.insertAsset = (asset) => {
+    const model = asset?.model;
+    if (!model || !model.kind) return;
+    const list = state.model.slots.main ?? (state.model.slots.main = []);
+    list.push(JSON.parse(JSON.stringify(model)));
+    S.renderLayers();
+    S.scheduleCompose();
+  };
+
+  S.readAssetLibraries = (site) => {
+    try { return JSON.parse(localStorage.getItem("nn-assets-" + site) ?? "[]"); } catch { return []; }
+  };
+
   S.addToSlot = (slot, kind) => {
     const c = state.citizens.find((x) => x.kind === kind);
     if (!c) return;

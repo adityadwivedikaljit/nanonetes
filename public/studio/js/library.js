@@ -464,6 +464,25 @@
     const host = S.$("#lib-host");
     host.replaceChildren();
     renderCatTabs();
+    // G5: the site's saved assets — the design snapshots, the click inserts
+    // an independent copy (unlike the CMS bindings, which move together)
+    const site = (new URLSearchParams(location.search).get("slug") || S.$("#slug-input")?.value || "site").split("~")[0] || "site";
+    const libs = S.readAssetLibraries ? S.readAssetLibraries(site) : [];
+    const assets = libs.flatMap((l) => l.assets ?? []);
+    if (assets.length) {
+      host.append(S.el("div", { class: "lib-cat" }, "Your saved assets"));
+      const grid = S.el("div", { class: "assets-grid" });
+      for (const [i, a] of assets.entries()) {
+        const tile = S.el("button", { class: "asset-tile", type: "button", title: a.name + " · " + a.model.kind });
+        tile.append(S.el("span", { class: "asset-kind" }, a.model.kind), S.el("span", { class: "asset-name" }, a.name));
+        tile.addEventListener("click", () => {
+          S.insertAsset(a);
+          S.record("assets: inserted " + a.name);
+        });
+        grid.append(tile);
+      }
+      host.append(grid);
+    }
     const q = (S.$("#lib-search")?.value ?? "").toLowerCase();
     const groups = {};
     for (const c of state.citizens) {
