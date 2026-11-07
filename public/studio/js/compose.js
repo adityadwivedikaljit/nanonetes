@@ -233,7 +233,7 @@
       }
       const wired = r.html.replace("</body>",
         '<script>window.__NN_LOCKED=' + JSON.stringify(lockedMap) + ';</script>'
-        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");renderHandles(el);parent.postMessage({nnSelect:all.indexOf(el),slot:(sl.getAttribute("data-slot")||"main")},"*")});\nwindow.renderHandles=function(el){document.querySelectorAll(".nn-rs-handle").forEach(function(h){h.remove()});if(!el)return;var r=el.getBoundingClientRect();var dirs=["nw","n","ne","e","se","s","sw","w"];var pos={nw:[r.left,r.top],n:[r.left+r.width/2,r.top],ne:[r.right,r.top],e:[r.right,r.top+r.height/2],se:[r.right,r.bottom],s:[r.left+r.width/2,r.bottom],sw:[r.left,r.bottom],w:[r.left,r.top+r.height/2]};for(var i=0;i<8;i++){var h=document.createElement("div");h.className="nn-rs-handle "+dirs[i];h.dataset.dir=dirs[i];var xy=pos[dirs[i]];h.style.left=(xy[0]+window.scrollX-5)+"px";h.style.top=(xy[1]+window.scrollY-5)+"px";document.body.appendChild(h);h.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();startResize(el,this.dataset.dir,ev)})}};\nwindow.startResize=function(el,dir,ev){var r=el.getBoundingClientRect();var sx=ev.clientX,sy=ev.clientY,sw=r.width,sh=r.height,nw=sw,nh=sh;function onMove(e){if(dir.indexOf("e")>=0)nw=Math.max(240,sw+e.clientX-sx);if(dir.indexOf("s")>=0)nh=Math.max(160,sh+e.clientY-sy);if(dir.indexOf("w")>=0)nw=Math.max(240,sw-(e.clientX-sx));if(dir.indexOf("n")>=0)nh=Math.max(160,sh-(e.clientY-sy));el.style.width=nw+"px";el.style.height=nh+"px";window.renderHandles(el)}function onUp(){document.removeEventListener("mousemove",onMove);document.removeEventListener("mouseup",onUp);var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));parent.postMessage({nnResize:{slot:(sl.getAttribute("data-slot")||"main"),index:all.indexOf(el),w:Math.round(nw),h:Math.round(nh)}},"*")}document.addEventListener("mousemove",onMove);document.addEventListener("mouseup",onUp)};<\/script>'
+        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});var otb=document.getElementById("nn-elem-toolbar");if(otb)otb.remove();if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");renderHandles(el);window.nnToolbarFor(el,(sl.getAttribute("data-slot")||"main"),all.indexOf(el));parent.postMessage({nnSelect:all.indexOf(el),slot:(sl.getAttribute("data-slot")||"main")},"*")});\nwindow.renderHandles=function(el){document.querySelectorAll(".nn-rs-handle").forEach(function(h){h.remove()});if(!el)return;var r=el.getBoundingClientRect();var dirs=["nw","n","ne","e","se","s","sw","w"];var pos={nw:[r.left,r.top],n:[r.left+r.width/2,r.top],ne:[r.right,r.top],e:[r.right,r.top+r.height/2],se:[r.right,r.bottom],s:[r.left+r.width/2,r.bottom],sw:[r.left,r.bottom],w:[r.left,r.top+r.height/2]};for(var i=0;i<8;i++){var h=document.createElement("div");h.className="nn-rs-handle "+dirs[i];h.dataset.dir=dirs[i];var xy=pos[dirs[i]];h.style.left=(xy[0]+window.scrollX-5)+"px";h.style.top=(xy[1]+window.scrollY-5)+"px";document.body.appendChild(h);h.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();startResize(el,this.dataset.dir,ev)})}};\nwindow.startResize=function(el,dir,ev){var r=el.getBoundingClientRect();var sx=ev.clientX,sy=ev.clientY,sw=r.width,sh=r.height,nw=sw,nh=sh;function onMove(e){if(dir.indexOf("e")>=0)nw=Math.max(240,sw+e.clientX-sx);if(dir.indexOf("s")>=0)nh=Math.max(160,sh+e.clientY-sy);if(dir.indexOf("w")>=0)nw=Math.max(240,sw-(e.clientX-sx));if(dir.indexOf("n")>=0)nh=Math.max(160,sh-(e.clientY-sy));el.style.width=nw+"px";el.style.height=nh+"px";window.renderHandles(el)}function onUp(){document.removeEventListener("mousemove",onMove);document.removeEventListener("mouseup",onUp);var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));parent.postMessage({nnResize:{slot:(sl.getAttribute("data-slot")||"main"),index:all.indexOf(el),w:Math.round(nw),h:Math.round(nh)}},"*")}document.addEventListener("mousemove",onMove);document.addEventListener("mouseup",onUp)};\nwindow.nnToolbarFor=function(el,slot,index){var tb=document.getElementById("nn-elem-toolbar");if(tb)tb.remove();if(!el||!el.dataset.component)return;tb=document.createElement("div");tb.id="nn-elem-toolbar";var mk=function(lab,msg,title){var bt=document.createElement("button");bt.textContent=lab;bt.title=title||lab;bt.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();parent.postMessage(msg,"*")});bt.addEventListener("click",function(ev){ev.stopPropagation()});bt.addEventListener("mouseup",function(ev){ev.stopPropagation()});return bt};tb.appendChild(mk("⧉",{nnToolbar:{verb:"duplicate",kind:el.dataset.component,slot:slot,index:index}},"Duplicate"));tb.appendChild(mk("⇄",{nnToolbar:{verb:"absolute",kind:el.dataset.component,slot:slot,index:index}},"Flow ⇄ Absolute"));tb.appendChild(mk("🗑",{nnToolbar:{verb:"delete",kind:el.dataset.component,slot:slot,index:index}},"Delete"));document.body.appendChild(tb);var hr=el.getBoundingClientRect();tb.style.position="fixed";tb.style.top=(hr.top-38)+"px";tb.style.left=hr.left+"px"};\nwindow.addEventListener("message",function(e){var d=e.data||{};if(d.nnToolbarRebuild){var sl=document.querySelector("[data-slot="+d.nnToolbarRebuild.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnToolbarRebuild.index];if(!el)return;el.classList.add("nn-sel");window.nnToolbarFor(el,d.nnToolbarRebuild.slot,d.nnToolbarRebuild.index)}});<\/script>'
         + "<style>" + NN_PREVIEW_STYLE + "</style>"
         + "<script>" + NN_CANVAS_WIRING + "<\/script>"
         + "</body>");
@@ -242,6 +242,12 @@
       S.$("#preview").addEventListener("load", () => {
         try { S.$("#preview").contentDocument.documentElement.style.scrollbarWidth = "thin"; } catch (err) {}
         const __f = S.$("#preview"); if (__prevFocus) setTimeout(() => __f.contentWindow.postMessage({ nnFocusApply: __prevFocus }, "*"), 150);
+        // G1: the toolbar rebuilds with the selection after every recompose
+        if (state.selectedId) {
+          const slotName2 = Object.keys(state.model.slots).find((id) => (state.model.slots[id] ?? []).some((x) => x.id === state.selectedId));
+          const idx2 = (state.model.slots[slotName2] ?? []).findIndex((x) => x.id === state.selectedId);
+          if (slotName2 && idx2 >= 0) setTimeout(() => S.$("#preview")?.contentWindow?.postMessage({ nnToolbarRebuild: { slot: slotName2, index: idx2 } }, "*"), 260);
+        }
       }, { once: true });
     }
     const badge = S.$("#laws-status");
@@ -270,6 +276,35 @@
   };
 
   window.addEventListener("message", (e) => {
+    // G1: the floating element toolbar's verbs — the same model paths the
+    // layers panel uses, addressed by slot + index
+    if (e.data && e.data.nnToolbar) {
+      const { verb, slot: vSlot, index: vIndex } = e.data.nnToolbar;
+      const list = state.model.slots[vSlot] ?? [];
+      const sec = list[vIndex];
+      if (!sec) return;
+      if (verb === "duplicate") {
+        const copy = JSON.parse(JSON.stringify(sec));
+        copy.id = S.nextInstanceId(copy.kind);
+        list.splice(vIndex + 1, 0, copy);
+        S.record("duplicated " + copy.kind + " (toolbar)");
+        state.selectedId = copy.id;
+        state.working[copy.id] = JSON.parse(JSON.stringify(copy.props));
+      } else if (verb === "absolute") {
+        sec.style ??= {};
+        if (sec.style.absolutized) { sec.style.pos ??= { x: 0, y: 0 }; delete sec.style.absolutized; }
+        else { sec.pos ??= { x: 0, y: 0 }; sec.style.absolutized = true; }
+        S.record(verb === "absolute" ? "flow ⇄ absolute (toolbar) → " + sec.kind : "");
+      } else if (verb === "delete") {
+        if (sec.locked) return;
+        list.splice(vIndex, 1);
+        delete state.working[sec.id];
+        S.record("deleted " + sec.kind + " (toolbar)");
+        state.selectedId = null;
+      }
+      S.renderLayers?.(); S.renderInspector(); S.scheduleCompose();
+      return;
+    }
     if (e.data && typeof e.data.nnSelect === "number") {
       // ISSUE-29: the slot rides the message — header/footer citizens take
       // selection with identical dignity to main (the click handler already

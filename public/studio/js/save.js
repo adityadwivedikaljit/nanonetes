@@ -20,6 +20,8 @@
     lastSavedModel = JSON.stringify(state.model);
     state.dirty = false;
     S.$("#dirty-state").classList.add("hidden");
+    const a = S.$("#autosaved-state");
+    if (a) a.textContent = "Autosaved";
   };
   S.isDirty = () => !!state.dirty;
   S.dirtyCheck = () => {
@@ -59,7 +61,12 @@
       S.flash("draft save failed — offline?");
       return;
     }
-    if (r.ok) S.flash("draft saved " + new Date().toTimeString().slice(0, 5));
+    if (r.ok) {
+      S.flash("draft saved " + new Date().toTimeString().slice(0, 5));
+      // Wix Studio's grammar: the autosave is a permanent top-bar word
+      const a = S.$("#autosaved-state");
+      if (a) a.textContent = "Autosaved " + new Date().toTimeString().slice(0, 5);
+    }
     else S.flash("draft save refused: " + (r.error ?? ""));
   };
 

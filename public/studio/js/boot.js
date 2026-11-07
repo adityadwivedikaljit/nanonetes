@@ -23,8 +23,22 @@
         chip.textContent = "editing " + S.state.activeBp;
       } else chip?.remove();
       S.renderInspector();
+      drawBpWh();
     });
   }
+  // ISSUE-42/G3: the breakpoint bar carries the live canvas W/H (Wix Studio's
+  // `Tablet | W 768 px | H 948 px` grammar)
+  function drawBpWh() {
+    const f = S.$("#preview");
+    const el = S.$("#bp-wh");
+    if (!f || !el) return;
+    const tablet = S.$("#canvas-frame").classList.contains("tablet");
+    const mobile = S.$("#canvas-frame").classList.contains("mobile");
+    el.textContent = (tablet ? "Tablet · " : mobile ? "Mobile · " : "Desktop · ")
+      + `W ${Math.round(f.clientWidth)} px · H ${Math.round(f.clientHeight)} px`;
+  }
+  S.drawBpWh = drawBpWh;
+  new ResizeObserver(drawBpWh).observe(S.$("#preview"));
   S.$("#tab-add-btn").addEventListener("click", () => setTab("add"));
   S.$("#tab-layers-btn").addEventListener("click", () => setTab("layers"));
   S.$("#tab-media-btn").addEventListener("click", () => setTab("media"));
