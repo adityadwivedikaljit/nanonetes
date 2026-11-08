@@ -51,9 +51,8 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-070 | The UI Components family — Text Input, Dropdown, Slider, Toggle, Checkbox, Rating (the atomic interactive citizens) | [FEATURE-070-uicomponents.md](FEATURE-070-uicomponents.md) | in this folder |
 | FEATURE-071 | G8-v1 — the comments panel: the feedback threads per section, admin-gated on both wires | [FEATURE-071-comments.md](FEATURE-071-comments.md) | in this folder |
 | FEATURE-072 | Every saved site at its own subdomain — <slug>.nanonetes.com, the wildcard + the auto-attach on save | [FEATURE-072-subdomains.md](FEATURE-072-subdomains.md) | in this folder |
+| FEATURE-073 | The Repeater — the CMS's payoff citizen: one card per collection record, edit-once-update-everywhere | [FEATURE-073-repeater.md](FEATURE-073-repeater.md) | in this folder |
 
-## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
-
-FEATURE-006 (IG picker wiring) · FEATURE-007 (gallery layout thumbnails) · FEATURE-008 (eye/lock) · FEATURE-009 (layers row reorder) · FEATURE-010 (layers row menu) · FEATURE-012 (multi-select + marquee) · FEATURE-013 (the verb bar) · FEATURE-014 (measurement chips) · FEATURE-023 (wizard teeth) · FEATURE-024 (wizard spine) · FEATURE-025 (welcome gallery) · FEATURE-029 (header/footer compose) · FEATURE-030 (⌘K palette) · FEATURE-031 (canvas context menu) · FEATURE-026/027/028 (QA: a11y, perf, zero-error sweep)
+(The census-#48 features listed under IN FLIGHT previously are all shipped + closed — see FEATURE-056..063. The board is clear.)
 
 Every GREEN row is probe-verified red-first, screenshot-looked-at, committed with its evidence, and deployed to nanonetes.pages.dev. The edge composer ships the whole engine to the browser — the live studio composes with zero console errors.
