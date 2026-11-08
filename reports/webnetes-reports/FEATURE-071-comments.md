@@ -32,6 +32,20 @@ v2 (multiplayer).
   + the text), and the store **persists across sessions** — the carry is
   the feature.
 
+## The client loop, live (2026-11-08, later the same day)
+
+The other half is real: the **published site** (`/site/<slug>`) carries the
+**"Leave feedback" widget** — the floating button + the form. The visitor
+posts to `POST /api/feedback/<slug>` — **open** (the visitors aren't logged
+in), size-capped (2000 chars per note, ≤200 notes), riding the SAME
+comments store flagged `client: true`. The author reads them in the
+COMMENTS panel flagged *"from a visitor"*. Verified live: the save → the
+visitor's post → the author's read, every step 200.
+
+The token law: the admin gate covers the author's writes; the client
+feedback is open by design (the visitors), bounded by the caps. The
+author's own reads ride the token (the panel attaches it when logged in).
+
 ## Probe gates
 
 1. **the threads** — two added (bound to proof + hero), the list carries
