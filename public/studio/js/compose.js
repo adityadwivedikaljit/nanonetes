@@ -297,11 +297,11 @@
         S.record(verb === "absolute" ? "flow ⇄ absolute (toolbar) → " + sec.kind : "");
       } else if (verb === "saveAsset") {
         // G5: the ASSET is a design snapshot — unlike the CMS bindings (live
-        // data), an inserted asset is an independent copy that keeps its look
+        // data), an inserted asset is an independent copy that keeps its look.
+        // The store rides the edge (assets.js): the KV behind the token, the
+        // localStorage always.
         const site = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "site").split("~")[0] || "site";
-        const key = "nn-assets-" + site;
-        let libs;
-        try { libs = JSON.parse(localStorage.getItem(key) ?? "[]"); } catch { libs = []; }
+        const libs = S.assetLibs ? S.assetLibs(site) : [];
         if (!libs.length) libs.push({ name: "Saved Assets", assets: [] });
         const snap = JSON.parse(JSON.stringify(sec));
         delete snap.id;
@@ -315,8 +315,10 @@
         const name = prompt("The asset's name:", sec.kind + " asset");
         if (!name) return;
         lib.assets.push({ name, model: snap, savedAt: Date.now() });
-        try { localStorage.setItem(key, JSON.stringify(libs)); } catch { /* private mode */ }
-        S.record("assets: saved " + name + " into " + lib.name + " (" + sec.kind + ")");
+        const ok = S.persistAssets ? S.persistAssets(site, libs) : Promise.resolve(false);
+        Promise.resolve(ok).then((wentRemote) => {
+          S.record("assets: saved " + name + " into " + lib.name + " (" + sec.kind + ")" + (wentRemote ? " · edge" : ""));
+        });
         S.flash("saved to " + lib.name);
         return;
       } else if (verb === "delete") {

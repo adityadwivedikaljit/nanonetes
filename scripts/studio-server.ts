@@ -153,11 +153,47 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     try {
       Deno.mkdirSync(join(ROOT, "aside", slug), { recursive: true });
       Deno.writeTextFileSync(join(ROOT, "aside", slug, "comments.json"), JSON.stringify({ slug, comments: list, savedAt: Date.now() }));
-      realDeps.commit(`studio: ${slug} comments updated`);
     } catch (e) {
       return json({ ok: false, error: String(e).slice(0, 120) }, 500);
     }
+    // best-effort, same law as the assets route: the file write is the feature
+    try { realDeps.commit(`studio: ${slug} comments updated`); } catch { /* nicety */ }
     return json({ ok: true, slug, count: list.length });
+  }
+  // ---------- G5 completion: the asset library — the saved-section snapshots ----------
+  if (req.method === "GET" && url.pathname.startsWith("/api/assets/")) {
+    const slug = decodeURIComponent(url.pathname.slice("/api/assets/".length));
+    if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+    let libraries: unknown[] = [];
+    try { libraries = (JSON.parse(Deno.readTextFileSync(join(ROOT, "aside", slug, "assets.json"))) ?? {}).libraries ?? []; } catch { /* no file yet */ }
+    return json({ ok: true, slug, libraries });
+  }
+  if (req.method === "POST" && url.pathname.startsWith("/api/assets/")) {
+    const slug = decodeURIComponent(url.pathname.slice("/api/assets/".length));
+    if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+    let body: { libraries?: unknown };
+    try { body = await req.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+    const libs = Array.isArray(body.libraries) ? (body.libraries as unknown[]).slice(0, 24) : null;
+    if (!libs) return json({ ok: false, error: "libraries: expected a list" }, 400);
+    for (const [i2, lib] of libs.entries()) {
+      const l = lib as { assets?: unknown[] };
+      if (typeof lib !== "object" || lib === null || !Array.isArray(l.assets)) {
+        throw new TypeError(`libraries[${i2}]: expected an object with an assets list`);
+      }
+      if (l.assets.length > 40) l.assets = l.assets.slice(0, 40);
+    }
+    const bytes = JSON.stringify(libs);
+    if (bytes.length > 512_000) return json({ ok: false, error: "the asset library is over 512 KB" }, 413);
+    try {
+      Deno.mkdirSync(join(ROOT, "aside", slug), { recursive: true });
+      Deno.writeTextFileSync(join(ROOT, "aside", slug, "assets.json"), JSON.stringify({ slug, libraries: libs, savedAt: Date.now() }));
+    } catch (e) {
+      return json({ ok: false, error: String(e).slice(0, 120) }, 500);
+    }
+    // the file write is the feature — the git commit is a nicety and never
+    // fails the save (a commit refusal still leaves the store holding)
+    try { realDeps.commit(`studio: ${slug} asset library updated`); } catch { /* best-effort */ }
+    return json({ ok: true, slug, count: libs.length });
   }
   if (req.method === "POST" && url.pathname === "/api/save") {
     const { slug, model } = await req.json() as { slug: string; model: unknown };

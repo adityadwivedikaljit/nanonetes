@@ -182,6 +182,34 @@ export default {
       await env.STUDIO_SITES.put(key, JSON.stringify({ slug, comments: list, savedAt: Date.now() }));
       return json({ ok: true });
     }
+    // G5 completion: the asset library rides the edge — the saved-section
+    // snapshots live in KV per site. Both ends admin-gated: the assets are
+    // the author's design work, the visitors never see them.
+    if (url.pathname.startsWith("/api/assets/") && (request.method === "GET" || request.method === "POST")) {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
+      const slug = decodeURIComponent(url.pathname.slice("/api/assets/".length));
+      if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+      const key = "assets:" + slug;
+      if (request.method === "POST") {
+        let body;
+        try { body = await request.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+        const libs = Array.isArray(body.libraries) ? body.libraries.slice(0, 24) : null;
+        if (!libs) return json({ ok: false, error: "libraries: expected a list" }, 400);
+        for (const [i, lib] of libs.entries()) {
+          if (typeof lib !== "object" || lib === null || !Array.isArray(lib.assets)) {
+            throw new TypeError(`libraries[${i}]: expected an object with an assets list`);
+          }
+          if (lib.assets.length > 40) lib.assets = lib.assets.slice(0, 40);
+        }
+        const bytes = JSON.stringify(libs);
+        if (bytes.length > 512_000) return json({ ok: false, error: "the asset library is over 512 KB" }, 413);
+        await env.STUDIO_SITES.put(key, JSON.stringify({ slug, libraries: libs, savedAt: Date.now() }));
+        return json({ ok: true, slug, count: libs.length });
+      }
+      const raw = await env.STUDIO_SITES.get(key);
+      return json({ ok: true, slug, libraries: raw ? (JSON.parse(raw).libraries ?? []) : [] });
+    }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner to save" }, 401);

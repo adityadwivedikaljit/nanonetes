@@ -467,7 +467,10 @@
     // G5: the site's saved assets — the design snapshots, the click inserts
     // an independent copy (unlike the CMS bindings, which move together)
     const site = (new URLSearchParams(location.search).get("slug") || S.$("#slug-input")?.value || "site").split("~")[0] || "site";
-    const libs = S.readAssetLibraries ? S.readAssetLibraries(site) : [];
+    // the store rides the edge (assets.js): render the current truth, then
+    // pull the KV list in the background — entries there re-render the tiles
+    const libs = S.assetLibs ? S.assetLibs(site) : [];
+    if (S.syncAssets) S.syncAssets(() => { if (S.$("#lib-host")) renderLibrary(); });
     const assets = libs.flatMap((l) => l.assets ?? []); // any asset at all?
     if (assets.length) {
       host.append(S.el("div", { class: "lib-cat" }, "Your saved assets"));
