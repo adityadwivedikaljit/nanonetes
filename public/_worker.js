@@ -1218,9 +1218,244 @@ var box = {
   }
 };
 
+// shared/webnetes/catalog/citizens/ui-components.ts
+var labelField = (kind) => [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: `The ${kind}'s label, above the field.` },
+  { name: "placeholder", tier: "recommended", type: "text", label: "Placeholder", description: "The hint inside the empty field." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the field." }
+];
+var uiSpine = (kind, extra) => spine("ui-" + kind, extra);
+var css = `& .ui-label { display: block; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); margin-bottom: 8px; }
+  & .ui-field { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; }
+  & .ui-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, currentColor) 18%, transparent); }
+  & .ui-help { font-size: .8rem; color: var(--soft, rgba(0,0,0,.5)); margin-top: 6px; }
+  & .ui-row { display: flex; align-items: center; gap: 10px; }
+  & .ui-row .ui-label { margin: 0; text-transform: none; font-size: .95rem; letter-spacing: 0; }
+  & .ui-row .ui-field { width: auto; } /* a checkbox must not stretch across the row */`;
+var inputSpecs = [
+  ...labelField("input"),
+  { name: "required", tier: "advanced", type: "enum", label: "Required", options: ["off", "on"], description: "Marks the field required \u2014 the browser enforces it when a Submit pairs." }
+];
+var uiSlice = (html, kind) => {
+  const anchor = html.indexOf('class="nn-' + kind + '"');
+  const open = html.indexOf("<div", anchor);
+  let depth = 0, i = open;
+  while (i < html.length) {
+    const openAt = html.indexOf("<div", i);
+    const closeAt = html.indexOf("</div>", i);
+    if (closeAt === -1) break;
+    if (openAt !== -1 && openAt < closeAt) {
+      depth++;
+      i = openAt + 4;
+      continue;
+    }
+    depth--;
+    i = closeAt + 6;
+    if (depth === 0) return html.slice(open, closeAt + 6);
+  }
+  return html.slice(open);
+};
+var uiLabel = (block) => unesc((block.match(/<label[^>]*>([\s\S]*?)<\/label>/) ?? ["", ""])[1] ?? "");
+var uiHelp = (block) => unesc((block.match(/<div class="ui-help">([\s\S]*?)<\/div>/) ?? ["", ""])[1] ?? "");
+var textInput = {
+  kind: "ui-input",
+  name: "Text Input",
+  category: "UI Components",
+  variants: ["field"],
+  propSpecs: inputSpecs,
+  defaults: () => ({ label: "Your name", placeholder: "Type here\u2026", help: "", required: "off" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "field") throw new WebnetesError(`citizen "ui-input": unknown variant "${v}" (known: "field")`);
+    const d = p;
+    return uiSpine("input", css) + `
+  <div class="nn-ui-input">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field" type="text" placeholder="${esc2(d.placeholder)}"${d.required === "on" ? " required" : ""}>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-input")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-input");
+    if (!block) throw new WebnetesError(`citizen "ui-input" extract: the class="nn-ui-input" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      required: /\srequired[\s>]/.test(block) ? "on" : "off",
+      help: uiHelp(block)
+    };
+  }
+};
+var dropdownSpecs = [
+  ...labelField("dropdown"),
+  { name: "options", tier: "recommended", type: "list", label: "Options", item: { name: "option", tier: "recommended", type: "text", label: "Option", description: "One choice in the dropdown." }, description: "The choices, in order." }
+];
+var dropdown = {
+  kind: "ui-dropdown",
+  name: "Dropdown",
+  category: "UI Components",
+  variants: ["select"],
+  propSpecs: dropdownSpecs,
+  defaults: () => ({ label: "What do you need", placeholder: "Choose one\u2026", help: "", options: ["Option one", "Option two", "Option three"] }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "select") throw new WebnetesError(`citizen "ui-dropdown": unknown variant "${v}" (known: "select")`);
+    const d = p;
+    const opts = (d.options ?? []).map((o) => `      <option>${esc2(o)}</option>`).join("\n");
+    return uiSpine("dropdown", css) + `
+  <div class="nn-ui-dropdown">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <select class="ui-field">
+      <option disabled selected>${esc2(d.placeholder)}</option>
+${opts}
+    </select>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-dropdown")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-dropdown");
+    if (!block) throw new WebnetesError(`citizen "ui-dropdown" extract: the class="nn-ui-dropdown" anchor is missing \u2014 this markup is not this citizen's render`);
+    const options = [...block.matchAll(/<option>([\s\S]*?)<\/option>/g)].map((x) => unesc(x[1] ?? ""));
+    return { label: uiLabel(block), placeholder: unesc((block.match(/<option disabled selected>([\s\S]*?)<\/option>/) ?? ["", ""])[1] ?? ""), options, help: uiHelp(block) };
+  }
+};
+var sliderSpecs = [
+  ...labelField("slider"),
+  { name: "min", tier: "recommended", type: "number", label: "Min", range: [0, 1e3] },
+  { name: "max", tier: "recommended", type: "number", label: "Max", range: [1, 1e3] },
+  { name: "value", tier: "recommended", type: "number", label: "Start at", range: [0, 1e3] }
+];
+var slider = {
+  kind: "ui-slider",
+  name: "Slider",
+  category: "UI Components",
+  variants: ["range"],
+  propSpecs: sliderSpecs,
+  defaults: () => ({ label: "Budget", placeholder: "", help: "", min: 0, max: 100, value: 40 }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "range") throw new WebnetesError(`citizen "ui-slider": unknown variant "${v}" (known: "range")`);
+    const d = p;
+    return uiSpine("slider", css) + `
+  <div class="nn-ui-slider">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field" type="range" min="${d.min ?? 0}" max="${d.max ?? 100}" value="${d.value ?? 0}">
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-slider")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-slider");
+    if (!block) throw new WebnetesError(`citizen "ui-slider" extract: the class="nn-ui-slider" anchor is missing \u2014 this markup is not this citizen's render`);
+    const num = (k) => Number((block.match(new RegExp(k + '="([\\d.-]+)"')) ?? ["", "0"])[1] ?? 0);
+    return { label: uiLabel(block), min: num("min"), max: num("max"), value: num("value"), help: uiHelp(block) };
+  }
+};
+var toggleSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The toggle's label, beside the switch." },
+  { name: "on", tier: "recommended", type: "enum", label: "Starts", options: ["off", "on"], description: "Whether the switch starts on." }
+];
+var toggle = {
+  kind: "ui-toggle",
+  name: "Toggle",
+  category: "UI Components",
+  variants: ["switch"],
+  propSpecs: toggleSpecs,
+  defaults: () => ({ label: "Email me updates", on: "off" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "switch") throw new WebnetesError(`citizen "ui-toggle": unknown variant "${v}" (known: "switch")`);
+    const d = p;
+    const on = d.on === "on";
+    return uiSpine("toggle", css + `& .ui-switch { appearance: none; width: 44px; height: 24px; border-radius: 999px; background: var(--line, rgba(0,0,0,.2)); position: relative; cursor: pointer; transition: background .2s; }
+  & .ui-switch:checked { background: var(--accent, currentColor); }
+  & .ui-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
+  & .ui-switch:checked::after { left: 23px; }
+`) + `
+  <div class="nn-ui-toggle">
+    <div class="ui-row">
+      <input class="ui-switch" type="checkbox"${on ? " checked" : ""}>
+      <label class="ui-label">${esc2(d.label)}</label>
+    </div>
+  </div>
+${foot("ui-toggle")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-toggle");
+    if (!block) throw new WebnetesError(`citizen "ui-toggle" extract: the class="nn-ui-toggle" anchor is missing \u2014 this markup is not this citizen's render`);
+    return { label: uiLabel(block), on: /\schecked[\s>]/.test(block) ? "on" : "off" };
+  }
+};
+var checkboxSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The checkbox's label, beside it." },
+  { name: "checked", tier: "advanced", type: "enum", label: "Starts", options: ["off", "on"], description: "Whether it starts checked." }
+];
+var checkbox = {
+  kind: "ui-check",
+  name: "Checkbox",
+  category: "UI Components",
+  variants: ["check"],
+  propSpecs: checkboxSpecs,
+  defaults: () => ({ label: "I agree to the terms", checked: "off" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "check") throw new WebnetesError(`citizen "ui-check": unknown variant "${v}" (known: "check")`);
+    const d = p;
+    return uiSpine("check", css) + `
+  <div class="nn-ui-check">
+    <div class="ui-row">
+      <input class="ui-field" type="checkbox"${d.checked === "on" ? " checked" : ""}>
+      <label class="ui-label">${esc2(d.label)}</label>
+    </div>
+  </div>
+${foot("ui-check")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-check");
+    if (!block) throw new WebnetesError(`citizen "ui-check" extract: the class="nn-ui-check" anchor is missing \u2014 this markup is not this citizen's render`);
+    return { label: uiLabel(block), checked: /\schecked[\s>]/.test(block) ? "on" : "off" };
+  }
+};
+var ratingSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The rating's label, above the stars." },
+  { name: "max", tier: "recommended", type: "number", label: "Stars", range: [3, 10], description: "How many stars the rating shows." },
+  { name: "value", tier: "advanced", type: "number", label: "Filled", range: [0, 10], description: "How many start filled." }
+];
+var rating = {
+  kind: "ui-rating",
+  name: "Rating",
+  category: "UI Components",
+  variants: ["stars"],
+  propSpecs: ratingSpecs,
+  defaults: () => ({ label: "Rate the work", max: 5, value: 0 }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "stars") throw new WebnetesError(`citizen "ui-rating": unknown variant "${v}" (known: "stars")`);
+    const d = p;
+    const max = Math.max(3, Math.min(10, d.max ?? 5));
+    const value = Math.max(0, Math.min(max, d.value ?? 0));
+    let stars = "";
+    for (let i = 1; i <= max; i++) stars += `<span class="ui-star${i <= value ? " filled" : ""}">\u2605</span>`;
+    return uiSpine("rating", css + `& .ui-stars { font-size: 22px; letter-spacing: 4px; color: var(--line, rgba(0,0,0,.2)); }
+  & .ui-star.filled { color: var(--accent, currentColor); }
+`) + `
+  <div class="nn-ui-rating">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <div class="ui-stars">${stars}</div>
+  </div>
+${foot("ui-rating")}`;
+  },
+  extract: (html) => {
+    const labelStart = html.indexOf("<label", html.indexOf('class="nn-ui-rating"'));
+    const label = unesc((html.slice(labelStart, html.indexOf("</label>", labelStart)).match(/>([\s\S]*)$/) ?? ["", ""])[1] ?? "");
+    const starsStart = html.indexOf('class="ui-stars"', labelStart);
+    const starBlock = html.slice(html.indexOf(">", starsStart) + 1, html.indexOf("</div>", starsStart));
+    if (!starBlock) throw new WebnetesError(`citizen "ui-rating" extract: the class="nn-ui-rating" anchor is missing \u2014 this markup is not this citizen's render`);
+    const max = (starBlock.match(/ui-star/g) ?? []).length;
+    const value = (starBlock.match(/ui-star filled/g) ?? []).length;
+    return { label, max, value };
+  }
+};
+
 // shared/webnetes/catalog/registry.ts
 var BY_KIND = new Map(
-  [navbar, hero, proof, story, ledger, feed, contact, footer, image, text, button, box].map((c) => [c.kind, c])
+  [navbar, hero, proof, story, ledger, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating].map((c) => [c.kind, c])
 );
 function citizen(kind) {
   const c = BY_KIND.get(kind);
@@ -1311,6 +1546,30 @@ var worker_default = {
         return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
       }
     }
+    if (url.pathname.startsWith("/api/comments/") && (request.method === "GET" || request.method === "POST")) {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
+      const slug2 = decodeURIComponent(url.pathname.slice("/api/comments/".length));
+      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      const key = "comments:" + slug2;
+      if (request.method === "POST") {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: "the body is not JSON" }, 400);
+        }
+        const list = Array.isArray(body.comments) ? body.comments.slice(0, 200) : null;
+        if (!list) return json({ ok: false, error: "comments: expected a list" }, 400);
+        for (const [i, cm] of list.entries()) {
+          if (typeof cm !== "object" || cm === null) throw new TypeError(`comments[${i}]: expected an object`);
+        }
+        await env.STUDIO_SITES.put(key, JSON.stringify({ slug: slug2, comments: list, savedAt: Date.now() }));
+        return json({ ok: true, slug: slug2, count: list.length });
+      }
+      const raw = await env.STUDIO_SITES.get(key);
+      return json({ ok: true, slug: slug2, comments: raw ? JSON.parse(raw).comments ?? [] : [] });
+    }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner to save" }, 401);
@@ -1353,6 +1612,18 @@ var worker_default = {
     const SITES_MAP = SITES;
     if (!candidate.includes(".") && SITES_MAP[candidate]) {
       slug = candidate;
+    }
+    if (!slug && !candidate.includes(".") && SLUG_RE.test(candidate)) {
+      const raw = await env.STUDIO_SITES.get("site:" + candidate);
+      if (raw) {
+        try {
+          const stored = JSON.parse(raw);
+          const html = composePage(stored.model, citizen);
+          return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+        } catch (e) {
+          return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
+        }
+      }
     }
     if (!slug) {
       const notFound2 = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));

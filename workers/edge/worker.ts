@@ -187,6 +187,23 @@ export default {
       slug = candidate;
     }
 
+    // THE PUBLISHED SUBDOMAIN: an unknown *.nanonetes.com that names a saved
+    // site composes it from KV — every studio site lives at its own URL,
+    // Wix's wixstudio.io pattern. Nothing found = the honest 404, never
+    // brand content.
+    if (!slug && !candidate.includes(".") && SLUG_RE.test(candidate)) {
+      const raw = await env.STUDIO_SITES.get("site:" + candidate);
+      if (raw) {
+        try {
+          const stored = JSON.parse(raw);
+          const html = composePage(stored.model, citizen);
+          return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+        } catch (e) {
+          return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
+        }
+      }
+    }
+
     if (!slug) {
       const notFound = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));
       return new Response(notFound.body, { status: 404, headers: notFound.headers });
