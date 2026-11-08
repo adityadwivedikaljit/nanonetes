@@ -16,11 +16,12 @@ import { contact } from "./citizens/contact.ts";
 import { footer } from "./citizens/footer.ts";
 import { image } from "./citizens/image.ts";
 import { text, button, box } from "./citizens/basics.ts";
+import { textInput, dropdown, slider, toggle, checkbox, rating } from "./citizens/ui-components.ts";
 
 export { MEDIA_TIERS } from "../tiers.ts";
 
 const BY_KIND = new Map<string, CitizenDef>(
-  [navbar, hero, proof, story, ledger, feed, contact, footer, image, text, button, box].map((c) => [c.kind, c]),
+  [navbar, hero, proof, story, ledger, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating].map((c) => [c.kind, c]),
 );
 
 export const CATALOG = BY_KIND;
