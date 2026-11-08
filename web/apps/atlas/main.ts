@@ -1307,6 +1307,11 @@ let isolatedObj: THREE.Object3D | null = null;
 
 function applyIsolation(): void {
   if (!isolated) return;
+  // THE VOLUME ERA has no per-part surface mesh: isolatedObj is null, and this
+  // loop then hid EVERY mesh — selecting a region blanked the whole brain
+  // (production showed 119 lit pixels out of a 1600x1000 frame). Isolation is
+  // the selection mask now; only the legacy surface path may hide meshes.
+  if (!isolatedObj) return;
   for (const obj of nodeMeshes.values()) obj.visible = obj === isolatedObj;
   if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if ((o as THREE.Mesh).isMesh) o.visible = false; });
   for (const p of patchCache.values()) p.visible = p === isolatedObj;
