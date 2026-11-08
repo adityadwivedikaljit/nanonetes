@@ -56,6 +56,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-075 | G6 — the grid-native section + the grid-track rulers: sections ARE CSS grids, the ruler names the fr tracks | [FEATURE-075-grid-rulers.md](FEATURE-075-grid-rulers.md) | in this folder |
 | FEATURE-076 | G9 author-facing half — the domain strip: the site's live subdomain inline above the canvas, honest by construction | [FEATURE-076-domain-strip.md](FEATURE-076-domain-strip.md) | in this folder |
 | FEATURE-077 | The UI Components family of twelve — Text Area, Number Input, Radio Group, Date, File Upload, Search join the six | [FEATURE-077-uifamily.md](FEATURE-077-uifamily.md) | in this folder |
+| FEATURE-078 | The UI Components family of eighteen — Checkbox Group, Time, Multi-Select, Tags, Captcha, Autocomplete complete it | [FEATURE-078-uifamily18.md](FEATURE-078-uifamily18.md) | in this folder |
 
 (The census-#48 features listed under IN FLIGHT previously are all shipped + closed — see FEATURE-056..063. The board is clear.)
 
