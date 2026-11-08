@@ -606,7 +606,7 @@ function paintSurface(force = false): void {
     parcellation; with a region (or several) selected everything else falls back
     to a dim ghost body so the lit structure has a place in space — the CEO's
     "ghost kind of brain, wireframey or with opacity". */
-const DIM = 0.30;          // how far the unselected cortex sinks into the dark
+const DIM = 0.46;          // how far the unselected cortex sinks into the dark
 function applySurfaceSelection(): void {
   const v = volumeState;
   if (!v) return;
@@ -634,9 +634,9 @@ function applySurfaceSelection(): void {
           const o3 = i * 3;
           if (id && lit.has(id)) {
             // the selected parcel: brightened, so it reads through the ghost
-            col[o3] = Math.min(1, base[o3]! * 1.25 + 0.06);
-            col[o3 + 1] = Math.min(1, base[o3 + 1]! * 1.25 + 0.06);
-            col[o3 + 2] = Math.min(1, base[o3 + 2]! * 1.25 + 0.06);
+            col[o3] = Math.min(1, base[o3]! * 1.35 + 0.10);
+            col[o3 + 1] = Math.min(1, base[o3 + 1]! * 1.35 + 0.10);
+            col[o3 + 2] = Math.min(1, base[o3 + 2]! * 1.35 + 0.10);
           } else {
             const g = (base[o3]! + base[o3 + 1]! + base[o3 + 2]!) / 3;
             col[o3] = g * DIM;
