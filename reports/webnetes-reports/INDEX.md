@@ -49,6 +49,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-068 | The parity wave's regression sweep — G1-G5 stacked on the full system, saved, reloaded, zero console errors | [FEATURE-068-regression2.md](FEATURE-068-regression2.md) | in this folder |
 | FEATURE-069 | THE PUBLISHED SITE — a saved model renders at its own URL (/site/<slug>, composed server-side) | [FEATURE-069-published.md](FEATURE-069-published.md) | in this folder |
 | FEATURE-070 | The UI Components family — Text Input, Dropdown, Slider, Toggle, Checkbox, Rating (the atomic interactive citizens) | [FEATURE-070-uicomponents.md](FEATURE-070-uicomponents.md) | in this folder |
+| FEATURE-071 | G8-v1 — the comments panel: the feedback threads per section, admin-gated on both wires | [FEATURE-071-comments.md](FEATURE-071-comments.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
