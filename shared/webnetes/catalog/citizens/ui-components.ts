@@ -426,4 +426,197 @@ const searchInput: CitizenDef = {
   },
 };
 
-export { textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput };
+// ---------- Checkbox Group ----------
+const checksSpecs: PropSpec[] = [
+  ...labelField("checkbox group"),
+  { name: "options", tier: "recommended", type: "list", label: "Choices", item: { name: "option", tier: "recommended", type: "text", label: "Choice", description: "One choice in the group." }, description: "The choices, in order — any number carry checks." },
+  { name: "checked", tier: "advanced", type: "text", label: "Checked choices", description: 'Which choices start checked, comma-separated positions — e.g. "1,3" (1-based).' },
+];
+
+const checksGroup: CitizenDef = {
+  kind: "ui-checks",
+  name: "Checkbox Group",
+  category: "UI Components",
+  variants: ["many"],
+  propSpecs: checksSpecs,
+  defaults: () => ({ label: "The services", placeholder: "", help: "", options: ["Bridal", "Party", "Everyday"], checked: "1" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "many") throw new WebnetesError(`citizen "ui-checks": unknown variant "${v}" (known: "many")`);
+    const d = p as unknown as { label: string; help: string; options: string[]; checked: string };
+    const picked = new Set((d.checked ?? "").split(",").map((s) => parseInt(s.trim(), 10)).filter((n) => Number.isFinite(n) && n >= 1));
+    const rows = (d.options ?? []).map((o, i) => `    <div class="ui-row">\n      <input class="ui-field" type="checkbox"${picked.has(i + 1) ? " checked" : ""}>\n      <label class="ui-label">${esc(o)}</label>\n    </div>`).join("\n");
+    return uiSpine("checks", css)
+      + `\n  <div class="nn-ui-checks">\n    <label class="ui-label">${esc(d.label)}</label>\n${rows}\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-checks")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-checks");
+    if (!block) throw new WebnetesError(`citizen "ui-checks" extract: the class="nn-ui-checks" anchor is missing — this markup is not this citizen's render`);
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    const picked = [...block.matchAll(/<input class="ui-field" type="checkbox"(\s+checked)?>/g)]
+      .map((m, i) => (m[1] ? i + 1 : 0)).filter(Boolean);
+    return {
+      label: labels[0] ?? "",
+      options: labels.slice(1),
+      checked: picked.join(","),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Time ----------
+const timeSpecs: PropSpec[] = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The time's label, above the field." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the field." },
+];
+
+const timeInput: CitizenDef = {
+  kind: "ui-time",
+  name: "Time",
+  category: "UI Components",
+  variants: ["hour"],
+  propSpecs: timeSpecs,
+  defaults: () => ({ label: "The time", help: "" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "hour") throw new WebnetesError(`citizen "ui-time": unknown variant "${v}" (known: "hour")`);
+    const d = p as unknown as { label: string; help: string };
+    return uiSpine("time", css)
+      + `\n  <div class="nn-ui-time">\n    <label class="ui-label">${esc(d.label)}</label>\n    <input class="ui-field" type="time">\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-time")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-time");
+    if (!block) throw new WebnetesError(`citizen "ui-time" extract: the class="nn-ui-time" anchor is missing — this markup is not this citizen's render`);
+    if (!/type="time"/.test(block)) throw new WebnetesError(`citizen "ui-time" extract: the time field is missing from the anchor slice`);
+    return { label: uiLabel(block), help: uiHelp(block) };
+  },
+};
+
+// ---------- Multi-Select ----------
+const multiSpecs: PropSpec[] = [
+  ...labelField("multi-select"),
+  { name: "options", tier: "recommended", type: "list", label: "Choices", item: { name: "option", tier: "recommended", type: "text", label: "Choice", description: "One choice in the list." }, description: "The choices, in order — the visitor picks any number." },
+  { name: "size", tier: "advanced", type: "number", label: "Rows shown", range: [2, 12], description: "How many choices the list shows at once." },
+];
+
+const multiSelect: CitizenDef = {
+  kind: "ui-multi",
+  name: "Multi-Select",
+  category: "UI Components",
+  variants: ["list"],
+  propSpecs: multiSpecs,
+  defaults: () => ({ label: "The days", placeholder: "", help: "", options: ["Monday", "Wednesday", "Friday"], size: 3 }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "list") throw new WebnetesError(`citizen "ui-multi": unknown variant "${v}" (known: "list")`);
+    const d = p as unknown as { label: string; help: string; options: string[]; size: number };
+    const size = Math.max(2, Math.min(12, d.size ?? 3));
+    const opts = (d.options ?? []).map((o) => `      <option>${esc(o)}</option>`).join("\n");
+    return uiSpine("multi", css + `& select.ui-field[multiple] { padding: 6px; }
+`)
+      + `\n  <div class="nn-ui-multi">\n    <label class="ui-label">${esc(d.label)}</label>\n    <select class="ui-field" multiple size="${size}">\n${opts}\n    </select>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-multi")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-multi");
+    if (!block) throw new WebnetesError(`citizen "ui-multi" extract: the class="nn-ui-multi" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      options: [...block.matchAll(/<option>([\s\S]*?)<\/option>/g)].map((x) => unesc(x[1] ?? "")),
+      size: Number((block.match(/size="(\d+)"/) ?? ["", "3"])[1] ?? 3),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Tags ----------
+const tagsSpecs: PropSpec[] = [
+  ...labelField("tags field"),
+  { name: "tags", tier: "recommended", type: "list", label: "Tags", item: { name: "tag", tier: "recommended", type: "text", label: "Tag", description: "One tag chip." }, description: "The chips, in order." },
+];
+
+const tagsInput: CitizenDef = {
+  kind: "ui-tags",
+  name: "Tags",
+  category: "UI Components",
+  variants: ["chips"],
+  propSpecs: tagsSpecs,
+  defaults: () => ({ label: "The interests", placeholder: "", help: "", tags: ["Henna", "Bridal", "Minimal"] }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "chips") throw new WebnetesError(`citizen "ui-tags": unknown variant "${v}" (known: "chips")`);
+    const d = p as unknown as { label: string; help: string; tags: string[] };
+    const chips = (d.tags ?? []).map((t) => `<span class="ui-tag">${esc(t)}</span>`).join("");
+    return uiSpine("tags", css + `& .ui-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  & .ui-tag { font-family: var(--label, system-ui, sans-serif); font-size: .8rem; padding: 4px 12px; border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 999px; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); }
+`)
+      + `\n  <div class="nn-ui-tags">\n    <label class="ui-label">${esc(d.label)}</label>\n    <div class="ui-tags">${chips}</div>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-tags")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-tags");
+    if (!block) throw new WebnetesError(`citizen "ui-tags" extract: the class="nn-ui-tags" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      tags: [...block.matchAll(/<span class="ui-tag">([^<]*)<\/span>/g)].map((x) => unesc(x[1] ?? "")),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Captcha ----------
+const captchaSpecs: PropSpec[] = [
+  { name: "label", tier: "recommended", type: "text", label: "Line", description: "The line beside the bot-check box." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the box." },
+];
+
+const captcha: CitizenDef = {
+  kind: "ui-captcha",
+  name: "Captcha",
+  category: "UI Components",
+  variants: ["bot"],
+  propSpecs: captchaSpecs,
+  defaults: () => ({ label: "I'm not a robot", help: "" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "bot") throw new WebnetesError(`citizen "ui-captcha": unknown variant "${v}" (known: "bot")`);
+    const d = p as unknown as { label: string; help: string };
+    return uiSpine("captcha", css + `& .ui-captcha { display: inline-flex; flex-direction: column; gap: 8px; border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; background: color-mix(in srgb, var(--paper, #fff) 75%, transparent); padding: 14px 16px; max-width: 320px; }
+`)
+      + `\n  <div class="nn-ui-captcha">\n    <div class="ui-captcha">\n      <div class="ui-row">\n        <input class="ui-field" type="checkbox">\n        <label class="ui-label">${esc(d.label)}</label>\n      </div>\n    </div>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-captcha")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-captcha");
+    if (!block) throw new WebnetesError(`citizen "ui-captcha" extract: the class="nn-ui-captcha" anchor is missing — this markup is not this citizen's render`);
+    if (!/type="checkbox"/.test(block)) throw new WebnetesError(`citizen "ui-captcha" extract: the bot-check box is missing from the anchor slice`);
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    return { label: labels[0] ?? "", help: uiHelp(block) };
+  },
+};
+
+// ---------- Autocomplete ----------
+const completeSpecs: PropSpec[] = [
+  ...labelField("autocomplete"),
+  { name: "suggestions", tier: "recommended", type: "list", label: "Suggestions", item: { name: "suggestion", tier: "recommended", type: "text", label: "Suggestion", description: "One suggestion as the visitor types." }, description: "The suggestions the field offers." },
+];
+
+const autoComplete: CitizenDef = {
+  kind: "ui-complete",
+  name: "Autocomplete",
+  category: "UI Components",
+  variants: ["suggest"],
+  propSpecs: completeSpecs,
+  defaults: () => ({ label: "The city", placeholder: "Start typing…", help: "", suggestions: ["Mumbai", "Delhi", "Bengaluru"] }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "suggest") throw new WebnetesError(`citizen "ui-complete": unknown variant "${v}" (known: "suggest")`);
+    const d = p as unknown as { label: string; placeholder: string; help: string; suggestions: string[] };
+    const opts = (d.suggestions ?? []).map((s) => `      <option value="${esc(s)}"></option>`).join("\n");
+    return uiSpine("complete", css)
+      + `\n  <div class="nn-ui-complete">\n    <label class="ui-label">${esc(d.label)}</label>\n    <input class="ui-field" type="text" list="nn-dl-ui-complete" placeholder="${esc(d.placeholder)}">\n    <datalist id="nn-dl-ui-complete">\n${opts}\n    </datalist>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-complete")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-complete");
+    if (!block) throw new WebnetesError(`citizen "ui-complete" extract: the class="nn-ui-complete" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      suggestions: [...block.matchAll(/<option value="([^"]*)"><\/option>/g)].map((x) => unesc(x[1] ?? "")),
+      help: uiHelp(block),
+    };
+  },
+};
+
+export { textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete };
