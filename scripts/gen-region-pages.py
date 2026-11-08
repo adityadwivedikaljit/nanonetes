@@ -118,7 +118,11 @@ TEMPLATE = """<!DOCTYPE html>
 def main():
     corr = json.load(open(DATA / "correlates.json"))
     kn = json.load(open(DATA / "knowledge.json"))
-    ids = sorted(set(corr["parts"].keys()) | set(kn["parts"].keys()))
+    # EVERY part-address, not only the ones with graded rows: regions.json is
+    # the atlas index of record, and a region with no correlates yet still
+    # deserves its page (it says so honestly). 10 Brodmann areas were missing.
+    regs = json.load(open(DATA / "regions.json"))["regions"]
+    ids = sorted({r["id"] for r in regs} | set(corr["parts"].keys()) | set(kn["parts"].keys()))
     made = 0
     for rid in ids:
         d = ROOT / "public" / "regions" / rid

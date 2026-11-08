@@ -30,64 +30,64 @@
   {
    "id": 1,
    "src": 2,
-   "name": "Cerebral white matter",
+   "name": "Left-Cerebral-White-Matter",
    "color": "#E8E2D8",
    "group": "white",
-   "regionId": "sfs-l",
+   "regionId": null,
    "voxels": 275064
   },
   {
    "id": 2,
    "src": 41,
-   "name": "Cerebellum vermis",
+   "name": "Right-Cerebral-White-Matter",
    "color": "#8FDADA",
-   "group": "cerebellum",
-   "regionId": "ver-m",
+   "group": "white",
+   "regionId": null,
    "voxels": 273957
   },
   {
    "id": 3,
    "src": 47,
-   "name": "Tonsil (L)",
+   "name": "Right-Cerebellum-Cortex",
    "color": "#8FDADA",
    "group": "cerebellum",
-   "regionId": "to-l",
+   "regionId": null,
    "voxels": 64662
   },
   {
    "id": 4,
    "src": 8,
-   "name": "Cerebellum (R)",
+   "name": "Left-Cerebellum-Cortex",
    "color": "#8FDADA",
    "group": "cerebellum",
-   "regionId": null,
+   "regionId": "ch-l",
    "voxels": 64385
   },
   {
    "id": 5,
    "src": 16,
-   "name": "Pallidum (R)",
+   "name": "Brain-Stem",
    "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "egp-r",
+   "group": "brainstem",
+   "regionId": null,
    "voxels": 26629
   },
   {
    "id": 6,
    "src": 4,
-   "name": "Ventricle (R)",
+   "name": "Left-Lateral-Ventricle",
    "color": "#8FAFDA",
    "group": "ventricle",
-   "regionId": "cg-m",
+   "regionId": "lv-l",
    "voxels": 21472
   },
   {
    "id": 7,
    "src": 43,
-   "name": "Ventricle IV",
+   "name": "Right-Lateral-Ventricle",
    "color": "#8FAFDA",
    "group": "ventricle",
-   "regionId": "4v-m",
+   "regionId": null,
    "voxels": 19705
   },
   {
@@ -102,19 +102,19 @@
   {
    "id": 9,
    "src": 7,
-   "name": "Cerebellum (L)",
+   "name": "Left-Cerebellum-White-Matter",
    "color": "#8FDADA",
-   "group": "cerebellum",
-   "regionId": "ch-l",
+   "group": "white",
+   "regionId": null,
    "voxels": 13233
   },
   {
    "id": 10,
    "src": 46,
-   "name": "Optic chiasm",
+   "name": "Right-Cerebellum-White-Matter",
    "color": "#B8B8B0",
-   "group": "other",
-   "regionId": "och-m",
+   "group": "white",
+   "regionId": null,
    "voxels": 13189
   },
   {
@@ -129,7 +129,7 @@
   {
    "id": 12,
    "src": 10,
-   "name": "Thalamus (L)",
+   "name": "Left-Thalamus-Proper",
    "color": "#DA9F8F",
    "group": "subcortical",
    "regionId": "th-l",
@@ -138,7 +138,7 @@
   {
    "id": 13,
    "src": 49,
-   "name": "Thalamus (R)",
+   "name": "Right-Thalamus-Proper",
    "color": "#DA9F8F",
    "group": "subcortical",
    "regionId": "th-r",
@@ -147,19 +147,19 @@
   {
    "id": 14,
    "src": 12,
-   "name": "Caudate (R)",
+   "name": "Left-Putamen",
    "color": "#DA9F8F",
    "group": "subcortical",
-   "regionId": "cd-r",
+   "regionId": "pu-l",
    "voxels": 7242
   },
   {
    "id": 15,
    "src": 51,
-   "name": "Ventral DC (R)",
+   "name": "Right-Putamen",
    "color": "#9ADAB0",
-   "group": "brainstem",
-   "regionId": "sn-r",
+   "group": "subcortical",
+   "regionId": "pu-r",
    "voxels": 6872
   },
   {
@@ -210,10 +210,10 @@
   {
    "id": 21,
    "src": 53,
-   "name": "Substantia nigra (L)",
+   "name": "Right-Hippocampus",
    "color": "#9ADAB0",
-   "group": "brainstem",
-   "regionId": "sn-l",
+   "group": "limbic",
+   "regionId": "hi-r",
    "voxels": 5387
   },
   {
@@ -228,7 +228,7 @@
   {
    "id": 23,
    "src": 17,
-   "name": "Hippocampus (L)",
+   "name": "Left-Hippocampus",
    "color": "#DA8FAF",
    "group": "limbic",
    "regionId": "hi-l",
@@ -246,19 +246,19 @@
   {
    "id": 25,
    "src": 28,
-   "name": "Operculum (L)",
+   "name": "Left-VentralDC",
    "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "ins-l",
+   "group": "brainstem",
+   "regionId": "sn-l",
    "voxels": 5142
   },
   {
    "id": 26,
    "src": 60,
-   "name": "Ventral DC (mid)",
+   "name": "Right-VentralDC",
    "color": "#9ADAB0",
    "group": "brainstem",
-   "regionId": "mb-mes-m",
+   "regionId": "sn-r",
    "voxels": 5076
   },
   {
@@ -363,10 +363,10 @@
   {
    "id": 38,
    "src": 50,
-   "name": "Ventral DC (L)",
+   "name": "Right-Caudate",
    "color": "#9ADAB0",
-   "group": "brainstem",
-   "regionId": "sn-l",
+   "group": "subcortical",
+   "regionId": "cd-r",
    "voxels": 3852
   },
   {
@@ -408,7 +408,7 @@
   {
    "id": 43,
    "src": 11,
-   "name": "Caudate (L)",
+   "name": "Left-Caudate",
    "color": "#DA9F8F",
    "group": "subcortical",
    "regionId": "cd-l",
@@ -741,10 +741,10 @@
   {
    "id": 80,
    "src": 15,
-   "name": "Pallidum (L)",
+   "name": "4th-Ventricle",
    "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "egp-l",
+   "group": "ventricle",
+   "regionId": "4v-m",
    "voxels": 2237
   },
   {
@@ -759,10 +759,10 @@
   {
    "id": 82,
    "src": 54,
-   "name": "Substantia nigra (R)",
+   "name": "Right-Amygdala",
    "color": "#9ADAB0",
-   "group": "brainstem",
-   "regionId": "sn-r",
+   "group": "limbic",
+   "regionId": "amg-r",
    "voxels": 2228
   },
   {
@@ -849,16 +849,16 @@
   {
    "id": 92,
    "src": 14,
-   "name": "Putamen (R)",
+   "name": "3rd-Ventricle",
    "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "pu-r",
+   "group": "ventricle",
+   "regionId": "3v-m",
    "voxels": 1941
   },
   {
    "id": 93,
    "src": 18,
-   "name": "Amygdala (L)",
+   "name": "Left-Amygdala",
    "color": "#DA8FAF",
    "group": "limbic",
    "regionId": "amg-l",
@@ -948,10 +948,10 @@
   {
    "id": 103,
    "src": 52,
-   "name": "Structure 52",
+   "name": "Right-Pallidum",
    "color": "#B8B8B0",
-   "group": "other",
-   "regionId": null,
+   "group": "subcortical",
+   "regionId": "egp-r",
    "voxels": 1804
   },
   {
@@ -966,10 +966,10 @@
   {
    "id": 105,
    "src": 24,
-   "name": "Hippocampus (R)",
+   "name": "CSF",
    "color": "#DA8FAF",
-   "group": "limbic",
-   "regionId": "hi-r",
+   "group": "ventricle",
+   "regionId": null,
    "voxels": 1792
   },
   {
@@ -984,10 +984,10 @@
   {
    "id": 107,
    "src": 13,
-   "name": "Putamen (L)",
+   "name": "Left-Pallidum",
    "color": "#DA9F8F",
    "group": "subcortical",
-   "regionId": "pu-l",
+   "regionId": "egp-l",
    "voxels": 1765
   },
   {
@@ -1389,10 +1389,10 @@
   {
    "id": 152,
    "src": 63,
-   "name": "Para Hippocampal (L)",
+   "name": "Right-choroid-plexus",
    "color": "#DA8FAF",
-   "group": "limbic",
-   "regionId": "phg-l",
+   "group": "ventricle",
+   "regionId": null,
    "voxels": 817
   },
   {
@@ -1407,10 +1407,10 @@
   {
    "id": 154,
    "src": 26,
-   "name": "Insula (L)",
+   "name": "Left-Accumbens-area",
    "color": "#DA9F8F",
    "group": "subcortical",
-   "regionId": "ins-l",
+   "regionId": null,
    "voxels": 778
   },
   {
@@ -1425,16 +1425,16 @@
   {
    "id": 156,
    "src": 31,
-   "name": "Line of Depth (R)",
+   "name": "Left-choroid-plexus",
    "color": "#B8B8B0",
-   "group": "other",
+   "group": "ventricle",
    "regionId": null,
    "voxels": 766
   },
   {
    "id": 157,
    "src": 58,
-   "name": "Accumbens (L)",
+   "name": "Right-Accumbens-area",
    "color": "#DA9F8F",
    "group": "subcortical",
    "regionId": null,
@@ -1506,9 +1506,9 @@
   {
    "id": 165,
    "src": 5,
-   "name": "Hypointensity",
+   "name": "Left-Inf-Lat-Vent",
    "color": "#B8B8B0",
-   "group": "other",
+   "group": "ventricle",
    "regionId": null,
    "voxels": 548
   },
@@ -1560,10 +1560,10 @@
   {
    "id": 171,
    "src": 44,
-   "name": "Aqueduct",
+   "name": "Right-Inf-Lat-Vent",
    "color": "#8FAFDA",
    "group": "ventricle",
-   "regionId": "aq-m",
+   "regionId": null,
    "voxels": 471
   },
   {
@@ -1713,7 +1713,7 @@
   {
    "id": 188,
    "src": 85,
-   "name": "Vessels (L)",
+   "name": "Optic-Chiasm",
    "color": "#B8B8B0",
    "group": "other",
    "regionId": null,
@@ -1722,28 +1722,28 @@
   {
    "id": 189,
    "src": 30,
-   "name": "Line of Depth (L)",
+   "name": "Left-vessel",
    "color": "#B8B8B0",
    "group": "other",
-   "regionId": "cis-l",
+   "regionId": null,
    "voxels": 55
   },
   {
    "id": 190,
    "src": 62,
-   "name": "Corpus callosum",
+   "name": "Right-vessel",
    "color": "#E8E2D8",
-   "group": "white",
-   "regionId": "cc-m",
+   "group": "other",
+   "regionId": null,
    "voxels": 43
   },
   {
    "id": 191,
    "src": 77,
-   "name": "CP (L)",
+   "name": "WM-hypointensities",
    "color": "#B8B8B0",
-   "group": "other",
-   "regionId": "ch-l",
+   "group": "white",
+   "regionId": null,
    "voxels": 14
   }
  ]
