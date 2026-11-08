@@ -233,4 +233,197 @@ const rating: CitizenDef = {
   },
 };
 
-export { textInput, dropdown, slider, toggle, checkbox, rating };
+// ---------- Text Area ----------
+const textareaSpecs: PropSpec[] = [
+  ...labelField("text area"),
+  { name: "rows", tier: "advanced", type: "number", label: "Rows", range: [2, 20], description: "How tall the field starts." },
+];
+
+const textArea: CitizenDef = {
+  kind: "ui-textarea",
+  name: "Text Area",
+  category: "UI Components",
+  variants: ["long"],
+  propSpecs: textareaSpecs,
+  defaults: () => ({ label: "Tell us more", placeholder: "A few lines…", help: "", rows: 5 }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "long") throw new WebnetesError(`citizen "ui-textarea": unknown variant "${v}" (known: "long")`);
+    const d = p as unknown as { label: string; placeholder: string; help: string; rows: number };
+    const rows = Math.max(2, Math.min(20, d.rows ?? 5));
+    return uiSpine("textarea", css)
+      + `\n  <div class="nn-ui-textarea">\n    <label class="ui-label">${esc(d.label)}</label>\n    <textarea class="ui-field" rows="${rows}" placeholder="${esc(d.placeholder)}"></textarea>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-textarea")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-textarea");
+    if (!block) throw new WebnetesError(`citizen "ui-textarea" extract: the class="nn-ui-textarea" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      rows: Number((block.match(/rows="(\d+)"/) ?? ["", "5"])[1] ?? 5),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Number Input ----------
+const numberSpecs: PropSpec[] = [
+  ...labelField("number input"),
+  { name: "min", tier: "recommended", type: "number", label: "Min", range: [-10000, 10000] },
+  { name: "max", tier: "recommended", type: "number", label: "Max", range: [-10000, 10000] },
+  { name: "step", tier: "advanced", type: "number", label: "Step", range: [1, 1000], description: "How much one arrow-click moves." },
+];
+
+const numberInput: CitizenDef = {
+  kind: "ui-number",
+  name: "Number Input",
+  category: "UI Components",
+  variants: ["field"],
+  propSpecs: numberSpecs,
+  defaults: () => ({ label: "Guests", placeholder: "How many?", help: "", min: 1, max: 20, step: 1 }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "field") throw new WebnetesError(`citizen "ui-number": unknown variant "${v}" (known: "field")`);
+    const d = p as unknown as { label: string; placeholder: string; help: string; min: number; max: number; step: number };
+    return uiSpine("number", css)
+      + `\n  <div class="nn-ui-number">\n    <label class="ui-label">${esc(d.label)}</label>\n    <input class="ui-field" type="number" min="${d.min ?? 0}" max="${d.max ?? 100}" step="${d.step ?? 1}" placeholder="${esc(d.placeholder)}">\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-number")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-number");
+    if (!block) throw new WebnetesError(`citizen "ui-number" extract: the class="nn-ui-number" anchor is missing — this markup is not this citizen's render`);
+    const num = (k: string, dflt: number) => Number((block.match(new RegExp("\\s" + k + "=\"(-?[\\d.]+)\"")) ?? ["", String(dflt)])[1] ?? dflt);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      min: num("min", 0), max: num("max", 100), step: num("step", 1),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Radio Group ----------
+const radioSpecs: PropSpec[] = [
+  ...labelField("radio group"),
+  { name: "options", tier: "recommended", type: "list", label: "Choices", item: { name: "option", tier: "recommended", type: "text", label: "Choice", description: "One choice in the group." }, description: "The choices, in order — one carries the check." },
+  { name: "picked", tier: "advanced", type: "number", label: "Checked choice", range: [1, 30], description: "Which choice starts checked (1-based)." },
+];
+
+const radioGroup: CitizenDef = {
+  kind: "ui-radio",
+  name: "Radio Group",
+  category: "UI Components",
+  variants: ["one"],
+  propSpecs: radioSpecs,
+  defaults: () => ({ label: "The occasion", placeholder: "", help: "", options: ["Bridal", "Party", "Everyday"], picked: 1 }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "one") throw new WebnetesError(`citizen "ui-radio": unknown variant "${v}" (known: "one")`);
+    const d = p as unknown as { label: string; help: string; options: string[]; picked: number };
+    const picked = Math.max(1, Math.min((d.options ?? []).length, d.picked ?? 1));
+    const rows = (d.options ?? []).map((o, i) => `    <div class="ui-row">\n      <input class="ui-field" type="radio"${i + 1 === picked ? " checked" : ""}>\n      <label class="ui-label">${esc(o)}</label>\n    </div>`).join("\n");
+    return uiSpine("radio", css)
+      + `\n  <div class="nn-ui-radio">\n    <label class="ui-label">${esc(d.label)}</label>\n${rows}\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-radio")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-radio");
+    if (!block) throw new WebnetesError(`citizen "ui-radio" extract: the class="nn-ui-radio" anchor is missing — this markup is not this citizen's render`);
+    // the rows' labels are the choices; the group's own label leads them
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    const picked = ([...block.matchAll(/<input class="ui-field" type="radio"(\s+checked)?>/g)].findIndex((m) => m[1]) + 1) || 1;
+    return {
+      label: labels[0] ?? "",
+      options: labels.slice(1),
+      picked,
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Date ----------
+const dateSpecs: PropSpec[] = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The date's label, above the field." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the field." },
+];
+
+const dateInput: CitizenDef = {
+  kind: "ui-date",
+  name: "Date",
+  category: "UI Components",
+  variants: ["day"],
+  propSpecs: dateSpecs,
+  defaults: () => ({ label: "The date", help: "" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "day") throw new WebnetesError(`citizen "ui-date": unknown variant "${v}" (known: "day")`);
+    const d = p as unknown as { label: string; help: string };
+    return uiSpine("date", css)
+      + `\n  <div class="nn-ui-date">\n    <label class="ui-label">${esc(d.label)}</label>\n    <input class="ui-field" type="date">\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-date")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-date");
+    if (!block) throw new WebnetesError(`citizen "ui-date" extract: the class="nn-ui-date" anchor is missing — this markup is not this citizen's render`);
+    if (!/type="date"/.test(block)) throw new WebnetesError(`citizen "ui-date" extract: the date field is missing from the anchor slice`);
+    return { label: uiLabel(block), help: uiHelp(block) };
+  },
+};
+
+// ---------- File Upload ----------
+const fileSpecs: PropSpec[] = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The upload's label, above the picker." },
+  { name: "accept", tier: "advanced", type: "text", label: "Accept", description: 'The file types the picker allows — e.g. .pdf,.jpg' },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the picker." },
+];
+
+const fileUpload: CitizenDef = {
+  kind: "ui-file",
+  name: "File Upload",
+  category: "UI Components",
+  variants: ["pick"],
+  propSpecs: fileSpecs,
+  defaults: () => ({ label: "Send a reference", accept: "", help: "" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "pick") throw new WebnetesError(`citizen "ui-file": unknown variant "${v}" (known: "pick")`);
+    const d = p as unknown as { label: string; accept: string; help: string };
+    const accept = (d.accept ?? "").trim();
+    return uiSpine("file", css + `& .ui-filefield { padding: 8px 10px; }
+`)
+      + `\n  <div class="nn-ui-file">\n    <label class="ui-label">${esc(d.label)}</label>\n    <input class="ui-field ui-filefield" type="file"${accept ? ` accept="${esc(accept)}"` : ""}>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-file")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-file");
+    if (!block) throw new WebnetesError(`citizen "ui-file" extract: the class="nn-ui-file" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      accept: unesc((block.match(/accept="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Search ----------
+const searchSpecs: PropSpec[] = [
+  ...labelField("search field"),
+];
+
+const searchInput: CitizenDef = {
+  kind: "ui-search",
+  name: "Search",
+  category: "UI Components",
+  variants: ["field"],
+  propSpecs: searchSpecs,
+  defaults: () => ({ label: "Search the site", placeholder: "What are you looking for…", help: "" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "field") throw new WebnetesError(`citizen "ui-search": unknown variant "${v}" (known: "field")`);
+    const d = p as unknown as { label: string; placeholder: string; help: string };
+    return uiSpine("search", css)
+      + `\n  <div class="nn-ui-search">\n    <label class="ui-label">${esc(d.label)}</label>\n    <input class="ui-field" type="search" placeholder="${esc(d.placeholder)}">\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-search")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-search");
+    if (!block) throw new WebnetesError(`citizen "ui-search" extract: the class="nn-ui-search" anchor is missing — this markup is not this citizen's render`);
+    if (!/type="search"/.test(block)) throw new WebnetesError(`citizen "ui-search" extract: the search field is missing from the anchor slice`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block),
+    };
+  },
+};
+
+export { textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput };
