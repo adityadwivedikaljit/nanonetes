@@ -52,6 +52,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-071 | G8-v1 — the comments panel: the feedback threads per section, admin-gated on both wires | [FEATURE-071-comments.md](FEATURE-071-comments.md) | in this folder |
 | FEATURE-072 | Every saved site at its own subdomain — <slug>.nanonetes.com, the wildcard + the auto-attach on save | [FEATURE-072-subdomains.md](FEATURE-072-subdomains.md) | in this folder |
 | FEATURE-073 | The Repeater — the CMS's payoff citizen: one card per collection record, edit-once-update-everywhere | [FEATURE-073-repeater.md](FEATURE-073-repeater.md) | in this folder |
+| FEATURE-074 | G5 completion — the asset library rides the edge: admin-gated KV + the both-wires store, the author's library follows them | [FEATURE-074-cloud-assets.md](FEATURE-074-cloud-assets.md) | in this folder |
 
 (The census-#48 features listed under IN FLIGHT previously are all shipped + closed — see FEATURE-056..063. The board is clear.)
 
