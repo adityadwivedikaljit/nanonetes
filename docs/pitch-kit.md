@@ -45,8 +45,8 @@ and put it live while you watch.
 2. **The studio** (nanonetes.com/studio) — open the ready-made, change a
    headline, swap a picture, save. **This is the moment.** Say nothing
    while it saves and goes live. (Log in first — the Save is yours alone;
-   the badge reads "saved · edge" and the page reloads at ?slug=… with
-   your change live for anyone.)
+   the badge reads "saved · edge".) Then open **nanonetes.com/site/<the
+   slug>** — the site, live at its own URL, for anyone.
 3. **The editing depth** — drag a section, resize it, switch to the tablet
    view and show it adapting, undo everything with ⌘Z. "You can't break it."
 4. **The proof** — one portfolio site (the therapist sites). "Real sites,
