@@ -23,7 +23,11 @@ export default {
       { name: "blue", key: "b", label: "Blue" },
       { name: "yellow", key: "y", label: "Yellow" },
     ];
-    const byKey = Object.fromEntries(COLORS.map((c) => [c.key, c]));
+    // BOTH handles: the keyboard answers with the letter (r/g/b/y) while the
+    // on-screen buttons carry data-key="red"… — looking up only by letter
+    // threw on every button click and tore the run down ('Something
+    // interrupted this run'), so the buttons were dead for mouse users.
+    const byKey = Object.fromEntries(COLORS.flatMap((c) => [[c.key, c], [c.name, c]]));
     const N = 48, MIN_EXPOSURE = 1600, RESPONSE_TIMEOUT = 3500, ACC_GATE = 0.8;
 
     stage.append(
