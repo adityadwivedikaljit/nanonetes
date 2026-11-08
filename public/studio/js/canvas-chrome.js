@@ -64,7 +64,99 @@
     if (!el) return null;
     el.scrollIntoView({ block: "nearest" });
     const r = el.getBoundingClientRect();
-    return { x: r.x + window.scrollX, y: r.y + window.scrollY, w: r.width, h: r.height };
+    return { x: r.x + window.scrollX, y: r.y + window.scrollY, w: r.width, h: r.height, sec, el, doc };
+  };
+
+  // G6: the grid-track rulers — Wix Studio's signature. A selected GRID
+  // section names its tracks: the top ruler reads "{index}.{fr}" per column
+  // track, the left edge reads the row tracks verbatim ("minmax(501px,
+  // Auto)"), the dashed lines draw the boundaries inside the section. The
+  // LABELS come from the model's fr strings (the computed style only ever
+  // resolves to px); the GEOMETRY comes from the live element.
+  const depthSplit = (s, sep) => {
+    const out = [];
+    let depth = 0, cur = "";
+    for (const ch of s) {
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      if (ch === sep && depth === 0) { out.push(cur); cur = ""; } else cur += ch;
+    }
+    out.push(cur);
+    return out.map((x) => x.trim()).filter(Boolean);
+  };
+  // the probe's content hook: the labels the rulers draw, pure from the model
+  S.gridTrackLabels = (sec) => {
+    const cols = depthSplit(String(sec?.props?.cols ?? "1fr,1fr"), ",").map((t) => t.toLowerCase().replace(/\s*,\s*/g, ","));
+    const rows = depthSplit(String(sec?.props?.rows ?? ""), ",");
+    return { cols: cols.map((t, i) => `${i}.${t}`), rows };
+  };
+  const drawTracks = (sel, gx, gy) => {
+    const { sec, el, doc } = sel;
+    const isGrid = sec.kind === "grid" || !!el.querySelector(".nn-grid-canvas");
+    let host = doc.querySelector(".nn-tracklines");
+    if (!isGrid) { host?.remove(); return; }
+    if (!host) { host = doc.createElement("div"); host.className = "nn-tracklines"; doc.body.appendChild(host); }
+    const css = getComputedStyle(document.documentElement);
+    const accent = css.getPropertyValue("--accent").trim() || "#116dff";
+    const canvas = el.querySelector(".nn-grid-canvas") ?? el;
+    const cs = doc.defaultView.getComputedStyle(canvas);
+    const colPx = cs.gridTemplateColumns.split(" ").map(parseFloat).filter(Number.isFinite);
+    const rowPx = cs.gridTemplateRows.split(" ").map(parseFloat).filter(Number.isFinite);
+    const labels = S.gridTrackLabels(sec);
+    const { x, y, w, h } = sel;
+    // the in-section dashed boundaries (the pixels: dashed lines at every
+    // internal track edge)
+    if (host) {
+      const rNow = el.getBoundingClientRect();
+      host.style.cssText = `position:absolute;pointer-events:none;z-index:2147482900;left:${rNow.x + doc.documentElement.scrollLeft}px;top:${rNow.y + doc.documentElement.scrollTop}px;width:${rNow.width}px;height:${rNow.height}px;`;
+      host.replaceChildren();
+      let cum = 0;
+      for (const cw of colPx.slice(0, -1)) {
+        cum += cw;
+        const v = doc.createElement("div");
+        v.style.cssText = `position:absolute;left:${cum}px;top:0;bottom:0;border-left:1px dashed ${accent};opacity:.55`;
+        host.append(v);
+      }
+      cum = 0;
+      for (const rh of rowPx.slice(0, -1)) {
+        cum += rh;
+        const ln = doc.createElement("div");
+        ln.style.cssText = `position:absolute;top:${cum}px;left:0;right:0;border-top:1px dashed ${accent};opacity:.55`;
+        host.append(ln);
+      }
+    }
+    // the top ruler: "{i}.{fr}" per column track, accent tick at the boundary
+    let cx0 = 0;
+    gx.fillStyle = accent;
+    gx.strokeStyle = accent;
+    colPx.forEach((cw, i) => {
+      const label = labels.cols[i] ?? `${i}.1fr`;
+      const mid = x - doc.documentElement.scrollLeft + cx0 + cw / 2;
+      gx.fillText(label, mid - gx.measureText(label).width / 2, 8);
+      gx.beginPath();
+      gx.moveTo(x - doc.documentElement.scrollLeft + cx0 + 0.5, 14);
+      gx.lineTo(x - doc.documentElement.scrollLeft + cx0 + 0.5, 22);
+      gx.stroke();
+      cx0 += cw;
+    });
+    // the left ruler: the row tracks verbatim, rotated like the y labels
+    let cy0 = 0;
+    gy.fillStyle = accent;
+    gy.strokeStyle = accent;
+    rowPx.forEach((rh, i) => {
+      const label = labels.rows[i] ?? `minmax(${Math.round(rh)}px,auto)`;
+      const mid = y - doc.documentElement.scrollTop + cy0 + rh / 2;
+      gy.save();
+      gy.translate(10, mid);
+      gy.rotate(-Math.PI / 2);
+      gy.fillText(label, -gy.measureText(label).width / 2, 10);
+      gy.restore();
+      gy.beginPath();
+      gy.moveTo(14, y - doc.documentElement.scrollTop + cy0 + 0.5);
+      gy.lineTo(22, y - doc.documentElement.scrollTop + cy0 + 0.5);
+      gy.stroke();
+      cy0 += rh;
+    });
   };
 
   const draw = () => {
@@ -129,6 +221,8 @@
       gy.fillRect(0, r.y - sy, 22, r.h);
       gy.globalAlpha = 1;
       if (chip) { chip.textContent = `x ${Math.round(r.x)} · y ${Math.round(r.y)} · ${Math.round(r.w)}×${Math.round(r.h)}`; chip.hidden = false; }
+      // G6: a selected grid section names its tracks on the rulers
+      drawTracks(r, gx, gy);
     } else if (chip) chip.hidden = true;
   };
 

@@ -4,7 +4,7 @@
 // record — edit a record in the Collections manager, every card moves. The
 // card's own fields come from the record's keys: the author names the
 // fields to match the card's grammar (title, text, meta).
-import { esc, unesc, spine, foot, mdLinks } from "../spine.ts";
+import { esc, unesc, spine, foot, mdLinks, unmdLinks } from "../spine.ts";
 import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
 
@@ -45,7 +45,16 @@ const repeater: CitizenDef = {
     if (!html.includes('class="nn-repeater"') && !html.includes("rp-grid")) throw new WebnetesError(`citizen "repeater" extract: the class="nn-repeater" anchor is missing — this markup is not this citizen's render`);
     const heading = unesc((html.match(/<h2 class="band-title">([^<]*)<\/h2>/) ?? ["", ""])[1] ?? "");
     const cols = (html.match(/repeat\((\d)/) ?? [])[1];
-    return { heading, columns: cols === "2" ? "two" : cols === "4" ? "four" : "three" };
+    // the unbound cards ride the markup — the rendered cards ARE the author's
+    // stats (the bound repeater's cards come from the collection; this
+    // recovery only feeds the unbound path, where a snapshot beats a loss)
+    const cards = [...html.matchAll(/<div class="rp-card">\s*<div class="rp-title">([^<]*)<\/div>\s*<div class="rp-text">([\s\S]*?)<\/div>\s*<\/div>/g)]
+      .map((m) => ({ title: unesc(m[1] ?? ""), text: unmdLinks(unesc((m[2] ?? "").trim())) }));
+    return {
+      heading,
+      columns: cols === "2" ? "two" : cols === "4" ? "four" : "three",
+      ...(cards.length ? { stats: cards, titleField: "title", textField: "text" } : {}),
+    };
   },
 };
 
