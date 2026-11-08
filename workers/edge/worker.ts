@@ -16,7 +16,12 @@ import { SITES, APEX } from "../../roster/site-map.js";
 import { composePage } from "../../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
 
-type Env = { ASSETS: { fetch: (r: Request) => Promise<Response> }; STUDIO_SITES: { get: (k: string) => Promise<string | null>; put: (k: string, v: string) => Promise<void> } };
+type Env = {
+  ASSETS: { fetch: (r: Request) => Promise<Response> };
+  STUDIO_SITES: { get: (k: string) => Promise<string | null>; put: (k: string, v: string) => Promise<void> };
+  CF_GLOBAL_KEY?: string;
+  CF_EMAIL?: string;
+};
 
 export default {
   async fetch(request: Request, env: Env) {
@@ -151,6 +156,27 @@ export default {
       const bytes = JSON.stringify(model);
       if (bytes.length > 2_000_000) return json({ ok: false, error: "the model is over 2 MB" }, 413);
       await env.STUDIO_SITES.put("site:" + slug, JSON.stringify({ slug, model, savedAt: Date.now() }));
+      // G9: the domain attach — every saved site lives at <slug>.nanonetes.com.
+      // The DNS record + the Pages domain, via the CF API with the project's
+      // own credentials (server-side only, behind the admin gate). A failure
+      // never blocks the save — the next save retries the attach.
+      if (env.CF_GLOBAL_KEY && env.CF_EMAIL) {
+        const siteHost = slug + ".nanonetes.com";
+        const cfHeaders = { "X-Auth-Email": env.CF_EMAIL, "X-Auth-Key": env.CF_GLOBAL_KEY, "content-type": "application/json" };
+        const zoneId = "295c60d741d85526055460881b2d77e0";
+        const cfCall = (method: string, path: string, body?: unknown) =>
+          fetch("https://api.cloudflare.com/client/v4" + path, {
+            method, headers: cfHeaders, body: body ? JSON.stringify(body) : null,
+          }).then((r) => r.json()).catch(() => null);
+        const dns = await cfCall("POST", `/zones/${zoneId}/dns_records`, {
+          type: "CNAME", name: siteHost, content: "nanonetes.pages.dev", proxied: true,
+          comment: "the studio site: " + slug,
+        });
+        if (dns?.success === true) {
+          const acctId = "87126963bd48f158786778253ca7c398";
+          await cfCall("POST", `/accounts/${acctId}/pages/projects/nanonetes/domains`, { name: siteHost });
+        }
+      }
       // no lawReport here: the edge runs no law battery — the client says "saved · edge" honestly
       return json({ ok: true, slug });
     }
