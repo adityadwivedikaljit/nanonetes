@@ -48,6 +48,7 @@ The release record of the studio: one row per feature, one markdown + its screen
 | FEATURE-067 | G5 — the asset libraries: save a customized section as a snapshot, insert an independent copy | [FEATURE-067-assets.md](FEATURE-067-assets.md) | in this folder |
 | FEATURE-068 | The parity wave's regression sweep — G1-G5 stacked on the full system, saved, reloaded, zero console errors | [FEATURE-068-regression2.md](FEATURE-068-regression2.md) | in this folder |
 | FEATURE-069 | THE PUBLISHED SITE — a saved model renders at its own URL (/site/<slug>, composed server-side) | [FEATURE-069-published.md](FEATURE-069-published.md) | in this folder |
+| FEATURE-070 | The UI Components family — Text Input, Dropdown, Slider, Toggle, Checkbox, Rating (the atomic interactive citizens) | [FEATURE-070-uicomponents.md](FEATURE-070-uicomponents.md) | in this folder |
 
 ## IN FLIGHT — the campaign workflow (dwfrun-582bb36a) is executing these now
 
