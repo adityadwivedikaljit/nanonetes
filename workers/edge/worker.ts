@@ -117,6 +117,28 @@ export default {
         return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
       }
     }
+    // G8-v1: the comments — the author's feedback threads per section, in KV.
+    // Both ends admin-gated: the notes are the studio's, the spam stays out.
+    if (url.pathname.startsWith("/api/comments/") && (request.method === "GET" || request.method === "POST")) {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
+      const slug = decodeURIComponent(url.pathname.slice("/api/comments/".length));
+      if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+      const key = "comments:" + slug;
+      if (request.method === "POST") {
+        let body;
+        try { body = await request.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+        const list = Array.isArray(body.comments) ? body.comments.slice(0, 200) : null;
+        if (!list) return json({ ok: false, error: "comments: expected a list" }, 400);
+        for (const [i, cm] of list.entries()) {
+          if (typeof cm !== "object" || cm === null) throw new TypeError(`comments[${i}]: expected an object`);
+        }
+        await env.STUDIO_SITES.put(key, JSON.stringify({ slug, comments: list, savedAt: Date.now() }));
+        return json({ ok: true, slug, count: list.length });
+      }
+      const raw = await env.STUDIO_SITES.get(key);
+      return json({ ok: true, slug, comments: raw ? (JSON.parse(raw).comments ?? []) : [] });
+    }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner to save" }, 401);

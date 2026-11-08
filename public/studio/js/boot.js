@@ -12,6 +12,7 @@
     b.addEventListener("click", () => {
       for (const x of document.querySelectorAll(".top .device button")) x.setAttribute("aria-pressed", "false");
       b.setAttribute("aria-pressed", "true");
+      S.$("#canvas-frame").style.maxWidth = ""; // the drag's inline width yields to the toggle
       S.$("#canvas-frame").className = "canvas-frame" + (b.dataset.w === "100%" ? "" : " " + (b.dataset.w === "768px" ? "tablet" : "mobile"));
       // ISSUE-40: the toggles switch the EDITING CONTEXT — design edits on
       // tablet/mobile land in the instance's bp overrides, not the desktop
@@ -38,6 +39,71 @@
       + `W ${Math.round(f.clientWidth)} px · H ${Math.round(f.clientHeight)} px`;
   }
   S.drawBpWh = drawBpWh;
+  // G9-editor: the View-live link — the published site at its own URL. It
+  // appears when the slug is legal (the save puts the model there).
+  const viewLive = S.$("#view-live");
+  const syncViewLive = () => {
+    const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+    const on = /^[a-z0-9]+(-[a-z0-9]+)*(~[a-z0-9]+(-[a-z0-9]+)*)?$/.test(slug);
+    viewLive.classList.toggle("hidden", !on);
+    if (on) { viewLive.href = "/site/" + slug; viewLive.textContent = "View live ↗"; }
+  };
+  S.$("#slug-input")?.addEventListener("input", syncViewLive);
+  syncViewLive();
+  // ISSUE-40/G6-interaction: the BREAKPOINT DRAG LADDER — the canvas edge is
+  // a live width control, Wix Studio's signature move. Dragging the edge
+  // resizes the canvas continuously; crossing a threshold switches the
+  // EDITING CONTEXT (the chip, the DESIGN group's tag, where edits land).
+  // The thresholds are the emitted @media widths — the context and the
+  // queries always agree.
+  const frameBoxEl = S.$("#canvas-frame");
+  const handle = document.createElement("div");
+  handle.className = "bp-drag-handle";
+  handle.title = "Drag to resize the canvas — the editing context follows the width";
+  const widthLabel = document.createElement("div");
+  widthLabel.className = "bp-drag-label";
+  widthLabel.hidden = true;
+  frameBoxEl.append(handle, widthLabel);
+  let drag = null;
+  // the context thresholds ARE the @media widths — the editing context and
+  // the emitted queries always agree
+  const ctxFor = (w) => (w <= 390 ? "mobile" : w <= 768 ? "tablet" : "desktop");
+  const setCtx = (name) => {
+    if (S.state.activeBp === name) return;
+    S.state.activeBp = name;
+    let chip = S.$("#bp-chip");
+    if (name !== "desktop") {
+      if (!chip) { chip = S.el("span", { id: "bp-chip", class: "bp-chip" }); S.$("#model-name")?.after(chip); }
+      chip.textContent = "editing " + name;
+    } else chip?.remove();
+    // the device buttons follow the live width — no stale pressed state
+    for (const b of document.querySelectorAll(".top .device button[data-w]")) {
+      b.setAttribute("aria-pressed", String(
+        (name === "tablet" && b.dataset.w === "768px") || (name === "mobile" && b.dataset.w === "390px") || (name === "desktop" && b.dataset.w === "100%")
+      ));
+    }
+    S.renderInspector();
+  };
+  handle.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    drag = { sx: e.clientX, w: frameBoxEl.clientWidth };
+    widthLabel.hidden = false;
+  });
+  handle.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const w = Math.max(342, Math.min(1160, drag.w + (e.clientX - drag.sx)));
+    frameBoxEl.style.maxWidth = w + "px";
+    const inner = w - 22; // the gutters
+    const name = ctxFor(inner);
+    setCtx(name);
+    widthLabel.textContent = inner + " px · " + name;
+  });
+  handle.addEventListener("pointerup", () => {
+    drag = null;
+    widthLabel.hidden = true;
+    drawBpWh();
+  });
   // the layout settles after boot — draw deferred, then on every real resize
   requestAnimationFrame(() => requestAnimationFrame(drawBpWh));
   setTimeout(drawBpWh, 400);
@@ -48,15 +114,17 @@
   S.$("#tab-add-btn").addEventListener("click", () => setTab("add"));
   S.$("#tab-layers-btn").addEventListener("click", () => setTab("layers"));
   S.$("#tab-media-btn").addEventListener("click", () => setTab("media"));
+  S.$("#tab-comments-btn").addEventListener("click", () => setTab("comments"));
   function setTab(t) {
-    for (const k of ["add", "layers", "media"]) {
+    for (const k of ["add", "layers", "media", "comments"]) {
       const btn = S.$("#tab-" + k + "-btn");
       if (btn) btn.setAttribute("aria-pressed", String(t === k));
       S.$("#tab-" + k)?.classList.toggle("hidden", t !== k);
     }
     if (t === "layers") S.renderLayers();
     if (t === "media") S.renderMediaLibrary?.();
-    if (t === "add") S.renderLibrary(); // the assets shelf reads fresh, like every other tab
+    if (t === "add") S.renderLibrary();
+    if (t === "comments") S.renderComments?.(); // the assets shelf reads fresh, like every other tab
   }
   S.$("#btn-save").addEventListener("click", S.saveSlug);
   // G4: the page switcher in the top bar — Wix Studio's `Home ⌄` grammar.

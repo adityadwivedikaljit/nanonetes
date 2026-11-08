@@ -132,6 +132,33 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   }
   if (req.method === "GET" && url.pathname === "/api/citizens") return json(citizenManifest());
   if (req.method === "GET" && url.pathname === "/api/templates") return json(templatesHandler());
+  // ---------- G8-v1: the comments — the author's threads per section ----------
+  if (req.method === "GET" && url.pathname.startsWith("/api/comments/")) {
+    const slug = decodeURIComponent(url.pathname.slice("/api/comments/".length));
+    if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+    let comments: unknown[] = [];
+    try { comments = (JSON.parse(Deno.readTextFileSync(join(ROOT, "aside", slug, "comments.json"))) ?? {}).comments ?? []; } catch { /* no file yet */ }
+    return json({ ok: true, slug, comments });
+  }
+  if (req.method === "POST" && url.pathname.startsWith("/api/comments/")) {
+    const slug = decodeURIComponent(url.pathname.slice("/api/comments/".length));
+    if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+    let body: { comments?: unknown };
+    try { body = await req.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+    const list = Array.isArray(body.comments) ? (body.comments as unknown[]).slice(0, 200) : null;
+    if (!list) return json({ ok: false, error: "comments: expected a list" }, 400);
+    for (const [i2, cm] of list.entries()) {
+      if (typeof cm !== "object" || cm === null) throw new TypeError(`comments[${i2}]: expected an object`);
+    }
+    try {
+      Deno.mkdirSync(join(ROOT, "aside", slug), { recursive: true });
+      Deno.writeTextFileSync(join(ROOT, "aside", slug, "comments.json"), JSON.stringify({ slug, comments: list, savedAt: Date.now() }));
+      realDeps.commit(`studio: ${slug} comments updated`);
+    } catch (e) {
+      return json({ ok: false, error: String(e).slice(0, 120) }, 500);
+    }
+    return json({ ok: true, slug, count: list.length });
+  }
   if (req.method === "POST" && url.pathname === "/api/save") {
     const { slug, model } = await req.json() as { slug: string; model: unknown };
     return json(saveSite(slug, model, realDeps));

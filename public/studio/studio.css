@@ -191,6 +191,21 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .page-switch-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 200; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-3); min-width: 160px; max-height: 260px; overflow: auto; }
 .page-switch-row { all: unset; cursor: pointer; display: block; width: 100%; box-sizing: border-box; padding: 7px 12px; font-size: 12.5px; color: var(--ink); }
 .page-switch-row:hover { background: var(--accent-soft); }
+.view-live { font-size: 11.5px; color: var(--accent); text-decoration: none; margin-left: 12px; white-space: nowrap; }
+.view-live.hidden { display: none; }
+/* G8-v1: the comments panel */
+.comments-list { display: grid; gap: 6px; margin-bottom: 8px; }
+.comment-row { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 8px 22px 8px 10px; background: var(--panel-2); }
+.comment-where { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.comment-text { font-size: 12px; color: var(--ink); white-space: pre-wrap; }
+.comment-add-row { display: grid; gap: 4px; }
+.comment-where-in, .comment-add-text { width: 100%; box-sizing: border-box; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 12px; }
+.comment-add-btn { all: unset; cursor: pointer; text-align: center; padding: 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--soft); font-size: 12px; }
+.comment-add-btn:hover { border-color: var(--accent); color: var(--ink); }
+/* ISSUE-40/G6-interaction: the breakpoint drag ladder */
+.bp-drag-handle { position: absolute; top: 22px; bottom: 0; right: -3px; width: 9px; cursor: ew-resize; z-index: 30; background: linear-gradient(90deg, transparent, var(--accent-soft)); border-radius: 0 4px 4px 0; }
+.bp-drag-handle:hover { background: var(--accent-soft); }
+.bp-drag-label { position: fixed; z-index: 400; top: 60px; right: 30px; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; padding: 3px 8px; pointer-events: none; }
 /* G5: the saved assets shelf */
 .assets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .asset-tile { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
