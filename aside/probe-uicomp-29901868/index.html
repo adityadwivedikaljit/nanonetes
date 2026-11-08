@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-domain="beauty" data-layout="single">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untitled</title>
+
+<meta name="theme-color" content="#faf6f1">
+<style>
+@layer nn-page {
+  :root {
+    color-scheme: light;
+    --paper:#faf6f1;--ink:#2b2420;--soft:#6f6259;--accent:#9c5a4c;--accent-soft:rgba(156,90,76,.14);--line:rgba(43,36,32,.16);--card:#fffdf9
+    --body: Georgia, "Iowan Old Style", serif;
+    --display: Georgia, "Iowan Old Style", serif;
+    --label: system-ui, "Segoe UI", sans-serif;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --paper:#191412;--ink:#ede4da;--soft:#a89a8e;--accent:#d29486;--accent-soft:rgba(210,148,134,.13);--line:rgba(237,228,218,.18);--card:#221b18
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; --paper:#191412;--ink:#ede4da;--soft:#a89a8e;--accent:#d29486;--accent-soft:rgba(210,148,134,.13);--line:rgba(237,228,218,.18);--card:#221b18 }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17.5px/1.72 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .nn-page { --nn-pad: 20px; max-width: 1160px; margin: 0 auto; padding: 0 var(--nn-pad); }
+  .nn-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .nn-slot { min-width: 0; position: relative; } /* ISSUE-38: the containing block for the absolutized */
+  @media (max-width: 768px) {
+    .nn-shell { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* the host chrome: the FULL premium dressing the family grammar assumes */
+  @layer nn-chrome {
+    body { font-family: var(--body, Georgia, serif); font-size: 17.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    header.site {
+      display: flex; align-items: baseline; gap: 14px; width: 100%;
+      padding: 18px 0 14px; border-bottom: 1px solid var(--line);
+    }
+    header.site .brand { text-decoration: none; font-family: var(--display, Georgia, serif); font-size: 1.05rem; }
+    header.site .brand strong { font-weight: 650; color: var(--ink); }
+    header.site .small.mono {
+      font-family: var(--label, system-ui, sans-serif); font-size: 11px;
+      color: var(--soft); letter-spacing: .1em;
+    }
+    header.site .site-nav { margin-inline-start: auto; display: flex; gap: 4px; }
+    header.site .site-nav a {
+      text-decoration: none; font-family: var(--label, system-ui, sans-serif);
+      font-size: .72rem; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--soft); padding: 6px 9px; transition: color .2s;
+    }
+    header.site .site-nav a:hover { color: var(--accent); }
+    section.hero {
+      display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(32px, 5.5vw, 64px);
+      align-items: center; padding: clamp(56px, 10vh, 104px) 0 clamp(44px, 7vh, 72px);
+      background:
+        radial-gradient(ellipse 80% 60% at 85% 10%, var(--accent-soft, rgba(0,0,0,.05)) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, var(--accent-soft, rgba(0,0,0,.04)) 0%, transparent 55%);
+    }
+    section.hero > :first-child { grid-column: 1; }
+    section.hero .kicker {
+      font-family: var(--label, system-ui, sans-serif); font-size: .72rem;
+      letter-spacing: .28em; text-transform: uppercase; color: var(--accent);
+      margin: 0 0 16px;
+    }
+    section.hero h1 {
+      font-family: var(--display, Georgia, serif); font-weight: 400;
+      font-size: clamp(2.3rem, 5.6vw, 3.5rem); line-height: 1.12;
+      letter-spacing: -.01em; margin: 0 0 14px; color: var(--ink);
+    }
+    section.hero .lede {
+      font-family: var(--display, Georgia, serif); font-style: italic;
+      font-size: clamp(1.12rem, 2vw, 1.35rem); margin: 0 0 10px; color: var(--ink);
+    }
+    section.hero .facts.mono {
+      font-family: var(--label, system-ui, sans-serif); font-size: .72rem;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0;
+    }
+    section.hero .hero-art { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    section.hero .hero-art svg { position: absolute; }
+    section.hero .hero-text { position: relative; z-index: 1; }
+    section.hero { position: relative; overflow: hidden; }
+    section.hero .actions { display: flex; gap: 12px; margin-top: 22px; }
+    section.hero .actions a {
+      display: inline-block; padding: 12px 28px; border-radius: 100px;
+      background: var(--accent); color: var(--paper); border: 1px solid var(--accent);
+      font-family: var(--label, system-ui, sans-serif); font-size: .85rem;
+      text-decoration: none; transition: transform .25s, box-shadow .25s;
+    }
+    section.hero .actions a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px var(--accent);
+    }
+    @media (max-width: 480px) { section.hero { grid-template-columns: 1fr; } }
+  }
+  @media (max-width:480px){.nn-page{--nn-pad:18px}}
+@media (max-width:768px){.nn-page{--nn-pad:16px}}
+@media (max-width:1024px){.nn-page{--nn-pad:14px}}
+@media (max-width:1280px){.nn-page{--nn-pad:12px}}
+@media (max-width:1536px){.nn-page{--nn-pad:10px}}
+  
+}
+</style>
+</head>
+<body>
+<div class="nn-page">
+
+<!--nn-slot:main-->
+<main class="nn-slot" data-slot="main">
+<!--nn-section:ui-input:field:id="ui-input-1"-->
+<style>
+@layer nn-ui-input {
+  .nn-ui-input {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-ui-input {
+& .ui-label { display: block; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); margin-bottom: 8px; }
+  & .ui-field { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; }
+  & .ui-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, currentColor) 18%, transparent); }
+  & .ui-help { font-size: .8rem; color: var(--soft, rgba(0,0,0,.5)); margin-top: 6px; }
+  & .ui-row { display: flex; align-items: center; gap: 10px; }
+  & .ui-row .ui-label { margin: 0; text-transform: none; font-size: .95rem; letter-spacing: 0; }
+}
+</style>
+<section class="nn-ui-input" data-component="ui-input">
+  <div class="nn-ui-input">
+    <label class="ui-label">Your name</label>
+    <input class="ui-field" type="text" placeholder="Type here…" required>
+    <div class="ui-help">We reply personally.</div>
+  </div>
+</section>
+<!--/nn-section-->
+<!--nn-section:ui-dropdown:select:id="ui-dropdown-1"-->
+<style>
+@layer nn-ui-dropdown {
+  .nn-ui-dropdown {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-ui-dropdown {
+& .ui-label { display: block; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); margin-bottom: 8px; }
+  & .ui-field { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; }
+  & .ui-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, currentColor) 18%, transparent); }
+  & .ui-help { font-size: .8rem; color: var(--soft, rgba(0,0,0,.5)); margin-top: 6px; }
+  & .ui-row { display: flex; align-items: center; gap: 10px; }
+  & .ui-row .ui-label { margin: 0; text-transform: none; font-size: .95rem; letter-spacing: 0; }
+}
+</style>
+<section class="nn-ui-dropdown" data-component="ui-dropdown">
+  <div class="nn-ui-dropdown">
+    <label class="ui-label">Service</label>
+    <select class="ui-field">
+      <option disabled selected>Choose one…</option>
+      <option>Bridal</option>
+      <option>Party</option>
+      <option>Shoot</option>
+    </select>
+    
+  </div>
+</section>
+<!--/nn-section-->
+<!--nn-section:ui-slider:range:id="ui-slider-1"-->
+<style>
+@layer nn-ui-slider {
+  .nn-ui-slider {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-ui-slider {
+& .ui-label { display: block; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); margin-bottom: 8px; }
+  & .ui-field { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; }
+  & .ui-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, currentColor) 18%, transparent); }
+  & .ui-help { font-size: .8rem; color: var(--soft, rgba(0,0,0,.5)); margin-top: 6px; }
+  & .ui-row { display: flex; align-items: center; gap: 10px; }
+  & .ui-row .ui-label { margin: 0; text-transform: none; font-size: .95rem; letter-spacing: 0; }
+}
+</style>
+<section class="nn-ui-slider" data-component="ui-slider">
+  <div class="nn-ui-slider">
+    <label class="ui-label">Budget</label>
+    <input class="ui-field" type="range" min="0" max="500" value="120">
+    
+  </div>
+</section>
+<!--/nn-section-->
+<!--nn-section:ui-toggle:switch:id="ui-toggle-1"-->
+<style>
+@layer nn-ui-toggle {
+  .nn-ui-toggle {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-ui-toggle {
+& .ui-label { display: block; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); margin-bottom: 8px; }
+  & .ui-field { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; }
+  & .ui-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, currentColor) 18%, transparent); }
+  & .ui-help { font-size: .8rem; color: var(--soft, rgba(0,0,0,.5)); margin-top: 6px; }
+  & .ui-row { display: flex; align-items: center; gap: 10px; }
+  & .ui-row .ui-label { margin: 0; text-transform: none; font-size: .95rem; letter-spacing: 0; }& .ui-switch { appearance: none; width: 44px; height: 24px; border-radius: 999px; background: var(--line, rgba(0,0,0,.2)); position: relative; cursor: pointer; transition: background .2s; }
+  & .ui-switch:checked { background: var(--accent, currentColor); }
+  & .ui-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
+  & .ui-switch:checked::after { left: 23px; }
+
+}
+</style>
+<section class="nn-ui-toggle" data-component="ui-toggle">
+  <div class="nn-ui-toggle">
+    <div class="ui-row">
+      <input class="ui-switch" type="checkbox" checked>
+      <label class="ui-label">Email me updates</label>
+    </div>
+  </div>
+</section>
+<!--/nn-section-->
+<!--nn-section:ui-check:check:id="ui-check-1"-->
+<style>
+@layer nn-ui-check {
+  .nn-ui-check {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-ui-check {
+& .ui-label { display: block; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); margin-bottom: 8px; }
+  & .ui-field { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; }
+  & .ui-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, currentColor) 18%, transparent); }
+  & .ui-help { font-size: .8rem; color: var(--soft, rgba(0,0,0,.5)); margin-top: 6px; }
+  & .ui-row { display: flex; align-items: center; gap: 10px; }
+  & .ui-row .ui-label { margin: 0; text-transform: none; font-size: .95rem; letter-spacing: 0; }
+}
+</style>
+<section class="nn-ui-check" data-component="ui-check">
+  <div class="nn-ui-check">
+    <div class="ui-row">
+      <input class="ui-field" type="checkbox" checked>
+      <label class="ui-label">I agree to the terms</label>
+    </div>
+  </div>
+</section>
+<!--/nn-section-->
+<!--nn-section:ui-rating:stars:id="ui-rating-1"-->
+<style>
+@layer nn-ui-rating {
+  .nn-ui-rating {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: 480px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-ui-rating {
+& .ui-label { display: block; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.55)); margin-bottom: 8px; }
+  & .ui-field { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; }
+  & .ui-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, currentColor) 18%, transparent); }
+  & .ui-help { font-size: .8rem; color: var(--soft, rgba(0,0,0,.5)); margin-top: 6px; }
+  & .ui-row { display: flex; align-items: center; gap: 10px; }
+  & .ui-row .ui-label { margin: 0; text-transform: none; font-size: .95rem; letter-spacing: 0; }& .ui-stars { font-size: 22px; letter-spacing: 4px; color: var(--line, rgba(0,0,0,.2)); }
+  & .ui-star.filled { color: var(--accent, currentColor); }
+
+}
+</style>
+<section class="nn-ui-rating" data-component="ui-rating">
+  <div class="nn-ui-rating">
+    <label class="ui-label">Rate the work</label>
+    <div class="ui-stars"><span class="ui-star filled">★</span><span class="ui-star filled">★</span><span class="ui-star filled">★</span><span class="ui-star">★</span><span class="ui-star">★</span></div>
+  </div>
+</section>
+<!--/nn-section-->
+</main>
+<!--/nn-slot:main-->
+
+</div>
+
+</body>
+</html>
