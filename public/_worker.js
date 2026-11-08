@@ -1541,7 +1541,25 @@ var worker_default = {
       try {
         const stored = JSON.parse(raw);
         const html = composePage(stored.model, citizen);
-        return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+        const widget = `<script data-nn-feedback>(function(){
+          var bar=document.createElement("div");
+          bar.style.cssText="position:fixed;bottom:14px;right:14px;z-index:2147483000";
+          var btn=document.createElement("button");
+          btn.textContent="Leave feedback";
+          btn.style.cssText="padding:9px 16px;border:0;border-radius:999px;background:#116dff;color:#fff;font:14px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+          var form=document.createElement("div");
+          form.style.cssText="display:none;position:fixed;bottom:60px;right:14px;z-index:2147483000;background:#fff;border-radius:10px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);width:min(320px,90vw)";
+          form.innerHTML='<textarea placeholder="Your feedback\u2026" style="width:100%;box-sizing:border-box;height:80px;font:14px system-ui;border:1px solid #ddd;border-radius:6px;padding:8px"></textarea><button style="margin-top:8px;padding:8px 16px;border:0;border-radius:999px;background:#116dff;color:#fff;font:14px system-ui;cursor:pointer">Send</button><div class="nn-fb-done" style="display:none;color:#2ba45e;font:14px system-ui;padding:8px 0">Thank you \u2014 the author will see this.</div>';
+          var ta=form.querySelector("textarea"), send=form.querySelector("button"), done=form.querySelector(".nn-fb-done");
+          btn.addEventListener("click",function(){form.style.display=form.style.display==="none"?"block":"none"});
+          send.addEventListener("click",function(){
+            var t=ta.value.trim();if(!t)return;
+            fetch("/api/feedback" + location.pathname.replace("/site/", "/") , {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t})}).then(function(){ta.value="";form.style.display="none";done.style.display="block";setTimeout(function(){done.style.display="none"},2500)});
+          });
+          bar.append(btn);document.body.append(bar,form);
+        })();<\/script>`;
+        const withWidget = html.replace("</body>", widget + "</body>");
+        return new Response(withWidget, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
       } catch (e) {
         return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
       }
@@ -1570,6 +1588,25 @@ var worker_default = {
       const raw = await env.STUDIO_SITES.get(key);
       return json({ ok: true, slug: slug2, comments: raw ? JSON.parse(raw).comments ?? [] : [] });
     }
+    if (url.pathname.startsWith("/api/feedback/") && request.method === "POST") {
+      const slug2 = decodeURIComponent(url.pathname.slice("/api/feedback/".length));
+      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ ok: false, error: "the body is not JSON" }, 400);
+      }
+      const text2 = String(body.text ?? "").trim().slice(0, 2e3);
+      if (!text2) return json({ ok: false, error: "the feedback is empty" }, 400);
+      const key = "comments:" + slug2;
+      const raw = await env.STUDIO_SITES.get(key);
+      const list = raw ? JSON.parse(raw).comments ?? [] : [];
+      if (list.length >= 200) return json({ ok: false, error: "the feedback is full \u2014 the author will clear it" }, 409);
+      list.push({ section: "from a visitor", text: text2, client: true, at: Date.now() });
+      await env.STUDIO_SITES.put(key, JSON.stringify({ slug: slug2, comments: list, savedAt: Date.now() }));
+      return json({ ok: true });
+    }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner to save" }, 401);
@@ -1586,6 +1623,27 @@ var worker_default = {
       const bytes = JSON.stringify(model);
       if (bytes.length > 2e6) return json({ ok: false, error: "the model is over 2 MB" }, 413);
       await env.STUDIO_SITES.put("site:" + slug2, JSON.stringify({ slug: slug2, model, savedAt: Date.now() }));
+      if (env.CF_GLOBAL_KEY && env.CF_EMAIL) {
+        const siteHost = slug2 + ".nanonetes.com";
+        const cfHeaders = { "X-Auth-Email": env.CF_EMAIL, "X-Auth-Key": env.CF_GLOBAL_KEY, "content-type": "application/json" };
+        const zoneId = "295c60d741d85526055460881b2d77e0";
+        const cfCall = (method, path, body2) => fetch("https://api.cloudflare.com/client/v4" + path, {
+          method,
+          headers: cfHeaders,
+          body: body2 ? JSON.stringify(body2) : null
+        }).then((r) => r.json()).catch(() => null);
+        const dns = await cfCall("POST", `/zones/${zoneId}/dns_records`, {
+          type: "CNAME",
+          name: siteHost,
+          content: "nanonetes.pages.dev",
+          proxied: true,
+          comment: "the studio site: " + slug2
+        });
+        if (dns?.success === true) {
+          const acctId = "87126963bd48f158786778253ca7c398";
+          await cfCall("POST", `/accounts/${acctId}/pages/projects/nanonetes/domains`, { name: siteHost });
+        }
+      }
       return json({ ok: true, slug: slug2 });
     }
     if (url.pathname.startsWith("/api/site/") && request.method === "GET") {

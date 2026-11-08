@@ -202,6 +202,7 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .comment-where-in, .comment-add-text { width: 100%; box-sizing: border-box; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 12px; }
 .comment-add-btn { all: unset; cursor: pointer; text-align: center; padding: 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--soft); font-size: 12px; }
 .comment-add-btn:hover { border-color: var(--accent); color: var(--ink); }
+.comment-row.from-client { border-left: 3px solid var(--accent); }
 /* ISSUE-40/G6-interaction: the breakpoint drag ladder */
 .bp-drag-handle { position: absolute; top: 22px; bottom: 0; right: -3px; width: 9px; cursor: ew-resize; z-index: 30; background: linear-gradient(90deg, transparent, var(--accent-soft)); border-radius: 0 4px 4px 0; }
 .bp-drag-handle:hover { background: var(--accent-soft); }

@@ -42,9 +42,9 @@
     const box = S.el("div", { class: "comments-list" });
     if (!list.length) box.append(S.el("div", { class: "kiln-empty" }, "No threads yet — add the first below."));
     for (const [i, cm] of list.entries()) {
-      const row = S.el("div", { class: "comment-row" });
+      const row = S.el("div", { class: "comment-row" + (cm.client ? " from-client" : "") });
       row.append(
-        S.el("div", { class: "comment-where" }, cm.section || "the page"),
+        S.el("div", { class: "comment-where" }, (cm.client ? "from a visitor · " : "") + (cm.section || "the page")),
         S.el("div", { class: "comment-text" }, cm.text),
       );
       const del = S.el("span", { class: "page-del", title: "Remove this comment" }, "\u00d7");

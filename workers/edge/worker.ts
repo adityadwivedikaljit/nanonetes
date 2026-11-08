@@ -117,7 +117,27 @@ export default {
       try {
         const stored = JSON.parse(raw);
         const html = composePage(stored.model, citizen);
-        return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+        // G8: the client feedback widget rides the PUBLISHED page only (never
+        // the studio preview) — the visitors post, the author reads in the panel
+        const widget = `<script data-nn-feedback>(function(){
+          var bar=document.createElement("div");
+          bar.style.cssText="position:fixed;bottom:14px;right:14px;z-index:2147483000";
+          var btn=document.createElement("button");
+          btn.textContent="Leave feedback";
+          btn.style.cssText="padding:9px 16px;border:0;border-radius:999px;background:#116dff;color:#fff;font:14px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+          var form=document.createElement("div");
+          form.style.cssText="display:none;position:fixed;bottom:60px;right:14px;z-index:2147483000;background:#fff;border-radius:10px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);width:min(320px,90vw)";
+          form.innerHTML='<textarea placeholder="Your feedback…" style="width:100%;box-sizing:border-box;height:80px;font:14px system-ui;border:1px solid #ddd;border-radius:6px;padding:8px"></textarea><button style="margin-top:8px;padding:8px 16px;border:0;border-radius:999px;background:#116dff;color:#fff;font:14px system-ui;cursor:pointer">Send</button><div class="nn-fb-done" style="display:none;color:#2ba45e;font:14px system-ui;padding:8px 0">Thank you — the author will see this.</div>';
+          var ta=form.querySelector("textarea"), send=form.querySelector("button"), done=form.querySelector(".nn-fb-done");
+          btn.addEventListener("click",function(){form.style.display=form.style.display==="none"?"block":"none"});
+          send.addEventListener("click",function(){
+            var t=ta.value.trim();if(!t)return;
+            fetch("/api/feedback" + location.pathname.replace("/site/", "/") , {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t})}).then(function(){ta.value="";form.style.display="none";done.style.display="block";setTimeout(function(){done.style.display="none"},2500)});
+          });
+          bar.append(btn);document.body.append(bar,form);
+        })();</script>`;
+        const withWidget = html.replace("</body>", widget + "</body>");
+        return new Response(withWidget, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
       } catch (e) {
         return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
       }
@@ -143,6 +163,24 @@ export default {
       }
       const raw = await env.STUDIO_SITES.get(key);
       return json({ ok: true, slug, comments: raw ? (JSON.parse(raw).comments ?? []) : [] });
+    }
+    // G8: the CLIENT feedback — open (the visitors aren't logged in), the
+    // caps keep the spam bounded, the feedback rides the same comments store
+    // flagged "client: true" so the panel shows whose words they are
+    if (url.pathname.startsWith("/api/feedback/") && request.method === "POST") {
+      const slug = decodeURIComponent(url.pathname.slice("/api/feedback/".length));
+      if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+      let body;
+      try { body = await request.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+      const text = String(body.text ?? "").trim().slice(0, 2000);
+      if (!text) return json({ ok: false, error: "the feedback is empty" }, 400);
+      const key = "comments:" + slug;
+      const raw = await env.STUDIO_SITES.get(key);
+      const list = raw ? ((JSON.parse(raw).comments ?? []) as unknown[]) : [];
+      if (list.length >= 200) return json({ ok: false, error: "the feedback is full — the author will clear it" }, 409);
+      list.push({ section: "from a visitor", text, client: true, at: Date.now() });
+      await env.STUDIO_SITES.put(key, JSON.stringify({ slug, comments: list, savedAt: Date.now() }));
+      return json({ ok: true });
     }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
