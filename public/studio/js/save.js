@@ -107,10 +107,34 @@
         S.flash("saved · edge (the laws judge on the full deployment)");
       }
       markSaved(); // PKG-031: the real save is the re-baseline — dirty clears here and only here
+      S.updateDomainStrip?.(slug); // G9: the site's live URL, only after a real save
     } else {
       S.flash("save refused: " + (r.error ?? ""));
     }
   };
+
+  // G9 author-facing half: the domain strip — the site's live subdomain,
+  // inline above the canvas, shown ONLY when the site actually saved (a
+  // retyped slug hides it until the next save — an unsaved URL is a lie)
+  S.updateDomainStrip = (slugArg) => {
+    const strip = S.$("#domain-strip");
+    if (!strip) return;
+    const slug = String(slugArg ?? S.$("#slug-input")?.value ?? "").trim();
+    const site = slug.split("~")[0] || "";
+    if (!site) { strip.classList.add("hidden"); return; }
+    const url = "https://" + site + ".nanonetes.com";
+    const a = S.$("#ds-url");
+    a.textContent = url;
+    a.href = url;
+    strip.classList.remove("hidden");
+  };
+  S.$("#slug-input")?.addEventListener("input", () => S.updateDomainStrip(""));
+  S.$("#ds-copy")?.addEventListener("click", async () => {
+    const url = S.$("#ds-url")?.textContent ?? "";
+    if (!url) return;
+    try { await navigator.clipboard.writeText(url); S.flash("link copied — " + url); }
+    catch { S.flash(url); } // private mode: the URL itself is the message
+  });
 
   S.loadSlug = async (slug) => {
     const lr = await fetch("/api/site/" + encodeURIComponent(slug));
@@ -121,6 +145,7 @@
     state.model = r.model;
     S.seedWorking();
     S.$("#model-name").textContent = state.model.title || slug;
+    S.updateDomainStrip?.(slug); // G9: a loaded site lives at its subdomain
     await S.runCompose();
     S.renderLayers();
     sb.textContent = "loaded " + slug;
