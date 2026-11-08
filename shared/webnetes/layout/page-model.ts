@@ -278,7 +278,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         const resolved: Record<string, unknown> = { ...s.props };
         for (const [prop, collName] of Object.entries(s.bind)) {
           const coll = collections.find((x) => x.name === collName);
-          if (coll && Array.isArray(resolved[prop])) {
+          if (coll) {
             resolved[prop] = coll.records.map((r) => {
               const out: Record<string, string> = {};
               for (const [k, v] of Object.entries(r)) out[k] = String(v ?? "");
