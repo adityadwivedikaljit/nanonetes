@@ -61,6 +61,13 @@ export const feed: CitizenDef = {
     const qs = (d.quotes ?? []).map((q) =>
       `      <figure class="reel-quote">\n        <blockquote><p>${esc(q.text)}</p></blockquote>\n        <figcaption>&#9825; ${grp(q.likes)} &middot; ${esc(q.when)}</figcaption>\n      </figure>`).join("\n");
 
+    // NO-EMPTY-BAND law: a reel container with no reels is a titled hole a
+    // visitor sees — "From the feed" over an empty grid. When there are no
+    // reels, the container (and the carousel's arrows/script that would point
+    // at nothing) is never emitted; the quotes, if any, still stand. This is
+    // byte-stable: a re-render of the extracted model (reels: []) omits it too.
+    const reelsBlock = vids ? `  <div class="reel-grid">\n${vids}\n  </div>\n` : "";
+
     // the layout body: one shared column variable (--nn-feed-cols) consumed
     // by the layout's own rule — the single extraction point for the count
     let layoutCss = "";
@@ -75,7 +82,7 @@ export const feed: CitizenDef = {
     @media (max-width: ${MEDIA_TIERS.xs}px) { & { gap: 12px; } }
   }
   & .reel { margin: 0; }`;
-      body = `  <h2 class="band-title">${esc(d.heading)}</h2>\n  <div class="reel-grid">\n${vids}\n  </div>\n${qs}`;
+      body = `  <h2 class="band-title">${esc(d.heading)}</h2>\n${reelsBlock}${qs}`;
     } else if (layout === "masonry") {
       layoutCss = `  & .reel-grid {
     --nn-feed-cols: ${cols};
@@ -84,7 +91,7 @@ export const feed: CitizenDef = {
     @container (max-width: 559px) { & { column-count: 1; } }
   }
   & .reel { margin: 0 0 18px; break-inside: avoid; }`;
-      body = `  <h2 class="band-title">${esc(d.heading)}</h2>\n  <div class="reel-grid">\n${vids}\n  </div>\n${qs}`;
+      body = `  <h2 class="band-title">${esc(d.heading)}</h2>\n${reelsBlock}${qs}`;
     } else {
       // the arrow dressing is toggle-scoped: no arrows control, no arrow rules
       // — "car-arrow" appears in the bytes iff the toggle is on (the extract
@@ -114,13 +121,13 @@ export const feed: CitizenDef = {
   }
   & .car-strip .reel { flex: 0 0 calc((100% - (var(--nn-feed-cols) - 1) * 18px) / var(--nn-feed-cols)); scroll-snap-align: start; margin: 0; }
 ${arrowCss}  & .reel { margin: 0; }`;
-      const arrowHtml = arrows
+      const arrowHtml = arrows && vids
         ? `  <button class="car-arrow car-prev" type="button" aria-label="Previous reels">‹</button>\n  <button class="car-arrow car-next" type="button" aria-label="Next reels">›</button>\n`
         : "";
       // the enhancement script rides INSIDE the section and finds its own band
       // by closest() — no ids, so two galleries never fight over one control
       let script = "";
-      if (arrows || play) {
+      if (vids && (arrows || play)) {
         const parts = [];
         if (arrows) {
           parts.push(
@@ -134,7 +141,10 @@ ${arrowCss}  & .reel { margin: 0; }`;
         }
         script = `  <script>(function(){var f=document.currentScript.closest(".nn-feed");var s=f?f.querySelector(".car-strip"):null;if(!s)return;${parts.join("")}})();</script>\n`;
       }
-      body = `  <h2 class="band-title">${esc(d.heading)}</h2>\n  <div class="car${play ? " car-play" : ""}">\n  <div class="car-strip">\n${vids}\n  </div>\n${arrowHtml}</div>\n${qs}`;
+      const carBlock = vids
+        ? `  <div class="car${play ? " car-play" : ""}">\n  <div class="car-strip">\n${vids}\n  </div>\n${arrowHtml}</div>\n`
+        : "";
+      body = `  <h2 class="band-title">${esc(d.heading)}</h2>\n${carBlock}${qs}`;
       return spine("feed", `.nn-feed {\n${layoutCss}\n${VIDEO_CSS}\n${QUOTE_CSS}\n}`)
         + `\n${body}\n${script}${foot("feed")}`;
     }

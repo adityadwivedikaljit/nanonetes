@@ -329,16 +329,36 @@ Deno.test("catalog[feed]: the playback toggles are carousel-only enums, dormant 
 
 Deno.test("catalog[feed]: the carousel honors the toggles — arrows ride the strip, autoplay is wired", () => {
   const c = citizen("feed")!;
-  const html = c.render({ ...c.defaults(), autoplay: "on", arrows: "on" }, "carousel");
+  const reels = ["instagram/x/reels/A.mp4", "instagram/x/reels/B.mp4"];
+  const html = c.render({ ...c.defaults(), reels, autoplay: "on", arrows: "on" }, "carousel");
   assertMatch(html, /class="car car-play"/, "the autoplay marker rides the strip's wrapper");
   assertMatch(html, /car-arrow car-prev/, "the prev arrow is a real button");
   assertMatch(html, /car-arrow car-next/, "the next arrow is a real button");
   assertMatch(html, /<script>/, "the enhancement script rides the bytes — the strip still works without it");
   // toggles off: no arrows, no autoplay marker, no script
-  const off = c.render(c.defaults(), "carousel");
+  const off = c.render({ ...c.defaults(), reels }, "carousel");
   assert(!off.includes("car-arrow"), "no arrows when the toggle is off");
   assert(!off.includes("car-play"), "no autoplay marker when the toggle is off");
   assert(!off.includes("<script>"), "no script when nothing needs it");
+  // NO-EMPTY-BAND law: no reels → no carousel container, no arrows, no script
+  const bare = c.render({ ...c.defaults(), autoplay: "on", arrows: "on" }, "carousel");
+  assert(!bare.includes('<div class="car-strip">'), "no empty carousel strip when there are no reels");
+  assert(!bare.includes('class="car-arrow'), "no arrow buttons pointing at nothing");
+  assert(!bare.includes("<script>"), "no script for a strip that does not exist");
+});
+
+Deno.test("catalog[feed]: NO-EMPTY-BAND — a feed with no reels emits no reel container in any layout", () => {
+  const c = citizen("feed")!;
+  for (const layout of ["grid", "masonry", "carousel"] as const) {
+    const html = c.render(c.defaults(), layout);
+    assert(!html.includes('<div class="reel-grid">'), `${layout}: no empty reel-grid`);
+    assert(!html.includes('<div class="car-strip">'), `${layout}: no empty car-strip`);
+    // the heading and the quote still stand — the band is not gutted, just not hollow
+    assertMatch(html, /<h2 class="band-title">/, `${layout}: the heading survives`);
+    assertMatch(html, /reel-quote/, `${layout}: the quote survives`);
+    const back = c.extract(html);
+    assertEquals(back.reels, [], `${layout}: extract reads zero reels back`);
+  }
 });
 
 Deno.test("catalog[feed]: the carousel round trip is byte-identical with the toggles on", () => {
