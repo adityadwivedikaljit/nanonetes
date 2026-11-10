@@ -1,6 +1,9 @@
 {
- "generated": "gen-brain-volume.py \u2014 the voxel brain of record (CEO 2026-11-03)",
+ "generated": "gen-brain-volume.py \u2014 the voxel brain of record (rewritten 2026-11-10)",
  "source": "corpus/fsaverage/fsaverage/mri/aparc.a2009s+aseg.mgz",
+ "lutSource": "FreeSurferColorLUT.txt (MNE mirror), reproduced verbatim in scripts/gen-brain-volume.py",
+ "joinSource": "public/assets/brain/context/region_label_map.json resolved through solids/*.solid.json labels",
+ "regionsFrame": "voxel index; index (x,y,z) -> RAS mm (x-127, y-128, z-127)",
  "dims": [
   256,
   256,
@@ -11,7 +14,7 @@
   1.0,
   1.0
  ],
- "labels": 191,
+ "labels": 202,
  "bboxVox": [
   [
    59,
@@ -26,1725 +29,5381 @@
    205
   ]
  ],
+ "meshRegions": [
+  {
+   "rid": "rn-l",
+   "node": "RedNucleus_L",
+   "src": 90001,
+   "name": "Red nucleus",
+   "voxels": 130,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 432,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": true,
+   "centroid_vox": [
+    120.7,
+    110.8,
+    115.8
+   ],
+   "centroid_ras_mm": [
+    -6.3,
+    -17.2,
+    -11.2
+   ],
+   "status": "voxelized",
+   "painted_voxels": 146
+  },
+  {
+   "rid": "rn-r",
+   "node": "RedNucleus_R",
+   "src": 90002,
+   "name": "Red nucleus",
+   "voxels": 137,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 432,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": true,
+   "centroid_vox": [
+    134.7,
+    110.8,
+    115.8
+   ],
+   "centroid_ras_mm": [
+    7.7,
+    -17.2,
+    -11.2
+   ],
+   "status": "voxelized",
+   "painted_voxels": 146
+  },
+  {
+   "rid": "sn-l",
+   "node": "SubstantiaNigra_L",
+   "src": 90003,
+   "name": "Substantia nigra",
+   "voxels": 119,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 480,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": true,
+   "centroid_vox": [
+    120.2,
+    109.7,
+    112.3
+   ],
+   "centroid_ras_mm": [
+    -6.8,
+    -18.3,
+    -14.7
+   ],
+   "status": "voxelized",
+   "painted_voxels": 136
+  },
+  {
+   "rid": "sn-r",
+   "node": "SubstantiaNigra_R",
+   "src": 90004,
+   "name": "Substantia nigra",
+   "voxels": 136,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 480,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": true,
+   "centroid_vox": [
+    135.2,
+    109.8,
+    112.2
+   ],
+   "centroid_ras_mm": [
+    8.2,
+    -18.2,
+    -14.8
+   ],
+   "status": "voxelized",
+   "painted_voxels": 136
+  },
+  {
+   "rid": "dt-l",
+   "node": "Dentate_L",
+   "src": 90005,
+   "name": "Dentate nucleus",
+   "voxels": 239,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 78,
+   "method": "shell+close+fill (mesh is not watertight)",
+   "sideClipped": true,
+   "centroid_vox": [
+    111.3,
+    73.7,
+    83.8
+   ],
+   "centroid_ras_mm": [
+    -15.7,
+    -54.3,
+    -43.2
+   ],
+   "status": "voxelized",
+   "painted_voxels": 239
+  },
+  {
+   "rid": "dt-r",
+   "node": "Dentate_R",
+   "src": 90006,
+   "name": "Dentate nucleus",
+   "voxels": 235,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 78,
+   "method": "shell+close+fill (mesh is not watertight)",
+   "sideClipped": true,
+   "centroid_vox": [
+    145.4,
+    71.8,
+    83.8
+   ],
+   "centroid_ras_mm": [
+    18.4,
+    -56.2,
+    -43.2
+   ],
+   "status": "voxelized",
+   "painted_voxels": 235
+  },
+  {
+   "rid": "fx-m",
+   "node": "Fornix",
+   "src": 90007,
+   "name": "Fornix",
+   "voxels": 1911,
+   "mesh_volume_mm3": 1994.8,
+   "mesh_watertight": true,
+   "mesh_tris": 480,
+   "method": "ray-parity (watertight)",
+   "sideClipped": false,
+   "centroid_vox": [
+    127.7,
+    113.2,
+    128.2
+   ],
+   "centroid_ras_mm": [
+    0.7,
+    -14.8,
+    1.2
+   ],
+   "status": "voxelized",
+   "painted_voxels": 1925
+  },
+  {
+   "rid": "mb-l",
+   "node": "MammillaryBodies",
+   "src": 90008,
+   "name": "Mammillary body",
+   "voxels": 100,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 768,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": true,
+   "centroid_vox": [
+    122.2,
+    114.8,
+    112.9
+   ],
+   "centroid_ras_mm": [
+    -4.8,
+    -13.2,
+    -14.1
+   ],
+   "status": "voxelized",
+   "painted_voxels": 100
+  },
+  {
+   "rid": "ob-l",
+   "node": "OlfactorySystem",
+   "src": 90009,
+   "name": "Olfactory bulb & tract",
+   "voxels": 262,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 984,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": true,
+   "centroid_vox": [
+    119.1,
+    163.0,
+    99.3
+   ],
+   "centroid_ras_mm": [
+    -7.9,
+    35.0,
+    -27.7
+   ],
+   "status": "voxelized",
+   "painted_voxels": 262
+  },
+  {
+   "rid": "pit-m",
+   "node": "Pituitary",
+   "src": 90010,
+   "name": "Pituitary gland & infundibulum",
+   "voxels": 298,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 600,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": false,
+   "centroid_vox": [
+    127.8,
+    125.1,
+    99.8
+   ],
+   "centroid_ras_mm": [
+    0.8,
+    -2.9,
+    -27.2
+   ],
+   "status": "voxelized",
+   "painted_voxels": 298
+  },
+  {
+   "rid": "ep-m",
+   "node": "Pineal",
+   "src": 90011,
+   "name": "Pineal gland",
+   "voxels": 89,
+   "mesh_volume_mm3": null,
+   "mesh_watertight": false,
+   "mesh_tris": 384,
+   "method": "ray-parity (open mesh)",
+   "sideClipped": false,
+   "centroid_vox": [
+    127.7,
+    103.8,
+    130.9
+   ],
+   "centroid_ras_mm": [
+    0.7,
+    -24.2,
+    3.9
+   ],
+   "status": "voxelized",
+   "painted_voxels": 89
+  }
+ ],
  "lut": [
   {
    "id": 1,
    "src": 2,
    "name": "Left-Cerebral-White-Matter",
-   "color": "#E8E2D8",
    "group": "white",
+   "color": "#E8E2D8",
    "regionId": null,
-   "voxels": 275064
+   "voxels": 274943
   },
   {
    "id": 2,
-   "src": 41,
-   "name": "Right-Cerebral-White-Matter",
-   "color": "#8FDADA",
-   "group": "white",
-   "regionId": null,
-   "voxels": 273957
+   "src": 4,
+   "name": "Left-Lateral-Ventricle",
+   "group": "ventricle",
+   "color": "#8FAFDA",
+   "regionId": "lv-l",
+   "voxels": 21317
   },
   {
    "id": 3,
-   "src": 47,
-   "name": "Right-Cerebellum-Cortex",
-   "color": "#8FDADA",
-   "group": "cerebellum",
-   "regionId": null,
-   "voxels": 64662
-  },
-  {
-   "id": 4,
-   "src": 8,
-   "name": "Left-Cerebellum-Cortex",
-   "color": "#8FDADA",
-   "group": "cerebellum",
-   "regionId": "ch-l",
-   "voxels": 64385
-  },
-  {
-   "id": 5,
-   "src": 16,
-   "name": "Brain-Stem",
-   "color": "#DA9F8F",
-   "group": "brainstem",
-   "regionId": null,
-   "voxels": 26629
-  },
-  {
-   "id": 6,
-   "src": 4,
-   "name": "Left-Lateral-Ventricle",
-   "color": "#8FAFDA",
-   "group": "ventricle",
-   "regionId": "lv-l",
-   "voxels": 21472
-  },
-  {
-   "id": 7,
-   "src": 43,
-   "name": "Right-Lateral-Ventricle",
-   "color": "#8FAFDA",
-   "group": "ventricle",
-   "regionId": null,
-   "voxels": 19705
-  },
-  {
-   "id": 8,
-   "src": 11116,
-   "name": "Structure 11116",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 14034
-  },
-  {
-   "id": 9,
-   "src": 7,
-   "name": "Left-Cerebellum-White-Matter",
-   "color": "#8FDADA",
-   "group": "white",
-   "regionId": null,
-   "voxels": 13233
-  },
-  {
-   "id": 10,
-   "src": 46,
-   "name": "Right-Cerebellum-White-Matter",
-   "color": "#B8B8B0",
-   "group": "white",
-   "regionId": null,
-   "voxels": 13189
-  },
-  {
-   "id": 11,
-   "src": 12116,
-   "name": "Structure 12116",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 12722
-  },
-  {
-   "id": 12,
-   "src": 10,
-   "name": "Left-Thalamus-Proper",
-   "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "th-l",
-   "voxels": 8610
-  },
-  {
-   "id": 13,
-   "src": 49,
-   "name": "Right-Thalamus-Proper",
-   "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "th-r",
-   "voxels": 8589
-  },
-  {
-   "id": 14,
-   "src": 12,
-   "name": "Left-Putamen",
-   "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "pu-l",
-   "voxels": 7242
-  },
-  {
-   "id": 15,
-   "src": 51,
-   "name": "Right-Putamen",
-   "color": "#9ADAB0",
-   "group": "subcortical",
-   "regionId": "pu-r",
-   "voxels": 6872
-  },
-  {
-   "id": 16,
-   "src": 12124,
-   "name": "Structure 12124",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 6123
-  },
-  {
-   "id": 17,
-   "src": 12174,
-   "name": "Structure 12174",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 6040
-  },
-  {
-   "id": 18,
-   "src": 11115,
-   "name": "Structure 11115",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 5913
-  },
-  {
-   "id": 19,
-   "src": 12115,
-   "name": "Structure 12115",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 5565
-  },
-  {
-   "id": 20,
-   "src": 12138,
-   "name": "Structure 12138",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 5501
-  },
-  {
-   "id": 21,
-   "src": 53,
-   "name": "Right-Hippocampus",
-   "color": "#9ADAB0",
-   "group": "limbic",
-   "regionId": "hi-r",
-   "voxels": 5387
-  },
-  {
-   "id": 22,
-   "src": 12129,
-   "name": "Structure 12129",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 5204
-  },
-  {
-   "id": 23,
-   "src": 17,
-   "name": "Left-Hippocampus",
-   "color": "#DA8FAF",
-   "group": "limbic",
-   "regionId": "hi-l",
-   "voxels": 5165
-  },
-  {
-   "id": 24,
-   "src": 11129,
-   "name": "Structure 11129",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 5157
-  },
-  {
-   "id": 25,
-   "src": 28,
-   "name": "Left-VentralDC",
-   "color": "#DA9F8F",
-   "group": "brainstem",
-   "regionId": "sn-l",
-   "voxels": 5142
-  },
-  {
-   "id": 26,
-   "src": 60,
-   "name": "Right-VentralDC",
-   "color": "#9ADAB0",
-   "group": "brainstem",
-   "regionId": "sn-r",
-   "voxels": 5076
-  },
-  {
-   "id": 27,
-   "src": 11124,
-   "name": "Structure 11124",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 5000
-  },
-  {
-   "id": 28,
-   "src": 11138,
-   "name": "Structure 11138",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 4906
-  },
-  {
-   "id": 29,
-   "src": 11174,
-   "name": "Structure 11174",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 4652
-  },
-  {
-   "id": 30,
-   "src": 11134,
-   "name": "Structure 11134",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 4484
-  },
-  {
-   "id": 31,
-   "src": 12144,
-   "name": "Structure 12144",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 4475
-  },
-  {
-   "id": 32,
-   "src": 12137,
-   "name": "Structure 12137",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 4344
-  },
-  {
-   "id": 33,
-   "src": 11137,
-   "name": "Structure 11137",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "its-l",
-   "voxels": 4259
-  },
-  {
-   "id": 34,
-   "src": 11144,
-   "name": "Structure 11144",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "tp-l",
-   "voxels": 4131
-  },
-  {
-   "id": 35,
-   "src": 11126,
-   "name": "Structure 11126",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba40-l",
-   "voxels": 4086
-  },
-  {
-   "id": 36,
-   "src": 12126,
-   "name": "Structure 12126",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3913
-  },
-  {
-   "id": 37,
-   "src": 12134,
-   "name": "Structure 12134",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3906
-  },
-  {
-   "id": 38,
-   "src": 50,
-   "name": "Right-Caudate",
-   "color": "#9ADAB0",
-   "group": "subcortical",
-   "regionId": "cd-r",
-   "voxels": 3852
-  },
-  {
-   "id": 39,
-   "src": 12106,
-   "name": "Structure 12106",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3809
-  },
-  {
-   "id": 40,
-   "src": 11130,
-   "name": "Structure 11130",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "pcun-m",
-   "voxels": 3727
-  },
-  {
-   "id": 41,
-   "src": 12122,
-   "name": "Structure 12122",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3645
-  },
-  {
-   "id": 42,
-   "src": 12130,
-   "name": "Structure 12130",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3630
-  },
-  {
-   "id": 43,
-   "src": 11,
-   "name": "Left-Caudate",
-   "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "cd-l",
-   "voxels": 3627
-  },
-  {
-   "id": 44,
-   "src": 11127,
-   "name": "Structure 11127",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3436
-  },
-  {
-   "id": 45,
-   "src": 12146,
-   "name": "Structure 12146",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba4-r",
-   "voxels": 3428
-  },
-  {
-   "id": 46,
-   "src": 11122,
-   "name": "Structure 11122",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3423
-  },
-  {
-   "id": 47,
-   "src": 11146,
-   "name": "Structure 11146",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3387
-  },
-  {
-   "id": 48,
-   "src": 12143,
-   "name": "Structure 12143",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3266
-  },
-  {
-   "id": 49,
-   "src": 11123,
-   "name": "Structure 11123",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3244
-  },
-  {
-   "id": 50,
-   "src": 11125,
-   "name": "Structure 11125",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3199
-  },
-  {
-   "id": 51,
-   "src": 12123,
-   "name": "Structure 12123",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3150
-  },
-  {
-   "id": 52,
-   "src": 11128,
-   "name": "Structure 11128",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3126
-  },
-  {
-   "id": 53,
-   "src": 11121,
-   "name": "Structure 11121",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3055
-  },
-  {
-   "id": 54,
-   "src": 11106,
-   "name": "Structure 11106",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 3018
-  },
-  {
-   "id": 55,
-   "src": 12128,
-   "name": "Structure 12128",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2950
-  },
-  {
-   "id": 56,
-   "src": 11104,
-   "name": "Structure 11104",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2931
-  },
-  {
-   "id": 57,
-   "src": 12125,
-   "name": "Structure 12125",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2883
-  },
-  {
-   "id": 58,
-   "src": 12127,
-   "name": "Structure 12127",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2746
-  },
-  {
-   "id": 59,
-   "src": 11103,
-   "name": "Structure 11103",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2693
-  },
-  {
-   "id": 60,
-   "src": 12121,
-   "name": "Structure 12121",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2637
-  },
-  {
-   "id": 61,
-   "src": 11155,
-   "name": "Structure 11155",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "sfg-l",
-   "voxels": 2620
-  },
-  {
-   "id": 62,
-   "src": 12119,
-   "name": "Structure 12119",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2580
-  },
-  {
-   "id": 63,
-   "src": 11149,
-   "name": "Structure 11149",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2571
-  },
-  {
-   "id": 64,
-   "src": 11131,
-   "name": "Structure 11131",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2554
-  },
-  {
-   "id": 65,
-   "src": 11112,
-   "name": "Structure 11112",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba44-l",
-   "voxels": 2537
-  },
-  {
-   "id": 66,
-   "src": 11150,
-   "name": "Structure 11150",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2497
-  },
-  {
-   "id": 67,
-   "src": 12112,
-   "name": "Structure 12112",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2471
-  },
-  {
-   "id": 68,
-   "src": 11142,
-   "name": "Structure 11142",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "pu-l",
-   "voxels": 2432
-  },
-  {
-   "id": 69,
-   "src": 11145,
-   "name": "Structure 11145",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba18-m",
-   "voxels": 2428
-  },
-  {
-   "id": 70,
-   "src": 12104,
-   "name": "Structure 12104",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "prg-r",
-   "voxels": 2396
-  },
-  {
-   "id": 71,
-   "src": 11119,
-   "name": "Structure 11119",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "tos-l",
-   "voxels": 2370
-  },
-  {
-   "id": 72,
-   "src": 12145,
-   "name": "Structure 12145",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2332
-  },
-  {
-   "id": 73,
-   "src": 12108,
-   "name": "Structure 12108",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2309
-  },
-  {
-   "id": 74,
-   "src": 11157,
-   "name": "Structure 11157",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "spl-l",
-   "voxels": 2300
-  },
-  {
-   "id": 75,
-   "src": 12107,
-   "name": "Structure 12107",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "pcg-m",
-   "voxels": 2276
-  },
-  {
-   "id": 76,
-   "src": 12142,
-   "name": "Structure 12142",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "pu-r",
-   "voxels": 2274
-  },
-  {
-   "id": 77,
-   "src": 11168,
-   "name": "Structure 11168",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2270
-  },
-  {
-   "id": 78,
-   "src": 12103,
-   "name": "Structure 12103",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2263
-  },
-  {
-   "id": 79,
-   "src": 11143,
-   "name": "Structure 11143",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2238
-  },
-  {
-   "id": 80,
-   "src": 15,
-   "name": "4th-Ventricle",
-   "color": "#DA9F8F",
-   "group": "ventricle",
-   "regionId": "4v-m",
-   "voxels": 2237
-  },
-  {
-   "id": 81,
-   "src": 12149,
-   "name": "Structure 12149",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ins-r",
-   "voxels": 2233
-  },
-  {
-   "id": 82,
-   "src": 54,
-   "name": "Right-Amygdala",
-   "color": "#9ADAB0",
-   "group": "limbic",
-   "regionId": "amg-r",
-   "voxels": 2228
-  },
-  {
-   "id": 83,
-   "src": 11108,
-   "name": "Structure 11108",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "sma-m",
-   "voxels": 2152
-  },
-  {
-   "id": 84,
-   "src": 12105,
-   "name": "Structure 12105",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2086
-  },
-  {
-   "id": 85,
-   "src": 12150,
-   "name": "Structure 12150",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2077
-  },
-  {
-   "id": 86,
-   "src": 12155,
-   "name": "Structure 12155",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2055
-  },
-  {
-   "id": 87,
-   "src": 12120,
-   "name": "Structure 12120",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2053
-  },
-  {
-   "id": 88,
-   "src": 11162,
-   "name": "Structure 11162",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "cos-l",
-   "voxels": 2043
-  },
-  {
-   "id": 89,
-   "src": 11118,
-   "name": "Structure 11118",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 2025
-  },
-  {
-   "id": 90,
-   "src": 12102,
-   "name": "Structure 12102",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1976
-  },
-  {
-   "id": 91,
-   "src": 12162,
-   "name": "Structure 12162",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1964
-  },
-  {
-   "id": 92,
-   "src": 14,
-   "name": "3rd-Ventricle",
-   "color": "#DA9F8F",
-   "group": "ventricle",
-   "regionId": "3v-m",
-   "voxels": 1941
-  },
-  {
-   "id": 93,
-   "src": 18,
-   "name": "Left-Amygdala",
-   "color": "#DA8FAF",
-   "group": "limbic",
-   "regionId": "amg-l",
-   "voxels": 1941
-  },
-  {
-   "id": 94,
-   "src": 12166,
-   "name": "Structure 12166",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1935
-  },
-  {
-   "id": 95,
-   "src": 12168,
-   "name": "Structure 12168",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba1-r",
-   "voxels": 1933
-  },
-  {
-   "id": 96,
-   "src": 12141,
-   "name": "Structure 12141",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1904
-  },
-  {
-   "id": 97,
-   "src": 11107,
-   "name": "Structure 11107",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1898
-  },
-  {
-   "id": 98,
-   "src": 12157,
-   "name": "Structure 12157",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1893
-  },
-  {
-   "id": 99,
-   "src": 12111,
-   "name": "Structure 12111",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "pos-m",
-   "voxels": 1879
-  },
-  {
-   "id": 100,
-   "src": 12165,
-   "name": "Structure 12165",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1868
-  },
-  {
-   "id": 101,
-   "src": 11111,
-   "name": "Structure 11111",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "cun-m",
-   "voxels": 1814
-  },
-  {
-   "id": 102,
-   "src": 12131,
-   "name": "Structure 12131",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "scg-m",
-   "voxels": 1806
-  },
-  {
-   "id": 103,
-   "src": 52,
-   "name": "Right-Pallidum",
-   "color": "#B8B8B0",
-   "group": "subcortical",
-   "regionId": "egp-r",
-   "voxels": 1804
-  },
-  {
-   "id": 104,
-   "src": 11166,
-   "name": "Structure 11166",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1804
-  },
-  {
-   "id": 105,
-   "src": 24,
-   "name": "CSF",
-   "color": "#DA8FAF",
-   "group": "ventricle",
-   "regionId": null,
-   "voxels": 1792
-  },
-  {
-   "id": 106,
-   "src": 11101,
-   "name": "Structure 11101",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba10-l",
-   "voxels": 1783
-  },
-  {
-   "id": 107,
-   "src": 13,
-   "name": "Left-Pallidum",
-   "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": "egp-l",
-   "voxels": 1765
-  },
-  {
-   "id": 108,
-   "src": 12167,
-   "name": "Structure 12167",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1752
-  },
-  {
-   "id": 109,
-   "src": 12147,
-   "name": "Structure 12147",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1750
-  },
-  {
-   "id": 110,
-   "src": 11167,
-   "name": "Structure 11167",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1643
-  },
-  {
-   "id": 111,
-   "src": 11153,
-   "name": "Structure 11153",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba9-l",
-   "voxels": 1636
-  },
-  {
-   "id": 112,
-   "src": 12101,
-   "name": "Structure 12101",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1620
-  },
-  {
-   "id": 113,
-   "src": 12118,
-   "name": "Structure 12118",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1588
-  },
-  {
-   "id": 114,
-   "src": 11135,
-   "name": "Structure 11135",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ppo-l",
-   "voxels": 1578
-  },
-  {
-   "id": 115,
-   "src": 12154,
-   "name": "Structure 12154",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1561
-  },
-  {
-   "id": 116,
-   "src": 12153,
-   "name": "Structure 12153",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1551
-  },
-  {
-   "id": 117,
-   "src": 11105,
-   "name": "Structure 11105",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "fp-m",
-   "voxels": 1530
-  },
-  {
-   "id": 118,
-   "src": 11120,
-   "name": "Structure 11120",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1520
-  },
-  {
-   "id": 119,
-   "src": 11165,
-   "name": "Structure 11165",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1495
-  },
-  {
-   "id": 120,
-   "src": 11169,
-   "name": "Structure 11169",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1491
-  },
-  {
-   "id": 121,
-   "src": 12169,
-   "name": "Structure 12169",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1485
-  },
-  {
-   "id": 122,
-   "src": 11136,
-   "name": "Structure 11136",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "smg-l",
-   "voxels": 1484
-  },
-  {
-   "id": 123,
-   "src": 11147,
-   "name": "Structure 11147",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1474
-  },
-  {
-   "id": 124,
-   "src": 12135,
-   "name": "Structure 12135",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1463
-  },
-  {
-   "id": 125,
-   "src": 11109,
-   "name": "Structure 11109",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba23-m",
-   "voxels": 1453
-  },
-  {
-   "id": 126,
-   "src": 11102,
-   "name": "Structure 11102",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "mog-l",
-   "voxels": 1452
-  },
-  {
-   "id": 127,
-   "src": 11170,
-   "name": "Structure 11170",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba6-l",
-   "voxels": 1426
-  },
-  {
-   "id": 128,
-   "src": 11141,
-   "name": "Structure 11141",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1415
-  },
-  {
-   "id": 129,
-   "src": 12109,
-   "name": "Structure 12109",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "cg-m-2",
-   "voxels": 1412
-  },
-  {
-   "id": 130,
-   "src": 12170,
-   "name": "Structure 12170",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1392
-  },
-  {
-   "id": 131,
-   "src": 12117,
-   "name": "Structure 12117",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1343
-  },
-  {
-   "id": 132,
-   "src": 11117,
-   "name": "Structure 11117",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "lf-l",
-   "voxels": 1315
-  },
-  {
-   "id": 133,
-   "src": 11154,
-   "name": "Structure 11154",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1306
-  },
-  {
-   "id": 134,
-   "src": 251,
-   "name": "Structure 251",
-   "color": "#B8B8B0",
-   "group": "other",
-   "regionId": null,
-   "voxels": 1301
-  },
-  {
-   "id": 135,
-   "src": 12114,
-   "name": "Structure 12114",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1289
-  },
-  {
-   "id": 136,
-   "src": 12159,
-   "name": "Structure 12159",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1247
-  },
-  {
-   "id": 137,
-   "src": 11114,
-   "name": "Structure 11114",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1223
-  },
-  {
-   "id": 138,
-   "src": 12172,
-   "name": "Structure 12172",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1190
-  },
-  {
-   "id": 139,
-   "src": 11172,
-   "name": "Structure 11172",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1110
-  },
-  {
-   "id": 140,
-   "src": 255,
-   "name": "Structure 255",
-   "color": "#B8B8B0",
-   "group": "other",
-   "regionId": null,
-   "voxels": 1090
-  },
-  {
-   "id": 141,
-   "src": 11151,
-   "name": "Structure 11151",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1088
-  },
-  {
-   "id": 142,
-   "src": 11171,
-   "name": "Structure 11171",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1062
-  },
-  {
-   "id": 143,
-   "src": 12136,
-   "name": "Structure 12136",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1055
-  },
-  {
-   "id": 144,
-   "src": 12148,
-   "name": "Structure 12148",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 1011
-  },
-  {
-   "id": 145,
-   "src": 11173,
-   "name": "Structure 11173",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba21-l",
-   "voxels": 1007
-  },
-  {
-   "id": 146,
-   "src": 11159,
-   "name": "Structure 11159",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "sog-l",
-   "voxels": 1003
-  },
-  {
-   "id": 147,
-   "src": 11148,
-   "name": "Structure 11148",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 978
-  },
-  {
-   "id": 148,
-   "src": 12164,
-   "name": "Structure 12164",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 977
-  },
-  {
-   "id": 149,
-   "src": 11133,
-   "name": "Structure 11133",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 971
-  },
-  {
-   "id": 150,
-   "src": 12151,
-   "name": "Structure 12151",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 930
-  },
-  {
-   "id": 151,
-   "src": 11164,
-   "name": "Structure 11164",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 914
-  },
-  {
-   "id": 152,
-   "src": 63,
-   "name": "Right-choroid-plexus",
-   "color": "#DA8FAF",
-   "group": "ventricle",
-   "regionId": null,
-   "voxels": 817
-  },
-  {
-   "id": 153,
-   "src": 11161,
-   "name": "Structure 11161",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 784
-  },
-  {
-   "id": 154,
-   "src": 26,
-   "name": "Left-Accumbens-area",
-   "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": null,
-   "voxels": 778
-  },
-  {
-   "id": 155,
-   "src": 12173,
-   "name": "Structure 12173",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 774
-  },
-  {
-   "id": 156,
-   "src": 31,
-   "name": "Left-choroid-plexus",
-   "color": "#B8B8B0",
-   "group": "ventricle",
-   "regionId": null,
-   "voxels": 766
-  },
-  {
-   "id": 157,
-   "src": 58,
-   "name": "Right-Accumbens-area",
-   "color": "#DA9F8F",
-   "group": "subcortical",
-   "regionId": null,
-   "voxels": 757
-  },
-  {
-   "id": 158,
-   "src": 12110,
-   "name": "Structure 12110",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 752
-  },
-  {
-   "id": 159,
-   "src": 12133,
-   "name": "Structure 12133",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 717
-  },
-  {
-   "id": 160,
-   "src": 11158,
-   "name": "Structure 11158",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 701
-  },
-  {
-   "id": 161,
-   "src": 12161,
-   "name": "Structure 12161",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 692
-  },
-  {
-   "id": 162,
-   "src": 12158,
-   "name": "Structure 12158",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 682
-  },
-  {
-   "id": 163,
-   "src": 12171,
-   "name": "Structure 12171",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": null,
-   "voxels": 628
-  },
-  {
-   "id": 164,
-   "src": 254,
-   "name": "Structure 254",
-   "color": "#B8B8B0",
-   "group": "other",
-   "regionId": "ba24-m",
-   "voxels": 565
-  },
-  {
-   "id": 165,
    "src": 5,
    "name": "Left-Inf-Lat-Vent",
-   "color": "#B8B8B0",
    "group": "ventricle",
+   "color": "#8FAFDA",
    "regionId": null,
    "voxels": 548
   },
   {
-   "id": 166,
-   "src": 253,
-   "name": "Structure 253",
-   "color": "#B8B8B0",
+   "id": 4,
+   "src": 7,
+   "name": "Left-Cerebellum-White-Matter",
+   "group": "cerebellum",
+   "color": "#8FDADA",
+   "regionId": null,
+   "voxels": 13109
+  },
+  {
+   "id": 5,
+   "src": 8,
+   "name": "Left-Cerebellum-Cortex",
+   "group": "cerebellum",
+   "color": "#8FDADA",
+   "regionId": "ch-l",
+   "voxels": 64270
+  },
+  {
+   "id": 6,
+   "src": 10,
+   "name": "Left-Thalamus-Proper",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "th-l",
+   "voxels": 8149
+  },
+  {
+   "id": 7,
+   "src": 11,
+   "name": "Left-Caudate",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "cd-l",
+   "voxels": 3627
+  },
+  {
+   "id": 8,
+   "src": 12,
+   "name": "Left-Putamen",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "pu-l",
+   "voxels": 7242
+  },
+  {
+   "id": 9,
+   "src": 13,
+   "name": "Left-Pallidum",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "egp-l",
+   "voxels": 1765
+  },
+  {
+   "id": 10,
+   "src": 14,
+   "name": "3rd-Ventricle",
+   "group": "ventricle",
+   "color": "#8FAFDA",
+   "regionId": "3v-m",
+   "voxels": 1857
+  },
+  {
+   "id": 11,
+   "src": 15,
+   "name": "4th-Ventricle",
+   "group": "ventricle",
+   "color": "#8FAFDA",
+   "regionId": "4v-m",
+   "voxels": 2237
+  },
+  {
+   "id": 12,
+   "src": 16,
+   "name": "Brain-Stem",
+   "group": "brainstem",
+   "color": "#9ADAB0",
+   "regionId": "aq-m",
+   "voxels": 26626
+  },
+  {
+   "id": 13,
+   "src": 17,
+   "name": "Left-Hippocampus",
+   "group": "limbic",
+   "color": "#DA8FAF",
+   "regionId": "hi-l",
+   "voxels": 5101
+  },
+  {
+   "id": 14,
+   "src": 18,
+   "name": "Left-Amygdala",
+   "group": "limbic",
+   "color": "#DA8FAF",
+   "regionId": "amg-l",
+   "voxels": 1941
+  },
+  {
+   "id": 15,
+   "src": 24,
+   "name": "CSF",
+   "group": "csf",
+   "color": "#7FB8DA",
+   "regionId": null,
+   "voxels": 1767
+  },
+  {
+   "id": 16,
+   "src": 26,
+   "name": "Left-Accumbens-area",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": null,
+   "voxels": 767
+  },
+  {
+   "id": 17,
+   "src": 28,
+   "name": "Left-VentralDC",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": null,
+   "voxels": 4798
+  },
+  {
+   "id": 18,
+   "src": 30,
+   "name": "Left-vessel",
    "group": "other",
+   "color": "#B8B8B0",
    "regionId": null,
-   "voxels": 537
+   "voxels": 55
   },
   {
-   "id": 167,
-   "src": 11113,
-   "name": "Structure 11113",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ifgtr-l",
-   "voxels": 529
-  },
-  {
-   "id": 168,
-   "src": 11110,
-   "name": "Structure 11110",
-   "color": "#C8B8A8",
-   "group": "cortex",
+   "id": 19,
+   "src": 31,
+   "name": "Left-choroid-plexus",
+   "group": "ventricle",
+   "color": "#8FAFDA",
    "regionId": null,
-   "voxels": 519
+   "voxels": 757
   },
   {
-   "id": 169,
-   "src": 12132,
-   "name": "Structure 12132",
-   "color": "#C8B8A8",
-   "group": "cortex",
-   "regionId": "ba25-m",
-   "voxels": 509
-  },
-  {
-   "id": 170,
-   "src": 11160,
-   "name": "Structure 11160",
-   "color": "#C8B8A8",
-   "group": "cortex",
+   "id": 20,
+   "src": 41,
+   "name": "Right-Cerebral-White-Matter",
+   "group": "white",
+   "color": "#E8E2D8",
    "regionId": null,
-   "voxels": 491
+   "voxels": 273833
   },
   {
-   "id": 171,
+   "id": 21,
+   "src": 43,
+   "name": "Right-Lateral-Ventricle",
+   "group": "ventricle",
+   "color": "#8FAFDA",
+   "regionId": null,
+   "voxels": 19575
+  },
+  {
+   "id": 22,
    "src": 44,
    "name": "Right-Inf-Lat-Vent",
-   "color": "#8FAFDA",
    "group": "ventricle",
+   "color": "#8FAFDA",
    "regionId": null,
    "voxels": 471
   },
   {
-   "id": 172,
-   "src": 252,
-   "name": "Structure 252",
-   "color": "#B8B8B0",
-   "group": "other",
+   "id": 23,
+   "src": 46,
+   "name": "Right-Cerebellum-White-Matter",
+   "group": "cerebellum",
+   "color": "#8FDADA",
    "regionId": null,
+   "voxels": 13062
+  },
+  {
+   "id": 24,
+   "src": 47,
+   "name": "Right-Cerebellum-Cortex",
+   "group": "cerebellum",
+   "color": "#8FDADA",
+   "regionId": "ver-m",
+   "voxels": 64554
+  },
+  {
+   "id": 25,
+   "src": 49,
+   "name": "Right-Thalamus-Proper",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "th-r",
+   "voxels": 8113
+  },
+  {
+   "id": 26,
+   "src": 50,
+   "name": "Right-Caudate",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "cd-r",
+   "voxels": 3851
+  },
+  {
+   "id": 27,
+   "src": 51,
+   "name": "Right-Putamen",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "pu-r",
+   "voxels": 6872
+  },
+  {
+   "id": 28,
+   "src": 52,
+   "name": "Right-Pallidum",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": "egp-r",
+   "voxels": 1804
+  },
+  {
+   "id": 29,
+   "src": 53,
+   "name": "Right-Hippocampus",
+   "group": "limbic",
+   "color": "#DA8FAF",
+   "regionId": "hi-r",
+   "voxels": 5314
+  },
+  {
+   "id": 30,
+   "src": 54,
+   "name": "Right-Amygdala",
+   "group": "limbic",
+   "color": "#DA8FAF",
+   "regionId": "amg-r",
+   "voxels": 2228
+  },
+  {
+   "id": 31,
+   "src": 58,
+   "name": "Right-Accumbens-area",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": null,
+   "voxels": 730
+  },
+  {
+   "id": 32,
+   "src": 60,
+   "name": "Right-VentralDC",
+   "group": "subcortical",
+   "color": "#DA9F8F",
+   "regionId": null,
+   "voxels": 4760
+  },
+  {
+   "id": 33,
+   "src": 62,
+   "name": "Right-vessel",
+   "group": "other",
+   "color": "#B8B8B0",
+   "regionId": null,
+   "voxels": 43
+  },
+  {
+   "id": 34,
+   "src": 63,
+   "name": "Right-choroid-plexus",
+   "group": "ventricle",
+   "color": "#8FAFDA",
+   "regionId": null,
+   "voxels": 796
+  },
+  {
+   "id": 35,
+   "src": 77,
+   "name": "WM-hypointensities",
+   "group": "white",
+   "color": "#E8E2D8",
+   "regionId": null,
+   "voxels": 14
+  },
+  {
+   "id": 36,
+   "src": 85,
+   "name": "Optic-Chiasm",
+   "group": "other",
+   "color": "#B8B8B0",
+   "regionId": "och-m",
+   "voxels": 101
+  },
+  {
+   "id": 37,
+   "src": 251,
+   "name": "CC_Posterior",
+   "group": "white",
+   "color": "#E8E2D8",
+   "regionId": "cc-m",
+   "voxels": 1301
+  },
+  {
+   "id": 38,
+   "src": 252,
+   "name": "CC_Mid_Posterior",
+   "group": "white",
+   "color": "#E8E2D8",
+   "regionId": "cc-m",
    "voxels": 470
   },
   {
-   "id": 173,
-   "src": 11140,
-   "name": "Structure 11140",
-   "color": "#C8B8A8",
+   "id": 39,
+   "src": 253,
+   "name": "CC_Central",
+   "group": "white",
+   "color": "#E8E2D8",
+   "regionId": "cc-m",
+   "voxels": 537
+  },
+  {
+   "id": 40,
+   "src": 254,
+   "name": "CC_Mid_Anterior",
+   "group": "white",
+   "color": "#E8E2D8",
+   "regionId": "cc-m",
+   "voxels": 565
+  },
+  {
+   "id": 41,
+   "src": 255,
+   "name": "CC_Anterior",
+   "group": "white",
+   "color": "#E8E2D8",
+   "regionId": "cc-m",
+   "voxels": 1090
+  },
+  {
+   "id": 42,
+   "src": 11101,
+   "name": "ctx_lh_G_and_S_frontomargin",
    "group": "cortex",
-   "regionId": "ifs-l",
+   "color": "#C8B8A8",
+   "regionId": "fmg-l",
+   "voxels": 1783
+  },
+  {
+   "id": 43,
+   "src": 11102,
+   "name": "ctx_lh_G_and_S_occipital_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "iog-l",
+   "voxels": 1452
+  },
+  {
+   "id": 44,
+   "src": 11103,
+   "name": "ctx_lh_G_and_S_paracentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pcl-m",
+   "voxels": 2693
+  },
+  {
+   "id": 45,
+   "src": 11104,
+   "name": "ctx_lh_G_and_S_subcentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2931
+  },
+  {
+   "id": 46,
+   "src": 11105,
+   "name": "ctx_lh_G_and_S_transv_frontopol",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1530
+  },
+  {
+   "id": 47,
+   "src": 11106,
+   "name": "ctx_lh_G_and_S_cingul-Ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cg-m",
+   "voxels": 3018
+  },
+  {
+   "id": 48,
+   "src": 11107,
+   "name": "ctx_lh_G_and_S_cingul-Mid-Ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pcg-m",
+   "voxels": 1898
+  },
+  {
+   "id": 49,
+   "src": 11108,
+   "name": "ctx_lh_G_and_S_cingul-Mid-Post",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2152
+  },
+  {
+   "id": 50,
+   "src": 11109,
+   "name": "ctx_lh_G_cingul-Post-dorsal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cg-m-2",
+   "voxels": 1453
+  },
+  {
+   "id": 51,
+   "src": 11110,
+   "name": "ctx_lh_G_cingul-Post-ventral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cg-m-2",
+   "voxels": 519
+  },
+  {
+   "id": 52,
+   "src": 11111,
+   "name": "ctx_lh_G_cuneus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cun-m",
+   "voxels": 1814
+  },
+  {
+   "id": 53,
+   "src": 11112,
+   "name": "ctx_lh_G_front_inf-Opercular",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ifgop-l",
+   "voxels": 2537
+  },
+  {
+   "id": 54,
+   "src": 11113,
+   "name": "ctx_lh_G_front_inf-Orbital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ifgor-l",
+   "voxels": 529
+  },
+  {
+   "id": 55,
+   "src": 11114,
+   "name": "ctx_lh_G_front_inf-Triangul",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ifgtr-l",
+   "voxels": 1223
+  },
+  {
+   "id": 56,
+   "src": 11115,
+   "name": "ctx_lh_G_front_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "mfg-l",
+   "voxels": 5913
+  },
+  {
+   "id": 57,
+   "src": 11116,
+   "name": "ctx_lh_G_front_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "sfg-l",
+   "voxels": 14034
+  },
+  {
+   "id": 58,
+   "src": 11117,
+   "name": "ctx_lh_G_Ins_lg_and_S_cent_ins",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ins-l",
+   "voxels": 1315
+  },
+  {
+   "id": 59,
+   "src": 11118,
+   "name": "ctx_lh_G_insular_short",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ins-l",
+   "voxels": 2025
+  },
+  {
+   "id": 60,
+   "src": 11119,
+   "name": "ctx_lh_G_occipital_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "mog-l",
+   "voxels": 2370
+  },
+  {
+   "id": 61,
+   "src": 11120,
+   "name": "ctx_lh_G_occipital_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "sog-l",
+   "voxels": 1520
+  },
+  {
+   "id": 62,
+   "src": 11121,
+   "name": "ctx_lh_G_oc-temp_lat-fusifor",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "fug-l",
+   "voxels": 3055
+  },
+  {
+   "id": 63,
+   "src": 11122,
+   "name": "ctx_lh_G_oc-temp_med-Lingual",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "lgg-m",
+   "voxels": 3423
+  },
+  {
+   "id": 64,
+   "src": 11123,
+   "name": "ctx_lh_G_oc-temp_med-Parahip",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "phg-l",
+   "voxels": 3243
+  },
+  {
+   "id": 65,
+   "src": 11124,
+   "name": "ctx_lh_G_orbital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ofg-l",
+   "voxels": 5000
+  },
+  {
+   "id": 66,
+   "src": 11125,
+   "name": "ctx_lh_G_pariet_inf-Angular",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ang-l",
+   "voxels": 3199
+  },
+  {
+   "id": 67,
+   "src": 11126,
+   "name": "ctx_lh_G_pariet_inf-Supramar",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "smg-l",
+   "voxels": 4086
+  },
+  {
+   "id": 68,
+   "src": 11127,
+   "name": "ctx_lh_G_parietal_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "spl-l",
+   "voxels": 3436
+  },
+  {
+   "id": 69,
+   "src": 11128,
+   "name": "ctx_lh_G_postcentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pog-l",
+   "voxels": 3126
+  },
+  {
+   "id": 70,
+   "src": 11129,
+   "name": "ctx_lh_G_precentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "prg-l",
+   "voxels": 5157
+  },
+  {
+   "id": 71,
+   "src": 11130,
+   "name": "ctx_lh_G_precuneus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pcun-m",
+   "voxels": 3727
+  },
+  {
+   "id": 72,
+   "src": 11131,
+   "name": "ctx_lh_G_rectus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "sg-l",
+   "voxels": 2547
+  },
+  {
+   "id": 73,
+   "src": 11132,
+   "name": "ctx_lh_G_subcallosal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "scg-m",
+   "voxels": 382
+  },
+  {
+   "id": 74,
+   "src": 11133,
+   "name": "ctx_lh_G_temp_sup-G_T_transv",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ttg-l",
+   "voxels": 971
+  },
+  {
+   "id": 75,
+   "src": 11134,
+   "name": "ctx_lh_G_temp_sup-Lateral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "stg-l",
+   "voxels": 4484
+  },
+  {
+   "id": 76,
+   "src": 11135,
+   "name": "ctx_lh_G_temp_sup-Plan_polar",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ppo-l",
+   "voxels": 1578
+  },
+  {
+   "id": 77,
+   "src": 11136,
+   "name": "ctx_lh_G_temp_sup-Plan_tempo",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pte-l",
+   "voxels": 1484
+  },
+  {
+   "id": 78,
+   "src": 11137,
+   "name": "ctx_lh_G_temporal_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "itg-l",
+   "voxels": 4259
+  },
+  {
+   "id": 79,
+   "src": 11138,
+   "name": "ctx_lh_G_temporal_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "mtg-l",
+   "voxels": 4906
+  },
+  {
+   "id": 80,
+   "src": 11139,
+   "name": "ctx_lh_Lat_Fis-ant-Horizont",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "lf-l",
+   "voxels": 274
+  },
+  {
+   "id": 81,
+   "src": 11140,
+   "name": "ctx_lh_Lat_Fis-ant-Vertical",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "lf-l",
    "voxels": 466
   },
   {
-   "id": 174,
-   "src": 11163,
-   "name": "Structure 11163",
-   "color": "#C8B8A8",
+   "id": 82,
+   "src": 11141,
+   "name": "ctx_lh_Lat_Fis-post",
    "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "lf-l",
+   "voxels": 1415
+  },
+  {
+   "id": 83,
+   "src": 11142,
+   "name": "ctx_lh_Medial_wall",
+   "group": "other",
+   "color": "#B8B8B0",
+   "regionId": null,
+   "voxels": 2422
+  },
+  {
+   "id": 84,
+   "src": 11143,
+   "name": "ctx_lh_Pole_occipital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ocp-m",
+   "voxels": 2238
+  },
+  {
+   "id": 85,
+   "src": 11144,
+   "name": "ctx_lh_Pole_temporal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "tp-l",
+   "voxels": 4131
+  },
+  {
+   "id": 86,
+   "src": 11145,
+   "name": "ctx_lh_S_calcarine",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cs-m",
+   "voxels": 2428
+  },
+  {
+   "id": 87,
+   "src": 11146,
+   "name": "ctx_lh_S_central",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ce-l",
+   "voxels": 3387
+  },
+  {
+   "id": 88,
+   "src": 11147,
+   "name": "ctx_lh_S_cingul-Marginalis",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1474
+  },
+  {
+   "id": 89,
+   "src": 11148,
+   "name": "ctx_lh_S_circular_insula_ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cis-l",
+   "voxels": 978
+  },
+  {
+   "id": 90,
+   "src": 11149,
+   "name": "ctx_lh_S_circular_insula_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cis-l",
+   "voxels": 2571
+  },
+  {
+   "id": 91,
+   "src": 11150,
+   "name": "ctx_lh_S_circular_insula_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cis-l",
+   "voxels": 2497
+  },
+  {
+   "id": 92,
+   "src": 11151,
+   "name": "ctx_lh_S_collat_transv_ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cos-l",
+   "voxels": 1088
+  },
+  {
+   "id": 93,
+   "src": 11152,
+   "name": "ctx_lh_S_collat_transv_post",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cos-l",
+   "voxels": 238
+  },
+  {
+   "id": 94,
+   "src": 11153,
+   "name": "ctx_lh_S_front_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ifs-l",
+   "voxels": 1636
+  },
+  {
+   "id": 95,
+   "src": 11154,
+   "name": "ctx_lh_S_front_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1306
+  },
+  {
+   "id": 96,
+   "src": 11155,
+   "name": "ctx_lh_S_front_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "sfs-l",
+   "voxels": 2620
+  },
+  {
+   "id": 97,
+   "src": 11156,
+   "name": "ctx_lh_S_interm_prim-Jensen",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 207
+  },
+  {
+   "id": 98,
+   "src": 11157,
+   "name": "ctx_lh_S_intrapariet_and_P_trans",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ips-l",
+   "voxels": 2300
+  },
+  {
+   "id": 99,
+   "src": 11158,
+   "name": "ctx_lh_S_oc_middle_and_Lunatus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 701
+  },
+  {
+   "id": 100,
+   "src": 11159,
+   "name": "ctx_lh_S_oc_sup_and_transversal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "tos-l",
+   "voxels": 1003
+  },
+  {
+   "id": 101,
+   "src": 11160,
+   "name": "ctx_lh_S_occipital_ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 491
+  },
+  {
+   "id": 102,
+   "src": 11161,
+   "name": "ctx_lh_S_oc-temp_lat",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 784
+  },
+  {
+   "id": 103,
+   "src": 11162,
+   "name": "ctx_lh_S_oc-temp_med_and_Lingual",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2043
+  },
+  {
+   "id": 104,
+   "src": 11163,
+   "name": "ctx_lh_S_orbital_lateral",
+   "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
    "voxels": 411
   },
   {
-   "id": 175,
-   "src": 11132,
-   "name": "Structure 11132",
-   "color": "#C8B8A8",
+   "id": 105,
+   "src": 11164,
+   "name": "ctx_lh_S_orbital_med-olfact",
    "group": "cortex",
-   "regionId": "ptg-m",
-   "voxels": 410
+   "color": "#C8B8A8",
+   "regionId": "olfs-l",
+   "voxels": 914
   },
   {
-   "id": 176,
-   "src": 11175,
-   "name": "Structure 11175",
-   "color": "#C8B8A8",
+   "id": 106,
+   "src": 11165,
+   "name": "ctx_lh_S_orbital-H_Shaped",
    "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1495
+  },
+  {
+   "id": 107,
+   "src": 11166,
+   "name": "ctx_lh_S_parieto_occipital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pos-m",
+   "voxels": 1804
+  },
+  {
+   "id": 108,
+   "src": 11167,
+   "name": "ctx_lh_S_pericallosal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1643
+  },
+  {
+   "id": 109,
+   "src": 11168,
+   "name": "ctx_lh_S_postcentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ipocs-l",
+   "voxels": 2270
+  },
+  {
+   "id": 110,
+   "src": 11169,
+   "name": "ctx_lh_S_precentral-inf-part",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1491
+  },
+  {
+   "id": 111,
+   "src": 11170,
+   "name": "ctx_lh_S_precentral-sup-part",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1426
+  },
+  {
+   "id": 112,
+   "src": 11171,
+   "name": "ctx_lh_S_suborbital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1062
+  },
+  {
+   "id": 113,
+   "src": 11172,
+   "name": "ctx_lh_S_subparietal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1110
+  },
+  {
+   "id": 114,
+   "src": 11173,
+   "name": "ctx_lh_S_temporal_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "its-l",
+   "voxels": 1007
+  },
+  {
+   "id": 115,
+   "src": 11174,
+   "name": "ctx_lh_S_temporal_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "sts-l",
+   "voxels": 4652
+  },
+  {
+   "id": 116,
+   "src": 11175,
+   "name": "ctx_lh_S_temporal_transverse",
+   "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
    "voxels": 409
   },
   {
-   "id": 177,
-   "src": 12175,
-   "name": "Structure 12175",
-   "color": "#C8B8A8",
+   "id": 117,
+   "src": 12101,
+   "name": "ctx_rh_G_and_S_frontomargin",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 401
+   "voxels": 1620
   },
   {
-   "id": 178,
-   "src": 12139,
-   "name": "Structure 12139",
-   "color": "#C8B8A8",
+   "id": 118,
+   "src": 12102,
+   "name": "ctx_rh_G_and_S_occipital_inf",
    "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1976
+  },
+  {
+   "id": 119,
+   "src": 12103,
+   "name": "ctx_rh_G_and_S_paracentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pcl-m",
+   "voxels": 2263
+  },
+  {
+   "id": 120,
+   "src": 12104,
+   "name": "ctx_rh_G_and_S_subcentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2396
+  },
+  {
+   "id": 121,
+   "src": 12105,
+   "name": "ctx_rh_G_and_S_transv_frontopol",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2086
+  },
+  {
+   "id": 122,
+   "src": 12106,
+   "name": "ctx_rh_G_and_S_cingul-Ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cg-m",
+   "voxels": 3809
+  },
+  {
+   "id": 123,
+   "src": 12107,
+   "name": "ctx_rh_G_and_S_cingul-Mid-Ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pcg-m",
+   "voxels": 2276
+  },
+  {
+   "id": 124,
+   "src": 12108,
+   "name": "ctx_rh_G_and_S_cingul-Mid-Post",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2309
+  },
+  {
+   "id": 125,
+   "src": 12109,
+   "name": "ctx_rh_G_cingul-Post-dorsal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cg-m-2",
+   "voxels": 1412
+  },
+  {
+   "id": 126,
+   "src": 12110,
+   "name": "ctx_rh_G_cingul-Post-ventral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cg-m-2",
+   "voxels": 752
+  },
+  {
+   "id": 127,
+   "src": 12111,
+   "name": "ctx_rh_G_cuneus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cun-m",
+   "voxels": 1879
+  },
+  {
+   "id": 128,
+   "src": 12112,
+   "name": "ctx_rh_G_front_inf-Opercular",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2471
+  },
+  {
+   "id": 129,
+   "src": 12113,
+   "name": "ctx_rh_G_front_inf-Orbital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 334
+  },
+  {
+   "id": 130,
+   "src": 12114,
+   "name": "ctx_rh_G_front_inf-Triangul",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1289
+  },
+  {
+   "id": 131,
+   "src": 12115,
+   "name": "ctx_rh_G_front_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 5565
+  },
+  {
+   "id": 132,
+   "src": 12116,
+   "name": "ctx_rh_G_front_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "fp-m",
+   "voxels": 12722
+  },
+  {
+   "id": 133,
+   "src": 12117,
+   "name": "ctx_rh_G_Ins_lg_and_S_cent_ins",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ins-r",
+   "voxels": 1343
+  },
+  {
+   "id": 134,
+   "src": 12118,
+   "name": "ctx_rh_G_insular_short",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ins-r",
+   "voxels": 1588
+  },
+  {
+   "id": 135,
+   "src": 12119,
+   "name": "ctx_rh_G_occipital_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ba18-m",
+   "voxels": 2580
+  },
+  {
+   "id": 136,
+   "src": 12120,
+   "name": "ctx_rh_G_occipital_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2053
+  },
+  {
+   "id": 137,
+   "src": 12121,
+   "name": "ctx_rh_G_oc-temp_lat-fusifor",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2637
+  },
+  {
+   "id": 138,
+   "src": 12122,
+   "name": "ctx_rh_G_oc-temp_med-Lingual",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "lgg-m",
+   "voxels": 3645
+  },
+  {
+   "id": 139,
+   "src": 12123,
+   "name": "ctx_rh_G_oc-temp_med-Parahip",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 3150
+  },
+  {
+   "id": 140,
+   "src": 12124,
+   "name": "ctx_rh_G_orbital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 6123
+  },
+  {
+   "id": 141,
+   "src": 12125,
+   "name": "ctx_rh_G_pariet_inf-Angular",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2883
+  },
+  {
+   "id": 142,
+   "src": 12126,
+   "name": "ctx_rh_G_pariet_inf-Supramar",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 3913
+  },
+  {
+   "id": 143,
+   "src": 12127,
+   "name": "ctx_rh_G_parietal_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2746
+  },
+  {
+   "id": 144,
+   "src": 12128,
+   "name": "ctx_rh_G_postcentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ba1-r",
+   "voxels": 2950
+  },
+  {
+   "id": 145,
+   "src": 12129,
+   "name": "ctx_rh_G_precentral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ba4-r",
+   "voxels": 5204
+  },
+  {
+   "id": 146,
+   "src": 12130,
+   "name": "ctx_rh_G_precuneus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "pcun-m",
+   "voxels": 3630
+  },
+  {
+   "id": 147,
+   "src": 12131,
+   "name": "ctx_rh_G_rectus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1806
+  },
+  {
+   "id": 148,
+   "src": 12132,
+   "name": "ctx_rh_G_subcallosal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "scg-m",
+   "voxels": 509
+  },
+  {
+   "id": 149,
+   "src": 12133,
+   "name": "ctx_rh_G_temp_sup-G_T_transv",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 717
+  },
+  {
+   "id": 150,
+   "src": 12134,
+   "name": "ctx_rh_G_temp_sup-Lateral",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 3906
+  },
+  {
+   "id": 151,
+   "src": 12135,
+   "name": "ctx_rh_G_temp_sup-Plan_polar",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1463
+  },
+  {
+   "id": 152,
+   "src": 12136,
+   "name": "ctx_rh_G_temp_sup-Plan_tempo",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1055
+  },
+  {
+   "id": 153,
+   "src": 12137,
+   "name": "ctx_rh_G_temporal_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 4344
+  },
+  {
+   "id": 154,
+   "src": 12138,
+   "name": "ctx_rh_G_temporal_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 5501
+  },
+  {
+   "id": 155,
+   "src": 12139,
+   "name": "ctx_rh_Lat_Fis-ant-Horizont",
+   "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
    "voxels": 393
   },
   {
+   "id": 156,
+   "src": 12140,
+   "name": "ctx_rh_Lat_Fis-ant-Vertical",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 280
+  },
+  {
+   "id": 157,
+   "src": 12141,
+   "name": "ctx_rh_Lat_Fis-post",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1904
+  },
+  {
+   "id": 158,
+   "src": 12142,
+   "name": "ctx_rh_Medial_wall",
+   "group": "other",
+   "color": "#B8B8B0",
+   "regionId": null,
+   "voxels": 2264
+  },
+  {
+   "id": 159,
+   "src": 12143,
+   "name": "ctx_rh_Pole_occipital",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "ocp-m",
+   "voxels": 3266
+  },
+  {
+   "id": 160,
+   "src": 12144,
+   "name": "ctx_rh_Pole_temporal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 4475
+  },
+  {
+   "id": 161,
+   "src": 12145,
+   "name": "ctx_rh_S_calcarine",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": "cs-m",
+   "voxels": 2332
+  },
+  {
+   "id": 162,
+   "src": 12146,
+   "name": "ctx_rh_S_central",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 3428
+  },
+  {
+   "id": 163,
+   "src": 12147,
+   "name": "ctx_rh_S_cingul-Marginalis",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1750
+  },
+  {
+   "id": 164,
+   "src": 12148,
+   "name": "ctx_rh_S_circular_insula_ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1011
+  },
+  {
+   "id": 165,
+   "src": 12149,
+   "name": "ctx_rh_S_circular_insula_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2233
+  },
+  {
+   "id": 166,
+   "src": 12150,
+   "name": "ctx_rh_S_circular_insula_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2077
+  },
+  {
+   "id": 167,
+   "src": 12151,
+   "name": "ctx_rh_S_collat_transv_ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 930
+  },
+  {
+   "id": 168,
+   "src": 12152,
+   "name": "ctx_rh_S_collat_transv_post",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 250
+  },
+  {
+   "id": 169,
+   "src": 12153,
+   "name": "ctx_rh_S_front_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1551
+  },
+  {
+   "id": 170,
+   "src": 12154,
+   "name": "ctx_rh_S_front_middle",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1561
+  },
+  {
+   "id": 171,
+   "src": 12155,
+   "name": "ctx_rh_S_front_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 2055
+  },
+  {
+   "id": 172,
+   "src": 12156,
+   "name": "ctx_rh_S_interm_prim-Jensen",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 330
+  },
+  {
+   "id": 173,
+   "src": 12157,
+   "name": "ctx_rh_S_intrapariet_and_P_trans",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1893
+  },
+  {
+   "id": 174,
+   "src": 12158,
+   "name": "ctx_rh_S_oc_middle_and_Lunatus",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 682
+  },
+  {
+   "id": 175,
+   "src": 12159,
+   "name": "ctx_rh_S_oc_sup_and_transversal",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1247
+  },
+  {
+   "id": 176,
+   "src": 12160,
+   "name": "ctx_rh_S_occipital_ant",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 342
+  },
+  {
+   "id": 177,
+   "src": 12161,
+   "name": "ctx_rh_S_oc-temp_lat",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 692
+  },
+  {
+   "id": 178,
+   "src": 12162,
+   "name": "ctx_rh_S_oc-temp_med_and_Lingual",
+   "group": "cortex",
+   "color": "#C8B8A8",
+   "regionId": null,
+   "voxels": 1964
+  },
+  {
    "id": 179,
    "src": 12163,
-   "name": "Structure 12163",
-   "color": "#C8B8A8",
+   "name": "ctx_rh_S_orbital_lateral",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
    "voxels": 352
   },
   {
    "id": 180,
-   "src": 12160,
-   "name": "Structure 12160",
-   "color": "#C8B8A8",
+   "src": 12164,
+   "name": "ctx_rh_S_orbital_med-olfact",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 342
+   "voxels": 977
   },
   {
    "id": 181,
-   "src": 12113,
-   "name": "Structure 12113",
-   "color": "#C8B8A8",
+   "src": 12165,
+   "name": "ctx_rh_S_orbital-H_Shaped",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 334
+   "voxels": 1868
   },
   {
    "id": 182,
-   "src": 12156,
-   "name": "Structure 12156",
-   "color": "#C8B8A8",
+   "src": 12166,
+   "name": "ctx_rh_S_parieto_occipital",
    "group": "cortex",
-   "regionId": null,
-   "voxels": 330
+   "color": "#C8B8A8",
+   "regionId": "pos-m",
+   "voxels": 1935
   },
   {
    "id": 183,
-   "src": 12140,
-   "name": "Structure 12140",
-   "color": "#C8B8A8",
+   "src": 12167,
+   "name": "ctx_rh_S_pericallosal",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 280
+   "voxels": 1752
   },
   {
    "id": 184,
-   "src": 11139,
-   "name": "Structure 11139",
-   "color": "#C8B8A8",
+   "src": 12168,
+   "name": "ctx_rh_S_postcentral",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 274
+   "voxels": 1933
   },
   {
    "id": 185,
-   "src": 12152,
-   "name": "Structure 12152",
-   "color": "#C8B8A8",
+   "src": 12169,
+   "name": "ctx_rh_S_precentral-inf-part",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 250
+   "voxels": 1485
   },
   {
    "id": 186,
-   "src": 11152,
-   "name": "Structure 11152",
-   "color": "#C8B8A8",
+   "src": 12170,
+   "name": "ctx_rh_S_precentral-sup-part",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 238
+   "voxels": 1392
   },
   {
    "id": 187,
-   "src": 11156,
-   "name": "Structure 11156",
-   "color": "#C8B8A8",
+   "src": 12171,
+   "name": "ctx_rh_S_suborbital",
    "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 207
+   "voxels": 628
   },
   {
    "id": 188,
-   "src": 85,
-   "name": "Optic-Chiasm",
-   "color": "#B8B8B0",
-   "group": "other",
+   "src": 12172,
+   "name": "ctx_rh_S_subparietal",
+   "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 103
+   "voxels": 1190
   },
   {
    "id": 189,
-   "src": 30,
-   "name": "Left-vessel",
-   "color": "#B8B8B0",
-   "group": "other",
+   "src": 12173,
+   "name": "ctx_rh_S_temporal_inf",
+   "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 55
+   "voxels": 774
   },
   {
    "id": 190,
-   "src": 62,
-   "name": "Right-vessel",
-   "color": "#E8E2D8",
-   "group": "other",
+   "src": 12174,
+   "name": "ctx_rh_S_temporal_sup",
+   "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 43
+   "voxels": 6040
   },
   {
    "id": 191,
-   "src": 77,
-   "name": "WM-hypointensities",
-   "color": "#B8B8B0",
-   "group": "white",
+   "src": 12175,
+   "name": "ctx_rh_S_temporal_transverse",
+   "group": "cortex",
+   "color": "#C8B8A8",
    "regionId": null,
-   "voxels": 14
+   "voxels": 401
+  },
+  {
+   "id": 192,
+   "src": 90001,
+   "name": "Red nucleus",
+   "group": "brainstem",
+   "color": "#C1665E",
+   "regionId": "rn-l",
+   "voxels": 130
+  },
+  {
+   "id": 193,
+   "src": 90002,
+   "name": "Red nucleus",
+   "group": "brainstem",
+   "color": "#C1665E",
+   "regionId": "rn-r",
+   "voxels": 137
+  },
+  {
+   "id": 194,
+   "src": 90003,
+   "name": "Substantia nigra",
+   "group": "brainstem",
+   "color": "#5E6EC1",
+   "regionId": "sn-l",
+   "voxels": 119
+  },
+  {
+   "id": 195,
+   "src": 90004,
+   "name": "Substantia nigra",
+   "group": "brainstem",
+   "color": "#5E6EC1",
+   "regionId": "sn-r",
+   "voxels": 136
+  },
+  {
+   "id": 196,
+   "src": 90005,
+   "name": "Dentate nucleus",
+   "group": "cerebellum",
+   "color": "#C79A5E",
+   "regionId": "dt-l",
+   "voxels": 239
+  },
+  {
+   "id": 197,
+   "src": 90006,
+   "name": "Dentate nucleus",
+   "group": "cerebellum",
+   "color": "#C79A5E",
+   "regionId": "dt-r",
+   "voxels": 235
+  },
+  {
+   "id": 198,
+   "src": 90007,
+   "name": "Fornix",
+   "group": "white",
+   "color": "#DED3BC",
+   "regionId": "fx-m",
+   "voxels": 1911
+  },
+  {
+   "id": 199,
+   "src": 90008,
+   "name": "Mammillary body",
+   "group": "limbic",
+   "color": "#B26EC1",
+   "regionId": "mb-l",
+   "voxels": 100
+  },
+  {
+   "id": 200,
+   "src": 90009,
+   "name": "Olfactory bulb & tract",
+   "group": "other",
+   "color": "#6EC19A",
+   "regionId": "ob-l",
+   "voxels": 262
+  },
+  {
+   "id": 201,
+   "src": 90010,
+   "name": "Pituitary gland & infundibulum",
+   "group": "limbic",
+   "color": "#C15E92",
+   "regionId": "pit-m",
+   "voxels": 298
+  },
+  {
+   "id": 202,
+   "src": 90011,
+   "name": "Pineal gland",
+   "group": "limbic",
+   "color": "#8A7EC1",
+   "regionId": "ep-m",
+   "voxels": 89
   }
- ]
+ ],
+ "regions": {
+  "fp-m": {
+   "ids": [
+    57,
+    132
+   ],
+   "voxels": 26756,
+   "centroid": [
+    126.7,
+    155.18,
+    172.15
+   ],
+   "bbox": [
+    [
+     101,
+     153
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     115,
+     200
+    ]
+   ],
+   "approx": true,
+   "note": "Destrieux has no frontal-pole patch; approximated by the anterior superior frontal gyri."
+  },
+  "sfg-l": {
+   "ids": [
+    57
+   ],
+   "voxels": 14034,
+   "centroid": [
+    117.12,
+    154.3,
+    172.35
+   ],
+   "bbox": [
+    [
+     101,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     200
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "mfg-l": {
+   "ids": [
+    56
+   ],
+   "voxels": 5913,
+   "centroid": [
+    91.25,
+    161.11,
+    158.83
+   ],
+   "bbox": [
+    [
+     79,
+     111
+    ],
+    [
+     127,
+     193
+    ],
+    [
+     126,
+     186
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifgop-l": {
+   "ids": [
+    53
+   ],
+   "voxels": 2537,
+   "centroid": [
+    77.15,
+    139.53,
+    136.08
+   ],
+   "bbox": [
+    [
+     67,
+     91
+    ],
+    [
+     122,
+     154
+    ],
+    [
+     125,
+     153
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifgtr-l": {
+   "ids": [
+    55
+   ],
+   "voxels": 1223,
+   "centroid": [
+    77.34,
+    158.06,
+    131.75
+   ],
+   "bbox": [
+    [
+     71,
+     89
+    ],
+    [
+     148,
+     168
+    ],
+    [
+     120,
+     145
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifgor-l": {
+   "ids": [
+    54
+   ],
+   "voxels": 529,
+   "centroid": [
+    83.37,
+    158.95,
+    116.72
+   ],
+   "bbox": [
+    [
+     76,
+     97
+    ],
+    [
+     152,
+     167
+    ],
+    [
+     110,
+     126
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "prg-l": {
+   "ids": [
+    70
+   ],
+   "voxels": 5157,
+   "centroid": [
+    84.64,
+    118.73,
+    177.11
+   ],
+   "bbox": [
+    [
+     65,
+     116
+    ],
+    [
+     97,
+     137
+    ],
+    [
+     141,
+     203
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "prg-r": {
+   "ids": [
+    145
+   ],
+   "voxels": 5204,
+   "centroid": [
+    169.39,
+    120.18,
+    176.63
+   ],
+   "bbox": [
+    [
+     136,
+     190
+    ],
+    [
+     99,
+     138
+    ],
+    [
+     138,
+     203
+    ]
+   ],
+   "approx": true,
+   "note": "Mai marks the face/tongue subregion; the solid is the whole right precentral gyrus."
+  },
+  "pcl-m": {
+   "ids": [
+    44,
+    119
+   ],
+   "voxels": 4956,
+   "centroid": [
+    125.8,
+    95.01,
+    194.36
+   ],
+   "bbox": [
+    [
+     106,
+     145
+    ],
+    [
+     80,
+     115
+    ],
+    [
+     175,
+     205
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sma-m": {
+   "ids": [],
+   "voxels": 0,
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "approx": true,
+   "note": "SMA lies on the medial wall; Destrieux groups it without a dedicated patch."
+  },
+  "ofg-l": {
+   "ids": [
+    65
+   ],
+   "voxels": 5000,
+   "centroid": [
+    99.76,
+    163.56,
+    109.29
+   ],
+   "bbox": [
+    [
+     78,
+     121
+    ],
+    [
+     135,
+     189
+    ],
+    [
+     100,
+     126
+    ]
+   ],
+   "approx": true,
+   "note": "Orbital gyri complex reduced to the Destrieux orbital gyrus patch."
+  },
+  "sg-l": {
+   "ids": [
+    72
+   ],
+   "voxels": 2547,
+   "centroid": [
+    122.25,
+    167.41,
+    106.78
+   ],
+   "bbox": [
+    [
+     117,
+     126
+    ],
+    [
+     135,
+     193
+    ],
+    [
+     98,
+     121
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "fmg-l": {
+   "ids": [
+    42
+   ],
+   "voxels": 1783,
+   "centroid": [
+    103.87,
+    184.8,
+    118.14
+   ],
+   "bbox": [
+    [
+     89,
+     121
+    ],
+    [
+     176,
+     192
+    ],
+    [
+     106,
+     135
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "olfs-l": {
+   "ids": [
+    105
+   ],
+   "voxels": 914,
+   "centroid": [
+    114.93,
+    153.54,
+    107.22
+   ],
+   "bbox": [
+    [
+     108,
+     122
+    ],
+    [
+     134,
+     178
+    ],
+    [
+     100,
+     112
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sfs-l": {
+   "ids": [
+    96
+   ],
+   "voxels": 2620,
+   "centroid": [
+    103.29,
+    147.65,
+    171.02
+   ],
+   "bbox": [
+    [
+     95,
+     110
+    ],
+    [
+     122,
+     174
+    ],
+    [
+     152,
+     190
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ifs-l": {
+   "ids": [
+    94
+   ],
+   "voxels": 1636,
+   "centroid": [
+    87.41,
+    151.42,
+    147.78
+   ],
+   "bbox": [
+    [
+     80,
+     94
+    ],
+    [
+     134,
+     173
+    ],
+    [
+     131,
+     164
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ce-l": {
+   "ids": [
+    87
+   ],
+   "voxels": 3387,
+   "centroid": [
+    90.49,
+    108.15,
+    172.04
+   ],
+   "bbox": [
+    [
+     66,
+     119
+    ],
+    [
+     91,
+     125
+    ],
+    [
+     145,
+     196
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pog-l": {
+   "ids": [
+    69
+   ],
+   "voxels": 3126,
+   "centroid": [
+    82.26,
+    103.34,
+    180.21
+   ],
+   "bbox": [
+    [
+     63,
+     117
+    ],
+    [
+     90,
+     121
+    ],
+    [
+     148,
+     204
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "spl-l": {
+   "ids": [
+    68
+   ],
+   "voxels": 3436,
+   "centroid": [
+    105.95,
+    68.0,
+    185.34
+   ],
+   "bbox": [
+    [
+     87,
+     121
+    ],
+    [
+     46,
+     85
+    ],
+    [
+     163,
+     202
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pcun-m": {
+   "ids": [
+    71,
+    146
+   ],
+   "voxels": 7357,
+   "centroid": [
+    127.08,
+    68.9,
+    168.3
+   ],
+   "bbox": [
+    [
+     112,
+     143
+    ],
+    [
+     51,
+     97
+    ],
+    [
+     132,
+     202
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "smg-l": {
+   "ids": [
+    67
+   ],
+   "voxels": 4086,
+   "centroid": [
+    71.21,
+    91.26,
+    157.92
+   ],
+   "bbox": [
+    [
+     61,
+     87
+    ],
+    [
+     74,
+     109
+    ],
+    [
+     141,
+     176
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ang-l": {
+   "ids": [
+    66
+   ],
+   "voxels": 3199,
+   "centroid": [
+    84.49,
+    60.66,
+    163.8
+   ],
+   "bbox": [
+    [
+     66,
+     99
+    ],
+    [
+     45,
+     78
+    ],
+    [
+     140,
+     176
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ipocs-l": {
+   "ids": [
+    109
+   ],
+   "voxels": 2270,
+   "centroid": [
+    88.73,
+    92.9,
+    172.09
+   ],
+   "bbox": [
+    [
+     69,
+     108
+    ],
+    [
+     78,
+     109
+    ],
+    [
+     155,
+     196
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ips-l": {
+   "ids": [
+    98
+   ],
+   "voxels": 2300,
+   "centroid": [
+    97.82,
+    67.86,
+    165.46
+   ],
+   "bbox": [
+    [
+     79,
+     111
+    ],
+    [
+     48,
+     84
+    ],
+    [
+     150,
+     180
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pos-m": {
+   "ids": [
+    107,
+    182
+   ],
+   "voxels": 3739,
+   "centroid": [
+    128.39,
+    60.72,
+    150.46
+   ],
+   "bbox": [
+    [
+     105,
+     151
+    ],
+    [
+     46,
+     73
+    ],
+    [
+     134,
+     168
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "tp-l": {
+   "ids": [
+    85
+   ],
+   "voxels": 4131,
+   "centroid": [
+    93.11,
+    134.7,
+    89.11
+   ],
+   "bbox": [
+    [
+     75,
+     107
+    ],
+    [
+     118,
+     148
+    ],
+    [
+     80,
+     100
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "stg-l": {
+   "ids": [
+    75
+   ],
+   "voxels": 4484,
+   "centroid": [
+    69.5,
+    117.37,
+    120.17
+   ],
+   "bbox": [
+    [
+     59,
+     87
+    ],
+    [
+     75,
+     147
+    ],
+    [
+     95,
+     145
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sts-l": {
+   "ids": [
+    115
+   ],
+   "voxels": 4652,
+   "centroid": [
+    77.14,
+    87.05,
+    130.24
+   ],
+   "bbox": [
+    [
+     66,
+     89
+    ],
+    [
+     53,
+     127
+    ],
+    [
+     102,
+     163
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "mtg-l": {
+   "ids": [
+    79
+   ],
+   "voxels": 4906,
+   "centroid": [
+    67.24,
+    97.95,
+    113.18
+   ],
+   "bbox": [
+    [
+     59,
+     81
+    ],
+    [
+     62,
+     135
+    ],
+    [
+     88,
+     139
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "itg-l": {
+   "ids": [
+    78
+   ],
+   "voxels": 4259,
+   "centroid": [
+    75.87,
+    94.14,
+    99.85
+   ],
+   "bbox": [
+    [
+     67,
+     93
+    ],
+    [
+     61,
+     125
+    ],
+    [
+     81,
+     125
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ttg-l": {
+   "ids": [
+    74
+   ],
+   "voxels": 971,
+   "centroid": [
+    79.26,
+    108.85,
+    132.72
+   ],
+   "bbox": [
+    [
+     68,
+     91
+    ],
+    [
+     97,
+     123
+    ],
+    [
+     125,
+     140
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pte-l": {
+   "ids": [
+    77
+   ],
+   "voxels": 1484,
+   "centroid": [
+    69.45,
+    90.26,
+    142.82
+   ],
+   "bbox": [
+    [
+     61,
+     78
+    ],
+    [
+     78,
+     112
+    ],
+    [
+     129,
+     162
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ppo-l": {
+   "ids": [
+    76
+   ],
+   "voxels": 1578,
+   "centroid": [
+    87.06,
+    133.39,
+    105.26
+   ],
+   "bbox": [
+    [
+     74,
+     101
+    ],
+    [
+     116,
+     145
+    ],
+    [
+     93,
+     126
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "fug-l": {
+   "ids": [
+    62
+   ],
+   "voxels": 3055,
+   "centroid": [
+    92.38,
+    74.18,
+    107.28
+   ],
+   "bbox": [
+    [
+     81,
+     103
+    ],
+    [
+     51,
+     100
+    ],
+    [
+     99,
+     116
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "phg-l": {
+   "ids": [
+    64
+   ],
+   "voxels": 3243,
+   "centroid": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bbox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ec-l": {
+   "ids": [
+    64
+   ],
+   "voxels": 3243,
+   "centroid": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bbox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ],
+   "approx": true,
+   "note": "Entorhinal cortex = anterior parahippocampal patch in this atlas."
+  },
+  "un-l": {
+   "ids": [
+    64
+   ],
+   "voxels": 3243,
+   "centroid": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bbox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ],
+   "approx": true,
+   "note": "Uncus is the anteromedial hook of the parahippocampal gyrus; shown as that patch."
+  },
+  "its-l": {
+   "ids": [
+    114
+   ],
+   "voxels": 1007,
+   "centroid": [
+    74.08,
+    92.73,
+    109.32
+   ],
+   "bbox": [
+    [
+     67,
+     87
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     93,
+     132
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cos-l": {
+   "ids": [
+    92,
+    93
+   ],
+   "voxels": 1326,
+   "centroid": [
+    89.02,
+    95.42,
+    103.27
+   ],
+   "bbox": [
+    [
+     79,
+     109
+    ],
+    [
+     44,
+     119
+    ],
+    [
+     90,
+     122
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "rhs-l": {
+   "ids": [
+    92
+   ],
+   "voxels": 1088,
+   "centroid": [
+    86.2,
+    105.48,
+    99.99
+   ],
+   "bbox": [
+    [
+     79,
+     93
+    ],
+    [
+     90,
+     119
+    ],
+    [
+     90,
+     106
+    ]
+   ],
+   "approx": true,
+   "note": "Rhinal sulcus \u2248 the anterior end of the collateral sulcus in Destrieux."
+  },
+  "ocp-m": {
+   "ids": [
+    84,
+    159
+   ],
+   "voxels": 5504,
+   "centroid": [
+    130.11,
+    31.46,
+    123.9
+   ],
+   "bbox": [
+    [
+     95,
+     162
+    ],
+    [
+     24,
+     50
+    ],
+    [
+     108,
+     145
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cun-m": {
+   "ids": [
+    52,
+    127
+   ],
+   "voxels": 3693,
+   "centroid": [
+    127.63,
+    47.53,
+    144.92
+   ],
+   "bbox": [
+    [
+     113,
+     143
+    ],
+    [
+     26,
+     65
+    ],
+    [
+     131,
+     166
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "lgg-m": {
+   "ids": [
+    63,
+    138
+   ],
+   "voxels": 7068,
+   "centroid": [
+    127.66,
+    58.89,
+    122.19
+   ],
+   "bbox": [
+    [
+     104,
+     151
+    ],
+    [
+     33,
+     93
+    ],
+    [
+     111,
+     136
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "sog-l": {
+   "ids": [
+    61
+   ],
+   "voxels": 1520,
+   "centroid": [
+    112.34,
+    39.22,
+    154.4
+   ],
+   "bbox": [
+    [
+     102,
+     123
+    ],
+    [
+     28,
+     51
+    ],
+    [
+     137,
+     170
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "mog-l": {
+   "ids": [
+    60
+   ],
+   "voxels": 2370,
+   "centroid": [
+    87.4,
+    44.37,
+    138.78
+   ],
+   "bbox": [
+    [
+     76,
+     104
+    ],
+    [
+     30,
+     58
+    ],
+    [
+     116,
+     159
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "iog-l": {
+   "ids": [
+    43
+   ],
+   "voxels": 1452,
+   "centroid": [
+    89.8,
+    45.37,
+    113.82
+   ],
+   "bbox": [
+    [
+     80,
+     105
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     108,
+     124
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cs-m": {
+   "ids": [
+    86,
+    161
+   ],
+   "voxels": 4760,
+   "centroid": [
+    127.47,
+    63.42,
+    131.72
+   ],
+   "bbox": [
+    [
+     101,
+     156
+    ],
+    [
+     33,
+     87
+    ],
+    [
+     120,
+     142
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "tos-l": {
+   "ids": [
+    100
+   ],
+   "voxels": 1003,
+   "centroid": [
+    99.46,
+    47.46,
+    145.89
+   ],
+   "bbox": [
+    [
+     92,
+     110
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     140,
+     155
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cg-m": {
+   "ids": [
+    47,
+    122
+   ],
+   "voxels": 6827,
+   "centroid": [
+    128.32,
+    166.81,
+    135.15
+   ],
+   "bbox": [
+    [
+     113,
+     143
+    ],
+    [
+     150,
+     183
+    ],
+    [
+     111,
+     162
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cg-m-2": {
+   "ids": [
+    50,
+    51,
+    125,
+    126
+   ],
+   "voxels": 4136,
+   "centroid": [
+    127.52,
+    86.19,
+    150.77
+   ],
+   "bbox": [
+    [
+     112,
+     143
+    ],
+    [
+     69,
+     106
+    ],
+    [
+     122,
+     172
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "icg-m": {
+   "ids": [
+    51,
+    126
+   ],
+   "voxels": 1271,
+   "centroid": [
+    128.74,
+    78.1,
+    133.97
+   ],
+   "bbox": [
+    [
+     112,
+     143
+    ],
+    [
+     69,
+     88
+    ],
+    [
+     122,
+     144
+    ]
+   ],
+   "approx": true,
+   "note": "Isthmus = the most ventral posterior cingulate band in this atlas."
+  },
+  "ptg-m": {
+   "ids": [
+    73,
+    148
+   ],
+   "voxels": 891,
+   "centroid": [
+    128.02,
+    142.1,
+    115.92
+   ],
+   "bbox": [
+    [
+     121,
+     135
+    ],
+    [
+     132,
+     155
+    ],
+    [
+     106,
+     123
+    ]
+   ],
+   "approx": true,
+   "note": "Paraterminal gyrus \u2248 the subcallosal patch just anterior to it."
+  },
+  "scg-m": {
+   "ids": [
+    73,
+    148
+   ],
+   "voxels": 891,
+   "centroid": [
+    128.02,
+    142.1,
+    115.92
+   ],
+   "bbox": [
+    [
+     121,
+     135
+    ],
+    [
+     132,
+     155
+    ],
+    [
+     106,
+     123
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pcg-m": {
+   "ids": [
+    48,
+    123
+   ],
+   "voxels": 4174,
+   "centroid": [
+    127.88,
+    144.34,
+    161.78
+   ],
+   "bbox": [
+    [
+     114,
+     141
+    ],
+    [
+     127,
+     160
+    ],
+    [
+     144,
+     181
+    ]
+   ],
+   "approx": true,
+   "note": "Paracingulate runs dorsal to the cingulate; shown as the mid-anterior cingulate patch."
+  },
+  "hf-l": {
+   "ids": [
+    13
+   ],
+   "voxels": 5101,
+   "centroid": [
+    100.87,
+    103.67,
+    111.8
+   ],
+   "bbox": [
+    [
+     90,
+     115
+    ],
+    [
+     85,
+     120
+    ],
+    [
+     95,
+     132
+    ]
+   ],
+   "approx": true,
+   "note": "The fissure hugs the hippocampus; no separate cortical patch exists \u2014 hippocampal volume shown."
+  },
+  "ins-l": {
+   "ids": [
+    58,
+    59
+   ],
+   "voxels": 3340,
+   "centroid": [
+    89.42,
+    130.56,
+    124.53
+   ],
+   "bbox": [
+    [
+     85,
+     98
+    ],
+    [
+     105,
+     152
+    ],
+    [
+     107,
+     142
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "lf-l": {
+   "ids": [
+    80,
+    81,
+    82
+   ],
+   "voxels": 2155,
+   "centroid": [
+    85.89,
+    114.73,
+    139.04
+   ],
+   "bbox": [
+    [
+     74,
+     97
+    ],
+    [
+     83,
+     161
+    ],
+    [
+     116,
+     156
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cis-l": {
+   "ids": [
+    89,
+    90,
+    91
+   ],
+   "voxels": 6046,
+   "centroid": [
+    89.68,
+    128.58,
+    126.34
+   ],
+   "bbox": [
+    [
+     77,
+     102
+    ],
+    [
+     99,
+     159
+    ],
+    [
+     101,
+     148
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba4-r": {
+   "ids": [
+    145
+   ],
+   "voxels": 5204,
+   "centroid": [
+    169.39,
+    120.18,
+    176.63
+   ],
+   "bbox": [
+    [
+     136,
+     190
+    ],
+    [
+     99,
+     138
+    ],
+    [
+     138,
+     203
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba6-l": {
+   "ids": [
+    57,
+    70
+   ],
+   "voxels": 19191,
+   "centroid": [
+    108.39,
+    144.74,
+    173.63
+   ],
+   "bbox": [
+    [
+     65,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     203
+    ]
+   ],
+   "approx": true,
+   "note": "BA 6 spans premotor cortex: precentral gyrus, posterior SFG and the medial wall; shown as precentral+SFG."
+  },
+  "ba8-l": {
+   "ids": [
+    56,
+    70
+   ],
+   "voxels": 11070,
+   "centroid": [
+    88.17,
+    141.37,
+    167.35
+   ],
+   "bbox": [
+    [
+     65,
+     116
+    ],
+    [
+     97,
+     193
+    ],
+    [
+     126,
+     203
+    ]
+   ],
+   "approx": true,
+   "note": "Frontal eye field sits at the middle-frontal/precentral junction; shown as those patches."
+  },
+  "ba9-l": {
+   "ids": [
+    56,
+    57
+   ],
+   "voxels": 19947,
+   "centroid": [
+    109.45,
+    156.32,
+    168.34
+   ],
+   "bbox": [
+    [
+     79,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     200
+    ]
+   ],
+   "approx": true,
+   "note": "DLPFC spans middle and superior frontal gyri."
+  },
+  "ba10-l": {
+   "ids": [
+    56,
+    57
+   ],
+   "voxels": 19947,
+   "centroid": [
+    109.45,
+    156.32,
+    168.34
+   ],
+   "bbox": [
+    [
+     79,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     200
+    ]
+   ],
+   "approx": true,
+   "note": "Frontopolar cortex = the anterior poles of SFG and MFG in this atlas."
+  },
+  "ba11-l": {
+   "ids": [
+    54,
+    65,
+    72
+   ],
+   "voxels": 8076,
+   "centroid": [
+    105.78,
+    164.47,
+    108.99
+   ],
+   "bbox": [
+    [
+     76,
+     126
+    ],
+    [
+     135,
+     193
+    ],
+    [
+     98,
+     126
+    ]
+   ],
+   "approx": true,
+   "note": "Orbitofrontal BA 11 shown as the orbital complex."
+  },
+  "ba44-l": {
+   "ids": [
+    53
+   ],
+   "voxels": 2537,
+   "centroid": [
+    77.15,
+    139.53,
+    136.08
+   ],
+   "bbox": [
+    [
+     67,
+     91
+    ],
+    [
+     122,
+     154
+    ],
+    [
+     125,
+     153
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba45-l": {
+   "ids": [
+    55
+   ],
+   "voxels": 1223,
+   "centroid": [
+    77.34,
+    158.06,
+    131.75
+   ],
+   "bbox": [
+    [
+     71,
+     89
+    ],
+    [
+     148,
+     168
+    ],
+    [
+     120,
+     145
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba1-r": {
+   "ids": [
+    144
+   ],
+   "voxels": 2950,
+   "centroid": [
+    171.22,
+    104.26,
+    181.09
+   ],
+   "bbox": [
+    [
+     138,
+     193
+    ],
+    [
+     91,
+     122
+    ],
+    [
+     147,
+     204
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba17-m": {
+   "ids": [
+    52,
+    63,
+    86,
+    127,
+    138,
+    161
+   ],
+   "voxels": 15521,
+   "centroid": [
+    127.6,
+    57.58,
+    130.52
+   ],
+   "bbox": [
+    [
+     101,
+     156
+    ],
+    [
+     26,
+     93
+    ],
+    [
+     111,
+     166
+    ]
+   ],
+   "approx": true,
+   "note": "V1 banks the calcarine sulcus; shown as the calcarine patch (plus cuneus/lingual walls)."
+  },
+  "ba18-m": {
+   "ids": [
+    52,
+    60,
+    63,
+    127,
+    135,
+    138
+   ],
+   "voxels": 15711,
+   "centroid": [
+    128.18,
+    52.11,
+    133.18
+   ],
+   "bbox": [
+    [
+     76,
+     179
+    ],
+    [
+     26,
+     93
+    ],
+    [
+     111,
+     166
+    ]
+   ],
+   "approx": true,
+   "note": "Visual association cortex spread across cuneus, lingual and middle occipital patches."
+  },
+  "ba20-l": {
+   "ids": [
+    78
+   ],
+   "voxels": 4259,
+   "centroid": [
+    75.87,
+    94.14,
+    99.85
+   ],
+   "bbox": [
+    [
+     67,
+     93
+    ],
+    [
+     61,
+     125
+    ],
+    [
+     81,
+     125
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba21-l": {
+   "ids": [
+    79
+   ],
+   "voxels": 4906,
+   "centroid": [
+    67.24,
+    97.95,
+    113.18
+   ],
+   "bbox": [
+    [
+     59,
+     81
+    ],
+    [
+     62,
+     135
+    ],
+    [
+     88,
+     139
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba22-l": {
+   "ids": [
+    75
+   ],
+   "voxels": 4484,
+   "centroid": [
+    69.5,
+    117.37,
+    120.17
+   ],
+   "bbox": [
+    [
+     59,
+     87
+    ],
+    [
+     75,
+     147
+    ],
+    [
+     95,
+     145
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba37-l": {
+   "ids": [
+    62,
+    78,
+    79
+   ],
+   "voxels": 12220,
+   "centroid": [
+    76.53,
+    90.68,
+    107.06
+   ],
+   "bbox": [
+    [
+     59,
+     103
+    ],
+    [
+     51,
+     135
+    ],
+    [
+     81,
+     139
+    ]
+   ],
+   "approx": true,
+   "note": "Occipitotemporal BA 37 spans fusiform and posterior IT/MTG."
+  },
+  "ba39-l": {
+   "ids": [
+    66
+   ],
+   "voxels": 3199,
+   "centroid": [
+    84.49,
+    60.66,
+    163.8
+   ],
+   "bbox": [
+    [
+     66,
+     99
+    ],
+    [
+     45,
+     78
+    ],
+    [
+     140,
+     176
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba40-l": {
+   "ids": [
+    67
+   ],
+   "voxels": 4086,
+   "centroid": [
+    71.21,
+    91.26,
+    157.92
+   ],
+   "bbox": [
+    [
+     61,
+     87
+    ],
+    [
+     74,
+     109
+    ],
+    [
+     141,
+     176
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ba41-l": {
+   "ids": [
+    74,
+    76,
+    77
+   ],
+   "voxels": 4033,
+   "centroid": [
+    78.7,
+    111.61,
+    125.69
+   ],
+   "bbox": [
+    [
+     61,
+     101
+    ],
+    [
+     78,
+     145
+    ],
+    [
+     93,
+     162
+    ]
+   ],
+   "approx": true,
+   "note": "Auditory core+belt: transverse temporal gyri plus the flanking plana."
+  },
+  "ba24-m": {
+   "ids": [
+    47,
+    48,
+    122,
+    123
+   ],
+   "voxels": 11001,
+   "centroid": [
+    128.15,
+    158.28,
+    145.25
+   ],
+   "bbox": [
+    [
+     113,
+     143
+    ],
+    [
+     127,
+     183
+    ],
+    [
+     111,
+     181
+    ]
+   ],
+   "approx": true,
+   "note": "ACC shown as the anterior + mid-anterior cingulate patches."
+  },
+  "ba25-m": {
+   "ids": [
+    73,
+    148
+   ],
+   "voxels": 891,
+   "centroid": [
+    128.02,
+    142.1,
+    115.92
+   ],
+   "bbox": [
+    [
+     121,
+     135
+    ],
+    [
+     132,
+     155
+    ],
+    [
+     106,
+     123
+    ]
+   ],
+   "approx": true,
+   "note": "Subgenual cingulate \u2248 subcallosal patch."
+  },
+  "ba28-l": {
+   "ids": [
+    64
+   ],
+   "voxels": 3243,
+   "centroid": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bbox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ],
+   "approx": true,
+   "note": "Entorhinal BA 28 = anterior parahippocampal patch."
+  },
+  "ba23-m": {
+   "ids": [
+    50,
+    51,
+    125,
+    126
+   ],
+   "voxels": 4136,
+   "centroid": [
+    127.52,
+    86.19,
+    150.77
+   ],
+   "bbox": [
+    [
+     112,
+     143
+    ],
+    [
+     69,
+     106
+    ],
+    [
+     122,
+     172
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cd-l": {
+   "ids": [
+    7
+   ],
+   "voxels": 3627,
+   "centroid": [
+    111.97,
+    137.44,
+    133.91
+   ],
+   "bbox": [
+    [
+     105,
+     120
+    ],
+    [
+     104,
+     153
+    ],
+    [
+     118,
+     151
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pu-l": {
+   "ids": [
+    8
+   ],
+   "voxels": 7242,
+   "centroid": [
+    100.63,
+    127.84,
+    124.91
+   ],
+   "bbox": [
+    [
+     91,
+     116
+    ],
+    [
+     106,
+     146
+    ],
+    [
+     112,
+     140
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "egp-l": {
+   "ids": [
+    9
+   ],
+   "voxels": 1765,
+   "centroid": [
+    106.08,
+    122.81,
+    124.59
+   ],
+   "bbox": [
+    [
+     99,
+     115
+    ],
+    [
+     110,
+     133
+    ],
+    [
+     119,
+     133
+    ]
+   ],
+   "approx": true,
+   "note": "Mai separates external/internal segments; aseg pallidum is the whole nucleus."
+  },
+  "th-l": {
+   "ids": [
+    6
+   ],
+   "voxels": 8149,
+   "centroid": [
+    115.09,
+    108.31,
+    132.15
+   ],
+   "bbox": [
+    [
+     101,
+     127
+    ],
+    [
+     91,
+     127
+    ],
+    [
+     121,
+     144
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "hi-l": {
+   "ids": [
+    13
+   ],
+   "voxels": 5101,
+   "centroid": [
+    100.87,
+    103.67,
+    111.8
+   ],
+   "bbox": [
+    [
+     90,
+     115
+    ],
+    [
+     85,
+     120
+    ],
+    [
+     95,
+     132
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "amg-l": {
+   "ids": [
+    14
+   ],
+   "voxels": 1941,
+   "centroid": [
+    103.09,
+    120.66,
+    106.36
+   ],
+   "bbox": [
+    [
+     94,
+     112
+    ],
+    [
+     113,
+     126
+    ],
+    [
+     96,
+     116
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cl-l": {
+   "ids": [],
+   "voxels": 0,
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "approx": false,
+   "note": "The claustrum is a paper-thin sheet between putamen and insula \u2014 below the resolution of the volumetric atlas. Point view only."
+  },
+  "rn-l": {
+   "ids": [
+    192
+   ],
+   "voxels": 130,
+   "centroid": [
+    120.65,
+    110.78,
+    116.04
+   ],
+   "bbox": [
+    [
+     118,
+     123
+    ],
+    [
+     108,
+     114
+    ],
+    [
+     114,
+     118
+    ]
+   ],
+   "approx": false,
+   "note": "Red nucleus is not segmented in the volumetric atlas. Point view only."
+  },
+  "sn-l": {
+   "ids": [
+    194
+   ],
+   "voxels": 119,
+   "centroid": [
+    119.99,
+    109.24,
+    112.24
+   ],
+   "bbox": [
+    [
+     117,
+     123
+    ],
+    [
+     105,
+     113
+    ],
+    [
+     111,
+     114
+    ]
+   ],
+   "approx": false,
+   "note": "Substantia nigra is not segmented in the volumetric atlas. Point view only."
+  },
+  "dt-l": {
+   "ids": [
+    196
+   ],
+   "voxels": 239,
+   "centroid": [
+    111.32,
+    73.7,
+    83.85
+   ],
+   "bbox": [
+    [
+     103,
+     118
+    ],
+    [
+     66,
+     81
+    ],
+    [
+     78,
+     91
+    ]
+   ],
+   "approx": false,
+   "note": "Dentate nucleus is inside the cerebellar white matter, below atlas resolution. Point view only."
+  },
+  "lv-l": {
+   "ids": [
+    2
+   ],
+   "voxels": 21317,
+   "centroid": [
+    112.47,
+    114.19,
+    140.78
+   ],
+   "bbox": [
+    [
+     90,
+     127
+    ],
+    [
+     63,
+     160
+    ],
+    [
+     118,
+     157
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "3v-m": {
+   "ids": [
+    10
+   ],
+   "voxels": 1857,
+   "centroid": [
+    127.58,
+    117.48,
+    122.71
+   ],
+   "bbox": [
+    [
+     123,
+     132
+    ],
+    [
+     100,
+     130
+    ],
+    [
+     110,
+     134
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "aq-m": {
+   "ids": [
+    12
+   ],
+   "voxels": 26626,
+   "centroid": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bbox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ],
+   "approx": true,
+   "note": "The aqueduct runs inside the midbrain; the whole brainstem volume shown faintly."
+  },
+  "4v-m": {
+   "ids": [
+    11
+   ],
+   "voxels": 2237,
+   "centroid": [
+    127.54,
+    81.44,
+    93.78
+   ],
+   "bbox": [
+    [
+     116,
+     136
+    ],
+    [
+     72,
+     92
+    ],
+    [
+     74,
+     114
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cc-m": {
+   "ids": [
+    37,
+    38,
+    39,
+    40,
+    41
+   ],
+   "voxels": 3963,
+   "centroid": [
+    127.67,
+    122.23,
+    143.34
+   ],
+   "bbox": [
+    [
+     125,
+     130
+    ],
+    [
+     83,
+     161
+    ],
+    [
+     123,
+     157
+    ]
+   ],
+   "approx": false,
+   "note": "The corpus callosum is not isolated from cerebral white matter in this atlas. Point view only."
+  },
+  "fx-m": {
+   "ids": [
+    198
+   ],
+   "voxels": 1911,
+   "centroid": [
+    127.71,
+    113.14,
+    128.33
+   ],
+   "bbox": [
+    [
+     102,
+     154
+    ],
+    [
+     93,
+     137
+    ],
+    [
+     112,
+     140
+    ]
+   ],
+   "approx": false,
+   "note": "The fornix is below volumetric atlas resolution. Point view only."
+  },
+  "mb-l": {
+   "ids": [
+    199
+   ],
+   "voxels": 100,
+   "centroid": [
+    122.24,
+    114.76,
+    112.9
+   ],
+   "bbox": [
+    [
+     120,
+     125
+    ],
+    [
+     112,
+     117
+    ],
+    [
+     111,
+     115
+    ]
+   ],
+   "approx": false,
+   "note": "Mammillary body is a few voxels wide \u2014 not segmented. Point view only."
+  },
+  "ob-l": {
+   "ids": [
+    200
+   ],
+   "voxels": 262,
+   "centroid": [
+    119.07,
+    162.97,
+    99.34
+   ],
+   "bbox": [
+    [
+     116,
+     122
+    ],
+    [
+     148,
+     173
+    ],
+    [
+     96,
+     104
+    ]
+   ],
+   "approx": false,
+   "note": "Olfactory bulb/tract is not part of the volumetric atlas. Point view only."
+  },
+  "och-m": {
+   "ids": [
+    36
+   ],
+   "voxels": 101,
+   "centroid": [
+    128.46,
+    127.82,
+    108.52
+   ],
+   "bbox": [
+    [
+     121,
+     135
+    ],
+    [
+     125,
+     131
+    ],
+    [
+     105,
+     111
+    ]
+   ],
+   "approx": false,
+   "note": "Optic chiasm is not segmented in the volumetric atlas. Point view only."
+  },
+  "pit-m": {
+   "ids": [
+    201
+   ],
+   "voxels": 298,
+   "centroid": [
+    127.76,
+    125.11,
+    99.78
+   ],
+   "bbox": [
+    [
+     124,
+     132
+    ],
+    [
+     122,
+     128
+    ],
+    [
+     95,
+     109
+    ]
+   ],
+   "approx": false,
+   "note": "Pituitary is outside the cerebrum and not segmented here. Point view only."
+  },
+  "ep-m": {
+   "ids": [
+    202
+   ],
+   "voxels": 89,
+   "centroid": [
+    127.72,
+    103.76,
+    130.85
+   ],
+   "bbox": [
+    [
+     126,
+     130
+    ],
+    [
+     101,
+     107
+    ],
+    [
+     129,
+     133
+    ]
+   ],
+   "approx": false,
+   "note": "Pineal gland is not segmented in the volumetric atlas. Point view only."
+  },
+  "ch-l": {
+   "ids": [
+    5
+   ],
+   "voxels": 64270,
+   "centroid": [
+    104.72,
+    63.61,
+    89.34
+   ],
+   "bbox": [
+    [
+     74,
+     128
+    ],
+    [
+     36,
+     95
+    ],
+    [
+     64,
+     125
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "ver-m": {
+   "ids": [
+    5,
+    24
+   ],
+   "voxels": 128824,
+   "centroid": [
+    127.74,
+    63.59,
+    89.58
+   ],
+   "bbox": [
+    [
+     74,
+     181
+    ],
+    [
+     35,
+     96
+    ],
+    [
+     63,
+     125
+    ]
+   ],
+   "approx": true,
+   "note": "The vermis is the midline strip of cerebellar cortex; shown as both hemispheres' cortex."
+  },
+  "to-l": {
+   "ids": [
+    5
+   ],
+   "voxels": 64270,
+   "centroid": [
+    104.72,
+    63.61,
+    89.34
+   ],
+   "bbox": [
+    [
+     74,
+     128
+    ],
+    [
+     36,
+     95
+    ],
+    [
+     64,
+     125
+    ]
+   ],
+   "approx": true,
+   "note": "The tonsil is a inferior cerebellar subregion; whole left cerebellar cortex shown."
+  },
+  "mb-mes-m": {
+   "ids": [
+    12
+   ],
+   "voxels": 26626,
+   "centroid": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bbox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ],
+   "approx": true,
+   "note": "Midbrain shown as the whole brainstem volume."
+  },
+  "pons-m": {
+   "ids": [
+    12
+   ],
+   "voxels": 26626,
+   "centroid": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bbox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ],
+   "approx": true,
+   "note": "Pons shown as the whole brainstem volume."
+  },
+  "md-m": {
+   "ids": [
+    12
+   ],
+   "voxels": 26626,
+   "centroid": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bbox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ],
+   "approx": true,
+   "note": "Medulla shown as the whole brainstem volume."
+  },
+  "sc-r": {
+   "ids": [
+    12
+   ],
+   "voxels": 26626,
+   "centroid": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bbox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ],
+   "approx": true,
+   "note": "Superior colliculus (dorsal midbrain) not segmented; whole brainstem shown."
+  },
+  "ic-r": {
+   "ids": [
+    12
+   ],
+   "voxels": 26626,
+   "centroid": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bbox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ],
+   "approx": true,
+   "note": "Inferior colliculus (dorsal midbrain) not segmented; whole brainstem shown."
+  },
+  "th-r": {
+   "ids": [
+    25
+   ],
+   "voxels": 8113,
+   "centroid": [
+    139.66,
+    108.93,
+    132.63
+   ],
+   "bbox": [
+    [
+     128,
+     153
+    ],
+    [
+     92,
+     126
+    ],
+    [
+     121,
+     144
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cd-r": {
+   "ids": [
+    26
+   ],
+   "voxels": 3851,
+   "centroid": [
+    143.16,
+    137.46,
+    135.24
+   ],
+   "bbox": [
+    [
+     133,
+     149
+    ],
+    [
+     105,
+     153
+    ],
+    [
+     119,
+     153
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "pu-r": {
+   "ids": [
+    27
+   ],
+   "voxels": 6872,
+   "centroid": [
+    153.94,
+    128.55,
+    124.75
+   ],
+   "bbox": [
+    [
+     139,
+     163
+    ],
+    [
+     107,
+     146
+    ],
+    [
+     112,
+     140
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "egp-r": {
+   "ids": [
+    28
+   ],
+   "voxels": 1804,
+   "centroid": [
+    149.11,
+    123.06,
+    125.05
+   ],
+   "bbox": [
+    [
+     141,
+     156
+    ],
+    [
+     110,
+     135
+    ],
+    [
+     119,
+     133
+    ]
+   ],
+   "approx": true,
+   "note": "Mai separates external/internal segments; aseg pallidum is the whole nucleus."
+  },
+  "hi-r": {
+   "ids": [
+    29
+   ],
+   "voxels": 5314,
+   "centroid": [
+    154.81,
+    104.74,
+    111.92
+   ],
+   "bbox": [
+    [
+     141,
+     166
+    ],
+    [
+     85,
+     120
+    ],
+    [
+     96,
+     132
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "amg-r": {
+   "ids": [
+    30
+   ],
+   "voxels": 2228,
+   "centroid": [
+    151.94,
+    121.99,
+    106.26
+   ],
+   "bbox": [
+    [
+     141,
+     162
+    ],
+    [
+     113,
+     128
+    ],
+    [
+     95,
+     117
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "rn-r": {
+   "ids": [
+    193
+   ],
+   "voxels": 137,
+   "centroid": [
+    134.65,
+    110.86,
+    115.96
+   ],
+   "bbox": [
+    [
+     132,
+     137
+    ],
+    [
+     108,
+     114
+    ],
+    [
+     114,
+     118
+    ]
+   ],
+   "approx": false,
+   "note": "Red nucleus is not segmented in the volumetric atlas. Point view only."
+  },
+  "sn-r": {
+   "ids": [
+    195
+   ],
+   "voxels": 136,
+   "centroid": [
+    135.18,
+    109.76,
+    112.23
+   ],
+   "bbox": [
+    [
+     132,
+     138
+    ],
+    [
+     105,
+     114
+    ],
+    [
+     111,
+     114
+    ]
+   ],
+   "approx": false,
+   "note": "Substantia nigra is not segmented in the volumetric atlas. Point view only."
+  },
+  "dt-r": {
+   "ids": [
+    197
+   ],
+   "voxels": 235,
+   "centroid": [
+    145.41,
+    71.83,
+    83.77
+   ],
+   "bbox": [
+    [
+     138,
+     152
+    ],
+    [
+     66,
+     81
+    ],
+    [
+     78,
+     91
+    ]
+   ],
+   "approx": false,
+   "note": "Dentate nucleus is below atlas resolution. Point view only."
+  },
+  "ins-r": {
+   "ids": [
+    133,
+    134
+   ],
+   "voxels": 2931,
+   "centroid": [
+    165.96,
+    131.51,
+    124.07
+   ],
+   "bbox": [
+    [
+     158,
+     170
+    ],
+    [
+     110,
+     152
+    ],
+    [
+     107,
+     139
+    ]
+   ],
+   "approx": false,
+   "note": ""
+  },
+  "cl-r": {
+   "ids": [],
+   "voxels": 0,
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "approx": false,
+   "note": "The claustrum is below volumetric atlas resolution. Point view only."
+  }
+ }
 }

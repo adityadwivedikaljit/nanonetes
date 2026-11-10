@@ -1,0 +1,121 @@
+# region	src_ids	lut_ids	voxels	approx	name
+fp-m	11116,12116	57,132	26756	true	Frontal pole
+sfg-l	11116	57	14034	false	Superior frontal gyrus
+mfg-l	11115	56	5913	false	Middle frontal gyrus
+ifgop-l	11112	53	2537	false	Inferior frontal gyrus, opercular part
+ifgtr-l	11114	55	1223	false	Inferior frontal gyrus, triangular part
+ifgor-l	11113	54	529	false	Inferior frontal gyrus, orbital part
+prg-l	11129	70	5157	false	Precentral gyrus
+prg-r	12129	145	5204	true	Precentral gyrus, face/tongue region
+pcl-m	11103,12103	44,119	4956	false	Paracentral lobule
+sma-m			0	true	Supplementary motor area
+ofg-l	11124	65	5000	true	Orbitofrontal gyri
+sg-l	11131	72	2547	false	Straight gyrus (gyrus rectus)
+fmg-l	11101	42	1783	false	Frontomarginal gyrus
+olfs-l	11164	105	914	false	Olfactory sulcus
+sfs-l	11155	96	2620	false	Superior frontal sulcus
+ifs-l	11153	94	1636	false	Inferior frontal sulcus
+ce-l	11146	87	3387	false	Central sulcus
+pog-l	11128	69	3126	false	Postcentral gyrus
+spl-l	11127	68	3436	false	Superior parietal lobule
+pcun-m	11130,12130	71,146	7357	false	Precuneus
+smg-l	11126	67	4086	false	Supramarginal gyrus
+ang-l	11125	66	3199	false	Angular gyrus
+ipocs-l	11168	109	2270	false	Postcentral sulcus
+ips-l	11157	98	2300	false	Intraparietal sulcus
+pos-m	11166,12166	107,182	3739	false	Parieto-occipital sulcus
+tp-l	11144	85	4131	false	Temporal pole
+stg-l	11134	75	4484	false	Superior temporal gyrus
+sts-l	11174	115	4652	false	Superior temporal sulcus
+mtg-l	11138	79	4906	false	Middle temporal gyrus
+itg-l	11137	78	4259	false	Inferior temporal gyrus
+ttg-l	11133	74	971	false	Transverse temporal gyrus (Heschl)
+pte-l	11136	77	1484	false	Planum temporale
+ppo-l	11135	76	1578	false	Planum polare
+fug-l	11121	62	3055	false	Fusiform gyrus
+phg-l	11123	64	3243	false	Parahippocampal gyrus
+ec-l	11123	64	3243	true	Entorhinal cortex
+un-l	11123	64	3243	true	Uncus
+its-l	11173	114	1007	false	Inferior temporal sulcus
+cos-l	11151,11152	92,93	1326	false	Collateral sulcus
+rhs-l	11151	92	1088	true	Rhinal sulcus
+ocp-m	11143,12143	84,159	5504	false	Occipital pole
+cun-m	11111,12111	52,127	3693	false	Cuneus
+lgg-m	11122,12122	63,138	7068	false	Lingual gyrus
+sog-l	11120	61	1520	false	Superior occipital gyrus
+mog-l	11119	60	2370	false	Middle occipital gyrus
+iog-l	11102	43	1452	false	Inferior occipital gyrus
+cs-m	11145,12145	86,161	4760	false	Calcarine sulcus
+tos-l	11159	100	1003	false	Transverse occipital sulcus
+cg-m	11106,12106	47,122	6827	false	Cingulate gyrus, anterior
+cg-m-2	11109,11110,12109,12110	50,51,125,126	4136	false	Cingulate gyrus, posterior
+icg-m	11110,12110	51,126	1271	true	Isthmus of cingulate gyrus
+ptg-m	11132,12132	73,148	891	true	Paraterminal gyrus
+scg-m	11132,12132	73,148	891	false	Subcallosal gyrus
+pcg-m	11107,12107	48,123	4174	true	Paracingulate gyrus
+hf-l	17	13	5101	true	Hippocampal fissure
+ins-l	11117,11118	58,59	3340	false	Insular cortex
+lf-l	11139,11140,11141	80,81,82	2155	false	Lateral (Sylvian) fissure
+cis-l	11148,11149,11150	89,90,91	6046	false	Circular insular sulcus
+ba4-r	12129	145	5204	false	BA 4 - primary motor
+ba6-l	11116,11129	57,70	19191	true	BA 6 - premotor/SMA
+ba8-l	11115,11129	56,70	11070	true	BA 8 - frontal eye field
+ba9-l	11115,11116	56,57	19947	true	BA 9 - dorsolateral prefrontal
+ba10-l	11115,11116	56,57	19947	true	BA 10 - frontopolar
+ba11-l	11113,11124,11131	54,65,72	8076	true	BA 11 - orbitofrontal
+ba44-l	11112	53	2537	false	BA 44 - Broca (opercular)
+ba45-l	11114	55	1223	false	BA 45 - Broca (triangular)
+ba1-r	12128	144	2950	false	BA 1-3 - primary somatosensory
+ba17-m	11111,11122,11145,12111,12122,12145	52,63,86,127,138,161	15521	true	BA 17 - primary visual (V1)
+ba18-m	11111,11119,11122,12111,12119,12122	52,60,63,127,135,138	15711	true	BA 18/19 - visual association
+ba20-l	11137	78	4259	false	BA 20 - inferior temporal
+ba21-l	11138	79	4906	false	BA 21 - middle temporal
+ba22-l	11134	75	4484	false	BA 22 - Wernicke
+ba37-l	11121,11137,11138	62,78,79	12220	true	BA 37 - occipitotemporal
+ba39-l	11125	66	3199	false	BA 39 - angular
+ba40-l	11126	67	4086	false	BA 40 - supramarginal
+ba41-l	11133,11135,11136	74,76,77	4033	true	BA 41/42 - auditory core+belt
+ba24-m	11106,11107,12106,12107	47,48,122,123	11001	true	BA 24/32 - anterior cingulate
+ba25-m	11132,12132	73,148	891	true	BA 25 - subgenual cingulate
+ba28-l	11123	64	3243	true	BA 28 - entorhinal
+ba23-m	11109,11110,12109,12110	50,51,125,126	4136	false	BA 23/31 - posterior cingulate
+cd-l	11	7	3627	false	Caudate nucleus
+pu-l	12	8	7242	false	Putamen
+egp-l	13	9	1765	true	Globus pallidus, external segment
+th-l	10	6	8149	false	Thalamus
+hi-l	17	13	5101	false	Hippocampus
+amg-l	18	14	1941	false	Amygdala
+cl-l			0	false	Claustrum
+rn-l	90001	192	130	false	Red nucleus
+sn-l	90003	194	119	false	Substantia nigra
+dt-l	90005	196	239	false	Dentate nucleus
+lv-l	4	2	21317	false	Lateral ventricle
+3v-m	14	10	1857	false	Third ventricle
+aq-m	16	12	26626	true	Cerebral aqueduct
+4v-m	15	11	2237	false	Fourth ventricle
+cc-m	251,252,253,254,255	37,38,39,40,41	3963	false	Corpus callosum
+fx-m	90007	198	1911	false	Fornix
+mb-l	90008	199	100	false	Mammillary body
+ob-l	90009	200	262	false	Olfactory bulb & tract
+och-m	85	36	101	false	Optic chiasm
+pit-m	90010	201	298	false	Pituitary gland & infundibulum
+ep-m	90011	202	89	false	Pineal gland
+ch-l	8	5	64270	false	Cerebellar hemisphere
+ver-m	8,47	5,24	128824	true	Vermis of cerebellum
+to-l	8	5	64270	true	Cerebellar tonsil
+mb-mes-m	16	12	26626	true	Midbrain (mesencephalon)
+pons-m	16	12	26626	true	Pons
+md-m	16	12	26626	true	Medulla oblongata
+sc-r	16	12	26626	true	Superior colliculus
+ic-r	16	12	26626	true	Inferior colliculus
+th-r	49	25	8113	false	Thalamus
+cd-r	50	26	3851	false	Caudate nucleus
+pu-r	51	27	6872	false	Putamen
+egp-r	52	28	1804	true	Globus pallidus, external segment
+hi-r	53	29	5314	false	Hippocampus
+amg-r	54	30	2228	false	Amygdala
+rn-r	90002	193	137	false	Red nucleus
+sn-r	90004	195	136	false	Substantia nigra
+dt-r	90006	197	235	false	Dentate nucleus
+ins-r	12117,12118	133,134	2931	false	Insular cortex
+cl-r			0	false	Claustrum

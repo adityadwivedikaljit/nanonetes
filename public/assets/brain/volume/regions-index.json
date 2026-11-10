@@ -1,0 +1,8034 @@
+{
+ "generated": "gen-region-solid-meshes.py \u2014 per-region solid meshes for the selection layer (report 101)",
+ "source": "public/assets/brain/volume/labels-u8.lo.bin + volume.json regions map",
+ "regionIdNote": "ids = the LUT dense ids this region owns (a label may be shared with other regions). Use these, NOT lut[].regionId, for hide/show masks: lut[].regionId is only the exact primary owner and is null-secondary for 32 approximated regions.",
+ "bboxSemantics": "bbox = the region's VOXEL bbox in scene units; meshBbox = the decimated surface's own extent (a fraction of a voxel smaller)",
+ "frame": "volume-scene-mm90",
+ "frameFormula": "X=(vx-cx)/90, Y=(vz-cz)/90, Z=-(vy-cy)/90 with c = voxelBoxCentre; vertices are ALREADY in this frame",
+ "units": "scene units (1 unit = 90 mm); X=RAS_x, Y=RAS_z, Z=-RAS_y",
+ "voxelBoxCentre": [
+  128.0,
+  110.5,
+  131.0
+ ],
+ "compression": "none \u2014 plain glTF 2.0 binary, POSITION+NORMAL+uint32 indices, identity node",
+ "regions": {
+  "3v-m": {
+   "glb": "regions/3v-m.glb",
+   "voxels": 1857,
+   "ids": [
+    10
+   ],
+   "tris": 3172,
+   "vertices": 1590,
+   "bytes": 77120,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3172,
+   "color": "#9FB6D4",
+   "lobe": "frontal",
+   "name": "Third ventricle",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.05871,
+     0.04637
+    ],
+    [
+     -0.23767,
+     0.02411
+    ],
+    [
+     -0.21962,
+     0.12048
+    ]
+   ],
+   "centroid": [
+    -0.00467,
+    -0.09211,
+    -0.07756
+   ],
+   "bbox": [
+    [
+     -0.05556,
+     0.04444
+    ],
+    [
+     -0.23333,
+     0.03333
+    ],
+    [
+     -0.21667,
+     0.11667
+    ]
+   ],
+   "centroidVox": [
+    127.58,
+    117.48,
+    122.71
+   ],
+   "bboxVox": [
+    [
+     123,
+     132
+    ],
+    [
+     100,
+     130
+    ],
+    [
+     110,
+     134
+    ]
+   ]
+  },
+  "4v-m": {
+   "glb": "regions/4v-m.glb",
+   "voxels": 2237,
+   "ids": [
+    11
+   ],
+   "tris": 3748,
+   "vertices": 1878,
+   "bytes": 90940,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3748,
+   "color": "#9FB6D4",
+   "lobe": "brainstem",
+   "name": "Fourth ventricle",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.13285,
+     0.09082
+    ],
+    [
+     -0.63315,
+     -0.18564
+    ],
+    [
+     0.20223,
+     0.4296
+    ]
+   ],
+   "centroid": [
+    -0.00511,
+    -0.41356,
+    0.32289
+   ],
+   "bbox": [
+    [
+     -0.13333,
+     0.08889
+    ],
+    [
+     -0.63333,
+     -0.18889
+    ],
+    [
+     0.20556,
+     0.42778
+    ]
+   ],
+   "centroidVox": [
+    127.54,
+    81.44,
+    93.78
+   ],
+   "bboxVox": [
+    [
+     116,
+     136
+    ],
+    [
+     72,
+     92
+    ],
+    [
+     74,
+     114
+    ]
+   ]
+  },
+  "amg-l": {
+   "glb": "regions/amg-l.glb",
+   "voxels": 1941,
+   "ids": [
+    14
+   ],
+   "tris": 2840,
+   "vertices": 1422,
+   "bytes": 69108,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 2840,
+   "color": "#C99AA8",
+   "lobe": "limbic",
+   "name": "Amygdala",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.37997,
+     -0.17237
+    ],
+    [
+     -0.39444,
+     -0.16111
+    ],
+    [
+     -0.17778,
+     -0.02224
+    ]
+   ],
+   "centroid": [
+    -0.27678,
+    -0.27378,
+    -0.11289
+   ],
+   "bbox": [
+    [
+     -0.37778,
+     -0.17778
+    ],
+    [
+     -0.38889,
+     -0.16667
+    ],
+    [
+     -0.17222,
+     -0.02778
+    ]
+   ],
+   "centroidVox": [
+    103.09,
+    120.66,
+    106.36
+   ],
+   "bboxVox": [
+    [
+     94,
+     112
+    ],
+    [
+     113,
+     126
+    ],
+    [
+     96,
+     116
+    ]
+   ]
+  },
+  "amg-r": {
+   "glb": "regions/amg-r.glb",
+   "voxels": 2228,
+   "ids": [
+    30
+   ],
+   "tris": 3108,
+   "vertices": 1556,
+   "bytes": 75536,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3108,
+   "color": "#C99AA8",
+   "lobe": "limbic",
+   "name": "Amygdala",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.13918,
+     0.37934
+    ],
+    [
+     -0.40037,
+     -0.1509
+    ],
+    [
+     -0.2,
+     -0.02846
+    ]
+   ],
+   "centroid": [
+    0.266,
+    -0.27489,
+    -0.12767
+   ],
+   "bbox": [
+    [
+     0.14444,
+     0.37778
+    ],
+    [
+     -0.4,
+     -0.15556
+    ],
+    [
+     -0.19444,
+     -0.02778
+    ]
+   ],
+   "centroidVox": [
+    151.94,
+    121.99,
+    106.26
+   ],
+   "bboxVox": [
+    [
+     141,
+     162
+    ],
+    [
+     113,
+     128
+    ],
+    [
+     95,
+     117
+    ]
+   ]
+  },
+  "ang-l": {
+   "glb": "regions/ang-l.glb",
+   "voxels": 3199,
+   "ids": [
+    66
+   ],
+   "tris": 4978,
+   "vertices": 2479,
+   "bytes": 120124,
+   "decimateCellVox": 1.076,
+   "trisBeforeDecimation": 8568,
+   "color": "#d2c97d",
+   "lobe": "parietal",
+   "name": "Angular gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.68991,
+     -0.32113
+    ],
+    [
+     0.09688,
+     0.50555
+    ],
+    [
+     0.36017,
+     0.73243
+    ]
+   ],
+   "centroid": [
+    -0.48344,
+    0.36444,
+    0.55378
+   ],
+   "bbox": [
+    [
+     -0.68889,
+     -0.32222
+    ],
+    [
+     0.1,
+     0.5
+    ],
+    [
+     0.36111,
+     0.72778
+    ]
+   ],
+   "centroidVox": [
+    84.49,
+    60.66,
+    163.8
+   ],
+   "bboxVox": [
+    [
+     66,
+     99
+    ],
+    [
+     45,
+     78
+    ],
+    [
+     140,
+     176
+    ]
+   ]
+  },
+  "aq-m": {
+   "glb": "regions/aq-m.glb",
+   "voxels": 26626,
+   "ids": [
+    12
+   ],
+   "tris": 4978,
+   "vertices": 2480,
+   "bytes": 120152,
+   "decimateCellVox": 1.742,
+   "trisBeforeDecimation": 18308,
+   "color": "#A8B8A0",
+   "lobe": "brainstem",
+   "name": "Cerebral aqueduct",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.19333,
+     0.19192
+    ],
+    [
+     -0.82371,
+     -0.04009
+    ],
+    [
+     -0.03978,
+     0.36098
+    ]
+   ],
+   "centroid": [
+    -0.00189,
+    -0.389,
+    0.16056
+   ],
+   "bbox": [
+    [
+     -0.2,
+     0.18889
+    ],
+    [
+     -0.82222,
+     -0.04444
+    ],
+    [
+     -0.03889,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bboxVox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ]
+  },
+  "ba1-r": {
+   "glb": "regions/ba1-r.glb",
+   "voxels": 2950,
+   "ids": [
+    144
+   ],
+   "tris": 4966,
+   "vertices": 2461,
+   "bytes": 119548,
+   "decimateCellVox": 1.166,
+   "trisBeforeDecimation": 9444,
+   "color": "#d9d488",
+   "lobe": "parietal",
+   "name": "BA 1-3 - primary somatosensory",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.11074,
+     0.71936
+    ],
+    [
+     0.18028,
+     0.81299
+    ],
+    [
+     -0.13332,
+     0.2222
+    ]
+   ],
+   "centroid": [
+    0.48022,
+    0.55656,
+    0.06933
+   ],
+   "bbox": [
+    [
+     0.11111,
+     0.72222
+    ],
+    [
+     0.17778,
+     0.81111
+    ],
+    [
+     -0.12778,
+     0.21667
+    ]
+   ],
+   "centroidVox": [
+    171.22,
+    104.26,
+    181.09
+   ],
+   "bboxVox": [
+    [
+     138,
+     193
+    ],
+    [
+     91,
+     122
+    ],
+    [
+     147,
+     204
+    ]
+   ]
+  },
+  "ba10-l": {
+   "glb": "regions/ba10-l.glb",
+   "voxels": 19947,
+   "ids": [
+    56,
+    57
+   ],
+   "tris": 4938,
+   "vertices": 2295,
+   "bytes": 115236,
+   "decimateCellVox": 2.739,
+   "trisBeforeDecimation": 42844,
+   "color": "#74a1cd",
+   "lobe": "frontal",
+   "name": "BA 10 - frontopolar",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.54837,
+     -0.02783
+    ],
+    [
+     -0.07366,
+     0.76772
+    ],
+    [
+     -0.95535,
+     0.142
+    ]
+   ],
+   "centroid": [
+    -0.20611,
+    0.41489,
+    -0.50911
+   ],
+   "bbox": [
+    [
+     -0.54444,
+     -0.03333
+    ],
+    [
+     -0.07778,
+     0.76667
+    ],
+    [
+     -0.95,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    109.45,
+    156.32,
+    168.34
+   ],
+   "bboxVox": [
+    [
+     79,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     200
+    ]
+   ]
+  },
+  "ba11-l": {
+   "glb": "regions/ba11-l.glb",
+   "voxels": 8076,
+   "ids": [
+    54,
+    65,
+    72
+   ],
+   "tris": 4982,
+   "vertices": 2419,
+   "bytes": 118740,
+   "decimateCellVox": 1.765,
+   "trisBeforeDecimation": 19720,
+   "color": "#c58269",
+   "lobe": "frontal",
+   "name": "BA 11 - orbitofrontal",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.57971,
+     -0.02277
+    ],
+    [
+     -0.36811,
+     -0.05063
+    ],
+    [
+     -0.91641,
+     -0.27183
+    ]
+   ],
+   "centroid": [
+    -0.24689,
+    -0.24456,
+    -0.59967
+   ],
+   "bbox": [
+    [
+     -0.57778,
+     -0.02222
+    ],
+    [
+     -0.36667,
+     -0.05556
+    ],
+    [
+     -0.91667,
+     -0.27222
+    ]
+   ],
+   "centroidVox": [
+    105.78,
+    164.47,
+    108.99
+   ],
+   "bboxVox": [
+    [
+     76,
+     126
+    ],
+    [
+     135,
+     193
+    ],
+    [
+     98,
+     126
+    ]
+   ]
+  },
+  "ba17-m": {
+   "glb": "regions/ba17-m.glb",
+   "voxels": 15521,
+   "ids": [
+    52,
+    63,
+    86,
+    127,
+    138,
+    161
+   ],
+   "tris": 4966,
+   "vertices": 2016,
+   "bytes": 108872,
+   "decimateCellVox": 2.789,
+   "trisBeforeDecimation": 44980,
+   "color": "#846fbc",
+   "lobe": "occipital",
+   "name": "BA 17 - primary visual (V1)",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.29399,
+     0.30028
+    ],
+    [
+     -0.22273,
+     0.38706
+    ],
+    [
+     0.19734,
+     0.93339
+    ]
+   ],
+   "centroid": [
+    -0.00444,
+    -0.00533,
+    0.588
+   ],
+   "bbox": [
+    [
+     -0.3,
+     0.31111
+    ],
+    [
+     -0.22222,
+     0.38889
+    ],
+    [
+     0.19444,
+     0.93889
+    ]
+   ],
+   "centroidVox": [
+    127.6,
+    57.58,
+    130.52
+   ],
+   "bboxVox": [
+    [
+     101,
+     156
+    ],
+    [
+     26,
+     93
+    ],
+    [
+     111,
+     166
+    ]
+   ]
+  },
+  "ba18-m": {
+   "glb": "regions/ba18-m.glb",
+   "voxels": 15711,
+   "ids": [
+    52,
+    60,
+    63,
+    127,
+    135,
+    138
+   ],
+   "tris": 4996,
+   "vertices": 2151,
+   "bytes": 112468,
+   "decimateCellVox": 2.791,
+   "trisBeforeDecimation": 45990,
+   "color": "#846fbc",
+   "lobe": "occipital",
+   "name": "BA 18/19 - visual association",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.57849,
+     0.56854
+    ],
+    [
+     -0.22276,
+     0.38706
+    ],
+    [
+     0.19714,
+     0.93382
+    ]
+   ],
+   "centroid": [
+    0.002,
+    0.02422,
+    0.64878
+   ],
+   "bbox": [
+    [
+     -0.57778,
+     0.56667
+    ],
+    [
+     -0.22222,
+     0.38889
+    ],
+    [
+     0.19444,
+     0.93889
+    ]
+   ],
+   "centroidVox": [
+    128.18,
+    52.11,
+    133.18
+   ],
+   "bboxVox": [
+    [
+     76,
+     179
+    ],
+    [
+     26,
+     93
+    ],
+    [
+     111,
+     166
+    ]
+   ]
+  },
+  "ba20-l": {
+   "glb": "regions/ba20-l.glb",
+   "voxels": 4259,
+   "ids": [
+    78
+   ],
+   "tris": 4954,
+   "vertices": 2452,
+   "bytes": 119196,
+   "decimateCellVox": 1.182,
+   "trisBeforeDecimation": 9980,
+   "color": "#bf7761",
+   "lobe": "temporal",
+   "name": "BA 20 - inferior temporal",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.68333,
+     -0.38968
+    ],
+    [
+     -0.56097,
+     -0.06626
+    ],
+    [
+     -0.16496,
+     0.55206
+    ]
+   ],
+   "centroid": [
+    -0.57922,
+    -0.34611,
+    0.18178
+   ],
+   "bbox": [
+    [
+     -0.67778,
+     -0.38889
+    ],
+    [
+     -0.55556,
+     -0.06667
+    ],
+    [
+     -0.16111,
+     0.55
+    ]
+   ],
+   "centroidVox": [
+    75.87,
+    94.14,
+    99.85
+   ],
+   "bboxVox": [
+    [
+     67,
+     93
+    ],
+    [
+     61,
+     125
+    ],
+    [
+     81,
+     125
+    ]
+   ]
+  },
+  "ba21-l": {
+   "glb": "regions/ba21-l.glb",
+   "voxels": 4906,
+   "ids": [
+    79
+   ],
+   "tris": 5000,
+   "vertices": 2481,
+   "bytes": 120440,
+   "decimateCellVox": 1.283,
+   "trisBeforeDecimation": 11312,
+   "color": "#d49f7f",
+   "lobe": "temporal",
+   "name": "BA 21 - middle temporal",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.77222,
+     -0.51928
+    ],
+    [
+     -0.47668,
+     0.09375
+    ],
+    [
+     -0.27227,
+     0.54443
+    ]
+   ],
+   "centroid": [
+    -0.67511,
+    -0.198,
+    0.13944
+   ],
+   "bbox": [
+    [
+     -0.76667,
+     -0.52222
+    ],
+    [
+     -0.47778,
+     0.08889
+    ],
+    [
+     -0.27222,
+     0.53889
+    ]
+   ],
+   "centroidVox": [
+    67.24,
+    97.95,
+    113.18
+   ],
+   "bboxVox": [
+    [
+     59,
+     81
+    ],
+    [
+     62,
+     135
+    ],
+    [
+     88,
+     139
+    ]
+   ]
+  },
+  "ba22-l": {
+   "glb": "regions/ba22-l.glb",
+   "voxels": 4484,
+   "ids": [
+    75
+   ],
+   "tris": 4988,
+   "vertices": 2483,
+   "bytes": 120348,
+   "decimateCellVox": 1.235,
+   "trisBeforeDecimation": 10720,
+   "color": "#c48068",
+   "lobe": "temporal",
+   "name": "BA 22 - Wernicke",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.77222,
+     -0.45493
+    ],
+    [
+     -0.40295,
+     0.15608
+    ],
+    [
+     -0.4097,
+     0.39507
+    ]
+   ],
+   "centroid": [
+    -0.65,
+    -0.12033,
+    -0.07633
+   ],
+   "bbox": [
+    [
+     -0.76667,
+     -0.45556
+    ],
+    [
+     -0.4,
+     0.15556
+    ],
+    [
+     -0.40556,
+     0.39444
+    ]
+   ],
+   "centroidVox": [
+    69.5,
+    117.37,
+    120.17
+   ],
+   "bboxVox": [
+    [
+     59,
+     87
+    ],
+    [
+     75,
+     147
+    ],
+    [
+     95,
+     145
+    ]
+   ]
+  },
+  "ba23-m": {
+   "glb": "regions/ba23-m.glb",
+   "voxels": 4136,
+   "ids": [
+    50,
+    51,
+    125,
+    126
+   ],
+   "tris": 4998,
+   "vertices": 2452,
+   "bytes": 119720,
+   "decimateCellVox": 1.254,
+   "trisBeforeDecimation": 10840,
+   "color": "#92d6bd",
+   "lobe": "limbic",
+   "name": "BA 23/31 - posterior cingulate",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.17202,
+     0.1682
+    ],
+    [
+     -0.09984,
+     0.4588
+    ],
+    [
+     0.04894,
+     0.4602
+    ]
+   ],
+   "centroid": [
+    -0.00533,
+    0.21967,
+    0.27011
+   ],
+   "bbox": [
+    [
+     -0.17778,
+     0.16667
+    ],
+    [
+     -0.1,
+     0.45556
+    ],
+    [
+     0.05,
+     0.46111
+    ]
+   ],
+   "centroidVox": [
+    127.52,
+    86.19,
+    150.77
+   ],
+   "bboxVox": [
+    [
+     112,
+     143
+    ],
+    [
+     69,
+     106
+    ],
+    [
+     122,
+     172
+    ]
+   ]
+  },
+  "ba24-m": {
+   "glb": "regions/ba24-m.glb",
+   "voxels": 11001,
+   "ids": [
+    47,
+    48,
+    122,
+    123
+   ],
+   "tris": 4944,
+   "vertices": 2330,
+   "bytes": 116148,
+   "decimateCellVox": 2.13,
+   "trisBeforeDecimation": 27396,
+   "color": "#6bb88b",
+   "lobe": "limbic",
+   "name": "BA 24/32 - anterior cingulate",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.17218,
+     0.16842
+    ],
+    [
+     -0.22532,
+     0.557
+    ],
+    [
+     -0.80882,
+     -0.18333
+    ]
+   ],
+   "centroid": [
+    0.00167,
+    0.15833,
+    -0.53089
+   ],
+   "bbox": [
+    [
+     -0.16667,
+     0.16667
+    ],
+    [
+     -0.22222,
+     0.55556
+    ],
+    [
+     -0.80556,
+     -0.18333
+    ]
+   ],
+   "centroidVox": [
+    128.15,
+    158.28,
+    145.25
+   ],
+   "bboxVox": [
+    [
+     113,
+     143
+    ],
+    [
+     127,
+     183
+    ],
+    [
+     111,
+     181
+    ]
+   ]
+  },
+  "ba25-m": {
+   "glb": "regions/ba25-m.glb",
+   "voxels": 891,
+   "ids": [
+    73,
+    148
+   ],
+   "tris": 2604,
+   "vertices": 1306,
+   "bytes": 63492,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 2604,
+   "color": "#bb715e",
+   "lobe": "temporal",
+   "name": "BA 25 - subgenual cingulate",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.08332,
+     0.07874
+    ],
+    [
+     -0.27702,
+     -0.09008
+    ],
+    [
+     -0.49873,
+     -0.24112
+    ]
+   ],
+   "centroid": [
+    0.00022,
+    -0.16756,
+    -0.35111
+   ],
+   "bbox": [
+    [
+     -0.07778,
+     0.07778
+    ],
+    [
+     -0.27778,
+     -0.08889
+    ],
+    [
+     -0.49444,
+     -0.23889
+    ]
+   ],
+   "centroidVox": [
+    128.02,
+    142.1,
+    115.92
+   ],
+   "bboxVox": [
+    [
+     121,
+     135
+    ],
+    [
+     132,
+     155
+    ],
+    [
+     106,
+     123
+    ]
+   ]
+  },
+  "ba28-l": {
+   "glb": "regions/ba28-l.glb",
+   "voxels": 3243,
+   "ids": [
+    64
+   ],
+   "tris": 4846,
+   "vertices": 2420,
+   "bytes": 117132,
+   "decimateCellVox": 1.032,
+   "trisBeforeDecimation": 7628,
+   "color": "#82cba9",
+   "lobe": "limbic",
+   "name": "BA 28 - entorhinal",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.41174,
+     -0.13918
+    ],
+    [
+     -0.48287,
+     -0.07741
+    ],
+    [
+     -0.23305,
+     0.2942
+    ]
+   ],
+   "centroid": [
+    -0.273,
+    -0.34867,
+    -0.00289
+   ],
+   "bbox": [
+    [
+     -0.41111,
+     -0.14444
+    ],
+    [
+     -0.47778,
+     -0.07778
+    ],
+    [
+     -0.22778,
+     0.29444
+    ]
+   ],
+   "centroidVox": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bboxVox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ]
+  },
+  "ba37-l": {
+   "glb": "regions/ba37-l.glb",
+   "voxels": 12220,
+   "ids": [
+    62,
+    78,
+    79
+   ],
+   "tris": 4978,
+   "vertices": 2397,
+   "bytes": 118164,
+   "decimateCellVox": 2.143,
+   "trisBeforeDecimation": 28318,
+   "color": "#c37e67",
+   "lobe": "temporal",
+   "name": "BA 37 - occipitotemporal",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.77222,
+     -0.27226
+    ],
+    [
+     -0.56058,
+     0.09363
+    ],
+    [
+     -0.27246,
+     0.66124
+    ]
+   ],
+   "centroid": [
+    -0.57189,
+    -0.266,
+    0.22022
+   ],
+   "bbox": [
+    [
+     -0.76667,
+     -0.27778
+    ],
+    [
+     -0.55556,
+     0.08889
+    ],
+    [
+     -0.27222,
+     0.66111
+    ]
+   ],
+   "centroidVox": [
+    76.53,
+    90.68,
+    107.06
+   ],
+   "bboxVox": [
+    [
+     59,
+     103
+    ],
+    [
+     51,
+     135
+    ],
+    [
+     81,
+     139
+    ]
+   ]
+  },
+  "ba39-l": {
+   "glb": "regions/ba39-l.glb",
+   "voxels": 3199,
+   "ids": [
+    66
+   ],
+   "tris": 4978,
+   "vertices": 2479,
+   "bytes": 120128,
+   "decimateCellVox": 1.076,
+   "trisBeforeDecimation": 8568,
+   "color": "#d2c97d",
+   "lobe": "parietal",
+   "name": "BA 39 - angular",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.68991,
+     -0.32113
+    ],
+    [
+     0.09688,
+     0.50555
+    ],
+    [
+     0.36017,
+     0.73243
+    ]
+   ],
+   "centroid": [
+    -0.48344,
+    0.36444,
+    0.55378
+   ],
+   "bbox": [
+    [
+     -0.68889,
+     -0.32222
+    ],
+    [
+     0.1,
+     0.5
+    ],
+    [
+     0.36111,
+     0.72778
+    ]
+   ],
+   "centroidVox": [
+    84.49,
+    60.66,
+    163.8
+   ],
+   "bboxVox": [
+    [
+     66,
+     99
+    ],
+    [
+     45,
+     78
+    ],
+    [
+     140,
+     176
+    ]
+   ]
+  },
+  "ba4-r": {
+   "glb": "regions/ba4-r.glb",
+   "voxels": 5204,
+   "ids": [
+    145
+   ],
+   "tris": 4964,
+   "vertices": 2461,
+   "bytes": 119524,
+   "decimateCellVox": 1.41,
+   "trisBeforeDecimation": 13006,
+   "color": "#75a1cd",
+   "lobe": "frontal",
+   "name": "BA 4 - primary motor",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.0881,
+     0.69444
+    ],
+    [
+     0.07749,
+     0.80541
+    ],
+    [
+     -0.31111,
+     0.13159
+    ]
+   ],
+   "centroid": [
+    0.45989,
+    0.507,
+    -0.10756
+   ],
+   "bbox": [
+    [
+     0.08889,
+     0.68889
+    ],
+    [
+     0.07778,
+     0.8
+    ],
+    [
+     -0.30556,
+     0.12778
+    ]
+   ],
+   "centroidVox": [
+    169.39,
+    120.18,
+    176.63
+   ],
+   "bboxVox": [
+    [
+     136,
+     190
+    ],
+    [
+     99,
+     138
+    ],
+    [
+     138,
+     203
+    ]
+   ]
+  },
+  "ba40-l": {
+   "glb": "regions/ba40-l.glb",
+   "voxels": 4086,
+   "ids": [
+    67
+   ],
+   "tris": 4994,
+   "vertices": 2482,
+   "bytes": 120392,
+   "decimateCellVox": 1.214,
+   "trisBeforeDecimation": 10380,
+   "color": "#c6b46b",
+   "lobe": "parietal",
+   "name": "BA 40 - supramarginal",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.7437,
+     -0.45331
+    ],
+    [
+     0.10684,
+     0.50526
+    ],
+    [
+     0.01569,
+     0.41107
+    ]
+   ],
+   "centroid": [
+    -0.631,
+    0.29911,
+    0.21378
+   ],
+   "bbox": [
+    [
+     -0.74444,
+     -0.45556
+    ],
+    [
+     0.11111,
+     0.5
+    ],
+    [
+     0.01667,
+     0.40556
+    ]
+   ],
+   "centroidVox": [
+    71.21,
+    91.26,
+    157.92
+   ],
+   "bboxVox": [
+    [
+     61,
+     87
+    ],
+    [
+     74,
+     109
+    ],
+    [
+     141,
+     176
+    ]
+   ]
+  },
+  "ba41-l": {
+   "glb": "regions/ba41-l.glb",
+   "voxels": 4033,
+   "ids": [
+    74,
+    76,
+    77
+   ],
+   "tris": 4992,
+   "vertices": 2473,
+   "bytes": 120152,
+   "decimateCellVox": 1.304,
+   "trisBeforeDecimation": 11972,
+   "color": "#d1997a",
+   "lobe": "temporal",
+   "name": "BA 41/42 - auditory core+belt",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.74658,
+     -0.29956
+    ],
+    [
+     -0.42312,
+     0.34533
+    ],
+    [
+     -0.38188,
+     0.36266
+    ]
+   ],
+   "centroid": [
+    -0.54778,
+    -0.059,
+    -0.01233
+   ],
+   "bbox": [
+    [
+     -0.74444,
+     -0.3
+    ],
+    [
+     -0.42222,
+     0.34444
+    ],
+    [
+     -0.38333,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    78.7,
+    111.61,
+    125.69
+   ],
+   "bboxVox": [
+    [
+     61,
+     101
+    ],
+    [
+     78,
+     145
+    ],
+    [
+     93,
+     162
+    ]
+   ]
+  },
+  "ba44-l": {
+   "glb": "regions/ba44-l.glb",
+   "voxels": 2537,
+   "ids": [
+    53
+   ],
+   "tris": 4922,
+   "vertices": 2460,
+   "bytes": 119004,
+   "decimateCellVox": 0.77,
+   "trisBeforeDecimation": 6496,
+   "color": "#7ba4d1",
+   "lobe": "frontal",
+   "name": "BA 44 - Broca (opercular)",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.67992,
+     -0.40662
+    ],
+    [
+     -0.07222,
+     0.24985
+    ],
+    [
+     -0.48343,
+     -0.12674
+    ]
+   ],
+   "centroid": [
+    -0.565,
+    0.05644,
+    -0.32256
+   ],
+   "bbox": [
+    [
+     -0.67778,
+     -0.41111
+    ],
+    [
+     -0.06667,
+     0.24444
+    ],
+    [
+     -0.48333,
+     -0.12778
+    ]
+   ],
+   "centroidVox": [
+    77.15,
+    139.53,
+    136.08
+   ],
+   "bboxVox": [
+    [
+     67,
+     91
+    ],
+    [
+     122,
+     154
+    ],
+    [
+     125,
+     153
+    ]
+   ]
+  },
+  "ba45-l": {
+   "glb": "regions/ba45-l.glb",
+   "voxels": 1223,
+   "ids": [
+    55
+   ],
+   "tris": 3682,
+   "vertices": 1843,
+   "bytes": 89316,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3682,
+   "color": "#d9a988",
+   "lobe": "frontal",
+   "name": "BA 45 - Broca (triangular)",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.63887,
+     -0.43183
+    ],
+    [
+     -0.12552,
+     0.15813
+    ],
+    [
+     -0.64339,
+     -0.4114
+    ]
+   ],
+   "centroid": [
+    -0.56289,
+    0.00833,
+    -0.52844
+   ],
+   "bbox": [
+    [
+     -0.63333,
+     -0.43333
+    ],
+    [
+     -0.12222,
+     0.15556
+    ],
+    [
+     -0.63889,
+     -0.41667
+    ]
+   ],
+   "centroidVox": [
+    77.34,
+    158.06,
+    131.75
+   ],
+   "bboxVox": [
+    [
+     71,
+     89
+    ],
+    [
+     148,
+     168
+    ],
+    [
+     120,
+     145
+    ]
+   ]
+  },
+  "ba6-l": {
+   "glb": "regions/ba6-l.glb",
+   "voxels": 19191,
+   "ids": [
+    57,
+    70
+   ],
+   "tris": 5000,
+   "vertices": 2305,
+   "bytes": 116216,
+   "decimateCellVox": 2.706,
+   "trisBeforeDecimation": 41736,
+   "color": "#629abf",
+   "lobe": "frontal",
+   "name": "BA 6 - premotor/SMA",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.70555,
+     -0.02978
+    ],
+    [
+     -0.07759,
+     0.80206
+    ],
+    [
+     -0.9518,
+     0.14984
+    ]
+   ],
+   "centroid": [
+    -0.21789,
+    0.47367,
+    -0.38044
+   ],
+   "bbox": [
+    [
+     -0.7,
+     -0.03333
+    ],
+    [
+     -0.07778,
+     0.8
+    ],
+    [
+     -0.95,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    108.39,
+    144.74,
+    173.63
+   ],
+   "bboxVox": [
+    [
+     65,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     203
+    ]
+   ]
+  },
+  "ba8-l": {
+   "glb": "regions/ba8-l.glb",
+   "voxels": 11070,
+   "ids": [
+    56,
+    70
+   ],
+   "tris": 4984,
+   "vertices": 2410,
+   "bytes": 118544,
+   "decimateCellVox": 2.127,
+   "trisBeforeDecimation": 27452,
+   "color": "#74a1cd",
+   "lobe": "frontal",
+   "name": "BA 8 - frontal eye field",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.70555,
+     -0.13333
+    ],
+    [
+     -0.055,
+     0.80317
+    ],
+    [
+     -0.9118,
+     0.14481
+    ]
+   ],
+   "centroid": [
+    -0.44256,
+    0.40389,
+    -0.343
+   ],
+   "bbox": [
+    [
+     -0.7,
+     -0.13333
+    ],
+    [
+     -0.05556,
+     0.8
+    ],
+    [
+     -0.91667,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    88.17,
+    141.37,
+    167.35
+   ],
+   "bboxVox": [
+    [
+     65,
+     116
+    ],
+    [
+     97,
+     193
+    ],
+    [
+     126,
+     203
+    ]
+   ]
+  },
+  "ba9-l": {
+   "glb": "regions/ba9-l.glb",
+   "voxels": 19947,
+   "ids": [
+    56,
+    57
+   ],
+   "tris": 4938,
+   "vertices": 2295,
+   "bytes": 115232,
+   "decimateCellVox": 2.739,
+   "trisBeforeDecimation": 42844,
+   "color": "#74a1cd",
+   "lobe": "frontal",
+   "name": "BA 9 - dorsolateral prefrontal",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.54837,
+     -0.02783
+    ],
+    [
+     -0.07366,
+     0.76772
+    ],
+    [
+     -0.95535,
+     0.142
+    ]
+   ],
+   "centroid": [
+    -0.20611,
+    0.41489,
+    -0.50911
+   ],
+   "bbox": [
+    [
+     -0.54444,
+     -0.03333
+    ],
+    [
+     -0.07778,
+     0.76667
+    ],
+    [
+     -0.95,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    109.45,
+    156.32,
+    168.34
+   ],
+   "bboxVox": [
+    [
+     79,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     200
+    ]
+   ]
+  },
+  "cc-m": {
+   "glb": "regions/cc-m.glb",
+   "voxels": 3963,
+   "ids": [
+    37,
+    38,
+    39,
+    40,
+    41
+   ],
+   "tris": 4802,
+   "vertices": 2399,
+   "bytes": 116092,
+   "decimateCellVox": 1.036,
+   "trisBeforeDecimation": 7316,
+   "color": "#E8E2D8",
+   "lobe": "frontal",
+   "name": "Corpus callosum",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.03889,
+     0.02778
+    ],
+    [
+     -0.08817,
+     0.28952
+    ],
+    [
+     -0.56256,
+     0.30843
+    ]
+   ],
+   "centroid": [
+    -0.00367,
+    0.13711,
+    -0.13033
+   ],
+   "bbox": [
+    [
+     -0.03333,
+     0.02222
+    ],
+    [
+     -0.08889,
+     0.28889
+    ],
+    [
+     -0.56111,
+     0.30556
+    ]
+   ],
+   "centroidVox": [
+    127.67,
+    122.23,
+    143.34
+   ],
+   "bboxVox": [
+    [
+     125,
+     130
+    ],
+    [
+     83,
+     161
+    ],
+    [
+     123,
+     157
+    ]
+   ]
+  },
+  "cd-l": {
+   "glb": "regions/cd-l.glb",
+   "voxels": 3627,
+   "ids": [
+    7
+   ],
+   "tris": 4958,
+   "vertices": 2483,
+   "bytes": 119984,
+   "decimateCellVox": 0.659,
+   "trisBeforeDecimation": 5936,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Caudate nucleus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.25636,
+     -0.08375
+    ],
+    [
+     -0.14877,
+     0.22209
+    ],
+    [
+     -0.47133,
+     0.04604
+    ]
+   ],
+   "centroid": [
+    -0.17811,
+    0.03233,
+    -0.29933
+   ],
+   "bbox": [
+    [
+     -0.25556,
+     -0.08889
+    ],
+    [
+     -0.14444,
+     0.22222
+    ],
+    [
+     -0.47222,
+     0.07222
+    ]
+   ],
+   "centroidVox": [
+    111.97,
+    137.44,
+    133.91
+   ],
+   "bboxVox": [
+    [
+     105,
+     120
+    ],
+    [
+     104,
+     153
+    ],
+    [
+     118,
+     151
+    ]
+   ]
+  },
+  "cd-r": {
+   "glb": "regions/cd-r.glb",
+   "voxels": 3851,
+   "ids": [
+    26
+   ],
+   "tris": 5000,
+   "vertices": 2506,
+   "bytes": 121040,
+   "decimateCellVox": 0.696,
+   "trisBeforeDecimation": 6056,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Caudate nucleus",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.06119,
+     0.23889
+    ],
+    [
+     -0.13875,
+     0.24706
+    ],
+    [
+     -0.47378,
+     0.03903
+    ]
+   ],
+   "centroid": [
+    0.16844,
+    0.04711,
+    -0.29956
+   ],
+   "bbox": [
+    [
+     0.05556,
+     0.23333
+    ],
+    [
+     -0.13333,
+     0.24444
+    ],
+    [
+     -0.47222,
+     0.06111
+    ]
+   ],
+   "centroidVox": [
+    143.16,
+    137.46,
+    135.24
+   ],
+   "bboxVox": [
+    [
+     133,
+     149
+    ],
+    [
+     105,
+     153
+    ],
+    [
+     119,
+     153
+    ]
+   ]
+  },
+  "ce-l": {
+   "glb": "regions/ce-l.glb",
+   "voxels": 3387,
+   "ids": [
+    87
+   ],
+   "tris": 4966,
+   "vertices": 2374,
+   "bytes": 117460,
+   "decimateCellVox": 1.375,
+   "trisBeforeDecimation": 12196,
+   "color": "#7ca4d2",
+   "lobe": "frontal",
+   "name": "Central sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.67945,
+     -0.09821
+    ],
+    [
+     0.15339,
+     0.71742
+    ],
+    [
+     -0.16562,
+     0.22125
+    ]
+   ],
+   "centroid": [
+    -0.41678,
+    0.456,
+    0.02611
+   ],
+   "bbox": [
+    [
+     -0.68889,
+     -0.1
+    ],
+    [
+     0.15556,
+     0.72222
+    ],
+    [
+     -0.16111,
+     0.21667
+    ]
+   ],
+   "centroidVox": [
+    90.49,
+    108.15,
+    172.04
+   ],
+   "bboxVox": [
+    [
+     66,
+     119
+    ],
+    [
+     91,
+     125
+    ],
+    [
+     145,
+     196
+    ]
+   ]
+  },
+  "cg-m": {
+   "glb": "regions/cg-m.glb",
+   "voxels": 6827,
+   "ids": [
+    47,
+    122
+   ],
+   "tris": 4996,
+   "vertices": 2447,
+   "bytes": 119576,
+   "decimateCellVox": 1.638,
+   "trisBeforeDecimation": 17204,
+   "color": "#6bb88b",
+   "lobe": "limbic",
+   "name": "Cingulate gyrus, anterior",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.17221,
+     0.16929
+    ],
+    [
+     -0.22377,
+     0.34449
+    ],
+    [
+     -0.80556,
+     -0.43583
+    ]
+   ],
+   "centroid": [
+    0.00356,
+    0.04611,
+    -0.62567
+   ],
+   "bbox": [
+    [
+     -0.16667,
+     0.16667
+    ],
+    [
+     -0.22222,
+     0.34444
+    ],
+    [
+     -0.80556,
+     -0.43889
+    ]
+   ],
+   "centroidVox": [
+    128.32,
+    166.81,
+    135.15
+   ],
+   "bboxVox": [
+    [
+     113,
+     143
+    ],
+    [
+     150,
+     183
+    ],
+    [
+     111,
+     162
+    ]
+   ]
+  },
+  "cg-m-2": {
+   "glb": "regions/cg-m-2.glb",
+   "voxels": 4136,
+   "ids": [
+    50,
+    51,
+    125,
+    126
+   ],
+   "tris": 4998,
+   "vertices": 2452,
+   "bytes": 119720,
+   "decimateCellVox": 1.254,
+   "trisBeforeDecimation": 10840,
+   "color": "#92d6bd",
+   "lobe": "limbic",
+   "name": "Cingulate gyrus, posterior",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.17202,
+     0.1682
+    ],
+    [
+     -0.09984,
+     0.4588
+    ],
+    [
+     0.04894,
+     0.4602
+    ]
+   ],
+   "centroid": [
+    -0.00533,
+    0.21967,
+    0.27011
+   ],
+   "bbox": [
+    [
+     -0.17778,
+     0.16667
+    ],
+    [
+     -0.1,
+     0.45556
+    ],
+    [
+     0.05,
+     0.46111
+    ]
+   ],
+   "centroidVox": [
+    127.52,
+    86.19,
+    150.77
+   ],
+   "bboxVox": [
+    [
+     112,
+     143
+    ],
+    [
+     69,
+     106
+    ],
+    [
+     122,
+     172
+    ]
+   ]
+  },
+  "ch-l": {
+   "glb": "regions/ch-l.glb",
+   "voxels": 64270,
+   "ids": [
+    5
+   ],
+   "tris": 5000,
+   "vertices": 2431,
+   "bytes": 119236,
+   "decimateCellVox": 2.672,
+   "trisBeforeDecimation": 42156,
+   "color": "#C9A06A",
+   "lobe": "cerebellum",
+   "name": "Cerebellar hemisphere",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.59875,
+     0.00555
+    ],
+    [
+     -0.74776,
+     -0.07232
+    ],
+    [
+     0.17159,
+     0.83178
+    ]
+   ],
+   "centroid": [
+    -0.25867,
+    -0.46289,
+    0.521
+   ],
+   "bbox": [
+    [
+     -0.6,
+     0.0
+    ],
+    [
+     -0.74444,
+     -0.06667
+    ],
+    [
+     0.17222,
+     0.82778
+    ]
+   ],
+   "centroidVox": [
+    104.72,
+    63.61,
+    89.34
+   ],
+   "bboxVox": [
+    [
+     74,
+     128
+    ],
+    [
+     36,
+     95
+    ],
+    [
+     64,
+     125
+    ]
+   ]
+  },
+  "cis-l": {
+   "glb": "regions/cis-l.glb",
+   "voxels": 6046,
+   "ids": [
+    89,
+    90,
+    91
+   ],
+   "tris": 4988,
+   "vertices": 2443,
+   "bytes": 119384,
+   "decimateCellVox": 1.649,
+   "trisBeforeDecimation": 17576,
+   "color": "#b76a59",
+   "lobe": "temporal",
+   "name": "Circular insular sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.56889,
+     -0.28556
+    ],
+    [
+     -0.33405,
+     0.1886
+    ],
+    [
+     -0.541,
+     0.12598
+    ]
+   ],
+   "centroid": [
+    -0.42578,
+    -0.05178,
+    -0.20089
+   ],
+   "bbox": [
+    [
+     -0.56667,
+     -0.28889
+    ],
+    [
+     -0.33333,
+     0.18889
+    ],
+    [
+     -0.53889,
+     0.12778
+    ]
+   ],
+   "centroidVox": [
+    89.68,
+    128.58,
+    126.34
+   ],
+   "bboxVox": [
+    [
+     77,
+     102
+    ],
+    [
+     99,
+     159
+    ],
+    [
+     101,
+     148
+    ]
+   ]
+  },
+  "cos-l": {
+   "glb": "regions/cos-l.glb",
+   "voxels": 1326,
+   "ids": [
+    92,
+    93
+   ],
+   "tris": 4422,
+   "vertices": 2211,
+   "bytes": 107024,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 4422,
+   "color": "#d5a181",
+   "lobe": "temporal",
+   "name": "Collateral sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.54602,
+     -0.20928
+    ],
+    [
+     -0.45676,
+     -0.0946
+    ],
+    [
+     -0.09998,
+     0.74179
+    ]
+   ],
+   "centroid": [
+    -0.43311,
+    -0.30811,
+    0.16756
+   ],
+   "bbox": [
+    [
+     -0.54444,
+     -0.21111
+    ],
+    [
+     -0.45556,
+     -0.1
+    ],
+    [
+     -0.09444,
+     0.73889
+    ]
+   ],
+   "centroidVox": [
+    89.02,
+    95.42,
+    103.27
+   ],
+   "bboxVox": [
+    [
+     79,
+     109
+    ],
+    [
+     44,
+     119
+    ],
+    [
+     90,
+     122
+    ]
+   ]
+  },
+  "cs-m": {
+   "glb": "regions/cs-m.glb",
+   "voxels": 4760,
+   "ids": [
+    86,
+    161
+   ],
+   "tris": 4992,
+   "vertices": 2372,
+   "bytes": 117724,
+   "decimateCellVox": 1.573,
+   "trisBeforeDecimation": 16102,
+   "color": "#856fbc",
+   "lobe": "occipital",
+   "name": "Calcarine sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.30555,
+     0.31159
+    ],
+    [
+     -0.12198,
+     0.12363
+    ],
+    [
+     0.26073,
+     0.86151
+    ]
+   ],
+   "centroid": [
+    -0.00589,
+    0.008,
+    0.52311
+   ],
+   "bbox": [
+    [
+     -0.3,
+     0.31111
+    ],
+    [
+     -0.12222,
+     0.12222
+    ],
+    [
+     0.26111,
+     0.86111
+    ]
+   ],
+   "centroidVox": [
+    127.47,
+    63.42,
+    131.72
+   ],
+   "bboxVox": [
+    [
+     101,
+     156
+    ],
+    [
+     33,
+     87
+    ],
+    [
+     120,
+     142
+    ]
+   ]
+  },
+  "cun-m": {
+   "glb": "regions/cun-m.glb",
+   "voxels": 3693,
+   "ids": [
+    52,
+    127
+   ],
+   "tris": 5000,
+   "vertices": 2473,
+   "bytes": 120248,
+   "decimateCellVox": 1.342,
+   "trisBeforeDecimation": 11704,
+   "color": "#846fbc",
+   "lobe": "occipital",
+   "name": "Cuneus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.16474,
+     0.16864
+    ],
+    [
+     -0.0024,
+     0.39416
+    ],
+    [
+     0.50053,
+     0.939
+    ]
+   ],
+   "centroid": [
+    -0.00411,
+    0.15467,
+    0.69967
+   ],
+   "bbox": [
+    [
+     -0.16667,
+     0.16667
+    ],
+    [
+     0.0,
+     0.38889
+    ],
+    [
+     0.50556,
+     0.93889
+    ]
+   ],
+   "centroidVox": [
+    127.63,
+    47.53,
+    144.92
+   ],
+   "bboxVox": [
+    [
+     113,
+     143
+    ],
+    [
+     26,
+     65
+    ],
+    [
+     131,
+     166
+    ]
+   ]
+  },
+  "dt-l": {
+   "glb": "regions/dt-l.glb",
+   "voxels": 239,
+   "ids": [
+    196
+   ],
+   "tris": 1256,
+   "vertices": 624,
+   "bytes": 30936,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 1256,
+   "color": "#C79A5E",
+   "lobe": "cerebellum",
+   "name": "Dentate nucleus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.28193,
+     -0.10823
+    ],
+    [
+     -0.59238,
+     -0.4458
+    ],
+    [
+     0.32466,
+     0.49866
+    ]
+   ],
+   "centroid": [
+    -0.18533,
+    -0.52389,
+    0.40889
+   ],
+   "bbox": [
+    [
+     -0.27778,
+     -0.11111
+    ],
+    [
+     -0.58889,
+     -0.44444
+    ],
+    [
+     0.32778,
+     0.49444
+    ]
+   ],
+   "centroidVox": [
+    111.32,
+    73.7,
+    83.85
+   ],
+   "bboxVox": [
+    [
+     103,
+     118
+    ],
+    [
+     66,
+     81
+    ],
+    [
+     78,
+     91
+    ]
+   ]
+  },
+  "dt-r": {
+   "glb": "regions/dt-r.glb",
+   "voxels": 235,
+   "ids": [
+    197
+   ],
+   "tris": 1212,
+   "vertices": 604,
+   "bytes": 29924,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 1212,
+   "color": "#C79A5E",
+   "lobe": "cerebellum",
+   "name": "Dentate nucleus",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.10599,
+     0.27106
+    ],
+    [
+     -0.59219,
+     -0.44262
+    ],
+    [
+     0.32931,
+     0.49874
+    ]
+   ],
+   "centroid": [
+    0.19344,
+    -0.52478,
+    0.42967
+   ],
+   "bbox": [
+    [
+     0.11111,
+     0.26667
+    ],
+    [
+     -0.58889,
+     -0.44444
+    ],
+    [
+     0.32778,
+     0.49444
+    ]
+   ],
+   "centroidVox": [
+    145.41,
+    71.83,
+    83.77
+   ],
+   "bboxVox": [
+    [
+     138,
+     152
+    ],
+    [
+     66,
+     81
+    ],
+    [
+     78,
+     91
+    ]
+   ]
+  },
+  "ec-l": {
+   "glb": "regions/ec-l.glb",
+   "voxels": 3243,
+   "ids": [
+    64
+   ],
+   "tris": 4846,
+   "vertices": 2420,
+   "bytes": 117128,
+   "decimateCellVox": 1.032,
+   "trisBeforeDecimation": 7628,
+   "color": "#82cba9",
+   "lobe": "limbic",
+   "name": "Entorhinal cortex",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.41174,
+     -0.13918
+    ],
+    [
+     -0.48287,
+     -0.07741
+    ],
+    [
+     -0.23305,
+     0.2942
+    ]
+   ],
+   "centroid": [
+    -0.273,
+    -0.34867,
+    -0.00289
+   ],
+   "bbox": [
+    [
+     -0.41111,
+     -0.14444
+    ],
+    [
+     -0.47778,
+     -0.07778
+    ],
+    [
+     -0.22778,
+     0.29444
+    ]
+   ],
+   "centroidVox": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bboxVox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ]
+  },
+  "egp-l": {
+   "glb": "regions/egp-l.glb",
+   "voxels": 1765,
+   "ids": [
+    9
+   ],
+   "tris": 2768,
+   "vertices": 1386,
+   "bytes": 67380,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 2768,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Globus pallidus, external segment",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.32778,
+     -0.13917
+    ],
+    [
+     -0.13888,
+     0.02384
+    ],
+    [
+     -0.25554,
+     0.00968
+    ]
+   ],
+   "centroid": [
+    -0.24356,
+    -0.07122,
+    -0.13678
+   ],
+   "bbox": [
+    [
+     -0.32222,
+     -0.14444
+    ],
+    [
+     -0.13333,
+     0.02222
+    ],
+    [
+     -0.25,
+     0.00556
+    ]
+   ],
+   "centroidVox": [
+    106.08,
+    122.81,
+    124.59
+   ],
+   "bboxVox": [
+    [
+     99,
+     115
+    ],
+    [
+     110,
+     133
+    ],
+    [
+     119,
+     133
+    ]
+   ]
+  },
+  "egp-r": {
+   "glb": "regions/egp-r.glb",
+   "voxels": 1804,
+   "ids": [
+    28
+   ],
+   "tris": 2760,
+   "vertices": 1382,
+   "bytes": 67184,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 2760,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Globus pallidus, external segment",
+   "approx": true,
+   "meshBbox": [
+    [
+     0.1389,
+     0.31665
+    ],
+    [
+     -0.13526,
+     0.02144
+    ],
+    [
+     -0.27252,
+     0.00541
+    ]
+   ],
+   "centroid": [
+    0.23456,
+    -0.06611,
+    -0.13956
+   ],
+   "bbox": [
+    [
+     0.14444,
+     0.31111
+    ],
+    [
+     -0.13333,
+     0.02222
+    ],
+    [
+     -0.27222,
+     0.00556
+    ]
+   ],
+   "centroidVox": [
+    149.11,
+    123.06,
+    125.05
+   ],
+   "bboxVox": [
+    [
+     141,
+     156
+    ],
+    [
+     110,
+     135
+    ],
+    [
+     119,
+     133
+    ]
+   ]
+  },
+  "ep-m": {
+   "glb": "regions/ep-m.glb",
+   "voxels": 89,
+   "ids": [
+    202
+   ],
+   "tris": 292,
+   "vertices": 148,
+   "bytes": 7940,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 292,
+   "color": "#8A7EC1",
+   "lobe": "limbic",
+   "name": "Pineal gland",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.02776,
+     0.02638
+    ],
+    [
+     -0.02776,
+     0.02672
+    ],
+    [
+     0.03696,
+     0.11082
+    ]
+   ],
+   "centroid": [
+    -0.00311,
+    -0.00167,
+    0.07489
+   ],
+   "bbox": [
+    [
+     -0.02222,
+     0.02222
+    ],
+    [
+     -0.02222,
+     0.02222
+    ],
+    [
+     0.03889,
+     0.10556
+    ]
+   ],
+   "centroidVox": [
+    127.72,
+    103.76,
+    130.85
+   ],
+   "bboxVox": [
+    [
+     126,
+     130
+    ],
+    [
+     101,
+     107
+    ],
+    [
+     129,
+     133
+    ]
+   ]
+  },
+  "fmg-l": {
+   "glb": "regions/fmg-l.glb",
+   "voxels": 1783,
+   "ids": [
+    42
+   ],
+   "tris": 4960,
+   "vertices": 2482,
+   "bytes": 119988,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 4960,
+   "color": "#86a8d8",
+   "lobe": "frontal",
+   "name": "Frontomarginal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.43831,
+     -0.07345
+    ],
+    [
+     -0.2809,
+     0.0434
+    ],
+    [
+     -0.90531,
+     -0.72241
+    ]
+   ],
+   "centroid": [
+    -0.26811,
+    -0.14289,
+    -0.82556
+   ],
+   "bbox": [
+    [
+     -0.43333,
+     -0.07778
+    ],
+    [
+     -0.27778,
+     0.04444
+    ],
+    [
+     -0.90556,
+     -0.72778
+    ]
+   ],
+   "centroidVox": [
+    103.87,
+    184.8,
+    118.14
+   ],
+   "bboxVox": [
+    [
+     89,
+     121
+    ],
+    [
+     176,
+     192
+    ],
+    [
+     106,
+     135
+    ]
+   ]
+  },
+  "fp-m": {
+   "glb": "regions/fp-m.glb",
+   "voxels": 26756,
+   "ids": [
+    57,
+    132
+   ],
+   "tris": 4982,
+   "vertices": 2211,
+   "bytes": 113740,
+   "decimateCellVox": 3.151,
+   "trisBeforeDecimation": 55940,
+   "color": "#629abf",
+   "lobe": "frontal",
+   "name": "Frontal pole",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.30552,
+     0.27905
+    ],
+    [
+     -0.1706,
+     0.76549
+    ],
+    [
+     -0.95164,
+     0.14552
+    ]
+   ],
+   "centroid": [
+    -0.01444,
+    0.45722,
+    -0.49644
+   ],
+   "bbox": [
+    [
+     -0.3,
+     0.27778
+    ],
+    [
+     -0.17778,
+     0.76667
+    ],
+    [
+     -0.95,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    126.7,
+    155.18,
+    172.15
+   ],
+   "bboxVox": [
+    [
+     101,
+     153
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     115,
+     200
+    ]
+   ]
+  },
+  "fug-l": {
+   "glb": "regions/fug-l.glb",
+   "voxels": 3055,
+   "ids": [
+    62
+   ],
+   "tris": 4732,
+   "vertices": 2350,
+   "bytes": 114080,
+   "decimateCellVox": 0.985,
+   "trisBeforeDecimation": 7302,
+   "color": "#c37e67",
+   "lobe": "temporal",
+   "name": "Fusiform gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.52778,
+     -0.27223
+    ],
+    [
+     -0.36111,
+     -0.16605
+    ],
+    [
+     0.11634,
+     0.66132
+    ]
+   ],
+   "centroid": [
+    -0.39578,
+    -0.26356,
+    0.40356
+   ],
+   "bbox": [
+    [
+     -0.52222,
+     -0.27778
+    ],
+    [
+     -0.35556,
+     -0.16667
+    ],
+    [
+     0.11667,
+     0.66111
+    ]
+   ],
+   "centroidVox": [
+    92.38,
+    74.18,
+    107.28
+   ],
+   "bboxVox": [
+    [
+     81,
+     103
+    ],
+    [
+     51,
+     100
+    ],
+    [
+     99,
+     116
+    ]
+   ]
+  },
+  "fx-m": {
+   "glb": "regions/fx-m.glb",
+   "voxels": 1911,
+   "ids": [
+    198
+   ],
+   "tris": 4932,
+   "vertices": 2458,
+   "bytes": 119072,
+   "decimateCellVox": 0.815,
+   "trisBeforeDecimation": 6536,
+   "color": "#DED3BC",
+   "lobe": "limbic",
+   "name": "Fornix",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.29205,
+     0.28874
+    ],
+    [
+     -0.21561,
+     0.10554
+    ],
+    [
+     -0.29969,
+     0.19452
+    ]
+   ],
+   "centroid": [
+    -0.00322,
+    -0.02967,
+    -0.02933
+   ],
+   "bbox": [
+    [
+     -0.28889,
+     0.28889
+    ],
+    [
+     -0.21111,
+     0.1
+    ],
+    [
+     -0.29444,
+     0.19444
+    ]
+   ],
+   "centroidVox": [
+    127.71,
+    113.14,
+    128.33
+   ],
+   "bboxVox": [
+    [
+     102,
+     154
+    ],
+    [
+     93,
+     137
+    ],
+    [
+     112,
+     140
+    ]
+   ]
+  },
+  "hf-l": {
+   "glb": "regions/hf-l.glb",
+   "voxels": 5101,
+   "ids": [
+    13
+   ],
+   "tris": 4972,
+   "vertices": 2482,
+   "bytes": 120128,
+   "decimateCellVox": 0.94,
+   "trisBeforeDecimation": 7474,
+   "color": "#C99AA8",
+   "lobe": "limbic",
+   "name": "Hippocampal fissure",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.42776,
+     -0.1429
+    ],
+    [
+     -0.40013,
+     0.00555
+    ],
+    [
+     -0.11111,
+     0.2886
+    ]
+   ],
+   "centroid": [
+    -0.30144,
+    -0.21333,
+    0.07589
+   ],
+   "bbox": [
+    [
+     -0.42222,
+     -0.14444
+    ],
+    [
+     -0.4,
+     0.01111
+    ],
+    [
+     -0.10556,
+     0.28333
+    ]
+   ],
+   "centroidVox": [
+    100.87,
+    103.67,
+    111.8
+   ],
+   "bboxVox": [
+    [
+     90,
+     115
+    ],
+    [
+     85,
+     120
+    ],
+    [
+     95,
+     132
+    ]
+   ]
+  },
+  "hi-l": {
+   "glb": "regions/hi-l.glb",
+   "voxels": 5101,
+   "ids": [
+    13
+   ],
+   "tris": 4972,
+   "vertices": 2482,
+   "bytes": 120128,
+   "decimateCellVox": 0.94,
+   "trisBeforeDecimation": 7474,
+   "color": "#C99AA8",
+   "lobe": "limbic",
+   "name": "Hippocampus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.42776,
+     -0.1429
+    ],
+    [
+     -0.40013,
+     0.00555
+    ],
+    [
+     -0.11111,
+     0.2886
+    ]
+   ],
+   "centroid": [
+    -0.30144,
+    -0.21333,
+    0.07589
+   ],
+   "bbox": [
+    [
+     -0.42222,
+     -0.14444
+    ],
+    [
+     -0.4,
+     0.01111
+    ],
+    [
+     -0.10556,
+     0.28333
+    ]
+   ],
+   "centroidVox": [
+    100.87,
+    103.67,
+    111.8
+   ],
+   "bboxVox": [
+    [
+     90,
+     115
+    ],
+    [
+     85,
+     120
+    ],
+    [
+     95,
+     132
+    ]
+   ]
+  },
+  "hi-r": {
+   "glb": "regions/hi-r.glb",
+   "voxels": 5314,
+   "ids": [
+    29
+   ],
+   "tris": 4996,
+   "vertices": 2495,
+   "bytes": 120724,
+   "decimateCellVox": 0.939,
+   "trisBeforeDecimation": 7476,
+   "color": "#C99AA8",
+   "lobe": "limbic",
+   "name": "Hippocampus",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.13935,
+     0.42764
+    ],
+    [
+     -0.39226,
+     0.01665
+    ],
+    [
+     -0.11068,
+     0.28512
+    ]
+   ],
+   "centroid": [
+    0.29789,
+    -0.212,
+    0.064
+   ],
+   "bbox": [
+    [
+     0.14444,
+     0.42222
+    ],
+    [
+     -0.38889,
+     0.01111
+    ],
+    [
+     -0.10556,
+     0.28333
+    ]
+   ],
+   "centroidVox": [
+    154.81,
+    104.74,
+    111.92
+   ],
+   "bboxVox": [
+    [
+     141,
+     166
+    ],
+    [
+     85,
+     120
+    ],
+    [
+     96,
+     132
+    ]
+   ]
+  },
+  "ic-r": {
+   "glb": "regions/ic-r.glb",
+   "voxels": 26626,
+   "ids": [
+    12
+   ],
+   "tris": 4978,
+   "vertices": 2480,
+   "bytes": 120152,
+   "decimateCellVox": 1.742,
+   "trisBeforeDecimation": 18308,
+   "color": "#A8B8A0",
+   "lobe": "brainstem",
+   "name": "Inferior colliculus",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.19333,
+     0.19192
+    ],
+    [
+     -0.82371,
+     -0.04009
+    ],
+    [
+     -0.03978,
+     0.36098
+    ]
+   ],
+   "centroid": [
+    -0.00189,
+    -0.389,
+    0.16056
+   ],
+   "bbox": [
+    [
+     -0.2,
+     0.18889
+    ],
+    [
+     -0.82222,
+     -0.04444
+    ],
+    [
+     -0.03889,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bboxVox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ]
+  },
+  "icg-m": {
+   "glb": "regions/icg-m.glb",
+   "voxels": 1271,
+   "ids": [
+    51,
+    126
+   ],
+   "tris": 3748,
+   "vertices": 1878,
+   "bytes": 90944,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3748,
+   "color": "#80caa7",
+   "lobe": "limbic",
+   "name": "Isthmus of cingulate gyrus",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.17595,
+     0.16997
+    ],
+    [
+     -0.09984,
+     0.14627
+    ],
+    [
+     0.24969,
+     0.46135
+    ]
+   ],
+   "centroid": [
+    0.00822,
+    0.033,
+    0.36
+   ],
+   "bbox": [
+    [
+     -0.17778,
+     0.16667
+    ],
+    [
+     -0.1,
+     0.14444
+    ],
+    [
+     0.25,
+     0.46111
+    ]
+   ],
+   "centroidVox": [
+    128.74,
+    78.1,
+    133.97
+   ],
+   "bboxVox": [
+    [
+     112,
+     143
+    ],
+    [
+     69,
+     88
+    ],
+    [
+     122,
+     144
+    ]
+   ]
+  },
+  "ifgop-l": {
+   "glb": "regions/ifgop-l.glb",
+   "voxels": 2537,
+   "ids": [
+    53
+   ],
+   "tris": 4922,
+   "vertices": 2460,
+   "bytes": 119004,
+   "decimateCellVox": 0.77,
+   "trisBeforeDecimation": 6496,
+   "color": "#7ba4d1",
+   "lobe": "frontal",
+   "name": "Inferior frontal gyrus, opercular part",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.67992,
+     -0.40662
+    ],
+    [
+     -0.07222,
+     0.24985
+    ],
+    [
+     -0.48343,
+     -0.12674
+    ]
+   ],
+   "centroid": [
+    -0.565,
+    0.05644,
+    -0.32256
+   ],
+   "bbox": [
+    [
+     -0.67778,
+     -0.41111
+    ],
+    [
+     -0.06667,
+     0.24444
+    ],
+    [
+     -0.48333,
+     -0.12778
+    ]
+   ],
+   "centroidVox": [
+    77.15,
+    139.53,
+    136.08
+   ],
+   "bboxVox": [
+    [
+     67,
+     91
+    ],
+    [
+     122,
+     154
+    ],
+    [
+     125,
+     153
+    ]
+   ]
+  },
+  "ifgor-l": {
+   "glb": "regions/ifgor-l.glb",
+   "voxels": 529,
+   "ids": [
+    54
+   ],
+   "tris": 1798,
+   "vertices": 899,
+   "bytes": 44052,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 1798,
+   "color": "#c58269",
+   "lobe": "temporal",
+   "name": "Inferior frontal gyrus, orbital part",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.57971,
+     -0.34267
+    ],
+    [
+     -0.23861,
+     -0.05363
+    ],
+    [
+     -0.63061,
+     -0.46118
+    ]
+   ],
+   "centroid": [
+    -0.49589,
+    -0.15867,
+    -0.53833
+   ],
+   "bbox": [
+    [
+     -0.57778,
+     -0.34444
+    ],
+    [
+     -0.23333,
+     -0.05556
+    ],
+    [
+     -0.62778,
+     -0.46111
+    ]
+   ],
+   "centroidVox": [
+    83.37,
+    158.95,
+    116.72
+   ],
+   "bboxVox": [
+    [
+     76,
+     97
+    ],
+    [
+     152,
+     167
+    ],
+    [
+     110,
+     126
+    ]
+   ]
+  },
+  "ifgtr-l": {
+   "glb": "regions/ifgtr-l.glb",
+   "voxels": 1223,
+   "ids": [
+    55
+   ],
+   "tris": 3682,
+   "vertices": 1843,
+   "bytes": 89316,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3682,
+   "color": "#d9a988",
+   "lobe": "temporal",
+   "name": "Inferior frontal gyrus, triangular part",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.63887,
+     -0.43183
+    ],
+    [
+     -0.12552,
+     0.15813
+    ],
+    [
+     -0.64339,
+     -0.4114
+    ]
+   ],
+   "centroid": [
+    -0.56289,
+    0.00833,
+    -0.52844
+   ],
+   "bbox": [
+    [
+     -0.63333,
+     -0.43333
+    ],
+    [
+     -0.12222,
+     0.15556
+    ],
+    [
+     -0.63889,
+     -0.41667
+    ]
+   ],
+   "centroidVox": [
+    77.34,
+    158.06,
+    131.75
+   ],
+   "bboxVox": [
+    [
+     71,
+     89
+    ],
+    [
+     148,
+     168
+    ],
+    [
+     120,
+     145
+    ]
+   ]
+  },
+  "ifs-l": {
+   "glb": "regions/ifs-l.glb",
+   "voxels": 1636,
+   "ids": [
+    94
+   ],
+   "tris": 4990,
+   "vertices": 2493,
+   "bytes": 120612,
+   "decimateCellVox": 0.62,
+   "trisBeforeDecimation": 5808,
+   "color": "#5d98ba",
+   "lobe": "frontal",
+   "name": "Inferior frontal sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.53628,
+     -0.37328
+    ],
+    [
+     -0.00538,
+     0.37096
+    ],
+    [
+     -0.69482,
+     -0.25589
+    ]
+   ],
+   "centroid": [
+    -0.451,
+    0.18644,
+    -0.45467
+   ],
+   "bbox": [
+    [
+     -0.53333,
+     -0.37778
+    ],
+    [
+     0.0,
+     0.36667
+    ],
+    [
+     -0.69444,
+     -0.26111
+    ]
+   ],
+   "centroidVox": [
+    87.41,
+    151.42,
+    147.78
+   ],
+   "bboxVox": [
+    [
+     80,
+     94
+    ],
+    [
+     134,
+     173
+    ],
+    [
+     131,
+     164
+    ]
+   ]
+  },
+  "ins-l": {
+   "glb": "regions/ins-l.glb",
+   "voxels": 3340,
+   "ids": [
+    58,
+    59
+   ],
+   "tris": 4880,
+   "vertices": 2436,
+   "bytes": 117920,
+   "decimateCellVox": 0.828,
+   "trisBeforeDecimation": 6688,
+   "color": "#e292ae",
+   "lobe": "insula",
+   "name": "Insular cortex",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.48333,
+     -0.33179
+    ],
+    [
+     -0.267,
+     0.12763
+    ],
+    [
+     -0.4628,
+     0.06317
+    ]
+   ],
+   "centroid": [
+    -0.42867,
+    -0.07189,
+    -0.22289
+   ],
+   "bbox": [
+    [
+     -0.47778,
+     -0.33333
+    ],
+    [
+     -0.26667,
+     0.12222
+    ],
+    [
+     -0.46111,
+     0.06111
+    ]
+   ],
+   "centroidVox": [
+    89.42,
+    130.56,
+    124.53
+   ],
+   "bboxVox": [
+    [
+     85,
+     98
+    ],
+    [
+     105,
+     152
+    ],
+    [
+     107,
+     142
+    ]
+   ]
+  },
+  "ins-r": {
+   "glb": "regions/ins-r.glb",
+   "voxels": 2931,
+   "ids": [
+    133,
+    134
+   ],
+   "tris": 4996,
+   "vertices": 2501,
+   "bytes": 120872,
+   "decimateCellVox": 0.571,
+   "trisBeforeDecimation": 5696,
+   "color": "#d06fa0",
+   "lobe": "insula",
+   "name": "Insular cortex",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.33272,
+     0.47222
+    ],
+    [
+     -0.26971,
+     0.09045
+    ],
+    [
+     -0.46096,
+     0.00532
+    ]
+   ],
+   "centroid": [
+    0.42178,
+    -0.077,
+    -0.23344
+   ],
+   "bbox": [
+    [
+     0.33333,
+     0.46667
+    ],
+    [
+     -0.26667,
+     0.08889
+    ],
+    [
+     -0.46111,
+     0.00556
+    ]
+   ],
+   "centroidVox": [
+    165.96,
+    131.51,
+    124.07
+   ],
+   "bboxVox": [
+    [
+     158,
+     170
+    ],
+    [
+     110,
+     152
+    ],
+    [
+     107,
+     139
+    ]
+   ]
+  },
+  "iog-l": {
+   "glb": "regions/iog-l.glb",
+   "voxels": 1452,
+   "ids": [
+    43
+   ],
+   "tris": 4060,
+   "vertices": 2032,
+   "bytes": 98380,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 4060,
+   "color": "#9f83cc",
+   "lobe": "occipital",
+   "name": "Inferior occipital gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.53364,
+     -0.25015
+    ],
+    [
+     -0.26111,
+     -0.07348
+    ],
+    [
+     0.55823,
+     0.85333
+    ]
+   ],
+   "centroid": [
+    -0.42444,
+    -0.19089,
+    0.72367
+   ],
+   "bbox": [
+    [
+     -0.53333,
+     -0.25556
+    ],
+    [
+     -0.25556,
+     -0.07778
+    ],
+    [
+     0.56111,
+     0.85
+    ]
+   ],
+   "centroidVox": [
+    89.8,
+    45.37,
+    113.82
+   ],
+   "bboxVox": [
+    [
+     80,
+     105
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     108,
+     124
+    ]
+   ]
+  },
+  "ipocs-l": {
+   "glb": "regions/ipocs-l.glb",
+   "voxels": 2270,
+   "ids": [
+    109
+   ],
+   "tris": 4924,
+   "vertices": 2459,
+   "bytes": 119004,
+   "decimateCellVox": 1.048,
+   "trisBeforeDecimation": 8108,
+   "color": "#c4b169",
+   "lobe": "parietal",
+   "name": "Postcentral sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.65742,
+     -0.21867
+    ],
+    [
+     0.2651,
+     0.71406
+    ],
+    [
+     0.01337,
+     0.36208
+    ]
+   ],
+   "centroid": [
+    -0.43633,
+    0.45656,
+    0.19556
+   ],
+   "bbox": [
+    [
+     -0.65556,
+     -0.22222
+    ],
+    [
+     0.26667,
+     0.72222
+    ],
+    [
+     0.01667,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    88.73,
+    92.9,
+    172.09
+   ],
+   "bboxVox": [
+    [
+     69,
+     108
+    ],
+    [
+     78,
+     109
+    ],
+    [
+     155,
+     196
+    ]
+   ]
+  },
+  "ips-l": {
+   "glb": "regions/ips-l.glb",
+   "voxels": 2300,
+   "ids": [
+    98
+   ],
+   "tris": 4972,
+   "vertices": 2474,
+   "bytes": 119932,
+   "decimateCellVox": 1.088,
+   "trisBeforeDecimation": 8378,
+   "color": "#cbbd72",
+   "lobe": "parietal",
+   "name": "Intraparietal sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.54276,
+     -0.1865
+    ],
+    [
+     0.21067,
+     0.54942
+    ],
+    [
+     0.29002,
+     0.69856
+    ]
+   ],
+   "centroid": [
+    -0.33533,
+    0.38289,
+    0.47378
+   ],
+   "bbox": [
+    [
+     -0.54444,
+     -0.18889
+    ],
+    [
+     0.21111,
+     0.54444
+    ],
+    [
+     0.29444,
+     0.69444
+    ]
+   ],
+   "centroidVox": [
+    97.82,
+    67.86,
+    165.46
+   ],
+   "bboxVox": [
+    [
+     79,
+     111
+    ],
+    [
+     48,
+     84
+    ],
+    [
+     150,
+     180
+    ]
+   ]
+  },
+  "itg-l": {
+   "glb": "regions/itg-l.glb",
+   "voxels": 4259,
+   "ids": [
+    78
+   ],
+   "tris": 4954,
+   "vertices": 2452,
+   "bytes": 119192,
+   "decimateCellVox": 1.182,
+   "trisBeforeDecimation": 9980,
+   "color": "#bf7761",
+   "lobe": "temporal",
+   "name": "Inferior temporal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.68333,
+     -0.38968
+    ],
+    [
+     -0.56097,
+     -0.06626
+    ],
+    [
+     -0.16496,
+     0.55206
+    ]
+   ],
+   "centroid": [
+    -0.57922,
+    -0.34611,
+    0.18178
+   ],
+   "bbox": [
+    [
+     -0.67778,
+     -0.38889
+    ],
+    [
+     -0.55556,
+     -0.06667
+    ],
+    [
+     -0.16111,
+     0.55
+    ]
+   ],
+   "centroidVox": [
+    75.87,
+    94.14,
+    99.85
+   ],
+   "bboxVox": [
+    [
+     67,
+     93
+    ],
+    [
+     61,
+     125
+    ],
+    [
+     81,
+     125
+    ]
+   ]
+  },
+  "its-l": {
+   "glb": "regions/its-l.glb",
+   "voxels": 1007,
+   "ids": [
+    114
+   ],
+   "tris": 3826,
+   "vertices": 1917,
+   "bytes": 92816,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3826,
+   "color": "#c7876d",
+   "lobe": "temporal",
+   "name": "Inferior temporal sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.67927,
+     -0.45162
+    ],
+    [
+     -0.42203,
+     0.0154
+    ],
+    [
+     -0.11094,
+     0.55989
+    ]
+   ],
+   "centroid": [
+    -0.59911,
+    -0.24089,
+    0.19744
+   ],
+   "bbox": [
+    [
+     -0.67778,
+     -0.45556
+    ],
+    [
+     -0.42222,
+     0.01111
+    ],
+    [
+     -0.10556,
+     0.56111
+    ]
+   ],
+   "centroidVox": [
+    74.08,
+    92.73,
+    109.32
+   ],
+   "bboxVox": [
+    [
+     67,
+     87
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     93,
+     132
+    ]
+   ]
+  },
+  "lf-l": {
+   "glb": "regions/lf-l.glb",
+   "voxels": 2155,
+   "ids": [
+    80,
+    81,
+    82
+   ],
+   "tris": 4984,
+   "vertices": 2494,
+   "bytes": 120556,
+   "decimateCellVox": 0.868,
+   "trisBeforeDecimation": 7096,
+   "color": "#c7866c",
+   "lobe": "temporal",
+   "name": "Lateral (Sylvian) fissure",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.59899,
+     -0.34384
+    ],
+    [
+     -0.16755,
+     0.27839
+    ],
+    [
+     -0.56666,
+     0.30551
+    ]
+   ],
+   "centroid": [
+    -0.46789,
+    0.08933,
+    -0.047
+   ],
+   "bbox": [
+    [
+     -0.6,
+     -0.34444
+    ],
+    [
+     -0.16667,
+     0.27778
+    ],
+    [
+     -0.56111,
+     0.30556
+    ]
+   ],
+   "centroidVox": [
+    85.89,
+    114.73,
+    139.04
+   ],
+   "bboxVox": [
+    [
+     74,
+     97
+    ],
+    [
+     83,
+     161
+    ],
+    [
+     116,
+     156
+    ]
+   ]
+  },
+  "lgg-m": {
+   "glb": "regions/lgg-m.glb",
+   "voxels": 7068,
+   "ids": [
+    63,
+    138
+   ],
+   "tris": 4978,
+   "vertices": 2420,
+   "bytes": 118712,
+   "decimateCellVox": 1.768,
+   "trisBeforeDecimation": 19556,
+   "color": "#b494d7",
+   "lobe": "occipital",
+   "name": "Lingual gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.26815,
+     0.25635
+    ],
+    [
+     -0.22297,
+     0.06104
+    ],
+    [
+     0.19844,
+     0.86267
+    ]
+   ],
+   "centroid": [
+    -0.00378,
+    -0.09789,
+    0.57344
+   ],
+   "bbox": [
+    [
+     -0.26667,
+     0.25556
+    ],
+    [
+     -0.22222,
+     0.05556
+    ],
+    [
+     0.19444,
+     0.86111
+    ]
+   ],
+   "centroidVox": [
+    127.66,
+    58.89,
+    122.19
+   ],
+   "bboxVox": [
+    [
+     104,
+     151
+    ],
+    [
+     33,
+     93
+    ],
+    [
+     111,
+     136
+    ]
+   ]
+  },
+  "lv-l": {
+   "glb": "regions/lv-l.glb",
+   "voxels": 21317,
+   "ids": [
+    2
+   ],
+   "tris": 4972,
+   "vertices": 2465,
+   "bytes": 119720,
+   "decimateCellVox": 1.857,
+   "trisBeforeDecimation": 20984,
+   "color": "#9FB6D4",
+   "lobe": "frontal",
+   "name": "Lateral ventricle",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.42597,
+     -0.00556
+    ],
+    [
+     -0.14574,
+     0.29392
+    ],
+    [
+     -0.55009,
+     0.51243
+    ]
+   ],
+   "centroid": [
+    -0.17256,
+    0.10867,
+    -0.041
+   ],
+   "bbox": [
+    [
+     -0.42222,
+     -0.01111
+    ],
+    [
+     -0.14444,
+     0.28889
+    ],
+    [
+     -0.55,
+     0.52778
+    ]
+   ],
+   "centroidVox": [
+    112.47,
+    114.19,
+    140.78
+   ],
+   "bboxVox": [
+    [
+     90,
+     127
+    ],
+    [
+     63,
+     160
+    ],
+    [
+     118,
+     157
+    ]
+   ]
+  },
+  "mb-l": {
+   "glb": "regions/mb-l.glb",
+   "voxels": 100,
+   "ids": [
+    199
+   ],
+   "tris": 308,
+   "vertices": 156,
+   "bytes": 8332,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 308,
+   "color": "#B26EC1",
+   "lobe": "limbic",
+   "name": "Mammillary body",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.09442,
+     -0.03017
+    ],
+    [
+     -0.22776,
+     -0.17224
+    ],
+    [
+     -0.07776,
+     -0.01351
+    ]
+   ],
+   "centroid": [
+    -0.064,
+    -0.20111,
+    -0.04733
+   ],
+   "bbox": [
+    [
+     -0.08889,
+     -0.03333
+    ],
+    [
+     -0.22222,
+     -0.17778
+    ],
+    [
+     -0.07222,
+     -0.01667
+    ]
+   ],
+   "centroidVox": [
+    122.24,
+    114.76,
+    112.9
+   ],
+   "bboxVox": [
+    [
+     120,
+     125
+    ],
+    [
+     112,
+     117
+    ],
+    [
+     111,
+     115
+    ]
+   ]
+  },
+  "mb-mes-m": {
+   "glb": "regions/mb-mes-m.glb",
+   "voxels": 26626,
+   "ids": [
+    12
+   ],
+   "tris": 4978,
+   "vertices": 2480,
+   "bytes": 120160,
+   "decimateCellVox": 1.742,
+   "trisBeforeDecimation": 18308,
+   "color": "#A8B8A0",
+   "lobe": "temporal",
+   "name": "Midbrain (mesencephalon)",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.19333,
+     0.19192
+    ],
+    [
+     -0.82371,
+     -0.04009
+    ],
+    [
+     -0.03978,
+     0.36098
+    ]
+   ],
+   "centroid": [
+    -0.00189,
+    -0.389,
+    0.16056
+   ],
+   "bbox": [
+    [
+     -0.2,
+     0.18889
+    ],
+    [
+     -0.82222,
+     -0.04444
+    ],
+    [
+     -0.03889,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bboxVox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ]
+  },
+  "md-m": {
+   "glb": "regions/md-m.glb",
+   "voxels": 26626,
+   "ids": [
+    12
+   ],
+   "tris": 4978,
+   "vertices": 2480,
+   "bytes": 120152,
+   "decimateCellVox": 1.742,
+   "trisBeforeDecimation": 18308,
+   "color": "#A8B8A0",
+   "lobe": "brainstem",
+   "name": "Medulla oblongata",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.19333,
+     0.19192
+    ],
+    [
+     -0.82371,
+     -0.04009
+    ],
+    [
+     -0.03978,
+     0.36098
+    ]
+   ],
+   "centroid": [
+    -0.00189,
+    -0.389,
+    0.16056
+   ],
+   "bbox": [
+    [
+     -0.2,
+     0.18889
+    ],
+    [
+     -0.82222,
+     -0.04444
+    ],
+    [
+     -0.03889,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bboxVox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ]
+  },
+  "mfg-l": {
+   "glb": "regions/mfg-l.glb",
+   "voxels": 5913,
+   "ids": [
+    56
+   ],
+   "tris": 4980,
+   "vertices": 2460,
+   "bytes": 119696,
+   "decimateCellVox": 1.495,
+   "trisBeforeDecimation": 14692,
+   "color": "#74a1cd",
+   "lobe": "frontal",
+   "name": "Middle frontal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.54999,
+     -0.18953
+    ],
+    [
+     -0.06078,
+     0.61587
+    ],
+    [
+     -0.91751,
+     -0.18175
+    ]
+   ],
+   "centroid": [
+    -0.40833,
+    0.30922,
+    -0.56233
+   ],
+   "bbox": [
+    [
+     -0.54444,
+     -0.18889
+    ],
+    [
+     -0.05556,
+     0.61111
+    ],
+    [
+     -0.91667,
+     -0.18333
+    ]
+   ],
+   "centroidVox": [
+    91.25,
+    161.11,
+    158.83
+   ],
+   "bboxVox": [
+    [
+     79,
+     111
+    ],
+    [
+     127,
+     193
+    ],
+    [
+     126,
+     186
+    ]
+   ]
+  },
+  "mog-l": {
+   "glb": "regions/mog-l.glb",
+   "voxels": 2370,
+   "ids": [
+    60
+   ],
+   "tris": 4882,
+   "vertices": 2436,
+   "bytes": 117940,
+   "decimateCellVox": 0.896,
+   "trisBeforeDecimation": 7106,
+   "color": "#816cb9",
+   "lobe": "occipital",
+   "name": "Middle occipital gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.58318,
+     -0.26683
+    ],
+    [
+     -0.16225,
+     0.31143
+    ],
+    [
+     0.57884,
+     0.89891
+    ]
+   ],
+   "centroid": [
+    -0.45111,
+    0.08644,
+    0.73478
+   ],
+   "bbox": [
+    [
+     -0.57778,
+     -0.26667
+    ],
+    [
+     -0.16667,
+     0.31111
+    ],
+    [
+     0.58333,
+     0.89444
+    ]
+   ],
+   "centroidVox": [
+    87.4,
+    44.37,
+    138.78
+   ],
+   "bboxVox": [
+    [
+     76,
+     104
+    ],
+    [
+     30,
+     58
+    ],
+    [
+     116,
+     159
+    ]
+   ]
+  },
+  "mtg-l": {
+   "glb": "regions/mtg-l.glb",
+   "voxels": 4906,
+   "ids": [
+    79
+   ],
+   "tris": 5000,
+   "vertices": 2481,
+   "bytes": 120436,
+   "decimateCellVox": 1.283,
+   "trisBeforeDecimation": 11312,
+   "color": "#d49f7f",
+   "lobe": "temporal",
+   "name": "Middle temporal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.77222,
+     -0.51928
+    ],
+    [
+     -0.47668,
+     0.09375
+    ],
+    [
+     -0.27227,
+     0.54443
+    ]
+   ],
+   "centroid": [
+    -0.67511,
+    -0.198,
+    0.13944
+   ],
+   "bbox": [
+    [
+     -0.76667,
+     -0.52222
+    ],
+    [
+     -0.47778,
+     0.08889
+    ],
+    [
+     -0.27222,
+     0.53889
+    ]
+   ],
+   "centroidVox": [
+    67.24,
+    97.95,
+    113.18
+   ],
+   "bboxVox": [
+    [
+     59,
+     81
+    ],
+    [
+     62,
+     135
+    ],
+    [
+     88,
+     139
+    ]
+   ]
+  },
+  "ob-l": {
+   "glb": "regions/ob-l.glb",
+   "voxels": 262,
+   "ids": [
+    200
+   ],
+   "tris": 912,
+   "vertices": 460,
+   "bytes": 22876,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 912,
+   "color": "#6EC19A",
+   "lobe": "frontal",
+   "name": "Olfactory bulb & tract",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.13764,
+     -0.06112
+    ],
+    [
+     -0.39444,
+     -0.2946
+    ],
+    [
+     -0.6976,
+     -0.41223
+    ]
+   ],
+   "centroid": [
+    -0.09922,
+    -0.35178,
+    -0.583
+   ],
+   "bbox": [
+    [
+     -0.13333,
+     -0.06667
+    ],
+    [
+     -0.38889,
+     -0.3
+    ],
+    [
+     -0.69444,
+     -0.41667
+    ]
+   ],
+   "centroidVox": [
+    119.07,
+    162.97,
+    99.34
+   ],
+   "bboxVox": [
+    [
+     116,
+     122
+    ],
+    [
+     148,
+     173
+    ],
+    [
+     96,
+     104
+    ]
+   ]
+  },
+  "och-m": {
+   "glb": "regions/och-m.glb",
+   "voxels": 101,
+   "ids": [
+    36
+   ],
+   "tris": 496,
+   "vertices": 254,
+   "bytes": 12940,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 496,
+   "color": "#B8B8B0",
+   "lobe": "occipital",
+   "name": "Optic chiasm",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.07555,
+     0.07656
+    ],
+    [
+     -0.29149,
+     -0.21671
+    ],
+    [
+     -0.2296,
+     -0.16136
+    ]
+   ],
+   "centroid": [
+    0.00511,
+    -0.24978,
+    -0.19244
+   ],
+   "bbox": [
+    [
+     -0.07778,
+     0.07778
+    ],
+    [
+     -0.28889,
+     -0.22222
+    ],
+    [
+     -0.22778,
+     -0.16111
+    ]
+   ],
+   "centroidVox": [
+    128.46,
+    127.82,
+    108.52
+   ],
+   "bboxVox": [
+    [
+     121,
+     135
+    ],
+    [
+     125,
+     131
+    ],
+    [
+     105,
+     111
+    ]
+   ]
+  },
+  "ocp-m": {
+   "glb": "regions/ocp-m.glb",
+   "voxels": 5504,
+   "ids": [
+    84,
+    159
+   ],
+   "tris": 4996,
+   "vertices": 2395,
+   "bytes": 118324,
+   "decimateCellVox": 1.673,
+   "trisBeforeDecimation": 17614,
+   "color": "#b393d7",
+   "lobe": "occipital",
+   "name": "Occipital pole",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.36842,
+     0.37383
+    ],
+    [
+     -0.25694,
+     0.15855
+    ],
+    [
+     0.67646,
+     0.96666
+    ]
+   ],
+   "centroid": [
+    0.02344,
+    -0.07889,
+    0.87822
+   ],
+   "bbox": [
+    [
+     -0.36667,
+     0.37778
+    ],
+    [
+     -0.25556,
+     0.15556
+    ],
+    [
+     0.67222,
+     0.96111
+    ]
+   ],
+   "centroidVox": [
+    130.11,
+    31.46,
+    123.9
+   ],
+   "bboxVox": [
+    [
+     95,
+     162
+    ],
+    [
+     24,
+     50
+    ],
+    [
+     108,
+     145
+    ]
+   ]
+  },
+  "ofg-l": {
+   "glb": "regions/ofg-l.glb",
+   "voxels": 5000,
+   "ids": [
+    65
+   ],
+   "tris": 4998,
+   "vertices": 2468,
+   "bytes": 120104,
+   "decimateCellVox": 1.353,
+   "trisBeforeDecimation": 12436,
+   "color": "#6099bd",
+   "lobe": "frontal",
+   "name": "Orbitofrontal gyri",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.56032,
+     -0.07331
+    ],
+    [
+     -0.34889,
+     -0.05063
+    ],
+    [
+     -0.87005,
+     -0.27296
+    ]
+   ],
+   "centroid": [
+    -0.31378,
+    -0.24122,
+    -0.58956
+   ],
+   "bbox": [
+    [
+     -0.55556,
+     -0.07778
+    ],
+    [
+     -0.34444,
+     -0.05556
+    ],
+    [
+     -0.87222,
+     -0.27222
+    ]
+   ],
+   "centroidVox": [
+    99.76,
+    163.56,
+    109.29
+   ],
+   "bboxVox": [
+    [
+     78,
+     121
+    ],
+    [
+     135,
+     189
+    ],
+    [
+     100,
+     126
+    ]
+   ]
+  },
+  "olfs-l": {
+   "glb": "regions/olfs-l.glb",
+   "voxels": 914,
+   "ids": [
+    105
+   ],
+   "tris": 3384,
+   "vertices": 1688,
+   "bytes": 82020,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3384,
+   "color": "#82a7d6",
+   "lobe": "frontal",
+   "name": "Olfactory sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.22435,
+     -0.06706
+    ],
+    [
+     -0.34365,
+     -0.20556
+    ],
+    [
+     -0.75433,
+     -0.25571
+    ]
+   ],
+   "centroid": [
+    -0.14522,
+    -0.26422,
+    -0.47822
+   ],
+   "bbox": [
+    [
+     -0.22222,
+     -0.06667
+    ],
+    [
+     -0.34444,
+     -0.21111
+    ],
+    [
+     -0.75,
+     -0.26111
+    ]
+   ],
+   "centroidVox": [
+    114.93,
+    153.54,
+    107.22
+   ],
+   "bboxVox": [
+    [
+     108,
+     122
+    ],
+    [
+     134,
+     178
+    ],
+    [
+     100,
+     112
+    ]
+   ]
+  },
+  "pcg-m": {
+   "glb": "regions/pcg-m.glb",
+   "voxels": 4174,
+   "ids": [
+    48,
+    123
+   ],
+   "tris": 4958,
+   "vertices": 2471,
+   "bytes": 119692,
+   "decimateCellVox": 1.269,
+   "trisBeforeDecimation": 10980,
+   "color": "#87cfb0",
+   "lobe": "limbic",
+   "name": "Paracingulate gyrus",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.1611,
+     0.14972
+    ],
+    [
+     0.14856,
+     0.55596
+    ],
+    [
+     -0.54986,
+     -0.18144
+    ]
+   ],
+   "centroid": [
+    -0.00133,
+    0.342,
+    -0.376
+   ],
+   "bbox": [
+    [
+     -0.15556,
+     0.14444
+    ],
+    [
+     0.14444,
+     0.55556
+    ],
+    [
+     -0.55,
+     -0.18333
+    ]
+   ],
+   "centroidVox": [
+    127.88,
+    144.34,
+    161.78
+   ],
+   "bboxVox": [
+    [
+     114,
+     141
+    ],
+    [
+     127,
+     160
+    ],
+    [
+     144,
+     181
+    ]
+   ]
+  },
+  "pcl-m": {
+   "glb": "regions/pcl-m.glb",
+   "voxels": 4956,
+   "ids": [
+    44,
+    119
+   ],
+   "tris": 4980,
+   "vertices": 2454,
+   "bytes": 119552,
+   "decimateCellVox": 1.47,
+   "trisBeforeDecimation": 13860,
+   "color": "#6199be",
+   "lobe": "frontal",
+   "name": "Paracentral lobule",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.24855,
+     0.19398
+    ],
+    [
+     0.48653,
+     0.82777
+    ],
+    [
+     -0.05101,
+     0.33975
+    ]
+   ],
+   "centroid": [
+    -0.02444,
+    0.704,
+    0.17211
+   ],
+   "bbox": [
+    [
+     -0.24444,
+     0.18889
+    ],
+    [
+     0.48889,
+     0.82222
+    ],
+    [
+     -0.05,
+     0.33889
+    ]
+   ],
+   "centroidVox": [
+    125.8,
+    95.01,
+    194.36
+   ],
+   "bboxVox": [
+    [
+     106,
+     145
+    ],
+    [
+     80,
+     115
+    ],
+    [
+     175,
+     205
+    ]
+   ]
+  },
+  "pcun-m": {
+   "glb": "regions/pcun-m.glb",
+   "voxels": 7357,
+   "ids": [
+    71,
+    146
+   ],
+   "tris": 4986,
+   "vertices": 2427,
+   "bytes": 118976,
+   "decimateCellVox": 1.776,
+   "trisBeforeDecimation": 19716,
+   "color": "#d5ce82",
+   "lobe": "parietal",
+   "name": "Precuneus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.1812,
+     0.16303
+    ],
+    [
+     0.01834,
+     0.78889
+    ],
+    [
+     0.15491,
+     0.66189
+    ]
+   ],
+   "centroid": [
+    -0.01022,
+    0.41444,
+    0.46222
+   ],
+   "bbox": [
+    [
+     -0.17778,
+     0.16667
+    ],
+    [
+     0.01111,
+     0.78889
+    ],
+    [
+     0.15,
+     0.66111
+    ]
+   ],
+   "centroidVox": [
+    127.08,
+    68.9,
+    168.3
+   ],
+   "bboxVox": [
+    [
+     112,
+     143
+    ],
+    [
+     51,
+     97
+    ],
+    [
+     132,
+     202
+    ]
+   ]
+  },
+  "phg-l": {
+   "glb": "regions/phg-l.glb",
+   "voxels": 3243,
+   "ids": [
+    64
+   ],
+   "tris": 4846,
+   "vertices": 2420,
+   "bytes": 117128,
+   "decimateCellVox": 1.032,
+   "trisBeforeDecimation": 7628,
+   "color": "#82cba9",
+   "lobe": "limbic",
+   "name": "Parahippocampal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.41174,
+     -0.13918
+    ],
+    [
+     -0.48287,
+     -0.07741
+    ],
+    [
+     -0.23305,
+     0.2942
+    ]
+   ],
+   "centroid": [
+    -0.273,
+    -0.34867,
+    -0.00289
+   ],
+   "bbox": [
+    [
+     -0.41111,
+     -0.14444
+    ],
+    [
+     -0.47778,
+     -0.07778
+    ],
+    [
+     -0.22778,
+     0.29444
+    ]
+   ],
+   "centroidVox": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bboxVox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ]
+  },
+  "pit-m": {
+   "glb": "regions/pit-m.glb",
+   "voxels": 298,
+   "ids": [
+    201
+   ],
+   "tris": 796,
+   "vertices": 402,
+   "bytes": 20092,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 796,
+   "color": "#C15E92",
+   "lobe": "limbic",
+   "name": "Pituitary gland & infundibulum",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.04998,
+     0.04761
+    ],
+    [
+     -0.40555,
+     -0.23906
+    ],
+    [
+     -0.19894,
+     -0.12223
+    ]
+   ],
+   "centroid": [
+    -0.00267,
+    -0.34689,
+    -0.16233
+   ],
+   "bbox": [
+    [
+     -0.04444,
+     0.04444
+    ],
+    [
+     -0.4,
+     -0.24444
+    ],
+    [
+     -0.19444,
+     -0.12778
+    ]
+   ],
+   "centroidVox": [
+    127.76,
+    125.11,
+    99.78
+   ],
+   "bboxVox": [
+    [
+     124,
+     132
+    ],
+    [
+     122,
+     128
+    ],
+    [
+     95,
+     109
+    ]
+   ]
+  },
+  "pog-l": {
+   "glb": "regions/pog-l.glb",
+   "voxels": 3126,
+   "ids": [
+    69
+   ],
+   "tris": 4972,
+   "vertices": 2463,
+   "bytes": 119672,
+   "decimateCellVox": 1.2,
+   "trisBeforeDecimation": 9980,
+   "color": "#cec176",
+   "lobe": "parietal",
+   "name": "Postcentral gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.72764,
+     -0.12323
+    ],
+    [
+     0.18984,
+     0.81106
+    ],
+    [
+     -0.12206,
+     0.22846
+    ]
+   ],
+   "centroid": [
+    -0.50822,
+    0.54678,
+    0.07956
+   ],
+   "bbox": [
+    [
+     -0.72222,
+     -0.12222
+    ],
+    [
+     0.18889,
+     0.81111
+    ],
+    [
+     -0.11667,
+     0.22778
+    ]
+   ],
+   "centroidVox": [
+    82.26,
+    103.34,
+    180.21
+   ],
+   "bboxVox": [
+    [
+     63,
+     117
+    ],
+    [
+     90,
+     121
+    ],
+    [
+     148,
+     204
+    ]
+   ]
+  },
+  "pons-m": {
+   "glb": "regions/pons-m.glb",
+   "voxels": 26626,
+   "ids": [
+    12
+   ],
+   "tris": 4978,
+   "vertices": 2480,
+   "bytes": 120156,
+   "decimateCellVox": 1.742,
+   "trisBeforeDecimation": 18308,
+   "color": "#A8B8A0",
+   "lobe": "brainstem",
+   "name": "Pons",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.19333,
+     0.19192
+    ],
+    [
+     -0.82371,
+     -0.04009
+    ],
+    [
+     -0.03978,
+     0.36098
+    ]
+   ],
+   "centroid": [
+    -0.00189,
+    -0.389,
+    0.16056
+   ],
+   "bbox": [
+    [
+     -0.2,
+     0.18889
+    ],
+    [
+     -0.82222,
+     -0.04444
+    ],
+    [
+     -0.03889,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bboxVox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ]
+  },
+  "pos-m": {
+   "glb": "regions/pos-m.glb",
+   "voxels": 3739,
+   "ids": [
+    107,
+    182
+   ],
+   "tris": 4990,
+   "vertices": 2463,
+   "bytes": 119884,
+   "decimateCellVox": 1.375,
+   "trisBeforeDecimation": 12562,
+   "color": "#846ebb",
+   "lobe": "occipital",
+   "name": "Parieto-occipital sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.26096,
+     0.2611
+    ],
+    [
+     0.03274,
+     0.41297
+    ],
+    [
+     0.4112,
+     0.72179
+    ]
+   ],
+   "centroid": [
+    0.00433,
+    0.21622,
+    0.55311
+   ],
+   "bbox": [
+    [
+     -0.25556,
+     0.25556
+    ],
+    [
+     0.03333,
+     0.41111
+    ],
+    [
+     0.41667,
+     0.71667
+    ]
+   ],
+   "centroidVox": [
+    128.39,
+    60.72,
+    150.46
+   ],
+   "bboxVox": [
+    [
+     105,
+     151
+    ],
+    [
+     46,
+     73
+    ],
+    [
+     134,
+     168
+    ]
+   ]
+  },
+  "ppo-l": {
+   "glb": "regions/ppo-l.glb",
+   "voxels": 1578,
+   "ids": [
+    76
+   ],
+   "tris": 4488,
+   "vertices": 2246,
+   "bytes": 108660,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 4488,
+   "color": "#d8a886",
+   "lobe": "temporal",
+   "name": "Planum polare",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.60514,
+     -0.29822
+    ],
+    [
+     -0.42484,
+     -0.05367
+    ],
+    [
+     -0.38188,
+     -0.05842
+    ]
+   ],
+   "centroid": [
+    -0.45489,
+    -0.286,
+    -0.25433
+   ],
+   "bbox": [
+    [
+     -0.6,
+     -0.3
+    ],
+    [
+     -0.42222,
+     -0.05556
+    ],
+    [
+     -0.38333,
+     -0.06111
+    ]
+   ],
+   "centroidVox": [
+    87.06,
+    133.39,
+    105.26
+   ],
+   "bboxVox": [
+    [
+     74,
+     101
+    ],
+    [
+     116,
+     145
+    ],
+    [
+     93,
+     126
+    ]
+   ]
+  },
+  "prg-l": {
+   "glb": "regions/prg-l.glb",
+   "voxels": 5157,
+   "ids": [
+    70
+   ],
+   "tris": 4990,
+   "vertices": 2477,
+   "bytes": 120224,
+   "decimateCellVox": 1.4,
+   "trisBeforeDecimation": 12864,
+   "color": "#649bc1",
+   "lobe": "frontal",
+   "name": "Precentral gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.70556,
+     -0.12971
+    ],
+    [
+     0.10811,
+     0.80489
+    ],
+    [
+     -0.29911,
+     0.14481
+    ]
+   ],
+   "centroid": [
+    -0.48178,
+    0.51233,
+    -0.09144
+   ],
+   "bbox": [
+    [
+     -0.7,
+     -0.13333
+    ],
+    [
+     0.11111,
+     0.8
+    ],
+    [
+     -0.29444,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    84.64,
+    118.73,
+    177.11
+   ],
+   "bboxVox": [
+    [
+     65,
+     116
+    ],
+    [
+     97,
+     137
+    ],
+    [
+     141,
+     203
+    ]
+   ]
+  },
+  "prg-r": {
+   "glb": "regions/prg-r.glb",
+   "voxels": 5204,
+   "ids": [
+    145
+   ],
+   "tris": 4964,
+   "vertices": 2461,
+   "bytes": 119524,
+   "decimateCellVox": 1.41,
+   "trisBeforeDecimation": 13006,
+   "color": "#75a1cd",
+   "lobe": "frontal",
+   "name": "Precentral gyrus, face/tongue region",
+   "approx": true,
+   "meshBbox": [
+    [
+     0.0881,
+     0.69444
+    ],
+    [
+     0.07749,
+     0.80541
+    ],
+    [
+     -0.31111,
+     0.13159
+    ]
+   ],
+   "centroid": [
+    0.45989,
+    0.507,
+    -0.10756
+   ],
+   "bbox": [
+    [
+     0.08889,
+     0.68889
+    ],
+    [
+     0.07778,
+     0.8
+    ],
+    [
+     -0.30556,
+     0.12778
+    ]
+   ],
+   "centroidVox": [
+    169.39,
+    120.18,
+    176.63
+   ],
+   "bboxVox": [
+    [
+     136,
+     190
+    ],
+    [
+     99,
+     138
+    ],
+    [
+     138,
+     203
+    ]
+   ]
+  },
+  "pte-l": {
+   "glb": "regions/pte-l.glb",
+   "voxels": 1484,
+   "ids": [
+    77
+   ],
+   "tris": 4644,
+   "vertices": 2322,
+   "bytes": 112352,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 4644,
+   "color": "#cc9073",
+   "lobe": "temporal",
+   "name": "Planum temporale",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.74871,
+     -0.55047
+    ],
+    [
+     -0.02749,
+     0.3471
+    ],
+    [
+     -0.01587,
+     0.36442
+    ]
+   ],
+   "centroid": [
+    -0.65056,
+    0.13133,
+    0.22489
+   ],
+   "bbox": [
+    [
+     -0.74444,
+     -0.55556
+    ],
+    [
+     -0.02222,
+     0.34444
+    ],
+    [
+     -0.01667,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    69.45,
+    90.26,
+    142.82
+   ],
+   "bboxVox": [
+    [
+     61,
+     78
+    ],
+    [
+     78,
+     112
+    ],
+    [
+     129,
+     162
+    ]
+   ]
+  },
+  "ptg-m": {
+   "glb": "regions/ptg-m.glb",
+   "voxels": 891,
+   "ids": [
+    73,
+    148
+   ],
+   "tris": 2604,
+   "vertices": 1306,
+   "bytes": 63488,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 2604,
+   "color": "#bb715e",
+   "lobe": "limbic",
+   "name": "Paraterminal gyrus",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.08332,
+     0.07874
+    ],
+    [
+     -0.27702,
+     -0.09008
+    ],
+    [
+     -0.49873,
+     -0.24112
+    ]
+   ],
+   "centroid": [
+    0.00022,
+    -0.16756,
+    -0.35111
+   ],
+   "bbox": [
+    [
+     -0.07778,
+     0.07778
+    ],
+    [
+     -0.27778,
+     -0.08889
+    ],
+    [
+     -0.49444,
+     -0.23889
+    ]
+   ],
+   "centroidVox": [
+    128.02,
+    142.1,
+    115.92
+   ],
+   "bboxVox": [
+    [
+     121,
+     135
+    ],
+    [
+     132,
+     155
+    ],
+    [
+     106,
+     123
+    ]
+   ]
+  },
+  "pu-l": {
+   "glb": "regions/pu-l.glb",
+   "voxels": 7242,
+   "ids": [
+    8
+   ],
+   "tris": 4982,
+   "vertices": 2492,
+   "bytes": 120484,
+   "decimateCellVox": 1.057,
+   "trisBeforeDecimation": 7908,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Putamen",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.41666,
+     -0.13349
+    ],
+    [
+     -0.21665,
+     0.10007
+    ],
+    [
+     -0.39999,
+     0.05433
+    ]
+   ],
+   "centroid": [
+    -0.30411,
+    -0.06767,
+    -0.19267
+   ],
+   "bbox": [
+    [
+     -0.41111,
+     -0.13333
+    ],
+    [
+     -0.21111,
+     0.1
+    ],
+    [
+     -0.39444,
+     0.05
+    ]
+   ],
+   "centroidVox": [
+    100.63,
+    127.84,
+    124.91
+   ],
+   "bboxVox": [
+    [
+     91,
+     116
+    ],
+    [
+     106,
+     146
+    ],
+    [
+     112,
+     140
+    ]
+   ]
+  },
+  "pu-r": {
+   "glb": "regions/pu-r.glb",
+   "voxels": 6872,
+   "ids": [
+    27
+   ],
+   "tris": 4820,
+   "vertices": 2411,
+   "bytes": 116596,
+   "decimateCellVox": 1.029,
+   "trisBeforeDecimation": 7628,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Putamen",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.11889,
+     0.39444
+    ],
+    [
+     -0.21652,
+     0.1045
+    ],
+    [
+     -0.39986,
+     0.04057
+    ]
+   ],
+   "centroid": [
+    0.28822,
+    -0.06944,
+    -0.20056
+   ],
+   "bbox": [
+    [
+     0.12222,
+     0.38889
+    ],
+    [
+     -0.21111,
+     0.1
+    ],
+    [
+     -0.39444,
+     0.03889
+    ]
+   ],
+   "centroidVox": [
+    153.94,
+    128.55,
+    124.75
+   ],
+   "bboxVox": [
+    [
+     139,
+     163
+    ],
+    [
+     107,
+     146
+    ],
+    [
+     112,
+     140
+    ]
+   ]
+  },
+  "rhs-l": {
+   "glb": "regions/rhs-l.glb",
+   "voxels": 1088,
+   "ids": [
+    92
+   ],
+   "tris": 3394,
+   "vertices": 1697,
+   "bytes": 82352,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3394,
+   "color": "#d5a181",
+   "lobe": "temporal",
+   "name": "Rhinal sulcus",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.54602,
+     -0.38376
+    ],
+    [
+     -0.45676,
+     -0.27345
+    ],
+    [
+     -0.09998,
+     0.23229
+    ]
+   ],
+   "centroid": [
+    -0.46444,
+    -0.34456,
+    0.05578
+   ],
+   "bbox": [
+    [
+     -0.54444,
+     -0.38889
+    ],
+    [
+     -0.45556,
+     -0.27778
+    ],
+    [
+     -0.09444,
+     0.22778
+    ]
+   ],
+   "centroidVox": [
+    86.2,
+    105.48,
+    99.99
+   ],
+   "bboxVox": [
+    [
+     79,
+     93
+    ],
+    [
+     90,
+     119
+    ],
+    [
+     90,
+     106
+    ]
+   ]
+  },
+  "rn-l": {
+   "glb": "regions/rn-l.glb",
+   "voxels": 130,
+   "ids": [
+    192
+   ],
+   "tris": 396,
+   "vertices": 200,
+   "bytes": 10440,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 396,
+   "color": "#C1665E",
+   "lobe": "brainstem",
+   "name": "Red nucleus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.11652,
+     -0.05001
+    ],
+    [
+     -0.19339,
+     -0.1389
+    ],
+    [
+     -0.04336,
+     0.03332
+    ]
+   ],
+   "centroid": [
+    -0.08167,
+    -0.16622,
+    -0.00311
+   ],
+   "bbox": [
+    [
+     -0.11111,
+     -0.05556
+    ],
+    [
+     -0.18889,
+     -0.14444
+    ],
+    [
+     -0.03889,
+     0.02778
+    ]
+   ],
+   "centroidVox": [
+    120.65,
+    110.78,
+    116.04
+   ],
+   "bboxVox": [
+    [
+     118,
+     123
+    ],
+    [
+     108,
+     114
+    ],
+    [
+     114,
+     118
+    ]
+   ]
+  },
+  "rn-r": {
+   "glb": "regions/rn-r.glb",
+   "voxels": 137,
+   "ids": [
+    193
+   ],
+   "tris": 388,
+   "vertices": 196,
+   "bytes": 10244,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 388,
+   "color": "#C1665E",
+   "lobe": "brainstem",
+   "name": "Red nucleus",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.03904,
+     0.10555
+    ],
+    [
+     -0.19417,
+     -0.1389
+    ],
+    [
+     -0.04429,
+     0.03332
+    ]
+   ],
+   "centroid": [
+    0.07389,
+    -0.16711,
+    -0.004
+   ],
+   "bbox": [
+    [
+     0.04444,
+     0.1
+    ],
+    [
+     -0.18889,
+     -0.14444
+    ],
+    [
+     -0.03889,
+     0.02778
+    ]
+   ],
+   "centroidVox": [
+    134.65,
+    110.86,
+    115.96
+   ],
+   "bboxVox": [
+    [
+     132,
+     137
+    ],
+    [
+     108,
+     114
+    ],
+    [
+     114,
+     118
+    ]
+   ]
+  },
+  "sc-r": {
+   "glb": "regions/sc-r.glb",
+   "voxels": 26626,
+   "ids": [
+    12
+   ],
+   "tris": 4978,
+   "vertices": 2480,
+   "bytes": 120152,
+   "decimateCellVox": 1.742,
+   "trisBeforeDecimation": 18308,
+   "color": "#A8B8A0",
+   "lobe": "brainstem",
+   "name": "Superior colliculus",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.19333,
+     0.19192
+    ],
+    [
+     -0.82371,
+     -0.04009
+    ],
+    [
+     -0.03978,
+     0.36098
+    ]
+   ],
+   "centroid": [
+    -0.00189,
+    -0.389,
+    0.16056
+   ],
+   "bbox": [
+    [
+     -0.2,
+     0.18889
+    ],
+    [
+     -0.82222,
+     -0.04444
+    ],
+    [
+     -0.03889,
+     0.36111
+    ]
+   ],
+   "centroidVox": [
+    127.83,
+    96.05,
+    95.99
+   ],
+   "bboxVox": [
+    [
+     110,
+     145
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     57,
+     127
+    ]
+   ]
+  },
+  "scg-m": {
+   "glb": "regions/scg-m.glb",
+   "voxels": 891,
+   "ids": [
+    73,
+    148
+   ],
+   "tris": 2604,
+   "vertices": 1306,
+   "bytes": 63488,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 2604,
+   "color": "#bb715e",
+   "lobe": "temporal",
+   "name": "Subcallosal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.08332,
+     0.07874
+    ],
+    [
+     -0.27702,
+     -0.09008
+    ],
+    [
+     -0.49873,
+     -0.24112
+    ]
+   ],
+   "centroid": [
+    0.00022,
+    -0.16756,
+    -0.35111
+   ],
+   "bbox": [
+    [
+     -0.07778,
+     0.07778
+    ],
+    [
+     -0.27778,
+     -0.08889
+    ],
+    [
+     -0.49444,
+     -0.23889
+    ]
+   ],
+   "centroidVox": [
+    128.02,
+    142.1,
+    115.92
+   ],
+   "bboxVox": [
+    [
+     121,
+     135
+    ],
+    [
+     132,
+     155
+    ],
+    [
+     106,
+     123
+    ]
+   ]
+  },
+  "sfg-l": {
+   "glb": "regions/sfg-l.glb",
+   "voxels": 14034,
+   "ids": [
+    57
+   ],
+   "tris": 4926,
+   "vertices": 2417,
+   "bytes": 118020,
+   "decimateCellVox": 2.206,
+   "trisBeforeDecimation": 28896,
+   "color": "#629abf",
+   "lobe": "frontal",
+   "name": "Superior frontal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.3053,
+     -0.02781
+    ],
+    [
+     -0.07525,
+     0.76666
+    ],
+    [
+     -0.9551,
+     0.14984
+    ]
+   ],
+   "centroid": [
+    -0.12089,
+    0.45944,
+    -0.48667
+   ],
+   "bbox": [
+    [
+     -0.3,
+     -0.03333
+    ],
+    [
+     -0.07778,
+     0.76667
+    ],
+    [
+     -0.95,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    117.12,
+    154.3,
+    172.35
+   ],
+   "bboxVox": [
+    [
+     101,
+     125
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     124,
+     200
+    ]
+   ]
+  },
+  "sfs-l": {
+   "glb": "regions/sfs-l.glb",
+   "voxels": 2620,
+   "ids": [
+    96
+   ],
+   "tris": 4986,
+   "vertices": 2481,
+   "bytes": 120272,
+   "decimateCellVox": 1.054,
+   "trisBeforeDecimation": 8112,
+   "color": "#679cc3",
+   "lobe": "frontal",
+   "name": "Superior frontal sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.3718,
+     -0.19473
+    ],
+    [
+     0.23025,
+     0.65649
+    ],
+    [
+     -0.70645,
+     -0.12682
+    ]
+   ],
+   "centroid": [
+    -0.27456,
+    0.44467,
+    -0.41278
+   ],
+   "bbox": [
+    [
+     -0.36667,
+     -0.2
+    ],
+    [
+     0.23333,
+     0.65556
+    ],
+    [
+     -0.70556,
+     -0.12778
+    ]
+   ],
+   "centroidVox": [
+    103.29,
+    147.65,
+    171.02
+   ],
+   "bboxVox": [
+    [
+     95,
+     110
+    ],
+    [
+     122,
+     174
+    ],
+    [
+     152,
+     190
+    ]
+   ]
+  },
+  "sg-l": {
+   "glb": "regions/sg-l.glb",
+   "voxels": 2547,
+   "ids": [
+    72
+   ],
+   "tris": 5000,
+   "vertices": 2491,
+   "bytes": 120680,
+   "decimateCellVox": 0.751,
+   "trisBeforeDecimation": 6270,
+   "color": "#6f9fc9",
+   "lobe": "frontal",
+   "name": "Straight gyrus (gyrus rectus)",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.12366,
+     -0.02029
+    ],
+    [
+     -0.37181,
+     -0.10758
+    ],
+    [
+     -0.91747,
+     -0.27183
+    ]
+   ],
+   "centroid": [
+    -0.06389,
+    -0.26911,
+    -0.63233
+   ],
+   "bbox": [
+    [
+     -0.12222,
+     -0.02222
+    ],
+    [
+     -0.36667,
+     -0.11111
+    ],
+    [
+     -0.91667,
+     -0.27222
+    ]
+   ],
+   "centroidVox": [
+    122.25,
+    167.41,
+    106.78
+   ],
+   "bboxVox": [
+    [
+     117,
+     126
+    ],
+    [
+     135,
+     193
+    ],
+    [
+     98,
+     121
+    ]
+   ]
+  },
+  "smg-l": {
+   "glb": "regions/smg-l.glb",
+   "voxels": 4086,
+   "ids": [
+    67
+   ],
+   "tris": 4994,
+   "vertices": 2482,
+   "bytes": 120388,
+   "decimateCellVox": 1.214,
+   "trisBeforeDecimation": 10380,
+   "color": "#c6b46b",
+   "lobe": "parietal",
+   "name": "Supramarginal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.7437,
+     -0.45331
+    ],
+    [
+     0.10684,
+     0.50526
+    ],
+    [
+     0.01569,
+     0.41107
+    ]
+   ],
+   "centroid": [
+    -0.631,
+    0.29911,
+    0.21378
+   ],
+   "bbox": [
+    [
+     -0.74444,
+     -0.45556
+    ],
+    [
+     0.11111,
+     0.5
+    ],
+    [
+     0.01667,
+     0.40556
+    ]
+   ],
+   "centroidVox": [
+    71.21,
+    91.26,
+    157.92
+   ],
+   "bboxVox": [
+    [
+     61,
+     87
+    ],
+    [
+     74,
+     109
+    ],
+    [
+     141,
+     176
+    ]
+   ]
+  },
+  "sn-l": {
+   "glb": "regions/sn-l.glb",
+   "voxels": 119,
+   "ids": [
+    194
+   ],
+   "tris": 380,
+   "vertices": 192,
+   "bytes": 10056,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 380,
+   "color": "#5E6EC1",
+   "lobe": "brainstem",
+   "name": "Substantia nigra",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.12656,
+     -0.05105
+    ],
+    [
+     -0.22778,
+     -0.18439
+    ],
+    [
+     -0.03114,
+     0.06399
+    ]
+   ],
+   "centroid": [
+    -0.089,
+    -0.20844,
+    0.014
+   ],
+   "bbox": [
+    [
+     -0.12222,
+     -0.05556
+    ],
+    [
+     -0.22222,
+     -0.18889
+    ],
+    [
+     -0.02778,
+     0.06111
+    ]
+   ],
+   "centroidVox": [
+    119.99,
+    109.24,
+    112.24
+   ],
+   "bboxVox": [
+    [
+     117,
+     123
+    ],
+    [
+     105,
+     113
+    ],
+    [
+     111,
+     114
+    ]
+   ]
+  },
+  "sn-r": {
+   "glb": "regions/sn-r.glb",
+   "voxels": 136,
+   "ids": [
+    195
+   ],
+   "tris": 424,
+   "vertices": 214,
+   "bytes": 11108,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 424,
+   "color": "#5E6EC1",
+   "lobe": "brainstem",
+   "name": "Substantia nigra",
+   "approx": false,
+   "meshBbox": [
+    [
+     0.04011,
+     0.11562
+    ],
+    [
+     -0.22778,
+     -0.18456
+    ],
+    [
+     -0.04336,
+     0.06505
+    ]
+   ],
+   "centroid": [
+    0.07978,
+    -0.20856,
+    0.00822
+   ],
+   "bbox": [
+    [
+     0.04444,
+     0.11111
+    ],
+    [
+     -0.22222,
+     -0.18889
+    ],
+    [
+     -0.03889,
+     0.06111
+    ]
+   ],
+   "centroidVox": [
+    135.18,
+    109.76,
+    112.23
+   ],
+   "bboxVox": [
+    [
+     132,
+     138
+    ],
+    [
+     105,
+     114
+    ],
+    [
+     111,
+     114
+    ]
+   ]
+  },
+  "sog-l": {
+   "glb": "regions/sog-l.glb",
+   "voxels": 1520,
+   "ids": [
+    61
+   ],
+   "tris": 4988,
+   "vertices": 2492,
+   "bytes": 120560,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 4988,
+   "color": "#a688d0",
+   "lobe": "occipital",
+   "name": "Superior occipital gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.29429,
+     -0.05969
+    ],
+    [
+     0.0624,
+     0.43489
+    ],
+    [
+     0.65928,
+     0.91976
+    ]
+   ],
+   "centroid": [
+    -0.174,
+    0.26,
+    0.792
+   ],
+   "bbox": [
+    [
+     -0.28889,
+     -0.05556
+    ],
+    [
+     0.06667,
+     0.43333
+    ],
+    [
+     0.66111,
+     0.91667
+    ]
+   ],
+   "centroidVox": [
+    112.34,
+    39.22,
+    154.4
+   ],
+   "bboxVox": [
+    [
+     102,
+     123
+    ],
+    [
+     28,
+     51
+    ],
+    [
+     137,
+     170
+    ]
+   ]
+  },
+  "spl-l": {
+   "glb": "regions/spl-l.glb",
+   "voxels": 3436,
+   "ids": [
+    68
+   ],
+   "tris": 4924,
+   "vertices": 2445,
+   "bytes": 118664,
+   "decimateCellVox": 1.208,
+   "trisBeforeDecimation": 10164,
+   "color": "#b89c5a",
+   "lobe": "parietal",
+   "name": "Superior parietal lobule",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.46096,
+     -0.07344
+    ],
+    [
+     0.35505,
+     0.78824
+    ],
+    [
+     0.28428,
+     0.71679
+    ]
+   ],
+   "centroid": [
+    -0.245,
+    0.60378,
+    0.47222
+   ],
+   "bbox": [
+    [
+     -0.45556,
+     -0.07778
+    ],
+    [
+     0.35556,
+     0.78889
+    ],
+    [
+     0.28333,
+     0.71667
+    ]
+   ],
+   "centroidVox": [
+    105.95,
+    68.0,
+    185.34
+   ],
+   "bboxVox": [
+    [
+     87,
+     121
+    ],
+    [
+     46,
+     85
+    ],
+    [
+     163,
+     202
+    ]
+   ]
+  },
+  "stg-l": {
+   "glb": "regions/stg-l.glb",
+   "voxels": 4484,
+   "ids": [
+    75
+   ],
+   "tris": 4988,
+   "vertices": 2483,
+   "bytes": 120344,
+   "decimateCellVox": 1.235,
+   "trisBeforeDecimation": 10720,
+   "color": "#c48068",
+   "lobe": "temporal",
+   "name": "Superior temporal gyrus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.77222,
+     -0.45493
+    ],
+    [
+     -0.40295,
+     0.15608
+    ],
+    [
+     -0.4097,
+     0.39507
+    ]
+   ],
+   "centroid": [
+    -0.65,
+    -0.12033,
+    -0.07633
+   ],
+   "bbox": [
+    [
+     -0.76667,
+     -0.45556
+    ],
+    [
+     -0.4,
+     0.15556
+    ],
+    [
+     -0.40556,
+     0.39444
+    ]
+   ],
+   "centroidVox": [
+    69.5,
+    117.37,
+    120.17
+   ],
+   "bboxVox": [
+    [
+     59,
+     87
+    ],
+    [
+     75,
+     147
+    ],
+    [
+     95,
+     145
+    ]
+   ]
+  },
+  "sts-l": {
+   "glb": "regions/sts-l.glb",
+   "voxels": 4652,
+   "ids": [
+    115
+   ],
+   "tris": 4956,
+   "vertices": 2437,
+   "bytes": 118856,
+   "decimateCellVox": 1.5,
+   "trisBeforeDecimation": 14938,
+   "color": "#ba6e5c",
+   "lobe": "temporal",
+   "name": "Superior temporal sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.69281,
+     -0.42787
+    ],
+    [
+     -0.32688,
+     0.35404
+    ],
+    [
+     -0.18347,
+     0.63985
+    ]
+   ],
+   "centroid": [
+    -0.56511,
+    -0.00844,
+    0.26056
+   ],
+   "bbox": [
+    [
+     -0.68889,
+     -0.43333
+    ],
+    [
+     -0.32222,
+     0.35556
+    ],
+    [
+     -0.18333,
+     0.63889
+    ]
+   ],
+   "centroidVox": [
+    77.14,
+    87.05,
+    130.24
+   ],
+   "bboxVox": [
+    [
+     66,
+     89
+    ],
+    [
+     53,
+     127
+    ],
+    [
+     102,
+     163
+    ]
+   ]
+  },
+  "th-l": {
+   "glb": "regions/th-l.glb",
+   "voxels": 8149,
+   "ids": [
+    6
+   ],
+   "tris": 4954,
+   "vertices": 2471,
+   "bytes": 119648,
+   "decimateCellVox": 1.081,
+   "trisBeforeDecimation": 8376,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Thalamus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.30094,
+     -0.01059
+    ],
+    [
+     -0.11544,
+     0.14452
+    ],
+    [
+     -0.18274,
+     0.22004
+    ]
+   ],
+   "centroid": [
+    -0.14344,
+    0.01278,
+    0.02433
+   ],
+   "bbox": [
+    [
+     -0.3,
+     -0.01111
+    ],
+    [
+     -0.11111,
+     0.14444
+    ],
+    [
+     -0.18333,
+     0.21667
+    ]
+   ],
+   "centroidVox": [
+    115.09,
+    108.31,
+    132.15
+   ],
+   "bboxVox": [
+    [
+     101,
+     127
+    ],
+    [
+     91,
+     127
+    ],
+    [
+     121,
+     144
+    ]
+   ]
+  },
+  "th-r": {
+   "glb": "regions/th-r.glb",
+   "voxels": 8113,
+   "ids": [
+    25
+   ],
+   "tris": 4992,
+   "vertices": 2485,
+   "bytes": 120440,
+   "decimateCellVox": 1.088,
+   "trisBeforeDecimation": 8312,
+   "color": "#C98A8A",
+   "lobe": "frontal",
+   "name": "Thalamus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.00357,
+     0.28192
+    ],
+    [
+     -0.11086,
+     0.14849
+    ],
+    [
+     -0.17778,
+     0.21111
+    ]
+   ],
+   "centroid": [
+    0.12956,
+    0.01811,
+    0.01744
+   ],
+   "bbox": [
+    [
+     0.0,
+     0.27778
+    ],
+    [
+     -0.11111,
+     0.14444
+    ],
+    [
+     -0.17222,
+     0.20556
+    ]
+   ],
+   "centroidVox": [
+    139.66,
+    108.93,
+    132.63
+   ],
+   "bboxVox": [
+    [
+     128,
+     153
+    ],
+    [
+     92,
+     126
+    ],
+    [
+     121,
+     144
+    ]
+   ]
+  },
+  "to-l": {
+   "glb": "regions/to-l.glb",
+   "voxels": 64270,
+   "ids": [
+    5
+   ],
+   "tris": 5000,
+   "vertices": 2431,
+   "bytes": 119236,
+   "decimateCellVox": 2.672,
+   "trisBeforeDecimation": 42156,
+   "color": "#C9A06A",
+   "lobe": "cerebellum",
+   "name": "Cerebellar tonsil",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.59875,
+     0.00555
+    ],
+    [
+     -0.74776,
+     -0.07232
+    ],
+    [
+     0.17159,
+     0.83178
+    ]
+   ],
+   "centroid": [
+    -0.25867,
+    -0.46289,
+    0.521
+   ],
+   "bbox": [
+    [
+     -0.6,
+     0.0
+    ],
+    [
+     -0.74444,
+     -0.06667
+    ],
+    [
+     0.17222,
+     0.82778
+    ]
+   ],
+   "centroidVox": [
+    104.72,
+    63.61,
+    89.34
+   ],
+   "bboxVox": [
+    [
+     74,
+     128
+    ],
+    [
+     36,
+     95
+    ],
+    [
+     64,
+     125
+    ]
+   ]
+  },
+  "tos-l": {
+   "glb": "regions/tos-l.glb",
+   "voxels": 1003,
+   "ids": [
+    100
+   ],
+   "tris": 3654,
+   "vertices": 1821,
+   "bytes": 88444,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 3654,
+   "color": "#ac8ed3",
+   "lobe": "occipital",
+   "name": "Transverse occipital sulcus",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.40527,
+     -0.19971
+    ],
+    [
+     0.09445,
+     0.27163
+    ],
+    [
+     0.55585,
+     0.84936
+    ]
+   ],
+   "centroid": [
+    -0.31711,
+    0.16544,
+    0.70044
+   ],
+   "bbox": [
+    [
+     -0.4,
+     -0.2
+    ],
+    [
+     0.1,
+     0.26667
+    ],
+    [
+     0.56111,
+     0.85
+    ]
+   ],
+   "centroidVox": [
+    99.46,
+    47.46,
+    145.89
+   ],
+   "bboxVox": [
+    [
+     92,
+     110
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     140,
+     155
+    ]
+   ]
+  },
+  "tp-l": {
+   "glb": "regions/tp-l.glb",
+   "voxels": 4131,
+   "ids": [
+    85
+   ],
+   "tris": 4988,
+   "vertices": 2496,
+   "bytes": 120656,
+   "decimateCellVox": 1.013,
+   "trisBeforeDecimation": 7840,
+   "color": "#ca8c71",
+   "lobe": "temporal",
+   "name": "Temporal pole",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.58913,
+     -0.23348
+    ],
+    [
+     -0.56731,
+     -0.3403
+    ],
+    [
+     -0.42222,
+     -0.08
+    ]
+   ],
+   "centroid": [
+    -0.38767,
+    -0.46544,
+    -0.26889
+   ],
+   "bbox": [
+    [
+     -0.58889,
+     -0.23333
+    ],
+    [
+     -0.56667,
+     -0.34444
+    ],
+    [
+     -0.41667,
+     -0.08333
+    ]
+   ],
+   "centroidVox": [
+    93.11,
+    134.7,
+    89.11
+   ],
+   "bboxVox": [
+    [
+     75,
+     107
+    ],
+    [
+     118,
+     148
+    ],
+    [
+     80,
+     100
+    ]
+   ]
+  },
+  "ttg-l": {
+   "glb": "regions/ttg-l.glb",
+   "voxels": 971,
+   "ids": [
+    74
+   ],
+   "tris": 2956,
+   "vertices": 1480,
+   "bytes": 71888,
+   "decimateCellVox": 0.0,
+   "trisBeforeDecimation": 2956,
+   "color": "#d1997a",
+   "lobe": "temporal",
+   "name": "Transverse temporal gyrus (Heschl)",
+   "approx": false,
+   "meshBbox": [
+    [
+     -0.6706,
+     -0.40682
+    ],
+    [
+     -0.07193,
+     0.10541
+    ],
+    [
+     -0.14322,
+     0.15431
+    ]
+   ],
+   "centroid": [
+    -0.54156,
+    0.01911,
+    0.01833
+   ],
+   "bbox": [
+    [
+     -0.66667,
+     -0.41111
+    ],
+    [
+     -0.06667,
+     0.1
+    ],
+    [
+     -0.13889,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    79.26,
+    108.85,
+    132.72
+   ],
+   "bboxVox": [
+    [
+     68,
+     91
+    ],
+    [
+     97,
+     123
+    ],
+    [
+     125,
+     140
+    ]
+   ]
+  },
+  "un-l": {
+   "glb": "regions/un-l.glb",
+   "voxels": 3243,
+   "ids": [
+    64
+   ],
+   "tris": 4846,
+   "vertices": 2420,
+   "bytes": 117128,
+   "decimateCellVox": 1.032,
+   "trisBeforeDecimation": 7628,
+   "color": "#82cba9",
+   "lobe": "limbic",
+   "name": "Uncus",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.41174,
+     -0.13918
+    ],
+    [
+     -0.48287,
+     -0.07741
+    ],
+    [
+     -0.23305,
+     0.2942
+    ]
+   ],
+   "centroid": [
+    -0.273,
+    -0.34867,
+    -0.00289
+   ],
+   "bbox": [
+    [
+     -0.41111,
+     -0.14444
+    ],
+    [
+     -0.47778,
+     -0.07778
+    ],
+    [
+     -0.22778,
+     0.29444
+    ]
+   ],
+   "centroidVox": [
+    103.43,
+    110.76,
+    99.62
+   ],
+   "bboxVox": [
+    [
+     91,
+     115
+    ],
+    [
+     84,
+     131
+    ],
+    [
+     88,
+     124
+    ]
+   ]
+  },
+  "ver-m": {
+   "glb": "regions/ver-m.glb",
+   "voxels": 128824,
+   "ids": [
+    5,
+    24
+   ],
+   "tris": 4986,
+   "vertices": 2352,
+   "bytes": 117176,
+   "decimateCellVox": 3.777,
+   "trisBeforeDecimation": 80556,
+   "color": "#C9A06A",
+   "lobe": "brainstem",
+   "name": "Vermis of cerebellum",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.59428,
+     0.58769
+    ],
+    [
+     -0.75495,
+     -0.06559
+    ],
+    [
+     0.16666,
+     0.83815
+    ]
+   ],
+   "centroid": [
+    -0.00289,
+    -0.46022,
+    0.52122
+   ],
+   "bbox": [
+    [
+     -0.6,
+     0.58889
+    ],
+    [
+     -0.75556,
+     -0.06667
+    ],
+    [
+     0.16111,
+     0.83889
+    ]
+   ],
+   "centroidVox": [
+    127.74,
+    63.59,
+    89.58
+   ],
+   "bboxVox": [
+    [
+     74,
+     181
+    ],
+    [
+     35,
+     96
+    ],
+    [
+     63,
+     125
+    ]
+   ]
+  }
+ },
+ "totals": {
+  "regions": 117,
+  "bytes": 11957716,
+  "tris": 497516,
+  "maxBytes": 121040
+ }
+}

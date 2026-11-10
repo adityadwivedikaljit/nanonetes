@@ -34,7 +34,19 @@ assert raw.size == dims[0] * dims[1] * dims[2], raw.size
 vol = raw.reshape(dims)  # (x, y, z) = RAS
 
 lut = meta["lut"]
-region_of = {e["id"]: e["regionId"] for e in lut if e.get("regionId")}
+# region -> its own label ids. volume.json's `regions` map is the authoritative
+# binding (a label may legitimately belong to more than one region — e.g. the
+# a2009s parahippocampal patch backs phg-l, ec-l, un-l and ba28-l — while the
+# LUT's single `regionId` is only the primary owner). Fall back to the LUT for
+# a volume.json written before that map existed.
+region_ids: dict[str, list[int]] = {}
+if isinstance(meta.get("regions"), dict):
+    region_ids = {rid: list(v.get("ids") or []) for rid, v in meta["regions"].items()}
+else:
+    for e in lut:
+        rid = e.get("regionId")
+        if rid:
+            region_ids.setdefault(rid, []).append(e["id"])
 
 flat = np.flatnonzero(vol)
 ids = vol.ravel()[flat]
@@ -42,13 +54,10 @@ xs = (flat >> 16) & 255
 ys = (flat >> 8) & 255
 zs = flat & 255
 
-# dense id -> regionId
-dense = np.array([region_of.get(int(d), "") for d in range(256)], dtype=object)
-
 sums = {}
 counts = {}
-for rid in sorted(set(region_of.values())):
-    lab_ids = np.array([e["id"] for e in lut if e.get("regionId") == rid])
+for rid in sorted(region_ids):
+    lab_ids = np.array(region_ids[rid], dtype=np.int64)
     if lab_ids.size == 0:
         continue
     m = np.isin(ids, lab_ids)
