@@ -150,12 +150,18 @@
     'if(!drag.started){if(Math.abs(e.clientX-drag.x0)<6&&Math.abs(e.clientY-drag.y0)<6)return;drag.started=true;e.preventDefault();document.body.classList.add("nn-dragging");try{document.getSelection().removeAllRanges()}catch(_){}if(hoverEl){hoverEl.classList.remove("nn-hover");hoverEl=null}drag.c.classList.add("nn-drag-src");drag.ox=e.clientX;drag.oy=e.clientY}' +
     'if(!drag.mode){drag.mode=(Math.abs(e.clientY-drag.y0)>Math.abs(e.clientX-drag.x0))?"v":"h"}' +
     'if(drag.mode==="v"){var vsl=drag.c.closest("[data-slot]")||document.querySelector("[data-slot=main]");var sib=[].slice.call(vsl.querySelectorAll("[data-component]")).filter(function(x){return x!==drag.c});var to=0;sib.forEach(function(x){var rr=x.getBoundingClientRect();if(e.clientY>rr.top+rr.height/2)to++});drag.to=to;var line=document.getElementById("nn-insert-line");if(!line){line=document.createElement("div");line.id="nn-insert-line";document.body.appendChild(line)}var sb=vsl.getBoundingClientRect();var ly=to<sib.length?sib[to].getBoundingClientRect().top:(sib.length?sib[sib.length-1].getBoundingClientRect().bottom:sb.top+8);line.style.cssText="position:absolute;left:"+sb.left+"px;width:"+sb.width+"px;top:"+(ly+window.scrollY)+"px;height:3px;background:var(--accent,currentColor);z-index:9998;pointer-events:none"}' +
-    'else{var dx=e.clientX-drag.ox,dy=e.clientY-drag.oy;drag.c.style.position="relative";drag.c.style.left=dx+"px";drag.c.style.top=dy+"px";drag.dx=dx;drag.dy=dy}});' +
+    'else{var dx=e.clientX-drag.ox,dy=e.clientY-drag.oy;drag.c.style.position="relative";drag.c.style.left=dx+"px";drag.c.style.top=dy+"px";drag.dx=dx;drag.dy=dy;' +
+    // B-7: the live column band — the tracks the drop will occupy glow while
+    // dragging (Wix highlights the grid; our B-3 track-snap was invisible).
+    'var pg=document.querySelector(".nn-page")||document.body;var pgr=pg.getBoundingClientRect();var pgcs=getComputedStyle(pg);var gL=parseFloat(pgcs.paddingLeft)||0,gR=parseFloat(pgcs.paddingRight)||0;var cxL=pgr.x+gL;var cW=Math.max(1,pgr.width-gL-gR);var cg=cW/12;' +
+    'var band=document.getElementById("nn-colband");if(!band){band=document.createElement("div");band.id="nn-colband";document.body.appendChild(band)}' +
+    'var ber=drag.c.getBoundingClientRect();var bcol=Math.max(1,Math.min(12,Math.round((ber.x-cxL)/cg)+1));var bsp=Math.max(1,Math.min(13-bcol,Math.round(ber.width/cg)));' +
+    'band.style.cssText="position:absolute;pointer-events:none;z-index:9997;left:"+(cxL+(bcol-1)*cg+window.scrollX)+"px;width:"+(bsp*cg)+"px;top:"+(ber.y+window.scrollY)+"px;height:"+ber.height+"px;background:color-mix(in srgb,var(--accent,currentColor) 12%,transparent);border:1px dashed var(--accent,currentColor);border-radius:4px"}});' +
     'document.addEventListener("mouseup",function(){if(!drag)return;var d=drag;drag=null;document.body.classList.remove("nn-dragging");if(!d.started)return;' +
     // B-4: a VERTICAL drag REORDERS on the canvas (the Wix insertion line — no
     // Layers-panel detour); a HORIZONTAL drag places on the 12 tracks. `to` is
     // counted in the source-removed space — the layers-reorder contract.
-    'var il=document.getElementById("nn-insert-line");if(il)il.remove();' +
+    'var il=document.getElementById("nn-insert-line");if(il)il.remove();var cb=document.getElementById("nn-colband");if(cb)cb.remove();' +
     'if(d.mode==="v"){if(typeof d.to==="number")parent.postMessage({nnReorder:{slot:d.slotName,from:d.index,to:d.to}},"*");return}' +
     'var er=d.c.getBoundingClientRect();d.c.style.left="";d.c.style.top="";' +
     'var page=document.querySelector(".nn-page")||document.body;var pr=page.getBoundingClientRect();var pcs=getComputedStyle(page);var pL=parseFloat(pcs.paddingLeft)||0,pR=parseFloat(pcs.paddingRight)||0;var pl=pr.x+pL;var pw=Math.max(1,pr.width-pL-pR);var gap=pw/12;' +
