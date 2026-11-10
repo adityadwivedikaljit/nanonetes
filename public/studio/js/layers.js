@@ -5,6 +5,22 @@
   const S = window.Studio;
   const { state } = S;
 
+  // Package D: the layers filter state + the in-place filter. Kept at module
+  // scope so the query survives re-renders; the filter only toggles display.
+  let layerQuery = "";
+  function applyLayerFilter(host) {
+    const q = layerQuery.trim().toLowerCase();
+    for (const g of host.querySelectorAll(".layer-group")) {
+      let shown = 0;
+      for (const row of g.querySelectorAll(".layer-row")) {
+        const ok = !q || (row.dataset.search || "").includes(q);
+        row.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      }
+      g.style.display = (!q || shown) ? "" : "none";
+    }
+  }
+
   // ISSUE-10: the per-row context menu — one at a time, Escape or a
   // click-outside dismisses, and every action goes through the journaled
   // helpers (no drift from the keyboard or the canvas).
@@ -84,6 +100,16 @@
   S.renderLayers = () => {
     const host = S.$("#layers-host");
     host.replaceChildren();
+    // Package D (the Wix affordance the panel lacked): a filter field over the
+    // slot tree. Typing hides non-matching rows in place — no re-render, so the
+    // caret never jumps. The query survives every re-render.
+    let search = S.$("#layers-search");
+    if (!search) {
+      search = S.el("input", { id: "layers-search", class: "layers-search", type: "text", placeholder: "Filter layers", spellcheck: "false" });
+      search.addEventListener("input", () => { layerQuery = search.value; applyLayerFilter(host); });
+    }
+    search.value = layerQuery;
+    host.append(search);
     for (const id of ["header", "sidebar-left", "main", "sidebar-right", "footer"]) {
       const sections = state.model.slots[id] ?? [];
       const g = S.el("div", { class: "layer-group" });
@@ -92,6 +118,7 @@
       if (sections.length === 0) g.append(S.el("div", { class: "layer-empty" }, "empty — drop citizens here"));
       sections.forEach((sec, i) => {
         const row = S.el("div", { class: "layer-row" });
+        row.dataset.search = ((sec.label ?? sec.kind) + " " + sec.kind).toLowerCase();
         // PKG-015: the row displays the instance label when it has one, the
         // kind otherwise — and a double-click on the row turns the name into
         // an inline input. Enter or blur commits sec.label; Escape cancels;
