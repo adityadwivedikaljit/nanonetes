@@ -512,6 +512,7 @@
     }
     const q = (S.$("#lib-search")?.value ?? "").toLowerCase();
     const groups = {};
+    let rendered = 0;
     for (const c of state.citizens) {
       if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q)) continue;
       const cat = c.category ?? "Sections";
@@ -552,12 +553,18 @@
           }
         });
         host.append(n);
+        rendered++;
       }
     }
     // ISSUE-6/48: the picker sits BELOW the elements — the shelf is an
     // ingredient shelf first; the harvest connections live underneath.
     if ((libCat === "All" || libCat === "Media")) renderIgPicker(host);
-
+    // Package 5: the honest empty state — a search that matches nothing (or a
+    // category with no citizens) says so, instead of a blank panel.
+    if (!rendered && !assets.length) {
+      host.append(S.el("div", { class: "kiln-empty" },
+        q ? "No elements match \u201C" + q + "\u201D." : "Nothing in this category yet."));
+    }
   }
 
   S.selectCitizen = (c) => {
