@@ -257,9 +257,10 @@
       else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); ST.redo(); handled = true; }
       else if (k === "s") { e.preventDefault(); ST.saveSlug(); handled = true; }
       else if (k === "d") { e.preventDefault(); if (ST.state.selectedId) { ST.duplicateSection(ST.state.selectedId); handled = true; } }
-      // B-10: copy/paste a section (Wix's ⌘C/⌘V). The clip is a detached
+      // B-10: ⌘C/⌘V copy/paste a section (Wix's ⌘C/⌘V). The clip is a detached
       // model snapshot; paste mints a fresh id and lands it just after the
       // current selection (or at the slot's end when nothing is selected).
+      // B-12: ⌘⇧V is paste-ABOVE — the copy lands before the selection instead.
       else if (k === "c") {
         e.preventDefault();
         const hit = ST.state.selectedId && ST.findSection ? ST.findSection(ST.state.selectedId) : null;
@@ -271,7 +272,7 @@
           const hit = ST.state.selectedId && ST.findSection ? ST.findSection(ST.state.selectedId) : null;
           const slotName = hit?.slot ?? "main";
           const arr = ST.state.model.slots[slotName] ?? (ST.state.model.slots[slotName] = []);
-          const at = hit ? hit.index + 1 : arr.length;
+          const at = hit ? hit.index + (e.shiftKey ? 0 : 1) : arr.length;
           const copy = JSON.parse(JSON.stringify(ST.__clip));
           copy.id = ST.nextInstanceId(copy.kind);
           arr.splice(at, 0, copy);
@@ -329,7 +330,7 @@
         'if(tag==="input"||tag==="textarea"||tag==="select"||(t&&t.isContentEditable))return;' +
         'var k=e.key,mod=e.metaKey||e.ctrlKey;' +
         'var verb=(k==="Escape"||k==="Delete"||k==="Backspace"||k==="ArrowUp"||k==="ArrowDown")||' +
-        '(mod&&(k==="z"||k==="Z"||k==="y"||k==="Y"||k==="s"||k==="S"||k==="d"||k==="D"||k==="a"||k==="A"));' +
+        '(mod&&(k==="z"||k==="Z"||k==="y"||k==="Y"||k==="s"||k==="S"||k==="d"||k==="D"||k==="a"||k==="A"||k==="c"||k==="C"||k==="v"||k==="V"));' +
         'if(!verb)return;' +
         'parent.window.__nnKeysConsumed=false;' +
         'parent.dispatchEvent(new KeyboardEvent("keydown",{key:k,code:e.code,metaKey:e.metaKey,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,altKey:e.altKey,bubbles:true,cancelable:true}));' +
