@@ -278,6 +278,7 @@
     S.$("#model-name").textContent = state.model.title;
     S.seedWorking();
     S.renderLayers();
+    S.renderInspector(); // PKG-029: the page editor must show the moment the wizard closes — the panel was left on its static placeholder
     S.scheduleCompose();
   };
 })();

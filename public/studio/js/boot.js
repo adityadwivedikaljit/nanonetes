@@ -207,6 +207,10 @@
       }
       await S.runCompose();
     }
+    // PKG-029 boot: the no-selection page editor is the inspector's ground
+    // state — render it on every boot path (slug/demo/wizard/template), else
+    // the panel is left on its static HTML placeholder.
+    S.renderInspector();
   });
   // S round 2: the two dead helpers (thumbHtmlFor/thumbHtml2) from the old
   // monolith were deleted here — void-kept placeholders, never called.
