@@ -35,7 +35,10 @@ export default {
       if (!resolvePick) return;
       const isTarget = e.target === resolvePick.el;
       const r = resolvePick; resolvePick = null;
-      r({ hit: isTarget, rt: Math.round(performance.now() - r.t0) });
+      // resolvePick is { el, t0, resolve } — the promise is r.resolve, not r
+      // (calling r() threw "r is not a function" on every click and on every
+      // 6 s timeout, so the trial never resolved and the block hung)
+      r.resolve({ hit: isTarget, rt: Math.round(performance.now() - r.t0) });
     });
 
     const runTrial = async (kind, setSize) => {
@@ -59,7 +62,7 @@ export default {
       resolvePick = { el: target, t0, resolve: null };
       const result = await new Promise((resolve) => {
         resolvePick.resolve = resolve;
-        setTimeout(() => { if (resolvePick) { const r = resolvePick; resolvePick = null; r({ hit: false, rt: null }); } }, 6000);
+        setTimeout(() => { if (resolvePick) { const r = resolvePick; resolvePick = null; r.resolve({ hit: false, rt: null }); } }, 6000);
       });
       field.innerHTML = "";
       await new Promise((r) => setTimeout(r, 200));

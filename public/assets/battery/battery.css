@@ -7,6 +7,18 @@
   padding: 34px 28px 72px;
 }
 
+/* The runner's own four sections must never be held at .reveal's opacity:0.
+   The brand motion layer reveals each section once; a section the engine
+   swaps in afterwards (the run stage, the results screen) was left at
+   opacity 0 — the block played and scored, the user saw an empty page.
+   The battery stylesheet is loaded after the brand's, and the id selector
+   wins on specificity regardless, so the runner stays visible even if the
+   brand watcher misses. This is the belt to engine.js show()'s braces. */
+#choose.reveal, #brief.reveal, #run.reveal, #results.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 .battery-hero h1, .battery-results h2 {
   font-size: clamp(34px, 5vw, 52px);
   font-weight: 700;
@@ -225,6 +237,12 @@
   justify-content: center;
 }
 .block {
+  /* Corsi positions its blocks absolutely (left/top − 42px) and relies on the
+     block being square: with width/height unset and aspect-ratio:1, an absolutely
+     positioned empty button collapsed to its 2px border — nine invisible dots.
+     The grid and the reward wells override these inline. */
+  width: 84px;
+  height: 84px;
   aspect-ratio: 1;
   border-radius: 10px;
   background: rgba(255,255,255,.1);

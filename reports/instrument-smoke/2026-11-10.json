@@ -1,0 +1,2032 @@
+{
+ "generated": "2026-11-10T23:13:13+0530",
+ "base": "http://127.0.0.1:8771",
+ "engine_sha256": "128f26434187fb18477d77a3cbe3f2c881674abeb77c1bf00519debb5d1960e3",
+ "total": 51,
+ "passed": 44,
+ "failed": 7,
+ "pass_rate": "44/51",
+ "catalog": {
+  "ok": true,
+  "why": null,
+  "missing": [],
+  "wrong_href": [],
+  "errors": [],
+  "cards": 51
+ },
+ "instrument_pages": {
+  "total": 51,
+  "passed": 41,
+  "failures": [
+   {
+    "slug": "crev",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "estroop",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "mdot",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "mrotation",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "priming",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "reward",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "rhyme",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "semdecide",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "switching",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   },
+   {
+    "slug": "vsearch",
+    "ok": false,
+    "why": "the 'Run this instrument' door is not visible",
+    "errors": [],
+    "name": "",
+    "meta": "",
+    "moduleError": null,
+    "runVisible": false,
+    "runHref": null,
+    "pairs": null
+   }
+  ]
+ },
+ "extra": {
+  "deeplink_switch": {
+   "ok": true,
+   "first": "Stroop colour\u2013word",
+   "second": "N-back (2)",
+   "brief_visible": true,
+   "why": null
+  },
+  "touch_path_stroop": {
+   "ok": false,
+   "taps": 721,
+   "results_title": "Result",
+   "metrics": [],
+   "errors": [],
+   "why": "touch path did not reach visible results (taps=721, visible=False, errors=[])"
+  },
+  "hand_driven_flanker": {
+   "ok": true,
+   "keys_sent": 111,
+   "title": "Result",
+   "metrics": [
+    "Flanker cost-55 msincongruent minus congruent RT",
+    "Mean RT163 msnull",
+    "Accuracy50%null"
+   ],
+   "tableRows": 48,
+   "errors": [],
+   "why": null
+  }
+ },
+ "instruments": [
+  {
+   "slug": "ant",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 35.0,
+   "steps": 561,
+   "metrics": [
+    "Executive conflict3 msincongruent \u2212 congruent: the cost of lying flankers",
+    "Alerting effect6 msno-cue \u2212 center-cue",
+    "Orienting effect-5 mscenter-cue \u2212 spatial-cue",
+    "Accuracy53%null"
+   ],
+   "metricValues": [
+    "3 ms",
+    "6 ms",
+    "-5 ms",
+    "53%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/ant-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/ant-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/ant-3-results.png"
+   },
+   "brief_title": "Attention Network Test",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 36,
+   "tableCaption": "",
+   "wall": 36.7
+  },
+  {
+   "slug": "antisaccade",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 37.7,
+   "steps": 605,
+   "metrics": [
+    "Anti accuracy50%trials where the hand obeyed the rule, not the flash",
+    "Anti RT25 msnull",
+    "Pro RT18 msnull"
+   ],
+   "metricValues": [
+    "50%",
+    "25 ms",
+    "18 ms"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/antisaccade-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/antisaccade-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/antisaccade-3-results.png"
+   },
+   "brief_title": "Antisaccade (cue / anti-cue)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 28,
+   "tableCaption": "",
+   "wall": 39.3
+  },
+  {
+   "slug": "aq10",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.6,
+   "steps": 10,
+   "metrics": [
+    "AQ-10 total10 / 10band: above threshold",
+    "Thresholdabove thresholdnull"
+   ],
+   "metricValues": [
+    "10 / 10",
+    "above threshold"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/aq10-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/aq10-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/aq10-3-results.png"
+   },
+   "brief_title": "AQ-10",
+   "begin": "Begin",
+   "progress": "Item 10 / 10",
+   "warns": [],
+   "tableRows": 10,
+   "tableCaption": "",
+   "wall": 2.1
+  },
+  {
+   "slug": "arithmetic",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 1.2,
+   "steps": 20,
+   "metrics": [
+    "Accuracy100%20 two-digit operations",
+    "Mean RT (correct)112 msnull",
+    "Solved20null"
+   ],
+   "metricValues": [
+    "100%",
+    "112 ms",
+    "20"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/arithmetic-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/arithmetic-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/arithmetic-3-results.png"
+   },
+   "brief_title": "Mental arithmetic",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 20,
+   "tableCaption": "",
+   "wall": 4.0
+  },
+  {
+   "slug": "audit",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.6,
+   "steps": 10,
+   "metrics": [
+    "AUDIT total10 / 40band: hazardous",
+    "Bandhazardousnull"
+   ],
+   "metricValues": [
+    "10 / 40",
+    "hazardous"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/audit-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/audit-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/audit-3-results.png"
+   },
+   "brief_title": "AUDIT",
+   "begin": "Begin",
+   "progress": "Item 10 / 10",
+   "warns": [],
+   "tableRows": 10,
+   "tableCaption": "",
+   "wall": 2.4
+  },
+  {
+   "slug": "bart",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 149.5,
+   "steps": 2384,
+   "metrics": [
+    "Adjusted pumps\u2014mean pumps on unexploded balloons \u2014 the risk set-point",
+    "Explosions30/30null",
+    "Total earned\u20b90.00play money",
+    "Total pumps1935null"
+   ],
+   "metricValues": [
+    "\u2014",
+    "30/30",
+    "\u20b90.00",
+    "1935"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/bart-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/bart-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/bart-3-results.png"
+   },
+   "brief_title": "Balloon analogue risk",
+   "begin": "Begin",
+   "progress": "Balloon 30 / 30 \u00b7 banked \u20b90.00",
+   "warns": [],
+   "tableRows": 30,
+   "tableCaption": "",
+   "wall": 151.5
+  },
+  {
+   "slug": "brs",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.4,
+   "steps": 6,
+   "metrics": [
+    "Resilience (BRS)1.00 / 5band: low resilience",
+    "Bandlow resiliencenull"
+   ],
+   "metricValues": [
+    "1.00 / 5",
+    "low resilience"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/brs-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/brs-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/brs-3-results.png"
+   },
+   "brief_title": "Brief Resilience Scale",
+   "begin": "Begin",
+   "progress": "Item 6 / 6",
+   "warns": [],
+   "tableRows": 6,
+   "tableCaption": "",
+   "wall": 1.8
+  },
+  {
+   "slug": "corsi",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 4.6,
+   "steps": 72,
+   "metrics": [
+    "Corsi span\u2014longest sequence fully reproduced",
+    "Trials played2null",
+    "Perfect sequences0null"
+   ],
+   "metricValues": [
+    "\u2014",
+    "2",
+    "0"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/corsi-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/corsi-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/corsi-3-results.png"
+   },
+   "brief_title": "Corsi blocks",
+   "begin": "Begin",
+   "progress": "Sequence length 2 \u00b7 attempt 2/2",
+   "warns": [],
+   "tableRows": 2,
+   "tableCaption": "",
+   "wall": 8.8
+  },
+  {
+   "slug": "cpt",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 35.4,
+   "steps": 566,
+   "metrics": [
+    "A\u2192X hits16/16pairs caught",
+    "Hit RT54 msnull",
+    "Bait X presses14/14X without its A \u2014 the impulsivity readout",
+    "Missed pairs0/16the lapses",
+    "Accuracy21%null"
+   ],
+   "metricValues": [
+    "16/16",
+    "54 ms",
+    "14/14",
+    "0/16",
+    "21%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/cpt-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/cpt-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/cpt-3-results.png"
+   },
+   "brief_title": "CPT-AX (sustained attention)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 90,
+   "tableCaption": "",
+   "wall": 37.0
+  },
+  {
+   "slug": "crev",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 40.1,
+   "steps": 646,
+   "metrics": [
+    "Probe accuracy46%flash-vs-reversal order judged across 24 probes",
+    "Probe RT39 msnull",
+    "Reversals attended82null"
+   ],
+   "metricValues": [
+    "46%",
+    "39 ms",
+    "82"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/crev-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/crev-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/crev-3-results.png"
+   },
+   "brief_title": "Checkerboard reversal",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 24,
+   "tableCaption": "",
+   "wall": 41.7
+  },
+  {
+   "slug": "cyberball",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 50.8,
+   "steps": 4,
+   "metrics": [
+    "Throws received (phase 1)4%fair share is ~33% \u2014 the exclusion phase is scripted to 0%",
+    "Toss latency (inclusion)1094 mssocial attention while holding the ball",
+    "Felt ignored (1\u20135)1null",
+    "Felt belonging (1\u20135)1null",
+    "Felt pleasant (1\u20135)1null"
+   ],
+   "metricValues": [
+    "4%",
+    "1094 ms",
+    "1",
+    "1",
+    "1"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/cyberball-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/cyberball-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/cyberball-3-results.png"
+   },
+   "brief_title": "Cyberball (social inclusion/exclusion)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 38,
+   "tableCaption": "",
+   "wall": 55.4
+  },
+  {
+   "slug": "dass21",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 1.3,
+   "steps": 21,
+   "metrics": [
+    "Depression7 / 21band: moderate",
+    "Anxiety7 / 21band: severe",
+    "Stress7 / 21band: normal",
+    "Total21null"
+   ],
+   "metricValues": [
+    "7 / 21",
+    "7 / 21",
+    "7 / 21",
+    "21"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/dass21-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/dass21-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/dass21-3-results.png"
+   },
+   "brief_title": "DASS-21",
+   "begin": "Begin",
+   "progress": "Item 21 / 21",
+   "warns": [],
+   "tableRows": 21,
+   "tableCaption": "",
+   "wall": 2.9
+  },
+  {
+   "slug": "ddt",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 1.7,
+   "steps": 27,
+   "metrics": [
+    "Discounting rate k0.7745geometric mean over chosen items; higher = steeper",
+    "Small-now choices100%27/27 items",
+    "Bandsteep (typical of substance-use samples)Kirby sample bands"
+   ],
+   "metricValues": [
+    "0.7745",
+    "100%",
+    "steep (typical of substance-use samples)"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/ddt-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/ddt-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/ddt-3-results.png"
+   },
+   "brief_title": "Delay discounting",
+   "begin": "Begin",
+   "progress": "Choice 27 / 27",
+   "warns": [],
+   "tableRows": 27,
+   "tableCaption": "",
+   "wall": 3.1
+  },
+  {
+   "slug": "digitspan",
+   "ok": false,
+   "phase": "run",
+   "why": "the block never reached the results screen",
+   "errors": [],
+   "seconds": 56.2,
+   "steps": 901,
+   "metrics": [],
+   "metricValues": [],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/digitspan-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/digitspan-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/digitspan-3-stuck.png"
+   },
+   "brief_title": "Digit span",
+   "begin": "Begin",
+   "progress": "forward \u00b7 length 3 \u00b7 attempt 1/2",
+   "warns": [],
+   "tableRows": 0,
+   "tableCaption": "",
+   "wall": 59.5
+  },
+  {
+   "slug": "ess",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.5,
+   "steps": 8,
+   "metrics": [
+    "ESS total8 / 24band: normal daytime alertness",
+    "Bandnormal daytime alertnessnull"
+   ],
+   "metricValues": [
+    "8 / 24",
+    "normal daytime alertness"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/ess-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/ess-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/ess-3-results.png"
+   },
+   "brief_title": "Epworth Sleepiness Scale",
+   "begin": "Begin",
+   "progress": "Item 8 / 8",
+   "warns": [],
+   "tableRows": 8,
+   "tableCaption": "",
+   "wall": 2.0
+  },
+  {
+   "slug": "estroop",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 12.1,
+   "steps": 196,
+   "metrics": [
+    "Emotional bias0 msmean ink RT on threat words \u2212 neutral words (positive = bias)",
+    "Mean RT \u2014 threat27 msnull",
+    "Mean RT \u2014 neutral27 msnull",
+    "Accuracy25%null"
+   ],
+   "metricValues": [
+    "0 ms",
+    "27 ms",
+    "27 ms",
+    "25%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/estroop-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/estroop-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/estroop-3-results.png"
+   },
+   "brief_title": "Emotional Stroop (ink naming)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 40,
+   "tableCaption": "",
+   "wall": 14.4
+  },
+  {
+   "slug": "flanker",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 33.4,
+   "steps": 541,
+   "metrics": [
+    "Flanker cost-51 msincongruent minus congruent RT",
+    "Mean RT51 msnull",
+    "Accuracy50%null"
+   ],
+   "metricValues": [
+    "-51 ms",
+    "51 ms",
+    "50%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/flanker-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/flanker-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/flanker-3-results.png"
+   },
+   "brief_title": "Eriksen flanker",
+   "begin": "Begin",
+   "progress": "Trial 48 / 48",
+   "warns": [],
+   "tableRows": 48,
+   "tableCaption": "",
+   "wall": 35.9
+  },
+  {
+   "slug": "gad7",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.4,
+   "steps": 7,
+   "metrics": [
+    "GAD-7 total7 / 21band: mild",
+    "Bandmildnull"
+   ],
+   "metricValues": [
+    "7 / 21",
+    "mild"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/gad7-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/gad7-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/gad7-3-results.png"
+   },
+   "brief_title": "GAD-7",
+   "begin": "Begin",
+   "progress": "Item 7 / 7",
+   "warns": [],
+   "tableRows": 7,
+   "tableCaption": "",
+   "wall": 2.4
+  },
+  {
+   "slug": "gonogo",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 145.0,
+   "steps": 820,
+   "metrics": [
+    "Commission errors52%pressed on X trials",
+    "Go RT186 msnull",
+    "RT variability107 msSD of go RTs \u2014 inattention reads here",
+    "Omissions49%null",
+    "d\u2032-0.01sensitivity, hits vs false alarms"
+   ],
+   "metricValues": [
+    "52%",
+    "186 ms",
+    "107 ms",
+    "49%",
+    "-0.01"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/gonogo-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/gonogo-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/gonogo-3-results.png"
+   },
+   "brief_title": "Go / No-Go",
+   "begin": "Begin",
+   "progress": "Trial 160 / 160",
+   "warns": [],
+   "tableRows": 160,
+   "tableCaption": "",
+   "wall": 147.2
+  },
+  {
+   "slug": "grit",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.5,
+   "steps": 8,
+   "metrics": [
+    "Grit score1.00 / 5band: low",
+    "Bandlownull"
+   ],
+   "metricValues": [
+    "1.00 / 5",
+    "low"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/grit-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/grit-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/grit-3-results.png"
+   },
+   "brief_title": "Grit Scale (short)",
+   "begin": "Begin",
+   "progress": "Item 8 / 8",
+   "warns": [],
+   "tableRows": 8,
+   "tableCaption": "",
+   "wall": 2.5
+  },
+  {
+   "slug": "iat",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 73.5,
+   "steps": 1173,
+   "metrics": [
+    "D-score0.12positive = flowers\u2013pleasant automatic association; negative = the reverse",
+    "Test accuracy51%under 80% \u2014 treat D with caution",
+    "Median RT562 msnull"
+   ],
+   "metricValues": [
+    "0.12",
+    "51%",
+    "562 ms"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/iat-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/iat-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/iat-3-results.png"
+   },
+   "brief_title": "Implicit association test",
+   "begin": "Begin",
+   "progress": "Block 7 / 7",
+   "warns": [],
+   "tableRows": 176,
+   "tableCaption": "",
+   "wall": 75.2
+  },
+  {
+   "slug": "igt",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 82.3,
+   "steps": 1332,
+   "metrics": [
+    "Net score-100(C+D) \u2212 (A+B); above 0 drifts toward the good decks",
+    "Good-deck choices0%null",
+    "Learning shift0% \u2192 0%first half vs second half",
+    "Final bank\u20b9-500null",
+    "A / B / C / D100 / 0 / 0 / 0null"
+   ],
+   "metricValues": [
+    "-100",
+    "0%",
+    "0% \u2192 0%",
+    "\u20b9-500",
+    "100 / 0 / 0 / 0"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/igt-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/igt-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/igt-3-results.png"
+   },
+   "brief_title": "Iowa gambling task",
+   "begin": "Begin",
+   "progress": "Card 100 / 100 \u00b7 bank \u20b9-600",
+   "warns": [],
+   "tableRows": 100,
+   "tableCaption": "",
+   "wall": 155.6
+  },
+  {
+   "slug": "isi",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.4,
+   "steps": 7,
+   "metrics": [
+    "ISI total7 / 28band: none",
+    "Bandnonenull"
+   ],
+   "metricValues": [
+    "7 / 28",
+    "none"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/isi-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/isi-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/isi-3-results.png"
+   },
+   "brief_title": "ISI",
+   "begin": "Begin",
+   "progress": "Item 7 / 7",
+   "warns": [],
+   "tableRows": 7,
+   "tableCaption": "",
+   "wall": 1.9
+  },
+  {
+   "slug": "k10",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.6,
+   "steps": 10,
+   "metrics": [
+    "K10 total10 / 50band: low",
+    "Bandlownull"
+   ],
+   "metricValues": [
+    "10 / 50",
+    "low"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/k10-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/k10-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/k10-3-results.png"
+   },
+   "brief_title": "K10",
+   "begin": "Begin",
+   "progress": "Item 10 / 10",
+   "warns": [],
+   "tableRows": 10,
+   "tableCaption": "",
+   "wall": 2.1
+  },
+  {
+   "slug": "mdot",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 25.1,
+   "steps": 405,
+   "metrics": [
+    "Accuracy @ 50% coherence40%10 trials \u2014 half the dots drift together",
+    "Accuracy @ 25% coherence30%10 trials \u2014 a quarter of the dots drift together",
+    "Accuracy @ 0% coherence40%10 trials \u2014 pure noise; 50% is chance",
+    "Overall accuracy37%null",
+    "Mean RT9 mscorrect trials"
+   ],
+   "metricValues": [
+    "40%",
+    "30%",
+    "40%",
+    "37%",
+    "9 ms"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/mdot-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/mdot-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/mdot-3-results.png"
+   },
+   "brief_title": "Motion discrimination",
+   "begin": "Begin",
+   "progress": "Trial 30 / 30",
+   "warns": [],
+   "tableRows": 30,
+   "tableCaption": "",
+   "wall": 26.9
+  },
+  {
+   "slug": "mrotation",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 8.4,
+   "steps": 133,
+   "metrics": [
+    "Rotation slope0 ms/30\u00b0RT growth per unit of angular disparity \u2014 the mental rotation curve",
+    "Mean RT28 msnull",
+    "Accuracy50%null"
+   ],
+   "metricValues": [
+    "0 ms/30\u00b0",
+    "28 ms",
+    "50%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/mrotation-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/mrotation-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/mrotation-3-results.png"
+   },
+   "brief_title": "Mental rotation (rotated letter)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 24,
+   "tableCaption": "",
+   "wall": 9.8
+  },
+  {
+   "slug": "nback",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 20.9,
+   "steps": 336,
+   "metrics": [
+    "d\u2032-0.04signal sensitivity \u2014 look-alike resistance",
+    "Hits100%16/16 targets caught",
+    "False alarms100%null",
+    "RT on hits36 msnull"
+   ],
+   "metricValues": [
+    "-0.04",
+    "100%",
+    "100%",
+    "36 ms"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/nback-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/nback-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/nback-3-results.png"
+   },
+   "brief_title": "N-back (2)",
+   "begin": "Begin",
+   "progress": "Letter 48 / 48",
+   "warns": [],
+   "tableRows": 48,
+   "tableCaption": "",
+   "wall": 22.9
+  },
+  {
+   "slug": "oddball",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 22.7,
+   "steps": 368,
+   "metrics": [
+    "Target RT29 msmean speed on 12/12 targets caught",
+    "Targets caught12/12null",
+    "Novel baits taken6/6false presses on the strange symbols",
+    "Standard slips42/42null",
+    "Overall correct20%null"
+   ],
+   "metricValues": [
+    "29 ms",
+    "12/12",
+    "6/6",
+    "42/42",
+    "20%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/oddball-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/oddball-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/oddball-3-results.png"
+   },
+   "brief_title": "Oddball (target / novel)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 60,
+   "tableCaption": "",
+   "wall": 24.8
+  },
+  {
+   "slug": "phq9",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.6,
+   "steps": 9,
+   "metrics": [
+    "PHQ-9 total9 / 27band: mild",
+    "Bandmildnull",
+    "Item 9 (self-harm thoughts)Not at allany positive answer deserves a conversation today"
+   ],
+   "metricValues": [
+    "9 / 27",
+    "mild",
+    "Not at all"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/phq9-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/phq9-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/phq9-3-results.png"
+   },
+   "brief_title": "PHQ-9",
+   "begin": "Begin",
+   "progress": "Item 9 / 9",
+   "warns": [],
+   "tableRows": 9,
+   "tableCaption": "",
+   "wall": 3.5
+  },
+  {
+   "slug": "priming",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 24.2,
+   "steps": 391,
+   "metrics": [
+    "Priming effect-2 msmean RT unrepeated \u2212 mean RT repeated (positive = priming)",
+    "Mean RT \u2014 repeated55 msnull",
+    "Mean RT \u2014 unrepeated53 msnull",
+    "Accuracy67%null"
+   ],
+   "metricValues": [
+    "-2 ms",
+    "55 ms",
+    "53 ms",
+    "67%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/priming-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/priming-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/priming-3-results.png"
+   },
+   "brief_title": "Repetition priming",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 64,
+   "tableCaption": "",
+   "wall": 25.9
+  },
+  {
+   "slug": "pss10",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.6,
+   "steps": 10,
+   "metrics": [
+    "PSS-10 total26 / 40band: moderate perceived stress",
+    "Bandmoderatenull"
+   ],
+   "metricValues": [
+    "26 / 40",
+    "moderate"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/pss10-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/pss10-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/pss10-3-results.png"
+   },
+   "brief_title": "PSS-10",
+   "begin": "Begin",
+   "progress": "Item 10 / 10",
+   "warns": [],
+   "tableRows": 10,
+   "tableCaption": "",
+   "wall": 2.1
+  },
+  {
+   "slug": "pss4",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.2,
+   "steps": 4,
+   "metrics": [
+    "PSS-4 total4 / 16band: low",
+    "Bandlownull"
+   ],
+   "metricValues": [
+    "4 / 16",
+    "low"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/pss4-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/pss4-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/pss4-3-results.png"
+   },
+   "brief_title": "Perceived Stress Scale-4",
+   "begin": "Begin",
+   "progress": "Item 4 / 4",
+   "warns": [],
+   "tableRows": 4,
+   "tableCaption": "",
+   "wall": 2.0
+  },
+  {
+   "slug": "ravens",
+   "ok": false,
+   "phase": "run",
+   "why": "the block never reached the results screen",
+   "errors": [],
+   "seconds": 73.6,
+   "steps": 0,
+   "metrics": [],
+   "metricValues": [],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/ravens-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/ravens-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/ravens-3-stuck.png"
+   },
+   "brief_title": "Progressive matrices",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 0,
+   "tableCaption": "",
+   "wall": 75.3
+  },
+  {
+   "slug": "reward",
+   "ok": false,
+   "phase": "run",
+   "why": "the block never reached the results screen",
+   "errors": [],
+   "seconds": 73.6,
+   "steps": 0,
+   "metrics": [],
+   "metricValues": [],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/reward-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/reward-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/reward-3-stuck.png"
+   },
+   "brief_title": "Reward wells (probabilistic learning)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 0,
+   "tableCaption": "",
+   "wall": 75.1
+  },
+  {
+   "slug": "rhyme",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 7.0,
+   "steps": 113,
+   "metrics": [
+    "Rhyme-decision RT13 msmean speed on correct judgments",
+    "Accuracy40%null",
+    "Eye-rhyme accuracy0%accuracy when spelling tries to mislead"
+   ],
+   "metricValues": [
+    "13 ms",
+    "40%",
+    "0%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/rhyme-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/rhyme-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/rhyme-3-results.png"
+   },
+   "brief_title": "Rhyming judgment",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 20,
+   "tableCaption": "",
+   "wall": 9.0
+  },
+  {
+   "slug": "rses",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.6,
+   "steps": 10,
+   "metrics": [
+    "Self-esteem10 / 30band: low",
+    "Bandlownull"
+   ],
+   "metricValues": [
+    "10 / 30",
+    "low"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/rses-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/rses-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/rses-3-results.png"
+   },
+   "brief_title": "Rosenberg Self-Esteem",
+   "begin": "Begin",
+   "progress": "Item 10 / 10",
+   "warns": [],
+   "tableRows": 10,
+   "tableCaption": "",
+   "wall": 2.1
+  },
+  {
+   "slug": "rt",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 96.6,
+   "steps": 60,
+   "metrics": [
+    "Decision time3 mschoice RT \u2212 simple RT (Donders subtraction)",
+    "Simple RT44 msnull",
+    "Choice RT47 msnull",
+    "RT variability (CV)46%within-block consistency",
+    "Choice accuracy100%null"
+   ],
+   "metricValues": [
+    "3 ms",
+    "44 ms",
+    "47 ms",
+    "46%",
+    "100%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/rt-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/rt-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/rt-3-results.png"
+   },
+   "brief_title": "Reaction time",
+   "begin": "Begin",
+   "progress": "Choice \u00b7 40/40",
+   "warns": [],
+   "tableRows": 60,
+   "tableCaption": "",
+   "wall": 98.4
+  },
+  {
+   "slug": "sart",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 128.8,
+   "steps": 2070,
+   "metrics": [
+    "Commission errors0%responded to 3 \u2014 mind-wandering index",
+    "Mean RT\u2014null",
+    "RT variability (CV)\u2014higher = more attentional drift",
+    "Overall accuracy5%null"
+   ],
+   "metricValues": [
+    "0%",
+    "\u2014",
+    "\u2014",
+    "5%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/sart-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/sart-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/sart-3-results.png"
+   },
+   "brief_title": "Sustained Attention (SART)",
+   "begin": "Begin",
+   "progress": "Digit 100 / 100",
+   "warns": [],
+   "tableRows": 100,
+   "tableCaption": "",
+   "wall": 156.7
+  },
+  {
+   "slug": "sdmt",
+   "ok": false,
+   "phase": "run",
+   "why": "the block never reached the results screen",
+   "errors": [],
+   "seconds": 73.6,
+   "steps": 0,
+   "metrics": [],
+   "metricValues": [],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/sdmt-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/sdmt-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/sdmt-3-stuck.png"
+   },
+   "brief_title": "Symbol\u2013digit modalities",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 0,
+   "tableCaption": "",
+   "wall": 75.4
+  },
+  {
+   "slug": "semdecide",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 10.4,
+   "steps": 164,
+   "metrics": [
+    "Semantic RT13 msmean speed on correct judgments",
+    "Accuracy50%null",
+    "Correct16/32null"
+   ],
+   "metricValues": [
+    "13 ms",
+    "50%",
+    "16/32"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/semdecide-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/semdecide-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/semdecide-3-results.png"
+   },
+   "brief_title": "Semantic decision (concrete/abstract)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 32,
+   "tableCaption": "",
+   "wall": 13.4
+  },
+  {
+   "slug": "simon",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 132.6,
+   "steps": 2105,
+   "metrics": [
+    "Simon effect\u2014incongruent minus congruent RT",
+    "Mean RT\u2014null",
+    "Accuracy0%null"
+   ],
+   "metricValues": [
+    "\u2014",
+    "\u2014",
+    "0%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/simon-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/simon-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/simon-3-results.png"
+   },
+   "brief_title": "Simon Task",
+   "begin": "Begin",
+   "progress": "Trial 60 / 60",
+   "warns": [],
+   "tableRows": 60,
+   "tableCaption": "",
+   "wall": 135.1
+  },
+  {
+   "slug": "stai6",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.4,
+   "steps": 6,
+   "metrics": [
+    "State anxiety50 / 80band: high state anxiety",
+    "Raw total15 / 24null",
+    "Bandhigh state anxietynull"
+   ],
+   "metricValues": [
+    "50 / 80",
+    "15 / 24",
+    "high state anxiety"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/stai6-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/stai6-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/stai6-3-results.png"
+   },
+   "brief_title": "STAI-6",
+   "begin": "Begin",
+   "progress": "Item 6 / 6",
+   "warns": [],
+   "tableRows": 6,
+   "tableCaption": "",
+   "wall": 1.9
+  },
+  {
+   "slug": "stopsignal",
+   "ok": false,
+   "phase": "run",
+   "why": "the block never reached the results screen",
+   "errors": [],
+   "seconds": 172.8,
+   "steps": 2769,
+   "metrics": [],
+   "metricValues": [],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/stopsignal-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/stopsignal-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/stopsignal-3-stuck.png"
+   },
+   "brief_title": "Stop-signal",
+   "begin": "Begin",
+   "progress": "Trial 30 / 123 \u00b7 stop delay 50 ms",
+   "warns": [],
+   "tableRows": 0,
+   "tableCaption": "",
+   "wall": 182.1
+  },
+  {
+   "slug": "stroop",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 98.6,
+   "steps": 1589,
+   "metrics": [
+    "Stroop cost16 msincongruent minus congruent RT",
+    "Congruent RT31 msnull",
+    "Incongruent RT47 msnull",
+    "Accuracy100%48/48 trials"
+   ],
+   "metricValues": [
+    "16 ms",
+    "31 ms",
+    "47 ms",
+    "100%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/stroop-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/stroop-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/stroop-3-results.png"
+   },
+   "brief_title": "Stroop colour\u2013word",
+   "begin": "Begin",
+   "progress": "Trial 48 / 48",
+   "warns": [],
+   "tableRows": 48,
+   "tableCaption": "",
+   "wall": 101.9
+  },
+  {
+   "slug": "switching",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 77.0,
+   "steps": 1238,
+   "metrics": [
+    "Switch cost-1 msswitch minus repeat RT",
+    "Repeat RT29 msnull",
+    "Switch RT29 msnull",
+    "Accuracy56%null"
+   ],
+   "metricValues": [
+    "-1 ms",
+    "29 ms",
+    "29 ms",
+    "56%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/switching-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/switching-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/switching-3-results.png"
+   },
+   "brief_title": "Task switching",
+   "begin": "Begin",
+   "progress": "Trial 96 / 96",
+   "warns": [],
+   "tableRows": 96,
+   "tableCaption": "",
+   "wall": 78.5
+  },
+  {
+   "slug": "swls",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.3,
+   "steps": 5,
+   "metrics": [
+    "SWLS total5 / 35band: low satisfaction",
+    "Bandlownull"
+   ],
+   "metricValues": [
+    "5 / 35",
+    "low"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/swls-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/swls-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/swls-3-results.png"
+   },
+   "brief_title": "SWLS",
+   "begin": "Begin",
+   "progress": "Item 5 / 5",
+   "warns": [],
+   "tableRows": 5,
+   "tableCaption": "",
+   "wall": 1.8
+  },
+  {
+   "slug": "tol",
+   "ok": false,
+   "phase": "run",
+   "why": "the block never reached the results screen",
+   "errors": [],
+   "seconds": 74.1,
+   "steps": 0,
+   "metrics": [],
+   "metricValues": [],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/tol-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/tol-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/tol-3-stuck.png"
+   },
+   "brief_title": "Tower of London (planar moves)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 0,
+   "tableCaption": "",
+   "wall": 76.8
+  },
+  {
+   "slug": "trailmaking",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 4.0,
+   "steps": 51,
+   "metrics": [
+    "B\u2212A cost180 msset-shifting cost",
+    "Trail A time1553 msnull",
+    "Trail B time1733 msnull",
+    "Total errors0null"
+   ],
+   "metricValues": [
+    "180 ms",
+    "1553 ms",
+    "1733 ms",
+    "0"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/trailmaking-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/trailmaking-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/trailmaking-3-results.png"
+   },
+   "brief_title": "Trail Making A & B",
+   "begin": "Begin",
+   "progress": "Trail B \u00b7 tap 1 \u2192 26",
+   "warns": [],
+   "tableRows": 2,
+   "tableCaption": "",
+   "wall": 6.7
+  },
+  {
+   "slug": "vsearch",
+   "ok": false,
+   "phase": "errors",
+   "why": "page errors during the run: pageerror: Uncaught TypeError: r is not a function @ http://127.0.0.1:8771/assets/battery/tests/vsearch.js:62",
+   "errors": [
+    "pageerror: Uncaught TypeError: r is not a function @ http://127.0.0.1:8771/assets/battery/tests/vsearch.js:62"
+   ],
+   "seconds": 73.6,
+   "steps": 0,
+   "metrics": [],
+   "metricValues": [],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/vsearch-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/vsearch-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/vsearch-3-results.png"
+   },
+   "brief_title": "Visual search (feature / conjunction)",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 0,
+   "tableCaption": "",
+   "wall": 76.1
+  },
+  {
+   "slug": "wcst",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 26.2,
+   "steps": 420,
+   "metrics": [
+    "Categories completed0six correct in a row = one category; the rule shifts after each",
+    "Perseverative errors0played the OLD rule after the shift \u2014 THE fronto-executive readout",
+    "Other errors45null",
+    "Total errors45null"
+   ],
+   "metricValues": [
+    "0",
+    "0",
+    "45",
+    "45"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/wcst-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/wcst-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/wcst-3-results.png"
+   },
+   "brief_title": "Wisconsin card sorting",
+   "begin": "Begin",
+   "progress": "",
+   "warns": [],
+   "tableRows": 60,
+   "tableCaption": "",
+   "wall": 27.7
+  },
+  {
+   "slug": "who5",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 0.3,
+   "steps": 5,
+   "metrics": [
+    "Wellbeing index20 / 100raw 5/25 \u00b7 band: very poor",
+    "Bandvery poor\u226450 suggests a clinical conversation"
+   ],
+   "metricValues": [
+    "20 / 100",
+    "very poor"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/who5-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/who5-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/who5-3-results.png"
+   },
+   "brief_title": "WHO-5",
+   "begin": "Begin",
+   "progress": "Item 5 / 5",
+   "warns": [],
+   "tableRows": 5,
+   "tableCaption": "",
+   "wall": 4.5
+  }
+ ]
+}

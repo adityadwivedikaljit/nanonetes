@@ -1,0 +1,183 @@
+{
+ "generated": "2026-11-11T02:24:27+0530",
+ "base": "http://127.0.0.1:8800",
+ "engine_sha256": "26efb45fbddef932b5ba24f558ff3a998241310084e84a87e45abf4b973291be",
+ "total": 2,
+ "passed": 2,
+ "failed": 0,
+ "pass_rate": "2/2",
+ "catalog": {
+  "ok": true,
+  "why": null,
+  "missing": [],
+  "wrong_href": [],
+  "errors": [],
+  "cards": 51,
+  "page_for": {
+   "antisaccade": "/instruments/antisaccade/",
+   "ant": "/instruments/ant/",
+   "cpt": "/instruments/cpt/",
+   "estroop": "/instruments/emotional-stroop/",
+   "flanker": "/instruments/flanker/",
+   "gonogo": "/instruments/gonogo/",
+   "mdot": "/instruments/motion-discrimination/",
+   "oddball": "/instruments/oddball/",
+   "simon": "/instruments/simon/",
+   "stopsignal": "/instruments/stopsignal/",
+   "stroop": "/instruments/stroop/",
+   "sart": "/instruments/sart/",
+   "switching": "/instruments/taskswitching/",
+   "trailmaking": "/instruments/trailmaking/",
+   "vsearch": "/instruments/visual-search/",
+   "wcst": "/instruments/wcst/",
+   "bart": "/instruments/bart/",
+   "cyberball": "/instruments/cyberball/",
+   "ddt": "/instruments/ddt/",
+   "iat": "/instruments/iat/",
+   "igt": "/instruments/igt/",
+   "reward": "/instruments/reward-prediction/",
+   "rhyme": "/instruments/rhyming-judgment/",
+   "semdecide": "/instruments/semantic-decision/",
+   "priming": "/instruments/lexical-decision/",
+   "aq10": "/instruments/aq10/",
+   "audit": "/instruments/audit/",
+   "brs": "/instruments/brs/",
+   "dass21": "/instruments/dass21/",
+   "ess": "/instruments/ess/",
+   "gad7": "/instruments/gad7/",
+   "grit": "/instruments/grit/",
+   "isi": "/instruments/isi/",
+   "k10": "/instruments/k10/",
+   "pss4": "/instruments/pss4/",
+   "phq9": "/instruments/phq9/",
+   "pss10": "/instruments/pss10/",
+   "rses": "/instruments/rses/",
+   "stai6": "/instruments/stai6/",
+   "swls": "/instruments/swls/",
+   "who5": "/instruments/who5/",
+   "crev": "/instruments/checkerboard-reversal/",
+   "corsi": "/instruments/corsi/",
+   "digitspan": "/instruments/digitspan/",
+   "arithmetic": "/instruments/arithmetic/",
+   "mrotation": "/instruments/mental-rotation/",
+   "nback": "/instruments/nback/",
+   "ravens": "/instruments/ravens/",
+   "rt": "/instruments/rt/",
+   "sdmt": "/instruments/sdmt/",
+   "tol": "/instruments/tol/"
+  },
+  "rows_checked": 51
+ },
+ "instrument_pages": {
+  "total": 2,
+  "passed": 2,
+  "failures": []
+ },
+ "extra": {
+  "deeplink_switch": {
+   "ok": true,
+   "first": "Stroop colour\u2013word",
+   "second": "N-back (2)",
+   "brief_visible": true,
+   "why": null
+  },
+  "touch_path_stroop": {
+   "ok": true,
+   "taps": 1173,
+   "results_title": "Block incomplete",
+   "metrics": [
+    "Trials answered48 / 48",
+    "Accuracy23%a scored block needs \u2265 80%"
+   ],
+   "errors": [],
+   "why": null
+  },
+  "hand_driven_flanker": {
+   "ok": false,
+   "keys_sent": 512,
+   "title": "Result",
+   "metrics": [],
+   "tableRows": 0,
+   "errors": [],
+   "why": "hand-driven run did not reach visible results (keys=512, visible=False, errors=[])"
+  }
+ },
+ "instruments": [
+  {
+   "slug": "sart",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 117.4,
+   "steps": 437,
+   "metrics": [
+    "Commission errors100%responded to 3 \u2014 mind-wandering index",
+    "Mean RT284 ms",
+    "RT variability (CV)55%higher = more attentional drift",
+    "Overall accuracy89%"
+   ],
+   "metricValues": [
+    "100%",
+    "284 ms",
+    "55%",
+    "89%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/sart-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/sart-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/sart-3-results.png"
+   },
+   "brief_title": "Sustained Attention (SART)",
+   "begin": "Begin",
+   "progress": "Digit 100 / 100",
+   "warns": [],
+   "tableRows": 100,
+   "tableCaption": "",
+   "wall": 119.2
+  },
+  {
+   "slug": "simon",
+   "ok": true,
+   "phase": "done",
+   "why": null,
+   "errors": [],
+   "seconds": 14.5,
+   "steps": 236,
+   "metrics": [
+    "Simon effect\u2014incongruent minus congruent RT",
+    "Mean RT46 ms",
+    "Accuracy50%"
+   ],
+   "metricValues": [
+    "\u2014",
+    "46 ms",
+    "50%"
+   ],
+   "visibility": {
+    "choose": "1",
+    "brief": "1",
+    "run": "1",
+    "results": "1"
+   },
+   "screenshots": {
+    "brief": "reports/instrument-smoke/shots/simon-1-brief.png",
+    "midrun": "reports/instrument-smoke/shots/simon-2-midrun.png",
+    "results": "reports/instrument-smoke/shots/simon-3-results.png"
+   },
+   "brief_title": "Simon Task",
+   "begin": "Begin",
+   "progress": "Trial 60 / 60",
+   "warns": [],
+   "tableRows": 60,
+   "tableCaption": "",
+   "wall": 16.8
+  }
+ ]
+}

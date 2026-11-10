@@ -32,6 +32,9 @@ export default {
       return b;
     };
     const wells = [mk("Well A", 0), mk("Well B", 1)];
+    // the wells were built and then never put on the board — the block showed
+    // "pick a well" over an empty stage and only a keyboard user could answer
+    wells.forEach((w) => board.append(w));
     const outcome = T.el("div", { class: "stage-sub", id: "oc", role: "status", "aria-live": "assertive" }, "");
     outcome.style.fontSize = "22px";
     outcome.style.fontWeight = "600";

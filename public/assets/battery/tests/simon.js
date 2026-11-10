@@ -36,7 +36,8 @@ export default {
       stim.textContent = "■";
       await T.wait(200);
       const t0 = T.now();
-      const choice = await T.awaitChoice({ keys: ["f", "j"], deadline: 2000 });
+      // the on-screen buttons must be a real answer path, not decoration
+      const choice = await T.awaitChoice({ keys: ["f", "j"], buttons, deadline: 2000 });
       const rt = Math.round(T.now() - t0);
       stim.textContent = "";
       stim.style.position = ""; stim.style.left = ""; stim.style.right = "";

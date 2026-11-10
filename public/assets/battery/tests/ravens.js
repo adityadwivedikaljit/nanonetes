@@ -71,6 +71,9 @@ export default {
       ].sort(() => Math.random() - 0.5);
       optsRow.innerHTML = "";
       const answer = await new Promise((resolve) => {
+        // the promise was awaited but never handed to pick(), so every click
+        // on an option was a no-op and the block hung on board 1 forever
+        resolvePick = resolve;
         opts.forEach((o, i) => {
           const el = tile(o, "opt");
           el.addEventListener("click", () => pick(i));

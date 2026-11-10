@@ -57,14 +57,18 @@ export default {
       return d;
     };
 
-    // problems: targets are canonical arrangements; start = target after k random moves
+    // problems: targets are canonical arrangements; start = target after k random moves.
+    // Peg capacities are [3, 2, 1] left to right (the brief says so), so a
+    // target may never stack two balls on the third peg: the old targets 5 and
+    // 6 did ([[], [1], [0,2]] and [[2], [], [1,0]]), which made those boards
+    // unsolvable — the block could never score, for anyone.
     const TARGETS = [
       [[0, 1], [2], []],
       [[], [0, 1], [2]],
       [[0], [2, 1], []],
       [[1], [0], [2]],
-      [[], [1], [0, 2]],
-      [[2], [], [1, 0]],
+      [[0, 2], [1], []],
+      [[2], [0, 1], []],
       [[0, 2], [], [1]],
       [[2, 1], [0], []],
     ];

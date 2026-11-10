@@ -32,7 +32,9 @@ export default {
     let ssd = 250;
     const results = [];
 
-    /* one response window: key or deadline; stop signal flips colour at ssd */
+    /* one response window: key or deadline; stop signal flips colour at ssd.
+       The Left/Right buttons are on screen for mouse and touch users — they
+       were rendered but never wired, so clicking them did nothing. */
     const responseWindow = (onStopSignal, deadline) =>
       new Promise((resolve) => {
         const t0 = T.now();
@@ -41,6 +43,7 @@ export default {
           if (done) return;
           done = true;
           window.removeEventListener("keydown", onKey);
+          buttons.forEach((b) => b.removeEventListener("click", onClick));
           clearTimeout(stopTimer);
           clearTimeout(limit);
           resolve(key === null ? { key: null, rt: null, sawStop: stopTimerFired } : { key, rt: T.now() - t0, sawStop: stopTimerFired });
@@ -50,10 +53,12 @@ export default {
           const k = e.key.toLowerCase();
           if (k === "f" || k === "j") { e.preventDefault(); finish(k); }
         };
+        const onClick = (e) => finish(e.currentTarget.dataset.key);
         let stopTimerFired = false;
         const stopTimer = setTimeout(() => { stopTimerFired = true; onStopSignal(); }, ssd);
         const limit = setTimeout(() => finish(null), deadline);
         window.addEventListener("keydown", onKey);
+        buttons.forEach((b) => b.addEventListener("click", onClick));
       });
 
     for (let i = 0; i < N; i++) {

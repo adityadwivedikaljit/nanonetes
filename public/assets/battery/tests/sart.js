@@ -31,9 +31,15 @@ export default {
       await T.wait(900);
       stim.textContent = String(digit);
       const t0 = T.now();
-      const choice = await T.awaitChoice({ keys: [" "], deadline: STIM_MS });
-      const rt = Math.round(T.now() - t0);
+      // The digit is on screen for 250 ms, then a blank mask — and the response
+      // window runs through the mask, as in Robertson et al. (1997). A 250 ms
+      // window alone is shorter than an ordinary simple RT, so every person
+      // (and the autopilot) produced omissions instead of hits.
+      const response = T.awaitChoice({ keys: [" "], buttons, deadline: STIM_MS + ISI });
+      await T.wait(STIM_MS);
       stim.textContent = "";
+      const choice = await response;
+      const rt = Math.round(T.now() - t0);
       const pressed = choice.key === " ";
       const outcome = isTarget ? (pressed ? "commission" : "correct-rejection") : (pressed ? "hit" : "omission");
       results.push({ trial: i + 1, digit, isGoNoGo: isTarget ? 1 : 0, response: pressed ? "press" : "withheld", outcome, correct: (pressed !== isTarget) ? 1 : 0, rt: pressed ? rt : null });

@@ -175,6 +175,14 @@ const list = document.getElementById("test-index");
 const shown = document.getElementById("shown");
 const empty = document.getElementById("empty");
 const slugs = [...new Set(Object.values(HOSTED))].sort((a, b) => a.localeCompare(b));
+/* An instrument PAGE is generated for every crosswalk KEY (alias → canonical
+   slug), not for every value. Ten canonical slugs are only values, so
+   /instruments/<slug>/ was a 404 for them; link to the page the crosswalk does
+   carry. Canonical keys win where they exist. */
+const PAGE_OF = new Map();
+for (const [key, slug] of Object.entries(HOSTED)) {
+  if (!PAGE_OF.has(slug) || key === slug) PAGE_OF.set(slug, key);
+}
 
 // PHASE 1 — the list is up before a single module is imported. The crosswalk
 // and the matrix already say which instrument engages which region, with which
@@ -247,7 +255,7 @@ function render() {
     const main = document.createElement("div");
     main.className = "test-main";
     main.innerHTML =
-      `<a class="test-name" href="/instruments/${r.slug}/">${r.name}</a>` +
+      `<a class="test-name" href="/instruments/${PAGE_OF.get(r.slug) || r.slug}/">${r.name}</a>` +
       `<span class="test-measures">${r.measures}</span>` +
       `<span class="cat-chips">${roleChips(r.agg)}` +
       (r.agg ? `<span class="chip region">${r.agg.regionCount} regions \u00b7 ${r.agg.pairs} graded pairs</span>` : "") +

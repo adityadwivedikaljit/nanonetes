@@ -80,6 +80,9 @@ export const el = (tag, attrs = {}, ...children) => {
     else if (v !== null && v !== undefined) node.setAttribute(k, v);
   }
   for (const c of children.flat()) {
+    // a conditional child (m.hint ? small : null) used to land in the DOM as
+    // the literal text "null" under every metric that carried no hint
+    if (c === null || c === undefined || c === false) continue;
     node.append(c instanceof Node ? c : document.createTextNode(String(c)));
   }
   return node;
@@ -212,8 +215,20 @@ const importWithTimeout = (url, ms = 8000) =>
 
 const $ = (id) => document.getElementById(id);
 const sections = ["choose", "brief", "run", "results"];
+/* Show one section, hide the rest.
+   The brand stylesheet (nav.js) puts every <section> behind a .reveal
+   opacity:0 animation and marks it revealed with .in. Its watcher fires once
+   per page, so a section the engine shows LATER — the run stage, the results —
+   could keep opacity:0: a blank screen with a live, playable DOM behind it
+   (the block itself completed and scored; the user simply saw nothing).
+   The engine owns these four sections, so it marks the one it shows as
+   revealed itself and never depends on the brand watcher's timing. */
 function show(id) {
-  for (const s of sections) $(s).hidden = s !== id;
+  for (const s of sections) {
+    const node = $(s);
+    node.hidden = s !== id;
+    if (s === id) node.classList.add("in");
+  }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -361,7 +376,10 @@ function renderResults(id, meta, results) {
     a.click();
     a.remove();
   };
-  $("again-btn2").onclick = () => { location.hash = "#/" + id; runTest(id); };
+  // "Run again" restarts the block in place. It must NOT also change the hash:
+  // that fires the router, whose brief render raced the new run and left the
+  // user looking at the brief while the task played invisibly behind it.
+  $("again-btn2").onclick = () => { runTest(id); };
   show("results");
 }
 
