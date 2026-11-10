@@ -11,6 +11,11 @@
  */
 import type { CitizenProps, RendersCitizen } from "../catalog/types.ts";
 
+/** a CSS length: a number means px; a string is emitted verbatim (so the
+ *  inspector's px/% (and rem/em/vw) unit pickers are real, not a lie). */
+const cssLen = (v: number | string | undefined): string =>
+  v === undefined ? "0" : typeof v === "number" ? `${v}px` : v;
+
 export const SLOT_IDS = ["header", "sidebar-left", "main", "sidebar-right", "footer"] as const;
 export type SlotId = (typeof SLOT_IDS)[number];
 
@@ -20,9 +25,9 @@ export type PageLayout = "single" | "with-left-sidebar" | "with-right-sidebar" |
  * freeform size/pos (the device toggles are the editing context AND the media
  * query widths: 768 tablet, 390 mobile). */
 export interface BpOverride {
-  align?: "left" | "center" | "right";
-  width?: number; pad?: number; fontSize?: number; fontWeight?: number;
-  textColor?: string; bg?: string; opacity?: number; margin?: number;
+  align?: "left" | "center" | "right"; valign?: "top" | "center" | "bottom";
+  width?: number; pad?: number | string; fontSize?: number; fontWeight?: number;
+  textColor?: string; bg?: string; opacity?: number; margin?: number | string;
   fontFamily?: string; borderColor?: string; borderWidth?: number;
   radius?: number; shadowBlur?: number; z?: number;
   size?: { w?: number; h?: number };
@@ -37,7 +42,8 @@ export interface BpOverride {
   borderSides?: { t?: number; r?: number; b?: number; l?: number };
   borderStyle?: "solid" | "dashed" | "dotted" | "none";
   shadow?: { x?: number; y?: number; blur?: number; spread?: number; color?: string };
-  marginSides?: { t?: number; r?: number; b?: number; l?: number };
+  marginSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
+  padSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
 }
 
 export interface SectionInstance {
@@ -77,7 +83,7 @@ export interface SectionInstance {
     stretch?: true;
     /** ISSUE-43: per-side padding — replaces the uniform pad when present
      * (padding: t r b l; unset sides are 0). The box-model visual edits these. */
-    padSides?: { t?: number; r?: number; b?: number; l?: number };
+    padSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
     /** ISSUE-44: the motion — a load entrance and/or a scroll reveal. A
      * base-layer choice (not per-bp); the reveal hides NOTHING until script
      * runs (the document-king law: meaning never depends on it). */
@@ -86,8 +92,11 @@ export interface SectionInstance {
      * pos inside the slot. The slot is the containing block. */
     absolutized?: true;
     align?: "left" | "center" | "right";
+    /** vertical alignment of the section within its grid slot — the 2-D align
+     *  grid's vertical axis (emits align-self on the grid item) */
+    valign?: "top" | "center" | "bottom";
     width?: number;
-    pad?: number;
+    pad?: number | string;
     fontSize?: number;
     fontWeight?: number;
     textColor?: string;
@@ -102,7 +111,7 @@ export interface SectionInstance {
     /** the stacking order (z-index) */
     z?: number;
     /** the gap BELOW the section — the spacing between sections */
-    margin?: number;
+    margin?: number | string;
     // ---- the Wix-grade property vocabulary (studio parity): every field the
     // inspector's style widgets write has an emission voice here, or the row
     // is a lie (the writer-§88 mirror of the bp law). New fields ride the
@@ -120,7 +129,7 @@ export interface SectionInstance {
     /** a full shadow (x/y/blur/spread px + colour) — supersedes `shadowBlur` */
     shadow?: { x?: number; y?: number; blur?: number; spread?: number; color?: string };
     /** per-side margin (px) — supersedes the single bottom `margin` */
-    marginSides?: { t?: number; r?: number; b?: number; l?: number };
+    marginSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
   };
   /** ISSUE-38: the freeform size — px; carried in the marker (v3) so the
    * byte law survives the round trip: extract reads it back into the model. */
@@ -284,12 +293,13 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         if (s.grid.r !== undefined || s.grid.rspan !== undefined) stl.push(`grid-row:${s.grid.r ?? "auto"} / span ${s.grid.rspan ?? 1}`);
       }
       if (s.style?.align) stl.push(`text-align:${s.style.align}`);
+      if (s.style?.valign) stl.push(`align-self:${s.style.valign}`);
       if (s.style?.width !== undefined) stl.push(`max-width:${s.style.width}px`, "margin-inline:auto");
       else if (s.style?.stretch) stl.push("max-width:100%", "margin-inline:auto");
       if (s.style?.padSides) {
         const ps = s.style.padSides;
-        stl.push(`padding:${ps.t ?? 0}px ${ps.r ?? 0}px ${ps.b ?? 0}px ${ps.l ?? 0}px`);
-      } else if (s.style?.pad !== undefined) stl.push(`padding:${s.style.pad}px`);
+        stl.push(`padding:${cssLen(ps.t)} ${cssLen(ps.r)} ${cssLen(ps.b)} ${cssLen(ps.l)}`);
+      } else if (s.style?.pad !== undefined) stl.push(`padding:${cssLen(s.style.pad)}`);
       // ISSUE-43: the dock rides the margin-inline pair (a width must exist
       // for the margins to bite — a FULL span simply has nothing to dock)
       if (s.style?.dock === "left" && (s.style.width !== undefined || s.style.stretch)) stl.push("margin-left:0", "margin-right:auto");
@@ -322,8 +332,8 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       } else if (s.style?.shadowBlur) stl.push(`box-shadow:0 2px ${s.style.shadowBlur}px rgba(0,0,0,.16)`);
       if (s.style?.marginSides) {
         const m = s.style.marginSides;
-        stl.push(`margin:${m.t ?? 0}px ${m.r ?? 0}px ${m.b ?? 0}px ${m.l ?? 0}px`);
-      } else if (s.style?.margin !== undefined) stl.push(`margin-bottom:${s.style.margin}px`);
+        stl.push(`margin:${cssLen(m.t)} ${cssLen(m.r)} ${cssLen(m.b)} ${cssLen(m.l)}`);
+      } else if (s.style?.margin !== undefined) stl.push(`margin-bottom:${cssLen(s.style.margin)}`);
       const styleAttr = stl.length ? ` style="${stl.join(";")}"` : "";
       // ISSUE-44: the motion class rides the root tag beside the token class
       const fxCls = s.style?.fx?.entrance ? ` nn-fx-${s.style.fx.entrance}` : "";
@@ -385,8 +395,12 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         const t: string[] = [];
         if (!o) return t;
         if (o.align) t.push(`text-align:${o.align}`);
+        if (o.valign) t.push(`align-self:${o.valign}`);
         if (o.width !== undefined) t.push(`max-width:${o.width}px`, "margin-inline:auto");
-        if (o.pad !== undefined) t.push(`padding:${o.pad}px`);
+        if (o.padSides) {
+          const ps = o.padSides;
+          t.push(`padding:${cssLen(ps.t)} ${cssLen(ps.r)} ${cssLen(ps.b)} ${cssLen(ps.l)}`);
+        } else if (o.pad !== undefined) t.push(`padding:${cssLen(o.pad)}`);
         if (o.fontSize !== undefined) t.push(`font-size:${o.fontSize}px`);
         if (o.fontWeight !== undefined) t.push(`font-weight:${o.fontWeight}`);
         if (o.textColor) t.push(`color:${o.textColor}`);
@@ -413,8 +427,8 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         if (o.z !== undefined) t.push(`z-index:${o.z}`);
         if (o.marginSides) {
           const m = o.marginSides;
-          t.push(`margin:${m.t ?? 0}px ${m.r ?? 0}px ${m.b ?? 0}px ${m.l ?? 0}px`);
-        } else if (o.margin !== undefined) t.push(`margin-bottom:${o.margin}px`);
+          t.push(`margin:${cssLen(m.t)} ${cssLen(m.r)} ${cssLen(m.b)} ${cssLen(m.l)}`);
+        } else if (o.margin !== undefined) t.push(`margin-bottom:${cssLen(o.margin)}`);
         if (o.size?.w !== undefined) t.push(`width:${o.size.w}px`, "margin-inline:auto");
         if (o.size?.h !== undefined) t.push(`height:${o.size.h}px`);
         if (o.pos) t.push("position:relative", `left:${o.pos.x ?? 0}px`, `top:${o.pos.y ?? 0}px`);

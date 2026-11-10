@@ -677,3 +677,14 @@ Deno.test("PKG-025 (d): descriptions are unique per citizen — no duplicated co
     assertEquals(v, [], `citizen "${e.kind}": ${v.join("; ")}`);
   }
 });
+
+Deno.test("catalog[faq]: the accordion renders <details> and round-trips byte-exact", () => {
+  const c = citizen("faq")!;
+  const html = c.render(c.defaults(), "accordion");
+  assertMatch(html, /<h2 class="band-title">Questions<\/h2>/, "the band title anchor rides");
+  assertMatch(html, /<details class="faq-item">/, "each entry is a native details accordion");
+  assertMatch(html, /<summary>What happens in the first session\?<\/summary>/, "the question rides the summary");
+  const back = c.extract(html);
+  assertEquals(back, c.defaults(), "extract reads the questions and answers back");
+  assertEquals(c.render(back, "accordion"), html, "the byte law: re-render is exact");
+});
