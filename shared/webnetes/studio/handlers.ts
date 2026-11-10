@@ -78,15 +78,96 @@ const DOMAIN_LABELS: Record<string, string> = Object.fromEntries(
 
 const domainTitle = (domain: string): string => DOMAIN_LABELS[domain] ?? domain;
 
+// A ready-made template must read as a real site in ITS domain. The band
+// defaults are one generic practice ("Rooms that hold lives.") — shipped
+// across nine domains, so a bakery read as an interiors studio. This table
+// gives each world its own voice; templatesHandler merges it over the citizen
+// defaults, so a composed starter is authored, not boilerplate.
+const DOMAIN_COPY: Record<string, Record<string, CitizenProps>> = {
+  beauty: {
+    hero: { kicker: "BEAUTY & BRIDAL", headline: "Your day, made to feel like you.", lede: "Bridal and occasion makeup, done with a light hand.", credentials: "SINCE 2016", actions: [{ cls: "btn primary", href: "#contact", label: "Book a trial" }] },
+    proof: { heading: "The studio", stats: [{ value: "1,200+", label: "brides made up" }, { value: "9", label: "years of weddings" }] },
+    story: { heading: "How a bridal day runs", chapters: [{ heading: "The trial", lines: ["We build the look once, in daylight, on your skin.", "Nothing is final until you have worn it for an hour."] }] },
+    ledger: { heading: "What I take on", items: [{ name: "Bridal & engagement", line: "Trial, day-of makeup, and a touch-up kit for the evening." }] },
+    feed: { heading: "Recent work", quotes: [{ text: "She kept me calm from the first pin to the last.", likes: 48, when: "Mar 2026" }] },
+    contact: { heading: "Book a date", note: "Tell me your date and venue — I reply within a day.", cta: "Enquire" },
+  },
+  interiors: {
+    hero: { kicker: "INTERIORS", headline: "Rooms that hold lives.", lede: "Measured, made, handed over.", credentials: "SINCE 2012", actions: [{ cls: "btn primary", href: "#contact", label: "Begin with a plan" }] },
+    proof: { heading: "The practice", stats: [{ value: "8,145", label: "people follow the work" }, { value: "73", label: "rooms delivered" }] },
+    story: { heading: "How we work", chapters: [{ heading: "The making", lines: ["A measured survey first.", "Nothing is bought before the plan is agreed on paper."] }] },
+    ledger: { heading: "What we take on", items: [{ name: "Full homes", line: "Concept to handover, one accountable team." }] },
+    feed: { heading: "From the site", quotes: [{ text: "They handed it over exactly as drawn.", likes: 34, when: "Feb 2026" }] },
+    contact: { heading: "Start a project", note: "Tell me the rooms and your timeline — I'll reply in a day.", cta: "Get in touch" },
+  },
+  wellness: {
+    hero: { kicker: "NUTRITION & MIND", headline: "Eat well, without the noise.", lede: "Practical nutrition for real kitchens and real weeks.", credentials: "PRACTISING SINCE 2015", actions: [{ cls: "btn primary", href: "#contact", label: "Book a consultation" }] },
+    proof: { heading: "The practice", stats: [{ value: "640", label: "clients guided" }, { value: "11", label: "years in practice" }] },
+    story: { heading: "How we work together", chapters: [{ heading: "The first session", lines: ["We start from what you already eat, not from a plan.", "Small changes you can hold on a busy Tuesday."] }] },
+    ledger: { heading: "What I help with", items: [{ name: "Everyday nutrition", line: "Weight, energy, and meals that fit your kitchen." }] },
+    feed: { heading: "From the clinic", quotes: [{ text: "Six months in and I stopped thinking about food all day.", likes: 63, when: "Feb 2026" }] },
+    contact: { heading: "Book a consultation", note: "Tell me a little about your week — I'll reply in a day.", cta: "Book a session" },
+  },
+  coaching: {
+    hero: { kicker: "COACHING & MOVEMENT", headline: "Strength you can keep.", lede: "Coaching for movement that fits a real life.", credentials: "COACHING SINCE 2018", actions: [{ cls: "btn primary", href: "#contact", label: "Start coaching" }] },
+    proof: { heading: "The practice", stats: [{ value: "310", label: "athletes coached" }, { value: "24", label: "programmes built" }] },
+    story: { heading: "How coaching runs", chapters: [{ heading: "The assessment", lines: ["We film a session and find where the work actually leaks.", "The programme is written around your week, not mine."] }] },
+    ledger: { heading: "What I coach", items: [{ name: "Strength & mobility", line: "Programmes for the gym, the road, or the living room." }] },
+    feed: { heading: "From the floor", quotes: [{ text: "Putting a name to my knee pain changed everything.", likes: 37, when: "Jan 2026" }] },
+    contact: { heading: "Start coaching", note: "Send me your goal in two lines — I'll reply with a plan.", cta: "Get in touch" },
+  },
+  bakes: {
+    hero: { kicker: "BAKES & CAKES", headline: "Cakes worth the wait.", lede: "Small-batch bakes, made to order.", credentials: "BAKING SINCE 2019", actions: [{ cls: "btn primary", href: "#contact", label: "Order a cake" }] },
+    proof: { heading: "The kitchen", stats: [{ value: "1,900+", label: "cakes delivered" }, { value: "40", label: "flavours on the board" }] },
+    story: { heading: "How an order runs", chapters: [{ heading: "The taste", lines: ["We decide the flavour over a box of samples.", "Every tier is baked to the date, never before."] }] },
+    ledger: { heading: "What we bake", items: [{ name: "Celebration cakes", line: "Birthdays, weddings, and the quiet Tuesdays too." }] },
+    feed: { heading: "From the kitchen", quotes: [{ text: "The pistachio-rose is still the one people text about.", likes: 112, when: "Apr 2026" }] },
+    contact: { heading: "Order a cake", note: "Tell me the date and the occasion — I'll reply same day.", cta: "Place an order" },
+  },
+  estates: {
+    hero: { kicker: "REAL ESTATE", headline: "Homes, found with care.", lede: "Buying and selling, handled end to end.", credentials: "SINCE 2014", actions: [{ cls: "btn primary", href: "#contact", label: "Talk about a home" }] },
+    proof: { heading: "The brokerage", stats: [{ value: "480", label: "homes closed" }, { value: "9", label: "years in the market" }] },
+    story: { heading: "How a sale runs", chapters: [{ heading: "The valuation", lines: ["We price from the last ten sales, not the last asking.", "You hear the honest number before the listing goes up."] }] },
+    ledger: { heading: "What I handle", items: [{ name: "Residential sales", line: "Listing, viewings, negotiation, and closing." }] },
+    feed: { heading: "From the market", quotes: [{ text: "She told me the real price on day one. It sold in a fortnight.", likes: 29, when: "Mar 2026" }] },
+    contact: { heading: "Talk about a home", note: "Tell me the area and your timeline — I'll reply soon.", cta: "Get in touch" },
+  },
+  atelier: {
+    hero: { kicker: "FASHION & ATELIER", headline: "Cut to fit only you.", lede: "Made-to-measure, from first sketch to final fitting.", credentials: "ATELIER SINCE 2012", actions: [{ cls: "btn primary", href: "#contact", label: "Start a commission" }] },
+    proof: { heading: "The atelier", stats: [{ value: "76", label: "pieces a year" }, { value: "1", label: "maker, one bench" }] },
+    story: { heading: "How a commission runs", chapters: [{ heading: "The measurement", lines: ["Thirty-two measures, taken by hand.", "The cloth is cut only once you are happy with the toile."] }] },
+    ledger: { heading: "What we make", items: [{ name: "Bespoke tailoring", line: "Suits, gowns, and coats built to your frame." }] },
+    feed: { heading: "From the bench", quotes: [{ text: "It fits like nothing I have ever owned.", likes: 88, when: "Feb 2026" }] },
+    contact: { heading: "Commission a piece", note: "Tell me the occasion and the timeline — I'll write back.", cta: "Start a commission" },
+  },
+  education: {
+    hero: { kicker: "TUTORS & LEARNING", headline: "Learning that finally clicks.", lede: "One-to-one tuition, built around how you think.", credentials: "TEACHING SINCE 2017", actions: [{ cls: "btn primary", href: "#contact", label: "Arrange a trial" }] },
+    proof: { heading: "The lessons", stats: [{ value: "520", label: "students taught" }, { value: "1,400", label: "hours on the board" }] },
+    story: { heading: "How tuition runs", chapters: [{ heading: "The first lesson", lines: ["We find the gap before we fill it.", "Every session ends with work you can do alone."] }] },
+    ledger: { heading: "What I teach", items: [{ name: "Exam preparation", line: "Sciences, maths, and the confidence to sit the paper." }] },
+    feed: { heading: "From the desk", quotes: [{ text: "My daughter stopped dreading maths in a month.", likes: 41, when: "May 2026" }] },
+    contact: { heading: "Book a lesson", note: "Tell me the subject and the goal — I'll reply today.", cta: "Arrange a trial" },
+  },
+  pets: {
+    hero: { kicker: "PETS & CARE", headline: "Care for the ones who wait.", lede: "Grooming, walking, and boarding you can trust.", credentials: "CARING SINCE 2018", actions: [{ cls: "btn primary", href: "#contact", label: "Check availability" }] },
+    proof: { heading: "The care", stats: [{ value: "2,100", label: "visits made" }, { value: "0", label: "bad reports, ever" }] },
+    story: { heading: "How a stay runs", chapters: [{ heading: "The meet", lines: ["Your dog meets us before the first booking.", "Daily photos, every walk, so you never wonder."] }] },
+    ledger: { heading: "What we do", items: [{ name: "Dog walking", line: "Neighbourhood walks, one family at a time." }] },
+    feed: { heading: "From the walk", quotes: [{ text: "He runs to the door for them every morning.", likes: 57, when: "Apr 2026" }] },
+    contact: { heading: "Check availability", note: "Tell me your pet and your dates — I'll reply soon.", cta: "Ask a question" },
+  },
+};
+
 /** nine canonical models — the ready-made path of the fork */
 export function templatesHandler(): Array<{ name: string; domain: string; model: PageModel }> {
   const out: Array<{ name: string; domain: string; model: PageModel }> = [];
   for (const domain of Object.keys(DOMAIN_LABELS)) {
     const label = domainTitle(domain);
+    const copy = DOMAIN_COPY[domain] ?? {};
     const sections = (kinds: string[]): SectionList =>
       kinds.map((k) => {
         const c = CATALOG.get(k)!;
-        return { kind: k, variant: c.variants[0] ?? "", props: c.defaults() };
+        return { kind: k, variant: c.variants[0] ?? "", props: { ...c.defaults(), ...(copy[k] ?? {}) } };
       });
     out.push({
       name: `${label} — ready made`,
