@@ -123,4 +123,7 @@ Resolve.
 | Top bar · comments-bell | `.comments-bell` .ibtn with a blue count badge (`#bell-badge`); the OPEN-thread count, kept in step by comments.js; opens the Comments tab | index.html, studio.css, js/comments.js | MATCH |
 | Top bar · Preview | `button.preview` (outlined, eye glyph) beside the blue Publish; `Studio.preview()` opens the live URL or `?preview=1` | index.html, studio.css, js/comments.js | MATCH |
 | Add panel · categories | each category button carries its own glyph (`--ci` mask, library.js) that tints quiet→blue; icon+label grammar | js/library.js, studio.css | MATCH |
+| Comments · thread head | avatar + author + relative timestamp + Resolve toggle + delete, per thread | js/comments.js, studio.css | MATCH |
+| Comments · replies | nested reply list under each comment + an inline reply box (Enter or Reply) | js/comments.js, studio.css | MATCH |
+| Comments · filter | Open / Resolved / All segmented filter with live counts; resolved rows dim + strike | js/comments.js, studio.css | MATCH |
 | (next packages appended below) | | | |
