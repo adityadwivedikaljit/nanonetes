@@ -57,7 +57,11 @@
     ".nn-rs-handle{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--accent,currentColor);border-radius:50%;z-index:9999}" +
     ".nn-rs-handle.n,.nn-rs-handle.s{cursor:ns-resize}.nn-rs-handle.e,.nn-rs-handle.w{cursor:ew-resize}" +
     ".nn-focus{outline:2px solid var(--accent,currentColor)!important;outline-offset:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent,currentColor) 14%,transparent)!important}" +
-    ".nn-focus-flash{animation:nn-flash 1.4s ease-out 1}@keyframes nn-flash{0%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent,currentColor) 26%,transparent)}100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent,currentColor) 12%,transparent)}}";
+    ".nn-focus-flash{animation:nn-flash 1.4s ease-out 1}@keyframes nn-flash{0%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent,currentColor) 26%,transparent)}100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent,currentColor) 12%,transparent)}}"
+    // B-8: the canvas context menu (Wix's element right-click).
+    + ".nn-ctx{position:fixed;z-index:2147483000;background:#fff;color:#1f2430;border:1px solid rgba(16,24,40,.12);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;min-width:160px}"
+    + ".nn-ctx button{display:block;width:100%;text-align:left;padding:7px 10px;border:0;background:none;border-radius:6px;font:13px system-ui,sans-serif;cursor:pointer;color:inherit}"
+    + ".nn-ctx button:hover{background:rgba(17,109,255,.1)}";
 
   // PKG-036/PKG-040: the canvas wiring injected beside the selection script —
   // the hover pair (class on the closest [data-component], cleared on leaving
@@ -169,6 +173,8 @@
     'if(Math.abs(d.dx)>=gap/2){parent.postMessage({nnGrid:{slot:d.slotName,index:d.index,c:col,span:span}},"*")}' +
     'else if(d.dx||d.dy){parent.postMessage({nnMove:{slot:d.slotName,index:d.index,dx:Math.round(d.dx)||0,dy:Math.round(d.dy)||0}},"*")}});' +
     'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});\nwindow.addEventListener("message",function(e){var d=e.data||{};if(d.nnFocusApply){var sl=document.querySelector("[data-slot="+d.nnFocusApply.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnFocusApply.index];if(!el)return;el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("nn-focus","nn-focus-flash");void el.offsetWidth;el.classList.add("nn-focus","nn-focus-flash");setTimeout(function(){el.classList.remove("nn-focus-flash")},1500)}});' +
+    'document.addEventListener("contextmenu",function(e){var c=comp(e.target);if(!c)return;e.preventDefault();var sl=c.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var idx=all.indexOf(c);var sn=(sl.getAttribute&&sl.getAttribute("data-slot"))||"main";var old=document.getElementById("nn-ctx");if(old)old.remove();var mm=document.createElement("div");mm.id="nn-ctx";mm.className="nn-ctx";function mk(lab,msg){var bt=document.createElement("button");bt.textContent=lab;bt.addEventListener("mouseup",function(ev){ev.stopPropagation()});bt.addEventListener("click",function(ev){ev.stopPropagation();mm.remove();parent.postMessage(msg,"*")});mm.appendChild(bt)}var knd=c.getAttribute("data-component");mk("Duplicate",{nnToolbar:{verb:"duplicate",kind:knd,slot:sn,index:idx}});mk("Flow \\u21c4 Absolute",{nnToolbar:{verb:"absolute",kind:knd,slot:sn,index:idx}});mk("Save as asset",{nnToolbar:{verb:"saveAsset",kind:knd,slot:sn,index:idx}});mk("Delete",{nnToolbar:{verb:"delete",kind:knd,slot:sn,index:idx}});document.body.appendChild(mm);mm.style.left=Math.min(e.clientX+2,window.innerWidth-mm.offsetWidth-8)+"px";mm.style.top=Math.min(e.clientY+2,window.innerHeight-mm.offsetHeight-8)+"px"});' +
+    'document.addEventListener("mousedown",function(e){var m=document.getElementById("nn-ctx");if(m&&!m.contains(e.target))m.remove()});\n' +
     "})();";
 
   // ISSUE-27: the change signature — a stable digest of the model + drafts.
