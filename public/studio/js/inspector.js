@@ -84,15 +84,23 @@
 
     const section = (title, props) => {
       if (!props.length) return;
-      box.append(S.el("div", { class: "insp-sec" }, title));
+      // Package 4: the Wix section grammar — a real disclosure header (caret
+      // + collapsible body), not a static label. Open by default; the summary
+      // carries the same .insp-sec dressing every other panel heading uses.
+      const block = S.el("details", { class: "insp-sec-block" });
+      block.open = true;
+      block.append(S.el("summary", { class: "insp-sec" }, title));
+      const body = S.el("div", { class: "insp-sec-body" });
       for (const p of props) {
         const row = S.el("div", { class: "prop tier-" + p.tier });
         row.append(propLabel(p));
         attachReset(row, p, live, c);
         row.append(propInput(p, live, row, c, curVariant));
         markRequired(row, p, live);
-        box.append(row);
+        body.append(row);
       }
+      block.append(body);
+      box.append(block);
     };
     section("Content", content);
     section("Appearance", appearance);

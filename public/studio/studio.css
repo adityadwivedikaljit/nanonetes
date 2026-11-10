@@ -842,3 +842,22 @@ header.top button.preview svg { width: 15px; height: 15px; display: block; }
 .comment-reply-in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .comment-reply-btn { flex: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; color: var(--soft); background: var(--panel); }
 .comment-reply-btn:hover { color: var(--ink); border-color: var(--accent); }
+
+/* ═══ PACKAGE 4 — the inspector section header, Wix disclosure grammar ═══
+   Content / Appearance are now real <details> disclosures: the summary keeps
+   the .insp-sec dressing and gains a caret; the body is the same .prop rows.
+   Every other .insp-sec (page editor, comments, media) is an unchanged div. */
+.insp-sec-block { margin: 0; }
+details.insp-sec-block > summary.insp-sec {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; user-select: none;
+}
+details.insp-sec-block > summary.insp-sec::-webkit-details-marker { display: none; }
+details.insp-sec-block > summary.insp-sec::before {
+  content: ""; width: 0; height: 0; flex: none;
+  border-inline-start: 5px solid currentColor;
+  border-block: 4px solid transparent;
+  opacity: .65; transition: transform .15s; transform: rotate(90deg);
+}
+details.insp-sec-block:not([open]) > summary.insp-sec::before { transform: rotate(0); }
+details.insp-sec-block > summary.insp-sec:hover { color: var(--ink); }
