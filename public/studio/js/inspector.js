@@ -235,6 +235,25 @@
     }
     spanRow.append(spanSeg);
     body.append(spanRow);
+    // B-2/B-3 completion: the grid COLUMNS control — the section's span of the
+    // slot's 12 tracks (the same model the canvas drag writes, so the panel
+    // and the canvas agree). FULL clears the field back to the default.
+    const effGrid = onBp ? (sec.bp[bpName]?.grid ?? sec.grid) : sec.grid;
+    const colsRow = S.el("div", { class: "style-row", "data-style": "grid-cols" });
+    colsRow.append(S.el("span", { class: "style-label" }, "COLUMNS"));
+    const colsSeg = S.el("div", { class: "style-seg" });
+    for (const [lab, span] of [["FULL", 12], ["HALF", 6], ["THIRD", 4], ["QUARTER", 3]]) {
+      const b2 = S.el("button", { type: "button", "aria-pressed": String((effGrid?.span ?? 12) === span) }, lab);
+      b2.addEventListener("click", () => {
+        if (span === 12) { if (onBp) delete sec.bp[bpName].grid; else delete sec.grid; }
+        else { const h = onBp ? (sec.bp[bpName].grid ??= {}) : (sec.grid ??= {}); h.c = h.c ?? 1; h.span = span; }
+        S.record("grid: columns " + lab.toLowerCase() + (bpTag ? " @" + bpName : "") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+      });
+      colsSeg.append(b2);
+    }
+    colsRow.append(colsSeg);
+    body.append(colsRow);
     // ISSUE-43: the horizontal dock — where the element sits in its slot.
     // It bites when a width exists (BOXED/STRETCH); the hint says so.
     const dockRow = S.el("div", { class: "style-row", "data-style": "dock", title: "Where the element sits in its slot — bites when the span is BOXED or STRETCH" });
