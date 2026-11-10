@@ -288,7 +288,13 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // ISSUE-46: the bound list props render the collection's records —
       // edit a record, every bound section moves. Undefined values stringify
       // (the citizens esc() their text; a missing field is an empty one).
-      let effectiveProps = s.props;
+      // B-fix: a freshly-placed section carries NO props yet — render must
+      // still see the citizen's defaults, or a props-less section crashes the
+      // citizen (basics/text read d.tag off undefined). compose is the
+      // defaults-then-overrides ground; extract reads the rendered values back.
+      const __c = c as unknown as { defaults?: unknown };
+      const __defs = typeof __c.defaults === "function" ? (__c.defaults as () => Record<string, unknown>)() : ((__c.defaults as Record<string, unknown> | undefined) ?? {});
+      let effectiveProps = { ...__defs, ...(s.props ?? {}) };
       if (s.bind && collections) {
         const resolved: Record<string, unknown> = { ...s.props };
         for (const [prop, collName] of Object.entries(s.bind)) {

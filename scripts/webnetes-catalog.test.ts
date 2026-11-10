@@ -93,7 +93,7 @@ Deno.test("catalog × ground laws: every citizen's render passes offline + singl
 });
 
 Deno.test("catalog: CATALOG exposes list and lookup without duplication", () => {
-  assertEquals(CATALOG.size, 9);
+  assertEquals(CATALOG.size, citizenKinds().length);
 });
 
 // ---------- the theme law: every citizen under all nine palettes ----------
@@ -133,7 +133,7 @@ for (const domain of DOMAINS) {
       assertEquals(report.violations, [], `${domain}×${k}: ${report.violations.map((v) => v.message).join("; ")}`);
       renders++;
     }
-    assertEquals(renders, 9);
+    assertEquals(renders, citizenKinds().length);
   });
 }
 
@@ -537,7 +537,12 @@ Deno.test("PKG-025 (b): the list-shape law — a list spec's item shape matches 
     if (!listSpecs.length) continue;
     const real = citizen(e.kind).extract(citizen(e.kind).render(citizen(e.kind).defaults(), citizen(e.kind).variants[0])) as Record<string, unknown>;
     for (const s of listSpecs) {
-      const v = listShapeViolations(s, real[s.name]);
+      // an OMITTED list prop is unset, not malformed — the sparse extract
+      // convention drops an empty list (repeater.stats when unbound). The
+      // shape law bites a PRESENT value (the red specimens above prove it).
+      const realVal = real[s.name];
+      if (realVal === undefined || realVal === null) continue;
+      const v = listShapeViolations(s, realVal);
       assertEquals(v, [], `${e.kind}.${s.name}: ${v.join("; ")}`);
     }
   }

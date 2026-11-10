@@ -36,6 +36,11 @@ const inputSpecs: PropSpec[] = [
 // rots. The anchors below survive any attribute order.
 const uiSlice = (html: string, kind: string): string => {
   const anchor = html.indexOf('class="nn-' + kind + '"');
+  // LSP drift law: a missing anchor means foreign markup — return "" so the
+  // caller's `if (!block) throw` fires. (Without this, indexOf("<div", -1)
+  // starts at 0 and the slice became the WHOLE document — the guard never
+  // fired and 14 ui-* citizens extracted foreign markup silently.)
+  if (anchor === -1) return "";
   const open = html.indexOf("<div", anchor);
   // the depth walk: the wrapper's own closing </div> — the help div nests
   // inside, and the first close is its, not the wrapper's
@@ -112,9 +117,9 @@ const dropdown: CitizenDef = {
 // ---------- Slider ----------
 const sliderSpecs: PropSpec[] = [
   ...labelField("slider"),
-  { name: "min", tier: "recommended", type: "number", label: "Min", range: [0, 1000] },
-  { name: "max", tier: "recommended", type: "number", label: "Max", range: [1, 1000] },
-  { name: "value", tier: "recommended", type: "number", label: "Start at", range: [0, 1000] },
+  { name: "min", tier: "recommended", type: "number", label: "Min", range: [0, 1000], description: "The lowest value the slider reaches." },
+  { name: "max", tier: "recommended", type: "number", label: "Max", range: [1, 1000], description: "The highest value the slider reaches." },
+  { name: "value", tier: "recommended", type: "number", label: "Start at", range: [0, 1000], description: "The value the handle starts at." },
 ];
 
 const slider: CitizenDef = {
@@ -222,6 +227,7 @@ const rating: CitizenDef = {
       + `\n  <div class="nn-ui-rating">\n    <label class="ui-label">${esc(d.label)}</label>\n    <div class="ui-stars">${stars}</div>\n  </div>\n${foot("ui-rating")}`;
   },
   extract: (html) => {
+    if (html.indexOf('class="nn-ui-rating"') === -1) throw new WebnetesError(`citizen "ui-rating" extract: the class="nn-ui-rating" anchor is missing — this markup is not this citizen's render`);
     const labelStart = html.indexOf("<label", html.indexOf('class="nn-ui-rating"'));
     const label = unesc((html.slice(labelStart, html.indexOf("</label>", labelStart)).match(/>([\s\S]*)$/) ?? ["", ""])[1] ?? "");
     const starsStart = html.indexOf('class="ui-stars"', labelStart);
@@ -268,8 +274,8 @@ const textArea: CitizenDef = {
 // ---------- Number Input ----------
 const numberSpecs: PropSpec[] = [
   ...labelField("number input"),
-  { name: "min", tier: "recommended", type: "number", label: "Min", range: [-10000, 10000] },
-  { name: "max", tier: "recommended", type: "number", label: "Max", range: [-10000, 10000] },
+  { name: "min", tier: "recommended", type: "number", label: "Min", range: [-10000, 10000], description: "The lowest value accepted." },
+  { name: "max", tier: "recommended", type: "number", label: "Max", range: [-10000, 10000], description: "The highest value accepted." },
   { name: "step", tier: "advanced", type: "number", label: "Step", range: [1, 1000], description: "How much one arrow-click moves." },
 ];
 
