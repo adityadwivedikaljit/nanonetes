@@ -807,3 +807,38 @@ header.top button.preview svg { width: 15px; height: 15px; display: block; }
   mask: var(--ci, none) center / contain no-repeat;
 }
 .cat-tabs button[aria-pressed="true"]::before { background-color: var(--accent); }
+
+/* ═══ PACKAGE 3 — the Comments panel, Wix thread grammar (2026-11-10) ═══
+   The feedback is a set of THREADS: each with an avatar, author, relative
+   time, a Resolve toggle and replies. The filter (Open / Resolved / All) sits
+   over the list. The chrome dressing below; the row body reuses the existing
+   .comment-row and .comment-text. */
+.comment-filter { display: flex; gap: 4px; margin-bottom: 10px; }
+.cf-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 11px; color: var(--soft); background: var(--panel); }
+.cf-chip:hover { color: var(--ink); border-color: var(--line-2); }
+.cf-chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cf-n { font-variant-numeric: tabular-nums; font-size: 10px; color: var(--faint); }
+.cf-chip[aria-pressed="true"] .cf-n { color: var(--accent); }
+.comment-row { padding: 9px 10px; }
+.comment-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.comment-av { width: 24px; height: 24px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 650; color: #fff; background: var(--accent); }
+.comment-av.client { background: #7a5cff; }
+.comment-av.small { width: 20px; height: 20px; font-size: 9.5px; }
+.comment-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.comment-author { font-size: 12px; font-weight: 600; color: var(--ink); }
+.comment-time { font-size: 10px; color: var(--faint); }
+.comment-resolve, .comment-del { all: unset; cursor: pointer; width: 22px; height: 22px; border-radius: 6px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--faint); font-size: 13px; }
+.comment-resolve:hover { color: var(--green); background: rgba(43,164,94,.1); }
+.comment-resolve[aria-pressed="true"] { color: var(--green); }
+.comment-del:hover { color: var(--red); background: rgba(224,62,82,.08); }
+.comment-row.is-resolved { opacity: .6; }
+.comment-row.is-resolved .comment-text { text-decoration: line-through; text-decoration-color: var(--line-2); }
+.comment-replies { margin: 8px 0 2px 32px; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid var(--line); padding-left: 10px; }
+.comment-reply { display: flex; gap: 7px; }
+.comment-reply-body { display: flex; flex-direction: column; min-width: 0; }
+.comment-reply-body .comment-text { margin-top: 2px; font-size: 12px; }
+.comment-reply-add { display: flex; gap: 6px; margin: 8px 0 0 32px; }
+.comment-reply-in { flex: 1; min-width: 0; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; font-size: 12px; }
+.comment-reply-in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.comment-reply-btn { flex: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; color: var(--soft); background: var(--panel); }
+.comment-reply-btn:hover { color: var(--ink); border-color: var(--accent); }

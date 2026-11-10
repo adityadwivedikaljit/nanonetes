@@ -20,22 +20,62 @@
     S.$("#btn-grid")?.setAttribute("aria-pressed", String(on));
     applyGrid();
   };
+  // B-1 (the canvas owns its geometry): the overlay used to be a fixed
+  // 12-column weave over the raw VIEWPORT — decorative, blind to the page's
+  // real content measure (the agent's "the 12-column overlay is a lie"). It
+  // now anchors to the page's ACTUAL content container, so its twelve
+  // columns sit exactly where a twelve-track grid over the content would.
   const applyGrid = () => {
     const doc = frame()?.contentDocument;
     if (!doc || !doc.body) return;
-    let o = doc.querySelector(".nn-grid-overlay");
-    if (gridOn && !o) {
+    const o = doc.querySelector(".nn-grid-overlay");
+    if (!gridOn) {
+      o?.remove();
+      doc.querySelector("style[data-nn-grid]")?.remove();
+      return;
+    }
+    if (!o) {
       const st = doc.createElement("style");
       st.setAttribute("data-nn-grid", "");
-      st.textContent = ".nn-grid-overlay{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:repeating-linear-gradient(90deg,rgba(17,109,255,.08) 0 calc(100%/12 - 1px),transparent calc(100%/12 - 1px) calc(100%/12))}";
+      st.textContent = ".nn-grid-overlay{pointer-events:none;z-index:2147483000}"
+        + ".nn-grid-overlay::before{content:'';position:absolute;inset:0;"
+        + "background:repeating-linear-gradient(90deg,rgba(17,109,255,.09) 0 calc(100%/12 - 1px),transparent calc(100%/12 - 1px) calc(100%/12));"
+        + "box-shadow:inset 1px 0 0 rgba(17,109,255,.22),inset -1px 0 0 rgba(17,109,255,.22)}";
       doc.head.appendChild(st);
-      o = doc.createElement("div");
-      o.className = "nn-grid-overlay";
-      doc.body.appendChild(o);
-    } else if (!gridOn && o) {
-      o.remove();
-      doc.querySelector('style[data-nn-grid]')?.remove();
+      const el = doc.createElement("div");
+      el.className = "nn-grid-overlay";
+      doc.body.appendChild(el);
     }
+    const ov = doc.querySelector(".nn-grid-overlay");
+    // the real content box: .nn-page (max-width 1160, centered, padded)
+    const page = doc.querySelector(".nn-page") || doc.querySelector(".nn-shell") || doc.body;
+    const r = page.getBoundingClientRect();
+    const cs = doc.defaultView.getComputedStyle(page);
+    const padL = parseFloat(cs.paddingLeft) || 0;
+    const padR = parseFloat(cs.paddingRight) || 0;
+    const de = doc.documentElement;
+    const left = r.x + de.scrollLeft + padL;
+    const width = Math.max(0, r.width - padL - padR);
+    // the overlay is position:ABSOLUTE in the doc — it scrolls with the page,
+    // so its columns run the page's whole length with no per-scroll resync.
+    ov.style.cssText = `position:absolute;left:${left}px;top:0;width:${width}px;height:${de.scrollHeight}px;pointer-events:none;z-index:2147483000;`;
+  };
+  // B-1: the measured content tracks — 12 real column edges (document x px)
+  // over the page's content box. The snap engine (the drag) and the ruler
+  // both read THIS, so the grid they show is the grid that exists.
+  S.nnContentTracks = () => {
+    const doc = frame()?.contentDocument;
+    if (!doc || !doc.body) return null;
+    const page = doc.querySelector(".nn-page") || doc.querySelector(".nn-shell") || doc.body;
+    const r = page.getBoundingClientRect();
+    const cs = doc.defaultView.getComputedStyle(page);
+    const padL = parseFloat(cs.paddingLeft) || 0;
+    const padR = parseFloat(cs.paddingRight) || 0;
+    const left = r.x + padL;
+    const width = Math.max(0, r.width - padL - padR);
+    const edges = [];
+    for (let i = 0; i <= 12; i++) edges.push(left + (width * i) / 12);
+    return { left, width, gap: width / 12, edges };
   };
 
   // ---- the rulers: two canvases in the frame's gutters ----
@@ -255,5 +295,5 @@
   frame()?.addEventListener("load", wake);
   const _ri = S.renderInspector;
   S.renderInspector = (...a) => { const r = _ri?.(...a); wake(); return r; };
-  new ResizeObserver(() => draw()).observe(frameBox() ?? document.body);
+  new ResizeObserver(() => { applyGrid(); draw(); }).observe(frameBox() ?? document.body);
 })();
