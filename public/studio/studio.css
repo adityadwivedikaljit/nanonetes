@@ -861,3 +861,32 @@ details.insp-sec-block > summary.insp-sec::before {
 }
 details.insp-sec-block:not([open]) > summary.insp-sec::before { transform: rotate(0); }
 details.insp-sec-block > summary.insp-sec:hover { color: var(--ink); }
+
+/* ═══ STEER A — the presence facepile + logo, to Wix spec (2026-11-10) ═══
+   Aditya's review: the cluster read as bare overlapping letters and the
+   logo mark vanished. The Wix facepile: three SOLID 24px circles in distinct
+   brand colours, WHITE 11px initials, −8px overlap, a 2px panel-coloured ring
+   on each, hover lifts z-index + raises. The logo mark is forced to a solid
+   white stroke so it can never disappear against the blue tile. */
+header.top .presence { display: flex; align-items: center; gap: 0; flex: none; }
+header.top .presence-av {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; flex: none; box-sizing: border-box;
+  border-radius: 50%; overflow: hidden;
+  font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0;
+  color: #fff; text-transform: uppercase;
+  background: var(--accent);
+  border: 2px solid var(--panel);
+  box-shadow: 0 1px 2px rgba(16,24,40,.18);
+  margin-left: -8px; z-index: 1; cursor: default; position: relative;
+  transition: transform .12s ease, z-index .12s ease, box-shadow .12s ease;
+}
+header.top .presence-av:first-child { margin-left: 0; }
+header.top .presence-av:nth-child(1) { background: #116dff; }
+header.top .presence-av:nth-child(2) { background: #7a5cff; }
+header.top .presence-av:nth-child(3) { background: #2ba45e; }
+header.top .presence-av:hover { z-index: 5; transform: translateY(-1px); box-shadow: 0 3px 7px rgba(16,24,40,.28); }
+/* the logo: a solid blue tile with a FORCED white mark (presentation attr
+   stroke="currentColor" is overridden by this rule), never invisible */
+header.top .logo { flex: none; }
+header.top .logo svg { width: 16px; height: 16px; display: block; stroke: #fff; }
