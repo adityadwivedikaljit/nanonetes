@@ -46,6 +46,56 @@
   // refresh lands when the Comments tab opens (and re-sets the badge)
   try { S.updateCommentsBell(readLocal().filter((c) => !c.resolved).length); } catch { /* private mode */ }
 
+  // Steer C: the ⋯ overflow menu's real actions + the shortcuts sheet. Every
+  // item is wired to behaviour that exists (deselect → the Page panel; the
+  // status-bar journal toggle; the clipboard; the deselect). No dead links.
+  S.openShortcuts = () => {
+    document.querySelector(".shortcuts")?.remove();
+    const rows = [
+      ["Undo", ["\u2318", "Z"]], ["Redo", ["\u21e7", "\u2318", "Z"]],
+      ["Save & publish", ["\u2318", "S"]], ["Duplicate element", ["\u2318", "D"]],
+      ["Command palette", ["\u2318", "K"]], ["Deselect", ["Esc"]],
+      ["Move element up / down", ["\u2191", "\u2193"]], ["Delete element", ["\u232b"]],
+    ];
+    const ov = S.el("div", { class: "shortcuts", role: "dialog", "aria-label": "Keyboard shortcuts" });
+    const sheet = S.el("div", { class: "sc-sheet" });
+    const head = S.el("div", { class: "sc-head" });
+    head.append(S.el("span", { class: "sc-title" }, "Keyboard shortcuts"));
+    const close = S.el("button", { class: "sc-close", type: "button", title: "Close", "aria-label": "Close" }, "\u2715");
+    head.append(close);
+    sheet.append(head);
+    const list = S.el("div", { class: "sc-list" });
+    for (const [label, keys] of rows) {
+      const r = S.el("div", { class: "sc-row" });
+      r.append(S.el("span", { class: "sc-label" }, label));
+      const k = S.el("span", { class: "sc-keys" });
+      for (const key of keys) k.append(S.el("kbd", {}, key));
+      r.append(k);
+      list.append(r);
+    }
+    sheet.append(list);
+    ov.append(sheet);
+    const dismiss = () => { ov.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") dismiss(); };
+    close.addEventListener("click", dismiss);
+    ov.addEventListener("click", (e) => { if (e.target === ov) dismiss(); });
+    document.addEventListener("keydown", onKey);
+    document.body.append(ov);
+  };
+
+  (function wireTopMore() {
+    const shut = () => document.querySelector("#top-more")?.removeAttribute("open");
+    const on = (id, fn) => S.$(id)?.addEventListener("click", (e) => { e.preventDefault(); shut(); fn(); });
+    on("#tm-pages", () => S.deselect?.());                       // → the Page panel
+    on("#tm-history", () => S.$("#journal-btn")?.click());       // the status-bar journal
+    on("#tm-shortcuts", () => S.openShortcuts());
+    on("#tm-copy", async () => {
+      const live = S.$("#ds-url")?.getAttribute("href") || location.href;
+      try { await navigator.clipboard.writeText(live); S.flash?.("link copied"); }
+      catch { S.flash?.("copy blocked — the URL is in the bar"); }
+    });
+  })();
+
   S.renderComments = async (hostArg) => {
     const host = hostArg ?? S.$("#comments-host");
     if (!host) return;

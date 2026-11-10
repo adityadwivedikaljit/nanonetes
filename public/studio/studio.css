@@ -908,3 +908,24 @@ header.top .logo svg { width: 16px; height: 16px; display: block; stroke: #fff; 
 .page-advanced .custom-ta { min-height: 120px; font: 12px/1.5 ui-monospace, "SFMono-Regular", Menlo, monospace; }
 .page-advanced .custom-label { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
 .page-advanced .code-note { font-size: 11px; line-height: 1.55; color: var(--faint); }
+
+/* ═══ STEER C — the ⋯ overflow menu grammar + the shortcuts sheet ═══
+   The overflow folds into Wix menu groups: a section label, hairline
+   separators, full-width action rows. Every row is wired (comments.js). */
+.top-more-panel .tm-head { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 4px; }
+.top-more-panel .tm-sep { height: 1px; background: var(--line); margin: 3px 0; }
+.top-more-panel .tm-item { all: unset; display: block; width: 100%; box-sizing: border-box; cursor: pointer; padding: 8px 9px; border-radius: 7px; font-size: 12.5px; color: var(--ink); }
+.top-more-panel .tm-item:hover { background: var(--accent-soft); color: var(--accent); }
+.top-more-panel a.tm-item { color: var(--accent); }
+.shortcuts { position: fixed; inset: 0; z-index: 9600; background: rgba(12,14,16,.45); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.shortcuts .sc-sheet { width: min(420px, 92vw); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-3); padding: 16px 18px; }
+.shortcuts .sc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.shortcuts .sc-title { font-size: 14px; font-weight: 650; color: var(--ink); }
+.shortcuts .sc-close { all: unset; cursor: pointer; color: var(--faint); font-size: 14px; padding: 2px 6px; border-radius: 6px; }
+.shortcuts .sc-close:hover { color: var(--ink); background: var(--panel-2); }
+.shortcuts .sc-list { display: flex; flex-direction: column; }
+.shortcuts .sc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.shortcuts .sc-row:first-child { border-top: 0; }
+.shortcuts .sc-label { font-size: 12.5px; color: var(--ink); }
+.shortcuts .sc-keys { display: inline-flex; gap: 4px; }
+.shortcuts kbd { font: 11px/1 ui-monospace, monospace; color: var(--soft); background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; min-width: 12px; text-align: center; }
