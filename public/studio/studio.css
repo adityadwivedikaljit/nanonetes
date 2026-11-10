@@ -689,3 +689,64 @@ nav.rail button[aria-pressed="true"] { background: var(--accent-soft); color: va
 .style-sub-head { font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--soft, #8a8a8a); margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
 .design-group .style-row:first-of-type { margin-top: 0; }
 .style-sub-head + .style-row { margin-top: 0; }
+
+
+/* ═══ THE CHROME PASS v2 — the Product-Design-Lead composition (2026-11-10) ═══
+   The top bar recomposed to the Wix grammar: ONE row, three zones —
+   [ logo · page ⌄ · Autosaved · site ]   [ device toggles ]   [ undo redo ⋯ · Publish ].
+   The noisy site settings (palette · slug · status · reset) fold into the "⋯"
+   overflow; the eye lands on the one blue primary. Later rules win the cascade. */
+header.top {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 14px; height: 48px; padding: 0 12px;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(16,24,40,.04);
+}
+.top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.top .logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 7px; flex: none;
+  background: var(--accent); color: #fff;
+}
+.top .logo svg { width: 15px; height: 15px; display: block; }
+.top .model { color: var(--faint); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.autosaved { font-size: 12px; color: var(--faint); white-space: nowrap; margin: 0; }
+.top-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+.top .device { display: flex; gap: 2px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 3px; justify-self: center; }
+.top .device button { display: inline-flex; align-items: center; justify-content: center; padding: 5px 13px; border-radius: 6px; color: var(--faint); }
+.top .device button svg { width: 15px; height: 15px; display: block; }
+.top .device button:hover { color: var(--ink); }
+.top .device button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(16,24,40,.12); }
+.top .ibtn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: var(--soft); border: 1px solid transparent; }
+.top .ibtn svg { width: 16px; height: 16px; display: block; }
+.top .ibtn:hover { background: var(--panel-2); color: var(--ink); }
+.top button.primary { background: var(--accent); color: #fff; font-weight: 600; border-radius: 8px; padding: 8px 20px; font-size: 13px; box-shadow: var(--shadow-1); }
+.top button.primary:hover { background: #0d5cda; }
+.top .bp-wh { font-size: 11.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; margin: 0 4px 0 2px; }
+
+/* the page switcher — Wix's in-bar page menu */
+.page-switch { position: relative; margin-left: 2px; }
+.page-switch button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 500; color: var(--ink); padding: 5px 9px; border-radius: 7px; }
+.page-switch button:hover { background: var(--panel-2); }
+.page-switch .chev { width: 13px; height: 13px; color: var(--faint); }
+.page-switch-list { position: absolute; top: calc(100% + 6px); left: 0; z-index: 200; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-3); min-width: 180px; max-height: 300px; overflow: auto; padding: 4px; }
+.page-switch-row { all: unset; cursor: pointer; display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 7px; font-size: 13px; color: var(--ink); }
+.page-switch-row:hover { background: var(--accent-soft); }
+
+/* the "⋯" overflow — palette · slug · status · reset, the quiet shelf */
+.top-more { position: relative; }
+.top-more > summary { list-style: none; cursor: pointer; }
+.top-more > summary::-webkit-details-marker { display: none; }
+.top-more[open] > summary { background: var(--panel-2); color: var(--ink); }
+.top-more-panel { position: absolute; top: calc(100% + 8px); right: 0; z-index: 220; width: 252px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-3); padding: 12px; display: grid; gap: 11px; }
+.top-more-panel .tm-field { display: grid; gap: 4px; }
+.top-more-panel .tm-field > span { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.top-more-panel .tm-field select, .top-more-panel .tm-field input { width: 100%; box-sizing: border-box; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; font: inherit; font-size: 12.5px; }
+.top-more-panel .tm-field select:focus, .top-more-panel .tm-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.top-more-panel .tm-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.top-more-panel .ghost { font-size: 12px; color: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; }
+.top-more-panel .ghost:hover { color: var(--ink); border-color: var(--line-2); }
+.top-more-panel .view-live { font-size: 12px; color: var(--accent); text-decoration: none; justify-self: start; }
+.top-more-panel .view-live.hidden { display: none; }
+/* the W/H readout rides WITH the device toggles (Wix's breakpoint bar) */
+header.top .device .bp-wh { padding: 0 6px 0 11px; margin-left: 5px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; align-self: center; }
