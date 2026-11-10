@@ -148,11 +148,15 @@
     'document.addEventListener("mousedown",function(e){if(editing||e.button!==0)return;var c=comp(e.target);if(!c)return;var slot=c.closest("[data-slot]")||document.querySelector("[data-slot=main]");if(!slot)return;var all=[].slice.call(slot.querySelectorAll("[data-component]"));var idx=all.indexOf(c);if(idx<0)return;drag={slotName:(slot.getAttribute&&slot.getAttribute("data-slot"))||"main",index:idx,x0:e.clientX,y0:e.clientY,started:false,c:c}});' +
     'document.addEventListener("mousemove",function(e){if(!drag)return;' +
     'if(!drag.started){if(Math.abs(e.clientX-drag.x0)<6&&Math.abs(e.clientY-drag.y0)<6)return;drag.started=true;e.preventDefault();document.body.classList.add("nn-dragging");try{document.getSelection().removeAllRanges()}catch(_){}if(hoverEl){hoverEl.classList.remove("nn-hover");hoverEl=null}drag.c.classList.add("nn-drag-src");drag.ox=e.clientX;drag.oy=e.clientY}' +
-    'var dx=e.clientX-drag.ox,dy=e.clientY-drag.oy;drag.c.style.position="relative";drag.c.style.left=dx+"px";drag.c.style.top=dy+"px";drag.dx=dx;drag.dy=dy});' +
+    'if(!drag.mode){drag.mode=(Math.abs(e.clientY-drag.y0)>Math.abs(e.clientX-drag.x0))?"v":"h"}' +
+    'if(drag.mode==="v"){var vsl=drag.c.closest("[data-slot]")||document.querySelector("[data-slot=main]");var sib=[].slice.call(vsl.querySelectorAll("[data-component]")).filter(function(x){return x!==drag.c});var to=0;sib.forEach(function(x){var rr=x.getBoundingClientRect();if(e.clientY>rr.top+rr.height/2)to++});drag.to=to;var line=document.getElementById("nn-insert-line");if(!line){line=document.createElement("div");line.id="nn-insert-line";document.body.appendChild(line)}var sb=vsl.getBoundingClientRect();var ly=to<sib.length?sib[to].getBoundingClientRect().top:(sib.length?sib[sib.length-1].getBoundingClientRect().bottom:sb.top+8);line.style.cssText="position:absolute;left:"+sb.left+"px;width:"+sb.width+"px;top:"+(ly+window.scrollY)+"px;height:3px;background:var(--accent,currentColor);z-index:9998;pointer-events:none"}' +
+    'else{var dx=e.clientX-drag.ox,dy=e.clientY-drag.oy;drag.c.style.position="relative";drag.c.style.left=dx+"px";drag.c.style.top=dy+"px";drag.dx=dx;drag.dy=dy}});' +
     'document.addEventListener("mouseup",function(){if(!drag)return;var d=drag;drag=null;document.body.classList.remove("nn-dragging");if(!d.started)return;' +
-    // B-3: the drop snaps to the 12 content tracks — the element's edge in
-    // track coordinates names the column and the span; a purely vertical
-    // nudge falls back to the legacy px move.
+    // B-4: a VERTICAL drag REORDERS on the canvas (the Wix insertion line — no
+    // Layers-panel detour); a HORIZONTAL drag places on the 12 tracks. `to` is
+    // counted in the source-removed space — the layers-reorder contract.
+    'var il=document.getElementById("nn-insert-line");if(il)il.remove();' +
+    'if(d.mode==="v"){if(typeof d.to==="number")parent.postMessage({nnReorder:{slot:d.slotName,from:d.index,to:d.to}},"*");return}' +
     'var er=d.c.getBoundingClientRect();d.c.style.left="";d.c.style.top="";' +
     'var page=document.querySelector(".nn-page")||document.body;var pr=page.getBoundingClientRect();var pcs=getComputedStyle(page);var pL=parseFloat(pcs.paddingLeft)||0,pR=parseFloat(pcs.paddingRight)||0;var pl=pr.x+pL;var pw=Math.max(1,pr.width-pL-pR);var gap=pw/12;' +
     'var col=Math.max(1,Math.min(12,Math.round((er.x-pl)/gap)+1));var span=Math.max(1,Math.min(13-col,Math.round(er.width/gap)));' +
