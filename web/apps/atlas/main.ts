@@ -10,6 +10,16 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { extractPatch, angularRadius } from "./parts.ts";
 import { mountSliceView, type SliceView } from "./slices.ts";
+import {
+  mountUI,
+  type UICircuit,
+  type UICorrelateDoc,
+  type UIHandle,
+  type UIHost,
+  type UIKnowledge,
+  type UINeedle,
+  type UIRegion,
+} from "./ui.ts";
 
 const qs = new URLSearchParams(location.search);
 const SHOT = qs.get('shot') === '1';
@@ -161,25 +171,27 @@ let DATA: AtlasDoc | null = null;
 let STRUCTURES: StructureEntry[] | null = null;
 const nodeMeshes = new Map<string, THREE.Object3D & { material: THREE.MeshPhysicalMaterial }>();
 const regions: EnginePart[] = [];
+/** id → part, filled when the document lands */
+const REGION_BY_ID = new Map<string, EnginePart>();
 let mode: Mode = (qs.get('mode') as Mode | null) ?? 'photoreal'; // setMode() serves the Clinic/Slices deep views
 const labelDensity: LabelDensity = (qs.get('labels') as LabelDensity | null) ?? 'none';
+/** THE CARD OF RECORD: the one region the left panel has open (null while
+    nothing — or several — are selected). */
 let selected: EnginePart | null = null;
-// ONE VIEW (CEO 2026-11-03): regions hide/show by eye, double-click solos.
-const hiddenParts = new Set<string>();
-let soloAbbr: string | null = null;
-/** the region ids whose VOXELS are lit; the rest of the brain stays as ghost */
+/** the region ids whose SOLID volumes are lit; every other parcel is a ghost */
 const selectionIds = new Set<string>();
-function setSelection(ids: readonly string[], additive = false): void {
-  if (!additive) selectionIds.clear();
-  for (const id of ids) {
-    if (additive && selectionIds.has(id)) selectionIds.delete(id);
-    else selectionIds.add(id);
-  }
-  applyRegionVisibility();
-}
+/** an active neural-correlate term — its regions ARE the selection */
+let activeTerm: string | null = null;
+/** an active circuit — its members ARE the selection */
+let activeCircuit: string | null = null;
+let ui: UIHandle | null = null;
 let lobesGlb: THREE.Object3D | null = null;
 const clipPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)];
-let clipAxis: ClipAxisName = 'none'; // setClip() serves the Slices deep view
+const REDUCE_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** region → voxel count (mm³ at the 1 mm grid), from the volume of record */
+const volumeVoxels = new Map<string, number>();
+const LOBE_LABEL: Record<string, string> = {};
+const LOBE_DESC: Record<string, string> = {};let clipAxis: ClipAxisName = 'none'; // setClip() serves the Slices deep view
 
 const MAJOR = new Set(['FP','SFG','MFG','PrG','PoG','SPL','PCun','AnG','SMG','TP','STG',
   'MTG','ITG','FuG','PHG','TTG','OcP','Cun','LgG','CG','EC','Ins','ce','lf','cs',
@@ -356,19 +368,19 @@ function pullBackForVolume(): void {
 }
 
 // ---------------------------------------------------- hover: name the voxel ----
-// The marker dots are anchors, not labels: pointing anywhere on the brain
-// marches one ray through the LABEL volume on the CPU (a few hundred array
-// reads — cheaper than raycasting a million triangles) and names the parcel
-// under the cursor, the way the 2D map does.
-const tip3d = document.createElement('div');
-tip3d.className = 'tip3d';
-tip3d.hidden = true;
-document.body.appendChild(tip3d);
+// Markers are anchors, not labels: pointing anywhere on the brain marches ONE
+// ray through the LABEL volume on the CPU (a few hundred array reads — far
+// cheaper than raycasting the million-triangle surface) and names the parcel
+// under the cursor. The pointer card then rides the cursor: the region's name,
+// its lobe, one line of function, the page door and the three instrument roles.
+// Hover must stay cheap, so nothing allocates until the region under the
+// cursor actually changes: moves only reposition the card.
 const _pickRay = new THREE.Raycaster();
 const _pickNdc = new THREE.Vector2();
 
-interface PickHit { id: number; point: THREE.Vector3 }
-function pickVolume(clientX: number, clientY: number): PickHit | null {
+/** The dense label id under the cursor, or null. Only the id is ever consumed,
+    so nothing is allocated on the hover path beyond the raycast scratch. */
+function pickVolume(clientX: number, clientY: number): number | null {
   const v = volumeState;
   if (!v) return null;
   const rect = renderer.domElement.getBoundingClientRect();
@@ -397,39 +409,16 @@ function pickVolume(clientX: number, clientY: number): PickHit | null {
     if (vx < 0 || vy < 0 || vz < 0 || vx >= dx || vy >= dy || vz >= dz) continue;
     const id = v.labels[(vx * dy + vy) * dz + vz] ?? 0;
     if (!id || (mask[id] ?? 0) < 128) continue;
-    return { id, point: p.clone() };
+    return id;
   }
   return null;
 }
 
-function showTip3d(ev: PointerEvent, id: number): void {
-  const v = volumeState;
-  if (!v) return;
-  const entry = v.byId[id];
-  const rawName = entry?.name ?? `label ${id}`;
-  const reg = entry?.regionId;
-  const regionName = reg ? DATA?.regions.find((r) => r.id === reg)?.name ?? reg : null;
-  // the generator never named the 150 cortical parcels ("Structure 11153") —
-  // when the label is nameless, the JOINED REGION is the honest name to show
-  const unnamed = /^Structure \d+$/.test(rawName);
-  const lobe = entry?.lobe ?? '';
-  const lobeName = lobe && lobe !== 'other' ? `${lobe[0]!.toUpperCase()}${lobe.slice(1)} cortex` : 'Cortex';
-  const head = unnamed ? (regionName ?? lobeName) : rawName;
-  const sub = unnamed
-    ? (regionName ? 'parcel of record' : 'parcel · not in the region index')
-    : (regionName ?? 'unjoined parcel');
-  tip3d.innerHTML = '';
-  const n = document.createElement('span'); n.className = 'n'; n.textContent = head;
-  const r = document.createElement('span'); r.className = 'r'; r.textContent = sub;
-  tip3d.append(n, r);
-  tip3d.hidden = false;
-  const x = Math.min(innerWidth - 240, ev.clientX + 16);
-  const y = Math.min(innerHeight - 70, ev.clientY + 16);
-  tip3d.style.transform = `translate(${x}px, ${y}px)`;
-}
-
 let hoverFrame = 0;
 let lastPointer: PointerEvent | null = null;
+let dragMoved = false;
+let downAt: { x: number; y: number } | null = null;
+
 function queueHover(ev: PointerEvent): void {
   lastPointer = ev;
   if (hoverFrame) return;
@@ -438,21 +427,26 @@ function queueHover(ev: PointerEvent): void {
     const e = lastPointer;
     if (!e || !volumeState || dragMoved) return;
     const hit = pickVolume(e.clientX, e.clientY);
-    if (hit) showTip3d(e, hit.id); else tip3d.hidden = true;
+    const rid = hit ? volumeState.byId[hit]?.regionId ?? null : null;
+    if (rid) ui?.showHover(rid, e.clientX, e.clientY);
+    else ui?.hideHover();
   });
 }
 
-let dragMoved = false;
-let downAt: { x: number; y: number } | null = null;
 renderer.domElement.addEventListener('pointerdown', (ev: PointerEvent) => {
   downAt = { x: ev.clientX, y: ev.clientY };
   dragMoved = false;
+  invalidate();
 });
 renderer.domElement.addEventListener('pointermove', (ev: PointerEvent) => {
   if (downAt && Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y) > 4) dragMoved = true;
   queueHover(ev);
+  if (ev.buttons !== 0) invalidate();   // orbit drag: deltas render on the next frame
 });
-renderer.domElement.addEventListener('pointerleave', () => { tip3d.hidden = true; lastPointer = null; });
+renderer.domElement.addEventListener('pointerleave', () => {
+  ui?.hideHover();
+  lastPointer = null;
+});
 renderer.domElement.addEventListener('pointerup', (ev: PointerEvent) => {
   const wasDrag = dragMoved;
   downAt = null;
@@ -460,26 +454,19 @@ renderer.domElement.addEventListener('pointerup', (ev: PointerEvent) => {
   if (wasDrag || !volumeState) return;
   const hit = pickVolume(ev.clientX, ev.clientY);
   if (!hit) return;
-  const reg = volumeState.byId[hit.id]?.regionId;
-  const part = reg ? DATA?.regions.find((r) => r.id === reg) : null;
-  // shift-click accumulates: more than one region can be lit at a time
-  if (part) select(part, { fly: true, add: ev.shiftKey });
+  const rid = volumeState.byId[hit]?.regionId;
+  if (rid) toggleRegion(rid);   // tap to select, tap again to take it off
 });
+renderer.domElement.addEventListener('wheel', () => invalidate(), { passive: true });
 
 // ------------------------------------------------- regions with a page ----
 // Not every part-address has a generated page; the card's door only appears
-// for the ones that do (a 404 is worse than no link).
+// for the ones that do (a 404 is worse than no link). The manifest is read
+// once, and the UI asks hasPage() before it renders the link.
 let REGION_PAGES: Set<string> | null = null;
 fetch('/regions/manifest.json').then((r) => r.ok ? r.json() : null)
-  .then((d) => { if (d?.regions) REGION_PAGES = new Set(d.regions as string[]); })
+  .then((d: { regions?: string[] } | null) => { if (d?.regions) REGION_PAGES = new Set(d.regions); })
   .catch(() => { REGION_PAGES = new Set(); });
-
-function updatePageLink(r: EnginePart): void {
-  const a = document.getElementById('infoPage') as HTMLAnchorElement | null;
-  if (!a) return;
-  a.href = `/regions/${r.id}/`;
-  a.hidden = REGION_PAGES ? !REGION_PAGES.has(r.id) : false;
-}
 
 // ------------------------------------------- the surface, parcellated -------
 // brain.glb is the fsaverage pial surface: crisp gyri, correct hemispheres.
@@ -695,146 +682,71 @@ function paintSurface(force = false): void {
     });
   }
   console.log(`[atlas] surface parcellated: ${verts} vertices, ${(100 * hit / Math.max(1, verts)).toFixed(1)}% landed in labelled tissue`);
-  // the paint changed -> the surface index and the per-region answers are stale
-  paintIndex = null;
-  regionSurfaceIds.clear();
+  // the paint changed -> the ghost needs its own albedo, and any selection
+  // already asked for must be re-shown against the new geometry
+  ghostColors = new WeakMap();
   applySurfaceSelection();
+  syncSolids();
   invalidate();
 }
 
-/** THE SELECTION ON THE SURFACE. With nothing selected the atlas is a coloured
-    parcellation; with a region (or several) selected everything else falls back
-    to a dim ghost body so the lit structure has a place in space — the CEO's
-    "ghost kind of brain, wireframey or with opacity". */
-const DIM = 0.38;          // how far the unselected cortex sinks into the dark
-/** Returns how many SURFACE VERTICES the selection actually lit. A deep
-    structure can be in the selection and in the LUT join while sitting on no
-    cortical vertex at all — the caller needs the real count, not membership. */
-/** A flat index of the PAINTED surface: world position + parcel id per vertex.
-    Built lazily (one pass over ~330 k vertices) and cached. */
-let paintIndex: { xyz: Float32Array; ids: Uint8Array; n: number } | null = null;
-function buildPaintIndex(): { xyz: Float32Array; ids: Uint8Array; n: number } | null {
-  if (paintIndex) return paintIndex;
-  const xs: number[] = [], idl: number[] = [];
-  const p = new THREE.Vector3();
-  for (const [, root] of nodeMeshes) {
-    root.updateMatrixWorld(true);
-    root.traverse((o: THREE.Object3D) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      const geo = mesh.geometry;
-      const paint = geo && surfacePaint.get(geo);
-      if (!paint) return;
-      const pos = geo.attributes.position;
-      for (let i = 0; i < paint.ids.length; i++) {
-        p.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
-        xs.push(p.x, p.y, p.z); idl.push(paint.ids[i]!);
-      }
-    });
-  }
-  // Do NOT cache an empty index: applyRegionVisibility() runs once BEFORE
-  // paintSurface() in the mount sequence, and caching that empty pass made
-  // every later lookup find nothing.
-  if (!idl.length) return null;
-  paintIndex = { xyz: new Float32Array(xs), ids: new Uint8Array(idl), n: idl.length };
-  return paintIndex;
-}
+/** THE GHOST. With nothing selected the stage is the approved parcellation:
+    the fsaverage pial surface, parcel colours, neutral tone mapping, the studio
+    light rig and the baked fold occlusion — the render the CEO approved
+    ("This Brain is exactly what I want"). With a selection, the SAME surface
+    turns translucent and cool so it still reads as a brain with its folds,
+    while the selected regions render as SOLID volumes in front of it (the
+    ref-B model). Only the albedo and the blend state change here: geometry,
+    lights and tone mapping stay exactly as approved. */
+const GHOST_OPACITY = 0.28;
+let ghostColors = new WeakMap<THREE.BufferGeometry, Float32Array>();
 
-const regionSurfaceIds = new Map<string, number[]>();
-/** The parcel ids a region owns ON THE SURFACE. The LUT join only covers 54 of
-    the 120 regions — the subcortical ones. The cortical gyri (sfg-l, mfg-l,
-    fp-m...) carry no regionId in the LUT at all, so selecting one lit NOTHING
-    on the pial stage and the card said "1 lit" over an unchanged brain. For
-    those, take the parcel that actually covers the surface point nearest the
-    region's own centroid: it is the region's own cortex. */
-function idsForRegion(rid: string): number[] {
-  const v = volumeState;
-  if (!v) return [];
-  const direct = v.byRegionId.get(rid);
-  if (direct && direct.length) return direct;
-  const cached = regionSurfaceIds.get(rid);
+function ghostPaintFor(geo: THREE.BufferGeometry, base: Float32Array): Float32Array {
+  const cached = ghostColors.get(geo);
   if (cached) return cached;
-  let out: number[] = [];
-  const idx = buildPaintIndex();
-  const c = centroidsDoc?.regions[rid];
-  if (idx && c) {
-    const w = voxToWorld(c.vox, v.centerVox);
-    let best = Infinity;
-    for (let i = 0; i < idx.n; i++) {
-      const dx = idx.xyz[i * 3]! - w.x, dy = idx.xyz[i * 3 + 1]! - w.y, dz = idx.xyz[i * 3 + 2]! - w.z;
-      const d = dx * dx + dy * dy + dz * dz;
-      if (d < best) best = d;
-    }
-    // The single nearest vertex can itself be an unparcellated (id 0) one, so
-    // take the MODAL non-zero parcel within a small shell around it instead.
-    const near = best + 0.02 * 0.02;   // ~1.8 mm of slack
-    const hist = new Map<number, number>();
-    for (let i = 0; i < idx.n; i++) {
-      const dx = idx.xyz[i * 3]! - w.x, dy = idx.xyz[i * 3 + 1]! - w.y, dz = idx.xyz[i * 3 + 2]! - w.z;
-      const d = dx * dx + dy * dy + dz * dz;
-      if (d > near) continue;
-      const id = idx.ids[i]!;
-      if (id) hist.set(id, (hist.get(id) ?? 0) + 1);
-    }
-    let bn = 0;
-    for (const [id, n] of hist) if (n > bn) { bn = n; out = [id]; }
+  // One pale, cool tone per vertex carrying the baked occlusion as luminance,
+  // so sulci still darken and gyri still catch the key light: a ghost with
+  // folds, not a flat silhouette.
+  const out = new Float32Array(base.length);
+  for (let i = 0; i < base.length; i += 3) {
+    const lum = 0.25 * base[i]! + 0.55 * base[i + 1]! + 0.20 * base[i + 2]!;
+    // Steeper ramp than a flat wash: sulci (dim baked occlusion) fall to a
+    // third of the gyral value, so the folds stay legible under the translucency
+    // the way ref-B reads. A little of the parcel hue survives so the ghost is
+    // still "the same brain, gone quiet" rather than a grey placeholder.
+    const k = Math.min(0.94, 0.06 + 2.05 * lum);
+    out[i] = 0.58 * k + 0.15 * base[i]!;
+    out[i + 1] = 0.62 * k + 0.15 * base[i + 1]!;
+    out[i + 2] = 0.71 * k + 0.11 * base[i + 2]!;
   }
-  regionSurfaceIds.set(rid, out);
+  ghostColors.set(geo, out);
   return out;
 }
 
-function applySurfaceSelection(): number {
-  const v = volumeState;
-  if (!v) return 0;
-  const lit = new Set<number>();
-  for (const rid of selectionIds) {
-    for (const x of idsForRegion(rid)) lit.add(x);
-  }
-  const anyLit = lit.size > 0;
-  let litVerts = 0;
+function applySurfaceSelection(): void {
+  const active = selectionIds.size > 0;
   for (const [, root] of nodeMeshes) {
     root.traverse((o: THREE.Object3D) => {
       const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
+      if (!mesh.isMesh || !mesh.geometry?.attributes.position) return;
       const geo = mesh.geometry;
-      const paint = geo && surfacePaint.get(geo);
-      const attr = geo?.attributes.color;
+      const paint = surfacePaint.get(geo);
+      const attr = geo.attributes.color as THREE.BufferAttribute | undefined;
       if (!paint || !attr) return;
       const col = attr.array as Float32Array;
-      const { ids, base } = paint;
-      if (!anyLit) {
-        col.set(base);
-      } else {
-        for (let i = 0; i < ids.length; i++) {
-          const id = ids[i]!;
-          const o3 = i * 3;
-          if (id && lit.has(id)) {
-            // the selected parcel: brightened, so it reads through the ghost
-            litVerts++;
-            col[o3] = Math.min(1, base[o3]! * 1.35 + 0.10);
-            col[o3 + 1] = Math.min(1, base[o3 + 1]! * 1.35 + 0.10);
-            col[o3 + 2] = Math.min(1, base[o3 + 2]! * 1.35 + 0.10);
-          } else {
-            // Keep the parcel's HUE and let the lit material do the dimming —
-            // the old flat channel-mean grey removed every light cue from the
-            // ghost body (audit 099 #3), so it read as a paper cut-out.
-            col[o3] = base[o3]! * DIM;
-            col[o3 + 1] = base[o3 + 1]! * DIM;
-            col[o3 + 2] = base[o3 + 2]! * DIM;
-          }
-        }
-      }
+      col.set(active ? ghostPaintFor(geo, paint.base) : paint.base);
       attr.needsUpdate = true;
+      const mat = mesh.material as THREE.MeshPhysicalMaterial;
+      if (mat.transparent !== active) {
+        mat.transparent = active;
+        mat.opacity = active ? GHOST_OPACITY : 1;
+        mat.depthWrite = !active;
+        mat.needsUpdate = true;   // blend state is part of the shader program key
+      } else if (active) {
+        mat.opacity = GHOST_OPACITY;
+      }
     });
   }
-  // 60 vertices is well under one visible parcel patch — below that the surface
-  // cannot say what was selected, so the deep VOLUME says it instead. The gate
-  // lives HERE, where the real count is known: paintSurface() calls this
-  // directly after painting, and applyRegionVisibility() may run before the
-  // paint exists at all.
-  if (volumeMesh) volumeMesh.visible = selectionIds.size > 0 && litVerts < 60;
-  invalidate();
-  return litVerts;
 }
 
 // ---------------------------------------------------------- scene toggle ----
@@ -878,9 +790,7 @@ function setScene(mode: '3d' | 'slices'): void {
   if (stageEl) stageEl.style.visibility = onSlices ? 'hidden' : '';
   const note = document.getElementById('modeNote');
   if (note) {
-    note.textContent = onSlices
-      ? 'One slice at a time — the parcellation map. Wheel walks the stack, click opens the region in 3D, 1/2/3 switch planes.'
-      : 'One view — the whole brain, rendered as voxels. Pick a region from the index: the eye hides or shows it; double-click shows only that structure.';
+    note.textContent = onSlices ? NOTE_SLICES : NOTE_3D;
   }
   labelRenderer.domElement.style.visibility = onSlices ? 'hidden' : '';
   controls.enabled = !onSlices;
@@ -990,6 +900,10 @@ async function mountVolumeStage(): Promise<void> {
       mask: { value: maskTex },
       sel: { value: selTex },
       selOn: { value: 0 },
+      // 0 = no ghost shell from the volume: the translucent pial surface IS
+      // the ghost. The box then draws only selected voxels the GLB solid
+      // layer cannot represent (its own fallback).
+      shellOn: { value: 1 },
       boxMin: { value: boxSize.clone().multiplyScalar(-0.5) },
       boxMax: { value: boxSize.clone().multiplyScalar(0.5) },
       dims: { value: new THREE.Vector3(dx, dy, dz) },
@@ -1011,7 +925,7 @@ async function mountVolumeStage(): Promise<void> {
       out vec4 fragColor;
       uniform sampler3D map; uniform sampler3D dens;
       uniform sampler2D lut; uniform sampler2D mask; uniform sampler2D sel;
-      uniform float selOn;
+      uniform float selOn; uniform float shellOn;
       uniform vec3 boxMin; uniform vec3 boxMax;
       uniform vec3 dims; uniform vec3 cen; uniform float vs;
 
@@ -1124,8 +1038,10 @@ async function mountVolumeStage(): Promise<void> {
             }
             // THE GHOST IS THE SHELL, not fog: shade the outer surface dimly
             // once, then keep marching (coarse) for the selected structure
-            ghost = shade(vec3(0.62, 0.68, 0.78), nrm, rd, 0.45) * 0.62;
-            ga = 0.42;
+            if (shellOn > 0.5) {
+              ghost = shade(vec3(0.62, 0.68, 0.78), nrm, rd, 0.45) * 0.62;
+              ga = 0.42;
+            }
             tPrev = hi + dt;
             continue;
           }
@@ -1177,6 +1093,9 @@ async function mountVolumeStage(): Promise<void> {
     };
   }
   volumeState = { uniforms: uniforms as Record<string, { value: unknown }>, mask, maskTex, sel, selTex, byRegionId, labels: lo, dims, bbox: bb, centerVox, rgba: lutData, rgbaAtlas: lut3d, dens: densRaw, densDims: dd[0], lut: meta.lut, byId };
+  // the region voxel counts of record (the panel shows mm³ of tissue)
+  const vregions = (meta as { regions?: Record<string, { voxels?: number }> }).regions;
+  if (vregions) for (const [rid, e] of Object.entries(vregions)) if (e && typeof e.voxels === 'number') volumeVoxels.set(rid, e.voxels);
 
   // the markers have been waiting for this: their anchors are the voxels
   centroidsDoc = (cents as CentroidDoc | null) ?? null;
@@ -1191,13 +1110,14 @@ async function mountVolumeStage(): Promise<void> {
 }
 
 // ------------------------------------------------------------------ modes ----
+// the one-line note under SCENE in DISPLAY: what this view does with a click
+const NOTE_3D = 'Selection stays solid; the rest turns to a ghost. Escape clears.';
+const NOTE_SLICES = 'Wheel walks the stack · click a region to open it in 3D.';
 function applyMode(): void {
-  // ONE VIEW (CEO): surfaces never show — the voxel volume owns the stage.
+  // ONE VIEW (CEO): surfaces never show — the pial stage owns the scene.
   for (const [, mesh] of nodeMeshes) mesh.visible = SURFACE_MODE;
   if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = false; });
-  $('ghostCtl').classList.toggle('hidden', true);
-  $('lobeLegend').classList.toggle('hidden', true);
-  $('modeNote').textContent = 'Pick a region — hover the brain to name it, click to light it. Shift-click adds.';
+  $('modeNote').textContent = NOTE_3D;
   invalidate();
 }
 
@@ -1228,22 +1148,6 @@ function regionColor(r: EnginePart): string {
   return n ? n.color : '#cccccc';
 }
 
-function groupOf(r: EnginePart): string {
-  if (r.kind === 'area') return 'Brodmann areas';
-  if (r.kind === 'internal') {
-    if (/Ventricle|Aqueduct/.test(r.node)) return 'Ventricles & CSF';
-    if (/CorpusCallosum|Fornix/.test(r.node)) return 'White matter & limbic pathways';
-    if (/Olfactory|Optic|Pituitary|Pineal/.test(r.node)) return 'Optic, endocrine & midline';
-    if (/Cerebellum|Dentate/.test(r.node)) return 'Cerebellum & brainstem';
-    return 'Deep gray nuclei & medial temporal';
-  }
-  if (r.lobe === 'insula') return 'Insula & opercula';
-  if (r.lobe === 'cerebellum' || r.lobe === 'brainstem' || r.kind === 'surface' && /CH|Ver|To|Pons|Md|Mb-Mes|SC|IC/.test(r.abbr))
-    return 'Cerebellum & brainstem';
-  return { frontal: 'Frontal lobe', parietal: 'Parietal lobe', temporal: 'Temporal lobe',
-           occipital: 'Occipital lobe', limbic: 'Limbic & medial surfaces' }[r.lobe] || 'Other';
-}
-
 function buildMarkers(): void {
   const byId = new Map();
   for (const r of DATA!.regions) {
@@ -1261,7 +1165,11 @@ function buildMarkers(): void {
 
     const el = document.createElement('div');
     el.className = 'lbl';
-    el.style.color = color;
+    // The parcel colour goes on the DOT only. Colouring the text as well put
+    // 11px light-blue type on the ~170-lum ghost shell in every capture —
+    // legible on paper, mush on screen. Text stays near-white; --lbl feeds
+    // .lbl::before so the dot still identifies the region by colour.
+    el.style.setProperty('--lbl', color);
     el.textContent = r.abbr;
     const lo = new CSS2DObject(el);
     lo.position.set(0, 0, 0);
@@ -1269,87 +1177,30 @@ function buildMarkers(): void {
     r.labelEl = el;
     r.labelObj = lo;
     byId.set(r.id, r);
+    REGION_BY_ID.set(r.id, r);
     regions.push(r);
   }
   applyLabelDensity();
 }
 
 function applyRegionVisibility(): void {
-  // THE DEEP FIX. The pial surface is CORTEX ONLY: a hippocampal, thalamic or
-  // nuclear selection has no parcel on it, so brightening vertices lit nothing
-  // and the CEO got a blank stage with a card that said "1 lit" (audit 099 #1,
-  // blocker). When the selection has no surface representation, the ray-marched
-  // VOLUME box comes up and renders that structure inside the dimmed ghost
-  // cortex — the 'ghost brain + region as a volume' model of record. A cortical
-  // selection stays on the surface (crisp, no wash); the volume is the fallback,
-  // not the default.
-  // two masks, two meanings: `mask` = does this tissue exist (hide/show),
-  // `sel` = is it the thing you asked to see (the ghost pass lights it)
-  if (volumeState) {
-    const v = volumeState;
-    const m = v.mask;
-    for (let i = 0; i < 256; i++) m[i] = 255;
-    if (hiddenParts.size) {
-      for (const [rid, ids] of v.byRegionId) {
-        if (hiddenParts.has(rid)) ids.forEach((x) => { m[x] = 0; });
-      }
-    }
-    const sm = v.sel;
-    for (let i = 0; i < 256; i++) sm[i] = 0;
-    for (const rid of selectionIds) {
-      const ids = v.byRegionId.get(rid);
-      if (ids) ids.forEach((x) => { sm[x] = 255; });
-    }
-    v.maskTex.needsUpdate = true;
-    v.selTex.needsUpdate = true;
-    const u = v.uniforms.selOn;
-    if (u) u.value = selectionIds.size ? 1 : 0;
+  // One state, three consequences: the ghost body, the solid volumes, and the
+  // information panel. The masks the Slices view reads are written by
+  // syncSolids() — it is the only place that knows which regions the GLB
+  // layer can draw and which must ride the voxel fallback.
+  const lit = selectionIds.size > 0;
+  for (const r of regions) {
+    const anchored = r.marker ? r.marker.userData.anchored !== false : false;
+    const on = lit && selectionIds.has(r.id);
+    // the marker dot + abbr label name the selected regions on the stage —
+    // capped so a 21-region correlate does not turn the brain into a word cloud
+    if (r.marker) r.marker.visible = anchored && on;
+    if (r.labelObj) r.labelObj.visible = anchored && on && selectionIds.size <= 8;
   }
   applySurfaceSelection();
-  for (const r of regions) {
-    const vis = soloAbbr ? r.abbr === soloAbbr : !hiddenParts.has(r.id);
-    const anchored = r.marker ? r.marker.userData.anchored !== false : false;
-    // an unanchored region has no voxels of its own: no dot, no floating text.
-    // Internal structures live inside the opaque volume — their dot only shows
-    // when they are the selection (the fly-to lands on them).
-    if (r.marker) r.marker.visible = anchored && vis && (r.kind !== 'internal' || r === selected);
-    if (r.labelObj) r.labelObj.visible = anchored && vis && (labelDensity !== 'none' || r === selected);
-  }
-  if (selected && selected.marker && selected.marker.userData.anchored !== false) selected.marker.visible = true;
-  const btn = document.getElementById('showAll') as HTMLButtonElement | null;
-  if (btn) {
-    const active = selectionIds.size > 0 || hiddenParts.size > 0;
-    // no selection, nothing hidden -> there is nothing to "return" from; a
-    // 'Full brain' button that only says 'you are here' is noise (CEO note)
-    btn.hidden = !active;
-    if (active) {
-      btn.textContent = selectionIds.size
-        ? `${selectionIds.size} lit · ghost brain`
-        : `${hiddenParts.size} hidden`;
-    }
-  }
+  syncSolids();
+  ui?.refresh();
   invalidate();
-}
-
-function toggleHide(abbr: string): void {
-  soloAbbr = null;
-  const ids = regions.filter((r) => r.abbr === abbr).map((r) => r.id);
-  const anyHidden = ids.some((id) => hiddenParts.has(id));
-  for (const id of ids) { if (anyHidden) hiddenParts.delete(id); else hiddenParts.add(id); }
-  applyLabelDensity();
-  applyRegionVisibility();
-}
-
-function soloStructure(abbr: string): void {
-  soloAbbr = soloAbbr === abbr ? null : abbr;
-  if (volumeState) {
-    const ids = regions.filter((r) => r.abbr === abbr).map((r) => r.id);
-    setSelection(ids, !!soloAbbr);
-  }
-  hiddenParts.clear();
-  applyMode();
-  applyLabelDensity();
-  applyRegionVisibility();
 }
 
 function applyLabelDensity(): void {
@@ -1393,46 +1244,6 @@ function updateLabelFade(): void {
 }
 
 // -------------------------------------------------------------- picking ----
-const ray = new THREE.Raycaster();
-ray.params.Points = { threshold: 0.02 };
-let hovered: EnginePart | null = null;
-const tooltip = $('tooltip');
-
-function pick(ev: PointerEvent | MouseEvent): EnginePart | null {
-  const mouse = new THREE.Vector2((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
-  ray.setFromCamera(mouse, camera);
-  const hits = ray.intersectObjects(markerRoot.children, false);
-  return hits.length ? hits[0].object.userData.region : null;
-}
-
-renderer.domElement.addEventListener('pointermove', (ev: PointerEvent) => {
-  const r = pick(ev);
-  if (r !== hovered) {
-    if (hovered && hovered !== selected) hovered.marker.scale.setScalar(1);
-    hovered = r;
-    if (hovered) {
-      hovered.marker.scale.setScalar(1.7);
-      tooltip.innerHTML = `<div class="t">${hovered.name}</div><div class="s">${hovered.abbr} · ${hovered.kind}${hovered.pages ? ' · atlas p. ' + hovered.pages.split(',')[0] : ''}</div>`;
-      tooltip.classList.remove('hidden');
-    } else {
-      tooltip.classList.add('hidden');
-    }
-    renderer.domElement.style.cursor = hovered ? 'pointer' : '';
-    invalidate();                       // marker scale / tooltip state changed
-  }
-  if (ev.buttons !== 0) invalidate();   // orbit drag: deltas render on the next frame
-  if (hovered) {
-    tooltip.style.left = Math.min(ev.clientX + 14, innerWidth - 280) + 'px';
-    tooltip.style.top = (ev.clientY + 14) + 'px';
-  }
-});
-renderer.domElement.addEventListener('pointerdown', () => invalidate());
-renderer.domElement.addEventListener('wheel', () => invalidate(), { passive: true });
-
-renderer.domElement.addEventListener('click', (ev: MouseEvent) => {
-  const r = pick(ev);
-  if (r) select(r, { fly: false });
-});
 
 // --------------------------------------------- the part-isolation law (CEO) --
 // Every part of the brain is its own 3D anatomical structure; the parts fit
@@ -1446,7 +1257,6 @@ const partsIndex = new Map<string, { file: string; name?: string; tris?: number 
 fetch('/assets/brain/parts/parts-index.json').then(r2 => r2.json()).then((j: { parts: Record<string, { file: string }> }) => {
   for (const [pid, meta] of Object.entries(j.parts)) partsIndex.set(pid, meta);
 }).catch(() => { /* parts index optional until parts exist */ });
-const remoteParts = new Map<string, THREE.Object3D>();
 
 
 function partObject3d(r: EnginePart): THREE.Object3D | null {
@@ -1497,234 +1307,513 @@ function partObject3d(r: EnginePart): THREE.Object3D | null {
   return null; // pending — the anchor marker stands in
 }
 
-/** THE ISOLATION STATE: re-asserted EVERY FRAME while a part is isolated —
-    boot-time stragglers (idle callbacks, late fetches) may re-show meshes,
-    but the frame loop re-applies the part's solo visibility before each
-    render. One-time writes lose that race; per-frame assertion wins it. */
-let isolated: EnginePart | null = null;
-let isolatedObj: THREE.Object3D | null = null;
+// ══════════════════════════════════════════════════════════════════════════
+// THE SELECTION (CEO 2026-11-10) — one store, one render path
+// ══════════════════════════════════════════════════════════════════════════
+// `selectionIds` is the truth: the regions whose SOLID volumes are lit. The
+// panel state is DERIVED from it (nothing / one / several) unless a correlate
+// term or a circuit owns the stage, which is explicit state. Every mutation
+// ends in applyRegionVisibility(): the cortex becomes a ghost, the solid
+// volumes load and show, the chip bar and the information panel refresh.
 
-function applyIsolation(): void {
-  if (!isolated) return;
-  // THE VOLUME ERA has no per-part surface mesh: isolatedObj is null, and this
-  // loop then hid EVERY mesh — selecting a region blanked the whole brain
-  // (production showed 119 lit pixels out of a 1600x1000 frame). Isolation is
-  // the selection mask now; only the legacy surface path may hide meshes.
-  if (!isolatedObj) return;
-  for (const obj of nodeMeshes.values()) obj.visible = obj === isolatedObj;
-  if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if ((o as THREE.Mesh).isMesh) o.visible = false; });
-  for (const p of patchCache.values()) p.visible = p === isolatedObj;
-  for (const q of regions) {
-    if (q.marker) q.marker.visible = q === isolated;
-    if (q.labelObj) q.labelObj.visible = q === isolated;
+function setSelectionIds(ids: readonly string[], additive = false): void {
+  if (!additive) {
+    selectionIds.clear();
+    activeTerm = null;
+    activeCircuit = null;
   }
+  for (const id of ids) {
+    if (additive && selectionIds.has(id)) selectionIds.delete(id);
+    else selectionIds.add(id);
+  }
+  const one = selectionIds.size === 1 ? [...selectionIds][0]! : null;
+  selected = one ? REGION_BY_ID.get(one) ?? null : null;
+  applyRegionVisibility();
 }
 
-function isolatePart(r: EnginePart): void {
-  // THE ONE VIEW, and no exceptions: isolation LIGHTS the region's voxels in
-  // the ghost. Loading the part's own surface GLB here used to float a mesh in
-  // front of the brain (the ?region= deep link hit this before the volume had
-  // finished loading — the three lilac capsules in the CEO's screenshot).
-  isolated = r;
-  soloAbbr = r.abbr;
-  hiddenParts.clear();
-  setSelection([r.id]);
-  applyLabelDensity();
-  $('infoBack').classList.remove('hidden');
-  $('modeNote').textContent = `Selected: ${r.name} — its own voxels, lit inside the ghost brain. ← Full brain returns the assembly.`;
-  invalidate();
-  return;
-}
-
-function restoreAssembly(): void {
-  isolated = null;
-  soloAbbr = null;
-  hiddenParts.clear();
+function clearSelection(): void {
   selectionIds.clear();
-  isolatedObj = null;
-  for (const obj of remoteParts.values()) { scene.remove(obj); }
-  remoteParts.clear();
-  patchCache.clear();   // re-extracted from live geometry next time
-  for (const q of regions) { if (q.marker) q.marker.visible = true; if (q.labelObj) q.labelObj.visible = true; }
-  applyMode();
-  applyClip();
-  applyLabelDensity();
-  $('infoBack').classList.add('hidden');
-  invalidate();
+  activeTerm = null;
+  activeCircuit = null;
+  selected = null;
+  applyRegionVisibility();
 }
 
-$('infoBack').addEventListener('click', restoreAssembly);
+/** tap-to-select, tap-again-to-deselect; tapping a different region ADDS it —
+    the chip bar is the set, and several solids side by side is the point */
+function toggleRegion(rid: string): void {
+  const adding = !selectionIds.has(rid);
+  activeTerm = null;
+  activeCircuit = null;
+  if (adding) selectionIds.add(rid);
+  else selectionIds.delete(rid);
+  const one = selectionIds.size === 1 ? [...selectionIds][0]! : null;
+  selected = one ? REGION_BY_ID.get(one) ?? null : null;
+  applyRegionVisibility();
+  if (adding && selected) flyToRegion(selected);
+}
 
-// ── E5: MindLink knowledge in the card (generated sidecar of record) ──
-interface KnowledgeCite { source: string; work: string; locator?: string }
-interface KnowledgeEntry { name?: string; anatomical?: { text: string; citations: KnowledgeCite[] } | null; functional?: { text: string; citations: KnowledgeCite[] } | null }
-let KNOWLEDGE: Record<string, KnowledgeEntry> | null = null;
-async function renderKnowledge(id: string): Promise<void> {
-  if (KNOWLEDGE === null) {
-    try {
-      KNOWLEDGE = (await (await fetch('/assets/brain/data/knowledge.json')).json()).parts as Record<string, KnowledgeEntry>;
-    } catch { KNOWLEDGE = {}; }
+function selectOnly(rid: string, fly = true): void {
+  activeTerm = null;
+  activeCircuit = null;
+  selectionIds.clear();
+  selectionIds.add(rid);
+  selected = REGION_BY_ID.get(rid) ?? null;
+  applyRegionVisibility();
+  if (fly && selected) flyToRegion(selected);
+}
+
+/** the legacy entry point the Slices view and the views seam call */
+function select(r: EnginePart, { fly = true }: { fly?: boolean; add?: boolean } = {}): void {
+  selectOnly(r.id, fly);
+}
+
+function openCorrelate(term: string | null, { fly = true }: { fly?: boolean } = {}): void {
+  if (!term) {
+    activeTerm = null;
+    applyRegionVisibility();
+    return;
   }
-  const k = KNOWLEDGE[id];
-  const box = document.getElementById('infoKnowledge');
-  if (!box) return;
-  if (!k) { box.classList.add('hidden'); return; }
-  const set = (pid: string, v?: string) => { (document.getElementById(pid) as HTMLElement).textContent = v ?? ''; };
-  set('knAnat', k.anatomical?.text);
-  set('knFunc', k.functional?.text);
-  const cites = [...(k.anatomical?.citations ?? []), ...(k.functional?.citations ?? [])];
-  (document.getElementById('knCites') as HTMLElement).innerHTML = cites
-    .slice(0, 4).map((c) => `<span class="cite">${c.source}${c.locator ? ' · ' + c.locator : ''}</span>`).join('');
-  void renderInstruments(id, box);
-  box.classList.remove('hidden');
+  const t = CORR_DOC?.terms.find((x) => x.term === term) ?? null;
+  activeCircuit = null;
+  activeTerm = term;
+  selectionIds.clear();
+  if (t) for (const rr of t.regions) selectionIds.add(rr.id);
+  selected = null;
+  applyRegionVisibility();
+  const first = t?.regions[0];
+  if (fly && first) {
+    const r = REGION_BY_ID.get(first.id);
+    if (r) flyToRegion(r);
+  }
 }
 
-// ── G6 THE INTERLINK: the part's instruments, linked to the battery ──
+function openCircuit(id: string | null, { fly = false }: { fly?: boolean } = {}): void {
+  if (!id) {
+    activeCircuit = null;
+    applyRegionVisibility();
+    return;
+  }
+  const c = CIRCUITS?.find((x) => x.id === id) ?? null;
+  activeTerm = null;
+  activeCircuit = id;
+  selectionIds.clear();
+  if (c) for (const m of c.members) selectionIds.add(m);
+  selected = null;
+  applyRegionVisibility();
+  const first = c?.members[0];
+  if (fly && first) {
+    const r = REGION_BY_ID.get(first);
+    if (r) flyToRegion(r);
+  }
+}
+
+// ---------------------------------------------------------- the solid layer --
+// THE SOLID SELECTION. One GLB per region (lane atlas-volume), added to the
+// scene with an IDENTITY transform: those vertices are already in this scene
+// frame (volume-scene-mm90 — origin at the volume box centre, 1 unit = 90 mm).
+// Fetched lazily on the first selection, cached for the session.
+// A region with no mesh — or whose mesh is still in flight — rides the voxel
+// fallback: the ray-marched label volume with the box's ghost shell OFF, so
+// the translucent pial surface stays the only ghost.
+interface SolidMeta {
+  glb?: string;
+  /** the dense LUT ids this region OWNS. A label may back several regions:
+      `lut[].regionId` names only the exact primary owner, so the hide/show
+      masks must be built from these lists, not from the LUT. */
+  ids?: number[];
+  voxels?: number;
+  centroid?: [number, number, number];
+  bbox?: number[][];
+  color?: string;
+  tris?: number;
+  frame?: string;
+  units?: string;
+}
+const solidRoot = new THREE.Group();
+solidRoot.name = 'solid-selection';
+solidRoot.renderOrder = 1;
+scene.add(solidRoot);
+const solidCache = new Map<string, THREE.Object3D>();
+/** region → its dense label ids, filled from regions-index.json (see SolidMeta.ids) */
+const solidIds = new Map<string, number[]>();
+const solidPending = new Set<string>();
+const solidFailed = new Set<string>();
+let SOLID_INDEX: Record<string, SolidMeta> | null = null;
+let solidIndexState: 'idle' | 'loading' | 'ready' | 'absent' = 'idle';
+const SOLID_LOAD_CAP = 6;   // concurrent fetches; the cache grows to all 120
+
+function solidColorOf(rid: string, meta: SolidMeta | null): THREE.Color {
+  const part = REGION_BY_ID.get(rid);
+  const c = new THREE.Color(meta?.color ?? (part ? regionColor(part) : '#c9a06a'));
+  const hsl = { h: 0, s: 0, l: 0 };
+  c.getHSL(hsl);
+  // the parcel hues are deep albedo; a SOLID anatomical mass needs them at a
+  // readable mid value under the same studio rig, and neighbours must differ
+  c.setHSL(hsl.h, Math.min(1, hsl.s * 1.22), THREE.MathUtils.clamp(hsl.l * 1.04 + 0.06, 0.42, 0.60));
+  return c;
+}
+
+function solidMaterial(rid: string, meta: SolidMeta | null): THREE.MeshPhysicalMaterial {
+  return new THREE.MeshPhysicalMaterial({
+    color: solidColorOf(rid, meta),
+    roughness: 0.62,
+    metalness: 0.0,
+    clearcoat: 0.04,
+    clearcoatRoughness: 0.6,
+    sheen: 0.14,
+    sheenColor: new THREE.Color('#ffb894'),
+    envMapIntensity: 0.55,
+    side: THREE.DoubleSide,        // a closed mass: both faces carry the light
+    clippingPlanes: clipPlanes,
+  });
+}
+
+async function ensureSolidIndex(): Promise<void> {
+  if (solidIndexState !== 'idle') return;
+  solidIndexState = 'loading';
+  try {
+    const doc = await fetchJSON<{ regions?: Record<string, SolidMeta> } | Record<string, SolidMeta>>(
+      '/assets/brain/volume/regions-index.json?v=@@V@@',
+    );
+    const map = (doc as { regions?: Record<string, SolidMeta> }).regions ?? (doc as Record<string, SolidMeta>);
+    SOLID_INDEX = map ?? null;
+    solidIndexState = SOLID_INDEX ? 'ready' : 'absent';
+    if (SOLID_INDEX) {
+      let n = 0;
+      solidIds.clear();
+      for (const [rid, m] of Object.entries(SOLID_INDEX)) {
+        if (!m) continue;
+        if (m.glb) n++;
+        if (Array.isArray(m.ids) && m.ids.length) solidIds.set(rid, m.ids);
+      }
+      console.log(`[atlas] solid region meshes: ${n} in the index, ${solidIds.size} id lists`);
+    }
+  } catch {
+    solidIndexState = 'absent';
+    SOLID_INDEX = null;
+    console.log('[atlas] no regions-index.json yet — the voxel fallback carries selection');
+  }
+  syncSolids();
+}
+
+async function loadSolidMesh(rid: string, meta: SolidMeta): Promise<void> {
+  if (!meta.glb) return;
+  solidPending.add(rid);
+  const url = meta.glb.startsWith('/') ? meta.glb : `/assets/brain/volume/${meta.glb}`;
+  try {
+    const obj = await loadModel(url);
+    const mat = solidMaterial(rid, meta);
+    obj.traverse((o: THREE.Object3D) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
+      mesh.material = mat;
+    });
+    const group = new THREE.Group();
+    group.name = `solid-${rid}`;
+    group.userData.rid = rid;
+    group.add(obj);
+    group.visible = selectionIds.has(rid);
+    solidRoot.add(group);
+    solidCache.set(rid, group);
+    console.log(`[atlas] solid mesh ${rid} on stage (${meta.tris ?? '?'} tris)`);
+  } catch (e) {
+    solidFailed.add(rid);
+    console.warn(`[atlas] solid mesh ${rid} failed — the voxel fallback carries it`, e);
+  } finally {
+    solidPending.delete(rid);
+    syncSolids();
+    ui?.refresh();
+    invalidate();
+  }
+}
+
+/** the regions the label-volume shader must draw: selected regions the GLB
+    layer is not (yet) showing */
+function shaderCarried(): Set<string> {
+  const out = new Set<string>();
+  for (const rid of selectionIds) {
+    const g = solidCache.get(rid);
+    if (g && g.visible) continue;
+    out.add(rid);
+  }
+  return out;
+}
+
+function writeSelectionMasks(ids: Set<string>): void {
+  const v = volumeState;
+  if (!v) return;
+  const sm = v.sel;
+  for (let i = 0; i < 256; i++) sm[i] = 0;
+  for (const rid of ids) {
+    // the region's OWN dense ids first (they cover the 32 regions whose labels
+    // are shared with an exact owner), then the LUT's primary-owner list
+    const own = solidIds.get(rid);
+    if (own) for (const x of own) sm[x] = 255;
+    const arr = v.byRegionId.get(rid);
+    if (arr) for (const x of arr) sm[x] = 255;
+  }
+  v.selTex.needsUpdate = true;
+  const on = v.uniforms.selOn;
+  if (on) on.value = ids.size ? 1 : 0;
+  const shell = v.uniforms.shellOn;
+  if (shell) shell.value = 0;   // the pial ghost is the ghost; the box is solid-only
+}
+
+function syncSolids(): void {
+  if (selectionIds.size === 0) {
+    for (const g of solidCache.values()) g.visible = false;
+    writeSelectionMasks(new Set());
+    if (volumeMesh) volumeMesh.visible = false;
+    return;
+  }
+  if (solidIndexState === 'idle') void ensureSolidIndex();
+  const want = new Set(selectionIds);
+  for (const [rid, g] of solidCache) g.visible = want.has(rid);
+  for (const rid of want) {
+    const meta = SOLID_INDEX?.[rid];
+    if (!meta?.glb) continue;
+    if (solidCache.has(rid) || solidPending.has(rid) || solidFailed.has(rid)) continue;
+    if (solidPending.size >= SOLID_LOAD_CAP) continue;
+    void loadSolidMesh(rid, meta);
+  }
+  const shaderIds = shaderCarried();
+  writeSelectionMasks(shaderIds);
+  if (volumeMesh) volumeMesh.visible = shaderIds.size > 0;
+}
+
+// ------------------------------------------------- the sidecars of record --
+interface KnowledgeCite { source: string; work: string; locator?: string }
+interface KnowledgeEntry {
+  name?: string;
+  anatomical?: { text: string; citations: KnowledgeCite[] } | null;
+  functional?: { text: string; citations: KnowledgeCite[] } | null;
+}
 interface CorrelateEntry {
   instrument: string; role: string; tier: string; credibility: string; via: string;
   observedEffect: string; flagged: string[] | null; hosted: string | null;
 }
-let CORRELATES: Record<string, CorrelateEntry[]> | null = null;
-async function renderInstruments(id: string, box: HTMLElement): Promise<void> {
-  if (CORRELATES === null) {
-    try {
-      CORRELATES = (await (await fetch('/assets/brain/data/correlates.json')).json()).parts as Record<string, CorrelateEntry[]>;
-    } catch { CORRELATES = {}; }
-  }
-  let host = box.querySelector('#knInstruments') as HTMLElement | null;
-  if (!host) {
-    host = document.createElement('div');
-    host.id = 'knInstruments';
-    host.className = 'kn';
-    host.innerHTML = '<label>Instruments that touch this part</label><ul class="inst-list" id="knInstList"></ul>';
-    box.append(host);
-  }
-  const list = host.querySelector('#knInstList') as HTMLElement;
-  list.replaceChildren();
-  const mine = (CORRELATES[id] ?? []).slice().sort((a, b) => {
-    const rank = (e: CorrelateEntry) => (e.role === "stimulator" ? 0 : e.role === "assessor" ? 1 : 2);
-    const tr = (e: CorrelateEntry) => (e.tier === "primary" ? 0 : e.tier === "secondary" ? 1 : e.tier === "tertiary" ? 2 : 3);
-    return rank(a) - rank(b) || tr(a) - tr(b);
-  });
-  // A fifth of the matrix rows carry the network-template sentence instead of
-  // a finding ("Co-engaged through the X network of record…"). Printed raw it
-  // reads as nonsense; collapsed it is honest structure: the instrument drives
-  // that network, this region is a member, and no pair-level finding is on
-  // record. Real findings lead.
-  const NETWORK_RE = /Co-engaged through the (.+?) network of record/;
-  const effectOf = (c: CorrelateEntry): { text: string; generic: boolean } => {
-    const t = (c.observedEffect ?? '').trim();
-    const m = t.match(NETWORK_RE);
-    if (m) {
-      return { generic: true, text: `Member of the ${m[1]} network — the instrument drives it; no pair-level finding is on record.` };
-    }
-    return { generic: false, text: t || 'No effect note on record for this pair.' };
-  };
-  const esc = (v: string) => v.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch] as string));
-  const ranked = mine.slice().sort((a, b) => {
-    const g = (e: CorrelateEntry) => (effectOf(e).generic ? 1 : 0);
-    return g(a) - g(b) || 0;
-  });
-  const renderOne = (c: CorrelateEntry): HTMLLIElement => {
-    const li = document.createElement('li');
-    li.className = `inst ${c.role} ${c.tier}`;
-    const flag = c.flagged?.length ? ' ⚑' : '';
-    const eff = effectOf(c);
-    const name = c.hosted
-      ? `<a class="inst-name" href="/instruments/${esc(c.hosted)}/">${esc(c.instrument)}</a>`
-      : `<span class="inst-name">${esc(c.instrument)}</span>`;
-    const run = c.hosted ? `<a class="inst-run" href="/instruments/run/#${esc(c.hosted)}" title="run it">run ↗</a>` : '';
-    li.innerHTML =
-      `<div class="inst-head">${name}<span class="inst-chip ${c.role}">${esc(c.role)}</span>` +
-      `<span class="inst-meta">${esc(c.tier)} · ${esc(c.credibility)}${flag}</span>${run}</div>` +
-      `<p class="inst-fx${eff.generic ? ' generic' : ''}">${esc(eff.text)}</p>`;
-    return li;
-  };
-  // the card is a panel, not a document: four instruments, then the full list
-  // on demand (the old wall of rows buried the anatomy and the page link)
-  const LIMIT = 4;
-  for (const c of ranked.slice(0, LIMIT)) list.append(renderOne(c));
-  if (mine.length > LIMIT) {
-    const rest = ranked.slice(LIMIT);
-    const li = document.createElement('li');
-    li.className = 'inst more';
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = `Show all ${mine.length} instruments ↓`;
-    btn.onclick = () => {
-      li.remove();
-      for (const c of rest) list.append(renderOne(c));
-    };
-    li.append(btn);
-    list.append(li);
-  }
-  if (!mine.length) {
-    const li = document.createElement('li');
-    li.className = 'inst none';
-    li.textContent = 'No graded instruments touch this part yet — the matrix records it as open.';
-    list.append(li);
-  }
+interface TermEntry { term: string; n: number; w: number; regions: { id: string; w: number }[] }
+interface CorrRegionDoc {
+  id: string; name: string; abbr: string; lobe: string; kind: string; side: string;
+  terms: string[]; instruments: Partial<Record<'assessor' | 'inhibitor' | 'stimulator', string[]>> | null;
+  hasPage: boolean;
 }
+interface CorrelateIndexDoc {
+  terms: TermEntry[];
+  regions: CorrRegionDoc[];
+  circuits: { id: string; label: string; members: string[]; relation: string; cite?: string }[];
+}
+interface InstrumentsIndexDoc {
+  pairs: number;
+  regionCount: number;
+  instruments: Record<string, { roles: string[]; regions: number; pairs: number }>;
+}
+interface GroupsDoc {
+  groups: { id: string; label: string; members: string[]; relation: string; cite?: string }[];
+}
+
+let KNOWLEDGE: Record<string, KnowledgeEntry> | null = null;
+let CORRELATES: Record<string, CorrelateEntry[]> | null = null;
+let CORR_DOC: UICorrelateDoc | null = null;
+let CIRCUITS: UICircuit[] | null = null;
+let INSTRUMENTS_INDEX: InstrumentsIndexDoc | null = null;
+
+function needlesOf(rid: string): UINeedle[] | null {
+  if (CORRELATES === null) return null;
+  return (CORRELATES[rid] ?? []).map((c) => ({
+    instrument: c.instrument,
+    role: c.role,
+    tier: c.tier,
+    credibility: c.credibility,
+    observedEffect: c.observedEffect,
+    hosted: c.hosted,
+  }));
+}
+
+function knowledgeOf(rid: string): UIKnowledge | null {
+  const k = KNOWLEDGE?.[rid];
+  if (!k) return null;
+  return {
+    anatomical: k.anatomical ? { text: k.anatomical.text, citations: k.anatomical.citations } : null,
+    functional: k.functional ? { text: k.functional.text, citations: k.functional.citations } : null,
+  };
+}
+
+let uiRegionCache: UIRegion[] | null = null;
+function uiRegions(): UIRegion[] {
+  if (uiRegionCache) return uiRegionCache;
+  uiRegionCache = regions.map((r) => ({
+    id: r.id,
+    name: r.name,
+    abbr: r.abbr,
+    side: r.side,
+    kind: r.kind,
+    lobe: r.lobe,
+    // one line of function: the document's `desc` when it has one, else its
+    // `node` field when that is prose rather than a mesh name (internal parts)
+    oneliner: (r.desc || (/[.;]/.test(r.node) && r.node.length > 42 ? r.node : '')).trim(),
+  }));
+  return uiRegionCache;
+}
+
+let pairTotal = 0;
+function pairsCount(): number {
+  if (INSTRUMENTS_INDEX) return INSTRUMENTS_INDEX.pairs;
+  if (!CORRELATES || pairTotal) return pairTotal;
+  for (const rows of Object.values(CORRELATES)) pairTotal += rows.length;
+  return pairTotal;
+}
+
+async function loadSidecars(): Promise<void> {
+  const load = async <T>(url: string): Promise<T | null> => {
+    try {
+      return await fetchJSON<T>(url);
+    } catch (e) {
+      console.warn('[atlas] sidecar missing', url, e);
+      return null;
+    }
+  };
+  const [kn, corr, idx, groups, inst] = await Promise.all([
+    load<{ parts: Record<string, KnowledgeEntry> }>('/assets/brain/data/knowledge.json'),
+    load<{ parts: Record<string, CorrelateEntry[]> }>('/assets/brain/data/correlates.json'),
+    load<CorrelateIndexDoc>('/assets/brain/data/correlate-index.json'),
+    load<GroupsDoc>('/assets/brain/data/region-groups.json'),
+    load<InstrumentsIndexDoc>('/assets/brain/data/instruments-index.json'),
+  ]);
+  if (kn?.parts) KNOWLEDGE = kn.parts;
+  if (corr?.parts) CORRELATES = corr.parts;
+  if (idx?.terms && idx.regions) {
+    CORR_DOC = {
+      terms: idx.terms,
+      regions: idx.regions.map((r) => ({
+        id: r.id, name: r.name, abbr: r.abbr, lobe: r.lobe, kind: r.kind, side: r.side,
+        terms: r.terms, instruments: r.instruments, hasPage: r.hasPage,
+      })),
+      circuits: idx.circuits,
+    };
+  }
+  if (groups?.groups) {
+    CIRCUITS = groups.groups.map((g) => ({
+      id: g.id,
+      label: g.label,
+      members: g.members,
+      relation: g.relation,
+      ...(g.cite ? { cite: g.cite } : {}),
+    }));
+  }
+  if (inst) INSTRUMENTS_INDEX = inst;
+  console.log(
+    `[atlas] sidecars: ${Object.keys(KNOWLEDGE ?? {}).length} anatomy/function records, ` +
+    `${Object.keys(CORRELATES ?? {}).length} instrument maps, ` +
+    `${CORR_DOC?.terms.length ?? 0} correlate terms, ${CIRCUITS?.length ?? 0} circuits`,
+  );
+  ui?.refresh();
+}
+
+function hostBridge(): UIHost {
+  return {
+    region: (id) => {
+      const r = REGION_BY_ID.get(id);
+      return r ? (uiRegions().find((x) => x.id === r.id) ?? null) : null;
+    },
+    allRegions: uiRegions,
+    lobeHex: LOBE_HEX,
+    lobeLabel: LOBE_LABEL,
+    lobeDesc: LOBE_DESC,
+    counts: () => ({
+      regions: regions.length,
+      structures: STRUCTURES?.length ?? 0,
+      lobes: DATA?.lobes.length ?? 0,
+      pairs: pairsCount(),
+      instruments: INSTRUMENTS_INDEX ? Object.keys(INSTRUMENTS_INDEX.instruments).length : 0,
+      regionsWithInstruments: INSTRUMENTS_INDEX?.regionCount ?? 0,
+    }),
+    voxelsOf: (id) => volumeVoxels.get(id) ?? centroidsDoc?.regions[id]?.count ?? null,
+    knowledge: knowledgeOf,
+    needles: needlesOf,
+    correlate: () => CORR_DOC,
+    circuits: () => CIRCUITS,
+    structures: () => STRUCTURES,
+    hasPage: (id) => REGION_PAGES ? REGION_PAGES.has(id) : true,
+    state: () => ({ selection: [...selectionIds], correlate: activeTerm, circuit: activeCircuit }),
+    toggle: toggleRegion,
+    only: (id) => selectOnly(id, true),
+    selectMany: (ids) => setSelectionIds(ids, false),
+    clear: clearSelection,
+    correlateTerm: (term) => openCorrelate(term),
+    circuit: (id) => openCircuit(id),
+    flyTo: (id) => {
+      const r = REGION_BY_ID.get(id);
+      if (r) flyToRegion(r);
+    },
+  };
+}
+
+function regionIdFromToken(tok: string): string | null {
+  const direct = REGION_BY_ID.get(tok);
+  if (direct) return direct.id;
+  const abbr = regions.find((r) => r.abbr.toLowerCase() === tok.toLowerCase());
+  return abbr ? abbr.id : null;
+}
+
+/** URL state — shared links and deterministic captures:
+    ?region=<id> (select + fly) · ?sel=a,b · ?corr=<term> · ?circuit=<id> ·
+    ?dd=regions|correlates · ?q=<query> · ?fly=1 */
+function applyDeepLinks(): void {
+  const term = qs.get('corr');
+  const circuit = qs.get('circuit');
+  const sel = qs.get('sel') ?? qs.get('region');
+  if (term) {
+    openCorrelate(term, { fly: false });
+  } else if (circuit) {
+    openCircuit(circuit, { fly: qs.get('fly') === '1' });
+  } else if (sel) {
+    const ids = sel.split(',').map(regionIdFromToken).filter((x): x is string => !!x);
+    if (ids.length) {
+      setSelectionIds(ids, false);
+      if (qs.get('region') || qs.get('fly') === '1') {
+        const first = ids[0] ? REGION_BY_ID.get(ids[0]) : null;
+        if (first) flyToRegion(first);
+      }
+    }
+  }
+  const dd = qs.get('dd');
+  if (dd === 'regions' || dd === 'correlates') ui?.open(dd);
+  const q = qs.get('q');
+  if (q && (dd === 'regions' || dd === 'correlates')) ui?.setQuery(dd, q);
+}
+
+// ── the card's own controls ────────────────────────────────────────────────
+$('infoClose').addEventListener('click', clearSelection);
+$('infoBack').addEventListener('click', restoreAssembly);
+$('infoFly').addEventListener('click', () => {
+  if (selected) flyToRegion(selected);
+});
+globalThis.addEventListener('keydown', (ev: KeyboardEvent) => {
+  if (ev.key !== 'Escape') return;
+  if (ui?.close()) return;                 // an open dropdown closes first
+  ui?.closeHover();
+  if (selectionIds.size || activeTerm || activeCircuit) clearSelection();
+});
 
 // ── E5 end ──
 
 // -------------------------------------------------------------- selection --
-function select(r: EnginePart, { fly = true, add = false } = {}): void {
-  if (selected) {
-    selected.marker.scale.setScalar(1);
-    selected.labelEl!.classList.remove('sel');
-    const nm = selected.node && nodeMeshes.get(selected.node);
-    // the surface stage is unlit (MeshBasicMaterial): no emissive channel
-    const em = nm && (nm.material as { emissive?: THREE.Color }).emissive;
-    if (em) em.setHex(0x000000);
-    document.querySelectorAll('.tree .item.selected').forEach((e) => e.classList.remove('selected'));
-  }
-  selected = r;
-  r.marker.scale.setScalar(1.7);
-  r.labelEl!.classList.add('sel');
-  const nm = r.node && nodeMeshes.get(r.node);
-  const em2 = nm && (nm.material as { emissive?: THREE.Color; color?: THREE.Color }).emissive;
-  if (em2 && nm) em2.set((nm.material as THREE.MeshBasicMaterial).color).multiplyScalar(0.35);
+// (the selection store lives above, beside the solid layer)
 
-  $('info').classList.remove('hidden');
-  $('infoAbbr').textContent = r.abbr;
-  $('infoSide').textContent = r.side === 'M' ? 'midline' : r.side + ' hemisphere';
-  const lobeChip = $('infoLobe');
-  lobeChip.textContent = r.lobe || '';
-  lobeChip.style.background = (LOBE_HEX[r.lobe] || '#666') + '55';
-  $('infoName').textContent = r.name;
-  $('infoCat').textContent = `atlas category: ${catOf(r)}`;
-  $('infoDesc').textContent = r.desc || '';
-  $('infoPages').textContent = r.pages ? `Atlas of the Human Brain (4th ed.) — pp. ${r.pages}` : 'Atlas of the Human Brain (4th ed.)';
-  $('info').dataset.id = r.id;
-  updatePageLink(r);
-  setSelection([r.id], add);
-  void renderKnowledge(r.id);
-  document.querySelectorAll(`.tree .item[data-id="${r.id}"]`).forEach((e) => e.classList.add('selected'));
-  invalidate();
-  if (fly || isolated) flyToRegion(r);
-  isolatePart(r);
+function restoreAssembly(): void {
+  clearSelection();
 }
-
-function catOf(r: EnginePart): string {
-  const g = groupOf(r);
-  return g + (r.kind === 'area' ? ' (cytoarchitectonic area)' : r.kind === 'sulcus' ? ' (sulcus)' : '');
-}
-
-$('infoClose').addEventListener('click', () => { $('info').classList.add('hidden'); restoreAssembly(); });
-globalThis.addEventListener('keydown', (ev) => {
-  if (ev.key !== 'Escape') return;
-  const card = document.getElementById('info');
-  if (card && !card.classList.contains('hidden')) { card.classList.add('hidden'); restoreAssembly(); }
-});
-$('infoFly').addEventListener('click', () => { if (selected) flyToRegion(selected); });
 
 // ---------------------------------------------------------------- camera ---
 interface FlyAnim { t0: number; ms: number; p0: THREE.Vector3; p1: THREE.Vector3; t0v: THREE.Vector3; t1: THREE.Vector3; }
 let flyAnim: FlyAnim | null = null;
 function flyTo(pos: readonly number[], target: readonly number[], ms = 850): void {
+  const dur = REDUCE_MOTION ? 0 : ms;   // prefers-reduced-motion: no flight
   flyAnim = {
-    t0: performance.now(), ms,
+    t0: performance.now(), ms: dur,
     p0: camera.position.clone(), p1: new THREE.Vector3(...pos),
     t0v: controls.target.clone(), t1: new THREE.Vector3(...target),
   };
@@ -1756,190 +1845,14 @@ document.querySelectorAll<HTMLButtonElement>('#views button').forEach((b) =>
   b.addEventListener('click', () => applyView(b.dataset.view ?? 'hero')));
 
 // -------------------------------------------------------------------- ui ---
-function buildLegend(): void {
-  const el = $('lobeLegend');
-  el.innerHTML = '';
-  for (const l of DATA!.lobes) {
-    if (l.key === 'insula') continue; // painted in ghost mode, not in lobar paint
-    const row = document.createElement('div');
-    row.className = 'chip-row';
-    const sw = document.createElement('span');
-    sw.className = 'swatch';
-    sw.style.background = l.color;
-    row.append(sw, document.createTextNode(l.label));
-    el.append(row);
-  }
-  const d = document.createElement('div');
-  d.className = 'desc';
-  d.textContent = 'Schematic teaching boundaries — not histological borders.';
-  el.append(d);
-}
-
-function buildTree(): void {
-  const tree = $('tree');
-  tree.innerHTML = '';
-  const groups = new Map<string, EnginePart[]>();
-  for (const r of regions) {
-    const g = groupOf(r);
-    if (!groups.has(g)) groups.set(g, []);
-    groups.get(g)?.push(r);
-  }
-  const order = ['Frontal lobe', 'Parietal lobe', 'Temporal lobe', 'Occipital lobe',
-    'Limbic & medial surfaces', 'Insula & opercula', 'Brodmann areas',
-    'Deep gray nuclei & medial temporal', 'Ventricles & CSF',
-    'White matter & limbic pathways', 'Optic, endocrine & midline', 'Cerebellum & brainstem', 'Other'];
-  for (const g of order) {
-    const items = groups.get(g);
-    if (!items) continue;
-    const det = document.createElement('details');
-    if (['Frontal lobe', 'Deep gray nuclei & medial temporal', 'Cerebellum & brainstem'].includes(g)) det.open = true;
-    const sum = document.createElement('summary');
-    sum.textContent = `${g} `;
-    const n = document.createElement('span');
-    n.className = 'count';
-    n.textContent = String(items.length);
-    sum.append(n);
-    const box = document.createElement('div');
-    box.className = 'items';
-    for (const r of items) {
-      const it = document.createElement('div');
-      it.className = 'item';
-      it.dataset.id = r.id;
-      const dot = document.createElement('span');
-      dot.className = 'dot';
-      dot.style.background = regionColor(r);
-      const a = document.createElement('span');
-      a.className = 'a';
-      a.textContent = r.abbr;
-      const nm = document.createElement('span');
-      nm.textContent = r.name + (r.side !== 'M' ? ` (${r.side})` : '');
-      it.append(dot, a, nm);
-      it.addEventListener('click', () => select(r, { fly: true }));
-      box.append(it);
-    }
-    det.append(sum, box);
-    tree.append(det);
-  }
-}
-
-function buildIndex(): void {
-  $('idxCount').textContent = `· ${STRUCTURES!.length} structures`;
-  const box = $('indexTree');
-  box.innerHTML = '';
-  const meshed = new Set(regions.map((r) => r.abbr));
-  const cats = new Map<string, StructureEntry[]>();
-  for (const s of STRUCTURES!) {
-    if (!cats.has(s.category)) cats.set(s.category, [] as StructureEntry[]);
-    cats.get(s.category)?.push(s);
-  }
-  for (const [cat, items] of [...cats.entries()].sort((a: [string, StructureEntry[]], b: [string, StructureEntry[]]) => b[1].length - a[1].length)) {
-    const det = document.createElement('details');
-    const sum = document.createElement('summary');
-    sum.textContent = `${cat} `;
-    const n = document.createElement('span');
-    n.className = 'count';
-    n.textContent = String(items.length);
-    sum.append(n);
-    const box2 = document.createElement('div');
-    box2.className = 'items';
-    for (const s of items) {
-      const it = document.createElement('div');
-      it.className = 'item';
-      it.dataset.abbr = s.abbr;
-      const a = document.createElement('span');
-      a.className = 'a';
-      a.textContent = s.abbr;
-      const nm = document.createElement('span');
-      nm.textContent = s.name;
-      it.append(a, nm);
-      if (meshed.has(s.abbr)) {
-        const eye = document.createElement('button');
-        eye.className = 'eye';
-        eye.type = 'button';
-        eye.setAttribute('aria-label', `hide or show ${s.name}`);
-        eye.textContent = '👁';
-        eye.addEventListener('click', (ev) => { ev.stopPropagation(); toggleHide(s.abbr); });
-        it.append(eye);
-      }
-      it.addEventListener('click', () => selectStructure(s));
-      it.addEventListener('dblclick', () => soloStructure(s.abbr));
-      box2.append(it);
-    }
-    det.append(sum, box2);
-    box.append(det);
-  }
-}
-
-function selectStructure(s: StructureEntry): void {
-  const matches = regions.filter((r) => r.abbr === s.abbr);
-  if (matches.length && matches[0]) {
-    select(matches[0], { fly: true });
-    return;
-  }
-  $('info').classList.remove('hidden');
-  $('infoAbbr').textContent = s.abbr;
-  $('infoSide').textContent = 'atlas index';
-  $('infoLobe').textContent = '';
-  $('infoName').textContent = s.name;
-  $('infoCat').textContent = `atlas category: ${s.category}`;
-  $('infoDesc').textContent = `Listed in the Atlas of the Human Brain (4th ed.) under “${s.category}”. This deep/subdivided structure is labeled in the atlas plates; use Ghost mode to explore its 3D neighborhood.`;
-  $('infoPages').textContent = s.pages ? `atlas pp. ${s.pages}` : '';
-  $('infoFly').style.display = 'none';
-}
-
-// search
-const searchBox = $('search') as HTMLInputElement;
-searchBox.addEventListener('input', (): void => {
-  const q = searchBox.value.trim().toLowerCase();
-  const box = $('searchResults');
-  if (q.length < 2) { box.classList.add('hidden'); return; }
-  box.innerHTML = '';
-  const add = (hit: { abbr: string; name: string; extra?: string | undefined; go: () => void }) => {
-    const el = document.createElement('div');
-    el.className = 'hit';
-    el.innerHTML = `<span class="a"></span><span class="n"></span><span class="c"></span>`;
-    (el.querySelector('.a') as HTMLElement).textContent = hit.abbr;
-    (el.querySelector('.n') as HTMLElement).textContent = hit.name;
-    (el.querySelector('.c') as HTMLElement).textContent = hit.extra ?? '';
-    el.addEventListener('click', () => {
-      box.classList.add('hidden');
-      searchBox.value = '';
-      hit.go();
-    });
-    box.append(el);
-  };
-  let count = 0;
-  for (const r of regions) {
-    if (count >= 8) break;
-    if (r.name.toLowerCase().includes(q) || r.abbr.toLowerCase().includes(q)) {
-      add({ abbr: r.abbr, name: r.name + (r.side !== 'M' ? ` (${r.side})` : ''), extra: '3D', go: () => select(r, { fly: true }) });
-      count++;
-    }
-  }
-  for (const s of STRUCTURES!) {
-    if (count >= 14) break;
-    if (s.name.toLowerCase().includes(q) || s.abbr.toLowerCase().includes(q)) {
-      const dup = regions.some((r) => r.abbr === s.abbr);
-      if (!dup) { add({ abbr: s.abbr, name: s.name, extra: s.category.split(',')[0], go: () => selectStructure(s) }); count++; }
-    }
-  }
-  box.classList.remove('hidden');
-});
+// The chip bar, the two searchable dropdowns and the information panel are
+// built in ui.ts; main.ts owns the data and the selection state it renders.
 
 // controls wiring
 // ONE VIEW: the modes/Labels/Cut controls no longer exist in the UI. The
 // hidden #clipPos/#ghostOpacity inputs stay because applyMode/applyClip read
 // them once at init — the engine keeps its shape, the panel keeps its calm.
 $('resetCam').addEventListener('click', () => applyView('hero'));
-
-document.getElementById('showAll')?.addEventListener('click', () => {
-  hiddenParts.clear();
-  soloAbbr = null;
-  selectionIds.clear();
-  applyMode();
-  applyLabelDensity();
-  applyRegionVisibility();
-});
 
 addEventListener('resize', () => {
   sizeToStage();
@@ -1963,14 +1876,13 @@ let shotFrames = 0;        // ?shot=1 contract: __READY after 3 rendered frames
 function frame(): void {
   rafId = null;
   if (flyAnim) {
-    const t = Math.min(1, (performance.now() - flyAnim.t0) / flyAnim.ms);
+    const t = flyAnim.ms <= 0 ? 1 : Math.min(1, (performance.now() - flyAnim.t0) / flyAnim.ms);
     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     camera.position.lerpVectors(flyAnim.p0, flyAnim.p1, e);
     controls.target.lerpVectors(flyAnim.t0v, flyAnim.t1, e);
     if (t >= 1) flyAnim = null;
   }
   const moved = controls.update();
-  if (isolated) applyIsolation();   // THE ISOLATION STATE: per-frame assertion wins any race
   if (moved || dirty || (SHOT && shotFrames < 3)) {
     updateLabelFade();
     renderer.render(scene, camera);
@@ -2246,13 +2158,33 @@ async function main(): Promise<void> {
 
   setMsg('Placing region markers…');
   buildMarkers();
-  buildLegend();
-  buildTree();
-  buildIndex();
-  // THE STAGE: the volume mounts for every visitor, SHOT or not
-  if (!volumeState) mountVolumeStage().catch((e) => console.error('volume stage:', e));
+  // the lobe key the information panel shows
+  for (const l of DATA.lobes) {
+    LOBE_LABEL[l.key] = l.label;
+    LOBE_DESC[l.key] = l.desc;
+  }
   applyMode();
   applyClip();
+
+  // THE STAGE and the UI come up in parallel: the volume streams in, the
+  // sidecars (knowledge, instruments, correlates, circuits) load behind it,
+  // and the selection bar is usable the moment it paints. Deep links are
+  // applied only when both are ready — a ?region= fly-to must not race the
+  // camera pull-back the volume performs on mount.
+  const volumeJob = volumeState ? Promise.resolve() : mountVolumeStage();
+  const sidecarsJob = loadSidecars();
+  try {
+    ui = mountUI(hostBridge());
+  } catch (e) {
+    console.error('[atlas] selection UI failed to mount', e);
+  }
+  void Promise.all([volumeJob, sidecarsJob])
+    .then(() => {
+      applyDeepLinks();
+      (globalThis as Record<string, unknown>).__ATLAS_READY = true;
+      invalidate();
+    })
+    .catch((e) => console.error('[atlas] stage init:', e));
 
   // URL overrides for deterministic screenshots
   const pose = qs.get('pose');
@@ -2266,17 +2198,6 @@ async function main(): Promise<void> {
   }
   computeFit();
   if (!SHOT && camera.aspect < 1.05 && fitReady) fitBrainToView();
-  const sel = qs.get('sel') ?? qs.get('region');   // ?region= — THE INTERLINK:
-  // the battery's region chips link here with the part id of record
-  if (sel) {
-    const r = regions.find((x) => x.id === sel || x.abbr.toLowerCase() === sel.toLowerCase());
-    if (r) { mode = 'ghost'; applyMode(); select(r, { fly: false }); isolatePart(r); }
-  }
-  if (qs.get('index') === '1') {
-    const d = $('fullIndex') as HTMLDetailsElement;
-    d.open = true;
-    d.querySelectorAll('details').forEach((x, i) => { if (i < 3) x.open = true; });
-  }
   const clip = qs.get('clip');
   if (clip) {
     const [a = 'none', p] = (clip ?? 'none:none').split(':') as [ClipAxisName, string?];
@@ -2317,7 +2238,7 @@ const ready = main().catch((e) => {
     isolate(id: string) {
       const r = regions.find((x) => x.id === id);
       if (!r) return `no part ${id}`;
-      try { isolatePart(r); return `isolated ${id}`; }
+      try { selectOnly(r.id); return `isolated ${id}`; }
       catch (e) { return `ERROR: ${String(e)}`; }
     },
     restore() { restoreAssembly(); return "restored"; },

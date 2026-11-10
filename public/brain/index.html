@@ -65,33 +65,122 @@
   <div class="auth-slot" id="auth-slot"></div>
 </header>
 
-<!-- the atlas experience (engine: atlas.js, verbatim from the 2026-09 build) -->
+<!-- the atlas experience (engine: atlas.js) -->
 <div id="stage" aria-label="Interactive photorealistic brain atlas"></div>
 <div id="vignette" aria-hidden="true"></div>
 <div id="labels" aria-hidden="true"></div>
 
-<!-- LEFT PANE — Structure: navigate the anatomy (search, hierarchy, plates) -->
-<aside id="panel" aria-label="Atlas structure and search">
-  <p class="pane-title">Structure</p>
-  <div id="modeNote" class="note">Pick a region — hover the brain to name it, click to light it.</div>
-  <div id="lobeLegend" class="legend hidden"></div>
-  <input id="search" type="search" placeholder="Search 900+ structures or regions…" autocomplete="off" spellcheck="false">
-  <div id="searchResults" class="results hidden"></div>
-  <div id="tree" class="tree"></div>
-  <details id="fullIndex">
-    <summary>Complete atlas index <span id="idxCount" class="count"></span></summary>
-    <div id="indexTree" class="tree small"></div>
-  </details>
+<!-- ── TOP-CENTRE SELECTION BAR ─────────────────────────────────────────
+     The only selection surface besides clicking the brain: one slim row,
+     chips of what is lit, and the two searchable dropdowns. -->
+<div id="selbar" class="selbar" aria-label="Selection">
+  <div class="selbar-row">
+    <span class="sel-sum" id="selSummary" aria-live="polite">The whole brain</span>
+    <div class="chips" id="chips" role="list" aria-label="Selected regions"></div>
+    <div class="sel-actions">
+      <button type="button" id="ddRegionsBtn" class="sel-btn" aria-expanded="false" aria-controls="ddRegions">
+        <svg class="ic" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        Regions <span class="caret" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" id="ddCorrBtn" class="sel-btn" aria-expanded="false" aria-controls="ddCorr">
+        <svg class="ic" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.1"/><circle cx="19" cy="5.5" r="2.1"/><circle cx="19" cy="18.5" r="2.1"/><path d="m7 11 9.8-4.8M7 13l9.8 4.8"/></svg>
+        Neural correlates <span class="caret" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" id="selClear" class="sel-clear" hidden>Clear</button>
+    </div>
+  </div>
+
+  <div id="ddRegions" class="dd" role="dialog" aria-label="Regions" hidden>
+    <div class="dd-search">
+      <input id="ddRegionsQ" type="search" placeholder="Filter regions — name, abbr or lobe" autocomplete="off" spellcheck="false" aria-label="Filter regions">
+    </div>
+    <div class="dd-lobes" id="ddLobes" role="group" aria-label="Browse by lobe"></div>
+    <div class="dd-list" id="ddRegionsList" role="listbox" aria-label="Regions"></div>
+    <details class="dd-index" id="ddIndex">
+      <summary>Complete atlas index <span class="count" id="idxCount"></span></summary>
+      <div class="dd-list small" id="indexTree"></div>
+    </details>
+  </div>
+
+  <div id="ddCorr" class="dd" role="dialog" aria-label="Neural correlates" hidden>
+    <div class="dd-search">
+      <input id="ddCorrQ" type="search" placeholder="A term — thinking, memory, reward, fear, language…" autocomplete="off" spellcheck="false" aria-label="Search neural correlate terms">
+    </div>
+    <div class="dd-terms" id="ddCorrTerms" role="listbox" aria-label="Correlate terms"></div>
+    <div class="dd-list" id="ddCorrRegions" role="listbox" aria-label="Regions implicated by this term"></div>
+  </div>
+</div>
+
+<!-- ── LEFT PANE — INFORMATION about what is on the brain ─────────────── -->
+<aside id="panel" aria-label="Atlas information">
+  <p class="pane-title" id="paneTitle">The brain, whole</p>
+  <div id="panelScroll" class="panel-scroll">
+
+    <!-- nothing selected: the whole-brain read -->
+    <section id="panelIntro">
+      <h2 class="pi-h">What this is</h2>
+      <p class="pi-lead">A photorealistic atlas of the human brain built from the fsaverage population-average cortex and a 1 mm voxel label volume of record — the pial surface you are looking at, parcellated.</p>
+      <div class="pi-prov" id="piProv">
+        <div><span>Surface</span><span class="pv">fsaverage pial · 21-subject gender-neutral adult average</span></div>
+        <div><span>Cortex</span><span class="pv">Destrieux a2009s cortical parcellation</span></div>
+        <div><span>Subcortex</span><span class="pv">ASEG subcortical segmentation</span></div>
+        <div><span>Nomenclature</span><span class="pv">Mai, Majtanik &amp; Paxinos, <em>Atlas of the Human Brain</em> (4th ed., 2016)</span></div>
+      </div>
+      <div class="pi-counts" id="piCounts"></div>
+      <div class="pi-key">
+        <label>Lobe key</label>
+        <div class="lobe-key" id="lobeKey"></div>
+      </div>
+      <p class="pi-tip">Hover the brain to name a region. Click it to select — the rest turns to a ghost, the selection stays solid. Select several to compare them side by side.</p>
+    </section>
+
+    <!-- one region selected: the card of record (the ref-A shape) -->
+    <section id="info" hidden>
+      <div class="tagrow">
+        <span id="infoAbbr" class="abbr"></span>
+        <span id="infoSide" class="chip"></span>
+        <span id="infoLobe" class="chip lobe"></span>
+        <button id="infoClose" type="button" title="Clear selection" aria-label="Clear selection">✕</button>
+      </div>
+      <h2 id="infoName"></h2>
+      <div id="infoCat" class="cat"></div>
+      <div id="infoPages" class="pages"></div>
+      <div id="infoKnowledge">
+        <div class="kn"><label>Anatomy</label><p id="knAnat"></p></div>
+        <div class="kn"><label>Function</label><p id="knFunc"></p></div>
+        <div class="kn cites" id="knCites"></div>
+      </div>
+      <p id="infoDesc"></p>
+      <div id="infoInstruments" class="kn inst-block"></div>
+      <a id="infoPage" class="info-page" href="/regions/" hidden>Open region page ↗</a>
+      <div class="info-actions">
+        <button id="infoFly" type="button" class="ghost-btn">Fly to region</button>
+        <button id="infoBack" type="button" class="ghost-btn hidden">← Full brain</button>
+      </div>
+    </section>
+
+    <!-- several regions: compact rows, expandable in place -->
+    <section id="panelMulti" hidden>
+      <div class="pm-head">
+        <h2 id="pmTitle"></h2>
+        <div id="pmSub" class="pm-sub"></div>
+      </div>
+      <div id="pmRows" class="pm-rows"></div>
+    </section>
+
+    <!-- a neural correlate term -->
+    <section id="panelCorr" hidden></section>
+
+    <!-- a circuit -->
+    <section id="panelCircuit" hidden></section>
+  </div>
+
   <p class="atlas-cite">Mai, Majtanik &amp; Paxinos, <em>Atlas of the Human Brain</em>, 4th ed. · fsaverage cortical surface</p>
 </aside>
 
-<!-- RIGHT PANE — Display: how the anatomy is rendered -->
+<!-- ── RIGHT PANE — DISPLAY: how the anatomy is rendered ──────────────── -->
 <aside id="controls" aria-label="Display controls">
   <p class="pane-title">Display</p>
-  <!-- ONE VIEW (CEO 2026-11-03): the CUT row, reveal-slices slider, Labels
-       row and mode row are gone from the UI. The engine hard-requires
-       #clipPos/#ghostOpacity (applyClip/applyMode read them), so the inputs
-       stay in the markup hidden — absent as UI, alive for the engine. -->
   <div class="ctl" id="clipCtl" hidden>
     <input id="clipPos" type="range" min="-0.8" max="0.8" step="0.005" value="0" hidden tabindex="-1" aria-hidden="true">
   </div>
@@ -99,15 +188,12 @@
     <input id="ghostOpacity" type="range" min="0.04" max="0.6" step="0.01" value="0.15" hidden tabindex="-1" aria-hidden="true">
   </div>
   <div class="ctl">
-    <button id="showAll" type="button" style="width:100%;text-align:left;padding:6px 10px;">Full brain</button>
-  </div>
-  <div class="ctl">
     <label>Scene</label>
     <div class="seg" id="sceneMode">
       <button type="button" data-scene="3d" class="active">3D</button>
       <button type="button" data-scene="slices">Slices</button>
     </div>
-  </div>
+    <p class="note pane-note" id="modeNote"></p>
   </div>
   <div class="ctl">
     <label>Orientation</label>
@@ -126,34 +212,14 @@
   </div>
 </aside>
 
-<button id="toggle-index" class="chrome-toggle" type="button" aria-expanded="false">Index</button>
-<button id="toggle-controls" class="chrome-toggle" type="button" aria-expanded="false">Tools</button>
+<!-- the cursor-anchored region card on the brain -->
+<div id="hovercard" class="hovercard" hidden role="dialog" aria-label="Region under the cursor"></div>
 
-<div id="info" class="hidden">
-  <button id="infoClose" title="Close">✕</button>
-  <div class="tagrow">
-    <span id="infoAbbr" class="abbr"></span>
-    <span id="infoSide" class="chip"></span>
-    <span id="infoLobe" class="chip lobe"></span>
-  </div>
-  <h2 id="infoName"></h2>
-  <div id="infoCat" class="cat"></div>
-  <p id="infoDesc"></p>
-  <div id="infoPages" class="pages"></div>
-  <div id="infoKnowledge" class="hidden">
-    <div class="kn"><label>Anatomy</label><p id="knAnat"></p></div>
-    <div class="kn"><label>Function</label><p id="knFunc"></p></div>
-    <div class="kn" id="knCites"></div>
-  </div>
-  <a id="infoPage" class="info-page" href="/regions/" hidden>Open region page ↗</a>
-  <button id="infoFly">Fly to structure</button>
-  <button id="infoBack" class="hidden">← Full brain</button>
-</div>
-
+<div id="lobeLegend" class="hidden" aria-hidden="true"></div>
 <div id="tooltip" class="hidden"></div>
-<div id="hint">drag&nbsp;·&nbsp;rotate&nbsp;&nbsp;&nbsp;scroll&nbsp;·&nbsp;zoom&nbsp;&nbsp;&nbsp;click marker&nbsp;·&nbsp;details</div>
+<div id="hint">drag&nbsp;·&nbsp;rotate&nbsp;&nbsp;&nbsp;scroll&nbsp;·&nbsp;zoom&nbsp;&nbsp;&nbsp;hover&nbsp;·&nbsp;name&nbsp;&nbsp;&nbsp;click&nbsp;·&nbsp;select</div>
 
-<div id="loading"><div class="spin"></div><div id="loadMsg">Assembling the brain…</div></div>
+<div id="loading"><div class="spin"></div><div id="loadMsg">Assembling the brain...</div></div>
 
 <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
   <h2 class="auth-title" id="auth-title">Sign in to nanonetes</h2>
@@ -164,7 +230,7 @@
     <label class="auth-field-label" for="auth-email">Email</label>
     <input class="auth-field" type="email" id="auth-email" name="email" autocomplete="email" required>
     <label class="auth-field-label" for="auth-password">Password</label>
-    <input class="auth-field" type="password" id="auth-password" name="password" autocomplete="current-password" minlength="8" required>
+    <input class="auth-field" type="password" id="auth-password" name="auth-password" autocomplete="current-password" minlength="8" required>
     <output class="auth-error" id="auth-error" role="alert" for="auth-email-form"></output>
     <button class="auth-submit" type="submit" id="auth-submit">Sign in</button>
     <button class="auth-altmode" type="button" id="auth-altmode">Create an account instead</button>
@@ -175,16 +241,6 @@
 
 <script src="/assets/brand/nav.js?v=@@V@@"></script>
 <script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
-<script>
-  /* chrome-layer glue: the panel and controls are guests on small screens */
-  for (const [btn, sel] of [["toggle-index", "#panel"], ["toggle-controls", "#controls"]]) {
-    document.getElementById(btn).addEventListener("click", (e) => {
-      const t = document.querySelector(sel);
-      const open = t.classList.toggle("open");
-      e.currentTarget.setAttribute("aria-expanded", String(open));
-    });
-  }
-</script>
 <script type="module" src="/assets/app/atlas.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
 </body>
