@@ -50,6 +50,14 @@
   .region-runlink { margin: 12px 0 0; }
   .role-link { font-size: 13.5px; text-decoration: none; border: 1px solid var(--line, #2a2a2e); padding: 7px 14px; border-radius: 4px; color: var(--ink, #e8e8e3); }
   .role-link:hover { border-color: var(--region-accent); }
+  .region-corr { border-top: 1px solid var(--line, #2a2a2e); margin: 30px 0 0; padding: 18px 0 0; }
+  .region-corr h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .region-corr .corr-list { list-style: none; margin: 14px 0 0; padding: 0; max-width: 74ch; }
+  .region-corr .corr-list li { display: flex; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--line, #2a2a2e) 55%, transparent); }
+  .region-corr .ct { flex: 1; font-size: 15.5px; }
+  .region-corr .cw { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; color: var(--region-accent); }
+  .region-corr .corr-foot { font-size: 13px; color: var(--ink-soft, #8b8b83); margin: 12px 0 0; max-width: 74ch; }
+  .region-corr .corr-gap { font-size: 13.5px; color: var(--ink-soft, #9a9a90); margin: 14px 0 0; max-width: 74ch; }
 </style>
 </head>
 <body>
@@ -86,6 +94,31 @@
       <div class="label">Where it sits</div>
       <p id="region-sits"></p>
     </div>
+  </section>
+  <section class="region-corr">
+    <h2>Neural correlates of record</h2>
+    <p class="region-note">The decoded cognitive profile of record for this part — the behaviour, action and thought terms its studies are about, weighted against the corpus baseline. Top 18 by association weight.</p>
+    <ol class="corr-list">
+      <li><span class="ct">amygdala</span><span class="cw">0.048431</span></li>
+      <li><span class="ct">emotional</span><span class="cw">0.024650</span></li>
+      <li><span class="ct">emotion</span><span class="cw">0.017665</span></li>
+      <li><span class="ct">faces</span><span class="cw">0.014303</span></li>
+      <li><span class="ct">neutral</span><span class="cw">0.013061</span></li>
+      <li><span class="ct">fear</span><span class="cw">0.011060</span></li>
+      <li><span class="ct">negative</span><span class="cw">0.009385</span></li>
+      <li><span class="ct">social</span><span class="cw">0.008961</span></li>
+      <li><span class="ct">regulation</span><span class="cw">0.008774</span></li>
+      <li><span class="ct">pictures</span><span class="cw">0.008693</span></li>
+      <li><span class="ct">threat</span><span class="cw">0.008194</span></li>
+      <li><span class="ct">facial</span><span class="cw">0.008116</span></li>
+      <li><span class="ct">stimuli</span><span class="cw">0.007999</span></li>
+      <li><span class="ct">anxiety</span><span class="cw">0.007933</span></li>
+      <li><span class="ct">fearful</span><span class="cw">0.007771</span></li>
+      <li><span class="ct">responses</span><span class="cw">0.007758</span></li>
+      <li><span class="ct">affective</span><span class="cw">0.007562</span></li>
+      <li><span class="ct">hippocampus</span><span class="cw">0.007089</span></li>
+    </ol>
+    <p class="corr-foot">Ranked by Neurosynth v7 association weight (the sharper the weight, the more this part’s studies lean on the term). All 2,541 decoded terms in the atlas are searchable from the dropdown.</p>
   </section>
   <section class="region-story" id="region-story"></section>
 </main>

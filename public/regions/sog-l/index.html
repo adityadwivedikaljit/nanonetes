@@ -50,6 +50,14 @@
   .region-runlink { margin: 12px 0 0; }
   .role-link { font-size: 13.5px; text-decoration: none; border: 1px solid var(--line, #2a2a2e); padding: 7px 14px; border-radius: 4px; color: var(--ink, #e8e8e3); }
   .role-link:hover { border-color: var(--region-accent); }
+  .region-corr { border-top: 1px solid var(--line, #2a2a2e); margin: 30px 0 0; padding: 18px 0 0; }
+  .region-corr h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .region-corr .corr-list { list-style: none; margin: 14px 0 0; padding: 0; max-width: 74ch; }
+  .region-corr .corr-list li { display: flex; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--line, #2a2a2e) 55%, transparent); }
+  .region-corr .ct { flex: 1; font-size: 15.5px; }
+  .region-corr .cw { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; color: var(--region-accent); }
+  .region-corr .corr-foot { font-size: 13px; color: var(--ink-soft, #8b8b83); margin: 12px 0 0; max-width: 74ch; }
+  .region-corr .corr-gap { font-size: 13.5px; color: var(--ink-soft, #9a9a90); margin: 14px 0 0; max-width: 74ch; }
 </style>
 </head>
 <body>
@@ -86,6 +94,31 @@
       <div class="label">Where it sits</div>
       <p id="region-sits"></p>
     </div>
+  </section>
+  <section class="region-corr">
+    <h2>Neural correlates of record</h2>
+    <p class="region-note">The decoded cognitive profile of record for this part — the behaviour, action and thought terms its studies are about, weighted against the corpus baseline. Top 18 by association weight.</p>
+    <ol class="corr-list">
+      <li><span class="ct">visual</span><span class="cw">0.017882</span></li>
+      <li><span class="ct">spatial</span><span class="cw">0.010056</span></li>
+      <li><span class="ct">attention</span><span class="cw">0.009395</span></li>
+      <li><span class="ct">parietal</span><span class="cw">0.008415</span></li>
+      <li><span class="ct">object</span><span class="cw">0.007285</span></li>
+      <li><span class="ct">occipital</span><span class="cw">0.006422</span></li>
+      <li><span class="ct">memory</span><span class="cw">0.006204</span></li>
+      <li><span class="ct">ips</span><span class="cw">0.005966</span></li>
+      <li><span class="ct">encoding</span><span class="cw">0.005688</span></li>
+      <li><span class="ct">tasks</span><span class="cw">0.005647</span></li>
+      <li><span class="ct">target</span><span class="cw">0.005558</span></li>
+      <li><span class="ct">motion</span><span class="cw">0.005540</span></li>
+      <li><span class="ct">objects</span><span class="cw">0.005010</span></li>
+      <li><span class="ct">attentional</span><span class="cw">0.004796</span></li>
+      <li><span class="ct">task</span><span class="cw">0.004761</span></li>
+      <li><span class="ct">reading</span><span class="cw">0.004476</span></li>
+      <li><span class="ct">intraparietal</span><span class="cw">0.004417</span></li>
+      <li><span class="ct">search</span><span class="cw">0.004077</span></li>
+    </ol>
+    <p class="corr-foot">Ranked by Neurosynth v7 association weight (the sharper the weight, the more this part’s studies lean on the term). All 2,541 decoded terms in the atlas are searchable from the dropdown.</p>
   </section>
   <section class="region-story" id="region-story"></section>
 </main>

@@ -50,6 +50,14 @@
   .region-runlink { margin: 12px 0 0; }
   .role-link { font-size: 13.5px; text-decoration: none; border: 1px solid var(--line, #2a2a2e); padding: 7px 14px; border-radius: 4px; color: var(--ink, #e8e8e3); }
   .role-link:hover { border-color: var(--region-accent); }
+  .region-corr { border-top: 1px solid var(--line, #2a2a2e); margin: 30px 0 0; padding: 18px 0 0; }
+  .region-corr h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .region-corr .corr-list { list-style: none; margin: 14px 0 0; padding: 0; max-width: 74ch; }
+  .region-corr .corr-list li { display: flex; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--line, #2a2a2e) 55%, transparent); }
+  .region-corr .ct { flex: 1; font-size: 15.5px; }
+  .region-corr .cw { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; color: var(--region-accent); }
+  .region-corr .corr-foot { font-size: 13px; color: var(--ink-soft, #8b8b83); margin: 12px 0 0; max-width: 74ch; }
+  .region-corr .corr-gap { font-size: 13.5px; color: var(--ink-soft, #9a9a90); margin: 14px 0 0; max-width: 74ch; }
 </style>
 </head>
 <body>
@@ -86,6 +94,32 @@
       <div class="label">Where it sits</div>
       <p id="region-sits"></p>
     </div>
+  </section>
+  <section class="region-corr">
+    <h2>Neural correlates of record</h2>
+    <p class="region-note">This part has no master dossier on record, so the profile below was decoded from the Neurosynth v7 corpus of record with the same ROI law the other regions use: a study counts when at least one of its reported peaks falls within 10 mm of the coordinate of record (MNI 0, -44, 34) — 1,079 studies and 1,526 peaks. Association is the mean tf-idf term weight across those studies minus the corpus mean.</p>
+    <ol class="corr-list">
+      <li><span class="ct">network</span><span class="cw">0.012646</span></li>
+      <li><span class="ct">connectivity</span><span class="cw">0.011087</span></li>
+      <li><span class="ct">default</span><span class="cw">0.009865</span></li>
+      <li><span class="ct">dmn</span><span class="cw">0.009667</span></li>
+      <li><span class="ct">posterior cingulate</span><span class="cw">0.009155</span></li>
+      <li><span class="ct">networks</span><span class="cw">0.008876</span></li>
+      <li><span class="ct">self</span><span class="cw">0.008504</span></li>
+      <li><span class="ct">memory</span><span class="cw">0.008091</span></li>
+      <li><span class="ct">functional connectivity</span><span class="cw">0.007437</span></li>
+      <li><span class="ct">default mode</span><span class="cw">0.007254</span></li>
+      <li><span class="ct">cingulate</span><span class="cw">0.007047</span></li>
+      <li><span class="ct">mode</span><span class="cw">0.006701</span></li>
+      <li><span class="ct">precuneus</span><span class="cw">0.006503</span></li>
+      <li><span class="ct">retrieval</span><span class="cw">0.006352</span></li>
+      <li><span class="ct">posterior</span><span class="cw">0.006054</span></li>
+      <li><span class="ct">emotional</span><span class="cw">0.005895</span></li>
+      <li><span class="ct">social</span><span class="cw">0.005669</span></li>
+      <li><span class="ct">episodic</span><span class="cw">0.005554</span></li>
+    </ol>
+    <p class="corr-foot">Ranked by Neurosynth v7 association weight (the sharper the weight, the more this part’s studies lean on the term). All 2,541 decoded terms in the atlas are searchable from the dropdown.</p>
+    <p class="corr-gap">Not on record for this part yet: anatomy and function text, graded instrument pairs, and papers of record. That is a gap in the downloaded corpus, not a claim about the region.</p>
   </section>
   <section class="region-story" id="region-story"></section>
 </main>

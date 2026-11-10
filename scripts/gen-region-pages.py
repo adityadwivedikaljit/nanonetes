@@ -5,15 +5,27 @@
 Each page is the SAME bootstrap shell: window.__REGION_ID__ +
 /assets/regions/render.js renders everything from the data of record —
 anatomy, what-it-does, the graded instrument story, per-lobe theme.
+
+The shell also carries a STATIC "Neural correlates of record" block, built
+here from public/assets/brain/data/correlate-index.json (see
+scripts/gen-correlate-index.py, which must run first). 110 parts have a
+master dossier with a decoded Neurosynth v7 profile; the 10 Brodmann areas
+have no dossier at all, so their profile was decoded from the v7 corpus of
+record by the same ROI law — the block says which is which, and says plainly
+what is not on record. Nothing on these pages is typed by hand.
+
 Run from repo root; writes into public/.
 
 Usage: python3 scripts/gen-region-pages.py
 """
+import html
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "public" / "assets" / "brain" / "data"
+INDEX = DATA / "correlate-index.json"
+TOP_CORRELATES = 18
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -67,6 +79,14 @@ TEMPLATE = """<!DOCTYPE html>
   .region-runlink { margin: 12px 0 0; }
   .role-link { font-size: 13.5px; text-decoration: none; border: 1px solid var(--line, #2a2a2e); padding: 7px 14px; border-radius: 4px; color: var(--ink, #e8e8e3); }
   .role-link:hover { border-color: var(--region-accent); }
+  .region-corr { border-top: 1px solid var(--line, #2a2a2e); margin: 30px 0 0; padding: 18px 0 0; }
+  .region-corr h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .region-corr .corr-list { list-style: none; margin: 14px 0 0; padding: 0; max-width: 74ch; }
+  .region-corr .corr-list li { display: flex; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--line, #2a2a2e) 55%, transparent); }
+  .region-corr .ct { flex: 1; font-size: 15.5px; }
+  .region-corr .cw { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; color: var(--region-accent); }
+  .region-corr .corr-foot { font-size: 13px; color: var(--ink-soft, #8b8b83); margin: 12px 0 0; max-width: 74ch; }
+  .region-corr .corr-gap { font-size: 13.5px; color: var(--ink-soft, #9a9a90); margin: 14px 0 0; max-width: 74ch; }
 </style>
 </head>
 <body>
@@ -104,6 +124,7 @@ TEMPLATE = """<!DOCTYPE html>
       <p id="region-sits"></p>
     </div>
   </section>
+__CORRELATES__
   <section class="region-story" id="region-story"></section>
 </main>
 
@@ -115,6 +136,62 @@ TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
+def correlates_block(rid, index, weights, vocab_size):
+    """The static 'Neural correlates of record' block for one part.
+
+    Every number here comes from correlate-index.json, which was itself built
+    from the on-disk masters (or decoded from the v7 corpus when no master
+    exists). Nothing is typed by hand.
+    """
+    reg = index["by_id"].get(rid)
+    rows = sorted(weights.get(rid, []), key=lambda x: (-x[0], x[1]))[:TOP_CORRELATES]
+    if not rows:
+        return (
+            '  <section class="region-corr">\n'
+            '    <h2>Neural correlates of record</h2>\n'
+            f'    <p class="region-note">No decoded cognitive profile is on record for '
+            f'{html.escape(reg["name"] if reg else rid)} — no Neurosynth v7 master dossier and no '
+            'coordinate to decode from. The atlas still carries its geometry; the profile is a corpus gap.</p>\n'
+            '  </section>\n'
+        )
+    items = "\n".join(
+        f'      <li><span class="ct">{html.escape(term)}</span><span class="cw">{w:.6f}</span></li>'
+        for w, term in rows)
+    if reg and reg.get("profile") == "computed":
+        studies = reg.get("studies")
+        peaks = reg.get("peaks")
+        mni = reg.get("mni") or []
+        mni_txt = f"MNI {mni[0]}, {mni[1]}, {mni[2]}" if len(mni) == 3 else "its coordinate of record"
+        note = (
+            "This part has no master dossier on record, so the profile below was decoded from the "
+            f"Neurosynth v7 corpus of record with the same ROI law the other regions use: a study counts when "
+            f"at least one of its reported peaks falls within 10 mm of the coordinate of record ({mni_txt}) — "
+            f"{studies:,} studies and {peaks:,} peaks. Association is the mean tf-idf term weight across those "
+            "studies minus the corpus mean."
+        )
+        gap = (
+            "Not on record for this part yet: anatomy and function text, graded instrument pairs, and papers of "
+            "record. That is a gap in the downloaded corpus, not a claim about the region."
+        )
+    else:
+        note = (
+            "The decoded cognitive profile of record for this part — the behaviour, action and thought terms its "
+            "studies are about, weighted against the corpus baseline. Top "
+            f"{len(rows)} by association weight."
+        )
+        gap = ""
+    gap_html = f'\n    <p class="corr-gap">{html.escape(gap)}</p>' if gap else ""
+    return (
+        '  <section class="region-corr">\n'
+        '    <h2>Neural correlates of record</h2>\n'
+        f'    <p class="region-note">{html.escape(note)}</p>\n'
+        '    <ol class="corr-list">\n' + items + "\n    </ol>\n"
+        '    <p class="corr-foot">Ranked by Neurosynth v7 association weight (the sharper the weight, the more '
+        f'this part\u2019s studies lean on the term). All {vocab_size:,} decoded terms in the atlas are searchable '
+        'from the dropdown.</p>' + gap_html + "\n  </section>\n"
+    )
+
+
 def main():
     corr = json.load(open(DATA / "correlates.json"))
     kn = json.load(open(DATA / "knowledge.json"))
@@ -123,13 +200,32 @@ def main():
     # deserves its page (it says so honestly). 10 Brodmann areas were missing.
     regs = json.load(open(DATA / "regions.json"))["regions"]
     ids = sorted({r["id"] for r in regs} | set(corr["parts"].keys()) | set(kn["parts"].keys()))
+
+    index = json.load(open(INDEX)) if INDEX.exists() else None
+    if index is None:
+        print(f"WARNING: {INDEX} not found — pages get no correlate block. "
+              "Run: corpus/.venv/bin/python scripts/gen-correlate-index.py")
+        index = {"terms": [], "regions": [], "meta": {"counts": {"termVocabulary": 0}}}
+    index["by_id"] = {r["id"]: r for r in index["regions"]}
+    weights: dict[str, list] = {}
+    for t in index["terms"]:
+        for r in t["regions"]:
+            weights.setdefault(r["id"], []).append((r["w"], t["term"]))
+    vocab_size = index["meta"]["counts"].get("termVocabulary", 0)
+
     made = 0
+    with_correlates = 0
     for rid in ids:
+        block = correlates_block(rid, index, weights, vocab_size)
+        if 'class="corr-list"' in block:
+            with_correlates += 1
         d = ROOT / "public" / "regions" / rid
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(TEMPLATE.replace("__ID__", rid))
+        (d / "index.html").write_text(
+            TEMPLATE.replace("__ID__", rid).replace("__CORRELATES__", block.rstrip("\n")))
         made += 1
-    print(f"generated {made} region pages into public/regions/")
+    print(f"generated {made} region pages into public/regions/ "
+          f"({with_correlates} with a decoded correlate profile, {made - with_correlates} without)")
 
 if __name__ == "__main__":
     main()
