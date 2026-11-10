@@ -29,6 +29,15 @@ export interface BpOverride {
   pos?: { x?: number; y?: number };
   /** B-2: per-breakpoint grid placement (same shape as the section's grid). */
   grid?: { c?: number; span?: number; r?: number; rspan?: number };
+  // the Wix-grade property vocabulary — full parity with the base style, or a
+  // design row that writes a field the bp layer cannot emit is a silent lie
+  lineHeight?: number; letterSpacing?: number;
+  textTransform?: "none" | "uppercase" | "lowercase" | "capitalize";
+  radiusCorners?: { tl?: number; tr?: number; br?: number; bl?: number };
+  borderSides?: { t?: number; r?: number; b?: number; l?: number };
+  borderStyle?: "solid" | "dashed" | "dotted" | "none";
+  shadow?: { x?: number; y?: number; blur?: number; spread?: number; color?: string };
+  marginSides?: { t?: number; r?: number; b?: number; l?: number };
 }
 
 export interface SectionInstance {
@@ -94,6 +103,24 @@ export interface SectionInstance {
     z?: number;
     /** the gap BELOW the section — the spacing between sections */
     margin?: number;
+    // ---- the Wix-grade property vocabulary (studio parity): every field the
+    // inspector's style widgets write has an emission voice here, or the row
+    // is a lie (the writer-§88 mirror of the bp law). New fields ride the
+    // encoded style JSON, so the byte-law round trip is automatic. ----
+    /** typography: line-height (unitless multiplier) and letter-spacing (px) */
+    lineHeight?: number;
+    letterSpacing?: number;
+    textTransform?: "none" | "uppercase" | "lowercase" | "capitalize";
+    /** per-corner radius (px) — supersedes the uniform `radius` when present */
+    radiusCorners?: { tl?: number; tr?: number; br?: number; bl?: number };
+    /** per-side border widths (px) + the shared style/colour — supersedes the
+     * uniform `borderWidth` when present */
+    borderSides?: { t?: number; r?: number; b?: number; l?: number };
+    borderStyle?: "solid" | "dashed" | "dotted" | "none";
+    /** a full shadow (x/y/blur/spread px + colour) — supersedes `shadowBlur` */
+    shadow?: { x?: number; y?: number; blur?: number; spread?: number; color?: string };
+    /** per-side margin (px) — supersedes the single bottom `margin` */
+    marginSides?: { t?: number; r?: number; b?: number; l?: number };
   };
   /** ISSUE-38: the freeform size — px; carried in the marker (v3) so the
    * byte law survives the round trip: extract reads it back into the model. */
@@ -273,12 +300,30 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.style?.textColor) stl.push(`color:${s.style.textColor}`);
       if (s.style?.bg) stl.push(`background:${s.style.bg}`);
       if (s.style?.fontFamily) stl.push(`font-family:${s.style.fontFamily}`);
-      if (s.style?.borderWidth) stl.push(`border:${s.style.borderWidth}px solid ${s.style.borderColor ?? "currentColor"}`);
-      if (s.style?.radius !== undefined) stl.push(`border-radius:${s.style.radius}px`);
-      if (s.style?.shadowBlur) stl.push(`box-shadow:0 2px ${s.style.shadowBlur}px rgba(0,0,0,.16)`);
       if (s.style?.opacity !== undefined) stl.push(`opacity:${s.style.opacity / 100}`);
       if (s.style?.z !== undefined) stl.push(`z-index:${s.style.z}`);
-      if (s.style?.margin !== undefined) stl.push(`margin-bottom:${s.style.margin}px`);
+      // the Wix-grade vocabulary — deterministic order, only when present.
+      if (s.style?.lineHeight !== undefined) stl.push(`line-height:${s.style.lineHeight}`);
+      if (s.style?.letterSpacing !== undefined) stl.push(`letter-spacing:${s.style.letterSpacing}px`);
+      if (s.style?.textTransform) stl.push(`text-transform:${s.style.textTransform}`);
+      if (s.style?.radiusCorners) {
+        const c = s.style.radiusCorners;
+        stl.push(`border-radius:${c.tl ?? 0}px ${c.tr ?? 0}px ${c.br ?? 0}px ${c.bl ?? 0}px`);
+      } else if (s.style?.radius !== undefined) stl.push(`border-radius:${s.style.radius}px`);
+      if (s.style?.borderSides) {
+        const b = s.style.borderSides;
+        stl.push(`border-width:${b.t ?? 0}px ${b.r ?? 0}px ${b.b ?? 0}px ${b.l ?? 0}px`);
+        stl.push(`border-style:${s.style.borderStyle ?? "solid"}`);
+        stl.push(`border-color:${s.style.borderColor ?? "currentColor"}`);
+      } else if (s.style?.borderWidth) stl.push(`border:${s.style.borderWidth}px solid ${s.style.borderColor ?? "currentColor"}`);
+      if (s.style?.shadow) {
+        const sh = s.style.shadow;
+        stl.push(`box-shadow:${sh.x ?? 0}px ${sh.y ?? 2}px ${sh.blur ?? 8}px ${sh.spread ?? 0}px ${sh.color ?? "rgba(0,0,0,.16)"}`);
+      } else if (s.style?.shadowBlur) stl.push(`box-shadow:0 2px ${s.style.shadowBlur}px rgba(0,0,0,.16)`);
+      if (s.style?.marginSides) {
+        const m = s.style.marginSides;
+        stl.push(`margin:${m.t ?? 0}px ${m.r ?? 0}px ${m.b ?? 0}px ${m.l ?? 0}px`);
+      } else if (s.style?.margin !== undefined) stl.push(`margin-bottom:${s.style.margin}px`);
       const styleAttr = stl.length ? ` style="${stl.join(";")}"` : "";
       // ISSUE-44: the motion class rides the root tag beside the token class
       const fxCls = s.style?.fx?.entrance ? ` nn-fx-${s.style.fx.entrance}` : "";
@@ -347,12 +392,29 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         if (o.textColor) t.push(`color:${o.textColor}`);
         if (o.bg) t.push(`background:${o.bg}`);
         if (o.fontFamily) t.push(`font-family:${o.fontFamily}`);
-        if (o.borderWidth) t.push(`border:${o.borderWidth}px solid ${o.borderColor ?? "currentColor"}`);
-        if (o.radius !== undefined) t.push(`border-radius:${o.radius}px`);
-        if (o.shadowBlur) t.push(`box-shadow:0 2px ${o.shadowBlur}px rgba(0,0,0,.16)`);
+        if (o.borderSides) {
+          const b = o.borderSides;
+          t.push(`border-width:${b.t ?? 0}px ${b.r ?? 0}px ${b.b ?? 0}px ${b.l ?? 0}px`);
+          t.push(`border-style:${o.borderStyle ?? "solid"}`);
+          t.push(`border-color:${o.borderColor ?? "currentColor"}`);
+        } else if (o.borderWidth) t.push(`border:${o.borderWidth}px solid ${o.borderColor ?? "currentColor"}`);
+        if (o.radiusCorners) {
+          const c = o.radiusCorners;
+          t.push(`border-radius:${c.tl ?? 0}px ${c.tr ?? 0}px ${c.br ?? 0}px ${c.bl ?? 0}px`);
+        } else if (o.radius !== undefined) t.push(`border-radius:${o.radius}px`);
+        if (o.shadow) {
+          const sh = o.shadow;
+          t.push(`box-shadow:${sh.x ?? 0}px ${sh.y ?? 2}px ${sh.blur ?? 8}px ${sh.spread ?? 0}px ${sh.color ?? "rgba(0,0,0,.16)"}`);
+        } else if (o.shadowBlur) t.push(`box-shadow:0 2px ${o.shadowBlur}px rgba(0,0,0,.16)`);
+        if (o.lineHeight !== undefined) t.push(`line-height:${o.lineHeight}`);
+        if (o.letterSpacing !== undefined) t.push(`letter-spacing:${o.letterSpacing}px`);
+        if (o.textTransform) t.push(`text-transform:${o.textTransform}`);
         if (o.opacity !== undefined) t.push(`opacity:${o.opacity / 100}`);
         if (o.z !== undefined) t.push(`z-index:${o.z}`);
-        if (o.margin !== undefined) t.push(`margin-bottom:${o.margin}px`);
+        if (o.marginSides) {
+          const m = o.marginSides;
+          t.push(`margin:${m.t ?? 0}px ${m.r ?? 0}px ${m.b ?? 0}px ${m.l ?? 0}px`);
+        } else if (o.margin !== undefined) t.push(`margin-bottom:${o.margin}px`);
         if (o.size?.w !== undefined) t.push(`width:${o.size.w}px`, "margin-inline:auto");
         if (o.size?.h !== undefined) t.push(`height:${o.size.h}px`);
         if (o.pos) t.push("position:relative", `left:${o.pos.x ?? 0}px`, `top:${o.pos.y ?? 0}px`);

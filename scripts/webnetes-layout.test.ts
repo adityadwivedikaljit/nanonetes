@@ -396,3 +396,59 @@ Deno.test("lock: a locked instance composes byte-identical — the lock is edito
   };
   assertEquals(composePage(locked, L), composePage(model, L));
 });
+
+// ---------- the Wix-grade property vocabulary (studio parity) ----------
+const heroProps = { variant: "atelier", veil: false, kicker: "K", headline: "H", lede: "L", credentials: "C", actions: [{ cls: "btn primary", href: "#main", label: "Go" }] };
+
+Deno.test("style vocabulary: the new fields emit, and the byte law round-trips", () => {
+  const styled: PageModel = {
+    title: "Styled", theme: "beauty", layout: "single",
+    slots: {
+      header: [],
+      main: [{
+        kind: "hero", variant: "atelier",
+        style: {
+          lineHeight: 1.25, letterSpacing: 2, textTransform: "uppercase",
+          radiusCorners: { tl: 8, tr: 8, br: 0, bl: 0 },
+          borderSides: { t: 1, r: 0, b: 1, l: 0 }, borderStyle: "dashed", borderColor: "#333",
+          shadow: { x: 0, y: 4, blur: 12, spread: 2, color: "rgba(0,0,0,.2)" },
+          marginSides: { t: 0, r: 0, b: 24, l: 0 },
+        },
+        props: heroProps,
+      }],
+      footer: [],
+    },
+  };
+  const html = composePage(styled, L);
+  assertMatch(html, /line-height:1\.25/, "line-height emits");
+  assertMatch(html, /letter-spacing:2px/, "letter-spacing emits");
+  assertMatch(html, /text-transform:uppercase/, "text-transform emits");
+  assertMatch(html, /border-radius:8px 8px 0px 0px/, "per-corner radius emits, TL/TR/BR/BL");
+  assertMatch(html, /border-width:1px 0px 1px 0px/, "per-side border widths emit");
+  assertMatch(html, /border-style:dashed/, "border style emits");
+  assertMatch(html, /box-shadow:0px 4px 12px 2px rgba\(0,0,0,\.2\)/, "full shadow emits x/y/blur/spread/colour");
+  assertMatch(html, /margin:0px 0px 24px 0px/, "per-side margin emits");
+  // the byte law: extract → compose is exact (the style JSON rides the marker)
+  assertEquals(composePage(extractPage(html, L), L), html, "the style vocabulary round-trips byte-exact");
+});
+
+Deno.test("style vocabulary: a per-bp override emits in its @media block and round-trips", () => {
+  const m: PageModel = {
+    title: "Bp", theme: "beauty", layout: "single",
+    slots: {
+      header: [],
+      main: [{
+        kind: "hero", variant: "atelier",
+        bp: { mobile: { lineHeight: 1.5, radiusCorners: { tl: 4 }, shadow: { y: 6, blur: 10 } } },
+        props: heroProps,
+      }],
+      footer: [],
+    },
+  };
+  const html = composePage(m, L);
+  assertMatch(html, /@media[^{]*\{/, "the bp override rides an @media block");
+  assertMatch(html, /line-height:1\.5/, "bp line-height emits");
+  assertMatch(html, /border-radius:4px 0px 0px 0px/, "bp per-corner radius emits");
+  assertMatch(html, /box-shadow:0px 6px 10px 0px rgba\(0,0,0,\.16\)/, "bp shadow emits with defaults filled");
+  assertEquals(composePage(extractPage(html, L), L), html, "the bp vocabulary round-trips byte-exact");
+});
