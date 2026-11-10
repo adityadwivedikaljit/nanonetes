@@ -257,6 +257,31 @@
       else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); ST.redo(); handled = true; }
       else if (k === "s") { e.preventDefault(); ST.saveSlug(); handled = true; }
       else if (k === "d") { e.preventDefault(); if (ST.state.selectedId) { ST.duplicateSection(ST.state.selectedId); handled = true; } }
+      // B-10: copy/paste a section (Wix's ⌘C/⌘V). The clip is a detached
+      // model snapshot; paste mints a fresh id and lands it just after the
+      // current selection (or at the slot's end when nothing is selected).
+      else if (k === "c") {
+        e.preventDefault();
+        const hit = ST.state.selectedId && ST.findSection ? ST.findSection(ST.state.selectedId) : null;
+        if (hit?.sec) { ST.__clip = JSON.parse(JSON.stringify(hit.sec)); delete ST.__clip.id; ST.flash?.("copied " + hit.sec.kind); handled = true; }
+      }
+      else if (k === "v") {
+        e.preventDefault();
+        if (ST.__clip) {
+          const hit = ST.state.selectedId && ST.findSection ? ST.findSection(ST.state.selectedId) : null;
+          const slotName = hit?.slot ?? "main";
+          const arr = ST.state.model.slots[slotName] ?? (ST.state.model.slots[slotName] = []);
+          const at = hit ? hit.index + 1 : arr.length;
+          const copy = JSON.parse(JSON.stringify(ST.__clip));
+          copy.id = ST.nextInstanceId(copy.kind);
+          arr.splice(at, 0, copy);
+          ST.state.working[copy.id] = JSON.parse(JSON.stringify(copy.props ?? {}));
+          ST.state.selectedId = copy.id; ST.state.selectedKind = copy.kind;
+          ST.record?.("pasted " + copy.kind);
+          ST.renderLayers?.(); ST.renderInspector?.(); ST.scheduleCompose?.();
+          handled = true;
+        }
+      }
       finish();
       return;
     }
