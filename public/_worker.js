@@ -117,7 +117,7 @@ function renderSections(sections, lookup, collections) {
       const resolved = { ...s.props };
       for (const [prop, collName] of Object.entries(s.bind)) {
         const coll = collections.find((x) => x.name === collName);
-        if (coll && Array.isArray(resolved[prop])) {
+        if (coll) {
           resolved[prop] = coll.records.map((r) => {
             const out = {};
             for (const [k, v] of Object.entries(r)) out[k] = String(v ?? "");
@@ -1452,10 +1452,591 @@ ${foot("ui-rating")}`;
     return { label, max, value };
   }
 };
+var textareaSpecs = [
+  ...labelField("text area"),
+  { name: "rows", tier: "advanced", type: "number", label: "Rows", range: [2, 20], description: "How tall the field starts." }
+];
+var textArea = {
+  kind: "ui-textarea",
+  name: "Text Area",
+  category: "UI Components",
+  variants: ["long"],
+  propSpecs: textareaSpecs,
+  defaults: () => ({ label: "Tell us more", placeholder: "A few lines\u2026", help: "", rows: 5 }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "long") throw new WebnetesError(`citizen "ui-textarea": unknown variant "${v}" (known: "long")`);
+    const d = p;
+    const rows = Math.max(2, Math.min(20, d.rows ?? 5));
+    return uiSpine("textarea", css) + `
+  <div class="nn-ui-textarea">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <textarea class="ui-field" rows="${rows}" placeholder="${esc2(d.placeholder)}"></textarea>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-textarea")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-textarea");
+    if (!block) throw new WebnetesError(`citizen "ui-textarea" extract: the class="nn-ui-textarea" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      rows: Number((block.match(/rows="(\d+)"/) ?? ["", "5"])[1] ?? 5),
+      help: uiHelp(block)
+    };
+  }
+};
+var numberSpecs = [
+  ...labelField("number input"),
+  { name: "min", tier: "recommended", type: "number", label: "Min", range: [-1e4, 1e4] },
+  { name: "max", tier: "recommended", type: "number", label: "Max", range: [-1e4, 1e4] },
+  { name: "step", tier: "advanced", type: "number", label: "Step", range: [1, 1e3], description: "How much one arrow-click moves." }
+];
+var numberInput = {
+  kind: "ui-number",
+  name: "Number Input",
+  category: "UI Components",
+  variants: ["field"],
+  propSpecs: numberSpecs,
+  defaults: () => ({ label: "Guests", placeholder: "How many?", help: "", min: 1, max: 20, step: 1 }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "field") throw new WebnetesError(`citizen "ui-number": unknown variant "${v}" (known: "field")`);
+    const d = p;
+    return uiSpine("number", css) + `
+  <div class="nn-ui-number">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field" type="number" min="${d.min ?? 0}" max="${d.max ?? 100}" step="${d.step ?? 1}" placeholder="${esc2(d.placeholder)}">
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-number")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-number");
+    if (!block) throw new WebnetesError(`citizen "ui-number" extract: the class="nn-ui-number" anchor is missing \u2014 this markup is not this citizen's render`);
+    const num = (k, dflt) => Number((block.match(new RegExp("\\s" + k + '="(-?[\\d.]+)"')) ?? ["", String(dflt)])[1] ?? dflt);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      min: num("min", 0),
+      max: num("max", 100),
+      step: num("step", 1),
+      help: uiHelp(block)
+    };
+  }
+};
+var radioSpecs = [
+  ...labelField("radio group"),
+  { name: "options", tier: "recommended", type: "list", label: "Choices", item: { name: "option", tier: "recommended", type: "text", label: "Choice", description: "One choice in the group." }, description: "The choices, in order \u2014 one carries the check." },
+  { name: "picked", tier: "advanced", type: "number", label: "Checked choice", range: [1, 30], description: "Which choice starts checked (1-based)." }
+];
+var radioGroup = {
+  kind: "ui-radio",
+  name: "Radio Group",
+  category: "UI Components",
+  variants: ["one"],
+  propSpecs: radioSpecs,
+  defaults: () => ({ label: "The occasion", placeholder: "", help: "", options: ["Bridal", "Party", "Everyday"], picked: 1 }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "one") throw new WebnetesError(`citizen "ui-radio": unknown variant "${v}" (known: "one")`);
+    const d = p;
+    const picked = Math.max(1, Math.min((d.options ?? []).length, d.picked ?? 1));
+    const rows = (d.options ?? []).map((o, i) => `    <div class="ui-row">
+      <input class="ui-field" type="radio"${i + 1 === picked ? " checked" : ""}>
+      <label class="ui-label">${esc2(o)}</label>
+    </div>`).join("\n");
+    return uiSpine("radio", css) + `
+  <div class="nn-ui-radio">
+    <label class="ui-label">${esc2(d.label)}</label>
+${rows}
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-radio")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-radio");
+    if (!block) throw new WebnetesError(`citizen "ui-radio" extract: the class="nn-ui-radio" anchor is missing \u2014 this markup is not this citizen's render`);
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    const picked = [...block.matchAll(/<input class="ui-field" type="radio"(\s+checked)?>/g)].findIndex((m) => m[1]) + 1 || 1;
+    return {
+      label: labels[0] ?? "",
+      options: labels.slice(1),
+      picked,
+      help: uiHelp(block)
+    };
+  }
+};
+var dateSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The date's label, above the field." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the field." }
+];
+var dateInput = {
+  kind: "ui-date",
+  name: "Date",
+  category: "UI Components",
+  variants: ["day"],
+  propSpecs: dateSpecs,
+  defaults: () => ({ label: "The date", help: "" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "day") throw new WebnetesError(`citizen "ui-date": unknown variant "${v}" (known: "day")`);
+    const d = p;
+    return uiSpine("date", css) + `
+  <div class="nn-ui-date">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field" type="date">
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-date")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-date");
+    if (!block) throw new WebnetesError(`citizen "ui-date" extract: the class="nn-ui-date" anchor is missing \u2014 this markup is not this citizen's render`);
+    if (!/type="date"/.test(block)) throw new WebnetesError(`citizen "ui-date" extract: the date field is missing from the anchor slice`);
+    return { label: uiLabel(block), help: uiHelp(block) };
+  }
+};
+var fileSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The upload's label, above the picker." },
+  { name: "accept", tier: "advanced", type: "text", label: "Accept", description: "The file types the picker allows \u2014 e.g. .pdf,.jpg" },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the picker." }
+];
+var fileUpload = {
+  kind: "ui-file",
+  name: "File Upload",
+  category: "UI Components",
+  variants: ["pick"],
+  propSpecs: fileSpecs,
+  defaults: () => ({ label: "Send a reference", accept: "", help: "" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "pick") throw new WebnetesError(`citizen "ui-file": unknown variant "${v}" (known: "pick")`);
+    const d = p;
+    const accept = (d.accept ?? "").trim();
+    return uiSpine("file", css + `& .ui-filefield { padding: 8px 10px; }
+`) + `
+  <div class="nn-ui-file">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field ui-filefield" type="file"${accept ? ` accept="${esc2(accept)}"` : ""}>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-file")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-file");
+    if (!block) throw new WebnetesError(`citizen "ui-file" extract: the class="nn-ui-file" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      accept: unesc((block.match(/accept="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block)
+    };
+  }
+};
+var searchSpecs = [
+  ...labelField("search field")
+];
+var searchInput = {
+  kind: "ui-search",
+  name: "Search",
+  category: "UI Components",
+  variants: ["field"],
+  propSpecs: searchSpecs,
+  defaults: () => ({ label: "Search the site", placeholder: "What are you looking for\u2026", help: "" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "field") throw new WebnetesError(`citizen "ui-search": unknown variant "${v}" (known: "field")`);
+    const d = p;
+    return uiSpine("search", css) + `
+  <div class="nn-ui-search">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field" type="search" placeholder="${esc2(d.placeholder)}">
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-search")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-search");
+    if (!block) throw new WebnetesError(`citizen "ui-search" extract: the class="nn-ui-search" anchor is missing \u2014 this markup is not this citizen's render`);
+    if (!/type="search"/.test(block)) throw new WebnetesError(`citizen "ui-search" extract: the search field is missing from the anchor slice`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block)
+    };
+  }
+};
+var checksSpecs = [
+  ...labelField("checkbox group"),
+  { name: "options", tier: "recommended", type: "list", label: "Choices", item: { name: "option", tier: "recommended", type: "text", label: "Choice", description: "One choice in the group." }, description: "The choices, in order \u2014 any number carry checks." },
+  { name: "checked", tier: "advanced", type: "text", label: "Checked choices", description: 'Which choices start checked, comma-separated positions \u2014 e.g. "1,3" (1-based).' }
+];
+var checksGroup = {
+  kind: "ui-checks",
+  name: "Checkbox Group",
+  category: "UI Components",
+  variants: ["many"],
+  propSpecs: checksSpecs,
+  defaults: () => ({ label: "The services", placeholder: "", help: "", options: ["Bridal", "Party", "Everyday"], checked: "1" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "many") throw new WebnetesError(`citizen "ui-checks": unknown variant "${v}" (known: "many")`);
+    const d = p;
+    const picked = new Set((d.checked ?? "").split(",").map((s) => parseInt(s.trim(), 10)).filter((n) => Number.isFinite(n) && n >= 1));
+    const rows = (d.options ?? []).map((o, i) => `    <div class="ui-row">
+      <input class="ui-field" type="checkbox"${picked.has(i + 1) ? " checked" : ""}>
+      <label class="ui-label">${esc2(o)}</label>
+    </div>`).join("\n");
+    return uiSpine("checks", css) + `
+  <div class="nn-ui-checks">
+    <label class="ui-label">${esc2(d.label)}</label>
+${rows}
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-checks")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-checks");
+    if (!block) throw new WebnetesError(`citizen "ui-checks" extract: the class="nn-ui-checks" anchor is missing \u2014 this markup is not this citizen's render`);
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    const picked = [...block.matchAll(/<input class="ui-field" type="checkbox"(\s+checked)?>/g)].map((m, i) => m[1] ? i + 1 : 0).filter(Boolean);
+    return {
+      label: labels[0] ?? "",
+      options: labels.slice(1),
+      checked: picked.join(","),
+      help: uiHelp(block)
+    };
+  }
+};
+var timeSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The time's label, above the field." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the field." }
+];
+var timeInput = {
+  kind: "ui-time",
+  name: "Time",
+  category: "UI Components",
+  variants: ["hour"],
+  propSpecs: timeSpecs,
+  defaults: () => ({ label: "The time", help: "" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "hour") throw new WebnetesError(`citizen "ui-time": unknown variant "${v}" (known: "hour")`);
+    const d = p;
+    return uiSpine("time", css) + `
+  <div class="nn-ui-time">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field" type="time">
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-time")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-time");
+    if (!block) throw new WebnetesError(`citizen "ui-time" extract: the class="nn-ui-time" anchor is missing \u2014 this markup is not this citizen's render`);
+    if (!/type="time"/.test(block)) throw new WebnetesError(`citizen "ui-time" extract: the time field is missing from the anchor slice`);
+    return { label: uiLabel(block), help: uiHelp(block) };
+  }
+};
+var multiSpecs = [
+  ...labelField("multi-select"),
+  { name: "options", tier: "recommended", type: "list", label: "Choices", item: { name: "option", tier: "recommended", type: "text", label: "Choice", description: "One choice in the list." }, description: "The choices, in order \u2014 the visitor picks any number." },
+  { name: "size", tier: "advanced", type: "number", label: "Rows shown", range: [2, 12], description: "How many choices the list shows at once." }
+];
+var multiSelect = {
+  kind: "ui-multi",
+  name: "Multi-Select",
+  category: "UI Components",
+  variants: ["list"],
+  propSpecs: multiSpecs,
+  defaults: () => ({ label: "The days", placeholder: "", help: "", options: ["Monday", "Wednesday", "Friday"], size: 3 }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "list") throw new WebnetesError(`citizen "ui-multi": unknown variant "${v}" (known: "list")`);
+    const d = p;
+    const size = Math.max(2, Math.min(12, d.size ?? 3));
+    const opts = (d.options ?? []).map((o) => `      <option>${esc2(o)}</option>`).join("\n");
+    return uiSpine("multi", css + `& select.ui-field[multiple] { padding: 6px; }
+`) + `
+  <div class="nn-ui-multi">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <select class="ui-field" multiple size="${size}">
+${opts}
+    </select>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-multi")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-multi");
+    if (!block) throw new WebnetesError(`citizen "ui-multi" extract: the class="nn-ui-multi" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      options: [...block.matchAll(/<option>([\s\S]*?)<\/option>/g)].map((x) => unesc(x[1] ?? "")),
+      size: Number((block.match(/size="(\d+)"/) ?? ["", "3"])[1] ?? 3),
+      help: uiHelp(block)
+    };
+  }
+};
+var tagsSpecs = [
+  ...labelField("tags field"),
+  { name: "tags", tier: "recommended", type: "list", label: "Tags", item: { name: "tag", tier: "recommended", type: "text", label: "Tag", description: "One tag chip." }, description: "The chips, in order." }
+];
+var tagsInput = {
+  kind: "ui-tags",
+  name: "Tags",
+  category: "UI Components",
+  variants: ["chips"],
+  propSpecs: tagsSpecs,
+  defaults: () => ({ label: "The interests", placeholder: "", help: "", tags: ["Henna", "Bridal", "Minimal"] }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "chips") throw new WebnetesError(`citizen "ui-tags": unknown variant "${v}" (known: "chips")`);
+    const d = p;
+    const chips = (d.tags ?? []).map((t) => `<span class="ui-tag">${esc2(t)}</span>`).join("");
+    return uiSpine("tags", css + `& .ui-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  & .ui-tag { font-family: var(--label, system-ui, sans-serif); font-size: .8rem; padding: 4px 12px; border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 999px; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); }
+`) + `
+  <div class="nn-ui-tags">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <div class="ui-tags">${chips}</div>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-tags")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-tags");
+    if (!block) throw new WebnetesError(`citizen "ui-tags" extract: the class="nn-ui-tags" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      tags: [...block.matchAll(/<span class="ui-tag">([^<]*)<\/span>/g)].map((x) => unesc(x[1] ?? "")),
+      help: uiHelp(block)
+    };
+  }
+};
+var captchaSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Line", description: "The line beside the bot-check box." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "The small line under the box." }
+];
+var captcha = {
+  kind: "ui-captcha",
+  name: "Captcha",
+  category: "UI Components",
+  variants: ["bot"],
+  propSpecs: captchaSpecs,
+  defaults: () => ({ label: "I'm not a robot", help: "" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "bot") throw new WebnetesError(`citizen "ui-captcha": unknown variant "${v}" (known: "bot")`);
+    const d = p;
+    return uiSpine("captcha", css + `& .ui-captcha { display: inline-flex; flex-direction: column; gap: 8px; border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; background: color-mix(in srgb, var(--paper, #fff) 75%, transparent); padding: 14px 16px; max-width: 320px; }
+`) + `
+  <div class="nn-ui-captcha">
+    <div class="ui-captcha">
+      <div class="ui-row">
+        <input class="ui-field" type="checkbox">
+        <label class="ui-label">${esc2(d.label)}</label>
+      </div>
+    </div>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-captcha")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-captcha");
+    if (!block) throw new WebnetesError(`citizen "ui-captcha" extract: the class="nn-ui-captcha" anchor is missing \u2014 this markup is not this citizen's render`);
+    if (!/type="checkbox"/.test(block)) throw new WebnetesError(`citizen "ui-captcha" extract: the bot-check box is missing from the anchor slice`);
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    return { label: labels[0] ?? "", help: uiHelp(block) };
+  }
+};
+var completeSpecs = [
+  ...labelField("autocomplete"),
+  { name: "suggestions", tier: "recommended", type: "list", label: "Suggestions", item: { name: "suggestion", tier: "recommended", type: "text", label: "Suggestion", description: "One suggestion as the visitor types." }, description: "The suggestions the field offers." }
+];
+var autoComplete = {
+  kind: "ui-complete",
+  name: "Autocomplete",
+  category: "UI Components",
+  variants: ["suggest"],
+  propSpecs: completeSpecs,
+  defaults: () => ({ label: "The city", placeholder: "Start typing\u2026", help: "", suggestions: ["Mumbai", "Delhi", "Bengaluru"] }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "suggest") throw new WebnetesError(`citizen "ui-complete": unknown variant "${v}" (known: "suggest")`);
+    const d = p;
+    const opts = (d.suggestions ?? []).map((s) => `      <option value="${esc2(s)}"></option>`).join("\n");
+    return uiSpine("complete", css) + `
+  <div class="nn-ui-complete">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <input class="ui-field" type="text" list="nn-dl-ui-complete" placeholder="${esc2(d.placeholder)}">
+    <datalist id="nn-dl-ui-complete">
+${opts}
+    </datalist>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-complete")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-complete");
+    if (!block) throw new WebnetesError(`citizen "ui-complete" extract: the class="nn-ui-complete" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      suggestions: [...block.matchAll(/<option value="([^"]*)"><\/option>/g)].map((x) => unesc(x[1] ?? "")),
+      help: uiHelp(block)
+    };
+  }
+};
+
+// shared/webnetes/catalog/citizens/repeater.ts
+var repeaterSpecs = [
+  { name: "stats", tier: "recommended", type: "list", label: "Cards (unbound)", item: { name: "item", tier: "recommended", type: "text", label: "Card", description: "One card's raw data \u2014 the keys the card renders." }, description: "The cards when the repeater is NOT bound to a collection." },
+  { name: "heading", tier: "recommended", type: "text", label: "Band title", description: "The band's title above the cards." },
+  { name: "titleField", tier: "recommended", type: "text", label: "Title field", description: "The collection's field the card titles come from." },
+  { name: "textField", tier: "recommended", type: "text", label: "Text field", description: "The collection's field the card texts come from." },
+  { name: "columns", tier: "advanced", type: "enum", label: "Columns", options: ["two", "three", "four"], description: "How many cards a row carries." }
+];
+var repeater = {
+  kind: "repeater",
+  name: "Repeater",
+  category: "CMS",
+  variants: ["cards"],
+  propSpecs: repeaterSpecs,
+  defaults: () => ({ heading: "What we offer", titleField: "title", textField: "text", columns: "three" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "cards") throw new WebnetesError(`citizen "repeater": unknown variant "${v}" (known: "cards")`);
+    const d = p;
+    const cols = d.columns === "two" ? 2 : d.columns === "four" ? 4 : 3;
+    const items = d.stats ?? [];
+    const cards = items.map((it) => {
+      const title = it[d.titleField ?? "title"] ?? "";
+      const text2 = it[d.textField ?? "text"] ?? "";
+      return `      <div class="rp-card">
+        <div class="rp-title">${esc2(title)}</div>
+        <div class="rp-text">${mdLinks(esc2(text2))}</div>
+      </div>`;
+    }).join("\n");
+    return spine("repeater", `& .rp-grid { display: grid; grid-template-columns: repeat(${cols}, 1fr); gap: 20px; max-width: 960px; margin-top: 24px; }
+  & .rp-card { background: color-mix(in srgb, var(--paper, #fff) 55%, transparent); border: 1px solid var(--line, rgba(0,0,0,.15)); border-radius: 10px; padding: 18px 20px; }
+  & .rp-title { font-family: var(--display, Georgia, serif); font-size: 1.05rem; margin-bottom: 8px; }
+  & .rp-text { font-size: .95rem; color: var(--soft, rgba(0,0,0,.6)); line-height: 1.6; }
+  @media (max-width: 768px) { & .rp-grid { grid-template-columns: 1fr; } }
+`) + `
+  <h2 class="band-title">${esc2(d.heading)}</h2>
+    <div class="rp-grid">
+${cards}
+    </div>
+${foot("repeater")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('class="nn-repeater"') && !html.includes("rp-grid")) throw new WebnetesError(`citizen "repeater" extract: the class="nn-repeater" anchor is missing \u2014 this markup is not this citizen's render`);
+    const heading = unesc((html.match(/<h2 class="band-title">([^<]*)<\/h2>/) ?? ["", ""])[1] ?? "");
+    const cols = (html.match(/repeat\((\d)/) ?? [])[1];
+    const cards = [...html.matchAll(/<div class="rp-card">\s*<div class="rp-title">([^<]*)<\/div>\s*<div class="rp-text">([\s\S]*?)<\/div>\s*<\/div>/g)].map((m) => ({ title: unesc(m[1] ?? ""), text: unmdLinks(unesc((m[2] ?? "").trim())) }));
+    return {
+      heading,
+      columns: cols === "2" ? "two" : cols === "4" ? "four" : "three",
+      ...cards.length ? { stats: cards, titleField: "title", textField: "text" } : {}
+    };
+  }
+};
+
+// shared/webnetes/catalog/citizens/grid.ts
+var TRACK = /^(auto|\d+(\.\d+)?fr|\d+px|minmax\(\d+px,\s*auto\))$/i;
+var splitTracks = (raw) => {
+  const out = [];
+  let depth = 0, cur = "";
+  for (const ch of raw) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (ch === "," && depth === 0) {
+      out.push(cur);
+      cur = "";
+    } else cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim()).filter(Boolean);
+};
+var tracks = (raw, fallback) => {
+  const list = splitTracks(raw ?? "");
+  const src = list.length ? list : splitTracks(fallback);
+  return src.map((t) => TRACK.test(t) ? t.toLowerCase().replace(/\s*,\s*/g, ",") : "1fr");
+};
+var gridSpecs = [
+  { name: "heading", tier: "recommended", type: "text", label: "Band title", description: "The band's title above the grid." },
+  { name: "cols", tier: "recommended", type: "text", label: "Column tracks", description: "The fr template, comma-separated \u2014 e.g. 1fr,9fr. The canvas ruler reads these off the selected section." },
+  { name: "rows", tier: "recommended", type: "text", label: "Row tracks", description: "The row template, comma-separated \u2014 e.g. minmax(240px,Auto),minmax(180px,Auto). The left ladder reads these." },
+  { name: "cells", tier: "recommended", type: "list", label: "Cells", item: { name: "cell", tier: "recommended", type: "text", label: "Cell", description: "One cell \u2014 Title | The cell's text." }, description: "The cells flow into the tracks in order." },
+  { name: "gap", tier: "advanced", type: "text", label: "Gap", description: "The gutter between tracks, px \u2014 e.g. 24px." }
+];
+var grid = {
+  kind: "grid",
+  name: "Grid",
+  category: "Sections",
+  variants: ["tracks"],
+  propSpecs: gridSpecs,
+  defaults: () => ({
+    heading: "Built on the grid",
+    cols: "1fr,1fr",
+    rows: "minmax(220px,Auto)",
+    gap: "24px",
+    cells: [
+      { cell: "Measured first | Every track is named before a single pixel is placed." },
+      { cell: "Honest reflow | The same tracks collapse to one column on a phone." }
+    ]
+  }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "tracks") throw new WebnetesError(`citizen "grid": unknown variant "${v}" (known: "tracks")`);
+    const d = p;
+    const colsT = tracks(d.cols, "1fr,1fr");
+    const rowsT = tracks(d.rows, "minmax(220px,auto)");
+    const gap = /^\d+px$/.test((d.gap ?? "").trim()) ? (d.gap ?? "").trim() : "24px";
+    const cells = (d.cells ?? []).map((it) => {
+      const raw = it?.cell ?? "";
+      const i = raw.indexOf("|");
+      const title = (i >= 0 ? raw.slice(0, i) : raw).trim();
+      const text2 = i >= 0 ? raw.slice(i + 1).trim() : "";
+      return `      <div class="nn-cell">
+        <div class="nn-cell-title">${esc2(title)}</div>
+        <div class="nn-cell-text">${mdLinks(esc2(text2))}</div>
+      </div>`;
+    }).join("\n");
+    return spine("grid", `& .nn-grid-canvas { display: grid; grid-template-columns: ${colsT.join(" ")}; grid-template-rows: ${rowsT.join(" ")}; gap: ${gap}; max-width: 1080px; margin-top: 24px; }
+  & .nn-cell { background: color-mix(in srgb, var(--paper, #fff) 55%, transparent); border: 1px solid var(--line, rgba(0,0,0,.15)); border-radius: 10px; padding: 18px 20px; }
+  & .nn-cell-title { font-family: var(--display, Georgia, serif); font-size: 1.05rem; margin-bottom: 8px; }
+  & .nn-cell-text { font-size: .95rem; color: var(--soft, rgba(0,0,0,.6)); line-height: 1.6; }
+  @media (max-width: 768px) { & .nn-grid-canvas { grid-template-columns: 1fr; grid-template-rows: auto; } }
+`) + `
+  <h2 class="band-title">${esc2(d.heading ?? "")}</h2>
+    <div class="nn-grid-canvas">
+${cells}
+    </div>
+${foot("grid")}`;
+  },
+  extract: (html) => {
+    if (!html.includes("nn-grid-canvas")) throw new WebnetesError(`citizen "grid" extract: the class="nn-grid-canvas" anchor is missing \u2014 this markup is not this citizen's render`);
+    const heading = unesc((html.match(/<h2 class="band-title">([^<]*)<\/h2>/) ?? ["", ""])[1] ?? "");
+    const depthSplit = (s) => {
+      const out = [];
+      let depth = 0, cur = "";
+      for (const ch of s) {
+        if (ch === "(") depth++;
+        else if (ch === ")") depth--;
+        if (ch === " " && depth === 0) {
+          out.push(cur);
+          cur = "";
+        } else cur += ch;
+      }
+      out.push(cur);
+      return out.map((x) => x.trim()).filter(Boolean);
+    };
+    const cols = depthSplit((html.match(/grid-template-columns:\s*([^;]+);/) ?? ["", ""])[1]?.trim() ?? "");
+    const rows = depthSplit((html.match(/grid-template-rows:\s*([^;]+);/) ?? ["", ""])[1]?.trim() ?? "");
+    const gap = (html.match(/\.nn-grid-canvas \{[^}]*?gap:\s*(\d+px)/) ?? [])[1] ?? "24px";
+    const cells = [...html.matchAll(/<div class="nn-cell">\s*<div class="nn-cell-title">([^<]*)<\/div>\s*<div class="nn-cell-text">([\s\S]*?)<\/div>\s*<\/div>/g)].map((m) => ({ cell: [unesc(m[1] ?? ""), unmdLinks(unesc((m[2] ?? "").trim()))].filter(Boolean).join(" | ") }));
+    return {
+      heading,
+      cols: cols.join(","),
+      rows: rows.join(","),
+      gap,
+      cells
+    };
+  }
+};
 
 // shared/webnetes/catalog/registry.ts
 var BY_KIND = new Map(
-  [navbar, hero, proof, story, ledger, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating].map((c) => [c.kind, c])
+  [navbar, hero, proof, story, ledger, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, repeater, grid].map((c) => [c.kind, c])
 );
 function citizen(kind) {
   const c = BY_KIND.get(kind);
@@ -1607,6 +2188,35 @@ var worker_default = {
       await env.STUDIO_SITES.put(key, JSON.stringify({ slug: slug2, comments: list, savedAt: Date.now() }));
       return json({ ok: true });
     }
+    if (url.pathname.startsWith("/api/assets/") && (request.method === "GET" || request.method === "POST")) {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
+      const slug2 = decodeURIComponent(url.pathname.slice("/api/assets/".length));
+      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      const key = "assets:" + slug2;
+      if (request.method === "POST") {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: "the body is not JSON" }, 400);
+        }
+        const libs = Array.isArray(body.libraries) ? body.libraries.slice(0, 24) : null;
+        if (!libs) return json({ ok: false, error: "libraries: expected a list" }, 400);
+        for (const [i, lib] of libs.entries()) {
+          if (typeof lib !== "object" || lib === null || !Array.isArray(lib.assets)) {
+            throw new TypeError(`libraries[${i}]: expected an object with an assets list`);
+          }
+          if (lib.assets.length > 40) lib.assets = lib.assets.slice(0, 40);
+        }
+        const bytes = JSON.stringify(libs);
+        if (bytes.length > 512e3) return json({ ok: false, error: "the asset library is over 512 KB" }, 413);
+        await env.STUDIO_SITES.put(key, JSON.stringify({ slug: slug2, libraries: libs, savedAt: Date.now() }));
+        return json({ ok: true, slug: slug2, count: libs.length });
+      }
+      const raw = await env.STUDIO_SITES.get(key);
+      return json({ ok: true, slug: slug2, libraries: raw ? JSON.parse(raw).libraries ?? [] : [] });
+    }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner to save" }, 401);
@@ -1663,6 +2273,12 @@ var worker_default = {
     if (candidate === "crm") {
       if (url.pathname === "/" || url.pathname === "") {
         return env.ASSETS.fetch(new Request(new URL("/crm/", url.origin), request));
+      }
+      return env.ASSETS.fetch(request);
+    }
+    if (candidate === "studio") {
+      if (url.pathname === "/" || url.pathname === "") {
+        return env.ASSETS.fetch(new Request(new URL("/studio/", url.origin), request));
       }
       return env.ASSETS.fetch(request);
     }

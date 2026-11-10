@@ -273,6 +273,15 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    // The studio's own home: studio.nanonetes.com serves the editor exactly as
+    // nanonetes.com/studio does (same SPA, same boot APIs at the project root).
+    if (candidate === "studio") {
+      if (url.pathname === "/" || url.pathname === "") {
+        return env.ASSETS.fetch(new Request(new URL("/studio/", url.origin), request));
+      }
+      return env.ASSETS.fetch(request);
+    }
+
     let slug = null;
     const SITES_MAP: Record<string, string> = SITES;
     if (!candidate.includes(".") && SITES_MAP[candidate]) {
