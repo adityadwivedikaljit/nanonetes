@@ -132,22 +132,26 @@
   };
   const drawTracks = (sel, gx, gy) => {
     const { sec, el, doc } = sel;
-    const isGrid = sec.kind === "grid" || !!el.querySelector(".nn-grid-canvas");
+    // B-5: every section stands on a grid — the grid citizen's own
+    // .nn-grid-canvas, else the slot's 12-track canvas (B-2). Name the tracks
+    // it actually sits on, not only the grid citizen's own.
+    const ownCanvas = el.querySelector(".nn-grid-canvas");
+    const gridEl = ownCanvas ?? el.closest(".nn-slot") ?? el;
+    const cs = doc.defaultView.getComputedStyle(gridEl);
+    if (cs.display !== "grid" && cs.display !== "inline-grid") { doc.querySelector(".nn-tracklines")?.remove(); return; }
     let host = doc.querySelector(".nn-tracklines");
-    if (!isGrid) { host?.remove(); return; }
     if (!host) { host = doc.createElement("div"); host.className = "nn-tracklines"; doc.body.appendChild(host); }
     const css = getComputedStyle(document.documentElement);
     const accent = css.getPropertyValue("--accent").trim() || "#116dff";
-    const canvas = el.querySelector(".nn-grid-canvas") ?? el;
-    const cs = doc.defaultView.getComputedStyle(canvas);
     const colPx = cs.gridTemplateColumns.split(" ").map(parseFloat).filter(Number.isFinite);
     const rowPx = cs.gridTemplateRows.split(" ").map(parseFloat).filter(Number.isFinite);
-    const labels = S.gridTrackLabels(sec);
+    const labels = ownCanvas ? S.gridTrackLabels(sec) : { cols: colPx.map((_, i) => `${i + 1}.1fr`), rows: [] };
+    const gr = gridEl.getBoundingClientRect();
     const { x, y, w, h } = sel;
     // the in-section dashed boundaries (the pixels: dashed lines at every
     // internal track edge)
     if (host) {
-      const rNow = el.getBoundingClientRect();
+      const rNow = gr;
       host.style.cssText = `position:absolute;pointer-events:none;z-index:2147482900;left:${rNow.x + doc.documentElement.scrollLeft}px;top:${rNow.y + doc.documentElement.scrollTop}px;width:${rNow.width}px;height:${rNow.height}px;`;
       host.replaceChildren();
       let cum = 0;
@@ -171,10 +175,10 @@
     gx.strokeStyle = accent;
     colPx.forEach((cw, i) => {
       const label = labels.cols[i] ?? `${i}.1fr`;
-      const mid = x - doc.documentElement.scrollLeft + cx0 + cw / 2;
+      const mid = gr.x - doc.documentElement.scrollLeft + cx0 + cw / 2;
       gx.fillText(label, mid - gx.measureText(label).width / 2, 8);
       gx.beginPath();
-      gx.moveTo(x - doc.documentElement.scrollLeft + cx0 + 0.5, 14);
+      gx.moveTo(gr.x - doc.documentElement.scrollLeft + cx0 + 0.5, 14);
       gx.lineTo(x - doc.documentElement.scrollLeft + cx0 + 0.5, 22);
       gx.stroke();
       cx0 += cw;
@@ -185,14 +189,14 @@
     gy.strokeStyle = accent;
     rowPx.forEach((rh, i) => {
       const label = labels.rows[i] ?? `minmax(${Math.round(rh)}px,auto)`;
-      const mid = y - doc.documentElement.scrollTop + cy0 + rh / 2;
+      const mid = gr.y - doc.documentElement.scrollTop + cy0 + rh / 2;
       gy.save();
       gy.translate(10, mid);
       gy.rotate(-Math.PI / 2);
       gy.fillText(label, -gy.measureText(label).width / 2, 10);
       gy.restore();
       gy.beginPath();
-      gy.moveTo(14, y - doc.documentElement.scrollTop + cy0 + 0.5);
+      gy.moveTo(14, gr.y - doc.documentElement.scrollTop + cy0 + 0.5);
       gy.lineTo(22, y - doc.documentElement.scrollTop + cy0 + 0.5);
       gy.stroke();
       cy0 += rh;
