@@ -14,6 +14,21 @@
 
   S.renderInspector = () => {
     const box = S.$("#inspector");
+    // B-11: a multi-selection (marquee / shift-click) shows a bulk panel.
+    const ms = state.multiSel ?? [];
+    if (ms.length > 1) {
+      box.replaceChildren();
+      box.append(S.el("div", { class: "sel-name" }, ms.length + " sections selected"));
+      box.append(S.el("div", { class: "sel-kind" }, "bulk actions"));
+      const row = S.el("div", { class: "prop" });
+      const del = S.el("button", { class: "ghost", type: "button" }, "Delete " + ms.length);
+      del.addEventListener("click", () => S.deleteMulti?.());
+      const dup = S.el("button", { class: "ghost", type: "button" }, "Duplicate all");
+      dup.addEventListener("click", () => S.duplicateMulti?.());
+      row.append(del, dup);
+      box.append(row);
+      return;
+    }
     const kind = state.selectedKind;
     const c = state.citizens.find((x) => x.kind === kind);
     // PKG-029: with no selection the Mirror edits the PAGE itself — the

@@ -175,6 +175,17 @@
     'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});\nwindow.addEventListener("message",function(e){var d=e.data||{};if(d.nnFocusApply){var sl=document.querySelector("[data-slot="+d.nnFocusApply.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnFocusApply.index];if(!el)return;el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("nn-focus","nn-focus-flash");void el.offsetWidth;el.classList.add("nn-focus","nn-focus-flash");setTimeout(function(){el.classList.remove("nn-focus-flash")},1500)}});' +
     'document.addEventListener("contextmenu",function(e){var c=comp(e.target);if(!c)return;e.preventDefault();var sl=c.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var idx=all.indexOf(c);var sn=(sl.getAttribute&&sl.getAttribute("data-slot"))||"main";var old=document.getElementById("nn-ctx");if(old)old.remove();var mm=document.createElement("div");mm.id="nn-ctx";mm.className="nn-ctx";function mk(lab,msg){var bt=document.createElement("button");bt.textContent=lab;bt.addEventListener("mouseup",function(ev){ev.stopPropagation()});bt.addEventListener("click",function(ev){ev.stopPropagation();mm.remove();parent.postMessage(msg,"*")});mm.appendChild(bt)}var knd=c.getAttribute("data-component");mk("Duplicate",{nnToolbar:{verb:"duplicate",kind:knd,slot:sn,index:idx}});mk("Flow \\u21c4 Absolute",{nnToolbar:{verb:"absolute",kind:knd,slot:sn,index:idx}});mk("Save as asset",{nnToolbar:{verb:"saveAsset",kind:knd,slot:sn,index:idx}});mk("Delete",{nnToolbar:{verb:"delete",kind:knd,slot:sn,index:idx}});document.body.appendChild(mm);mm.style.left=Math.min(e.clientX+2,window.innerWidth-mm.offsetWidth-8)+"px";mm.style.top=Math.min(e.clientY+2,window.innerHeight-mm.offsetHeight-8)+"px"});' +
     'document.addEventListener("mousedown",function(e){var m=document.getElementById("nn-ctx");if(m&&!m.contains(e.target))m.remove()});\n' +
+    // B-11: marquee multi-select — mousedown on EMPTY canvas starts a rubber
+    // band; on release the intersecting sections join the selection. Shift-
+    // click toggles one section in/out. Both post {nnMulti:{slot,ids}}.
+    'document.addEventListener("mousedown",function(e){if(e.button!==0||editing)return;if(comp(e.target))return;if(e.target.closest&&e.target.closest(".nn-rs-handle,#nn-ctx,#nn-elem-toolbar"))return;var sl=e.target.closest("[data-slot]")||document.querySelector("[data-slot=main]");if(!sl)return;' +
+    'document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});' +
+    'var box=document.getElementById("nn-marquee");if(!box){box=document.createElement("div");box.id="nn-marquee";document.body.appendChild(box)}' +
+    'var sx=e.clientX,sy=e.clientY;box.style.cssText="position:fixed;border:1px solid var(--accent,currentColor);background:color-mix(in srgb,var(--accent,currentColor) 10%,transparent);z-index:2147482999;pointer-events:none";' +
+    'function mv(ev){box.style.left=Math.min(sx,ev.clientX)+"px";box.style.top=Math.min(sy,ev.clientY)+"px";box.style.width=Math.abs(ev.clientX-sx)+"px";box.style.height=Math.abs(ev.clientY-sy)+"px"}' +
+    'function up(ev){document.removeEventListener("mousemove",mv);document.removeEventListener("mouseup",up);box.remove();var x1=Math.min(sx,ev.clientX),x2=Math.max(sx,ev.clientX),y1=Math.min(sy,ev.clientY),y2=Math.max(sy,ev.clientY);var hit=[];[].slice.call(sl.querySelectorAll("[data-component]")).forEach(function(c2,ix){var r=c2.getBoundingClientRect();if(r.left<x2&&r.right>x1&&r.top<y2&&r.bottom>y1){hit.push(ix);c2.classList.add("nn-sel")}});parent.postMessage({nnMulti:{slot:(sl.getAttribute("data-slot")||"main"),ids:hit}},"*")}mv(e);' +
+    'document.addEventListener("mousemove",mv);document.addEventListener("mouseup",up)});' +
+    'document.addEventListener("click",function(e){if(!e.shiftKey)return;var c=comp(e.target);if(!c)return;e.preventDefault();e.stopPropagation();var sl=c.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var ix=all.indexOf(c);if(ix<0)return;c.classList.toggle("nn-sel");var ids=[];[].slice.call(sl.querySelectorAll("[data-component].nn-sel")).forEach(function(x){var j=all.indexOf(x);if(j>=0)ids.push(j)});parent.postMessage({nnMulti:{slot:(sl.getAttribute("data-slot")||"main"),ids:ids}},"*")},true);\n' +
     "})();";
 
   // ISSUE-27: the change signature — a stable digest of the model + drafts.
@@ -301,6 +312,39 @@
     state.focusTarget = { slot, index };
     const f = S.$("#preview");
     f?.contentWindow?.postMessage({ nnFocusApply: { slot, index } }, "*");
+  };
+
+  // B-11: the bulk verbs behind the multi-selection panel — delete / duplicate
+  // every selected section, through the one writer.
+  S.deleteMulti = () => {
+    const ids = state.multiSel ?? [];
+    if (!ids.length) return;
+    let n = 0;
+    for (const [slot, arr] of Object.entries(state.model.slots)) {
+      const kept = arr.filter((s) => { if (ids.includes(s.id)) { delete state.working[s.id]; n++; return false; } return true; });
+      state.model.slots[slot] = kept;
+    }
+    state.multiSel = []; state.selectedId = null; state.selectedKind = null;
+    S.record("deleted " + n + " sections");
+    S.renderLayers?.(); S.renderInspector(); S.scheduleCompose();
+  };
+  S.duplicateMulti = () => {
+    const ids = state.multiSel ?? [];
+    if (!ids.length) return;
+    const newer = [];
+    for (const [, arr] of Object.entries(state.model.slots)) {
+      for (let i = arr.length - 1; i >= 0; i--) {
+        if (!ids.includes(arr[i].id)) continue;
+        const cp = JSON.parse(JSON.stringify(arr[i]));
+        cp.id = S.nextInstanceId(cp.kind);
+        arr.splice(i + 1, 0, cp);
+        state.working[cp.id] = JSON.parse(JSON.stringify(cp.props ?? {}));
+        newer.push(cp.id);
+      }
+    }
+    state.multiSel = newer; state.selectedId = newer[newer.length - 1] ?? null;
+    S.record("duplicated " + newer.length + " sections");
+    S.renderLayers?.(); S.renderInspector(); S.scheduleCompose();
   };
 
   window.addEventListener("message", (e) => {
@@ -458,6 +502,19 @@
       delete sec.pos; // the grid placement is the freeform truth now
       S.record("place: " + sec.kind + " \u2192 col " + cc + " span " + ss);
       S.scheduleCompose();
+    }
+    // B-11: the marquee / shift-click multi-selection — state.multiSel holds the
+    // ids; a single hit behaves exactly like a normal click-select.
+    if (e.data && e.data.nnMulti && typeof e.data.nnMulti === "object") {
+      const slotName = typeof e.data.nnMulti.slot === "string" ? e.data.nnMulti.slot : "main";
+      const ids = Array.isArray(e.data.nnMulti.ids) ? e.data.nnMulti.ids : [];
+      const arr = state.model.slots[slotName] ?? [];
+      state.multiSel = ids.map((i) => arr[i]?.id).filter(Boolean);
+      if (ids.length === 1) {
+        const s = arr[ids[0]];
+        if (s) { s.id = s.id ?? S.nextInstanceId(s.kind); state.selectedId = s.id; state.selectedKind = s.kind; if (!state.working[s.id]) state.working[s.id] = JSON.parse(JSON.stringify(s.props ?? {})); }
+      } else if (ids.length === 0) { state.selectedId = null; state.selectedKind = null; }
+      S.renderInspector();
     }
     // PKG-037: the drop — { nnReorder: { slot, from, to } }. `to` is counted
     // in the source-removed space (the child counts others' midpoints), so

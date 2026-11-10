@@ -287,7 +287,8 @@
     }
     if (e.key === "Escape") { e.preventDefault(); ST.deselect(); handled = true; }
     else if (e.key === "Delete" || e.key === "Backspace") {
-      if (ST.state.selectedId) { e.preventDefault(); ST.deleteSection(ST.state.selectedId); handled = true; }
+      if ((ST.state.multiSel ?? []).length > 1) { e.preventDefault(); ST.deleteMulti?.(); handled = true; }
+      else if (ST.state.selectedId) { e.preventDefault(); ST.deleteSection(ST.state.selectedId); handled = true; }
     }
     else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       if (ST.state.selectedId) { e.preventDefault(); ST.moveSection(ST.state.selectedId, e.key === "ArrowUp" ? -1 : 1); handled = true; }
