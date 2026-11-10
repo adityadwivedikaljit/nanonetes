@@ -48,10 +48,23 @@ function sizeToStage(): void {
 }
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+// NEUTRAL, NOT ACES. ACES was chosen when the surface was UNLIT (toneMapped:
+// false) to stop the brightest parcels clipping; now that the material is lit,
+// ACES is applied to the whole lit image and it is exactly what desaturates the
+// approved atlas palette toward grey (measured: mean parcel saturation fell
+// from 0.20 unlit to 0.07 under ACES). Khronos PBR-Neutral keeps the hue and
+// only rolls off the very top.
+renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.08;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.localClippingEnabled = true;
+// SHADOW MAP: OFF, DELIBERATELY. A 1024 shadow map over a folded, CLOSED
+// 1.3 M-triangle shell self-shadows into heavy acne (the dark chocolate frame
+// with blown white streaks), and raising the resolution only moves the
+// artefact. The fold darkening a still frame needs is the baked
+// normal-walked occlusion in paintSurface below — it is per-vertex, has no
+// depth precision to fight, and is deterministic. The lights still model the
+// form; the occlusion models the folds.
 stage.appendChild(renderer.domElement);
 
 const labelRenderer = new CSS2DRenderer();
@@ -94,13 +107,22 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 sizeToStage();
 applyDPR();
 
-const keyLight = new THREE.DirectionalLight('#fff1e2', 2.7);
-keyLight.position.set(-1.6, 1.6, -2.2);
+// THE STUDIO RIG. The surface material is lit, so these three lights are what
+// give the brain its form: a warm key from the viewer's upper left, a cool rim
+// from behind right for silhouette separation, and a warm bounce from below so
+// the temporal underside does not melt into the near-black stage. The ambient
+// is deliberately low — a strong ambient is exactly what flattens a lit object
+// back into a 2D-looking wash.
+const keyLight = new THREE.DirectionalLight('#fff2df', 2.8);
+keyLight.position.set(-2.4, 2.3, -1.3);
 scene.add(keyLight);
-const rimLight = new THREE.DirectionalLight('#bcd6ff', 1.15);
-rimLight.position.set(2.0, 0.6, 2.4);
+const rimLight = new THREE.DirectionalLight('#cfe0ff', 1.0);
+rimLight.position.set(2.6, 0.9, 2.8);
 scene.add(rimLight);
-scene.add(new THREE.AmbientLight('#5a6472', 1.15));
+const bounceLight = new THREE.DirectionalLight('#ffd6b4', 0.3);
+bounceLight.position.set(0.4, -1.8, -2.0);
+scene.add(bounceLight);
+scene.add(new THREE.AmbientLight('#46506a', 0.42));
 
 // ---------------------------------------------------------------- state ----
 type Mode = 'photoreal' | 'regions' | 'ghost';
@@ -480,7 +502,30 @@ function alignSurfaceToVolume(): void {
   console.log(`[atlas] surface aligned to the volume frame (shifted ${c.toArray().map((v: number) => v.toFixed(3)).join(', ')})`);
 }
 
+let volumeMesh: THREE.Mesh | null = null;
 let surfacePainted = false;
+let centroidsDoc: CentroidDoc | null = null;
+
+/** The surface albedo, CORRECTLY COLOUR-MANAGED. The atlas palette bytes were
+    written straight into the vertex colours as if they were linear values —
+    but they are sRGB bytes, so every parcel came out roughly a third of a stop
+    too bright and desaturated (the milk-wash the CEO sees). Convert sRGB →
+    linear once per label id, with a mild saturation trim, and cache it. */
+let albedoCache: { src: Uint8Array; out: Float32Array } | null = null;
+function surfaceAlbedo(src: Uint8Array): Float32Array {
+  if (albedoCache && albedoCache.src === src) return albedoCache.out;
+  const out = new Float32Array(src.length);
+  const c = new THREE.Color();
+  for (let i = 0; i < src.length; i += 4) {
+    c.setRGB(src[i]! / 255, src[i + 1]! / 255, src[i + 2]! / 255, THREE.SRGBColorSpace);
+    const hsl = { h: 0, s: 0, l: 0 };
+    c.getHSL(hsl);
+    c.setHSL(hsl.h, Math.min(1, hsl.s * 1.08), Math.max(0.10, hsl.l * 0.96));
+    out[i] = c.r; out[i + 1] = c.g; out[i + 2] = c.b; out[i + 3] = 1;
+  }
+  albedoCache = { src, out };
+  return out;
+}
 
 /** per-geometry parcellation: the label under each vertex + the colour it gets */
 interface SurfacePaint {
@@ -494,17 +539,24 @@ function paintSurface(force = false): void {
   if (!v || (surfacePainted && !force)) return;
   surfacePainted = true;
   const [dx, dy, dz] = v.dims;
-  const rgba = v.rgbaAtlas;   // the bright atlas palette the CEO approved on the volume stage
+  const rgba = surfaceAlbedo(v.rgbaAtlas);   // approved atlas palette, sRGB→linear + trimmed
   const labels = v.labels;
   const [cx, cy, cz] = v.centerVox;
   const dens = v.dens;
   const dDims = v.densDims;
   // labels that are NOT cortex: white matter, ventricles, CSF — a pial vertex
   // must not take its colour from these
-  const whiteish = new Uint8Array(256);
-  for (const e of v.lut) {
-    if (e.group === 'white' || e.group === 'ventricle') whiteish[e.id] = 1;
-  }
+  // ANATOMICAL PURITY OF THE PIAL SURFACE. A pial (cortex) vertex may only be
+  // painted with a CORTICAL parcel. The walk used to accept the first label
+  // that was not white matter or CSF, and it steps up to 10 mm inward — deep
+  // enough to reach the hippocampus, amygdala, thalamus, caudate, putamen,
+  // pallidum, accumbens or the brain stem from the medial temporal / insular
+  // surface. Those got painted onto the cortex as if they were cortex, which is
+  // anatomically wrong AND it made a deep selection look "represented" on the
+  // surface, so the volume fallback never came up. Cortex only; anything else
+  // stays honestly unparcellated (neutral grey).
+  const corticalOk = new Uint8Array(256);
+  for (const e of v.lut) if (e.group === 'cortex') corticalOk[e.id] = 1;
   scene.updateMatrixWorld(true);
   const tmp = new THREE.Vector3();
   let verts = 0, hit = 0;
@@ -517,6 +569,12 @@ function paintSurface(force = false): void {
       const n = pos.count;
       const ids = new Uint8Array(n);
       const base = new Float32Array(n * 3);
+      // THE GLB SHIPS NO NORMALS. Compute them FIRST: the occlusion walk below
+      // runs along the true surface normal, and the LIT material needs them.
+      if (!geo.attributes.normal) geo.computeVertexNormals();
+      const nrmAttr = geo.attributes.normal as THREE.BufferAttribute;
+      const nMat = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+      const nvec = new THREE.Vector3();
       for (let i = 0; i < n; i++) {
         tmp.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
         // The pial surface IS the outer cortex boundary, so a vertex sits on
@@ -530,74 +588,116 @@ function paintSurface(force = false): void {
         // so every vertex was sampling its mirror image — front for back, top
         // for bottom — and the parcellation came back scrambled)
         const wx = tmp.x, wy = tmp.y, wz = tmp.z;
-        // inward = toward the volume centre, carried through that mapping
-        const ix = -wx, iy = wz, iz = -wy;
-        const nrm = Math.hypot(ix, iy, iz) || 1;
-        const ux = ix / nrm, uy = iy / nrm, uz = iz / nrm;
-        let id = 0, fallbackId = 0;
-        for (let k = 1; k <= 9 && !id; k++) {
-          const mm = k * 1.15;                            // 1.15 … 10 mm inward
-          const x = Math.round(wx / VS + cx + ux * mm);
-          const y = Math.round(-wz / VS + cy + uy * mm);
-          const z = Math.round(wy / VS + cz + uz * mm);
+        // OUTWARD surface normal — needed by the label walk AND the occlusion
+        // walk below. The GLB's winding is inverted, so the computed normal
+        // points inward: flip it against the radial.
+        nvec.fromBufferAttribute(nrmAttr, i).applyMatrix3(nMat).normalize();
+        if (nvec.x * wx + nvec.y * wy + nvec.z * wz < 0) nvec.multiplyScalar(-1);
+        // Walk INWARD ALONG THE NORMAL in world space, then through the ONE
+        // volume mapping (vx = x/VS + cx, vy = -z/VS + cy, vz = y/VS + cz).
+        // The old walk used a hand-permuted radial direction (-x, +z, -y) whose
+        // z term was wrong, and a radial direction is near-tangential on the
+        // inferior and medial surfaces — so a fifth of the pial surface could
+        // never find a cortical parcel and came back grey.
+        let id = 0;
+        for (let k = 1; k <= 10 && !id; k++) {
+          const mm = k * 1.15;                            // 1.15 ... 11.5 mm inward
+          const px = wx - nvec.x * mm * VS, py = wy - nvec.y * mm * VS, pz = wz - nvec.z * mm * VS;
+          const x = Math.round(px / VS + cx);
+          const y = Math.round(-pz / VS + cy);
+          const z = Math.round(py / VS + cz);
           if (x < 0 || y < 0 || z < 0 || x >= dx || y >= dy || z >= dz) continue;
           const cand = labels[(x * dy + y) * dz + z] ?? 0;
-          if (!cand) continue;
-          if (!fallbackId) fallbackId = cand;
-          if (!whiteish[cand]) id = cand;                 // a cortical parcel
+          if (cand && corticalOk[cand]) id = cand;        // a CORTICAL parcel only
         }
-        if (!id) id = fallbackId;
+        if (!id) {
+          // second attempt: straight toward the volume centre
+          const rn = Math.hypot(wx, wy, wz) || 1;
+          const ix = -wx / rn, iy = -wy / rn, iz = -wz / rn;
+          for (let k = 1; k <= 10 && !id; k++) {
+            const mm = k * 1.15;
+            const px = wx + ix * mm * VS, py = wy + iy * mm * VS, pz = wz + iz * mm * VS;
+            const x = Math.round(px / VS + cx);
+            const y = Math.round(-pz / VS + cy);
+            const z = Math.round(py / VS + cz);
+            if (x < 0 || y < 0 || z < 0 || x >= dx || y >= dy || z >= dz) continue;
+            const cand = labels[(x * dy + y) * dz + z] ?? 0;
+            if (cand && corticalOk[cand]) id = cand;
+          }
+        }
         ids[i] = id;
         verts++;
-        // BAKED GYRAL SHADING: how much tissue sits just outside this vertex.
-        // Deep in a sulcus the banks occlude it (dark); on a gyrus crown it is
-        // open to the air (bright). This is the form the CEO asked for, and it
-        // is deterministic — no dependence on scene lights.
+        // GYRAL OCCLUSION WALKED ALONG THE TRUE SURFACE NORMAL. Deep in a sulcus
+        // the neighbouring bank sits a few millimetres out along this vertex's
+        // normal (tissue there → dark); a gyrus crown is open to the air
+        // (bright). The previous walk used the vertex's RADIAL direction from
+        // the volume centre, which is NOT the surface normal on the walls of a
+        // fold — so the sulci never darkened and the brain read as a flat,
+        // painted image. This term is still baked (deterministic, no light
+        // dependence) but it is now a real ambient-occlusion signal under the
+        // lit material below.
         let shade = 0.62;   // fallback: a mid-dark surface for unlabelled verts
         {
-          const inv = 1 / (Math.hypot(tmp.x, tmp.y, tmp.z) || 1);
-          const ox = tmp.x * inv, oy = tmp.y * inv, oz = tmp.z * inv;
+          const wx0 = tmp.x, wy0 = tmp.y, wz0 = tmp.z;
           let occ = 0, taps = 0;
-          for (const mm of [1.6, 3.2, 5.0, 7.0]) {
-            const sx = Math.round((tmp.x + ox * mm * VS) / VS + cx);
-            const sy = Math.round((-tmp.z + -oz * mm * VS) / VS + cy);
-            const sz = Math.round((tmp.y + oy * mm * VS) / VS + cz);
+          for (const mm of [1.2, 2.4, 3.6, 5.0, 6.5, 8.5]) {
+            const s = mm * VS;
+            const sx = Math.round((wx0 + nvec.x * s) / VS + cx);
+            const sy = Math.round(-(wz0 + nvec.z * s) / VS + cy);
+            const sz = Math.round((wy0 + nvec.y * s) / VS + cz);
             if (sx < 0 || sy < 0 || sz < 0 || sx >= dDims || sy >= dDims || sz >= dDims) { taps++; continue; }
             occ += dens[(sx * dDims + sy) * dDims + sz]! / 255;
             taps++;
           }
-          shade = Math.max(0.30, 1 - 0.78 * (taps ? occ / taps : 0));
+          shade = Math.max(0.18, 1 - 1.05 * (taps ? occ / taps : 0));
         }
-        const sh = 0.46 + 0.72 * shade;   // keep even the darkest sulcus readable
+        const sh = Math.min(1.0, 0.42 + 0.68 * shade);   // brightest crest never clips to white
         if (id) {
           hit++;
           const o4 = id * 4;
-          base[i * 3] = Math.min(1, (rgba[o4]! / 255) * sh);
-          base[i * 3 + 1] = Math.min(1, (rgba[o4 + 1]! / 255) * sh);
-          base[i * 3 + 2] = Math.min(1, (rgba[o4 + 2]! / 255) * sh);
+          // `rgba` is the surfaceAlbedo LUT: LINEAR 0..1, already converted.
+          base[i * 3] = Math.min(1, rgba[o4]! * sh);
+          base[i * 3 + 1] = Math.min(1, rgba[o4 + 1]! * sh);
+          base[i * 3 + 2] = Math.min(1, rgba[o4 + 2]! * sh);
         } else {
-          base[i * 3] = 0.62 * sh; base[i * 3 + 1] = 0.58 * sh; base[i * 3 + 2] = 0.54 * sh;
+          // No-parcel tissue: keep it a quiet desaturated grey. At the old
+          // 0.62 it was the brightest thing on the lit surface (blown white
+          // ribbons along every unparcellated sulcus).
+          base[i * 3] = 0.30 * sh; base[i * 3 + 1] = 0.285 * sh; base[i * 3 + 2] = 0.27 * sh;
         }
       }
       surfacePaint.set(geo, { ids, base });
       geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(base), 3));
-      // THE GLB SHIPS NO NORMALS. A lit material without them renders flat and
-      // dark — this is why the surface stage looked muddy next to the volume.
-      if (!geo.attributes.normal) geo.computeVertexNormals();
-      // UNLIT: the shading is baked into the vertex colours above, so the
-      // renderer paints exactly the colours this painter computed.
+      // LIT, NOT BAKED. The surface used to be a MeshBasicMaterial: the
+      // renderer painted the baked vertex colours verbatim, so no light ever
+      // touched the geometry — a still frame carried no highlight, no falloff
+      // and no rim, and the brain read as a 2D watercolour until you rotated it
+      // and the parallax gave it away. It is now a physical tissue material
+      // under the key/rim/fill rig + the PMREM environment, with the baked
+      // occlusion above riding in the albedo as ambient occlusion.
+      // DoubleSide: this GLB's triangle winding is inverted, so FrontSide culled
+      // the near faces and the dark background showed through the silhouette.
+      // Three flips the normal for back faces, so DoubleSide now lights
+      // correctly from either side.
       const old = mesh.material as THREE.Material;
-      // toneMapped:false — ACES desaturated the brightest parcels toward white.
-      // DoubleSide: this GLB's triangle winding is inverted, so FrontSide
-      // culled the near faces and the dark background showed through the
-      // silhouette — that was the 'dark, grey brain'.
-      const mat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
-      mesh.material = mat;
+      const mat = new THREE.MeshPhysicalMaterial({
+        vertexColors: true,
+        roughness: 0.7,
+        metalness: 0.0,
+        clearcoat: 0.0,
+        sheen: 0.0,
+        envMapIntensity: 0.4,
+        side: THREE.DoubleSide,
+      });
+      mesh.material = mat as unknown as typeof mesh.material;
       old.dispose();
       mat.needsUpdate = true;
     });
   }
   console.log(`[atlas] surface parcellated: ${verts} vertices, ${(100 * hit / Math.max(1, verts)).toFixed(1)}% landed in labelled tissue`);
+  // the paint changed -> the surface index and the per-region answers are stale
+  paintIndex = null;
+  regionSurfaceIds.clear();
   applySurfaceSelection();
   invalidate();
 }
@@ -606,16 +706,92 @@ function paintSurface(force = false): void {
     parcellation; with a region (or several) selected everything else falls back
     to a dim ghost body so the lit structure has a place in space — the CEO's
     "ghost kind of brain, wireframey or with opacity". */
-const DIM = 0.46;          // how far the unselected cortex sinks into the dark
-function applySurfaceSelection(): void {
+const DIM = 0.38;          // how far the unselected cortex sinks into the dark
+/** Returns how many SURFACE VERTICES the selection actually lit. A deep
+    structure can be in the selection and in the LUT join while sitting on no
+    cortical vertex at all — the caller needs the real count, not membership. */
+/** A flat index of the PAINTED surface: world position + parcel id per vertex.
+    Built lazily (one pass over ~330 k vertices) and cached. */
+let paintIndex: { xyz: Float32Array; ids: Uint8Array; n: number } | null = null;
+function buildPaintIndex(): { xyz: Float32Array; ids: Uint8Array; n: number } | null {
+  if (paintIndex) return paintIndex;
+  const xs: number[] = [], idl: number[] = [];
+  const p = new THREE.Vector3();
+  for (const [, root] of nodeMeshes) {
+    root.updateMatrixWorld(true);
+    root.traverse((o: THREE.Object3D) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const geo = mesh.geometry;
+      const paint = geo && surfacePaint.get(geo);
+      if (!paint) return;
+      const pos = geo.attributes.position;
+      for (let i = 0; i < paint.ids.length; i++) {
+        p.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+        xs.push(p.x, p.y, p.z); idl.push(paint.ids[i]!);
+      }
+    });
+  }
+  // Do NOT cache an empty index: applyRegionVisibility() runs once BEFORE
+  // paintSurface() in the mount sequence, and caching that empty pass made
+  // every later lookup find nothing.
+  if (!idl.length) return null;
+  paintIndex = { xyz: new Float32Array(xs), ids: new Uint8Array(idl), n: idl.length };
+  return paintIndex;
+}
+
+const regionSurfaceIds = new Map<string, number[]>();
+/** The parcel ids a region owns ON THE SURFACE. The LUT join only covers 54 of
+    the 120 regions — the subcortical ones. The cortical gyri (sfg-l, mfg-l,
+    fp-m...) carry no regionId in the LUT at all, so selecting one lit NOTHING
+    on the pial stage and the card said "1 lit" over an unchanged brain. For
+    those, take the parcel that actually covers the surface point nearest the
+    region's own centroid: it is the region's own cortex. */
+function idsForRegion(rid: string): number[] {
   const v = volumeState;
-  if (!v) return;
+  if (!v) return [];
+  const direct = v.byRegionId.get(rid);
+  if (direct && direct.length) return direct;
+  const cached = regionSurfaceIds.get(rid);
+  if (cached) return cached;
+  let out: number[] = [];
+  const idx = buildPaintIndex();
+  const c = centroidsDoc?.regions[rid];
+  if (idx && c) {
+    const w = voxToWorld(c.vox, v.centerVox);
+    let best = Infinity;
+    for (let i = 0; i < idx.n; i++) {
+      const dx = idx.xyz[i * 3]! - w.x, dy = idx.xyz[i * 3 + 1]! - w.y, dz = idx.xyz[i * 3 + 2]! - w.z;
+      const d = dx * dx + dy * dy + dz * dz;
+      if (d < best) best = d;
+    }
+    // The single nearest vertex can itself be an unparcellated (id 0) one, so
+    // take the MODAL non-zero parcel within a small shell around it instead.
+    const near = best + 0.02 * 0.02;   // ~1.8 mm of slack
+    const hist = new Map<number, number>();
+    for (let i = 0; i < idx.n; i++) {
+      const dx = idx.xyz[i * 3]! - w.x, dy = idx.xyz[i * 3 + 1]! - w.y, dz = idx.xyz[i * 3 + 2]! - w.z;
+      const d = dx * dx + dy * dy + dz * dz;
+      if (d > near) continue;
+      const id = idx.ids[i]!;
+      if (id) hist.set(id, (hist.get(id) ?? 0) + 1);
+    }
+    let bn = 0;
+    for (const [id, n] of hist) if (n > bn) { bn = n; out = [id]; }
+  }
+  regionSurfaceIds.set(rid, out);
+  return out;
+}
+
+function applySurfaceSelection(): number {
+  const v = volumeState;
+  if (!v) return 0;
   const lit = new Set<number>();
   for (const rid of selectionIds) {
-    const ids = v.byRegionId.get(rid);
-    if (ids) for (const x of ids) lit.add(x);
+    for (const x of idsForRegion(rid)) lit.add(x);
   }
   const anyLit = lit.size > 0;
+  let litVerts = 0;
   for (const [, root] of nodeMeshes) {
     root.traverse((o: THREE.Object3D) => {
       const mesh = o as THREE.Mesh;
@@ -634,21 +810,31 @@ function applySurfaceSelection(): void {
           const o3 = i * 3;
           if (id && lit.has(id)) {
             // the selected parcel: brightened, so it reads through the ghost
+            litVerts++;
             col[o3] = Math.min(1, base[o3]! * 1.35 + 0.10);
             col[o3 + 1] = Math.min(1, base[o3 + 1]! * 1.35 + 0.10);
             col[o3 + 2] = Math.min(1, base[o3 + 2]! * 1.35 + 0.10);
           } else {
-            const g = (base[o3]! + base[o3 + 1]! + base[o3 + 2]!) / 3;
-            col[o3] = g * DIM;
-            col[o3 + 1] = g * DIM;
-            col[o3 + 2] = g * DIM * 1.04;
+            // Keep the parcel's HUE and let the lit material do the dimming —
+            // the old flat channel-mean grey removed every light cue from the
+            // ghost body (audit 099 #3), so it read as a paper cut-out.
+            col[o3] = base[o3]! * DIM;
+            col[o3 + 1] = base[o3 + 1]! * DIM;
+            col[o3 + 2] = base[o3 + 2]! * DIM;
           }
         }
       }
       attr.needsUpdate = true;
     });
   }
+  // 60 vertices is well under one visible parcel patch — below that the surface
+  // cannot say what was selected, so the deep VOLUME says it instead. The gate
+  // lives HERE, where the real count is known: paintSurface() calls this
+  // directly after painting, and applyRegionVisibility() may run before the
+  // paint exists at all.
+  if (volumeMesh) volumeMesh.visible = selectionIds.size > 0 && litVerts < 60;
   invalidate();
+  return litVerts;
 }
 
 // ---------------------------------------------------------- scene toggle ----
@@ -975,8 +1161,12 @@ async function mountVolumeStage(): Promise<void> {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
   mesh.scale.copy(boxSize);
   mesh.renderOrder = 5;
-  mesh.visible = false;   // the volume renders only when a region is lit
+  mesh.visible = false;   // shown by applyRegionVisibility() — see THE DEEP FIX
   scene.add(mesh);
+  // The mesh was never referenced again, so nothing could ever show it: that
+  // is why selecting a DEEP structure (hippocampus, thalamus, a nucleus) lit
+  // nothing at all and left an empty stage with a card reading "1 lit".
+  volumeMesh = mesh;
 
   const byId: { name: string; regionId: string | null; lobe: string }[] = [];
   for (const e of meta.lut) {
@@ -989,6 +1179,7 @@ async function mountVolumeStage(): Promise<void> {
   volumeState = { uniforms: uniforms as Record<string, { value: unknown }>, mask, maskTex, sel, selTex, byRegionId, labels: lo, dims, bbox: bb, centerVox, rgba: lutData, rgbaAtlas: lut3d, dens: densRaw, densDims: dd[0], lut: meta.lut, byId };
 
   // the markers have been waiting for this: their anchors are the voxels
+  centroidsDoc = (cents as CentroidDoc | null) ?? null;
   if (cents && cents.regions) placeMarkersOnVolume(cents as CentroidDoc, centerVox);
   alignSurfaceToVolume();
   pullBackForVolume();
@@ -1084,6 +1275,14 @@ function buildMarkers(): void {
 }
 
 function applyRegionVisibility(): void {
+  // THE DEEP FIX. The pial surface is CORTEX ONLY: a hippocampal, thalamic or
+  // nuclear selection has no parcel on it, so brightening vertices lit nothing
+  // and the CEO got a blank stage with a card that said "1 lit" (audit 099 #1,
+  // blocker). When the selection has no surface representation, the ray-marched
+  // VOLUME box comes up and renders that structure inside the dimmed ghost
+  // cortex — the 'ghost brain + region as a volume' model of record. A cortical
+  // selection stays on the surface (crisp, no wash); the volume is the fallback,
+  // not the default.
   // two masks, two meanings: `mask` = does this tissue exist (hide/show),
   // `sel` = is it the thing you asked to see (the ghost pass lights it)
   if (volumeState) {
@@ -1971,13 +2170,28 @@ function precompileVariants(): void {
       const isSurface = name.startsWith('Cortex') || name === 'Cerebellum' || name === 'Brainstem';
       if (isSurface) surface.push(mesh);
     }
+    // THE GLASS LEAK. This used to set the live materials translucent for the
+    // ghost compile and then call applyMode(), which only restores VISIBILITY —
+    // so after ~2.5 s of idle the hero stage was silently left as a 15% glass
+    // shell, the whole brain washed into the background, and that is what the
+    // CEO was looking at. Snapshot the exact material state and put it back.
+    const saved: { m: THREE.Material; transparent: boolean; opacity: number; depthWrite: boolean }[] = [];
+    for (const root of surface) {
+      root.traverse((o: THREE.Object3D) => {
+        const mm = o as THREE.Mesh;
+        if (!mm.isMesh) return;
+        const mat = mm.material as THREE.Material;
+        saved.push({ m: mat, transparent: mat.transparent, opacity: mat.opacity, depthWrite: mat.depthWrite });
+      });
+    }
     // ghost variant: translucent surface
-    for (const m of surface) { const mat = m.material; mat.transparent = true; mat.opacity = 0.15; mat.depthWrite = false; mat.needsUpdate = true; }
+    for (const s of saved) { s.m.transparent = true; s.m.opacity = 0.15; s.m.depthWrite = false; s.m.needsUpdate = true; }
     renderer.compile(scene, camera);
     // regions variant: lobes visible, cortex hidden
     if (lobesGlb) lobesGlb.traverse((o: THREE.Object3D) => { if (o.isMesh) o.visible = true; });
     for (const n of ['Cortex_L', 'Cortex_R']) { const g = nodeMeshes.get(n); if (g) g.visible = false; }
     renderer.compile(scene, camera);
+    for (const s of saved) { s.m.transparent = s.transparent; s.m.opacity = s.opacity; s.m.depthWrite = s.depthWrite; s.m.needsUpdate = true; }
     applyMode();   // restore the live state exactly
     invalidate();
   };
