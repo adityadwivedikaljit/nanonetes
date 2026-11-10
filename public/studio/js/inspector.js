@@ -468,14 +468,22 @@
   function renderPageEditor() {
     const box = S.$("#inspector");
     box.replaceChildren();
-    box.append(S.el("div", { class: "sel-name" }, "Page"));
-    box.append(S.el("div", { class: "sel-kind" }, "the page itself"));
+    // Steer B: the Wix-grade page header — a glyph + the panel title, then a
+    // titled section. (The .sel-name/.sel-kind classes are kept so nothing
+    // else that reads the panel head breaks.)
+    const head = S.el("div", { class: "panel-head" });
+    const ph = S.el("span", { class: "ph-icon" });
+    ph.innerHTML = "<svg viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2.5' y='1.8' width='11' height='12.4' rx='1.6'/><path d='M5 5.4h6M5 8h6M5 10.6h3.5'/></svg>";
+    const pht = S.el("div", { class: "ph-text" });
+    pht.append(S.el("div", { class: "sel-name" }, "Page settings"), S.el("div", { class: "sel-kind" }, "the page itself"));
+    head.append(ph, pht);
+    box.append(head);
 
-    box.append(S.el("div", { class: "insp-sec" }, "Page"));
+    box.append(S.el("div", { class: "insp-sec" }, "Page settings"));
 
     // Title — the page's announcement; compose carries it into <title> live.
-    const titleRow = S.el("div", { class: "prop" });
-    titleRow.append(S.el("label", {}, "Title"));
+    const titleRow = S.el("div", { class: "prop page-row" });
+    titleRow.append(S.el("label", {}, "Page name"));
     const title = S.el("input", { type: "text", placeholder: "The page's name" });
     title.value = String(state.model.title ?? "");
     title.addEventListener("input", () => {
@@ -489,7 +497,7 @@
 
     // Meta description — the page-level longtext; composePage emits it as
     // <meta name="description"> when non-empty (the PKG-029 model ground).
-    const descRow = S.el("div", { class: "prop" });
+    const descRow = S.el("div", { class: "prop page-row" });
     descRow.append(S.el("label", {}, "Meta description"));
     descRow.append(longtextInput(
       { name: "description", tier: "recommended", type: "longtext", label: "Meta description" },
@@ -501,7 +509,7 @@
     // Slug — a mirror of the top bar's field, not a second truth: typing in
     // either lands in both. The mirror also adopts the URL's slug on first
     // render when the top bar was never filled (the ?slug boot path).
-    const slugRow = S.el("div", { class: "prop" });
+    const slugRow = S.el("div", { class: "prop page-row" });
     slugRow.append(S.el("label", {}, "Slug"));
     const top = S.$("#slug-input");
     if (top && !top.value) {
@@ -531,30 +539,6 @@
     const roleList = S.el("div", { class: "role-list" });
     for (const role of ROLES) roleList.append(roleRow(role));
     box.append(roleList);
-    // ISSUE-47: the author's own head/body bytes — verbatim between the
-    // markers, the laws still judge the composed page. Mono boxes, honest.
-    box.append(S.el("div", { class: "insp-sec" }, "Custom code"));
-    const customWrap = S.el("div", { class: "custom-code" });
-    const customField = (label, key, ph) => {
-      const lab = S.el("div", { class: "custom-label" }, label);
-      const ta = S.el("textarea", { class: "custom-ta", spellcheck: "false", placeholder: ph, rows: 3 });
-      ta.value = String(state.model.custom?.[key] ?? "");
-      ta.addEventListener("change", () => {
-        const v = ta.value;
-        state.model.custom ??= {};
-        if (!v.trim()) { delete state.model.custom[key]; if (!Object.keys(state.model.custom).length) delete state.model.custom; }
-        else state.model.custom[key] = v;
-        S.record("custom: " + key + " " + (v.trim() ? v.length + " bytes" : "cleared"));
-        S.scheduleCompose();
-      });
-      customWrap.append(lab, ta);
-    };
-    customField("HEAD — meta, fonts, verification", "head", "<meta …> or <style>…</style>");
-    customField("BODY — end-of-page snippets", "body", "<script>…</script>");
-    const customNote = S.el("div", { class: "kiln-empty" }, "Your own bytes, verbatim. The page's laws still judge what they carry — an external script earns its violation honestly.");
-    customNote.style.marginTop = "4px";
-    customWrap.append(customNote);
-    box.append(customWrap);
 
     const reset = S.el("button", { class: "palette-reset", type: "button" }, "Reset palette");
     reset.addEventListener("click", () => {
@@ -724,6 +708,33 @@
       hint.addEventListener("click", () => S.$("#tab-add-btn")?.click());
       box.append(hint);
     }
+
+    // Steer B: the author's own head/body bytes, BEHIND an Advanced disclosure
+    // as labelled mono code fields — never a giant raw textarea up top.
+    const adv = S.el("details", { class: "tierbox page-advanced" });
+    adv.append(S.el("summary", {}, "Advanced"));
+    const advBody = S.el("div", { class: "tier-body" });
+    const codeWrap = S.el("div", { class: "custom-code" });
+    const codeField = (label, key, ph, rows) => {
+      const lab = S.el("div", { class: "custom-label" }, label);
+      const ta = S.el("textarea", { class: "custom-ta", spellcheck: "false", placeholder: ph, rows: String(rows) });
+      ta.value = String(state.model.custom?.[key] ?? "");
+      ta.addEventListener("change", () => {
+        const v = ta.value;
+        state.model.custom ??= {};
+        if (!v.trim()) { delete state.model.custom[key]; if (!Object.keys(state.model.custom).length) delete state.model.custom; }
+        else state.model.custom[key] = v;
+        S.record("custom: " + key + " " + (v.trim() ? v.length + " bytes" : "cleared"));
+        S.scheduleCompose();
+      });
+      codeWrap.append(lab, ta);
+    };
+    codeField("Head code", "head", "<meta ...> or <style>...</style>", 5);
+    codeField("Body code", "body", "<script>...</script>", 5);
+    codeWrap.append(S.el("div", { class: "code-note" }, "Your own bytes, verbatim. The page's laws still judge what they carry."));
+    advBody.append(codeWrap);
+    adv.append(advBody);
+    box.append(adv);
   }
 
   // PKG-030: one Role row — the swatch shows the role's EFFECTIVE color (the

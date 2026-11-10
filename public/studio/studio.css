@@ -890,3 +890,21 @@ header.top .presence-av:hover { z-index: 5; transform: translateY(-1px); box-sha
    stroke="currentColor" is overridden by this rule), never invisible */
 header.top .logo { flex: none; }
 header.top .logo svg { width: 16px; height: 16px; display: block; stroke: #fff; }
+
+/* ═══ STEER B — the page panel, Wix-grade (2026-11-10) ═══
+   The no-selection panel now reads as Wix's Page settings: a glyph + titled
+   header, tight 13px rows, and the author's own bytes behind an Advanced
+   disclosure as a labelled mono field (~120px), never a giant raw textarea. */
+#right .panel-head { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+#right .panel-head .ph-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+#right .panel-head .ph-icon svg { width: 17px; height: 17px; display: block; }
+#right .panel-head .ph-text { min-width: 0; }
+#right .panel-head .sel-name { font-weight: 650; font-size: 15px; line-height: 1.2; margin: 0 0 2px; }
+#right .panel-head .sel-kind { color: var(--faint); font-size: 11px; margin: 0; }
+.prop.page-row { margin-bottom: 10px; }
+.prop.page-row input, .prop.page-row textarea.longtext { font-size: 13px; }
+.page-advanced .tier-body { padding: 10px; }
+.page-advanced .custom-code { gap: 8px; margin: 0; }
+.page-advanced .custom-ta { min-height: 120px; font: 12px/1.5 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+.page-advanced .custom-label { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.page-advanced .code-note { font-size: 11px; line-height: 1.55; color: var(--faint); }
