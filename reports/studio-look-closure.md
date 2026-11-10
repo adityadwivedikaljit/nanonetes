@@ -139,3 +139,45 @@ headers · empty state). Commits:
 Engine-lane files were not touched; studio.css + index.html + the four panel
 JS files only. No deploy performed (orchestrator owns production).
 
+
+---
+
+## BATCH 2 — the steer fixes + continuation (2026-11-10, after Aditya's live review)
+
+Aditya reviewed the LIVE studio at http://127.0.0.1:8772/ and flagged three
+surfaces; the steer is binding and these fix them, plus the next chrome gaps.
+
+| surface | what changed | file | MATCH? |
+|---|---|---|---|
+| Top bar · presence facepile | rebuilt to Wix spec: three SOLID 24px circles — blue `#116dff` / violet `#7a5cff` / green `#2ba45e`, white 11px 600-weight initials, −8px overlap, 2px panel-coloured ring, hover lifts z-index + raises; tooltips kept | index.html, studio.css | MATCH |
+| Top bar · logo | the mark is forced to a solid white stroke (`header.top .logo svg { stroke:#fff }`) so it can never vanish against the blue tile | studio.css | MATCH |
+| Right panel · Page settings | rebuilt Wix-grade: a glyph + titled header (`.panel-head`), 13px reference rows (Page name · Meta description · Slug), a real section header | js/inspector.js, studio.css | MATCH |
+| Right panel · Custom code | moved BEHIND an **Advanced** disclosure as labelled mono code fields (min-height 120px) — no more giant raw textareas up top | js/inspector.js, studio.css | MATCH |
+| ⋯ overflow menu | folded into Wix groups: a "Site" head, Palette + Slug, hairlines, then action rows — Page settings · History · Keyboard shortcuts · Copy site link · View live · Reset. Every row is wired (no dead links) | index.html, js/comments.js, studio.css | MATCH |
+| ⋯ · Keyboard shortcuts sheet | a real overlay listing the Working shortcuts (Undo/Redo/Save/Duplicate/⌘K/Deselect/↑↓/Delete) as kbd chips; Escape or click-outside dismisses | js/comments.js, studio.css | MATCH |
+| Layers · filter | a filter field over the slot tree; typing hides non-matching rows IN PLACE (no re-render, caret-safe); the query survives re-renders | js/layers.js, studio.css | MATCH |
+| Page switcher · rows | every page row carries the Wix page glyph (mask, tints quiet → blue on hover) | studio.css | MATCH |
+
+### Verification (real)
+Loaded http://127.0.0.1:8772/ in the CDP browser (headless) at every package:
+- presence avatars compute 24×24, radii 50%, colours blue/violet/green, margins 0/−8/−8, 11px initials — and the top-left logo renders as a blue tile with a white mark.
+- the page panel DOM: header "Page settings / the page itself" + icon; sections Page settings · Roles · Text styles · Swatches · Collections; 3 `.prop.page-row` rows (Page name · Meta description · Slug); `details.page-advanced` present, COLLAPSED, holding two 120px mono fields. Custom code is gone from the top.
+- the ⋯ menu: head "Site", 2 separators, 5 `.tm-item` rows; clicking Keyboard shortcuts opens the sheet (8 rows / 15 `kbd` chips). Zero console/page errors.
+- the layers tab: `#layers-search` present; filtering "zzzz" reduced visible rows 5 → 0 in place.
+- page-switch rows present with the mask glyph.
+
+### Commits (this batch)
+`7eec639` (steer A · presence + logo) · `02d5626` (steer B · Page panel) ·
+`ce5cff7` (steer C · ⋯ menu + shortcuts) · `84c08ee` (packages D+E · layers
+filter + page-switch glyphs).
+
+### Still on the record (NOT chrome — engine or CEO-gated)
+- AI Text / Image / Responsive panels (needs the CEO's provider + key).
+- Live multiplayer presence (the facepile renders the chrome; real-time needs a socket).
+- Grid-native `fr`-unit sections (an architecture decision).
+
+### Engine-lane boundary held
+Only `public/studio/{index.html, studio.css, js/library.js, js/layers.js,
+js/comments.js, js/inspector.js}` were touched. `engine.js`, `state.js`,
+`compose.js`, `canvas-chrome.js`, `boot.js`, `wizard.js` were NOT edited.
+No deploy (the orchestrator owns production).
