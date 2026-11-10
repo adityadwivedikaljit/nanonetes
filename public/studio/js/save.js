@@ -16,19 +16,26 @@
   // successful real save re-baselines, and a draft save never does — a draft
   // is not a save.
   let lastSavedModel = null;
+  // Package 2 (Wix parity gate): the top-bar word is NEVER blank. Wix shows a
+  // permanent status; ours reads "Autosaved" when the composed model equals the
+  // last save (or the seeded baseline) and "unsaved" the moment it drifts.
+  const setAutosaveWord = (dirty) => {
+    const a = S.$("#autosaved-state");
+    if (a) a.textContent = dirty ? "unsaved" : "Autosaved";
+  };
   const markSaved = () => {
     lastSavedModel = JSON.stringify(state.model);
     state.dirty = false;
     S.$("#dirty-state").classList.add("hidden");
-    const a = S.$("#autosaved-state");
-    if (a) a.textContent = "Autosaved";
+    setAutosaveWord(false);
   };
   S.isDirty = () => !!state.dirty;
   S.dirtyCheck = () => {
     const cur = JSON.stringify(state.model);
-    if (lastSavedModel === null) { lastSavedModel = cur; state.dirty = false; return false; }
+    if (lastSavedModel === null) { lastSavedModel = cur; state.dirty = false; setAutosaveWord(false); return false; }
     state.dirty = cur !== lastSavedModel;
     S.$("#dirty-state").classList.toggle("hidden", !state.dirty);
+    setAutosaveWord(state.dirty);
     return state.dirty;
   };
 
@@ -135,6 +142,35 @@
     try { await navigator.clipboard.writeText(url); S.flash("link copied — " + url); }
     catch { S.flash(url); } // private mode: the URL itself is the message
   });
+
+  // Package 4: the Connect-domain CTA — a real action, not a dead link. The
+  // studio has no self-serve DNS API, so the popover names the site's live URL
+  // and opens a prefilled message to the studio (the same address the brand's
+  // contact section uses). Honest: it does exactly what it says.
+  S.$("#ds-connect")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const strip = S.$("#domain-strip");
+    if (!strip) return;
+    const open = strip.querySelector(".ds-pop");
+    if (open) { open.remove(); return; }
+    const url = S.$("#ds-url")?.textContent || "";
+    const site = url.replace(/^https?:\/\//, "").replace(/\.nanonetes\.com$/, "");
+    const pop = S.el("div", { class: "ds-pop", role: "dialog", "aria-label": "Connect a custom domain" });
+    pop.append(S.el("div", { class: "ds-pop-title" }, "Connect a custom domain"));
+    pop.append(S.el("div", { class: "ds-pop-note" },
+      "Your site lives at " + url + ". To point your own domain at it, write to the studio — we set up the DNS with you."));
+    const subject = "Connect a domain — " + site;
+    const body = "Please connect my domain to " + url + ".";
+    const mail = S.el("a", { class: "ds-pop-mail", href: "mailto:dwikaljit@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body) }, "Write to the studio");
+    pop.append(mail);
+    strip.append(pop);
+    const onDoc = (ev) => { if (!pop.contains(ev.target) && ev.target !== S.$("#ds-connect")) { pop.remove(); document.removeEventListener("click", onDoc); } };
+    document.addEventListener("click", onDoc);
+  });
+
+  // Package 2: seed the top-bar word at boot — never blank. The first compose
+  // refines it (dirtyCheck), and a real Publish pins it to "Autosaved".
+  setAutosaveWord(!!state.dirty);
 
   S.loadSlug = async (slug) => {
     const lr = await fetch("/api/site/" + encodeURIComponent(slug));
