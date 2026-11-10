@@ -126,4 +126,16 @@ Resolve.
 | Comments · thread head | avatar + author + relative timestamp + Resolve toggle + delete, per thread | js/comments.js, studio.css | MATCH |
 | Comments · replies | nested reply list under each comment + an inline reply box (Enter or Reply) | js/comments.js, studio.css | MATCH |
 | Comments · filter | Open / Resolved / All segmented filter with live counts; resolved rows dim + strike | js/comments.js, studio.css | MATCH |
-| (next packages appended below) | | | |
+| Inspector · section headers | Content / Appearance became real `<details>` disclosures — Wix caret, hover, open by default | js/inspector.js, studio.css | MATCH |
+| Add panel · empty state | a search/category that matches nothing says so, instead of a blank panel | js/library.js | MATCH |
+
+## Batch summary
+
+Five packages built and committed (top bar · Add panel · Comments · inspector
+headers · empty state). Commits:
+`9c2bb8f` (top bar), `28eb866` (Add panel categories), `2c70468` (Comments),
+`07c8ebb` (inspector headers), `e9f83ae` (empty state).
+
+Engine-lane files were not touched; studio.css + index.html + the four panel
+JS files only. No deploy performed (orchestrator owns production).
+
