@@ -20,6 +20,22 @@
   const tabsFor = () => ["All", ...[...new Set(state.citizens.map((c) => c.category ?? "Sections"))]];
   let libCat = "All";
 
+  // Package 2 (Wix category grammar): every category carries its own glyph,
+  // drawn as a mask so it tints with the label (accent when active). The map
+  // is keyed by the citizen manifest's category; an unknown category falls to
+  // the neutral square — never a blank chip.
+  const _icon = (paths) => "url(\"data:image/svg+xml," + encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'>" + paths + "</svg>") + "\")";
+  const CAT_ICONS = {
+    "All": _icon("<rect x='1.6' y='1.6' width='4.4' height='4.4' rx='1'/><rect x='8' y='1.6' width='4.4' height='4.4' rx='1'/><rect x='1.6' y='8' width='4.4' height='4.4' rx='1'/><rect x='8' y='8' width='4.4' height='4.4' rx='1'/>"),
+    "Headers": _icon("<rect x='1.4' y='2' width='11.2' height='4' rx='1.2'/><path d='M3.6 4h2'/><path d='M1.4 9.4h11.2'/>"),
+    "Sections": _icon("<rect x='1.4' y='1.4' width='11.2' height='4.2' rx='1'/><rect x='1.4' y='7.4' width='11.2' height='4.2' rx='1'/>"),
+    "Media": _icon("<rect x='1.4' y='2' width='11.2' height='10' rx='1.4'/><circle cx='4.6' cy='5.2' r='1.1'/><path d='M2 11l3-3 2.2 2.2L9.6 8 12.6 11'/>"),
+    "Forms": _icon("<rect x='1.4' y='1.6' width='11.2' height='2.6' rx='1'/><rect x='1.4' y='5.8' width='11.2' height='2.6' rx='1'/><rect x='1.4' y='10' width='6' height='2.4' rx='1'/>"),
+    "Footer": _icon("<path d='M1.4 4.6h11.2'/><rect x='1.4' y='7.4' width='11.2' height='4.2' rx='1.2'/>"),
+  };
+  const iconFor = (cat) => CAT_ICONS[cat] ?? CAT_ICONS["Sections"];
+
   S.fitFrame = (frame, wrap) => {
     const w = wrap.clientWidth || 104;
     frame.style.transform = "scale(" + (w / 480) + ")";
@@ -30,7 +46,9 @@
     if (!host) return;
     host.replaceChildren();
     for (const c of tabsFor()) {
-      const b = S.el("button", { "aria-pressed": String(libCat === c) }, c);
+      const b = S.el("button", { "aria-pressed": String(libCat === c), "data-cat": c });
+      b.style.setProperty("--ci", iconFor(c));
+      b.append(S.el("span", {}, c));
       b.addEventListener("click", () => { libCat = c; renderCatTabs(); renderLibrary(); });
       host.append(b);
     }

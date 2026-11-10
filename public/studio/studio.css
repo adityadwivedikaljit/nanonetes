@@ -188,7 +188,7 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .domain-strip .ds-url:hover { color: var(--accent); }
 .domain-strip .ds-copy { border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; padding: 0 2px; }
 .domain-strip .ds-copy:hover { text-decoration: underline; }
-.canvas-frame { max-width: 1160px; margin: 0 auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-3); transition: max-width .25s; background: var(--paper); position: relative; padding: 22px 0 0 22px; box-sizing: border-box; } /* PKG-035 canvas: position:relative anchors the blank invitation over the iframe; ISSUE-42: the 22px gutters carry the rulers. NO-CROP LAW: flex column so #preview fills below the 22px ruler gutter. */
+.canvas-frame { max-width: 1160px; width: 100%; margin: 0 auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-3); transition: max-width .25s; background: var(--paper); position: relative; padding: 22px 0 0 22px; box-sizing: border-box; } /* PKG-035 canvas: position:relative anchors the blank invitation over the iframe; ISSUE-42: the 22px gutters carry the rulers. NO-CROP LAW: flex column so #preview fills below the 22px ruler gutter. */
 .nn-ruler-x { position: absolute; top: 0; left: 22px; right: 0; height: 22px; width: calc(100% - 22px); background: var(--panel); border-bottom: 1px solid var(--line); }
 .nn-ruler-y { position: absolute; top: 22px; left: 0; bottom: 0; height: calc(100% - 22px); width: 22px; background: var(--panel); border-right: 1px solid var(--line); }
 .nn-ruler-corner { position: absolute; top: 0; left: 0; width: 22px; height: 22px; background: var(--panel); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -791,3 +791,19 @@ header.top button.preview {
 }
 header.top button.preview:hover { border-color: var(--line-2); background: var(--panel-2); }
 header.top button.preview svg { width: 15px; height: 15px; display: block; }
+
+/* ═══ PACKAGE 2 — the Add panel's category grammar (2026-11-10) ═══
+   Wix Studio's Add panel labels each category with its own glyph. Ours draws
+   the glyph as a mask (--ci, set per button by library.js) so it inherits the
+   label's colour — quiet when idle, blue when active. Never a blank chip. */
+.cat-tabs button {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px;
+}
+.cat-tabs button::before {
+  content: ""; width: 14px; height: 14px; flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--ci, none) center / contain no-repeat;
+  mask: var(--ci, none) center / contain no-repeat;
+}
+.cat-tabs button[aria-pressed="true"]::before { background-color: var(--accent); }
