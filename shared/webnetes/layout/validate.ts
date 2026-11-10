@@ -86,6 +86,21 @@ function parseSlots(x: unknown): PageModel["slots"] {
         if (!sane(px) || !sane(py)) throw new TypeError(`slots.${id}[${i}].pos: expected x/y within \u00b14000`);
         section["pos"] = { x: px, y: py };
       }
+      // B-2: the grid placement — column track c (1-12), span (1-12); row r
+      // and rspan (1-200). Integer tracks or a named refusal; the composed
+      // page places the section exactly where this admits.
+      const gridRaw = sec["grid"];
+      if (gridRaw !== undefined) {
+        const go = reqObj(gridRaw, `slots.${id}[${i}].grid`);
+        const outG: Record<string, number> = {};
+        const gi = (n: unknown, lo: number, hi: number, name: string) => {
+          if (n === undefined) return;
+          if (typeof n !== "number" || !Number.isInteger(n) || n < lo || n > hi) throw new TypeError(`slots.${id}[${i}].grid.${name}: expected ${lo}-${hi}`);
+          outG[name] = n;
+        };
+        gi(go["c"], 1, 12, "c"); gi(go["span"], 1, 12, "span"); gi(go["r"], 1, 200, "r"); gi(go["rspan"], 1, 200, "rspan");
+        if (Object.keys(outG).length) section["grid"] = outG;
+      }
       // ISSUE-48: the DESIGN style rides the boundary — validated shape or a
       // named TypeError; the composed page reads exactly what this admits.
       const style = sec["style"];
@@ -279,6 +294,19 @@ function parseSlots(x: unknown): PageModel["slots"] {
             const sane = (n: unknown) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= 4000;
             if (!sane(px) || !sane(py)) throw new TypeError(`slots.${id}[${i}].bp.${bpn}.pos: expected x/y within \u00b14000`);
             out["pos"] = { x: px, y: py };
+          }
+          // B-2: the per-breakpoint grid placement — the same track laws.
+          const gs = bpo["grid"];
+          if (gs !== undefined) {
+            const go = reqObj(gs, `slots.${id}[${i}].bp.${bpn}.grid`);
+            const outG: Record<string, number> = {};
+            const gi = (n: unknown, lo: number, hi: number, name: string) => {
+              if (n === undefined) return;
+              if (typeof n !== "number" || !Number.isInteger(n) || n < lo || n > hi) throw new TypeError(`slots.${id}[${i}].bp.${bpn}.grid.${name}: expected ${lo}-${hi}`);
+              outG[name] = n;
+            };
+            gi(go["c"], 1, 12, "c"); gi(go["span"], 1, 12, "span"); gi(go["r"], 1, 200, "r"); gi(go["rspan"], 1, 200, "rspan");
+            if (Object.keys(outG).length) out["grid"] = outG;
           }
           if (Object.keys(out).length) outBp[bpn] = out;
         }

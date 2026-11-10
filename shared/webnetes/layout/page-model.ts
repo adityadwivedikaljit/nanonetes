@@ -27,6 +27,8 @@ export interface BpOverride {
   radius?: number; shadowBlur?: number; z?: number;
   size?: { w?: number; h?: number };
   pos?: { x?: number; y?: number };
+  /** B-2: per-breakpoint grid placement (same shape as the section's grid). */
+  grid?: { c?: number; span?: number; r?: number; rspan?: number };
 }
 
 export interface SectionInstance {
@@ -99,6 +101,11 @@ export interface SectionInstance {
   /** ISSUE-38b: the freeform offset — px from the flow position; marker v3
    * carries px/py the same way; compose emits position:relative + left/top. */
   pos?: { x: number; y: number };
+  /** B-2: grid placement — the section as a grid ITEM of its slot's 12-track
+   * canvas (c/span columns, r/rspan rows). The grid-native successor to the
+   * px-offset pos: a section spans tracks, not pixels. Carried on the marker
+   * so the byte law survives the round trip. */
+  grid?: { c?: number; span?: number; r?: number; rspan?: number };
   /** ISSUE-40: per-breakpoint style overrides — the device toggles switch
    * the editing context; edits on tablet/mobile land here. FULL PARITY with
    * style (plus the freeform size/pos): a design row that writes a field the
@@ -230,6 +237,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const h = s.size?.h === undefined ? "" : ` h="${s.size.h}"`;
       const stEnc = s.style === undefined ? "" : ` style="${encodeURIComponent(JSON.stringify(s.style))}"`;
       const pEnc = s.pos === undefined ? "" : ` pos="${encodeURIComponent(JSON.stringify(s.pos))}"`;
+      const gEnc = s.grid === undefined ? "" : ` grid="${encodeURIComponent(JSON.stringify(s.grid))}"`;
       const bEnc = s.bp === undefined ? "" : ` bp="${encodeURIComponent(JSON.stringify(s.bp))}"`;
       // ISSUE-46: the binding rides the marker (the round-trip keeps it) and
       // the bound lists resolve FROM the collections before render
@@ -241,6 +249,13 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.size?.h !== undefined) stl.push(`height:${s.size.h}px`);
       if (s.pos) stl.push(s.style?.absolutized ? "position:absolute" : "position:relative", `left:${s.pos.x}px`, `top:${s.pos.y}px`);
       else if (s.style?.absolutized) stl.push("position:absolute", "left:0px", "top:0px");
+      // B-2: grid placement — the section as a grid item of the slot's 12
+      // tracks. Emitted ONLY when a placement is set, so a section without it
+      // keeps its bytes (the stylesheet's `.nn-slot > *` default spans it full).
+      if (s.grid) {
+        if (s.grid.c !== undefined || s.grid.span !== undefined) stl.push(`grid-column:${s.grid.c ?? "auto"} / span ${s.grid.span ?? 12}`);
+        if (s.grid.r !== undefined || s.grid.rspan !== undefined) stl.push(`grid-row:${s.grid.r ?? "auto"} / span ${s.grid.rspan ?? 1}`);
+      }
       if (s.style?.align) stl.push(`text-align:${s.style.align}`);
       if (s.style?.width !== undefined) stl.push(`max-width:${s.style.width}px`, "margin-inline:auto");
       else if (s.style?.stretch) stl.push("max-width:100%", "margin-inline:auto");
@@ -335,6 +350,10 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         if (o.size?.w !== undefined) t.push(`width:${o.size.w}px`, "margin-inline:auto");
         if (o.size?.h !== undefined) t.push(`height:${o.size.h}px`);
         if (o.pos) t.push("position:relative", `left:${o.pos.x ?? 0}px`, `top:${o.pos.y ?? 0}px`);
+        if (o.grid) {
+          if (o.grid.c !== undefined || o.grid.span !== undefined) t.push(`grid-column:${o.grid.c ?? "auto"} / span ${o.grid.span ?? 12}`);
+          if (o.grid.r !== undefined || o.grid.rspan !== undefined) t.push(`grid-row:${o.grid.r ?? "auto"} / span ${o.grid.rspan ?? 1}`);
+        }
         return t;
       };
       const mkBp = (o: BpOverride | undefined, px: number): string => {
@@ -346,7 +365,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.bp?.tablet) bpCss.push(mkBp(s.bp.tablet, 768));
       if (s.bp?.mobile) bpCss.push(mkBp(s.bp.mobile, 390));
       const bpBlock = bpCss.length ? `<style>${bpCss.join("")}</style>` : "";
-      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${bEnc}${bindEnc}-->\n${bpBlock}${inner}\n<!--/nn-section-->`;
+      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${gEnc}${bEnc}${bindEnc}-->\n${bpBlock}${inner}\n<!--/nn-section-->`;
     })
     .filter((x): x is string => x !== null)
     .join("\n");
@@ -475,7 +494,8 @@ ${model.description ? `<meta name="description" content="${esc(model.description
   }
   .nn-page { --nn-pad: 20px; max-width: 1160px; margin: 0 auto; padding: 0 var(--nn-pad); }
   .nn-shell { display: grid; grid-template-columns: ${layout}; gap: 28px; align-items: start; }
-  .nn-slot { min-width: 0; position: relative; } /* ISSUE-38: the containing block for the absolutized */
+  .nn-slot { min-width: 0; position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); } /* ISSUE-38: the containing block for the absolutized. B-2: the slot IS the 12-track canvas. */
+  .nn-slot > * { grid-column: 1 / -1; min-width: 0; } /* B-2: a section spans all 12 tracks unless it carries a grid placement (an inline grid-column beats this rule) */
   @media (max-width: ${MEDIA_TIERS.sm}px) {
     .nn-shell { grid-template-columns: minmax(0, 1fr); }
   }
@@ -608,7 +628,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
     // 3-part form (kind:variant only) still extracts — id/label simply absent.
     for (const m of region.matchAll(
-      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: bp="([^"]*)")?(?: bind="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
+      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: grid="([^"]*)")?(?: bp="([^"]*)")?(?: bind="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
     )) {
       const kind = m[1] ?? "";
       const variant = m[2] || undefined;
@@ -618,9 +638,10 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       const hEnc = m[6];
       const stEnc = m[7];
       const pEnc = m[8];
-      const bEnc = m[9];
-      const bindEnc = m[10];
-      const inner = m[11] ?? "";
+      const gEnc2 = m[9];
+      const bEnc = m[10];
+      const bindEnc = m[11];
+      const inner = m[12] ?? "";
       const props = lookup(kind).extract(inner, slug);
       // ISSUE-48: size + style ride the marker back into the model — the byte
       // law holds because compose emits exactly what extract reads.
@@ -633,6 +654,9 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       }
       if (pEnc !== undefined) {
         try { carried.pos = JSON.parse(decodeURIComponent(pEnc)); } catch { /* same: corrupt is dropped */ }
+      }
+      if (gEnc2 !== undefined) {
+        try { carried.grid = JSON.parse(decodeURIComponent(gEnc2)); } catch { /* same: corrupt is dropped */ }
       }
       if (bEnc !== undefined) {
         try { carried.bp = JSON.parse(decodeURIComponent(bEnc)); } catch { /* same: corrupt is dropped */ }
