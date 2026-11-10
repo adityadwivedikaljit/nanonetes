@@ -282,6 +282,16 @@
           handled = true;
         }
       }
+      // B-12: ⌘A selects every section (the marquee's bulk panel opens).
+      else if (k === "a") {
+        e.preventDefault();
+        const arr = ST.state.model.slots.main ?? [];
+        ST.state.multiSel = arr.map((s) => s.id).filter(Boolean);
+        ST.state.selectedId = null; ST.state.selectedKind = null;
+        ST.$("#preview")?.contentWindow?.postMessage({ nnSelAll: true }, "*");
+        ST.renderInspector?.();
+        handled = true;
+      }
       finish();
       return;
     }
@@ -291,7 +301,14 @@
       else if (ST.state.selectedId) { e.preventDefault(); ST.deleteSection(ST.state.selectedId); handled = true; }
     }
     else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-      if (ST.state.selectedId) { e.preventDefault(); ST.moveSection(ST.state.selectedId, e.key === "ArrowUp" ? -1 : 1); handled = true; }
+      if (ST.state.selectedId) {
+        e.preventDefault();
+        const dir = e.key === "ArrowUp" ? -1 : 1;
+        // B-12: ⇧+↑/↓ jumps to the top / bottom; a bare arrow moves one neighbour.
+        if (e.shiftKey) { const n = (ST.state.model.slots.main ?? []).length + 1; for (let i = 0; i < n; i++) ST.moveSection(ST.state.selectedId, dir); }
+        else ST.moveSection(ST.state.selectedId, dir);
+        handled = true;
+      }
     }
     finish();
   });
@@ -312,7 +329,7 @@
         'if(tag==="input"||tag==="textarea"||tag==="select"||(t&&t.isContentEditable))return;' +
         'var k=e.key,mod=e.metaKey||e.ctrlKey;' +
         'var verb=(k==="Escape"||k==="Delete"||k==="Backspace"||k==="ArrowUp"||k==="ArrowDown")||' +
-        '(mod&&(k==="z"||k==="Z"||k==="y"||k==="Y"||k==="s"||k==="S"||k==="d"||k==="D"));' +
+        '(mod&&(k==="z"||k==="Z"||k==="y"||k==="Y"||k==="s"||k==="S"||k==="d"||k==="D"||k==="a"||k==="A"));' +
         'if(!verb)return;' +
         'parent.window.__nnKeysConsumed=false;' +
         'parent.dispatchEvent(new KeyboardEvent("keydown",{key:k,code:e.code,metaKey:e.metaKey,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,altKey:e.altKey,bubbles:true,cancelable:true}));' +

@@ -487,6 +487,9 @@
     state.selectedKind = null;
     state.selectedId = null;
     state.selectedVariant = null;
+    // B-12: Escape also drops a pending ⌘A / marquee multi-selection, else the
+    // bulk panel would outlive the very gesture that created it.
+    state.multiSel = [];
     try {
       const doc = S.$("#preview")?.contentDocument;
       doc?.querySelectorAll("[data-component].nn-sel").forEach((x) => x.classList.remove("nn-sel"));
