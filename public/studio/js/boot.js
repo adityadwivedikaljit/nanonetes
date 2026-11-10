@@ -305,8 +305,13 @@
       if (ST.state.selectedId) {
         e.preventDefault();
         const dir = e.key === "ArrowUp" ? -1 : 1;
-        // B-12: ⇧+↑/↓ jumps to the top / bottom; a bare arrow moves one neighbour.
-        if (e.shiftKey) { const n = (ST.state.model.slots.main ?? []).length + 1; for (let i = 0; i < n; i++) ST.moveSection(ST.state.selectedId, dir); }
+        // B-12: ⇧+↑/↓ jumps to the top / bottom; a bare arrow moves one
+        // neighbour. The jump is ONE absolute reorder (reorderSection) — a
+        // single journal entry, so one ⌘Z restores the pre-jump order, not N.
+        if (e.shiftKey) {
+          const hit = ST.findSection ? ST.findSection(ST.state.selectedId) : null;
+          if (hit) ST.reorderSection(ST.state.selectedId, dir < 0 ? 0 : hit.arr.length - 1);
+        }
         else ST.moveSection(ST.state.selectedId, dir);
         handled = true;
       }
