@@ -149,7 +149,15 @@
     'document.addEventListener("mousemove",function(e){if(!drag)return;' +
     'if(!drag.started){if(Math.abs(e.clientX-drag.x0)<6&&Math.abs(e.clientY-drag.y0)<6)return;drag.started=true;e.preventDefault();document.body.classList.add("nn-dragging");try{document.getSelection().removeAllRanges()}catch(_){}if(hoverEl){hoverEl.classList.remove("nn-hover");hoverEl=null}drag.c.classList.add("nn-drag-src");drag.ox=e.clientX;drag.oy=e.clientY}' +
     'var dx=e.clientX-drag.ox,dy=e.clientY-drag.oy;drag.c.style.position="relative";drag.c.style.left=dx+"px";drag.c.style.top=dy+"px";drag.dx=dx;drag.dy=dy});' +
-    'document.addEventListener("mouseup",function(){if(!drag)return;var d=drag;drag=null;document.body.classList.remove("nn-dragging");if(!d.started)return;if(d.dx||d.dy)parent.postMessage({nnMove:{slot:d.slotName,index:d.index,dx:Math.round(d.dx)||0,dy:Math.round(d.dy)||0}},"*")});' +
+    'document.addEventListener("mouseup",function(){if(!drag)return;var d=drag;drag=null;document.body.classList.remove("nn-dragging");if(!d.started)return;' +
+    // B-3: the drop snaps to the 12 content tracks — the element's edge in
+    // track coordinates names the column and the span; a purely vertical
+    // nudge falls back to the legacy px move.
+    'var er=d.c.getBoundingClientRect();d.c.style.left="";d.c.style.top="";' +
+    'var page=document.querySelector(".nn-page")||document.body;var pr=page.getBoundingClientRect();var pcs=getComputedStyle(page);var pL=parseFloat(pcs.paddingLeft)||0,pR=parseFloat(pcs.paddingRight)||0;var pl=pr.x+pL;var pw=Math.max(1,pr.width-pL-pR);var gap=pw/12;' +
+    'var col=Math.max(1,Math.min(12,Math.round((er.x-pl)/gap)+1));var span=Math.max(1,Math.min(13-col,Math.round(er.width/gap)));' +
+    'if(Math.abs(d.dx)>=gap/2){parent.postMessage({nnGrid:{slot:d.slotName,index:d.index,c:col,span:span}},"*")}' +
+    'else if(d.dx||d.dy){parent.postMessage({nnMove:{slot:d.slotName,index:d.index,dx:Math.round(d.dx)||0,dy:Math.round(d.dy)||0}},"*")}});' +
     'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});\nwindow.addEventListener("message",function(e){var d=e.data||{};if(d.nnFocusApply){var sl=document.querySelector("[data-slot="+d.nnFocusApply.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnFocusApply.index];if(!el)return;el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("nn-focus","nn-focus-flash");void el.offsetWidth;el.classList.add("nn-focus","nn-focus-flash");setTimeout(function(){el.classList.remove("nn-focus-flash")},1500)}});' +
     "})();";
 
@@ -200,6 +208,10 @@
         if (sec.style) out.style = sec.style;
         if (sec.size) out.size = sec.size;
         if (sec.pos) out.pos = sec.pos;
+        // B-2/B-3: the grid placement is deliberate model state too — the §88
+        // law, fifth strike: the writer rebuilds the slots every pass, so
+        // omitting it here silently dropped a placed span on the next compose.
+        if (sec.grid) out.grid = sec.grid;
         // ISSUE-40: the bp overrides ride the rebuild — the §88 law, third
         // time it has bitten: the writer carries EVERY deliberate model field
         if (sec.bp) out.bp = sec.bp;
@@ -411,6 +423,24 @@
       const prev = sec.pos ?? { x: 0, y: 0 };
       sec.pos = { x: prev.x + dx, y: prev.y + dy };
       S.record("move: " + sec.kind + " to " + sec.pos.x + "," + sec.pos.y);
+      S.scheduleCompose();
+    }
+    // B-3: the grid drop — { nnGrid: { slot, index, c, span } }. The section
+    // SNAPS to column track c spanning `span` of the slot's 12 tracks; a
+    // full-width placement (c1/span12) clears the field back to the default,
+    // and grid supersedes any legacy px offset.
+    if (e.data && e.data.nnGrid && typeof e.data.nnGrid === "object") {
+      const slotName = typeof e.data.nnGrid.slot === "string" ? e.data.nnGrid.slot : "main";
+      const arr = state.model.slots[slotName] ?? [];
+      const sec = arr[e.data.nnGrid.index];
+      const rc = e.data.nnGrid.c, rs = e.data.nnGrid.span;
+      if (!sec || sec.locked || !Number.isInteger(rc) || !Number.isInteger(rs)) return;
+      const cc = Math.max(1, Math.min(12, rc));
+      const ss = Math.max(1, Math.min(13 - cc, rs));
+      if (cc === 1 && ss === 12) delete sec.grid;
+      else sec.grid = { c: cc, span: ss };
+      delete sec.pos; // the grid placement is the freeform truth now
+      S.record("place: " + sec.kind + " \u2192 col " + cc + " span " + ss);
       S.scheduleCompose();
     }
     // PKG-037: the drop — { nnReorder: { slot, from, to } }. `to` is counted
