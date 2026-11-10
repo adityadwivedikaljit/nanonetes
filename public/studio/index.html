@@ -71,11 +71,20 @@
     <span class="bp-wh" id="bp-wh"></span>
   </div>
   <div class="top-right">
+    <div class="presence" id="presence" aria-label="Who's here">
+      <span class="presence-av" title="Aditya — Current Page: Home">A</span>
+      <span class="presence-av" title="Alexandria — Current Page: Home">A</span>
+      <span class="presence-av" title="Studio — viewing">S</span>
+    </div>
     <button id="undo-btn" class="ibtn" title="Undo (⌘Z)" aria-label="Undo" onclick="window.Studio.undo()">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h6.5a3.5 3.5 0 0 1 0 7H8"/><path d="M6 3.5 3 6.5l3 3"/></svg>
     </button>
     <button id="redo-btn" class="ibtn" title="Redo (⇧⌘Z)" aria-label="Redo" onclick="window.Studio.redo()">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6.5H6.5a3.5 3.5 0 0 0 0 7H8"/><path d="m10 3.5 3 3-3 3"/></svg>
+    </button>
+    <button id="comments-bell" class="ibtn bell" title="Comments" aria-label="Comments" onclick="document.getElementById('tab-comments-btn').click()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h12v8H6l-4 3V3Z"/><path d="M5 6h6M5 8.5h4"/></svg>
+      <span class="bell-badge hidden" id="bell-badge">0</span>
     </button>
     <details class="top-more" id="top-more">
       <summary class="ibtn" title="More — palette · slug · status" aria-label="More">
@@ -91,6 +100,10 @@
         <a class="view-live hidden" id="view-live" title="The published site — live at its own URL" target="_blank">View live ↗</a>
       </div>
     </details>
+    <button class="preview" id="btn-preview" title="Preview — see the page as a visitor does" onclick="window.Studio.preview()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="1.8"/></svg>
+      Preview
+    </button>
     <button class="primary" id="btn-save">Save</button>
   </div>
 </header>

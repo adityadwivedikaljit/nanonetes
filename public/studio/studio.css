@@ -756,3 +756,38 @@ header.top {
 .top-more-panel .view-live.hidden { display: none; }
 /* the W/H readout rides WITH the device toggles (Wix's breakpoint bar) */
 header.top .device .bp-wh { padding: 0 6px 0 11px; margin-left: 5px; border-left: 1px solid var(--line); font-size: 11.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; align-self: center; }
+
+/* ═══ CHROME PASS v3 — the top bar completed (2026-11-10) ═══
+   Wix Studio's header carries presence avatars, a comments bell with an
+   unread count, and a Preview action beside Publish. The grammar: avatars
+   overlap by ~7px in a tight cluster; the bell is a plain .ibtn with a
+   small blue count badge; Preview is a quiet outlined button, NEVER the
+   blue — the one blue primary stays Publish. */
+header.top .presence { display: flex; align-items: center; flex: none; margin-right: 2px; }
+header.top .presence-av {
+  width: 24px; height: 24px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10.5px; font-weight: 650; color: #fff; letter-spacing: .02em;
+  background: var(--accent); border: 2px solid var(--panel);
+  margin-left: -7px; box-shadow: 0 0 0 1px var(--line); cursor: default;
+}
+header.top .presence-av:first-child { margin-left: 0; }
+header.top .presence-av:nth-child(2) { background: #7a5cff; }
+header.top .presence-av:nth-child(3) { background: #2ba45e; }
+header.top .presence-av:hover { z-index: 2; }
+header.top .ibtn.bell { position: relative; }
+header.top .bell-badge {
+  position: absolute; top: 1px; right: 1px; min-width: 14px; height: 14px;
+  padding: 0 3px; border-radius: 999px; box-sizing: border-box;
+  background: var(--accent); color: #fff; font-size: 9px; font-weight: 700;
+  line-height: 14px; text-align: center; box-shadow: 0 0 0 1.5px var(--panel);
+}
+header.top .bell-badge.hidden { display: none; }
+header.top button.preview {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font-size: 12.5px; font-weight: 500; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 13px;
+}
+header.top button.preview:hover { border-color: var(--line-2); background: var(--panel-2); }
+header.top button.preview svg { width: 15px; height: 15px; display: block; }
