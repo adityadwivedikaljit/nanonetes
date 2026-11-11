@@ -688,3 +688,16 @@ Deno.test("catalog[faq]: the accordion renders <details> and round-trips byte-ex
   assertEquals(back, c.defaults(), "extract reads the questions and answers back");
   assertEquals(c.render(back, "accordion"), html, "the byte law: re-render is exact");
 });
+
+Deno.test("catalog[psychologist bands]: every new band renders its anchor and round-trips byte-exact", () => {
+  for (const kind of ["faq", "testimonials", "pricing", "cards", "cta"]) {
+    const c = citizen(kind)!;
+    const v = c.variants[0];
+    const html = c.render(c.defaults(), v);
+    assertMatch(html, /<h2 class="band-title">/, `${kind}: the band-title anchor rides`);
+    assertMatch(html, new RegExp(`data-component="${kind}"`), `${kind}: the citizen marker rides`);
+    const back = c.extract(html);
+    assertEquals(back, c.defaults(), `${kind}: extract reads the model back`);
+    assertEquals(c.render(back, v), html, `${kind}: re-render is byte-exact (the byte law)`);
+  }
+});

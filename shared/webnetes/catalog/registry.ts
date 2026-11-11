@@ -12,6 +12,10 @@ import { proof } from "./citizens/proof.ts";
 import { story } from "./citizens/story.ts";
 import { ledger } from "./citizens/ledger.ts";
 import { faq } from "./citizens/faq.ts";
+import { testimonials } from "./citizens/testimonials.ts";
+import { pricing } from "./citizens/pricing.ts";
+import { cards } from "./citizens/cards.ts";
+import { cta } from "./citizens/cta.ts";
 import { feed } from "./citizens/feed.ts";
 import { contact } from "./citizens/contact.ts";
 import { footer } from "./citizens/footer.ts";
@@ -24,7 +28,7 @@ import { grid } from "./citizens/grid.ts";
 export { MEDIA_TIERS } from "../tiers.ts";
 
 const BY_KIND = new Map<string, CitizenDef>(
-  [navbar, hero, proof, story, ledger, faq, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, repeater, grid].map((c) => [c.kind, c]),
+  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, repeater, grid].map((c) => [c.kind, c]),
 );
 
 export const CATALOG = BY_KIND;
