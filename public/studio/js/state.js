@@ -151,10 +151,11 @@ window.Studio = window.Studio || {};
     return parts.join(", ") || "touched";
   };
 
-  // record one entry, called AFTER a mutation commits. No-drift guard: if the
-  // editor state equals the current entry's after, nothing happened — no
-  // entry. The branch rule truncates any abandoned redo chain first.
-  S.record = (label) => {
+  // the push itself — the one writer behind BOTH S.record and recordCompose.
+  // No-drift guard: if the editor state equals the current entry's after,
+  // nothing happened — no entry. The branch rule truncates any abandoned redo
+  // chain first.
+  const pushEntry = (label) => {
     const st = S.state;
     const after = S.journalSnap();
     const prev = st.journalIndex >= 0 ? st.journal[st.journalIndex].after : null;
@@ -171,6 +172,18 @@ window.Studio = window.Studio || {};
     return true;
   };
 
+  // a gesture's SEMANTIC record. It flags the entry as awaiting its compose:
+  // runCompose normalises the slots AFTER this record (draft merges, id
+  // minting), which used to drift the guard and push a SECOND generic entry —
+  // one gesture, TWO ⌘Z. The flag lets recordCompose FOLD that normalisation
+  // into this same entry. One gesture, one undo.
+  let pendingSemantic = false;
+  S.record = (label) => {
+    const ok = pushEntry(label);
+    pendingSemantic = ok; // only arm the fold when an entry was actually written
+    return ok;
+  };
+
   // the compose-time driver (compose.js calls it once per compose, after the
   // slots normalize and before the bytes compose — literally "before
   // composing"). The first entry ever is the base; every later one is an
@@ -179,8 +192,16 @@ window.Studio = window.Studio || {};
     const st = S.state;
     const prev = st.journalIndex >= 0 ? st.journal[st.journalIndex].after : null;
     const now = S.journalSnap();
-    if (prev && S.sameSnap(prev, now)) return false;
-    return S.record(prev == null
+    if (prev && S.sameSnap(prev, now)) { pendingSemantic = false; return false; }
+    // FOLD: this compose IS the gesture's own — re-snapshot the SAME entry's
+    // after to the settled (normalised) state instead of pushing a second row
+    if (pendingSemantic && st.journalIndex >= 0) {
+      st.journal[st.journalIndex].after = now;
+      pendingSemantic = false;
+      return true;
+    }
+    pendingSemantic = false;
+    return pushEntry(prev == null
       ? "base: " + (st.model.title || "untitled")
       : "edit: " + S.editLabel(prev, now));
   };
