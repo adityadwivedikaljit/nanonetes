@@ -212,20 +212,155 @@
       if (unit) row.append(S.el("span", { class: "style-unit" }, unit));
       return row;
     };
-    const COLOR_LAW = /^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/;
-    const colorRow = (label, field) => {
-      const row = S.el("div", { class: "style-row", "data-style": field });
+    // the colour law now admits ANY CSS colour the engine passes through raw:
+    // #hex (3/4/6/8), a role var(--x), a function form (rgba(), linear-gradient())
+    // and plain names. A gradient or alpha reaches bg/textColor/borderColor.
+    const COLOR_LAW = /^(#[0-9a-fA-F]{3,8}|var\(--[a-z0-9-]+\)|[a-z][a-z0-9 ,().%\/-]*)$/i;
+    // the spacing unit vocabulary — px writes a number (the engine appends
+    // px); % writes the CSS length string ("5%") the engine now emits verbatim
+    const SPACING_UNITS = ["px", "%"];
+
+    // INSP-1: the DESIGN colour control — a swatch that opens the ONE shared
+    // popover (roles + swatches + hex + alpha + recents + eyedropper +
+    // gradient) beside a compact value field for exact typing / var binding.
+    const colorRow = (label, field, acc) => {
+      // acc (optional): { get, set, eff, id } — lets a nested object field
+      // (the shadow's colour) share the ONE popover without a second control.
+      const get = acc?.get ?? (() => st[field]);
+      const set = acc?.set ?? ((v) => { if (v === undefined || v === "") delete st[field]; else st[field] = v; });
+      const effOf = acc?.eff ?? (() => effStyle(field));
+      const row = S.el("div", { class: "style-row style-color-row", "data-style": acc?.id ?? field });
       row.append(S.el("span", { class: "style-label" }, label));
-      const eff = effStyle(field);
-      const inp = S.el("input", { type: "text", value: eff ?? "", placeholder: "#hex | name", spellcheck: "false" });
-      if (st[field] === undefined && eff) inp.classList.add("bp-inherited");
+      const eff = effOf();
+      const btn = S.el("button", { class: "style-swatch", type: "button", title: "Pick a colour" });
+      const inp = S.el("input", { type: "text", class: "style-color-input", value: eff ?? "", placeholder: "#hex · role · gradient", spellcheck: "false" });
+      const paint = () => {
+        const v = String(get() ?? eff ?? "");
+        btn.style.background = swatchPaint(v, worldPalette()) || "transparent";
+        btn.dataset.value = v;
+      };
+      paint();
+      if (get() === undefined && eff) inp.classList.add("bp-inherited");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (openPop?.btn === btn) { closePop(); return; }
+        closePop();
+        colorPopover(btn, row, effOf, (v) => {
+          set(v); inp.value = v; inp.classList.remove("bp-inherited"); paint();
+          S.record("style: " + field + " " + v + (bpTag ? " @" + bpName : "") + " → " + key);
+          S.scheduleCompose(); S.focusSelected();
+        });
+      });
       inp.addEventListener("change", () => {
         const v = inp.value.trim();
-        if (!v) { delete st[field]; }
-        else if (!COLOR_LAW.test(v)) { inp.value = effStyle(field) ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; }
-        else { st[field] = v; }
+        if (!v) set(undefined);
+        else if (!COLOR_LAW.test(v)) { inp.value = effOf() ?? ""; S.flash("refused: " + v.slice(0, 24) + " is not a color"); return; }
+        else set(v);
+        paint();
         S.record("style: " + field + " " + (v || "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
         S.scheduleCompose(); S.focusSelected();
+      });
+      row.append(btn, inp);
+      return row;
+    };
+
+    // the generic enum segment (text-transform, border-style, valign, …):
+    // opts = [[label, value], …]; a value of undefined clears the field.
+    const segRow = (label, field, opts, cur, title) => {
+      const row = S.el("div", { class: "style-row", "data-style": field });
+      if (title) row.title = title;
+      row.append(S.el("span", { class: "style-label" }, label));
+      const seg = S.el("div", { class: "style-seg" });
+      for (const [lab, val] of opts) {
+        const pressed = String(cur ?? "") === String(val ?? "");
+        const b = S.el("button", { type: "button", "aria-pressed": String(pressed) }, lab);
+        b.addEventListener("click", () => {
+          if (val === undefined) delete st[field]; else st[field] = val;
+          S.record("style: " + field + " " + (val ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
+          S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+        });
+        seg.append(b);
+      }
+      row.append(seg);
+      return row;
+    };
+
+    // INSP-3/4: the four-input side editor (T R B L) writing an OBJECT field
+    // (padSides / marginSides / radiusCorners / borderSides). Using it clears
+    // the uniform sibling (the engine's supersede law), and it carries the
+    // px/% unit with the same grammar as the uniform row.
+    const quadRow = (label, field, keys, min, max, clearFields, unit) => {
+      const row = S.el("div", { class: "style-row", "data-style": field });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const seg = S.el("div", { class: "style-seg box-sides" });
+      for (const [k, ph] of keys) {
+        const inp = S.el("input", { type: "number", min: String(min), max: String(max), placeholder: ph, title: ph });
+        const cur = st[field]?.[k];
+        if (cur !== undefined) inp.value = String(parseFloat(String(cur)));
+        inp.addEventListener("change", () => {
+          const n = inp.value === "" ? undefined : Number(inp.value);
+          if (n === undefined || Number.isNaN(n)) {
+            if (st[field]) { delete st[field][k]; if (!Object.keys(st[field]).length) delete st[field]; }
+          } else {
+            st[field] ??= {};
+            for (const f of (clearFields || [])) delete st[f];
+            st[field][k] = unit === "%" ? (n + "%") : n;
+          }
+          S.record("style: " + label.toLowerCase() + " " + k + " " + (n ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
+          S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+        });
+        seg.append(inp);
+      }
+      row.append(seg);
+      if (unit) row.append(S.el("span", { class: "style-unit" }, unit));
+      return row;
+    };
+
+    // INSP-3: a number field with a px/% unit picker. px → a plain number
+    // (the engine appends px); % → the CSS length string, e.g. "5%".
+    const unitNumRow = (label, field, target, min, max, effV, repaint) => {
+      const row = S.el("div", { class: "style-row", "data-style": field });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const raw = target?.[field];
+      const effUnit = typeof raw === "string" ? (raw.endsWith("%") ? "%" : "px") : (typeof effV === "string" && effV.endsWith("%") ? "%" : "px");
+      const effNum = raw !== undefined ? parseFloat(String(raw)) : (effV !== undefined && effV !== "" ? parseFloat(String(effV)) : undefined);
+      const inp = S.el("input", { type: "number", min: String(min), max: String(max), placeholder: "—" });
+      if (effNum !== undefined && !Number.isNaN(effNum)) inp.value = String(effNum);
+      const inherited = raw === undefined && effV !== undefined && effV !== "";
+      if (inherited) inp.classList.add("bp-inherited");
+      const unitSel = S.el("select", { class: "style-unit-sel", title: "unit" });
+      for (const u of SPACING_UNITS) { const o = S.el("option", { value: u }, u); if (u === effUnit) o.setAttribute("selected", ""); unitSel.append(o); }
+      const commit = () => {
+        const n = inp.value === "" ? undefined : Number(inp.value);
+        if (n === undefined || Number.isNaN(n)) delete target[field];
+        else target[field] = unitSel.value === "%" ? (n + "%") : n;
+        S.record("style: " + field + " " + (target[field] ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
+        repaint?.();
+        S.scheduleCompose(); S.focusSelected();
+      };
+      inp.addEventListener("change", commit);
+      unitSel.addEventListener("change", commit);
+      row.append(inp, unitSel);
+      return row;
+    };
+
+    // INSP-5: one shadow axis (x / y / blur / spread). Writing it supersedes
+    // the legacy blur-only field; clearing the last axis removes the object —
+    // an empty shadow must never leak a default box-shadow into the bytes.
+    const shadowRow = (label, k, min, max) => {
+      const row = S.el("div", { class: "style-row", "data-style": "shadow-" + k });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const cur = st.shadow?.[k];
+      const eff = baseStyle?.shadow?.[k];
+      const inp = S.el("input", { type: "number", min: String(min), max: String(max), value: cur ?? eff ?? "", placeholder: "—" });
+      if (cur === undefined && eff !== undefined) inp.classList.add("bp-inherited");
+      inp.addEventListener("change", () => {
+        const v = inp.value === "" ? undefined : Number(inp.value);
+        if (v === undefined || Number.isNaN(v)) {
+          if (st.shadow) { delete st.shadow[k]; if (!Object.keys(st.shadow).length) delete st.shadow; }
+        } else { delete st.shadowBlur; st.shadow ??= {}; st.shadow[k] = v; }
+        S.record("style: shadow " + k + " " + (v ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
       });
       row.append(inp);
       return row;
@@ -335,20 +470,31 @@
     });
     tsSelRow.append(tsel);
     body.append(tsSelRow);
-    const alignRow = S.el("div", { class: "style-row", "data-style": "align" });
-    alignRow.append(S.el("span", { class: "style-label" }, "ALIGN"));
-    const aSeg = S.el("div", { class: "style-seg" });
-    for (const a of ["left", "center", "right"]) {
-      const b3 = S.el("button", { type: "button", "aria-pressed": String((effStyle("align") ?? "left") === a) }, a);
-      b3.addEventListener("click", () => {
-        st.align = a;
-        S.record("style: align " + a + (bpTag ? " @" + bpName : "") + " → " + key);
-        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
-      });
-      aSeg.append(b3);
+    // INSP-6: the 2-D align grid — nine dots. The COLUMN is where the content
+    // sits (align → text-align); the ROW is where the element sits in its slot
+    // (valign → align-self on the grid item). One control, both axes.
+    const align2dRow = S.el("div", { class: "style-row", "data-style": "align2d" });
+    align2dRow.append(S.el("span", { class: "style-label" }, "ALIGN"));
+    const grid9 = S.el("div", { class: "align2d", role: "group", "aria-label": "Align the element in its slot" });
+    const paint9 = () => {
+      const h = effStyle("align") ?? "left", v = effStyle("valign") ?? "top";
+      for (const b of grid9.querySelectorAll("button"))
+        b.setAttribute("aria-pressed", String(b.dataset.h === h && b.dataset.v === v));
+    };
+    for (const v of ["top", "center", "bottom"]) {
+      for (const h of ["left", "center", "right"]) {
+        const b3 = S.el("button", { type: "button", "data-h": h, "data-v": v, title: h + " · " + v, "aria-label": "align " + h + " " + v });
+        b3.addEventListener("click", () => {
+          st.align = h; st.valign = v;
+          S.record("style: align " + h + "/" + v + (bpTag ? " @" + bpName : "") + " → " + key);
+          S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+        });
+        grid9.append(b3);
+      }
     }
-    alignRow.append(aSeg);
-    body.append(alignRow);
+    paint9();
+    align2dRow.append(grid9);
+    body.append(align2dRow);
     const fontRow = S.el("div", { class: "style-row", "data-style": "fontFamily" });
     fontRow.append(S.el("span", { class: "style-label" }, "FONT"));
     const finp = S.el("input", { type: "text", value: effStyle("fontFamily") ?? "", placeholder: "Georgia, serif", spellcheck: "false" });
@@ -364,6 +510,9 @@
     body.append(numRow("TEXT SIZE", "fontSize", st, 10, 200, "px", effStyle("fontSize")));
     body.append(numRow("TEXT WEIGHT", "fontWeight", st, 100, 900, "", effStyle("fontWeight")));
     body.append(colorRow("TEXT COLOR", "textColor"));
+    body.append(numRow("LINE HEIGHT", "lineHeight", st, 0.5, 4, "", effStyle("lineHeight")));
+    body.append(numRow("LETTER SP.", "letterSpacing", st, -10, 40, "px", effStyle("letterSpacing")));
+    body.append(segRow("CASE", "textTransform", [["NONE", "none"], ["UPPER", "uppercase"], ["LOWER", "lowercase"], ["TITLE", "capitalize"]], effStyle("textTransform")));
 
     subHead("SPACING");
     // ISSUE-43: the box-model visual — the element's box drawn to scale, the
@@ -398,7 +547,7 @@
     visRepaint();
     body.append(boxVis);
     const repaintHook = () => visRepaint();
-    body.append(numRow("PADDING", "pad", st, 0, 400, "px", effStyle("pad"), repaintHook));
+    body.append(unitNumRow("PADDING", "pad", st, 0, 400, effStyle("pad"), repaintHook));
     // per-side padding: the four edits replace the uniform pad — the box
     // model editor's honest grammar (clearing every side returns to uniform)
     const padSidesRow = S.el("div", { class: "style-row", "data-style": "padSides" });
@@ -423,16 +572,34 @@
     }
     padSidesRow.append(sidesSeg);
     body.append(padSidesRow);
-    body.append(numRow("MARGIN", "margin", st, 0, 400, "px below", effStyle("margin"), repaintHook));
+    body.append(unitNumRow("MARGIN", "margin", st, 0, 400, effStyle("margin"), repaintHook));
+    // per-side margin — the engine's marginSides supersedes the bottom margin
+    body.append(quadRow("MARGINS", "marginSides", [["t", "T"], ["r", "R"], ["b", "B"], ["l", "L"]], 0, 400, ["margin"]));
 
     subHead("FILL & BORDER");
     body.append(colorRow("BACKGROUND", "bg"));
     body.append(colorRow("BORDER", "borderColor"));
     body.append(numRow("BORDER WIDTH", "borderWidth", st, 0, 40, "px", effStyle("borderWidth")));
+    body.append(quadRow("BORDER SIDES", "borderSides", [["t", "T"], ["r", "R"], ["b", "B"], ["l", "L"]], 0, 40, ["borderWidth"]));
+    body.append(segRow("BORDER LINE", "borderStyle", [["SOLID", "solid"], ["DASHED", "dashed"], ["DOTTED", "dotted"], ["NONE", "none"]], effStyle("borderStyle"), "The border's line — solid, dashed, dotted, or none"));
     body.append(numRow("CORNERS", "radius", st, 0, 200, "px", effStyle("radius")));
+    body.append(quadRow("CORNER RADII", "radiusCorners", [["tl", "TL"], ["tr", "TR"], ["br", "BR"], ["bl", "BL"]], 0, 200, ["radius"]));
 
     subHead("EFFECTS");
-    body.append(numRow("SHADOW", "shadowBlur", st, 0, 100, "px blur", effStyle("shadowBlur")));
+    body.append(shadowRow("SHADOW X", "x", -100, 100));
+    body.append(shadowRow("SHADOW Y", "y", -100, 100));
+    body.append(shadowRow("SHADOW BLUR", "blur", 0, 200));
+    body.append(shadowRow("SHADOW SPREAD", "spread", -50, 100));
+    body.append(colorRow("SHADOW COLOR", "color", {
+      id: "shadow-color",
+      get: () => st.shadow?.color,
+      set: (v) => {
+        if (v === undefined || v === "") {
+          if (st.shadow) { delete st.shadow.color; if (!Object.keys(st.shadow).length) delete st.shadow; }
+        } else { delete st.shadowBlur; st.shadow ??= {}; st.shadow.color = v; }
+      },
+      eff: () => baseStyle?.shadow?.color,
+    }));
     body.append(numRow("OPACITY", "opacity", st, 0, 100, "%", effStyle("opacity")));
     // ISSUE-44: the motion — a load entrance and/or a scroll reveal. A
     // base-layer choice: the rows write sec.style.fx even on a bp context.
@@ -909,11 +1076,37 @@
     return btn;
   }
 
-  // PKG-030: the popover builder, now ONE for both consumers — the citizen
-  // color prop (PKG-017) and the Role editor's palette rows. The 7 role chips
-  // (→ var(--role)) first, then HEX + Apply; onPick writes the choice (the
-  // caller paints and composes); the popover anchors inside `anchor`, an
-  // outside click closes it, typing does not.
+  // INSP-1: the colour popover, ONE for the citizen colour props (PKG-017),
+  // the Role editor (PKG-030) AND the DESIGN group's colour rows. The 7 role
+  // chips (→ var(--role)) and the site's swatches (→ var(--sw-slug)) bind as
+  // vars; HEX + ALPHA accept ANY CSS colour — the engine passes bg/textColor/
+  // borderColor straight through, so rgba() and linear-gradient() are real;
+  // RECENTS remember literal picks; the eyedropper (Chrome's EyeDropper API)
+  // samples the screen; the GRADIENT row emits linear-gradient(). onPick
+  // writes the choice; the pop anchors inside `anchor`; an outside click
+  // closes it, typing does not.
+  const RECENTS_KEY = "nn-color-recents";
+  const readRecents = () => {
+    try { const a = JSON.parse(localStorage.getItem(RECENTS_KEY) || "[]"); return Array.isArray(a) ? a.slice(0, 12) : []; } catch { return []; }
+  };
+  const pushRecent = (v) => {
+    const val = String(v ?? "").trim();
+    if (!val || /^var\(/.test(val)) return; // roles travel as vars, not literals
+    const list = [val, ...readRecents().filter((x) => x !== val)].slice(0, 12);
+    try { localStorage.setItem(RECENTS_KEY, JSON.stringify(list)); } catch { /* private mode */ }
+  };
+  const normHex = (v) => {
+    const m = String(v ?? "").trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (!m) return "";
+    let h = m[1];
+    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    return "#" + h.toLowerCase();
+  };
+  const hexToRgba = (hex, pct) => {
+    const h = normHex(hex) || "#000000";
+    const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
+    return "rgba(" + r + ", " + g + ", " + b + ", " + (Math.max(0, Math.min(100, pct)) / 100).toFixed(2) + ")";
+  };
   function colorPopover(btn, anchor, getValue, onPick) {
     const pal = worldPalette();
     const pop = S.el("div", { class: "color-pop" });
@@ -939,20 +1132,86 @@
       grid.append(chip);
     }
     pop.append(grid);
-    const hexRow = S.el("div", { class: "hex-row" });
-    const hex = S.el("input", { class: "hex-input", type: "text", spellcheck: "false", placeholder: "#rrggbb" });
+
     const cur = String(getValue() ?? "");
-    hex.value = cur.startsWith("#") ? cur : "";
+    const curHex = normHex(cur);
+    const mA = cur.match(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/);
+    let alpha = mA ? Math.round(parseFloat(mA[1]) * 100) : 100;
+
+    // HEX + ALPHA + eyedropper + Apply
+    const hexRow = S.el("div", { class: "hex-row" });
+    const swatch = S.el("span", { class: "cp-swatch" });
+    const hex = S.el("input", { class: "hex-input", type: "text", spellcheck: "false", placeholder: "#rrggbb" });
+    hex.value = curHex;
+    const paintSwatch = () => { swatch.style.background = (alpha < 100 && normHex(hex.value)) ? hexToRgba(hex.value, alpha) : (hex.value || "transparent"); };
+    paintSwatch();
+    hex.addEventListener("input", () => { hex.classList.remove("bad"); paintSwatch(); });
+    let eye = null;
+    if (window.EyeDropper) {
+      eye = S.el("button", { class: "cp-eye", type: "button", title: "Eyedropper — pick a colour from the screen", "aria-label": "Eyedropper" });
+      eye.innerHTML = "<svg viewBox='0 0 16 16' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M11.6 2.3a1.75 1.75 0 0 1 2.5 2.5l-1.3 1.3-2.5-2.5 1.3-1.3Z'/><path d='M9.5 4.4 3.1 10.8 2.4 13.6l2.8-.7 6.4-6.4'/><path d='M8 6l2 2'/></svg>";
+      eye.addEventListener("click", async () => {
+        try {
+          const res = await new window.EyeDropper().open();
+          if (res?.sRGBHex) { hex.value = res.sRGBHex; hex.classList.remove("bad"); paintSwatch(); applyValue(); }
+        } catch { /* the user cancelled the picker */ }
+      });
+    }
+    const applyValue = () => {
+      const h = hex.value.trim();
+      if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(h)) { hex.classList.add("bad"); return false; }
+      const v = alpha < 100 ? hexToRgba(h, alpha) : normHex(h);
+      onPick(v); pushRecent(v);
+      return true;
+    };
     const apply = S.el("button", { class: "hex-apply", type: "button" }, "Apply");
-    apply.addEventListener("click", () => {
-      const v = hex.value.trim();
-      if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v)) { hex.classList.add("bad"); return; }
-      onPick(v); closePop();
-    });
-    hex.addEventListener("input", () => hex.classList.remove("bad"));
-    hex.addEventListener("keydown", (ev) => { if (ev.key === "Enter") apply.click(); });
-    hexRow.append(hex, apply);
+    apply.addEventListener("click", () => { if (applyValue()) closePop(); });
+    hex.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); if (applyValue()) closePop(); } });
+    hexRow.append(swatch, hex, eye, apply);
     pop.append(hexRow);
+
+    // ALPHA — a real slider; on release it writes the rgba() through live
+    const alphaRow = S.el("div", { class: "cp-alpha" });
+    alphaRow.append(S.el("span", { class: "cp-lab" }, "ALPHA"));
+    const arange = S.el("input", { class: "cp-alpha-range", type: "range", min: "0", max: "100", step: "1", value: String(alpha) });
+    const aval = S.el("span", { class: "cp-alpha-val" }, alpha + "%");
+    arange.addEventListener("input", () => { alpha = Number(arange.value); aval.textContent = alpha + "%"; paintSwatch(); });
+    arange.addEventListener("change", () => { applyValue(); });
+    alphaRow.append(arange, aval);
+    pop.append(alphaRow);
+
+    // GRADIENT — angle + two stops → linear-gradient() (the engine passes it through)
+    const grad = S.el("div", { class: "cp-grad" });
+    grad.append(S.el("span", { class: "cp-lab" }, "GRADIENT"));
+    const gAngle = S.el("input", { class: "cp-deg", type: "number", min: "0", max: "360", step: "15", title: "angle in degrees" });
+    gAngle.value = "135";
+    const gA = S.el("input", { class: "cp-color-in", type: "text", spellcheck: "false", title: "from colour" });
+    gA.value = curHex || "#ffffff";
+    const gB = S.el("input", { class: "cp-color-in", type: "text", spellcheck: "false", title: "to colour" });
+    gB.value = normHex(pal.accent || "") || "#1f2430";
+    const gApply = S.el("button", { class: "hex-apply", type: "button" }, "Set");
+    gApply.addEventListener("click", () => {
+      const a = gA.value.trim() || "#ffffff", b = gB.value.trim() || "#000000";
+      const v = "linear-gradient(" + (Number(gAngle.value) || 135) + "deg, " + a + ", " + b + ")";
+      onPick(v); pushRecent(v); closePop();
+    });
+    grad.append(gAngle, gA, S.el("span", { class: "cp-dash" }, "\u2192"), gB, gApply);
+    pop.append(grad);
+
+    // RECENTS — the last literal picks, newest first
+    const recents = readRecents();
+    if (recents.length) {
+      const rrow = S.el("div", { class: "cp-recents" });
+      rrow.append(S.el("span", { class: "cp-lab" }, "RECENT"));
+      for (const rv of recents) {
+        const c = S.el("button", { class: "cp-recent", type: "button", title: rv, "data-value": rv });
+        c.style.background = swatchPaint(rv, pal) || "transparent";
+        c.addEventListener("click", () => { onPick(rv); closePop(); });
+        rrow.append(c);
+      }
+      pop.append(rrow);
+    }
+
     anchor.append(pop);
     const onDoc = (ev) => {
       if (!pop.contains(ev.target)) closePop();
@@ -960,6 +1219,7 @@
     document.addEventListener("click", onDoc);
     openPop = { pop, btn, onDoc };
     hex.focus();
+    hex.select();
     return pop;
   }
 

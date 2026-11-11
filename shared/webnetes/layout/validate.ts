@@ -20,6 +20,59 @@ const PAGE_LAYOUTS: readonly PageLayout[] = [
   "both-sidebars",
 ];
 
+// ---- the Wix-grade style vocabulary's boundary laws -----------------------
+// A CSS length: a number means px; a string is a verbatim unit (%, rem, em,
+// vw, vh) — the inspector's unit pickers are real, not a silently-dropped lie.
+const cssLenV = (v: unknown, path: string, max: number): number | string => {
+  if (typeof v === "number") {
+    if (!Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`${path}: expected 0-${max}`);
+    return v;
+  }
+  const s = stringOf(v, path, { max: 24 });
+  if (!/^-?\d*\.?\d+(px|%|rem|em|vw|vh)$/.test(s)) throw new TypeError(`${path}: expected a number or a CSS length (px/%/rem/em/vw/vh)`);
+  return s;
+};
+// a {t,r,b,l} quad of CSS lengths (the per-side editors) — or a named key set
+// (the per-corner radii are tl/tr/br/bl)
+const quadV = (v: unknown, path: string, max: number, keys: readonly string[] = ["t", "r", "b", "l"]): Record<string, number | string> => {
+  const o = reqObj(v, path);
+  const out: Record<string, number | string> = {};
+  for (const k of keys) {
+    if (o[k] !== undefined) out[k] = cssLenV(o[k], `${path}.${k}`, max);
+  }
+  return out;
+};
+// the colour law: hex (3/4/6/8), a role/swatch var, a plain name, or a
+// function form (rgba/hsl/linear-gradient) — no quotes, semicolons, or
+// url(), so a value can never break out of the style attribute
+const COLOR_RE = /^(#[0-9a-fA-F]{3,8}|var\(--[a-z0-9-]+\)|[a-z][a-z0-9 ,().%\/#-]*)$/i;
+const colorV = (v: unknown, path: string): string => {
+  const cs = stringOf(v, path, { max: 200 });
+  if (!COLOR_RE.test(cs)) throw new TypeError(`${path}: expected a color, a var, or a gradient`);
+  return cs;
+};
+const enumV = (v: unknown, path: string, opts: readonly string[]): string => {
+  const s = stringOf(v, path, { max: 12 });
+  if (!opts.includes(s)) throw new TypeError(`${path}: expected ${opts.join("|")}`);
+  return s;
+};
+// a full shadow — an empty object is stripped, so a cleared shadow can never
+// leak a default box-shadow into the bytes
+const shadowV = (v: unknown, path: string): Record<string, unknown> => {
+  const o = reqObj(v, path);
+  const out: Record<string, unknown> = {};
+  const n = (k: string, lo: number, hi: number) => {
+    const x = o[k];
+    if (x !== undefined) {
+      if (typeof x !== "number" || !Number.isFinite(x) || x < lo || x > hi) throw new TypeError(`${path}.${k}: expected ${lo}-${hi}`);
+      out[k] = x;
+    }
+  };
+  n("x", -200, 200); n("y", -200, 200); n("blur", 0, 300); n("spread", -100, 200);
+  if (o["color"] !== undefined) out["color"] = colorV(o["color"], `${path}.color`);
+  return out;
+};
+
 function parseSlots(x: unknown): PageModel["slots"] {
   const slots = reqObj(x, "slots");
   // a foreign slot id cannot live in a PageModel (the engine holds exactly
@@ -150,41 +203,33 @@ function parseSlots(x: unknown): PageModel["slots"] {
           if (Object.keys(outFx).length) out["fx"] = outFx;
         }
         if (so["padSides"] !== undefined) {
-          const ps = reqObj(so["padSides"], `slots.${id}[${i}].style.padSides`);
-          const outPs: Record<string, number> = {};
-          for (const k of ["t", "r", "b", "l"] as const) {
-            const v = ps[k];
-            if (v !== undefined) {
-              if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 400) throw new TypeError(`slots.${id}[${i}].style.padSides.${k}: expected 0-400`);
-              outPs[k] = v;
-            }
-          }
-          if (Object.keys(outPs).length) out["padSides"] = outPs;
+          const ps = quadV(so["padSides"], `slots.${id}[${i}].style.padSides`, 400);
+          if (Object.keys(ps).length) out["padSides"] = ps;
         }
-        for (const [k, max] of [["width", 2000], ["pad", 400], ["fontSize", 200], ["fontWeight", 900]] as const) {
+        for (const [k, max] of [["width", 2000], ["fontSize", 200], ["fontWeight", 900]] as const) {
           const v = so[k];
           if (v !== undefined) {
             if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a sane positive number`);
             out[k] = v;
           }
         }
+        // pad / margin: a number (px) or a verbatim CSS length (%, rem…) — the
+        // unit picker's % is a real value, not a silently-dropped lie
+        if (so["pad"] !== undefined) out["pad"] = cssLenV(so["pad"], `slots.${id}[${i}].style.pad`, 400);
+        if (so["valign"] !== undefined) out["valign"] = enumV(so["valign"], `slots.${id}[${i}].style.valign`, ["top", "center", "bottom"]);
         for (const k of ["textColor", "bg", "borderColor"]) {
           const v = so[k];
-          if (v !== undefined) {
-            const cs = stringOf(v, `slots.${id}[${i}].style.${k}`, { max: 60 });
-            if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$|^var\(--[a-z0-9-]+\)$/.test(cs)) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a color, a role var, or a swatch var`);
-            out[k] = cs;
-          }
+          if (v !== undefined) out[k] = colorV(v, `slots.${id}[${i}].style.${k}`);
         }
         const z = so["z"];
         if (z !== undefined) {
           if (typeof z !== "number" || !Number.isInteger(z) || z < 0 || z > 999) throw new TypeError(`slots.${id}[${i}].style.z: expected an integer 0-999`);
           out["z"] = z;
         }
-        const mg = so["margin"];
-        if (mg !== undefined) {
-          if (typeof mg !== "number" || !Number.isFinite(mg) || mg < 0 || mg > 400) throw new TypeError(`slots.${id}[${i}].style.margin: expected 0-400`);
-          out["margin"] = mg;
+        if (so["margin"] !== undefined) out["margin"] = cssLenV(so["margin"], `slots.${id}[${i}].style.margin`, 400);
+        if (so["marginSides"] !== undefined) {
+          const ms = quadV(so["marginSides"], `slots.${id}[${i}].style.marginSides`, 400);
+          if (Object.keys(ms).length) out["marginSides"] = ms;
         }
         for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]] as const) {
           const v = so[k];
@@ -193,6 +238,30 @@ function parseSlots(x: unknown): PageModel["slots"] {
             out[k] = v;
           }
         }
+        if (so["borderSides"] !== undefined) {
+          const bs = quadV(so["borderSides"], `slots.${id}[${i}].style.borderSides`, 40);
+          if (Object.keys(bs).length) out["borderSides"] = bs;
+        }
+        if (so["borderStyle"] !== undefined) out["borderStyle"] = enumV(so["borderStyle"], `slots.${id}[${i}].style.borderStyle`, ["solid", "dashed", "dotted", "none"]);
+        if (so["radiusCorners"] !== undefined) {
+          const rc = quadV(so["radiusCorners"], `slots.${id}[${i}].style.radiusCorners`, 200, ["tl", "tr", "br", "bl"]);
+          if (Object.keys(rc).length) out["radiusCorners"] = rc;
+        }
+        if (so["shadow"] !== undefined) {
+          const sh = shadowV(so["shadow"], `slots.${id}[${i}].style.shadow`);
+          if (Object.keys(sh).length) out["shadow"] = sh;
+        }
+        if (so["lineHeight"] !== undefined) {
+          const lh = so["lineHeight"];
+          if (typeof lh !== "number" || !Number.isFinite(lh) || lh <= 0 || lh > 4) throw new TypeError(`slots.${id}[${i}].style.lineHeight: expected 0-4`);
+          out["lineHeight"] = lh;
+        }
+        if (so["letterSpacing"] !== undefined) {
+          const ls = so["letterSpacing"];
+          if (typeof ls !== "number" || !Number.isFinite(ls) || ls < -20 || ls > 60) throw new TypeError(`slots.${id}[${i}].style.letterSpacing: expected -20 to 60`);
+          out["letterSpacing"] = ls;
+        }
+        if (so["textTransform"] !== undefined) out["textTransform"] = enumV(so["textTransform"], `slots.${id}[${i}].style.textTransform`, ["none", "uppercase", "lowercase", "capitalize"]);
         const op = so["opacity"];
         if (op !== undefined) {
           if (typeof op !== "number" || !Number.isFinite(op) || op < 0 || op > 100) throw new TypeError(`slots.${id}[${i}].style.opacity: expected 0-100`);
@@ -222,30 +291,32 @@ function parseSlots(x: unknown): PageModel["slots"] {
             if (!ALIGN.includes(a)) throw new TypeError(`${path}.align: expected left|center|right`);
             out["align"] = a;
           }
-          for (const [k, max] of [["width", 2000], ["pad", 400], ["fontSize", 200], ["fontWeight", 900]] as const) {
+          for (const [k, max] of [["width", 2000], ["fontSize", 200], ["fontWeight", 900]] as const) {
             const v = o[k];
             if (v !== undefined) {
               if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`${path}.${k}: expected a sane positive number`);
               out[k] = v;
             }
           }
+          if (o["pad"] !== undefined) out["pad"] = cssLenV(o["pad"], `${path}.pad`, 400);
+          if (o["padSides"] !== undefined) {
+            const ps = quadV(o["padSides"], `${path}.padSides`, 400);
+            if (Object.keys(ps).length) out["padSides"] = ps;
+          }
+          if (o["valign"] !== undefined) out["valign"] = enumV(o["valign"], `${path}.valign`, ["top", "center", "bottom"]);
           for (const k of ["textColor", "bg", "borderColor"]) {
             const v = o[k];
-            if (v !== undefined) {
-              const cs = stringOf(v, `${path}.${k}`, { max: 60 });
-              if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/.test(cs)) throw new TypeError(`${path}.${k}: expected a color`);
-              out[k] = cs;
-            }
+            if (v !== undefined) out[k] = colorV(v, `${path}.${k}`);
           }
           const z = o["z"];
           if (z !== undefined) {
             if (typeof z !== "number" || !Number.isInteger(z) || z < 0 || z > 999) throw new TypeError(`${path}.z: expected an integer 0-999`);
             out["z"] = z;
           }
-          const mg = o["margin"];
-          if (mg !== undefined) {
-            if (typeof mg !== "number" || !Number.isFinite(mg) || mg < 0 || mg > 400) throw new TypeError(`${path}.margin: expected 0-400`);
-            out["margin"] = mg;
+          if (o["margin"] !== undefined) out["margin"] = cssLenV(o["margin"], `${path}.margin`, 400);
+          if (o["marginSides"] !== undefined) {
+            const ms = quadV(o["marginSides"], `${path}.marginSides`, 400);
+            if (Object.keys(ms).length) out["marginSides"] = ms;
           }
           for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]] as const) {
             const v = o[k];
@@ -254,6 +325,30 @@ function parseSlots(x: unknown): PageModel["slots"] {
               out[k] = v;
             }
           }
+          if (o["borderSides"] !== undefined) {
+            const bs = quadV(o["borderSides"], `${path}.borderSides`, 40);
+            if (Object.keys(bs).length) out["borderSides"] = bs;
+          }
+          if (o["borderStyle"] !== undefined) out["borderStyle"] = enumV(o["borderStyle"], `${path}.borderStyle`, ["solid", "dashed", "dotted", "none"]);
+          if (o["radiusCorners"] !== undefined) {
+            const rc = quadV(o["radiusCorners"], `${path}.radiusCorners`, 200, ["tl", "tr", "br", "bl"]);
+            if (Object.keys(rc).length) out["radiusCorners"] = rc;
+          }
+          if (o["shadow"] !== undefined) {
+            const sh = shadowV(o["shadow"], `${path}.shadow`);
+            if (Object.keys(sh).length) out["shadow"] = sh;
+          }
+          if (o["lineHeight"] !== undefined) {
+            const lh = o["lineHeight"];
+            if (typeof lh !== "number" || !Number.isFinite(lh) || lh <= 0 || lh > 4) throw new TypeError(`${path}.lineHeight: expected 0-4`);
+            out["lineHeight"] = lh;
+          }
+          if (o["letterSpacing"] !== undefined) {
+            const ls = o["letterSpacing"];
+            if (typeof ls !== "number" || !Number.isFinite(ls) || ls < -20 || ls > 60) throw new TypeError(`${path}.letterSpacing: expected -20 to 60`);
+            out["letterSpacing"] = ls;
+          }
+          if (o["textTransform"] !== undefined) out["textTransform"] = enumV(o["textTransform"], `${path}.textTransform`, ["none", "uppercase", "lowercase", "capitalize"]);
           const op = o["opacity"];
           if (op !== undefined) {
             if (typeof op !== "number" || !Number.isFinite(op) || op < 0 || op > 100) throw new TypeError(`${path}.opacity: expected 0-100`);
