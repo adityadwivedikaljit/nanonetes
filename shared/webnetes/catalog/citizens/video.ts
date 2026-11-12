@@ -20,7 +20,7 @@
 import { esc, spine, foot } from "../spine.ts";
 import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
-import { color, encodeSettings, int, num, onOff, oneOf, readSettings, str } from "./settings.ts";
+import { color, encodeSettings, int, onOff, oneOf, readSettings, str } from "./settings.ts";
 
 const VARIANTS = ["single", "videobox", "transparent"] as const;
 type Variant = (typeof VARIANTS)[number];

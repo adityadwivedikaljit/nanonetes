@@ -20,7 +20,7 @@
 import { esc, spine, foot } from "../spine.ts";
 import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
-import { color, encodeSettings, int, onOff, oneOf, readSettings, str, token } from "./settings.ts";
+import { color, encodeSettings, int, oneOf, readSettings, str, token } from "./settings.ts";
 
 const VARIANTS = ["modal"] as const;
 type Variant = (typeof VARIANTS)[number];
