@@ -25,11 +25,12 @@
 }
 
 
-/* ---- THE DARK EDITOR (THEME LAW, CEO 2026-11-04): the studio chrome
-   follows the theme — data-theme=dark from the boot script (the brand's
-   persisted choice or the system's). The composed page inside the iframe
-   keeps its own design — the sheet stays the site's paper; the stage,
-   panels and chrome go dark. ---- */
+/* ---- THE DARK EDITOR — DORMANT (retired 2026-11-12, Wix parity). The
+   chrome is PINNED LIGHT by the boot script: Wix Studio's editor never
+   follows the site or the OS (a white bar over a gray stage; the site's own
+   theme lives inside the canvas). This block is kept only as the palette a
+   future opt-in dark chrome would reuse — nothing sets data-theme="dark"
+   on the chrome today. ---- */
 html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #14161a;
