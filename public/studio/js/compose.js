@@ -277,6 +277,11 @@
       // the writer names them so a future rebuild of this payload cannot drop
       // them (the strike pattern the earlier fields died from).
       custom: state.model.custom,
+      // WIX-BP §88: the page's additional breakpoints are deliberate model
+      // state (the device toggles write them); named here so a rebuild of this
+      // payload cannot silently drop them — the same strike the other fields
+      // died from.
+      breakpoints: state.model.breakpoints,
       slots: state.model.slots,
     };
     const r = await S.api.compose(payload);

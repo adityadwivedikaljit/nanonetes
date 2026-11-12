@@ -483,7 +483,8 @@ const bpLayoutModel: PageModel = {
 
 Deno.test("per-bp layout: Hide emits display:none in the scoped @media and targets a real root id", () => {
   const html = composePage(bpLayoutModel, L);
-  assertMatch(html, /@media \(max-width:768px\)\{#main-hero-1\{display:none\}\}/, "the tablet Hide is scoped CSS");
+  // Wix's Tablet range "751px - 1000px" → the override scopes to max-width:1000
+  assertMatch(html, /@media \(max-width:1000px\)\{#main-hero-1\{display:none\}\}/, "the tablet Hide is scoped CSS");
   // the scope must name an element that exists — the old `#hero-1` selector
   // matched only the HTML comment marker and was inert
   assertMatch(html, /<[a-z]+[^>]*\sid="main-hero-1"[^>]*data-component="hero"/, "the section root carries the scope id");
@@ -491,17 +492,18 @@ Deno.test("per-bp layout: Hide emits display:none in the scoped @media and targe
 
 Deno.test("per-bp layout: Hide on tablet covers mobile by the cascade (a max-width query)", () => {
   const html = composePage(bpLayoutModel, L);
-  // the tablet block is max-width:768px, so a 390px viewport still matches it;
+  // the tablet block is max-width:1000px, so a 390px viewport still matches it;
   // the mobile block never re-shows the hero. This is the manual's "changes on
   // larger breakpoints trickle down to smaller breakpoints" as CSS.
-  assertMatch(html, /@media \(max-width:768px\)\{#main-hero-1\{display:none\}\}/);
-  assert(!/@media \(max-width:390px\)\{#main-hero-1\{[^}]*display:(?!none)/.test(html), "mobile never re-shows the hero");
+  assertMatch(html, /@media \(max-width:1000px\)\{#main-hero-1\{display:none\}\}/);
+  assert(!/@media \(max-width:750px\)\{#main-hero-1\{[^}]*display:(?!none)/.test(html), "mobile never re-shows the hero");
 });
 
 Deno.test("per-bp layout: re-order emits CSS order within the same slot, per breakpoint", () => {
   const html = composePage(bpLayoutModel, L);
-  assertMatch(html, /@media \(max-width:390px\)\{#main-hero-1\{order:2\}\}/, "the hero moves to order 2 on mobile");
-  assertMatch(html, /@media \(max-width:390px\)\{#main-proof-1\{order:-1\}\}/, "the proof moves to order -1 on mobile");
+  // Wix's Mobile range "320px - 750px" → the override scopes to max-width:750
+  assertMatch(html, /@media \(max-width:750px\)\{#main-hero-1\{order:2\}\}/, "the hero moves to order 2 on mobile");
+  assertMatch(html, /@media \(max-width:750px\)\{#main-proof-1\{order:-1\}\}/, "the proof moves to order -1 on mobile");
 });
 
 Deno.test("per-bp layout: DOM order stays structural — the marker order is untouched", () => {
@@ -550,9 +552,103 @@ Deno.test("per-bp layout §§88: runCompose carries the breakpoint layer whole; 
   const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
   assertMatch(writer, /out\.bp = sec\.bp/, "the writer assigns the whole bp object — nested hidden/order included");
   assertMatch(writer, /hidden, order/, "the writer names the per-bp layout fields");
+  // WIX-BP §88: the page's additional breakpoints are deliberate model state —
+  // the writer names them so a payload rebuild cannot silently drop them
+  assertMatch(writer, /breakpoints: state\.model\.breakpoints/, "the writer carries the page breakpoints field");
   const insp = Deno.readTextFileSync(new URL("../public/studio/js/inspector.js", new URL(".", import.meta.url)));
   assertMatch(insp, /st\.hidden = true/, "the inspector writes the per-bp Hide");
   assertMatch(insp, /numRow\("ORDER", "order", st/, "the inspector writes the per-bp visual order");
+});
+
+// ---------- WIX-BP: the Wix breakpoint ranges (parity repair) ----------
+// The manual: Desktop "1001px and up", Tablet "751px - 1000px", Mobile
+// "320px - 750px"; "up to 3 additional breakpoints", "up to 6 ... per page".
+// (studio-editor-designing-across-breakpoints, studio-editor-managing-breakpoints)
+// The engine must scope each override to its breakpoint's OWN upper bound, so
+// a mobile edit reaches every phone (320-750) and a tablet edit every tablet
+// (751-1000) — the old 768/390 preview widths left 391-750 and 769-1000 bare.
+
+Deno.test("WIX-BP: override queries use the manual's ranges, not the preview widths", () => {
+  const html = composePage(bpLayoutModel, L);
+  assertMatch(html, /@media \(max-width:1000px\)/, "tablet scopes to 1000 (751-1000)");
+  assertMatch(html, /@media \(max-width:750px\)/, "mobile scopes to 750 (320-750)");
+  // the SECTION override rules (scoped to the section root id) never use the
+  // old preview widths — the page shell's own macro tiers (a separate
+  // vocabulary, tiers.ts) are not breakpoint overrides and are not asserted here
+  assert(!/@media \(max-width:768px\)\{#main-/.test(html), "no section override uses the old tablet preview width");
+  assert(!/@media \(max-width:390px\)/.test(html), "no section override uses the old mobile preview width");
+  // the mobile block must come AFTER the tablet block (largest bound first) so
+  // the narrower override wins inside its range — the Wix cascade as source order
+  const tabletAt = html.indexOf("@media (max-width:1000px)");
+  const mobileAt = html.indexOf("@media (max-width:750px)");
+  assert(tabletAt > -1 && mobileAt > tabletAt, "largest bound first: the mobile rule follows the tablet rule");
+});
+
+Deno.test("WIX-BP: a tablet hide covers 769-1000 (the range the old 768 query missed)", () => {
+  const html = composePage(bpLayoutModel, L);
+  // a 900px viewport is inside Wix's Tablet range: the max-width:1000 rule matches
+  const rule = html.match(/@media \(max-width:1000px\)\{#main-hero-1\{([^}]*)\}\}/)?.[1] ?? "";
+  assert(rule.includes("display:none"), "at 900px the tablet rule applies (it would not have under max-width:768)");
+});
+
+Deno.test("WIX-BP: additional breakpoints emit their own scoped query and round-trip", () => {
+  const m: PageModel = {
+    title: "Bp custom", theme: "beauty", layout: "single",
+    breakpoints: [{ id: "w600", max: 600 }, { id: "w900", max: 900 }],
+    slots: {
+      header: [],
+      main: [{
+        kind: "hero", variant: "atelier",
+        bp: { w900: { fontSize: 30 }, w600: { fontSize: 24 }, mobile: { fontSize: 20 } },
+        props: heroProps,
+      }],
+      footer: [],
+    },
+  };
+  const html = composePage(m, L);
+  assertMatch(html, / data-breakpoints="[^"]*w600[^"]*"/, "the page's breakpoints ride the html tag");
+  assert(!/@media \(max-width:1000px\)\{#main-hero-1/.test(html), "no tablet override → no 1000px section rule");
+  assertMatch(html, /@media \(max-width:900px\)\{#main-hero-1\{font-size:30px\}\}/, "the 900px breakpoint scopes to 900");
+  assertMatch(html, /@media \(max-width:750px\)\{#main-hero-1\{font-size:20px\}\}/, "built-in mobile scopes to 750");
+  assertMatch(html, /@media \(max-width:600px\)\{#main-hero-1\{font-size:24px\}\}/, "the 600px breakpoint scopes to 600");
+  // cascade order: 900 > 750 > 600, largest bound first
+  const order = ["900", "750", "600"].map((px) => html.indexOf(`@media (max-width:${px}px)`));
+  assert(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1]!)), "rules are emitted largest-bound-first");
+  assertEquals(composePage(extractPage(html, L), L), html, "the additional breakpoints round-trip byte-exact");
+  assertEquals(extractPage(html, L).breakpoints, [{ id: "w600", max: 600 }, { id: "w900", max: 900 }]);
+});
+
+Deno.test("WIX-BP validation: additional breakpoints pass the door and the limits are named", () => {
+  const parsed = pageModelFromRaw({
+    title: "Bp door", layout: "single",
+    breakpoints: [{ id: "w600", max: 600 }],
+    slots: { main: [{ kind: "hero", props: {}, bp: { tablet: { hidden: true }, w600: { order: 1 } } }] },
+  });
+  assertEquals(parsed.breakpoints, [{ id: "w600", max: 600 }]);
+  assertEquals(parsed.slots.main?.[0]?.bp?.["w600"], { order: 1 });
+
+  const refuses = (raw: unknown, re: RegExp, label: string) => {
+    let msg = "";
+    try { pageModelFromRaw(raw); } catch (e) { msg = (e as Error).message; }
+    assertMatch(msg, re, label);
+  };
+  // four additional breakpoints exceed "up to 3 additional" (six with the built-ins)
+  refuses(
+    { title: "Too many", layout: "single", breakpoints: [
+      { id: "w400", max: 400 }, { id: "w500", max: 500 }, { id: "w600", max: 600 }, { id: "w700", max: 700 },
+    ], slots: {} },
+    /breakpoints: at most 3/, "the fourth additional breakpoint is refused by name",
+  );
+  // a built-in id cannot be reused by an additional breakpoint
+  refuses({ title: "Clash", layout: "single", breakpoints: [{ id: "tablet", max: 600 }], slots: {} }, /breakpoints\[0\]\.id/, "a built-in id is refused");
+  // two breakpoints cannot share a bound
+  refuses({ title: "Dup", layout: "single", breakpoints: [{ id: "w600", max: 600 }, { id: "w600b", max: 600 }], slots: {} }, /breakpoints\[1\]\.max/, "a duplicate bound is refused");
+  // a bound outside the sub-desktop range is refused
+  refuses({ title: "Wide", layout: "single", breakpoints: [{ id: "w1200", max: 1200 }], slots: {} }, /breakpoints\[0\]\.max/, "a bound above 1000 is refused");
+  // an override keyed to an undeclared breakpoint never emits — the door names it
+  refuses({ title: "Ghost key", layout: "single", slots: { main: [{ kind: "hero", props: {}, bp: { w555: { order: 1 } } }] } }, /bp\.w555/, "an undeclared breakpoint key is refused");
+  // Desktop is the base layer, never an override key
+  refuses({ title: "Desktop key", layout: "single", slots: { main: [{ kind: "hero", props: {}, bp: { desktop: { order: 1 } } }] } }, /bp\.desktop/, "a desktop override key is refused");
 });
 
 // ---------- ISSUE-44: Wix "Animations and Effects" (entrance/hover/click/scroll) ----------

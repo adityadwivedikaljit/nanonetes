@@ -51,17 +51,36 @@
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 4h14M1 8h14M1 12h14M4 1v14M8 1v14M12 1v14"/></svg>
     </button>
     <div class="device" role="group" aria-label="device width">
-      <button data-w="100%" aria-pressed="true" title="Desktop">
+      <button data-bp="desktop" data-w="100%" aria-pressed="true" title="Desktop · 1001px and up">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 13.5h4"/><path d="M8 11v2.5"/></svg>
       </button>
-      <button data-w="768px" aria-pressed="false" title="Tablet">
+      <button data-bp="tablet" data-w="768px" aria-pressed="false" title="Tablet · 751px - 1000px">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="1.5" width="9" height="13" rx="1.4"/><path d="M7 13h2"/></svg>
       </button>
-      <button data-w="390px" aria-pressed="false" title="Mobile">
+      <button data-bp="mobile" data-w="390px" aria-pressed="false" title="Mobile · 320px - 750px">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="1.5" width="6" height="13" rx="1.4"/><path d="M7.5 13h1"/></svg>
       </button>
       <span class="bp-wh" id="bp-wh"></span>
     </div>
+    <details class="top-more bp-more" id="bp-more">
+      <summary class="ibtn" id="btn-breakpoints" title="Customize Breakpoints — add or delete breakpoints" aria-label="Customize Breakpoints">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.4"/><path d="M11 1.8v3.4M9.3 3.5h3.4"/></svg>
+      </summary>
+      <div class="top-more-panel bp-panel">
+        <div class="tm-head">Breakpoints</div>
+        <div class="bp-list" id="bp-list"></div>
+        <div class="tm-sep"></div>
+        <div class="bp-add-row">
+          <label class="bp-add-field"><span>Add breakpoint (px)</span><input id="bp-add-max" type="number" min="321" max="1000" step="1" inputmode="numeric" placeholder="e.g. 600"></label>
+          <button class="ghost" id="bp-add" type="button">Add</button>
+        </div>
+        <div class="bp-note" id="bp-note"></div>
+        <div class="tm-row">
+          <span class="bp-count" id="bp-count"></span>
+          <button class="ghost" id="bp-done" type="button">Done</button>
+        </div>
+      </div>
+    </details>
   </div>
   <div class="top-right">
     <div class="presence" id="presence" aria-label="Who's here"></div>

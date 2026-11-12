@@ -8,37 +8,147 @@
   for (const t of S.THEMES) themeSel.append(S.el("option", { value: t }, t));
   themeSel.value = state.model.theme;
   themeSel.addEventListener("change", () => { state.model.theme = themeSel.value; state.wizard.theme = themeSel.value; S.scheduleCompose(); S.renderLibrary(); });
-  for (const b of document.querySelectorAll(".top .device button")) {
-    b.addEventListener("click", () => {
-      for (const x of document.querySelectorAll(".top .device button")) x.setAttribute("aria-pressed", "false");
-      b.setAttribute("aria-pressed", "true");
-      S.$("#canvas-frame").style.maxWidth = ""; // the drag's inline width yields to the toggle
-      S.$("#canvas-frame").className = "canvas-frame" + (b.dataset.w === "100%" ? "" : " " + (b.dataset.w === "768px" ? "tablet" : "mobile"));
-      // ISSUE-40: the toggles switch the EDITING CONTEXT — design edits on
-      // tablet/mobile land in the instance's bp overrides, not the desktop
-      // style. The chrome shows which context edits land in.
-      S.state.activeBp = b.dataset.w === "768px" ? "tablet" : b.dataset.w === "390px" ? "mobile" : "desktop";
-      let chip = S.$("#bp-chip");
-      if (S.state.activeBp !== "desktop") {
-        if (!chip) { chip = S.el("span", { id: "bp-chip", class: "bp-chip" }); S.$("#model-name")?.after(chip); }
-        chip.textContent = "editing " + S.state.activeBp;
-      } else chip?.remove();
-      S.renderInspector();
-      drawBpWh();
-    });
+  // WIX-BP: the breakpoint model is ONE source — StudioEngine.breakpoints (the
+  // same module compose emits its @media queries from). The device toggles, the
+  // editing-context thresholds and the Customize Breakpoints panel all read it;
+  // the chrome never re-hardcodes Wix's ranges (Desktop 1001+, Tablet 751-1000,
+  // Mobile 320-750, up to 3 additional, max 6 per page).
+  const BPM = (window.StudioEngine && window.StudioEngine.breakpoints) || null;
+  const bpDefs = () => BPM
+    ? BPM.all(state.model.breakpoints)
+    : [
+        { id: "desktop", label: "Desktop", max: null, editingWidth: null },
+        { id: "tablet", label: "Tablet", max: 1000, editingWidth: 768 },
+        { id: "mobile", label: "Mobile", max: 750, editingWidth: 390 },
+      ];
+  const bpById = (id) => bpDefs().find((b) => b.id === id) ?? bpDefs()[0];
+  const isBuiltin = (id) => id === "desktop" || id === "tablet" || id === "mobile";
+  // the editing context a canvas width falls in: the NARROWEST breakpoint whose
+  // upper bound still covers it (Desktop is the fallback above the widest — the
+  // Wix cascade, largest range first, made into a lookup).
+  const ctxFor = (w) => {
+    const nonDesktop = bpDefs().filter((b) => b.max !== null).sort((a, b) => a.max - b.max);
+    for (const b of nonDesktop) if (w <= b.max) return b.id;
+    return "desktop";
+  };
+  const frameFor = (b) => {
+    const f = S.$("#canvas-frame");
+    if (!f) return;
+    if (b.id === "desktop") { f.style.maxWidth = ""; f.className = "canvas-frame"; }
+    else {
+      f.style.maxWidth = (b.editingWidth ?? b.max) + "px";
+      f.className = "canvas-frame" + (b.id === "tablet" ? " tablet" : b.id === "mobile" ? " mobile" : "");
+    }
+  };
+  const setActiveBp = (name) => {
+    S.state.activeBp = name;
+    let chip = S.$("#bp-chip");
+    if (name !== "desktop") {
+      if (!chip) { chip = S.el("span", { id: "bp-chip", class: "bp-chip" }); S.$("#model-name")?.after(chip); }
+      chip.textContent = "editing " + name;
+    } else chip?.remove();
+    // the device buttons follow the active context — no stale pressed state
+    for (const b of document.querySelectorAll(".top .device button[data-bp]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.bp === name));
+    }
+    S.renderInspector();
+  };
+  const deviceClick = (b) => {
+    const def = bpById(b.dataset.bp);
+    frameFor(def);
+    setActiveBp(def.id);
+    syncBpPanel();
+    drawBpWh();
+  };
+  // the built-in three live statically in the bar; an ADDITIONAL breakpoint gets
+  // a toggle of its own (the Wix breakpoint bar shows one icon per breakpoint).
+  const renderBpToggles = () => {
+    const group = document.querySelector(".top .device");
+    if (!group) return;
+    for (const el of group.querySelectorAll('button[data-custom-bp="1"]')) el.remove();
+    const anchor = S.$("#bp-wh");
+    for (const b of bpDefs().filter((x) => !isBuiltin(x.id))) {
+      const btn = S.el("button", {
+        type: "button", "data-bp": b.id, "data-w": (b.editingWidth ?? b.max) + "px", "data-custom-bp": "1",
+        "aria-pressed": String(state.activeBp === b.id), title: b.label,
+      }, S.el("span", { class: "dev-label" }, String(b.max)));
+      btn.addEventListener("click", () => deviceClick(btn));
+      group.insertBefore(btn, anchor);
+    }
+  };
+  for (const b of document.querySelectorAll(".top .device button[data-bp]")) {
+    b.addEventListener("click", () => deviceClick(b));
   }
+  renderBpToggles();
   // ISSUE-42/G3: the breakpoint bar carries the live canvas W/H (Wix Studio's
-  // `Tablet | W 768 px | H 948 px` grammar)
+  // `Tablet | W 768 px | H 948 px` grammar).
   function drawBpWh() {
     const f = S.$("#preview");
     const el = S.$("#bp-wh");
     if (!f || !el) return;
-    const tablet = S.$("#canvas-frame").classList.contains("tablet");
-    const mobile = S.$("#canvas-frame").classList.contains("mobile");
-    el.textContent = (tablet ? "Tablet · " : mobile ? "Mobile · " : "Desktop · ")
+    const def = bpById(state.activeBp);
+    el.textContent = def.label + " · "
       + `W ${Math.round(f.clientWidth)} px · H ${Math.round(f.clientHeight)} px`;
   }
   S.drawBpWh = drawBpWh;
+  S.renderBpToggles = renderBpToggles;
+  // ---- the Customize Breakpoints panel (the Wix controls, made real) ----
+  // Add Breakpoint (enter the pixels) · Delete icon · Done. The manual: "You
+  // can add up to 3 additional breakpoints" and "up to 6 different breakpoints
+  // for each page" — the limits are read from the engine, not re-typed.
+  const bpMax = () => (BPM ? BPM.maxPerPage : 6);
+  const bpMaxAdd = () => (BPM ? BPM.maxAdditional : 3);
+  const bpFloor = () => (BPM ? BPM.minViewport : 320);
+  const bpCeil = () => (BPM ? BPM.desktopMin : 1001);
+  function syncBpPanel() {
+    const list = S.$("#bp-list");
+    if (!list) return;
+    list.replaceChildren();
+    for (const b of bpDefs()) {
+      const pressed = state.activeBp === b.id;
+      const pick = S.el("button", { type: "button", class: "bp-row-pick", "aria-pressed": String(pressed), title: b.label }, b.label);
+      pick.addEventListener("click", () => deviceClick(pick));
+      const row = S.el("div", { class: "bp-row" }, pick);
+      if (!isBuiltin(b.id)) {
+        const del = S.el("button", { type: "button", class: "bp-del", title: "Delete breakpoint — removes its overrides too" }, "✕");
+        del.addEventListener("click", () => {
+          state.model.breakpoints = (state.model.breakpoints ?? []).filter((x) => x.id !== b.id);
+          // the manual: deleting a breakpoint "deletes any layout and design
+          // properties for the breakpoint" — drop every instance's layer for it.
+          for (const sec of Object.values(state.model.slots).flat()) if (sec && sec.bp) delete sec.bp[b.id];
+          if (state.activeBp === b.id) { frameFor(bpById("desktop")); setActiveBp("desktop"); }
+          renderBpToggles(); syncBpPanel(); S.scheduleCompose();
+        });
+        row.append(del);
+      }
+      list.append(row);
+    }
+    const count = bpDefs().length;
+    const countEl = S.$("#bp-count");
+    if (countEl) countEl.textContent = count + " of " + bpMax() + " breakpoints";
+    const addBtn = S.$("#bp-add");
+    if (addBtn) addBtn.toggleAttribute("disabled", count >= bpMax());
+    const noteEl = S.$("#bp-note");
+    if (noteEl) noteEl.textContent = "Add a breakpoint from " + (bpFloor() + 1) + " to " + (bpCeil() - 1) + " px (" + bpMaxAdd() + " additional max).";
+  }
+  S.syncBpPanel = syncBpPanel;
+  S.$("#bp-more")?.addEventListener("toggle", (e) => { if (e.target.open) syncBpPanel(); });
+  S.$("#bp-add")?.addEventListener("click", () => {
+    const input = S.$("#bp-add-max");
+    const noteEl = S.$("#bp-note");
+    const max = Math.round(Number(input?.value));
+    const taken = (state.model.breakpoints ?? []).map((x) => x.max).concat([750, 1000]);
+    if (!Number.isFinite(max) || max <= bpFloor() || max >= bpCeil() || taken.includes(max)) {
+      if (noteEl) noteEl.textContent = "Enter a whole width between " + (bpFloor() + 1) + " and " + (bpCeil() - 1) + " that no other breakpoint uses.";
+      return;
+    }
+    const existing = state.model.breakpoints ?? (state.model.breakpoints = []);
+    if (bpDefs().length >= bpMax()) { if (noteEl) noteEl.textContent = bpMax() + " breakpoints is the maximum per page."; return; }
+    existing.push({ id: "w" + max, max });
+    if (input) input.value = "";
+    renderBpToggles(); syncBpPanel(); S.scheduleCompose();
+  });
+  S.$("#bp-done")?.addEventListener("click", () => { const d = S.$("#bp-more"); if (d) d.open = false; });
   // G9-editor: the View-live link — the published site at its own URL. It
   // appears when the slug is legal (the save puts the model there).
   const viewLive = S.$("#view-live");
@@ -54,8 +164,9 @@
   // a live width control, Wix Studio's signature move. Dragging the edge
   // resizes the canvas continuously; crossing a threshold switches the
   // EDITING CONTEXT (the chip, the DESIGN group's tag, where edits land).
-  // The thresholds are the emitted @media widths — the context and the
-  // queries always agree.
+  // The thresholds ARE the breakpoints' upper bounds (750 mobile, 1000 tablet,
+  // and any additional breakpoint's own bound) — the editing context and the
+  // emitted @media queries always agree, because both read the same model.
   const frameBoxEl = S.$("#canvas-frame");
   const handle = document.createElement("div");
   handle.className = "bp-drag-handle";
@@ -65,24 +176,9 @@
   widthLabel.hidden = true;
   frameBoxEl.append(handle, widthLabel);
   let drag = null;
-  // the context thresholds ARE the @media widths — the editing context and
-  // the emitted queries always agree
-  const ctxFor = (w) => (w <= 390 ? "mobile" : w <= 768 ? "tablet" : "desktop");
   const setCtx = (name) => {
     if (S.state.activeBp === name) return;
-    S.state.activeBp = name;
-    let chip = S.$("#bp-chip");
-    if (name !== "desktop") {
-      if (!chip) { chip = S.el("span", { id: "bp-chip", class: "bp-chip" }); S.$("#model-name")?.after(chip); }
-      chip.textContent = "editing " + name;
-    } else chip?.remove();
-    // the device buttons follow the live width — no stale pressed state
-    for (const b of document.querySelectorAll(".top .device button[data-w]")) {
-      b.setAttribute("aria-pressed", String(
-        (name === "tablet" && b.dataset.w === "768px") || (name === "mobile" && b.dataset.w === "390px") || (name === "desktop" && b.dataset.w === "100%")
-      ));
-    }
-    S.renderInspector();
+    setActiveBp(name);
   };
   handle.addEventListener("pointerdown", (e) => {
     e.preventDefault();

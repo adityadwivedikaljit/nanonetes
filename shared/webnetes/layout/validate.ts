@@ -12,6 +12,14 @@ import { arrayOf, boolOf, optString, reqObj, reqString, stringOf, ParseError } f
 import { isJsonValue } from "../../json.ts";
 import { SLOT_IDS, type ContentCollection, type PageLayout, type PageModel } from "./page-model.ts";
 import { WORLDS } from "../worlds.ts";
+import {
+  additionalMaxOK,
+  BUILTIN_BREAKPOINTS,
+  MAX_ADDITIONAL_BREAKPOINTS,
+  MIN_VIEWPORT,
+  RESERVED_BREAKPOINT_IDS,
+  type AdditionalBreakpoint,
+} from "../breakpoints.ts";
 
 /** The five page layouts the engine's grid knows (page-model's PageLayout, as data). */
 const PAGE_LAYOUTS: readonly PageLayout[] = [
@@ -138,7 +146,7 @@ const shadowV = (v: unknown, path: string): Record<string, unknown> => {
   return out;
 };
 
-function parseSlots(x: unknown): PageModel["slots"] {
+function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots"] {
   const slots = reqObj(x, "slots");
   // a foreign slot id cannot live in a PageModel (the engine holds exactly
   // SLOT_IDS) — name it rather than silently dropping the author's work
@@ -438,7 +446,18 @@ function parseSlots(x: unknown): PageModel["slots"] {
           if (Object.keys(out).length) return out;
           return {};
         };
-        for (const bpn of ["tablet", "mobile"] as const) {
+        // WIX-BP: every override key must name a breakpoint this page actually
+        // has — the two built-in override contexts ("tablet", "mobile") plus any
+        // declared additional breakpoint. A key with no breakpoint would never
+        // emit, so it is refused by name (an override that dies silently is the
+        // lie this door exists to catch). Desktop is the base layer, never a key.
+        for (const bpn of Object.keys(bo)) {
+          if (bpn === "desktop") {
+            throw new TypeError(`slots.${id}[${i}].bp.desktop: Desktop is the base layer — edit the section style, not a breakpoint override`);
+          }
+          if (!knownBpIds.includes(bpn)) {
+            throw new TypeError(`slots.${id}[${i}].bp.${bpn}: no breakpoint "${bpn}" on this page (overridable: ${knownBpIds.join(" | ")})`);
+          }
           const raw = bo[bpn];
           if (raw === undefined) continue;
           const bpo = reqObj(raw, `slots.${id}[${i}].bp.${bpn}`);
@@ -647,6 +666,39 @@ function parseCustom(x: unknown): PageModel["custom"] {
 }
 
 /**
+ * WIX-BP: the page's additional breakpoints. "You can add up to 3 additional
+ * breakpoints" and "up to 6 different breakpoints for each page / master
+ * section" — the three built-ins are implicit, so at most 3 are stored here.
+ * Each carries a stable slug id and an upper bound that partitions the
+ * sub-desktop range (the engine's own bound — the manual publishes no number;
+ * see breakpoints.ts additionalMaxOK). Ids must not squat on a built-in.
+ */
+function parseBreakpoints(x: unknown): PageModel["breakpoints"] {
+  const arr = arrayOf(x, "breakpoints");
+  if (arr.length > MAX_ADDITIONAL_BREAKPOINTS) {
+    throw new TypeError(`breakpoints: at most ${MAX_ADDITIONAL_BREAKPOINTS} additional breakpoints per page (Wix's six with the three built-ins) — got ${arr.length}`);
+  }
+  const out: AdditionalBreakpoint[] = [];
+  const ids = new Set<string>();
+  const bounds: number[] = [];
+  arr.forEach((raw, i) => {
+    const o = reqObj(raw, `breakpoints[${i}]`);
+    const id = stringOf(o["id"], `breakpoints[${i}].id`, { max: 24 });
+    if (!/^[a-z][a-z0-9-]{0,23}$/.test(id)) throw new TypeError(`breakpoints[${i}].id: expected a lowercase slug (letters, digits, hyphens)`);
+    if (RESERVED_BREAKPOINT_IDS.includes(id)) throw new TypeError(`breakpoints[${i}].id: "${id}" is a built-in breakpoint — pick another name`);
+    if (ids.has(id)) throw new TypeError(`breakpoints[${i}].id: "${id}" collides with another additional breakpoint`);
+    ids.add(id);
+    const max = o["max"];
+    if (typeof max !== "number" || !additionalMaxOK(max, bounds)) {
+      throw new TypeError(`breakpoints[${i}].max: expected an integer ${MIN_VIEWPORT + 1}-1000 that no other breakpoint uses`);
+    }
+    bounds.push(max);
+    out.push({ id, max });
+  });
+  return out.length ? out : undefined;
+}
+
+/**
  * Parse the studio's compose payload into a PageModel. Throws a TypeError
  * with a named field path on the first violation (the HTTP layer maps that
  * to a 400); never throws anything else for bad input.
@@ -720,6 +772,12 @@ export function pageModelFromRaw(x: unknown): PageModel {
   let customOut: PageModel["custom"] = undefined;
   const customRaw = o["custom"];
   if (customRaw !== undefined && customRaw !== null) customOut = parseCustom(customRaw);
+  // WIX-BP: the page's additional breakpoints ride the boundary too — the
+  // device toggles write them, and the section override keys are checked against
+  // the ids they declare.
+  let breakpointsOut: PageModel["breakpoints"] = undefined;
+  const bpPageRaw = o["breakpoints"];
+  if (bpPageRaw !== undefined && bpPageRaw !== null) breakpointsOut = parseBreakpoints(bpPageRaw);
   let designOut: Record<string, unknown> | undefined;
   // ISSUE-41: the design tokens ride the boundary — named text styles and
   // swatches with the same shape laws as the instance style, plus the token
@@ -789,13 +847,17 @@ export function pageModelFromRaw(x: unknown): PageModel {
       title,
       theme: themeName,
       layout,
-      slots: parseSlots(o["slots"]),
+      slots: parseSlots(o["slots"], [
+        ...BUILTIN_BREAKPOINTS.filter((b) => b.id !== "desktop").map((b) => b.id),
+        ...(breakpointsOut ?? []).map((b) => b.id),
+      ]),
       ...(description !== undefined ? { description } : {}),
       ...(seoOut !== undefined ? { seo: seoOut } : {}),
       ...(palette !== undefined ? { palette } : {}),
       ...(designOut !== undefined ? { design: designOut } : {}),
       ...(customOut !== undefined ? { custom: customOut } : {}),
       ...(collectionsFinal !== undefined ? { collections: collectionsFinal } : {}),
+      ...(breakpointsOut !== undefined ? { breakpoints: breakpointsOut } : {}),
     };
   } catch (e) {
     // the toolbox speaks ParseError; the contract here (and the 400 mapping)

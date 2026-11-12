@@ -225,15 +225,15 @@ export interface SectionInstance {
    * px-offset pos: a section spans tracks, not pixels. Carried on the marker
    * so the byte law survives the round trip. */
   grid?: { c?: number; span?: number; r?: number; rspan?: number };
-  /** ISSUE-40: per-breakpoint style overrides — the device toggles switch
-   * the editing context; edits on tablet/mobile land here. FULL PARITY with
-   * style (plus the freeform size/pos): a design row that writes a field the
-   * bp layer cannot emit is the writer's lie, the silent kind. compose emits
-   * scoped @media blocks at the device toggles' own widths. */
-  bp?: {
-    tablet?: BpOverride;
-    mobile?: BpOverride;
-  };
+  /** ISSUE-40/WIX-BP: per-breakpoint style overrides, keyed by breakpoint id.
+   *  The device toggles switch the editing context; edits on a non-desktop
+   *  breakpoint land here. The bulk of the layer rides the marker under the
+   *  page's `breakpoints` field. FULL PARITY with style (plus the freeform
+   *  size/pos): a design row that writes a field the bp layer cannot emit is
+   *  the writer's lie, the silent kind. compose emits scoped @media blocks at
+   *  the breakpoint's own max-width — Tablet 1000, Mobile 750, an additional
+   *  breakpoint at its own bound — largest first, so the Wix cascade holds. */
+  bp?: Record<string, BpOverride | undefined>;
   /** ISSUE-46: the content bindings — prop name → collection name. compose
    * resolves bound list props from the collection's records; the marker
    * carries the map so the round-trip keeps it. */
@@ -378,8 +378,14 @@ export interface PageModel {
    * script earns its violation honestly. */
   custom?: CustomCode[] | undefined;
   /** ISSUE-46: the content collections — named record lists the sections'
-   * list props bind to (the section's bind token names the collection). */
+   *  list props bind to (the section's bind token names the collection). */
   collections?: ContentCollection[] | undefined;
+  /** WIX-BP: the author's ADDITIONAL breakpoints (0-3) beyond Wix's three
+   *  built-ins — "You can add up to 3 additional breakpoints ... up to 6
+   *  different breakpoints for each page / master section." Each carries its
+   *  upper bound; the built-ins (Desktop/Tablet/Mobile) are implicit. Carried
+   *  on the html tag's data-breakpoints marker so the round trip is exact. */
+  breakpoints?: AdditionalBreakpoint[] | undefined;
   theme?: string | undefined;
   layout: PageLayout;
   slots: Partial<Record<SlotId, SectionInstance[]>>;
@@ -389,6 +395,9 @@ export interface PageModel {
  * Single-sourced in tiers.ts (D of SOLID); re-exported for existing importers. */
 export { MEDIA_TIERS } from "../tiers.ts";
 import { MEDIA_TIERS } from "../tiers.ts";
+// The Wix breakpoint model's one home: the 1001+/751-1000/320-750 built-ins,
+// the add-up-to-3 · max-6 limits, and the cascade-safe emission order.
+import { overrideBreakpoints, type AdditionalBreakpoint } from "../breakpoints.ts";
 
 /** The citizen lookup the layout depends on (D of SOLID): the engine holds
  * the ABSTRACTION; the composition root (handlers, tests) binds the registry.
@@ -458,7 +467,7 @@ const FX_ENTRANCE_CSS: Record<FxEntrancePreset, string> = {
   shrink: "@keyframes nn-ent-shrink{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}",
 };
 
-function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup, collections?: ContentCollection[], slotId: SlotId = "main"): string {
+function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup, collections: ContentCollection[] | undefined, slotId: SlotId, overrideBps: Array<{ id: string; max: number }>): string {
   // marker v2: nn-section:kind:variant:id="kind-N"[ label="…"] — the id is a
   // deterministic function of the instance's place (kind + 1-based occurrence
   // within this slot); the label rides the marker so it survives the round trip.
@@ -663,7 +672,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // uses. It is injected only when a bp override exists, so a page with no
       // breakpoint edits keeps its exact bytes; a citizen that already carries
       // an id on its root is honoured (never a duplicate id attribute).
-      const bpPresent = s.bp?.tablet !== undefined || s.bp?.mobile !== undefined;
+      const bpPresent = s.bp !== undefined && Object.values(s.bp).some((v) => v !== undefined);
       const rootTagRe = /(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)([^>]*)/;
       const firstTag = rootTagRe.exec(inner0);
       const existingRootId = firstTag ? /\sid="([^"]*)"/.exec(firstTag[2] ?? "")?.[1] : undefined;
@@ -744,10 +753,16 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         // old `#kind-n` selector had no matching element and was inert.
         return decls.length && bpScope ? `@media (max-width:${px}px){#${bpScope}{${decls.join(";")}}}` : "";
       };
-      // the breakpoints ARE the device toggles' widths (768 tablet, 390
-      // mobile) — the editing context and the emitted query always agree
-      if (s.bp?.tablet) bpCss.push(mkBp(s.bp.tablet, 768));
-      if (s.bp?.mobile) bpCss.push(mkBp(s.bp.mobile, 390));
+      // WIX-BP: each override rides its breakpoint's OWN max-width, not the
+      // device toggle's preview width. "Tablet: 751px - 1000px" → max-width
+      // 1000; "Mobile: 320px - 750px" → max-width 750; an additional
+      // breakpoint at its own bound. Largest bound FIRST, so the manual's
+      // cascade holds: a smaller breakpoint's later rule wins, and a larger
+      // breakpoint's rule still covers every smaller viewport.
+      for (const bp of overrideBps) {
+        const css = mkBp(s.bp?.[bp.id], bp.max);
+        if (css) bpCss.push(css);
+      }
       const bpBlock = bpCss.length ? `<style>${bpCss.join("")}</style>` : "";
       return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${gEnc}${bEnc}${bindEnc}-->\n${bpBlock}${fxStyleBlock}${inner}\n<!--/nn-section-->`;
     })
@@ -900,9 +915,13 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const customHead = customBlocks(model.custom, "head");
   const customBodyStart = customBlocks(model.custom, "body-start");
   const customBodyEnd = customBlocks(model.custom, "body-end");
+  // WIX-BP: the non-desktop breakpoints every section's override layer emits
+  // against — the two built-ins plus the page's additional breakpoints, largest
+  // bound first (the cascade order). Computed once, shared by every slot.
+  const overrideBps = overrideBreakpoints(model.breakpoints);
 
   const slotHtml = (id: SlotId) => {
-    const inner = renderSections(model.slots[id], lookup, model.collections, id);
+    const inner = renderSections(model.slots[id], lookup, model.collections, id, overrideBps);
     if (!inner) return "";
     // slot boundaries are markers, not tags: citizens may contain their own
     // closing tags (a navbar renders </header>), so tags can never be the frame
@@ -921,7 +940,7 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const footer = slotHtml("footer");
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}${model.collections?.length ? ` data-collections="${encodeURIComponent(JSON.stringify(model.collections))}"` : ""}${model.seo && Object.keys(model.seo).length ? ` data-seo="${encodeURIComponent(JSON.stringify(model.seo))}"` : ""}>
+<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}${model.collections?.length ? ` data-collections="${encodeURIComponent(JSON.stringify(model.collections))}"` : ""}${model.breakpoints?.length ? ` data-breakpoints="${encodeURIComponent(JSON.stringify(model.breakpoints))}"` : ""}${model.seo && Object.keys(model.seo).length ? ` data-seo="${encodeURIComponent(JSON.stringify(model.seo))}"` : ""}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1084,6 +1103,13 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
   if (collRaw) {
     try { collections = JSON.parse(decodeURIComponent(collRaw)) as PageModel["collections"]; } catch { /* corrupt is absent */ }
   }
+  // WIX-BP: the author's additional breakpoints ride the html tag beside the
+  // collections — the built-ins are implicit, only the added ones are stored.
+  let breakpoints: PageModel["breakpoints"] = undefined;
+  const bpRaw = doc.match(/ data-breakpoints="([^"]*)"/)?.[1];
+  if (bpRaw) {
+    try { breakpoints = JSON.parse(decodeURIComponent(bpRaw)) as PageModel["breakpoints"]; } catch { /* corrupt is absent — the author can re-add it */ }
+  }
   const designRaw = doc.match(/ data-design="([^"]*)"/)?.[1];
   if (designRaw) {
     try { design = JSON.parse(decodeURIComponent(designRaw)) as PageModel["design"]; } catch { /* corrupt is absent — the tokens are a loss the author can rebuild */ }
@@ -1176,6 +1202,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     ...(design && (design.textStyles?.length || design.swatches?.length) ? { design } : {}),
     ...(custom?.length ? { custom } : {}),
     ...(collections?.length ? { collections } : {}),
+    ...(breakpoints?.length ? { breakpoints } : {}),
     theme,
     layout,
     slots,
