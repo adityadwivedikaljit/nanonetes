@@ -44,6 +44,21 @@ export interface BpOverride {
   shadow?: { x?: number; y?: number; blur?: number; spread?: number; color?: string };
   marginSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
   padSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
+  /** Wix per-breakpoint LAYOUT: hide this section at this breakpoint.
+   *  The emitted query is max-width, so the Wix cascade holds by construction:
+   *  a hide set on tablet also applies at mobile (larger → smaller), while a
+   *  hide set on mobile never touches tablet or desktop. The manual's Hide is
+   *  a visibility override, not a design override
+   *  (https://support.wix.com/en/article/studio-editor-designing-across-breakpoints). */
+  hidden?: true;
+  /** Wix per-breakpoint LAYOUT: the visual order within the SAME parent (the
+   *  slot's grid), emitted as the CSS `order` property inside the scoped
+   *  @media block. Deliberately visual, not DOM: the manual splits layout
+   *  overrides ("position and size, as long as it does not move to a different
+   *  parent element" — per breakpoint) from structural changes such as DOM
+   *  order ("reflected across all breakpoints"). Reordering the marker order
+   *  here would be the structural kind, so it stays out of this field. */
+  order?: number;
 }
 
 // ---- ISSUE-44 (Wix "Animations and Effects"): the interaction vocabulary ----
@@ -560,15 +575,27 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // overrides still win over the class
       const tsSlug = s.style?.ts ? tokenSlug(String(s.style.ts)) : null;
       // the first CONTENT tag (never the citizen's own <style> block)
-      const inner = (styleAttr || tsSlug || fxAttr)
-        ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)([^>]*)/, (_m, tag: string, rest: string) => {
+      // ISSUE-40/per-bp LAYOUT: the scoped @media rule needs a target. The
+      // marker id is per-kind-in-slot (two slots may each hold a hero-1), so
+      // the ROOT id is the slot-scoped deterministic name the fx layer also
+      // uses. It is injected only when a bp override exists, so a page with no
+      // breakpoint edits keeps its exact bytes; a citizen that already carries
+      // an id on its root is honoured (never a duplicate id attribute).
+      const bpPresent = s.bp?.tablet !== undefined || s.bp?.mobile !== undefined;
+      const rootTagRe = /(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)([^>]*)/;
+      const firstTag = rootTagRe.exec(inner0);
+      const existingRootId = firstTag ? /\sid="([^"]*)"/.exec(firstTag[2] ?? "")?.[1] : undefined;
+      const bpScope = bpPresent ? (existingRootId ?? `${slotId}-${s.kind}-${n}`) : "";
+      const bpIdAttr = bpScope && existingRootId === undefined ? ` id="${bpScope}"` : "";
+      const inner = (styleAttr || tsSlug || fxAttr || bpIdAttr)
+        ? inner0.replace(rootTagRe, (_m, tag: string, rest: string) => {
             let attrs = rest;
             if (tsSlug) {
               const cm = attrs.match(/\s*class="([^"]*)"/);
               if (cm) attrs = attrs.replace(cm[0], ` class="${cm[1]} nn-ts-${tsSlug}"`);
               else attrs = ` class="nn-ts-${tsSlug}"` + attrs;
             }
-            return tag + (styleAttr ?? "") + attrs + fxAttr;
+            return tag + bpIdAttr + (styleAttr ?? "") + attrs + fxAttr;
           })
         : inner0;
       // ISSUE-40: the per-breakpoint overrides emit as scoped @media blocks —
@@ -579,6 +606,12 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const bpStyle = (o: BpOverride | undefined): string[] => {
         const t: string[] = [];
         if (!o) return t;
+        // Wix per-breakpoint LAYOUT, in the manual's own vocabulary. `display:
+        // none` is the Hide action; `order` is the layout override for the
+        // section's place inside the SAME parent (the slot's grid), never a
+        // DOM move — the manual keeps DOM order structural across breakpoints.
+        if (o.hidden) t.push("display:none");
+        if (o.order !== undefined) t.push(`order:${o.order}`);
         if (o.align) t.push(`text-align:${o.align}`);
         if (o.valign) t.push(`align-self:${o.valign}`);
         if (o.width !== undefined) t.push(`max-width:${o.width}px`, "margin-inline:auto");
@@ -625,7 +658,9 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       };
       const mkBp = (o: BpOverride | undefined, px: number): string => {
         const decls = bpStyle(o);
-        return decls.length ? `@media (max-width:${px}px){#${s.kind}-${n}{${decls.join(";")}}}` : "";
+        // bpScope is the id the root actually carries (injected above); the
+        // old `#kind-n` selector had no matching element and was inert.
+        return decls.length && bpScope ? `@media (max-width:${px}px){#${bpScope}{${decls.join(";")}}}` : "";
       };
       // the breakpoints ARE the device toggles' widths (768 tablet, 390
       // mobile) — the editing context and the emitted query always agree

@@ -244,7 +244,10 @@
         // omitting it here silently dropped a placed span on the next compose.
         if (sec.grid) out.grid = sec.grid;
         // ISSUE-40: the bp overrides ride the rebuild — the §88 law, third
-        // time it has bitten: the writer carries EVERY deliberate model field
+        // time it has bitten: the writer carries EVERY deliberate model field.
+        // The breakpoint layer travels WHOLE: per-bp design overrides, size/pos,
+        // grid, and the per-bp LAYOUT fields (hidden, order). A field-by-field
+        // copy here is exactly how the earlier §88 strikes dropped a field.
         if (sec.bp) out.bp = sec.bp;
         // ISSUE-46: the content bindings ride too — §88, fourth strike
         if (sec.bind) out.bind = sec.bind;

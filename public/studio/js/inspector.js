@@ -444,6 +444,37 @@
     body.append(numRow("Y", "y", posT, -4000, 4000, "px", basePos.y));
     body.append(numRow("Z ORDER", "z", st, 0, 999, "", effStyle("z")));
 
+    // ISSUE-40/Wix per-breakpoint LAYOUT: Hide and visual re-order, available
+    // only while a breakpoint context is active. Both write the bp override —
+    // never the desktop style — because the manual classifies them as
+    // breakpoint-scoped layout changes: "You can hide elements from specific
+    // breakpoints. Go to the relevant breakpoint, right-click the element and
+    // select Hide", and layout overrides apply "as long as it does not move to
+    // a different parent element". The emitted query is max-width, so a hide
+    // set here also covers every smaller breakpoint (the manual's cascade),
+    // while DOM order never changes — only the CSS `order` inside this slot.
+    if (onBp) {
+      subHead("LAYOUT (" + bpName.toUpperCase() + ")");
+      const hideRow = S.el("div", { class: "style-row", "data-style": "bp-hidden", title: "Hide this section at " + bpName + " — and, by the Wix cascade, at every smaller breakpoint. DOM order is untouched." });
+      hideRow.append(S.el("span", { class: "style-label" }, "VISIBILITY"));
+      const hideSeg = S.el("div", { class: "style-seg" });
+      const hiddenNow = st.hidden === true;
+      for (const [lab, hide] of [["VISIBLE", false], ["HIDE", true]]) {
+        const b2 = S.el("button", { type: "button", "aria-pressed": String(hiddenNow === hide) }, lab);
+        b2.addEventListener("click", () => {
+          if (hide) st.hidden = true; else delete st.hidden;
+          S.record("bp: " + (hide ? "hide" : "show") + " at " + bpName + " → " + key);
+          S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+        });
+        hideSeg.append(b2);
+      }
+      hideRow.append(hideSeg);
+      body.append(hideRow);
+      const orderRow = numRow("ORDER", "order", st, -100, 100, "", undefined);
+      orderRow.title = "Visual order inside this slot at " + bpName + " — the DOM order is structural and stays the same at every breakpoint";
+      body.append(orderRow);
+    }
+
     subHead("TEXT");
     // ISSUE-41: the text-token binding — a base-layer concept (the class on
     // the root tag), so it writes sec.style even on a bp context. Binding

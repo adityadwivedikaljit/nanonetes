@@ -348,6 +348,18 @@ function parseSlots(x: unknown): PageModel["slots"] {
         const bpStyle = (o: Record<string, unknown>, path: string): Record<string, unknown> => {
           const out: Record<string, unknown> = {};
           const ALIGN = ["left", "center", "right"];
+          // Wix per-breakpoint LAYOUT: Hide (true-only, like every editor
+          // flag) and the visual order within the same parent (an integer —
+          // CSS `order`; the manual's layout override, not a DOM move).
+          if (o["hidden"] !== undefined) {
+            if (o["hidden"] !== true) throw new TypeError(`${path}.hidden: expected true when present`);
+            out["hidden"] = true;
+          }
+          if (o["order"] !== undefined) {
+            const v = o["order"];
+            if (typeof v !== "number" || !Number.isInteger(v) || v < -100 || v > 100) throw new TypeError(`${path}.order: expected an integer -100 to 100`);
+            out["order"] = v;
+          }
           if (o["align"] !== undefined) {
             const a = stringOf(o["align"], `${path}.align`, { max: 6 });
             if (!ALIGN.includes(a)) throw new TypeError(`${path}.align: expected left|center|right`);

@@ -454,6 +454,104 @@ Deno.test("style vocabulary: a per-bp override emits in its @media block and rou
   assertEquals(composePage(extractPage(html, L), L), html, "the bp vocabulary round-trips byte-exact");
 });
 
+// ---------- ISSUE-40/Wix per-breakpoint LAYOUT: hide + visual order ----------
+// The Wix manual splits breakpoint-scoped layout from structural change:
+//   * "You can hide elements from specific breakpoints. Go to the relevant
+//     breakpoint, right-click the element and select Hide."
+//     (studio-editor-designing-across-breakpoints)
+//   * layout overrides = "position and size, as long as it does not move to a
+//     different parent element" — per breakpoint; DOM order is structural and
+//     "reflected across all breakpoints"
+//     (studio-editor-designing-across-breakpoints,
+//      studio-editor-reorganizing-elements-by-dom-order)
+// The engine therefore emits Hide as display:none and re-order as the CSS
+// `order` property, both inside the scoped max-width @media block.
+const bpLayoutModel: PageModel = {
+  title: "Bp layout", theme: "beauty", layout: "single",
+  slots: {
+    header: [],
+    main: [
+      { kind: "hero", variant: "atelier", bp: { tablet: { hidden: true }, mobile: { order: 2 } }, props: heroProps },
+      { kind: "proof", variant: "rows", bp: { mobile: { order: -1 } }, props: { heading: "The count", stats: [{ value: "8", label: "citizens" }] } },
+    ],
+    footer: [],
+  },
+};
+
+Deno.test("per-bp layout: Hide emits display:none in the scoped @media and targets a real root id", () => {
+  const html = composePage(bpLayoutModel, L);
+  assertMatch(html, /@media \(max-width:768px\)\{#main-hero-1\{display:none\}\}/, "the tablet Hide is scoped CSS");
+  // the scope must name an element that exists — the old `#hero-1` selector
+  // matched only the HTML comment marker and was inert
+  assertMatch(html, /<[a-z]+[^>]*\sid="main-hero-1"[^>]*data-component="hero"/, "the section root carries the scope id");
+});
+
+Deno.test("per-bp layout: Hide on tablet covers mobile by the cascade (a max-width query)", () => {
+  const html = composePage(bpLayoutModel, L);
+  // the tablet block is max-width:768px, so a 390px viewport still matches it;
+  // the mobile block never re-shows the hero. This is the manual's "changes on
+  // larger breakpoints trickle down to smaller breakpoints" as CSS.
+  assertMatch(html, /@media \(max-width:768px\)\{#main-hero-1\{display:none\}\}/);
+  assert(!/@media \(max-width:390px\)\{#main-hero-1\{[^}]*display:(?!none)/.test(html), "mobile never re-shows the hero");
+});
+
+Deno.test("per-bp layout: re-order emits CSS order within the same slot, per breakpoint", () => {
+  const html = composePage(bpLayoutModel, L);
+  assertMatch(html, /@media \(max-width:390px\)\{#main-hero-1\{order:2\}\}/, "the hero moves to order 2 on mobile");
+  assertMatch(html, /@media \(max-width:390px\)\{#main-proof-1\{order:-1\}\}/, "the proof moves to order -1 on mobile");
+});
+
+Deno.test("per-bp layout: DOM order stays structural — the marker order is untouched", () => {
+  const html = composePage(bpLayoutModel, L);
+  const heroAt = html.indexOf("<!--nn-section:hero:");
+  const proofAt = html.indexOf("<!--nn-section:proof:");
+  assert(heroAt > -1 && proofAt > heroAt, "the bytes keep hero before proof at every breakpoint; only CSS order differs");
+});
+
+Deno.test("per-bp layout: the hide/order vocabulary round-trips byte-exact", () => {
+  const html = composePage(bpLayoutModel, L);
+  const back = extractPage(html, L);
+  assertEquals(composePage(back, L), html, "compose(extract(html)) is byte-identical");
+  assertEquals(back.slots.main?.[0]?.bp?.tablet, { hidden: true });
+  assertEquals(back.slots.main?.[0]?.bp?.mobile, { order: 2 });
+  assertEquals(back.slots.main?.[1]?.bp?.mobile, { order: -1 });
+});
+
+Deno.test("per-bp layout validation: the door carries hidden and order", () => {
+  const parsed = pageModelFromRaw({
+    title: "Validated", layout: "single",
+    slots: { main: [{ kind: "hero", props: {}, bp: { mobile: { hidden: true, order: -1 } } }] },
+  });
+  assertEquals(parsed.slots.main?.[0]?.bp?.mobile, { hidden: true, order: -1 });
+});
+
+Deno.test("per-bp layout validation: hidden:false and a non-integer order are refused by name", () => {
+  let hiddenErr = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, bp: { mobile: { hidden: false } } }] } });
+  } catch (e) { hiddenErr = (e as Error).message; }
+  assertMatch(hiddenErr, /bp\.mobile\.hidden/);
+  let fracErr = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, bp: { mobile: { order: 1.5 } } }] } });
+  } catch (e) { fracErr = (e as Error).message; }
+  assertMatch(fracErr, /bp\.mobile\.order/);
+  let rangeErr = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, bp: { tablet: { order: 500 } } }] } });
+  } catch (e) { rangeErr = (e as Error).message; }
+  assertMatch(rangeErr, /bp\.tablet\.order/);
+});
+
+Deno.test("per-bp layout §§88: runCompose carries the breakpoint layer whole; the inspector exposes both rows", () => {
+  const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
+  assertMatch(writer, /out\.bp = sec\.bp/, "the writer assigns the whole bp object — nested hidden/order included");
+  assertMatch(writer, /hidden, order/, "the writer names the per-bp layout fields");
+  const insp = Deno.readTextFileSync(new URL("../public/studio/js/inspector.js", new URL(".", import.meta.url)));
+  assertMatch(insp, /st\.hidden = true/, "the inspector writes the per-bp Hide");
+  assertMatch(insp, /numRow\("ORDER", "order", st/, "the inspector writes the per-bp visual order");
+});
+
 // ---------- ISSUE-44: Wix "Animations and Effects" (entrance/hover/click/scroll) ----------
 const fxModel: PageModel = {
   title: "Interactions", theme: "beauty", layout: "single",
