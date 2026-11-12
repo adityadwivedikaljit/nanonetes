@@ -1325,6 +1325,56 @@ Deno.test("video web address: the door admits a documented source and refuses a 
   assertMatch(error, /YouTube, Vimeo, Facebook or Dailymotion/, "the refusal names the admitted sources");
 });
 
+// ---------- the map element's live embed (Wix's map is Google Maps) ----------
+Deno.test("map live embed: the door admits Google's own embed and refuses anything else by name", () => {
+  const pb = "!1m18!1m12!1m3!1d3502.0!2d77.02663!3d28.4595";
+  const ok = pageModelFromRaw({
+    title: "Visit",
+    theme: "beauty",
+    layout: "single",
+    slots: {
+      main: [{ kind: "map", variant: "map", props: { embed: `https://www.google.com/maps/embed?pb=${pb}` } }],
+    },
+  });
+  assertEquals(ok.slots.main?.[0]?.props["embed"], `https://www.google.com/maps/embed?pb=${pb}`, "the embed survives the door");
+  for (const bad of [
+    "https://evil.example/maps/embed?pb=x",
+    "https://www.google.com/maps?q=Gurgaon&output=embed",
+  ]) {
+    let error = "";
+    try {
+      pageModelFromRaw({
+        title: "Visit",
+        theme: "beauty",
+        layout: "single",
+        slots: { main: [{ kind: "map", variant: "map", props: { embed: bad } }] },
+      });
+    } catch (e) { error = (e as Error).message; }
+    assertMatch(error, /slots\.main\[0\]\.props\.embed/, "the refusal names the field");
+    assertMatch(error, /Share → Embed a map/, "the refusal names the admitted form");
+  }
+});
+
+Deno.test("map live embed §§88: the written section carries the field through compose → extract → compose", () => {
+  const pb = "!1m18!1m12!1m3!1d3502.0!2d77.02663!3d28.4595";
+  const start = pageModelFromRaw({
+    title: "Visit",
+    theme: "beauty",
+    layout: "single",
+    slots: {
+      main: [
+        { kind: "map", variant: "map", props: { embed: `https://www.google.com/maps/embed?pb=${pb}`, showStreetView: "on" } },
+      ],
+    },
+  });
+  const html = composePage(start, L);
+  assertMatch(html, /<iframe class="mp-frame" src="https:\/\/www\.google\.com\/maps\/embed\?pb=/, "the live map writes its frame");
+  const back = extractPage(html, L);
+  const mapSection = back.slots.main?.find((s) => s.kind === "map");
+  assertEquals(mapSection?.props["embed"], `https://www.google.com/maps/embed?pb=${pb}`, "extract reads the embed back");
+  assertEquals(composePage(back, L), html, "the live map survives the byte law");
+});
+
 Deno.test("video web address §§88: the written section carries the field through compose → extract → compose", () => {
   const start = pageModelFromRaw({
     title: "A film",

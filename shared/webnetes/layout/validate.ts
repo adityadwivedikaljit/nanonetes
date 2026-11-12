@@ -28,6 +28,7 @@ import {
 } from "./page-model.ts";
 import { WORLDS } from "../worlds.ts";
 import { parseVideoAddress } from "../video-embed.ts";
+import { parseMapEmbed } from "../map-embed.ts";
 import {
   additionalMaxOK,
   BUILTIN_BREAKPOINTS,
@@ -204,6 +205,28 @@ function videoPropsV(props: Record<string, unknown>, path: string): void {
   }
 }
 
+// ---- the map element's live embed (Wix's map is Google Maps) ----------------
+// The manual's map is Google's, drawn by Wix with Wix's own key; this platform
+// will not fetch a third party unless the author asks for it. "Live Google
+// map" IS that ask: Google Maps' own Share → Embed a map address. The door
+// names the field and refuses anything the parser cannot embed rather than
+// composing a dead (or foreign) iframe.
+//   https://support.wix.com/en/article/wix-editor-adding-and-setting-up-google-maps
+const MAP_EMBED_MAX = 4000;
+function mapPropsV(props: Record<string, unknown>, path: string): void {
+  const raw = props["embed"];
+  if (raw === undefined) return;
+  if (typeof raw !== "string") throw new TypeError(`${path}.embed: expected the Google Maps embed address as a string`);
+  if (raw.length > MAP_EMBED_MAX) {
+    throw new TypeError(`${path}.embed: over ${MAP_EMBED_MAX} characters`);
+  }
+  if (raw.trim() !== "" && !parseMapEmbed(raw)) {
+    throw new TypeError(
+      `${path}.embed: expected a Google Maps "Share → Embed a map" address (https://www.google.com/maps/embed?pb=…)`,
+    );
+  }
+}
+
 function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots"] {
   const slots = reqObj(x, "slots");
   // a foreign slot id cannot live in a PageModel (the engine holds exactly
@@ -229,6 +252,9 @@ function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots
       // the video element's web-address field: a new model field is validated
       // at the door (and carried by the writer — §88)
       if (kind === "video") videoPropsV(props, `slots.${id}[${i}].props`);
+      // the map element's live-embed field: validated at the door, carried by
+      // the writer (§88 — it rides the generic props spread)
+      if (kind === "map") mapPropsV(props, `slots.${id}[${i}].props`);
       // instance identity rides the boundary too (marker v2): id is
       // deterministic-but-carried, label is user text — dropping either
       // silently would break the Loom's round-trip (wave-integration stitch)

@@ -196,3 +196,33 @@ Deno.test("runAllLaws is registry-driven: checks accumulate from the dispatch ta
   );
   assertEquals(r.checks, declared, "runAllLaws check count diverged from the table's declarations");
 });
+
+Deno.test("offline law: the Map element's author-pasted Google Maps embed is allowed", () => {
+  // Wix's map is Google Maps; this platform holds no Wix key, so the live map
+  // is the author's explicit ask: the embed address Google Maps prints on
+  // "Share → Embed a map" (support.google.com/maps/answer/144361).
+  for (const src of [
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0!2d77.02663!3d28.4595",
+    "https://maps.google.com/maps/embed?pb=!1m18",
+  ]) {
+    assertEquals(
+      validateOffline(`<section data-component="map"><iframe src="${src}"></iframe></section>`),
+      [],
+      `Google's own embed ${src} is the one external subresource the author asked for`,
+    );
+  }
+  // Google's navigation URLs are anchors, not embeddable maps — in an iframe
+  // they remain external fetches, as does the undocumented output=embed form
+  for (const bad of [
+    "https://www.google.com/maps/search/?api=1&query=Gurgaon",
+    "https://www.google.com/maps?q=Gurgaon&output=embed",
+    "https://www.google.com/maps/embed/other?pb=x",
+    "https://maps.google.com/embed?pb=x",
+    "https://evil.example/maps/embed?pb=x",
+  ]) {
+    assert(
+      validateOffline(`<iframe src="${bad}"></iframe>`).length > 0,
+      `refused as a fetch: ${bad}`,
+    );
+  }
+});

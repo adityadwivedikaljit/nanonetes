@@ -837,20 +837,82 @@ Deno.test("catalog[map]: the documented Settings controls are real controls, not
   assertMatch(html, /Math\.pow\(1\.18,z-12\)/, "the zoom buttons change the stage scale");
   assertMatch(html, /classList\.toggle\("mp-view-satellite"/, "the views control swaps the surface");
   assertMatch(html, /map_action=pano/, "Street View deep-links a panorama when coordinates are given");
+  assertMatch(html, /class="mp-coord">28\.45950° N, 77\.02663° E/, "the locator reads the real coordinate");
+  assertMatch(html, /class="mp-scale"/, "the locator carries a computed scale bar");
+  assert(!/Market Road|Second Avenue/.test(html), "no invented street names anywhere in the render");
   assertEquals(c.render(c.extract(html), "map"), html, "the byte law survives the script");
 });
 
-Deno.test("catalog[map]: Multiple locations put every pin on the canvas, not only in the list", () => {
+Deno.test("catalog[map]: a pasted Google Maps embed renders the real map; no other iframe does", () => {
   const c = citizen("map")!;
-  const html = c.render({
+  const pb = "!1m18!1m12!1m3!1d3502.0!2d77.02663!3d28.4595";
+  const html = c.render({ ...c.defaults(), embed: `https://www.google.com/maps/embed?pb=${pb}` }, "map");
+  assertMatch(html, /<iframe class="mp-frame" src="https:\/\/www\.google\.com\/maps\/embed\?pb=/, "Google's real map is the frame");
+  assertMatch(html, /loading="lazy"/, "the frame loads lazily");
+  assertMatch(html, /class="mp mp-live/, "the live-map form is marked");
+  assert(!html.includes('class="mp-stage"'), "the live map replaces the locator, it does not layer on it");
+  assert(!html.includes("mp-zin"), "Google supplies the live map's controls; the citizen draws no duplicates");
+  assertEquals(c.render(c.extract(html), "map"), html, "the live map round-trips byte-exact");
+
+  // Google prints a whole <iframe …> snippet on "Share → Embed a map"; the
+  // author may paste either it or the bare address, and both normalise to the
+  // one canonical HTTPS URL.
+  const snippet = `<iframe src="https://maps.google.com/maps/embed?pb=${pb}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  assertMatch(
+    c.render({ ...c.defaults(), embed: snippet }, "map"),
+    /src="https:\/\/www\.google\.com\/maps\/embed\?pb=/,
+    "a pasted snippet is read and normalised",
+  );
+
+  // anything that is not Google's documented embed is refused at render
+  for (const bad of [
+    "https://www.google.com/maps?q=Gurgaon&output=embed",
+    "https://evil.example/maps/embed?pb=x",
+    "https://www.google.com/maps/embed?pb=",
+    "https://www.google.com/maps/search/?api=1&query=Gurgaon",
+  ]) {
+    assert(!c.render({ ...c.defaults(), embed: bad }, "map").includes("mp-frame"), `refused: ${bad}`);
+  }
+});
+
+Deno.test("catalog[map]: a prose address draws a plain locator plate, never a fake street map", () => {
+  const c = citizen("map")!;
+  const html = c.render(c.defaults(), "map");
+  assertMatch(html, /<svg class="mp-surface mp-plate"/, "the prose form is the plain plate");
+  assert(!html.includes('class="mp-coord"'), "a prose address has no coordinate to read");
+  assert(!html.includes('class="mp-scale"'), "a prose address has no scale to compute");
+  assert(!/mp-block|mp-water|mp-road/.test(html), "no drawn streets, rivers or blocks");
+  assertMatch(html, /left:50\.00%;top:50\.00%/, "the pin is the address: the map's centre");
+});
+
+Deno.test("catalog[map]: Multiple locations place every real coordinate where it is, and invent no pin for prose", () => {
+  const c = citizen("map")!;
+  const geo = c.render({
+    ...c.defaults(),
+    address: "28.45950, 77.02663",
+    manage: "multiple",
+    moreLocations: "The branch | 28.46950, 77.03663 | Use the back door | https://example.com/branch | Visit",
+  }, "map");
+  const pins = [...geo.matchAll(/class="mp-pinbtn" style="left:([\d.]+)%;top:([\d.]+)%" data-loc="(\d+)"/g)];
+  assertEquals(pins.map((p) => p[3]), ["0", "1"], "one canvas pin per real coordinate");
+  assertMatch(geo, /aria-label="The branch — 28\.46950, 77\.03663"/, "the extra pin names its location");
+  assertMatch(geo, /left:50\.00%;top:50\.00%/, "the first pin is the address the map opens on");
+  // the second coordinate is north-east of the first: right of, and above, centre
+  assert(Number(pins[1]![1]) > 50, `the eastern pin sits right of centre (got ${pins[1]![1]}%)`);
+  assert(Number(pins[1]![2]) < 50, `the northern pin sits above centre (got ${pins[1]![2]}%)`);
+
+  const prose = c.render({
     ...c.defaults(),
     manage: "multiple",
-    moreLocations: "The branch | 4 Other Road | Use the back door | https://example.com/branch | Visit",
+    moreLocations: "The branch | 4 Other Road | Use the back door",
   }, "map");
-  const pins = [...html.matchAll(/class="mp-pinbtn"[^>]*data-loc="(\d+)"/g)].map((m) => m[1]);
-  assertEquals(pins, ["0", "1"], "one canvas pin per location");
-  assertMatch(html, /aria-label="The branch — 4 Other Road"/, "the extra pin names its location");
-  assertMatch(html, /left:50\.00%;top:50\.00%/, "the first pin opens at the centre");
+  assertEquals(
+    [...prose.matchAll(/class="mp-pinbtn"/g)].length,
+    1,
+    "only the address itself is pinned; a prose extra is not placed anywhere invented",
+  );
+  assert(!prose.includes('data-loc="1"'), "the prose extra gets no canvas pin");
+  assertMatch(prose, /mp-loc-title">The branch/, "it still appears in the location list");
 });
 
 Deno.test("catalog[map]: zoom→satellite→Street View are each off when the Inspector says off", () => {

@@ -15,6 +15,8 @@
  * guess. Laws reject; taste colors; everything not forbidden is allowed.
  */
 
+import { isMapEmbedUrl } from "./map-embed.ts";
+
 export type LawId =
   | "header"
   | "document-king"
@@ -140,6 +142,16 @@ export function validateOffline(html: string): LawViolation[] {
     const inAnchor = tagStart !== -1 && tagEnd !== -1 && html.slice(tagStart, tagEnd).startsWith("<a ");
     if (inAnchor) continue; // navigation — the airplane keeps the meaning
     if (ALLOWED_EXTERNAL.some((a) => url.startsWith(a))) continue;
+    // The Map element's live form. Wix's map IS Google Maps and Wix renders it
+    // with Wix's own Google key; this platform holds no key and the offline law
+    // admits no third-party fetch by default. So the live map is the author's
+    // explicit choice: the embed address Google Maps prints on
+    // "Share → Embed a map" (support.google.com/maps/answer/144361). Only
+    // Google's own /maps/embed?pb=… form passes — any other host or path still
+    // violates.
+    const open = html.lastIndexOf("<", m.index ?? 0);
+    const tagName = open === -1 ? "" : (/^<([a-z0-9]+)/i.exec(html.slice(open))?.[1] ?? "").toLowerCase();
+    if (tagName === "iframe" && isMapEmbedUrl(url)) continue;
     out.push(vi("offline", `external subresource: ${url.slice(0, 80)}`));
   }
   return out;
