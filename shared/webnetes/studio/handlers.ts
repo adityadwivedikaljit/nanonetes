@@ -9,8 +9,16 @@
 import { CATALOG, citizen } from "../catalog/registry.ts";
 import { SLUG_RE } from "./slug.ts";
 import type { DescribesCitizen, PropSpec } from "../catalog/types.ts";
-import { composePage, extractPage, type PageModel, type SlotId } from "../layout/page-model.ts";
-import { pageModelFromRaw } from "../layout/validate.ts";
+import {
+  composePage,
+  extractPage,
+  pageNameOfSlug,
+  type PageModel,
+  type SiteCustomContext,
+  type SiteCustomCode,
+  type SlotId,
+} from "../layout/page-model.ts";
+import { pageModelFromRaw, siteCustomFromRaw } from "../layout/validate.ts";
 import { runAllLaws, type LawViolation } from "../laws.ts";
 import {
   addPage,
@@ -59,17 +67,33 @@ export interface ComposeResult {
   error?: string;
 }
 
-export function composeHandler(model: unknown): ComposeResult {
+/** The site-wide custom-code context a compose call may carry. `pageName` is
+ *  "home" or a registry page name; `custom` is the site's snippet registry. */
+export function siteCustomContextFromRaw(raw: unknown): SiteCustomContext {
+  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new TypeError("site: expected the site custom-code context");
+  }
+  const o = raw as Record<string, unknown>;
+  const pageName = typeof o["pageName"] === "string" ? o["pageName"] : "";
+  if (pageName !== "home" && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(pageName)) {
+    throw new TypeError('site.pageName: expected a page name or "home"');
+  }
+  return { pageName, custom: siteCustomFromRaw(o["custom"] ?? []) };
+}
+
+export function composeHandler(model: unknown, siteInput?: unknown): ComposeResult {
   // the boundary first: raw JSON in (the wire carries unknown), a named
   // TypeError out on the first lie — reported, not composed
   let page: PageModel;
+  let site: SiteCustomContext | undefined;
   try {
     page = pageModelFromRaw(model);
+    if (siteInput !== undefined) site = siteCustomContextFromRaw(siteInput);
   } catch (e) {
     if (e instanceof TypeError) return { ok: false, error: e.message };
     throw e;
   }
-  const html = composePage(page, citizen);
+  const html = composePage(page, citizen, site);
   const report = runAllLaws(html);
   return { ok: report.ok, html, violations: report.violations, checks: report.checks };
 }
@@ -249,7 +273,13 @@ export type SaveResult =
   | { ok: true; slug: string; lawReport: SaveLawReport }
   | { ok: false; error: string };
 
-export function saveSite(slug: string, model: unknown, deps: SaveDeps): SaveResult {
+export function saveSite(
+  slug: string,
+  model: unknown,
+  deps: SaveDeps,
+  /** the site's custom-code registry; the page's share is applied at compose */
+  siteCustom: readonly SiteCustomCode[] = [],
+): SaveResult {
   if (!SLUG_RE.test(slug)) return { ok: false, error: `illegal slug "${slug}"` };
   // the boundary first: the wire carries unknown — a named TypeError out on the
   // first lie, so the studio points the author at the field, not at a stack
@@ -261,8 +291,14 @@ export function saveSite(slug: string, model: unknown, deps: SaveDeps): SaveResu
     throw e;
   }
   // the server composes — the saved bytes are the engine's output, never the
-  // browser's preview copy (the nn-sel wiring script never crosses the wire)
-  const html = composePage(page, citizen);
+  // browser's preview copy (the nn-sel wiring script never crosses the wire).
+  // Site-wide custom code is merged here, by page, and NEVER stored on the
+  // page model: the registry stays the one source of truth (Wix's "All pages /
+  // Choose specific pages" is site state, not page state).
+  const site = siteCustom.length
+    ? { pageName: pageNameOfSlug(slug), custom: siteCustom }
+    : undefined;
+  const html = composePage(page, citizen, site);
   // the studio saves only what the studio composes — foreign pages are read-only
   // (the guard now checks the SERVER-COMPOSED output)
   if (!html.includes("<!--nn-slot:")) return { ok: false, error: "refusing to save: not a studio-composed page (no slot markers)" };
@@ -349,6 +385,62 @@ export function removeSitePage(
   return { ok: true, site, pages: next, slug: site + "~" + name };
 }
 
+// ---------- the site custom-code registry (Wix: Settings > Custom Code) ------
+//
+// Site state, exactly like the page registry: the Wix dashboard's custom-code
+// list belongs to the site, not to whichever page happens to be open. Stored
+// beside the page list (aside/<site>/custom.json; KV "custom:<site>"). The
+// Add dialog's "Add Code to Pages" field lives here — "All pages" (including
+// future pages) or "Choose specific pages" — and a page model never carries
+// these snippets (extract strips their markers).
+//   https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
+export interface SiteCustomRegistry {
+  site: string;
+  custom: SiteCustomCode[];
+  savedAt: number;
+}
+
+export const siteCustomPath = (site: string): string => `aside/${site}/custom.json`;
+
+export const serializeSiteCustom = (site: string, custom: readonly SiteCustomCode[], savedAt = Date.now()): string =>
+  JSON.stringify({ site, custom: [...custom], savedAt } satisfies SiteCustomRegistry);
+
+/** A read never throws: a corrupt or absent record is an empty list (the
+ *  author can re-add the snippet; nothing is invented). */
+export function parseSiteCustomRegistry(raw: unknown): SiteCustomCode[] {
+  let value: unknown = raw;
+  if (typeof raw === "string") {
+    if (raw.trim() === "") return [];
+    try { value = JSON.parse(raw); } catch { return []; }
+  }
+  try { return siteCustomFromRaw(value); } catch { return []; }
+}
+
+export function readSiteCustom(site: string, readRaw: (path: string) => string): SiteCustomCode[] {
+  if (!isSite(site)) return [];
+  return parseSiteCustomRegistry(readRaw(siteCustomPath(site)));
+}
+
+export type SaveSiteCustomResult =
+  | { ok: true; site: string; custom: SiteCustomCode[] }
+  | { ok: false; error: string };
+
+/** Validate and write the site's full custom-code list. The boundary is the
+ *  page-model door's own style: a named TypeError becomes a named refusal. */
+export function saveSiteCustom(site: string, raw: unknown, deps: SaveDeps): SaveSiteCustomResult {
+  if (!isSite(site)) return { ok: false, error: `illegal site slug "${site}"` };
+  let custom: SiteCustomCode[];
+  try {
+    custom = siteCustomFromRaw(raw);
+  } catch (e) {
+    if (e instanceof TypeError) return { ok: false, error: e.message };
+    throw e;
+  }
+  deps.write(siteCustomPath(site), serializeSiteCustom(site, custom));
+  deps.commit(`studio: ${site} custom code updated (${custom.length} snippet${custom.length === 1 ? "" : "s"})`);
+  return { ok: true, site, custom };
+}
+
 export interface PublishSiteResult {
   ok: boolean;
   site: string;
@@ -374,6 +466,8 @@ export function publishSite(
   pages: readonly string[],
   htmlBySlug: (slug: string) => string,
   deps: SaveDeps,
+  /** the site's custom-code registry — every page gets its applicable share */
+  siteCustom: readonly SiteCustomCode[] = [],
 ): PublishSiteResult {
   const plan = planSitePublish(site, currentSlug, currentModel, pages, htmlBySlug);
   if (!plan.ok || !plan.entries) {
@@ -391,7 +485,7 @@ export function publishSite(
   let checks = 0;
   let violationsCount = 0;
   for (const entry of plan.entries) {
-    const r = saveSite(entry.slug, entry.model, deps);
+    const r = saveSite(entry.slug, entry.model, deps, siteCustom);
     if (r.ok) {
       published.push(entry.slug);
       checks += r.lawReport.checks;

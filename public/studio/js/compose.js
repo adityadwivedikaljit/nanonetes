@@ -193,7 +193,9 @@
   // compose costs ~0ms instead of the full compose round-trip); any mutation
   // (every edit path funnels through scheduleCompose AFTER changing state)
   // yields a different signature and composes for real.
-  S.__composeSignature = () => JSON.stringify([state.model, state.working]);
+  // The site custom-code registry rides the signature too: adding an All pages
+  // snippet changes the preview bytes without touching the page model.
+  S.__composeSignature = () => JSON.stringify([state.model, state.working, state.siteCustom]);
   let lastSig = null;
 
   S.runCompose = async () => {
@@ -222,6 +224,9 @@
           id: sec.id,
           kind: sec.kind,
           variant,
+          // §88: the props spread carries EVERY deliberate prop-driven field —
+          // including the Video element's `url` ("What's the video's web
+          // address?") — through defaults ← model ← draft on each rebuild.
           props: { ...defaults, ...(sec.props ?? {}), ...draft },
         };
         if (sec.label) out.label = sec.label; // preserved for the layers wave
@@ -287,7 +292,14 @@
       breakpoints: state.model.breakpoints,
       slots: state.model.slots,
     };
-    const r = await S.api.compose(payload);
+    // The site-wide custom code (Wix's "Add Code to Pages" list) is not page
+    // state, so it rides the compose CALL rather than the payload: compose
+    // merges the snippets that apply to this page and emits them with their
+    // own markers. A page with no site code composes byte-identically.
+    const curSlug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+    const pageName = curSlug.includes("~") ? curSlug.split("~").slice(1).join("~") : "home";
+    const siteCtx = (state.siteCustom ?? []).length ? { pageName, custom: state.siteCustom } : undefined;
+    const r = await S.api.compose(payload, siteCtx);
     if (r.html) {
       // the preview copy carries the selection wiring — never the saved bytes
       // ISSUE-8: the locked map rides the preview copy ONLY (never the saved

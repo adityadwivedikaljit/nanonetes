@@ -16,6 +16,11 @@ window.Studio = window.Studio || {};
     focusTarget: null,
     working: {},
     model: { title: "Untitled", theme: "beauty", layout: "single", slots: { main: [] } },
+    // SITE-LEVEL custom code (Wix: Settings > Custom Code) — the "All pages /
+    // Choose specific pages" list. Site state, never a page-model field; the
+    // composer merges the page's share at compose time. Loaded beside the page
+    // registry (save.js loadSiteCustom) and published with the site.
+    siteCustom: [],
     wizard: { theme: "beauty", domain: null, features: [], fork: null, done: false },
     // PKG-027: the in-session command journal — one entry per committed
     // mutation (snapshot-on-compose; the engine below, the compose-time
@@ -29,8 +34,10 @@ window.Studio = window.Studio || {};
     templates: () => fetch("/api/templates").then((r) => r.json()),
     // the composer is in the browser (js/engine.js = the server's own
     // composeHandler bundled): one composer, two runtimes — the edge has no
-    // server to POST to, and the local server keeps the route for the CLI
-    compose: (model) => Promise.resolve(window.StudioEngine.composeHandler(model)),
+    // server to POST to, and the local server keeps the route for the CLI.
+    // The second argument is the site custom-code context (pageName + the
+    // site registry) so the preview shows the same bytes a publish writes.
+    compose: (model, site) => Promise.resolve(window.StudioEngine.composeHandler(model, site)),
   };
 
   S.el = (tag, attrs = {}, text = "") => {

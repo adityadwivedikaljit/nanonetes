@@ -10,8 +10,24 @@
 // file as a TypeError with a named path, the shape the HTTP layer maps to 400.
 import { arrayOf, boolOf, optString, reqObj, reqString, stringOf, ParseError } from "../../parse.ts";
 import { isJsonValue } from "../../json.ts";
-import { SLOT_IDS, type ContentCollection, type PageLayout, type PageModel } from "./page-model.ts";
+import {
+  CUSTOM_CATEGORIES,
+  CUSTOM_LOADS,
+  CUSTOM_PLACEMENTS,
+  CUSTOM_SCOPES,
+  SLOT_IDS,
+  SITE_CUSTOM_HOME,
+  type ContentCollection,
+  type CustomCategory,
+  type CustomLoad,
+  type CustomPlacement,
+  type CustomScope,
+  type PageLayout,
+  type PageModel,
+  type SiteCustomCode,
+} from "./page-model.ts";
 import { WORLDS } from "../worlds.ts";
+import { parseVideoAddress } from "../video-embed.ts";
 import {
   additionalMaxOK,
   BUILTIN_BREAKPOINTS,
@@ -60,8 +76,8 @@ const colorV = (v: unknown, path: string): string => {
   if (!COLOR_RE.test(cs)) throw new TypeError(`${path}: expected a color, a var, or a gradient`);
   return cs;
 };
-const enumV = (v: unknown, path: string, opts: readonly string[]): string => {
-  const s = stringOf(v, path, { max: 12 });
+const enumV = (v: unknown, path: string, opts: readonly string[], max = 12): string => {
+  const s = stringOf(v, path, { max });
   if (!opts.includes(s)) throw new TypeError(`${path}: expected ${opts.join("|")}`);
   return s;
 };
@@ -166,6 +182,28 @@ const shadowV = (v: unknown, path: string): Record<string, unknown> => {
   return out;
 };
 
+// ---- the video element's web address (Wix: "What's the video's web address?") --
+// The manual's Single Video Player embeds from a social network: "(e.g.,
+// YouTube, Vimeo, Facebook, etc.)". The address is deliberate model state, so
+// the door names the field and refuses anything the player cannot embed rather
+// than composing a dead iframe. The SAME parser feeds citizenship's render and
+// the offline law's allowance (shared/webnetes/video-embed.ts).
+//   https://support.wix.com/en/article/studio-editor-adding-and-customizing-videos
+const VIDEO_ADDRESS_MAX = 2000;
+function videoPropsV(props: Record<string, unknown>, path: string): void {
+  const raw = props["url"];
+  if (raw === undefined) return;
+  if (typeof raw !== "string") throw new TypeError(`${path}.url: expected a video web address string`);
+  if (raw.length > VIDEO_ADDRESS_MAX) {
+    throw new TypeError(`${path}.url: over ${VIDEO_ADDRESS_MAX} characters`);
+  }
+  if (raw.trim() !== "" && !parseVideoAddress(raw)) {
+    throw new TypeError(
+      `${path}.url: expected a YouTube, Vimeo, Facebook or Dailymotion video address`,
+    );
+  }
+}
+
 function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots"] {
   const slots = reqObj(x, "slots");
   // a foreign slot id cannot live in a PageModel (the engine holds exactly
@@ -188,6 +226,9 @@ function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots
         ? undefined
         : stringOf(sec["variant"], `slots.${id}[${i}].variant`, { max: 40 });
       const props = reqObj(sec["props"], `slots.${id}[${i}].props`);
+      // the video element's web-address field: a new model field is validated
+      // at the door (and carried by the writer — §88)
+      if (kind === "video") videoPropsV(props, `slots.${id}[${i}].props`);
       // instance identity rides the boundary too (marker v2): id is
       // deterministic-but-carried, label is user text — dropping either
       // silently would break the Loom's round-trip (wave-integration stitch)
@@ -637,9 +678,9 @@ function parseSeo(x: unknown): Record<string, unknown> {
 // break the byte law, so that one sequence is refused by name.
 // https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
 // https://support.wix.com/en/article/categorizing-your-custom-code
-const CUSTOM_PLACEMENTS = ["head", "body-start", "body-end"] as const;
-const CUSTOM_CATEGORIES = ["essential", "marketing", "analytic", "functional"] as const;
+// The vocabularies are single-sourced in page-model (compose reads them too).
 const CUSTOM_CLOSE = "<!--/nn-custom-->";
+const SITE_CUSTOM_CLOSE = "<!--/nn-site-custom-->";
 
 function parseCustom(x: unknown): PageModel["custom"] {
   const out: NonNullable<PageModel["custom"]> = [];
@@ -685,6 +726,86 @@ function parseCustom(x: unknown): PageModel["custom"] {
     });
   });
   return out.length ? out : undefined;
+}
+
+/**
+ * SITE-LEVEL custom code — the Wix dashboard's Settings > Custom Code list.
+ * The Add dialog's third field is the one a page model cannot hold:
+ *
+ *   "Add Code to Pages": "All pages" (the manual: "including any new pages that
+ *   you create in the future") or "Choose specific pages". All pages then asks
+ *   whether to "load the code only once per visit, or on each page your visitor
+ *   opens."
+ *
+ * The manual publishes no default for either choice, so both are REQUIRED: a
+ * snippet without a scope, or an all-pages snippet without a load choice, is
+ * refused by name. "specific-pages" without at least one page is refused too —
+ * a picker that selects nothing adds code to nothing. The page names are the
+ * registry's vocabulary, with "home" for the site's home page (Wix's picker
+ * lists Home). These records live beside the page registry (aside/<site>/
+ * custom.json, KV "custom:<site>"), never on a page model.
+ */
+export function siteCustomFromRaw(x: unknown): SiteCustomCode[] {
+  // the toolbox speaks ParseError; this contract (and the 400 mapping) speaks
+  // TypeError, with the named field path intact — the page door's own style
+  try {
+    return parseSiteCustom(x);
+  } catch (e) {
+    if (e instanceof ParseError) throw new TypeError(e.message);
+    throw e;
+  }
+}
+
+function parseSiteCustom(x: unknown): SiteCustomCode[] {
+  // tolerate the registry record shape as well as the bare array
+  const value = x !== null && typeof x === "object" && !Array.isArray(x) && "custom" in x
+    ? (x as Record<string, unknown>)["custom"]
+    : x;
+  const arr = arrayOf(value, "custom");
+  if (arr.length > 50) throw new TypeError(`custom: at most 50 site snippets — got ${arr.length}`);
+  const out: SiteCustomCode[] = [];
+  arr.forEach((rawItem, i) => {
+    const o = reqObj(rawItem, `custom[${i}]`);
+    const name = stringOf(o["name"], `custom[${i}].name`, { max: 100 }).trim();
+    if (!name) throw new TypeError(`custom[${i}].name: expected a name for your code`);
+    const code = stringOf(o["code"], `custom[${i}].code`, { max: 65536 });
+    if (!code.trim()) throw new TypeError(`custom[${i}].code: expected the code snippet`);
+    if (code.includes(CUSTOM_CLOSE) || code.includes(SITE_CUSTOM_CLOSE)) {
+      throw new TypeError(`custom[${i}].code: contains a custom-code closing marker, which would end the snippet early`);
+    }
+    const placement = enumV(o["placement"], `custom[${i}].placement`, CUSTOM_PLACEMENTS) as CustomPlacement;
+    const category = (o["category"] === undefined
+      ? "essential"
+      : enumV(o["category"], `custom[${i}].category`, CUSTOM_CATEGORIES)) as CustomCategory;
+    const scope = enumV(o["scope"], `custom[${i}].scope`, CUSTOM_SCOPES, 20) as CustomScope;
+    if (scope === "all-pages") {
+      if (o["pages"] !== undefined) {
+        throw new TypeError(`custom[${i}].pages: "All pages" includes every page — remove the page list`);
+      }
+      // The manual shows the once-per-visit / each-page-view choice but names
+      // no default; refuse an absent one rather than inventing it.
+      const load = enumV(o["load"], `custom[${i}].load`, CUSTOM_LOADS, 20) as CustomLoad;
+      out.push({ name, code, placement, category, scope, load });
+      return;
+    }
+    if (o["load"] !== undefined) {
+      throw new TypeError(`custom[${i}].load: the load choice applies to "All pages" only`);
+    }
+    const rawPages = arrayOf(o["pages"], `custom[${i}].pages`);
+    if (rawPages.length === 0) throw new TypeError(`custom[${i}].pages: choose at least one page`);
+    if (rawPages.length > 100) throw new TypeError(`custom[${i}].pages: at most 100 pages — got ${rawPages.length}`);
+    const pages: string[] = [];
+    rawPages.forEach((p, k) => {
+      const page = stringOf(p, `custom[${i}].pages[${k}]`, { max: 40 });
+      if (page !== SITE_CUSTOM_HOME && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(page)) {
+        throw new TypeError(`custom[${i}].pages[${k}]: expected a page name (letters, digits, dashes) or "home"`);
+      }
+      if (pages.includes(page)) throw new TypeError(`custom[${i}].pages[${k}]: "${page}" is listed twice`);
+      pages.push(page);
+    });
+    out.push({ name, code, placement, category, scope, pages });
+  });
+  return out;
 }
 
 /**

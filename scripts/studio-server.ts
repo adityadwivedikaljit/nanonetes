@@ -19,9 +19,11 @@ import {
   loadSite,
   loadWorkingCopy,
   publishSite,
+  readSiteCustom,
   readSitePages,
   removeSitePage,
   saveSite,
+  saveSiteCustom,
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
 import type { VersionEntry } from "../shared/webnetes/studio/history.ts";
@@ -247,16 +249,44 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     }
     return json({ ok: false, error: "method not allowed" }, 405);
   }
+  // ---------- site custom code: the Wix Settings > Custom Code list ----------
+  // GET  /api/site-custom/<site> → the site's snippets (All pages / specific)
+  // POST /api/site-custom/<site> → replace the list  { custom: [...] }
+  // Site state, beside the page registry — never a page-model field.
+  //   https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
+  if (url.pathname.startsWith("/api/site-custom/")) {
+    const site = decodeURIComponent(url.pathname.slice("/api/site-custom/".length));
+    if (req.method === "GET") {
+      return json({ ok: true, site, custom: readSiteCustom(site, realReadPath) });
+    }
+    if (req.method === "POST") {
+      const body = await req.json().catch(() => ({})) as { custom?: unknown };
+      const r = saveSiteCustom(site, body?.custom ?? [], realDeps);
+      return json(r, r.ok ? 200 : 400);
+    }
+    return json({ ok: false, error: "method not allowed" }, 405);
+  }
   // ---------- Publish: site-level, Wix's top-right Publish ----------
   // "Click Publish at the top right of the editor to make your changes live."
   // The current page's live model plus every registered page are composed with
-  // the site menu applied and written in one act.
+  // the site menu applied and written in one act. The site's custom-code
+  // registry rides the same act: every page gets its applicable share.
   if (req.method === "POST" && url.pathname.startsWith("/api/publish/")) {
     const site = decodeURIComponent(url.pathname.slice("/api/publish/".length));
-    const body = await req.json().catch(() => ({})) as { slug?: unknown; model?: unknown };
+    const body = await req.json().catch(() => ({})) as { slug?: unknown; model?: unknown; siteCustom?: unknown };
     const slug = typeof body?.slug === "string" ? body.slug : site;
     const pages = readSitePages(site, realReadPath);
-    const r = publishSite(site, slug, body?.model, pages, realRead, realDeps);
+    // The client's live registry rides the publish body (an Apply that has not
+    // finished its own POST must not lose the snippet to a race). When it is
+    // present it is validated and becomes the stored registry first; otherwise
+    // the on-disk registry is the source. Either way publish reads ONE list.
+    let siteCustom = readSiteCustom(site, realReadPath);
+    if (body?.siteCustom !== undefined) {
+      const saved = saveSiteCustom(site, body.siteCustom, realDeps);
+      if (!saved.ok) return json(saved, 400);
+      siteCustom = saved.custom;
+    }
+    const r = publishSite(site, slug, body?.model, pages, realRead, realDeps, siteCustom);
     return json(r, r.ok ? 200 : 400);
   }
   // ---------- slug-change redirects: the 301 Wix leaves behind ----------
@@ -334,9 +364,14 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     return json(historyRestore(slug, hash, realRestoreDeps));
   }
   if (req.method === "POST" && url.pathname === "/api/compose") {
-    // raw JSON in; a model that never validates is a named 400, not a silent compose
-    const model = await req.json();
-    const r = composeHandler(model);
+    // raw JSON in; a model that never validates is a named 400, not a silent
+    // compose. A body of { model, site } carries the site-wide custom-code
+    // context (pageName + snippets); a bare model stays the old contract.
+    const body = await req.json();
+    const hasSite = body !== null && typeof body === "object" && "model" in body && "site" in body;
+    const r = hasSite
+      ? composeHandler((body as Record<string, unknown>)["model"], (body as Record<string, unknown>)["site"])
+      : composeHandler(body);
     return json(r, r.ok === false && r.error !== undefined ? 400 : 200);
   }
   if (req.method === "POST" && url.pathname === "/api/laws") {

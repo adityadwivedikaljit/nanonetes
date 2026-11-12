@@ -1284,20 +1284,25 @@
     // ---- Custom code (Wix: Settings > Custom Code → "+ Add Custom Code") ----
     // The manual's dialog, not a raw textarea: every snippet carries a name
     // ("Enter a name for your code"), the code itself, the placement ("Place
-    // Code in: Head, Body – start, Body – end") and the Code Type category
-    // (Essential / Marketing / Analytic / Functional; Essential by default).
-    // Snippets are invisible to visitors and execute in the composed page:
-    // head snippets in <head>, body-start right after <body>, body-end just
-    // before </body>. This engine composes one page, so this list IS that
-    // page's code — Wix's All pages / specific pages picker has no second page
-    // here. Tracking pixels do not work through custom code (the manual).
+    // Code in: Head, Body – start, Body – end"), the Code Type category
+    // (Essential / Marketing / Analytic / Functional; Essential by default),
+    // and — the site-level half — "Add Code to Pages": either "All pages"
+    // ("This adds the code to all of your site's pages, including any new
+    // pages that you create in the future") or "Choose specific pages".
+    // All pages then asks whether to "load the code only once per visit, or on
+    // each page your visitor opens." The manual names no default for either
+    // choice, so the dialog requires the author to pick one.
+    // Site snippets are SITE state (state.siteCustom, stored and published
+    // with the site); page snippets stay on the page model. A page previews
+    // both — compose merges the site's applicable share at compose time.
+    //   https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
     const adv = S.el("details", { class: "tierbox page-advanced" });
     adv.append(S.el("summary", {}, "Custom code"));
     const advBody = S.el("div", { class: "tier-body" });
-    const customWrap = S.el("div", { class: "custom-code" });
-    const customList = () => (state.model.custom ??= []);
     const PLACEMENTS = [["head", "Head"], ["body-start", "Body \u2013 start"], ["body-end", "Body \u2013 end"]];
     const CATEGORIES = [["essential", "Essential"], ["marketing", "Marketing"], ["analytic", "Analytic"], ["functional", "Functional"]];
+    const SCOPES = [["all-pages", "All pages"], ["specific-pages", "Choose specific pages"]];
+    const LOADS = [["once-per-visit", "Only once per visit"], ["each-page-view", "On each page your visitor opens"]];
     const labelOf = (pairs, v) => (pairs.find(([k]) => k === v) ?? [v, v])[1];
     const field = (label, control) => {
       const fr = S.el("div", { class: "page-row custom-field" });
@@ -1310,14 +1315,171 @@
       sel.value = value;
       return sel;
     };
+    // a select that starts empty: the manual names no default, so the author's
+    // choice is required rather than pre-picked for them.
+    const emptySelectOf = (pairs, placeholder, value) => {
+      const sel = S.el("select", { class: "custom-select" });
+      if (!value) sel.append(S.el("option", { value: "" }, placeholder));
+      for (const [k, label] of pairs) sel.append(S.el("option", { value: k }, label));
+      sel.value = value ?? "";
+      return sel;
+    };
+    // the page picker — Wix's "Click the drop-down menu to select the relevant
+    // pages"; Home is always a page, the registry supplies the rest. A page
+    // this snippet already names but the registry no longer has stays listed
+    // so an edit never silently drops it.
+    const pagePicker = (selected) => {
+      const wrap = S.el("div", { class: "custom-pages" });
+      const known = S.knownPages ? S.knownPages() : ["home"];
+      const names = [...new Set(["home", ...known, ...(selected ?? [])])];
+      for (const page of names) {
+        const lab = S.el("label", { class: "custom-page" });
+        const cb = S.el("input", { type: "checkbox" });
+        cb.value = page;
+        cb.checked = (selected ?? []).includes(page);
+        lab.append(cb, S.el("span", {}, page));
+        wrap.append(lab);
+      }
+      return wrap;
+    };
+    const checkedPages = (wrap) =>
+      [...wrap.querySelectorAll("input[type=checkbox]")].filter((c) => c.checked).map((c) => c.value);
+    const scopeMeta = (s) => s.scope === "all-pages"
+      ? "All pages \u00b7 " + (s.load === "once-per-visit" ? "once per visit" : s.load === "each-page-view" ? "each page view" : "choose a load option")
+      : "Pages: " + ((s.pages ?? []).join(", ") || "none chosen");
+    // the scope controls' visibility follows the selected scope, live
+    const syncScope = (scope, loadRow, pagesRow) => {
+      loadRow.hidden = scope.value !== "all-pages";
+      pagesRow.hidden = scope.value !== "specific-pages";
+    };
 
-    // per-snippet editor — the summary row expands to the manual's fields
+    // ---- All pages & chosen pages (site-level) ----
+    const siteWrap = S.el("div", { class: "custom-code" });
+    siteWrap.append(S.el("div", { class: "insp-sec" }, "All pages & chosen pages"));
+    const siteList = () => (state.siteCustom ??= []);
+    // every site edit is a site write: the registry is the source of truth and
+    // the publish reads it (never the page model)
+    const commitSite = () => { void S.saveSiteCustom?.(); };
+    const siteRow = (snip, idx) => {
+      const row = S.el("div", { class: "custom-row" });
+      const head = S.el("div", { class: "custom-row-head" });
+      head.append(
+        S.el("span", { class: "custom-row-name" }, snip.name || "(unnamed)"),
+        S.el("span", { class: "custom-row-meta" }, scopeMeta(snip) + " \u00b7 " + labelOf(PLACEMENTS, snip.placement)),
+      );
+      const del = S.el("span", { class: "page-del", title: "Remove this snippet" }, "\u00d7");
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        siteList().splice(idx, 1);
+        commitSite();
+        S.record("custom: removed site snippet");
+        S.renderInspector(); S.scheduleCompose();
+      });
+      head.append(del);
+      const form = S.el("div", { class: "custom-form", hidden: true });
+      const name = S.el("input", { type: "text", class: "custom-name", spellcheck: "false", placeholder: "Enter a name for your code" });
+      name.value = snip.name;
+      const code = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>...</script> or <meta ...>" });
+      code.value = snip.code;
+      const placement = selectOf(PLACEMENTS, snip.placement);
+      const category = selectOf(CATEGORIES, snip.category);
+      const scope = selectOf(SCOPES, snip.scope);
+      const load = emptySelectOf(LOADS, "Choose when it loads", snip.load);
+      const pages = pagePicker(snip.pages);
+      const loadRow = field("Load the code", load);
+      const pagesRow = field("Choose specific pages", pages);
+      syncScope(scope, loadRow, pagesRow);
+      scope.addEventListener("change", () => syncScope(scope, loadRow, pagesRow));
+      const apply = S.el("button", { type: "button", class: "custom-apply" }, "Apply");
+      apply.addEventListener("click", () => {
+        const nm = name.value.trim();
+        if (!nm) { S.flash("a snippet needs a name"); return; }
+        if (!code.value.trim()) { S.flash("a snippet needs code"); return; }
+        const chosen = checkedPages(pages);
+        if (scope.value === "all-pages" && !load.value) { S.flash("choose whether the code loads once per visit or on each page"); return; }
+        if (scope.value === "specific-pages" && chosen.length === 0) { S.flash("choose at least one page"); return; }
+        snip.name = nm; snip.code = code.value; snip.placement = placement.value; snip.category = category.value;
+        snip.scope = scope.value;
+        if (scope.value === "all-pages") { delete snip.pages; snip.load = load.value; }
+        else { delete snip.load; snip.pages = chosen; }
+        commitSite();
+        S.record("custom: " + nm + " (" + scope.value + ")");
+        S.scheduleCompose(); S.renderInspector();
+      });
+      form.append(
+        field("Code snippet", code),
+        field("Enter a name for your code", name),
+        field("Place code in", placement),
+        field("Code type", category),
+        field("Add Code to Pages", scope),
+        loadRow,
+        pagesRow,
+        apply,
+      );
+      head.addEventListener("click", () => { form.hidden = !form.hidden; });
+      row.append(head, form);
+      return row;
+    };
+    siteList().forEach((snip, i) => siteWrap.append(siteRow(snip, i)));
+
+    // the Wix add dialog — the full field list, including the page scope
+    const siteAddWrap = S.el("div", { class: "custom-add-wrap", hidden: true });
+    const sName = S.el("input", { type: "text", class: "custom-name", spellcheck: "false", placeholder: "Enter a name for your code" });
+    const sCode = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>...</script> or <meta ...>" });
+    const sPlacement = selectOf(PLACEMENTS, "head");
+    const sCategory = selectOf(CATEGORIES, "essential");
+    const sScope = selectOf(SCOPES, "all-pages");
+    const sLoad = emptySelectOf(LOADS, "Choose when it loads");
+    const sPages = pagePicker([]);
+    const sLoadRow = field("Load the code", sLoad);
+    const sPagesRow = field("Choose specific pages", sPages);
+    syncScope(sScope, sLoadRow, sPagesRow);
+    sScope.addEventListener("change", () => syncScope(sScope, sLoadRow, sPagesRow));
+    const sApply = S.el("button", { type: "button", class: "custom-apply" }, "Apply");
+    const sCancel = S.el("button", { type: "button", class: "custom-cancel" }, "Cancel");
+    sApply.addEventListener("click", () => {
+      const nm = sName.value.trim();
+      if (!nm) { S.flash("a snippet needs a name"); return; }
+      if (!sCode.value.trim()) { S.flash("a snippet needs code"); return; }
+      const chosen = checkedPages(sPages);
+      if (sScope.value === "all-pages" && !sLoad.value) { S.flash("choose whether the code loads once per visit or on each page"); return; }
+      if (sScope.value === "specific-pages" && chosen.length === 0) { S.flash("choose at least one page"); return; }
+      const snip = { name: nm, code: sCode.value, placement: sPlacement.value, category: sCategory.value, scope: sScope.value };
+      if (sScope.value === "all-pages") snip.load = sLoad.value;
+      else snip.pages = chosen;
+      siteList().push(snip);
+      commitSite();
+      S.record("custom: added " + nm + " (" + sScope.value + ")");
+      S.scheduleCompose(); S.renderInspector();
+    });
+    sCancel.addEventListener("click", () => { siteAddWrap.hidden = true; });
+    siteAddWrap.append(
+      field("Code snippet", sCode),
+      field("Enter a name for your code", sName),
+      field("Place code in", sPlacement),
+      field("Code type", sCategory),
+      field("Add Code to Pages", sScope),
+      sLoadRow,
+      sPagesRow,
+      sApply, sCancel,
+    );
+    const siteAdd = S.el("button", { type: "button", class: "custom-add" }, "+ Add Custom Code");
+    siteAdd.addEventListener("click", () => { siteAddWrap.hidden = false; });
+    siteWrap.append(siteAdd, siteAddWrap);
+    siteWrap.append(S.el("div", { class: "code-note" },
+      "\"All pages\" adds the code to every page, including pages you create later. \"Choose specific pages\" adds it only to the pages you tick. \"Only once per visit\" runs the snippet on the first page view of a visit (the browser's session); \"on each page your visitor opens\" runs it on every page. Snippets are invisible to visitors; tracking scripts (Google Analytics, Google Tag Manager, Facebook & TikTok pixels) do not work through custom code — use a marketing integration."));
+    advBody.append(siteWrap);
+
+    // ---- This page's own code (the page model) ----
+    const customWrap = S.el("div", { class: "custom-code" });
+    customWrap.append(S.el("div", { class: "insp-sec" }, "This page only"));
+    const customList = () => (state.model.custom ??= []);
     const snippetRow = (snip, idx) => {
       const row = S.el("div", { class: "custom-row" });
       const head = S.el("div", { class: "custom-row-head" });
       head.append(
         S.el("span", { class: "custom-row-name" }, snip.name || "(unnamed)"),
-        S.el("span", { class: "custom-row-meta" }, labelOf(PLACEMENTS, snip.placement) + " \u00b7 " + labelOf(CATEGORIES, snip.category)),
+        S.el("span", { class: "custom-row-meta" }, "This page \u00b7 " + labelOf(PLACEMENTS, snip.placement) + " \u00b7 " + labelOf(CATEGORIES, snip.category)),
       );
       const del = S.el("span", { class: "page-del", title: "Remove this snippet" }, "\u00d7");
       del.addEventListener("click", (e) => {
@@ -1331,20 +1493,19 @@
       const form = S.el("div", { class: "custom-form", hidden: true });
       const name = S.el("input", { type: "text", class: "custom-name", spellcheck: "false", placeholder: "Enter a name for your code" });
       name.value = snip.name;
-      const code = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>…</script> or <meta …>" });
+      const code = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>...</script> or <meta ...>" });
       code.value = snip.code;
       const placement = selectOf(PLACEMENTS, snip.placement);
       const category = selectOf(CATEGORIES, snip.category);
       const apply = S.el("button", { type: "button", class: "custom-apply" }, "Apply");
-      const applyNow = () => {
+      apply.addEventListener("click", () => {
         const nm = name.value.trim();
         if (!nm) { S.flash("a snippet needs a name"); return; }
         if (!code.value.trim()) { S.flash("a snippet needs code"); return; }
         snip.name = nm; snip.code = code.value; snip.placement = placement.value; snip.category = category.value;
         S.record("custom: " + nm + " (" + placement.value + ")");
         S.scheduleCompose(); S.renderInspector();
-      };
-      apply.addEventListener("click", applyNow);
+      });
       form.append(
         field("Code snippet", code),
         field("Enter a name for your code", name),
@@ -1358,10 +1519,10 @@
     };
     customList().forEach((snip, i) => customWrap.append(snippetRow(snip, i)));
 
-    // the add dialog — hidden until "+ Add Custom Code"; Apply appends one
+    // the page-only add dialog — hidden until "+ Add code to this page only"
     const addWrap = S.el("div", { class: "custom-add-wrap", hidden: true });
     const aName = S.el("input", { type: "text", class: "custom-name", spellcheck: "false", placeholder: "Enter a name for your code" });
-    const aCode = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>…</script> or <meta …>" });
+    const aCode = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>...</script> or <meta ...>" });
     const aPlacement = selectOf(PLACEMENTS, "head");
     const aCategory = selectOf(CATEGORIES, "essential");
     const aApply = S.el("button", { type: "button", class: "custom-apply" }, "Apply");
@@ -1382,11 +1543,11 @@
       field("Code type", aCategory),
       aApply, aCancel,
     );
-    const add = S.el("button", { type: "button", class: "custom-add" }, "+ Add Custom Code");
+    const add = S.el("button", { type: "button", class: "custom-add" }, "+ Add code to this page only");
     add.addEventListener("click", () => { addWrap.hidden = false; });
     customWrap.append(add, addWrap);
     customWrap.append(S.el("div", { class: "code-note" },
-      "Snippets are invisible to visitors and execute in the composed page. Tracking scripts (Google Analytics, Google Tag Manager, Facebook & TikTok pixels) do not work through custom code — use a marketing integration. Add defer to third-party scripts and keep them in Body \u2013 end, as Wix's performance guide advises. The page's laws still judge what your code carries."));
+      "Saved with this page's model, not with the site. Use the list above for code that belongs to several pages or to the whole site. Add defer to third-party scripts and keep them in Body \u2013 end, as Wix's performance guide advises. The page's laws still judge what your code carries."));
     advBody.append(customWrap);
     adv.append(advBody);
     box.append(adv);
@@ -1869,10 +2030,22 @@
     };
 
     const slug = studioSlug();
+    // the media prop names its own kind: the Video element's src accepts
+    // video/*, so this one picker serves both "Change video" and the picture
+    // props. A video is never cropped. Both kinds wear the server's 25 MB
+    // transport ceiling — a 400 KB picture cap would refuse every phone photo;
+    // a server-less session still refuses an embed over ~900 KB below.
+    const isVideo = (p.accept ?? []).some((t) => /^video\//i.test(String(t)));
+    const mediaMaxKB = 25 * 1024;
+    const safeMediaName = (name, fallbackExt) => {
+      const ext = (name.match(/\.([A-Za-z0-9]+)$/)?.[1] ?? fallbackExt ?? "bin").toLowerCase();
+      const stem = name.replace(/\.[^.]*$/, "").replace(/[^A-Za-z0-9.-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+      return (stem || (isVideo ? "video" : "picture")) + "." + ext;
+    };
     const errBox = S.el("div", { class: "kiln-err", hidden: true });
     const grid = S.el("div", { class: "kiln-grid" });
     const file = S.el("input", { type: "file", accept: (p.accept ?? ["image/*"]).join(","), class: "kiln-file", hidden: true });
-    const upBtn = S.el("button", { class: "kiln-upbtn", type: "button" }, "↑ Upload a picture");
+    const upBtn = S.el("button", { class: "kiln-upbtn", type: "button" }, isVideo ? "↑ Upload a video" : "↑ Upload a picture");
     upBtn.addEventListener("click", () => file.click());
     const uploadRow = S.el("div", { class: "kiln-upload" });
     uploadRow.append(upBtn, file);
@@ -1910,16 +2083,31 @@
         return;
       }
       drawChips(folders);
-      if (!files.length && !folders.length) {
-        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "Nothing in the kiln yet — upload the first picture."));
+      // the shelf's files are shown for the prop's own kind: the Video src
+      // picker lists clips, a picture prop lists pictures. Mixing them would
+      // let a click assign an mp4 to alt text or a png to a <source>.
+      const VIDEO_FILE_RE = /\.(mp4|webm|ogv|ogg)$/i;
+      const shown = files.filter((f) => (isVideo ? VIDEO_FILE_RE.test(f.name) : !VIDEO_FILE_RE.test(f.name)));
+      if (!shown.length) {
+        grid.replaceChildren(S.el("div", { class: "kiln-empty" },
+          isVideo
+            ? "No videos on this shelf yet — upload the first clip, or paste a YouTube/Vimeo/Facebook address in the inspector."
+            : "Nothing in the kiln yet — upload the first picture."));
         return;
       }
       grid.replaceChildren();
-      for (const f of files) {
+      for (const f of shown) {
         const tile = S.el("button", { class: "kiln-tile", type: "button", title: f.path });
-        const img = S.el("img", { alt: f.name });
-        img.src = "/api/studio/media?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(f.path.replace("assets/studio/", ""));
-        tile.append(img, S.el("span", { class: "kiln-name" }, f.name));
+        const src = "/api/studio/media?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(f.path.replace("assets/studio/", ""));
+        if (VIDEO_FILE_RE.test(f.name)) {
+          const vid = S.el("video", { muted: "", playsinline: "", preload: "metadata" });
+          vid.src = src;
+          tile.append(vid, S.el("span", { class: "kiln-name" }, f.name));
+        } else {
+          const img = S.el("img", { alt: f.name });
+          img.src = src;
+          tile.append(img, S.el("span", { class: "kiln-name" }, f.name));
+        }
         tile.addEventListener("click", () => assign(f.path));
         grid.append(tile);
       }
@@ -1931,8 +2119,10 @@
       file.value = "";
       if (!f) return;
       errBox.hidden = true;
-      if (f.size > 400 * 1024) {
-        errBox.textContent = "over 400 KB — use a smaller image (the page stays light)";
+      if (f.size > mediaMaxKB * 1024) {
+        errBox.textContent = isVideo
+          ? "over 25 MB — use a smaller clip (or paste a YouTube/Vimeo/Facebook address instead)"
+          : "over 25 MB — use a smaller image";
         errBox.hidden = false;
         return;
       }
@@ -1942,7 +2132,8 @@
         r.readAsDataURL(f);
       });
       // ISSUE-45/crop: the crop step — the author shapes the picture before
-      // it lands; "Keep as-is" rides the original bytes
+      // it lands; "Keep as-is" rides the original bytes. A video is never
+      // cropped (the canvas would need a decoder), so it ships as-is.
       const ship = (shipUrl) => {
         const b64 = shipUrl.slice(shipUrl.indexOf(",") + 1);
         return (async () => {
@@ -1950,23 +2141,48 @@
         const r = await fetch("/api/studio/media", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ slug, folder: kilnFolder || undefined, filename: f.name, dataBase64: b64 }),
+          body: JSON.stringify({
+            slug,
+            folder: kilnFolder || undefined,
+            filename: safeMediaName(f.name, isVideo ? "mp4" : "png"),
+            dataBase64: b64,
+          }),
         }).then((x) => x.json());
         if (!r.ok) throw new Error(r.error ?? "upload refused");
+        if (isVideo && r.path) {
+          // the clip is on the site's shelf — assign it like a picked tile
+          target[p.name] = r.path;
+          S.record("media: uploaded " + f.name + " (" + Math.round(f.size / 1024) + " KB) to the site's shelf");
+          S.scheduleCompose(); S.focusSelected?.(); row?.__syncReset?.(); repaint?.();
+          closePop();
+          return;
+        }
         await load();
       } catch (e) {
+        // no server: a small picture embeds, a camera photo never does — the
+        // page would carry megabytes of base64. Say so instead of bloating it.
+        if (shipUrl.length > 900_000) {
+          errBox.textContent = isVideo
+            ? "This video is too large to embed without the studio server — run `deno task studio`, or upload it to the site's shelf."
+            : "This photo is too large to embed without the studio server — run `deno task studio`, or crop it smaller.";
+          errBox.hidden = false;
+          return;
+        }
         target[p.name] = shipUrl; // the CROPPED bytes embed — the original never rides
         S.record("media: embedded " + f.name + " (" + Math.round(f.size / 1024) + " KB) into the page");
         S.scheduleCompose(); S.focusSelected?.(); row?.__syncReset?.(); repaint?.();
         closePop();
-        const note = S.el("div", { class: "media-note" }, "No media server here — the picture is embedded in the page itself (works everywhere).");
+        const note = S.el("div", { class: "media-note" }, isVideo
+          ? "No media server here — the video is embedded in the page itself (works everywhere)."
+          : "No media server here — the picture is embedded in the page itself (works everywhere).");
         note.style.color = "var(--green, #2ba45e)";
         anchor.append(note);
         setTimeout(() => note.remove(), 6000);
       }
         })();
       };
-      cropEditor(dataUrl, f.type || "image/png", (croppedUrl) => ship(croppedUrl), () => ship(dataUrl));
+      if (isVideo) void ship(dataUrl);
+      else cropEditor(dataUrl, f.type || "image/png", (croppedUrl) => ship(croppedUrl), () => ship(dataUrl));
     });
     void load();
 

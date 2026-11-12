@@ -13,17 +13,20 @@ import {
   composePage,
   extractPage,
   MEDIA_TIERS,
+  pageNameOfSlug,
+  siteCustomId,
   type PageModel,
+  type SiteCustomCode,
   SLOT_IDS,
 } from "../shared/webnetes/layout/page-model.ts";
-import { pageModelFromRaw } from "../shared/webnetes/layout/validate.ts";
+import { pageModelFromRaw, siteCustomFromRaw } from "../shared/webnetes/layout/validate.ts";
 import { citizen as byKind } from "../shared/webnetes/catalog/registry.ts";
 const L = byKind;
 import { runAllLaws } from "../shared/webnetes/laws.ts";
 import { citizenKinds } from "../shared/webnetes/catalog/registry.ts";
 // issue #3: the studio's own save→load hands (the same pure handlers the
 // server routes stand on) — the instance-bound ground rides them
-import { loadSite, saveSite } from "../shared/webnetes/studio/handlers.ts";
+import { composeHandler, loadSite, readSiteCustom, saveSite, saveSiteCustom } from "../shared/webnetes/studio/handlers.ts";
 // the SEO workstream: the sitemap/robots files are pure functions (the edge
 // binds the URL + KV record, these tests bind the same arguments)
 import { pagesSitemap, robotsTxt, siteSeoFiles, siteSeoFilesFor, sitemapIndex, withDefaultCanonical } from "../shared/webnetes/seo.ts";
@@ -1071,6 +1074,151 @@ Deno.test("custom §§88: the studio writer runCompose names the custom snippets
   assertMatch(writer, /custom: state\.model\.custom/, "runCompose names the custom field in the composed payload");
 });
 
+// ---------- SITE custom code (Wix: "Add Code to Pages") ---------------------
+// The manual's third dialog field: "All pages" — "This adds the code to all of
+// your site's pages, including any new pages that you create in the future" —
+// or "Choose specific pages"; All pages then chooses to "load the code only
+// once per visit, or on each page your visitor opens." Site state, so these
+// snippets are merged at compose time and NEVER absorbed by a page model.
+// https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
+const SITE_CUSTOM: SiteCustomCode[] = [
+  { name: "Site tag", code: '<meta name="site-tag" content="yes">\n<script>window.__NN_SITE = 1;</script>', placement: "head", category: "analytic", scope: "all-pages", load: "each-page-view" },
+  { name: "About only", code: '<meta name="about-only" content="1">', placement: "body-end", category: "functional", scope: "specific-pages", pages: ["about"] },
+];
+
+Deno.test("site custom: All pages reaches every page (future ones too); specific pages only their list", () => {
+  const page = pageModelFromRaw(JSON.parse(JSON.stringify(CUSTOM_PAGE)));
+  const home = composePage(page, L, { pageName: "home", custom: SITE_CUSTOM });
+  const about = composePage(page, L, { pageName: "about", custom: SITE_CUSTOM });
+  // a page created after the snippet was written — the manual's "including any
+  // new pages that you create in the future"
+  const later = composePage(page, L, { pageName: "pricing-2027", custom: SITE_CUSTOM });
+  for (const [name, html] of [["home", home], ["about", about], ["pricing-2027", later]] as const) {
+    assert(html.includes("window.__NN_SITE = 1;"), `${name} carries the All pages snippet`);
+  }
+  assert(!home.includes("about-only"), "home does not carry a snippet assigned to about");
+  assert(!later.includes("about-only"), "a future page is not in a specific-pages list");
+  assert(about.includes("about-only"), "about carries its specific-pages snippet");
+  // a page with no site context keeps its exact bytes
+  const plain = composePage(page, L);
+  assert(!plain.includes("nn-site-custom"), "no site context, no site marker");
+  assertEquals(composePage(page, L, { pageName: "home", custom: [] }), plain);
+});
+
+Deno.test("site custom: a page model never absorbs site code — extract strips it, compose re-adds it", () => {
+  const page = pageModelFromRaw(JSON.parse(JSON.stringify(CUSTOM_PAGE)));
+  const html = composePage(page, L, { pageName: "about", custom: SITE_CUSTOM });
+  const back = extractPage(html, L);
+  assertEquals(back.custom, page.custom, "extract returns only the page's own snippets");
+  assertEquals(composePage(back, L, { pageName: "about", custom: SITE_CUSTOM }), html,
+    "compose(extract(published)) with the same site context reproduces the bytes");
+  assert(!composePage(back, L).includes("nn-site-custom"), "without the site context the site bytes are gone");
+});
+
+Deno.test("site custom: the marker is deterministic and names the snippet's scope", () => {
+  const page = pageModelFromRaw({ title: "T", layout: "single", slots: {} });
+  const html = composePage(page, L, { pageName: "home", custom: SITE_CUSTOM });
+  assertEquals(html, composePage(page, L, { pageName: "home", custom: JSON.parse(JSON.stringify(SITE_CUSTOM)) }),
+    "identical input, identical bytes");
+  const id = siteCustomId(SITE_CUSTOM[0]!);
+  assert(html.includes(`<!--nn-site-custom placement="head"`), "site marker is distinguishable from page code");
+  assert(html.includes(`id="${id}"`), "the marker carries the deterministic id");
+  assert(html.includes('scope="all-pages"') && html.includes('load="each-page-view"'));
+  const aboutHtml = composePage(page, L, { pageName: "about", custom: SITE_CUSTOM });
+  assert(aboutHtml.includes('scope="specific-pages"') && aboutHtml.includes('pages="%5B%22about%22%5D"'));
+});
+
+Deno.test("site custom: once per visit gates the script; each page view stays verbatim", () => {
+  const page = pageModelFromRaw({ title: "T", layout: "single", slots: {} });
+  const once: SiteCustomCode[] = [{
+    name: "Visit counter",
+    code: '<script>window.__ONCE = (window.__ONCE || 0) + 1;</script>',
+    placement: "head", category: "analytic", scope: "all-pages", load: "once-per-visit",
+  }];
+  const gated = composePage(page, L, { pageName: "home", custom: once });
+  assert(gated.includes('data-nn-once="'), "the guard is emitted");
+  assert(gated.includes('type="text/plain"'), "the executable script is inert until the guard runs");
+  assert(gated.includes("sessionStorage"), "the visit boundary is the browser session");
+  assert(!gated.includes("<script>window.__ONCE = (window.__ONCE || 0) + 1;</script>"),
+    "the raw script tag is not directly executable on a repeat view");
+  // the author's code is still present, byte-for-byte, inside the inert element
+  assert(gated.includes("window.__ONCE = (window.__ONCE || 0) + 1;"), "the snippet's own bytes survive");
+
+  const each: SiteCustomCode[] = [{ ...once[0]!, load: "each-page-view" }];
+  const direct = composePage(page, L, { pageName: "home", custom: each });
+  assert(direct.includes("<script>window.__ONCE = (window.__ONCE || 0) + 1;</script>"),
+    "each page view emits the author's script verbatim");
+  assert(!direct.includes("data-nn-once="), "no guard on each page view");
+  assertEquals(composePage(extractPage(direct, L), L, { pageName: "home", custom: each }), direct);
+});
+
+Deno.test("site custom: the door requires the manual's choices and refuses meaningless combinations", () => {
+  const ok = siteCustomFromRaw(JSON.parse(JSON.stringify(SITE_CUSTOM)));
+  assertEquals(ok, SITE_CUSTOM);
+  assertEquals(ok[0]!.category, "analytic");
+
+  let scopeErr = "";
+  try { siteCustomFromRaw([{ name: "N", code: "x", placement: "head" }]); } catch (e) { scopeErr = (e as Error).message; }
+  assertMatch(scopeErr, /custom\[0\]\.scope/, "the Add Code to Pages choice is required");
+
+  let loadErr = "";
+  try { siteCustomFromRaw([{ name: "N", code: "x", placement: "head", scope: "all-pages" }]); } catch (e) { loadErr = (e as Error).message; }
+  assertMatch(loadErr, /custom\[0\]\.load/, "All pages requires the once-per-visit / each-page-view choice");
+
+  let pagesWithAll = "";
+  try { siteCustomFromRaw([{ name: "N", code: "x", placement: "head", scope: "all-pages", load: "each-page-view", pages: ["about"] }]); } catch (e) { pagesWithAll = (e as Error).message; }
+  assertMatch(pagesWithAll, /remove the page list/, "All pages and a page list are mutually exclusive");
+
+  let emptyPages = "";
+  try { siteCustomFromRaw([{ name: "N", code: "x", placement: "head", scope: "specific-pages", pages: [] }]); } catch (e) { emptyPages = (e as Error).message; }
+  assertMatch(emptyPages, /choose at least one page/);
+
+  let loadSpecific = "";
+  try { siteCustomFromRaw([{ name: "N", code: "x", placement: "head", scope: "specific-pages", pages: ["home"], load: "once-per-visit" }]); } catch (e) { loadSpecific = (e as Error).message; }
+  assertMatch(loadSpecific, /applies to "All pages" only/);
+
+  let dupPage = "";
+  try { siteCustomFromRaw([{ name: "N", code: "x", placement: "head", scope: "specific-pages", pages: ["home", "home"] }]); } catch (e) { dupPage = (e as Error).message; }
+  assertMatch(dupPage, /listed twice/);
+
+  let badName = "";
+  try { siteCustomFromRaw([{ name: "N", code: "x", placement: "head", scope: "specific-pages", pages: ["About Us"] }]); } catch (e) { badName = (e as Error).message; }
+  assertMatch(badName, /expected a page name/);
+
+  let closeErr = "";
+  try { siteCustomFromRaw([{ name: "N", code: "<!--/nn-site-custom-->", placement: "head", scope: "all-pages", load: "each-page-view" }]); } catch (e) { closeErr = (e as Error).message; }
+  assertMatch(closeErr, /closing marker/, "a snippet cannot forge its own closing marker");
+
+  // the registry record shape is accepted as well as the bare list
+  assertEquals(siteCustomFromRaw({ site: "zz", custom: SITE_CUSTOM, savedAt: 1 }), SITE_CUSTOM);
+});
+
+Deno.test("site custom registry: save → read round-trips; a corrupt record reads as empty, never a crash", () => {
+  const writes: Record<string, string> = {};
+  const deps = { write: (p: string, d: string) => { writes[p] = d; }, commit: () => {} };
+  const saved = saveSiteCustom("zz-site", SITE_CUSTOM, deps);
+  assert(saved.ok, JSON.stringify(saved));
+  assertEquals(readSiteCustom("zz-site", (p) => writes[p] ?? ""), SITE_CUSTOM);
+  assertEquals(readSiteCustom("zz-site", () => "{ not json"), []);
+  assertEquals(readSiteCustom("zz-site", () => JSON.stringify({ custom: [{ scope: "nope" }] })), []);
+  // an invalid write is refused by name and writes nothing
+  const before = writes["aside/zz-site/custom.json"];
+  const bad = saveSiteCustom("zz-site", [{ name: "N", code: "x", placement: "head" }], deps);
+  assert(!bad.ok && /custom\[0\]\.scope/.test(bad.error ?? ""), JSON.stringify(bad));
+  assertEquals(writes["aside/zz-site/custom.json"], before);
+});
+
+Deno.test("site custom: composeHandler carries the context; pageNameOfSlug speaks the picker's vocabulary", () => {
+  const page = JSON.parse(JSON.stringify(CUSTOM_PAGE));
+  const r = composeHandler(page, { pageName: "about", custom: SITE_CUSTOM });
+  assert(r.ok, JSON.stringify(r));
+  assert(r.html!.includes("about-only") && r.html!.includes("__NN_SITE"));
+  const bad = composeHandler(page, { pageName: "About Us", custom: [] });
+  assert(!bad.ok && /site\.pageName/.test(bad.error ?? ""), JSON.stringify(bad));
+  assertEquals(pageNameOfSlug("zz-site"), "home");
+  assertEquals(pageNameOfSlug("zz-site~about"), "about");
+});
+
 // ---------- the sitemap + robots files (Wix article: understanding-your-sites-sitemap-file) ----------
 Deno.test("sitemap: the index lists pages-sitemap.xml; robots points at the index", () => {
   const files = siteSeoFiles(SEO_PAGE, "https://demo.nanonetes.com/", "2026-11-12");
@@ -1153,4 +1301,45 @@ Deno.test("sitemap: the builders escape XML and stay deterministic", () => {
   assertMatch(pages, /a&amp;b\.jpg/);
   assertEquals(robotsTxt("https://x.test/sitemap.xml"), "User-agent: *\nAllow: /\n\nSitemap: https://x.test/sitemap.xml\n");
   assertEquals(siteSeoFiles(model, "https://x.test/"), siteSeoFiles(model, "https://x.test/"));
+});
+
+// ---------- the video element's web address (Wix's second source) ----------
+Deno.test("video web address: the door admits a documented source and refuses a foreign host by name", () => {
+  const ok = pageModelFromRaw({
+    title: "A film",
+    theme: "beauty",
+    layout: "single",
+    slots: { main: [{ kind: "video", variant: "single", props: { src: "", url: "https://youtu.be/dQw4w9WgXcQ" } }] },
+  });
+  assertEquals(ok.slots.main?.[0]?.props["url"], "https://youtu.be/dQw4w9WgXcQ", "the address survives the door");
+  let error = "";
+  try {
+    pageModelFromRaw({
+      title: "A bad film",
+      theme: "beauty",
+      layout: "single",
+      slots: { main: [{ kind: "video", variant: "single", props: { url: "https://example.com/film" } }] },
+    });
+  } catch (e) { error = (e as Error).message; }
+  assertMatch(error, /slots\.main\[0\]\.props\.url/, "the refusal names the field");
+  assertMatch(error, /YouTube, Vimeo, Facebook or Dailymotion/, "the refusal names the admitted sources");
+});
+
+Deno.test("video web address §§88: the written section carries the field through compose → extract → compose", () => {
+  const start = pageModelFromRaw({
+    title: "A film",
+    theme: "beauty",
+    layout: "single",
+    slots: {
+      main: [
+        { kind: "video", variant: "single", props: { url: "https://vimeo.com/76979871", autoplay: "on" } },
+      ],
+    },
+  });
+  const html = composePage(start, L);
+  assertMatch(html, /data-nn-settings=/, "the settings envelope rides");
+  const back = extractPage(html, L);
+  const videoSection = back.slots.main?.find((s) => s.kind === "video");
+  assertEquals(videoSection?.props["url"], "https://vimeo.com/76979871", "extract reads the address back");
+  assertEquals(composePage(back, L), html, "the web address survives the byte law");
 });

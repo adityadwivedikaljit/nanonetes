@@ -244,7 +244,7 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .custom-row { border-bottom: 1px solid var(--line); }
 .custom-row-head { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; cursor: pointer; }
 .custom-row-name { font-size: 12.5px; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
-.custom-row-meta { margin-left: auto; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.custom-row-meta { margin-left: auto; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: normal; text-align: right; }
 .custom-form, .custom-add-wrap { display: grid; gap: 8px; padding: 4px 0 12px; }
 .custom-form[hidden], .custom-add-wrap[hidden] { display: none; }
 .custom-field { margin-bottom: 0; }
@@ -254,6 +254,12 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .custom-cancel { border: 1px solid var(--line); color: var(--soft); margin-left: 6px; }
 .custom-add { border: 1px solid var(--line); color: var(--soft); margin-top: 6px; }
 .custom-add:hover, .custom-cancel:hover { color: var(--ink); border-color: var(--line-2); }
+/* Wix's "Choose specific pages" picker — a typography-only checklist */
+.custom-field[hidden] { display: none; }
+.custom-pages { display: grid; gap: 3px; padding: 2px 0; }
+.custom-page { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--soft); cursor: pointer; }
+.custom-page input { accent-color: var(--accent); margin: 0; }
+.custom-page:hover { color: var(--ink); }
 .coll-record { display: flex; gap: 4px; align-items: center; }
 .coll-record input { flex: 1; min-width: 0; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 11.5px; }
 .list-bind { align-items: center; }
@@ -479,7 +485,7 @@ iframe#preview { border: none; width: 100%; height: auto; flex: 1 1 auto; min-he
 .kiln-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 240px; overflow: auto; }
 .kiln-tile { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow-1); }
 .kiln-tile:hover { border-color: var(--accent); }
-.kiln-tile img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+.kiln-tile img, .kiln-tile video { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #000; }
 .kiln-tile .kiln-name { font-size: 9.5px; color: var(--soft); padding: 0 5px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kiln-empty { grid-column: 1 / -1; color: var(--faint); font-size: 11.5px; line-height: 1.5; padding: 8px 2px; }
 .kiln-err { color: var(--red); font-size: 11px; margin-bottom: 6px; }

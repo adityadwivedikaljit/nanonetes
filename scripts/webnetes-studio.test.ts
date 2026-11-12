@@ -20,11 +20,14 @@ import {
   loadSite,
   loadWorkingCopy,
   publishSite,
+  readSiteCustom,
   readSitePages,
   removeSitePage,
   saveSite,
+  saveSiteCustom,
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
+import type { SiteCustomCode } from "../shared/webnetes/layout/page-model.ts";
 import {
   addPage,
   applySiteMenu,
@@ -437,4 +440,46 @@ Deno.test("site publish: a page of another site is refused; a page with no saved
   assertEquals(result.published, ["zz-two"]);
   assertEquals(result.skipped, ["zz-two~ghost"]);
   assert(!mem.files["aside/zz-two~ghost/index.html"], "a skipped page is never faked");
+});
+
+Deno.test("site custom: Publish applies All pages everywhere and specific pages only where chosen", () => {
+  const mem = memStore();
+  const siteCustom: SiteCustomCode[] = [
+    { name: "Site tag", code: '<meta name="site-tag" content="yes">', placement: "head", category: "analytic", scope: "all-pages", load: "each-page-view" },
+    { name: "About only", code: '<meta name="about-only" content="1">', placement: "body-end", category: "functional", scope: "specific-pages", pages: ["about"] },
+  ];
+  const registered = saveSiteCustom("zz-custom", siteCustom, mem.deps);
+  assert(registered.ok, JSON.stringify(registered));
+  assert(saveSite("zz-custom", pageModel(), mem.deps).ok);
+  assert(saveSite("zz-custom~about", pageModel(), mem.deps).ok);
+  assert(saveSite("zz-custom~contact", pageModel(), mem.deps).ok);
+  assert(addSitePage("zz-custom", "about", mem.deps, mem.readRaw).ok);
+  assert(addSitePage("zz-custom", "contact", mem.deps, mem.readRaw).ok);
+
+  const pages = readSitePages("zz-custom", mem.readRaw);
+  const custom = readSiteCustom("zz-custom", mem.readRaw);
+  assertEquals(custom, siteCustom, "the registry is the source the publish reads");
+
+  const result = publishSite("zz-custom", "zz-custom", pageModel(), pages, mem.readSlug, mem.deps, custom);
+  assert(result.ok, JSON.stringify(result));
+
+  const home = mem.readSlug("zz-custom");
+  const about = mem.readSlug("zz-custom~about");
+  const contact = mem.readSlug("zz-custom~contact");
+  for (const [slug, html] of [["home", home], ["about", about], ["contact", contact]] as const) {
+    assert(html.includes('name="site-tag"'), `${slug} carries the All pages snippet`);
+  }
+  assert(!home.includes("about-only"), "home is not in the specific-pages list");
+  assert(!contact.includes("about-only"), "contact is not in the specific-pages list");
+  assert(about.includes("about-only"), "about carries its specific-pages snippet");
+
+  // The page model is still a page model: a reopened page does not absorb the
+  // site's code, so the next publish cannot duplicate it.
+  const back = extractPage(about, citizen);
+  assertEquals(back.custom, undefined, "site code never lands in the page model");
+  const again = publishSite("zz-custom", "zz-custom~about", back, pages, mem.readSlug, mem.deps, custom);
+  assert(again.ok, JSON.stringify(again));
+  const republished = mem.readSlug("zz-custom~about");
+  assertEquals((republished.match(/name="about-only"/g) ?? []).length, 1, "republish is idempotent — one copy, not two");
+  assertEquals((republished.match(/name="site-tag"/g) ?? []).length, 1, "the All pages snippet appears exactly once");
 });

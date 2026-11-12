@@ -350,10 +350,16 @@ export interface PageSeo {
 // The manual's dialog is the field list, verbatim:
 //   (1) "Paste the code snippet in the text box."  → `code`
 //   (2) "Enter a name for your code."             → `name`
-//   (3) "Add Code to Pages" — All pages (and, there, once per visit vs. on each
-//       page) or Choose specific pages. This engine composes ONE page, so a
-//       snippet in that page's model IS that page's code; the site-dashboard's
-//       page picker has no second page to choose from here.
+//   (3) "Add Code to Pages" — either "All pages" or "Choose specific pages".
+//       The manual's All pages copy: "This adds the code to all of your site's
+//       pages, including any new pages that you create in the future." Choosing
+//       All pages then asks whether to "load the code only once per visit, or
+//       on each page your visitor opens." Choosing specific pages: "Click the
+//       drop-down menu to select the relevant pages."
+//       → a page's own `custom` list is the page-scoped half; a site's
+//         SiteCustomCode[] registry is the site-wide half (all-pages and
+//         specific-pages snippets). The page model stays ONE page; the site
+//         registry is site metadata, like the page list.
 //   (4) "Place Code in" — exactly three options: Head, Body – start, Body – end.
 //       → `placement`; the manual states no default for these radios, so the
 //         validator requires one rather than inventing a default.
@@ -366,8 +372,17 @@ export interface PageSeo {
 // functional scripts in the Body. Snippets are always invisible to visitors.
 // https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
 // https://support.wix.com/en/article/categorizing-your-custom-code
-export type CustomPlacement = "head" | "body-start" | "body-end";
-export type CustomCategory = "essential" | "marketing" | "analytic" | "functional";
+export const CUSTOM_PLACEMENTS = ["head", "body-start", "body-end"] as const;
+export const CUSTOM_CATEGORIES = ["essential", "marketing", "analytic", "functional"] as const;
+export const CUSTOM_SCOPES = ["all-pages", "specific-pages"] as const;
+export const CUSTOM_LOADS = ["once-per-visit", "each-page-view"] as const;
+export type CustomPlacement = (typeof CUSTOM_PLACEMENTS)[number];
+export type CustomCategory = (typeof CUSTOM_CATEGORIES)[number];
+/** Wix's "Add Code to Pages" choice. */
+export type CustomScope = (typeof CUSTOM_SCOPES)[number];
+/** Wix's All-pages load choice: "load the code only once per visit, or on each
+ *  page your visitor opens." */
+export type CustomLoad = (typeof CUSTOM_LOADS)[number];
 
 /** One custom-code snippet, exactly the Wix add-dialog's fields that change
  *  the emitted document: name, code, placement, and the privacy category. */
@@ -376,6 +391,62 @@ export interface CustomCode {
   code: string;
   placement: CustomPlacement;
   category: CustomCategory;
+}
+
+/**
+ * One SITE-LEVEL custom-code snippet — the Wix dashboard's Settings > Custom
+ * Code list, whose dialog adds the "Add Code to Pages" field a page model
+ * cannot hold:
+ *
+ *   scope: "all-pages"      → every page, including future pages; `load`
+ *                             carries the manual's once-per-visit /
+ *                             each-page-view choice.
+ *   scope: "specific-pages" → only the named pages; `pages` names registry
+ *                             page names, with "home" for the site's own home
+ *                             page (Wix's page picker includes Home).
+ *
+ * The manual publishes no default for either choice, so the validator requires
+ * both rather than inventing one. These live in the site registry
+ * (aside/<site>/custom.json, KV "custom:<site>"), never in a page model — a
+ * site is many pages, a page model is one.
+ */
+export interface SiteCustomCode extends CustomCode {
+  scope: CustomScope;
+  /** All pages only — the manual's load choice. */
+  load?: CustomLoad;
+  /** Specific pages only — "home" or a registry page name. */
+  pages?: string[];
+}
+
+/** The page name a site snippet's `pages` list refers to. The home page is
+ *  not a registry entry (it is the site itself), so it is named "home". */
+export const SITE_CUSTOM_HOME = "home";
+
+/** Deterministic identity for a site snippet: the marker must be reproducible
+ *  across compose passes, runtimes, and a saved page re-read from bytes. */
+export function siteCustomId(c: SiteCustomCode): string {
+  const key = JSON.stringify([
+    c.name, c.code, c.placement, c.category, c.scope, c.load ?? "", c.pages ?? [],
+  ]);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return "sc-" + h.toString(36);
+}
+
+/** Does this site snippet run on the named page? Unknown page names simply
+ *  never match a specific-pages snippet — the picker only offers real pages. */
+export const siteCustomAppliesTo = (c: SiteCustomCode, pageName: string): boolean =>
+  c.scope === "all-pages" || (c.pages ?? []).includes(pageName);
+
+/** The page name of a studio slug: `site` is the home page, `site~about` is
+ *  "about". Compose, publish and serve all use this one vocabulary so the
+ *  page picker's names mean the same thing everywhere. */
+export function pageNameOfSlug(slug: string): string {
+  const tilde = slug.indexOf("~");
+  return tilde === -1 ? SITE_CUSTOM_HOME : slug.slice(tilde + 1);
 }
 
 export interface PageModel {
@@ -394,11 +465,14 @@ export interface PageModel {
    * composePage emits the .nn-ts-* classes and --sw-* vars; extractPage
    * recovers the field from the html tag's data-design attribute. */
   design?: PageDesign | undefined;
-  /** ISSUE-47/ISSUE-custom: the author's own code snippets, verbatim inside
+  /** ISSUE-47/ISSUE-custom: this PAGE's own code snippets, verbatim inside
    * their own markers — head snippets in <head>, body-start snippets right
    * after <body>, body-end snippets just before </body>. They execute as the
    * author wrote them; the laws still judge the composed page, so an external
-   * script earns its violation honestly. */
+   * script earns its violation honestly.
+   * SITE-WIDE code (Wix's "All pages" / "Choose specific pages") is NOT a
+   * page field: it lives in the site's custom-code registry and is merged at
+   * compose time, with its own markers, so a saved page never absorbs it. */
   custom?: CustomCode[] | undefined;
   /** ISSUE-46: the content collections — named record lists the sections'
    *  list props bind to (the section's bind token names the collection). */
@@ -927,7 +1001,104 @@ const customBlock = (c: CustomCode): string =>
 const customBlocks = (custom: CustomCode[] | undefined, placement: CustomPlacement): string =>
   (custom ?? []).filter((c) => c.placement === placement).map(customBlock).join("\n");
 
-export function composePage(model: PageModel, lookup: CitizenLookup): string {
+// ---- site-wide custom code (Wix: "Add Code to Pages") ----------------------
+//
+// A site snippet is emitted by compose, never stored on the page model: the
+// page registry and the publish plan are site metadata, and so is this list.
+// The marker differs from the page marker (`nn-site-custom`) so extractPage
+// strips it BEFORE parsing — a published page re-read into the editor must
+// not absorb the site's code into its own model (that would duplicate it on
+// the next publish and make the snippet look page-owned).
+
+/** The context a site-wide snippet needs to be emitted for one page. */
+export interface SiteCustomContext {
+  /** "home" or a registry page name — the page these bytes are for. */
+  pageName: string;
+  custom: readonly SiteCustomCode[];
+}
+
+/** One site-level snippet's marker + emitted bytes. `each-page-view` (and the
+ *  page-level list) keeps the author's bytes VERBATIM. `once-per-visit` must
+ *  change the bytes: a static page cannot know it is a repeat view, so the
+ *  snippet's executable parts are made inert and a guard re-injects them only
+ *  on the visit's first page view (sessionStorage — the browser's visit
+ *  boundary). Declarative parts (meta/link/style) carry no execution and are
+ *  emitted verbatim on every page either way. */
+const siteCustomBlock = (c: SiteCustomCode): string => {
+  const id = siteCustomId(c);
+  const content = c.scope === "all-pages" && c.load === "once-per-visit"
+    ? oncePerVisitCode(c)
+    : c.code;
+  const loadAttr = c.load === undefined ? "" : ` load="${c.load}"`;
+  const pagesAttr = c.scope === "specific-pages"
+    ? ` pages="${encodeURIComponent(JSON.stringify(c.pages ?? []))}"`
+    : "";
+  return `<!--nn-site-custom placement="${c.placement}" name="${encodeURIComponent(c.name)}" category="${c.category}" scope="${c.scope}"${loadAttr}${pagesAttr} id="${id}"-->\n${content}\n<!--/nn-site-custom-->`;
+};
+
+interface ScriptPart {
+  attrs: string;
+  body: string;
+}
+
+/** Split a snippet into its <script> elements and the declarative remainder.
+ *  A script body cannot contain `</script>` in valid HTML, so the match is
+ *  exact for real snippets; comments and text around the scripts stay in the
+ *  remainder. */
+function splitScripts(code: string): { scripts: ScriptPart[]; rest: string } {
+  const scripts: ScriptPart[] = [];
+  const rest = code.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (_m, attrs: string, body: string) => {
+    scripts.push({ attrs: attrs.trim(), body });
+    return "";
+  });
+  return { scripts, rest };
+}
+
+const attrValue = (attrs: string, name: string): string | null => {
+  const m = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(attrs);
+  return m ? (m[1] ?? m[2] ?? m[3] ?? "") : null;
+};
+
+/** The once-per-visit form: each executable <script> becomes an inert
+ *  `type="text/plain"` placeholder, and one guard (at the snippet's own
+ *  position) recreates the real scripts only when this visit has not run the
+ *  snippet yet. The guard's identity is the snippet id, so the same snippet
+ *  on page 2 of a visit is skipped while page 1's ran it. */
+function oncePerVisitCode(c: SiteCustomCode): string {
+  const id = siteCustomId(c);
+  const { scripts, rest } = splitScripts(c.code);
+  if (scripts.length === 0) return c.code; // declarative code: nothing to gate
+  const inert = scripts.map((s, i) => {
+    const originalId = attrValue(s.attrs, "id");
+    const originalType = attrValue(s.attrs, "type");
+    const attrs = s.attrs.replace(/(?:^|\s)(?:id|type)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "").trim();
+    const idAttr = originalId === null ? "" : ` data-nn-once-id="${esc(originalId)}"`;
+    const typeAttr = originalType === null || originalType.toLowerCase() === "text/javascript"
+      ? ""
+      : ` data-nn-once-type="${esc(originalType)}"`;
+    return `<script type="text/plain"${attrs ? " " + attrs : ""}${idAttr}${typeAttr} data-nn-once-src="${id}:${i}">${s.body}</script>`;
+  }).join("\n");
+  const guard = `<script data-nn-once="${id}">(function(){var k="nn-custom:${id}";try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}` +
+    `var l=document.querySelectorAll('script[data-nn-once-src^="${id}:"]');` +
+    `for(var i=0;i<l.length;i++){var o=l[i],s=document.createElement("script");` +
+    `for(var j=0;j<o.attributes.length;j++){var a=o.attributes[j];if(a.name==="type"||a.name.indexOf("data-nn-once")===0)continue;s.setAttribute(a.name,a.value)}` +
+    `var tid=o.getAttribute("data-nn-once-id"),tt=o.getAttribute("data-nn-once-type");` +
+    `if(tid)s.id=tid;if(tt)s.type=tt;else if(s.src)s.async=false;s.text=o.text;o.parentNode.insertBefore(s,o.nextSibling)}})();</script>`;
+  return `${guard}\n${inert}${rest ? "\n" + rest.trim() : ""}`;
+}
+
+/** The site snippets for one placement, in registry order — already filtered
+ *  to the pages they apply to. */
+const siteCustomBlocks = (site: SiteCustomContext | undefined, placement: CustomPlacement): string => {
+  if (!site) return "";
+  const pageName = site.pageName;
+  return site.custom
+    .filter((c) => c.placement === placement && siteCustomAppliesTo(c, pageName))
+    .map(siteCustomBlock)
+    .join("\n");
+};
+
+export function composePage(model: PageModel, lookup: CitizenLookup, site?: SiteCustomContext): string {
   const themeName = model.theme ?? "beauty";
   const t = THEMES[themeName] ?? THEMES.beauty!;
   const vars = (set: WorldPalette) =>
@@ -1002,10 +1173,13 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   // last, where the manual recommends third-party scripts ("Place third-party
   // scripts at the end of the code body" — so site content is not blocked).
   // Nothing is emitted when the page carries no snippet at that placement, so
-  // a page without custom code keeps its exact bytes.
-  const customHead = customBlocks(model.custom, "head");
-  const customBodyStart = customBlocks(model.custom, "body-start");
-  const customBodyEnd = customBlocks(model.custom, "body-end");
+  // a page without custom code keeps its exact bytes. The page's own snippets
+  // come first, then the site's applicable ones — each list keeps author order.
+  const customAt = (placement: CustomPlacement): string =>
+    [customBlocks(model.custom, placement), siteCustomBlocks(site, placement)].filter(Boolean).join("\n");
+  const customHead = customAt("head");
+  const customBodyStart = customAt("body-start");
+  const customBodyEnd = customAt("body-end");
   // WIX-BP: the non-desktop breakpoints every section's override layer emits
   // against — the two built-ins plus the page's additional breakpoints, largest
   // bound first (the cascade order). Computed once, shared by every slot.
@@ -1148,13 +1322,19 @@ ${tsBlock}${fxScript}${customBodyEnd ? "\n" + customBodyEnd : ""}
 }
 
 export function extractPage(html: string, lookup: CitizenLookup, slug?: string): PageModel {
+  // SITE-WIDE custom code (Wix's "All pages" / "Choose specific pages") is
+  // site state, never page state: strip its blocks first so a published page
+  // re-read into the editor cannot absorb the site's code into its own model
+  // (which would duplicate it on the next publish and misreport its owner).
+  // The site registry is the source of truth; compose re-applies it by page.
+  let doc = html.replace(/<!--nn-site-custom [\s\S]*?-->\n?[\s\S]*?\n?<!--\/nn-site-custom-->/g, "");
   // ISSUE-47/ISSUE-custom: the author's own code snippets. Extract them FIRST
   // and remove their blocks from the document before anything else is parsed:
   // a snippet is arbitrary code and may contain text that looks like a slot or
   // section marker; stripping it keeps the model's structure the engine's own.
   const customs: CustomCode[] = [];
   const customMarkerRe = /<!--nn-custom placement="([a-z-]+)" name="([^"]*)" category="([a-z]+)"-->\n([\s\S]*?)\n<!--\/nn-custom-->/g;
-  let doc = html.replace(customMarkerRe, (_whole, placement: string, nameEnc: string, category: string, code: string) => {
+  doc = doc.replace(customMarkerRe, (_whole, placement: string, nameEnc: string, category: string, code: string) => {
     const pl = placement as CustomPlacement;
     const cat = category as CustomCategory;
     if ((pl === "head" || pl === "body-start" || pl === "body-end") &&

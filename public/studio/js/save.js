@@ -101,7 +101,9 @@
     //   https://support.wix.com/en/article/studio-editor-saving-previewing-and-publishing-your-site
     let sr = await fetch("/api/publish/" + encodeURIComponent(site), {
       method: "POST", headers: await authHeaders(),
-      body: JSON.stringify({ slug, model: window.__studioState.model }),
+      // the live site custom-code list rides the publish: an Apply that has not
+      // finished its own POST cannot lose its snippet to a race
+      body: JSON.stringify({ slug, model: window.__studioState.model, siteCustom: window.__studioState.siteCustom ?? [] }),
     });
     if (sr.status === 401) {
       const e = await sr.json().catch(() => ({}));
@@ -202,6 +204,50 @@
   // refines it (dirtyCheck), and a real Publish pins it to "Autosaved".
   setAutosaveWord(!!state.dirty);
 
+  // ---- SITE-LEVEL custom code (Wix: Settings > Custom Code) ----------------
+  //
+  // "Add Code to Pages": All pages (including future pages) or Choose specific
+  // pages. Site state, stored beside the page registry (/api/site-custom/
+  // <site>), loaded with the page list and published with the site. The
+  // composer merges each page's share; the page model never absorbs it.
+  //   https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
+  S.siteSlug = () => {
+    const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+    return slug.split("~")[0] || "";
+  };
+  S.currentPageName = () => {
+    const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+    return slug.includes("~") ? slug.split("~").slice(1).join("~") : "home";
+  };
+  S.loadSiteCustom = async () => {
+    const site = S.siteSlug();
+    if (!site) { state.siteCustom = []; return []; }
+    try {
+      const r = await fetch("/api/site-custom/" + encodeURIComponent(site), { headers: await authHeaders() });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j && j.ok && Array.isArray(j.custom)) { state.siteCustom = j.custom; return j.custom; }
+    } catch { /* offline or an older deployment — no site code loads */ }
+    state.siteCustom = [];
+    return [];
+  };
+  S.saveSiteCustom = async () => {
+    const site = S.siteSlug();
+    if (!site) { S.flash("type a site slug first"); return { ok: false, error: "no site" }; }
+    try {
+      const r = await fetch("/api/site-custom/" + encodeURIComponent(site), {
+        method: "POST", headers: await authHeaders(), body: JSON.stringify({ custom: state.siteCustom }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j && j.ok) { state.siteCustom = j.custom; return { ok: true }; }
+      S.flash("custom code refused: " + (j.error ?? "the server said no"));
+      return { ok: false, error: j.error ?? "refused" };
+    } catch {
+      // offline: the list stays in this tab; say so plainly, never pretend
+      S.flash("custom code saved in this browser only (offline)");
+      return { ok: false, error: "offline" };
+    }
+  };
+
   S.loadSlug = async (slug) => {
     const sb = S.$("#laws-status");
     // The working copy's READ path — Wix's editor reopens onto the autosaved
@@ -230,6 +276,9 @@
     }
     source = r.source ?? source;
     state.model = r.model;
+    // the site's custom-code list loads WITH the page: a page that opens with
+    // a site snippet must preview the bytes a publish would write
+    await S.loadSiteCustom();
     S.seedWorking();
     S.$("#model-name").textContent = state.model.title || slug;
     S.updateDomainStrip?.(slug); // G9: a loaded site lives at its subdomain

@@ -13,10 +13,11 @@
  * hostname gets the 404 page — never brand content.
  */
 import { SITES, APEX } from "../../roster/site-map.js";
-import { composePage } from "../../shared/webnetes/layout/page-model.ts";
+import { composePage, pageNameOfSlug, type SiteCustomCode } from "../../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
 import { isoDate, siteSeoFilesFor, withDefaultCanonical, type SitePageInput } from "../../shared/webnetes/seo.ts";
 import { runAllLaws } from "../../shared/webnetes/laws.ts";
+import { siteCustomFromRaw } from "../../shared/webnetes/layout/validate.ts";
 import {
   addPage,
   parsePageRegistry,
@@ -400,6 +401,17 @@ const readSitePagesForSeo = async (
   return pages;
 };
 
+/** The site's custom-code registry (Wix: Settings > Custom Code). Site state,
+ *  stored beside the page list; a corrupt record is an empty list, never a
+ *  crash on a visitor's page load. */
+const readSiteCustom = async (env: Env, site: string): Promise<SiteCustomCode[]> => {
+  const raw = await env.STUDIO_SITES.get("custom:" + site);
+  if (!raw) return [];
+  let value: unknown;
+  try { value = JSON.parse(raw); } catch { return []; }
+  try { return siteCustomFromRaw(value); } catch { return []; }
+};
+
 /** the published site's SEO files — the Wix sitemap shape (index at
  *  /sitemap.xml, /pages-sitemap.xml, <loc>/<lastmod>/<image:loc>) and
  *  robots.txt. All of the site's pages are listed in the one pages sitemap,
@@ -777,7 +789,8 @@ export default {
           ? `${url.origin}/site/${siteSlug}/`
           : `${url.origin}/site/${siteSlug}/${pageName}`;
         const model = withDefaultCanonical(stored.model, pageUrl);
-        const html = composePage(model, citizen);
+        const custom = await readSiteCustom(env, siteSlug);
+        const html = composePage(model, citizen, { pageName, custom });
         // G8: the client feedback widget rides the PUBLISHED page only (never
         // the studio preview) — the visitors post, the author reads in the panel
         const widget = `<script data-nn-feedback>(function(){
@@ -947,6 +960,36 @@ export default {
       }
       return json({ ok: false, error: "method not allowed" }, 405);
     }
+    // ---------- site custom code: the Wix Settings > Custom Code list ----------
+    //   GET  /api/site-custom/<site> → the site's snippets
+    //   POST /api/site-custom/<site> → replace  { custom }
+    // Site state beside the page registry; never a page-model field. The whole
+    // list is owner-gated: the published bytes carry it, so a visitor may read
+    // it only in the composed page, not through the management API.
+    if (url.pathname.startsWith("/api/site-custom/")) {
+      const site = decodeURIComponent(url.pathname.slice("/api/site-custom/".length));
+      if (!SLUG_RE.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to manage custom code" }, 401);
+      const key = "custom:" + site;
+      if (request.method === "GET") {
+        return json({ ok: true, site, custom: await readSiteCustom(env, site) });
+      }
+      if (request.method === "POST") {
+        let body;
+        try { body = await request.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+        let custom: SiteCustomCode[];
+        try {
+          custom = siteCustomFromRaw(body?.custom ?? []);
+        } catch (e) {
+          if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+          throw e;
+        }
+        await env.STUDIO_SITES.put(key, JSON.stringify({ site, custom, savedAt: Date.now() }));
+        return json({ ok: true, site, custom });
+      }
+      return json({ ok: false, error: "method not allowed" }, 405);
+    }
     // ---------- Publish: site-level, every registered page in one act ----------
     // Wix: "Click Publish at the top right of the editor to make your changes
     // live." The current page's live model plus every registered page are
@@ -974,10 +1017,27 @@ export default {
       }
       const published: string[] = [];
       const skipped = [...(plan.skipped ?? [])];
+      // The client's live custom-code list rides the publish body; when present
+      // it is validated and stored first, so a publish that follows an Apply
+      // cannot race the Apply's own POST. Absent, the KV registry is the source.
+      let siteCustom = await readSiteCustom(env, site);
+      if (body?.siteCustom !== undefined) {
+        let incoming: SiteCustomCode[];
+        try {
+          incoming = siteCustomFromRaw(body.siteCustom);
+        } catch (e) {
+          if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+          throw e;
+        }
+        await env.STUDIO_SITES.put("custom:" + site, JSON.stringify({ site, custom: incoming, savedAt: Date.now() }));
+        siteCustom = incoming;
+      }
       let checks = 0;
       let violations = 0;
       for (const entry of plan.entries) {
-        const report = runAllLaws(composePage(entry.model, citizen));
+        const pageName = pageNameOfSlug(entry.slug);
+        const siteCtx = siteCustom.length ? { pageName, custom: siteCustom } : undefined;
+        const report = runAllLaws(composePage(entry.model, citizen, siteCtx));
         checks += report.checks;
         violations += report.violations.length;
         await env.STUDIO_SITES.put("site:" + entry.slug, JSON.stringify({ slug: entry.slug, model: entry.model, savedAt: Date.now() }));
@@ -1094,7 +1154,8 @@ export default {
           // the manual's default canonical is the page URL; an author-set
           // canonical wins. The home is `origin/`; a page is `origin/about`.
           const model = withDefaultCanonical(stored.model, url.origin + pagePathFor(pageName));
-          const html = composePage(model, citizen);
+          const custom = await readSiteCustom(env, site);
+          const html = composePage(model, citizen, { pageName, custom });
           return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
         } catch (e) {
           return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
