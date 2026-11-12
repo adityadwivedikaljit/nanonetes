@@ -7,3 +7,21 @@ pages_build_output_dir = "public"
 [[kv_namespaces]]
 binding = "STUDIO_SITES"
 id = "38d54899fedf47afb90fa7c988e7564e"
+
+# THE OWNER NOTIFICATION — Wix's default: "when someone submits a form, an
+# email is automatically sent to the site owner notifying them about the
+# submission" (support.wix.com/en/article/wix-forms-choosing-who-gets-notified-
+# about-form-submissions). A Pages Function cannot hold a send_email binding
+# (Wrangler skips send_email for Pages projects), so the notification uses
+# Cloudflare's documented non-Workers path, the Email Sending REST API:
+# https://developers.cloudflare.com/email-service/api/send-emails/rest-api/
+#   POST https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/send
+# The From is a nanonetes.com mailbox; the visitor is the dynamic reply_to —
+# Wix's "Sender details > Dynamic reply-to email > Contact email" behaviour.
+# Auth: `wrangler pages secret put FORM_NOTIFY_TOKEN` (an API token with the
+# Email Sending permission) — never committed. If no token is set the worker
+# falls back to the account's CF_GLOBAL_KEY/CF_EMAIL when those are bound.
+[vars]
+FORM_NOTIFY_URL = "https://api.cloudflare.com/client/v4/accounts/87126963bd48f158786778253ca7c398/email/sending/send"
+FORM_OWNER = "dwikaljit@gmail.com"
+FORM_FROM = "notifications@nanonetes.com"

@@ -200,6 +200,63 @@ Deno.test("forms: the default notification goes to the owner from notifications@
   assertEquals(table!.submissions[0]!.emailed, true);
 });
 
+Deno.test("forms: on Pages the owner is emailed via the Email Sending REST API", async () => {
+  // A Pages Function cannot hold a send_email binding (Wrangler skips it for
+  // Pages), so the production path is Cloudflare's documented non-Workers
+  // route: POST /accounts/{id}/email/sending/send. Prove the edge posts the
+  // REST shape with the Wix defaults (owner, notifications@, visitor reply_to).
+  const kv = new MemoryKV();
+  const calls: Array<{ url: string; headers: Record<string, string>; body: Record<string, unknown> }> = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+    const body = init?.body ? JSON.parse(String(init.body)) as Record<string, unknown> : {};
+    calls.push({ url: String(input), headers: (init?.headers ?? {}) as Record<string, string>, body });
+    return Promise.resolve(new Response(JSON.stringify({ success: true, result: { delivered: [body.to], queued: [], permanent_bounces: [] } }), { status: 200 }));
+  }) as typeof fetch;
+  try {
+    const env = {
+      ...makeEnv(kv),
+      FORM_NOTIFY_URL: "https://api.cloudflare.com/client/v4/accounts/acct/email/sending/send",
+      FORM_NOTIFY_TOKEN: "tok-123",
+    };
+    const res = await worker.fetch(post(valid), env);
+    const body = await res.json() as Json;
+    assertEquals(body.emailed, true, "a delivered notification reports emailed:true");
+    assertEquals(calls.length, 1, "exactly one notification is sent");
+    assertEquals(calls[0]!.url, env.FORM_NOTIFY_URL);
+    assertEquals(calls[0]!.headers.authorization, "Bearer tok-123");
+    assertEquals(calls[0]!.body.from, "notifications@nanonetes.com");
+    assertEquals(calls[0]!.body.to, "dwikaljit@gmail.com");
+    assertEquals(calls[0]!.body.reply_to, "ada@example.com");
+    assertMatch(String(calls[0]!.body.subject), /Ada Lovelace/);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const table = kv.json<Stored>("form:atelier-demo:contact:submissions");
+  assertEquals(table!.submissions[0]!.emailed, true);
+});
+
+Deno.test("forms: a refused notification is never reported as delivered", async () => {
+  // The negative half of the guard: if the sender refuses, emailed stays false —
+  // the record is the truth, the panel retries.
+  const kv = new MemoryKV();
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (() => Promise.resolve(new Response("{}", { status: 502 }))) as typeof fetch;
+  try {
+    const res = await worker.fetch(post(valid), {
+      ...makeEnv(kv),
+      FORM_NOTIFY_URL: "https://api.cloudflare.com/client/v4/accounts/acct/email/sending/send",
+      FORM_NOTIFY_TOKEN: "tok-123",
+    });
+    const body = await res.json() as Json;
+    assertEquals(body.emailed, false);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const table = kv.json<Stored>("form:atelier-demo:contact:submissions");
+  assertEquals(table!.submissions[0]!.emailed, false);
+});
+
 Deno.test("forms: the owner reads the table behind the admin gate — the visitor never can", async () => {
   const kv = new MemoryKV();
   await worker.fetch(post(valid), makeEnv(kv));

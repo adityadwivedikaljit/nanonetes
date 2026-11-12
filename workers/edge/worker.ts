@@ -29,6 +29,9 @@ type Env = {
   /** the mail path — optional by design: a submission is stored even when no
    *  mailer is bound (the record is the truth; the email is a notification). */
   FORM_EMAIL?: { send: (msg: Record<string, unknown>) => Promise<{ messageId?: string }> };
+  /** the production mailer on Pages: Cloudflare's Email Sending REST API
+   *  (POST /accounts/{id}/email/sending/send). wrangler.toml [vars] carries the
+   *  URL; the bearer token is the FORM_NOTIFY_TOKEN secret, never committed. */
   FORM_NOTIFY_URL?: string;
   FORM_NOTIFY_TOKEN?: string;
   FORM_OWNER?: string;
@@ -371,13 +374,22 @@ const notifyOwner = async (env: Env, r: FormRecord): Promise<boolean> => {
       await env.FORM_EMAIL.send(mail);
       return true;
     }
+    // The production path on Cloudflare Pages: Cloudflare's Email Sending REST
+    // API (Pages Functions cannot hold a send_email binding). The body is the
+    // REST shape — `reply_to` is the visitor, matching Wix's Dynamic reply-to.
     if (env.FORM_NOTIFY_URL) {
       const headers: Record<string, string> = { "content-type": "application/json" };
-      if (env.FORM_NOTIFY_TOKEN) headers.authorization = "Bearer " + env.FORM_NOTIFY_TOKEN;
+      if (env.FORM_NOTIFY_TOKEN) {
+        headers.authorization = "Bearer " + env.FORM_NOTIFY_TOKEN;
+      } else if (env.CF_GLOBAL_KEY && env.CF_EMAIL) {
+        // the credentials the deployment already uses for the domain attach
+        headers["x-auth-email"] = env.CF_EMAIL;
+        headers["x-auth-key"] = env.CF_GLOBAL_KEY;
+      }
       const res = await fetch(env.FORM_NOTIFY_URL, {
         method: "POST",
         headers,
-        body: JSON.stringify(mail),
+        body: JSON.stringify({ from, to: owner, subject: mail.subject, text, reply_to: r.email }),
       });
       return res.ok;
     }
