@@ -284,6 +284,46 @@ export function loadSite(slug: string, read: (slug: string) => string): { ok: bo
   return { ok: true, model: extractPage(html, citizen, slug) };
 }
 
+// ---------- the working copy: the autosave read path (Wix parity) ----------
+//
+// Wix's Studio Editor "sites are saved automatically, after every change you
+// make" (support.wix.com/en/article/studio-editor-saving-previewing-and-
+// publishing-your-site); the editor reopens onto that autosaved working copy,
+// and Publish is a separate, explicit act. Our autosave writes a shadow record
+// at "draft-<slug>" (the client's scheduleDraftSave) — NEVER the published
+// slug — so opening a site must read the draft FIRST and fall back to the
+// published page. Before this, only the published model was read: a crash or
+// tab close after editing lost every change since the last Publish.
+
+/** the autosave key — the working copy's shadow record, never the published slug */
+export const draftSlug = (slug: string): string => "draft-" + slug;
+
+export interface WorkingCopy {
+  ok: boolean;
+  model?: PageModel;
+  /** which record the model came from: the autosaved draft, or the published page */
+  source?: "draft" | "published";
+  reason?: string;
+}
+
+/**
+ * Open a site the way the editor does. The autosaved draft is read first and
+ * wins; the published page is the fallback; neither → the named refusal.
+ * `read` is the same injected hand loadSite uses (aside/<slug>/index.html, or
+ * the KV store on the edge).
+ */
+export function loadWorkingCopy(slug: string, read: (slug: string) => string): WorkingCopy {
+  if (!SLUG_RE.test(slug)) return { ok: false, reason: `illegal slug "${slug}"` };
+  const draft = loadSite(draftSlug(slug), read);
+  if (draft.ok && draft.model) return { ok: true, model: draft.model, source: "draft" };
+  const published = loadSite(slug, read);
+  if (published.ok && published.model) return { ok: true, model: published.model, source: "published" };
+  return {
+    ok: false,
+    reason: published.reason ?? `"${slug}" was not built by the studio — it opens read-only until it is`,
+  };
+}
+
 // ---------- history: time travel over the git notarization (PKG-004) ----------
 // pure delegation, deps injected — the server wires the real git hands
 

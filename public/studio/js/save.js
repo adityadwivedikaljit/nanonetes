@@ -173,17 +173,48 @@
   setAutosaveWord(!!state.dirty);
 
   S.loadSlug = async (slug) => {
-    const lr = await fetch("/api/site/" + encodeURIComponent(slug));
-    if (!lr.ok) return { ok: false, error: "site load unavailable on this deployment (no persistence backend)" };
-    const r = await lr.json();
     const sb = S.$("#laws-status");
-    if (!r.ok || !r.model) { sb.textContent = r.reason ?? "load failed"; sb.classList.add("bad"); return; }
+    // The working copy's READ path — Wix's editor reopens onto the autosaved
+    // working copy ("Studio Editor sites are saved automatically, after every
+    // change you make", support.wix.com/en/article/studio-editor-saving-
+    // previewing-and-publishing-your-site). Our 2s autosave writes the shadow
+    // record "draft-<slug>"; the server resolves draft-over-published
+    // (handlers.loadWorkingCopy). The /api/site fallback keeps an older edge
+    // honest (it has no /api/working) — it reads the published model only.
+    let r = null;
+    let source = "published";
+    try {
+      const wr = await fetch("/api/working/" + encodeURIComponent(slug), { headers: await authHeaders() });
+      if (wr.ok) r = await wr.json();
+    } catch { /* offline or an older deployment — fall through to the published route */ }
+    if (!r || !r.ok || !r.model) {
+      try {
+        const lr = await fetch("/api/site/" + encodeURIComponent(slug));
+        if (lr.ok) { const j = await lr.json(); if (j && j.ok && j.model) { r = j; source = "published"; } }
+      } catch { /* no persistence backend at all */ }
+    }
+    if (!r || !r.ok || !r.model) {
+      sb.textContent = "site load unavailable on this deployment (no persistence backend)";
+      sb.classList.add("bad");
+      return { ok: false, error: "site load unavailable on this deployment (no persistence backend)" };
+    }
+    source = r.source ?? source;
     state.model = r.model;
     S.seedWorking();
     S.$("#model-name").textContent = state.model.title || slug;
     S.updateDomainStrip?.(slug); // G9: a loaded site lives at its subdomain
     await S.runCompose();
     S.renderLayers();
-    sb.textContent = "loaded " + slug;
+    if (source === "draft") {
+      // the autosave restored the working copy — say so, and where it stands:
+      // the draft is NOT live until Publish writes the published slug
+      sb.textContent = "restored your autosaved draft — Publish makes it live";
+      sb.classList.remove("bad");
+      S.flash("restored your autosaved draft");
+    } else {
+      sb.textContent = "loaded " + slug;
+      sb.classList.remove("bad");
+    }
+    return { ok: true, source };
   };
 })();

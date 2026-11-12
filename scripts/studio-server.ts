@@ -16,6 +16,7 @@ import {
   historyRestore,
   lawsHandler,
   loadSite,
+  loadWorkingCopy,
   saveSite,
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
@@ -209,6 +210,13 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   if (req.method === "POST" && url.pathname === "/api/save") {
     const { slug, model } = await req.json() as { slug: string; model: unknown };
     return json(saveSite(slug, model, realDeps));
+  }
+  // ---------- the working copy: reopen restores the autosaved draft ----------
+  // Wix's editor reopens onto the autosaved working copy; the draft shadow
+  // record wins over the published page (handlers.loadWorkingCopy).
+  if (req.method === "GET" && url.pathname.startsWith("/api/working/")) {
+    const slug = decodeURIComponent(url.pathname.slice("/api/working/".length));
+    return json(loadWorkingCopy(slug, realRead));
   }
   if (req.method === "GET" && url.pathname.startsWith("/api/site/")) {
     const slug = url.pathname.slice("/api/site/".length);

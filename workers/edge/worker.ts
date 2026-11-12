@@ -485,6 +485,27 @@ export default {
       // no lawReport here: the edge runs no law battery — the client says "saved · edge" honestly
       return json({ ok: true, slug });
     }
+    // The working copy: the editor's reopen path. Wix's editor reopens onto
+    // the autosaved working copy ("sites are saved automatically, after every
+    // change you make"); our autosave writes the shadow record "draft-<slug>",
+    // so the draft wins over the published page. Admin-gated like the comments
+    // and asset library — a draft is the author's unpublished work, never the
+    // visitor's. A missing/garbled draft quietly falls back to the published
+    // model, so a site that never autosaved still opens.
+    if (url.pathname.startsWith("/api/working/") && request.method === "GET") {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to open the editor" }, 401);
+      const slug = decodeURIComponent(url.pathname.slice("/api/working/".length));
+      if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+      const draftRaw = await env.STUDIO_SITES.get("site:draft-" + slug);
+      if (draftRaw) {
+        try { return json({ ok: true, slug, source: "draft", model: JSON.parse(draftRaw).model }); }
+        catch { /* a corrupt draft never hides the published site — fall through */ }
+      }
+      const pubRaw = await env.STUDIO_SITES.get("site:" + slug);
+      if (!pubRaw) return json({ ok: false, reason: `"${slug}" was not built by the studio — it opens read-only until it is` }, 404);
+      return json({ ok: true, slug, source: "published", model: JSON.parse(pubRaw).model });
+    }
     if (url.pathname.startsWith("/api/site/") && request.method === "GET") {
       const slug = decodeURIComponent(url.pathname.slice("/api/site/".length));
       if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);

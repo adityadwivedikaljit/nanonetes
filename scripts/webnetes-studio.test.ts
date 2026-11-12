@@ -17,6 +17,7 @@ import {
   composeHandler,
   lawsHandler,
   loadSite,
+  loadWorkingCopy,
   saveSite,
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
@@ -207,6 +208,50 @@ Deno.test("load: a saved studio page comes back as the model; a foreign page is 
   assertEquals(r.model!.slots.main?.[0]?.kind, "ledger");
   const foreign = loadSite("anushka-s-kitchen", (_slug) => "<html><body>old generation</body></html>");
   assert(!foreign.ok && (foreign.reason ?? "").length > 5);
+});
+
+// ---------- the working copy: reopen restores the autosaved draft ----------
+// Wix parity, Red before Green: the 2s autosave wrote "draft-<slug>" but the
+// reopen path read only /api/site/<slug> — a crash after editing lost every
+// change since the last Publish. loadWorkingCopy reads the draft first.
+Deno.test("working copy: the autosaved draft is restored on reopen; published is the fallback", () => {
+  const makeHtml = (title: string) =>
+    composeHandler({
+      title, theme: "estates", layout: "single",
+      slots: { main: [{ kind: "hero", variant: "atelier", props: { variant: "atelier", veil: false, kicker: "K", headline: title, lede: "L", credentials: "C", actions: [{ cls: "btn primary", href: "#main", label: "Begin" }] } }] },
+    } as never).html!;
+  const publishedHtml = makeHtml("Published title");
+  const draftHtml = makeHtml("Unsaved draft title"); // the edit made after Publish
+  const read = (store: Record<string, string>) => (slug: string) => store["aside/" + slug + "/index.html"] ?? "";
+
+  // a site edited after its last Publish: the draft wins (the working copy)
+  const withDraft = { "aside/my-site/index.html": publishedHtml, "aside/draft-my-site/index.html": draftHtml };
+  const wc = loadWorkingCopy("my-site", read(withDraft));
+  assert(wc.ok, JSON.stringify(wc));
+  assertEquals(wc.source, "draft");
+  assertEquals(wc.model!.title, "Unsaved draft title");
+
+  // a page slug: the draft key keeps the "~page" form (draft-my-site~about)
+  const pageStore = { "aside/my-site~about/index.html": publishedHtml, "aside/draft-my-site~about/index.html": draftHtml };
+  const wcPage = loadWorkingCopy("my-site~about", read(pageStore));
+  assertEquals(wcPage.source, "draft");
+  assertEquals(wcPage.model!.title, "Unsaved draft title");
+
+  // a site that never autosaved: the published page opens
+  const onlyPublished = { "aside/plain/index.html": publishedHtml };
+  const wcPub = loadWorkingCopy("plain", read(onlyPublished));
+  assert(wcPub.ok);
+  assertEquals(wcPub.source, "published");
+  assertEquals(wcPub.model!.title, "Published title");
+
+  // neither record: the named refusal, not a crash
+  const wcGhost = loadWorkingCopy("ghost", () => "");
+  assert(!wcGhost.ok);
+  assert((wcGhost.reason ?? "").length > 5);
+  // an illegal slug is refused before any read
+  const wcBad = loadWorkingCopy("Not A Slug", () => "");
+  assert(!wcBad.ok);
+  assert((wcBad.reason ?? "").toLowerCase().includes("slug"));
 });
 
 // ---------- OCP proof (SOLID O-application): the worlds are single-sourced ----------
