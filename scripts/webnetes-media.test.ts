@@ -10,7 +10,16 @@
  *   deno test --allow-read=. --allow-write scripts/webnetes-media.test.ts
  */
 import { assertEquals, assertThrows } from "jsr:@std/assert@1";
-import { igForSlug, validateMediaPayload, writeMedia } from "../shared/webnetes/studio/media.ts";
+import {
+  igForSlug,
+  importNameFor,
+  isPrivateHost,
+  MAX_UPLOAD_BYTES,
+  parseImportUrl,
+  validateMediaBytes,
+  validateMediaPayload,
+  writeMedia,
+} from "../shared/webnetes/studio/media.ts";
 
 // ---------- helpers: bytes in, base64 out ----------
 function b64(bytes: Uint8Array): string {
@@ -51,21 +60,54 @@ Deno.test("validate: lying magic bytes refuse by name (text wearing a .png name)
   );
 });
 
-Deno.test("validate: the 8 MB decoded ceiling refuses by name", () => {
-  const big = new Uint8Array(8 * 1024 * 1024 + 1);
+Deno.test("validate: the 25 MB decoded ceiling refuses by name", () => {
+  const big = new Uint8Array(MAX_UPLOAD_BYTES + 1);
   big.set(PNG.subarray(0, 8)); // real PNG magic, one byte over the line
+  assertThrows(() => validateMediaBytes("big.png", big), TypeError, "too large");
+});
+
+Deno.test("validate: exactly 25 MB decoded passes — the ceiling is inclusive", () => {
+  const full = new Uint8Array(MAX_UPLOAD_BYTES);
+  full.set(PNG.subarray(0, 8));
+  const v = validateMediaBytes("full.png", full);
+  assertEquals(v.bytes.byteLength, MAX_UPLOAD_BYTES);
+});
+
+// ---------- the URL source: Wix's Link icon → paste → Import --------------
+Deno.test("import: http and https URLs are accepted; every other scheme refuses", () => {
+  assertEquals(parseImportUrl("https://example.com/a/b.jpg").hostname, "example.com");
+  assertEquals(parseImportUrl("  http://example.com/photo.png  ").pathname, "/photo.png");
+  for (const bad of ["ftp://example.com/a.jpg", "file:///etc/passwd", "data:image/png;base64,AA==", "", "not a url"]) {
+    assertThrows(() => parseImportUrl(bad), TypeError, "import URL");
+  }
+});
+
+Deno.test("import: this machine and its network are refused by name", () => {
+  for (const host of [
+    "localhost", "app.localhost", "printer.local", "intranet.internal", "0.0.0.0",
+    "127.0.0.1", "10.2.3.4", "172.20.1.1", "192.168.1.10", "169.254.1.1",
+    "100.64.0.1", "224.0.0.1", "[::1]", "[fd00::1]", "[fe80::1]",
+  ]) {
+    assertEquals(isPrivateHost(host), true, host);
+  }
+  assertEquals(isPrivateHost("example.com"), false);
+  assertEquals(isPrivateHost("8.8.8.8"), false);
+});
+
+Deno.test("import: a URL carrying credentials refuses by name", () => {
   assertThrows(
-    () => validateMediaPayload({ name: "big.png", dataBase64: b64(big) }),
+    () => parseImportUrl("https://user:secret@example.com/a.jpg"),
     TypeError,
-    "too large",
+    "credentials",
   );
 });
 
-Deno.test("validate: exactly 8 MB decoded passes — the ceiling is inclusive", () => {
-  const full = new Uint8Array(8 * 1024 * 1024);
-  full.set(PNG.subarray(0, 8));
-  const v = validateMediaPayload({ name: "full.png", dataBase64: b64(full) });
-  assertEquals(v.bytes.byteLength, 8 * 1024 * 1024);
+Deno.test("import name: the served content type decides the extension", () => {
+  assertEquals(importNameFor(new URL("https://x.example/My%20Photo.jpeg?size=2"), "image/png"), "My-Photo.png");
+  assertEquals(importNameFor(new URL("https://x.example/"), "image/jpeg"), "imported.jpg");
+  assertEquals(importNameFor(new URL("https://x.example/a/b/../../../../etc/passwd.png"), "image/webp"), "passwd.webp");
+  assertThrows(() => importNameFor(new URL("https://x.example/a.svg"), "image/svg+xml"), TypeError, "not an image");
+  assertThrows(() => importNameFor(new URL("https://x.example/a.jpg"), "text/html"), TypeError, "not an image");
 });
 
 Deno.test('validate: "../" traversal in the name refuses by name', () => {

@@ -37,12 +37,37 @@ import {
   redirectTarget,
 } from "../../shared/webnetes/pages.ts";
 import type { PageModel } from "../../shared/webnetes/layout/page-model.ts";
+import {
+  importNameFor,
+  MAX_UPLOAD_BYTES,
+  parseImportUrl,
+  validateMediaBytes,
+  validateMediaPayload,
+} from "../../shared/webnetes/studio/media.ts";
+import {
+  listAccountSites,
+  listMedia,
+  type MediaKV,
+  mediaPathFor,
+  mediaResponse,
+  MediaStoreError,
+  parseMediaName,
+  readMedia,
+  readMediaPath,
+  saveMedia,
+} from "./media-store.ts";
 
 type Env = {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
   STUDIO_SITES: {
     get: (k: string) => Promise<string | null>;
     put: (k: string, v: string, opts?: { expirationTtl?: number }) => Promise<void>;
+    /** present on the real binding; optional so older test doubles stay valid */
+    list?: (opts: {
+      prefix?: string;
+      limit?: number;
+      cursor?: string;
+    }) => Promise<{ keys: Array<{ name: string }>; list_complete?: boolean; cursor?: string }>;
   };
   CF_GLOBAL_KEY?: string;
   CF_EMAIL?: string;
@@ -884,6 +909,169 @@ export default {
       const raw = await env.STUDIO_SITES.get(key);
       return json({ ok: true, slug, libraries: raw ? (JSON.parse(raw).libraries ?? []) : [] });
     }
+    // ── MEDIA: the hosted Media Manager's store ────────────────────────────
+    // Wix's article, kept as the panel's words (the four sources):
+    //   https://support.wix.com/en/article/studio-editor-adding-creating-and-uploading-images
+    //   "Click Media on the left side of the editor." → "Click + Upload Media."
+    //   "Your computer: Drag and drop files into the Media Manager or click
+    //    Upload from Computer."
+    //   "Other Wix sites: Click My Wix Account … Click Upload Selection."
+    //   "External platforms …: Click Connect … Click Upload Selection."
+    //   "A URL: Click the Link icon … Paste the URL link and click Import."
+    // The manual states NO numeric size limit and no format table; the 25 MB
+    // ceiling is our transport bound (MAX_UPLOAD_BYTES in media.ts), named
+    // honestly as ours, not as a Wix rule.
+    //
+    // The same four doors the local `deno task studio` serves exist here,
+    // backed by the KV binding instead of a filesystem (workers/edge/
+    // media-store.ts). Writes are owner-gated; the byte read is public
+    // because a published page's <img>/<video> fetch carries no token —
+    // exactly like a Wix media URL.
+    const mediaKV = env.STUDIO_SITES as unknown as MediaKV;
+    const mediaSite = (raw: string | null): string => {
+      const slug = raw ?? "";
+      if (!SLUG_RE.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
+      return slug.split("~")[0] ?? slug;
+    };
+    const mediaError = (e: unknown): Response => {
+      if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+      if (e instanceof MediaStoreError) return json({ ok: false, error: e.message }, 503);
+      throw e;
+    };
+    // the URL source's fetch: no credentials, no LAN (parseImportUrl), manual
+    // redirects so every hop is re-checked, a 15 s budget, and the same
+    // 25 MB ceiling as every other door
+    const fetchImport = async (src: URL): Promise<{ bytes: Uint8Array; type: string }> => {
+      let current = src;
+      for (let hop = 0; hop <= 3; hop++) {
+        const res = await fetch(current, {
+          redirect: "manual",
+          signal: AbortSignal.timeout(15_000),
+          headers: { accept: "image/*", "user-agent": "nanonetes-studio-media-import/1" },
+        });
+        if (res.status >= 300 && res.status < 400) {
+          const location = res.headers.get("location");
+          if (!location) throw new TypeError("the import URL redirected without a location");
+          if (hop === 3) throw new TypeError("the import URL redirected too many times");
+          current = parseImportUrl(new URL(location, current).toString());
+          continue;
+        }
+        if (!res.ok) throw new TypeError(`the import URL answered ${res.status}`);
+        const type = (res.headers.get("content-type") ?? "").split(";")[0]!.trim().toLowerCase();
+        const announced = Number(res.headers.get("content-length") ?? "0");
+        if (Number.isFinite(announced) && announced > MAX_UPLOAD_BYTES) {
+          throw new TypeError(`the import is over ${MAX_UPLOAD_BYTES} bytes (25 MB)`);
+        }
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+          throw new TypeError(`the import is over ${MAX_UPLOAD_BYTES} bytes (25 MB)`);
+        }
+        return { bytes, type };
+      }
+      throw new TypeError("the import URL redirected too many times");
+    };
+
+    // source 1 + the shared write door: POST /api/studio/media
+    //   JSON   { slug, filename, dataBase64, folder }  (the original contract)
+    //   BINARY ?slug=&filename=&folder=  (the 25 MB path: no base64 inflation,
+    //           so a phone video stays inside the worker's memory budget)
+    if (url.pathname === "/api/studio/media" && request.method === "POST") {
+      if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to upload media" }, 401);
+      const contentType = (request.headers.get("content-type") ?? "").split(";")[0]!.trim().toLowerCase();
+      try {
+        let site: string;
+        let name: string;
+        let folder: string;
+        let bytes: Uint8Array;
+        if (contentType === "application/json") {
+          let body: Record<string, unknown>;
+          try { body = await request.json() as Record<string, unknown>; } catch {
+            return json({ ok: false, error: "the body is not JSON" }, 400);
+          }
+          site = mediaSite(typeof body["slug"] === "string" ? body["slug"] : null);
+          const media = validateMediaPayload({ name: body["filename"], dataBase64: body["dataBase64"] });
+          name = media.name;
+          bytes = media.bytes;
+          folder = body["folder"] === undefined ? "" : String(body["folder"]);
+        } else {
+          site = mediaSite(url.searchParams.get("slug"));
+          bytes = new Uint8Array(await request.arrayBuffer());
+          if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+            return json({ ok: false, error: `media too large — ${bytes.byteLength} bytes, the limit is ${MAX_UPLOAD_BYTES} (25 MB)` }, 413);
+          }
+          const media = validateMediaBytes(url.searchParams.get("filename"), bytes);
+          name = media.name;
+          folder = url.searchParams.get("folder") ?? "";
+        }
+        // the folder law runs before any key is built
+        mediaPathFor(name, folder === "" ? undefined : folder);
+        const saved = await saveMedia(mediaKV, site, name, folder, bytes);
+        return json({ ok: true, path: saved.path, name, size: saved.size });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    // source 2: GET /api/studio/sites — "My Wix Account" lists the account's sites
+    if (url.pathname === "/api/studio/sites" && request.method === "GET") {
+      if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to read the account's sites" }, 401);
+      try {
+        return json({ ok: true, sites: await listAccountSites(mediaKV) });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    // source 3: POST /api/studio/media-import — "Paste the URL link and click Import."
+    if (url.pathname === "/api/studio/media-import" && request.method === "POST") {
+      if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to import media" }, 401);
+      let body: Record<string, unknown>;
+      try { body = await request.json() as Record<string, unknown>; } catch {
+        return json({ ok: false, error: "the body is not JSON" }, 400);
+      }
+      try {
+        const site = mediaSite(typeof body["slug"] === "string" ? body["slug"] : null);
+        const src = parseImportUrl(body["url"]);
+        const { bytes, type } = await fetchImport(src);
+        // importNameFor also proves the served content type is an image
+        const served = importNameFor(src, type);
+        const name = typeof body["filename"] === "string" && body["filename"] !== "" ? body["filename"] : served;
+        const media = validateMediaBytes(name, bytes);
+        const folder = body["folder"] === undefined ? "" : String(body["folder"]);
+        mediaPathFor(media.name, folder === "" ? undefined : folder);
+        const saved = await saveMedia(mediaKV, site, media.name, folder, media.bytes);
+        return json({ ok: true, path: saved.path, name: media.name, size: saved.size });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    // the grid: GET /api/studio/media-list?slug=&folder=
+    if (url.pathname === "/api/studio/media-list" && request.method === "GET") {
+      if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to read the media shelf" }, 401);
+      const slug = url.searchParams.get("slug") ?? "";
+      try {
+        const site = mediaSite(slug);
+        const folder = url.searchParams.get("folder") ?? "";
+        const listing = await listMedia(mediaKV, site, folder);
+        return json({ ok: true, slug, folder, files: listing.files, folders: listing.folders });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    // the bytes: GET|HEAD /api/studio/media?slug=&name= — thumbnails and the
+    // page itself; Range is honoured so a video can be played and seeked
+    if (url.pathname === "/api/studio/media" && (request.method === "GET" || request.method === "HEAD")) {
+      try {
+        const path = url.searchParams.get("name") ?? "";
+        const site = mediaSite(url.searchParams.get("slug"));
+        // the name grammar is shared with the write side: one optional folder,
+        // a bare file name, never a traversal
+        parseMediaName(path);
+        const stored = await readMedia(mediaKV, site, path);
+        if (!stored) return json({ ok: false, error: "not found" }, 404);
+        return mediaResponse(stored, request);
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
     // G-multipage: a page's slug change leaves Wix's 301 behind it — "Wix
     // automatically creates a 301 redirect for the page so the old link
     // refers to the new link" (studio-editor-adding-and-managing-pages). The
@@ -1135,6 +1323,28 @@ export default {
         const raw = await env.STUDIO_SITES.get("site:" + site);
         if (!raw) return notFoundPage(env, url, request);
         return await seoResponse(env, site, `${url.origin}/`, (name) => url.origin + pagePathFor(name), seoFile);
+      }
+      // A site's uploaded media: the composed page references
+      // `assets/studio/<folder?>/<name>`, and those bytes live in KV, not in
+      // the static bundle. A name the store does not hold falls through to
+      // the asset server, so a file shipped in public/ still wins — and a
+      // published page's <img>/<video> needs no token, like a Wix media URL.
+      if (url.pathname.startsWith("/assets/studio/")) {
+        let rel: string;
+        try {
+          // the store's grammar is site-relative — no leading slash
+          rel = decodeURIComponent(url.pathname.slice(1));
+        } catch {
+          return json({ ok: false, error: "the media path is not valid URL encoding" }, 400);
+        }
+        try {
+          const stored = await readMediaPath(mediaKV, site, rel);
+          if (stored) return mediaResponse(stored, request);
+        } catch (e) {
+          if (e instanceof MediaStoreError) return json({ ok: false, error: e.message }, 503);
+          if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+          throw e;
+        }
       }
       const pageName = pageNameFromPath(url.pathname);
       if (pageName === null) {

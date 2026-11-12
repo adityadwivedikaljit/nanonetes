@@ -385,18 +385,37 @@
   // page.
   //   https://support.wix.com/en/article/studio-editor-adding-alt-text-to-images
   //   https://support.wix.com/en/article/studio-editor-adding-creating-and-uploading-images
-  const MEDIA_MAX_KB = 300;
-  const MEDIA_TYPES = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "image/gif": ".gif" };
+  // The upload ceiling is the server's own (shared/webnetes/studio/media.ts,
+  // MAX_UPLOAD_BYTES, exposed on the engine). Wix's article documents the four
+  // sources but no numeric limit — this is the studio's transport bound, and
+  // it clears any normal phone or camera photograph.
+  //   https://support.wix.com/en/article/studio-editor-adding-creating-and-uploading-images
+  // The shelf holds the two media kinds the Video and Image elements take:
+  // Wix's Single Video Player source list is "Upload your own video or embed
+  // one from a social network" — an uploaded clip is the first door.
+  const MEDIA_TYPES = {
+    "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "image/gif": ".gif",
+    "video/mp4": ".mp4", "video/webm": ".webm", "video/ogg": ".ogg",
+  };
+  const VIDEO_FILE_RE = /\.(mp4|webm|ogv|ogg)$/i;
   const mediaSite = () =>
     (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").split("~")[0] || "";
+  // the hosted studio gates every media WRITE and every listing behind the
+  // owner's Firebase token (the edge verifies the admin claim); the public
+  // byte route needs none. One helper, so no call site forgets the token.
+  const mediaAuth = async (extra) => {
+    let tok = "";
+    try { tok = (await window.NN_AUTH?.user?.getIdToken?.()) || ""; } catch { /* signed out */ }
+    return { ...(extra || {}), ...(tok ? { authorization: "Bearer " + tok } : {}) };
+  };
   const mediaThumb = (site, rec) => {
-    if (rec.path.startsWith("data:image/")) return rec.path;
+    if (rec.path.startsWith("data:")) return rec.path;
     return "/api/studio/media?slug=" + encodeURIComponent(site) + "&name=" +
       encodeURIComponent(rec.path.replace(/^assets\/studio\//, ""));
   };
   const mediaSafeName = (file) => {
-    const ext = (file.name.match(/\.(jpe?g|png|webp|gif)$/i)?.[0] ?? MEDIA_TYPES[file.type] ?? "").toLowerCase();
-    const stem = file.name.replace(/\.[^.]*$/, "").replace(/[^A-Za-z0-9.-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "picture";
+    const ext = (file.name.match(/\.(jpe?g|png|webp|gif|mp4|webm|ogv|ogg)$/i)?.[0] ?? MEDIA_TYPES[file.type] ?? "").toLowerCase();
+    const stem = file.name.replace(/\.[^.]*$/, "").replace(/[^A-Za-z0-9.-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || (VIDEO_FILE_RE.test(ext) ? "video" : "picture");
     return stem + (ext || ".png");
   };
   const readDataUrl = (file) =>
@@ -429,13 +448,220 @@
     let files = [], folders = [];
     if (site) {
       try {
-        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(site)).then((x) => x.json());
+        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(site), {
+          headers: await mediaAuth(),
+        }).then((x) => x.json());
         if (r.ok) { files = r.files ?? []; folders = r.folders ?? []; }
-      } catch { /* the edge has no disk listing; the shelf's records still list */ }
+      } catch { /* the shelf's records still list when the wire is down */ }
     }
     let records = scan.records;
     let folder = "";
     let views = M.mergeMedia(records, files);
+    // ---- THE FOUR SOURCES (Wix: + Upload Media → choose a source) ----------
+    // The manual's words, kept as the panel's:
+    //   https://support.wix.com/en/article/studio-editor-adding-creating-and-uploading-images
+    //   "Your computer: drag and drop files or click Upload from Computer."
+    //   "Other Wix sites: click My Wix Account, select the site folder,
+    //    select files, click Upload Selection."
+    //   "External platforms ...: click the platform, click Connect, select
+    //    files, click Upload Selection."
+    //   "A URL: click the Link icon, paste the URL, click Import."
+    const maxBytes = M.MAX_UPLOAD_BYTES ?? 25 * 1024 * 1024;
+    const maxMb = Math.round(maxBytes / (1024 * 1024));
+    let uploaderOpen = views.length === 0;
+    let source = "computer";
+    let accountSites = null;
+    let accountSite = "";
+    let accountFiles = [];
+    let accountStatus = "";
+    let connectOpen = false;
+    let connectFiles = [];
+    let connectStatus = "";
+    let pickSet = new Set();
+    let importValue = "";
+    const baseName = (path) => {
+      const raw = String(path).split("?")[0].split("/").pop() ?? "picture";
+      try { return decodeURIComponent(raw); } catch { return raw; }
+    };
+    // one picture, one name: an incoming name that the shelf already wears
+    // gains -2, -3, … so a copy never silently replaces another record
+    const uniqueName = (base) => {
+      const taken = new Set([...files.map((f) => f.name), ...records.map((r) => r.name)]);
+      const dot = base.lastIndexOf(".");
+      const stem = dot > 0 ? base.slice(0, dot) : base;
+      const ext = dot > 0 ? base.slice(dot) : "";
+      let name = base;
+      for (let i = 2; taken.has(name) && i < 1000; i++) name = stem + "-" + i + ext;
+      return name;
+    };
+    const noteFile = (path) => {
+      files = [{ name: baseName(path), path, mtime: Date.now() }, ...files.filter((f) => f.path !== path)];
+    };
+    const persistRecord = async (record) => {
+      records = M.upsertMedia(records, record);
+      const libs = S.assetLibs ? S.assetLibs(site) : [];
+      const payload = M.librariesWithMedia(libs, records);
+      if (S.setAssetLibs) S.setAssetLibs(site, payload);
+      const remote = S.persistAssets ? await S.persistAssets(site, payload) : false;
+      return remote;
+    };
+    // the ONE write door: raw bytes, the name in the query. The server reads
+    // the magic bytes; nothing is base64-inflated on the way, so a 25 MB
+    // phone video stays inside the worker's memory budget. The local studio
+    // server accepts the same raw form (scripts/studio-server.ts), so the
+    // hosted and local editors share one transport.
+    const putMediaBlob = async (blob, safe) => {
+      const q = new URLSearchParams({ slug: site, filename: safe });
+      if (folder) q.set("folder", folder);
+      const res = await fetch("/api/studio/media?" + q.toString(), {
+        method: "POST",
+        headers: await mediaAuth({ "content-type": blob.type || "application/octet-stream" }),
+        body: blob,
+      });
+      let data = null;
+      try { data = await res.json(); } catch { /* a non-JSON answer is named below */ }
+      if (!res.ok || !data || data.ok !== true || typeof data.path !== "string") {
+        throw new Error((data && data.error) || ("the media store refused the upload (" + res.status + ")"));
+      }
+      return data;
+    };
+    // a picture read from elsewhere (another site's shelf, the connected
+    // platform, a pasted URL's bytes) lands through the one upload door
+    const copyRemote = async (fetchUrl, name, title) => {
+      const res = await fetch(fetchUrl);
+      if (!res.ok) throw new Error("reading the picture failed (" + res.status + ")");
+      const blob = await res.blob();
+      if (blob.size > maxBytes) throw new Error("over " + maxMb + " MB");
+      const safe = uniqueName(name);
+      const r = await putMediaBlob(blob, safe);
+      await persistRecord({
+        name: safe, path: r.path, title: title || safe.replace(/\.[^.]+$/, ""), alt: "", addedAt: Date.now(),
+      });
+      noteFile(r.path);
+      return { name: safe, path: r.path };
+    };
+    const copySelection = async (items) => {
+      if (!items.length) return;
+      if (!site) { draw("Open a site first — the pictures land on its shelf.", true); return; }
+      const bad = [];
+      let last = null;
+      for (const it of items) {
+        try {
+          last = await copyRemote(it.fetchUrl, it.name, it.title);
+        } catch (e) {
+          bad.push(it.name + " (" + String(e?.message ?? e).slice(0, 90) + ")");
+        }
+      }
+      pickSet = new Set();
+      if (last) S.__mediaSel = last.path;
+      draw(
+        bad.length
+          ? bad.join(" · ")
+          : "Uploaded " + (items.length - bad.length) + " picture(s) — name the alt text below.",
+        bad.length > 0,
+      );
+    };
+    const loadAccountSites = async () => {
+      accountStatus = "Reading the account's sites...";
+      try {
+        const r = await fetch("/api/studio/sites", { headers: await mediaAuth() }).then((x) => x.json());
+        accountSites = r.ok && Array.isArray(r.sites) ? r.sites : [];
+        accountStatus = accountSites.length
+          ? ""
+          : "The account has no other sites with a studio shelf yet.";
+      } catch {
+        accountSites = [];
+        accountStatus = "The media store is not answering — My Wix Account reads the account's sites from it.";
+      }
+      draw();
+    };
+    const loadAccount = async (nextSite) => {
+      accountStatus = "Reading " + nextSite + "...";
+      accountFiles = [];
+      pickSet = new Set();
+      draw();
+      const list = [];
+      try {
+        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(nextSite), {
+          headers: await mediaAuth(),
+        }).then((x) => x.json());
+        if (!r.ok) throw new Error(r.error ?? "the list refused");
+        list.push(...(r.files ?? []));
+        for (const f of r.folders ?? []) {
+          const fr = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(nextSite) + "&folder=" + encodeURIComponent(f), {
+            headers: await mediaAuth(),
+          }).then((x) => x.json());
+          if (fr.ok) list.push(...(fr.files ?? []));
+        }
+        accountFiles = list;
+        accountStatus = list.length ? "" : "That site's shelf is empty.";
+      } catch (e) {
+        accountStatus = "That site's shelf could not be read: " + String(e?.message ?? e).slice(0, 120);
+      }
+      draw();
+    };
+    const loadConnect = async () => {
+      connectStatus = "Connecting to Instagram…";
+      connectFiles = [];
+      pickSet = new Set();
+      draw();
+      if (!site) {
+        connectStatus = "Open a site first — the platform is connected to a site.";
+        draw();
+        return;
+      }
+      try {
+        const r = await fetch("/api/studio/ig/" + encodeURIComponent(site), { headers: await mediaAuth() }).then((x) => x.json());
+        if (!r.ok) {
+          // the harvest directories are deliberately stripped from deploys
+          // (scripts/deploy.sh: lead-intel is internal) — the hosted studio
+          // has no Instagram bytes to list, and honesty beats a fake empty
+          connectStatus = "The Instagram harvest is not on the hosted studio — Connect it from the local studio, or bring the picture in through Import.";
+          draw();
+          return;
+        }
+        const entries = Object.values(r?.bySlug ?? {});
+        const out = [];
+        for (const e of entries) {
+          const label = e.businessName || e.handle || "Instagram";
+          if (e.pic) out.push({ path: e.pic, name: baseName(e.pic), title: label });
+          for (const p of e.media?.images ?? []) out.push({ path: p, name: baseName(p), title: label });
+        }
+        connectFiles = out;
+        connectStatus = out.length ? "" : "No pictures are connected to this site yet — the Instagram harvest holds none.";
+      } catch (e) {
+        connectStatus = "Instagram could not be read: " + String(e?.message ?? e).slice(0, 120);
+      }
+      draw();
+    };
+    const importByUrl = async (raw) => {
+      if (!site) { draw("Open a site first — the picture lands on its shelf.", true); return; }
+      S.__mediaMsg = { text: "Importing " + raw.slice(0, 90) + "…", bad: false };
+      draw();
+      let r;
+      try {
+        r = await fetch("/api/studio/media-import", {
+          method: "POST",
+          headers: await mediaAuth({ "content-type": "application/json" }),
+          body: JSON.stringify({ slug: site, url: raw, folder: folder || undefined }),
+        }).then((x) => x.json());
+      } catch (e) {
+        draw(
+          "The import could not be sent: " + String(e?.message ?? e).slice(0, 120) +
+            " — the media store did not answer.",
+          true,
+        );
+        return;
+      }
+      if (!r.ok) { draw(r.error || "the import was refused", true); return; }
+      await persistRecord({
+        name: r.name, path: r.path, title: r.name.replace(/\.[^.]+$/, ""), alt: "", addedAt: Date.now(),
+      });
+      noteFile(r.path);
+      S.__mediaSel = r.path;
+      importValue = "";
+      draw("Imported " + r.name + " — name its alt text below.", false);
+    };
     const draw = (msg, bad) => {
       if (msg !== undefined) S.__mediaMsg = { text: msg, bad: bad === true };
       views = M.mergeMedia(records, files);
@@ -450,16 +676,165 @@
       const titles = S.el("div", { class: "mm-titles" });
       titles.append(S.el("div", { class: "mm-title" }, "Media Manager"));
       titles.append(S.el("div", { class: "mm-sub" },
-        "My Uploads — this site's pictures. Alt text is the honesty law: a picture enters the page named."));
+        "My Uploads — this site's pictures and videos. Alt text is the honesty law: a picture enters the page named."));
       const up = S.el("button", { class: "mm-primary", type: "button" }, "+ Upload Media");
       head.append(titles, up);
-      const input = S.el("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", multiple: "" });
+      const input = S.el("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/ogg", multiple: "" });
       input.className = "mm-file";
       input.hidden = true;
-      up.addEventListener("click", () => input.click());
+      up.addEventListener("click", () => { uploaderOpen = true; draw(); });
       up.title = folder ? "Upload into " + folder : "Upload to the site's shelf";
-      const note = S.el("div", { class: "mm-sources" },
-        "Drag files here, or upload from your computer. The other Wix sources (My Wix Account, Connect, Import) are not part of this build.");
+
+      // the source chooser — Wix's left-side list inside the upload flow
+      const uploader = S.el("section", { class: "mm-uploader", "aria-label": "Upload sources" });
+      if (!uploaderOpen) uploader.hidden = true;
+      const rail = S.el("div", { class: "mm-source-rail", role: "group", "aria-label": "Upload sources" });
+      const pick = (key, label, hint) => {
+        const b = S.el("button", { class: "mm-source" + (source === key ? " on" : ""), type: "button" }, label);
+        if (hint) b.title = hint;
+        b.setAttribute("aria-pressed", String(source === key));
+        b.addEventListener("click", () => { source = key; pickSet = new Set(); draw(); });
+        rail.append(b);
+      };
+      pick("computer", "Your computer", "Drag files here, or upload from your computer");
+      pick("account", "My Wix Account", "Your other sites' media — select the site folder, select files, Upload Selection");
+      pick("connect", "Connect", "An external platform — click the platform, click Connect, select files, Upload Selection");
+      pick("link", "Import", "The Link icon — paste an image URL, then Import");
+      uploader.append(rail);
+
+      const pane = S.el("div", { class: "mm-source-pane" });
+      if (source === "computer") {
+        pane.append(S.el("p", { class: "mm-hint" }, "Drag files onto this panel, or"));
+        const pickBtn = S.el("button", { class: "mm-btn", type: "button" }, "Upload from Computer");
+        pickBtn.addEventListener("click", () => input.click());
+        pane.append(pickBtn);
+        pane.append(S.el("p", { class: "mm-hint" },
+          "JPEG, PNG, WEBP or GIF — up to " + maxMb + " MB each. A phone or camera photo belongs here."));
+      }
+      if (source === "account") {
+        if (accountSites === null) {
+          pane.append(S.el("p", { class: "mm-hint" }, accountStatus || "Reading the account's sites…"));
+          setTimeout(() => { void loadAccountSites(); }, 0);
+        } else {
+          pane.append(S.el("p", { class: "mm-hint" },
+            "Pick the site folder, then the pictures to bring onto this site's shelf."));
+          const lab = S.el("label", { class: "mm-field" });
+          lab.append(S.el("span", { class: "mm-label" }, "Site folder"));
+          const sel = S.el("select", { class: "mm-input" });
+          sel.append(S.el("option", { value: "" }, "Choose a site…"));
+          for (const s of accountSites) {
+            if (s.slug === site) continue;
+            const bits = [s.slug];
+            if (s.media) bits.push(s.media + (s.media === 1 ? " picture" : " pictures"));
+            if (s.instagram) bits.push("Instagram connected");
+            sel.append(S.el("option", { value: s.slug }, bits.join(" · ")));
+          }
+          sel.value = accountSite;
+          sel.addEventListener("change", () => { accountSite = sel.value; if (accountSite) void loadAccount(accountSite); });
+          lab.append(sel);
+          pane.append(lab);
+          if (accountStatus) pane.append(S.el("p", { class: "mm-hint" }, accountStatus));
+          if (accountFiles.length) {
+            const pickGrid = S.el("div", { class: "mm-grid mm-pick-grid" });
+            for (const f of accountFiles) {
+              const on = pickSet.has(f.path);
+              const tile = S.el("button", {
+                class: "mm-tile" + (on ? " on" : ""), type: "button", title: f.path,
+              });
+              tile.setAttribute("aria-pressed", String(on));
+              const img = S.el("img", { class: "mm-thumb", alt: "" });
+              img.src = mediaThumb(accountSite, f);
+              img.addEventListener("error", () => { img.remove(); tile.insertBefore(S.el("span", { class: "mm-missing" }, "no preview"), tile.firstChild); });
+              tile.append(img);
+              const meta = S.el("span", { class: "mm-meta" });
+              meta.append(S.el("span", { class: "mm-name" }, f.name));
+              tile.append(meta);
+              tile.addEventListener("click", () => {
+                if (pickSet.has(f.path)) pickSet.delete(f.path); else pickSet.add(f.path);
+                draw();
+              });
+              pickGrid.append(tile);
+            }
+            pane.append(pickGrid);
+            const uploadSel = S.el("button", { class: "mm-primary", type: "button" }, "Upload Selection");
+            uploadSel.disabled = pickSet.size === 0;
+            uploadSel.addEventListener("click", () => {
+              const items = accountFiles.filter((f) => pickSet.has(f.path)).map((f) => ({
+                fetchUrl: mediaThumb(accountSite, f), name: f.name, title: f.name.replace(/\.[^.]+$/, ""),
+              }));
+              void copySelection(items);
+            });
+            pane.append(uploadSel);
+          }
+        }
+      }
+      if (source === "connect") {
+        pane.append(S.el("p", { class: "mm-hint" },
+          "Pick a platform, click Connect, then choose its pictures and Upload Selection."));
+        if (!connectOpen) {
+          const row = S.el("div", { class: "mm-platform" });
+          const name = S.el("span", { class: "mm-platform-name" }, "Instagram");
+          const go = S.el("button", { class: "mm-btn", type: "button" }, "Connect");
+          go.disabled = !site;
+          go.addEventListener("click", () => { connectOpen = true; void loadConnect(); });
+          row.append(name, go);
+          pane.append(row);
+          if (!site) pane.append(S.el("p", { class: "mm-hint" }, "Open a site first — a platform is connected to a site."));
+        } else {
+          if (connectStatus) pane.append(S.el("p", { class: "mm-hint" }, connectStatus));
+          if (connectFiles.length) {
+            const pickGrid = S.el("div", { class: "mm-grid mm-pick-grid" });
+            for (const f of connectFiles) {
+              const on = pickSet.has(f.path);
+              const tile = S.el("button", { class: "mm-tile" + (on ? " on" : ""), type: "button", title: f.path });
+              tile.setAttribute("aria-pressed", String(on));
+              const img = S.el("img", { class: "mm-thumb", alt: "" });
+              img.src = "/" + f.path;
+              img.addEventListener("error", () => { img.remove(); tile.insertBefore(S.el("span", { class: "mm-missing" }, "no preview"), tile.firstChild); });
+              tile.append(img);
+              const meta = S.el("span", { class: "mm-meta" });
+              meta.append(S.el("span", { class: "mm-name" }, f.name));
+              tile.append(meta);
+              tile.addEventListener("click", () => {
+                if (pickSet.has(f.path)) pickSet.delete(f.path); else pickSet.add(f.path);
+                draw();
+              });
+              pickGrid.append(tile);
+            }
+            pane.append(pickGrid);
+            const uploadSel = S.el("button", { class: "mm-primary", type: "button" }, "Upload Selection");
+            uploadSel.disabled = pickSet.size === 0;
+            uploadSel.addEventListener("click", () => {
+              const items = connectFiles.filter((f) => pickSet.has(f.path)).map((f) => ({
+                fetchUrl: "/" + f.path, name: f.name, title: f.title,
+              }));
+              void copySelection(items);
+            });
+            pane.append(uploadSel);
+          }
+        }
+      }
+      if (source === "link") {
+        pane.append(S.el("p", { class: "mm-hint" },
+          "Paste the image's URL, then Import. The studio fetches it and lands it on this site's shelf — no external link rides the page."));
+        const form = S.el("form", { class: "mm-import-form" });
+        const urlIn = S.el("input", {
+          type: "url", class: "mm-input", placeholder: "https://…/photo.jpg", "aria-label": "Image URL",
+        });
+        urlIn.value = importValue;
+        urlIn.addEventListener("input", () => { importValue = urlIn.value; });
+        const go = S.el("button", { class: "mm-btn", type: "submit" }, "Import");
+        form.append(urlIn, go);
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const typed = importValue.trim();
+          if (!typed) return;
+          go.disabled = true;
+          void importByUrl(typed).finally(() => { go.disabled = false; });
+        });
+        pane.append(form);
+      }
+      uploader.append(pane);
 
       const status = S.el("div", { class: "mm-status", role: "status" });
       if (S.__mediaMsg) {
@@ -481,27 +856,38 @@
       const grid = S.el("div", { class: "mm-grid" });
       if (!visible.length) {
         grid.append(S.el("div", { class: "kiln-empty" },
-          folder ? "Nothing on this shelf yet." : "No media yet. Use + Upload Media to bring the first picture onto this site's shelf."));
+          folder ? "Nothing on this shelf yet." : "No media yet. Use + Upload Media to bring the first picture or video onto this site's shelf."));
       }
       for (const v of visible) {
         const tile = S.el("button", { class: "mm-tile" + (selected && selected.path === v.path ? " on" : ""), type: "button", title: v.path });
-        if (v.onDisk || v.path.startsWith("data:image/")) {
-          const img = S.el("img", { class: "mm-thumb", alt: "" });
-          img.src = mediaThumb(site, v);
-          img.addEventListener("error", () => {
-            img.remove();
-            tile.insertBefore(S.el("span", { class: "mm-missing" }, "no preview"), tile.firstChild);
-          });
-          tile.append(img);
+        const isVideo = VIDEO_FILE_RE.test(v.name) || VIDEO_FILE_RE.test(v.path);
+        if (v.onDisk || v.path.startsWith("data:") || v.path.startsWith("assets/studio/")) {
+          if (isVideo) {
+            const vid = S.el("video", { class: "mm-thumb", muted: "", playsinline: "", preload: "metadata" });
+            vid.src = mediaThumb(site, v);
+            tile.append(vid);
+          } else {
+            const img = S.el("img", { class: "mm-thumb", alt: "" });
+            img.src = mediaThumb(site, v);
+            img.addEventListener("error", () => {
+              img.remove();
+              tile.insertBefore(S.el("span", { class: "mm-missing" }, "no preview"), tile.firstChild);
+            });
+            tile.append(img);
+          }
         } else {
           tile.append(S.el("span", { class: "mm-missing" }, "not in this session"));
         }
         const meta = S.el("span", { class: "mm-meta" });
         meta.append(S.el("span", { class: "mm-name" }, v.title || v.name));
-        const explicit = v.alt.trim() !== "";
-        const fallback = !explicit && v.title.trim() !== "";
-        meta.append(S.el("span", { class: "mm-badge" + (explicit ? " ok" : fallback ? "" : " bad") },
-          explicit ? "alt" : fallback ? "alt = title" : "needs alt"));
+        if (isVideo) {
+          meta.append(S.el("span", { class: "mm-badge" }, "video"));
+        } else {
+          const explicit = v.alt.trim() !== "";
+          const fallback = !explicit && v.title.trim() !== "";
+          meta.append(S.el("span", { class: "mm-badge" + (explicit ? " ok" : fallback ? "" : " bad") },
+            explicit ? "alt" : fallback ? "alt = title" : "needs alt"));
+        }
         tile.append(meta);
         tile.addEventListener("click", () => { S.__mediaSel = v.path; draw(); });
         grid.append(tile);
@@ -509,22 +895,29 @@
 
       const detail = S.el("div", { class: "mm-detail" });
       if (!selected) {
-        detail.append(S.el("div", { class: "kiln-empty" }, "Select a picture to name its alt text and add it to the page."));
+        detail.append(S.el("div", { class: "kiln-empty" }, "Select a file to name it and add it to the page."));
       } else {
         const draft = { ...selected };
+        const selectedIsVideo = VIDEO_FILE_RE.test(selected.name) || VIDEO_FILE_RE.test(selected.path);
         const preview = S.el("div", { class: "mm-preview-wrap" });
-        if (selected.onDisk || selected.path.startsWith("data:image/")) {
-          const big = S.el("img", { class: "mm-preview", alt: "" });
-          big.src = mediaThumb(site, selected);
-          big.addEventListener("error", () => { big.remove(); preview.append(S.el("span", { class: "mm-missing" }, "no preview in this session")); });
-          preview.append(big);
+        if (selected.onDisk || selected.path.startsWith("data:") || selected.path.startsWith("assets/studio/")) {
+          if (selectedIsVideo) {
+            const big = S.el("video", { class: "mm-preview", muted: "", playsinline: "", preload: "metadata" });
+            big.src = mediaThumb(site, selected);
+            preview.append(big);
+          } else {
+            const big = S.el("img", { class: "mm-preview", alt: "" });
+            big.src = mediaThumb(site, selected);
+            big.addEventListener("error", () => { big.remove(); preview.append(S.el("span", { class: "mm-missing" }, "no preview in this session")); });
+            preview.append(big);
+          }
         } else {
           preview.append(S.el("span", { class: "mm-missing" }, "the file is not on this shelf in this session"));
         }
         const fields = S.el("div", { class: "mm-fields" });
         const titleLab = S.el("label", { class: "mm-field" });
         titleLab.append(S.el("span", { class: "mm-label" }, "Title"));
-        const titleIn = S.el("input", { type: "text", class: "mm-input", spellcheck: "false", placeholder: "The picture's title" });
+        const titleIn = S.el("input", { type: "text", class: "mm-input", spellcheck: "false", placeholder: selectedIsVideo ? "The video's title" : "The picture's title" });
         titleIn.value = selected.title;
         titleIn.addEventListener("input", () => { draft.title = titleIn.value; });
         titleLab.append(titleIn);
@@ -533,25 +926,20 @@
         const altIn = S.el("input", { type: "text", class: "mm-input", spellcheck: "false", placeholder: "Defaults to the title" });
         altIn.value = selected.alt;
         altIn.addEventListener("input", () => { draft.alt = altIn.value; });
-        altLab.append(altIn, S.el("span", { class: "mm-hint" },
-          "What's in the image? The page's Image element refuses an unnamed picture."));
-        fields.append(titleLab, altLab);
+        if (!selectedIsVideo) {
+          altLab.append(altIn, S.el("span", { class: "mm-hint" },
+            "What's in the image? The page's Image element refuses an unnamed picture."));
+        }
+        fields.append(titleLab, ...(selectedIsVideo ? [] : [altLab]));
 
         const actions = S.el("div", { class: "mm-actions" });
         const save = S.el("button", { class: "mm-btn", type: "button" }, "Done");
         const place = S.el("button", { class: "mm-primary", type: "button" }, "Add to Page");
-        const persist = async (record) => {
-          const next = M.upsertMedia(records, {
+        const persist = (record) =>
+          persistRecord({
             name: record.name, path: record.path, title: record.title, alt: record.alt,
             addedAt: record.addedAt || Date.now(),
           });
-          records = next;
-          const libs = S.assetLibs ? S.assetLibs(site) : [];
-          const payload = M.librariesWithMedia(libs, next);
-          if (S.setAssetLibs) S.setAssetLibs(site, payload);
-          const remote = S.persistAssets ? await S.persistAssets(site, payload) : false;
-          return remote;
-        };
         save.addEventListener("click", async () => {
           const remote = await persist(draft);
           S.__mediaSel = draft.path;
@@ -560,6 +948,26 @@
             : "Saved in this browser; the edge did not answer, so it is not on the site's edge shelf yet.", !remote);
         });
         place.addEventListener("click", async () => {
+          // a video is the Video element's file source (the manual's first
+          // door: "Upload your own video"); a picture keeps the honesty law.
+          if (selectedIsVideo) {
+            await persist(draft);
+            S.__mediaSel = draft.path;
+            const citizen = state.citizens.find((c) => c.kind === "video");
+            if (!citizen) { draw("The Video element is missing from the catalog — nothing was added.", true); return; }
+            const id = S.nextInstanceId("video");
+            const props = { ...(citizen.defaults ?? {}), src: draft.path, title: draft.title || draft.name, url: "" };
+            const list = state.model.slots.main ?? (state.model.slots.main = []);
+            list.push({ kind: "video", variant: "single", props, id });
+            state.working[id] = { ...props };
+            S.record?.("media: added " + draft.name + " to the page");
+            S.renderLayers?.();
+            S.renderInspector?.();
+            S.scheduleCompose();
+            S.flash?.("added " + draft.name + " to the page");
+            draw("Added to the page — " + draft.name + ".", false);
+            return;
+          }
           const alt = M.effectiveAlt(draft);
           if (!alt) {
             status.textContent = "Name the picture first — the honesty law refuses an unnamed image. Add a title or alt text, then try again.";
@@ -590,36 +998,61 @@
       // upload: the panel's own paths — drag/drop + Upload from Computer
       const uploads = async (list) => {
         const bad = [];
+        let remoteOk = true;
+        let moved = false;
         for (const f of [...list]) {
-          if (!MEDIA_TYPES[f.type]) { bad.push(f.name + " (not a JPEG, PNG, WEBP or GIF)"); continue; }
-          if (f.size > MEDIA_MAX_KB * 1024) { bad.push(f.name + " (over " + MEDIA_MAX_KB + " KB)"); continue; }
-          const safe = mediaSafeName(f);
-          let path;
-          try {
-            path = await readDataUrl(f);
-          } catch (e) { bad.push(f.name + " (" + String(e.message ?? e) + ")"); continue; }
+          const clip = VIDEO_FILE_RE.test(f.name) || String(f.type || "").startsWith("video/");
+          const known = MEDIA_TYPES[f.type] || clip || /\.(jpe?g|png|webp|gif)$/i.test(f.name);
+          if (!known) { bad.push(f.name + " (not a JPEG, PNG, WEBP, GIF, MP4, WEBM or OGG)"); continue; }
+          if (f.size > maxBytes) { bad.push(f.name + " (over " + maxMb + " MB)"); continue; }
+          if (clip && !site) {
+            bad.push(f.name + " (videos upload to the site's shelf — open the site's page first)");
+            continue;
+          }
+          const safe = uniqueName(mediaSafeName(f));
+          let path = "";
+          let onShelf = false;
+          let uploadError = "";
           if (site) {
             try {
-              const r = await fetch("/api/studio/media", {
-                method: "POST",
-                headers: { "content-type": "application/json" },
-                body: JSON.stringify({ slug: site, folder: folder || undefined, filename: safe, dataBase64: path.slice(path.indexOf(",") + 1) }),
-              }).then((x) => x.json());
-              // the disk write is the better home; the data URL stays the fallback
-              if (r.ok && typeof r.path === "string") path = r.path;
-            } catch { /* edge: the picture rides the page as an embedded data URL */ }
+              // the raw door: the file's own bytes, no base64 pass — this is
+              // what makes a 25 MB phone video land on the hosted studio
+              const r = await putMediaBlob(f, safe);
+              path = r.path;
+              onShelf = true;
+            } catch (e) {
+              uploadError = String(e?.message ?? e) || "the media store refused the upload";
+            }
+          } else {
+            uploadError = "open the site's page first — an upload needs a site shelf";
           }
-          records = M.upsertMedia(records, { name: safe, path, title: f.name, alt: "", addedAt: Date.now() });
+          // offline / no-server sessions still get the old embedded fallback
+          // for SMALL pictures only (the shelf's path ceiling is ~900 KB
+          // encoded). A video never embeds; it must reach the shelf, and the
+          // real refusal is the store's own words — never a fake "run the
+          // local server" recipe on a hosted editor that has a store now.
+          if (!onShelf) {
+            if (clip || f.size > 700_000) {
+              bad.push(f.name + " (" + uploadError + ")");
+              continue;
+            }
+            try {
+              path = await readDataUrl(f);
+            } catch (e) { bad.push(f.name + " (" + String(e.message ?? e) + ")"); continue; }
+            if (path.length > 900_000) {
+              bad.push(f.name + " (" + (uploadError || "too large to embed without the media store") + ")");
+              continue;
+            }
+          }
+          remoteOk = await persistRecord({ name: safe, path, title: f.name, alt: "", addedAt: Date.now() });
+          moved = true;
+          if (onShelf) noteFile(path);
           S.__mediaSel = path;
         }
-        const libs = S.assetLibs ? S.assetLibs(site) : [];
-        const payload = M.librariesWithMedia(libs, records);
-        if (S.setAssetLibs) S.setAssetLibs(site, payload);
-        const remote = S.persistAssets ? await S.persistAssets(site, payload) : false;
         const okMsg = "Uploaded. Name its alt text below — the page will not take an unnamed picture.";
         draw(
           bad.length ? bad.join(" · ") : okMsg,
-          bad.length > 0 || !remote,
+          bad.length > 0 || (moved && !remoteOk),
         );
         if (bad.length) S.flash?.(bad[0]);
       };
@@ -634,10 +1067,10 @@
         e.preventDefault();
         root.classList.remove("drag");
         const list = e.dataTransfer?.files ? [...e.dataTransfer.files] : [];
-        if (list.length) void uploads(list);
+        if (list.length) { uploaderOpen = true; void uploads(list); }
       });
 
-      root.append(head, input, note, status, chips, grid, detail);
+      root.append(head, input, uploader, status, chips, grid, detail);
       host.append(root);
     };
     draw();

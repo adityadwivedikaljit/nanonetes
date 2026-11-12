@@ -1,8 +1,16 @@
-#!/usr/bin/env -S deno run --allow-net=127.0.0.1:8772 --allow-read=.,.. --allow-write=aside --allow-run=git
+#!/usr/bin/env -S deno run --allow-net --allow-read=.,.. --allow-write=aside --allow-run=git
 /**
  * THE STUDIO SERVER — a thin shell over the pure handlers. No logic lives
  * here; it only carries bytes between the browser and the functions the
  * batteries gate.
+ *
+ * `--allow-net` (not just the 8772 bind) is the URL import door: the author
+ * pastes an image link and the server fetches it. That fetch is untrusted
+ * input, so every hop passes parseImportUrl (http/https only, no credentials,
+ * no loopback/LAN/reserved host) and the bytes pass the same image gate as
+ * every upload. A public name that resolves into the LAN is the residual
+ * DNS-rebinding risk — the door is bound to 127.0.0.1 and the author is the
+ * only caller.
  *
  *   deno task studio        → http://127.0.0.1:8772
  */
@@ -27,7 +35,15 @@ import {
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
 import type { VersionEntry } from "../shared/webnetes/studio/history.ts";
-import { igForSlug, validateMediaPayload, writeMedia } from "../shared/webnetes/studio/media.ts";
+import {
+  igForSlug,
+  importNameFor,
+  MAX_UPLOAD_BYTES,
+  parseImportUrl,
+  validateMediaBytes,
+  validateMediaPayload,
+  writeMedia,
+} from "../shared/webnetes/studio/media.ts";
 import { parseMediaRecords } from "../shared/webnetes/studio/media-library.ts";
 import { SLUG_RE, siteOf } from "../shared/webnetes/studio/slug.ts";
 import { addRedirect, parseRedirects } from "../shared/webnetes/pages.ts";
@@ -127,7 +143,124 @@ const MIME: Record<string, string> = {
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
-Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
+/**
+ * The account's sites — the "My Wix Account" source reads them. One entry per
+ * directory in aside/ that wears the slug grammar, with the number of studio
+ * pictures on its shelf and whether an Instagram harvest exists (the
+ * "Connect" source). Read-only; no site's model is touched.
+ */
+function listAccountSites(): Array<{ slug: string; media: number; instagram: boolean }> {
+  const sites: Array<{ slug: string; media: number; instagram: boolean }> = [];
+  let entries: Deno.DirEntry[] = [];
+  try {
+    entries = [...Deno.readDirSync(join(ROOT, "aside"))];
+  } catch {
+    return sites; // no aside tree: the account has no sites yet
+  }
+  const countMedia = (dir: string, depth: number): number => {
+    let n = 0;
+    try {
+      for (const e of Deno.readDirSync(dir)) {
+        if (e.isFile) n++;
+        else if (e.isDirectory && depth < 1) n += countMedia(join(dir, e.name), depth + 1);
+      }
+    } catch {
+      /* no studio shelf in this site — zero pictures, honestly */
+    }
+    return n;
+  };
+  for (const e of entries) {
+    if (!e.isDirectory || !SLUG_RE.test(e.name)) continue;
+    let instagram = false;
+    try {
+      for (const h of Deno.readDirSync(join(ROOT, "aside", e.name, "instagram"))) {
+        if (h.isDirectory) {
+          instagram = true;
+          break;
+        }
+      }
+    } catch {
+      /* no harvest — the Connect source says so */
+    }
+    sites.push({ slug: e.name, media: countMedia(join(ROOT, "aside", e.name, "assets", "studio"), 0), instagram });
+  }
+  sites.sort((a, b) => a.slug.localeCompare(b.slug));
+  return sites;
+}
+
+const IMPORT_MAX_HOPS = 4;
+
+/**
+ * Fetch one author-pasted image. Every hop is re-validated by parseImportUrl
+ * (http/https, no credentials, no local host), the content type must be an
+ * image, and the body is read through a hard byte cap — a lying Content-Length
+ * cannot make the studio allocate past MAX_UPLOAD_BYTES. The bytes are then
+ * gated by validateMediaBytes before anything is written.
+ */
+async function fetchImportImage(start: URL): Promise<{ bytes: Uint8Array; type: string }> {
+  let current = start;
+  for (let hop = 0; hop <= IMPORT_MAX_HOPS; hop++) {
+    let res: Response;
+    try {
+      res = await fetch(current, {
+        redirect: "manual",
+        headers: { accept: "image/*", "user-agent": "nanonetes-studio/1.0" },
+        signal: AbortSignal.timeout(15_000),
+      });
+    } catch (e) {
+      const why = e instanceof Error ? e.message : String(e);
+      throw new TypeError(`the URL could not be reached (${why.slice(0, 120)})`);
+    }
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get("location");
+      if (!location) throw new TypeError(`the URL answered ${res.status} without a location`);
+      current = parseImportUrl(new URL(location, current).toString());
+      continue;
+    }
+    if (!res.ok) throw new TypeError(`the URL answered ${res.status}`);
+    const type = (res.headers.get("content-type") ?? "").split(";")[0]?.trim().toLowerCase() ?? "";
+    if (!type.startsWith("image/")) {
+      throw new TypeError(`the URL is not an image (content-type "${type || "none"}")`);
+    }
+    const declared = Number(res.headers.get("content-length") ?? "0");
+    if (Number.isFinite(declared) && declared > MAX_UPLOAD_BYTES) {
+      throw new TypeError(`media too large — ${declared} bytes, the limit is ${MAX_UPLOAD_BYTES} (25 MB)`);
+    }
+    const body = res.body;
+    if (!body) throw new TypeError("the URL returned no body");
+    const reader = body.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_UPLOAD_BYTES) {
+        try {
+          await reader.cancel();
+        } catch {
+          /* the connection is already gone — the refusal stands */
+        }
+        throw new TypeError(`media too large — over ${MAX_UPLOAD_BYTES} bytes (25 MB)`);
+      }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let at = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, at);
+      at += chunk.byteLength;
+    }
+    return { bytes, type };
+  }
+  throw new TypeError("too many redirects — the URL kept pointing elsewhere");
+}
+
+// the port the dev studio binds: `deno task studio` uses the default 8772;
+// `deno run ... scripts/studio-server.ts 8773` lets a second instance run
+// beside an already-listening one (no new permission needed — argv is free)
+const STUDIO_PORT = Number(Deno.args[0] ?? "") || 8772;
+Deno.serve({ port: STUDIO_PORT, hostname: "127.0.0.1" }, async (req) => {
   const url = new URL(req.url);
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
     return new Response(Deno.readTextFileSync(STUDIO_HTML), { headers: { "content-type": "text/html; charset=utf-8" } });
@@ -379,17 +512,57 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     return json(lawsHandler(html));
   }
   // ---------- media: uploads land inside the site's own assets (PKG-007) ----------
+  // Two transports, one contract: the original base64 JSON body, and the raw
+  // bytes the browser now sends for large phone photos and video (a 25 MB
+  // file must not inflate to 33 MB of base64 first). The raw form carries
+  // slug/filename/folder in the query; the bytes get the same magic-byte and
+  // size gate as every other door via validateMediaBytes.
   if (req.method === "POST" && url.pathname === "/api/studio/media") {
-    const body = await req.json() as { slug?: unknown; filename?: unknown; dataBase64?: unknown; folder?: unknown };
+    const contentType = (req.headers.get("content-type") ?? "").split(";")[0]!.trim().toLowerCase();
+    try {
+      if (contentType === "application/json") {
+        const body = await req.json() as { slug?: unknown; filename?: unknown; dataBase64?: unknown; folder?: unknown };
+        if (typeof body.slug !== "string") {
+          throw new TypeError(`illegal slug "${String(body.slug)}" — must be a string`);
+        }
+        const media = validateMediaPayload({ name: body.filename, dataBase64: body.dataBase64 });
+        const folder = body.folder === undefined ? undefined : String(body.folder);
+        return json({ ok: true, path: writeMedia(body.slug, media, realDeps, folder).path });
+      }
+      const slug = url.searchParams.get("slug") ?? "";
+      if (!SLUG_RE.test(slug)) throw new TypeError(`illegal slug "${slug}"`);
+      const bytes = new Uint8Array(await req.arrayBuffer());
+      const media = validateMediaBytes(url.searchParams.get("filename"), bytes);
+      const folder = url.searchParams.get("folder") ?? undefined;
+      return json({ ok: true, path: writeMedia(slug, media, realDeps, folder).path });
+    } catch (e) {
+      // a lying payload/slug is a named 400 — the same convention as history
+      if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+      throw e;
+    }
+  }
+  // ---------- the account's sites: the "My Wix Account" source ----------
+  if (req.method === "GET" && url.pathname === "/api/studio/sites") {
+    return json({ ok: true, sites: listAccountSites() });
+  }
+  // ---------- the URL source: Wix's Link icon → paste → Import ----------
+  if (req.method === "POST" && url.pathname === "/api/studio/media-import") {
+    const body = await req.json() as { slug?: unknown; url?: unknown; filename?: unknown; folder?: unknown };
     try {
       if (typeof body.slug !== "string") {
         throw new TypeError(`illegal slug "${String(body.slug)}" — must be a string`);
       }
-      const media = validateMediaPayload({ name: body.filename, dataBase64: body.dataBase64 });
+      const src = parseImportUrl(body.url);
+      const { bytes, type } = await fetchImportImage(src);
+      const name = typeof body.filename === "string" && body.filename !== ""
+        ? body.filename
+        : importNameFor(src, type);
+      const media = validateMediaBytes(name, bytes);
       const folder = body.folder === undefined ? undefined : String(body.folder);
-      return json({ ok: true, path: writeMedia(body.slug, media, realDeps, folder).path });
+      const path = writeMedia(body.slug, media, realDeps, folder).path;
+      return json({ ok: true, path, name: media.name, size: media.bytes.byteLength });
     } catch (e) {
-      // a lying payload/slug is a named 400 — the same convention as history
+      // an unreachable/invalid URL is a named 400 — the author sees why
       if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
       throw e;
     }
@@ -447,6 +620,7 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     }
     const types: Record<string, string> = {
       ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif",
+      ".mp4": "video/mp4", ".webm": "video/webm", ".ogv": "video/ogg", ".ogg": "video/ogg",
     };
     const ext = name.slice(name.lastIndexOf(".")).toLowerCase();
     try {
@@ -470,6 +644,7 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
       const types: Record<string, string> = {
         ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
         ".webp": "image/webp", ".gif": "image/gif", ".mp4": "video/mp4",
+        ".webm": "video/webm", ".ogv": "video/ogg", ".ogg": "video/ogg",
       };
       const hits: string[] = [];
       try {

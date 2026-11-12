@@ -39,6 +39,28 @@ var SITES = {
 // shared/webnetes/tiers.ts
 var MEDIA_TIERS = { xs: 480, sm: 768, md: 1024, lg: 1280, xl: 1536 };
 
+// shared/webnetes/breakpoints.ts
+var DESKTOP_MIN = 1001;
+var MIN_VIEWPORT = 320;
+var MAX_ADDITIONAL_BREAKPOINTS = 3;
+var BUILTIN_BREAKPOINTS = [
+  { id: "desktop", label: "Desktop", min: DESKTOP_MIN, max: null, editingWidth: null },
+  { id: "tablet", label: "Tablet", min: 751, max: 1e3, editingWidth: 768 },
+  { id: "mobile", label: "Mobile", min: 320, max: 750, editingWidth: 390 }
+];
+var RESERVED_BREAKPOINT_IDS = BUILTIN_BREAKPOINTS.map((b) => b.id);
+function additionalMaxOK(max, taken = []) {
+  return Number.isInteger(max) && max > MIN_VIEWPORT && max < DESKTOP_MIN && !taken.includes(max);
+}
+function overrideBreakpoints(additional) {
+  const list = [
+    { id: "tablet", max: 1e3 },
+    { id: "mobile", max: 750 }
+  ];
+  for (const a of additional ?? []) list.push({ id: a.id, max: a.max });
+  return list.sort((a, b) => b.max - a.max);
+}
+
 // shared/webnetes/worlds.ts
 var WORLDS = {
   beauty: { label: "Beauty & Bridal", light: { paper: "#faf6f1", ink: "#2b2420", soft: "#6f6259", accent: "#9c5a4c", "accent-soft": "rgba(156,90,76,.14)", line: "rgba(43,36,32,.16)", card: "#fffdf9" }, dark: { paper: "#191412", ink: "#ede4da", soft: "#a89a8e", accent: "#d29486", "accent-soft": "rgba(210,148,134,.13)", line: "rgba(237,228,218,.18)", card: "#221b18" } },
@@ -55,7 +77,35 @@ var WORLDS = {
 
 // shared/webnetes/layout/page-model.ts
 var cssLen = (v) => v === void 0 ? "0" : typeof v === "number" ? `${v}px` : v;
+var SLOT_IDS = ["header", "sidebar-left", "main", "sidebar-right", "footer"];
 var tokenSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+var CUSTOM_PLACEMENTS = ["head", "body-start", "body-end"];
+var CUSTOM_CATEGORIES = ["essential", "marketing", "analytic", "functional"];
+var CUSTOM_SCOPES = ["all-pages", "specific-pages"];
+var CUSTOM_LOADS = ["once-per-visit", "each-page-view"];
+var SITE_CUSTOM_HOME = "home";
+function siteCustomId(c) {
+  const key = JSON.stringify([
+    c.name,
+    c.code,
+    c.placement,
+    c.category,
+    c.scope,
+    c.load ?? "",
+    c.pages ?? []
+  ]);
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return "sc-" + h.toString(36);
+}
+var siteCustomAppliesTo = (c, pageName) => c.scope === "all-pages" || (c.pages ?? []).includes(pageName);
+function pageNameOfSlug(slug) {
+  const tilde = slug.indexOf("~");
+  return tilde === -1 ? SITE_CUSTOM_HOME : slug.slice(tilde + 1);
+}
 var THEMES = WORLDS;
 var esc = (s) => s.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
 var GRID = {
@@ -111,7 +161,31 @@ var FX_ENTRANCE_CSS = {
   expand: "@keyframes nn-ent-expand{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}",
   shrink: "@keyframes nn-ent-shrink{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}"
 };
-function renderSections(sections, lookup, collections, slotId = "main") {
+function fxLoopKeyframes(name, preset, active) {
+  const mid = Math.round(active / 2 * 100) / 100;
+  switch (preset) {
+    case "pulse":
+      return `@keyframes ${name}{0%,100%{transform:scale(1)}${mid}%{transform:scale(var(--nn-loop-scale,1.06))}}`;
+    case "float":
+    case "bounce": {
+      const move = "transform:translate(calc(cos(var(--nn-loop-dir,270deg)) * var(--nn-loop-dist,16px)),calc(sin(var(--nn-loop-dir,270deg)) * var(--nn-loop-dist,16px)))";
+      return `@keyframes ${name}{0%,100%{transform:none}${mid}%{${move}}}`;
+    }
+    case "sway":
+      return `@keyframes ${name}{0%,100%{transform:rotate(calc(var(--nn-loop-angle,4deg) * -1))}${mid}%{transform:rotate(var(--nn-loop-angle,4deg))}}`;
+    case "spin":
+      return `@keyframes ${name}{0%{transform:rotate(0)}${active}%{transform:rotate(var(--nn-loop-turn,360deg))}100%{transform:rotate(var(--nn-loop-turn,360deg))}}`;
+    case "shake": {
+      const p = (f) => Math.round(active * f * 100) / 100;
+      const left = "transform:translateX(calc(var(--nn-loop-dist,16px) * -1))";
+      const right = "transform:translateX(var(--nn-loop-dist,16px))";
+      return `@keyframes ${name}{0%,${active}%,100%{transform:none}${p(0.2)}%{${left}}${p(0.4)}%{${right}}${p(0.6)}%{${left}}${p(0.8)}%{${right}}}`;
+    }
+    case "fade":
+      return `@keyframes ${name}{0%,100%{opacity:1}${mid}%{opacity:var(--nn-loop-fade,.4)}}`;
+  }
+}
+function renderSections(sections, lookup, collections, slotId, overrideBps) {
   const ordinals = /* @__PURE__ */ new Map();
   return (sections ?? []).map((s) => {
     if (s.hidden) return null;
@@ -182,14 +256,41 @@ function renderSections(sections, lookup, collections, slotId = "main") {
     const fxAttrs = [];
     if (fx) {
       fxAttrs.push(`data-nn-fx-scope="${fxScope}"`);
+      let loopKeyframes = "";
+      let loopName = "";
+      let loopTotal = 0;
+      if (fx.loop) {
+        const dur = fx.loop.duration ?? 2;
+        const rep = fx.loop.repeatDelay ?? 0;
+        const ease = fx.loop.easing ?? "linear";
+        const amp = (fx.loop.intensity ?? 100) / 100;
+        const dir = fx.loop.direction ?? (fx.loop.preset === "float" || fx.loop.preset === "bounce" ? 270 : 0);
+        const dist = Math.round(16 * amp * 100) / 100;
+        const angle = Math.round(4 * amp * 100) / 100;
+        const scale = Math.round((1 + 0.06 * amp) * 1e3) / 1e3;
+        const fade = Math.round((1 - 0.6 * amp) * 100) / 100;
+        loopTotal = Math.round((dur + rep) * 1e3) / 1e3;
+        const active = Math.round(dur / (dur + rep) * 1e4) / 100;
+        loopName = `nn-loop-${fxScope}-${fx.loop.preset}`;
+        fxVars.push(`--nn-loop-t:${loopTotal}s`, `--nn-loop-ease:${ease}`, `--nn-loop-dir:${dir}deg`, `--nn-loop-dist:${dist}px`, `--nn-loop-angle:${angle}deg`, `--nn-loop-scale:${scale}`, `--nn-loop-fade:${fade}`);
+        fxAttrs.push(`data-nn-loop="${fx.loop.preset}"`);
+        loopKeyframes = fxLoopKeyframes(loopName, fx.loop.preset, active);
+      }
       const ent = fxEntranceOf(fx);
+      let animParts = "";
       if (ent) {
         const dur = ent.duration ?? 0.7;
         const delay = ent.delay ?? 0;
         const ease = ent.easing ?? "ease-out";
         const dir = ent.direction ?? (ent.preset === "flip" ? 90 : ent.preset === "spin" ? 180 : 0);
         fxVars.push(`--nn-ent-d:${dur}s`, `--nn-ent-delay:${delay}s`, `--nn-ent-ease:${ease}`, `--nn-ent-dir:${dir}deg`);
-        fxCss.push(`@media (prefers-reduced-motion: no-preference){${FX_ENTRANCE_CSS[ent.preset]}[data-nn-fx-scope="${fxScope}"]{animation:nn-ent-${ent.preset} var(--nn-ent-d,.7s) var(--nn-ent-ease,ease-out) var(--nn-ent-delay,0s) both}}`);
+        animParts = `nn-ent-${ent.preset} var(--nn-ent-d,.7s) var(--nn-ent-ease,ease-out) var(--nn-ent-delay,0s) both`;
+        if (loopName) animParts += `,${loopName} var(--nn-loop-t,${loopTotal}s) var(--nn-loop-ease,linear) ${Math.round((dur + delay) * 1e3) / 1e3}s infinite`;
+      } else if (loopName) {
+        animParts = `${loopName} var(--nn-loop-t,${loopTotal}s) var(--nn-loop-ease,linear) 0s infinite`;
+      }
+      if (animParts) {
+        fxCss.push(`@media (prefers-reduced-motion: no-preference){${ent ? FX_ENTRANCE_CSS[ent.preset] : ""}${loopKeyframes}[data-nn-fx-scope="${fxScope}"]{animation:${animParts}}}`);
       }
       for (const [key, inter] of [["hover", fx.hover], ["click", fx.click]]) {
         if (!inter) continue;
@@ -263,7 +364,7 @@ function renderSections(sections, lookup, collections, slotId = "main") {
     }
     const inner0 = c.render(effectiveProps, variant);
     const tsSlug = s.style?.ts ? tokenSlug(String(s.style.ts)) : null;
-    const bpPresent = s.bp?.tablet !== void 0 || s.bp?.mobile !== void 0;
+    const bpPresent = s.bp !== void 0 && Object.values(s.bp).some((v) => v !== void 0);
     const rootTagRe = /(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)([^>]*)/;
     const firstTag = rootTagRe.exec(inner0);
     const existingRootId = firstTag ? /\sid="([^"]*)"/.exec(firstTag[2] ?? "")?.[1] : void 0;
@@ -332,8 +433,10 @@ function renderSections(sections, lookup, collections, slotId = "main") {
       const decls = bpStyle(o);
       return decls.length && bpScope ? `@media (max-width:${px}px){#${bpScope}{${decls.join(";")}}}` : "";
     };
-    if (s.bp?.tablet) bpCss.push(mkBp(s.bp.tablet, 768));
-    if (s.bp?.mobile) bpCss.push(mkBp(s.bp.mobile, 390));
+    for (const bp of overrideBps) {
+      const css2 = mkBp(s.bp?.[bp.id], bp.max);
+      if (css2) bpCss.push(css2);
+    }
     const bpBlock = bpCss.length ? `<style>${bpCss.join("")}</style>` : "";
     return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${gEnc}${bEnc}${bindEnc}-->
 ${bpBlock}${fxStyleBlock}${inner}
@@ -379,7 +482,49 @@ var customBlock = (c) => `<!--nn-custom placement="${c.placement}" name="${encod
 ${c.code}
 <!--/nn-custom-->`;
 var customBlocks = (custom, placement) => (custom ?? []).filter((c) => c.placement === placement).map(customBlock).join("\n");
-function composePage(model, lookup) {
+var siteCustomBlock = (c) => {
+  const id = siteCustomId(c);
+  const content = c.scope === "all-pages" && c.load === "once-per-visit" ? oncePerVisitCode(c) : c.code;
+  const loadAttr = c.load === void 0 ? "" : ` load="${c.load}"`;
+  const pagesAttr = c.scope === "specific-pages" ? ` pages="${encodeURIComponent(JSON.stringify(c.pages ?? []))}"` : "";
+  return `<!--nn-site-custom placement="${c.placement}" name="${encodeURIComponent(c.name)}" category="${c.category}" scope="${c.scope}"${loadAttr}${pagesAttr} id="${id}"-->
+${content}
+<!--/nn-site-custom-->`;
+};
+function splitScripts(code) {
+  const scripts = [];
+  const rest = code.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (_m, attrs, body) => {
+    scripts.push({ attrs: attrs.trim(), body });
+    return "";
+  });
+  return { scripts, rest };
+}
+var attrValue = (attrs, name) => {
+  const m = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(attrs);
+  return m ? m[1] ?? m[2] ?? m[3] ?? "" : null;
+};
+function oncePerVisitCode(c) {
+  const id = siteCustomId(c);
+  const { scripts, rest } = splitScripts(c.code);
+  if (scripts.length === 0) return c.code;
+  const inert = scripts.map((s, i) => {
+    const originalId = attrValue(s.attrs, "id");
+    const originalType = attrValue(s.attrs, "type");
+    const attrs = s.attrs.replace(/(?:^|\s)(?:id|type)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "").trim();
+    const idAttr = originalId === null ? "" : ` data-nn-once-id="${esc(originalId)}"`;
+    const typeAttr = originalType === null || originalType.toLowerCase() === "text/javascript" ? "" : ` data-nn-once-type="${esc(originalType)}"`;
+    return `<script type="text/plain"${attrs ? " " + attrs : ""}${idAttr}${typeAttr} data-nn-once-src="${id}:${i}">${s.body}<\/script>`;
+  }).join("\n");
+  const guard = `<script data-nn-once="${id}">(function(){var k="nn-custom:${id}";try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}var l=document.querySelectorAll('script[data-nn-once-src^="${id}:"]');for(var i=0;i<l.length;i++){var o=l[i],s=document.createElement("script");for(var j=0;j<o.attributes.length;j++){var a=o.attributes[j];if(a.name==="type"||a.name.indexOf("data-nn-once")===0)continue;s.setAttribute(a.name,a.value)}var tid=o.getAttribute("data-nn-once-id"),tt=o.getAttribute("data-nn-once-type");if(tid)s.id=tid;if(tt)s.type=tt;else if(s.src)s.async=false;s.text=o.text;o.parentNode.insertBefore(s,o.nextSibling)}})();<\/script>`;
+  return `${guard}
+${inert}${rest ? "\n" + rest.trim() : ""}`;
+}
+var siteCustomBlocks = (site, placement) => {
+  if (!site) return "";
+  const pageName = site.pageName;
+  return site.custom.filter((c) => c.placement === placement && siteCustomAppliesTo(c, pageName)).map(siteCustomBlock).join("\n");
+};
+function composePage(model, lookup, site) {
   const themeName = model.theme ?? "beauty";
   const t = THEMES[themeName] ?? THEMES.beauty;
   const vars = (set) => Object.entries(set).map(([k, v]) => `--${k}:${v}`).join(";");
@@ -405,11 +550,13 @@ function composePage(model, lookup) {
   }).filter(Boolean).join("") + "</style>" : "";
   const tierRules = Object.entries(MEDIA_TIERS).map(([_tier, px], i) => `@media (max-width:${px}px){.nn-page{--nn-pad:${18 - i * 2}px}}`).join("\n");
   const layout = GRID[model.layout] ?? GRID.single;
-  const customHead = customBlocks(model.custom, "head");
-  const customBodyStart = customBlocks(model.custom, "body-start");
-  const customBodyEnd = customBlocks(model.custom, "body-end");
+  const customAt = (placement) => [customBlocks(model.custom, placement), siteCustomBlocks(site, placement)].filter(Boolean).join("\n");
+  const customHead = customAt("head");
+  const customBodyStart = customAt("body-start");
+  const customBodyEnd = customAt("body-end");
+  const overrideBps = overrideBreakpoints(model.breakpoints);
   const slotHtml = (id) => {
-    const inner = renderSections(model.slots[id], lookup, model.collections, id);
+    const inner = renderSections(model.slots[id], lookup, model.collections, id, overrideBps);
     if (!inner) return "";
     return `<!--nn-slot:${id}-->
 <${slotTag(id)} class="nn-slot" data-slot="${id}">
@@ -428,7 +575,7 @@ ${shellBits.join("\n")}
 </div>`;
   const footer2 = slotHtml("footer");
   return `<!DOCTYPE html>
-<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}${model.collections?.length ? ` data-collections="${encodeURIComponent(JSON.stringify(model.collections))}"` : ""}${model.seo && Object.keys(model.seo).length ? ` data-seo="${encodeURIComponent(JSON.stringify(model.seo))}"` : ""}>
+<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}${model.collections?.length ? ` data-collections="${encodeURIComponent(JSON.stringify(model.collections))}"` : ""}${model.breakpoints?.length ? ` data-breakpoints="${encodeURIComponent(JSON.stringify(model.breakpoints))}"` : ""}${model.seo && Object.keys(model.seo).length ? ` data-seo="${encodeURIComponent(JSON.stringify(model.seo))}"` : ""}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -543,6 +690,162 @@ ${tsBlock}${fxScript}${customBodyEnd ? "\n" + customBodyEnd : ""}
 </body>
 </html>
 `;
+}
+function extractPage(html, lookup, slug) {
+  let doc = html.replace(/<!--nn-site-custom [\s\S]*?-->\n?[\s\S]*?\n?<!--\/nn-site-custom-->/g, "");
+  const customs = [];
+  const customMarkerRe = /<!--nn-custom placement="([a-z-]+)" name="([^"]*)" category="([a-z]+)"-->\n([\s\S]*?)\n<!--\/nn-custom-->/g;
+  doc = doc.replace(customMarkerRe, (_whole, placement, nameEnc, category, code) => {
+    const pl = placement;
+    const cat = category;
+    if ((pl === "head" || pl === "body-start" || pl === "body-end") && (cat === "essential" || cat === "marketing" || cat === "analytic" || cat === "functional")) {
+      customs.push({ name: decodeURIComponent(nameEnc), code, placement: pl, category: cat });
+    }
+    return "";
+  });
+  const legacyHeadRe = /<!--nn-head-->\n?([\s\S]*?)\n?<!--\/nn-head-->/;
+  const legacyBodyRe = /<!--nn-body-->\n?([\s\S]*?)\n?<!--\/nn-body-->/;
+  const legacyHead = doc.match(legacyHeadRe)?.[1];
+  if (legacyHead !== void 0) {
+    customs.push({ name: "Custom head code", code: legacyHead, placement: "head", category: "essential" });
+    doc = doc.replace(legacyHeadRe, "");
+  }
+  const legacyBody = doc.match(legacyBodyRe)?.[1];
+  if (legacyBody !== void 0) {
+    customs.push({ name: "Custom body code", code: legacyBody, placement: "body-end", category: "essential" });
+    doc = doc.replace(legacyBodyRe, "");
+  }
+  const custom = customs.length ? customs : void 0;
+  const title = unesc(doc.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+  const descRaw = doc.match(/<meta name="description" content="([^"]*)">/)?.[1];
+  const theme = doc.match(/data-theme-domain="([a-z]+)"/)?.[1];
+  const layout = doc.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single";
+  let design = void 0;
+  let collections = void 0;
+  const collRaw = doc.match(/ data-collections="([^"]*)"/)?.[1];
+  if (collRaw) {
+    try {
+      collections = JSON.parse(decodeURIComponent(collRaw));
+    } catch {
+    }
+  }
+  let breakpoints = void 0;
+  const bpRaw = doc.match(/ data-breakpoints="([^"]*)"/)?.[1];
+  if (bpRaw) {
+    try {
+      breakpoints = JSON.parse(decodeURIComponent(bpRaw));
+    } catch {
+    }
+  }
+  const designRaw = doc.match(/ data-design="([^"]*)"/)?.[1];
+  if (designRaw) {
+    try {
+      design = JSON.parse(decodeURIComponent(designRaw));
+    } catch {
+    }
+  }
+  let seo = void 0;
+  const seoRaw = doc.match(/ data-seo="([^"]*)"/)?.[1];
+  if (seoRaw) {
+    try {
+      seo = JSON.parse(decodeURIComponent(seoRaw));
+    } catch {
+    }
+  }
+  const t = THEMES[theme ?? "beauty"] ?? THEMES.beauty;
+  const palette = {};
+  const rootBlock = doc.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  for (const m of rootBlock.matchAll(/--([a-z-]+):([^;}\n]+)/g)) {
+    const key = m[1] ?? "";
+    const value = (m[2] ?? "").trim();
+    if (key in t.light && value !== t.light[key]) palette[key] = value;
+  }
+  const slots = {};
+  for (const id of SLOT_IDS) {
+    const region = doc.match(new RegExp(`<!--nn-slot:${id}-->([\\s\\S]*?)<!--/nn-slot:${id}-->`))?.[1];
+    if (region === void 0) continue;
+    const sections = [];
+    for (const m of region.matchAll(
+      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: grid="([^"]*)")?(?: bp="([^"]*)")?(?: bind="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g
+    )) {
+      const kind = m[1] ?? "";
+      const variant = m[2] || void 0;
+      const id2 = m[3] || void 0;
+      const labelEnc = m[4];
+      const wEnc = m[5];
+      const hEnc = m[6];
+      const stEnc = m[7];
+      const pEnc = m[8];
+      const gEnc2 = m[9];
+      const bEnc = m[10];
+      const bindEnc = m[11];
+      const inner = m[12] ?? "";
+      const props = lookup(kind).extract(inner, slug);
+      const carried = {};
+      if (wEnc !== void 0 || hEnc !== void 0) {
+        carried.size = { ...wEnc !== void 0 ? { w: Number(wEnc) } : {}, ...hEnc !== void 0 ? { h: Number(hEnc) } : {} };
+      }
+      if (stEnc !== void 0) {
+        try {
+          carried.style = JSON.parse(decodeURIComponent(stEnc));
+        } catch {
+        }
+      }
+      if (pEnc !== void 0) {
+        try {
+          carried.pos = JSON.parse(decodeURIComponent(pEnc));
+        } catch {
+        }
+      }
+      if (gEnc2 !== void 0) {
+        try {
+          carried.grid = JSON.parse(decodeURIComponent(gEnc2));
+        } catch {
+        }
+      }
+      if (bEnc !== void 0) {
+        try {
+          carried.bp = JSON.parse(decodeURIComponent(bEnc));
+        } catch {
+        }
+      }
+      if (bindEnc !== void 0) {
+        try {
+          carried.bind = JSON.parse(decodeURIComponent(bindEnc));
+        } catch {
+        }
+      }
+      if (id2 === void 0 && labelEnc === void 0 && Object.keys(carried).length === 0) {
+        sections.push(variant ? { kind, variant, props } : { kind, props });
+      } else {
+        sections.push({
+          kind,
+          ...variant ? { variant } : {},
+          ...id2 !== void 0 ? { id: id2 } : {},
+          ...labelEnc !== void 0 ? { label: decodeURIComponent(labelEnc) } : {},
+          ...carried,
+          props
+        });
+      }
+    }
+    slots[id] = sections;
+  }
+  return {
+    title,
+    ...descRaw !== void 0 ? { description: unesc(descRaw) } : {},
+    ...seo && Object.keys(seo).length ? { seo } : {},
+    ...Object.keys(palette).length ? { palette } : {},
+    ...design && (design.textStyles?.length || design.swatches?.length) ? { design } : {},
+    ...custom?.length ? { custom } : {},
+    ...collections?.length ? { collections } : {},
+    ...breakpoints?.length ? { breakpoints } : {},
+    theme,
+    layout,
+    slots
+  };
+}
+function unesc(s) {
+  return s.split("&quot;").join('"').split("&lt;").join("<").split("&gt;").join(">").split("&amp;").join("&");
 }
 
 // shared/webnetes/errors.ts
@@ -835,7 +1138,7 @@ var hero = (() => {
 
 // shared/webnetes/catalog/spine.ts
 var esc2 = (s) => s.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
-var unesc = (s) => s.split("&quot;").join('"').split("&lt;").join("<").split("&gt;").join(">").split("&amp;").join("&");
+var unesc2 = (s) => s.split("&quot;").join('"').split("&lt;").join("<").split("&gt;").join(">").split("&amp;").join("&");
 var grp = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 var spine = (kind, body) => `<style>
 @layer nn-${kind} {
@@ -905,8 +1208,8 @@ ${foot("proof")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "proof" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const stats = [...html.matchAll(/<p class="proof-row"><strong>([^<]*)<\/strong><span>([^<]*)<\/span><\/p>/g)].map((m) => ({ value: unesc(m[1] ?? ""), label: unesc(m[2] ?? "") }));
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const stats = [...html.matchAll(/<p class="proof-row"><strong>([^<]*)<\/strong><span>([^<]*)<\/span><\/p>/g)].map((m) => ({ value: unesc2(m[1] ?? ""), label: unesc2(m[2] ?? "") }));
     return { heading, stats };
   }
 };
@@ -946,10 +1249,10 @@ ${foot("story")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "story" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
     const chapters = [...html.matchAll(/<h3>([^<]*)<\/h3>\n((?: {4}<p>[\s\S]*?<\/p>\n?)+)/g)].map((m) => ({
-      heading: unesc(m[1] ?? ""),
-      lines: [...(m[2] ?? "").matchAll(/<p>([\s\S]*?)<\/p>/g)].map((x) => unesc(unmdLinks(x[1] ?? "")))
+      heading: unesc2(m[1] ?? ""),
+      lines: [...(m[2] ?? "").matchAll(/<p>([\s\S]*?)<\/p>/g)].map((x) => unesc2(unmdLinks(x[1] ?? "")))
     }));
     return { heading, chapters };
   }
@@ -991,8 +1294,8 @@ ${foot("ledger")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "ledger" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const items = [...html.matchAll(/<dt>([^<]*)<\/dt>\n {6}<dd>([^<]*)<\/dd>/g)].map((m) => ({ name: unesc(m[1] ?? ""), line: unesc(m[2] ?? "") }));
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const items = [...html.matchAll(/<dt>([^<]*)<\/dt>\n {6}<dd>([^<]*)<\/dd>/g)].map((m) => ({ name: unesc2(m[1] ?? ""), line: unesc2(m[2] ?? "") }));
     return { heading, items };
   }
 };
@@ -1040,8 +1343,8 @@ ${foot("faq")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "faq" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const items = [...html.matchAll(/<details class="faq-item">\s*<summary>([^<]*)<\/summary>\s*<p>([^<]*)<\/p>\s*<\/details>/g)].map((m) => ({ q: unesc(m[1] ?? ""), a: unesc(m[2] ?? "") }));
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const items = [...html.matchAll(/<details class="faq-item">\s*<summary>([^<]*)<\/summary>\s*<p>([^<]*)<\/p>\s*<\/details>/g)].map((m) => ({ q: unesc2(m[1] ?? ""), a: unesc2(m[2] ?? "") }));
     return { heading, items };
   }
 };
@@ -1092,8 +1395,8 @@ ${foot("testimonials")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "testimonials" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const items = [...html.matchAll(/<figure class="testi">\s*<blockquote>(.*?)<\/blockquote>\s*<figcaption><span class="testi-name">([^<]*)<\/span><span class="testi-role">([^<]*)<\/span><\/figcaption>\s*<\/figure>/g)].map((m) => ({ quote: unesc(stripQuoteMarks(m[1] ?? "")), name: unesc(m[2] ?? ""), role: unesc(m[3] ?? "") }));
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const items = [...html.matchAll(/<figure class="testi">\s*<blockquote>(.*?)<\/blockquote>\s*<figcaption><span class="testi-name">([^<]*)<\/span><span class="testi-role">([^<]*)<\/span><\/figcaption>\s*<\/figure>/g)].map((m) => ({ quote: unesc2(stripQuoteMarks(m[1] ?? "")), name: unesc2(m[2] ?? ""), role: unesc2(m[3] ?? "") }));
     return { heading, items };
   }
 };
@@ -1147,8 +1450,8 @@ ${foot("pricing")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "pricing" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const items = [...html.matchAll(/<article class="tier">\s*<h3>([^<]*)<\/h3>\s*<p class="tier-price">([^<]*)<span class="tier-period">([^<]*)<\/span><\/p>\s*<ul class="tier-feats">([\s\S]*?)<\/ul>\s*<\/article>/g)].map((m) => ({ name: unesc(m[1] ?? ""), price: unesc(m[2] ?? ""), period: unesc(m[3] ?? ""), features: [...(m[4] ?? "").matchAll(/<li>([^<]*)<\/li>/g)].map((x) => unesc(x[1] ?? "")) }));
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const items = [...html.matchAll(/<article class="tier">\s*<h3>([^<]*)<\/h3>\s*<p class="tier-price">([^<]*)<span class="tier-period">([^<]*)<\/span><\/p>\s*<ul class="tier-feats">([\s\S]*?)<\/ul>\s*<\/article>/g)].map((m) => ({ name: unesc2(m[1] ?? ""), price: unesc2(m[2] ?? ""), period: unesc2(m[3] ?? ""), features: [...(m[4] ?? "").matchAll(/<li>([^<]*)<\/li>/g)].map((x) => unesc2(x[1] ?? "")) }));
     return { heading, items };
   }
 };
@@ -1198,8 +1501,8 @@ ${foot("cards")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "cards" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const items = [...html.matchAll(/<article class="card">\s*<span class="card-kicker">([^<]*)<\/span>\s*<h3>([^<]*)<\/h3>\s*<p>([^<]*)<\/p>\s*<\/article>/g)].map((m) => ({ kicker: unesc(m[1] ?? ""), title: unesc(m[2] ?? ""), line: unesc(m[3] ?? "") }));
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const items = [...html.matchAll(/<article class="card">\s*<span class="card-kicker">([^<]*)<\/span>\s*<h3>([^<]*)<\/h3>\s*<p>([^<]*)<\/p>\s*<\/article>/g)].map((m) => ({ kicker: unesc2(m[1] ?? ""), title: unesc2(m[2] ?? ""), line: unesc2(m[3] ?? "") }));
     return { heading, items };
   }
 };
@@ -1241,11 +1544,11 @@ ${foot("cta")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "cta" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
-    const note = unesc(html.match(/<p class="cta-note">([^<]*)<\/p>/)?.[1] ?? "");
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const note = unesc2(html.match(/<p class="cta-note">([^<]*)<\/p>/)?.[1] ?? "");
     const href = html.match(/<a class="btn primary" href="([^"]*)"/)?.[1] ?? "";
-    const cta2 = unesc(html.match(/<a class="btn primary" href="[^"]*">([^<]*)<\/a>/)?.[1] ?? "");
-    return { heading, note, cta: cta2, href: unesc(href) };
+    const cta2 = unesc2(html.match(/<a class="btn primary" href="[^"]*">([^<]*)<\/a>/)?.[1] ?? "");
+    return { heading, note, cta: cta2, href: unesc2(href) };
   }
 };
 
@@ -1383,10 +1686,10 @@ ${foot("feed")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "feed" extract: the <h2 class="band-title"> anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
+    const heading = unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? "");
     const reels = [...html.matchAll(/<source src="([^"]+)" type="video\/mp4">/g)].map((m) => m[1] ?? "");
-    const reelLabels = [...html.matchAll(/<video [^>]*aria-label="([^"]*)">/g)].map((m) => unesc(m[1] ?? ""));
-    const quotes = [...html.matchAll(/<blockquote><p>([\s\S]*?)<\/p><\/blockquote>\s*<figcaption>&#9825; ([\d,]+) &middot; ([^<&]+)<\/figcaption>/g)].map((m) => ({ text: unesc((m[1] ?? "").replace(/<br\s*\/?>/g, "\n")), likes: Number((m[2] ?? "0").replace(/,/g, "")), when: (m[3] ?? "").trim() }));
+    const reelLabels = [...html.matchAll(/<video [^>]*aria-label="([^"]*)">/g)].map((m) => unesc2(m[1] ?? ""));
+    const quotes = [...html.matchAll(/<blockquote><p>([\s\S]*?)<\/p><\/blockquote>\s*<figcaption>&#9825; ([\d,]+) &middot; ([^<&]+)<\/figcaption>/g)].map((m) => ({ text: unesc2((m[1] ?? "").replace(/<br\s*\/?>/g, "\n")), likes: Number((m[2] ?? "0").replace(/,/g, "")), when: (m[3] ?? "").trim() }));
     const columns = Number(html.match(/--nn-feed-cols:\s*(\d+)/)?.[1] ?? 2);
     const autoplay = html.includes("car-play") ? "on" : "off";
     const arrows = html.includes("car-arrow") ? "on" : "off";
@@ -1582,9 +1885,9 @@ ${foot("contact")}`;
       );
     }
     return {
-      heading: unesc(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? ""),
-      note: unesc(unmdLinks(html.match(/<\/h2>\s*<p>([\s\S]*?)<\/p>/)?.[1] ?? "")),
-      cta: unesc(html.match(/<button class="form-submit"[^>]*>([^<]+)<\/button>/)?.[1] ?? ""),
+      heading: unesc2(html.match(/<h2 class="band-title">([^<]*)<\/h2>/)?.[1] ?? ""),
+      note: unesc2(unmdLinks(html.match(/<\/h2>\s*<p>([\s\S]*?)<\/p>/)?.[1] ?? "")),
+      cta: unesc2(html.match(/<button class="form-submit"[^>]*>([^<]+)<\/button>/)?.[1] ?? ""),
       whatsapp: html.match(/https:\/\/wa\.me\/(\d+)/)?.[1] ?? "",
       fieldStyle: html.match(/class="form-field is-(\w+)"/)?.[1] === "underline" ? "underline" : void 0
     };
@@ -1622,8 +1925,8 @@ var footer = {
   extract: (html) => {
     if (!html.includes('class="foot-mark"')) throw new WebnetesError(`citizen "footer" extract: the class="foot-mark" anchor is missing \u2014 this markup is not this citizen's render`);
     return {
-      mark: unesc(html.match(/class="foot-mark">([^<]*)<\/p>/)?.[1] ?? ""),
-      phone: unesc(html.match(/class="foot-tel"[^>]*>([^<]+)<\/a>/)?.[1] ?? ""),
+      mark: unesc2(html.match(/class="foot-mark">([^<]*)<\/p>/)?.[1] ?? ""),
+      phone: unesc2(html.match(/class="foot-tel"[^>]*>([^<]+)<\/a>/)?.[1] ?? ""),
       igHandle: html.match(/class="foot-ig" href="https:\/\/www\.instagram\.com\/([^"/]+)\/">/)?.[1] ?? ""
     };
   }
@@ -1720,7 +2023,7 @@ ${foot("image")}`;
     const alt = attr(imgTag, "alt") ?? html.match(/aria-label="([^"]*)"/)?.[1] ?? "";
     const src = attr(imgTag, "src") ?? "";
     const focal = (html.match(/object-position:\s*([^"]+)/)?.[1] ?? "").trim();
-    return { src: unesc(src), alt: unesc(alt), shape, focal: unesc(focal) };
+    return { src: unesc2(src), alt: unesc2(alt), shape, focal: unesc2(focal) };
   }
 };
 
@@ -1749,7 +2052,7 @@ ${foot("text")}`;
   extract: (html) => {
     const m = html.match(/<div[^>]*class="[^"]*nn-text[^"]*"[^>]*><(p|h2|h3|h4)[^>]*>([\s\S]*?)<\/\1><\/div>/);
     if (!m) throw new WebnetesError(`citizen "text" extract: the class="nn-text" anchor is missing \u2014 this markup is not this citizen's render`);
-    return { text: unesc(unmdLinks(m[2] ?? "")), tag: TAGS.includes(m[1] ?? "") ? m[1] : "p" };
+    return { text: unesc2(unmdLinks(m[2] ?? "")), tag: TAGS.includes(m[1] ?? "") ? m[1] : "p" };
   }
 };
 var buttonSpecs = [
@@ -1774,7 +2077,7 @@ ${foot("button")}`;
   extract: (html) => {
     const m = html.match(/<div[^>]*class="[^"]*nn-button[^"]*"[^>]*>\s*<a[^>]*class="[^"]*\bbtn\b[^"]*"\s+href="([^"]*)">([^<]*)<\/a>\s*<\/div>/);
     if (!m) throw new WebnetesError(`citizen "button" extract: the class="nn-button" anchor is missing \u2014 this markup is not this citizen's render`);
-    return { href: unesc(m[1] ?? ""), label: unesc(m[2] ?? "") };
+    return { href: unesc2(m[1] ?? ""), label: unesc2(m[2] ?? "") };
   }
 };
 var box = {
@@ -1833,8 +2136,8 @@ var uiSlice = (html, kind) => {
   }
   return html.slice(open);
 };
-var uiLabel = (block) => unesc((block.match(/<label[^>]*>([\s\S]*?)<\/label>/) ?? ["", ""])[1] ?? "");
-var uiHelp = (block) => unesc((block.match(/<div class="ui-help">([\s\S]*?)<\/div>/) ?? ["", ""])[1] ?? "");
+var uiLabel = (block) => unesc2((block.match(/<label[^>]*>([\s\S]*?)<\/label>/) ?? ["", ""])[1] ?? "");
+var uiHelp = (block) => unesc2((block.match(/<div class="ui-help">([\s\S]*?)<\/div>/) ?? ["", ""])[1] ?? "");
 var textInput = {
   kind: "ui-input",
   name: "Text Input",
@@ -1858,7 +2161,7 @@ ${foot("ui-input")}`;
     if (!block) throw new WebnetesError(`citizen "ui-input" extract: the class="nn-ui-input" anchor is missing \u2014 this markup is not this citizen's render`);
     return {
       label: uiLabel(block),
-      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      placeholder: unesc2((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
       required: /\srequired[\s>]/.test(block) ? "on" : "off",
       help: uiHelp(block)
     };
@@ -1893,8 +2196,8 @@ ${foot("ui-dropdown")}`;
   extract: (html) => {
     const block = uiSlice(html, "ui-dropdown");
     if (!block) throw new WebnetesError(`citizen "ui-dropdown" extract: the class="nn-ui-dropdown" anchor is missing \u2014 this markup is not this citizen's render`);
-    const options = [...block.matchAll(/<option>([\s\S]*?)<\/option>/g)].map((x) => unesc(x[1] ?? ""));
-    return { label: uiLabel(block), placeholder: unesc((block.match(/<option disabled selected>([\s\S]*?)<\/option>/) ?? ["", ""])[1] ?? ""), options, help: uiHelp(block) };
+    const options = [...block.matchAll(/<option>([\s\S]*?)<\/option>/g)].map((x) => unesc2(x[1] ?? ""));
+    return { label: uiLabel(block), placeholder: unesc2((block.match(/<option disabled selected>([\s\S]*?)<\/option>/) ?? ["", ""])[1] ?? ""), options, help: uiHelp(block) };
   }
 };
 var sliderSpecs = [
@@ -1924,8 +2227,8 @@ ${foot("ui-slider")}`;
   extract: (html) => {
     const block = uiSlice(html, "ui-slider");
     if (!block) throw new WebnetesError(`citizen "ui-slider" extract: the class="nn-ui-slider" anchor is missing \u2014 this markup is not this citizen's render`);
-    const num3 = (k) => Number((block.match(new RegExp(k + '="([\\d.-]+)"')) ?? ["", "0"])[1] ?? 0);
-    return { label: uiLabel(block), min: num3("min"), max: num3("max"), value: num3("value"), help: uiHelp(block) };
+    const num2 = (k) => Number((block.match(new RegExp(k + '="([\\d.-]+)"')) ?? ["", "0"])[1] ?? 0);
+    return { label: uiLabel(block), min: num2("min"), max: num2("max"), value: num2("value"), help: uiHelp(block) };
   }
 };
 var toggleSpecs = [
@@ -2022,7 +2325,7 @@ ${foot("ui-rating")}`;
   extract: (html) => {
     if (html.indexOf('class="nn-ui-rating"') === -1) throw new WebnetesError(`citizen "ui-rating" extract: the class="nn-ui-rating" anchor is missing \u2014 this markup is not this citizen's render`);
     const labelStart = html.indexOf("<label", html.indexOf('class="nn-ui-rating"'));
-    const label = unesc((html.slice(labelStart, html.indexOf("</label>", labelStart)).match(/>([\s\S]*)$/) ?? ["", ""])[1] ?? "");
+    const label = unesc2((html.slice(labelStart, html.indexOf("</label>", labelStart)).match(/>([\s\S]*)$/) ?? ["", ""])[1] ?? "");
     const starsStart = html.indexOf('class="ui-stars"', labelStart);
     const starBlock = html.slice(html.indexOf(">", starsStart) + 1, html.indexOf("</div>", starsStart));
     if (!starBlock) throw new WebnetesError(`citizen "ui-rating" extract: the class="nn-ui-rating" anchor is missing \u2014 this markup is not this citizen's render`);
@@ -2059,7 +2362,7 @@ ${foot("ui-textarea")}`;
     if (!block) throw new WebnetesError(`citizen "ui-textarea" extract: the class="nn-ui-textarea" anchor is missing \u2014 this markup is not this citizen's render`);
     return {
       label: uiLabel(block),
-      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      placeholder: unesc2((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
       rows: Number((block.match(/rows="(\d+)"/) ?? ["", "5"])[1] ?? 5),
       help: uiHelp(block)
     };
@@ -2092,13 +2395,13 @@ ${foot("ui-number")}`;
   extract: (html) => {
     const block = uiSlice(html, "ui-number");
     if (!block) throw new WebnetesError(`citizen "ui-number" extract: the class="nn-ui-number" anchor is missing \u2014 this markup is not this citizen's render`);
-    const num3 = (k, dflt) => Number((block.match(new RegExp("\\s" + k + '="(-?[\\d.]+)"')) ?? ["", String(dflt)])[1] ?? dflt);
+    const num2 = (k, dflt) => Number((block.match(new RegExp("\\s" + k + '="(-?[\\d.]+)"')) ?? ["", String(dflt)])[1] ?? dflt);
     return {
       label: uiLabel(block),
-      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
-      min: num3("min", 0),
-      max: num3("max", 100),
-      step: num3("step", 1),
+      placeholder: unesc2((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      min: num2("min", 0),
+      max: num2("max", 100),
+      step: num2("step", 1),
       help: uiHelp(block)
     };
   }
@@ -2134,7 +2437,7 @@ ${foot("ui-radio")}`;
   extract: (html) => {
     const block = uiSlice(html, "ui-radio");
     if (!block) throw new WebnetesError(`citizen "ui-radio" extract: the class="nn-ui-radio" anchor is missing \u2014 this markup is not this citizen's render`);
-    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc2(x[1] ?? ""));
     const picked = [...block.matchAll(/<input class="ui-field" type="radio"(\s+checked)?>/g)].findIndex((m) => m[1]) + 1 || 1;
     return {
       label: labels[0] ?? "",
@@ -2203,7 +2506,7 @@ ${foot("ui-file")}`;
     if (!block) throw new WebnetesError(`citizen "ui-file" extract: the class="nn-ui-file" anchor is missing \u2014 this markup is not this citizen's render`);
     return {
       label: uiLabel(block),
-      accept: unesc((block.match(/accept="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      accept: unesc2((block.match(/accept="([^"]*)"/) ?? ["", ""])[1] ?? ""),
       help: uiHelp(block)
     };
   }
@@ -2235,7 +2538,7 @@ ${foot("ui-search")}`;
     if (!/type="search"/.test(block)) throw new WebnetesError(`citizen "ui-search" extract: the search field is missing from the anchor slice`);
     return {
       label: uiLabel(block),
-      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      placeholder: unesc2((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
       help: uiHelp(block)
     };
   }
@@ -2271,7 +2574,7 @@ ${foot("ui-checks")}`;
   extract: (html) => {
     const block = uiSlice(html, "ui-checks");
     if (!block) throw new WebnetesError(`citizen "ui-checks" extract: the class="nn-ui-checks" anchor is missing \u2014 this markup is not this citizen's render`);
-    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc2(x[1] ?? ""));
     const picked = [...block.matchAll(/<input class="ui-field" type="checkbox"(\s+checked)?>/g)].map((m, i) => m[1] ? i + 1 : 0).filter(Boolean);
     return {
       label: labels[0] ?? "",
@@ -2343,7 +2646,7 @@ ${foot("ui-multi")}`;
     if (!block) throw new WebnetesError(`citizen "ui-multi" extract: the class="nn-ui-multi" anchor is missing \u2014 this markup is not this citizen's render`);
     return {
       label: uiLabel(block),
-      options: [...block.matchAll(/<option>([\s\S]*?)<\/option>/g)].map((x) => unesc(x[1] ?? "")),
+      options: [...block.matchAll(/<option>([\s\S]*?)<\/option>/g)].map((x) => unesc2(x[1] ?? "")),
       size: Number((block.match(/size="(\d+)"/) ?? ["", "3"])[1] ?? 3),
       help: uiHelp(block)
     };
@@ -2379,7 +2682,7 @@ ${foot("ui-tags")}`;
     if (!block) throw new WebnetesError(`citizen "ui-tags" extract: the class="nn-ui-tags" anchor is missing \u2014 this markup is not this citizen's render`);
     return {
       label: uiLabel(block),
-      tags: [...block.matchAll(/<span class="ui-tag">([^<]*)<\/span>/g)].map((x) => unesc(x[1] ?? "")),
+      tags: [...block.matchAll(/<span class="ui-tag">([^<]*)<\/span>/g)].map((x) => unesc2(x[1] ?? "")),
       help: uiHelp(block)
     };
   }
@@ -2415,7 +2718,7 @@ ${foot("ui-captcha")}`;
     const block = uiSlice(html, "ui-captcha");
     if (!block) throw new WebnetesError(`citizen "ui-captcha" extract: the class="nn-ui-captcha" anchor is missing \u2014 this markup is not this citizen's render`);
     if (!/type="checkbox"/.test(block)) throw new WebnetesError(`citizen "ui-captcha" extract: the bot-check box is missing from the anchor slice`);
-    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc(x[1] ?? ""));
+    const labels = [...block.matchAll(/<label class="ui-label">([^<]*)<\/label>/g)].map((x) => unesc2(x[1] ?? ""));
     return { label: labels[0] ?? "", help: uiHelp(block) };
   }
 };
@@ -2450,8 +2753,8 @@ ${foot("ui-complete")}`;
     if (!block) throw new WebnetesError(`citizen "ui-complete" extract: the class="nn-ui-complete" anchor is missing \u2014 this markup is not this citizen's render`);
     return {
       label: uiLabel(block),
-      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
-      suggestions: [...block.matchAll(/<option value="([^"]*)"><\/option>/g)].map((x) => unesc(x[1] ?? "")),
+      placeholder: unesc2((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      suggestions: [...block.matchAll(/<option value="([^"]*)"><\/option>/g)].map((x) => unesc2(x[1] ?? "")),
       help: uiHelp(block)
     };
   }
@@ -2499,9 +2802,9 @@ ${foot("repeater")}`;
   },
   extract: (html) => {
     if (!html.includes('class="nn-repeater"') && !html.includes("rp-grid")) throw new WebnetesError(`citizen "repeater" extract: the class="nn-repeater" anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc((html.match(/<h2 class="band-title">([^<]*)<\/h2>/) ?? ["", ""])[1] ?? "");
+    const heading = unesc2((html.match(/<h2 class="band-title">([^<]*)<\/h2>/) ?? ["", ""])[1] ?? "");
     const cols = (html.match(/repeat\((\d)/) ?? [])[1];
-    const cards2 = [...html.matchAll(/<div class="rp-card">\s*<div class="rp-title">([^<]*)<\/div>\s*<div class="rp-text">([\s\S]*?)<\/div>\s*<\/div>/g)].map((m) => ({ title: unesc(m[1] ?? ""), text: unmdLinks(unesc((m[2] ?? "").trim())) }));
+    const cards2 = [...html.matchAll(/<div class="rp-card">\s*<div class="rp-title">([^<]*)<\/div>\s*<div class="rp-text">([\s\S]*?)<\/div>\s*<\/div>/g)].map((m) => ({ title: unesc2(m[1] ?? ""), text: unmdLinks(unesc2((m[2] ?? "").trim())) }));
     return {
       heading,
       columns: cols === "2" ? "two" : cols === "4" ? "four" : "three",
@@ -2584,7 +2887,7 @@ ${foot("grid")}`;
   },
   extract: (html) => {
     if (!html.includes("nn-grid-canvas")) throw new WebnetesError(`citizen "grid" extract: the class="nn-grid-canvas" anchor is missing \u2014 this markup is not this citizen's render`);
-    const heading = unesc((html.match(/<h2 class="band-title">([^<]*)<\/h2>/) ?? ["", ""])[1] ?? "");
+    const heading = unesc2((html.match(/<h2 class="band-title">([^<]*)<\/h2>/) ?? ["", ""])[1] ?? "");
     const depthSplit = (s) => {
       const out = [];
       let depth = 0, cur = "";
@@ -2602,7 +2905,7 @@ ${foot("grid")}`;
     const cols = depthSplit((html.match(/grid-template-columns:\s*([^;]+);/) ?? ["", ""])[1]?.trim() ?? "");
     const rows = depthSplit((html.match(/grid-template-rows:\s*([^;]+);/) ?? ["", ""])[1]?.trim() ?? "");
     const gap = (html.match(/\.nn-grid-canvas \{[^}]*?gap:\s*(\d+px)/) ?? [])[1] ?? "24px";
-    const cells = [...html.matchAll(/<div class="nn-cell">\s*<div class="nn-cell-title">([^<]*)<\/div>\s*<div class="nn-cell-text">([\s\S]*?)<\/div>\s*<\/div>/g)].map((m) => ({ cell: [unesc(m[1] ?? ""), unmdLinks(unesc((m[2] ?? "").trim()))].filter(Boolean).join(" | ") }));
+    const cells = [...html.matchAll(/<div class="nn-cell">\s*<div class="nn-cell-title">([^<]*)<\/div>\s*<div class="nn-cell-text">([\s\S]*?)<\/div>\s*<\/div>/g)].map((m) => ({ cell: [unesc2(m[1] ?? ""), unmdLinks(unesc2((m[2] ?? "").trim()))].filter(Boolean).join(" | ") }));
     return {
       heading,
       cols: cols.join(","),
@@ -2612,6 +2915,125 @@ ${foot("grid")}`;
     };
   }
 };
+
+// shared/webnetes/video-embed.ts
+var VIDEO_EMBED_HOSTS = [
+  "www.youtube.com",
+  "youtube.com",
+  "www.youtube-nocookie.com",
+  "player.vimeo.com",
+  "www.facebook.com",
+  "www.dailymotion.com"
+];
+var YT_ID = /^[A-Za-z0-9_-]{11}$/;
+var VIMEO_ID = /^\d{5,}$/;
+var FB_ID = /^[A-Za-z0-9._-]{3,}$/;
+var DM_ID = /^[A-Za-z0-9]{6,}$/;
+var segments = (pathname) => pathname.split("/").filter((s) => s.length > 0);
+function youtube(host, u) {
+  if (host !== "youtu.be" && host !== "youtube.com" && host !== "youtube-nocookie.com") return null;
+  const parts = segments(u.pathname);
+  let id = "";
+  if (host === "youtu.be") {
+    id = parts[0] ?? "";
+  } else {
+    const v = u.searchParams.get("v");
+    if (v) id = v;
+    else if (["embed", "shorts", "live", "v"].includes(parts[0] ?? "")) id = parts[1] ?? "";
+  }
+  if (!YT_ID.test(id)) return null;
+  return { provider: "youtube", id, page: `https://www.youtube.com/watch?v=${id}` };
+}
+function vimeo(host, u) {
+  if (host !== "vimeo.com" && host !== "player.vimeo.com") return null;
+  const id = segments(u.pathname).find((s) => VIMEO_ID.test(s)) ?? "";
+  if (!id) return null;
+  return { provider: "vimeo", id, page: `https://vimeo.com/${id}` };
+}
+function facebook(host, u) {
+  const parts = segments(u.pathname);
+  if (host === "fb.watch" || host === "fb.com") {
+    const id2 = parts[0] ?? "";
+    if (!FB_ID.test(id2)) return null;
+    return { provider: "facebook", id: id2, page: `https://fb.watch/${parts.join("/")}/` };
+  }
+  if (host !== "facebook.com") return null;
+  let id = u.searchParams.get("v") ?? "";
+  if (!id && parts[0] === "watch") id = parts.find((s, i) => i > 0 && FB_ID.test(s)) ?? "";
+  if (!id && parts[0] === "reel") id = parts[1] ?? "";
+  if (!id && parts[1] === "videos") id = parts[2] ?? "";
+  if (!FB_ID.test(id)) return null;
+  const path = u.pathname.endsWith("/") ? u.pathname : `${u.pathname}/`;
+  return { provider: "facebook", id, page: `https://www.facebook.com${path}` };
+}
+function dailymotion(host, u) {
+  const parts = segments(u.pathname);
+  if (host === "dai.ly") {
+    const id2 = parts[0] ?? "";
+    return DM_ID.test(id2) ? { provider: "dailymotion", id: id2, page: `https://www.dailymotion.com/video/${id2}` } : null;
+  }
+  if (host !== "dailymotion.com") return null;
+  const id = parts[0] === "video" ? parts[1] ?? "" : parts.find((s) => DM_ID.test(s)) ?? "";
+  if (!DM_ID.test(id)) return null;
+  return { provider: "dailymotion", id, page: `https://www.dailymotion.com/video/${id}` };
+}
+function parseVideoAddress(raw) {
+  const s = raw.trim();
+  if (!s || s.length > 2e3) return null;
+  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(s) ? s : `https://${s.replace(/^\/+/, "")}`;
+  let u;
+  try {
+    u = new URL(withScheme);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+  if (u.username || u.password) return null;
+  const host = u.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
+  return youtube(host, u) ?? vimeo(host, u) ?? facebook(host, u) ?? dailymotion(host, u);
+}
+function videoEmbedUrl(ref, opts = {}) {
+  const p = new URLSearchParams();
+  if (ref.provider === "youtube") {
+    if (opts.autoplay) {
+      p.set("autoplay", "1");
+      if (opts.muted) p.set("mute", "1");
+    }
+    if (opts.loop) {
+      p.set("loop", "1");
+      p.set("playlist", ref.id);
+    }
+    if (opts.controls === false) p.set("controls", "0");
+    const q2 = p.toString();
+    return `https://www.youtube.com/embed/${ref.id}${q2 ? `?${q2}` : ""}`;
+  }
+  if (ref.provider === "vimeo") {
+    if (opts.autoplay) {
+      p.set("autoplay", "1");
+      if (opts.muted) p.set("muted", "1");
+    }
+    if (opts.loop) p.set("loop", "1");
+    if (opts.controls === false) p.set("controls", "0");
+    const q2 = p.toString();
+    return `https://player.vimeo.com/video/${ref.id}${q2 ? `?${q2}` : ""}`;
+  }
+  if (ref.provider === "facebook") {
+    p.set("href", ref.page);
+    p.set("show_text", "false");
+    if (opts.autoplay) p.set("autoplay", "1");
+    return `https://www.facebook.com/plugins/video.php?${p.toString()}`;
+  }
+  if (opts.autoplay) {
+    p.set("autoplay", "1");
+    if (opts.muted) p.set("mute", "1");
+  }
+  const q = p.toString();
+  return `https://www.dailymotion.com/embed/video/${ref.id}${q ? `?${q}` : ""}`;
+}
+function isVideoEmbedHost(host) {
+  const h = host.toLowerCase();
+  return VIDEO_EMBED_HOSTS.includes(h);
+}
 
 // shared/webnetes/catalog/citizens/settings.ts
 var str = (v, fallback = "") => v === void 0 || v === null ? fallback : String(v);
@@ -2648,7 +3070,7 @@ function readSettings(html, kind) {
   }
   let parsed;
   try {
-    parsed = JSON.parse(unesc(m[1] ?? ""));
+    parsed = JSON.parse(unesc2(m[1] ?? ""));
   } catch {
     throw new WebnetesError(
       `citizen "${kind}" extract: the settings envelope is not valid JSON \u2014 this markup is not this citizen's render`
@@ -2667,6 +3089,7 @@ var lines = (v) => str(v).split(/\r?\n/).map((l) => l.trim()).filter((l) => l.le
 var VARIANTS = ["single", "videobox", "transparent"];
 var SINGLE = /* @__PURE__ */ new Set([
   "src",
+  "url",
   "title",
   "poster",
   "autoplay",
@@ -2707,7 +3130,8 @@ var TRANSPARENT = /* @__PURE__ */ new Set([
   "textColor"
 ]);
 var videoSpecs = [
-  { name: "src", tier: "recommended", type: "media", label: "Change video", accept: ["video/*"], description: "The video file \u2014 a site path (assets/studio/...) or a data URL; the offline law keeps the page alive on a plane." },
+  { name: "src", tier: "recommended", type: "media", label: "Change video", accept: ["video/*"], description: "The video file \u2014 upload it through the Kiln (a site path) or let it embed as a data URL; the offline law keeps the page alive on a plane." },
+  { name: "url", tier: "recommended", type: "text", label: "What's the video's web address?", whenVariant: "single", description: "Paste a YouTube, Vimeo, Facebook or Dailymotion address to embed the player \u2014 Wix's other door beside Change Video. An address takes precedence over an uploaded file." },
   { name: "title", tier: "recommended", type: "text", label: "Video title", description: "The title the player can show above the frame; leave it empty for a silent player." },
   { name: "poster", tier: "advanced", type: "media", label: "Cover image", accept: ["image/*"], description: "The still shown before playback starts \u2014 the VideoBox cover image; a site path or data URL." },
   { name: "autoplay", tier: "recommended", type: "enum", label: "Autoplay", options: ["off", "on"], whenVariant: "single", description: "Single player only \u2014 starts with the page. Browsers block autoplay with sound, so the player starts muted." },
@@ -2730,6 +3154,7 @@ var videoSpecs = [
 ];
 var read = (p) => ({
   src: str(p["src"]),
+  url: str(p["url"]),
   title: str(p["title"], "Untitled video"),
   poster: str(p["poster"]),
   autoplay: onOff(p["autoplay"]),
@@ -2764,6 +3189,7 @@ var video = {
   propSpecs: videoSpecs,
   defaults: () => ({
     src: "",
+    url: "",
     title: "A film from the house",
     poster: "",
     autoplay: "off",
@@ -2799,6 +3225,14 @@ var video = {
     const src = s.src ?? "";
     const title = s.title ?? "";
     const autoplayOn = !isBox && s.autoplay === "on";
+    const webAddress = variant === "single" ? (s.url ?? "").trim() : "";
+    const ref = webAddress ? parseVideoAddress(webAddress) : null;
+    const embed = ref ? videoEmbedUrl(ref, {
+      autoplay: autoplayOn,
+      muted: autoplayOn,
+      loop: s.loop === "on",
+      controls: s.controlsShow !== "never"
+    }) : "";
     const loopAttr = !isBox && s.loop === "on" ? " loop" : isBox && s.loopBehavior === "loop" ? " loop" : "";
     const autoAttr = autoplayOn || isBox && s.start === "automatic" ? " autoplay muted" : "";
     const poster = s.poster ? ` poster="${esc2(s.poster)}"` : "";
@@ -2810,16 +3244,16 @@ var video = {
     const pattern = isBox && s.patternOverlay === "on" ? `
     <span class="vd-pattern" aria-hidden="true"></span>` : "";
     const controls = !isBox && s.controlsShow === "hover";
-    const playBtn = (controls || isBox && s.start !== "automatic") && src ? `
+    const playBtn = !embed && (controls || isBox && s.start !== "automatic") && src ? `
     <button class="vd-play" type="button" aria-label="Play video">Play</button>` : "";
-    const media = src ? `<video class="vd-el"${poster}${autoAttr}${loopAttr} playsinline preload="metadata" style="width:100%;display:block;${isBox && s.poster ? "object-fit:cover;" : ""}${focal}">
+    const media = embed ? `<iframe class="vd-el vd-embed" src="${esc2(embed)}" title="${esc2(title || "Video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>` : src ? `<video class="vd-el"${poster}${autoAttr}${loopAttr} playsinline preload="metadata" style="width:100%;display:block;${isBox && s.poster ? "object-fit:cover;" : ""}${focal}">
       <source src="${esc2(src)}" type="${typeOf(src)}">
     </video>` : `<div class="vd-empty" role="img" aria-label="${esc2(title || "A video, not yet added")}"><span class="vd-empty-mark" aria-hidden="true">&#9654;</span></div>`;
     const frameClass = `vd-frame vd-frame-${variant}${maskClass}${s.contour === "on" && !masked ? " vd-contour" : ""}${s.shadow === "on" ? " vd-shadow" : ""}`;
     const frameStyle = variant === "transparent" ? "" : isBox ? ` style="border-width:${s.borderWidth ?? 0}px;color:${s.textColor}"` : ` style="background:color-mix(in srgb, ${s.fillColor} ${s.fillOpacity}%, transparent);border-width:${s.borderWidth}px;color:${s.textColor}"`;
     const wrapStyle = isBox ? `color:${s.textColor}` : `--vd-play:${s.playButtonSize}px;color:${s.textColor}`;
     let script = "";
-    if (src) {
+    if (src && !embed) {
       const parts = [];
       if (controls || isBox && s.start !== "automatic") {
         parts.push(`if(b)b.addEventListener("click",function(){if(v.paused){v.play().catch(function(){})}else{v.pause()}});function set(){if(b)b.textContent=v.paused?"Play":"Pause"}v.addEventListener("play",set);v.addEventListener("pause",set);`);
@@ -2842,6 +3276,7 @@ var video = {
   & .vd-frame { position: relative; border-style: solid; border-color: var(--line, rgba(0,0,0,.14)); border-radius: 6px; overflow: hidden; }
   & .vd-frame-transparent { background: transparent; border: 0; }
   & .vd-el { aspect-ratio: 16 / 9; background: transparent; }
+  & .vd-embed { display: block; width: 100%; border: 0; }
   & .vd-empty { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, transparent 0 10px, var(--accent-soft, rgba(0,0,0,.05)) 10px 20px); }
   & .vd-empty-mark { font-size: 1.4rem; opacity: .55; }
   & .vd-shadow { box-shadow: 0 14px 34px -18px rgba(0,0,0,.5); }
@@ -2868,25 +3303,67 @@ ${foot("video")}`;
   }
 };
 
+// shared/webnetes/map-embed.ts
+var MAP_EMBED_MAX = 4e3;
+var MAP_EMBED_HOSTS = [
+  "www.google.com",
+  "google.com",
+  "maps.google.com"
+];
+var embedPath = (pathname) => pathname.replace(/\/+$/, "") === "/maps/embed";
+var srcOf = (input) => {
+  const m = input.match(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+  return (m?.[1] ?? input).trim();
+};
+function parseMapEmbed(raw) {
+  const s = raw.trim();
+  if (!s || s.length > MAP_EMBED_MAX) return null;
+  const candidate = srcOf(s);
+  if (!/^https?:\/\//i.test(candidate)) return null;
+  let u;
+  try {
+    u = new URL(candidate);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+  if (u.username || u.password) return null;
+  if (!MAP_EMBED_HOSTS.includes(u.hostname.toLowerCase())) return null;
+  if (!embedPath(u.pathname)) return null;
+  if (!u.searchParams.get("pb")) return null;
+  const query = u.search.startsWith("?") ? u.search.slice(1) : "";
+  return `https://www.google.com/maps/embed?${query}`;
+}
+function isMapEmbedUrl(url) {
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return false;
+  }
+  return u.protocol === "https:" && !u.username && !u.password && MAP_EMBED_HOSTS.includes(u.hostname.toLowerCase()) && embedPath(u.pathname) && Boolean(u.searchParams.get("pb"));
+}
+
 // shared/webnetes/catalog/citizens/map.ts
 var VARIANTS2 = ["map", "full-width"];
 var mapSpecs = [
-  { name: "manage", tier: "recommended", type: "enum", label: "Manage locations", options: ["one", "multiple"], description: "One address, or several \u2014 multiple adds a location list beside the map." },
-  { name: "title", tier: "recommended", type: "text", label: "Location title", description: "The place's name, set above the address on the map card." },
-  { name: "address", tier: "recommended", type: "text", label: "Address", description: "The street address the pin marks; it is also the Directions destination." },
+  { name: "manage", tier: "recommended", type: "enum", label: "Manage Locations", options: ["one", "multiple"], description: "Wix's One location / Multiple locations choice. Multiple puts every address on the map and lists them under it." },
+  { name: "title", tier: "recommended", type: "text", label: "Location title", description: "The place's name, shown above the address and on the pin's label." },
+  { name: "address", tier: "recommended", type: "text", label: "Address", description: "The street address the pin marks; it is also the Directions destination. Coordinates (lat,lng) are accepted and are the manual's remedy when the pin lands wrong." },
   { name: "description", tier: "advanced", type: "longtext", label: "Description", description: "A short note about the place \u2014 opening hours, the door to use, parking." },
   { name: "link", tier: "advanced", type: "text", label: "Link", description: "An optional destination URL for the location. Wix forbids anchors, lightboxes and page top/bottom here." },
   { name: "linkText", tier: "advanced", type: "text", label: "Link text", description: "The words that carry the location link, when a destination is set." },
-  { name: "moreLocations", tier: "advanced", type: "longtext", label: "More locations", whenVariant: "map", description: "Additional pins when Manage locations is Multiple \u2014 one per line: Title | Address | Description | Link | Link text." },
-  { name: "zoom", tier: "recommended", type: "range", label: "Zoom", range: [1, 20], step: 1, unit: "\xD7", description: "How far the map is zoomed in \u2014 higher numbers show a smaller area." },
-  { name: "showViews", tier: "advanced", type: "enum", label: "Map and satellite views", options: ["off", "on"], description: "Shows the Map / Satellite view switch beside the canvas." },
-  { name: "showZoom", tier: "advanced", type: "enum", label: "Zoom control", options: ["off", "on"], description: "Shows the plus and minus zoom control on the canvas." },
-  { name: "showStreetView", tier: "advanced", type: "enum", label: "Street View control", options: ["off", "on"], description: "Shows the Street View affordance with the other map controls." },
-  { name: "showDirections", tier: "advanced", type: "enum", label: "Directions link", options: ["off", "on"], description: "Shows the Directions link; it opens Google Maps in a new tab." },
-  { name: "allowDrag", tier: "advanced", type: "enum", label: "Allow dragging", options: ["off", "on"], description: "Lets the visitor drag the canvas; off keeps the pin still." },
-  { name: "design", tier: "advanced", type: "enum", label: "Map design", options: ["paper", "slate", "terrain"], description: "The map's palette: warm paper, slate, or a green terrain wash." },
-  { name: "pinShape", tier: "advanced", type: "enum", label: "Pin shape", options: ["teardrop", "dot", "square"], description: "The preset pin's silhouette \u2014 teardrop, dot, or square." },
-  { name: "pinColor", tier: "advanced", type: "color", label: "Pin color", description: "The pin's colour, when the preset allows a colour." },
+  { name: "moreLocations", tier: "advanced", type: "longtext", label: "More locations", whenVariant: "map", description: "Additional pins when Manage Locations is Multiple \u2014 one per line: Title | Address | Description | Link | Link text." },
+  { name: "embed", tier: "advanced", type: "text", label: "Live Google map", description: "Paste Google Maps' embed address (Share \u2192 Embed a map \u2192 Copy HTML) to render the real, draggable map with Google's own Street View. Leave empty and the canvas is the studio's offline locator instead." },
+  { name: "zoom", tier: "recommended", type: "range", label: "Zoom", range: [1, 20], step: 1, unit: "\xD7", description: "The zoom the map opens at \u2014 higher numbers show a smaller area. Visitors can change it with the zoom control." },
+  { name: "showViews", tier: "advanced", type: "enum", label: "Show map and satellite views", options: ["off", "on"], description: "On: visitors can switch between the map and satellite views. Off: they cannot. On a live Google map, Google supplies the view switch." },
+  { name: "showZoom", tier: "advanced", type: "enum", label: "Show zoom control", options: ["off", "on"], description: "On: visitors can change the zoom with the + and \u2212 controls. Off: the opening zoom stays fixed. On a live Google map, Google supplies the zoom control." },
+  { name: "showStreetView", tier: "advanced", type: "enum", label: "Show Street View control", options: ["off", "on"], description: "On: visitors can use Google Street View on the map. Off: no Street View affordance. On a live Google map, Google's pegman does this on the map itself." },
+  { name: "showDirections", tier: "advanced", type: "enum", label: "Show Directions link", options: ["off", "on"], description: "On: visitors can click Directions to find their way to the location. Off: no directions service." },
+  { name: "allowDrag", tier: "advanced", type: "enum", label: "Allow dragging", options: ["off", "on"], description: "On: visitors can click and drag the map. Off: the map stays put (the keyboard still pans it). On a live Google map, Google supplies dragging." },
+  { name: "design", tier: "advanced", type: "enum", label: "Map design", options: ["paper", "slate", "terrain"], description: "The locator's palette: warm paper, slate, or a green terrain wash. The live Google map keeps its own cartography." },
+  { name: "pinShape", tier: "advanced", type: "enum", label: "Pin shape", options: ["teardrop", "dot", "square"], description: "The locator pin's silhouette \u2014 teardrop, dot, or square. The live Google map keeps Google's marker." },
+  { name: "pinColor", tier: "advanced", type: "color", label: "Pin color", description: "The locator pin's colour, when the preset allows a colour." },
   { name: "pinImage", tier: "advanced", type: "media", label: "Upload a pin", accept: ["image/*"], description: "Your own pin graphic replaces the preset shape; a site path or data URL, never an external link." }
 ];
 var read2 = (p) => ({
@@ -2897,6 +3374,7 @@ var read2 = (p) => ({
   link: str(p["link"]),
   linkText: str(p["linkText"], "Open the listing"),
   moreLocations: str(p["moreLocations"]),
+  embed: str(p["embed"]),
   zoom: int(p["zoom"], 12, 1, 20),
   showViews: onOff(p["showViews"]),
   showZoom: onOff(p["showZoom"]),
@@ -2917,6 +3395,23 @@ var moreLocations = (raw) => lines(raw).map((line) => {
   const [title = "", address = "", description = "", link = "", linkText = ""] = line.split("|").map((x) => x.trim());
   return { title, address, description, link, linkText };
 });
+var latLng = (address) => {
+  const m = address.trim().match(/^(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);
+  if (!m) return null;
+  const lat = Number(m[1] ?? "");
+  const lng = Number(m[2] ?? "");
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return [lat, lng];
+};
+var destOf = (address) => {
+  const coords = latLng(address);
+  return coords ? `${coords[0]},${coords[1]}` : address.trim();
+};
+var directionsHref = (address) => `https://www.google.com/maps/dir/?api=1&destination=${esc2(encodeURIComponent(destOf(address)))}`;
+var streetViewHref = (address) => {
+  const coords = latLng(address);
+  return coords ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${coords[0]},${coords[1]}` : `https://www.google.com/maps/search/?api=1&query=${esc2(encodeURIComponent(address.trim()))}`;
+};
 var pin = (shape, colorValue, image2 = "") => image2 ? `<img class="mp-pin-img" src="${esc2(image2)}" alt="" aria-hidden="true">` : `<span class="mp-pin mp-pin-${shape}" style="--mp-pin:${esc2(colorValue)}" aria-hidden="true"></span>`;
 var locationBlock = (loc, i, image2 = "") => {
   const dest = linkDest(loc.link);
@@ -2930,6 +3425,51 @@ var locationBlock = (loc, i, image2 = "") => {
         ${link}
       </span>
     </li>`;
+};
+var hashSeed = (s) => {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+};
+var graticule = () => {
+  const vertical = [100, 200, 300, 400, 500, 600, 700].map((x) => `<path d="M${x} 0V600"/>`).join("");
+  const horizontal = [100, 200, 300, 400, 500].map((y) => `<path d="M0 ${y}H800"/>`).join("");
+  return `<svg class="mp-surface" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect class="mp-land" width="800" height="600"/>
+        <g class="mp-grid">${vertical}${horizontal}</g>
+        <path class="mp-axis" d="M0 300H800 M400 0V600"/>
+        <circle class="mp-ring" cx="400" cy="300" r="22"/>
+      </svg>`;
+};
+var plate = () => `<svg class="mp-surface mp-plate" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect class="mp-land" width="800" height="600"/>
+        <path class="mp-ticks" d="M20 60V20H60 M740 20H780V60 M20 540V580H60 M780 540V580H740"/>
+        <circle class="mp-ring" cx="400" cy="300" r="64"/>
+      </svg>`;
+var clampPos = (n, lo, hi) => Math.min(Math.max(n, lo), hi);
+var pinPositions = (locs) => {
+  const first = latLng(locs[0]?.address ?? "");
+  const pts = locs.map((loc) => latLng(loc.address));
+  if (!first || !pts.every((pt) => pt !== null)) {
+    return locs.map((_, i) => i === 0 ? { x: 50, y: 50 } : null);
+  }
+  const cosLat = Math.max(Math.cos(first[0] * Math.PI / 180), 1e-6);
+  const dx = pts.map((pt) => (pt[1] - first[1]) * cosLat);
+  const dy = pts.map((pt) => pt[0] - first[0]);
+  const span = Math.max(...dx.map(Math.abs), ...dy.map(Math.abs), 1e-9);
+  const k = 40 / span;
+  return pts.map((_, i) => ({
+    x: clampPos(50 + (dx[i] ?? 0) * k, 6, 94),
+    y: clampPos(50 - (dy[i] ?? 0) * k, 8, 92)
+  }));
+};
+var canvasPin = (loc, i, pos, s) => {
+  const title = loc.title || `Location ${i + 1}`;
+  const label = loc.address ? `${title} \u2014 ${loc.address}` : title;
+  return `<button type="button" class="mp-pinbtn" style="left:${pos.x.toFixed(2)}%;top:${pos.y.toFixed(2)}%" data-loc="${i}" aria-label="${esc2(label)}">${pin(s.pinShape, s.pinColor, s.pinImage)}<span class="mp-pin-label">${esc2(title)}</span></button>`;
 };
 var map = {
   kind: "map",
@@ -2945,6 +3485,7 @@ var map = {
     link: "",
     linkText: "Open the listing",
     moreLocations: "",
+    embed: "",
     zoom: 12,
     showViews: "on",
     showZoom: "on",
@@ -2962,67 +3503,226 @@ var map = {
     }
     const s = read2(p);
     const settings = encodeSettings(s);
+    const uid = "mp" + hashSeed(settings).toString(36);
     const dest = linkDest(s.link);
+    const embed = parseMapEmbed(s.embed);
     const locationLink = dest ? `
     <a class="mp-link" href="${esc2(dest)}" target="_blank" rel="noopener">${esc2(s.linkText)}</a>` : "";
     const directions = s.showDirections === "on" && s.address ? `
-      <a class="mp-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=${esc2(encodeURIComponent(s.address))}" target="_blank" rel="noopener">Directions</a>` : "";
-    const views = s.showViews === "on" ? `
-      <span class="mp-toggle" aria-hidden="true"><b>Map</b> \xB7 Satellite</span>` : "";
-    const zoomCtl = s.showZoom === "on" ? `
-      <span class="mp-zoom" aria-hidden="true"><b>+</b><b>\u2212</b></span>` : "";
-    const street = s.showStreetView === "on" ? `
-      <span class="mp-street" aria-hidden="true">Street View</span>` : "";
+      <a class="mp-dir" href="${directionsHref(s.address)}" target="_blank" rel="noopener">Directions</a>` : "";
     const many = s.manage === "multiple" && s.moreLocations.trim().length > 0;
     const first = { title: s.title, address: s.address, description: s.description, link: s.link, linkText: s.linkText };
     const extra = many ? moreLocations(s.moreLocations) : [];
+    const all = [first, ...extra];
     const list = many ? `
   <ul class="mp-locs">
-${[first, ...extra].map((loc, i) => locationBlock(loc, i, s.pinImage)).join("\n")}
+${all.map((loc, i) => locationBlock(loc, i, s.pinImage)).join("\n")}
   </ul>` : "";
-    const drag = s.allowDrag === "on" ? " mp-drag" : "";
-    return spine("map", `.nn-map {
-  & .mp { --mp-pin: ${s.pinColor}; --mp-zoom: ${s.zoom}; }
+    const coord = latLng(s.address);
+    const lat0 = coord ? coord[0] : NaN;
+    const lng0 = coord ? coord[1] : NaN;
+    if (embed) {
+      const mapTitle = `Map of ${s.title || s.address}`;
+      return spine("map", `.nn-map {
+  & .mp { --mp-ui: #24211c; --mp-ui-bg: rgba(255,255,255,.9); --mp-ui-line: rgba(0,0,0,.18); }
   & .mp-head { margin: 0 0 12px; }
   & .mp-title { margin: 0; font-family: var(--display, Georgia, serif); font-size: 1.12rem; }
   & .mp-address { margin: 3px 0 0; font-size: .92rem; color: var(--soft, rgba(0,0,0,.6)); }
-  & .mp-canvas { position: relative; min-height: 220px; border: 1px solid var(--line, rgba(0,0,0,.16)); border-radius: 8px; overflow: hidden; background-color: var(--paper, #fff); background-image: linear-gradient(var(--line, rgba(0,0,0,.10)) 1px, transparent 1px), linear-gradient(90deg, var(--line, rgba(0,0,0,.10)) 1px, transparent 1px); background-size: calc(18px * var(--mp-zoom)) calc(18px * var(--mp-zoom)); display: flex; align-items: center; justify-content: center; }
-  & .mp-design-slate { background-color: #20242b; color: #f2f0ea; border-color: rgba(255,255,255,.2); }
-  & .mp-design-terrain { background-color: #e9eddc; background-image: linear-gradient(rgba(84,110,64,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(84,110,64,.16) 1px, transparent 1px); }
-  & .mp-pin { display: inline-block; width: 16px; height: 16px; background: var(--mp-pin, #8c3b2e); }
-  & .mp-pin-teardrop { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
-  & .mp-pin-dot { border-radius: 50%; }
-  & .mp-pin-square { border-radius: 2px; }
-  & .mp-canvas .mp-pin { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-45deg); box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
-  & .mp-canvas .mp-pin-dot, & .mp-canvas .mp-pin-square { transform: translate(-50%, -50%); }
-  & .mp-pin-img { display: block; width: 22px; height: auto; }
-  & .mp-canvas .mp-pin-img { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -100%); filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
-  & .mp-loc .mp-pin-img { margin-top: 3px; flex: 0 0 auto; }
-  & .mp-controls { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 10px; font-family: var(--label, system-ui, sans-serif); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft, rgba(0,0,0,.66)); }
-  & .mp-zoom { display: inline-flex; gap: 6px; }
-  & .mp-zoom b { border: 1px solid currentColor; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-weight: 400; }
-  & .mp-dir { position: absolute; right: 10px; bottom: 10px; font-family: var(--label, system-ui, sans-serif); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: inherit; }
-  & .mp-drag .mp-canvas { cursor: grab; }
+  & .mp-canvas { position: relative; aspect-ratio: 16 / 9; min-height: 300px; max-height: 70vh; border: 1px solid var(--line, rgba(0,0,0,.16)); border-radius: 8px; overflow: hidden; background: var(--mp-ui-bg, #f6f2e8); }
+  & .mp-canvas:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+  & .mp-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  & .mp-live .mp-dir { position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 5px 8px; border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); border-radius: 4px; background: var(--mp-ui-bg, rgba(255,255,255,.9)); color: var(--mp-ui, #24211c); font-family: var(--label, system-ui, sans-serif); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+  & .mp-credit { position: absolute; right: 10px; top: 10px; z-index: 3; padding: 3px 6px; border-radius: 3px; background: var(--mp-ui-bg, rgba(255,255,255,.9)); font-family: var(--label, system-ui, sans-serif); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mp-ui, rgba(0,0,0,.66)); }
   & .mp-desc { margin: 12px 0 0; font-size: .94rem; color: var(--soft, rgba(0,0,0,.66)); line-height: 1.6; }
   & .mp-locs { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
   & .mp-loc { display: flex; gap: 10px; align-items: flex-start; padding-top: 12px; border-top: 1px solid var(--line, rgba(0,0,0,.12)); }
-  & .mp-loc .mp-pin { margin-top: 4px; flex: 0 0 auto; }
+  & .mp-loc .mp-pin { display: inline-block; width: 10px; height: 10px; margin-top: 5px; flex: 0 0 auto; border-radius: 50%; background: var(--mp-pin, #8c3b2e); }
   & .mp-loc-body { display: grid; gap: 2px; }
   & .mp-loc-title { font-family: var(--display, Georgia, serif); }
   & .mp-loc-address, & .mp-loc-desc { font-size: .9rem; color: var(--soft, rgba(0,0,0,.62)); }
   & .mp-link { font-size: .85rem; }
-  @media (max-width: 559px) { & .mp-canvas { min-height: 180px; } }
+  & .mp-v-full-width .mp-canvas { border-radius: 0; border-inline: 0; aspect-ratio: 21 / 8; min-height: 340px; }
+  @media (max-width: 559px) { & .mp-canvas { min-height: 220px; aspect-ratio: 4 / 3; } }
 }`) + `
-  <div class="mp mp-design-${s.design}${drag}" data-nn-settings="${settings}">
+  <div class="mp mp-live mp-design-${s.design} mp-v-${variant}" data-nn-settings="${settings}">
     <div class="mp-head">
       <p class="mp-title">${esc2(s.title)}</p>
       <p class="mp-address">${esc2(s.address)}</p>${locationLink}
     </div>
-    <div class="mp-canvas">${pin(s.pinShape, s.pinColor, s.pinImage)}
-      <span class="mp-controls">${views}${zoomCtl}${street}</span>${directions}
-    </div>
+    <div class="mp-canvas" role="region" aria-roledescription="map" aria-label="${esc2(mapTitle)}"><iframe class="mp-frame" src="${esc2(embed)}" title="${esc2(mapTitle)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>${directions}<span class="mp-credit">Google Maps</span></div>
     ${s.description ? `<p class="mp-desc">${esc2(s.description)}</p>` : ""}${list}
   </div>
+${foot("map")}`;
+    }
+    const views = s.showViews === "on" ? `
+      <span class="mp-views" role="group" aria-label="Map view">
+        <button type="button" class="mp-view-btn" data-view="map" aria-pressed="true">Map</button>
+        <button type="button" class="mp-view-btn" data-view="satellite" aria-pressed="false">Satellite</button>
+      </span>` : "";
+    const zoomCtl = s.showZoom === "on" ? `
+      <span class="mp-zoom" role="group" aria-label="Zoom">
+        <button type="button" class="mp-zin" aria-label="Zoom in">+</button>
+        <button type="button" class="mp-zout" aria-label="Zoom out">\u2212</button>
+      </span>` : "";
+    const street = s.showStreetView === "on" && s.address ? `
+      <a class="mp-street" href="${streetViewHref(s.address)}" target="_blank" rel="noopener" title="Open Street View in Google Maps">Street View</a>` : "";
+    const drag = s.allowDrag === "on" ? " mp-drag" : "";
+    const positions = pinPositions(all);
+    const pins = all.map((loc, i) => {
+      const pos = positions[i];
+      return pos ? canvasPin(loc, i, pos, s) : "";
+    }).join("");
+    const surface = coord ? graticule() : plate();
+    const geoUi = coord ? `
+      <span class="mp-coord">${esc2(`${Math.abs(coord[0]).toFixed(5)}\xB0 ${coord[0] >= 0 ? "N" : "S"}, ${Math.abs(coord[1]).toFixed(5)}\xB0 ${coord[1] >= 0 ? "E" : "W"}`)}</span>
+      <span class="mp-scale" aria-hidden="true"><i></i><b></b></span>` : "";
+    const help = coord ? `Use the arrow keys to pan and plus or minus to zoom. The readout shows the map centre's latitude and longitude.` : `Use the arrow keys to pan and plus or minus to zoom.`;
+    const wire = [];
+    if (s.showZoom === "on") {
+      wire.push(`if(zin)zin.addEventListener("click",function(){zoom(1)});
+if(zout)zout.addEventListener("click",function(){zoom(-1)});`);
+    }
+    if (s.showViews === "on") {
+      wire.push(`r.querySelectorAll(".mp-view-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    var sat=b.getAttribute("data-view")==="satellite";
+    c.classList.toggle("mp-view-satellite",sat);
+    r.querySelectorAll(".mp-view-btn").forEach(function(o){
+      o.setAttribute("aria-pressed",o===b?"true":"false");
+    });
+  });
+});`);
+    }
+    if (s.allowDrag === "on") {
+      wire.push(`var down=false,sx=0,sy=0,ox=0,oy=0;
+c.addEventListener("pointerdown",function(e){
+  if(e.target.closest("button,a"))return;
+  down=true;sx=e.clientX;sy=e.clientY;ox=x;oy=y;
+  c.classList.add("mp-panning");
+  try{c.setPointerCapture(e.pointerId)}catch(err){}
+});
+c.addEventListener("pointermove",function(e){
+  if(!down)return;
+  x=ox+(e.clientX-sx);y=oy+(e.clientY-sy);draw();
+});
+function end(){if(!down)return;down=false;c.classList.remove("mp-panning");}
+c.addEventListener("pointerup",end);
+c.addEventListener("pointercancel",end);
+c.addEventListener("dblclick",function(e){
+  if(e.target.closest("button,a"))return;
+  zoom(1);
+});`);
+    }
+    wire.push(`c.addEventListener("keydown",function(e){
+  var k=e.key,step=e.shiftKey?80:32,used=true;
+  if(k==="ArrowLeft")x-=step;
+  else if(k==="ArrowRight")x+=step;
+  else if(k==="ArrowUp")y-=step;
+  else if(k==="ArrowDown")y+=step;
+  else if(k==="+"||k==="=")zoom(1);
+  else if(k==="-")zoom(-1);
+  else used=false;
+  if(used){e.preventDefault();draw();}
+});
+c.addEventListener("wheel",function(e){
+  if(!e.ctrlKey&&!e.metaKey)return;
+  e.preventDefault();zoom(e.deltaY<0?1:-1);
+},{passive:false});`);
+    const script = `<script data-nn-map>(function(){
+var r=document.currentScript.closest(".nn-map");if(!r)return;
+var c=r.querySelector(".mp-canvas"),st=r.querySelector(".mp-stage");
+if(!c||!st)return;
+var min=1,max=20,z=parseFloat(c.getAttribute("data-mp-zoom"))||12;
+if(!isFinite(z))z=12;
+var x=0,y=0,zin=r.querySelector(".mp-zin"),zout=r.querySelector(".mp-zout");
+var coord=r.querySelector(".mp-coord"),scale=r.querySelector(".mp-scale b");
+var lat0=${lat0},lng0=${lng0},geo=isFinite(lat0)&&isFinite(lng0);
+function fmt(v,pos,neg){return Math.abs(v).toFixed(5)+"\\u00b0 "+(v>=0?pos:neg);}
+function mpp(){return 156543.03392*Math.cos(lat0*Math.PI/180)/4096/Math.pow(1.18,z-12);}
+function readout(){
+  if(!geo)return;
+  var m=mpp(),cos=Math.max(Math.cos(lat0*Math.PI/180),1e-6);
+  if(coord)coord.textContent=fmt(lat0+y*m/111320,"N","S")+", "+fmt(lng0-x*m/(111320*cos),"E","W");
+  if(scale){var d=90*m;scale.textContent=d>=1000?(d/1000>=10?Math.round(d/1000)+" km":(d/1000).toFixed(1)+" km"):(Math.round(d/10)*10)+" m";}
+}
+function draw(){
+  var sc=Math.pow(1.18,z-12);
+  st.style.transform="translate("+x+"px,"+y+"px) scale("+sc.toFixed(3)+")";
+  st.style.setProperty("--mp-inv",(1/sc).toFixed(3));
+  if(zin)zin.disabled=z>=max;
+  if(zout)zout.disabled=z<=min;
+  readout();
+}
+function zoom(d){var n=Math.max(min,Math.min(max,z+d));if(n!==z){z=n;draw();}}
+${wire.join("\n")}
+draw();
+})();<\/script>`;
+    return spine("map", `.nn-map {
+  & .mp { --mp-pin: ${s.pinColor}; --mp-land: #f6f2e8; --mp-grid: #e8e1d2; --mp-axis: #d9d0bd; --mp-ui: #24211c; --mp-ui-bg: rgba(255,255,255,.9); --mp-ui-line: rgba(0,0,0,.18); }
+  & .mp-design-slate { --mp-land: #232830; --mp-grid: #2f353e; --mp-axis: #4c5560; --mp-ui: #f2f0ea; --mp-ui-bg: rgba(20,24,28,.78); --mp-ui-line: rgba(255,255,255,.28); }
+  & .mp-design-terrain { --mp-land: #eef0e2; --mp-grid: #dfe5cd; --mp-axis: #ccd3b8; --mp-ui: #24211c; }
+  & .mp-view-satellite { --mp-land: #3c4a2f; --mp-grid: #4a5240; --mp-axis: #6b735c; --mp-ui: #f5f2e8; --mp-ui-bg: rgba(18,22,16,.78); --mp-ui-line: rgba(255,255,255,.28); }
+  & .mp-head { margin: 0 0 12px; }
+  & .mp-title { margin: 0; font-family: var(--display, Georgia, serif); font-size: 1.12rem; }
+  & .mp-address { margin: 3px 0 0; font-size: .92rem; color: var(--soft, rgba(0,0,0,.6)); }
+  & .mp-canvas { position: relative; aspect-ratio: 16 / 9; min-height: 300px; max-height: 70vh; border: 1px solid var(--line, rgba(0,0,0,.16)); border-radius: 8px; overflow: hidden; background: var(--mp-land, #f6f2e8); cursor: default; touch-action: pan-y; }
+  & .mp-drag .mp-canvas { cursor: grab; touch-action: none; }
+  & .mp-canvas:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+  & .mp-panning { cursor: grabbing; }
+  & .mp-stage { position: absolute; inset: -50%; transform-origin: 50% 50%; will-change: transform; }
+  & .mp-surface { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  & .mp-land { fill: var(--mp-land, #f6f2e8); }
+  & .mp-grid { fill: none; stroke: var(--mp-grid, #e8e1d2); stroke-width: 1.5; }
+  & .mp-axis { fill: none; stroke: var(--mp-axis, #d9d0bd); stroke-width: 2; }
+  & .mp-ticks { fill: none; stroke: var(--mp-axis, #d9d0bd); stroke-width: 3; }
+  & .mp-ring { fill: none; stroke: var(--mp-axis, #d9d0bd); stroke-width: 1.5; stroke-dasharray: 3 7; }
+  & .mp-view-satellite .mp-surface { filter: saturate(.82) contrast(1.06); }
+  & .mp-pinbtn { position: absolute; transform: translate(-50%, -100%) scale(var(--mp-inv, 1)); transform-origin: 50% 100%; display: block; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; z-index: 2; }
+  & .mp-pinbtn:focus-visible { outline: 2px solid var(--mp-ui, currentColor); outline-offset: 3px; border-radius: 4px; }
+  & .mp-pin { display: inline-block; width: 18px; height: 18px; background: var(--mp-pin, #8c3b2e); box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+  & .mp-pin-teardrop { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+  & .mp-pin-dot { border-radius: 50%; }
+  & .mp-pin-square { border-radius: 2px; }
+  & .mp-pinbtn .mp-pin-teardrop { transform: rotate(-45deg) translate(0, 0); }
+  & .mp-pin-label { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; padding: 3px 7px; border-radius: 3px; background: var(--mp-ui-bg, rgba(255,255,255,.9)); color: var(--mp-ui, #24211c); border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); font-family: var(--label, system-ui, sans-serif); font-size: .68rem; letter-spacing: .04em; line-height: 1.4; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  & .mp-pinbtn:hover .mp-pin-label, & .mp-pinbtn:focus-visible .mp-pin-label { opacity: 1; }
+  & .mp-pin-img { display: block; width: 24px; height: auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+  & .mp-loc .mp-pin-img { margin-top: 3px; flex: 0 0 auto; }
+  & .mp-views { position: absolute; left: 10px; top: 10px; z-index: 3; display: inline-flex; border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); border-radius: 4px; overflow: hidden; background: var(--mp-ui-bg, rgba(255,255,255,.9)); }
+  & .mp-view-btn { appearance: none; border: 0; background: none; color: var(--mp-ui, #24211c); padding: 6px 9px; font-family: var(--label, system-ui, sans-serif); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  & .mp-view-btn + .mp-view-btn { border-left: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); }
+  & .mp-view-btn[aria-pressed="true"] { background: var(--mp-ui, #24211c); color: var(--mp-ui-bg, #fff); }
+  & .mp-zoom { position: absolute; right: 10px; bottom: 46px; z-index: 3; display: inline-flex; flex-direction: column; border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); border-radius: 4px; overflow: hidden; background: var(--mp-ui-bg, rgba(255,255,255,.9)); }
+  & .mp-zoom button { appearance: none; border: 0; background: none; color: var(--mp-ui, #24211c); width: 28px; height: 28px; font: 400 1rem/1 var(--label, system-ui, sans-serif); cursor: pointer; }
+  & .mp-zoom button + button { border-top: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); }
+  & .mp-zoom button:disabled { opacity: .35; cursor: default; }
+  & .mp-street { position: absolute; right: 10px; bottom: 10px; z-index: 3; display: inline-block; padding: 5px 8px; border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); border-radius: 4px; background: var(--mp-ui-bg, rgba(255,255,255,.9)); color: var(--mp-ui, #24211c); font-family: var(--label, system-ui, sans-serif); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+  & .mp-dir { position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 5px 8px; border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); border-radius: 4px; background: var(--mp-ui-bg, rgba(255,255,255,.9)); color: var(--mp-ui, #24211c); font-family: var(--label, system-ui, sans-serif); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+  & .mp-coord { position: absolute; right: 10px; top: 10px; z-index: 3; padding: 4px 7px; border-radius: 3px; background: var(--mp-ui-bg, rgba(255,255,255,.9)); border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); color: var(--mp-ui, #24211c); font-family: var(--label, system-ui, sans-serif); font-size: .64rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+  & .mp-scale { position: absolute; left: 10px; bottom: 46px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; border-radius: 3px; background: var(--mp-ui-bg, rgba(255,255,255,.9)); border: 1px solid var(--mp-ui-line, rgba(0,0,0,.18)); color: var(--mp-ui, #24211c); font-family: var(--label, system-ui, sans-serif); font-size: .62rem; letter-spacing: .06em; }
+  & .mp-scale i { display: block; width: 90px; height: 6px; border: 1px solid currentColor; border-top: 0; }
+  & .mp-scale b { font-weight: 400; font-variant-numeric: tabular-nums; }
+  & .mp-credit { position: absolute; right: 10px; top: 10px; z-index: 3; font-family: var(--label, system-ui, sans-serif); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mp-ui, rgba(0,0,0,.66)); opacity: .6; }
+  & .mp-help { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .mp-v-full-width .mp-canvas { border-radius: 0; border-inline: 0; aspect-ratio: 21 / 8; min-height: 340px; }
+  & .mp-desc { margin: 12px 0 0; font-size: .94rem; color: var(--soft, rgba(0,0,0,.66)); line-height: 1.6; }
+  & .mp-locs { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+  & .mp-loc { display: flex; gap: 10px; align-items: flex-start; padding-top: 12px; border-top: 1px solid var(--line, rgba(0,0,0,.12)); }
+  & .mp-loc .mp-pin { margin-top: 4px; flex: 0 0 auto; box-shadow: none; }
+  & .mp-loc-body { display: grid; gap: 2px; }
+  & .mp-loc-title { font-family: var(--display, Georgia, serif); }
+  & .mp-loc-address, & .mp-loc-desc { font-size: .9rem; color: var(--soft, rgba(0,0,0,.62)); }
+  & .mp-link { font-size: .85rem; }
+  @media (max-width: 559px) { & .mp-canvas { min-height: 220px; aspect-ratio: 4 / 3; } & .mp-pin-label { display: none; } }
+}`) + `
+  <div class="mp mp-design-${s.design} mp-v-${variant}${drag}" data-nn-settings="${settings}">
+    <div class="mp-head">
+      <p class="mp-title">${esc2(s.title)}</p>
+      <p class="mp-address">${esc2(s.address)}</p>${locationLink}
+    </div>
+    <div class="mp-canvas" data-mp-zoom="${s.zoom}" data-mp-lat="${Number.isFinite(lat0) ? lat0 : ""}" data-mp-lng="${Number.isFinite(lng0) ? lng0 : ""}" tabindex="0" role="region" aria-roledescription="map" aria-label="${esc2(`Map of ${s.title || s.address}`)}" aria-describedby="${uid}-help"><div class="mp-stage">${surface}${pins}</div>${views}${zoomCtl}${street}${directions}${geoUi}<span class="mp-help" id="${uid}-help">${esc2(help)}</span></div>
+    ${s.description ? `<p class="mp-desc">${esc2(s.description)}</p>` : ""}${list}
+  </div>${script}
 ${foot("map")}`;
   },
   extract: (html) => {
@@ -3484,6 +4184,11 @@ function citizenKinds() {
 var xmlEsc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 var baseUrl = (pageUrl) => pageUrl.endsWith("/") ? pageUrl : pageUrl + "/";
 var norm = (u) => u.replace(/\/+$/, "");
+var dirOf = (pageUrl) => {
+  if (pageUrl.endsWith("/")) return pageUrl;
+  const slash = pageUrl.lastIndexOf("/");
+  return slash > pageUrl.indexOf("://") + 2 ? pageUrl.slice(0, slash + 1) : baseUrl(pageUrl);
+};
 function resolveImage(base, src) {
   if (/^https?:\/\//i.test(src)) return src;
   return base + src.replace(/^\.?\//, "");
@@ -3506,12 +4211,11 @@ function pageImages(model, base) {
   return out;
 }
 function sitemapEntryFor(model, pageUrl, lastmod) {
-  const base = baseUrl(pageUrl);
   if (model.seo?.index === false) return null;
   const canonical = model.seo?.canonical;
-  if (canonical && norm(canonical) !== norm(base)) return null;
-  const images = pageImages(model, base);
-  return { loc: base, ...lastmod ? { lastmod } : {}, ...images.length ? { images } : {} };
+  if (canonical && norm(canonical) !== norm(pageUrl)) return null;
+  const images = pageImages(model, dirOf(pageUrl));
+  return { loc: pageUrl, ...lastmod ? { lastmod } : {}, ...images.length ? { images } : {} };
 }
 function sitemapIndex(entries) {
   const lines2 = entries.map(
@@ -3541,12 +4245,27 @@ Allow: /
 Sitemap: ${indexUrl}
 `;
 }
-function siteSeoFiles(model, pageUrl, lastmod) {
-  const base = baseUrl(pageUrl);
-  const entry = sitemapEntryFor(model, base, lastmod);
+function siteSitemapEntries(pages) {
+  const out = [];
+  for (const page of pages) {
+    const entry = sitemapEntryFor(page.model, page.pageUrl, page.lastmod);
+    if (entry) out.push(entry);
+  }
+  return out;
+}
+function latestLastmod(pages) {
+  let latest;
+  for (const page of pages) {
+    if (page.lastmod && (!latest || page.lastmod > latest)) latest = page.lastmod;
+  }
+  return latest;
+}
+function siteSeoFilesFor(pages, siteUrl) {
+  const base = baseUrl(siteUrl);
+  const lastmod = latestLastmod(pages);
   return {
     index: sitemapIndex([{ loc: base + "pages-sitemap.xml", ...lastmod ? { lastmod } : {} }]),
-    pages: pagesSitemap(entry ? [entry] : []),
+    pages: pagesSitemap(siteSitemapEntries(pages)),
     robots: robotsTxt(base + "sitemap.xml")
   };
 }
@@ -3554,16 +4273,1842 @@ function isoDate(ms) {
   return new Date(ms).toISOString().slice(0, 10);
 }
 function withDefaultCanonical(model, pageUrl) {
-  const base = baseUrl(pageUrl);
-  return { ...model, seo: { ...model.seo ?? {}, canonical: model.seo?.canonical ?? base } };
+  return { ...model, seo: { ...model.seo ?? {}, canonical: model.seo?.canonical ?? pageUrl } };
+}
+
+// shared/webnetes/laws.ts
+var vi = (law, message) => ({ law, message });
+function validateHeaderLaw(html) {
+  const out = [];
+  const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
+  if (!body) return out;
+  const headerOpen = body.match(/<header[\s>]/i);
+  if (!headerOpen) return out;
+  let head = body.slice(0, headerOpen.index ?? 0);
+  head = head.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  head = head.replace(/<a class="skip-link"[\s\S]*?<\/a>/i, "");
+  const visible = head.replace(/<[^>]+>/g, "").trim();
+  if (visible.length > 0) {
+    out.push(vi("header", `visible content precedes the header in the body: ${visible.slice(0, 60)}`));
+  }
+  const openTag = body.slice(headerOpen.index ?? 0).match(/<header[^>]*>/i)?.[0] ?? "";
+  if (/\sstyle="[^"]*(max-)?width\s*:/i.test(openTag)) {
+    out.push(vi("header", "the header carries an inline width constraint \u2014 its width is grammar, not style"));
+  }
+  return out;
+}
+function validateDocumentKing(html) {
+  const out = [];
+  const staticHtml = html.replace(/<script[\s\S]*?<\/script>/gi, "");
+  if (!/<h1[\s>]/i.test(staticHtml)) {
+    out.push(vi("document-king", "no h1 in the static markup \u2014 the name of the page is injected by script"));
+  }
+  if (!/<a\s[^>]*href="#[^"]+"/i.test(staticHtml)) {
+    out.push(vi("document-king", "no in-page link in the static markup \u2014 navigation depends on script"));
+  }
+  if ((staticHtml.match(/<p[\s>]/gi) ?? []).length === 0) {
+    out.push(vi("document-king", "no prose in the static markup \u2014 the meaning is borrowed from script"));
+  }
+  return out;
+}
+function validateSingleH1(html) {
+  const n = (html.match(/<h1[\s>]/gi) ?? []).length;
+  if (n === 1) return [];
+  return [vi("single-h1", `a page announces itself once; found ${n}`)];
+}
+function validateContainerContract(html, css2) {
+  const out = [];
+  const raw = css2 ?? [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1] ?? "").join("\n");
+  const sheet = raw.replace(/@layer\s+[a-z0-9-]+\s*\{/gi, "");
+  const markers = [...html.matchAll(/data-component="([a-z0-9-]+)"/gi)].map((m) => m[1] ?? "");
+  for (const name of new Set(markers)) {
+    const elementRe = new RegExp(`<[^>]*data-component="${name}"[^>]*>`, "i");
+    const el = html.match(elementRe)?.[0] ?? "";
+    const id = el.match(/\bid="([^"]+)"/i)?.[1] ?? "";
+    const classes = (el.match(/\bclass="([^"]+)"/i)?.[1] ?? "").split(/\s+/).filter(Boolean);
+    const hasContainerType = /container-type\s*:\s*inline-size/.test(sheet);
+    if (!hasContainerType) {
+      out.push(vi("container", `component "${name}" has no container-type: inline-size anywhere in the stylesheet`));
+      continue;
+    }
+    const referenced = [...sheet.matchAll(/([^{}]+)\{[^}]*container-type[^}]*\}/g)].some((m) => {
+      const selector = m[1] ?? "";
+      return selector.includes(`data-component="${name}"`) || id && selector.includes(`#${id}`) || classes.some((c) => selector.includes(`.${c}`));
+    });
+    if (!referenced) {
+      out.push(vi("container", `component "${name}" is not covered by a container-type rule`));
+    }
+  }
+  return out;
+}
+var ALLOWED_EXTERNAL = ["https://wa.me/", "https://www.instagram.com/", "https://instagram.com/"];
+function validateOffline(html) {
+  const out = [];
+  for (const m of html.matchAll(/\b(?:src|href)="(https?:\/\/[^"]+)"/gi)) {
+    const url = m[1] ?? "";
+    const tagStart = Math.max(html.lastIndexOf("<a ", m.index ?? 0), html.lastIndexOf("<a	", m.index ?? 0));
+    const tagEnd = html.indexOf(">", m.index ?? 0);
+    const inAnchor = tagStart !== -1 && tagEnd !== -1 && html.slice(tagStart, tagEnd).startsWith("<a ");
+    if (inAnchor) continue;
+    if (ALLOWED_EXTERNAL.some((a) => url.startsWith(a))) continue;
+    const open = html.lastIndexOf("<", m.index ?? 0);
+    const tagName = open === -1 ? "" : (/^<([a-z0-9]+)/i.exec(html.slice(open))?.[1] ?? "").toLowerCase();
+    if (tagName === "iframe") {
+      try {
+        if (isVideoEmbedHost(new URL(url).hostname)) continue;
+      } catch {
+      }
+      if (isMapEmbedUrl(url)) continue;
+    }
+    out.push(vi("offline", `external subresource: ${url.slice(0, 80)}`));
+  }
+  return out;
+}
+function checkByteLaw(html, extract, apply) {
+  try {
+    const content = extract(html);
+    const out = apply(html, content);
+    if (out === html) return [];
+    return [vi("byte", "apply(extract(html)) drifted from html \u2014 the incision is not surgical")];
+  } catch (e) {
+    return [vi("byte", `the round trip threw: ${String(e).slice(0, 90)}`)];
+  }
+}
+var LAW_VALIDATORS = {
+  "header": {
+    statute: { id: "header", name: "The Header Stands Full Width", statement: "The header, if present, stands at the top of the body and takes the full width of the screen; its height is free, its width is grammar.", severity: "reject" },
+    validate: (html) => validateHeaderLaw(html),
+    checks: 2
+  },
+  "document-king": {
+    statute: { id: "document-king", name: "The Document Stays King", statement: "No script is ever required for a page to render its meaning; the static markup carries the name, the voice, the way in.", severity: "reject" },
+    validate: (html) => validateDocumentKing(html),
+    checks: 3
+  },
+  "byte": {
+    statute: { id: "byte", name: "The Byte Law", statement: "An edit that changes nothing writes nothing, and every edit proves its own incision: apply(extract(html)) is html, byte for byte.", severity: "reject" },
+    validate: (html, opts) => checkByteLaw(html, opts.byte.extract, opts.byte.apply),
+    checks: 1,
+    when: (opts) => !!opts.byte
+  },
+  "single-h1": {
+    statute: { id: "single-h1", name: "One Announcement", statement: "A page announces itself exactly once \u2014 one h1, no more, no fewer.", severity: "reject" },
+    validate: (html) => validateSingleH1(html),
+    checks: 1
+  },
+  "container": {
+    statute: { id: "container", name: "Every Component Is a Container", statement: "Every declared component declares container-type: inline-size \u2014 the pot before the weather.", severity: "reject" },
+    validate: (html, opts) => validateContainerContract(html, opts.css),
+    checks: 1
+  },
+  "offline": {
+    statute: { id: "offline", name: "The Offline Law", statement: "No external subresources; a page's meaning survives an airplane. WhatsApp and Instagram profile links are channels, not subresources.", severity: "reject" },
+    validate: (html) => validateOffline(html),
+    checks: 2
+  },
+  "laws-over-taste": {
+    statute: { id: "laws-over-taste", name: "Laws Override Taste", statement: "The laws reject; taste merely colors. Everything not forbidden is allowed, and the forbidden is small, argued, and tested.", severity: "reject" },
+    validate: () => [],
+    checks: 0
+  }
+};
+var LAWS = Object.values(LAW_VALIDATORS).map((v) => v.statute);
+var LAW_BOOK = Object.values(LAW_VALIDATORS).map((v) => ({
+  id: v.statute.id,
+  name: v.statute.name,
+  statement: v.statute.statement
+}));
+function runAllLaws(html, opts = {}) {
+  const violations = [];
+  let checks = 0;
+  for (const statute of LAWS) {
+    const v = LAW_VALIDATORS[statute.id];
+    if (v.when && !v.when(opts)) continue;
+    checks += v.checks;
+    violations.push(...v.validate(html, opts));
+  }
+  return { ok: violations.length === 0, violations, checks };
+}
+
+// shared/json.ts
+function isJsonValue(x) {
+  switch (typeof x) {
+    case "string":
+    case "number":
+    case "boolean":
+      return true;
+    case "object":
+      break;
+    default:
+      return false;
+  }
+  if (x === null) return true;
+  if (Array.isArray(x)) return x.every(isJsonValue);
+  const proto = Object.getPrototypeOf(x);
+  if (proto !== Object.prototype && proto !== null) return false;
+  return Object.values(x).every(isJsonValue);
+}
+
+// shared/parse.ts
+var ParseError = class extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ParseError";
+  }
+};
+function isObj(x) {
+  return typeof x === "object" && x !== null && !Array.isArray(x);
+}
+function reqObj(x, what) {
+  if (!isObj(x)) throw new ParseError(`${what}: expected an object, got ${describe(x)}`);
+  return x;
+}
+function describe(x) {
+  if (x === null) return "null";
+  if (Array.isArray(x)) return "an array";
+  return typeof x;
+}
+function stringOf(x, what, b = {}) {
+  if (typeof x !== "string") throw new ParseError(`${what}: expected a string, got ${describe(x)}`);
+  if (b.max !== void 0 && x.length > b.max) throw new ParseError(`${what}: longer than ${b.max} characters`);
+  if (b.pattern !== void 0 && !b.pattern.test(x)) throw new ParseError(`${what}: malformed`);
+  return x;
+}
+function boolOf(x, what) {
+  if (typeof x !== "boolean") throw new ParseError(`${what}: expected a boolean, got ${describe(x)}`);
+  return x;
+}
+function arrayOf(x, what) {
+  if (!Array.isArray(x)) throw new ParseError(`${what}: expected an array, got ${describe(x)}`);
+  return x;
+}
+function reqString(o, k, b = {}) {
+  return stringOf(o[k], k, b);
+}
+function optString(o, k, b = {}) {
+  return o[k] === void 0 ? void 0 : stringOf(o[k], k, b);
+}
+
+// shared/webnetes/layout/validate.ts
+var PAGE_LAYOUTS = [
+  "single",
+  "with-left-sidebar",
+  "with-right-sidebar",
+  "both-sidebars"
+];
+var cssLenV = (v, path, max) => {
+  if (typeof v === "number") {
+    if (!Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`${path}: expected 0-${max}`);
+    return v;
+  }
+  const s = stringOf(v, path, { max: 24 });
+  if (!/^-?\d*\.?\d+(px|%|rem|em|vw|vh)$/.test(s)) throw new TypeError(`${path}: expected a number or a CSS length (px/%/rem/em/vw/vh)`);
+  return s;
+};
+var quadV = (v, path, max, keys = ["t", "r", "b", "l"]) => {
+  const o = reqObj(v, path);
+  const out = {};
+  for (const k of keys) {
+    if (o[k] !== void 0) out[k] = cssLenV(o[k], `${path}.${k}`, max);
+  }
+  return out;
+};
+var COLOR_RE2 = /^(#[0-9a-fA-F]{3,8}|var\(--[a-z0-9-]+\)|[a-z][a-z0-9 ,().%\/#-]*)$/i;
+var colorV = (v, path) => {
+  const cs = stringOf(v, path, { max: 200 });
+  if (!COLOR_RE2.test(cs)) throw new TypeError(`${path}: expected a color, a var, or a gradient`);
+  return cs;
+};
+var enumV = (v, path, opts, max = 12) => {
+  const s = stringOf(v, path, { max });
+  if (!opts.includes(s)) throw new TypeError(`${path}: expected ${opts.join("|")}`);
+  return s;
+};
+var FX_EASINGS = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"];
+var FX_ENTRANCE = ["rise", "fade", "zoom", "slide", "spin", "flip", "expand", "shrink"];
+var FX_INTERACTION = ["expand", "shrink", "skew", "rotate", "move", "twist", "fade", "appear", "color"];
+var FX_SCROLL_PRESET = ["rise", "fade", "zoom", "slide"];
+var FX_LOOP = ["pulse", "float", "sway", "spin", "bounce", "shake", "fade"];
+var fxNumV = (v, path, lo, hi) => {
+  if (typeof v !== "number" || !Number.isFinite(v) || v < lo || v > hi) throw new TypeError(`${path}: expected ${lo}-${hi}`);
+  return v;
+};
+var fxTargetV = (v, path) => {
+  const s = stringOf(v, path, { max: 60 });
+  if (s !== "self" && !/^\.[A-Za-z][A-Za-z0-9_-]*$/.test(s)) throw new TypeError(`${path}: expected "self" or a single class selector (.name)`);
+  return s;
+};
+var fxInteractionV = (v, path, allowToggle) => {
+  const o = reqObj(v, path);
+  const out = { preset: enumV(o["preset"], `${path}.preset`, FX_INTERACTION) };
+  if (o["trigger"] !== void 0) out["trigger"] = enumV(o["trigger"], `${path}.trigger`, allowToggle ? ["start", "reset", "toggle"] : ["start", "reset"]);
+  if (o["target"] !== void 0) out["target"] = fxTargetV(o["target"], `${path}.target`);
+  if (o["direction"] !== void 0) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["duration"] !== void 0) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0, 20);
+  if (o["delay"] !== void 0) out["delay"] = fxNumV(o["delay"], `${path}.delay`, 0, 20);
+  if (o["easing"] !== void 0) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  if (o["scale"] !== void 0) out["scale"] = fxNumV(o["scale"], `${path}.scale`, 0, 400);
+  if (o["angle"] !== void 0) out["angle"] = fxNumV(o["angle"], `${path}.angle`, -360, 360);
+  if (o["distance"] !== void 0) out["distance"] = fxNumV(o["distance"], `${path}.distance`, 0, 2e3);
+  return out;
+};
+var fxEntranceV = (v, path) => {
+  if (typeof v === "string") return { preset: enumV(v, path, FX_ENTRANCE) };
+  const o = reqObj(v, path);
+  const out = { preset: enumV(o["preset"], `${path}.preset`, FX_ENTRANCE) };
+  if (o["direction"] !== void 0) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["duration"] !== void 0) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0, 20);
+  if (o["delay"] !== void 0) out["delay"] = fxNumV(o["delay"], `${path}.delay`, 0, 20);
+  if (o["easing"] !== void 0) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  return out;
+};
+var fxLoopV = (v, path) => {
+  const o = reqObj(v, path);
+  const out = { preset: enumV(o["preset"], `${path}.preset`, FX_LOOP) };
+  if (o["direction"] !== void 0) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["intensity"] !== void 0) out["intensity"] = fxNumV(o["intensity"], `${path}.intensity`, 0, 200);
+  if (o["duration"] !== void 0) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0.1, 20);
+  if (o["repeatDelay"] !== void 0) out["repeatDelay"] = fxNumV(o["repeatDelay"], `${path}.repeatDelay`, 0, 20);
+  if (o["easing"] !== void 0) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  return out;
+};
+var fxRevealV = (v, path) => {
+  if (v === true) return true;
+  const o = reqObj(v, path);
+  const out = {};
+  if (o["type"] !== void 0) out["type"] = enumV(o["type"], `${path}.type`, ["in", "out"]);
+  if (o["preset"] !== void 0) out["preset"] = enumV(o["preset"], `${path}.preset`, FX_SCROLL_PRESET);
+  if (o["direction"] !== void 0) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["scale"] !== void 0) out["scale"] = fxNumV(o["scale"], `${path}.scale`, 0, 400);
+  if (o["distance"] !== void 0) out["distance"] = fxNumV(o["distance"], `${path}.distance`, 0, 2e3);
+  if (o["duration"] !== void 0) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0, 20);
+  if (o["delay"] !== void 0) out["delay"] = fxNumV(o["delay"], `${path}.delay`, 0, 20);
+  if (o["easing"] !== void 0) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  if (o["area"] !== void 0) {
+    const a = arrayOf(o["area"], `${path}.area`);
+    if (a.length !== 2) throw new TypeError(`${path}.area: expected [from, to]`);
+    const from = fxNumV(a[0], `${path}.area[0]`, 0, 100);
+    const to = fxNumV(a[1], `${path}.area[1]`, 0, 100);
+    if (from > to) throw new TypeError(`${path}.area: expected from \u2264 to`);
+    out["area"] = [from, to];
+  }
+  return out;
+};
+var shadowV = (v, path) => {
+  const o = reqObj(v, path);
+  const out = {};
+  const n = (k, lo, hi) => {
+    const x = o[k];
+    if (x !== void 0) {
+      if (typeof x !== "number" || !Number.isFinite(x) || x < lo || x > hi) throw new TypeError(`${path}.${k}: expected ${lo}-${hi}`);
+      out[k] = x;
+    }
+  };
+  n("x", -200, 200);
+  n("y", -200, 200);
+  n("blur", 0, 300);
+  n("spread", -100, 200);
+  if (o["color"] !== void 0) out["color"] = colorV(o["color"], `${path}.color`);
+  return out;
+};
+var VIDEO_ADDRESS_MAX = 2e3;
+function videoPropsV(props, path) {
+  const raw = props["url"];
+  if (raw === void 0) return;
+  if (typeof raw !== "string") throw new TypeError(`${path}.url: expected a video web address string`);
+  if (raw.length > VIDEO_ADDRESS_MAX) {
+    throw new TypeError(`${path}.url: over ${VIDEO_ADDRESS_MAX} characters`);
+  }
+  if (raw.trim() !== "" && !parseVideoAddress(raw)) {
+    throw new TypeError(
+      `${path}.url: expected a YouTube, Vimeo, Facebook or Dailymotion video address`
+    );
+  }
+}
+var MAP_EMBED_MAX2 = 4e3;
+function mapPropsV(props, path) {
+  const raw = props["embed"];
+  if (raw === void 0) return;
+  if (typeof raw !== "string") throw new TypeError(`${path}.embed: expected the Google Maps embed address as a string`);
+  if (raw.length > MAP_EMBED_MAX2) {
+    throw new TypeError(`${path}.embed: over ${MAP_EMBED_MAX2} characters`);
+  }
+  if (raw.trim() !== "" && !parseMapEmbed(raw)) {
+    throw new TypeError(
+      `${path}.embed: expected a Google Maps "Share \u2192 Embed a map" address (https://www.google.com/maps/embed?pb=\u2026)`
+    );
+  }
+}
+function parseSlots(x, knownBpIds) {
+  const slots = reqObj(x, "slots");
+  for (const key of Object.keys(slots)) {
+    if (!SLOT_IDS.some((s) => s === key)) {
+      throw new TypeError(`slots.${key}: unknown slot id (expected one of ${SLOT_IDS.join(" | ")})`);
+    }
+  }
+  const out = {};
+  for (const id of SLOT_IDS) {
+    const raw = slots[id];
+    if (raw === void 0) continue;
+    out[id] = arrayOf(raw, `slots.${id}`).map((rawSection, i) => {
+      const sec = reqObj(rawSection, `slots.${id}[${i}]`);
+      const kind = stringOf(sec["kind"], `slots.${id}[${i}].kind`, { max: 60 });
+      const variant = sec["variant"] === void 0 ? void 0 : stringOf(sec["variant"], `slots.${id}[${i}].variant`, { max: 40 });
+      const props = reqObj(sec["props"], `slots.${id}[${i}].props`);
+      if (kind === "video") videoPropsV(props, `slots.${id}[${i}].props`);
+      if (kind === "map") mapPropsV(props, `slots.${id}[${i}].props`);
+      const section = { kind, props };
+      if (variant !== void 0) section["variant"] = variant;
+      const sid = sec["id"] === void 0 ? void 0 : stringOf(sec["id"], `slots.${id}[${i}].id`, { max: 60 });
+      if (sid !== void 0) section["id"] = sid;
+      const label = sec["label"] === void 0 ? void 0 : stringOf(sec["label"], `slots.${id}[${i}].label`, { max: 200 });
+      if (label !== void 0) section["label"] = label;
+      const hidden = sec["hidden"];
+      if (hidden !== void 0) {
+        if (hidden !== true) throw new TypeError(`slots.${id}[${i}].hidden: expected true when present`);
+        section["hidden"] = true;
+      }
+      const locked = sec["locked"];
+      if (locked !== void 0) {
+        if (locked !== true) throw new TypeError(`slots.${id}[${i}].locked: expected true when present`);
+        section["locked"] = true;
+      }
+      const size = sec["size"];
+      if (size !== void 0) {
+        const so2 = reqObj(size, `slots.${id}[${i}].size`);
+        const outS = {};
+        for (const k of ["w", "h"]) {
+          const n = so2[k];
+          if (n !== void 0) {
+            if (typeof n !== "number" || !Number.isFinite(n) || n < 120 || n > 5e3) throw new TypeError(`slots.${id}[${i}].size.${k}: expected 120-5000`);
+            outS[k] = n;
+          }
+        }
+        if (Object.keys(outS).length) section["size"] = outS;
+      }
+      const posRaw = sec["pos"];
+      if (posRaw !== void 0) {
+        const po = reqObj(posRaw, `slots.${id}[${i}].pos`);
+        const px = po["x"], py = po["y"];
+        const sane = (n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= 4e3;
+        if (!sane(px) || !sane(py)) throw new TypeError(`slots.${id}[${i}].pos: expected x/y within \xB14000`);
+        section["pos"] = { x: px, y: py };
+      }
+      const gridRaw = sec["grid"];
+      if (gridRaw !== void 0) {
+        const go = reqObj(gridRaw, `slots.${id}[${i}].grid`);
+        const outG = {};
+        const gi = (n, lo, hi, name) => {
+          if (n === void 0) return;
+          if (typeof n !== "number" || !Number.isInteger(n) || n < lo || n > hi) throw new TypeError(`slots.${id}[${i}].grid.${name}: expected ${lo}-${hi}`);
+          outG[name] = n;
+        };
+        gi(go["c"], 1, 12, "c");
+        gi(go["span"], 1, 12, "span");
+        gi(go["r"], 1, 200, "r");
+        gi(go["rspan"], 1, 200, "rspan");
+        if (Object.keys(outG).length) section["grid"] = outG;
+      }
+      const style = sec["style"];
+      if (style !== void 0) {
+        const so = reqObj(style, `slots.${id}[${i}].style`);
+        const out2 = {};
+        const ALIGN = ["left", "center", "right"];
+        if (so["align"] !== void 0) {
+          const a = stringOf(so["align"], `slots.${id}[${i}].style.align`, { max: 6 });
+          if (!ALIGN.includes(a)) throw new TypeError(`slots.${id}[${i}].style.align: expected left|center|right`);
+          out2["align"] = a;
+        }
+        if (so["ts"] !== void 0) {
+          out2["ts"] = stringOf(so["ts"], `slots.${id}[${i}].style.ts`, { max: 60 });
+        }
+        if (so["dock"] !== void 0) {
+          const dk = stringOf(so["dock"], `slots.${id}[${i}].style.dock`, { max: 6 });
+          if (!["left", "center", "right"].includes(dk)) throw new TypeError(`slots.${id}[${i}].style.dock: expected left|center|right`);
+          out2["dock"] = dk;
+        }
+        if (so["stretch"] !== void 0) {
+          if (so["stretch"] !== true) throw new TypeError(`slots.${id}[${i}].style.stretch: expected true when present`);
+          out2["stretch"] = true;
+        }
+        if (so["absolutized"] !== void 0) {
+          if (so["absolutized"] !== true) throw new TypeError(`slots.${id}[${i}].style.absolutized: expected true when present`);
+          out2["absolutized"] = true;
+        }
+        if (so["fx"] !== void 0) {
+          const fxPath = `slots.${id}[${i}].style.fx`;
+          const fxo = reqObj(so["fx"], fxPath);
+          const outFx = {};
+          if (fxo["entrance"] !== void 0) outFx["entrance"] = fxEntranceV(fxo["entrance"], `${fxPath}.entrance`);
+          if (fxo["hover"] !== void 0) outFx["hover"] = fxInteractionV(fxo["hover"], `${fxPath}.hover`, false);
+          if (fxo["click"] !== void 0) outFx["click"] = fxInteractionV(fxo["click"], `${fxPath}.click`, true);
+          if (fxo["reveal"] !== void 0) outFx["reveal"] = fxRevealV(fxo["reveal"], `${fxPath}.reveal`);
+          if (fxo["loop"] !== void 0) outFx["loop"] = fxLoopV(fxo["loop"], `${fxPath}.loop`);
+          if (Object.keys(outFx).length) out2["fx"] = outFx;
+        }
+        if (so["padSides"] !== void 0) {
+          const ps = quadV(so["padSides"], `slots.${id}[${i}].style.padSides`, 400);
+          if (Object.keys(ps).length) out2["padSides"] = ps;
+        }
+        for (const [k, max] of [["width", 2e3], ["fontSize", 200], ["fontWeight", 900]]) {
+          const v = so[k];
+          if (v !== void 0) {
+            if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a sane positive number`);
+            out2[k] = v;
+          }
+        }
+        if (so["pad"] !== void 0) out2["pad"] = cssLenV(so["pad"], `slots.${id}[${i}].style.pad`, 400);
+        if (so["valign"] !== void 0) out2["valign"] = enumV(so["valign"], `slots.${id}[${i}].style.valign`, ["top", "center", "bottom"]);
+        for (const k of ["textColor", "bg", "borderColor"]) {
+          const v = so[k];
+          if (v !== void 0) out2[k] = colorV(v, `slots.${id}[${i}].style.${k}`);
+        }
+        const z = so["z"];
+        if (z !== void 0) {
+          if (typeof z !== "number" || !Number.isInteger(z) || z < 0 || z > 999) throw new TypeError(`slots.${id}[${i}].style.z: expected an integer 0-999`);
+          out2["z"] = z;
+        }
+        if (so["margin"] !== void 0) out2["margin"] = cssLenV(so["margin"], `slots.${id}[${i}].style.margin`, 400);
+        if (so["marginSides"] !== void 0) {
+          const ms = quadV(so["marginSides"], `slots.${id}[${i}].style.marginSides`, 400);
+          if (Object.keys(ms).length) out2["marginSides"] = ms;
+        }
+        for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]]) {
+          const v = so[k];
+          if (v !== void 0) {
+            if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`slots.${id}[${i}].style.${k}: expected a sane number`);
+            out2[k] = v;
+          }
+        }
+        if (so["borderSides"] !== void 0) {
+          const bs = quadV(so["borderSides"], `slots.${id}[${i}].style.borderSides`, 40);
+          if (Object.keys(bs).length) out2["borderSides"] = bs;
+        }
+        if (so["borderStyle"] !== void 0) out2["borderStyle"] = enumV(so["borderStyle"], `slots.${id}[${i}].style.borderStyle`, ["solid", "dashed", "dotted", "none"]);
+        if (so["radiusCorners"] !== void 0) {
+          const rc = quadV(so["radiusCorners"], `slots.${id}[${i}].style.radiusCorners`, 200, ["tl", "tr", "br", "bl"]);
+          if (Object.keys(rc).length) out2["radiusCorners"] = rc;
+        }
+        if (so["shadow"] !== void 0) {
+          const sh = shadowV(so["shadow"], `slots.${id}[${i}].style.shadow`);
+          if (Object.keys(sh).length) out2["shadow"] = sh;
+        }
+        if (so["lineHeight"] !== void 0) {
+          const lh = so["lineHeight"];
+          if (typeof lh !== "number" || !Number.isFinite(lh) || lh <= 0 || lh > 4) throw new TypeError(`slots.${id}[${i}].style.lineHeight: expected 0-4`);
+          out2["lineHeight"] = lh;
+        }
+        if (so["letterSpacing"] !== void 0) {
+          const ls = so["letterSpacing"];
+          if (typeof ls !== "number" || !Number.isFinite(ls) || ls < -20 || ls > 60) throw new TypeError(`slots.${id}[${i}].style.letterSpacing: expected -20 to 60`);
+          out2["letterSpacing"] = ls;
+        }
+        if (so["textTransform"] !== void 0) out2["textTransform"] = enumV(so["textTransform"], `slots.${id}[${i}].style.textTransform`, ["none", "uppercase", "lowercase", "capitalize"]);
+        const op = so["opacity"];
+        if (op !== void 0) {
+          if (typeof op !== "number" || !Number.isFinite(op) || op < 0 || op > 100) throw new TypeError(`slots.${id}[${i}].style.opacity: expected 0-100`);
+          out2["opacity"] = op;
+        }
+        const ff = so["fontFamily"];
+        if (ff !== void 0) {
+          const fs = stringOf(ff, `slots.${id}[${i}].style.fontFamily`, { max: 80 });
+          if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`slots.${id}[${i}].style.fontFamily: expected a font family list`);
+          out2["fontFamily"] = fs;
+        }
+        if (Object.keys(out2).length) section["style"] = out2;
+      }
+      const bpRaw = sec["bp"];
+      if (bpRaw !== void 0) {
+        const bo = reqObj(bpRaw, `slots.${id}[${i}].bp`);
+        const outBp = {};
+        const bpStyle = (o, path) => {
+          const out2 = {};
+          const ALIGN = ["left", "center", "right"];
+          if (o["hidden"] !== void 0) {
+            if (o["hidden"] !== true) throw new TypeError(`${path}.hidden: expected true when present`);
+            out2["hidden"] = true;
+          }
+          if (o["order"] !== void 0) {
+            const v = o["order"];
+            if (typeof v !== "number" || !Number.isInteger(v) || v < -100 || v > 100) throw new TypeError(`${path}.order: expected an integer -100 to 100`);
+            out2["order"] = v;
+          }
+          if (o["align"] !== void 0) {
+            const a = stringOf(o["align"], `${path}.align`, { max: 6 });
+            if (!ALIGN.includes(a)) throw new TypeError(`${path}.align: expected left|center|right`);
+            out2["align"] = a;
+          }
+          for (const [k, max] of [["width", 2e3], ["fontSize", 200], ["fontWeight", 900]]) {
+            const v = o[k];
+            if (v !== void 0) {
+              if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`${path}.${k}: expected a sane positive number`);
+              out2[k] = v;
+            }
+          }
+          if (o["pad"] !== void 0) out2["pad"] = cssLenV(o["pad"], `${path}.pad`, 400);
+          if (o["padSides"] !== void 0) {
+            const ps = quadV(o["padSides"], `${path}.padSides`, 400);
+            if (Object.keys(ps).length) out2["padSides"] = ps;
+          }
+          if (o["valign"] !== void 0) out2["valign"] = enumV(o["valign"], `${path}.valign`, ["top", "center", "bottom"]);
+          for (const k of ["textColor", "bg", "borderColor"]) {
+            const v = o[k];
+            if (v !== void 0) out2[k] = colorV(v, `${path}.${k}`);
+          }
+          const z = o["z"];
+          if (z !== void 0) {
+            if (typeof z !== "number" || !Number.isInteger(z) || z < 0 || z > 999) throw new TypeError(`${path}.z: expected an integer 0-999`);
+            out2["z"] = z;
+          }
+          if (o["margin"] !== void 0) out2["margin"] = cssLenV(o["margin"], `${path}.margin`, 400);
+          if (o["marginSides"] !== void 0) {
+            const ms = quadV(o["marginSides"], `${path}.marginSides`, 400);
+            if (Object.keys(ms).length) out2["marginSides"] = ms;
+          }
+          for (const [k, max] of [["borderWidth", 40], ["radius", 200], ["shadowBlur", 100]]) {
+            const v = o[k];
+            if (v !== void 0) {
+              if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`${path}.${k}: expected a sane number`);
+              out2[k] = v;
+            }
+          }
+          if (o["borderSides"] !== void 0) {
+            const bs = quadV(o["borderSides"], `${path}.borderSides`, 40);
+            if (Object.keys(bs).length) out2["borderSides"] = bs;
+          }
+          if (o["borderStyle"] !== void 0) out2["borderStyle"] = enumV(o["borderStyle"], `${path}.borderStyle`, ["solid", "dashed", "dotted", "none"]);
+          if (o["radiusCorners"] !== void 0) {
+            const rc = quadV(o["radiusCorners"], `${path}.radiusCorners`, 200, ["tl", "tr", "br", "bl"]);
+            if (Object.keys(rc).length) out2["radiusCorners"] = rc;
+          }
+          if (o["shadow"] !== void 0) {
+            const sh = shadowV(o["shadow"], `${path}.shadow`);
+            if (Object.keys(sh).length) out2["shadow"] = sh;
+          }
+          if (o["lineHeight"] !== void 0) {
+            const lh = o["lineHeight"];
+            if (typeof lh !== "number" || !Number.isFinite(lh) || lh <= 0 || lh > 4) throw new TypeError(`${path}.lineHeight: expected 0-4`);
+            out2["lineHeight"] = lh;
+          }
+          if (o["letterSpacing"] !== void 0) {
+            const ls = o["letterSpacing"];
+            if (typeof ls !== "number" || !Number.isFinite(ls) || ls < -20 || ls > 60) throw new TypeError(`${path}.letterSpacing: expected -20 to 60`);
+            out2["letterSpacing"] = ls;
+          }
+          if (o["textTransform"] !== void 0) out2["textTransform"] = enumV(o["textTransform"], `${path}.textTransform`, ["none", "uppercase", "lowercase", "capitalize"]);
+          const op = o["opacity"];
+          if (op !== void 0) {
+            if (typeof op !== "number" || !Number.isFinite(op) || op < 0 || op > 100) throw new TypeError(`${path}.opacity: expected 0-100`);
+            out2["opacity"] = op;
+          }
+          const ff = o["fontFamily"];
+          if (ff !== void 0) {
+            const fs = stringOf(ff, `${path}.fontFamily`, { max: 80 });
+            if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`${path}.fontFamily: expected a font family list`);
+            out2["fontFamily"] = fs;
+          }
+          if (Object.keys(out2).length) return out2;
+          return {};
+        };
+        for (const bpn of Object.keys(bo)) {
+          if (bpn === "desktop") {
+            throw new TypeError(`slots.${id}[${i}].bp.desktop: Desktop is the base layer \u2014 edit the section style, not a breakpoint override`);
+          }
+          if (!knownBpIds.includes(bpn)) {
+            throw new TypeError(`slots.${id}[${i}].bp.${bpn}: no breakpoint "${bpn}" on this page (overridable: ${knownBpIds.join(" | ")})`);
+          }
+          const raw2 = bo[bpn];
+          if (raw2 === void 0) continue;
+          const bpo = reqObj(raw2, `slots.${id}[${i}].bp.${bpn}`);
+          const out2 = bpStyle(bpo, `slots.${id}[${i}].bp.${bpn}`);
+          const sz = bpo["size"];
+          if (sz !== void 0) {
+            const so2 = reqObj(sz, `slots.${id}[${i}].bp.${bpn}.size`);
+            const outS = {};
+            for (const k of ["w", "h"]) {
+              const n = so2[k];
+              if (n !== void 0) {
+                if (typeof n !== "number" || !Number.isFinite(n) || n < 120 || n > 5e3) throw new TypeError(`slots.${id}[${i}].bp.${bpn}.size.${k}: expected 120-5000`);
+                outS[k] = n;
+              }
+            }
+            if (Object.keys(outS).length) out2["size"] = outS;
+          }
+          const ps = bpo["pos"];
+          if (ps !== void 0) {
+            const po = reqObj(ps, `slots.${id}[${i}].bp.${bpn}.pos`);
+            const px = po["x"], py = po["y"];
+            const sane = (n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= 4e3;
+            if (!sane(px) || !sane(py)) throw new TypeError(`slots.${id}[${i}].bp.${bpn}.pos: expected x/y within \xB14000`);
+            out2["pos"] = { x: px, y: py };
+          }
+          const gs = bpo["grid"];
+          if (gs !== void 0) {
+            const go = reqObj(gs, `slots.${id}[${i}].bp.${bpn}.grid`);
+            const outG = {};
+            const gi = (n, lo, hi, name) => {
+              if (n === void 0) return;
+              if (typeof n !== "number" || !Number.isInteger(n) || n < lo || n > hi) throw new TypeError(`slots.${id}[${i}].bp.${bpn}.grid.${name}: expected ${lo}-${hi}`);
+              outG[name] = n;
+            };
+            gi(go["c"], 1, 12, "c");
+            gi(go["span"], 1, 12, "span");
+            gi(go["r"], 1, 200, "r");
+            gi(go["rspan"], 1, 200, "rspan");
+            if (Object.keys(outG).length) out2["grid"] = outG;
+          }
+          if (Object.keys(out2).length) outBp[bpn] = out2;
+        }
+        if (Object.keys(outBp).length) section["bp"] = outBp;
+      }
+      const bindRaw = sec["bind"];
+      if (bindRaw !== void 0) {
+        const bo = reqObj(bindRaw, `slots.${id}[${i}].bind`);
+        const outBind = {};
+        for (const [k, v] of Object.entries(bo)) {
+          outBind[stringOf(k, `slots.${id}[${i}].bind key`, { max: 60 })] = stringOf(v, `slots.${id}[${i}].bind.${k}`, { max: 60 });
+        }
+        if (Object.keys(outBind).length) section["bind"] = outBind;
+      }
+      return section;
+    });
+  }
+  const popups = Object.values(out).flat().filter((s) => s !== void 0 && s.kind === "popup").length;
+  if (popups > 1) {
+    throw new TypeError(`slots: a page carries at most one popup \u2014 found ${popups}`);
+  }
+  return out;
+}
+var URL_OR_PATH_RE = /^(https?:\/\/[^\s"'<>]+|\/[^\s"'<>]*|[A-Za-z0-9._~\-/]+)$/;
+var urlOrPathV = (v, path, max = 2e3) => {
+  const s = stringOf(v, path, { max });
+  if (!URL_OR_PATH_RE.test(s)) throw new TypeError(`${path}: expected an absolute URL or a site path`);
+  return s;
+};
+var WIX_META_NAMES = /* @__PURE__ */ new Set(["description", "robots", "viewport", "charset", "theme-color"]);
+var WIX_LINK_RELS = /* @__PURE__ */ new Set(["canonical"]);
+function parseSeo(x) {
+  const o = reqObj(x, "seo");
+  const out = {};
+  if (o["canonical"] !== void 0) out["canonical"] = urlOrPathV(o["canonical"], "seo.canonical");
+  if (o["index"] !== void 0) out["index"] = boolOf(o["index"], "seo.index");
+  if (o["tags"] !== void 0) {
+    const arr = arrayOf(o["tags"], "seo.tags");
+    if (arr.length > 10) throw new TypeError(`seo.tags: at most 10 additional tags per page \u2014 got ${arr.length}`);
+    out["tags"] = arr.map((raw, i) => {
+      const t = reqObj(raw, `seo.tags[${i}]`);
+      const type = enumV(t["type"], `seo.tags[${i}].type`, ["meta", "link"]);
+      if (type === "meta") {
+        const name = stringOf(t["name"], `seo.tags[${i}].name`, { max: 80 });
+        if (!/^[A-Za-z][A-Za-z0-9:._-]*$/.test(name)) throw new TypeError(`seo.tags[${i}].name: expected a meta name`);
+        const lower = name.toLowerCase();
+        if (WIX_META_NAMES.has(lower) || lower.startsWith("og:") || lower.startsWith("x:") || lower.startsWith("twitter:")) {
+          throw new TypeError(`seo.tags[${i}].name: "${name}" duplicates a tag Wix creates automatically`);
+        }
+        return { type, name, content: stringOf(t["content"], `seo.tags[${i}].content`, { max: 2e3 }) };
+      }
+      const rel = stringOf(t["rel"], `seo.tags[${i}].rel`, { max: 60 });
+      if (!/^[A-Za-z][A-Za-z0-9._-]*$/.test(rel)) throw new TypeError(`seo.tags[${i}].rel: expected a link rel`);
+      if (WIX_LINK_RELS.has(rel.toLowerCase())) throw new TypeError(`seo.tags[${i}].rel: "${rel}" duplicates a tag Wix creates automatically`);
+      return { type, rel, href: urlOrPathV(t["href"], `seo.tags[${i}].href`) };
+    });
+  }
+  if (o["jsonLd"] !== void 0) {
+    const arr = arrayOf(o["jsonLd"], "seo.jsonLd");
+    if (arr.length > 5) throw new TypeError(`seo.jsonLd: at most 5 markups per page \u2014 got ${arr.length}`);
+    out["jsonLd"] = arr.map((raw, i) => {
+      const m = reqObj(raw, `seo.jsonLd[${i}]`);
+      if (!isJsonValue(m)) throw new TypeError(`seo.jsonLd[${i}]: expected plain JSON-LD`);
+      const bytes = JSON.stringify(m);
+      if (bytes.length > 2e4) throw new TypeError(`seo.jsonLd[${i}]: over 20 KB \u2014 split or trim the markup`);
+      return m;
+    });
+  }
+  if (o["social"] !== void 0) {
+    const s = reqObj(o["social"], "seo.social");
+    const outS = {};
+    if (s["title"] !== void 0) outS["title"] = stringOf(s["title"], "seo.social.title", { max: 80 });
+    if (s["description"] !== void 0) outS["description"] = stringOf(s["description"], "seo.social.description", { max: 300 });
+    if (s["image"] !== void 0) outS["image"] = urlOrPathV(s["image"], "seo.social.image");
+    if (s["siteName"] !== void 0) outS["siteName"] = stringOf(s["siteName"], "seo.social.siteName", { max: 100 });
+    if (s["url"] !== void 0) outS["url"] = urlOrPathV(s["url"], "seo.social.url");
+    if (s["x"] !== void 0) {
+      const xo = reqObj(s["x"], "seo.social.x");
+      const outX = {};
+      if (xo["card"] !== void 0) outX["card"] = enumV(xo["card"], "seo.social.x.card", ["large", "small"]);
+      if (xo["title"] !== void 0) outX["title"] = stringOf(xo["title"], "seo.social.x.title", { max: 80 });
+      if (xo["description"] !== void 0) outX["description"] = stringOf(xo["description"], "seo.social.x.description", { max: 300 });
+      if (xo["image"] !== void 0) outX["image"] = urlOrPathV(xo["image"], "seo.social.x.image");
+      if (Object.keys(outX).length) outS["x"] = outX;
+    }
+    if (Object.keys(outS).length) out["social"] = outS;
+  }
+  return out;
+}
+var CUSTOM_CLOSE = "<!--/nn-custom-->";
+var SITE_CUSTOM_CLOSE = "<!--/nn-site-custom-->";
+function parseCustom(x) {
+  const out = [];
+  const legacy = (key, placement) => {
+    if (x === null || typeof x !== "object" || Array.isArray(x)) return;
+    const raw = x[key];
+    if (raw === void 0) return;
+    const code = stringOf(raw, `custom.${key}`, { max: 65536 });
+    if (!code.trim()) return;
+    out.push({
+      name: key === "head" ? "Custom head code" : "Custom body code",
+      code,
+      placement,
+      category: "essential"
+    });
+  };
+  if (x !== null && typeof x === "object" && !Array.isArray(x)) {
+    legacy("head", "head");
+    legacy("body", "body-end");
+    return out.length ? out : void 0;
+  }
+  const arr = arrayOf(x, "custom");
+  if (arr.length > 50) throw new TypeError(`custom: at most 50 snippets per page \u2014 got ${arr.length}`);
+  arr.forEach((rawItem, i) => {
+    const o = reqObj(rawItem, `custom[${i}]`);
+    const name = stringOf(o["name"], `custom[${i}].name`, { max: 100 }).trim();
+    if (!name) throw new TypeError(`custom[${i}].name: expected a name for your code`);
+    const code = stringOf(o["code"], `custom[${i}].code`, { max: 65536 });
+    if (!code.trim()) throw new TypeError(`custom[${i}].code: expected the code snippet`);
+    if (code.includes(CUSTOM_CLOSE)) {
+      throw new TypeError(`custom[${i}].code: contains "${CUSTOM_CLOSE}", which would end the snippet early`);
+    }
+    const placement = enumV(o["placement"], `custom[${i}].placement`, CUSTOM_PLACEMENTS);
+    const category = o["category"] === void 0 ? "essential" : enumV(o["category"], `custom[${i}].category`, CUSTOM_CATEGORIES);
+    out.push({
+      name,
+      code,
+      placement,
+      category
+    });
+  });
+  return out.length ? out : void 0;
+}
+function siteCustomFromRaw(x) {
+  try {
+    return parseSiteCustom(x);
+  } catch (e) {
+    if (e instanceof ParseError) throw new TypeError(e.message);
+    throw e;
+  }
+}
+function parseSiteCustom(x) {
+  const value = x !== null && typeof x === "object" && !Array.isArray(x) && "custom" in x ? x["custom"] : x;
+  const arr = arrayOf(value, "custom");
+  if (arr.length > 50) throw new TypeError(`custom: at most 50 site snippets \u2014 got ${arr.length}`);
+  const out = [];
+  arr.forEach((rawItem, i) => {
+    const o = reqObj(rawItem, `custom[${i}]`);
+    const name = stringOf(o["name"], `custom[${i}].name`, { max: 100 }).trim();
+    if (!name) throw new TypeError(`custom[${i}].name: expected a name for your code`);
+    const code = stringOf(o["code"], `custom[${i}].code`, { max: 65536 });
+    if (!code.trim()) throw new TypeError(`custom[${i}].code: expected the code snippet`);
+    if (code.includes(CUSTOM_CLOSE) || code.includes(SITE_CUSTOM_CLOSE)) {
+      throw new TypeError(`custom[${i}].code: contains a custom-code closing marker, which would end the snippet early`);
+    }
+    const placement = enumV(o["placement"], `custom[${i}].placement`, CUSTOM_PLACEMENTS);
+    const category = o["category"] === void 0 ? "essential" : enumV(o["category"], `custom[${i}].category`, CUSTOM_CATEGORIES);
+    const scope = enumV(o["scope"], `custom[${i}].scope`, CUSTOM_SCOPES, 20);
+    if (scope === "all-pages") {
+      if (o["pages"] !== void 0) {
+        throw new TypeError(`custom[${i}].pages: "All pages" includes every page \u2014 remove the page list`);
+      }
+      const load = enumV(o["load"], `custom[${i}].load`, CUSTOM_LOADS, 20);
+      out.push({ name, code, placement, category, scope, load });
+      return;
+    }
+    if (o["load"] !== void 0) {
+      throw new TypeError(`custom[${i}].load: the load choice applies to "All pages" only`);
+    }
+    const rawPages = arrayOf(o["pages"], `custom[${i}].pages`);
+    if (rawPages.length === 0) throw new TypeError(`custom[${i}].pages: choose at least one page`);
+    if (rawPages.length > 100) throw new TypeError(`custom[${i}].pages: at most 100 pages \u2014 got ${rawPages.length}`);
+    const pages = [];
+    rawPages.forEach((p, k) => {
+      const page = stringOf(p, `custom[${i}].pages[${k}]`, { max: 40 });
+      if (page !== SITE_CUSTOM_HOME && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(page)) {
+        throw new TypeError(`custom[${i}].pages[${k}]: expected a page name (letters, digits, dashes) or "home"`);
+      }
+      if (pages.includes(page)) throw new TypeError(`custom[${i}].pages[${k}]: "${page}" is listed twice`);
+      pages.push(page);
+    });
+    out.push({ name, code, placement, category, scope, pages });
+  });
+  return out;
+}
+function parseBreakpoints(x) {
+  const arr = arrayOf(x, "breakpoints");
+  if (arr.length > MAX_ADDITIONAL_BREAKPOINTS) {
+    throw new TypeError(`breakpoints: at most ${MAX_ADDITIONAL_BREAKPOINTS} additional breakpoints per page (Wix's six with the three built-ins) \u2014 got ${arr.length}`);
+  }
+  const out = [];
+  const ids = /* @__PURE__ */ new Set();
+  const bounds = [];
+  arr.forEach((raw, i) => {
+    const o = reqObj(raw, `breakpoints[${i}]`);
+    const id = stringOf(o["id"], `breakpoints[${i}].id`, { max: 24 });
+    if (!/^[a-z][a-z0-9-]{0,23}$/.test(id)) throw new TypeError(`breakpoints[${i}].id: expected a lowercase slug (letters, digits, hyphens)`);
+    if (RESERVED_BREAKPOINT_IDS.includes(id)) throw new TypeError(`breakpoints[${i}].id: "${id}" is a built-in breakpoint \u2014 pick another name`);
+    if (ids.has(id)) throw new TypeError(`breakpoints[${i}].id: "${id}" collides with another additional breakpoint`);
+    ids.add(id);
+    const max = o["max"];
+    if (typeof max !== "number" || !additionalMaxOK(max, bounds)) {
+      throw new TypeError(`breakpoints[${i}].max: expected an integer ${MIN_VIEWPORT + 1}-1000 that no other breakpoint uses`);
+    }
+    bounds.push(max);
+    out.push({ id, max });
+  });
+  return out.length ? out : void 0;
+}
+function pageModelFromRaw(x) {
+  try {
+    const o = reqObj(x, "page");
+    const title = reqString(o, "title", { max: 200 });
+    const themeName = optString(o, "theme", { max: 40 });
+    if (themeName !== void 0 && !Object.keys(WORLDS).includes(themeName)) {
+      throw new TypeError(`theme: "${themeName}" is not a known world`);
+    }
+    const layoutName = reqString(o, "layout", { max: 20 });
+    const layout = PAGE_LAYOUTS.find((l) => l === layoutName);
+    if (!layout) {
+      throw new TypeError(
+        `layout: "${layoutName}" is not a known layout (expected one of ${PAGE_LAYOUTS.join(" | ")})`
+      );
+    }
+    const description = optString(o, "description", { max: 400 });
+    let palette;
+    if (o["palette"] !== void 0 && o["palette"] !== null) {
+      const rawPal = reqObj(o["palette"], "palette");
+      palette = {};
+      for (const [k, v] of Object.entries(rawPal)) {
+        if (typeof v !== "string") throw new TypeError(`palette.${k}: expected a string, got ${typeof v}`);
+        palette[k] = v;
+      }
+    }
+    let collectionsFinal;
+    const collRaw2 = o["collections"];
+    if (collRaw2 !== void 0 && collRaw2 !== null) {
+      const arr = arrayOf(collRaw2, "collections");
+      const names = /* @__PURE__ */ new Set();
+      const collectionsOut = arr.map((raw, j) => {
+        const co = reqObj(raw, `collections[${j}]`);
+        const name = stringOf(co["name"], `collections[${j}].name`, { max: 60 });
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        if (!slug) throw new TypeError(`collections[${j}].name: expected a name with letters or digits`);
+        if (names.has(slug)) throw new TypeError(`collections[${j}].name: "${name}" collides with another collection`);
+        names.add(slug);
+        const fields = arrayOf(co["fields"] ?? [], `collections[${j}].fields`).map((f, k) => stringOf(f, `collections[${j}].fields[${k}]`, { max: 30 }));
+        if (fields.length === 0 || fields.length > 12) throw new TypeError(`collections[${j}].fields: expected 1-12 fields`);
+        const records = arrayOf(co["records"] ?? [], `collections[${j}].records`).slice(0, 200).map((r, k) => {
+          const ro = reqObj(r, `collections[${j}].records[${k}]`);
+          const outR = {};
+          for (const f of fields) {
+            const v = ro[f];
+            outR[f] = v === void 0 ? "" : stringOf(v, `collections[${j}].records[${k}].${f}`, { max: 2e3 });
+          }
+          return outR;
+        });
+        return { name, fields, records };
+      });
+      if (collectionsOut.length) collectionsFinal = collectionsOut;
+    }
+    let customOut = void 0;
+    const customRaw = o["custom"];
+    if (customRaw !== void 0 && customRaw !== null) customOut = parseCustom(customRaw);
+    let breakpointsOut = void 0;
+    const bpPageRaw = o["breakpoints"];
+    if (bpPageRaw !== void 0 && bpPageRaw !== null) breakpointsOut = parseBreakpoints(bpPageRaw);
+    let designOut;
+    const designRaw2 = o["design"];
+    if (designRaw2 !== void 0 && designRaw2 !== null) {
+      const d = reqObj(designRaw2, "design");
+      const outD = {};
+      const slugs = /* @__PURE__ */ new Set();
+      const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (d["textStyles"] !== void 0) {
+        const arr = arrayOf(d["textStyles"], "design.textStyles");
+        outD["textStyles"] = arr.map((raw, j) => {
+          const t = reqObj(raw, `design.textStyles[${j}]`);
+          const name = stringOf(t["name"], `design.textStyles[${j}].name`, { max: 60 });
+          const slug = slugOf(name);
+          if (!slug) throw new TypeError(`design.textStyles[${j}].name: expected a name with letters or digits`);
+          if (slugs.has("ts:" + slug)) throw new TypeError(`design.textStyles[${j}].name: "${name}" collides with another token`);
+          slugs.add("ts:" + slug);
+          const outT = { name };
+          if (t["fontFamily"] !== void 0) {
+            const fs = stringOf(t["fontFamily"], `design.textStyles[${j}].fontFamily`, { max: 80 });
+            if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`design.textStyles[${j}].fontFamily: expected a font family list`);
+            outT["fontFamily"] = fs;
+          }
+          for (const [k, max] of [["fontSize", 200], ["fontWeight", 900]]) {
+            const v = t[k];
+            if (v !== void 0) {
+              if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v > max) throw new TypeError(`design.textStyles[${j}].${k}: expected a sane positive number`);
+              outT[k] = v;
+            }
+          }
+          if (t["lineHeight"] !== void 0) {
+            const v = t["lineHeight"];
+            if (typeof v !== "number" || !Number.isFinite(v) || v < 0.5 || v > 4) throw new TypeError(`design.textStyles[${j}].lineHeight: expected 0.5-4`);
+            outT["lineHeight"] = v;
+          }
+          if (t["textColor"] !== void 0) {
+            const cs = stringOf(t["textColor"], `design.textStyles[${j}].textColor`, { max: 60 });
+            if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$|^var\(--[a-z0-9-]+\)$/.test(cs)) throw new TypeError(`design.textStyles[${j}].textColor: expected a color, a role var, or a swatch var`);
+            outT["textColor"] = cs;
+          }
+          return outT;
+        });
+      }
+      if (d["swatches"] !== void 0) {
+        const arr = arrayOf(d["swatches"], "design.swatches");
+        outD["swatches"] = arr.map((raw, j) => {
+          const t = reqObj(raw, `design.swatches[${j}]`);
+          const name = stringOf(t["name"], `design.swatches[${j}].name`, { max: 60 });
+          const slug = slugOf(name);
+          if (!slug) throw new TypeError(`design.swatches[${j}].name: expected a name with letters or digits`);
+          if (slugs.has("sw:" + slug)) throw new TypeError(`design.swatches[${j}].name: "${name}" collides with another token`);
+          slugs.add("sw:" + slug);
+          const cs = stringOf(t["color"], `design.swatches[${j}].color`, { max: 60 });
+          if (!/^#[0-9a-fA-F]{3,8}$|^[a-z][a-z ]*$/.test(cs)) throw new TypeError(`design.swatches[${j}].color: expected a literal color`);
+          return { name, color: cs };
+        });
+      }
+      if (Object.keys(outD).length) designOut = outD;
+    }
+    let seoOut;
+    if (o["seo"] !== void 0 && o["seo"] !== null) seoOut = parseSeo(o["seo"]);
+    return {
+      title,
+      theme: themeName,
+      layout,
+      slots: parseSlots(o["slots"], [
+        ...BUILTIN_BREAKPOINTS.filter((b) => b.id !== "desktop").map((b) => b.id),
+        ...(breakpointsOut ?? []).map((b) => b.id)
+      ]),
+      ...description !== void 0 ? { description } : {},
+      ...seoOut !== void 0 ? { seo: seoOut } : {},
+      ...palette !== void 0 ? { palette } : {},
+      ...designOut !== void 0 ? { design: designOut } : {},
+      ...customOut !== void 0 ? { custom: customOut } : {},
+      ...collectionsFinal !== void 0 ? { collections: collectionsFinal } : {},
+      ...breakpointsOut !== void 0 ? { breakpoints: breakpointsOut } : {}
+    };
+  } catch (e) {
+    if (e instanceof ParseError) throw new TypeError(e.message);
+    throw e;
+  }
+}
+
+// shared/webnetes/studio/slug.ts
+var PAGE_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+// shared/webnetes/studio/pages.ts
+var MAX_STATIC_PAGES = 100;
+var MAX_TOTAL_PAGES = 298;
+var RESERVED_HOME_NAME = "home";
+var validPageName = (raw) => typeof raw === "string" && raw !== RESERVED_HOME_NAME && PAGE_RE.test(raw) ? raw : null;
+var normalizePageName = (raw) => {
+  if (typeof raw !== "string") return null;
+  const s = raw.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  if (!s || s === RESERVED_HOME_NAME) return null;
+  return PAGE_RE.test(s) ? s : null;
+};
+var parsePageRegistry = (raw) => {
+  let value = raw;
+  if (typeof raw === "string") {
+    if (raw.trim() === "") return [];
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      return [];
+    }
+  }
+  let list = [];
+  if (Array.isArray(value)) list = value;
+  else if (value && typeof value === "object") {
+    const pages = value["pages"];
+    if (Array.isArray(pages)) list = pages;
+  }
+  const out = [];
+  for (const item of list) {
+    const candidate = typeof item === "string" ? item : item && typeof item === "object" ? item["slug"] ?? item["name"] : null;
+    const name = validPageName(candidate);
+    if (name && !out.includes(name)) out.push(name);
+  }
+  return out;
+};
+var serializePageRegistry = (site, pages, savedAt = Date.now()) => JSON.stringify({ site, pages: [...pages], savedAt });
+function addPage(pages, rawName) {
+  if (typeof rawName !== "string" || rawName.trim() === "") {
+    return { ok: false, error: "type a page name first" };
+  }
+  if (rawName.trim().toLowerCase() === RESERVED_HOME_NAME) {
+    return { ok: false, error: `"home" is the site itself \u2014 the home page is not a registry entry` };
+  }
+  const slug = normalizePageName(rawName);
+  if (!slug) {
+    return { ok: false, error: `"${rawName}" is not a page name \u2014 use lowercase letters, numbers, and dashes` };
+  }
+  const list = [...pages];
+  if (list.includes(slug)) return { ok: false, error: `a page named "${slug}" already exists` };
+  if (list.length >= MAX_STATIC_PAGES || list.length + 1 > MAX_TOTAL_PAGES) {
+    return {
+      ok: false,
+      error: `Wix sites allow up to ${MAX_TOTAL_PAGES} pages, including ${MAX_STATIC_PAGES} static pages \u2014 this site has reached its ${MAX_STATIC_PAGES} static pages`
+    };
+  }
+  return { ok: true, pages: [...list, slug], slug };
+}
+var removePage = (pages, name) => pages.filter((p) => p !== name);
+var titleCase = (slug) => slug.split("-").map((w) => w ? w[0].toUpperCase() + w.slice(1) : w).join(" ");
+var menuLinksFor = (pages) => pages.map((p) => ({ label: titleCase(p), href: "/" + p }));
+var normHref = (value) => String(value ?? "").trim().replace(/^\/+/, "").replace(/\/+$/, "");
+function applySiteMenu(model, pages) {
+  const links = menuLinksFor(pages);
+  if (links.length === 0) return model;
+  const header = model.slots.header;
+  if (!Array.isArray(header)) return model;
+  const index = header.findIndex((section) => section.kind === "navbar");
+  if (index === -1) return model;
+  const nav = header[index];
+  const props = nav.props ?? {};
+  const existing = Array.isArray(props["links"]) ? props["links"] : [];
+  const have = new Set(existing.map((link) => normHref(link["href"])));
+  const added = links.filter((link) => !have.has(normHref(link.href)));
+  if (added.length === 0) return model;
+  const nextHeader = header.slice();
+  nextHeader[index] = { ...nav, props: { ...props, links: [...existing, ...added] } };
+  return { ...model, slots: { ...model.slots, header: nextHeader } };
+}
+function planSitePublish(site, currentSlug, currentModel, pages, htmlBySlug) {
+  if (!PAGE_RE.test(site)) return { ok: false, error: `illegal site slug "${site}"` };
+  if (currentSlug !== site && !currentSlug.startsWith(site + "~")) {
+    return { ok: false, error: `"${currentSlug}" is not a page of "${site}"` };
+  }
+  let current;
+  try {
+    current = pageModelFromRaw(currentModel);
+  } catch (e) {
+    if (e instanceof TypeError) return { ok: false, error: e.message };
+    throw e;
+  }
+  const targets = [.../* @__PURE__ */ new Set([site, ...pages.map((p) => site + "~" + p)])];
+  if (!targets.includes(currentSlug)) targets.push(currentSlug);
+  const entries = [];
+  const skipped = [];
+  for (const slug of targets) {
+    if (slug === currentSlug) {
+      entries.push({ slug, model: applySiteMenu(current, pages) });
+      continue;
+    }
+    const html = htmlBySlug(slug);
+    if (!html || !html.includes("<!--nn-slot:")) {
+      skipped.push(slug);
+      continue;
+    }
+    entries.push({ slug, model: applySiteMenu(extractPage(html, citizen, slug), pages) });
+  }
+  return { ok: true, site, entries, skipped };
+}
+
+// shared/webnetes/pages.ts
+var HOME_PAGE = "";
+var pagePathFor = (pageName) => pageName === HOME_PAGE ? "/" : "/" + pageName;
+function pageNameFromPath(pathname) {
+  let raw = pathname;
+  if (raw.length > 1) raw = raw.replace(/\/+$/, "");
+  if (raw === "" || raw === "/") return HOME_PAGE;
+  if (!raw.startsWith("/")) return null;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(raw.slice(1));
+  } catch {
+    return null;
+  }
+  return PAGE_RE.test(decoded) ? decoded : null;
+}
+var needsCanonicalRedirect = (pathname) => pathname.length > 1 && pathname.endsWith("/") && pageNameFromPath(pathname) !== null;
+var MAX_REDIRECTS = 298;
+function parseRedirects(raw) {
+  let parsed;
+  try {
+    parsed = JSON.parse(raw ?? "{}");
+  } catch {
+    return {};
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+  const out = {};
+  for (const [from, to] of Object.entries(parsed)) {
+    if (typeof to !== "string") continue;
+    if (!isPageName(from) || !isPageName(to)) continue;
+    if (from === to) continue;
+    out[from] = to;
+  }
+  return out;
+}
+var isPageName = (name) => name === HOME_PAGE || name.length <= 80 && PAGE_RE.test(name);
+var redirectTarget = (map2, pageName) => Object.prototype.hasOwnProperty.call(map2, pageName) ? map2[pageName] : void 0;
+function addRedirect(map2, from, to) {
+  if (!isPageName(from) || !isPageName(to) || from === to) return map2;
+  const next = { ...map2, [from]: to };
+  const keys = Object.keys(next);
+  if (keys.length <= MAX_REDIRECTS) return next;
+  const trimmed = {};
+  for (const k of keys.slice(keys.length - MAX_REDIRECTS)) trimmed[k] = next[k];
+  return trimmed;
+}
+
+// shared/webnetes/studio/media.ts
+var NAME_RE2 = /^[A-Za-z0-9.-]+$/;
+var IMAGE_EXTS = /* @__PURE__ */ new Set(["jpg", "jpeg", "png", "webp", "gif"]);
+var VIDEO_EXTS = /* @__PURE__ */ new Set(["mp4", "webm", "ogv", "ogg"]);
+var MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+function videoMagic(b) {
+  const tag = (from, text2) => {
+    for (let i = 0; i < text2.length; i++) {
+      if (b[from + i] !== text2.charCodeAt(i)) return false;
+    }
+    return true;
+  };
+  return b.length > 12 && tag(4, "ftyp") || // MP4: [size]ftyp<brand>
+  b.length > 8 && tag(0, "OggS") || // Ogg (Theora/Vorbis)
+  b[0] === 26 && b[1] === 69 && b[2] === 223 && b[3] === 163;
+}
+function imageMagic(b) {
+  const tag = (from, text2) => {
+    for (let i = 0; i < text2.length; i++) {
+      if (b[from + i] !== text2.charCodeAt(i)) return false;
+    }
+    return true;
+  };
+  return b[0] === 255 && b[1] === 216 && b[2] === 255 || // JPEG
+  b[0] === 137 && b[1] === 80 && b[2] === 78 && b[3] === 71 || // PNG
+  tag(0, "RIFF") && tag(8, "WEBP") || // WEBP inside its RIFF container
+  tag(0, "GIF8");
+}
+function validateMediaBytes(name, bytes) {
+  if (typeof name !== "string") throw new TypeError("media name must be a string");
+  if (name.length === 0 || name.length > 80) {
+    throw new TypeError(`illegal media name \u2014 must be 1\u201380 characters, got ${name.length}`);
+  }
+  if (!NAME_RE2.test(name)) {
+    throw new TypeError(
+      `illegal media name "${name}" \u2014 path separators are not allowed; use a bare name of ASCII letters, digits, dots and hyphens`
+    );
+  }
+  const dot = name.lastIndexOf(".");
+  const stem = dot === -1 ? "" : name.slice(0, dot);
+  const ext = dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
+  if (stem === "" || stem.startsWith(".") || !(IMAGE_EXTS.has(ext) || VIDEO_EXTS.has(ext))) {
+    throw new TypeError(
+      `illegal media name "${name}" \u2014 a media extension (jpg, jpeg, png, webp, gif, mp4, webm, ogg) is required`
+    );
+  }
+  if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+    throw new TypeError(
+      `media too large \u2014 ${bytes.byteLength} bytes decoded, the limit is ${MAX_UPLOAD_BYTES} (25 MB)`
+    );
+  }
+  if (!imageMagic(bytes) && !videoMagic(bytes)) {
+    throw new TypeError(
+      `media magic bytes do not name an accepted type (JPEG, PNG, WEBP, GIF, MP4, WEBM, OGG) \u2014 refusing "${name}"`
+    );
+  }
+  return { name, bytes };
+}
+function validateMediaPayload(x) {
+  if (typeof x !== "object" || x === null) {
+    throw new TypeError("media payload must be an object with name and dataBase64");
+  }
+  const { name, dataBase64 } = x;
+  if (typeof dataBase64 !== "string") throw new TypeError("media data must be a base64 string");
+  let bytes;
+  try {
+    bytes = Uint8Array.from(atob(dataBase64), (c) => c.charCodeAt(0));
+  } catch {
+    throw new TypeError("media data is not valid base64");
+  }
+  return validateMediaBytes(name, bytes);
+}
+var IMPORT_MIME_EXT = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif"
+};
+function privateV4(host) {
+  const parts = host.split(".");
+  if (parts.length !== 4) return false;
+  const nums = [];
+  for (const p of parts) {
+    if (!/^\d{1,3}$/.test(p)) return false;
+    const n = Number(p);
+    if (n > 255) return false;
+    nums.push(n);
+  }
+  const a = nums[0];
+  const b = nums[1];
+  if (a === void 0 || b === void 0) return true;
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true;
+  if (a === 198 && (b === 18 || b === 19)) return true;
+  if (a >= 224) return true;
+  return false;
+}
+function isPrivateHost(rawHost) {
+  const host = rawHost.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
+  if (host === "") return true;
+  if (host === "localhost" || host.endsWith(".localhost")) return true;
+  if (host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".home.arpa")) return true;
+  if (host === "::" || host === "::1") return true;
+  if (host.startsWith("::ffff:")) return privateV4(host.slice("::ffff:".length));
+  if (/^f[cd][0-9a-f]{2}:/.test(host)) return true;
+  if (/^fe[89ab][0-9a-f]:/.test(host)) return true;
+  return privateV4(host);
+}
+function parseImportUrl(raw) {
+  if (typeof raw !== "string" || raw.trim() === "") {
+    throw new TypeError("the import URL must be a non-empty string");
+  }
+  let u;
+  try {
+    u = new URL(raw.trim());
+  } catch {
+    throw new TypeError(`the import URL "${raw.trim().slice(0, 120)}" is not a URL`);
+  }
+  if (u.protocol !== "http:" && u.protocol !== "https:") {
+    throw new TypeError(`the import URL must be http:// or https:// \u2014 refusing "${u.protocol}"`);
+  }
+  if (u.username !== "" || u.password !== "") {
+    throw new TypeError("the import URL must not carry credentials");
+  }
+  if (isPrivateHost(u.hostname)) {
+    throw new TypeError(`the import URL points at this machine or its network \u2014 refusing "${u.hostname}"`);
+  }
+  return u;
+}
+function importNameFor(src, contentType) {
+  const type = contentType.split(";")[0].trim().toLowerCase();
+  const ext = IMPORT_MIME_EXT[type];
+  if (ext === void 0) {
+    throw new TypeError(`the URL is not an image (content-type "${type || "none"}")`);
+  }
+  let base = src.pathname.split("/").pop() ?? "";
+  try {
+    base = decodeURIComponent(base);
+  } catch {
+  }
+  const stem = base.replace(/\.[^.]*$/, "").replace(/[^A-Za-z0-9.-]+/g, "-").replace(/^[.-]+|[.-]+$/g, "").slice(0, 60);
+  return `${stem || "imported"}.${ext}`;
+}
+var FOLDER_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+// workers/edge/media-store.ts
+var MEDIA_CHUNK_BYTES = 4 * 1024 * 1024;
+var MediaStoreError = class extends Error {
+};
+var metaKey = (site, path) => `media-meta:${site}:${path}`;
+var chunkKey = (site, path, i) => `media-chunk:${site}:${path}:${i}`;
+var indexKey = (site) => `media-index:${site}`;
+function parseMediaName(raw) {
+  if (typeof raw !== "string" || raw.length === 0) {
+    throw new TypeError("media name must be a non-empty string");
+  }
+  if (raw.length > 160) throw new TypeError(`media name is over 160 characters`);
+  if (raw.includes("..") || raw.includes("\\") || raw.startsWith("/")) {
+    throw new TypeError(`illegal media name "${raw}" \u2014 traversal is not a name`);
+  }
+  const slash = raw.indexOf("/");
+  const folder = slash === -1 ? "" : raw.slice(0, slash);
+  const name = slash === -1 ? raw : raw.slice(slash + 1);
+  if (folder !== "" && !FOLDER_RE.test(folder)) {
+    throw new TypeError(`illegal media folder "${folder}" \u2014 one lowercase kebab shelf`);
+  }
+  if (name === "" || !/^[A-Za-z0-9][A-Za-z0-9.-]*$/.test(name)) {
+    throw new TypeError(`illegal media name "${raw}" \u2014 a bare file name is required`);
+  }
+  return { name, folder, path: folder ? `assets/studio/${folder}/${name}` : `assets/studio/${name}` };
+}
+function mediaPathFor(name, folder) {
+  if (folder !== void 0 && folder !== "") {
+    if (!FOLDER_RE.test(folder)) throw new TypeError(`illegal folder "${folder}"`);
+    return parseMediaName(`${folder}/${name}`);
+  }
+  return parseMediaName(name);
+}
+var TYPE_BY_EXT = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".ogv": "video/ogg",
+  ".ogg": "video/ogg"
+};
+function mediaTypeFor(name) {
+  const dot = name.lastIndexOf(".");
+  const ext = dot === -1 ? "" : name.slice(dot).toLowerCase();
+  return TYPE_BY_EXT[ext] ?? "application/octet-stream";
+}
+var BIN_SLICE = 32768;
+function bytesToBase64(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += BIN_SLICE) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + BIN_SLICE));
+  }
+  return btoa(bin);
+}
+function base64ToBytes(text2) {
+  const bin = atob(text2);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+var emptyIndex = () => ({ media: [] });
+async function readIndex(kv, site) {
+  const raw = await kv.get(indexKey(site));
+  if (typeof raw !== "string" || raw === "") return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null || !Array.isArray(parsed.media)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+async function rebuildIndex(kv, site) {
+  if (!kv.list) return emptyIndex();
+  const prefix = `media-meta:${site}:`;
+  const media = [];
+  let cursor;
+  do {
+    const page = await kv.list({ prefix, limit: 200, ...cursor ? { cursor } : {} });
+    for (const key of page.keys) {
+      const raw = await kv.get(key.name);
+      if (typeof raw !== "string") continue;
+      try {
+        const m = JSON.parse(raw);
+        if (m && m.v === 1 && typeof m.path === "string") media.push(m);
+      } catch {
+      }
+    }
+    cursor = page.list_complete === false ? page.cursor : void 0;
+  } while (cursor !== void 0 && media.length < 500);
+  return { media };
+}
+async function writeIndex(kv, site, index) {
+  await kv.put(indexKey(site), JSON.stringify(index));
+}
+async function saveMedia(kv, site, name, folder, bytes, now = Date.now()) {
+  const ref = mediaPathFor(name, folder === "" ? void 0 : folder);
+  if (bytes.byteLength === 0) throw new TypeError("media bytes are empty");
+  if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+    throw new TypeError(`media too large \u2014 ${bytes.byteLength} bytes, the limit is ${MAX_UPLOAD_BYTES} (25 MB)`);
+  }
+  const chunks = Math.max(1, Math.ceil(bytes.byteLength / MEDIA_CHUNK_BYTES));
+  const type = mediaTypeFor(ref.name);
+  for (let i = 0; i < chunks; i++) {
+    const slice = bytes.subarray(i * MEDIA_CHUNK_BYTES, (i + 1) * MEDIA_CHUNK_BYTES);
+    await kv.put(chunkKey(site, ref.path, i), bytesToBase64(slice));
+  }
+  const manifest = {
+    v: 1,
+    site,
+    path: ref.path,
+    name: ref.name,
+    folder: ref.folder,
+    type,
+    size: bytes.byteLength,
+    chunks,
+    addedAt: now
+  };
+  await kv.put(metaKey(site, ref.path), JSON.stringify(manifest));
+  const index = await readIndex(kv, site) ?? await rebuildIndex(kv, site);
+  const next = index.media.filter((m) => m.path !== ref.path);
+  next.push(manifest);
+  await writeIndex(kv, site, { media: next });
+  return { path: ref.path, size: bytes.byteLength, type };
+}
+async function readMedia(kv, site, name) {
+  const ref = parseMediaName(name);
+  return await readMediaPath(kv, site, ref.path);
+}
+async function readMediaPath(kv, site, path) {
+  if (!path.startsWith("assets/studio/")) throw new TypeError(`not a studio media path: "${path}"`);
+  const ref = parseMediaName(path.slice("assets/studio/".length));
+  const raw = await kv.get(metaKey(site, ref.path));
+  if (typeof raw !== "string" || raw === "") return null;
+  let manifest;
+  try {
+    manifest = JSON.parse(raw);
+  } catch {
+    throw new MediaStoreError(`the manifest for "${ref.path}" is not JSON \u2014 the stored object is corrupt`);
+  }
+  if (!manifest || manifest.v !== 1 || manifest.path !== ref.path) {
+    throw new MediaStoreError(`the manifest for "${ref.path}" does not describe this object`);
+  }
+  const parts = await Promise.all(
+    Array.from({ length: manifest.chunks }, (_, i) => kv.get(chunkKey(site, ref.path, i)))
+  );
+  let total = 0;
+  const decoded = [];
+  for (const [i, part] of parts.entries()) {
+    if (typeof part !== "string") {
+      throw new MediaStoreError(`chunk ${i} of "${ref.path}" is missing \u2014 the object is incomplete`);
+    }
+    const bytes = base64ToBytes(part);
+    decoded.push(bytes);
+    total += bytes.byteLength;
+  }
+  if (total !== manifest.size) {
+    throw new MediaStoreError(
+      `"${ref.path}" checksum mismatch \u2014 manifest says ${manifest.size} bytes, the chunks carry ${total}`
+    );
+  }
+  const all = new Uint8Array(total);
+  let at = 0;
+  for (const part of decoded) {
+    all.set(part, at);
+    at += part.byteLength;
+  }
+  return { manifest, bytes: all };
+}
+async function listMedia(kv, site, folder = "") {
+  if (folder !== "" && !FOLDER_RE.test(folder)) throw new TypeError(`illegal folder "${folder}"`);
+  const index = await readIndex(kv, site) ?? await rebuildIndex(kv, site);
+  const folders = /* @__PURE__ */ new Set();
+  for (const m of index.media) {
+    if (m.folder) folders.add(m.folder);
+  }
+  const wanted = index.media.filter((m) => folder === "" ? true : m.folder === folder);
+  const files = wanted.map((m) => ({ name: m.name, path: m.path, mtime: m.addedAt })).sort((a, b) => b.mtime - a.mtime || a.name.localeCompare(b.name));
+  return { files, folders: [...folders].sort() };
+}
+async function listAccountSites(kv, limit = 60) {
+  if (!kv.list) return [];
+  const names = /* @__PURE__ */ new Set();
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: "site:", limit: 1e3, ...cursor ? { cursor } : {} });
+    for (const key of page.keys) {
+      const m = /^site:([a-z0-9]+(?:-[a-z0-9]+)*)(?:~[a-z0-9]+(?:-[a-z0-9]+)*)?$/.exec(key.name);
+      if (m?.[1] && !m[1].startsWith("draft-")) names.add(m[1]);
+    }
+    cursor = page.list_complete === false ? page.cursor : void 0;
+  } while (cursor !== void 0 && names.size < 500);
+  const slugs = [...names].sort().slice(0, limit);
+  const counts = await Promise.all(slugs.map(async (slug) => {
+    const index = await readIndex(kv, slug);
+    return index?.media.length ?? 0;
+  }));
+  return slugs.map((slug, i) => ({ slug, media: counts[i] ?? 0, instagram: false }));
+}
+function parseRange(header, size) {
+  if (!header || size <= 0) return null;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!m) return null;
+  const startRaw = m[1] ?? "";
+  const endRaw = m[2] ?? "";
+  if (startRaw === "" && endRaw === "") return null;
+  if (startRaw === "") {
+    const n = Number(endRaw);
+    if (!Number.isFinite(n) || n <= 0) return null;
+    return { start: Math.max(0, size - n), end: size - 1 };
+  }
+  const start = Number(startRaw);
+  const end = endRaw === "" ? size - 1 : Number(endRaw);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= size) return null;
+  return { start, end: Math.min(end, size - 1) };
+}
+function mediaResponse(media, request) {
+  const { manifest, bytes } = media;
+  const etag = `"${manifest.size}-${manifest.addedAt}"`;
+  const headers = new Headers({
+    "content-type": manifest.type,
+    "accept-ranges": "bytes",
+    "cache-control": "public, max-age=3600",
+    etag,
+    "x-content-type-options": "nosniff"
+  });
+  if (request.headers.get("if-none-match") === etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  const range = parseRange(request.headers.get("range"), bytes.byteLength);
+  if (range) {
+    const slice = bytes.subarray(range.start, range.end + 1);
+    headers.set("content-length", String(slice.byteLength));
+    headers.set("content-range", `bytes ${range.start}-${range.end}/${bytes.byteLength}`);
+    return new Response(request.method === "HEAD" ? null : slice, { status: 206, headers });
+  }
+  if (request.headers.get("range") !== null && bytes.byteLength > 0) {
+    headers.set("content-range", `bytes */${bytes.byteLength}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("content-length", String(bytes.byteLength));
+  return new Response(request.method === "HEAD" ? null : bytes, { status: 200, headers });
 }
 
 // workers/edge/worker.ts
 var SPAM_RETENTION_MS = 30 * 24 * 60 * 60 * 1e3;
+var TRASH_RETENTION_MS = 180 * 24 * 60 * 60 * 1e3;
 var formTableKey = (site, formId) => `form:${site}:${formId}:submissions`;
 var FORM_AGGREGATE_KEY = "submissions:all";
-var seoResponse = (stored, base, file) => {
-  const files = siteSeoFiles(stored.model, base, stored.savedAt ? isoDate(stored.savedAt) : void 0);
+var csvCell = (v) => {
+  const s = String(v ?? "");
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+var SUBMISSION_COLUMNS = [
+  { key: "at", label: "Submission time (UTC)" },
+  { key: "firstName", label: "First name" },
+  { key: "lastName", label: "Last name" },
+  { key: "email", label: "Email" },
+  { key: "message", label: "Message" }
+];
+var SUBMISSION_ACTIONS = [
+  "report_spam",
+  "spam",
+  "not_spam",
+  "report_as_not_spam",
+  "restore",
+  "not_trash",
+  "trash",
+  "move_to_trash",
+  "delete",
+  "permanently_delete",
+  "edit"
+];
+var applySubmissionAction = (rows, id, action, edits) => {
+  const idx = rows.findIndex((s) => s.id === id);
+  if (idx < 0) return null;
+  const rec = rows[idx];
+  if (action === "delete" || action === "permanently_delete") {
+    rows.splice(idx, 1);
+    return rec;
+  }
+  if (action === "edit") {
+    const e = edits && typeof edits === "object" && !Array.isArray(edits) ? edits : {};
+    const strv = (v, max) => String(v ?? "").trim().slice(0, max);
+    if (e.firstName !== void 0) rec.firstName = strv(e.firstName, 120);
+    if (e.lastName !== void 0) rec.lastName = strv(e.lastName, 120);
+    if (e.email !== void 0) rec.email = strv(e.email, 200).toLowerCase();
+    if (e.message !== void 0) rec.message = strv(e.message, 4e3);
+    return rec;
+  }
+  if (action === "report_spam" || action === "spam") {
+    rec.status = "spam";
+    rec.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
+  } else if (action === "not_spam" || action === "report_as_not_spam" || action === "restore" || action === "not_trash") {
+    rec.status = "inbox";
+    delete rec.expiresAt;
+  } else if (action === "trash" || action === "move_to_trash") {
+    rec.status = "trash";
+    rec.expiresAt = new Date(Date.now() + TRASH_RETENTION_MS).toISOString();
+  }
+  return rec;
+};
+var submissionsCsv = (rows, fields = []) => {
+  const columns = fields.length ? SUBMISSION_COLUMNS.filter((c) => fields.includes(c.key)) : SUBMISSION_COLUMNS;
+  const lines2 = [columns.map((c) => csvCell(c.label)).join(",")];
+  for (const s of rows) lines2.push(columns.map((c) => csvCell(s[c.key])).join(","));
+  return lines2.join("\r\n") + "\r\n";
+};
+var TABLE_CHUNK_BYTES = 4e6;
+var BYTES = new TextEncoder();
+var byteLen = (s) => BYTES.encode(s).length;
+var decodeHeadValue = (raw, asRow) => {
+  const obj = raw && typeof raw === "object" ? raw : {};
+  const rows = Array.isArray(obj.submissions) ? obj.submissions.map(asRow) : [];
+  const n = obj.chunks;
+  const chunks = typeof n === "number" && Number.isInteger(n) && n >= 0 ? n : 0;
+  return { rows, chunks };
+};
+var decodeChunkValue = (raw, asRow) => {
+  const obj = raw && typeof raw === "object" ? raw : {};
+  return Array.isArray(obj.rows) ? obj.rows.map(asRow) : [];
+};
+var splitRows = (rows, budget, bytes) => {
+  const head = [];
+  let headBytes = 0;
+  let cut = 0;
+  for (; cut < rows.length; cut++) {
+    const r = rows[cut];
+    const b = bytes(r);
+    if (head.length > 0 && headBytes + b > budget) break;
+    head.push(r);
+    headBytes += b;
+  }
+  const older = rows.slice(cut);
+  const chunks = [];
+  let block = [];
+  let blockBytes = 0;
+  for (let j = older.length - 1; j >= 0; j--) {
+    const r = older[j];
+    const b = bytes(r);
+    if (block.length > 0 && blockBytes + b > budget) {
+      chunks.push(block);
+      block = [];
+      blockBytes = 0;
+    }
+    block.push(r);
+    blockBytes += b;
+  }
+  if (block.length > 0) chunks.push(block);
+  for (const c of chunks) c.reverse();
+  return { head, chunks };
+};
+var readList = async (env, list) => {
+  const raw = await env.STUDIO_SITES.get(list.headKey);
+  if (!raw) return [];
+  const now = Date.now();
+  let head;
+  try {
+    head = list.decodeHead(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const r of head.rows) if (list.keep(r, now)) out.push(r);
+  for (let i = head.chunks - 1; i >= 0; i--) {
+    const craw = await env.STUDIO_SITES.get(list.chunkKey(i));
+    if (!craw) continue;
+    let rows;
+    try {
+      rows = list.decodeChunk(JSON.parse(craw));
+    } catch {
+      continue;
+    }
+    for (const r of rows) if (list.keep(r, now)) out.push(r);
+  }
+  return out;
+};
+var writeList = async (env, list, rows) => {
+  const now = Date.now();
+  const kept = rows.filter((r) => list.keep(r, now));
+  const { head, chunks } = splitRows(kept, TABLE_CHUNK_BYTES, list.bytes);
+  for (let i = 0; i < chunks.length; i++) {
+    await env.STUDIO_SITES.put(list.chunkKey(i), list.encodeChunk(chunks[i]));
+  }
+  await env.STUDIO_SITES.put(list.headKey, list.encodeHead(head, chunks.length));
+};
+var appendToList = async (env, list, row) => {
+  const now = Date.now();
+  const raw = await env.STUDIO_SITES.get(list.headKey);
+  let head = { rows: [], chunks: 0 };
+  if (raw) {
+    try {
+      head = list.decodeHead(JSON.parse(raw));
+    } catch {
+      head = { rows: [], chunks: 0 };
+    }
+  }
+  const liveHead = head.rows.filter((r) => list.keep(r, now));
+  let headBytes = list.bytes(row);
+  for (const r of liveHead) headBytes += list.bytes(r);
+  if (headBytes <= TABLE_CHUNK_BYTES || liveHead.length === 0) {
+    await env.STUDIO_SITES.put(list.headKey, list.encodeHead([row, ...liveHead], head.chunks));
+    return;
+  }
+  await env.STUDIO_SITES.put(list.chunkKey(head.chunks), list.encodeChunk(liveHead));
+  await env.STUDIO_SITES.put(list.headKey, list.encodeHead([row], head.chunks + 1));
+};
+var liveFormRecord = (r, now) => !r.expiresAt || Date.parse(r.expiresAt) > now;
+var formList = (site, formId) => {
+  const headKey = formTableKey(site, formId);
+  return {
+    headKey,
+    chunkKey: (i) => `${headKey}:c${i}`,
+    decodeHead: (raw) => decodeHeadValue(raw, (v) => v),
+    encodeHead: (rows, chunks) => JSON.stringify({ site, formId, submissions: rows, chunks, savedAt: Date.now() }),
+    decodeChunk: (raw) => decodeChunkValue(raw, (v) => v),
+    encodeChunk: (rows) => JSON.stringify({ rows }),
+    bytes: (r) => byteLen(JSON.stringify(r)),
+    keep: liveFormRecord
+  };
+};
+var AGG_LIST = {
+  headKey: FORM_AGGREGATE_KEY,
+  chunkKey: (i) => `${FORM_AGGREGATE_KEY}:c${i}`,
+  decodeHead: (raw) => decodeHeadValue(raw, (v) => v),
+  encodeHead: (rows, chunks) => JSON.stringify({ submissions: rows, chunks, savedAt: Date.now() }),
+  decodeChunk: (raw) => decodeChunkValue(raw, (v) => v),
+  encodeChunk: (rows) => JSON.stringify({ rows }),
+  bytes: (r) => byteLen(JSON.stringify(r)),
+  keep: () => true
+};
+var readSubmissions = (env, site, formId) => readList(env, formList(site, formId));
+var appendSubmission = (env, site, formId, record) => appendToList(env, formList(site, formId), record);
+var writeSubmissions = (env, site, formId, rows) => writeList(env, formList(site, formId), rows);
+var readAggregate = (env) => readList(env, AGG_LIST);
+var appendAggregate = (env, row) => appendToList(env, AGG_LIST, row);
+async function attachSiteDomain(env, site) {
+  if (!env.CF_GLOBAL_KEY || !env.CF_EMAIL) return;
+  const siteHost = site + ".nanonetes.com";
+  const cfHeaders = { "X-Auth-Email": env.CF_EMAIL, "X-Auth-Key": env.CF_GLOBAL_KEY, "content-type": "application/json" };
+  const zoneId = "295c60d741d85526055460881b2d77e0";
+  const cfCall = (method, path, body) => fetch("https://api.cloudflare.com/client/v4" + path, {
+    method,
+    headers: cfHeaders,
+    body: body ? JSON.stringify(body) : null
+  }).then((r) => r.json()).catch(() => null);
+  const dns = await cfCall("POST", `/zones/${zoneId}/dns_records`, {
+    type: "CNAME",
+    name: siteHost,
+    content: "nanonetes.pages.dev",
+    proxied: true,
+    comment: "the studio site: " + site
+  });
+  if (dns?.success === true) {
+    const acctId = "87126963bd48f158786778253ca7c398";
+    await cfCall("POST", `/accounts/${acctId}/pages/projects/nanonetes/domains`, { name: siteHost });
+  }
+}
+var readSitePagesForSeo = async (env, site, pageUrlFor) => {
+  const pages = [];
+  const add = (raw, name) => {
+    try {
+      const stored = JSON.parse(raw);
+      const lastmod = stored.savedAt ? isoDate(stored.savedAt) : void 0;
+      pages.push({ model: stored.model, pageUrl: pageUrlFor(name), ...lastmod ? { lastmod } : {} });
+    } catch {
+    }
+  };
+  const homeRaw = await env.STUDIO_SITES.get("site:" + site);
+  if (!homeRaw) return pages;
+  add(homeRaw, HOME_PAGE);
+  for (const name of parsePageRegistry(await env.STUDIO_SITES.get("pages:" + site))) {
+    const raw = await env.STUDIO_SITES.get("site:" + site + "~" + name);
+    if (raw) add(raw, name);
+  }
+  return pages;
+};
+var readSiteCustom = async (env, site) => {
+  const raw = await env.STUDIO_SITES.get("custom:" + site);
+  if (!raw) return [];
+  let value;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  try {
+    return siteCustomFromRaw(value);
+  } catch {
+    return [];
+  }
+};
+var seoResponse = async (env, site, siteUrl, pageUrlFor, file) => {
+  const files = siteSeoFilesFor(await readSitePagesForSeo(env, site, pageUrlFor), siteUrl);
   if (file === "sitemap.xml") {
     return new Response(files.index, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
   }
@@ -3571,6 +6116,10 @@ var seoResponse = (stored, base, file) => {
     return new Response(files.pages, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
   }
   return new Response(files.robots, { status: 200, headers: { "content-type": "text/plain; charset=utf-8" } });
+};
+var notFoundPage = async (env, url, request) => {
+  const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));
+  return new Response(nf.body, { status: 404, headers: nf.headers });
 };
 var notifyOwner = async (env, r) => {
   const owner = env.FORM_OWNER || "dwikaljit@gmail.com";
@@ -3599,11 +6148,16 @@ var notifyOwner = async (env, r) => {
     }
     if (env.FORM_NOTIFY_URL) {
       const headers = { "content-type": "application/json" };
-      if (env.FORM_NOTIFY_TOKEN) headers.authorization = "Bearer " + env.FORM_NOTIFY_TOKEN;
+      if (env.FORM_NOTIFY_TOKEN) {
+        headers.authorization = "Bearer " + env.FORM_NOTIFY_TOKEN;
+      } else if (env.CF_GLOBAL_KEY && env.CF_EMAIL) {
+        headers["x-auth-email"] = env.CF_EMAIL;
+        headers["x-auth-key"] = env.CF_GLOBAL_KEY;
+      }
       const res = await fetch(env.FORM_NOTIFY_URL, {
         method: "POST",
         headers,
-        body: JSON.stringify(mail)
+        body: JSON.stringify({ from, to: owner, subject: mail.subject, text: text2, reply_to: r.email })
       });
       return res.ok;
     }
@@ -3618,7 +6172,7 @@ var worker_default = {
     const host = (request.headers.get("host") || "").toLowerCase().split(":")[0] ?? "";
     const suffix = "." + APEX;
     const candidate = host.endsWith(suffix) ? host.slice(0, -suffix.length) : null;
-    const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*(~[a-z0-9]+(-[a-z0-9]+)*)?$/;
+    const SLUG_RE2 = /^[a-z0-9]+(-[a-z0-9]+)*(~[a-z0-9]+(-[a-z0-9]+)*)?$/;
     const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
     const decSeg = (s) => JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice(0, (4 - s.length % 4) % 4)));
     const derTLV = (der, pos) => {
@@ -3678,21 +6232,69 @@ var worker_default = {
     const FORM_ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
     const SITE_KEY_RE = /^(?:nanonetes|www|[a-z0-9]+(?:-[a-z0-9]+)*(?:~[a-z0-9]+(?:-[a-z0-9]+)*)?)$/;
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const formsRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions$/);
+    const formsRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions(\.csv)?$/);
+    const formsRowRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions\/([^/]+)$/);
+    const str2 = (v, max) => String(v ?? "").trim().slice(0, max);
+    if (formsRowRoute && (request.method === "PATCH" || request.method === "DELETE")) {
+      const formId = decodeURIComponent(formsRowRoute[1] ?? "");
+      const subId = decodeURIComponent(formsRowRoute[2] ?? "");
+      if (!FORM_ID_RE.test(formId)) return json({ ok: false, error: `illegal form id "${formId}"` }, 400);
+      if (!await verifyAdmin()) return json({ ok: false, error: "log in as the site's owner to manage submissions" }, 401);
+      let body = {};
+      if (request.method === "PATCH") {
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: "the body is not JSON" }, 400);
+        }
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
+          return json({ ok: false, error: "the body is not an object" }, 400);
+        }
+      }
+      const site = str2(body.site ?? url.searchParams.get("site") ?? "", 80).toLowerCase();
+      if (!site) return json({ ok: false, error: "the site is required" }, 400);
+      if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      const action = request.method === "DELETE" ? "delete" : str2(body.action, 40).toLowerCase().replace(/[\s-]/g, "_");
+      if (!SUBMISSION_ACTIONS.includes(action)) {
+        return json({ ok: false, error: `unknown action "${action}"` }, 400);
+      }
+      const rows = await readSubmissions(env, site, formId);
+      const edits = body.edits && typeof body.edits === "object" && !Array.isArray(body.edits) ? body.edits : void 0;
+      const rec = applySubmissionAction(rows, subId, action, edits);
+      if (!rec) return json({ ok: false, error: "that submission is not in the table" }, 404);
+      await writeSubmissions(env, site, formId, rows);
+      if (action === "delete" || action === "permanently_delete") {
+        return json({ ok: true, site, formId, id: subId, deleted: true });
+      }
+      return json({ ok: true, site, formId, submission: rec });
+    }
     if (formsRoute) {
       const formId = decodeURIComponent(formsRoute[1] ?? "");
+      const isCsv = formsRoute[2] === ".csv";
       if (!FORM_ID_RE.test(formId)) return json({ ok: false, error: `illegal form id "${formId}"` }, 400);
       if (request.method === "GET") {
         if (!await verifyAdmin()) return json({ ok: false, error: "log in as the site's owner to read submissions" }, 401);
         const site2 = (url.searchParams.get("site") || "nanonetes").toLowerCase();
         if (!SITE_KEY_RE.test(site2)) return json({ ok: false, error: `illegal site "${site2}"` }, 400);
-        const rawTable2 = await env.STUDIO_SITES.get(formTableKey(site2, formId));
-        const table3 = rawTable2 ? JSON.parse(rawTable2) : { submissions: [] };
-        const now = Date.now();
-        const live = (Array.isArray(table3.submissions) ? table3.submissions : []).filter((s) => !s.expiresAt || Date.parse(s.expiresAt) > now);
+        const all = await readSubmissions(env, site2, formId);
+        if (isCsv) {
+          const status2 = (url.searchParams.get("status") || "").toLowerCase();
+          const ids = (url.searchParams.get("ids") || "").split(",").map((s) => s.trim()).filter(Boolean);
+          const requested = (url.searchParams.get("fields") || "").split(",").map((s) => s.trim()).filter(Boolean);
+          let rows2 = all;
+          if (status2 && status2 !== "all") rows2 = rows2.filter((s) => s.status === status2);
+          if (ids.length) rows2 = rows2.filter((s) => ids.includes(s.id));
+          return new Response(submissionsCsv(rows2, requested), {
+            status: 200,
+            headers: {
+              "content-type": "text/csv; charset=utf-8",
+              "content-disposition": `attachment; filename="${formId}-submissions.csv"`
+            }
+          });
+        }
         const status = url.searchParams.get("status");
-        const rows2 = status ? live.filter((s) => s.status === status) : live;
-        return json({ ok: true, site: site2, formId, submissions: rows2 });
+        const rows = status && status !== "all" ? all.filter((s) => s.status === status) : all;
+        return json({ ok: true, site: site2, formId, submissions: rows });
       }
       if (request.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
       const declared = Number(request.headers.get("content-length") || 0);
@@ -3706,7 +6308,6 @@ var worker_default = {
       if (!body || typeof body !== "object" || Array.isArray(body)) {
         return json({ ok: false, error: "the body is not an object" }, 400);
       }
-      const str2 = (v, max) => String(v ?? "").trim().slice(0, max);
       const site = str2(body.site, 80).toLowerCase() || "nanonetes";
       if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
       const firstName = str2(body.firstName, 120);
@@ -3745,47 +6346,40 @@ var worker_default = {
       };
       if (spam) record.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
       record.emailed = spam ? false : await notifyOwner(env, record);
-      const tableKey = formTableKey(site, formId);
-      const rawTable = await env.STUDIO_SITES.get(tableKey);
-      const table2 = rawTable ? JSON.parse(rawTable) : { submissions: [] };
-      const rows = Array.isArray(table2.submissions) ? table2.submissions : [];
-      rows.unshift(record);
-      await env.STUDIO_SITES.put(
-        tableKey,
-        JSON.stringify({ site, formId, submissions: rows.slice(0, 1e3), savedAt: Date.now() })
-      );
-      const rawAgg = await env.STUDIO_SITES.get(FORM_AGGREGATE_KEY);
-      const agg = rawAgg ? JSON.parse(rawAgg) : { submissions: [] };
-      const aggRows = Array.isArray(agg.submissions) ? agg.submissions : [];
-      aggRows.unshift({ id: record.id, at: record.at, site, formId, status: record.status });
-      await env.STUDIO_SITES.put(
-        FORM_AGGREGATE_KEY,
-        JSON.stringify({ submissions: aggRows.slice(0, 2e3), savedAt: Date.now() })
-      );
+      await appendSubmission(env, site, formId, record);
+      await appendAggregate(env, { id: record.id, at: record.at, site, formId, status: record.status });
       return json({ ok: true, id: record.id, receivedAt: record.at, emailed: record.emailed });
     }
     if (url.pathname.startsWith("/site/") && request.method === "GET") {
       const rest = url.pathname.slice("/site/".length);
       const seoMatch = rest.match(/^([^/]+)\/(sitemap\.xml|pages-sitemap\.xml|robots\.txt)$/);
       if (seoMatch) {
-        const slug3 = decodeURIComponent(seoMatch[1] ?? "");
+        const slug2 = decodeURIComponent(seoMatch[1] ?? "");
         const file = seoMatch[2] ?? "";
-        if (!SLUG_RE.test(slug3)) return json({ ok: false, error: `illegal slug "${slug3}"` }, 400);
-        const raw2 = await env.STUDIO_SITES.get("site:" + slug3);
-        if (!raw2) return json({ ok: false, error: `"${slug3}" was not built by the studio` }, 404);
-        return seoResponse(JSON.parse(raw2), `${url.origin}/site/${slug3}/`, file);
+        if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+        const raw2 = await env.STUDIO_SITES.get("site:" + slug2);
+        if (!raw2) return json({ ok: false, error: `"${slug2}" was not built by the studio` }, 404);
+        const siteUrl = `${url.origin}/site/${slug2}/`;
+        return seoResponse(env, slug2, siteUrl, (name) => name === HOME_PAGE ? siteUrl : siteUrl + name, file);
       }
-      const slug2 = decodeURIComponent(rest.replace(/\/$/, ""));
-      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
-      const raw = await env.STUDIO_SITES.get("site:" + slug2);
+      const parts = rest.replace(/\/+$/, "").split("/");
+      const siteSlug = decodeURIComponent(parts[0] ?? "");
+      const pageName = parts.length > 1 ? decodeURIComponent(parts.slice(1).join("/")) : HOME_PAGE;
+      if (!SLUG_RE2.test(siteSlug) || siteSlug.includes("~") || parts.length > 1 && !PAGE_RE.test(pageName)) {
+        return json({ ok: false, error: `illegal site or page "${rest}"` }, 400);
+      }
+      const key = pageName === HOME_PAGE ? "site:" + siteSlug : "site:" + siteSlug + "~" + pageName;
+      const raw = await env.STUDIO_SITES.get(key);
       if (!raw) {
         const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));
         return new Response(nf.body, { status: 404, headers: nf.headers });
       }
       try {
         const stored = JSON.parse(raw);
-        const model = withDefaultCanonical(stored.model, `${url.origin}/site/${slug2}/`);
-        const html = composePage(model, citizen);
+        const pageUrl = pageName === HOME_PAGE ? `${url.origin}/site/${siteSlug}/` : `${url.origin}/site/${siteSlug}/${pageName}`;
+        const model = withDefaultCanonical(stored.model, pageUrl);
+        const custom = await readSiteCustom(env, siteSlug);
+        const html = composePage(model, citizen, { pageName, custom });
         const widget = `<script data-nn-feedback>(function(){
           var bar=document.createElement("div");
           bar.style.cssText="position:fixed;bottom:14px;right:14px;z-index:2147483000";
@@ -3813,7 +6407,7 @@ var worker_default = {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
       const slug2 = decodeURIComponent(url.pathname.slice("/api/comments/".length));
-      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
       const key = "comments:" + slug2;
       if (request.method === "POST") {
         let body;
@@ -3835,7 +6429,7 @@ var worker_default = {
     }
     if (url.pathname.startsWith("/api/feedback/") && request.method === "POST") {
       const slug2 = decodeURIComponent(url.pathname.slice("/api/feedback/".length));
-      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
       let body;
       try {
         body = await request.json();
@@ -3856,7 +6450,7 @@ var worker_default = {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
       const slug2 = decodeURIComponent(url.pathname.slice("/api/assets/".length));
-      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
       const key = "assets:" + slug2;
       if (request.method === "POST") {
         let body;
@@ -3881,6 +6475,157 @@ var worker_default = {
       const raw = await env.STUDIO_SITES.get(key);
       return json({ ok: true, slug: slug2, libraries: raw ? JSON.parse(raw).libraries ?? [] : [] });
     }
+    const mediaKV = env.STUDIO_SITES;
+    const mediaSite = (raw) => {
+      const slug2 = raw ?? "";
+      if (!SLUG_RE2.test(slug2)) throw new TypeError(`illegal slug "${slug2}"`);
+      return slug2.split("~")[0] ?? slug2;
+    };
+    const mediaError = (e) => {
+      if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+      if (e instanceof MediaStoreError) return json({ ok: false, error: e.message }, 503);
+      throw e;
+    };
+    const fetchImport = async (src) => {
+      let current = src;
+      for (let hop = 0; hop <= 3; hop++) {
+        const res = await fetch(current, {
+          redirect: "manual",
+          signal: AbortSignal.timeout(15e3),
+          headers: { accept: "image/*", "user-agent": "nanonetes-studio-media-import/1" }
+        });
+        if (res.status >= 300 && res.status < 400) {
+          const location = res.headers.get("location");
+          if (!location) throw new TypeError("the import URL redirected without a location");
+          if (hop === 3) throw new TypeError("the import URL redirected too many times");
+          current = parseImportUrl(new URL(location, current).toString());
+          continue;
+        }
+        if (!res.ok) throw new TypeError(`the import URL answered ${res.status}`);
+        const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+        const announced = Number(res.headers.get("content-length") ?? "0");
+        if (Number.isFinite(announced) && announced > MAX_UPLOAD_BYTES) {
+          throw new TypeError(`the import is over ${MAX_UPLOAD_BYTES} bytes (25 MB)`);
+        }
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+          throw new TypeError(`the import is over ${MAX_UPLOAD_BYTES} bytes (25 MB)`);
+        }
+        return { bytes, type };
+      }
+      throw new TypeError("the import URL redirected too many times");
+    };
+    if (url.pathname === "/api/studio/media" && request.method === "POST") {
+      if (!await verifyAdmin()) return json({ ok: false, error: "log in as the site's owner to upload media" }, 401);
+      const contentType = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+      try {
+        let site;
+        let name;
+        let folder;
+        let bytes;
+        if (contentType === "application/json") {
+          let body;
+          try {
+            body = await request.json();
+          } catch {
+            return json({ ok: false, error: "the body is not JSON" }, 400);
+          }
+          site = mediaSite(typeof body["slug"] === "string" ? body["slug"] : null);
+          const media = validateMediaPayload({ name: body["filename"], dataBase64: body["dataBase64"] });
+          name = media.name;
+          bytes = media.bytes;
+          folder = body["folder"] === void 0 ? "" : String(body["folder"]);
+        } else {
+          site = mediaSite(url.searchParams.get("slug"));
+          bytes = new Uint8Array(await request.arrayBuffer());
+          if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+            return json({ ok: false, error: `media too large \u2014 ${bytes.byteLength} bytes, the limit is ${MAX_UPLOAD_BYTES} (25 MB)` }, 413);
+          }
+          const media = validateMediaBytes(url.searchParams.get("filename"), bytes);
+          name = media.name;
+          folder = url.searchParams.get("folder") ?? "";
+        }
+        mediaPathFor(name, folder === "" ? void 0 : folder);
+        const saved = await saveMedia(mediaKV, site, name, folder, bytes);
+        return json({ ok: true, path: saved.path, name, size: saved.size });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    if (url.pathname === "/api/studio/sites" && request.method === "GET") {
+      if (!await verifyAdmin()) return json({ ok: false, error: "log in as the site's owner to read the account's sites" }, 401);
+      try {
+        return json({ ok: true, sites: await listAccountSites(mediaKV) });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    if (url.pathname === "/api/studio/media-import" && request.method === "POST") {
+      if (!await verifyAdmin()) return json({ ok: false, error: "log in as the site's owner to import media" }, 401);
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ ok: false, error: "the body is not JSON" }, 400);
+      }
+      try {
+        const site = mediaSite(typeof body["slug"] === "string" ? body["slug"] : null);
+        const src = parseImportUrl(body["url"]);
+        const { bytes, type } = await fetchImport(src);
+        const served = importNameFor(src, type);
+        const name = typeof body["filename"] === "string" && body["filename"] !== "" ? body["filename"] : served;
+        const media = validateMediaBytes(name, bytes);
+        const folder = body["folder"] === void 0 ? "" : String(body["folder"]);
+        mediaPathFor(media.name, folder === "" ? void 0 : folder);
+        const saved = await saveMedia(mediaKV, site, media.name, folder, media.bytes);
+        return json({ ok: true, path: saved.path, name: media.name, size: saved.size });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    if (url.pathname === "/api/studio/media-list" && request.method === "GET") {
+      if (!await verifyAdmin()) return json({ ok: false, error: "log in as the site's owner to read the media shelf" }, 401);
+      const slug2 = url.searchParams.get("slug") ?? "";
+      try {
+        const site = mediaSite(slug2);
+        const folder = url.searchParams.get("folder") ?? "";
+        const listing = await listMedia(mediaKV, site, folder);
+        return json({ ok: true, slug: slug2, folder, files: listing.files, folders: listing.folders });
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    if (url.pathname === "/api/studio/media" && (request.method === "GET" || request.method === "HEAD")) {
+      try {
+        const path = url.searchParams.get("name") ?? "";
+        const site = mediaSite(url.searchParams.get("slug"));
+        parseMediaName(path);
+        const stored = await readMedia(mediaKV, site, path);
+        if (!stored) return json({ ok: false, error: "not found" }, 404);
+        return mediaResponse(stored, request);
+      } catch (e) {
+        return mediaError(e);
+      }
+    }
+    if (url.pathname.startsWith("/api/redirects/") && request.method === "POST") {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
+      const site = decodeURIComponent(url.pathname.slice("/api/redirects/".length));
+      if (!SLUG_RE2.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ ok: false, error: "the body is not JSON" }, 400);
+      }
+      const from = typeof body.from === "string" ? body.from : null;
+      const to = typeof body.to === "string" ? body.to : null;
+      if (from === null || to === null) return json({ ok: false, error: "redirects: expected from and to" }, 400);
+      const key = "redirects:" + site;
+      const map2 = addRedirect(parseRedirects(await env.STUDIO_SITES.get(key)), from, to);
+      await env.STUDIO_SITES.put(key, JSON.stringify(map2));
+      return json({ ok: true, site, count: Object.keys(map2).length });
+    }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner to save" }, 401);
@@ -3891,38 +6636,150 @@ var worker_default = {
         return json({ ok: false, error: "the body is not JSON" }, 400);
       }
       const slug2 = String(body.slug ?? "");
-      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
       const model = body.model;
       if (!model || typeof model !== "object" || !model.slots) return json({ ok: false, error: "the model carries no slots" }, 400);
       const bytes = JSON.stringify(model);
       if (bytes.length > 2e6) return json({ ok: false, error: "the model is over 2 MB" }, 413);
       await env.STUDIO_SITES.put("site:" + slug2, JSON.stringify({ slug: slug2, model, savedAt: Date.now() }));
-      if (env.CF_GLOBAL_KEY && env.CF_EMAIL) {
-        const siteHost = slug2 + ".nanonetes.com";
-        const cfHeaders = { "X-Auth-Email": env.CF_EMAIL, "X-Auth-Key": env.CF_GLOBAL_KEY, "content-type": "application/json" };
-        const zoneId = "295c60d741d85526055460881b2d77e0";
-        const cfCall = (method, path, body2) => fetch("https://api.cloudflare.com/client/v4" + path, {
-          method,
-          headers: cfHeaders,
-          body: body2 ? JSON.stringify(body2) : null
-        }).then((r) => r.json()).catch(() => null);
-        const dns = await cfCall("POST", `/zones/${zoneId}/dns_records`, {
-          type: "CNAME",
-          name: siteHost,
-          content: "nanonetes.pages.dev",
-          proxied: true,
-          comment: "the studio site: " + slug2
-        });
-        if (dns?.success === true) {
-          const acctId = "87126963bd48f158786778253ca7c398";
-          await cfCall("POST", `/accounts/${acctId}/pages/projects/nanonetes/domains`, { name: siteHost });
+      await attachSiteDomain(env, slug2.split("~")[0] || slug2);
+      return json({ ok: true, slug: slug2 });
+    }
+    if (url.pathname.startsWith("/api/pages/")) {
+      const parts = url.pathname.slice("/api/pages/".length).split("/");
+      const site = decodeURIComponent(parts[0] ?? "");
+      if (!SLUG_RE2.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      const key = "pages:" + site;
+      if (request.method === "GET" && parts.length === 1) {
+        return json({ ok: true, site, pages: parsePageRegistry(await env.STUDIO_SITES.get(key)) });
+      }
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to manage pages" }, 401);
+      if (request.method === "POST" && parts.length === 1) {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: "the body is not JSON" }, 400);
+        }
+        const added = addPage(parsePageRegistry(await env.STUDIO_SITES.get(key)), typeof body?.name === "string" ? body.name : "");
+        if (!added.ok) return json(added, 400);
+        await env.STUDIO_SITES.put(key, serializePageRegistry(site, added.pages));
+        return json({ ok: true, site, pages: added.pages, slug: site + "~" + added.slug });
+      }
+      if (request.method === "DELETE" && parts.length === 2) {
+        const name = validPageName(decodeURIComponent(parts[1] ?? ""));
+        if (!name) return json({ ok: false, error: `"${parts[1] ?? ""}" is not a page name` }, 400);
+        const pages = parsePageRegistry(await env.STUDIO_SITES.get(key));
+        if (!pages.includes(name)) return json({ ok: false, error: `"${name}" is not a page of "${site}"` }, 400);
+        const next = removePage(pages, name);
+        await env.STUDIO_SITES.put(key, serializePageRegistry(site, next));
+        return json({ ok: true, site, pages: next, slug: site + "~" + name });
+      }
+      return json({ ok: false, error: "method not allowed" }, 405);
+    }
+    if (url.pathname.startsWith("/api/site-custom/")) {
+      const site = decodeURIComponent(url.pathname.slice("/api/site-custom/".length));
+      if (!SLUG_RE2.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to manage custom code" }, 401);
+      const key = "custom:" + site;
+      if (request.method === "GET") {
+        return json({ ok: true, site, custom: await readSiteCustom(env, site) });
+      }
+      if (request.method === "POST") {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: "the body is not JSON" }, 400);
+        }
+        let custom;
+        try {
+          custom = siteCustomFromRaw(body?.custom ?? []);
+        } catch (e) {
+          if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+          throw e;
+        }
+        await env.STUDIO_SITES.put(key, JSON.stringify({ site, custom, savedAt: Date.now() }));
+        return json({ ok: true, site, custom });
+      }
+      return json({ ok: false, error: "method not allowed" }, 405);
+    }
+    if (url.pathname.startsWith("/api/publish/") && request.method === "POST") {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to publish" }, 401);
+      const site = decodeURIComponent(url.pathname.slice("/api/publish/".length));
+      if (!SLUG_RE2.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ ok: false, error: "the body is not JSON" }, 400);
+      }
+      const slug2 = typeof body?.slug === "string" ? body.slug : site;
+      const pages = parsePageRegistry(await env.STUDIO_SITES.get("pages:" + site));
+      const targets = [.../* @__PURE__ */ new Set([site, slug2, ...pages.map((p) => site + "~" + p)])];
+      const htmlBySlug = /* @__PURE__ */ new Map();
+      for (const t of targets) {
+        const raw = await env.STUDIO_SITES.get("site:" + t);
+        if (!raw) continue;
+        try {
+          htmlBySlug.set(t, composePage(JSON.parse(raw).model, citizen));
+        } catch {
         }
       }
-      return json({ ok: true, slug: slug2 });
+      const plan = planSitePublish(site, slug2, body?.model, pages, (t) => htmlBySlug.get(t) ?? "");
+      if (!plan.ok || !plan.entries) {
+        return json({ ok: false, site, published: [], skipped: [], lawReport: { ok: false, checks: 0, violationsCount: 0 }, error: plan.error ?? "the publish plan could not be built" }, 400);
+      }
+      const published = [];
+      const skipped = [...plan.skipped ?? []];
+      let siteCustom = await readSiteCustom(env, site);
+      if (body?.siteCustom !== void 0) {
+        let incoming;
+        try {
+          incoming = siteCustomFromRaw(body.siteCustom);
+        } catch (e) {
+          if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+          throw e;
+        }
+        await env.STUDIO_SITES.put("custom:" + site, JSON.stringify({ site, custom: incoming, savedAt: Date.now() }));
+        siteCustom = incoming;
+      }
+      let checks = 0;
+      let violations = 0;
+      for (const entry of plan.entries) {
+        const pageName = pageNameOfSlug(entry.slug);
+        const siteCtx = siteCustom.length ? { pageName, custom: siteCustom } : void 0;
+        const report = runAllLaws(composePage(entry.model, citizen, siteCtx));
+        checks += report.checks;
+        violations += report.violations.length;
+        await env.STUDIO_SITES.put("site:" + entry.slug, JSON.stringify({ slug: entry.slug, model: entry.model, savedAt: Date.now() }));
+        published.push(entry.slug);
+      }
+      await attachSiteDomain(env, site);
+      return json({ ok: published.length > 0, site, published, skipped, lawReport: { ok: violations === 0, checks, violationsCount: violations } });
+    }
+    if (url.pathname.startsWith("/api/working/") && request.method === "GET") {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to open the editor" }, 401);
+      const slug2 = decodeURIComponent(url.pathname.slice("/api/working/".length));
+      if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      const draftRaw = await env.STUDIO_SITES.get("site:draft-" + slug2);
+      if (draftRaw) {
+        try {
+          return json({ ok: true, slug: slug2, source: "draft", model: JSON.parse(draftRaw).model });
+        } catch {
+        }
+      }
+      const pubRaw = await env.STUDIO_SITES.get("site:" + slug2);
+      if (!pubRaw) return json({ ok: false, reason: `"${slug2}" was not built by the studio \u2014 it opens read-only until it is` }, 404);
+      return json({ ok: true, slug: slug2, source: "published", model: JSON.parse(pubRaw).model });
     }
     if (url.pathname.startsWith("/api/site/") && request.method === "GET") {
       const slug2 = decodeURIComponent(url.pathname.slice("/api/site/".length));
-      if (!SLUG_RE.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
+      if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
       const raw = await env.STUDIO_SITES.get("site:" + slug2);
       if (!raw) return json({ ok: false, reason: `"${slug2}" was not built by the studio \u2014 it opens read-only until it is` }, 404);
       return json({ ok: true, slug: slug2, model: JSON.parse(raw).model });
@@ -3951,20 +6808,58 @@ var worker_default = {
     if (!candidate.includes(".") && SITES_MAP[candidate]) {
       slug = candidate;
     }
-    if (!slug && !candidate.includes(".") && SLUG_RE.test(candidate)) {
-      const raw = await env.STUDIO_SITES.get("site:" + candidate);
+    if (!slug && !candidate.includes(".") && SLUG_RE2.test(candidate)) {
+      const site = candidate;
+      const seoFile = url.pathname === "/sitemap.xml" ? "sitemap.xml" : url.pathname === "/pages-sitemap.xml" ? "pages-sitemap.xml" : url.pathname === "/robots.txt" ? "robots.txt" : null;
+      if (seoFile) {
+        const raw2 = await env.STUDIO_SITES.get("site:" + site);
+        if (!raw2) return notFoundPage(env, url, request);
+        return await seoResponse(env, site, `${url.origin}/`, (name) => url.origin + pagePathFor(name), seoFile);
+      }
+      if (url.pathname.startsWith("/assets/studio/")) {
+        let rel;
+        try {
+          rel = decodeURIComponent(url.pathname.slice(1));
+        } catch {
+          return json({ ok: false, error: "the media path is not valid URL encoding" }, 400);
+        }
+        try {
+          const stored = await readMediaPath(mediaKV, site, rel);
+          if (stored) return mediaResponse(stored, request);
+        } catch (e) {
+          if (e instanceof MediaStoreError) return json({ ok: false, error: e.message }, 503);
+          if (e instanceof TypeError) return json({ ok: false, error: e.message }, 400);
+          throw e;
+        }
+      }
+      const pageName = pageNameFromPath(url.pathname);
+      if (pageName === null) {
+        return env.ASSETS.fetch(request);
+      }
+      if (needsCanonicalRedirect(url.pathname)) {
+        return new Response(null, { status: 301, headers: { location: url.origin + pagePathFor(pageName) + url.search } });
+      }
+      const key = pageName === HOME_PAGE ? "site:" + site : "site:" + site + "~" + pageName;
+      const raw = await env.STUDIO_SITES.get(key);
       if (raw) {
         try {
           const stored = JSON.parse(raw);
-          const file = url.pathname === "/sitemap.xml" ? "sitemap.xml" : url.pathname === "/pages-sitemap.xml" ? "pages-sitemap.xml" : url.pathname === "/robots.txt" ? "robots.txt" : null;
-          if (file) return seoResponse(stored, `${url.origin}/`, file);
-          const model = withDefaultCanonical(stored.model, `${url.origin}/`);
-          const html = composePage(model, citizen);
+          const model = withDefaultCanonical(stored.model, url.origin + pagePathFor(pageName));
+          const custom = await readSiteCustom(env, site);
+          const html = composePage(model, citizen, { pageName, custom });
           return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
         } catch (e) {
           return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
         }
       }
+      const target = pageName === HOME_PAGE ? void 0 : redirectTarget(
+        parseRedirects(await env.STUDIO_SITES.get("redirects:" + site)),
+        pageName
+      );
+      if (target !== void 0) {
+        return new Response(null, { status: 301, headers: { location: url.origin + pagePathFor(target) } });
+      }
+      return notFoundPage(env, url, request);
     }
     if (!slug) {
       const notFound2 = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));
@@ -3981,5 +6876,15 @@ var worker_default = {
   }
 };
 export {
-  worker_default as default
+  SUBMISSION_ACTIONS,
+  SUBMISSION_COLUMNS,
+  appendAggregate,
+  appendSubmission,
+  applySubmissionAction,
+  worker_default as default,
+  readAggregate,
+  readSubmissions,
+  splitRows,
+  submissionsCsv,
+  writeSubmissions
 };

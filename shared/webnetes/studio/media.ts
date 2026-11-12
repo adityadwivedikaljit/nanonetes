@@ -29,12 +29,40 @@ export interface IgDeps {
 import { SLUG_RE, siteOf } from "./slug.ts";
 /** a bare file name: ASCII letters, digits, dots and hyphens — no separators */
 const NAME_RE = /^[A-Za-z0-9.-]+$/;
-/** the extensions an upload may carry (verified again via magic bytes below) */
+/** the extensions an upload may carry (verified again via magic bytes below).
+ *  Videos joined the shelf through the Video element's "Change video" door:
+ *  the manual documents uploading your own video as the first of its two
+ *  sources. The Wix upload article names no numeric ceiling, so the transport
+ *  ceiling below is ours, shared by both media kinds. */
 const IMAGE_EXTS = new Set(["jpg", "jpeg", "png", "webp", "gif"]);
-/** the decoded-size ceiling: 8 MB */
-const MAX_BYTES = 8 * 1024 * 1024;
+const VIDEO_EXTS = new Set(["mp4", "webm", "ogv", "ogg"]);
+/**
+ * The decoded-size ceiling every upload door shares. The Wix manual states no
+ * numeric limit for Media Manager uploads — its article names the four sources
+ * and nothing else:
+ *   https://support.wix.com/en/article/studio-editor-adding-creating-and-uploading-images
+ * So this is OUR transport ceiling, not a product rule: 25 MB clears a
+ * 24-megapixel camera JPEG and every normal phone photo, and it is the one
+ * number the browser panel and the server both read.
+ */
+export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 
-/** the four accepted signatures: JPEG FFD8FF, PNG 89504E47, RIFF..WEBP, GIF8 */
+/** the video container signatures: MP4/ISOBMFF `ftyp`, WebM EBML, Ogg */
+function videoMagic(b: Uint8Array): boolean {
+  const tag = (from: number, text: string): boolean => {
+    for (let i = 0; i < text.length; i++) {
+      if (b[from + i] !== text.charCodeAt(i)) return false;
+    }
+    return true;
+  };
+  return (
+    (b.length > 12 && tag(4, "ftyp")) || // MP4: [size]ftyp<brand>
+    (b.length > 8 && tag(0, "OggS")) || // Ogg (Theora/Vorbis)
+    (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) // WebM / Matroska EBML
+  );
+}
+
+/** the four accepted image signatures: JPEG FFD8FF, PNG 89504E47, RIFF..WEBP, GIF8 */
 function imageMagic(b: Uint8Array): boolean {
   const tag = (from: number, text: string): boolean => {
     for (let i = 0; i < text.length; i++) {
@@ -51,20 +79,16 @@ function imageMagic(b: Uint8Array): boolean {
 }
 
 /**
- * validate one upload arriving from the wire. The name must be a bare ASCII
+ * validate one upload's name and decoded bytes. The name must be a bare ASCII
  * file name (letters, digits, dots, hyphens — so path separators, and with
  * them "../" traversal, are refused by grammar), 1–80 chars, carrying an
- * image extension; the payload must decode from base64 to ≤8 MB whose magic
- * bytes really are a JPEG/PNG/WEBP/GIF. Every violation is a TypeError that
- * names the lie — the server maps those to named 400s.
+ * image extension; the bytes must be ≤ MAX_UPLOAD_BYTES and their magic bytes
+ * must really be a JPEG/PNG/WEBP/GIF. Every violation is a TypeError that
+ * names the lie — the server maps those to named 400s. Both upload doors
+ * (base64 from the browser panel, fetched bytes from the URL import) end here.
  */
-export function validateMediaPayload(x: unknown): ValidatedMedia {
-  if (typeof x !== "object" || x === null) {
-    throw new TypeError("media payload must be an object with name and dataBase64");
-  }
-  const { name, dataBase64 } = x as { name?: unknown; dataBase64?: unknown };
+export function validateMediaBytes(name: unknown, bytes: Uint8Array): ValidatedMedia {
   if (typeof name !== "string") throw new TypeError("media name must be a string");
-  if (typeof dataBase64 !== "string") throw new TypeError("media data must be a base64 string");
   if (name.length === 0 || name.length > 80) {
     throw new TypeError(`illegal media name — must be 1–80 characters, got ${name.length}`);
   }
@@ -77,28 +101,139 @@ export function validateMediaPayload(x: unknown): ValidatedMedia {
   const dot = name.lastIndexOf(".");
   const stem = dot === -1 ? "" : name.slice(0, dot);
   const ext = dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
-  if (stem === "" || stem.startsWith(".") || !IMAGE_EXTS.has(ext)) {
+  if (stem === "" || stem.startsWith(".") || !(IMAGE_EXTS.has(ext) || VIDEO_EXTS.has(ext))) {
     throw new TypeError(
-      `illegal media name "${name}" — an image extension (jpg, jpeg, png, webp, gif) is required`,
+      `illegal media name "${name}" — a media extension (jpg, jpeg, png, webp, gif, mp4, webm, ogg) is required`,
     );
   }
+  if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+    throw new TypeError(
+      `media too large — ${bytes.byteLength} bytes decoded, the limit is ${MAX_UPLOAD_BYTES} (25 MB)`,
+    );
+  }
+  if (!imageMagic(bytes) && !videoMagic(bytes)) {
+    throw new TypeError(
+      `media magic bytes do not name an accepted type (JPEG, PNG, WEBP, GIF, MP4, WEBM, OGG) — refusing "${name}"`,
+    );
+  }
+  return { name, bytes };
+}
+
+/** validate one upload arriving from the wire as base64. */
+export function validateMediaPayload(x: unknown): ValidatedMedia {
+  if (typeof x !== "object" || x === null) {
+    throw new TypeError("media payload must be an object with name and dataBase64");
+  }
+  const { name, dataBase64 } = x as { name?: unknown; dataBase64?: unknown };
+  if (typeof dataBase64 !== "string") throw new TypeError("media data must be a base64 string");
   let bytes: Uint8Array;
   try {
     bytes = Uint8Array.from(atob(dataBase64), (c) => c.charCodeAt(0));
   } catch {
     throw new TypeError("media data is not valid base64");
   }
-  if (bytes.byteLength > MAX_BYTES) {
-    throw new TypeError(
-      `media too large — ${bytes.byteLength} bytes decoded, the limit is ${MAX_BYTES} (8 MB)`,
-    );
+  return validateMediaBytes(name, bytes);
+}
+
+/* ---------------- the URL source (Wix: Link icon → paste → Import) -------- */
+
+/** the content types the import door accepts, and the extension each wears */
+const IMPORT_MIME_EXT: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+};
+
+/** the IPv4 ranges that are this machine, the LAN, or reserved space */
+function privateV4(host: string): boolean {
+  const parts = host.split(".");
+  if (parts.length !== 4) return false;
+  const nums: number[] = [];
+  for (const p of parts) {
+    if (!/^\d{1,3}$/.test(p)) return false;
+    const n = Number(p);
+    if (n > 255) return false;
+    nums.push(n);
   }
-  if (!imageMagic(bytes)) {
-    throw new TypeError(
-      `media magic bytes do not name an accepted image type (JPEG, PNG, WEBP, GIF) — refusing "${name}"`,
-    );
+  const a = nums[0];
+  const b = nums[1];
+  if (a === undefined || b === undefined) return true;
+  if (a === 0 || a === 10 || a === 127) return true; // this host / private / loopback
+  if (a === 169 && b === 254) return true; // link-local
+  if (a === 172 && b >= 16 && b <= 31) return true; // private
+  if (a === 192 && b === 168) return true; // private
+  if (a === 100 && b >= 64 && b <= 127) return true; // carrier-grade NAT
+  if (a === 198 && (b === 18 || b === 19)) return true; // benchmarking
+  if (a >= 224) return true; // multicast, reserved, broadcast
+  return false;
+}
+
+/**
+ * Is this hostname this machine, the LAN, or a name that only resolves there?
+ * The import door must never fetch the studio's own network — an author-pasted
+ * link is untrusted input. Literal IPs and the usual internal names are caught
+ * here; a public name that resolves to a private address is the residual
+ * DNS-rebinding risk, stated plainly rather than papered over.
+ */
+export function isPrivateHost(rawHost: string): boolean {
+  const host = rawHost.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
+  if (host === "") return true;
+  if (host === "localhost" || host.endsWith(".localhost")) return true;
+  if (host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".home.arpa")) return true;
+  if (host === "::" || host === "::1") return true;
+  if (host.startsWith("::ffff:")) return privateV4(host.slice("::ffff:".length));
+  if (/^f[cd][0-9a-f]{2}:/.test(host)) return true; // IPv6 unique-local fc00::/7
+  if (/^fe[89ab][0-9a-f]:/.test(host)) return true; // IPv6 link-local fe80::/10
+  return privateV4(host);
+}
+
+/** A pasted import URL, validated: http(s) only, no credentials, never local. */
+export function parseImportUrl(raw: unknown): URL {
+  if (typeof raw !== "string" || raw.trim() === "") {
+    throw new TypeError("the import URL must be a non-empty string");
   }
-  return { name, bytes };
+  let u: URL;
+  try {
+    u = new URL(raw.trim());
+  } catch {
+    throw new TypeError(`the import URL "${raw.trim().slice(0, 120)}" is not a URL`);
+  }
+  if (u.protocol !== "http:" && u.protocol !== "https:") {
+    throw new TypeError(`the import URL must be http:// or https:// — refusing "${u.protocol}"`);
+  }
+  if (u.username !== "" || u.password !== "") {
+    throw new TypeError("the import URL must not carry credentials");
+  }
+  if (isPrivateHost(u.hostname)) {
+    throw new TypeError(`the import URL points at this machine or its network — refusing "${u.hostname}"`);
+  }
+  return u;
+}
+
+/**
+ * The shelf name a fetched image wears: the URL's last path segment, made a
+ * bare name, with the extension the server actually served (the content type
+ * decides — a .png path serving a JPEG is named .jpg).
+ */
+export function importNameFor(src: URL, contentType: string): string {
+  const type = contentType.split(";")[0]!.trim().toLowerCase();
+  const ext = IMPORT_MIME_EXT[type];
+  if (ext === undefined) {
+    throw new TypeError(`the URL is not an image (content-type "${type || "none"}")`);
+  }
+  let base = src.pathname.split("/").pop() ?? "";
+  try {
+    base = decodeURIComponent(base);
+  } catch {
+    /* a bad escape keeps the raw segment — the sanitizer below still applies */
+  }
+  const stem = base
+    .replace(/\.[^.]*$/, "")
+    .replace(/[^A-Za-z0-9.-]+/g, "-")
+    .replace(/^[.-]+|[.-]+$/g, "")
+    .slice(0, 60);
+  return `${stem || "imported"}.${ext}`;
 }
 
 /**
