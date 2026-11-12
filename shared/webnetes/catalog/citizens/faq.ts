@@ -36,7 +36,7 @@ export const faq: CitizenDef = {
     const d = p as unknown as FaqProps;
     const rows = (d.items ?? []).map((i) =>
       `      <details class="faq-item">\n        <summary>${esc(i.q)}</summary>\n        <p>${esc(i.a)}</p>\n      </details>`).join("\n");
-    return spine("faq", `.nn-faq {
+    return spine("faq", `.faq-box {
   margin: 22px 0 0;
   max-width: 66ch;
   & .faq-item { border-bottom: 1px solid var(--line, rgba(0,0,0,.12)); }
@@ -46,7 +46,7 @@ export const faq: CitizenDef = {
   & details[open] summary::after { content: "\\2212"; }
   & .faq-item p { margin: 0 0 18px; }
 }`)
-      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="faq nn-faq">\n${rows}\n    </div>\n${foot("faq")}`;
+      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="faq-box">\n${rows}\n    </div>\n${foot("faq")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "faq" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);

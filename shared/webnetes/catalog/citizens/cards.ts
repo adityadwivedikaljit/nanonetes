@@ -35,7 +35,7 @@ export const cards: CitizenDef = {
     const d = p as unknown as CardProps;
     const rows = (d.items ?? []).map((c) =>
       `      <article class="card">\n        <span class="card-kicker">${esc(c.kicker)}</span>\n        <h3>${esc(c.title)}</h3>\n        <p>${esc(c.line)}</p>\n      </article>`).join("\n");
-    return spine("cards", `.nn-cards {
+    return spine("cards", `.card-grid {
   margin: 22px 0 0;
   display: grid;
   gap: 20px;
@@ -45,7 +45,7 @@ export const cards: CitizenDef = {
   & h3 { margin: 8px 0 6px; font-family: var(--display, Georgia, serif); font-size: 1.2rem; font-weight: 400; }
   & p { margin: 0; }
 }`)
-      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="card-grid nn-cards">\n${rows}\n    </div>\n${foot("cards")}`;
+      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="card-grid">\n${rows}\n    </div>\n${foot("cards")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "cards" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);

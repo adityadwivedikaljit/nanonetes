@@ -35,7 +35,7 @@ export const pricing: CitizenDef = {
     const d = p as unknown as PricingProps;
     const rows = (d.items ?? []).map((t) =>
       `      <article class="tier">\n        <h3>${esc(t.name)}</h3>\n        <p class="tier-price">${esc(t.price)}<span class="tier-period">${esc(t.period)}</span></p>\n        <ul class="tier-feats">${(t.features ?? []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>\n      </article>`).join("\n");
-    return spine("pricing", `.nn-pricing {
+    return spine("pricing", `.tier-grid {
   margin: 22px 0 0;
   display: grid;
   gap: 18px;
@@ -47,7 +47,7 @@ export const pricing: CitizenDef = {
   & .tier-feats { margin: 0; padding: 0; list-style: none; }
   & .tier-feats li { padding: 7px 0; border-top: 1px solid var(--line, rgba(0,0,0,.1)); }
 }`)
-      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="tier-grid nn-pricing">\n${rows}\n    </div>\n${foot("pricing")}`;
+      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="tier-grid">\n${rows}\n    </div>\n${foot("pricing")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "pricing" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);

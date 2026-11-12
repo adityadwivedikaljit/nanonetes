@@ -28,7 +28,7 @@ export const cta: CitizenDef = {
   render: (p, v) => {
     if (v !== undefined && v !== "banner") throw new WebnetesError(`citizen "cta": unknown variant "${v}" (known: "banner")`);
     const d = p as unknown as CtaProps;
-    return spine("cta", `.nn-cta {
+    return spine("cta", `.cta-box {
   margin: 22px 0 0;
   border-top: 1px solid var(--line, rgba(0,0,0,.12));
   border-bottom: 1px solid var(--line, rgba(0,0,0,.12));
@@ -39,7 +39,7 @@ export const cta: CitizenDef = {
   align-items: flex-start;
   & .cta-note { margin: 0; max-width: 52ch; }
 }`)
-      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="cta nn-cta">\n      <p class="cta-note">${esc(d.note)}</p>\n      <a class="btn primary" href="${esc(d.href || "#contact")}">${esc(d.cta)}</a>\n    </div>\n${foot("cta")}`;
+      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="cta-box">\n      <p class="cta-note">${esc(d.note)}</p>\n      <a class="btn primary" href="${esc(d.href || "#contact")}">${esc(d.cta)}</a>\n    </div>\n${foot("cta")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "cta" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);

@@ -35,7 +35,7 @@ export const testimonials: CitizenDef = {
     const d = p as unknown as TestimonialProps;
     const rows = (d.items ?? []).map((i) =>
       `      <figure class="testi">\n        <blockquote>${esc(i.quote)}</blockquote>\n        <figcaption><span class="testi-name">${esc(i.name)}</span><span class="testi-role">${esc(i.role)}</span></figcaption>\n      </figure>`).join("\n");
-    return spine("testimonials", `.nn-testimonials {
+    return spine("testimonials", `.testi-grid {
   margin: 22px 0 0;
   display: grid;
   gap: 22px;
@@ -48,7 +48,7 @@ export const testimonials: CitizenDef = {
   & .testi-name { color: var(--ink, inherit); }
   & .testi-role { color: var(--soft, rgba(0,0,0,.55)); }
 }`)
-      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="testi-grid nn-testimonials">\n${rows}\n    </div>\n${foot("testimonials")}`;
+      + `\n  <h2 class="band-title">${esc(d.heading)}</h2>\n    <div class="testi-grid">\n${rows}\n    </div>\n${foot("testimonials")}`;
   },
   extract: (html) => {
     if (!html.includes('<h2 class="band-title">')) throw new WebnetesError(`citizen "testimonials" extract: the <h2 class="band-title"> anchor is missing — this markup is not this citizen's render`);

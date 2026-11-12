@@ -93,11 +93,12 @@ Deno.test("laws handler: reports named violations with severity", () => {
 });
 
 // ---------- templates: the ready-made path ----------
-Deno.test("templates: nine ready-made premium models, one per world", () => {
+Deno.test("templates: one ready-made premium model per world", () => {
   const t = templatesHandler();
-  assertEquals(t.length, 9);
+  const worlds = Object.keys(WORLDS);
+  assertEquals(t.length, worlds.length, "one ready-made per world");
   const themes = new Set(t.map((x) => x.model.theme));
-  assertEquals(themes.size, 9);
+  assertEquals(themes.size, worlds.length, "every world is covered");
   for (const x of t) {
     assert(x.name.length >= 3);
     assert(x.model.slots.main && x.model.slots.main!.length >= 3, `${x.name} template too thin`);

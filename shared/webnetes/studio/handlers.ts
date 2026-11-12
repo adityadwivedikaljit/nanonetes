@@ -156,6 +156,37 @@ const DOMAIN_COPY: Record<string, Record<string, CitizenProps>> = {
     feed: { heading: "From the walk", quotes: [{ text: "He runs to the door for them every morning.", likes: 57, when: "Apr 2026" }] },
     contact: { heading: "Check availability", note: "Tell me your pet and your dates — I'll reply soon.", cta: "Ask a question" },
   },
+  therapy: {
+    hero: { kicker: "CLINICAL PSYCHOLOGY", headline: "A steadier way forward.", lede: "One-to-one therapy for anxiety, burnout, and the seasons that feel heavier than they should.", credentials: "RCI-REGISTERED", actions: [{ cls: "btn primary", href: "#contact", label: "Book a first session" }] },
+    proof: { heading: "The practice", stats: [{ value: "12", label: "years in practice" }, { value: "1,400+", label: "sessions held" }] },
+    cards: { heading: "What I help with", items: [
+      { kicker: "01", title: "Anxiety & panic", line: "Tools you can use the same week, not someday." },
+      { kicker: "02", title: "Burnout & stress", line: "Rebuilding a week that does not run you down." },
+      { kicker: "03", title: "Relationships", line: "Understanding the pattern before changing it." },
+    ] },
+    story: { heading: "How therapy runs", chapters: [{ heading: "The first session", lines: ["We talk \u2014 you set the pace, and nothing is decided for you.", "By the end you have one thing to try before we meet again."] }] },
+    testimonials: { heading: "In their words", items: [
+      { quote: "I came in exhausted and left with a plan I could actually keep.", name: "A. S.", role: "twelve weeks in" },
+      { quote: "The first session made more sense than a year of reading on my own.", name: "R. I.", role: "parent" },
+    ] },
+    pricing: { heading: "Ways to work together", items: [
+      { name: "Single session", price: "\u20B92,500", period: "50 minutes", features: ["One focused hour", "A written summary", "A next step you can start"] },
+      { name: "Six sessions", price: "\u20B913,500", period: "six weeks", features: ["Weekly, same time", "Between-session notes", "A plan reviewed at the end"] },
+    ] },
+    faq: { heading: "Before you book", items: [
+      { q: "Is everything confidential?", a: "Yes. What you say stays in the room, within the limits we agree on day one." },
+      { q: "How many sessions will I need?", a: "We review that together at session six \u2014 no fixed number is promised on day one." },
+      { q: "Do you see clients online?", a: "Yes, secure video sessions are available alongside in-person." },
+    ] },
+    cta: { heading: "The first step is a conversation.", note: "No commitment, no cost \u2014 a few minutes to see if this is the right fit.", cta: "Start with a call" },
+    contact: { heading: "Book a session", note: "Write two lines about what brings you here \u2014 I reply within a day.", cta: "Send" },
+  },
+};
+
+// a domain may carry more bands than the default six — the psychologist
+// starter is the full practice: services, proof, testimonials, fees, FAQ, CTA.
+const DOMAIN_SECTIONS: Record<string, string[]> = {
+  therapy: ["hero", "proof", "cards", "story", "testimonials", "pricing", "faq", "cta", "contact"],
 };
 
 /** nine canonical models — the ready-made path of the fork */
@@ -178,7 +209,7 @@ export function templatesHandler(): Array<{ name: string; domain: string; model:
         layout: "single",
         slots: {
           header: sections(["navbar"]),
-          main: sections(["hero", "proof", "story", "ledger", "feed", "contact"]),
+          main: sections(DOMAIN_SECTIONS[domain] ?? ["hero", "proof", "story", "ledger", "feed", "contact"]),
           footer: sections(["footer"]),
         },
       },
