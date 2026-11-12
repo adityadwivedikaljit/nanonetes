@@ -47,18 +47,96 @@ type FormRecord = {
   message: string;
   site: string;
   formId: string;
-  status: "inbox" | "spam";
+  /** the three tabs Wix documents for a submissions table: Inbox, Spam, Trash.
+   *  (wix-forms-viewing-and-managing-a-submissions-table) */
+  status: "inbox" | "spam" | "trash";
   emailed: boolean;
+  /** when set, the expiry of whichever retention is in force — 30 days in
+   *  Spam, 180 days in Trash; a lapsed record is permanently deleted. */
   expiresAt?: string;
 };
 
 // Wix's retention law (wix-forms-viewing-and-managing-a-submissions-table):
-// spam lives 30 days, then is permanently deleted. Trash (180 days) is a
-// dashboard action, not a submission-door state.
+// spam stays 30 days, trash stays 180 days, then each is permanently deleted.
 const SPAM_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+const TRASH_RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
 
 const formTableKey = (site: string, formId: string) => `form:${site}:${formId}:submissions`;
 const FORM_AGGREGATE_KEY = "submissions:all";
+
+/** RFC-4180 CSV cell: quote when the value carries a comma, quote, or newline;
+ *  a doubled quote escapes a quote. Dates export in UTC (Wix's CSV law). */
+const csvCell = (v: unknown): string => {
+  const s = String(v ?? "");
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+/** The export columns the article names, in its order: submission time, first
+ *  and last name, email, message. Exported so the export law is tested as a
+ *  unit, not through a forged owner token. */
+export const SUBMISSION_COLUMNS: ReadonlyArray<{ key: keyof FormRecord; label: string }> = [
+  { key: "at", label: "Submission time (UTC)" },
+  { key: "firstName", label: "First name" },
+  { key: "lastName", label: "Last name" },
+  { key: "email", label: "Email" },
+  { key: "message", label: "Message" },
+];
+
+/** The mutations Wix puts on a submission, as the manual names them. */
+export const SUBMISSION_ACTIONS = [
+  "report_spam", "spam",
+  "not_spam", "report_as_not_spam", "restore", "not_trash",
+  "trash", "move_to_trash",
+  "delete", "permanently_delete",
+  "edit",
+] as const;
+
+/** Apply one row action in place. Returns the record, or null when the id is
+ *  not in the table; `delete` removes it from `rows`. Unknown actions fall
+ *  through unchanged (the route rejects them by name before calling here). */
+export const applySubmissionAction = (
+  rows: FormRecord[],
+  id: string,
+  action: string,
+  edits?: Record<string, unknown>,
+): FormRecord | null => {
+  const idx = rows.findIndex((s) => s.id === id);
+  if (idx < 0) return null;
+  const rec = rows[idx]!;
+  if (action === "delete" || action === "permanently_delete") {
+    rows.splice(idx, 1);
+    return rec;
+  }
+  if (action === "edit") {
+    const e = edits && typeof edits === "object" && !Array.isArray(edits) ? edits : {};
+    const strv = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+    if (e.firstName !== undefined) rec.firstName = strv(e.firstName, 120);
+    if (e.lastName !== undefined) rec.lastName = strv(e.lastName, 120);
+    if (e.email !== undefined) rec.email = strv(e.email, 200).toLowerCase();
+    if (e.message !== undefined) rec.message = strv(e.message, 4000);
+    return rec;
+  }
+  if (action === "report_spam" || action === "spam") {
+    rec.status = "spam";
+    rec.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
+  } else if (action === "not_spam" || action === "report_as_not_spam" || action === "restore" || action === "not_trash") {
+    rec.status = "inbox";
+    delete rec.expiresAt;
+  } else if (action === "trash" || action === "move_to_trash") {
+    rec.status = "trash";
+    rec.expiresAt = new Date(Date.now() + TRASH_RETENTION_MS).toISOString();
+  }
+  return rec;
+};
+
+/** The CSV bytes for a set of records. `fields` selects a subset of columns —
+ *  the manual's "Select the data you want to export"; empty means all five. */
+export const submissionsCsv = (rows: FormRecord[], fields: string[] = []): string => {
+  const columns = fields.length ? SUBMISSION_COLUMNS.filter((c) => fields.includes(c.key)) : SUBMISSION_COLUMNS;
+  const lines = [columns.map((c) => csvCell(c.label)).join(",")];
+  for (const s of rows) lines.push(columns.map((c) => csvCell(s[c.key])).join(","));
+  return lines.join("\r\n") + "\r\n";
+};
 
 /** the published site's SEO files — the Wix sitemap shape (index at
  *  /sitemap.xml, /pages-sitemap.xml, <loc>/<lastmod>/<image:loc>) and
@@ -215,9 +293,71 @@ export default {
     const FORM_ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
     const SITE_KEY_RE = /^(?:nanonetes|www|[a-z0-9]+(?:-[a-z0-9]+)*(?:~[a-z0-9]+(?:-[a-z0-9]+)*)?)$/;
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const formsRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions$/);
+    const formsRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions(\.csv)?$/);
+    const formsRowRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions\/([^/]+)$/);
+    const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+
+    // the shared table read/write — one KV row per (site, form). A record past
+    // its retention date (spam 30 days, trash 180 days) is gone: the tabs
+    // empty themselves, exactly as Wix documents.
+    const readSubmissions = async (site: string, formId: string): Promise<FormRecord[]> => {
+      const raw = await env.STUDIO_SITES.get(formTableKey(site, formId));
+      const table = raw ? JSON.parse(raw) as { submissions?: FormRecord[] } : { submissions: [] };
+      const now = Date.now();
+      return (Array.isArray(table.submissions) ? table.submissions : [])
+        .filter((s) => !s.expiresAt || Date.parse(s.expiresAt) > now);
+    };
+    const writeSubmissions = async (site: string, formId: string, rows: FormRecord[]): Promise<void> => {
+      await env.STUDIO_SITES.put(
+        formTableKey(site, formId),
+        JSON.stringify({ site, formId, submissions: rows.slice(0, 1000), savedAt: Date.now() }),
+      );
+    };
+
+    // ── one row: the Inbox/Spam/Trash actions Wix puts on a submission ─────
+    // PATCH "report as spam" / "report as not spam" / "move to trash" /
+    // "restore" / "permanently delete" / "edit under Submission details".
+    if (formsRowRoute && (request.method === "PATCH" || request.method === "DELETE")) {
+      const formId = decodeURIComponent(formsRowRoute[1] ?? "");
+      const subId = decodeURIComponent(formsRowRoute[2] ?? "");
+      if (!FORM_ID_RE.test(formId)) return json({ ok: false, error: `illegal form id "${formId}"` }, 400);
+      if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to manage submissions" }, 401);
+
+      let body: Record<string, unknown> = {};
+      if (request.method === "PATCH") {
+        try {
+          body = await request.json() as Record<string, unknown>;
+        } catch {
+          return json({ ok: false, error: "the body is not JSON" }, 400);
+        }
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
+          return json({ ok: false, error: "the body is not an object" }, 400);
+        }
+      }
+      const site = str(body.site ?? url.searchParams.get("site") ?? "", 80).toLowerCase();
+      if (!site) return json({ ok: false, error: "the site is required" }, 400);
+      if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+
+      const action = request.method === "DELETE" ? "delete" : str(body.action, 40).toLowerCase().replace(/[\s-]/g, "_");
+      if (!(SUBMISSION_ACTIONS as readonly string[]).includes(action)) {
+        return json({ ok: false, error: `unknown action "${action}"` }, 400);
+      }
+
+      const rows = await readSubmissions(site, formId);
+      const edits = (body.edits && typeof body.edits === "object" && !Array.isArray(body.edits))
+        ? body.edits as Record<string, unknown> : undefined;
+      const rec = applySubmissionAction(rows, subId, action, edits);
+      if (!rec) return json({ ok: false, error: "that submission is not in the table" }, 404);
+      await writeSubmissions(site, formId, rows);
+      if (action === "delete" || action === "permanently_delete") {
+        return json({ ok: true, site, formId, id: subId, deleted: true });
+      }
+      return json({ ok: true, site, formId, submission: rec });
+    }
+
     if (formsRoute) {
       const formId = decodeURIComponent(formsRoute[1] ?? "");
+      const isCsv = formsRoute[2] === ".csv";
       if (!FORM_ID_RE.test(formId)) return json({ ok: false, error: `illegal form id "${formId}"` }, 400);
 
       if (request.method === "GET") {
@@ -225,14 +365,29 @@ export default {
         if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to read submissions" }, 401);
         const site = (url.searchParams.get("site") || "nanonetes").toLowerCase();
         if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
-        const rawTable = await env.STUDIO_SITES.get(formTableKey(site, formId));
-        const table = rawTable ? JSON.parse(rawTable) as { submissions?: Array<FormRecord> } : { submissions: [] };
-        // Wix's spam tab empties after 30 days — enforce it on read.
-        const now = Date.now();
-        const live = (Array.isArray(table.submissions) ? table.submissions : [])
-          .filter((s) => !s.expiresAt || Date.parse(s.expiresAt) > now);
+        const all = await readSubmissions(site, formId);
+
+        // CSV export (Wix: check the rows, Export, choose the data; UTC dates).
+        // `status` scopes the tab, `ids` scopes to the checked rows, `fields`
+        // chooses the columns — the manual's "Select the data you want to export".
+        if (isCsv) {
+          const status = (url.searchParams.get("status") || "").toLowerCase();
+          const ids = (url.searchParams.get("ids") || "").split(",").map((s) => s.trim()).filter(Boolean);
+          const requested = (url.searchParams.get("fields") || "").split(",").map((s) => s.trim()).filter(Boolean);
+          let rows = all;
+          if (status && status !== "all") rows = rows.filter((s) => s.status === status);
+          if (ids.length) rows = rows.filter((s) => ids.includes(s.id));
+          return new Response(submissionsCsv(rows, requested), {
+            status: 200,
+            headers: {
+              "content-type": "text/csv; charset=utf-8",
+              "content-disposition": `attachment; filename="${formId}-submissions.csv"`,
+            },
+          });
+        }
+
         const status = url.searchParams.get("status");
-        const rows = status ? live.filter((s) => s.status === status) : live;
+        const rows = status && status !== "all" ? all.filter((s) => s.status === status) : all;
         return json({ ok: true, site, formId, submissions: rows });
       }
 
@@ -250,7 +405,6 @@ export default {
         return json({ ok: false, error: "the body is not an object" }, 400);
       }
 
-      const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
       const site = str(body.site, 80).toLowerCase() || "nanonetes";
       if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
       const firstName = str(body.firstName, 120);
@@ -301,16 +455,9 @@ export default {
       if (spam) record.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
       record.emailed = spam ? false : await notifyOwner(env, record);
 
-      // 1. the form's own submissions table
-      const tableKey = formTableKey(site, formId);
-      const rawTable = await env.STUDIO_SITES.get(tableKey);
-      const table = rawTable ? JSON.parse(rawTable) as { submissions?: FormRecord[] } : { submissions: [] };
-      const rows = Array.isArray(table.submissions) ? table.submissions : [];
-      rows.unshift(record);
-      await env.STUDIO_SITES.put(
-        tableKey,
-        JSON.stringify({ site, formId, submissions: rows.slice(0, 1000), savedAt: Date.now() }),
-      );
+      // 1. the form's own submissions table (expired rows are pruned on write)
+      const existing = await readSubmissions(site, formId);
+      await writeSubmissions(site, formId, [record, ...existing]);
 
       // 2. the aggregate index: every submission, from every form
       const rawAgg = await env.STUDIO_SITES.get(FORM_AGGREGATE_KEY);

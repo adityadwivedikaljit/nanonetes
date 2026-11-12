@@ -115,8 +115,9 @@
   S.$("#tab-layers-btn").addEventListener("click", () => setTab("layers"));
   S.$("#tab-media-btn").addEventListener("click", () => setTab("media"));
   S.$("#tab-comments-btn").addEventListener("click", () => setTab("comments"));
+  S.$("#tab-submissions-btn").addEventListener("click", () => setTab("submissions"));
   function setTab(t) {
-    for (const k of ["add", "layers", "media", "comments"]) {
+    for (const k of ["add", "layers", "media", "comments", "submissions"]) {
       const btn = S.$("#tab-" + k + "-btn");
       if (btn) btn.setAttribute("aria-pressed", String(t === k));
       S.$("#tab-" + k)?.classList.toggle("hidden", t !== k);
@@ -125,6 +126,7 @@
     if (t === "media") S.renderMediaLibrary?.();
     if (t === "add") S.renderLibrary();
     if (t === "comments") S.renderComments?.(); // the assets shelf reads fresh, like every other tab
+    if (t === "submissions") S.renderSubmissions?.(); // the form's table reads fresh on open
   }
   S.$("#btn-save").addEventListener("click", S.saveSlug);
   // G4: the page switcher in the top bar — Wix Studio's `Home ⌄` grammar.

@@ -15,7 +15,12 @@
  *   deno test --allow-read=. scripts/edge-forms.test.ts
  */
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
-import worker from "../workers/edge/worker.ts";
+import worker, {
+  applySubmissionAction,
+  submissionsCsv,
+  SUBMISSION_ACTIONS,
+  SUBMISSION_COLUMNS,
+} from "../workers/edge/worker.ts";
 
 type WorkerEnv = Parameters<typeof worker.fetch>[1];
 
@@ -199,4 +204,103 @@ Deno.test("forms: the owner reads the table behind the admin gate — the visito
   assertEquals(got.status, 401);
   const body = await got.json() as Json;
   assertMatch(body.error ?? "", /owner/);
+});
+
+// ---------- the owner's table: the Inbox/Spam/Trash actions + CSV export ----
+// The mutation and export laws are pure functions (exported above), so they
+// are tested as units — the admin JWT gate cannot be forged in a test, and a
+// forged token would test the gate, not the law. The gate itself is proven by
+// the 401s below.
+
+const rec = (over: Partial<Record<string, unknown>> = {}) => ({
+  id: "11111111-1111-1111-1111-111111111111",
+  at: "2026-11-12T10:00:00.000Z",
+  firstName: "Ada",
+  lastName: "Lovelace",
+  email: "ada@example.com",
+  message: "I would like to book a session.",
+  site: "atelier-demo",
+  formId: "contact",
+  status: "inbox",
+  emailed: true,
+  ...over,
+});
+
+Deno.test("submissions: the export columns are the article's, in its order, dated UTC", () => {
+  assertEquals(SUBMISSION_COLUMNS.map((c) => c.label), [
+    "Submission time (UTC)", "First name", "Last name", "Email", "Message",
+  ]);
+});
+
+Deno.test("submissions: the CSV export quotes commas/quotes and honours the field subset", () => {
+  const row = { ...rec({ message: 'Hi, "there"' }) } as never;
+  const all = submissionsCsv([row]);
+  assert(all.startsWith("Submission time (UTC),First name,Last name,Email,Message\r\n"));
+  assertMatch(all, /Hi, ""there""/); // comma + quotes escaped RFC-4180
+  const subset = submissionsCsv([row], ["firstName", "email"]);
+  assertEquals(subset.split("\r\n")[0], "First name,Email");
+  assertEquals(subset.split("\r\n")[1], "Ada,ada@example.com");
+});
+
+Deno.test("submissions: Report as spam parks the row in Spam for 30 days", () => {
+  const rows = [rec()] as never[];
+  const out = applySubmissionAction(rows, "11111111-1111-1111-1111-111111111111", "report_spam") as { status: string; expiresAt?: string; at: string };
+  assertEquals(out?.status, "spam");
+  const days = (Date.parse(out.expiresAt!) - Date.now()) / 86_400_000;
+  assert(days > 29.9 && days < 30.1, `spam retention must be 30 days, got ${days}`);
+});
+
+Deno.test("submissions: Move to trash parks the row in Trash for 180 days", () => {
+  const rows = [rec()] as never[];
+  const out = applySubmissionAction(rows, "11111111-1111-1111-1111-111111111111", "move_to_trash") as { status: string; expiresAt?: string };
+  assertEquals(out?.status, "trash");
+  const days = (Date.parse(out.expiresAt!) - Date.now()) / 86_400_000;
+  assert(days > 179.9 && days < 180.1, `trash retention must be 180 days, got ${days}`);
+});
+
+Deno.test("submissions: Report as not spam returns the row to Inbox and clears its expiry", () => {
+  const rows = [rec({ status: "spam", expiresAt: new Date(Date.now() + 1e9).toISOString() })] as never[];
+  const out = applySubmissionAction(rows, "11111111-1111-1111-1111-111111111111", "not_spam") as { status: string; expiresAt?: string };
+  assertEquals(out?.status, "inbox");
+  assertEquals(out?.expiresAt, undefined);
+});
+
+Deno.test("submissions: Permanently delete drops the row entirely", () => {
+  const rows = [rec()] as never[];
+  const out = applySubmissionAction(rows, "11111111-1111-1111-1111-111111111111", "delete");
+  assert(out, "the record is returned for the response");
+  assertEquals(rows.length, 0, "the row is gone from the table");
+});
+
+Deno.test("submissions: Edit under Submission details rewrites only the given fields", () => {
+  const rows = [rec()] as never[];
+  const out = applySubmissionAction(rows, "11111111-1111-1111-1111-111111111111", "edit", { firstName: "Grace", email: "GRACE@example.com" }) as { firstName: string; email: string; lastName: string };
+  assertEquals(out?.firstName, "Grace");
+  assertEquals(out?.email, "grace@example.com"); // normalised lowercase
+  assertEquals(out?.lastName, "Lovelace"); // untouched
+});
+
+Deno.test("submissions: an unknown action or id is refused, never silently applied", () => {
+  const rows = [rec()] as never[];
+  assert(!SUBMISSION_ACTIONS.includes("burn" as never), "burn is not a documented action");
+  assertEquals(applySubmissionAction(rows, "no-such-id", "report_spam"), null);
+});
+
+Deno.test("submissions: the row action + CSV routes are owner-gated (401 without a token)", async () => {
+  const kv = new MemoryKV();
+  await worker.fetch(post(valid), makeEnv(kv));
+  const patch = await worker.fetch(
+    new Request("https://nanonetes.com/api/forms/contact/submissions/abc", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ site: "atelier-demo", action: "report_spam" }),
+    }),
+    makeEnv(kv),
+  );
+  assertEquals(patch.status, 401);
+  const csv = await worker.fetch(
+    new Request("https://nanonetes.com/api/forms/contact/submissions.csv?site=atelier-demo"),
+    makeEnv(kv),
+  );
+  assertEquals(csv.status, 401);
 });
