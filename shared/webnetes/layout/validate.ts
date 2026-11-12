@@ -483,6 +483,15 @@ function parseSlots(x: unknown): PageModel["slots"] {
       return section as { kind: string; variant?: string; props: Record<string, unknown>; id?: string; label?: string; hidden?: true; locked?: true };
     });
   }
+  // Wix's popup limit, enforced at the page boundary: at most ONE popup per
+  // page. The citizen itself is a leaf (it cannot contain sections, saved
+  // sections, section grids, slideshow repeaters, wireframes or menus), so the
+  // rest of Wix's limit list holds by construction; this is the one the model
+  // could otherwise violate silently.
+  const popups = Object.values(out).flat().filter((s) => s !== undefined && s.kind === "popup").length;
+  if (popups > 1) {
+    throw new TypeError(`slots: a page carries at most one popup — found ${popups}`);
+  }
   return out;
 }
 

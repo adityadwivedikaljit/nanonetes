@@ -701,3 +701,211 @@ Deno.test("catalog[psychologist bands]: every new band renders its anchor and ro
     assertEquals(c.render(back, v), html, `${kind}: re-render is byte-exact (the byte law)`);
   }
 });
+
+// ---------- The missing elements: Video, Map, Table, Tabs, Popup ----------
+// Wix Studio's Add Elements shelf items the studio lacked, each a real
+// catalog citizen: typed props, a container region, the Wix Inspector
+// controls, and a byte-exact render → extract → render contract. The
+// behavior assertions below quote the Wix manual lines the model encodes
+// (Autoplay, VideoBox behaviors, Manage Locations, table settings, tab
+// states, popup close rules).
+
+const WIX_ELEMENTS = ["video", "map", "table", "tabs", "popup"] as const;
+const WIX_CATEGORY: Record<(typeof WIX_ELEMENTS)[number], string> = {
+  video: "Media",
+  map: "Contact & Forms",
+  table: "Layout Tools",
+  tabs: "Layout Tools",
+  popup: "Layout Tools",
+};
+
+Deno.test("catalog[missing elements]: each files under its Wix Add Elements category", () => {
+  for (const kind of WIX_ELEMENTS) {
+    const c = citizen(kind)!;
+    assertEquals(c.category, WIX_CATEGORY[kind], `${kind}: category must travel on the citizen`);
+    assert(c.propSpecs.length > 0, `${kind}: the Inspector needs a schema`);
+  }
+});
+
+for (const kind of WIX_ELEMENTS) {
+  Deno.test(`catalog[${kind}]: every variant renders its region and round-trips byte-exact`, () => {
+    const c = citizen(kind)!;
+    for (const v of c.variants) {
+      const html = c.render(c.defaults(), v);
+      assertMatch(html, new RegExp(`data-component="${kind}"`), `${kind}:${v}: the marker rides`);
+      assertMatch(html, /container-type\s*:\s*inline-size/, `${kind}:${v}: the container law`);
+      assert(html.includes("data-nn-settings="), `${kind}:${v}: the settings envelope rides`);
+      const back = c.extract(html);
+      assertEquals(c.render(back, v), html, `${kind}:${v}: the byte law`);
+    }
+  });
+}
+
+Deno.test("catalog[video]: Single Video autoplay renders muted, loop/title/controls are real", () => {
+  const c = citizen("video")!;
+  const html = c.render({ ...c.defaults(), src: "assets/studio/film.mp4", autoplay: "on", loop: "on", showTitle: "on", controlsShow: "hover" }, "single");
+  assertMatch(html, /<video[^>]*autoplay muted/, "autoplay-with-sound is browser-blocked — muted is the honest autoplay");
+  assertMatch(html, /<video[^>]*loop/, "Plays in a loop is the loop attribute");
+  assertMatch(html, /<p class="vd-title">A film from the house<\/p>/, "Show video title carries the title line");
+  assertMatch(html, /class="vd-play"/, "controls show on hover");
+  const never = c.render({ ...c.defaults(), src: "assets/studio/film.mp4", controlsShow: "never" }, "single");
+  assert(!never.includes('class="vd-play"'), "controls never means no control button");
+});
+
+Deno.test("catalog[video]: VideoBox start/end/slow-motion/focal/pattern/mask reach the bytes", () => {
+  const c = citizen("video")!;
+  const props = {
+    ...c.defaults(),
+    src: "assets/studio/box.webm",
+    start: "hover",
+    loopBehavior: "replay",
+    playback: "slow-motion",
+    focal: "50% 30%",
+    patternOverlay: "on",
+    mask: "shape",
+  };
+  const html = c.render(props, "videobox");
+  assertMatch(html, /class="vd-pattern"/, "Apply pattern overlay rides the cover");
+  assertMatch(html, /vd-mask-shape/, "the video mask class rides the frame");
+  assertMatch(html, /object-position:50% 30%/, "the focal point crops the video");
+  assertMatch(html, /mouseenter/, "start on hover is wired");
+  assertMatch(html, /currentTime=0/, "replay on end is wired");
+  assertMatch(html, /playbackRate=0\.5/, "slow motion is wired");
+  assertEquals(c.render(c.extract(html), "videobox"), html);
+});
+
+Deno.test("catalog[video]: Single-video settings are dormant in VideoBox bytes (and vice versa)", () => {
+  const c = citizen("video")!;
+  const singlePlain = c.render(c.defaults(), "single");
+  const singleNoisy = c.render({ ...c.defaults(), start: "hover", mask: "shape", patternOverlay: "on", playback: "slow-motion", loopBehavior: "stop" }, "single");
+  assertEquals(singleNoisy, singlePlain, "the VideoBox behaviors write nothing in Single bytes");
+  const boxPlain = c.render(c.defaults(), "videobox");
+  const boxNoisy = c.render({ ...c.defaults(), autoplay: "on", loop: "on", showTitle: "off", controlsShow: "never", playButtonSize: 80 }, "videobox");
+  assertEquals(boxNoisy, boxPlain, "the Single-player settings write nothing in VideoBox bytes");
+});
+
+Deno.test("catalog[map]: Manage Locations Multiple renders every pin; Directions is an anchor", () => {
+  const c = citizen("map")!;
+  const html = c.render({
+    ...c.defaults(),
+    manage: "multiple",
+    moreLocations: "The branch | 4 Other Road | Use the back door | https://example.com/branch | Visit",
+    showDirections: "on",
+  }, "map");
+  assertMatch(html, /class="mp-locs"/, "the location list rides");
+  assertMatch(html, /mp-loc-title">The branch/, "each extra location carries its title");
+  assertMatch(html, /class="mp-dir"\s+href="https:\/\/www\.google\.com\/maps\/dir\//, "Directions opens Google Maps");
+  assertMatch(html, /target="_blank"/, "the directions link leaves the site");
+  assertEquals(c.render(c.extract(html), "map"), html);
+});
+
+Deno.test("catalog[map]: the Link field refuses anchors (Wix forbids them here), the setting survives", () => {
+  const c = citizen("map")!;
+  const refused = c.render({ ...c.defaults(), link: "#main", linkText: "Go" }, "map");
+  assert(!refused.includes('class="mp-link"'), "an anchor destination is refused at render");
+  const allowed = c.render({ ...c.defaults(), link: "https://example.com/listing", linkText: "Go" }, "map");
+  assertMatch(allowed, /class="mp-link"/, "a real destination renders the labelled link");
+  assertEquals(c.render(c.extract(refused), "map"), refused, "the refused setting still rides the envelope");
+});
+
+Deno.test("catalog[table]: Clicking-selects, date format, width, direction, alignment and heights are real", () => {
+  const c = citizen("table")!;
+  const html = c.render({
+    ...c.defaults(),
+    columns: "Date | Session",
+    rows: "2026-11-12 | First visit",
+    selectMode: "rows",
+    dateFormat: "D MMM YYYY",
+    columnWidth: "custom",
+    columnWidthValue: "40%",
+    direction: "rtl",
+    align: "right",
+    showHeader: "on",
+    rowHeight: 48,
+    headerHeight: 60,
+  }, "table");
+  assertMatch(html, /12 Nov 2026/, "the date format rewrites the ISO date");
+  assertMatch(html, /dir="rtl"/, "Direction LTR/RTL reaches the table");
+  assertMatch(html, /--tb-col:40%/, "Custom column width rides");
+  assertMatch(html, /text-align: right/, "Alignment reaches the cells");
+  assertMatch(html, /--tb-row:48px;--tb-head:60px/, "Row and header heights ride");
+  assertMatch(html, /class="tb-table tb-select-rows"/, "Clicking selects Rows rides");
+  assertEquals(c.render(c.extract(html), "table"), html);
+});
+
+Deno.test("catalog[table]: cell links honour 'Links open in'", () => {
+  const c = citizen("table")!;
+  const current = c.render({ ...c.defaults(), rows: "[Notes](https://example.com/n)", linkTarget: "current" }, "table");
+  assertMatch(current, /<a href="https:\/\/example\.com\/n" rel="noopener">Notes<\/a>/, "current window keeps a plain anchor");
+  assert(!current.includes("<a target="), "no target when the setting is current");
+  const fresh = c.render({ ...c.defaults(), rows: "[Notes](https://example.com/n)", linkTarget: "new" }, "table");
+  assertMatch(fresh, /<a target="_blank" href="https:\/\/example\.com\/n"/, "new window carries target");
+});
+
+Deno.test("catalog[tabs]: tabs are CSS-only radios, the default tab is checked, panels pair by order", () => {
+  const c = citizen("tabs")!;
+  const html = c.render({
+    ...c.defaults(),
+    labels: "One\nTwo",
+    bodies: "Alpha\n---\nBeta",
+    defaultTab: 1,
+    transition: "float",
+    floatDirection: "above",
+    duration: 500,
+  }, "tabs");
+  assertMatch(html, /role="tablist"/, "the tab list is labelled for the AT");
+  const radios = [...html.matchAll(/<input type="radio"[^>]*>/g)].map((m) => m[0]);
+  assertEquals(radios.length, 2, "one radio per tab — unlimited tab count");
+  assert(!/checked/.test(radios[0]!), "the first tab is not the default");
+  assert(/checked/.test(radios[1]!), "Set as default checks the chosen tab");
+  assertMatch(html, /animation: tbs-above var\(--tbs-dur\)/, "Float + direction reaches the panel animation");
+  assertMatch(html, /--tbs-dur:500ms/, "Transition duration rides");
+  assertMatch(html, /<section class="tbs-panel" role="tabpanel"><p>Alpha<\/p><\/section>/, "panels pair with labels in order");
+  assertMatch(html, /tbs-tab:nth-of-type\(2\) input:checked/, ":has() shows the selected panel with no script");
+  assertEquals(c.render(c.extract(html), "tabs"), html);
+});
+
+Deno.test("catalog[popup]: a manual popup renders a trigger and a closed dialog", () => {
+  const c = citizen("popup")!;
+  const html = c.render(c.defaults(), "modal");
+  assertMatch(html, /class="pp-open"/, "the manual trigger rides");
+  assertMatch(html, /<dialog class="pp-dialog"/, "the native dialog rides");
+  assert(!/<dialog[^>]*\bopen\b/.test(html), "the dialog is closed until asked");
+  assertEquals(c.render(c.extract(html), "modal"), html);
+});
+
+Deno.test("catalog[popup]: both close toggles off => click-outside closes; one on => it does not", () => {
+  const c = citizen("popup")!;
+  const bothOff = c.render({ ...c.defaults(), closeX: "off", closeButton: "off" }, "modal");
+  assert(!bothOff.includes('class="pp-x"'), "the X icon is off");
+  assert(!bothOff.includes('class="pp-close"'), "the Close button is off");
+  assertMatch(bothOff, /e\.target===d&&true/, "click-outside closes when both affordances are off");
+  const oneOn = c.render({ ...c.defaults(), closeX: "on", closeButton: "off", overlayClose: "off" }, "modal");
+  assertMatch(oneOn, /e\.target===d&&false/, "one affordance on means outside does not close");
+  const overlay = c.render({ ...c.defaults(), closeX: "off", closeButton: "off", overlayClose: "on" }, "modal");
+  assertMatch(overlay, /e\.target===d&&true/, "Set Overlay makes the overlay a close target");
+  assertEquals(c.render(c.extract(overlay), "modal"), overlay);
+});
+
+Deno.test("catalog[popup]: auto display carries the delay and schedule, and drops the manual trigger", () => {
+  const c = citizen("popup")!;
+  const auto = c.render({
+    ...c.defaults(),
+    autoDisplay: "yes",
+    delay: 7,
+    schedule: "on",
+    scheduleStart: "2026-11-12T09:00",
+    scheduleEnd: "2026-11-19T18:00",
+  }, "modal");
+  assert(!auto.includes('class="pp-open"'), "an automatic popup needs no trigger");
+  assertMatch(auto, /setTimeout\(open,7\*1000\)/, "the Delay slider is seconds before opening");
+  assertMatch(auto, /Date\.parse\("2026-11-12T09:00"\)/, "the schedule start rides");
+  assertMatch(auto, /Date\.parse\("2026-11-19T18:00"\)/, "the schedule end rides");
+  assertEquals(c.extract(auto).delay, 7);
+  assertEquals(c.extract(auto).schedule, "on");
+  assertEquals(c.render(c.extract(auto), "modal"), auto);
+  const plain = c.render({ ...c.defaults(), autoDisplay: "yes" }, "modal");
+  const noisy = c.render({ ...c.defaults(), autoDisplay: "yes", openLabel: "Changed" }, "modal");
+  assertEquals(noisy, plain, "a manual-only setting writes nothing in auto bytes");
+});
+

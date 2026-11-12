@@ -564,3 +564,48 @@ Deno.test("fx §§88: the studio writer runCompose carries sec.style.fx", () => 
   assertMatch(writer, /sec\.style\?\.fx/, "runCompose names the fx field");
   assertMatch(writer, /out\.style = \{ \.\.\.sec\.style, fx: sec\.style\.fx \}/, "the fx field rides the rebuild");
 });
+
+// ---------- The Wix popup limit (and the missing-elements page law) ----------
+
+Deno.test("Wix popup limit: a page carries at most one popup (validate.ts refuses two)", () => {
+  const two = {
+    title: "Two popups",
+    theme: "beauty",
+    layout: "single",
+    slots: { main: [{ kind: "popup", props: {} }, { kind: "popup", props: {} }] },
+  };
+  let error = "";
+  try { pageModelFromRaw(two); } catch (e) { error = (e as Error).message; }
+  assertMatch(error, /at most one popup/, `two popups must be refused by name — got: ${error}`);
+  const one = pageModelFromRaw({
+    title: "One popup",
+    theme: "beauty",
+    layout: "single",
+    slots: { main: [{ kind: "popup", props: {} }] },
+  });
+  assertEquals(one.slots.main?.length, 1, "one popup is admitted");
+});
+
+Deno.test("page byte law: the five missing elements compose and round-trip byte-exact", () => {
+  const model: PageModel = {
+    title: "The missing elements",
+    theme: "atelier",
+    layout: "single",
+    slots: {
+      main: [
+        { kind: "hero", variant: "centered", props: { kicker: "K", headline: "H", lede: "L", credentials: "C", actions: [{ cls: "btn", href: "#main", label: "B" }] } },
+        { kind: "video", variant: "single", props: { src: "assets/studio/film.mp4", autoplay: "on" } },
+        { kind: "map", variant: "map", props: { manage: "multiple", moreLocations: "Branch | 4 Road | Back door |  | " } },
+        { kind: "table", variant: "table", props: { columns: "A | B", rows: "1 | 2", dateFormat: "DD/MM/YYYY" } },
+        { kind: "tabs", variant: "tabs", props: { labels: "One\nTwo", bodies: "Alpha\n---\nBeta" } },
+        { kind: "popup", variant: "modal", props: { autoDisplay: "no" } },
+      ],
+    },
+  };
+  const html = composePage(model, L);
+  for (const kind of ["video", "map", "table", "tabs", "popup"]) {
+    assertMatch(html, new RegExp(`data-component="${kind}"`), `${kind}: the section composes`);
+  }
+  assertEquals(composePage(extractPage(html, L), L), html, "the composed page round-trips byte-exact");
+});
+
