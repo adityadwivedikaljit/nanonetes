@@ -18,9 +18,95 @@ import { citizen } from "../../shared/webnetes/catalog/registry.ts";
 
 type Env = {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
-  STUDIO_SITES: { get: (k: string) => Promise<string | null>; put: (k: string, v: string) => Promise<void> };
+  STUDIO_SITES: {
+    get: (k: string) => Promise<string | null>;
+    put: (k: string, v: string, opts?: { expirationTtl?: number }) => Promise<void>;
+  };
   CF_GLOBAL_KEY?: string;
   CF_EMAIL?: string;
+  /** the mail path — optional by design: a submission is stored even when no
+   *  mailer is bound (the record is the truth; the email is a notification). */
+  FORM_EMAIL?: { send: (msg: Record<string, unknown>) => Promise<{ messageId?: string }> };
+  FORM_NOTIFY_URL?: string;
+  FORM_NOTIFY_TOKEN?: string;
+  FORM_OWNER?: string;
+  FORM_FROM?: string;
+};
+
+/** One stored submission. The four business columns Wix documents — submission
+ *  time, first and last name, email, message — plus the envelope that makes the
+ *  record auditable (id, form, site, status, retention). */
+type FormRecord = {
+  id: string;
+  at: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  message: string;
+  site: string;
+  formId: string;
+  status: "inbox" | "spam";
+  emailed: boolean;
+  expiresAt?: string;
+};
+
+// Wix's retention law (wix-forms-viewing-and-managing-a-submissions-table):
+// spam lives 30 days, then is permanently deleted. Trash (180 days) is a
+// dashboard action, not a submission-door state.
+const SPAM_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+const formTableKey = (site: string, formId: string) => `form:${site}:${formId}:submissions`;
+const FORM_AGGREGATE_KEY = "submissions:all";
+
+/**
+ * Default notification, matching the Wix default: on submission an email is
+ * automatically sent to the site owner, and the visitor's address is the
+ * dynamic reply-to. Wix sends from notifications@wix-forms.com; the analogue
+ * here is notifications@nanonetes.com (wix-forms is not our domain). With no
+ * mailer bound the function returns false — the submission is already stored,
+ * so a missing mailer never loses a record.
+ */
+const notifyOwner = async (env: Env, r: FormRecord): Promise<boolean> => {
+  const owner = env.FORM_OWNER || "dwikaljit@gmail.com";
+  const from = env.FORM_FROM || "notifications@nanonetes.com";
+  const name = [r.firstName, r.lastName].filter(Boolean).join(" ") || "(no name)";
+  const text = [
+    `A visitor submitted the ${r.formId} form on ${r.site}.`,
+    "",
+    `Name: ${r.firstName} ${r.lastName}`.trim(),
+    `Email: ${r.email}`,
+    `Message: ${r.message}`,
+    "",
+    `Received: ${r.at} (UTC)`,
+  ].join("\n");
+  const mail = {
+    from,
+    to: owner,
+    subject: `New ${r.formId} form submission from ${name}`,
+    text,
+    replyTo: r.email,
+  };
+  try {
+    if (env.FORM_EMAIL?.send) {
+      await env.FORM_EMAIL.send(mail);
+      return true;
+    }
+    if (env.FORM_NOTIFY_URL) {
+      const headers: Record<string, string> = { "content-type": "application/json" };
+      if (env.FORM_NOTIFY_TOKEN) headers.authorization = "Bearer " + env.FORM_NOTIFY_TOKEN;
+      const res = await fetch(env.FORM_NOTIFY_URL, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(mail),
+      });
+      return res.ok;
+    }
+  } catch {
+    // A mail failure must never lose a submission — the record is already the
+    // truth; emailed:false tells the owner's panel to retry.
+    return false;
+  }
+  return false;
 };
 
 export default {
@@ -103,6 +189,127 @@ export default {
         return null;
       }
     };
+    // ── FORMS: the submission that actually lands ──────────────────────────
+    // Wix's law, kept: a visitor submits → the entry is stored automatically in
+    // the form's own submissions table; the dashboard's Forms & Submissions
+    // page aggregates every submission from every form; the owner is emailed
+    // from notifications@… with the visitor's address as the dynamic reply-to.
+    // Row columns: submission time (UTC), first and last name, email, message.
+    const FORM_ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+    const SITE_KEY_RE = /^(?:nanonetes|www|[a-z0-9]+(?:-[a-z0-9]+)*(?:~[a-z0-9]+(?:-[a-z0-9]+)*)?)$/;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const formsRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions$/);
+    if (formsRoute) {
+      const formId = decodeURIComponent(formsRoute[1] ?? "");
+      if (!FORM_ID_RE.test(formId)) return json({ ok: false, error: `illegal form id "${formId}"` }, 400);
+
+      if (request.method === "GET") {
+        // The owner reads the table — never the visitor, never an open read.
+        if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to read submissions" }, 401);
+        const site = (url.searchParams.get("site") || "nanonetes").toLowerCase();
+        if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+        const rawTable = await env.STUDIO_SITES.get(formTableKey(site, formId));
+        const table = rawTable ? JSON.parse(rawTable) as { submissions?: Array<FormRecord> } : { submissions: [] };
+        // Wix's spam tab empties after 30 days — enforce it on read.
+        const now = Date.now();
+        const live = (Array.isArray(table.submissions) ? table.submissions : [])
+          .filter((s) => !s.expiresAt || Date.parse(s.expiresAt) > now);
+        const status = url.searchParams.get("status");
+        const rows = status ? live.filter((s) => s.status === status) : live;
+        return json({ ok: true, site, formId, submissions: rows });
+      }
+
+      if (request.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
+
+      const declared = Number(request.headers.get("content-length") || 0);
+      if (declared > 16_384) return json({ ok: false, error: "the submission is too large" }, 413);
+      let body: Record<string, unknown>;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ ok: false, error: "the body is not JSON" }, 400);
+      }
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return json({ ok: false, error: "the body is not an object" }, 400);
+      }
+
+      const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+      const site = str(body.site, 80).toLowerCase() || "nanonetes";
+      if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      const firstName = str(body.firstName, 120);
+      const lastName = str(body.lastName, 120);
+      const email = str(body.email, 200).toLowerCase();
+      const message = str(body.message, 4000);
+      const honeypot = str(body.website, 200);
+      const elapsedMs = Number(body.elapsedMs);
+      const linkCount = (message.match(/https?:\/\//gi) ?? []).length;
+
+      // The spam guard, at the door. A silently-accepted trap field is
+      // deliberate: the bot learns nothing, and Wix's Spam tab is where the
+      // owner later sees it (30-day retention).
+      const spam = honeypot.length > 0
+        || (Number.isFinite(elapsedMs) && elapsedMs >= 0 && elapsedMs < 1000)
+        || linkCount > 3;
+
+      if (!spam) {
+        if (!firstName) return json({ ok: false, error: "Please add your first name." }, 400);
+        if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please add an email address we can reply to." }, 400);
+        if (message.length < 2) return json({ ok: false, error: "Please write a message." }, 400);
+
+        // Rate gate: five submissions per 10 minutes per client + form. The
+        // counter lives in KV so the limit survives isolate recycling.
+        const ip = (request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "local")
+          .split(",")[0]!.trim().slice(0, 64);
+        const rateKey = `rate:${formId}:${site}:${ip}`;
+        const rawRate = await env.STUDIO_SITES.get(rateKey);
+        const rate = rawRate ? JSON.parse(rawRate) as { count?: number } : { count: 0 };
+        if ((rate.count ?? 0) >= 5) {
+          return json({ ok: false, error: "Too many messages from this connection — please try again in a few minutes." }, 429);
+        }
+        await env.STUDIO_SITES.put(rateKey, JSON.stringify({ count: (rate.count ?? 0) + 1, at: Date.now() }), { expirationTtl: 600 });
+      }
+
+      const record: FormRecord = {
+        id: crypto.randomUUID(),
+        at: new Date().toISOString(), // UTC — Wix exports every date/time in UTC
+        firstName,
+        lastName,
+        email,
+        message,
+        site,
+        formId,
+        status: spam ? "spam" : "inbox",
+        emailed: false,
+      };
+      if (spam) record.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
+      record.emailed = spam ? false : await notifyOwner(env, record);
+
+      // 1. the form's own submissions table
+      const tableKey = formTableKey(site, formId);
+      const rawTable = await env.STUDIO_SITES.get(tableKey);
+      const table = rawTable ? JSON.parse(rawTable) as { submissions?: FormRecord[] } : { submissions: [] };
+      const rows = Array.isArray(table.submissions) ? table.submissions : [];
+      rows.unshift(record);
+      await env.STUDIO_SITES.put(
+        tableKey,
+        JSON.stringify({ site, formId, submissions: rows.slice(0, 1000), savedAt: Date.now() }),
+      );
+
+      // 2. the aggregate index: every submission, from every form
+      const rawAgg = await env.STUDIO_SITES.get(FORM_AGGREGATE_KEY);
+      const agg = rawAgg ? JSON.parse(rawAgg) as { submissions?: unknown[] } : { submissions: [] };
+      const aggRows = Array.isArray(agg.submissions) ? agg.submissions : [];
+      aggRows.unshift({ id: record.id, at: record.at, site, formId, status: record.status });
+      await env.STUDIO_SITES.put(
+        FORM_AGGREGATE_KEY,
+        JSON.stringify({ submissions: aggRows.slice(0, 2000), savedAt: Date.now() }),
+      );
+
+      // The visitor sees success — whether the record landed in Inbox or Spam
+      // is an owner-side distinction, exactly as Wix presents it.
+      return json({ ok: true, id: record.id, receivedAt: record.at, emailed: record.emailed });
+    }
+
     // THE PUBLISHED SITE: a saved model, composed server-side, served to the
     // world. This is the other half of the edge save — a site the world can
     // finally see at its own URL.
