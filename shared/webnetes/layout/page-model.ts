@@ -63,7 +63,7 @@ export interface BpOverride {
 
 // ---- ISSUE-44 (Wix "Animations and Effects"): the interaction vocabulary ----
 // The Wix manual's five animation types are Entrance, Hover/Click, Scroll,
-// Loop and WebGL media effects; this engine implements the three that are
+// Loop and WebGL media effects; this engine implements the four that are
 // pure CSS/DOM for a section (https://support.wix.com/en/article/
 // studio-editor-about-animations). The manual does not enumerate entrance
 // preset names and states no numeric duration/delay/easing defaults — the
@@ -75,6 +75,27 @@ export type FxHoverPreset = "expand" | "shrink" | "skew" | "rotate" | "move" | "
 export type FxTrigger = "start" | "reset" | "toggle";
 export type FxScrollPreset = "rise" | "fade" | "zoom" | "slide";
 export type FxScrollType = "in" | "out";
+/** Loop Animation (Wix: Inspector → "Animations and Effects" tab → "+ Add"
+ *  under "Loop" → pick an animation; "Adjust Animation" then exposes
+ *  Direction, Intensity, Duration, Repeat Delay (seconds between the infinite
+ *  repeats) and Easing —
+ *  https://support.wix.com/en/article/studio-editor-adding-a-loop-animation).
+ *  The manual names no presets and states no numeric limits, so the preset
+ *  names are the engine's own (same policy as the entrance set); `intensity`
+ *  is a percent (100 = the engine's base amplitude), `duration` and
+ *  `repeatDelay` are seconds, `direction` is degrees. */
+export type FxLoopPreset = "pulse" | "float" | "sway" | "spin" | "bounce" | "shake" | "fade";
+export interface FxLoop {
+  preset: FxLoopPreset;
+  direction?: number;
+  /** percent: motion amplitude (100 = base, 0 = still) */
+  intensity?: number;
+  /** seconds: the length of one animation pass */
+  duration?: number;
+  /** seconds: the pause between infinite repeats (Wix "Repeat Delay") */
+  repeatDelay?: number;
+  easing?: FxEasing;
+}
 /** Entrance (Wix: "+ Add under Entrance" → adjust Direction/Duration/Delay/Easing).
  *  `direction` is degrees; `duration`/`delay` are seconds (the manual's unit). */
 export interface FxEntrance {
@@ -126,6 +147,8 @@ export interface FxStyle {
   hover?: FxInteraction;
   click?: FxInteraction;
   reveal?: true | FxReveal;
+  /** Wix Loop Animation — a continuous, infinitely repeating motion */
+  loop?: FxLoop;
 }
 
 export interface SectionInstance {
@@ -467,6 +490,37 @@ const FX_ENTRANCE_CSS: Record<FxEntrancePreset, string> = {
   shrink: "@keyframes nn-ent-shrink{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}",
 };
 
+/** the loop keyframes — ONE cycle of (Duration + Repeat Delay). CSS has no
+ *  repeat-delay for an infinite animation, so the cycle is stretched: the
+ *  motion runs over `active`% of the cycle and the remaining `100-active`%
+ *  holds the start frame (the Wix "Repeat Delay", in seconds). Magnitudes ride
+ *  the root's --nn-loop-* vars so Intensity is one declaration, not a rewrite
+ *  of the keyframes. */
+function fxLoopKeyframes(name: string, preset: FxLoopPreset, active: number): string {
+  const mid = Math.round((active / 2) * 100) / 100;
+  switch (preset) {
+    case "pulse":
+      return `@keyframes ${name}{0%,100%{transform:scale(1)}${mid}%{transform:scale(var(--nn-loop-scale,1.06))}}`;
+    case "float":
+    case "bounce": {
+      const move = "transform:translate(calc(cos(var(--nn-loop-dir,270deg)) * var(--nn-loop-dist,16px)),calc(sin(var(--nn-loop-dir,270deg)) * var(--nn-loop-dist,16px)))";
+      return `@keyframes ${name}{0%,100%{transform:none}${mid}%{${move}}}`;
+    }
+    case "sway":
+      return `@keyframes ${name}{0%,100%{transform:rotate(calc(var(--nn-loop-angle,4deg) * -1))}${mid}%{transform:rotate(var(--nn-loop-angle,4deg))}}`;
+    case "spin":
+      return `@keyframes ${name}{0%{transform:rotate(0)}${active}%{transform:rotate(var(--nn-loop-turn,360deg))}100%{transform:rotate(var(--nn-loop-turn,360deg))}}`;
+    case "shake": {
+      const p = (f: number) => Math.round(active * f * 100) / 100;
+      const left = "transform:translateX(calc(var(--nn-loop-dist,16px) * -1))";
+      const right = "transform:translateX(var(--nn-loop-dist,16px))";
+      return `@keyframes ${name}{0%,${active}%,100%{transform:none}${p(.2)}%{${left}}${p(.4)}%{${right}}${p(.6)}%{${left}}${p(.8)}%{${right}}}`;
+    }
+    case "fade":
+      return `@keyframes ${name}{0%,100%{opacity:1}${mid}%{opacity:var(--nn-loop-fade,.4)}}`;
+  }
+}
+
 function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup, collections: ContentCollection[] | undefined, slotId: SlotId, overrideBps: Array<{ id: string; max: number }>): string {
   // marker v2: nn-section:kind:variant:id="kind-N"[ label="…"] — the id is a
   // deterministic function of the instance's place (kind + 1-based occurrence
@@ -559,8 +613,11 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // vocabulary: Entrance (Direction/Duration/Delay/Easing), Hover / Click
       // (Start/Reset/Toggle, Animated element, Expand..Color, Delay/Duration/
       // Easing/Scale/Angle/Distance/Direction), Scroll (In/Out, Direction/
-      // Scale/Distance/Animation area). The manual states no numeric defaults,
-      // so the fallbacks below are the engine's documented ones.
+      // Scale/Distance/Animation area), and Loop (+ Add under Loop; Adjust
+      // Animation exposes Direction / Intensity / Duration / Repeat Delay /
+      // Easing — https://support.wix.com/en/article/studio-editor-adding-a-loop-animation).
+      // The manual states no numeric defaults, so the fallbacks below are the
+      // engine's documented ones.
       const fx = s.style?.fx;
       const fxScope = `${slotId}-${s.kind}-${n}`;
       const fxVars: string[] = [];
@@ -568,14 +625,48 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       const fxAttrs: string[] = [];
       if (fx) {
         fxAttrs.push(`data-nn-fx-scope="${fxScope}"`);
+        // Loop Animation: infinite repeats. CSS has no "repeat delay" for an
+        // infinite animation, so one keyframe cycle is Duration + Repeat Delay
+        // and the motion holds for the remainder (fxLoopKeyframes builds the
+        // percentages from the two documented numbers).
+        let loopKeyframes = "";
+        let loopName = "";
+        let loopTotal = 0;
+        if (fx.loop) {
+          const dur = fx.loop.duration ?? 2;
+          const rep = fx.loop.repeatDelay ?? 0;
+          const ease = fx.loop.easing ?? "linear";
+          const amp = (fx.loop.intensity ?? 100) / 100;
+          const dir = fx.loop.direction ?? (fx.loop.preset === "float" || fx.loop.preset === "bounce" ? 270 : 0);
+          const dist = Math.round(16 * amp * 100) / 100;
+          const angle = Math.round(4 * amp * 100) / 100;
+          const scale = Math.round((1 + 0.06 * amp) * 1000) / 1000;
+          const fade = Math.round((1 - 0.6 * amp) * 100) / 100;
+          loopTotal = Math.round((dur + rep) * 1000) / 1000;
+          const active = Math.round((dur / (dur + rep)) * 10000) / 100;
+          loopName = `nn-loop-${fxScope}-${fx.loop.preset}`;
+          fxVars.push(`--nn-loop-t:${loopTotal}s`, `--nn-loop-ease:${ease}`, `--nn-loop-dir:${dir}deg`, `--nn-loop-dist:${dist}px`, `--nn-loop-angle:${angle}deg`, `--nn-loop-scale:${scale}`, `--nn-loop-fade:${fade}`);
+          fxAttrs.push(`data-nn-loop="${fx.loop.preset}"`);
+          loopKeyframes = fxLoopKeyframes(loopName, fx.loop.preset, active);
+        }
         const ent = fxEntranceOf(fx);
+        let animParts = "";
         if (ent) {
           const dur = ent.duration ?? 0.7;
           const delay = ent.delay ?? 0;
           const ease = ent.easing ?? "ease-out";
           const dir = ent.direction ?? (ent.preset === "flip" ? 90 : ent.preset === "spin" ? 180 : 0);
           fxVars.push(`--nn-ent-d:${dur}s`, `--nn-ent-delay:${delay}s`, `--nn-ent-ease:${ease}`, `--nn-ent-dir:${dir}deg`);
-          fxCss.push(`@media (prefers-reduced-motion: no-preference){${FX_ENTRANCE_CSS[ent.preset]}[data-nn-fx-scope="${fxScope}"]{animation:nn-ent-${ent.preset} var(--nn-ent-d,.7s) var(--nn-ent-ease,ease-out) var(--nn-ent-delay,0s) both}}`);
+          animParts = `nn-ent-${ent.preset} var(--nn-ent-d,.7s) var(--nn-ent-ease,ease-out) var(--nn-ent-delay,0s) both`;
+          // a loop waits for the entrance to finish, then repeats forever: the
+          // manual does not state the combination, and starting both at t=0
+          // would let the infinite animation erase the one-shot entrance.
+          if (loopName) animParts += `,${loopName} var(--nn-loop-t,${loopTotal}s) var(--nn-loop-ease,linear) ${Math.round((dur + delay) * 1000) / 1000}s infinite`;
+        } else if (loopName) {
+          animParts = `${loopName} var(--nn-loop-t,${loopTotal}s) var(--nn-loop-ease,linear) 0s infinite`;
+        }
+        if (animParts) {
+          fxCss.push(`@media (prefers-reduced-motion: no-preference){${ent ? FX_ENTRANCE_CSS[ent.preset] : ""}${loopKeyframes}[data-nn-fx-scope="${fxScope}"]{animation:${animParts}}}`);
         }
         for (const [key, inter] of [["hover", fx.hover], ["click", fx.click]] as const) {
           if (!inter) continue;

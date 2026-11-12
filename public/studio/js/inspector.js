@@ -750,6 +750,26 @@
       body.append(fxSelect("EASING", rev.easing ?? "ease-out", EASE, (v) => setRev({ easing: v })));
     }
 
+    // LOOP (Wix: Inspector → Animations and Effects → "+ Add" under Loop;
+    // Adjust Animation exposes Direction/Intensity/Duration/Repeat Delay/
+    // Easing — https://support.wix.com/en/article/studio-editor-adding-a-loop-animation).
+    // The manual names no presets, so the engine's seven are the menu; the
+    // manual's Repeat Delay is the pause between infinite repeats.
+    const loop = fx.loop;
+    body.append(fxSelect("LOOP", loop?.preset ?? "", [["NONE", ""], ["PULSE", "pulse"], ["FLOAT", "float"], ["SWAY", "sway"], ["SPIN", "spin"], ["BOUNCE", "bounce"], ["SHAKE", "shake"], ["FADE", "fade"]], (v) => {
+      if (!v) { delete fxTouch().loop; fxDone("loop none"); return; }
+      fxTouch().loop = { ...(loop ?? {}), preset: v };
+      fxDone("loop " + v);
+    }));
+    if (loop) {
+      const setLoop = (patch) => { fxTouch().loop = { ...loop, ...patch }; fxDone("loop adjust"); };
+      body.append(fxNum("DIRECTION", loop.direction, -360, 360, 1, "°", (v) => setLoop({ direction: v })));
+      body.append(fxNum("INTENSITY", loop.intensity, 0, 200, 1, "%", (v) => setLoop({ intensity: v })));
+      body.append(fxNum("DURATION", loop.duration, 0.1, 20, 0.1, "s", (v) => setLoop({ duration: v })));
+      body.append(fxNum("REPEAT DELAY", loop.repeatDelay, 0, 20, 0.1, "s", (v) => setLoop({ repeatDelay: v })));
+      body.append(fxSelect("EASING", loop.easing ?? "linear", EASE, (v) => setLoop({ easing: v })));
+    }
+
     grp.append(body);
     box.append(grp);
   }

@@ -664,6 +664,9 @@ const fxModel: PageModel = {
           hover: { preset: "rotate", trigger: "start", angle: 6, duration: 0.4, easing: "ease-out" },
           click: { preset: "expand", trigger: "toggle", target: ".lede", scale: 110, duration: 0.5 },
           reveal: { type: "out", preset: "zoom", scale: 92, distance: 18, area: [10, 60], duration: 0.8 },
+          // Wix Loop: Duration 3s + Repeat Delay 1.5s over one 4.5s cycle;
+          // intensity is the engine's percent (100 = base amplitude).
+          loop: { preset: "pulse", intensity: 140, duration: 3, repeatDelay: 1.5, easing: "ease-in-out" },
         },
       },
       props: heroProps,
@@ -703,6 +706,32 @@ Deno.test("fx: scroll emits In/Out, the animation area, and the no-JS-safe hidde
   assertMatch(html, /rootMargin:"-"\+\(100-b\)\+"% 0px -"\+a\+"% 0px"/, "the observer maps 0%=bottom / 100%=top to rootMargin");
 });
 
+Deno.test("fx: loop emits an infinite, reduced-motion-safe animation with the manual's five Adjust knobs", () => {
+  const html = composePage(fxModel, L);
+  assertMatch(html, /data-nn-loop="pulse"/, "the loop preset rides the root");
+  // Duration 3s + Repeat Delay 1.5s: one 4.5s cycle, motion over the first
+  // 66.67% and a hold for the rest — the only CSS shape for "repeat delay".
+  assertMatch(html, /@keyframes nn-loop-main-hero-1-pulse\{0%,100%\{transform:scale\(1\)\}33\.34%\{transform:scale\(var\(--nn-loop-scale,1\.06\)\)\}\}/, "one cycle is duration + repeat delay");
+  assertMatch(html, /--nn-loop-scale:1\.084/, "Intensity rides the root as the amplitude");
+  assertMatch(html, /--nn-loop-t:4\.5s/, "Duration + Repeat Delay make the cycle length");
+  assertMatch(html, /--nn-loop-ease:ease-in-out/, "Easing rides the root");
+  assertMatch(html, /animation:nn-ent-slide .*both,nn-loop-main-hero-1-pulse var\(--nn-loop-t,4\.5s\) var\(--nn-loop-ease,linear\) 1\.4s infinite/, "the loop waits for the entrance, then repeats forever");
+  assertMatch(html, /@media \(prefers-reduced-motion: no-preference\)\{.*nn-loop-main-hero-1-pulse/, "the loop is disabled under reduced motion");
+});
+
+Deno.test("fx: a loop without an entrance starts at 0s and drives Direction/Intensity on the root", () => {
+  const loopOnly: PageModel = {
+    title: "Loop only", theme: "beauty", layout: "single",
+    slots: { header: [], main: [{ kind: "hero", variant: "atelier", style: { fx: { loop: { preset: "float", direction: 90, intensity: 50 } } }, props: heroProps }], footer: [] },
+  };
+  const html = composePage(loopOnly, L);
+  assertMatch(html, /animation:nn-loop-main-hero-1-float var\(--nn-loop-t,2s\) var\(--nn-loop-ease,linear\) 0s infinite/, "no entrance means no dead delay");
+  assertMatch(html, /--nn-loop-dir:90deg/, "Direction rides the root (degrees)");
+  assertMatch(html, /--nn-loop-dist:8px/, "Intensity 50 halves the 16px base amplitude");
+  assertMatch(html, /transform:translate\(calc\(cos\(var\(--nn-loop-dir,270deg\)\)/, "the float preset is a real translate keyframe");
+  assertEquals(composePage(extractPage(html, L), L), html, "the loop survives the marker byte-exact");
+});
+
 Deno.test("fx: the Wix interaction vocabulary round-trips byte-exact through the marker", () => {
   const html = composePage(fxModel, L);
   const back = extractPage(html, L);
@@ -712,6 +741,7 @@ Deno.test("fx: the Wix interaction vocabulary round-trips byte-exact through the
   assertEquals(fx?.hover?.preset, "rotate");
   assertEquals(fx?.click?.target, ".lede");
   assertEquals(fx?.reveal && typeof fx.reveal === "object" ? fx.reveal.area : undefined, [10, 60]);
+  assertEquals(fx?.loop, { preset: "pulse", intensity: 140, duration: 3, repeatDelay: 1.5, easing: "ease-in-out" });
 });
 
 Deno.test("fx: the legacy string entrance stays legal and round-trips", () => {
@@ -733,6 +763,7 @@ Deno.test("fx validation: the door carries the full interaction shape", () => {
   assertEquals(fx?.entrance, { preset: "slide", direction: 180, duration: 1.2, delay: 0.2, easing: "ease-in-out" });
   assertEquals(fx?.click, { preset: "expand", trigger: "toggle", target: ".lede", scale: 110, duration: 0.5 });
   assertEquals(fx?.reveal && typeof fx.reveal === "object" ? fx.reveal.area : undefined, [10, 60]);
+  assertEquals(fx?.loop, { preset: "pulse", intensity: 140, duration: 3, repeatDelay: 1.5, easing: "ease-in-out" });
 });
 
 Deno.test("fx validation: Toggle is click-only (the manual's stated limit)", () => {
@@ -754,12 +785,25 @@ Deno.test("fx validation: an unknown preset and a reversed animation area are re
     pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, style: { fx: { reveal: { area: [60, 20] } } } }] } });
   } catch (e) { areaError = (e as Error).message; }
   assertMatch(areaError, /style\.fx\.reveal\.area/);
+  // the loop's own limits are named at the door
+  let loopPresetError = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, style: { fx: { loop: { preset: "wobble" } } } }] } });
+  } catch (e) { loopPresetError = (e as Error).message; }
+  assertMatch(loopPresetError, /style\.fx\.loop\.preset/);
+  let intensityError = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, style: { fx: { loop: { preset: "pulse", intensity: 500 } } } }] } });
+  } catch (e) { intensityError = (e as Error).message; }
+  assertMatch(intensityError, /style\.fx\.loop\.intensity/);
 });
 
 Deno.test("fx §§88: the studio writer runCompose carries sec.style.fx", () => {
   const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
   assertMatch(writer, /sec\.style\?\.fx/, "runCompose names the fx field");
   assertMatch(writer, /out\.style = \{ \.\.\.sec\.style, fx: sec\.style\.fx \}/, "the fx field rides the rebuild");
+  assertMatch(writer, /sec\.style\?\.fx\?\.loop/, "the new Loop field is named by the writer");
+  assertMatch(writer, /loop: sec\.style\.fx\.loop/, "the loop object rides the rebuild explicitly");
 });
 
 // ---------- The Wix popup limit (and the missing-elements page law) ----------

@@ -68,12 +68,16 @@ const enumV = (v: unknown, path: string, opts: readonly string[]): string => {
 // ---- ISSUE-44 (Wix Animations and Effects): the interaction boundary ----
 // The manual's vocabulary, enforced at the door: entrance presets, the
 // Hover/Click presets (Expand..Color), the Start/Reset/Toggle triggers, the
-// Scroll In/Out types, and the Adjust set (Direction/Duration/Delay/Easing/
-// Scale/Angle/Distance). Toggle is click-only, as the manual states.
+// Scroll In/Out types, the Loop presets, and the Adjust set (Direction/
+// Duration/Delay/Easing/Scale/Angle/Distance/Intensity/Repeat Delay). Toggle
+// is click-only, as the manual states.
 const FX_EASINGS = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"] as const;
 const FX_ENTRANCE = ["rise", "fade", "zoom", "slide", "spin", "flip", "expand", "shrink"] as const;
 const FX_INTERACTION = ["expand", "shrink", "skew", "rotate", "move", "twist", "fade", "appear", "color"] as const;
 const FX_SCROLL_PRESET = ["rise", "fade", "zoom", "slide"] as const;
+// the manual names no Loop presets (it only says "pick an animation"), so the
+// engine's own seven are the admitted set — same policy as the entrance set
+const FX_LOOP = ["pulse", "float", "sway", "spin", "bounce", "shake", "fade"] as const;
 const fxNumV = (v: unknown, path: string, lo: number, hi: number): number => {
   if (typeof v !== "number" || !Number.isFinite(v) || v < lo || v > hi) throw new TypeError(`${path}: expected ${lo}-${hi}`);
   return v;
@@ -104,6 +108,22 @@ const fxEntranceV = (v: unknown, path: string): Record<string, unknown> => {
   if (o["direction"] !== undefined) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
   if (o["duration"] !== undefined) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0, 20);
   if (o["delay"] !== undefined) out["delay"] = fxNumV(o["delay"], `${path}.delay`, 0, 20);
+  if (o["easing"] !== undefined) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  return out;
+};
+/** Loop Animation — the manual's Adjust set for a loop is Direction /
+ *  Intensity / Duration / Repeat Delay / Easing
+ *  (https://support.wix.com/en/article/studio-editor-adding-a-loop-animation).
+ *  The manual states no numeric limits; the engine's are 0-200% intensity,
+ *  0.1-20s duration (a zero-length pass would make the repeat percentage
+ *  meaningless) and 0-20s repeat delay. */
+const fxLoopV = (v: unknown, path: string): Record<string, unknown> => {
+  const o = reqObj(v, path);
+  const out: Record<string, unknown> = { preset: enumV(o["preset"], `${path}.preset`, FX_LOOP) };
+  if (o["direction"] !== undefined) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["intensity"] !== undefined) out["intensity"] = fxNumV(o["intensity"], `${path}.intensity`, 0, 200);
+  if (o["duration"] !== undefined) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0.1, 20);
+  if (o["repeatDelay"] !== undefined) out["repeatDelay"] = fxNumV(o["repeatDelay"], `${path}.repeatDelay`, 0, 20);
   if (o["easing"] !== undefined) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
   return out;
 };
@@ -260,9 +280,10 @@ function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots
           if (so["absolutized"] !== true) throw new TypeError(`slots.${id}[${i}].style.absolutized: expected true when present`);
           out["absolutized"] = true;
         }
-        // ISSUE-44: the motion — entrance + hover + click + scroll reveal.
-        // The manual's limits are structural: one entrance, one hover and one
-        // click object (the self-element combination); toggle is click-only.
+        // ISSUE-44: the motion — entrance + hover + click + scroll reveal +
+        // loop. The manual's limits are structural: one entrance, one hover,
+        // one click, one scroll and one loop object per element; toggle is
+        // click-only.
         if (so["fx"] !== undefined) {
           const fxPath = `slots.${id}[${i}].style.fx`;
           const fxo = reqObj(so["fx"], fxPath);
@@ -271,6 +292,7 @@ function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots
           if (fxo["hover"] !== undefined) outFx["hover"] = fxInteractionV(fxo["hover"], `${fxPath}.hover`, false);
           if (fxo["click"] !== undefined) outFx["click"] = fxInteractionV(fxo["click"], `${fxPath}.click`, true);
           if (fxo["reveal"] !== undefined) outFx["reveal"] = fxRevealV(fxo["reveal"], `${fxPath}.reveal`);
+          if (fxo["loop"] !== undefined) outFx["loop"] = fxLoopV(fxo["loop"], `${fxPath}.loop`);
           if (Object.keys(outFx).length) out["fx"] = outFx;
         }
         if (so["padSides"] !== undefined) {

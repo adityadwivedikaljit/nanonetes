@@ -233,10 +233,13 @@
         if (sec.hidden) out.hidden = true;
         if (sec.locked) out.locked = true;
         if (sec.style) out.style = sec.style;
-        // ISSUE-44 §88: the interactions (entrance/hover/click/reveal) are a
-        // deliberate model field nested in style — the writer rebuilds the
+        // ISSUE-44 §88: the interactions (entrance/hover/click/reveal/loop) are
+        // a deliberate model field nested in style — the writer rebuilds the
         // slots every pass, so name it here or it dies on the next compose.
         if (sec.style?.fx) out.style = { ...sec.style, fx: sec.style.fx };
+        // the Loop Animation is a NEW field inside fx: named explicitly so the
+        // §88 law covers it even if the fx spread is ever refactored.
+        if (sec.style?.fx?.loop) out.style = { ...sec.style, fx: { ...sec.style.fx, loop: sec.style.fx.loop } };
         if (sec.size) out.size = sec.size;
         if (sec.pos) out.pos = sec.pos;
         // B-2/B-3: the grid placement is deliberate model state too — the §88
