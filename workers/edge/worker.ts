@@ -15,7 +15,26 @@
 import { SITES, APEX } from "../../roster/site-map.js";
 import { composePage } from "../../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
-import { isoDate, siteSeoFiles, withDefaultCanonical } from "../../shared/webnetes/seo.ts";
+import { isoDate, siteSeoFilesFor, withDefaultCanonical, type SitePageInput } from "../../shared/webnetes/seo.ts";
+import { runAllLaws } from "../../shared/webnetes/laws.ts";
+import {
+  addPage,
+  parsePageRegistry,
+  planSitePublish,
+  removePage,
+  serializePageRegistry,
+  validPageName,
+} from "../../shared/webnetes/studio/pages.ts";
+import { PAGE_RE } from "../../shared/webnetes/studio/slug.ts";
+import {
+  addRedirect,
+  HOME_PAGE,
+  needsCanonicalRedirect,
+  pageNameFromPath,
+  pagePathFor,
+  parseRedirects,
+  redirectTarget,
+} from "../../shared/webnetes/pages.ts";
 import type { PageModel } from "../../shared/webnetes/layout/page-model.ts";
 
 type Env = {
@@ -326,12 +345,73 @@ export const writeSubmissions = (env: Env, site: string, formId: string, rows: r
 export const readAggregate = (env: Env): Promise<FormAggregateRow[]> => readList(env, AGG_LIST);
 export const appendAggregate = (env: Env, row: FormAggregateRow): Promise<void> => appendToList(env, AGG_LIST, row);
 
+/** G9: every saved site lives at <slug>.nanonetes.com — the DNS record plus
+ *  the Pages domain, via the CF API with the project's own credentials
+ *  (server-side only, behind the admin gate). A failure never blocks the
+ *  write; the next publish retries. Shared by /api/save and /api/publish so a
+ *  site-level Publish attaches the domain exactly like a page save did. */
+async function attachSiteDomain(env: Env, site: string): Promise<void> {
+  if (!env.CF_GLOBAL_KEY || !env.CF_EMAIL) return;
+  const siteHost = site + ".nanonetes.com";
+  const cfHeaders = { "X-Auth-Email": env.CF_EMAIL, "X-Auth-Key": env.CF_GLOBAL_KEY, "content-type": "application/json" };
+  const zoneId = "295c60d741d85526055460881b2d77e0";
+  const cfCall = (method: string, path: string, body?: unknown): Promise<{ success?: boolean } | null> =>
+    fetch("https://api.cloudflare.com/client/v4" + path, {
+      method, headers: cfHeaders, body: body ? JSON.stringify(body) : null,
+    }).then((r) => r.json() as Promise<{ success?: boolean }>).catch(() => null);
+  const dns = await cfCall("POST", `/zones/${zoneId}/dns_records`, {
+    type: "CNAME", name: siteHost, content: "nanonetes.pages.dev", proxied: true,
+    comment: "the studio site: " + site,
+  });
+  if (dns?.success === true) {
+    const acctId = "87126963bd48f158786778253ca7c398";
+    await cfCall("POST", `/accounts/${acctId}/pages/projects/nanonetes/domains`, { name: siteHost });
+  }
+}
+
+/** The site's PUBLISHED pages, home first, each bound to the URL it is served
+ *  at. The page registry ("pages:<site>", the Pages panel's server-held list)
+ *  says which pages the site has; a page appears only when its own stored
+ *  record exists — a page added but never published is not a live URL, so it
+ *  is never invented into the sitemap. A corrupt record is skipped, never
+ *  allowed to take the whole sitemap down. Wix: "Wix automatically updates
+ *  your site's sitemap whenever you make changes to your site"
+ *  (https://support.wix.com/en/article/understanding-your-sites-sitemap-file). */
+const readSitePagesForSeo = async (
+  env: Env,
+  site: string,
+  pageUrlFor: (name: string) => string,
+): Promise<SitePageInput[]> => {
+  const pages: SitePageInput[] = [];
+  const add = (raw: string, name: string): void => {
+    try {
+      const stored = JSON.parse(raw) as { model: PageModel; savedAt?: number };
+      const lastmod = stored.savedAt ? isoDate(stored.savedAt) : undefined;
+      pages.push({ model: stored.model, pageUrl: pageUrlFor(name), ...(lastmod ? { lastmod } : {}) });
+    } catch { /* a corrupt page is skipped — it cannot be composed either */ }
+  };
+  const homeRaw = await env.STUDIO_SITES.get("site:" + site);
+  if (!homeRaw) return pages;
+  add(homeRaw, HOME_PAGE);
+  for (const name of parsePageRegistry(await env.STUDIO_SITES.get("pages:" + site))) {
+    const raw = await env.STUDIO_SITES.get("site:" + site + "~" + name);
+    if (raw) add(raw, name);
+  }
+  return pages;
+};
+
 /** the published site's SEO files — the Wix sitemap shape (index at
  *  /sitemap.xml, /pages-sitemap.xml, <loc>/<lastmod>/<image:loc>) and
- *  robots.txt, generated from the same stored model the page composes from,
- *  so they are never stale. */
-const seoResponse = (stored: { model: PageModel; savedAt?: number }, base: string, file: string): Response => {
-  const files = siteSeoFiles(stored.model, base, stored.savedAt ? isoDate(stored.savedAt) : undefined);
+ *  robots.txt. All of the site's pages are listed in the one pages sitemap,
+ *  built fresh from KV on every request, so it is never stale. */
+const seoResponse = async (
+  env: Env,
+  site: string,
+  siteUrl: string,
+  pageUrlFor: (name: string) => string,
+  file: string,
+): Promise<Response> => {
+  const files = siteSeoFilesFor(await readSitePagesForSeo(env, site, pageUrlFor), siteUrl);
   if (file === "sitemap.xml") {
     return new Response(files.index, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
   }
@@ -339,6 +419,14 @@ const seoResponse = (stored: { model: PageModel; savedAt?: number }, base: strin
     return new Response(files.pages, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
   }
   return new Response(files.robots, { status: 200, headers: { "content-type": "text/plain; charset=utf-8" } });
+};
+
+/** the honest 404: the brand's own page, returned with a 404 status. Served
+ *  for an unknown site, an unknown page, and a page host's missing SEO file —
+ *  a published site never falls back to the home model under another URL. */
+const notFoundPage = async (env: Env, url: URL, request: Request): Promise<Response> => {
+  const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));
+  return new Response(nf.body, { status: 404, headers: nf.headers });
 };
 
 /**
@@ -662,12 +750,21 @@ export default {
         if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
         const raw = await env.STUDIO_SITES.get("site:" + slug);
         if (!raw) return json({ ok: false, error: `"${slug}" was not built by the studio` }, 404);
-        return seoResponse(JSON.parse(raw), `${url.origin}/site/${slug}/`, file);
+        const siteUrl = `${url.origin}/site/${slug}/`;
+        return seoResponse(env, slug, siteUrl, (name) => name === HOME_PAGE ? siteUrl : siteUrl + name, file);
       }
-      // a trailing slash is the same page (the canonical URLs in the sitemap)
-      const slug = decodeURIComponent(rest.replace(/\/$/, ""));
-      if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
-      const raw = await env.STUDIO_SITES.get("site:" + slug);
+      // `/site/<site>/` is the home page; `/site/<site>/<page>` is one of the
+      // site's registered pages — the same multi-page URLs the subdomain
+      // serves, so the preview sitemap never points at a dead path. A trailing
+      // slash is the same page.
+      const parts = rest.replace(/\/+$/, "").split("/");
+      const siteSlug = decodeURIComponent(parts[0] ?? "");
+      const pageName = parts.length > 1 ? decodeURIComponent(parts.slice(1).join("/")) : HOME_PAGE;
+      if (!SLUG_RE.test(siteSlug) || siteSlug.includes("~") || (parts.length > 1 && !PAGE_RE.test(pageName))) {
+        return json({ ok: false, error: `illegal site or page "${rest}"` }, 400);
+      }
+      const key = pageName === HOME_PAGE ? "site:" + siteSlug : "site:" + siteSlug + "~" + pageName;
+      const raw = await env.STUDIO_SITES.get(key);
       if (!raw) {
         const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));
         return new Response(nf.body, { status: 404, headers: nf.headers });
@@ -676,7 +773,10 @@ export default {
         const stored = JSON.parse(raw);
         // the manual's default canonical is the page URL; an author-set
         // canonical wins. The copy never touches the stored model.
-        const model = withDefaultCanonical(stored.model, `${url.origin}/site/${slug}/`);
+        const pageUrl = pageName === HOME_PAGE
+          ? `${url.origin}/site/${siteSlug}/`
+          : `${url.origin}/site/${siteSlug}/${pageName}`;
+        const model = withDefaultCanonical(stored.model, pageUrl);
         const html = composePage(model, citizen);
         // G8: the client feedback widget rides the PUBLISHED page only (never
         // the studio preview) — the visitors post, the author reads in the panel
@@ -771,6 +871,27 @@ export default {
       const raw = await env.STUDIO_SITES.get(key);
       return json({ ok: true, slug, libraries: raw ? (JSON.parse(raw).libraries ?? []) : [] });
     }
+    // G-multipage: a page's slug change leaves Wix's 301 behind it — "Wix
+    // automatically creates a 301 redirect for the page so the old link
+    // refers to the new link" (studio-editor-adding-and-managing-pages). The
+    // studio posts the old→new pair here on rename; the published host
+    // answers the old path with a 301 (see the subdomain branch). Admin-gated
+    // like every other write: the redirect map is the owner's site state.
+    if (url.pathname.startsWith("/api/redirects/") && request.method === "POST") {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner" }, 401);
+      const site = decodeURIComponent(url.pathname.slice("/api/redirects/".length));
+      if (!SLUG_RE.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      let body;
+      try { body = await request.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+      const from = typeof body.from === "string" ? body.from : null;
+      const to = typeof body.to === "string" ? body.to : null;
+      if (from === null || to === null) return json({ ok: false, error: "redirects: expected from and to" }, 400);
+      const key = "redirects:" + site;
+      const map = addRedirect(parseRedirects(await env.STUDIO_SITES.get(key)), from, to);
+      await env.STUDIO_SITES.put(key, JSON.stringify(map));
+      return json({ ok: true, site, count: Object.keys(map).length });
+    }
     if (url.pathname === "/api/save" && request.method === "POST") {
       const claims = await verifyAdmin();
       if (!claims) return json({ ok: false, error: "log in as the site's owner to save" }, 401);
@@ -783,29 +904,87 @@ export default {
       const bytes = JSON.stringify(model);
       if (bytes.length > 2_000_000) return json({ ok: false, error: "the model is over 2 MB" }, 413);
       await env.STUDIO_SITES.put("site:" + slug, JSON.stringify({ slug, model, savedAt: Date.now() }));
-      // G9: the domain attach — every saved site lives at <slug>.nanonetes.com.
-      // The DNS record + the Pages domain, via the CF API with the project's
-      // own credentials (server-side only, behind the admin gate). A failure
-      // never blocks the save — the next save retries the attach.
-      if (env.CF_GLOBAL_KEY && env.CF_EMAIL) {
-        const siteHost = slug + ".nanonetes.com";
-        const cfHeaders = { "X-Auth-Email": env.CF_EMAIL, "X-Auth-Key": env.CF_GLOBAL_KEY, "content-type": "application/json" };
-        const zoneId = "295c60d741d85526055460881b2d77e0";
-        const cfCall = (method: string, path: string, body?: unknown) =>
-          fetch("https://api.cloudflare.com/client/v4" + path, {
-            method, headers: cfHeaders, body: body ? JSON.stringify(body) : null,
-          }).then((r) => r.json()).catch(() => null);
-        const dns = await cfCall("POST", `/zones/${zoneId}/dns_records`, {
-          type: "CNAME", name: siteHost, content: "nanonetes.pages.dev", proxied: true,
-          comment: "the studio site: " + slug,
-        });
-        if (dns?.success === true) {
-          const acctId = "87126963bd48f158786778253ca7c398";
-          await cfCall("POST", `/accounts/${acctId}/pages/projects/nanonetes/domains`, { name: siteHost });
-        }
-      }
+      // G9: the domain attach — every saved site lives at <SITE>.nanonetes.com
+      // (a page save attaches the site, never a "site~page" host). A failure
+      // never blocks the save — the next save/publish retries the attach.
+      await attachSiteDomain(env, slug.split("~")[0] || slug);
       // no lawReport here: the edge runs no law battery — the client says "saved · edge" honestly
       return json({ ok: true, slug });
+    }
+    // ---------- the page registry: shared, server-held ----------
+    // The site's page list used to live only in the browser's localStorage.
+    // It is KV state now ("pages:<site>"), so a page added in one browser is
+    // visible in another and a publish has a server-side list to act on.
+    //   GET    /api/pages/<site>        → registered page names
+    //   POST   /api/pages/<site>        → add   { name }
+    //   DELETE /api/pages/<site>/<name> → remove
+    if (url.pathname.startsWith("/api/pages/")) {
+      const parts = url.pathname.slice("/api/pages/".length).split("/");
+      const site = decodeURIComponent(parts[0] ?? "");
+      if (!SLUG_RE.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      const key = "pages:" + site;
+      if (request.method === "GET" && parts.length === 1) {
+        return json({ ok: true, site, pages: parsePageRegistry(await env.STUDIO_SITES.get(key)) });
+      }
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to manage pages" }, 401);
+      if (request.method === "POST" && parts.length === 1) {
+        let body;
+        try { body = await request.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+        const added = addPage(parsePageRegistry(await env.STUDIO_SITES.get(key)), typeof body?.name === "string" ? body.name : "");
+        if (!added.ok) return json(added, 400);
+        await env.STUDIO_SITES.put(key, serializePageRegistry(site, added.pages));
+        return json({ ok: true, site, pages: added.pages, slug: site + "~" + added.slug });
+      }
+      if (request.method === "DELETE" && parts.length === 2) {
+        const name = validPageName(decodeURIComponent(parts[1] ?? ""));
+        if (!name) return json({ ok: false, error: `"${parts[1] ?? ""}" is not a page name` }, 400);
+        const pages = parsePageRegistry(await env.STUDIO_SITES.get(key));
+        if (!pages.includes(name)) return json({ ok: false, error: `"${name}" is not a page of "${site}"` }, 400);
+        const next = removePage(pages, name);
+        await env.STUDIO_SITES.put(key, serializePageRegistry(site, next));
+        return json({ ok: true, site, pages: next, slug: site + "~" + name });
+      }
+      return json({ ok: false, error: "method not allowed" }, 405);
+    }
+    // ---------- Publish: site-level, every registered page in one act ----------
+    // Wix: "Click Publish at the top right of the editor to make your changes
+    // live." The current page's live model plus every registered page are
+    // composed with the site menu applied and written together. A page with no
+    // stored model is reported in `skipped`, never invented.
+    if (url.pathname.startsWith("/api/publish/") && request.method === "POST") {
+      const claims = await verifyAdmin();
+      if (!claims) return json({ ok: false, error: "log in as the site's owner to publish" }, 401);
+      const site = decodeURIComponent(url.pathname.slice("/api/publish/".length));
+      if (!SLUG_RE.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+      let body;
+      try { body = await request.json(); } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+      const slug = typeof body?.slug === "string" ? body.slug : site;
+      const pages = parsePageRegistry(await env.STUDIO_SITES.get("pages:" + site));
+      const targets = [...new Set([site, slug, ...pages.map((p) => site + "~" + p)])];
+      const htmlBySlug = new Map<string, string>();
+      for (const t of targets) {
+        const raw = await env.STUDIO_SITES.get("site:" + t);
+        if (!raw) continue;
+        try { htmlBySlug.set(t, composePage(JSON.parse(raw).model, citizen)); } catch { /* a corrupt page is skipped, not invented */ }
+      }
+      const plan = planSitePublish(site, slug, body?.model, pages, (t) => htmlBySlug.get(t) ?? "");
+      if (!plan.ok || !plan.entries) {
+        return json({ ok: false, site, published: [], skipped: [], lawReport: { ok: false, checks: 0, violationsCount: 0 }, error: plan.error ?? "the publish plan could not be built" }, 400);
+      }
+      const published: string[] = [];
+      const skipped = [...(plan.skipped ?? [])];
+      let checks = 0;
+      let violations = 0;
+      for (const entry of plan.entries) {
+        const report = runAllLaws(composePage(entry.model, citizen));
+        checks += report.checks;
+        violations += report.violations.length;
+        await env.STUDIO_SITES.put("site:" + entry.slug, JSON.stringify({ slug: entry.slug, model: entry.model, savedAt: Date.now() }));
+        published.push(entry.slug);
+      }
+      await attachSiteDomain(env, site);
+      return json({ ok: published.length > 0, site, published, skipped, lawReport: { ok: violations === 0, checks, violationsCount: violations } });
     }
     // The working copy: the editor's reopen path. Wix's editor reopens onto
     // the autosaved working copy ("sites are saved automatically, after every
@@ -874,30 +1053,64 @@ export default {
     // site composes it from KV — every studio site lives at its own URL,
     // Wix's wixstudio.io pattern. Nothing found = the honest 404, never
     // brand content.
+    //
+    // MULTI-PAGE (Wix: "URL slug: This text is the last part of the page's
+    // URL") — the path chooses the page, not the home model. `/` is the
+    // site's home (`site:<site>`); `/about` is its page (`site:<site>~about`).
+    // A path that is not a page URL (a static asset, `favicon.ico`,
+    // `/assets/…`) passes through to the asset server instead of painting
+    // the home page over it.
     if (!slug && !candidate.includes(".") && SLUG_RE.test(candidate)) {
-      const raw = await env.STUDIO_SITES.get("site:" + candidate);
+      const site = candidate;
+      // the site's own SEO files, at the site's root (Wix: sitemap.xml at
+      // the end of the domain name). They describe the home page's model.
+      const seoFile = url.pathname === "/sitemap.xml"
+        ? "sitemap.xml"
+        : url.pathname === "/pages-sitemap.xml"
+        ? "pages-sitemap.xml"
+        : url.pathname === "/robots.txt"
+        ? "robots.txt"
+        : null;
+      if (seoFile) {
+        const raw = await env.STUDIO_SITES.get("site:" + site);
+        if (!raw) return notFoundPage(env, url, request);
+        return await seoResponse(env, site, `${url.origin}/`, (name) => url.origin + pagePathFor(name), seoFile);
+      }
+      const pageName = pageNameFromPath(url.pathname);
+      if (pageName === null) {
+        // not a page URL — let the asset server answer (static files, 404)
+        return env.ASSETS.fetch(request);
+      }
+      // `/about/` is the same page as `/about`; serve one canonical address so
+      // the page's RELATIVE asset paths resolve from the site root.
+      if (needsCanonicalRedirect(url.pathname)) {
+        return new Response(null, { status: 301, headers: { location: url.origin + pagePathFor(pageName) + url.search } });
+      }
+      const key = pageName === HOME_PAGE ? "site:" + site : "site:" + site + "~" + pageName;
+      const raw = await env.STUDIO_SITES.get(key);
       if (raw) {
         try {
           const stored = JSON.parse(raw);
-          // the site's own SEO files, at the site's root (Wix: sitemap.xml at
-          // the end of the domain name)
-          const file = url.pathname === "/sitemap.xml"
-            ? "sitemap.xml"
-            : url.pathname === "/pages-sitemap.xml"
-            ? "pages-sitemap.xml"
-            : url.pathname === "/robots.txt"
-            ? "robots.txt"
-            : null;
-          if (file) return seoResponse(stored, `${url.origin}/`, file);
           // the manual's default canonical is the page URL; an author-set
-          // canonical wins
-          const model = withDefaultCanonical(stored.model, `${url.origin}/`);
+          // canonical wins. The home is `origin/`; a page is `origin/about`.
+          const model = withDefaultCanonical(stored.model, url.origin + pagePathFor(pageName));
           const html = composePage(model, citizen);
           return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
         } catch (e) {
           return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);
         }
       }
+      // Wix "automatically creates a 301 redirect for the page so the old link
+      // refers to the new link" — a renamed page's old path is permanent now.
+      const target = pageName === HOME_PAGE ? undefined : redirectTarget(
+        parseRedirects(await env.STUDIO_SITES.get("redirects:" + site)),
+        pageName,
+      );
+      if (target !== undefined) {
+        return new Response(null, { status: 301, headers: { location: url.origin + pagePathFor(target) } });
+      }
+      // no such page — the honest 404, never the home page wearing its URL
+      return notFoundPage(env, url, request);
     }
 
     if (!slug) {

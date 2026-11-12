@@ -26,7 +26,7 @@ import { citizenKinds } from "../shared/webnetes/catalog/registry.ts";
 import { loadSite, saveSite } from "../shared/webnetes/studio/handlers.ts";
 // the SEO workstream: the sitemap/robots files are pure functions (the edge
 // binds the URL + KV record, these tests bind the same arguments)
-import { pagesSitemap, robotsTxt, siteSeoFiles, sitemapIndex, withDefaultCanonical } from "../shared/webnetes/seo.ts";
+import { pagesSitemap, robotsTxt, siteSeoFiles, siteSeoFilesFor, sitemapIndex, withDefaultCanonical } from "../shared/webnetes/seo.ts";
 
 const model: PageModel = {
   title: "The Catalog House",
@@ -1063,6 +1063,43 @@ Deno.test("sitemap: a noindexed page, or one whose canonical points elsewhere, i
   // a trailing slash difference is the same page
   const slash: PageModel = { ...model, seo: { canonical: "https://demo.nanonetes.com" } };
   assert(siteSeoFiles(slash, "https://demo.nanonetes.com/").pages.includes("<url>"));
+});
+
+Deno.test("sitemap: one site sitemap lists every page, each at its own URL", () => {
+  const about: PageModel = {
+    ...model,
+    title: "About the House",
+    seo: { canonical: "https://demo.nanonetes.com/about" },
+    slots: { main: [...(model.slots.main ?? []), { kind: "image", props: { src: "assets/studio/people.jpg" } }] },
+  };
+  const { pages, index } = siteSeoFilesFor(
+    [
+      { model, pageUrl: "https://demo.nanonetes.com/", lastmod: "2026-11-12" },
+      { model: about, pageUrl: "https://demo.nanonetes.com/about", lastmod: "2026-11-14" },
+    ],
+    "https://demo.nanonetes.com/",
+  );
+  // Wix builds ONE sitemap for all site pages — the home model is not the site
+  assertMatch(pages, /<loc>https:\/\/demo\.nanonetes\.com\/<\/loc>/);
+  assertMatch(pages, /<loc>https:\/\/demo\.nanonetes\.com\/about<\/loc>/, "a sub-page's loc is its exact served URL");
+  assert(!pages.includes("https://demo.nanonetes.com/about/"), "no trailing-slash URL the site 301s");
+  // a relative image on /about resolves from the site root, not /about/assets
+  assertMatch(pages, /<image:loc>https:\/\/demo\.nanonetes\.com\/assets\/studio\/people\.jpg<\/image:loc>/);
+  // the sitemap's own lastmod is the latest change across the site
+  assertMatch(index, /<loc>https:\/\/demo\.nanonetes\.com\/pages-sitemap\.xml<\/loc><lastmod>2026-11-14<\/lastmod>/);
+});
+
+Deno.test("sitemap: an un-indexed page drops out without hiding the rest of the site", () => {
+  const about: PageModel = { ...model, seo: { index: false } };
+  const { pages } = siteSeoFilesFor(
+    [
+      { model, pageUrl: "https://demo.nanonetes.com/", lastmod: "2026-11-12" },
+      { model: about, pageUrl: "https://demo.nanonetes.com/about", lastmod: "2026-11-14" },
+    ],
+    "https://demo.nanonetes.com/",
+  );
+  assertMatch(pages, /<loc>https:\/\/demo\.nanonetes\.com\/<\/loc>/);
+  assert(!pages.includes("/about<"), "the un-indexed page is not listed");
 });
 
 Deno.test("sitemap: the builders escape XML and stay deterministic", () => {
