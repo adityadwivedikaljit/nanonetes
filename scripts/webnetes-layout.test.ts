@@ -16,6 +16,7 @@ import {
   type PageModel,
   SLOT_IDS,
 } from "../shared/webnetes/layout/page-model.ts";
+import { pageModelFromRaw } from "../shared/webnetes/layout/validate.ts";
 import { citizen as byKind } from "../shared/webnetes/catalog/registry.ts";
 const L = byKind;
 import { runAllLaws } from "../shared/webnetes/laws.ts";
@@ -451,4 +452,115 @@ Deno.test("style vocabulary: a per-bp override emits in its @media block and rou
   assertMatch(html, /border-radius:4px 0px 0px 0px/, "bp per-corner radius emits");
   assertMatch(html, /box-shadow:0px 6px 10px 0px rgba\(0,0,0,\.16\)/, "bp shadow emits with defaults filled");
   assertEquals(composePage(extractPage(html, L), L), html, "the bp vocabulary round-trips byte-exact");
+});
+
+// ---------- ISSUE-44: Wix "Animations and Effects" (entrance/hover/click/scroll) ----------
+const fxModel: PageModel = {
+  title: "Interactions", theme: "beauty", layout: "single",
+  slots: {
+    header: [],
+    main: [{
+      kind: "hero", variant: "atelier",
+      style: {
+        fx: {
+          entrance: { preset: "slide", direction: 180, duration: 1.2, delay: 0.2, easing: "ease-in-out" },
+          hover: { preset: "rotate", trigger: "start", angle: 6, duration: 0.4, easing: "ease-out" },
+          click: { preset: "expand", trigger: "toggle", target: ".lede", scale: 110, duration: 0.5 },
+          reveal: { type: "out", preset: "zoom", scale: 92, distance: 18, area: [10, 60], duration: 0.8 },
+        },
+      },
+      props: heroProps,
+    }],
+    footer: [],
+  },
+};
+
+Deno.test("fx: entrance emits real keyframes + the documented direction/duration/delay/easing knobs", () => {
+  const html = composePage(fxModel, L);
+  assertMatch(html, /@keyframes nn-ent-slide/, "the entrance keyframes are in the document");
+  assertMatch(html, /animation:nn-ent-slide var\(--nn-ent-d,\.7s\) var\(--nn-ent-ease,ease-out\) var\(--nn-ent-delay,0s\) both/, "the entrance rule plays");
+  assertMatch(html, /--nn-ent-d:1\.2s/, "Duration rides the root (seconds)");
+  assertMatch(html, /--nn-ent-delay:0\.2s/, "Delay rides the root (seconds)");
+  assertMatch(html, /--nn-ent-ease:ease-in-out/, "Easing rides the root");
+  assertMatch(html, /--nn-ent-dir:180deg/, "Direction rides the root (degrees)");
+  assertMatch(html, /data-nn-fx-scope="main-hero-1"/, "the section carries its deterministic scope");
+});
+
+Deno.test("fx: hover and click emit :hover / .nn-fx-on rules plus the DOM trigger attributes", () => {
+  const html = composePage(fxModel, L);
+  assertMatch(html, /\[data-nn-fx-scope="main-hero-1"\]:hover\{transform:rotate\(var\(--nn-hv-angle,8deg\)\)\}/, "hover is a real :hover rule");
+  assertMatch(html, /--nn-hv-angle:6deg/, "Angle rides the root");
+  assertMatch(html, /data-nn-click="toggle"/, "the click trigger is on the root");
+  assertMatch(html, /data-nn-click-target="\.lede"/, "the animated element is a real child selector");
+  assertMatch(html, /\[data-nn-fx-scope="main-hero-1"\] \.lede\.nn-fx-on\{transform:scale\(var\(--nn-cl-scale,1\.05\)\)\}/, "click drives the target's on-state");
+  assertMatch(html, /<script data-nn-fx>/, "the click handler is real DOM script");
+  assertMatch(html, /classList\.toggle\("nn-fx-on"\)/, "Toggle On/Off toggles the state class");
+});
+
+Deno.test("fx: scroll emits In/Out, the animation area, and the no-JS-safe hidden state", () => {
+  const html = composePage(fxModel, L);
+  assertMatch(html, /data-nn-reveal/, "the reveal is marked on the root");
+  assertMatch(html, /data-nn-rev-type="out"/, "Animation type Out rides the root");
+  assertMatch(html, /data-nn-rev-area-a="10" data-nn-rev-area-b="60"/, "Animation area rides the root");
+  assertMatch(html, /\.nn-rev-hidden\[data-nn-fx-scope="main-hero-1"\]\{opacity:0;animation:none;transform:/, "the hidden state is real CSS, added only by script");
+  assertMatch(html, /rootMargin:"-"\+\(100-b\)\+"% 0px -"\+a\+"% 0px"/, "the observer maps 0%=bottom / 100%=top to rootMargin");
+});
+
+Deno.test("fx: the Wix interaction vocabulary round-trips byte-exact through the marker", () => {
+  const html = composePage(fxModel, L);
+  const back = extractPage(html, L);
+  assertEquals(composePage(back, L), html, "compose(extract(html)) is byte-identical");
+  const fx = back.slots.main?.[0]?.style?.fx;
+  assertEquals(fx?.entrance, { preset: "slide", direction: 180, duration: 1.2, delay: 0.2, easing: "ease-in-out" });
+  assertEquals(fx?.hover?.preset, "rotate");
+  assertEquals(fx?.click?.target, ".lede");
+  assertEquals(fx?.reveal && typeof fx.reveal === "object" ? fx.reveal.area : undefined, [10, 60]);
+});
+
+Deno.test("fx: the legacy string entrance stays legal and round-trips", () => {
+  const legacy: PageModel = {
+    title: "Legacy", theme: "beauty", layout: "single",
+    slots: { header: [], main: [{ kind: "hero", variant: "atelier", style: { fx: { entrance: "rise", reveal: true } }, props: heroProps }], footer: [] },
+  };
+  const html = composePage(legacy, L);
+  assertMatch(html, /animation:nn-ent-rise /, "the legacy preset still plays");
+  assertEquals(composePage(extractPage(html, L), L), html);
+});
+
+Deno.test("fx validation: the door carries the full interaction shape", () => {
+  const parsed = pageModelFromRaw({
+    title: "Validated", layout: "single",
+    slots: { main: [{ kind: "hero", props: {}, style: { fx: fxModel.slots.main![0]!.style!.fx } }] },
+  });
+  const fx = parsed.slots.main?.[0]?.style?.fx;
+  assertEquals(fx?.entrance, { preset: "slide", direction: 180, duration: 1.2, delay: 0.2, easing: "ease-in-out" });
+  assertEquals(fx?.click, { preset: "expand", trigger: "toggle", target: ".lede", scale: 110, duration: 0.5 });
+  assertEquals(fx?.reveal && typeof fx.reveal === "object" ? fx.reveal.area : undefined, [10, 60]);
+});
+
+Deno.test("fx validation: Toggle is click-only (the manual's stated limit)", () => {
+  let error = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, style: { fx: { hover: { preset: "fade", trigger: "toggle" } } } }] } });
+  } catch (e) { error = (e as Error).message; }
+  assertMatch(error, /style\.fx\.hover\.trigger/, "the refusal names the field");
+});
+
+Deno.test("fx validation: an unknown preset and a reversed animation area are refused by name", () => {
+  let presetError = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, style: { fx: { entrance: { preset: "wobble" } } } }] } });
+  } catch (e) { presetError = (e as Error).message; }
+  assertMatch(presetError, /style\.fx\.entrance\.preset/);
+  let areaError = "";
+  try {
+    pageModelFromRaw({ title: "Bad", layout: "single", slots: { main: [{ kind: "hero", props: {}, style: { fx: { reveal: { area: [60, 20] } } } }] } });
+  } catch (e) { areaError = (e as Error).message; }
+  assertMatch(areaError, /style\.fx\.reveal\.area/);
+});
+
+Deno.test("fx §§88: the studio writer runCompose carries sec.style.fx", () => {
+  const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
+  assertMatch(writer, /sec\.style\?\.fx/, "runCompose names the fx field");
+  assertMatch(writer, /out\.style = \{ \.\.\.sec\.style, fx: sec\.style\.fx \}/, "the fx field rides the rebuild");
 });

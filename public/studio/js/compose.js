@@ -233,6 +233,10 @@
         if (sec.hidden) out.hidden = true;
         if (sec.locked) out.locked = true;
         if (sec.style) out.style = sec.style;
+        // ISSUE-44 §88: the interactions (entrance/hover/click/reveal) are a
+        // deliberate model field nested in style — the writer rebuilds the
+        // slots every pass, so name it here or it dies on the next compose.
+        if (sec.style?.fx) out.style = { ...sec.style, fx: sec.style.fx };
         if (sec.size) out.size = sec.size;
         if (sec.pos) out.pos = sec.pos;
         // B-2/B-3: the grid placement is deliberate model state too — the §88

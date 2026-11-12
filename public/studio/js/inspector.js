@@ -601,44 +601,123 @@
       eff: () => baseStyle?.shadow?.color,
     }));
     body.append(numRow("OPACITY", "opacity", st, 0, 100, "%", effStyle("opacity")));
-    // ISSUE-44: the motion — a load entrance and/or a scroll reveal. A
-    // base-layer choice: the rows write sec.style.fx even on a bp context.
+    // ISSUE-44 (Wix "Animations and Effects"): the inspector's interaction
+    // group. Every row writes sec.style.fx — the model field the writer carries
+    // (§88), the validator admits, and compose emits as real CSS/DOM. Entrance
+    // = Direction/Duration/Delay/Easing; Hover and Click = Start/Reset/Toggle
+    // (toggle click-only), Animated element (self or a child class), the nine
+    // presets, and Delay/Duration/Easing/Scale/Angle/Distance; Scroll = In/Out,
+    // Direction/Scale/Distance/Animation area (0% = bottom, 100% = top).
+    subHead("ANIMATIONS & EFFECTS");
     const fxTarget = sec.style ?? (sec.style = {});
-    const fxRow = S.el("div", { class: "style-row", "data-style": "fx" });
-    fxRow.append(S.el("span", { class: "style-label" }, "ENTRANCE"));
-    const fxSeg = S.el("div", { class: "style-seg" });
-    for (const [lab, val] of [["NONE", ""], ["RISE", "rise"], ["FADE", "fade"], ["ZOOM", "zoom"]]) {
-      const pressed = (fxTarget.fx?.entrance ?? "") === val;
-      const b = S.el("button", { type: "button", "aria-pressed": String(pressed) }, lab);
-      b.addEventListener("click", () => {
-        fxTarget.fx ??= {};
-        if (!val) delete fxTarget.fx.entrance; else fxTarget.fx.entrance = val;
-        if (!Object.keys(fxTarget.fx).length) delete fxTarget.fx;
-        S.record("style: entrance " + (val || "none") + " → " + key);
-        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+    const fxNow = () => fxTarget.fx ?? {};
+    const fxTouch = () => (fxTarget.fx ??= {});
+    const fxDone = (label) => {
+      if (fxTarget.fx && Object.keys(fxTarget.fx).length === 0) delete fxTarget.fx;
+      S.record("fx: " + label + " → " + key);
+      S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+    };
+    const fxSelect = (label, value, opts, onPick) => {
+      const row = S.el("div", { class: "style-row", "data-style": "fx-" + label.toLowerCase().replace(/\s+/g, "-") });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const sel = S.el("select", { class: "style-unit-sel" });
+      for (const [lab, val] of opts) {
+        const o = S.el("option", { value: val }, lab);
+        if (String(value ?? "") === String(val)) o.setAttribute("selected", "");
+        sel.append(o);
+      }
+      sel.addEventListener("change", () => onPick(sel.value));
+      row.append(sel);
+      return row;
+    };
+    const fxNum = (label, value, min, max, step, unit, onCommit) => {
+      const row = S.el("div", { class: "style-row", "data-style": "fx-" + label.toLowerCase().replace(/\s+/g, "-") });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const inp = S.el("input", { type: "number", min: String(min), max: String(max), step: String(step || 1), value: value === undefined ? "" : String(value), placeholder: "—" });
+      inp.addEventListener("change", () => onCommit(inp.value === "" ? undefined : Number(inp.value)));
+      row.append(inp);
+      if (unit) row.append(S.el("span", { class: "style-unit" }, unit));
+      return row;
+    };
+    const fxTargetRow = (label, value, onCommit) => {
+      const row = S.el("div", { class: "style-row", "data-style": "fx-target" });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const inp = S.el("input", { type: "text", class: "style-color-input", value: value === "self" ? "" : (value ?? ""), placeholder: "self · .child-class", spellcheck: "false" });
+      inp.addEventListener("change", () => {
+        const v = inp.value.trim();
+        if (!v) onCommit(undefined);
+        else if (v !== "self" && !/^\.[A-Za-z][A-Za-z0-9_-]*$/.test(v)) { inp.value = value && value !== "self" ? value : ""; S.flash("refused: target is self or .class"); return; }
+        else onCommit(v);
       });
-      fxSeg.append(b);
+      row.append(inp);
+      return row;
+    };
+    const EASE = [["EASE", "ease"], ["EASE IN", "ease-in"], ["EASE OUT", "ease-out"], ["EASE IN OUT", "ease-in-out"], ["LINEAR", "linear"]];
+    const HPRE = [["EXPAND", "expand"], ["SHRINK", "shrink"], ["SKEW", "skew"], ["ROTATE", "rotate"], ["MOVE", "move"], ["TWIST", "twist"], ["FADE", "fade"], ["APPEAR", "appear"], ["COLOR", "color"]];
+    const EPRE = [["RISE", "rise"], ["FADE", "fade"], ["ZOOM", "zoom"], ["SLIDE", "slide"], ["SPIN", "spin"], ["FLIP", "flip"], ["EXPAND", "expand"], ["SHRINK", "shrink"]];
+    const interactionRows = (kind, cur) => {
+      const adjust = cur ?? {};
+      const en = cur !== undefined;
+      const set = (patch) => {
+        const next = { preset: cur?.preset ?? (kind === "click" ? "expand" : "expand"), ...adjust, ...patch };
+        fxTouch()[kind] = next;
+        fxDone(kind + " " + (next.preset || "none"));
+      };
+      body.append(fxSelect(kind.toUpperCase() + " PRESET", cur?.preset ?? "", [["NONE", ""], ...HPRE], (v) => {
+        if (!v) { const f = fxNow(); delete f[kind]; fxDone(kind + " none"); return; }
+        set({ preset: v });
+      }));
+      if (!en) return;
+      body.append(fxSelect("TRIGGER", cur.trigger ?? (kind === "click" ? "toggle" : "start"), kind === "click" ? [["START ANIMATION", "start"], ["RESET ANIMATION", "reset"], ["TOGGLE ON/OFF", "toggle"]] : [["START ANIMATION", "start"], ["RESET ANIMATION", "reset"]], (v) => set({ trigger: v })));
+      body.append(fxTargetRow("ANIMATED ELEMENT", cur.target, (v) => set(v === undefined ? { target: undefined } : { target: v })));
+      body.append(fxNum("DELAY", cur.delay, 0, 20, 0.1, "s", (v) => set({ delay: v })));
+      body.append(fxNum("DURATION", cur.duration, 0, 20, 0.1, "s", (v) => set({ duration: v })));
+      body.append(fxSelect("EASING", cur.easing ?? "ease-out", EASE, (v) => set({ easing: v })));
+      body.append(fxNum("SCALE", cur.scale, 0, 400, 1, "%", (v) => set({ scale: v })));
+      body.append(fxNum("ANGLE", cur.angle, -360, 360, 1, "°", (v) => set({ angle: v })));
+      body.append(fxNum("DISTANCE", cur.distance, 0, 2000, 1, "px", (v) => set({ distance: v })));
+      body.append(fxNum("DIRECTION", cur.direction, -360, 360, 1, "°", (v) => set({ direction: v })));
+    };
+    // ENTRANCE
+    const fx = fxNow();
+    const entRaw = fx.entrance;
+    const ent = entRaw === undefined ? undefined : (typeof entRaw === "string" ? { preset: entRaw } : entRaw);
+    body.append(fxSelect("ENTRANCE", ent?.preset ?? "", [["NONE", ""], ...EPRE], (v) => {
+      if (!v) { delete fxTouch().entrance; fxDone("entrance none"); return; }
+      fxTouch().entrance = { ...(ent ?? {}), preset: v };
+      fxDone("entrance " + v);
+    }));
+    if (ent) {
+      const setEnt = (patch) => { fxTouch().entrance = { ...ent, ...patch }; fxDone("entrance adjust"); };
+      body.append(fxNum("DIRECTION", ent.direction, -360, 360, 1, "°", (v) => setEnt({ direction: v })));
+      body.append(fxNum("DURATION", ent.duration, 0, 20, 0.1, "s", (v) => setEnt({ duration: v })));
+      body.append(fxNum("DELAY", ent.delay, 0, 20, 0.1, "s", (v) => setEnt({ delay: v })));
+      body.append(fxSelect("EASING", ent.easing ?? "ease-out", EASE, (v) => setEnt({ easing: v })));
     }
-    fxRow.append(fxSeg);
-    body.append(fxRow);
-    const rvRow = S.el("div", { class: "style-row", "data-style": "fx-reveal", title: "The section fades in as it scrolls into view — script adds the hidden state only when it runs (the page's meaning never waits on it)" });
-    rvRow.append(S.el("span", { class: "style-label" }, "REVEAL"));
-    const rvSeg = S.el("div", { class: "style-seg" });
-    for (const [lab, val] of [["OFF", ""], ["ON", "on"]]) {
-      const pressed = (fxTarget.fx?.reveal === true) === (val === "on");
-      const b = S.el("button", { type: "button", "aria-pressed": String(pressed) }, lab);
-      b.addEventListener("click", () => {
-        fxTarget.fx ??= {};
-        if (!val) delete fxTarget.fx.reveal; else fxTarget.fx.reveal = true;
-        if (!Object.keys(fxTarget.fx).length) delete fxTarget.fx;
-        S.record("style: reveal " + (val ? "on" : "off") + " → " + key);
-        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
-      });
-      rvSeg.append(b);
+    // HOVER + CLICK
+    interactionRows("hover", fx.hover);
+    interactionRows("click", fx.click);
+    // SCROLL (In/Out + Animation area: 0% bottom, 100% top)
+    const revRaw = fx.reveal;
+    const rev = revRaw === undefined ? undefined : (revRaw === true ? {} : revRaw);
+    body.append(fxSelect("SCROLL", rev ? (rev.type ?? "in") : "", [["NONE", ""], ["IN", "in"], ["OUT", "out"]], (v) => {
+      if (!v) { delete fxTouch().reveal; fxDone("scroll none"); return; }
+      fxTouch().reveal = { ...(rev ?? {}), type: v, preset: rev?.preset ?? "rise" };
+      fxDone("scroll " + v);
+    }));
+    if (rev) {
+      const setRev = (patch) => { fxTouch().reveal = { ...rev, ...patch }; fxDone("scroll adjust"); };
+      body.append(fxSelect("SCROLL PRESET", rev.preset ?? "rise", [["RISE", "rise"], ["FADE", "fade"], ["ZOOM", "zoom"], ["SLIDE", "slide"]], (v) => setRev({ preset: v })));
+      body.append(fxNum("DIRECTION", rev.direction, -360, 360, 1, "°", (v) => setRev({ direction: v })));
+      body.append(fxNum("SCALE", rev.scale, 0, 400, 1, "%", (v) => setRev({ scale: v })));
+      body.append(fxNum("DISTANCE", rev.distance, 0, 2000, 1, "px", (v) => setRev({ distance: v })));
+      const area = rev.area ?? [0, 50];
+      body.append(fxNum("AREA FROM", area[0], 0, 100, 1, "%", (v) => setRev({ area: [v ?? 0, area[1]] })));
+      body.append(fxNum("AREA TO", area[1], 0, 100, 1, "%", (v) => setRev({ area: [area[0], v ?? 100] })));
+      body.append(fxNum("DURATION", rev.duration, 0, 20, 0.1, "s", (v) => setRev({ duration: v })));
+      body.append(fxNum("DELAY", rev.delay, 0, 20, 0.1, "s", (v) => setRev({ delay: v })));
+      body.append(fxSelect("EASING", rev.easing ?? "ease-out", EASE, (v) => setRev({ easing: v })));
     }
-    rvSeg.style.marginLeft = "auto";
-    rvRow.append(rvSeg);
-    body.append(rvRow);
 
     grp.append(body);
     box.append(grp);

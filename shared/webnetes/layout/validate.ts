@@ -56,6 +56,70 @@ const enumV = (v: unknown, path: string, opts: readonly string[]): string => {
   if (!opts.includes(s)) throw new TypeError(`${path}: expected ${opts.join("|")}`);
   return s;
 };
+// ---- ISSUE-44 (Wix Animations and Effects): the interaction boundary ----
+// The manual's vocabulary, enforced at the door: entrance presets, the
+// Hover/Click presets (Expand..Color), the Start/Reset/Toggle triggers, the
+// Scroll In/Out types, and the Adjust set (Direction/Duration/Delay/Easing/
+// Scale/Angle/Distance). Toggle is click-only, as the manual states.
+const FX_EASINGS = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"] as const;
+const FX_ENTRANCE = ["rise", "fade", "zoom", "slide", "spin", "flip", "expand", "shrink"] as const;
+const FX_INTERACTION = ["expand", "shrink", "skew", "rotate", "move", "twist", "fade", "appear", "color"] as const;
+const FX_SCROLL_PRESET = ["rise", "fade", "zoom", "slide"] as const;
+const fxNumV = (v: unknown, path: string, lo: number, hi: number): number => {
+  if (typeof v !== "number" || !Number.isFinite(v) || v < lo || v > hi) throw new TypeError(`${path}: expected ${lo}-${hi}`);
+  return v;
+};
+const fxTargetV = (v: unknown, path: string): string => {
+  const s = stringOf(v, path, { max: 60 });
+  if (s !== "self" && !/^\.[A-Za-z][A-Za-z0-9_-]*$/.test(s)) throw new TypeError(`${path}: expected "self" or a single class selector (.name)`);
+  return s;
+};
+const fxInteractionV = (v: unknown, path: string, allowToggle: boolean): Record<string, unknown> => {
+  const o = reqObj(v, path);
+  const out: Record<string, unknown> = { preset: enumV(o["preset"], `${path}.preset`, FX_INTERACTION) };
+  if (o["trigger"] !== undefined) out["trigger"] = enumV(o["trigger"], `${path}.trigger`, allowToggle ? ["start", "reset", "toggle"] : ["start", "reset"]);
+  if (o["target"] !== undefined) out["target"] = fxTargetV(o["target"], `${path}.target`);
+  if (o["direction"] !== undefined) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["duration"] !== undefined) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0, 20);
+  if (o["delay"] !== undefined) out["delay"] = fxNumV(o["delay"], `${path}.delay`, 0, 20);
+  if (o["easing"] !== undefined) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  if (o["scale"] !== undefined) out["scale"] = fxNumV(o["scale"], `${path}.scale`, 0, 400);
+  if (o["angle"] !== undefined) out["angle"] = fxNumV(o["angle"], `${path}.angle`, -360, 360);
+  if (o["distance"] !== undefined) out["distance"] = fxNumV(o["distance"], `${path}.distance`, 0, 2000);
+  return out;
+};
+const fxEntranceV = (v: unknown, path: string): Record<string, unknown> => {
+  if (typeof v === "string") return { preset: enumV(v, path, FX_ENTRANCE) };
+  const o = reqObj(v, path);
+  const out: Record<string, unknown> = { preset: enumV(o["preset"], `${path}.preset`, FX_ENTRANCE) };
+  if (o["direction"] !== undefined) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["duration"] !== undefined) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0, 20);
+  if (o["delay"] !== undefined) out["delay"] = fxNumV(o["delay"], `${path}.delay`, 0, 20);
+  if (o["easing"] !== undefined) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  return out;
+};
+const fxRevealV = (v: unknown, path: string): true | Record<string, unknown> => {
+  if (v === true) return true; // the legacy ISSUE-44 flag
+  const o = reqObj(v, path);
+  const out: Record<string, unknown> = {};
+  if (o["type"] !== undefined) out["type"] = enumV(o["type"], `${path}.type`, ["in", "out"]);
+  if (o["preset"] !== undefined) out["preset"] = enumV(o["preset"], `${path}.preset`, FX_SCROLL_PRESET);
+  if (o["direction"] !== undefined) out["direction"] = fxNumV(o["direction"], `${path}.direction`, -360, 360);
+  if (o["scale"] !== undefined) out["scale"] = fxNumV(o["scale"], `${path}.scale`, 0, 400);
+  if (o["distance"] !== undefined) out["distance"] = fxNumV(o["distance"], `${path}.distance`, 0, 2000);
+  if (o["duration"] !== undefined) out["duration"] = fxNumV(o["duration"], `${path}.duration`, 0, 20);
+  if (o["delay"] !== undefined) out["delay"] = fxNumV(o["delay"], `${path}.delay`, 0, 20);
+  if (o["easing"] !== undefined) out["easing"] = enumV(o["easing"], `${path}.easing`, FX_EASINGS);
+  if (o["area"] !== undefined) {
+    const a = arrayOf(o["area"], `${path}.area`);
+    if (a.length !== 2) throw new TypeError(`${path}.area: expected [from, to]`);
+    const from = fxNumV(a[0], `${path}.area[0]`, 0, 100);
+    const to = fxNumV(a[1], `${path}.area[1]`, 0, 100);
+    if (from > to) throw new TypeError(`${path}.area: expected from ≤ to`);
+    out["area"] = [from, to];
+  }
+  return out;
+};
 // a full shadow — an empty object is stripped, so a cleared shadow can never
 // leak a default box-shadow into the bytes
 const shadowV = (v: unknown, path: string): Record<string, unknown> => {
@@ -187,19 +251,17 @@ function parseSlots(x: unknown): PageModel["slots"] {
           if (so["absolutized"] !== true) throw new TypeError(`slots.${id}[${i}].style.absolutized: expected true when present`);
           out["absolutized"] = true;
         }
-        // ISSUE-44: the motion — the entrance enum + the reveal flag
+        // ISSUE-44: the motion — entrance + hover + click + scroll reveal.
+        // The manual's limits are structural: one entrance, one hover and one
+        // click object (the self-element combination); toggle is click-only.
         if (so["fx"] !== undefined) {
-          const fxo = reqObj(so["fx"], `slots.${id}[${i}].style.fx`);
+          const fxPath = `slots.${id}[${i}].style.fx`;
+          const fxo = reqObj(so["fx"], fxPath);
           const outFx: Record<string, unknown> = {};
-          if (fxo["entrance"] !== undefined) {
-            const en = stringOf(fxo["entrance"], `slots.${id}[${i}].style.fx.entrance`, { max: 6 });
-            if (!["rise", "fade", "zoom"].includes(en)) throw new TypeError(`slots.${id}[${i}].style.fx.entrance: expected rise|fade|zoom`);
-            outFx["entrance"] = en;
-          }
-          if (fxo["reveal"] !== undefined) {
-            if (fxo["reveal"] !== true) throw new TypeError(`slots.${id}[${i}].style.fx.reveal: expected true when present`);
-            outFx["reveal"] = true;
-          }
+          if (fxo["entrance"] !== undefined) outFx["entrance"] = fxEntranceV(fxo["entrance"], `${fxPath}.entrance`);
+          if (fxo["hover"] !== undefined) outFx["hover"] = fxInteractionV(fxo["hover"], `${fxPath}.hover`, false);
+          if (fxo["click"] !== undefined) outFx["click"] = fxInteractionV(fxo["click"], `${fxPath}.click`, true);
+          if (fxo["reveal"] !== undefined) outFx["reveal"] = fxRevealV(fxo["reveal"], `${fxPath}.reveal`);
           if (Object.keys(outFx).length) out["fx"] = outFx;
         }
         if (so["padSides"] !== undefined) {

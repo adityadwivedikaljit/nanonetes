@@ -46,6 +46,73 @@ export interface BpOverride {
   padSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
 }
 
+// ---- ISSUE-44 (Wix "Animations and Effects"): the interaction vocabulary ----
+// The Wix manual's five animation types are Entrance, Hover/Click, Scroll,
+// Loop and WebGL media effects; this engine implements the three that are
+// pure CSS/DOM for a section (https://support.wix.com/en/article/
+// studio-editor-about-animations). The manual does not enumerate entrance
+// preset names and states no numeric duration/delay/easing defaults — the
+// names below are the engine's own, and the defaults are documented in the
+// emission (they are the product's, not invented manual claims).
+export type FxEasing = "linear" | "ease" | "ease-in" | "ease-out" | "ease-in-out";
+export type FxEntrancePreset = "rise" | "fade" | "zoom" | "slide" | "spin" | "flip" | "expand" | "shrink";
+export type FxHoverPreset = "expand" | "shrink" | "skew" | "rotate" | "move" | "twist" | "fade" | "appear" | "color";
+export type FxTrigger = "start" | "reset" | "toggle";
+export type FxScrollPreset = "rise" | "fade" | "zoom" | "slide";
+export type FxScrollType = "in" | "out";
+/** Entrance (Wix: "+ Add under Entrance" → adjust Direction/Duration/Delay/Easing).
+ *  `direction` is degrees; `duration`/`delay` are seconds (the manual's unit). */
+export interface FxEntrance {
+  preset: FxEntrancePreset;
+  direction?: number;
+  duration?: number;
+  delay?: number;
+  easing?: FxEasing;
+}
+/** Hover/Click (Wix: trigger Start Animation / Reset Animation / Toggle On/Off,
+ *  animated element self-or-child, presets Expand..Color, adjust
+ *  Delay/Duration/Easing/Scale/Angle/Distance/Direction). One hover and one
+ *  click may coexist with one entrance (the manual's self-element limit). */
+export interface FxInteraction {
+  preset: FxHoverPreset;
+  /** start = play on trigger, reset = return to base, toggle = on/off (click only) */
+  trigger?: FxTrigger;
+  /** "self" or a single-class child selector (".lede") — the manual's
+   *  "Animated element" dropdown / "Choose on Canvas". */
+  target?: "self" | string;
+  direction?: number;
+  duration?: number;
+  delay?: number;
+  easing?: FxEasing;
+  /** percent: the target size (100 = unchanged) */
+  scale?: number;
+  /** degrees: rotate/skew/twist amount */
+  angle?: number;
+  /** px: move distance */
+  distance?: number;
+}
+/** Scroll reveal (Wix: Animation type In/Out, Direction/Scale/Distance/
+ *  Animation area; 0% = bottom of the screen, 100% = top). */
+export interface FxReveal {
+  type?: FxScrollType;
+  preset?: FxScrollPreset;
+  direction?: number;
+  scale?: number;
+  distance?: number;
+  /** [from, to] in 0-100 — the screen band that triggers the animation */
+  area?: [number, number];
+  duration?: number;
+  delay?: number;
+  easing?: FxEasing;
+}
+export interface FxStyle {
+  /** legacy ISSUE-44 form ("rise" | "fade" | "zoom") stays legal */
+  entrance?: FxEntrancePreset | FxEntrance;
+  hover?: FxInteraction;
+  click?: FxInteraction;
+  reveal?: true | FxReveal;
+}
+
 export interface SectionInstance {
   kind: string;
   variant?: string | undefined;
@@ -84,10 +151,11 @@ export interface SectionInstance {
     /** ISSUE-43: per-side padding — replaces the uniform pad when present
      * (padding: t r b l; unset sides are 0). The box-model visual edits these. */
     padSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
-    /** ISSUE-44: the motion — a load entrance and/or a scroll reveal. A
-     * base-layer choice (not per-bp); the reveal hides NOTHING until script
-     * runs (the document-king law: meaning never depends on it). */
-    fx?: { entrance?: "rise" | "fade" | "zoom"; reveal?: true };
+    /** ISSUE-44: the motion — an entrance, a hover behaviour, a click
+     * behaviour and/or a scroll reveal. A base-layer choice (not per-bp); the
+     * reveal hides NOTHING until script runs (the document-king law: meaning
+     * never depends on it). Emitted as real CSS/DOM, never a panel-only lie. */
+    fx?: FxStyle;
     /** ISSUE-38: absolute mode — the element leaves the flow and sits at its
      * pos inside the slot. The slot is the containing block. */
     absolutized?: true;
@@ -250,7 +318,50 @@ function slotTag(id: SlotId): string {
   return "div";
 }
 
-function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup, collections?: ContentCollection[]): string {
+/** the legacy ISSUE-44 string form normalizes to the object form */
+const fxEntranceOf = (fx: FxStyle | undefined): FxEntrance | undefined => {
+  const e = fx?.entrance;
+  if (e === undefined) return undefined;
+  return typeof e === "string" ? { preset: e } : e;
+};
+
+/** the child selector a hover/click targets — a single class, scoped to the
+ *  section root; "self" (or absent) targets the root itself. */
+const fxTargetSel = (i: FxInteraction): string => {
+  const t = i.target;
+  return t && t !== "self" ? t : "";
+};
+
+/** the transform/opacity/background declarations a Hover/Click preset drives.
+ *  Every numeric knob is a CSS var on the root, so the emitted CSS stays one
+ *  deterministic rule per interaction. */
+function fxInteractionDecls(i: FxInteraction, p: string): string {
+  switch (i.preset) {
+    case "expand": return `transform:scale(var(--nn-${p}-scale,1.05))`;
+    case "shrink": return `transform:scale(var(--nn-${p}-scale,.95))`;
+    case "skew": return `transform:skewX(var(--nn-${p}-angle,8deg))`;
+    case "rotate": return `transform:rotate(var(--nn-${p}-angle,8deg))`;
+    case "move": return `transform:translate(calc(cos(var(--nn-${p}-dir,0deg)) * var(--nn-${p}-dist,16px)), calc(sin(var(--nn-${p}-dir,0deg)) * var(--nn-${p}-dist,16px)))`;
+    case "twist": return `transform:rotate(var(--nn-${p}-angle,8deg)) scale(var(--nn-${p}-scale,1.04))`;
+    case "fade": return `opacity:.35`;
+    case "appear": return `opacity:1`;
+    case "color": return `background-color:var(--accent,currentColor)`;
+  }
+}
+
+/** the entrance keyframes — one per preset, deterministic names */
+const FX_ENTRANCE_CSS: Record<FxEntrancePreset, string> = {
+  rise: "@keyframes nn-ent-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}",
+  fade: "@keyframes nn-ent-fade{from{opacity:0}to{opacity:1}}",
+  zoom: "@keyframes nn-ent-zoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}",
+  slide: "@keyframes nn-ent-slide{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}",
+  spin: "@keyframes nn-ent-spin{from{opacity:0;transform:rotate(var(--nn-ent-dir,180deg)) scale(.92)}to{opacity:1;transform:none}}",
+  flip: "@keyframes nn-ent-flip{from{opacity:0;transform:perspective(600px) rotateY(var(--nn-ent-dir,90deg))}to{opacity:1;transform:none}}",
+  expand: "@keyframes nn-ent-expand{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}",
+  shrink: "@keyframes nn-ent-shrink{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}",
+};
+
+function renderSections(sections: SectionInstance[] | undefined, lookup: CitizenLookup, collections?: ContentCollection[], slotId: SlotId = "main"): string {
   // marker v2: nn-section:kind:variant:id="kind-N"[ label="…"] — the id is a
   // deterministic function of the instance's place (kind + 1-based occurrence
   // within this slot); the label rides the marker so it survives the round trip.
@@ -334,10 +445,89 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         const m = s.style.marginSides;
         stl.push(`margin:${cssLen(m.t)} ${cssLen(m.r)} ${cssLen(m.b)} ${cssLen(m.l)}`);
       } else if (s.style?.margin !== undefined) stl.push(`margin-bottom:${cssLen(s.style.margin)}`);
-      const styleAttr = stl.length ? ` style="${stl.join(";")}"` : "";
-      // ISSUE-44: the motion class rides the root tag beside the token class
-      const fxCls = s.style?.fx?.entrance ? ` nn-fx-${s.style.fx.entrance}` : "";
-      const revealAttr = s.style?.fx?.reveal ? " data-nn-reveal" : "";
+      // ---- ISSUE-44 (Wix "Animations and Effects"): real CSS/DOM emission ----
+      // The section root carries a deterministic scope, the inline knobs, and
+      // the interaction attributes; the <style data-nn-fx> block below carries
+      // the keyframes and rules. No panel-only state: what the inspector sets
+      // is what the document plays. The Wix manual's control names are the
+      // vocabulary: Entrance (Direction/Duration/Delay/Easing), Hover / Click
+      // (Start/Reset/Toggle, Animated element, Expand..Color, Delay/Duration/
+      // Easing/Scale/Angle/Distance/Direction), Scroll (In/Out, Direction/
+      // Scale/Distance/Animation area). The manual states no numeric defaults,
+      // so the fallbacks below are the engine's documented ones.
+      const fx = s.style?.fx;
+      const fxScope = `${slotId}-${s.kind}-${n}`;
+      const fxVars: string[] = [];
+      const fxCss: string[] = [];
+      const fxAttrs: string[] = [];
+      if (fx) {
+        fxAttrs.push(`data-nn-fx-scope="${fxScope}"`);
+        const ent = fxEntranceOf(fx);
+        if (ent) {
+          const dur = ent.duration ?? 0.7;
+          const delay = ent.delay ?? 0;
+          const ease = ent.easing ?? "ease-out";
+          const dir = ent.direction ?? (ent.preset === "flip" ? 90 : ent.preset === "spin" ? 180 : 0);
+          fxVars.push(`--nn-ent-d:${dur}s`, `--nn-ent-delay:${delay}s`, `--nn-ent-ease:${ease}`, `--nn-ent-dir:${dir}deg`);
+          fxCss.push(`@media (prefers-reduced-motion: no-preference){${FX_ENTRANCE_CSS[ent.preset]}[data-nn-fx-scope="${fxScope}"]{animation:nn-ent-${ent.preset} var(--nn-ent-d,.7s) var(--nn-ent-ease,ease-out) var(--nn-ent-delay,0s) both}}`);
+        }
+        for (const [key, inter] of [["hover", fx.hover], ["click", fx.click]] as const) {
+          if (!inter) continue;
+          // hover and click own separate variable namespaces: one element may
+          // combine both (the manual's limit), so sharing --nn-fx-* would make
+          // the later interaction's duration/angle silently overwrite the
+          // earlier one's on the same root.
+          const p = key === "hover" ? "hv" : "cl";
+          const dur = inter.duration ?? 0.3;
+          const delay = inter.delay ?? 0;
+          const ease = inter.easing ?? "ease-out";
+          const scale = inter.scale !== undefined ? inter.scale / 100 : (inter.preset === "shrink" ? .95 : inter.preset === "expand" ? 1.05 : 1.04);
+          const angle = inter.angle ?? 8;
+          const dist = inter.distance ?? 16;
+          const dir = inter.direction ?? 0;
+          fxVars.push(`--nn-${p}-d:${dur}s`, `--nn-${p}-delay:${delay}s`, `--nn-${p}-ease:${ease}`, `--nn-${p}-scale:${scale}`, `--nn-${p}-angle:${angle}deg`, `--nn-${p}-dist:${dist}px`, `--nn-${p}-dir:${dir}deg`);
+          const sel = fxTargetSel(inter);
+          const targetBase = sel ? `[data-nn-fx-scope="${fxScope}"] ${sel}` : `[data-nn-fx-scope="${fxScope}"]`;
+          const decls = fxInteractionDecls(inter, p);
+          const transition = `transition:transform var(--nn-${p}-d,.3s) var(--nn-${p}-ease,ease-out) var(--nn-${p}-delay,0s),opacity var(--nn-${p}-d,.3s) var(--nn-${p}-ease,ease-out) var(--nn-${p}-delay,0s),background-color var(--nn-${p}-d,.3s) var(--nn-${p}-ease,ease-out) var(--nn-${p}-delay,0s)`;
+          if (key === "hover") {
+            const trigger = inter.trigger ?? "start";
+            if (trigger === "reset") {
+              fxCss.push(`${targetBase}{${transition};${decls}}`);
+              fxCss.push(`${targetBase}:hover{transform:none;opacity:1;background-color:inherit}`);
+            } else {
+              if (inter.preset === "appear") fxCss.push(`${targetBase}{opacity:.3}`);
+              fxCss.push(`${targetBase}{${transition}}`);
+              fxCss.push(`${targetBase}:hover{${decls}}`);
+            }
+          } else {
+            const mode = inter.trigger ?? "toggle";
+            fxAttrs.push(`data-nn-click="${mode}"`);
+            if (sel) fxAttrs.push(`data-nn-click-target="${sel}"`);
+            if (inter.preset === "appear") fxCss.push(`${targetBase}:not(.nn-fx-on){opacity:.3}`);
+            fxCss.push(`${targetBase}{${transition}}`);
+            fxCss.push(`${targetBase}.nn-fx-on{${decls}}`);
+          }
+        }
+        if (fx.reveal) {
+          const rev = fx.reveal === true ? {} : fx.reveal;
+          const type = rev.type ?? "in";
+          const preset = rev.preset ?? "rise";
+          const dur = rev.duration ?? 0.7;
+          const delay = rev.delay ?? 0;
+          const ease = rev.easing ?? "ease-out";
+          const dist = rev.distance ?? (preset === "fade" ? 0 : preset === "slide" ? 32 : 24);
+          const scale = rev.scale !== undefined ? rev.scale / 100 : (preset === "zoom" ? .92 : 1);
+          const dir = rev.direction ?? 90;
+          const area = rev.area ?? [0, 50];
+          fxVars.push(`--nn-rev-d:${dur}s`, `--nn-rev-delay:${delay}s`, `--nn-rev-ease:${ease}`, `--nn-rev-dist:${dist}px`, `--nn-rev-scale:${scale}`, `--nn-rev-dir:${dir}deg`);
+          fxAttrs.push("data-nn-reveal", `data-nn-rev-type="${type}"`, `data-nn-rev-area-a="${area[0]}"`, `data-nn-rev-area-b="${area[1]}"`);
+          fxCss.push(`@media (prefers-reduced-motion: no-preference){[data-nn-fx-scope="${fxScope}"]{transition:opacity var(--nn-rev-d,.7s) var(--nn-rev-ease,ease-out) var(--nn-rev-delay,0s),transform var(--nn-rev-d,.7s) var(--nn-rev-ease,ease-out) var(--nn-rev-delay,0s)}.nn-rev-hidden[data-nn-fx-scope="${fxScope}"]{opacity:0;animation:none;transform:translate(calc(cos(var(--nn-rev-dir,90deg)) * var(--nn-rev-dist,24px)), calc(sin(var(--nn-rev-dir,90deg)) * var(--nn-rev-dist,24px))) scale(var(--nn-rev-scale,.92))}}`);
+        }
+      }
+      const styleAttr = stl.length || fxVars.length ? ` style="${stl.concat(fxVars).join(";")}"` : "";
+      const fxAttr = fxAttrs.length ? " " + fxAttrs.join(" ") : "";
+      const fxStyleBlock = fxCss.length ? `<style data-nn-fx>${fxCss.join("")}</style>` : "";
       // the style lands on the citizen's own ROOT tag (one deterministic
       // injection point — the citizens stay untouched):
       // ISSUE-46: the bound list props render the collection's records —
@@ -370,7 +560,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       // overrides still win over the class
       const tsSlug = s.style?.ts ? tokenSlug(String(s.style.ts)) : null;
       // the first CONTENT tag (never the citizen's own <style> block)
-      const inner = (styleAttr || tsSlug || fxCls || revealAttr)
+      const inner = (styleAttr || tsSlug || fxAttr)
         ? inner0.replace(/(<(?:section|div|header|footer|nav|article|main|figure|aside|blockquote|p|h[1-6]|dl|ul|ol)\b)([^>]*)/, (_m, tag: string, rest: string) => {
             let attrs = rest;
             if (tsSlug) {
@@ -378,12 +568,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
               if (cm) attrs = attrs.replace(cm[0], ` class="${cm[1]} nn-ts-${tsSlug}"`);
               else attrs = ` class="nn-ts-${tsSlug}"` + attrs;
             }
-            if (fxCls) {
-              const cm = attrs.match(/\s*class="([^"]*)"/);
-              if (cm) attrs = attrs.replace(cm[0], ` class="${cm[1]}${fxCls}"`);
-              else attrs = ` class="${fxCls.trim()}"` + attrs;
-            }
-            return tag + (styleAttr ?? "") + attrs + revealAttr;
+            return tag + (styleAttr ?? "") + attrs + fxAttr;
           })
         : inner0;
       // ISSUE-40: the per-breakpoint overrides emit as scoped @media blocks —
@@ -447,7 +632,7 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
       if (s.bp?.tablet) bpCss.push(mkBp(s.bp.tablet, 768));
       if (s.bp?.mobile) bpCss.push(mkBp(s.bp.mobile, 390));
       const bpBlock = bpCss.length ? `<style>${bpCss.join("")}</style>` : "";
-      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${gEnc}${bEnc}${bindEnc}-->\n${bpBlock}${inner}\n<!--/nn-section-->`;
+      return `<!--nn-section:${s.kind}:${variant}:id="${s.kind}-${n}"${label}${w}${h}${stEnc}${pEnc}${gEnc}${bEnc}${bindEnc}-->\n${bpBlock}${fxStyleBlock}${inner}\n<!--/nn-section-->`;
     })
     .filter((x): x is string => x !== null)
     .join("\n");
@@ -479,25 +664,27 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const swatchVars = design?.swatches?.length
     ? design.swatches.map((s) => `--sw-${tokenSlug(s.name)}:${s.color}`).join(";")
     : "";
-  // ISSUE-44: the motion layer — the keyframes for the entrances in use, the
-  // reveal's no-JS-safe CSS, and the observer script. The document-king law:
-  // the reveal hides NOTHING until script runs (the hidden class is ADDED by
-  // the script, then removed as the section scrolls in); reduced-motion
-  // users get none of it.
+  // ISSUE-44 (Wix Animations and Effects): the per-section CSS (entrance
+  // keyframes, hover :hover rules, click .nn-fx-on rules, scroll hidden state)
+  // is emitted beside each section root. This page-level block is only the
+  // runtime: the IntersectionObserver that toggles the reveal class and the
+  // delegated click handler that toggles .nn-fx-on. The document-king law
+  // holds — the reveal hides NOTHING until this script runs, and reduced-
+  // motion users never see the hidden state (its CSS lives in a
+  // prefers-reduced-motion: no-preference block).
   const slotsForFx = Object.values(model.slots).flat();
-  const entrances = new Set(slotsForFx.map((s) => s.style?.fx?.entrance).filter((e): e is NonNullable<typeof e> => !!e));
-  const anyReveal = slotsForFx.some((s) => s.style?.fx?.reveal);
-  const FX_CSS: Record<string, string> = {
-    rise: "@keyframes nn-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}",
-    fade: "@keyframes nn-fade{from{opacity:0}to{opacity:1}}",
-    zoom: "@keyframes nn-zoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}",
-  };
-  const fxStyles = [...entrances].map((e) => `[class*=nn-fx-${e}]{animation:nn-${e} .7s ease-out both}`).join("");
-  const fxBlock = entrances.size || anyReveal
-    ? `<style data-nn-fx>@media (prefers-reduced-motion: no-preference){${[...entrances].map((e) => FX_CSS[e] ?? "").join("")}${fxStyles}}${anyReveal ? `[data-nn-reveal]{will-change:opacity,transform}` : ""}</style>`
-    : "";
-  const fxScript = anyReveal
-    ? `<script data-nn-fx>(function(){var els=[].slice.call(document.querySelectorAll("[data-nn-reveal]"));if(!els.length)return;if(!("IntersectionObserver" in window))return;var hidden="nn-reveal-hidden";var css=document.createElement("style");css.textContent="."+hidden+"{opacity:0;transform:translateY(24px)}."+hidden+"[class*=nn-fx-]{animation:none}";document.head.appendChild(css);els.forEach(function(el){el.classList.add(hidden)});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove(hidden);io.unobserve(en.target)}})},{threshold:.18});els.forEach(function(el){io.observe(el)})})();</script>`
+  const anyClick = slotsForFx.some((s) => s.style?.fx?.click !== undefined);
+  const anyReveal = slotsForFx.some((s) => s.style?.fx?.reveal !== undefined);
+  const fxScript = anyClick || anyReveal
+    ? `<script data-nn-fx>(function(){` +
+      (anyReveal
+        ? `var els=[].slice.call(document.querySelectorAll("[data-nn-reveal]"));` +
+          `if(els.length&&("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("nn-rev-hidden");var type=el.getAttribute("data-nn-rev-type")||"in";var a=parseFloat(el.getAttribute("data-nn-rev-area-a")||"0")||0;var b=parseFloat(el.getAttribute("data-nn-rev-area-b")||"50");b=(b===b)?b:50;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove("nn-rev-hidden")}else if(type==="out"){en.target.classList.add("nn-rev-hidden")}})},{rootMargin:"-"+(100-b)+"% 0px -"+a+"% 0px",threshold:0});io.observe(el)})}`
+        : "") +
+      (anyClick
+        ? `document.addEventListener("click",function(e){var root=e.target&&e.target.closest?e.target.closest("[data-nn-click]"):null;if(!root)return;var mode=root.getAttribute("data-nn-click");var sel=root.getAttribute("data-nn-click-target")||"";var target=sel?root.querySelector(sel):root;if(!target)return;if(mode==="toggle")target.classList.toggle("nn-fx-on");else if(mode==="start")target.classList.add("nn-fx-on");else if(mode==="reset")target.classList.remove("nn-fx-on")});`
+        : "") +
+      `})();</script>`
     : "";
   const tsBlock = design?.textStyles?.length
     ? "<style data-nn-ts>" + design.textStyles.map((tk) => {
@@ -522,7 +709,7 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const layout = GRID[model.layout] ?? GRID.single;
 
   const slotHtml = (id: SlotId) => {
-    const inner = renderSections(model.slots[id], lookup, model.collections);
+    const inner = renderSections(model.slots[id], lookup, model.collections, id);
     if (!inner) return "";
     // slot boundaries are markers, not tags: citizens may contain their own
     // closing tags (a navbar renders </header>), so tags can never be the frame
@@ -645,7 +832,6 @@ ${model.description ? `<meta name="description" content="${esc(model.description
     @media (max-width: ${MEDIA_TIERS.xs}px) { section.hero { grid-template-columns: 1fr; } }
   }
   ${tierRules}
-  ${fxBlock}
 }
 </style>
 </head>
