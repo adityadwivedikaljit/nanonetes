@@ -8,7 +8,8 @@
 // from the shared/parse.ts toolbox (the same toolbox webnetesStorefrontFromRaw
 // uses), and every violation — ParseError inside, TypeError out — leaves this
 // file as a TypeError with a named path, the shape the HTTP layer maps to 400.
-import { arrayOf, optString, reqObj, reqString, stringOf, ParseError } from "../../parse.ts";
+import { arrayOf, boolOf, optString, reqObj, reqString, stringOf, ParseError } from "../../parse.ts";
+import { isJsonValue } from "../../json.ts";
 import { SLOT_IDS, type ContentCollection, type PageLayout, type PageModel } from "./page-model.ts";
 import { WORLDS } from "../worlds.ts";
 
@@ -507,6 +508,144 @@ function parseSlots(x: unknown): PageModel["slots"] {
   return out;
 }
 
+// ---- SEO (Wix SEO panel): the page-level block's boundary -------------------
+// The manual's limits are the law here: up to 10 additional tags, only
+// <meta>/<link>, no tag Wix creates itself; up to 5 JSON-LD markups; social
+// titles below 80 and descriptions below 300 characters.
+// https://support.wix.com/en/article/adding-additional-meta-tags-to-your-sites-pages
+// https://support.wix.com/en/article/customizing-the-social-share-settings-for-your-sites-pages
+const URL_OR_PATH_RE = /^(https?:\/\/[^\s"'<>]+|\/[^\s"'<>]*|[A-Za-z0-9._~\-/]+)$/;
+const urlOrPathV = (v: unknown, path: string, max = 2000): string => {
+  const s = stringOf(v, path, { max });
+  if (!URL_OR_PATH_RE.test(s)) throw new TypeError(`${path}: expected an absolute URL or a site path`);
+  return s;
+};
+const WIX_META_NAMES = new Set(["description", "robots", "viewport", "charset", "theme-color"]);
+const WIX_LINK_RELS = new Set(["canonical"]);
+
+function parseSeo(x: unknown): Record<string, unknown> {
+  const o = reqObj(x, "seo");
+  const out: Record<string, unknown> = {};
+  if (o["canonical"] !== undefined) out["canonical"] = urlOrPathV(o["canonical"], "seo.canonical");
+  // 'Let search engines index this page' — boolean, both directions accepted
+  if (o["index"] !== undefined) out["index"] = boolOf(o["index"], "seo.index");
+  if (o["tags"] !== undefined) {
+    const arr = arrayOf(o["tags"], "seo.tags");
+    if (arr.length > 10) throw new TypeError(`seo.tags: at most 10 additional tags per page — got ${arr.length}`);
+    out["tags"] = arr.map((raw, i) => {
+      const t = reqObj(raw, `seo.tags[${i}]`);
+      const type = enumV(t["type"], `seo.tags[${i}].type`, ["meta", "link"]);
+      if (type === "meta") {
+        const name = stringOf(t["name"], `seo.tags[${i}].name`, { max: 80 });
+        if (!/^[A-Za-z][A-Za-z0-9:._-]*$/.test(name)) throw new TypeError(`seo.tags[${i}].name: expected a meta name`);
+        const lower = name.toLowerCase();
+        // the manual: you can't add a tag Wix already created
+        if (WIX_META_NAMES.has(lower) || lower.startsWith("og:") || lower.startsWith("x:") || lower.startsWith("twitter:")) {
+          throw new TypeError(`seo.tags[${i}].name: "${name}" duplicates a tag Wix creates automatically`);
+        }
+        return { type, name, content: stringOf(t["content"], `seo.tags[${i}].content`, { max: 2000 }) };
+      }
+      const rel = stringOf(t["rel"], `seo.tags[${i}].rel`, { max: 60 });
+      if (!/^[A-Za-z][A-Za-z0-9._-]*$/.test(rel)) throw new TypeError(`seo.tags[${i}].rel: expected a link rel`);
+      if (WIX_LINK_RELS.has(rel.toLowerCase())) throw new TypeError(`seo.tags[${i}].rel: "${rel}" duplicates a tag Wix creates automatically`);
+      return { type, rel, href: urlOrPathV(t["href"], `seo.tags[${i}].href`) };
+    });
+  }
+  if (o["jsonLd"] !== undefined) {
+    const arr = arrayOf(o["jsonLd"], "seo.jsonLd");
+    if (arr.length > 5) throw new TypeError(`seo.jsonLd: at most 5 markups per page — got ${arr.length}`);
+    out["jsonLd"] = arr.map((raw, i) => {
+      const m = reqObj(raw, `seo.jsonLd[${i}]`);
+      if (!isJsonValue(m)) throw new TypeError(`seo.jsonLd[${i}]: expected plain JSON-LD`);
+      const bytes = JSON.stringify(m);
+      if (bytes.length > 20_000) throw new TypeError(`seo.jsonLd[${i}]: over 20 KB — split or trim the markup`);
+      return m;
+    });
+  }
+  if (o["social"] !== undefined) {
+    const s = reqObj(o["social"], "seo.social");
+    const outS: Record<string, unknown> = {};
+    if (s["title"] !== undefined) outS["title"] = stringOf(s["title"], "seo.social.title", { max: 80 });
+    if (s["description"] !== undefined) outS["description"] = stringOf(s["description"], "seo.social.description", { max: 300 });
+    if (s["image"] !== undefined) outS["image"] = urlOrPathV(s["image"], "seo.social.image");
+    if (s["siteName"] !== undefined) outS["siteName"] = stringOf(s["siteName"], "seo.social.siteName", { max: 100 });
+    if (s["url"] !== undefined) outS["url"] = urlOrPathV(s["url"], "seo.social.url");
+    if (s["x"] !== undefined) {
+      const xo = reqObj(s["x"], "seo.social.x");
+      const outX: Record<string, unknown> = {};
+      if (xo["card"] !== undefined) outX["card"] = enumV(xo["card"], "seo.social.x.card", ["large", "small"]);
+      if (xo["title"] !== undefined) outX["title"] = stringOf(xo["title"], "seo.social.x.title", { max: 80 });
+      if (xo["description"] !== undefined) outX["description"] = stringOf(xo["description"], "seo.social.x.description", { max: 300 });
+      if (xo["image"] !== undefined) outX["image"] = urlOrPathV(xo["image"], "seo.social.x.image");
+      if (Object.keys(outX).length) outS["x"] = outX;
+    }
+    if (Object.keys(outS).length) out["social"] = outS;
+  }
+  return out;
+}
+
+// ---- CUSTOM CODE (Wix: Settings > Custom Code → "+ Add Custom Code") --------
+// The manual's add dialog is the boundary: a name ("Enter a name for your
+// code"), the snippet itself, one of exactly three placements ("Place Code in:
+// Head, Body – start, or Body – end" — the manual states no default, so a
+// missing placement is refused by name), and the Code Type category
+// (Essential / Marketing / Analytic / Functional; the categorizing article says
+// code is treated as Essential by default, so that is the only defaulted
+// field). Snippets are the author's code — no format law — but a snippet that
+// contains the block's own closing marker would truncate its verbatim slice and
+// break the byte law, so that one sequence is refused by name.
+// https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
+// https://support.wix.com/en/article/categorizing-your-custom-code
+const CUSTOM_PLACEMENTS = ["head", "body-start", "body-end"] as const;
+const CUSTOM_CATEGORIES = ["essential", "marketing", "analytic", "functional"] as const;
+const CUSTOM_CLOSE = "<!--/nn-custom-->";
+
+function parseCustom(x: unknown): PageModel["custom"] {
+  const out: NonNullable<PageModel["custom"]> = [];
+  const legacy = (key: "head" | "body", placement: "head" | "body-end") => {
+    if (x === null || typeof x !== "object" || Array.isArray(x)) return;
+    const raw = (x as Record<string, unknown>)[key];
+    if (raw === undefined) return;
+    const code = stringOf(raw, `custom.${key}`, { max: 65536 });
+    if (!code.trim()) return;
+    out.push({
+      name: key === "head" ? "Custom head code" : "Custom body code",
+      code,
+      placement,
+      category: "essential",
+    });
+  };
+  // The pre-dialog ISSUE-47 shape was `{head, body}`. Old saved pages and old
+  // drafts must keep opening, so the door normalizes that shape instead of
+  // refusing it — Head stays Head, body was emitted at the end of <body>.
+  if (x !== null && typeof x === "object" && !Array.isArray(x)) {
+    legacy("head", "head");
+    legacy("body", "body-end");
+    return out.length ? out : undefined;
+  }
+  const arr = arrayOf(x, "custom");
+  if (arr.length > 50) throw new TypeError(`custom: at most 50 snippets per page — got ${arr.length}`);
+  arr.forEach((rawItem, i) => {
+    const o = reqObj(rawItem, `custom[${i}]`);
+    const name = stringOf(o["name"], `custom[${i}].name`, { max: 100 }).trim();
+    if (!name) throw new TypeError(`custom[${i}].name: expected a name for your code`);
+    const code = stringOf(o["code"], `custom[${i}].code`, { max: 65536 });
+    if (!code.trim()) throw new TypeError(`custom[${i}].code: expected the code snippet`);
+    if (code.includes(CUSTOM_CLOSE)) {
+      throw new TypeError(`custom[${i}].code: contains "${CUSTOM_CLOSE}", which would end the snippet early`);
+    }
+    const placement = enumV(o["placement"], `custom[${i}].placement`, CUSTOM_PLACEMENTS);
+    const category = o["category"] === undefined ? "essential" : enumV(o["category"], `custom[${i}].category`, CUSTOM_CATEGORIES);
+    out.push({
+      name,
+      code,
+      placement: placement as (typeof CUSTOM_PLACEMENTS)[number],
+      category: category as (typeof CUSTOM_CATEGORIES)[number],
+    });
+  });
+  return out.length ? out : undefined;
+}
+
 /**
  * Parse the studio's compose payload into a PageModel. Throws a TypeError
  * with a named field path on the first violation (the HTTP layer maps that
@@ -574,20 +713,13 @@ export function pageModelFromRaw(x: unknown): PageModel {
     });
     if (collectionsOut.length) collectionsFinal = collectionsOut;
   }
-  let customOut: Record<string, string> | undefined;
+  // ISSUE-47/ISSUE-custom: the author's own code snippets — the Wix add-dialog
+  // shape (array of {name, code, placement, category}) or the legacy {head,
+  // body} object, normalized. The composed page's laws still judge what the
+  // snippets carry.
+  let customOut: PageModel["custom"] = undefined;
   const customRaw = o["custom"];
-  if (customRaw !== undefined && customRaw !== null) {
-    const co = reqObj(customRaw, "custom");
-    const outC: Record<string, string> = {};
-    for (const k of ["head", "body"] as const) {
-      const v = co[k];
-      if (v !== undefined) {
-        const s = stringOf(v, `custom.${k}`, { max: 65536 });
-        if (s.trim()) outC[k] = s;
-      }
-    }
-    if (Object.keys(outC).length) customOut = outC;
-  }
+  if (customRaw !== undefined && customRaw !== null) customOut = parseCustom(customRaw);
   let designOut: Record<string, unknown> | undefined;
   // ISSUE-41: the design tokens ride the boundary — named text styles and
   // swatches with the same shape laws as the instance style, plus the token
@@ -651,12 +783,15 @@ export function pageModelFromRaw(x: unknown): PageModel {
     }
     if (Object.keys(outD).length) designOut = outD;
   }
+  let seoOut: Record<string, unknown> | undefined;
+  if (o["seo"] !== undefined && o["seo"] !== null) seoOut = parseSeo(o["seo"]);
     return {
       title,
       theme: themeName,
       layout,
       slots: parseSlots(o["slots"]),
       ...(description !== undefined ? { description } : {}),
+      ...(seoOut !== undefined ? { seo: seoOut } : {}),
       ...(palette !== undefined ? { palette } : {}),
       ...(designOut !== undefined ? { design: designOut } : {}),
       ...(customOut !== undefined ? { custom: customOut } : {}),

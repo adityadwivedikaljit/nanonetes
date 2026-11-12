@@ -265,7 +265,21 @@
     // boot base; a per-site S.record(label) (the integrator's semantic-label
     // path) pre-empts the generic diff label without double-entry.
     S.recordCompose();
-    const r = await S.api.compose(state.model);
+    // SEO (§88): the page-level block (seo) is deliberate model state like the
+    // title and description. The writer composes the WHOLE model through a
+    // spread — the page fields are named here so a future rebuild of the
+    // payload cannot silently drop them, which is exactly how the earlier
+    // field strikes died.
+    const payload = {
+      ...state.model,
+      seo: state.model.seo,
+      // ISSUE-custom §88: the author's code snippets are deliberate page state;
+      // the writer names them so a future rebuild of this payload cannot drop
+      // them (the strike pattern the earlier fields died from).
+      custom: state.model.custom,
+      slots: state.model.slots,
+    };
+    const r = await S.api.compose(payload);
     if (r.html) {
       // the preview copy carries the selection wiring — never the saved bytes
       // ISSUE-8: the locked map rides the preview copy ONLY (never the saved

@@ -15,6 +15,8 @@
 import { SITES, APEX } from "../../roster/site-map.js";
 import { composePage } from "../../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
+import { isoDate, siteSeoFiles, withDefaultCanonical } from "../../shared/webnetes/seo.ts";
+import type { PageModel } from "../../shared/webnetes/layout/page-model.ts";
 
 type Env = {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
@@ -57,6 +59,21 @@ const SPAM_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
 const formTableKey = (site: string, formId: string) => `form:${site}:${formId}:submissions`;
 const FORM_AGGREGATE_KEY = "submissions:all";
+
+/** the published site's SEO files — the Wix sitemap shape (index at
+ *  /sitemap.xml, /pages-sitemap.xml, <loc>/<lastmod>/<image:loc>) and
+ *  robots.txt, generated from the same stored model the page composes from,
+ *  so they are never stale. */
+const seoResponse = (stored: { model: PageModel; savedAt?: number }, base: string, file: string): Response => {
+  const files = siteSeoFiles(stored.model, base, stored.savedAt ? isoDate(stored.savedAt) : undefined);
+  if (file === "sitemap.xml") {
+    return new Response(files.index, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
+  }
+  if (file === "pages-sitemap.xml") {
+    return new Response(files.pages, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
+  }
+  return new Response(files.robots, { status: 200, headers: { "content-type": "text/plain; charset=utf-8" } });
+};
 
 /**
  * Default notification, matching the Wix default: on submission an email is
@@ -314,7 +331,19 @@ export default {
     // world. This is the other half of the edge save — a site the world can
     // finally see at its own URL.
     if (url.pathname.startsWith("/site/") && request.method === "GET") {
-      const slug = decodeURIComponent(url.pathname.slice("/site/".length));
+      const rest = url.pathname.slice("/site/".length);
+      // the SEO files sit BESIDE the page: /site/<slug>/sitemap.xml, etc.
+      const seoMatch = rest.match(/^([^/]+)\/(sitemap\.xml|pages-sitemap\.xml|robots\.txt)$/);
+      if (seoMatch) {
+        const slug = decodeURIComponent(seoMatch[1] ?? "");
+        const file = seoMatch[2] ?? "";
+        if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
+        const raw = await env.STUDIO_SITES.get("site:" + slug);
+        if (!raw) return json({ ok: false, error: `"${slug}" was not built by the studio` }, 404);
+        return seoResponse(JSON.parse(raw), `${url.origin}/site/${slug}/`, file);
+      }
+      // a trailing slash is the same page (the canonical URLs in the sitemap)
+      const slug = decodeURIComponent(rest.replace(/\/$/, ""));
       if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
       const raw = await env.STUDIO_SITES.get("site:" + slug);
       if (!raw) {
@@ -323,7 +352,10 @@ export default {
       }
       try {
         const stored = JSON.parse(raw);
-        const html = composePage(stored.model, citizen);
+        // the manual's default canonical is the page URL; an author-set
+        // canonical wins. The copy never touches the stored model.
+        const model = withDefaultCanonical(stored.model, `${url.origin}/site/${slug}/`);
+        const html = composePage(model, citizen);
         // G8: the client feedback widget rides the PUBLISHED page only (never
         // the studio preview) — the visitors post, the author reads in the panel
         const widget = `<script data-nn-feedback>(function(){
@@ -504,7 +536,20 @@ export default {
       if (raw) {
         try {
           const stored = JSON.parse(raw);
-          const html = composePage(stored.model, citizen);
+          // the site's own SEO files, at the site's root (Wix: sitemap.xml at
+          // the end of the domain name)
+          const file = url.pathname === "/sitemap.xml"
+            ? "sitemap.xml"
+            : url.pathname === "/pages-sitemap.xml"
+            ? "pages-sitemap.xml"
+            : url.pathname === "/robots.txt"
+            ? "robots.txt"
+            : null;
+          if (file) return seoResponse(stored, `${url.origin}/`, file);
+          // the manual's default canonical is the page URL; an author-set
+          // canonical wins
+          const model = withDefaultCanonical(stored.model, `${url.origin}/`);
+          const html = composePage(model, citizen);
           return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
         } catch (e) {
           return json({ ok: false, error: "the stored model failed to compose: " + String(e).slice(0, 120) }, 500);

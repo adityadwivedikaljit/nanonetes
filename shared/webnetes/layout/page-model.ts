@@ -278,11 +278,91 @@ export interface ContentCollection {
   records: Array<Record<string, string>>;
 }
 
+// ---- SEO (Wix: Pages > More Actions > SEO Basics; Advanced SEO; Social share) --
+// Sources read 2026-11-12:
+//   https://support.wix.com/en/article/customizing-your-pages-seo-settings-in-the-seo-panel
+//   https://support.wix.com/en/article/adding-additional-meta-tags-to-your-sites-pages
+//   https://support.wix.com/en/article/customizing-the-social-share-settings-for-your-sites-pages
+//   https://support.wix.com/en/article/understanding-your-pages-default-seo-settings
+// The manual's labels ARE the field names: 'Title tag (title in search results)'
+// is the model's `title` (compose emits it in <title>), 'Meta description' is
+// `description`, and the block below carries the rest of the SEO panel.
+/** One 'Additional Tag' (Wix: Advanced SEO > Additional Tags > '+ Add New Tag').
+ *  The manual permits only <meta>/<link> types and at most 10 per page. */
+export type SeoTag =
+  | { type: "meta"; name: string; content: string }
+  | { type: "link"; rel: string; href: string };
+
+/** 'Social share' (og:*) and 'X (Twitter)' overrides. Wix's cascade:
+ *  og:title ← the title tag, og:description ← the meta description,
+ *  og:image ← none, x:* ← the og:* values. */
+export interface SeoSocial {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** og:site_name — the site's own name (Wix's default). */
+  siteName?: string;
+  /** og:url — the page URL; defaults to the canonical. */
+  url?: string;
+  /** 'X (Twitter)': 'Select card size' Large/Small + x:title/x:description/x:image. */
+  x?: { card?: "large" | "small"; title?: string; description?: string; image?: string };
+}
+
+/** The page's SEO block — everything the Wix SEO panel holds beyond the title
+ *  tag and meta description. An absent field means the manual's default. */
+export interface PageSeo {
+  /** Advanced SEO > Canonical; the manual's default is the page URL. */
+  canonical?: string;
+  /** 'Let search engines index this page' — the manual: all pages indexed by
+   *  default; false emits <meta name="robots" content="noindex">. */
+  index?: boolean;
+  /** Additional Tags — up to 10; only <meta>/<link>. */
+  tags?: SeoTag[];
+  /** Structured Data Markup — JSON-LD, up to 5 markups per page. */
+  jsonLd?: Array<Record<string, unknown>>;
+  social?: SeoSocial;
+}
+
+// ---- CUSTOM CODE (Wix: Settings > Custom Code → "+ Add Custom Code") --------
+// The manual's dialog is the field list, verbatim:
+//   (1) "Paste the code snippet in the text box."  → `code`
+//   (2) "Enter a name for your code."             → `name`
+//   (3) "Add Code to Pages" — All pages (and, there, once per visit vs. on each
+//       page) or Choose specific pages. This engine composes ONE page, so a
+//       snippet in that page's model IS that page's code; the site-dashboard's
+//       page picker has no second page to choose from here.
+//   (4) "Place Code in" — exactly three options: Head, Body – start, Body – end.
+//       → `placement`; the manual states no default for these radios, so the
+//         validator requires one rather than inventing a default.
+//   (5) Apply.
+// The Code Type tab (Privacy) categorizes snippets: Essential / Marketing /
+// Analytic / Functional; the manual says custom code is treated as Essential
+// by default, so `category` defaults to "essential" when absent.
+// Placement rule (the manual): "The placement of your code is crucial for it to
+// load and execute properly"; tracking/verification code goes in Head, other
+// functional scripts in the Body. Snippets are always invisible to visitors.
+// https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
+// https://support.wix.com/en/article/categorizing-your-custom-code
+export type CustomPlacement = "head" | "body-start" | "body-end";
+export type CustomCategory = "essential" | "marketing" | "analytic" | "functional";
+
+/** One custom-code snippet, exactly the Wix add-dialog's fields that change
+ *  the emitted document: name, code, placement, and the privacy category. */
+export interface CustomCode {
+  name: string;
+  code: string;
+  placement: CustomPlacement;
+  category: CustomCategory;
+}
+
 export interface PageModel {
   title: string;
   /** the page's meta description (PKG-029) — composePage emits
    * <meta name="description"> when present; extractPage recovers it. */
   description?: string | undefined;
+  /** the SEO panel's remaining fields (canonical/index/tags/JSON-LD/social).
+   *  Carried on the html tag's data-seo marker so the round trip is exact. */
+  seo?: PageSeo | undefined;
   /** per-role palette overrides (PKG-030, the Role editor's Apply) — merged
    * after the world's light vars in :root, so a role override re-skins the
    * page without touching the nine-world registry. */
@@ -291,10 +371,12 @@ export interface PageModel {
    * composePage emits the .nn-ts-* classes and --sw-* vars; extractPage
    * recovers the field from the html tag's data-design attribute. */
   design?: PageDesign | undefined;
-  /** ISSUE-47: the author's own head/body bytes, verbatim between the
-   * nn-head/nn-body markers. The laws still judge the composed page — a
-   * custom external script earns its violation honestly. */
-  custom?: { head?: string; body?: string } | undefined;
+  /** ISSUE-47/ISSUE-custom: the author's own code snippets, verbatim inside
+   * their own markers — head snippets in <head>, body-start snippets right
+   * after <body>, body-end snippets just before </body>. They execute as the
+   * author wrote them; the laws still judge the composed page, so an external
+   * script earns its violation honestly. */
+  custom?: CustomCode[] | undefined;
   /** ISSUE-46: the content collections — named record lists the sections'
    * list props bind to (the section's bind token names the collection). */
   collections?: ContentCollection[] | undefined;
@@ -673,6 +755,72 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
     .join("\n");
 }
 
+/** JSON-LD inside a <script> must not be able to close the element: every "<"
+ *  becomes the JSON escape \u003c — still the same parsed value (the round trip
+ *  reads data-seo, not the script), never a parser breakout. */
+const jsonLdBytes = (m: Record<string, unknown>): string => JSON.stringify(m).replace(/</g, "\\u003c");
+
+/** THE SEO HEAD — the Wix manual's per-page tags, emitted from the model.
+ *  Order is fixed and only-present-fields emit, so composition stays
+ *  deterministic. Defaults follow the manual's cascade:
+ *    og:title ← the title tag; og:description ← the meta description;
+ *    og:image ← none; og:type always 'Website'; og:url ← the page URL
+ *    (the canonical); og:site_name ← the site name. x:* ← the og:* values.
+ *  (https://support.wix.com/en/article/understanding-your-pages-default-seo-settings,
+ *   https://support.wix.com/en/article/customizing-the-social-share-settings-for-your-sites-pages) */
+function seoHead(model: PageModel): string {
+  const seo = model.seo;
+  const lines: string[] = [];
+  if (seo?.index === false) lines.push('<meta name="robots" content="noindex">');
+  if (seo?.canonical) lines.push(`<link rel="canonical" href="${esc(seo.canonical)}">`);
+  const social = seo?.social;
+  const ogTitle = social?.title ?? model.title;
+  const ogDescription = social?.description ?? model.description;
+  const ogImage = social?.image;
+  const ogUrl = social?.url ?? seo?.canonical;
+  if (ogTitle) lines.push(`<meta property="og:title" content="${esc(ogTitle)}">`);
+  lines.push('<meta property="og:type" content="Website">');
+  if (ogUrl) lines.push(`<meta property="og:url" content="${esc(ogUrl)}">`);
+  if (ogDescription) lines.push(`<meta property="og:description" content="${esc(ogDescription)}">`);
+  if (ogImage) lines.push(`<meta property="og:image" content="${esc(ogImage)}">`);
+  if (social?.siteName) lines.push(`<meta property="og:site_name" content="${esc(social.siteName)}">`);
+  const x = social?.x;
+  if (x) {
+    // the manual's 'Select card size' control is Large/Small; the values are
+    // emitted literally (the manual names the control, not a meta token)
+    if (x.card) lines.push(`<meta name="x:card" content="${esc(x.card)}">`);
+    const xTitle = x.title ?? ogTitle;
+    const xDescription = x.description ?? ogDescription;
+    const xImage = x.image ?? ogImage;
+    if (xTitle) lines.push(`<meta name="x:title" content="${esc(xTitle)}">`);
+    if (xDescription) lines.push(`<meta name="x:description" content="${esc(xDescription)}">`);
+    if (xImage) lines.push(`<meta name="x:image" content="${esc(xImage)}">`);
+  }
+  // Additional Tags — the manual: <meta>/<link> only, up to 10 (the door
+  // refuses more and refuses the tags Wix itself creates).
+  for (const tag of seo?.tags ?? []) {
+    lines.push(tag.type === "meta"
+      ? `<meta name="${esc(tag.name)}" content="${esc(tag.content)}">`
+      : `<link rel="${esc(tag.rel)}" href="${esc(tag.href)}">`);
+  }
+  // Structured Data Markup — JSON-LD, up to 5 markups per page.
+  for (const markup of seo?.jsonLd ?? []) {
+    lines.push(`<script type="application/ld+json">${jsonLdBytes(markup)}</script>`);
+  }
+  return lines.length ? lines.join("\n") + "\n" : "";
+}
+
+/** One custom-code block. The marker names the snippet so extract can rebuild
+ *  the model exactly; the code between the markers is the author's verbatim
+ *  bytes (no escaping, no rewriting — Wix's snippet is the author's own).
+ *  `name` is URL-encoded because it is user text and the marker is one line. */
+const customBlock = (c: CustomCode): string =>
+  `<!--nn-custom placement="${c.placement}" name="${encodeURIComponent(c.name)}" category="${c.category}"-->\n${c.code}\n<!--/nn-custom-->`;
+
+/** The snippets for one of the manual's three placements, in author order. */
+const customBlocks = (custom: CustomCode[] | undefined, placement: CustomPlacement): string =>
+  (custom ?? []).filter((c) => c.placement === placement).map(customBlock).join("\n");
+
 export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const themeName = model.theme ?? "beauty";
   const t = THEMES[themeName] ?? THEMES.beauty!;
@@ -742,6 +890,16 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
     .map(([_tier, px], i) => `@media (max-width:${px}px){.nn-page{--nn-pad:${18 - i * 2}px}}`)
     .join("\n");
   const layout = GRID[model.layout] ?? GRID.single;
+  // The custom-code placements (Wix: Head / Body – start / Body – end). Each
+  // block is emitted at its real position, so the browser can execute it:
+  // head snippets just before </head>; body-start right after <body>; body-end
+  // last, where the manual recommends third-party scripts ("Place third-party
+  // scripts at the end of the code body" — so site content is not blocked).
+  // Nothing is emitted when the page carries no snippet at that placement, so
+  // a page without custom code keeps its exact bytes.
+  const customHead = customBlocks(model.custom, "head");
+  const customBodyStart = customBlocks(model.custom, "body-start");
+  const customBodyEnd = customBlocks(model.custom, "body-end");
 
   const slotHtml = (id: SlotId) => {
     const inner = renderSections(model.slots[id], lookup, model.collections, id);
@@ -763,15 +921,12 @@ export function composePage(model: PageModel, lookup: CitizenLookup): string {
   const footer = slotHtml("footer");
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}${model.collections?.length ? ` data-collections="${encodeURIComponent(JSON.stringify(model.collections))}"` : ""}>
+<html lang="en" data-theme-domain="${esc(themeName)}" data-layout="${model.layout}"${design && (design.textStyles?.length || design.swatches?.length) ? ` data-design="${encodeURIComponent(JSON.stringify(design))}"` : ""}${model.collections?.length ? ` data-collections="${encodeURIComponent(JSON.stringify(model.collections))}"` : ""}${model.seo && Object.keys(model.seo).length ? ` data-seo="${encodeURIComponent(JSON.stringify(model.seo))}"` : ""}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(model.title)}</title>
-${model.custom?.head ? `<!--nn-head-->
-${model.custom.head}
-<!--/nn-head-->` : ""}
-${model.description ? `<meta name="description" content="${esc(model.description)}">\n` : ""}<meta name="theme-color" content="${t.light.paper}">
+${model.description ? `<meta name="description" content="${esc(model.description)}">\n` : ""}${seoHead(model)}<meta name="theme-color" content="${t.light.paper}">
 <style>
 @layer nn-page {
   :root {
@@ -869,55 +1024,85 @@ ${model.description ? `<meta name="description" content="${esc(model.description
   ${tierRules}
 }
 </style>
-</head>
+${customHead ? customHead + "\n" : ""}</head>
 <body>
-<div class="nn-page">
+${customBodyStart ? customBodyStart + "\n" : ""}<div class="nn-page">
 ${header}
 ${shell}
 ${footer}
 </div>
-${tsBlock}${fxScript}${model.custom?.body ? `
-<!--nn-body-->
-${model.custom.body}
-<!--/nn-body-->` : ""}
+${tsBlock}${fxScript}${customBodyEnd ? "\n" + customBodyEnd : ""}
 </body>
 </html>
 `;
 }
 
 export function extractPage(html: string, lookup: CitizenLookup, slug?: string): PageModel {
-  const title = unesc(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+  // ISSUE-47/ISSUE-custom: the author's own code snippets. Extract them FIRST
+  // and remove their blocks from the document before anything else is parsed:
+  // a snippet is arbitrary code and may contain text that looks like a slot or
+  // section marker; stripping it keeps the model's structure the engine's own.
+  const customs: CustomCode[] = [];
+  const customMarkerRe = /<!--nn-custom placement="([a-z-]+)" name="([^"]*)" category="([a-z]+)"-->\n([\s\S]*?)\n<!--\/nn-custom-->/g;
+  let doc = html.replace(customMarkerRe, (_whole, placement: string, nameEnc: string, category: string, code: string) => {
+    const pl = placement as CustomPlacement;
+    const cat = category as CustomCategory;
+    if ((pl === "head" || pl === "body-start" || pl === "body-end") &&
+        (cat === "essential" || cat === "marketing" || cat === "analytic" || cat === "functional")) {
+      customs.push({ name: decodeURIComponent(nameEnc), code, placement: pl, category: cat });
+    }
+    return "";
+  });
+  // Legacy (ISSUE-47) markers from pages composed before the Wix dialog shape:
+  // a head block is a Head snippet, a body block a Body – end snippet. Read
+  // after the new blocks are gone, so code inside them can never fake one.
+  const legacyHeadRe = /<!--nn-head-->\n?([\s\S]*?)\n?<!--\/nn-head-->/;
+  const legacyBodyRe = /<!--nn-body-->\n?([\s\S]*?)\n?<!--\/nn-body-->/;
+  const legacyHead = doc.match(legacyHeadRe)?.[1];
+  if (legacyHead !== undefined) {
+    customs.push({ name: "Custom head code", code: legacyHead, placement: "head", category: "essential" });
+    doc = doc.replace(legacyHeadRe, "");
+  }
+  const legacyBody = doc.match(legacyBodyRe)?.[1];
+  if (legacyBody !== undefined) {
+    customs.push({ name: "Custom body code", code: legacyBody, placement: "body-end", category: "essential" });
+    doc = doc.replace(legacyBodyRe, "");
+  }
+  const custom: PageModel["custom"] = customs.length ? customs : undefined;
+
+  const title = unesc(doc.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
   // PKG-029: the page's own identity survives the round trip — the meta
   // description is recovered when the bytes carry it (compose only ever
   // emits it for a non-empty description, so absent stays absent)
-  const descRaw = html.match(/<meta name="description" content="([^"]*)">/)?.[1];
-  const theme = html.match(/data-theme-domain="([a-z]+)"/)?.[1];
-  const layout = (html.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single") as PageModel["layout"];
-  // ISSUE-41: the design tokens ride the html tag — the source of truth, not
-  // the emitted CSS (the classes/vars are the cascade's mechanism, re-derived)
-  // ISSUE-47: the author's own bytes — the verbatim slices between the
-  // markers, no decoding (they are code, not prose)
-  let custom: PageModel["custom"] = undefined;
-  const headRaw = html.match(/<!--nn-head-->\n?([\s\S]*?)\n?<!--\/nn-head-->/)?.[1];
-  const bodyRaw = html.match(/<!--nn-body-->\n?([\s\S]*?)\n?<!--\/nn-body-->/)?.[1];
-  if (headRaw !== undefined || bodyRaw !== undefined) custom = { ...(headRaw !== undefined ? { head: headRaw } : {}), ...(bodyRaw !== undefined ? { body: bodyRaw } : {}) };
+  const descRaw = doc.match(/<meta name="description" content="([^"]*)">/)?.[1];
+  const theme = doc.match(/data-theme-domain="([a-z]+)"/)?.[1];
+  const layout = (doc.match(/data-layout="([a-z-]+)"/)?.[1] ?? "single") as PageModel["layout"];
   let design: PageModel["design"] = undefined;
   // ISSUE-46: the collections ride the html tag beside the design
   let collections: PageModel["collections"] = undefined;
-  const collRaw = html.match(/ data-collections="([^"]*)"/)?.[1];
+  const collRaw = doc.match(/ data-collections="([^"]*)"/)?.[1];
   if (collRaw) {
     try { collections = JSON.parse(decodeURIComponent(collRaw)) as PageModel["collections"]; } catch { /* corrupt is absent */ }
   }
-  const designRaw = html.match(/ data-design="([^"]*)"/)?.[1];
+  const designRaw = doc.match(/ data-design="([^"]*)"/)?.[1];
   if (designRaw) {
     try { design = JSON.parse(decodeURIComponent(designRaw)) as PageModel["design"]; } catch { /* corrupt is absent — the tokens are a loss the author can rebuild */ }
+  }
+  // SEO: the panel's own fields ride the html tag beside the design — the
+  // head tags are their emission, the marker is their source of truth. A
+  // derived og:title/og:type is never recovered as an author field, so the
+  // byte law stays exact.
+  let seo: PageModel["seo"] = undefined;
+  const seoRaw = doc.match(/ data-seo="([^"]*)"/)?.[1];
+  if (seoRaw) {
+    try { seo = JSON.parse(decodeURIComponent(seoRaw)) as PageModel["seo"]; } catch { /* corrupt is absent — the author can re-enter it */ }
   }
   // PKG-030: the Role editor's override is recovered by diffing the :root
   // block against the world's own light palette — compose only ever merges
   // what differs, so the diff is exact and the byte law round-trips.
   const t = THEMES[theme ?? "beauty"] ?? THEMES.beauty!;
   const palette: Record<string, string> = {};
-  const rootBlock = html.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  const rootBlock = doc.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
   for (const m of rootBlock.matchAll(/--([a-z-]+):([^;}\n]+)/g)) {
     const key = m[1] ?? "";
     const value = (m[2] ?? "").trim();
@@ -925,7 +1110,7 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
   }
   const slots: Partial<Record<SlotId, SectionInstance[]>> = {};
   for (const id of SLOT_IDS) {
-    const region = html.match(new RegExp(`<!--nn-slot:${id}-->([\\s\\S]*?)<!--/nn-slot:${id}-->`))?.[1];
+    const region = doc.match(new RegExp(`<!--nn-slot:${id}-->([\\s\\S]*?)<!--/nn-slot:${id}-->`))?.[1];
     if (region === undefined) continue;
     const sections: SectionInstance[] = [];
     // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
@@ -986,9 +1171,10 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
   return {
     title,
     ...(descRaw !== undefined ? { description: unesc(descRaw) } : {}),
+    ...(seo && Object.keys(seo).length ? { seo } : {}),
     ...(Object.keys(palette).length ? { palette } : {}),
     ...(design && (design.textStyles?.length || design.swatches?.length) ? { design } : {}),
-    ...(custom && (custom.head || custom.body) ? { custom } : {}),
+    ...(custom?.length ? { custom } : {}),
     ...(collections?.length ? { collections } : {}),
     theme,
     layout,

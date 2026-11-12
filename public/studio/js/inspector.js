@@ -793,38 +793,73 @@
     head.append(ph, pht);
     box.append(head);
 
-    box.append(S.el("div", { class: "insp-sec" }, "Page settings"));
+    // ---- SEO basics (Wix: Pages > More Actions > SEO Basics) ---------------
+    // Labels are the manual's: 'Title tag (title in search results)',
+    // 'Meta description (description in search results)', 'URL slug (last part
+    // of the page's URL)', 'Let search engines index this page'.
+    box.append(S.el("div", { class: "insp-sec" }, "SEO basics"));
 
-    // Title — the page's announcement; compose carries it into <title> live.
+    // the seo block is page-level model state; every write goes through the
+    // one writer. Empty values are removed, never stored (absent = the manual's
+    // default).
+    const seoBlock = () => (state.model.seo ??= {});
+    const writeSeo = (mut) => {
+      const s = seoBlock();
+      mut(s);
+      if (!Object.keys(s).length) delete state.model.seo;
+      S.record("seo: page settings");
+      S.scheduleCompose();
+    };
+
+    // Title tag — the <title> compose emits. Engines trim around 60 characters
+    // (the manual's guidance), so the label carries a live count.
     const titleRow = S.el("div", { class: "prop page-row" });
-    titleRow.append(S.el("label", {}, "Page name"));
-    const title = S.el("input", { type: "text", placeholder: "The page's name" });
+    const titleLabel = S.el("label", {}, "");
+    const paintTitle = () => {
+      const n = String(state.model.title ?? "").length;
+      titleLabel.textContent = "Title tag (title in search results) · " + n + "/60";
+      titleLabel.classList.toggle("seo-over", n > 60);
+    };
+    titleRow.append(titleLabel);
+    const title = S.el("input", { type: "text", placeholder: "The title search results show" });
     title.value = String(state.model.title ?? "");
     title.addEventListener("input", () => {
       state.model.title = title.value;
       const nm = S.$("#model-name");
       if (nm) nm.textContent = title.value;
+      paintTitle();
       S.scheduleCompose(); S.focusSelected();
     });
+    paintTitle();
     titleRow.append(title);
     box.append(titleRow);
 
-    // Meta description — the page-level longtext; composePage emits it as
-    // <meta name="description"> when non-empty (the PKG-029 model ground).
+    // Meta description — 50-160 characters (Google trims ~160); compose emits
+    // <meta name="description"> when non-empty.
     const descRow = S.el("div", { class: "prop page-row" });
-    descRow.append(S.el("label", {}, "Meta description"));
-    descRow.append(longtextInput(
-      { name: "description", tier: "recommended", type: "longtext", label: "Meta description" },
-      state.model,
-      descRow,
-    ));
+    const descLabel = S.el("label", {}, "");
+    const paintDesc = () => {
+      const n = String(state.model.description ?? "").length;
+      descLabel.textContent = "Meta description (description in search results) · " + n + "/160";
+      descLabel.classList.toggle("seo-over", n > 160 || (n > 0 && n < 50));
+    };
+    descRow.append(descLabel);
+    const desc = S.el("textarea", { class: "longtext", rows: "3", spellcheck: "false", placeholder: "50-160 characters — the sentence under the title" });
+    desc.value = String(state.model.description ?? "");
+    desc.addEventListener("input", () => {
+      if (desc.value.trim()) state.model.description = desc.value; else delete state.model.description;
+      paintDesc();
+      S.scheduleCompose();
+    });
+    paintDesc();
+    descRow.append(desc);
     box.append(descRow);
 
     // Slug — a mirror of the top bar's field, not a second truth: typing in
     // either lands in both. The mirror also adopts the URL's slug on first
     // render when the top bar was never filled (the ?slug boot path).
     const slugRow = S.el("div", { class: "prop page-row" });
-    slugRow.append(S.el("label", {}, "Slug"));
+    slugRow.append(S.el("label", {}, "URL slug (last part of the page's URL)"));
     const top = S.$("#slug-input");
     if (top && !top.value) {
       const q = new URLSearchParams(location.search).get("slug");
@@ -842,6 +877,209 @@
     }
     slugRow.append(slug);
     box.append(slugRow);
+
+    // 'Let search engines index this page' — on by default (the manual: all
+    // pages are indexed by default); off emits <meta name="robots" content="noindex">.
+    const indexRow = S.el("div", { class: "prop seo-toggle" });
+    const indexLab = S.el("label", { class: "seo-check-label" });
+    const indexCb = S.el("input", { type: "checkbox", class: "seo-check" });
+    indexCb.checked = state.model.seo?.index !== false;
+    indexCb.addEventListener("change", () => {
+      writeSeo((s) => { if (indexCb.checked) delete s.index; else s.index = false; });
+    });
+    indexLab.append(indexCb, S.el("span", {}, "Let search engines index this page"));
+    indexRow.append(indexLab);
+    box.append(indexRow);
+
+    // ---- Advanced SEO (Wix: Advanced SEO tab) ------------------------------
+    box.append(S.el("div", { class: "insp-sec" }, "Advanced SEO"));
+
+    // Canonical — the manual's default is the page URL; the edge supplies that
+    // default when none is set here.
+    const canonRow = S.el("div", { class: "prop page-row" });
+    canonRow.append(S.el("label", {}, "Canonical URL"));
+    const canon = S.el("input", { type: "text", spellcheck: "false", placeholder: "Defaults to this page's URL" });
+    canon.value = String(state.model.seo?.canonical ?? "");
+    canon.addEventListener("change", () => {
+      const v = canon.value.trim();
+      writeSeo((s) => { if (v) s.canonical = v; else delete s.canonical; });
+    });
+    canonRow.append(canon);
+    box.append(canonRow);
+
+    // Additional Tags — "You can add up to 10 tags"; only <meta>/<link>; a tag
+    // Wix already creates (description/robots/og:*/x:*/canonical) is refused.
+    const tagsHead = S.el("div", { class: "prop page-row" });
+    tagsHead.append(S.el("label", {}, "Additional Tags · up to 10"));
+    box.append(tagsHead);
+    const RESERVED = /^(description|robots|viewport|charset|theme-color|og:|x:|twitter:)/i;
+    const validMetaName = (n) => /^[A-Za-z][A-Za-z0-9:._-]*$/.test(n) && !RESERVED.test(n);
+    const validRel = (r) => /^[A-Za-z][A-Za-z0-9._-]*$/.test(r) && r.toLowerCase() !== "canonical";
+    const tagList = S.el("div", { class: "seo-tags" });
+    for (const [i, tag] of (state.model.seo?.tags ?? []).entries()) tagList.append(tagRow(i, tag));
+    box.append(tagList);
+    const tagAdd = S.el("button", { class: "palette-reset", type: "button" }, "+ Add New Tag");
+    tagAdd.addEventListener("click", () => {
+      const s = seoBlock();
+      s.tags ??= [];
+      if (s.tags.length >= 10) return;
+      s.tags.push({ type: "meta", name: "custom-tag", content: "" });
+      S.renderInspector(); S.scheduleCompose();
+    });
+    box.append(tagAdd);
+
+    function tagRow(i, tag) {
+      const row = S.el("div", { class: "seo-tag-row" });
+      const sel = S.el("select", { class: "seo-tag-type", title: "Only <meta> and <link> tags are permitted" });
+      for (const t of ["meta", "link"]) sel.append(S.el("option", { value: t }, t));
+      sel.value = tag.type;
+      const a = S.el("input", { type: "text", spellcheck: "false", placeholder: tag.type === "meta" ? "name" : "rel" });
+      a.value = tag.type === "meta" ? tag.name : tag.rel;
+      const b = S.el("input", { type: "text", spellcheck: "false", placeholder: tag.type === "meta" ? "content" : "href" });
+      b.value = tag.type === "meta" ? tag.content : tag.href;
+      const err = S.el("div", { class: "seo-err" }, "");
+      const commit = () => {
+        const isMeta = sel.value === "meta";
+        const key = a.value.trim();
+        const ok = isMeta ? validMetaName(key) : validRel(key);
+        if (!ok) {
+          err.textContent = isMeta
+            ? "That name duplicates a tag Wix creates, or is not a meta name."
+            : "That rel duplicates Wix's canonical tag, or is not a rel.";
+          return;
+        }
+        err.textContent = "";
+        writeSeo((s) => {
+          const list = s.tags ?? [];
+          list[i] = isMeta ? { type: "meta", name: key, content: b.value } : { type: "link", rel: key, href: b.value };
+          s.tags = list;
+        });
+      };
+      sel.addEventListener("change", () => {
+        if (sel.value === "meta") { a.placeholder = "name"; b.placeholder = "content"; a.value = ""; }
+        else { a.placeholder = "rel"; b.placeholder = "href"; a.value = ""; }
+        commit();
+      });
+      a.addEventListener("change", commit);
+      b.addEventListener("change", commit);
+      const del = S.el("span", { class: "page-del", title: "Delete this tag" }, "\u00d7");
+      del.addEventListener("click", () => {
+        writeSeo((s) => {
+          s.tags?.splice(i, 1);
+          if (s.tags && !s.tags.length) delete s.tags;
+        });
+        S.renderInspector();
+      });
+      row.append(sel, a, b, del, err);
+      return row;
+    }
+
+    // Structured Data Markup — JSON-LD, up to 5 markups per page.
+    const jsonHead = S.el("div", { class: "prop page-row" });
+    jsonHead.append(S.el("label", {}, "Structured Data Markup · up to 5"));
+    box.append(jsonHead);
+    const jsonList = S.el("div", { class: "seo-tags" });
+    for (const [i, markup] of (state.model.seo?.jsonLd ?? []).entries()) jsonList.append(jsonRow(i, markup));
+    box.append(jsonList);
+    const jsonAdd = S.el("button", { class: "palette-reset", type: "button" }, "+ Add New Markup");
+    jsonAdd.addEventListener("click", () => {
+      const s = seoBlock();
+      s.jsonLd ??= [];
+      if (s.jsonLd.length >= 5) return;
+      s.jsonLd.push({ "@context": "https://schema.org", "@type": "LocalBusiness", name: String(state.model.title ?? "") });
+      S.renderInspector(); S.scheduleCompose();
+    });
+    box.append(jsonAdd);
+
+    function jsonRow(i, markup) {
+      const row = S.el("div", { class: "seo-tag-row seo-json-row" });
+      const ta = S.el("textarea", { class: "seo-json", rows: "5", spellcheck: "false" });
+      ta.value = JSON.stringify(markup, null, 2);
+      const err = S.el("div", { class: "seo-err" }, "");
+      ta.addEventListener("change", () => {
+        let parsed;
+        try { parsed = JSON.parse(ta.value); } catch (e) { err.textContent = "JSON-LD: " + e.message; return; }
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { err.textContent = "JSON-LD: expected a JSON object"; return; }
+        err.textContent = "";
+        writeSeo((s) => { if (s.jsonLd) s.jsonLd[i] = parsed; });
+      });
+      const del = S.el("span", { class: "page-del", title: "Remove this markup" }, "\u00d7");
+      del.addEventListener("click", () => {
+        writeSeo((s) => { s.jsonLd?.splice(i, 1); if (s.jsonLd && !s.jsonLd.length) delete s.jsonLd; });
+        S.renderInspector();
+      });
+      row.append(ta, del, err);
+      return row;
+    }
+
+    // ---- Social share (Wix: Basics & social share > Social share) ----------
+    // og:title ← the title tag, og:description ← the meta description,
+    // og:image none by default; x:* ← the og:* values. Overrides only.
+    box.append(S.el("div", { class: "insp-sec" }, "Social share"));
+    const socialSet = (key, v) => writeSeo((s) => {
+      const social = s.social ?? {};
+      if (v === undefined) delete social[key]; else social[key] = v;
+      if (Object.keys(social).length) s.social = social; else delete s.social;
+    });
+    const ogTitleRow = S.el("div", { class: "prop page-row" });
+    ogTitleRow.append(S.el("label", {}, "og:title"));
+    const ogTitle = S.el("input", { type: "text", placeholder: "Defaults to the title tag", spellcheck: "false" });
+    ogTitle.value = String(state.model.seo?.social?.title ?? "");
+    ogTitle.addEventListener("change", () => socialSet("title", ogTitle.value.trim() || undefined));
+    ogTitleRow.append(ogTitle);
+    box.append(ogTitleRow);
+    const ogDescRow = S.el("div", { class: "prop page-row" });
+    ogDescRow.append(S.el("label", {}, "og:description"));
+    const ogDesc = S.el("textarea", { class: "longtext", rows: "2", spellcheck: "false", placeholder: "Defaults to the meta description" });
+    ogDesc.value = String(state.model.seo?.social?.description ?? "");
+    ogDesc.addEventListener("change", () => socialSet("description", ogDesc.value.trim() || undefined));
+    ogDescRow.append(ogDesc);
+    box.append(ogDescRow);
+    const ogImageRow = S.el("div", { class: "prop page-row" });
+    ogImageRow.append(S.el("label", {}, "og:image"));
+    const ogImage = S.el("input", { type: "text", spellcheck: "false", placeholder: "None — add a social image URL" });
+    ogImage.value = String(state.model.seo?.social?.image ?? "");
+    ogImage.addEventListener("change", () => socialSet("image", ogImage.value.trim() || undefined));
+    ogImageRow.append(ogImage);
+    box.append(ogImageRow);
+    const siteNameRow = S.el("div", { class: "prop page-row" });
+    siteNameRow.append(S.el("label", {}, "og:site_name"));
+    const siteName = S.el("input", { type: "text", spellcheck: "false", placeholder: "The site's name" });
+    siteName.value = String(state.model.seo?.social?.siteName ?? "");
+    siteName.addEventListener("change", () => socialSet("siteName", siteName.value.trim() || undefined));
+    siteNameRow.append(siteName);
+    box.append(siteNameRow);
+
+    // X (Twitter) — 'Select card size' Large/Small + x:title/x:description/x:image.
+    const xSet = (key, v) => writeSeo((s) => {
+      const social = s.social ?? {};
+      const x = social.x ?? {};
+      if (v === undefined) delete x[key]; else x[key] = v;
+      if (Object.keys(x).length) social.x = x; else delete social.x;
+      if (Object.keys(social).length) s.social = social; else delete s.social;
+    });
+    const xHead = S.el("div", { class: "insp-sec" }, "X (Twitter)");
+    box.append(xHead);
+    const cardRow = S.el("div", { class: "prop page-row" });
+    cardRow.append(S.el("label", {}, "Select card size"));
+    const card = S.el("select", {});
+    for (const [val, lab] of [["", "Default"], ["large", "Large"], ["small", "Small"]]) card.append(S.el("option", { value: val }, lab));
+    card.value = state.model.seo?.social?.x?.card ?? "";
+    card.addEventListener("change", () => xSet("card", card.value || undefined));
+    cardRow.append(card);
+    box.append(cardRow);
+    const xField = (label, key, ph) => {
+      const row = S.el("div", { class: "prop page-row" });
+      row.append(S.el("label", {}, label));
+      const inp = S.el("input", { type: "text", spellcheck: "false", placeholder: ph });
+      inp.value = String(state.model.seo?.social?.x?.[key] ?? "");
+      inp.addEventListener("change", () => xSet(key, inp.value.trim() || undefined));
+      row.append(inp);
+      return row;
+    };
+    box.append(xField("x:title", "title", "Defaults to og:title"));
+    box.append(xField("x:description", "description", "Defaults to og:description"));
+    box.append(xField("x:image", "image", "Defaults to og:image"));
 
     // PKG-030: the Role editor — beneath the Page section, one row per role
     // of the current world (swatch + name). A row's click opens the LANDED
@@ -1023,30 +1261,113 @@
       box.append(hint);
     }
 
-    // Steer B: the author's own head/body bytes, BEHIND an Advanced disclosure
-    // as labelled mono code fields — never a giant raw textarea up top.
+    // ---- Custom code (Wix: Settings > Custom Code → "+ Add Custom Code") ----
+    // The manual's dialog, not a raw textarea: every snippet carries a name
+    // ("Enter a name for your code"), the code itself, the placement ("Place
+    // Code in: Head, Body – start, Body – end") and the Code Type category
+    // (Essential / Marketing / Analytic / Functional; Essential by default).
+    // Snippets are invisible to visitors and execute in the composed page:
+    // head snippets in <head>, body-start right after <body>, body-end just
+    // before </body>. This engine composes one page, so this list IS that
+    // page's code — Wix's All pages / specific pages picker has no second page
+    // here. Tracking pixels do not work through custom code (the manual).
     const adv = S.el("details", { class: "tierbox page-advanced" });
-    adv.append(S.el("summary", {}, "Advanced"));
+    adv.append(S.el("summary", {}, "Custom code"));
     const advBody = S.el("div", { class: "tier-body" });
-    const codeWrap = S.el("div", { class: "custom-code" });
-    const codeField = (label, key, ph, rows) => {
-      const lab = S.el("div", { class: "custom-label" }, label);
-      const ta = S.el("textarea", { class: "custom-ta", spellcheck: "false", placeholder: ph, rows: String(rows) });
-      ta.value = String(state.model.custom?.[key] ?? "");
-      ta.addEventListener("change", () => {
-        const v = ta.value;
-        state.model.custom ??= {};
-        if (!v.trim()) { delete state.model.custom[key]; if (!Object.keys(state.model.custom).length) delete state.model.custom; }
-        else state.model.custom[key] = v;
-        S.record("custom: " + key + " " + (v.trim() ? v.length + " bytes" : "cleared"));
-        S.scheduleCompose();
-      });
-      codeWrap.append(lab, ta);
+    const customWrap = S.el("div", { class: "custom-code" });
+    const customList = () => (state.model.custom ??= []);
+    const PLACEMENTS = [["head", "Head"], ["body-start", "Body \u2013 start"], ["body-end", "Body \u2013 end"]];
+    const CATEGORIES = [["essential", "Essential"], ["marketing", "Marketing"], ["analytic", "Analytic"], ["functional", "Functional"]];
+    const labelOf = (pairs, v) => (pairs.find(([k]) => k === v) ?? [v, v])[1];
+    const field = (label, control) => {
+      const fr = S.el("div", { class: "page-row custom-field" });
+      fr.append(S.el("label", {}, label), control);
+      return fr;
     };
-    codeField("Head code", "head", "<meta ...> or <style>...</style>", 5);
-    codeField("Body code", "body", "<script>...</script>", 5);
-    codeWrap.append(S.el("div", { class: "code-note" }, "Your own bytes, verbatim. The page's laws still judge what they carry."));
-    advBody.append(codeWrap);
+    const selectOf = (pairs, value) => {
+      const sel = S.el("select", { class: "custom-select" });
+      for (const [k, label] of pairs) sel.append(S.el("option", { value: k }, label));
+      sel.value = value;
+      return sel;
+    };
+
+    // per-snippet editor — the summary row expands to the manual's fields
+    const snippetRow = (snip, idx) => {
+      const row = S.el("div", { class: "custom-row" });
+      const head = S.el("div", { class: "custom-row-head" });
+      head.append(
+        S.el("span", { class: "custom-row-name" }, snip.name || "(unnamed)"),
+        S.el("span", { class: "custom-row-meta" }, labelOf(PLACEMENTS, snip.placement) + " \u00b7 " + labelOf(CATEGORIES, snip.category)),
+      );
+      const del = S.el("span", { class: "page-del", title: "Remove this snippet" }, "\u00d7");
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        customList().splice(idx, 1);
+        if (!state.model.custom.length) delete state.model.custom;
+        S.record("custom: removed a snippet");
+        S.renderInspector(); S.scheduleCompose();
+      });
+      head.append(del);
+      const form = S.el("div", { class: "custom-form", hidden: true });
+      const name = S.el("input", { type: "text", class: "custom-name", spellcheck: "false", placeholder: "Enter a name for your code" });
+      name.value = snip.name;
+      const code = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>…</script> or <meta …>" });
+      code.value = snip.code;
+      const placement = selectOf(PLACEMENTS, snip.placement);
+      const category = selectOf(CATEGORIES, snip.category);
+      const apply = S.el("button", { type: "button", class: "custom-apply" }, "Apply");
+      const applyNow = () => {
+        const nm = name.value.trim();
+        if (!nm) { S.flash("a snippet needs a name"); return; }
+        if (!code.value.trim()) { S.flash("a snippet needs code"); return; }
+        snip.name = nm; snip.code = code.value; snip.placement = placement.value; snip.category = category.value;
+        S.record("custom: " + nm + " (" + placement.value + ")");
+        S.scheduleCompose(); S.renderInspector();
+      };
+      apply.addEventListener("click", applyNow);
+      form.append(
+        field("Code snippet", code),
+        field("Enter a name for your code", name),
+        field("Place code in", placement),
+        field("Code type", category),
+        apply,
+      );
+      head.addEventListener("click", () => { form.hidden = !form.hidden; });
+      row.append(head, form);
+      return row;
+    };
+    customList().forEach((snip, i) => customWrap.append(snippetRow(snip, i)));
+
+    // the add dialog — hidden until "+ Add Custom Code"; Apply appends one
+    const addWrap = S.el("div", { class: "custom-add-wrap", hidden: true });
+    const aName = S.el("input", { type: "text", class: "custom-name", spellcheck: "false", placeholder: "Enter a name for your code" });
+    const aCode = S.el("textarea", { class: "custom-ta", spellcheck: "false", rows: "5", placeholder: "<script>…</script> or <meta …>" });
+    const aPlacement = selectOf(PLACEMENTS, "head");
+    const aCategory = selectOf(CATEGORIES, "essential");
+    const aApply = S.el("button", { type: "button", class: "custom-apply" }, "Apply");
+    const aCancel = S.el("button", { type: "button", class: "custom-cancel" }, "Cancel");
+    aApply.addEventListener("click", () => {
+      const nm = aName.value.trim();
+      if (!nm) { S.flash("a snippet needs a name"); return; }
+      if (!aCode.value.trim()) { S.flash("a snippet needs code"); return; }
+      customList().push({ name: nm, code: aCode.value, placement: aPlacement.value, category: aCategory.value });
+      S.record("custom: added " + nm + " (" + aPlacement.value + ")");
+      S.scheduleCompose(); S.renderInspector();
+    });
+    aCancel.addEventListener("click", () => { addWrap.hidden = true; });
+    addWrap.append(
+      field("Code snippet", aCode),
+      field("Enter a name for your code", aName),
+      field("Place code in", aPlacement),
+      field("Code type", aCategory),
+      aApply, aCancel,
+    );
+    const add = S.el("button", { type: "button", class: "custom-add" }, "+ Add Custom Code");
+    add.addEventListener("click", () => { addWrap.hidden = false; });
+    customWrap.append(add, addWrap);
+    customWrap.append(S.el("div", { class: "code-note" },
+      "Snippets are invisible to visitors and execute in the composed page. Tracking scripts (Google Analytics, Google Tag Manager, Facebook & TikTok pixels) do not work through custom code — use a marketing integration. Add defer to third-party scripts and keep them in Body \u2013 end, as Wix's performance guide advises. The page's laws still judge what your code carries."));
+    advBody.append(customWrap);
     adv.append(advBody);
     box.append(adv);
   }

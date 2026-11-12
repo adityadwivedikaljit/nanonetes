@@ -24,6 +24,9 @@ import { citizenKinds } from "../shared/webnetes/catalog/registry.ts";
 // issue #3: the studio's own save→load hands (the same pure handlers the
 // server routes stand on) — the instance-bound ground rides them
 import { loadSite, saveSite } from "../shared/webnetes/studio/handlers.ts";
+// the SEO workstream: the sitemap/robots files are pure functions (the edge
+// binds the URL + KV record, these tests bind the same arguments)
+import { pagesSitemap, robotsTxt, siteSeoFiles, sitemapIndex, withDefaultCanonical } from "../shared/webnetes/seo.ts";
 
 const model: PageModel = {
   title: "The Catalog House",
@@ -707,3 +710,270 @@ Deno.test("page byte law: the five missing elements compose and round-trip byte-
   assertEquals(composePage(extractPage(html, L), L), html, "the composed page round-trips byte-exact");
 });
 
+
+// ---------- SEO: the Wix per-page panel (title/description/OG/canonical/JSON-LD) ----------
+// The manual's labels and defaults, quoted in the model's comments; these
+// tests prove the composed BYTES carry them and the round trip is exact.
+const SEO_PAGE: PageModel = {
+  ...model,
+  description: "Rooms that hold lives — measured, made, handed over.",
+  seo: {
+    canonical: "https://cataloghouse.example/",
+    index: false,
+    tags: [
+      { type: "meta", name: "geo.region", content: "IN-HR" },
+      { type: "link", rel: "alternate", href: "https://cataloghouse.example/hi/" },
+    ],
+    jsonLd: [{
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: "The Catalog House",
+      areaServed: ["Gurgaon", "Delhi"],
+    }],
+    social: {
+      title: "The Catalog House — rooms that hold lives",
+      description: "Measured, made, handed over.",
+      image: "https://cataloghouse.example/og.jpg",
+      siteName: "The Catalog House",
+      x: { card: "large", title: "The Catalog House", description: "Rooms, measured.", image: "https://cataloghouse.example/x.jpg" },
+    },
+  },
+};
+
+Deno.test("seo: the composed head carries title, description, canonical, robots, og and x", () => {
+  const html = composePage(SEO_PAGE, L);
+  assertMatch(html, /<title>The Catalog House<\/title>/);
+  assertMatch(html, /<meta name="description" content="Rooms that hold lives — measured, made, handed over\.">/);
+  assertMatch(html, /<link rel="canonical" href="https:\/\/cataloghouse\.example\/">/);
+  assertMatch(html, /<meta name="robots" content="noindex">/, "'Let search engines index this page' off emits noindex");
+  assertMatch(html, /<meta property="og:title" content="The Catalog House — rooms that hold lives">/);
+  assertMatch(html, /<meta property="og:type" content="Website">/, "og:type is always Website (the manual)");
+  assertMatch(html, /<meta property="og:url" content="https:\/\/cataloghouse\.example\/">/);
+  assertMatch(html, /<meta property="og:description" content="Measured, made, handed over\.">/);
+  assertMatch(html, /<meta property="og:image" content="https:\/\/cataloghouse\.example\/og\.jpg">/);
+  assertMatch(html, /<meta property="og:site_name" content="The Catalog House">/);
+  assertMatch(html, /<meta name="x:card" content="large">/);
+  assertMatch(html, /<meta name="x:title" content="The Catalog House">/);
+  assertMatch(html, /<meta name="x:description" content="Rooms, measured\.">/);
+  assertMatch(html, /<meta name="x:image" content="https:\/\/cataloghouse\.example\/x\.jpg">/);
+});
+
+Deno.test("seo: Additional Tags emit only the two permitted types, and JSON-LD rides a script", () => {
+  const html = composePage(SEO_PAGE, L);
+  assertMatch(html, /<meta name="geo\.region" content="IN-HR">/);
+  assertMatch(html, /<link rel="alternate" href="https:\/\/cataloghouse\.example\/hi\/">/);
+  assertMatch(html, /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"LocalBusiness","name":"The Catalog House","areaServed":\["Gurgaon","Delhi"\]\}<\/script>/);
+});
+
+Deno.test("seo: the manual's cascade — og:title from the title, og:type always, no image by default", () => {
+  const plain: PageModel = { ...model, description: "A sentence." };
+  const html = composePage(plain, L);
+  assertMatch(html, /<meta property="og:title" content="The Catalog House">/);
+  assertMatch(html, /<meta property="og:type" content="Website">/);
+  assertMatch(html, /<meta property="og:description" content="A sentence\.">/);
+  assert(!/<meta property="og:image"/.test(html), "og:image is none unless set (the manual)");
+  assert(!/<link rel="canonical"/.test(html), "no canonical field, no canonical tag in the pure model");
+  assert(!/<meta name="robots"/.test(html), "all pages indexed by default — no robots meta");
+  assert(!/<meta name="x:/.test(html), "no X settings, no x:* tags");
+});
+
+Deno.test("seo: canonical auto — withDefaultCanonical supplies the page URL, an author's wins", () => {
+  const auto = withDefaultCanonical({ ...model }, "https://demo.nanonetes.com/");
+  assertMatch(composePage(auto, L), /<link rel="canonical" href="https:\/\/demo\.nanonetes\.com\/">/);
+  assertMatch(composePage(auto, L), /<meta property="og:url" content="https:\/\/demo\.nanonetes\.com\/">/);
+  const set = withDefaultCanonical(SEO_PAGE, "https://demo.nanonetes.com/");
+  assertMatch(composePage(set, L), /<link rel="canonical" href="https:\/\/cataloghouse\.example\/">/, "the author's canonical is kept");
+});
+
+Deno.test("seo: the block survives compose → extract → compose byte-exact, and the marker carries it", () => {
+  // the canonical-order law: validate BEFORE composing (the validator is the
+  // canonicalizer; raw shorthand would make the byte law read false)
+  const page = pageModelFromRaw(JSON.parse(JSON.stringify(SEO_PAGE)));
+  const html = composePage(page, L);
+  assertMatch(html, / data-seo="/, "the seo block rides the html marker");
+  const back = extractPage(html, L);
+  assertEquals(back.seo, page.seo, "extract recovers the exact block");
+  assertEquals(composePage(back, L), html, "the byte law holds with SEO set");
+});
+
+Deno.test("seo validation: the door carries the whole block and names the limit on refusal", () => {
+  const parsed = pageModelFromRaw(JSON.parse(JSON.stringify(SEO_PAGE)));
+  assertEquals(parsed.seo?.canonical, "https://cataloghouse.example/");
+  assertEquals(parsed.seo?.index, false);
+  assertEquals(parsed.seo?.tags?.length, 2);
+  assertEquals(parsed.seo?.jsonLd?.length, 1);
+  assertEquals(parsed.seo?.social?.x?.card, "large");
+
+  const eleven = Array.from({ length: 11 }, (_, i) => ({ type: "meta", name: `custom-${i}`, content: "x" }));
+  let tagErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, seo: { tags: eleven } }); } catch (e) { tagErr = (e as Error).message; }
+  assertMatch(tagErr, /seo\.tags: at most 10/);
+
+  let dupErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, seo: { tags: [{ type: "meta", name: "og:title", content: "x" }] } }); } catch (e) { dupErr = (e as Error).message; }
+  assertMatch(dupErr, /duplicates a tag Wix creates automatically/);
+
+  let linkErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, seo: { tags: [{ type: "link", rel: "canonical", href: "https://x.test/" }] } }); } catch (e) { linkErr = (e as Error).message; }
+  assertMatch(linkErr, /duplicates a tag Wix creates automatically/);
+
+  const six = Array.from({ length: 6 }, () => ({ "@type": "Thing" }));
+  let jsonErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, seo: { jsonLd: six } }); } catch (e) { jsonErr = (e as Error).message; }
+  assertMatch(jsonErr, /at most 5 markups/);
+
+  let socialErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, seo: { social: { title: "x".repeat(81) } } }); } catch (e) { socialErr = (e as Error).message; }
+  assertMatch(socialErr, /seo\.social\.title/, "social titles are capped at 80 (the manual's guidance)");
+
+  let cardErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, seo: { social: { x: { card: "huge" } } } }); } catch (e) { cardErr = (e as Error).message; }
+  assertMatch(cardErr, /seo\.social\.x\.card/);
+});
+
+Deno.test("seo §§88: the studio writer runCompose names the page-level seo block", () => {
+  const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
+  assertMatch(writer, /seo: state\.model\.seo/, "runCompose names the seo field in the composed payload");
+});
+
+// ---------- custom code (Wix: Settings > Custom Code → "+ Add Custom Code") --
+// The manual's dialog: name, code, "Place Code in" (Head / Body – start / Body
+// – end), and the Code Type category. The placement is what makes the code
+// load and execute: head snippets belong inside <head>, body-start snippets
+// directly after <body>, body-end snippets last (where the performance guide
+// says third-party scripts belong so normal content is not blocked).
+// https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site
+// https://support.wix.com/en/article/site-performance-using-third-party-code-on-your-site
+const CUSTOM_PAGE = {
+  title: "Custom Code House",
+  theme: "beauty",
+  layout: "single" as const,
+  custom: [
+    { name: "Site verification", code: '<meta name="verify-me" content="yes">\n<script>window.__NN_HEAD = 1;</script>', placement: "head", category: "essential" },
+    { name: "Opening helper", code: '<script>window.__NN_START = 1;</script>', placement: "body-start", category: "functional" },
+    { name: "Visit analytics", code: '<script>window.__NN_END = 1;</script>\n<!-- third-party, deferred -->', placement: "body-end", category: "analytic" },
+  ],
+  slots: { main: [{ kind: "hero", props: {} }] },
+};
+
+Deno.test("custom: the three placements emit inside the real head and body positions", () => {
+  const page = pageModelFromRaw(JSON.parse(JSON.stringify(CUSTOM_PAGE)));
+  const html = composePage(page, L);
+  const headAt = html.indexOf("</head>");
+  const bodyAt = html.indexOf("<body>");
+  const pageAt = html.indexOf('class="nn-page"');
+  const endAt = html.indexOf("</body>", pageAt);
+  const headCode = html.indexOf("window.__NN_HEAD");
+  const startCode = html.indexOf("window.__NN_START");
+  const endCode = html.indexOf("window.__NN_END");
+  assert(headCode > -1 && headCode < headAt, "Head snippet is inside <head>");
+  assert(startCode > bodyAt && startCode < pageAt, "Body – start snippet is right after <body>");
+  assert(endCode > pageAt && endCode < endAt, "Body – end snippet is before </body>");
+  assertEquals((html.match(/<!--nn-custom /g) ?? []).length, 3, "one marker per snippet");
+  assertEquals((html.match(/<!--\/nn-custom-->/g) ?? []).length, 3, "one closing marker per snippet");
+});
+
+Deno.test("custom: the snippet bytes are verbatim — never rewritten or escaped", () => {
+  const page = pageModelFromRaw(JSON.parse(JSON.stringify(CUSTOM_PAGE)));
+  const html = composePage(page, L);
+  for (const snippet of page.custom ?? []) {
+    assert(html.includes(snippet.code), `the ${snippet.placement} snippet's own bytes are emitted verbatim`);
+  }
+  assert(html.includes("<!-- third-party, deferred -->"), "an HTML comment inside code survives verbatim");
+});
+
+Deno.test("custom: the whole list survives compose → extract → compose byte-exact", () => {
+  const page = pageModelFromRaw(JSON.parse(JSON.stringify(CUSTOM_PAGE)));
+  const html = composePage(page, L);
+  const back = extractPage(html, L);
+  assertEquals(back.custom, page.custom, "name, code, placement and category all ride back");
+  assertEquals(composePage(back, L), html, "the byte law holds with custom code set");
+  // a page with no custom code keeps its exact bytes (nothing is emitted)
+  const plain = pageModelFromRaw({ title: "Plain", layout: "single", slots: {} });
+  const plainHtml = composePage(plain, L);
+  assert(!plainHtml.includes("nn-custom"), "no snippet, no marker");
+});
+
+Deno.test("custom: the door requires name + placement, defaults category to Essential, and carries legacy head/body", () => {
+  const parsed = pageModelFromRaw(JSON.parse(JSON.stringify(CUSTOM_PAGE)));
+  assertEquals(parsed.custom?.length, 3);
+  assertEquals(parsed.custom?.[2]?.category, "analytic");
+
+  let nameErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, custom: [{ code: "<script>x</script>", placement: "head" }] }); } catch (e) { nameErr = (e as Error).message; }
+  assertMatch(nameErr, /custom\[0\]\.name/, "a snippet without a name is refused by path");
+
+  let placeErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, custom: [{ name: "N", code: "<script>x</script>" }] }); } catch (e) { placeErr = (e as Error).message; }
+  assertMatch(placeErr, /custom\[0\]\.placement/, "the manual states no placement default — the door refuses an absent one");
+
+  let badPlaceErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, custom: [{ name: "N", code: "x", placement: "footer" }] }); } catch (e) { badPlaceErr = (e as Error).message; }
+  assertMatch(badPlaceErr, /expected head\|body-start\|body-end/);
+
+  const defaulted = pageModelFromRaw({ title: "T", layout: "single", slots: {}, custom: [{ name: "N", code: "x", placement: "body-end" }] });
+  assertEquals(defaulted.custom?.[0]?.category, "essential", "the manual's default category is Essential");
+
+  let closeErr = "";
+  try { pageModelFromRaw({ title: "T", layout: "single", slots: {}, custom: [{ name: "N", code: "<!--/nn-custom-->", placement: "head" }] }); } catch (e) { closeErr = (e as Error).message; }
+  assertMatch(closeErr, /would end the snippet early/, "a snippet cannot forge its own closing marker");
+
+  // the pre-dialog ISSUE-47 shape still opens: head → Head, body → Body – end
+  const legacy = pageModelFromRaw({ title: "T", layout: "single", slots: {}, custom: { head: "<meta name=legacy>", body: "<script>legacy()</script>" } });
+  assertEquals(legacy.custom?.map((c) => c.placement), ["head", "body-end"]);
+  const legacyHtml = composePage(legacy, L);
+  assert(legacyHtml.includes("<!--nn-custom placement=\"head\""));
+  assertEquals(extractPage(legacyHtml, L).custom?.[1]?.code, "<script>legacy()</script>");
+});
+
+Deno.test("custom §§88: the studio writer runCompose names the custom snippets", () => {
+  const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
+  assertMatch(writer, /custom: state\.model\.custom/, "runCompose names the custom field in the composed payload");
+});
+
+// ---------- the sitemap + robots files (Wix article: understanding-your-sites-sitemap-file) ----------
+Deno.test("sitemap: the index lists pages-sitemap.xml; robots points at the index", () => {
+  const files = siteSeoFiles(SEO_PAGE, "https://demo.nanonetes.com/", "2026-11-12");
+  assertMatch(files.index, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assertMatch(files.index, /<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assertMatch(files.index, /<loc>https:\/\/demo\.nanonetes\.com\/pages-sitemap\.xml<\/loc>/);
+  assertMatch(files.index, /<lastmod>2026-11-12<\/lastmod>/);
+  assertMatch(files.robots, /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/demo\.nanonetes\.com\/sitemap\.xml\n$/);
+});
+
+Deno.test("sitemap: the pages urlset carries loc, lastmod and image:loc", () => {
+  const withImage: PageModel = {
+    ...model,
+    slots: {
+      ...model.slots,
+      main: [...(model.slots.main ?? []), { kind: "image", props: { src: "assets/studio/room.jpg", alt: "A room, named.", shape: "arch", focal: "" } }],
+    },
+  };
+  const files = siteSeoFiles(withImage, "https://demo.nanonetes.com/", "2026-11-12");
+  assertMatch(files.pages, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1">/);
+  assertMatch(files.pages, /<loc>https:\/\/demo\.nanonetes\.com\/<\/loc>/);
+  assertMatch(files.pages, /<lastmod>2026-11-12<\/lastmod>/);
+  assertMatch(files.pages, /<image:image><image:loc>https:\/\/demo\.nanonetes\.com\/assets\/studio\/room\.jpg<\/image:loc><\/image:image>/);
+  // an absolute image URL stays absolute
+  const abs: PageModel = { ...withImage, slots: { ...withImage.slots, main: [...(withImage.slots.main ?? []).slice(0, -1), { kind: "image", props: { src: "https://cdn.example/a.jpg" } }] } };
+  assertMatch(siteSeoFiles(abs, "https://demo.nanonetes.com/").pages, /<image:loc>https:\/\/cdn\.example\/a\.jpg<\/image:loc>/);
+});
+
+Deno.test("sitemap: a noindexed page, or one whose canonical points elsewhere, is left out", () => {
+  const off: PageModel = { ...model, seo: { index: false } };
+  assertEquals(siteSeoFiles(off, "https://demo.nanonetes.com/").pages.includes("<url>"), false);
+  const elsewhere: PageModel = { ...model, seo: { canonical: "https://other.example/" } };
+  assertEquals(siteSeoFiles(elsewhere, "https://demo.nanonetes.com/").pages.includes("<url>"), false);
+  // a trailing slash difference is the same page
+  const slash: PageModel = { ...model, seo: { canonical: "https://demo.nanonetes.com" } };
+  assert(siteSeoFiles(slash, "https://demo.nanonetes.com/").pages.includes("<url>"));
+});
+
+Deno.test("sitemap: the builders escape XML and stay deterministic", () => {
+  const idx = sitemapIndex([{ loc: "https://x.test/?a=1&b=2", lastmod: "2026-11-12" }]);
+  assertMatch(idx, /a=1&amp;b=2/);
+  const pages = pagesSitemap([{ loc: "https://x.test/", lastmod: "2026-11-12", images: ["https://x.test/a&b.jpg"] }]);
+  assertMatch(pages, /a&amp;b\.jpg/);
+  assertEquals(robotsTxt("https://x.test/sitemap.xml"), "User-agent: *\nAllow: /\n\nSitemap: https://x.test/sitemap.xml\n");
+  assertEquals(siteSeoFiles(model, "https://x.test/"), siteSeoFiles(model, "https://x.test/"));
+});

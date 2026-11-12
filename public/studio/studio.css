@@ -236,10 +236,24 @@ main.studio.no-right { grid-template-columns: 248px minmax(0, 1fr); }
 .kiln-folder { all: unset; cursor: pointer; font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); }
 .kiln-folder.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 #media-host .kiln-grid { max-height: none; }
-/* ISSUE-47: the author's own head/body bytes */
+/* ISSUE-47/ISSUE-custom: the author's own code snippets (Wix Custom Code) */
 .custom-code { display: grid; gap: 4px; margin-bottom: 8px; }
 .custom-label { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
 .custom-ta { width: 100%; box-sizing: border-box; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: 11.5px/1.5 ui-monospace, monospace; resize: vertical; }
+/* the Wix add-dialog as a typography-only list — hairline rows, no cards */
+.custom-row { border-bottom: 1px solid var(--line); }
+.custom-row-head { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; cursor: pointer; }
+.custom-row-name { font-size: 12.5px; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.custom-row-meta { margin-left: auto; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.custom-form, .custom-add-wrap { display: grid; gap: 8px; padding: 4px 0 12px; }
+.custom-form[hidden], .custom-add-wrap[hidden] { display: none; }
+.custom-field { margin-bottom: 0; }
+.custom-select, .custom-name { width: 100%; box-sizing: border-box; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: inherit; font-size: 12.5px; }
+.custom-apply, .custom-cancel, .custom-add { all: unset; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; border-radius: 7px; text-align: center; }
+.custom-apply { background: var(--accent); color: #fff; }
+.custom-cancel { border: 1px solid var(--line); color: var(--soft); margin-left: 6px; }
+.custom-add { border: 1px solid var(--line); color: var(--soft); margin-top: 6px; }
+.custom-add:hover, .custom-cancel:hover { color: var(--ink); border-color: var(--line-2); }
 .coll-record { display: flex; gap: 4px; align-items: center; }
 .coll-record input { flex: 1; min-width: 0; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 11.5px; }
 .list-bind { align-items: center; }
@@ -1002,3 +1016,19 @@ header.top .grid-toggle[aria-pressed="true"] { color: var(--accent); background:
 .domain-strip .ds-pop-note { font-size: 11.5px; line-height: 1.5; color: var(--soft); }
 .domain-strip .ds-pop-mail { font-size: 12px; color: var(--accent); text-decoration: none; justify-self: start; }
 .domain-strip .ds-pop-mail:hover { text-decoration: underline; }
+
+/* SEO panel — the Wix 'SEO basics' / 'Advanced SEO' / 'Social share' rows.
+   Typography only: the same .prop dressing, plus the tag rows and the red
+   guidance count (the manual's 60/160/80/300 character guidance, never a
+   block: Wix warns, it does not refuse). */
+.prop label.seo-over { color: var(--red); }
+.prop .seo-err { font-size: 10.5px; line-height: 1.4; color: var(--red); margin-top: 3px; }
+.prop.seo-toggle { margin-bottom: 11px; }
+.seo-check-label { display: flex !important; align-items: center; gap: 7px; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; color: var(--ink); cursor: pointer; padding-right: 0 !important; }
+.seo-check { width: auto !important; accent-color: var(--accent); margin: 0; }
+.seo-tags { display: grid; gap: 6px; margin-bottom: 7px; }
+.seo-tag-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 5px; align-items: start; }
+.seo-tag-row .seo-err { grid-column: 1 / -1; }
+.seo-tag-row input, .seo-tag-row select { width: 100%; min-width: 0; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; font: inherit; font-size: 12px; }
+.seo-json-row { grid-template-columns: minmax(0, 1fr) auto; }
+.seo-json { width: 100%; min-height: 92px; font: 11.5px/1.5 ui-monospace, monospace; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px; resize: vertical; }
