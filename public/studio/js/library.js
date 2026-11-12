@@ -267,89 +267,279 @@
     grid.append(add);
   };
 
-  // ISSUE-45: the media library — the site's shelves in one view: the
-  // folder chips, the tiles with their usage truth (N× on the page), the
-  // upload into the selected shelf, and the replace click (a selected
-  // section with a picture takes the tile's path).
+  // ---- THE MEDIA MANAGER (Wix: Add Elements > Media → My Uploads) ----------
+  // The manual's grammar, kept: the site's uploaded pictures in one grid with
+  // thumbnails; select one → Title → Alt text (defaults to the title) → Done;
+  // "Add to Page" places it. The record shelf rides the ASSET-LIBRARY EDGE
+  // PATH (/api/assets/<site>, assets.js) as one library named "Media" — no
+  // new route, no second store. The honesty law is enforced at the door: a
+  // picture with no effective alt (authored alt, else title) never enters the
+  // page.
+  //   https://support.wix.com/en/article/studio-editor-adding-alt-text-to-images
+  //   https://support.wix.com/en/article/studio-editor-adding-creating-and-uploading-images
+  const MEDIA_MAX_KB = 300;
+  const MEDIA_TYPES = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "image/gif": ".gif" };
+  const mediaSite = () =>
+    (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").split("~")[0] || "";
+  const mediaThumb = (site, rec) => {
+    if (rec.path.startsWith("data:image/")) return rec.path;
+    return "/api/studio/media?slug=" + encodeURIComponent(site) + "&name=" +
+      encodeURIComponent(rec.path.replace(/^assets\/studio\//, ""));
+  };
+  const mediaSafeName = (file) => {
+    const ext = (file.name.match(/\.(jpe?g|png|webp|gif)$/i)?.[0] ?? MEDIA_TYPES[file.type] ?? "").toLowerCase();
+    const stem = file.name.replace(/\.[^.]*$/, "").replace(/[^A-Za-z0-9.-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "picture";
+    return stem + (ext || ".png");
+  };
+  const readDataUrl = (file) =>
+    new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result));
+      r.onerror = () => reject(new Error("the file could not be read"));
+      r.readAsDataURL(file);
+    });
+
   S.renderMediaLibrary = async (hostArg) => {
     const host = hostArg ?? S.$("#media-host");
     if (!host) return;
-    const slug = new URLSearchParams(location.search).get("slug") ?? S.$("#slug-input")?.value ?? "";
-    host.replaceChildren(S.el("div", { class: "kiln-empty" }, "Opening the shelves…"));
-    let files = [], folders = [];
-    try {
-      const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(slug)).then((x) => x.json());
-      if (r.ok) { files = r.files ?? []; folders = r.folders ?? []; }
-    } catch { /* edge mode: the honest empty state below */ }
-    // the usage truth: which paths the page actually carries
-    const used = {};
-    for (const arr of Object.values(state.model.slots)) {
-      for (const sec of arr ?? []) {
-        for (const v of Object.values(sec.props ?? {})) {
-          if (typeof v === "string" && v.startsWith("assets/studio/")) used[v] = (used[v] ?? 0) + 1;
-        }
-      }
+    const M = window.StudioEngine?.media;
+    if (!M) {
+      host.replaceChildren(S.el("div", { class: "kiln-empty" },
+        "The media engine did not load — reload the studio (the engine bundle carries the media contract)."));
+      return;
     }
-    const selHasPicture = (() => {
-      const sec = (state.model.slots.main ?? []).find((x) => x.id === state.selectedId);
-      return !!(sec && Object.values(sec.props ?? {}).some((v) => typeof v === "string" && (v.startsWith("assets/studio/") || v.startsWith("data:image/"))));
-    })();
-    host.replaceChildren();
-    host.append(S.el("div", { class: "insp-sec" }, "Media library"));
-    const hint = S.el("div", { class: "kiln-empty" }, selHasPicture
-      ? "Click a tile to swap it into the selected element."
-      : "Select a section with a picture, then click a tile to swap it.");
-    hint.style.marginBottom = "6px";
-    host.append(hint);
+    const site = mediaSite();
+    if (S.__mediaSite !== site) { S.__mediaSite = site; S.__mediaSel = null; S.__mediaMsg = null; }
+    host.replaceChildren(S.el("div", { class: "kiln-empty" }, "Opening the site's media..."));
+    let scan = { records: [], invalid: 0 };
+    try {
+      scan = M.mediaFromLibraries(S.assetLibs ? S.assetLibs(site) : []);
+    } catch (e) {
+      host.replaceChildren(S.el("div", { class: "kiln-empty" }, "The media shelf could not be read: " + String(e.message ?? e).slice(0, 140)));
+      return;
+    }
+    let files = [], folders = [];
+    if (site) {
+      try {
+        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(site)).then((x) => x.json());
+        if (r.ok) { files = r.files ?? []; folders = r.folders ?? []; }
+      } catch { /* the edge has no disk listing; the shelf's records still list */ }
+    }
+    let records = scan.records;
     let folder = "";
-    const chips = S.el("div", { class: "kiln-folders" });
-    const grid = S.el("div", { class: "kiln-grid" });
-    const draw = async () => {
-      chips.replaceChildren();
+    let views = M.mergeMedia(records, files);
+    const draw = (msg, bad) => {
+      if (msg !== undefined) S.__mediaMsg = { text: msg, bad: bad === true };
+      views = M.mergeMedia(records, files);
+      const visible = folder
+        ? views.filter((v) => v.path.startsWith("assets/studio/" + folder + "/"))
+        : views;
+      let selected = visible.find((v) => v.path === S.__mediaSel) ?? visible[0] ?? null;
+      if (selected) S.__mediaSel = selected.path;
+      host.replaceChildren();
+      const root = S.el("div", { class: "media-manager" });
+      const head = S.el("div", { class: "mm-head" });
+      const titles = S.el("div", { class: "mm-titles" });
+      titles.append(S.el("div", { class: "mm-title" }, "Media Manager"));
+      titles.append(S.el("div", { class: "mm-sub" },
+        "My Uploads — this site's pictures. Alt text is the honesty law: a picture enters the page named."));
+      const up = S.el("button", { class: "mm-primary", type: "button" }, "+ Upload Media");
+      head.append(titles, up);
+      const input = S.el("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", multiple: "" });
+      input.className = "mm-file";
+      input.hidden = true;
+      up.addEventListener("click", () => input.click());
+      up.title = folder ? "Upload into " + folder : "Upload to the site's shelf";
+      const note = S.el("div", { class: "mm-sources" },
+        "Drag files here, or upload from your computer. The other Wix sources (My Wix Account, Connect, Import) are not part of this build.");
+
+      const status = S.el("div", { class: "mm-status", role: "status" });
+      if (S.__mediaMsg) {
+        status.textContent = S.__mediaMsg.text;
+        status.classList.toggle("bad", S.__mediaMsg.bad);
+      }
+      if (scan.invalid) {
+        status.textContent = (status.textContent ? status.textContent + " · " : "") +
+          scan.invalid + " stored record(s) were malformed and left out.";
+        status.classList.add("bad");
+      }
+
+      const chips = S.el("div", { class: "kiln-folders" });
       for (const [lab, val] of [["All", ""], ...folders.map((f) => [f, f])]) {
         const ch = S.el("button", { class: "kiln-folder" + (folder === val ? " on" : ""), type: "button" }, lab);
-        ch.addEventListener("click", () => { folder = val; void draw(); });
+        ch.addEventListener("click", () => { folder = val; draw(); });
         chips.append(ch);
       }
-      grid.replaceChildren();
-      // the shelf's own read: the list endpoint filters server-side
-      try {
-        const q = "/api/studio/media-list?slug=" + encodeURIComponent(slug) + (folder ? "&folder=" + encodeURIComponent(folder) : "");
-        const r = await fetch(q).then((x) => x.json());
-        if (r.ok) { files = r.files ?? []; folders = r.folders ?? []; }
-      } catch { /* the honest empty state below */ }
-      const shown = files;
-      if (!shown.length) { grid.append(S.el("div", { class: "kiln-empty" }, "Nothing on this shelf yet.")); return; }
-      for (const f of shown) {
-        const n = used[f.path] ?? 0;
-        const tile = S.el("button", { class: "kiln-tile", type: "button", title: f.path });
-        const img = S.el("img", { alt: f.name });
-        img.src = "/api/studio/media?slug=" + encodeURIComponent(slug) + "&name=" + encodeURIComponent(f.path.replace("assets/studio/", ""));
-        tile.append(img, S.el("span", { class: "kiln-name" }, f.name + (n ? ` · ${n}×` : "")));
-        tile.addEventListener("click", () => {
-          const sec = (state.model.slots.main ?? []).find((x) => x.id === state.selectedId);
-          if (!sec) return;
-          // the media-typed props (the citizen's own spec) — a fresh picture
-          // (src "") is as replaceable as a filled one
-          const c = state.citizens.find((x) => x.kind === sec.kind);
-          const mediaKeys = (c?.propSpecs ?? []).filter((p) => p.type === "media").map((p) => p.name);
-          const filled = mediaKeys.find((k) => typeof sec.props?.[k] === "string" && sec.props[k]);
-          const key = filled ?? mediaKeys[0];
-          if (!key) return;
-          // THE DRAFT IS THE WRITER'S INPUT: the rebuild merges
-          // {...defaults, ...props, ...draft} — a model-only write loses to
-          // the selection-seeded draft on the very next compose. Write both.
-          sec.props[key] = f.path;
-          state.working[sec.id] = { ...state.working[sec.id], [key]: f.path };
-          S.record("media: replaced " + key + " with " + f.path);
-          S.scheduleCompose(); S.renderInspector();
-          void S.renderMediaLibrary();
-        });
+      const grid = S.el("div", { class: "mm-grid" });
+      if (!visible.length) {
+        grid.append(S.el("div", { class: "kiln-empty" },
+          folder ? "Nothing on this shelf yet." : "No media yet. Use + Upload Media to bring the first picture onto this site's shelf."));
+      }
+      for (const v of visible) {
+        const tile = S.el("button", { class: "mm-tile" + (selected && selected.path === v.path ? " on" : ""), type: "button", title: v.path });
+        if (v.onDisk || v.path.startsWith("data:image/")) {
+          const img = S.el("img", { class: "mm-thumb", alt: "" });
+          img.src = mediaThumb(site, v);
+          img.addEventListener("error", () => {
+            img.remove();
+            tile.insertBefore(S.el("span", { class: "mm-missing" }, "no preview"), tile.firstChild);
+          });
+          tile.append(img);
+        } else {
+          tile.append(S.el("span", { class: "mm-missing" }, "not in this session"));
+        }
+        const meta = S.el("span", { class: "mm-meta" });
+        meta.append(S.el("span", { class: "mm-name" }, v.title || v.name));
+        const explicit = v.alt.trim() !== "";
+        const fallback = !explicit && v.title.trim() !== "";
+        meta.append(S.el("span", { class: "mm-badge" + (explicit ? " ok" : fallback ? "" : " bad") },
+          explicit ? "alt" : fallback ? "alt = title" : "needs alt"));
+        tile.append(meta);
+        tile.addEventListener("click", () => { S.__mediaSel = v.path; draw(); });
         grid.append(tile);
       }
+
+      const detail = S.el("div", { class: "mm-detail" });
+      if (!selected) {
+        detail.append(S.el("div", { class: "kiln-empty" }, "Select a picture to name its alt text and add it to the page."));
+      } else {
+        const draft = { ...selected };
+        const preview = S.el("div", { class: "mm-preview-wrap" });
+        if (selected.onDisk || selected.path.startsWith("data:image/")) {
+          const big = S.el("img", { class: "mm-preview", alt: "" });
+          big.src = mediaThumb(site, selected);
+          big.addEventListener("error", () => { big.remove(); preview.append(S.el("span", { class: "mm-missing" }, "no preview in this session")); });
+          preview.append(big);
+        } else {
+          preview.append(S.el("span", { class: "mm-missing" }, "the file is not on this shelf in this session"));
+        }
+        const fields = S.el("div", { class: "mm-fields" });
+        const titleLab = S.el("label", { class: "mm-field" });
+        titleLab.append(S.el("span", { class: "mm-label" }, "Title"));
+        const titleIn = S.el("input", { type: "text", class: "mm-input", spellcheck: "false", placeholder: "The picture's title" });
+        titleIn.value = selected.title;
+        titleIn.addEventListener("input", () => { draft.title = titleIn.value; });
+        titleLab.append(titleIn);
+        const altLab = S.el("label", { class: "mm-field" });
+        altLab.append(S.el("span", { class: "mm-label" }, "Alt text"));
+        const altIn = S.el("input", { type: "text", class: "mm-input", spellcheck: "false", placeholder: "Defaults to the title" });
+        altIn.value = selected.alt;
+        altIn.addEventListener("input", () => { draft.alt = altIn.value; });
+        altLab.append(altIn, S.el("span", { class: "mm-hint" },
+          "What's in the image? The page's Image element refuses an unnamed picture."));
+        fields.append(titleLab, altLab);
+
+        const actions = S.el("div", { class: "mm-actions" });
+        const save = S.el("button", { class: "mm-btn", type: "button" }, "Done");
+        const place = S.el("button", { class: "mm-primary", type: "button" }, "Add to Page");
+        const persist = async (record) => {
+          const next = M.upsertMedia(records, {
+            name: record.name, path: record.path, title: record.title, alt: record.alt,
+            addedAt: record.addedAt || Date.now(),
+          });
+          records = next;
+          const libs = S.assetLibs ? S.assetLibs(site) : [];
+          const payload = M.librariesWithMedia(libs, next);
+          if (S.setAssetLibs) S.setAssetLibs(site, payload);
+          const remote = S.persistAssets ? await S.persistAssets(site, payload) : false;
+          return remote;
+        };
+        save.addEventListener("click", async () => {
+          const remote = await persist(draft);
+          S.__mediaSel = draft.path;
+          draw(remote
+            ? "Saved — the site's media library holds the title and alt text."
+            : "Saved in this browser; the edge did not answer, so it is not on the site's edge shelf yet.", !remote);
+        });
+        place.addEventListener("click", async () => {
+          const alt = M.effectiveAlt(draft);
+          if (!alt) {
+            status.textContent = "Name the picture first — the honesty law refuses an unnamed image. Add a title or alt text, then try again.";
+            status.classList.add("bad");
+            altIn.focus();
+            return;
+          }
+          await persist(draft);
+          S.__mediaSel = draft.path;
+          const citizen = state.citizens.find((c) => c.kind === "image");
+          if (!citizen) { draw("The Image element is missing from the catalog — nothing was added.", true); return; }
+          const id = S.nextInstanceId("image");
+          const props = { ...(citizen.defaults ?? {}), src: draft.path, alt };
+          const list = state.model.slots.main ?? (state.model.slots.main = []);
+          list.push({ kind: "image", variant: citizen.variants[0] ?? "", props, id });
+          state.working[id] = { ...props };
+          S.record?.("media: added " + draft.name + " to the page");
+          S.renderLayers?.();
+          S.renderInspector?.();
+          S.scheduleCompose();
+          S.flash?.("added " + draft.name + " to the page");
+          draw("Added to the page — " + draft.name + ".", false);
+        });
+        actions.append(save, place);
+        detail.append(preview, fields, actions);
+      }
+
+      // upload: the panel's own paths — drag/drop + Upload from Computer
+      const uploads = async (list) => {
+        const bad = [];
+        for (const f of [...list]) {
+          if (!MEDIA_TYPES[f.type]) { bad.push(f.name + " (not a JPEG, PNG, WEBP or GIF)"); continue; }
+          if (f.size > MEDIA_MAX_KB * 1024) { bad.push(f.name + " (over " + MEDIA_MAX_KB + " KB)"); continue; }
+          const safe = mediaSafeName(f);
+          let path;
+          try {
+            path = await readDataUrl(f);
+          } catch (e) { bad.push(f.name + " (" + String(e.message ?? e) + ")"); continue; }
+          if (site) {
+            try {
+              const r = await fetch("/api/studio/media", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ slug: site, folder: folder || undefined, filename: safe, dataBase64: path.slice(path.indexOf(",") + 1) }),
+              }).then((x) => x.json());
+              // the disk write is the better home; the data URL stays the fallback
+              if (r.ok && typeof r.path === "string") path = r.path;
+            } catch { /* edge: the picture rides the page as an embedded data URL */ }
+          }
+          records = M.upsertMedia(records, { name: safe, path, title: f.name, alt: "", addedAt: Date.now() });
+          S.__mediaSel = path;
+        }
+        const libs = S.assetLibs ? S.assetLibs(site) : [];
+        const payload = M.librariesWithMedia(libs, records);
+        if (S.setAssetLibs) S.setAssetLibs(site, payload);
+        const remote = S.persistAssets ? await S.persistAssets(site, payload) : false;
+        const okMsg = "Uploaded. Name its alt text below — the page will not take an unnamed picture.";
+        draw(
+          bad.length ? bad.join(" · ") : okMsg,
+          bad.length > 0 || !remote,
+        );
+        if (bad.length) S.flash?.(bad[0]);
+      };
+      input.addEventListener("change", () => {
+        const list = input.files ? [...input.files] : [];
+        input.value = "";
+        if (list.length) void uploads(list);
+      });
+      root.addEventListener("dragover", (e) => { e.preventDefault(); root.classList.add("drag"); });
+      root.addEventListener("dragleave", () => root.classList.remove("drag"));
+      root.addEventListener("drop", (e) => {
+        e.preventDefault();
+        root.classList.remove("drag");
+        const list = e.dataTransfer?.files ? [...e.dataTransfer.files] : [];
+        if (list.length) void uploads(list);
+      });
+
+      root.append(head, input, note, status, chips, grid, detail);
+      host.append(root);
     };
     draw();
-    host.append(chips, grid);
+    // the asset library's remote list may arrive after the first paint — adopt
+    // it and redraw, once per change (assets.js throttles the read)
+    if (S.syncAssets) {
+      S.syncAssets(() => {
+        if (S.$("#tab-media") && !S.$("#tab-media").classList.contains("hidden")) S.renderMediaLibrary();
+      });
+    }
   };
 
   // ISSUE-25: the welcome gallery — the nine ready-mades with honest status

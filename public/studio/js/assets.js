@@ -34,6 +34,14 @@
     return r && r.length ? r : readLocal(site ?? siteKey());
   };
 
+  // the in-session truth: a write the author just made must win over a stale
+  // remote cache while the POST is still in flight (the media shelf edits
+  // ride this — a Done that shows the old title until reload would be a lie)
+  S.setAssetLibs = (site, libs) => {
+    remoteCache[site] = libs;
+    writeLocal(site, libs);
+  };
+
   // the pull: fetch the KV list (the author's token when logged in);
   // entries adopt into the cache AND localStorage (the offline sessions
   // see the same library); the caller re-renders only when something moved
@@ -59,6 +67,9 @@
   // The promise resolves whatever the wire did — the caller records honestly.
   S.persistAssets = async (site, libs) => {
     writeLocal(site, libs);
+    // the session's truth is the write — a stale remote list must not shadow
+    // the author's fresh Done/upload while the POST is in flight
+    remoteCache[site] = libs;
     try {
       const tok = await window.NN_AUTH?.user?.getIdToken?.();
       const headers = { "content-type": "application/json", ...(tok ? { authorization: "Bearer " + tok } : {}) };

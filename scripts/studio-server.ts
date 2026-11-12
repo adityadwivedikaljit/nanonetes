@@ -21,6 +21,7 @@ import {
 } from "../shared/webnetes/studio/handlers.ts";
 import type { VersionEntry } from "../shared/webnetes/studio/history.ts";
 import { igForSlug, validateMediaPayload, writeMedia } from "../shared/webnetes/studio/media.ts";
+import { parseMediaRecords } from "../shared/webnetes/studio/media-library.ts";
 import { SLUG_RE, siteOf } from "../shared/webnetes/studio/slug.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -176,11 +177,21 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
     const libs = Array.isArray(body.libraries) ? (body.libraries as unknown[]).slice(0, 24) : null;
     if (!libs) return json({ ok: false, error: "libraries: expected a list" }, 400);
     for (const [i2, lib] of libs.entries()) {
-      const l = lib as { assets?: unknown[] };
+      const l = lib as { assets?: unknown[]; media?: unknown };
       if (typeof lib !== "object" || lib === null || !Array.isArray(l.assets)) {
         throw new TypeError(`libraries[${i2}]: expected an object with an assets list`);
       }
       if (l.assets.length > 40) l.assets = l.assets.slice(0, 40);
+      // the media shelf rides the same payload — a malformed record is a named
+      // 400 before anything is written
+      if ("media" in l) {
+        try {
+          parseMediaRecords(l.media);
+        } catch (e) {
+          if (e instanceof TypeError) return json({ ok: false, error: `libraries[${i2}].${e.message}` }, 400);
+          throw e;
+        }
+      }
     }
     const bytes = JSON.stringify(libs);
     if (bytes.length > 512_000) return json({ ok: false, error: "the asset library is over 512 KB" }, 413);

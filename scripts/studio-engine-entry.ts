@@ -4,6 +4,8 @@
 // two runtimes. The edge deployment has no server to POST to, so the studio
 // composes in the browser; the server keeps the route for the CLI and tests.
 import { composeHandler } from "../shared/webnetes/studio/handlers.ts";
+import * as media from "../shared/webnetes/studio/media-library.ts";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-(window as any).StudioEngine = { composeHandler };
+// The browser global is deliberately typed here: the studio's classic scripts
+// read StudioEngine.composeHandler and StudioEngine.media off window.
+(window as unknown as { StudioEngine: unknown }).StudioEngine = { composeHandler, media };
