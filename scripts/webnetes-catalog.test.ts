@@ -808,6 +808,77 @@ Deno.test("catalog[map]: the Link field refuses anchors (Wix forbids them here),
   assertEquals(c.render(c.extract(refused), "map"), refused, "the refused setting still rides the envelope");
 });
 
+// The Wix manual's Settings group is not a painted legend: the zoom control,
+// the map/satellite switch, Street View, Directions and dragging are wired.
+// A browser probe (chrome/CDP) drives them; these byte assertions keep the
+// contract from regressing to decoration.
+Deno.test("catalog[map]: the documented Settings controls are real controls, not labels", () => {
+  const c = citizen("map")!;
+  const html = c.render({
+    ...c.defaults(),
+    showViews: "on",
+    showZoom: "on",
+    showStreetView: "on",
+    showDirections: "on",
+    allowDrag: "on",
+    address: "28.45950, 77.02663",
+  }, "map");
+  assertMatch(html, /<button type="button" class="mp-zin" aria-label="Zoom in">\+<\/button>/, "the + zoom control is a button");
+  assertMatch(html, /class="mp-zout" aria-label="Zoom out"/, "the − zoom control is a button");
+  assertMatch(html, /class="mp-view-btn" data-view="map" aria-pressed="true"/, "Map view is a pressed toggle");
+  assertMatch(html, /class="mp-view-btn" data-view="satellite" aria-pressed="false"/, "Satellite view is a toggle");
+  assertMatch(html, /class="mp-street"\s+href="https:\/\/www\.google\.com\/maps\//, "Street View is an anchor to Google Maps");
+  assertMatch(html, /class="mp-dir"\s+href="https:\/\/www\.google\.com\/maps\/dir\//, "Directions is an anchor");
+  assertMatch(html, /class="mp-canvas"[^>]*data-mp-zoom="12"/, "the opening zoom rides the canvas");
+  assertMatch(html, /class="mp-stage"/, "the pan/zoom stage exists");
+  assertMatch(html, /<svg class="mp-surface"/, "the tile surface is local SVG, not a fetched tile");
+  assertMatch(html, /<script data-nn-map>/, "the interaction script rides the bytes");
+  assertMatch(html, /pointerdown/, "dragging is wired");
+  assertMatch(html, /Math\.pow\(1\.18,z-12\)/, "the zoom buttons change the stage scale");
+  assertMatch(html, /classList\.toggle\("mp-view-satellite"/, "the views control swaps the surface");
+  assertMatch(html, /map_action=pano/, "Street View deep-links a panorama when coordinates are given");
+  assertEquals(c.render(c.extract(html), "map"), html, "the byte law survives the script");
+});
+
+Deno.test("catalog[map]: Multiple locations put every pin on the canvas, not only in the list", () => {
+  const c = citizen("map")!;
+  const html = c.render({
+    ...c.defaults(),
+    manage: "multiple",
+    moreLocations: "The branch | 4 Other Road | Use the back door | https://example.com/branch | Visit",
+  }, "map");
+  const pins = [...html.matchAll(/class="mp-pinbtn"[^>]*data-loc="(\d+)"/g)].map((m) => m[1]);
+  assertEquals(pins, ["0", "1"], "one canvas pin per location");
+  assertMatch(html, /aria-label="The branch — 4 Other Road"/, "the extra pin names its location");
+  assertMatch(html, /left:50\.00%;top:50\.00%/, "the first pin opens at the centre");
+});
+
+Deno.test("catalog[map]: zoom→satellite→Street View are each off when the Inspector says off", () => {
+  const c = citizen("map")!;
+  const off = c.render({
+    ...c.defaults(),
+    showViews: "off",
+    showZoom: "off",
+    showStreetView: "off",
+    showDirections: "off",
+    allowDrag: "off",
+  }, "map");
+  assert(!off.includes('class="mp-views"'), "views off writes no view toggle");
+  assert(!off.includes('class="mp-zoom"'), "zoom control off writes no buttons");
+  assert(!off.includes('class="mp-street"'), "Street View off writes no affordance");
+  assert(!off.includes('class="mp-dir"'), "Directions off writes no link");
+  assert(!/class="mp [^"]*mp-drag/.test(off), "dragging off writes no drag affordance");
+  assert(!off.includes("pointerdown"), "the interaction script carries no drag wiring");
+});
+
+Deno.test("catalog[map]: Full Width Maps is the full-bleed variant of the same grammar", () => {
+  const c = citizen("map")!;
+  const html = c.render(c.defaults(), "full-width");
+  assertMatch(html, /class="mp mp-design-paper mp-v-full-width/, "the full-width variant class rides");
+  assertMatch(html, /\.mp-v-full-width \.mp-canvas/, "the variant's full-bleed rule rides");
+  assertEquals(c.render(c.extract(html), "full-width"), html);
+});
+
 Deno.test("catalog[table]: Clicking-selects, date format, width, direction, alignment and heights are real", () => {
   const c = citizen("table")!;
   const html = c.render({
@@ -907,5 +978,55 @@ Deno.test("catalog[popup]: auto display carries the delay and schedule, and drop
   const plain = c.render({ ...c.defaults(), autoDisplay: "yes" }, "modal");
   const noisy = c.render({ ...c.defaults(), autoDisplay: "yes", openLabel: "Changed" }, "modal");
   assertEquals(noisy, plain, "a manual-only setting writes nothing in auto bytes");
+});
+
+// ---------- the Video element's second source: "What's the video's web address?" --
+// Wix: "Upload your own video or embed one from a social network" — the field
+// under the social-network icons (e.g., YouTube, Vimeo, Facebook, etc.).
+//   https://support.wix.com/en/article/studio-editor-adding-and-customizing-videos
+Deno.test("catalog[video]: a YouTube/Vimeo/Facebook/Dailymotion address embeds the provider's player", () => {
+  const c = citizen("video")!;
+  const yt = c.render({ ...c.defaults(), url: "https://youtu.be/dQw4w9WgXcQ" }, "single");
+  assertMatch(yt, /<iframe class="vd-el vd-embed" src="https:\/\/www\.youtube\.com\/embed\/dQw4w9WgXcQ"/, "YouTube embeds");
+  assertMatch(yt, /allowfullscreen/, "the player may go fullscreen");
+  const bare = c.render({ ...c.defaults(), url: "vimeo.com/76979871" }, "single");
+  assertMatch(bare, /src="https:\/\/player\.vimeo\.com\/video\/76979871"/, "a bare Vimeo address embeds");
+  const fb = c.render({ ...c.defaults(), url: "https://www.facebook.com/wix/videos/1234567890/" }, "single");
+  assertMatch(fb, /src="https:\/\/www\.facebook\.com\/plugins\/video\.php\?/, "Facebook embeds through its plugin");
+  const dm = c.render({ ...c.defaults(), url: "https://www.dailymotion.com/video/x8abcde" }, "single");
+  assertMatch(dm, /src="https:\/\/www\.dailymotion\.com\/embed\/video\/x8abcde"/, "Dailymotion embeds");
+});
+
+Deno.test("catalog[video]: the web address wins over a file; an unknown address embeds nothing", () => {
+  const c = citizen("video")!;
+  const both = c.render({ ...c.defaults(), src: "assets/studio/film.mp4", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }, "single");
+  assertMatch(both, /<iframe/, "the web address is the chosen source");
+  assert(!both.includes("<video"), "the old file does not also render");
+  const unknown = c.render({ ...c.defaults(), url: "https://example.com/not-a-video" }, "single");
+  assert(!unknown.includes("<iframe"), "an unsupported host never renders a dead iframe");
+  assert(!unknown.includes("<video"), "and it does not pretend to be a file");
+});
+
+Deno.test("catalog[video]: the web-address field is dormant in VideoBox/Transparent bytes", () => {
+  const c = citizen("video")!;
+  const plainBox = c.render(c.defaults(), "videobox");
+  const withUrlBox = c.render({ ...c.defaults(), url: "https://youtu.be/dQw4w9WgXcQ" }, "videobox");
+  assertEquals(withUrlBox, plainBox, "VideoBox ignores the Single player's web address");
+  const plainT = c.render(c.defaults(), "transparent");
+  const withUrlT = c.render({ ...c.defaults(), url: "https://youtu.be/dQw4w9WgXcQ" }, "transparent");
+  assertEquals(withUrlT, plainT, "Transparent ignores it too");
+});
+
+Deno.test("catalog[video]: an embedded player round-trips byte-exact", () => {
+  const c = citizen("video")!;
+  for (const url of [
+    "https://youtu.be/dQw4w9WgXcQ",
+    "https://vimeo.com/76979871",
+    "https://www.facebook.com/wix/videos/1234567890/",
+    "https://www.dailymotion.com/video/x8abcde",
+  ]) {
+    const html = c.render({ ...c.defaults(), url, autoplay: "on", loop: "on", controlsShow: "never" }, "single");
+    assertEquals(c.render(c.extract(html), "single"), html, `${url}: byte law`);
+  }
 });
 
