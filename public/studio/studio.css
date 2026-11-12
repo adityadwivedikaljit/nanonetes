@@ -916,6 +916,8 @@ header.top .presence-av:nth-child(1) { background: #116dff; }
 header.top .presence-av:nth-child(2) { background: #7a5cff; }
 header.top .presence-av:nth-child(3) { background: #2ba45e; }
 header.top .presence-av:hover { z-index: 5; transform: translateY(-1px); box-shadow: 0 3px 7px rgba(16,24,40,.28); }
+/* G8: the live-presence facepile — your own avatar wears the accent ring */
+header.top .presence-av.is-self { box-shadow: 0 0 0 2px var(--panel,#fff), 0 0 0 3.5px var(--accent,#116dff); }
 /* the logo: a solid blue tile with a FORCED white mark (presentation attr
    stroke="currentColor" is overridden by this rule), never invisible */
 header.top .logo { flex: none; }
