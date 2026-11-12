@@ -205,25 +205,50 @@
     return box;
   }
 
-  // ISSUE-39 ground: the Pages registry — a per-site list of page names in
-  // localStorage (nn-pages-<site>), honest and edge-safe like the recents.
-  // The site's home page is the slug itself; further pages live as
-  // <site>~<name> slugs. The store epic (#39's server slice) will lift these
-  // into the saved artifact; the editor UX stands on this registry today.
+  // ISSUE-39 / parity "page registry": the Pages registry is SERVER-held.
+  // Wix's Pages panel is site state — "New pages are automatically displayed
+  // on the site's main menu", and a site allows "up to 298 pages, including
+  // 100 static pages"
+  //   https://support.wix.com/en/article/studio-editor-adding-and-managing-pages
+  // A browser-local list made a page added in one browser invisible in another.
+  // The server stores it (aside/<site>/pages.json; KV "pages:<site>"); the
+  // localStorage copy is only the offline fallback.
   const siteKey = () => {
     const s = new URLSearchParams(location.search).get("slug") ?? "";
     return s.includes("~") ? s.split("~")[0] : s;
   };
-  // ISSUE-64: the known pages of the open site — for link pickers
-    // the registry's canonical shape is STRINGS (the panel pushes slugs);
-  // tolerate object shapes defensively — a mapped-null page lies in pickers
-  S.knownPages = () => ["home", ...readPages().map((x) => typeof x === "string" ? x : (x?.slug ?? null)).filter(Boolean)];
-  const readPages = () => {
+  const readPagesCache = () => {
     try { return JSON.parse(localStorage.getItem("nn-pages-" + siteKey()) ?? "[]"); } catch { return []; }
   };
-  const writePages = (list) => {
+  const writePagesCache = (list) => {
     try { localStorage.setItem("nn-pages-" + siteKey(), JSON.stringify(list)); } catch { /* private mode */ }
   };
+  const pageAuth = async () => {
+    const h = { "content-type": "application/json" };
+    try { const t = await window.NN_AUTH?.user?.getIdToken?.(); if (t) h.authorization = "Bearer " + t; } catch { /* signed out: the gate answers honestly */ }
+    return h;
+  };
+  // the server is the source of truth; the cache is the offline fallback
+  S.loadSitePages = async () => {
+    const site = siteKey();
+    if (!site) { S._sitePages = []; return S._sitePages; }
+    try {
+      const r = await fetch("/api/pages/" + encodeURIComponent(site));
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.ok && Array.isArray(j.pages)) {
+          S._sitePages = j.pages;
+          writePagesCache(j.pages);
+          return j.pages;
+        }
+      }
+    } catch { /* offline or an older deployment — the cache stands in */ }
+    S._sitePages = readPagesCache();
+    return S._sitePages;
+  };
+  S.sitePages = () => Array.isArray(S._sitePages) ? S._sitePages : readPagesCache();
+  // the known pages of the open site — for link pickers (home first)
+  S.knownPages = () => ["home", ...S.sitePages().filter((p) => p !== "home")];
   S.renderPagesPanel = (host) => {
     const site = siteKey();
     if (!site) return;
@@ -237,34 +262,117 @@
         location.href = "/?slug=" + encodeURIComponent(name === "home" ? site : site + "~" + name);
       });
       if (name !== "home") {
+        // Wix's page controls live behind More Actions. The manual: "Click the
+        // More Actions icon on the relevant page." → "Click Settings." →
+        // "Page info: Change the page's name". The ✎ opens that page-info
+        // rename; a slug change leaves Wix's automatic 301 behind it.
+        //   https://support.wix.com/en/article/studio-editor-adding-and-managing-pages
+        const more = S.el("span", { class: "page-more", title: "More Actions — Page info: change the page's name", role: "button" }, "\u22ef");
+        more.addEventListener("click", (e) => {
+          e.stopPropagation();
+          void renamePage(name);
+        });
         // home is the site itself — its removal is a file-tree decision,
-        // never a panel click; the × exists for real pages only
+        // never a panel click; the ✕ exists for real pages only
         const del = S.el("span", { class: "page-del", title: "Delete this page and its saved model" }, "\u00d7");
         del.addEventListener("click", async (e) => {
           e.stopPropagation();
-          // the saved model goes with the listing — an unlisted page that
-          // still exists on disk is a lie the next boot would tell
+          // the registry (server) and the saved model go together — an
+          // unlisted page that still exists on disk is a lie the next boot
+          // would tell. Offline, the local cache remains the honest fallback.
+          try {
+            const dr = await fetch("/api/pages/" + encodeURIComponent(site) + "/" + encodeURIComponent(name), { method: "DELETE", headers: await pageAuth() });
+            if (dr.ok) {
+              const j = await dr.json();
+              if (j && j.ok && Array.isArray(j.pages)) { S._sitePages = j.pages; writePagesCache(j.pages); }
+            }
+          } catch { writePagesCache(readPagesCache().filter((x) => x !== name)); }
           try { await fetch("/api/site/" + encodeURIComponent(site + "~" + name), { method: "DELETE" }); } catch { /* edge mode: no backend — the listing is all there is */ }
-          writePages(readPages().filter((x) => x !== name));
           S.renderPagesPanel(host);
         });
-        r.append(del);
+        r.append(more, del);
       }
       grid.append(r);
     };
+    // the rename path — the page's name in the listing AND its saved model
+    // move together; the old address keeps working via the site's 301 map.
+    const renamePage = async (oldName) => {
+      const typed = prompt("Page info — the page's new name (lowercase, dashes):", oldName);
+      if (typed === null) return;
+      const name = typed.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (!name || name === oldName) return;
+      if (S.sitePages().includes(name)) { S.flash?.("a page with that name already exists"); return; }
+      // move the saved model: read the old page, save it under the new slug,
+      // then drop the old key. A page that never saved simply renames.
+      try {
+        const gr = await fetch("/api/site/" + encodeURIComponent(site + "~" + oldName));
+        if (gr.ok) {
+          const gd = await gr.json();
+          if (gd.ok && gd.model) {
+            await fetch("/api/save", { method: "POST", headers: await pageAuth(), body: JSON.stringify({ slug: site + "~" + name, model: gd.model }) });
+            await fetch("/api/site/" + encodeURIComponent(site + "~" + oldName), { method: "DELETE" });
+          }
+        }
+      } catch { /* offline: the listing still renames; the model catches up on the next save */ }
+      // "Wix automatically creates a 301 redirect for the page so the old link
+      // refers to the new link."
+      try {
+        await fetch("/api/redirects/" + encodeURIComponent(site), {
+          method: "POST", headers: await pageAuth(), body: JSON.stringify({ from: oldName, to: name }),
+        });
+      } catch { /* best-effort: the edge record is retried on the next edit */ }
+      // move the registry entry through the server: add the new name, drop
+      // the old. The panel, the link pickers, and the publish menu all read it.
+      try {
+        const ar = await fetch("/api/pages/" + encodeURIComponent(site), { method: "POST", headers: await pageAuth(), body: JSON.stringify({ name }) });
+        if (ar.ok) {
+          await fetch("/api/pages/" + encodeURIComponent(site) + "/" + encodeURIComponent(oldName), { method: "DELETE", headers: await pageAuth() });
+        }
+      } catch { writePagesCache(readPagesCache().map((x) => (x === oldName ? name : x))); }
+      await S.loadSitePages();
+      // the open page follows its own rename — the address bar never lies
+      const cur = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+      if (cur === site + "~" + oldName) location.href = "/?slug=" + encodeURIComponent(site + "~" + name);
+      else S.renderPagesPanel(host);
+    };
     row("home");
-    for (const n of readPages()) row(n);
-    const add = S.el("button", { class: "page-add", type: "button" }, "+ Add a page");
-    add.addEventListener("click", () => {
-      const name = prompt("The new page's name (lowercase, dashes):");
-      if (!name) return;
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      if (!slug) return;
-      const list = readPages();
-      if (!list.includes(slug)) { list.push(slug); writePages(list); }
+    for (const n of S.sitePages()) row(n);
+    // Add a page — an inline field, not a browser prompt (Wix: "+ Add New
+    // Page", "Enter the page name and press Enter"). The server validates the
+    // name and the documented ceiling; its list is the source of truth.
+    const form = S.el("form", { class: "page-add-row" });
+    const input = S.el("input", { type: "text", class: "page-add-input", maxlength: "40", placeholder: "New page name", "aria-label": "New page name" });
+    const add = S.el("button", { class: "page-add", type: "submit" }, "+ Add a page");
+    form.append(input, add);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const typed = input.value.trim();
+      if (!typed) return;
+      add.disabled = true;
+      try {
+        const r = await fetch("/api/pages/" + encodeURIComponent(site), { method: "POST", headers: await pageAuth(), body: JSON.stringify({ name: typed }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j && j.ok) {
+          S._sitePages = j.pages;
+          writePagesCache(j.pages);
+          S.flash?.("page added — Publish puts it live and on the menu");
+        } else {
+          S.flash?.(j && j.error ? j.error : "the page was refused");
+        }
+      } catch {
+        // offline: keep the editor usable in this browser, and say so plainly
+        const slug = typed.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const list = readPagesCache();
+        if (slug && slug !== "home" && !list.includes(slug)) {
+          writePagesCache([...list, slug]);
+          S._sitePages = [...list, slug];
+          S.flash?.("page saved in this browser only (offline)");
+        }
+      }
+      add.disabled = false;
       S.renderPagesPanel(host);
     });
-    grid.append(add);
+    grid.append(form);
   };
 
   // ---- THE MEDIA MANAGER (Wix: Add Elements > Media → My Uploads) ----------

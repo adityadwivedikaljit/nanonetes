@@ -9,6 +9,7 @@
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  addSitePage,
   citizenManifest,
   composeHandler,
   historyList,
@@ -17,6 +18,9 @@ import {
   lawsHandler,
   loadSite,
   loadWorkingCopy,
+  publishSite,
+  readSitePages,
+  removeSitePage,
   saveSite,
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
@@ -24,6 +28,7 @@ import type { VersionEntry } from "../shared/webnetes/studio/history.ts";
 import { igForSlug, validateMediaPayload, writeMedia } from "../shared/webnetes/studio/media.ts";
 import { parseMediaRecords } from "../shared/webnetes/studio/media-library.ts";
 import { SLUG_RE, siteOf } from "../shared/webnetes/studio/slug.ts";
+import { addRedirect, parseRedirects } from "../shared/webnetes/pages.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 /** the real hands: write into the aside tree (text or bytes), commit through git */
@@ -42,6 +47,14 @@ const realDeps = {
 const realRead = (slug: string): string => {
   try {
     return Deno.readTextFileSync(join(ROOT, "aside", slug, "index.html"));
+  } catch {
+    return "";
+  }
+};
+/** a raw repo-relative read — the page registry lives at aside/<site>/pages.json */
+const realReadPath = (path: string): string => {
+  try {
+    return Deno.readTextFileSync(join(ROOT, path));
   } catch {
     return "";
   }
@@ -210,6 +223,67 @@ Deno.serve({ port: 8772, hostname: "127.0.0.1" }, async (req) => {
   if (req.method === "POST" && url.pathname === "/api/save") {
     const { slug, model } = await req.json() as { slug: string; model: unknown };
     return json(saveSite(slug, model, realDeps));
+  }
+  // ---------- the page registry: the site's page list, server-held ----------
+  // GET    /api/pages/<site>        → the registered page names
+  // POST   /api/pages/<site>        → add a page  { name }
+  // DELETE /api/pages/<site>/<name> → remove a page
+  // The list used to live only in the browser's localStorage; it is shared
+  // now, so a page added in one browser is visible in another.
+  if (url.pathname.startsWith("/api/pages/")) {
+    const parts = url.pathname.slice("/api/pages/".length).split("/");
+    const site = decodeURIComponent(parts[0] ?? "");
+    if (req.method === "GET" && parts.length === 1) {
+      return json({ ok: true, site, pages: readSitePages(site, realReadPath) });
+    }
+    if (req.method === "POST" && parts.length === 1) {
+      const body = await req.json().catch(() => ({})) as { name?: unknown };
+      const r = addSitePage(site, typeof body?.name === "string" ? body.name : "", realDeps, realReadPath);
+      return json(r, r.ok ? 200 : 400);
+    }
+    if (req.method === "DELETE" && parts.length === 2) {
+      const r = removeSitePage(site, decodeURIComponent(parts[1] ?? ""), realDeps, realReadPath);
+      return json(r, r.ok ? 200 : 400);
+    }
+    return json({ ok: false, error: "method not allowed" }, 405);
+  }
+  // ---------- Publish: site-level, Wix's top-right Publish ----------
+  // "Click Publish at the top right of the editor to make your changes live."
+  // The current page's live model plus every registered page are composed with
+  // the site menu applied and written in one act.
+  if (req.method === "POST" && url.pathname.startsWith("/api/publish/")) {
+    const site = decodeURIComponent(url.pathname.slice("/api/publish/".length));
+    const body = await req.json().catch(() => ({})) as { slug?: unknown; model?: unknown };
+    const slug = typeof body?.slug === "string" ? body.slug : site;
+    const pages = readSitePages(site, realReadPath);
+    const r = publishSite(site, slug, body?.model, pages, realRead, realDeps);
+    return json(r, r.ok ? 200 : 400);
+  }
+  // ---------- slug-change redirects: the 301 Wix leaves behind ----------
+  // "Wix automatically creates a 301 redirect for the page so the old link
+  // refers to the new link" (studio-editor-adding-and-managing-pages). On a
+  // page rename the studio posts old→new here; the record lives beside the
+  // site so a redeploy keeps the permanent redirects.
+  if (req.method === "POST" && url.pathname.startsWith("/api/redirects/")) {
+    const site = decodeURIComponent(url.pathname.slice("/api/redirects/".length));
+    if (!SLUG_RE.test(site) || site.includes("~")) return json({ ok: false, error: `illegal site "${site}"` }, 400);
+    let body: { from?: unknown; to?: unknown };
+    try { body = await req.json() as { from?: unknown; to?: unknown }; } catch { return json({ ok: false, error: "the body is not JSON" }, 400); }
+    if (typeof body.from !== "string" || typeof body.to !== "string") {
+      return json({ ok: false, error: "redirects: expected from and to" }, 400);
+    }
+    const file = join(ROOT, "aside", site, "redirects.json");
+    let raw: string | null = null;
+    try { raw = Deno.readTextFileSync(file); } catch { /* first redirect for this site */ }
+    const map = addRedirect(parseRedirects(raw), body.from, body.to);
+    try {
+      Deno.mkdirSync(dirname(file), { recursive: true });
+      Deno.writeTextFileSync(file, JSON.stringify(map, null, 2));
+    } catch (e) {
+      return json({ ok: false, error: String(e).slice(0, 120) }, 500);
+    }
+    try { realDeps.commit(`studio: ${site} redirect ${body.from || "(home)"} → ${body.to || "(home)"}`); } catch { /* best-effort */ }
+    return json({ ok: true, site, count: Object.keys(map).length });
   }
   // ---------- the working copy: reopen restores the autosaved draft ----------
   // Wix's editor reopens onto the autosaved working copy; the draft shadow

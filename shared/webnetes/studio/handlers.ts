@@ -13,6 +13,14 @@ import { composePage, extractPage, type PageModel, type SlotId } from "../layout
 import { pageModelFromRaw } from "../layout/validate.ts";
 import { runAllLaws, type LawViolation } from "../laws.ts";
 import {
+  addPage,
+  parsePageRegistry,
+  planSitePublish,
+  removePage,
+  serializePageRegistry,
+  validPageName,
+} from "./pages.ts";
+import {
   listVersions,
   readVersion,
   restoreVersion,
@@ -282,6 +290,133 @@ export function loadSite(slug: string, read: (slug: string) => string): { ok: bo
     return { ok: false, reason: `"${slug}" was not built by the studio — it opens read-only until it is` };
   }
   return { ok: true, model: extractPage(html, citizen, slug) };
+}
+
+// ---------- the page registry: the site's page list, server-held ----------
+//
+// The list used to live only in the browser's localStorage (nn-pages-<site>).
+// It is site metadata now — aside/<site>/pages.json on the file server, KV
+// "pages:<site>" on the edge — so a page added in one browser is visible in
+// another, and a publish has a server-side list to act on. The registry is
+// NOT a page-model field: a site has many pages, a model is one page.
+
+/** where a site's registry lives in the studio's tree */
+export const pagesPath = (site: string): string => `aside/${site}/pages.json`;
+
+const isSite = (site: string): boolean => SLUG_RE.test(site) && !site.includes("~");
+
+export function readSitePages(site: string, readRaw: (path: string) => string): string[] {
+  if (!isSite(site)) return [];
+  return parsePageRegistry(readRaw(pagesPath(site)));
+}
+
+export type AddSitePageResult =
+  | { ok: true; site: string; pages: string[]; slug: string }
+  | { ok: false; error: string };
+
+export function addSitePage(
+  site: string,
+  rawName: string,
+  deps: SaveDeps,
+  readRaw: (path: string) => string,
+): AddSitePageResult {
+  if (!isSite(site)) return { ok: false, error: `illegal site slug "${site}"` };
+  const added = addPage(readSitePages(site, readRaw), rawName);
+  if (!added.ok) return added;
+  deps.write(pagesPath(site), serializePageRegistry(site, added.pages));
+  deps.commit(`studio: ${site} page "${added.slug}" added`);
+  return { ok: true, site, pages: added.pages, slug: site + "~" + added.slug };
+}
+
+export type RemoveSitePageResult =
+  | { ok: true; site: string; pages: string[]; slug: string }
+  | { ok: false; error: string };
+
+export function removeSitePage(
+  site: string,
+  rawName: string,
+  deps: SaveDeps,
+  readRaw: (path: string) => string,
+): RemoveSitePageResult {
+  if (!isSite(site)) return { ok: false, error: `illegal site slug "${site}"` };
+  const name = validPageName(rawName);
+  if (!name) return { ok: false, error: `"${rawName}" is not a page name` };
+  const pages = readSitePages(site, readRaw);
+  if (!pages.includes(name)) return { ok: false, error: `"${name}" is not a page of "${site}"` };
+  const next = removePage(pages, name);
+  deps.write(pagesPath(site), serializePageRegistry(site, next));
+  deps.commit(`studio: ${site} page "${name}" removed`);
+  return { ok: true, site, pages: next, slug: site + "~" + name };
+}
+
+export interface PublishSiteResult {
+  ok: boolean;
+  site: string;
+  /** the page slugs written by this publish, in menu order */
+  published: string[];
+  /** registered pages that had no saved model to publish (named, not invented) */
+  skipped: string[];
+  lawReport: SaveLawReport;
+  error?: string;
+}
+
+/**
+ * Publish the whole site in one act — Wix's Publish is site-wide
+ * ("Click Publish at the top right of the editor to make your changes live").
+ * Every registered page is re-composed with the site menu applied and written;
+ * the page the author has open supplies its live model, the rest are read back
+ * from their saved bytes. A page that cannot be read is reported in `skipped`.
+ */
+export function publishSite(
+  site: string,
+  currentSlug: string,
+  currentModel: unknown,
+  pages: readonly string[],
+  htmlBySlug: (slug: string) => string,
+  deps: SaveDeps,
+): PublishSiteResult {
+  const plan = planSitePublish(site, currentSlug, currentModel, pages, htmlBySlug);
+  if (!plan.ok || !plan.entries) {
+    return {
+      ok: false,
+      site,
+      published: [],
+      skipped: [],
+      lawReport: { ok: false, checks: 0, violationsCount: 0 },
+      error: plan.error ?? "the publish plan could not be built",
+    };
+  }
+  const published: string[] = [];
+  const skipped = [...(plan.skipped ?? [])];
+  let checks = 0;
+  let violationsCount = 0;
+  for (const entry of plan.entries) {
+    const r = saveSite(entry.slug, entry.model, deps);
+    if (r.ok) {
+      published.push(entry.slug);
+      checks += r.lawReport.checks;
+      violationsCount += r.lawReport.violationsCount;
+    } else {
+      skipped.push(entry.slug);
+    }
+  }
+  if (published.length === 0) {
+    return {
+      ok: false,
+      site,
+      published,
+      skipped,
+      lawReport: { ok: false, checks, violationsCount },
+      error: "no page could be published",
+    };
+  }
+  return {
+    ok: true,
+    site,
+    published,
+    skipped,
+    lawReport: { ok: violationsCount === 0, checks, violationsCount },
+  };
 }
 
 // ---------- the working copy: the autosave read path (Wix parity) ----------

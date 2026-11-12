@@ -276,11 +276,16 @@
     state.templates = templates;
     S.renderLibrary();
     S.renderLayers();
+    // the page registry is server-held now — hydrate the shared list before
+    // the page switcher and the link pickers read it (offline falls back to
+    // the browser cache inside loadSitePages)
+    void S.loadSitePages?.();
     const boot = new URLSearchParams(location.search).get("slug");
     const demo = new URLSearchParams(location.search).get("demo");
     if (boot) {
       const inp = S.$("#slug-input");
       if (inp && !inp.value) inp.value = boot; // the top bar tells the truth
+      await S.loadSitePages?.();
       await S.loadSlug(boot);
     } else if (demo) {
       const t = state.templates.find((x) => x.domain === demo) ?? state.templates[0];

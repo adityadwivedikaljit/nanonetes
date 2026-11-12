@@ -13,14 +13,26 @@ import { composePage, extractPage } from "../shared/webnetes/layout/page-model.t
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import type { PageModel } from "../shared/webnetes/layout/page-model.ts";
 import {
+  addSitePage,
   citizenManifest,
   composeHandler,
   lawsHandler,
   loadSite,
   loadWorkingCopy,
+  publishSite,
+  readSitePages,
+  removeSitePage,
   saveSite,
   templatesHandler,
 } from "../shared/webnetes/studio/handlers.ts";
+import {
+  addPage,
+  applySiteMenu,
+  MAX_STATIC_PAGES,
+  MAX_TOTAL_PAGES,
+  menuLinksFor,
+  parsePageRegistry,
+} from "../shared/webnetes/studio/pages.ts";
 
 // ---------- the library manifest: what the left panel reads ----------
 Deno.test("manifest: the core eight with their schemas, defaults, and variants", () => {
@@ -268,4 +280,161 @@ Deno.test("worlds single-source: every WORLDS key composes and every world has a
   for (const domain of Object.keys(WORLDS)) {
     assert(templates.some((t) => t.domain === domain), `no ready-made template for world "${domain}"`);
   }
+});
+
+// ---------- the page registry: the site's page list, server-held ----------
+// Parity gap "Pages — page registry and publish scope": the list lived only
+// in localStorage, a page added in one browser was invisible in another, and
+// Publish wrote one page. Wix: "New pages are automatically displayed on the
+// site's main menu"; "up to 298 pages, including 100 static pages"; Publish
+// "make[s] your changes live" site-wide.
+//   https://support.wix.com/en/article/studio-editor-adding-and-managing-pages
+//   https://support.wix.com/en/article/studio-editor-saving-previewing-and-
+//   publishing-your-site
+
+const pageModel = (): PageModel => ({
+  title: "Registry page",
+  theme: "estates",
+  layout: "single",
+  slots: {
+    header: [{
+      kind: "navbar",
+      variant: "site",
+      props: {
+        brandHref: "#top", mark: "RG", name: "Registry Co", craftUpper: "TEST",
+        navLabel: "Site", links: [{ label: "Work", href: "#main" }],
+      },
+    }],
+    main: [{
+      kind: "hero", variant: "atelier",
+      props: { variant: "atelier", veil: false, kicker: "K", headline: "H", lede: "L", credentials: "C", actions: [{ cls: "btn primary", href: "#main", label: "Begin" }] },
+    }],
+  },
+});
+
+/** an in-memory disk: deps.write lands in `files`; readRaw reads them back */
+const memStore = () => {
+  const files: Record<string, string> = {};
+  const commits: string[] = [];
+  const deps = {
+    write: (path: string, data: string) => { files[path] = data; },
+    commit: (msg: string) => { commits.push(msg); },
+  };
+  const readRaw = (path: string) => files[path] ?? "";
+  const readSlug = (slug: string) => files["aside/" + slug + "/index.html"] ?? "";
+  return { files, commits, deps, readRaw, readSlug };
+};
+
+Deno.test("page registry: names are normalized; home is reserved; duplicates refused", () => {
+  assertEquals(addPage([], "About Us"), { ok: true, pages: ["about-us"], slug: "about-us" });
+  const dup = addPage(["about-us"], "about us");
+  assert(!dup.ok && dup.error.includes("already exists"), JSON.stringify(dup));
+  const home = addPage([], "home");
+  assert(!home.ok && home.error.includes("home"), JSON.stringify(home));
+  const empty = addPage([], "   ");
+  assert(!empty.ok);
+});
+
+Deno.test("page registry: the Wix ceilings are enforced (298 total / 100 static)", () => {
+  assertEquals(MAX_TOTAL_PAGES, 298);
+  assertEquals(MAX_STATIC_PAGES, 100);
+  const ninetyNine = Array.from({ length: MAX_STATIC_PAGES - 1 }, (_, i) => "p" + i);
+  const last = addPage(ninetyNine, "page-100");
+  assert(last.ok, "the 100th static page is allowed");
+  const over = addPage(last.pages, "page-101");
+  assert(!over.ok && over.error.includes("298") && over.error.includes("100"), JSON.stringify(over));
+});
+
+Deno.test("page registry: stored shapes parse; a malformed record never hides pages", () => {
+  assertEquals(parsePageRegistry('{"site":"s","pages":["about","contact"],"savedAt":1}'), ["about", "contact"]);
+  assertEquals(parsePageRegistry('["about","about","Bad Name"]'), ["about"]);
+  assertEquals(parsePageRegistry("not json"), []);
+  assertEquals(parsePageRegistry(null), []);
+});
+
+Deno.test("page registry: addSitePage persists aside/<site>/pages.json and it is readable cross-request", () => {
+  const mem = memStore();
+  const added = addSitePage("zz-pages-site", "About Us", mem.deps, mem.readRaw);
+  assert(added.ok, JSON.stringify(added));
+  assert(added.ok && added.slug === "zz-pages-site~about-us");
+  assert(mem.files["aside/zz-pages-site/pages.json"] !== undefined, "the registry is server state, not localStorage");
+  assertEquals(readSitePages("zz-pages-site", mem.readRaw), ["about-us"]);
+  assert(mem.commits.some((m) => m.includes("about-us")), "the add is committed");
+  // a second request sees the same list (the cross-browser guarantee)
+  assertEquals(readSitePages("zz-pages-site", mem.readRaw), ["about-us"]);
+  // duplicate is refused by name, zero writes
+  const before = mem.files["aside/zz-pages-site/pages.json"];
+  const dup = addSitePage("zz-pages-site", "about-us", mem.deps, mem.readRaw);
+  assert(!dup.ok);
+  assertEquals(mem.files["aside/zz-pages-site/pages.json"], before);
+  // remove
+  const removed = removeSitePage("zz-pages-site", "about-us", mem.deps, mem.readRaw);
+  assert(removed.ok);
+  assertEquals(readSitePages("zz-pages-site", mem.readRaw), []);
+});
+
+Deno.test("site menu: registered pages are appended to the navbar, idempotently, without mutating the model", () => {
+  const base = pageModel();
+  const withMenu = applySiteMenu(base, ["about", "contact-us"]);
+  const nav = withMenu.slots.header!.find((s) => s.kind === "navbar")!;
+  const links = nav.props["links"] as Array<{ label: string; href: string }>;
+  assertEquals(links.filter((l) => l.href.startsWith("/")).map((l) => l.href), ["/about", "/contact-us"]);
+  // the authored section link survives
+  assert(links.some((l) => l.href === "#main"));
+  // the input model was not mutated
+  const inputLinks = base.slots.header![0]!.props["links"] as unknown[];
+  assertEquals(inputLinks.length, 1);
+  // re-applying is a no-op (no duplicate links)
+  const twice = applySiteMenu(withMenu, ["about", "contact-us"]);
+  const twiceLinks = twice.slots.header!.find((s) => s.kind === "navbar")!.props["links"] as unknown[];
+  assertEquals(twiceLinks.length, links.length);
+  assertEquals(menuLinksFor(["about-us"]), [{ label: "About Us", href: "/about-us" }]);
+});
+
+Deno.test("site publish: every registered page is written, each carrying the site menu", () => {
+  const mem = memStore();
+  const home = pageModel();
+  // the about page was saved before the registry existed (no page link yet)
+  const about = pageModel();
+  about.title = "About";
+  const homeSave = saveSite("zz-site", home, mem.deps);
+  const aboutSave = saveSite("zz-site~about", about, mem.deps);
+  assert(homeSave.ok && aboutSave.ok, JSON.stringify([homeSave, aboutSave]));
+  const added = addSitePage("zz-site", "about", mem.deps, mem.readRaw);
+  assert(added.ok);
+
+  // publish with the home page open; the server-side registry drives the rest
+  const result = publishSite("zz-site", "zz-site", home, readSitePages("zz-site", mem.readRaw), mem.readSlug, mem.deps);
+  assert(result.ok, JSON.stringify(result));
+  assertEquals(result.published.sort(), ["zz-site", "zz-site~about"]);
+  assertEquals(result.skipped, []);
+
+  // both saved pages now carry the documented automatic menu entry
+  for (const slug of ["zz-site", "zz-site~about"]) {
+    const html = mem.readSlug(slug);
+    assert(html.includes('href="/about"'), `${slug} menu is missing the registered page`);
+    assert(html.includes("<!--nn-slot:"), `${slug} is studio-composed`);
+  }
+  // the home page's model, recomposed, carries the menu link
+  const extracted = extractPage(mem.readSlug("zz-site"), citizen);
+  const nav = extracted.slots.header!.find((s) => s.kind === "navbar")!;
+  const links = nav.props["links"] as Array<{ href: string }>;
+  assert(links.some((l) => l.href === "/about"));
+});
+
+Deno.test("site publish: a page of another site is refused; a page with no saved model is named", () => {
+  const mem = memStore();
+  const bad = publishSite("zz-site", "other-site~about", pageModel(), [], mem.readSlug, mem.deps);
+  assert(!bad.ok && (bad.error ?? "").includes("not a page"), JSON.stringify(bad));
+
+  const home = saveSite("zz-two", pageModel(), mem.deps);
+  assert(home.ok);
+  // "ghost" is registered but has never been saved — it is skipped, not invented
+  const added = addSitePage("zz-two", "ghost", mem.deps, mem.readRaw);
+  assert(added.ok);
+  const result = publishSite("zz-two", "zz-two", pageModel(), ["ghost"], mem.readSlug, mem.deps);
+  assert(result.ok, JSON.stringify(result));
+  assertEquals(result.published, ["zz-two"]);
+  assertEquals(result.skipped, ["zz-two~ghost"]);
+  assert(!mem.files["aside/zz-two~ghost/index.html"], "a skipped page is never faked");
 });

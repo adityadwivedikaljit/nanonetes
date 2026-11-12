@@ -655,7 +655,12 @@ iframe#preview { border: none; width: 100%; height: auto; flex: 1 1 auto; min-he
 .page-row:hover{border-color:var(--accent,#116dff)}
 .page-del{cursor:pointer;color:var(--soft,#8a8a8a);padding:0 4px}
 .page-del:hover{color:#d33}
+.page-more{cursor:pointer;color:var(--soft,#8a8a8a);padding:0 4px;letter-spacing:1px}
+.page-more:hover{color:var(--accent,#116dff)}
 .page-add{all:unset;cursor:pointer;font-size:11.5px;color:var(--accent,#116dff);padding:4px 2px}
+.page-add-row{display:flex;align-items:center;gap:6px;margin-top:2px}
+.page-add-input{all:unset;flex:1;min-width:0;font:inherit;font-size:11.5px;color:inherit;border-bottom:1px solid var(--line,#e8e6e2);padding:3px 2px}
+.page-add-input::placeholder{color:var(--soft,#8a8a8a)}
 
 /* ISSUE-40: the breakpoint context chip */
 .bp-chip{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent,#116dff);border-radius:4px;padding:3px 7px;margin-left:8px}

@@ -92,31 +92,61 @@
     const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
     if (!slug) { S.flash("type a slug first"); return; }
     await S.runCompose();
-    const sr = await fetch("/api/save", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ slug, model: window.__studioState.model }) });
+    const site = slug.split("~")[0] || slug;
+    // PUBLISH is SITE-LEVEL — Wix: "Click Publish at the top right of the
+    // editor to make your changes live." The current page's live model plus
+    // every page in the site registry (with the site menu applied) are written
+    // in one act. Before this, Publish saved only the open page, so a new page
+    // never reached the other pages' menus.
+    //   https://support.wix.com/en/article/studio-editor-saving-previewing-and-publishing-your-site
+    let sr = await fetch("/api/publish/" + encodeURIComponent(site), {
+      method: "POST", headers: await authHeaders(),
+      body: JSON.stringify({ slug, model: window.__studioState.model }),
+    });
     if (sr.status === 401) {
       const e = await sr.json().catch(() => ({}));
-      S.flash(e.error ?? "log in as the site's owner to save");
+      S.flash(e.error ?? "log in as the site's owner to publish");
       return { ok: false, error: e.error ?? "unauthorized" };
+    }
+    // An older deployment has no site-publish route: fall back to the
+    // single-page save, and say so honestly rather than pretending it was
+    // site-wide.
+    let fallbackNote = "";
+    if (!sr.ok && (sr.status === 404 || sr.status === 405)) {
+      sr = await fetch("/api/save", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ slug, model: window.__studioState.model }) });
+      fallbackNote = " (this page only — site publish unavailable here)";
+      if (sr.status === 401) {
+        const e = await sr.json().catch(() => ({}));
+        S.flash(e.error ?? "log in as the site's owner to save");
+        return { ok: false, error: e.error ?? "unauthorized" };
+      }
     }
     if (!sr.ok) return { ok: false, error: "save unavailable on this deployment (no persistence backend)" };
     const r = await sr.json();
     if (r.ok) {
       const badge = S.$("#laws-status");
-      if (r.lawReport) {
-        const lr = r.lawReport;
+      const lr = r.lawReport;
+      if (lr) {
         badge.textContent = lr.ok ? "laws · clean · " + lr.checks : "laws · " + lr.violationsCount + " violations";
         badge.classList.toggle("bad", !lr.ok);
-        S.flash(lr.ok ? "saved · laws clean·" + lr.checks : "saved · " + lr.violationsCount + " violations");
+      }
+      if (Array.isArray(r.published)) {
+        const failed = Array.isArray(r.skipped) && r.skipped.length;
+        S.flash(lr && lr.ok
+          ? "published " + r.published.length + " page" + (r.published.length === 1 ? "" : "s") + " · laws clean·" + lr.checks + (failed ? " · " + r.skipped.length + " skipped" : "")
+          : "published " + r.published.length + " page" + (r.published.length === 1 ? "" : "s") + " · " + (lr ? lr.violationsCount + " violations" : "laws not run") + (failed ? " · " + r.skipped.length + " skipped" : ""));
+      } else if (lr) {
+        S.flash(lr.ok ? "saved · laws clean·" + lr.checks + fallbackNote : "saved · " + lr.violationsCount + " violations" + fallbackNote);
       } else {
         // the edge runs no law battery — the badge says where the save lives
         badge.textContent = "saved · edge";
         badge.classList.remove("bad");
-        S.flash("saved · edge (the laws judge on the full deployment)");
+        S.flash("saved · edge (the laws judge on the full deployment)" + fallbackNote);
       }
       markSaved(); // PKG-031: the real save is the re-baseline — dirty clears here and only here
-      S.updateDomainStrip?.(slug); // G9: the site's live URL, only after a real save
+      S.updateDomainStrip?.(site); // G9: the site's live URL, only after a real save
     } else {
-      S.flash("save refused: " + (r.error ?? ""));
+      S.flash("publish refused: " + (r.error ?? ""));
     }
   };
 
