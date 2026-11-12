@@ -16,10 +16,16 @@
  */
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import worker, {
+  appendAggregate,
+  appendSubmission,
   applySubmissionAction,
+  readAggregate,
+  readSubmissions,
+  splitRows,
   submissionsCsv,
   SUBMISSION_ACTIONS,
   SUBMISSION_COLUMNS,
+  writeSubmissions,
 } from "../workers/edge/worker.ts";
 
 type WorkerEnv = Parameters<typeof worker.fetch>[1];
@@ -303,4 +309,109 @@ Deno.test("submissions: the row action + CSV routes are owner-gated (401 without
     makeEnv(kv),
   );
   assertEquals(csv.status, 401);
+});
+
+// ---------- the store: chunked, append-only, and UNBOUNDED ----------------
+// Wix documents NO per-form submission cap — only spam (30 days) and trash
+// (180 days) retention (wix-forms-viewing-and-managing-a-submissions-table).
+// So the store never caps by record count: the oldest submission is never
+// dropped; a byte budget per KV value freezes the head into immutable chunks
+// instead (KV's value ceiling is 25 MiB, developers.cloudflare.com/kv). These
+// tests pin that law — the old `rows.slice(0, 1000)` / `aggRows.slice(0, 2000)`
+// caps are gone.
+
+type Rec = Parameters<typeof appendSubmission>[3];
+type Agg = Parameters<typeof appendAggregate>[1];
+
+const mkRec = (i: number, over: Partial<Rec> = {}): Rec => ({
+  id: "rec-" + String(i).padStart(6, "0"),
+  at: new Date(Date.UTC(2026, 0, 1, 0, 0, i)).toISOString(),
+  firstName: "Ada" + i,
+  lastName: "Lovelace",
+  email: "u" + i + "@example.com",
+  message: "message " + i,
+  site: "atelier-demo",
+  formId: "contact",
+  status: "inbox",
+  emailed: true,
+  ...over,
+});
+
+Deno.test("store[splitRows]: the newest rows stay in the head; older rows freeze oldest-first", () => {
+  const rows = Array.from({ length: 7 }, (_, i) => ({ n: i })); // newest-first
+  const { head, chunks } = splitRows(rows, 2, () => 1);
+  assertEquals(head, [{ n: 0 }, { n: 1 }]);
+  // chunk 0 is the OLDEST block; each block is newest-first internally.
+  assertEquals(chunks, [[{ n: 5 }, { n: 6 }], [{ n: 3 }, { n: 4 }], [{ n: 2 }]]);
+  // the read order (head, then chunks high→low) reconstructs the input exactly.
+  const order = [...head];
+  for (let c = chunks.length - 1; c >= 0; c--) order.push(...chunks[c]!);
+  assertEquals(order, rows);
+});
+
+Deno.test("store[forms]: more than 1,000 submissions — the oldest is NOT dropped", async () => {
+  const kv = new MemoryKV();
+  const env = makeEnv(kv);
+  const n = 1001;
+  for (let i = 0; i < n; i++) await appendSubmission(env, "atelier-demo", "contact", mkRec(i));
+  const table = await readSubmissions(env, "atelier-demo", "contact");
+  assertEquals(table.length, n, "every submission is retained (the old 1,000 cap is gone)");
+  assertEquals(table[0]!.id, "rec-001000", "newest first");
+  assertEquals(table[n - 1]!.id, "rec-000000", "the first — and oldest — submission survives");
+});
+
+Deno.test("store[forms]: a full head freezes to a chunk; every row still reads back in order", async () => {
+  const kv = new MemoryKV();
+  const env = makeEnv(kv);
+  const n = 1200; // ~4 KB each ⇒ past the 4 MB head budget ⇒ a frozen chunk
+  const big = "x".repeat(4000);
+  for (let i = 0; i < n; i++) {
+    await appendSubmission(env, "atelier-demo", "contact", mkRec(i, { message: big + i }));
+  }
+  const chunk0 = await kv.get("form:atelier-demo:contact:submissions:c0");
+  assert(chunk0, "the head overflowed into a frozen chunk");
+  const table = await readSubmissions(env, "atelier-demo", "contact");
+  assertEquals(table.length, n, "no row is lost across the head/chunk boundary");
+  assertEquals(table[0]!.id, "rec-001199");
+  assertEquals(table[n - 1]!.id, "rec-000000");
+});
+
+Deno.test("store[forms]: the owner's rewrite (edit/trash/delete) keeps every row too", async () => {
+  const kv = new MemoryKV();
+  const env = makeEnv(kv);
+  const rows = Array.from({ length: 1500 }, (_, i) => mkRec(i));
+  await writeSubmissions(env, "atelier-demo", "contact", rows);
+  const table = await readSubmissions(env, "atelier-demo", "contact");
+  assertEquals(table.length, 1500, "a full rewrite is chunked, not truncated");
+  assertEquals(table[0]!.id, "rec-000000");
+});
+
+Deno.test("store[aggregate]: more than 2,000 rows — the cross-form index is not capped", async () => {
+  const kv = new MemoryKV();
+  const env = makeEnv(kv);
+  const n = 2001;
+  for (let i = 0; i < n; i++) {
+    const row: Agg = { id: "rec-" + i, at: mkRec(i).at, site: "s" + (i % 3), formId: "contact", status: "inbox" };
+    await appendAggregate(env, row);
+  }
+  const all = await readAggregate(env);
+  assertEquals(all.length, n, "every submission is indexed (the old 2,000 cap is gone)");
+  assertEquals(all[0]!.id, "rec-2000");
+  assertEquals(all[n - 1]!.id, "rec-0");
+});
+
+Deno.test("store[route]: the POST path keeps more than 1,000 submissions end-to-end", async () => {
+  const kv = new MemoryKV();
+  const env = makeEnv(kv);
+  const n = 1001;
+  for (let i = 0; i < n; i++) {
+    // a distinct client IP per submission clears the 5-per-10-min rate gate,
+    // so the route itself is exercised past the old 1,000-row boundary.
+    const ip = `10.${(i >> 16) & 255}.${(i >> 8) & 255}.${i & 255}`;
+    const res = await worker.fetch(post({ ...valid, firstName: "Ada" + i }, { "cf-connecting-ip": ip }), env);
+    assertEquals(res.status, 200, `submission ${i}`);
+  }
+  const stored = await readSubmissions(env, "atelier-demo", "contact");
+  assertEquals(stored.length, n, "the route appends through the store — nothing is dropped");
+  assertEquals(stored[n - 1]!.firstName, "Ada0", "the first submission is still there");
 });

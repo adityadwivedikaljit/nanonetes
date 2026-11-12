@@ -138,6 +138,191 @@ export const submissionsCsv = (rows: FormRecord[], fields: string[] = []): strin
   return lines.join("\r\n") + "\r\n";
 };
 
+// ── the submission store: chunked, append-only, and UNBOUNDED ──────────────
+// Wix documents NO per-form submission cap — only the spam (30-day) and trash
+// (180-day) retention above (wix-forms-viewing-and-managing-a-submissions-table).
+// So this store never caps by record count: the newest rows live in the head
+// value; when the head reaches a byte budget the older rows are frozen into an
+// immutable chunk and the count of chunks is recorded in the head. Nothing is
+// ever dropped — the oldest submission stays readable (and exportable) for as
+// long as it is live. The only ceiling is Cloudflare KV's own 25 MiB value limit
+// (developers.cloudflare.com/kv/platform/limits/); the budget sits far below it
+// so a single put stays small and fast.
+const TABLE_CHUNK_BYTES = 4_000_000;
+const BYTES = new TextEncoder();
+const byteLen = (s: string): number => BYTES.encode(s).length;
+
+/** one aggregate row: the dashboard's cross-form index lists these, never the
+ *  full record, so a submission's own table and the index share one id. */
+type FormAggregateRow = { id: string; at: string; site: string; formId: string; status: FormRecord["status"] };
+
+type ChunkedHead<T> = { rows: T[]; chunks: number };
+
+/** A chunked, newest-first list in KV. The head holds the newest rows and the
+ *  frozen-chunk count; chunk `i` holds an older block (higher `i` = older).
+ *  `keep` prunes expired rows (spam/trash retention); `bytes` sizes the budget. */
+type ChunkedList<T> = {
+  headKey: string;
+  chunkKey: (i: number) => string;
+  decodeHead: (raw: unknown) => ChunkedHead<T>;
+  encodeHead: (rows: readonly T[], chunks: number) => string;
+  decodeChunk: (raw: unknown) => T[];
+  encodeChunk: (rows: readonly T[]) => string;
+  bytes: (row: T) => number;
+  keep: (row: T, now: number) => boolean;
+};
+
+const decodeHeadValue = <T>(raw: unknown, asRow: (v: unknown) => T): ChunkedHead<T> => {
+  const obj = raw && typeof raw === "object" ? raw as Record<string, unknown> : {};
+  const rows = Array.isArray(obj.submissions) ? obj.submissions.map(asRow) : [];
+  const n = obj.chunks;
+  const chunks = typeof n === "number" && Number.isInteger(n) && n >= 0 ? n : 0;
+  return { rows, chunks };
+};
+const decodeChunkValue = <T>(raw: unknown, asRow: (v: unknown) => T): T[] => {
+  const obj = raw && typeof raw === "object" ? raw as Record<string, unknown> : {};
+  return Array.isArray(obj.rows) ? obj.rows.map(asRow) : [];
+};
+
+/** Split newest-first rows into the newest head slice plus frozen chunks
+ *  (chunk 0 = oldest). Pure: the caller decides where the bytes land. */
+export const splitRows = <T>(rows: readonly T[], budget: number, bytes: (r: T) => number): { head: T[]; chunks: T[][] } => {
+  const head: T[] = [];
+  let headBytes = 0;
+  let cut = 0;
+  for (; cut < rows.length; cut++) {
+    const r = rows[cut]!;
+    const b = bytes(r);
+    if (head.length > 0 && headBytes + b > budget) break;
+    head.push(r);
+    headBytes += b;
+  }
+  const older = rows.slice(cut); // newest-first, all older than the head
+  const chunks: T[][] = [];
+  let block: T[] = [];
+  let blockBytes = 0;
+  for (let j = older.length - 1; j >= 0; j--) { // walk oldest → newest
+    const r = older[j]!;
+    const b = bytes(r);
+    if (block.length > 0 && blockBytes + b > budget) {
+      chunks.push(block); // oldest-first for now…
+      block = [];
+      blockBytes = 0;
+    }
+    block.push(r);
+    blockBytes += b;
+  }
+  if (block.length > 0) chunks.push(block);
+  for (const c of chunks) c.reverse(); // …stored newest-first
+  return { head, chunks };
+};
+
+const readList = async <T>(env: Env, list: ChunkedList<T>): Promise<T[]> => {
+  const raw = await env.STUDIO_SITES.get(list.headKey);
+  if (!raw) return [];
+  const now = Date.now();
+  let head: ChunkedHead<T>;
+  try {
+    head = list.decodeHead(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+  const out: T[] = [];
+  for (const r of head.rows) if (list.keep(r, now)) out.push(r);
+  for (let i = head.chunks - 1; i >= 0; i--) { // newest frozen chunk first
+    const craw = await env.STUDIO_SITES.get(list.chunkKey(i));
+    if (!craw) continue;
+    let rows: T[];
+    try {
+      rows = list.decodeChunk(JSON.parse(craw));
+    } catch {
+      continue;
+    }
+    for (const r of rows) if (list.keep(r, now)) out.push(r);
+  }
+  return out;
+};
+
+/** Rewrite the whole list. Chunks are written before the head: the head's
+ *  chunk count is the commit point, so a torn write never exposes an uncounted
+ *  chunk — and a shorter rewrite leaves higher-indexed chunks unreachable. */
+const writeList = async <T>(env: Env, list: ChunkedList<T>, rows: readonly T[]): Promise<void> => {
+  const now = Date.now();
+  const kept = rows.filter((r) => list.keep(r, now));
+  const { head, chunks } = splitRows(kept, TABLE_CHUNK_BYTES, list.bytes);
+  for (let i = 0; i < chunks.length; i++) {
+    await env.STUDIO_SITES.put(list.chunkKey(i), list.encodeChunk(chunks[i]!));
+  }
+  await env.STUDIO_SITES.put(list.headKey, list.encodeHead(head, chunks.length));
+};
+
+/** Prepend one row (the hot path: a fresh submission). Reads and rewrites only
+ *  the head; when the head is full the old head is frozen as the next chunk. */
+const appendToList = async <T>(env: Env, list: ChunkedList<T>, row: T): Promise<void> => {
+  const now = Date.now();
+  const raw = await env.STUDIO_SITES.get(list.headKey);
+  let head: ChunkedHead<T> = { rows: [], chunks: 0 };
+  if (raw) {
+    try {
+      head = list.decodeHead(JSON.parse(raw));
+    } catch {
+      head = { rows: [], chunks: 0 };
+    }
+  }
+  const liveHead = head.rows.filter((r) => list.keep(r, now));
+  let headBytes = list.bytes(row);
+  for (const r of liveHead) headBytes += list.bytes(r);
+  if (headBytes <= TABLE_CHUNK_BYTES || liveHead.length === 0) {
+    await env.STUDIO_SITES.put(list.headKey, list.encodeHead([row, ...liveHead], head.chunks));
+    return;
+  }
+  // freeze the full head as the newest-of-the-older chunk, then open a fresh
+  // head with just this record — no submission is ever dropped.
+  await env.STUDIO_SITES.put(list.chunkKey(head.chunks), list.encodeChunk(liveHead));
+  await env.STUDIO_SITES.put(list.headKey, list.encodeHead([row], head.chunks + 1));
+};
+
+const liveFormRecord = (r: FormRecord, now: number): boolean => !r.expiresAt || Date.parse(r.expiresAt) > now;
+
+const formList = (site: string, formId: string): ChunkedList<FormRecord> => {
+  const headKey = formTableKey(site, formId);
+  return {
+    headKey,
+    chunkKey: (i) => `${headKey}:c${i}`,
+    decodeHead: (raw) => decodeHeadValue(raw, (v) => v as FormRecord),
+    encodeHead: (rows, chunks) => JSON.stringify({ site, formId, submissions: rows, chunks, savedAt: Date.now() }),
+    decodeChunk: (raw) => decodeChunkValue(raw, (v) => v as FormRecord),
+    encodeChunk: (rows) => JSON.stringify({ rows }),
+    bytes: (r) => byteLen(JSON.stringify(r)),
+    keep: liveFormRecord,
+  };
+};
+
+const AGG_LIST: ChunkedList<FormAggregateRow> = {
+  headKey: FORM_AGGREGATE_KEY,
+  chunkKey: (i) => `${FORM_AGGREGATE_KEY}:c${i}`,
+  decodeHead: (raw) => decodeHeadValue(raw, (v) => v as FormAggregateRow),
+  encodeHead: (rows, chunks) => JSON.stringify({ submissions: rows, chunks, savedAt: Date.now() }),
+  decodeChunk: (raw) => decodeChunkValue(raw, (v) => v as FormAggregateRow),
+  encodeChunk: (rows) => JSON.stringify({ rows }),
+  bytes: (r) => byteLen(JSON.stringify(r)),
+  keep: () => true,
+};
+
+/** The form's own submissions table — every live row, newest first. Exported so
+ *  the store's round-trip (and the no-cap law) is tested as a unit. */
+export const readSubmissions = (env: Env, site: string, formId: string): Promise<FormRecord[]> =>
+  readList(env, formList(site, formId));
+/** The hot path: one submission lands in the head, oldest rows never dropped. */
+export const appendSubmission = (env: Env, site: string, formId: string, record: FormRecord): Promise<void> =>
+  appendToList(env, formList(site, formId), record);
+/** The owner's mutation path (edit/trash/delete) rewrites the whole table. */
+export const writeSubmissions = (env: Env, site: string, formId: string, rows: readonly FormRecord[]): Promise<void> =>
+  writeList(env, formList(site, formId), rows);
+/** The cross-form index the dashboard lists — same store, no cap either. */
+export const readAggregate = (env: Env): Promise<FormAggregateRow[]> => readList(env, AGG_LIST);
+export const appendAggregate = (env: Env, row: FormAggregateRow): Promise<void> => appendToList(env, AGG_LIST, row);
+
 /** the published site's SEO files — the Wix sitemap shape (index at
  *  /sitemap.xml, /pages-sitemap.xml, <loc>/<lastmod>/<image:loc>) and
  *  robots.txt, generated from the same stored model the page composes from,
@@ -297,23 +482,6 @@ export default {
     const formsRowRoute = url.pathname.match(/^\/api\/forms\/([^/]+)\/submissions\/([^/]+)$/);
     const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
 
-    // the shared table read/write — one KV row per (site, form). A record past
-    // its retention date (spam 30 days, trash 180 days) is gone: the tabs
-    // empty themselves, exactly as Wix documents.
-    const readSubmissions = async (site: string, formId: string): Promise<FormRecord[]> => {
-      const raw = await env.STUDIO_SITES.get(formTableKey(site, formId));
-      const table = raw ? JSON.parse(raw) as { submissions?: FormRecord[] } : { submissions: [] };
-      const now = Date.now();
-      return (Array.isArray(table.submissions) ? table.submissions : [])
-        .filter((s) => !s.expiresAt || Date.parse(s.expiresAt) > now);
-    };
-    const writeSubmissions = async (site: string, formId: string, rows: FormRecord[]): Promise<void> => {
-      await env.STUDIO_SITES.put(
-        formTableKey(site, formId),
-        JSON.stringify({ site, formId, submissions: rows.slice(0, 1000), savedAt: Date.now() }),
-      );
-    };
-
     // ── one row: the Inbox/Spam/Trash actions Wix puts on a submission ─────
     // PATCH "report as spam" / "report as not spam" / "move to trash" /
     // "restore" / "permanently delete" / "edit under Submission details".
@@ -343,12 +511,12 @@ export default {
         return json({ ok: false, error: `unknown action "${action}"` }, 400);
       }
 
-      const rows = await readSubmissions(site, formId);
+      const rows = await readSubmissions(env, site, formId);
       const edits = (body.edits && typeof body.edits === "object" && !Array.isArray(body.edits))
         ? body.edits as Record<string, unknown> : undefined;
       const rec = applySubmissionAction(rows, subId, action, edits);
       if (!rec) return json({ ok: false, error: "that submission is not in the table" }, 404);
-      await writeSubmissions(site, formId, rows);
+      await writeSubmissions(env, site, formId, rows);
       if (action === "delete" || action === "permanently_delete") {
         return json({ ok: true, site, formId, id: subId, deleted: true });
       }
@@ -365,7 +533,7 @@ export default {
         if (!(await verifyAdmin())) return json({ ok: false, error: "log in as the site's owner to read submissions" }, 401);
         const site = (url.searchParams.get("site") || "nanonetes").toLowerCase();
         if (!SITE_KEY_RE.test(site)) return json({ ok: false, error: `illegal site "${site}"` }, 400);
-        const all = await readSubmissions(site, formId);
+        const all = await readSubmissions(env, site, formId);
 
         // CSV export (Wix: check the rows, Export, choose the data; UTC dates).
         // `status` scopes the tab, `ids` scopes to the checked rows, `fields`
@@ -455,19 +623,14 @@ export default {
       if (spam) record.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
       record.emailed = spam ? false : await notifyOwner(env, record);
 
-      // 1. the form's own submissions table (expired rows are pruned on write)
-      const existing = await readSubmissions(site, formId);
-      await writeSubmissions(site, formId, [record, ...existing]);
+      // 1. the form's own submissions table. The row is APPENDED — the store
+      //    freezes older blocks as chunks when the head fills, so the oldest
+      //    submission is never dropped (expired spam/trash rows are pruned).
+      await appendSubmission(env, site, formId, record);
 
-      // 2. the aggregate index: every submission, from every form
-      const rawAgg = await env.STUDIO_SITES.get(FORM_AGGREGATE_KEY);
-      const agg = rawAgg ? JSON.parse(rawAgg) as { submissions?: unknown[] } : { submissions: [] };
-      const aggRows = Array.isArray(agg.submissions) ? agg.submissions : [];
-      aggRows.unshift({ id: record.id, at: record.at, site, formId, status: record.status });
-      await env.STUDIO_SITES.put(
-        FORM_AGGREGATE_KEY,
-        JSON.stringify({ submissions: aggRows.slice(0, 2000), savedAt: Date.now() }),
-      );
+      // 2. the aggregate index: every submission, from every form — chunked
+      //    the same way, so the cross-form list is not capped either.
+      await appendAggregate(env, { id: record.id, at: record.at, site, formId, status: record.status });
 
       // The visitor sees success — whether the record landed in Inbox or Spam
       // is an owner-side distinction, exactly as Wix presents it.
