@@ -36,6 +36,14 @@
   }
 }
 </script>
+<style>
+  /* Research areas (admin-claim gated in nav via NN_AUTH) */
+  .research-area{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;padding:14px 16px;margin:10px 0 4px}
+  .research-area h3{margin:0 0 6px;font-size:15px}
+  .research-area p{margin:0 0 10px;font-size:13px;opacity:.85}
+  .rmeta{display:flex;gap:10px;font-size:12px;opacity:.7}
+  .rmeta b{font-weight:600;opacity:.9}
+</style>
 </head>
 <body class="brain-page">
 <script>
@@ -56,6 +64,7 @@
     <a href="/">Home</a>
     <a href="/instruments/">Instruments</a>
     <a href="/regions/">Regions</a>
+    <a href="#research" id="nav-research" hidden>Research</a>
     <a href="/#contact">Contact</a>
   </nav>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
@@ -221,6 +230,19 @@
 
 <div id="loading"><div class="spin"></div><div id="loadMsg">Assembling the brain...</div></div>
 
+<dialog class="auth-dialog" id="research-dialog" aria-labelledby="research-title">
+  <h2 class="auth-title" id="research-title">Research areas</h2>
+  <p class="auth-sub">Admin-only. One area per researcher — the Dreamer's Dreamer first.</p>
+  <div class="research-area">
+    <h3>Ni — the characteristic function of mind</h3>
+    <p>Introverted intuition, mapped region by region: hippocampal constructive simulation, default-mode hubs, the striatal abstraction gradient, DMN–frontoparietal coupling. A guided 3D visualization ships with the desktop studio build.</p>
+    <div class="rmeta"><span>Owner</span><b>dwikaljit@nanonetes.com</b></div>
+    <div class="rmeta"><span>Status</span><b>Phase 0 — active</b></div>
+  </div>
+  <p class="auth-sub" style="margin-top:14px">Data uploads — fMRI · fNIRS · PET · EEG · connectomes — open in a later phase.</p>
+  <button class="auth-close" type="button" id="research-close" aria-label="Close research areas">Close</button>
+</dialog>
+
 <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
   <h2 class="auth-title" id="auth-title">Sign in to nanonetes</h2>
   <p class="auth-sub">One account for the instruments and the brain.</p>
@@ -243,5 +265,18 @@
 <script src="/assets/brand/firebase-config.js?v=@@V@@"></script>
 <script type="module" src="/assets/app/atlas.js?v=@@V@@"></script>
 <script type="module" src="/assets/brand/auth.js?v=@@V@@"></script>
+<script>
+  /* Research areas: the nav link exists ONLY for the admin claim (never the
+     email) — same contract as the CRM link in auth.js. Phase 0: no uploads. */
+  (function () {
+    var link = document.getElementById("nav-research");
+    var dlg = document.getElementById("research-dialog");
+    if (!link || !dlg) return;
+    function sync() { link.hidden = !window.NN_AUTH.isAdmin(); }
+    if (window.NN_AUTH) { window.NN_AUTH.onAuth(sync); sync(); }
+    link.addEventListener("click", function (e) { e.preventDefault(); dlg.showModal(); });
+    document.getElementById("research-close").addEventListener("click", function () { dlg.close(); });
+  })();
+</script>
 </body>
 </html>
