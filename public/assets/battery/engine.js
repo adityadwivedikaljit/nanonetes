@@ -208,7 +208,7 @@ export function computePublicationTelemetry(id, meta, results) {
       rcs = correctTrials.length / totalRtSec;
     }
     // Signal Detection d' and c if go/nogo or target/lure or congruent/incongruent trials exist
-    const condKey = ["cond", "type", "trialType", "target"].find((k) => trials.some((t) => t[k] !== undefined));
+    const condKey = ["condition", "congruent", "congruency", "cond", "type", "trialType", "target"].find((k) => trials.some((t) => t[k] !== undefined));
     if (condKey) {
       const levels = [...new Set(trials.map((t) => String(t[condKey])).filter(Boolean))];
       if (levels.length === 2) {
@@ -248,7 +248,7 @@ export function computePublicationTelemetry(id, meta, results) {
 
   // Within-run condition contrast (Welch's t, df, p, Cohen's d)
   let contrast = null;
-  const condField = ["cond", "type", "block", "congruency"].find((k) =>
+  const condField = ["condition", "congruent", "congruency", "cond", "type", "block"].find((k) =>
     correctRtTrials.some((t) => t[k] !== undefined && t[k] !== null && t[k] !== "")
   );
   if (condField) {
@@ -260,8 +260,14 @@ export function computePublicationTelemetry(id, meta, results) {
     }
     const validGroups = [...groups.entries()].filter(([, arr]) => arr.length >= 2);
     if (validGroups.length >= 2) {
-      // Pick the two most populous or canonical conditions
-      validGroups.sort((a, b) => b[1].length - a[1].length);
+      // Order baseline condition first when canonical pairs exist (con->inc, congruent->incongruent, simple->choice, go->no-go)
+      const BASELINE = new Set(["con", "congruent", "simple", "go", "normal", "word", "neutral"]);
+      validGroups.sort((a, b) => {
+        const aBase = BASELINE.has(a[0].toLowerCase()) ? 0 : 1;
+        const bBase = BASELINE.has(b[0].toLowerCase()) ? 0 : 1;
+        if (aBase !== bBase) return aBase - bBase;
+        return b[1].length - a[1].length;
+      });
       const [labelA, rtsA] = validGroups[0];
       const [labelB, rtsB] = validGroups[1];
       const mA = mean(rtsA), mB = mean(rtsB);
