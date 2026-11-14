@@ -110,20 +110,329 @@ export function sd(xs) {
 export function ms(x) { return x === null || x === undefined ? "—" : Math.round(x) + " ms"; }
 
 /* d' with log-linear correction (Hautus 1995) */
+export function zInv(p) {
+  const a = [1.24818979, -0.68185363, 2.67823845, 3.2, 1];
+  const b = [3.08025124, 2.34224655, 1.73897488, 1];
+  const pl = p <= 0 ? 1e-6 : p >= 1 ? 1 - 1e-6 : p;
+  const x = pl < 0.5 ? pl : 1 - pl;
+  let num = 0, den = 1;
+  for (let i = 0; i < 4; i++) { num = (num + a[i]) * x; den = (den + b[i]) * x; }
+  const zval = pl < 0.5 ? -(num / den + 0.8) : num / den + 0.8;
+  return pl < 0.5 ? -zval : zval;
+}
+
 export function dprime(hits, nSignals, fa, nNoise) {
-  const z = (p) => {
-    const a = [1.24818979, -0.68185363, 2.67823845, 3.2, 1];
-    const b = [3.08025124, 2.34224655, 1.73897488, 1];
-    const pl = p <= 0 ? 1e-6 : p >= 1 ? 1 - 1e-6 : p;
-    const x = pl < 0.5 ? pl : 1 - pl;
-    let num = 0, den = 1;
-    for (let i = 0; i < 4; i++) { num = (num + a[i]) * x; den = (den + b[i]) * x; }
-    const zval = pl < 0.5 ? -(num / den + 0.8) : num / den + 0.8;
-    return pl < 0.5 ? -zval : zval;
-  };
   const pH = (hits + 0.5) / (nSignals + 1);
   const pF = (fa + 0.5) / (nNoise + 1);
-  return z(pH) - z(pF);
+  return zInv(pH) - zInv(pF);
+}
+
+export function sdtCriterion(hits, nSignals, fa, nNoise) {
+  const pH = (hits + 0.5) / (nSignals + 1);
+  const pF = (fa + 0.5) / (nNoise + 1);
+  return -0.5 * (zInv(pH) + zInv(pF));
+}
+
+export function quantile(sorted, q) {
+  if (!sorted.length) return null;
+  const pos = (sorted.length - 1) * q;
+  const base = Math.floor(pos);
+  const rest = pos - base;
+  return sorted[base + 1] !== undefined
+    ? sorted[base] + rest * (sorted[base + 1] - sorted[base])
+    : sorted[base];
+}
+
+/* Normal survival approximation for two-tailed p from |t| (Abramowitz & Stegun 26.2.17) */
+function twoTailedPFromT(tAbs, df) {
+  if (!Number.isFinite(tAbs) || df <= 0) return null;
+  // Convert Student's t to normal z via Wallace (1959) approximation: accurate to <1e-3 for df >= 3
+  const z = Math.sqrt(df * Math.log(1 + (tAbs * tAbs) / df) * (1 - 1 / (4 * df)));
+  const p = 0.3275911;
+  const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429;
+  const x = z / Math.SQRT2;
+  const k = 1 / (1 + p * x);
+  const erfc = (((((a5 * k + a4) * k) + a3) * k + a2) * k + a1) * k * Math.exp(-x * x);
+  return Math.min(1, Math.max(1e-6, erfc));
+}
+
+/* Compute publication-grade psychometric & statistical telemetry from trial-by-trial records */
+export function computePublicationTelemetry(id, meta, results) {
+  const trials = Array.isArray(results?.trials) ? results.trials : [];
+  const runAtIso = new Date().toISOString();
+  const nTotal = trials.length;
+  if (!nTotal) {
+    return { runAtIso, nTotal: 0, hasRT: false, hasAcc: false, summaryMetrics: [], citationText: "" };
+  }
+
+  // Extract valid RTs (> 0 and finite)
+  const rtTrials = trials.filter((t) => typeof t.rt === "number" && Number.isFinite(t.rt) && t.rt > 0);
+  const hasAcc = trials.some((t) => typeof t.correct === "boolean" || typeof t.correct === "number");
+  const correctTrials = hasAcc ? trials.filter((t) => Boolean(t.correct)) : [];
+  const correctRtTrials = hasAcc ? rtTrials.filter((t) => Boolean(t.correct)) : rtTrials;
+  const activeRts = (correctRtTrials.length >= 2 ? correctRtTrials : rtTrials).map((t) => t.rt);
+  const sortedRts = [...activeRts].sort((a, b) => a - b);
+
+  const mRt = mean(activeRts);
+  const sdRt = sd(activeRts);
+  const semRt = mRt !== null && sdRt !== null && activeRts.length > 1 ? sdRt / Math.sqrt(activeRts.length) : null;
+  const ciHalf = semRt !== null ? 1.96 * semRt : null;
+  const medRt = quantile(sortedRts, 0.5);
+  const q25 = quantile(sortedRts, 0.25);
+  const q75 = quantile(sortedRts, 0.75);
+  const iqrRt = q25 !== null && q75 !== null ? q75 - q25 : null;
+  const cvRt = mRt && sdRt ? sdRt / mRt : null;
+
+  // Outlier-trimmed Mean RT (|z| < 2.5, Ratcliff 1993)
+  let trimmedMeanRt = mRt;
+  let nOutliers = 0;
+  if (mRt !== null && sdRt && sdRt > 0) {
+    const kept = activeRts.filter((x) => Math.abs((x - mRt) / sdRt) < 2.5);
+    nOutliers = activeRts.length - kept.length;
+    if (kept.length) trimmedMeanRt = mean(kept);
+  }
+
+  // Accuracy, Commission & Omission Errors, IES (Townsend & Ashby 1978), RCS (Woltz & Was 2006)
+  let accProp = null, commissionRate = null, omissionRate = null, ies = null, rcs = null, dPrimeVal = null, critC = null;
+  if (hasAcc) {
+    accProp = correctTrials.length / nTotal;
+    const omissions = trials.filter((t) => !t.correct && (t.rt === null || t.rt === undefined || t.choice === "timeout" || t.resp === null || t.key === null)).length;
+    const commissions = nTotal - correctTrials.length - omissions;
+    omissionRate = omissions / nTotal;
+    commissionRate = Math.max(0, commissions) / nTotal;
+    if (mRt !== null && accProp > 0) {
+      ies = mRt / accProp;
+    }
+    const totalRtSec = rtTrials.reduce((s, t) => s + t.rt, 0) / 1000;
+    if (totalRtSec > 0) {
+      rcs = correctTrials.length / totalRtSec;
+    }
+    // Signal Detection d' and c if go/nogo or target/lure or congruent/incongruent trials exist
+    const condKey = ["cond", "type", "trialType", "target"].find((k) => trials.some((t) => t[k] !== undefined));
+    if (condKey) {
+      const levels = [...new Set(trials.map((t) => String(t[condKey])).filter(Boolean))];
+      if (levels.length === 2) {
+        const sigTrials = trials.filter((t) => String(t[condKey]) === levels[0]);
+        const noiseTrials = trials.filter((t) => String(t[condKey]) === levels[1]);
+        if (sigTrials.length >= 2 && noiseTrials.length >= 2) {
+          const hits = sigTrials.filter((t) => Boolean(t.correct)).length;
+          const fa = noiseTrials.filter((t) => !t.correct).length;
+          dPrimeVal = dprime(hits, sigTrials.length, fa, noiseTrials.length);
+          critC = sdtCriterion(hits, sigTrials.length, fa, noiseTrials.length);
+        }
+      }
+    }
+  }
+
+  // Odd-even split-half reliability with Spearman-Brown correction (r_SB)
+  let splitHalfRsb = null;
+  const seriesForRel = activeRts.length >= 6
+    ? activeRts
+    : trials.map((t) => Number(t.score ?? t.value ?? t.resp ?? t.rt)).filter((v) => Number.isFinite(v));
+  if (seriesForRel.length >= 6) {
+    const odd = [], even = [];
+    const pairsCount = Math.floor(seriesForRel.length / 2);
+    for (let i = 0; i < pairsCount; i++) {
+      odd.push(seriesForRel[i * 2]);
+      even.push(seriesForRel[i * 2 + 1]);
+    }
+    const mO = mean(odd), mE = mean(even), sdO = sd(odd), sdE = sd(even);
+    if (sdO && sdE && sdO > 0 && sdE > 0) {
+      let cov = 0;
+      for (let i = 0; i < pairsCount; i++) cov += (odd[i] - mO) * (even[i] - mE);
+      cov /= (pairsCount - 1);
+      const rHalf = Math.max(-0.99, Math.min(0.99, cov / (sdO * sdE)));
+      splitHalfRsb = (2 * rHalf) / (1 + Math.abs(rHalf));
+    }
+  }
+
+  // Within-run condition contrast (Welch's t, df, p, Cohen's d)
+  let contrast = null;
+  const condField = ["cond", "type", "block", "congruency"].find((k) =>
+    correctRtTrials.some((t) => t[k] !== undefined && t[k] !== null && t[k] !== "")
+  );
+  if (condField) {
+    const groups = new Map();
+    for (const t of correctRtTrials) {
+      const k = String(t[condField]);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(t.rt);
+    }
+    const validGroups = [...groups.entries()].filter(([, arr]) => arr.length >= 2);
+    if (validGroups.length >= 2) {
+      // Pick the two most populous or canonical conditions
+      validGroups.sort((a, b) => b[1].length - a[1].length);
+      const [labelA, rtsA] = validGroups[0];
+      const [labelB, rtsB] = validGroups[1];
+      const mA = mean(rtsA), mB = mean(rtsB);
+      const sA = sd(rtsA) || 0, sB = sd(rtsB) || 0;
+      const nA = rtsA.length, nB = rtsB.length;
+      const diff = mB - mA;
+      const seDiff = Math.sqrt((sA * sA) / nA + (sB * sB) / nB);
+      const pooledSd = Math.sqrt(((nA - 1) * sA * sA + (nB - 1) * sB * sB) / Math.max(1, nA + nB - 2));
+      const cohenD = pooledSd > 0 ? diff / pooledSd : 0;
+      let tStat = 0, df = nA + nB - 2, pVal = 1;
+      if (seDiff > 0) {
+        tStat = diff / seDiff;
+        const num = ((sA * sA) / nA + (sB * sB) / nB) ** 2;
+        const den = (((sA * sA) / nA) ** 2) / Math.max(1, nA - 1) + (((sB * sB) / nB) ** 2) / Math.max(1, nB - 1);
+        df = den > 0 ? num / den : nA + nB - 2;
+        pVal = twoTailedPFromT(Math.abs(tStat), df);
+      }
+      contrast = { field: condField, labelA, labelB, nA, nB, mA, mB, sA, sB, diff, tStat, df, pVal, cohenD };
+    }
+  }
+
+  const summaryMetrics = [];
+  if (mRt !== null) {
+    summaryMetrics.push({
+      label: "Mean RT ± SD",
+      value: `${mRt.toFixed(1)} ± ${(sdRt ?? 0).toFixed(1)} ms`,
+      sub: ciHalf !== null ? `95% CI [${(mRt - ciHalf).toFixed(1)}, ${(mRt + ciHalf).toFixed(1)}] ms (n=${activeRts.length})` : `n=${activeRts.length} valid RT trials`,
+    });
+  }
+  if (medRt !== null) {
+    summaryMetrics.push({
+      label: "Median RT [IQR]",
+      value: `${medRt.toFixed(1)} ms`,
+      sub: q25 !== null && q75 !== null ? `IQR ${iqrRt.toFixed(1)} ms [${q25.toFixed(1)}–${q75.toFixed(1)} ms]` : "50th percentile",
+    });
+  }
+  if (trimmedMeanRt !== null && activeRts.length >= 4) {
+    summaryMetrics.push({
+      label: "Trimmed Mean (|z| < 2.5)",
+      value: `${trimmedMeanRt.toFixed(1)} ms`,
+      sub: `${nOutliers} outlier trial${nOutliers === 1 ? "" : "s"} excluded · CV = ${cvRt !== null ? (cvRt * 100).toFixed(1) + "%" : "—"}`,
+    });
+  }
+  if (accProp !== null) {
+    summaryMetrics.push({
+      label: "Accuracy & Error Breakdown",
+      value: `${(accProp * 100).toFixed(1)}% (${correctTrials.length}/${nTotal})`,
+      sub: `Commission ${(commissionRate * 100).toFixed(1)}% · Omission ${(omissionRate * 100).toFixed(1)}%`,
+    });
+  }
+  if (ies !== null) {
+    summaryMetrics.push({
+      label: "Inverse Efficiency (IES)",
+      value: `${ies.toFixed(1)} ms`,
+      sub: rcs !== null ? `Townsend & Ashby (1978) · RCS = ${rcs.toFixed(2)} correct/s` : "Mean RT / P(correct)",
+    });
+  }
+  if (dPrimeVal !== null) {
+    summaryMetrics.push({
+      label: "Signal Detection (d′ & c)",
+      value: `d′ = ${dPrimeVal.toFixed(2)}`,
+      sub: `Criterion c = ${critC.toFixed(2)} · Hautus (1995) log-linear`,
+    });
+  }
+  if (splitHalfRsb !== null) {
+    summaryMetrics.push({
+      label: "Split-Half Reliability (r_SB)",
+      value: `r_SB = ${splitHalfRsb.toFixed(2)}`,
+      sub: "Odd–even trial correlation (Spearman–Brown corrected)",
+    });
+  }
+  if (contrast) {
+    const pStr = contrast.pVal < 0.001 ? "p < .001" : `p = ${contrast.pVal.toFixed(3)}`;
+    summaryMetrics.push({
+      label: `Contrast (${contrast.labelB} − ${contrast.labelA})`,
+      value: `${contrast.diff >= 0 ? "+" : ""}${contrast.diff.toFixed(1)} ms (d = ${contrast.cohenD.toFixed(2)})`,
+      sub: `t(${contrast.df.toFixed(1)}) = ${contrast.tStat.toFixed(2)}, ${pStr}`,
+    });
+  }
+
+  // Enrich trials with trial_index, instrument_id, z_rt, and outlier flag for CSV / BIDS export
+  const enrichedTrials = trials.map((t, idx) => {
+    const zRt = typeof t.rt === "number" && mRt !== null && sdRt && sdRt > 0
+      ? Number(((t.rt - mRt) / sdRt).toFixed(3))
+      : null;
+    return {
+      instrument_id: id,
+      trial_index: idx + 1,
+      ...t,
+      z_rt: zRt,
+      outlier_2_5sd: zRt !== null ? Math.abs(zRt) >= 2.5 : false,
+    };
+  });
+
+  // Build APA / Nature Methods & Results citation paragraph
+  const refClean = String(meta?.refs || meta?.name || id).replace(/<[^>]+>/g, "");
+  const parts = [
+    `Behavioral assessment was administered via the Nanonetes Psychometric Engine (${meta?.name || id}; ${refClean}) using requestAnimationFrame-synchronized monotonic stimulus timing (performance.now()).`,
+  ];
+  if (mRt !== null) {
+    parts.push(
+      `Across N = ${nTotal} trials (${activeRts.length} valid RT trials), mean reaction time was M = ${mRt.toFixed(1)} ms (SD = ${(sdRt ?? 0).toFixed(1)} ms, 95% CI [${(mRt - (ciHalf ?? 0)).toFixed(1)}, ${(mRt + (ciHalf ?? 0)).toFixed(1)}] ms; median = ${(medRt ?? mRt).toFixed(1)} ms, IQR = ${(iqrRt ?? 0).toFixed(1)} ms; |z| < 2.5 trimmed M = ${(trimmedMeanRt ?? mRt).toFixed(1)} ms).`
+    );
+  } else {
+    const prim = results?.metrics?.find((m) => m.primary) || results?.metrics?.[0];
+    if (prim) {
+      parts.push(`Across N = ${nTotal} items, ${prim.label} was ${prim.display ?? prim.value}.`);
+    }
+  }
+  if (accProp !== null) {
+    parts.push(
+      `Overall accuracy was ${(accProp * 100).toFixed(1)}% (commission error = ${(commissionRate * 100).toFixed(1)}%, omission error = ${(omissionRate * 100).toFixed(1)}%)${ies !== null ? `, yielding an Inverse Efficiency Score of IES = ${ies.toFixed(1)} ms and Rate-Correct Score of RCS = ${(rcs ?? 0).toFixed(2)} correct/s` : ""}${dPrimeVal !== null ? ` (sensitivity d' = ${dPrimeVal.toFixed(2)}, criterion c = ${critC.toFixed(2)})` : ""}.`
+    );
+  }
+  if (contrast) {
+    const pStr = contrast.pVal < 0.001 ? "p < .001" : `p = ${contrast.pVal.toFixed(3)}`;
+    parts.push(
+      `Condition contrast (${contrast.labelB} vs. ${contrast.labelA}) yielded ΔRT = ${contrast.diff.toFixed(1)} ms, Welch's t(${contrast.df.toFixed(1)}) = ${contrast.tStat.toFixed(2)}, ${pStr}, Cohen's d = ${contrast.cohenD.toFixed(2)}.`
+    );
+  }
+  if (splitHalfRsb !== null) {
+    parts.push(`Within-block odd–even split-half reliability (Spearman–Brown corrected) was r_SB = ${splitHalfRsb.toFixed(2)}.`);
+  }
+
+  const bidsPayload = {
+    TaskName: meta?.name || id,
+    TaskID: id,
+    TaskDescription: meta?.measures || "",
+    Instructions: Array.isArray(meta?.brief) ? meta.brief.join(" ") : String(meta?.brief || ""),
+    CogAtlasID: `https://nanonetes.com/instruments/${id}/`,
+    ReferenceCitation: refClean,
+    TimingMethod: "performance.now() + requestAnimationFrame (W3C High Resolution Time Level 2)",
+    GeneratedAtUTC: runAtIso,
+    EngagedAtlasRegions: meta?.regions || [],
+    SummaryMetrics: Object.fromEntries((results?.metrics || []).map((m) => [m.key || m.label, m.value])),
+    PsychometricTelemetry: {
+      nTrials: nTotal,
+      nValidRT: activeRts.length,
+      meanRT_ms: mRt !== null ? Number(mRt.toFixed(3)) : null,
+      sdRT_ms: sdRt !== null ? Number(sdRt.toFixed(3)) : null,
+      semRT_ms: semRt !== null ? Number(semRt.toFixed(3)) : null,
+      ci95_ms: ciHalf !== null && mRt !== null ? [Number((mRt - ciHalf).toFixed(3)), Number((mRt + ciHalf).toFixed(3))] : null,
+      medianRT_ms: medRt !== null ? Number(medRt.toFixed(3)) : null,
+      iqrRT_ms: iqrRt !== null ? Number(iqrRt.toFixed(3)) : null,
+      trimmedMeanRT_2_5sd_ms: trimmedMeanRt !== null ? Number(trimmedMeanRt.toFixed(3)) : null,
+      nOutliers_2_5sd: nOutliers,
+      cvRT: cvRt !== null ? Number(cvRt.toFixed(4)) : null,
+      accuracyProportion: accProp !== null ? Number(accProp.toFixed(4)) : null,
+      commissionErrorRate: commissionRate !== null ? Number(commissionRate.toFixed(4)) : null,
+      omissionErrorRate: omissionRate !== null ? Number(omissionRate.toFixed(4)) : null,
+      inverseEfficiencyScore_ms: ies !== null ? Number(ies.toFixed(3)) : null,
+      rateCorrectScore_per_s: rcs !== null ? Number(rcs.toFixed(4)) : null,
+      dPrime_Hautus1995: dPrimeVal !== null ? Number(dPrimeVal.toFixed(4)) : null,
+      criterionC_Hautus1995: critC !== null ? Number(critC.toFixed(4)) : null,
+      splitHalfReliability_rSB: splitHalfRsb !== null ? Number(splitHalfRsb.toFixed(4)) : null,
+      conditionContrast: contrast,
+    },
+    APA_Nature_Report: parts.join(" "),
+    Trials: enrichedTrials,
+  };
+
+  return {
+    runAtIso,
+    nTotal,
+    hasRT: mRt !== null,
+    hasAcc,
+    summaryMetrics,
+    citationText: parts.join(" "),
+    enrichedTrials,
+    bidsPayload,
+  };
 }
 
 /* ---------- response capture ---------- */
@@ -359,8 +668,58 @@ function renderResults(id, meta, results) {
 
   if (!results.incomplete) storeHistory(id, results.metrics.reduce((a, m) => (a[m.key] = m.value, a), {}));
 
+  // Publication-grade psychometric & statistical summary + APA/Nature snippet + BIDS JSON export
+  const pub = computePublicationTelemetry(id, meta, results);
+  let pubPanel = $("result-psychometrics");
+  if (!pubPanel) {
+    pubPanel = el("div", { id: "result-psychometrics", class: "result-psychometrics" });
+    note.after(pubPanel);
+  }
+  pubPanel.replaceChildren();
+  if (pub.summaryMetrics.length) {
+    const head = el("div", { class: "pub-head" },
+      el("span", { class: "pub-kicker mono" }, "PUBLICATION-GRADE PSYCHOMETRIC & STATISTICAL TELEMETRY"),
+      el("span", { class: "pub-clock mono" }, `W3C rAF + performance.now() · N=${pub.nTotal} trials`)
+    );
+    const statGrid = el("dl", { class: "pub-metrics" },
+      ...pub.summaryMetrics.map((sm) =>
+        el("div", { class: "pub-metric" },
+          el("dt", {}, sm.label),
+          el("dd", { class: "mono" }, sm.value),
+          sm.sub ? el("small", {}, sm.sub) : null
+        )
+      )
+    );
+    pubPanel.append(head, statGrid);
+  }
+  if (pub.citationText) {
+    const copyBtn = el("button", {
+      class: "btn ghost pub-copy-btn",
+      type: "button",
+      onclick: async () => {
+        try {
+          await navigator.clipboard.writeText(pub.citationText);
+          copyBtn.textContent = "Copied APA / Nature Report ✓";
+          setTimeout(() => { copyBtn.textContent = "Copy APA / Nature Methods & Results"; }, 2200);
+        } catch {
+          copyBtn.textContent = "Copy ready above";
+        }
+      },
+    }, "Copy APA / Nature Methods & Results");
+
+    const citeBox = el("div", { class: "pub-citation-box" },
+      el("div", { class: "pub-citation-head" },
+        el("span", { class: "pub-kicker mono" }, "MANUSCRIPT-READY METHODS & RESULTS SNIPPET"),
+        copyBtn
+      ),
+      el("p", { class: "pub-citation-text", id: "pub-citation-text" }, pub.citationText)
+    );
+    pubPanel.append(citeBox);
+  }
+
   const table = $("trial-table");
   table.replaceChildren();
+  const exportTrials = pub.enrichedTrials?.length ? pub.enrichedTrials : (results.trials || []);
   if (results.trials?.length) {
     const cols = Object.keys(results.trials[0]);
     table.append(el("thead", {}, el("tr", {}, cols.map((c) => el("th", { scope: "col" }, c)))));
@@ -371,11 +730,39 @@ function renderResults(id, meta, results) {
     table.replaceChildren(el("caption", {}, "This instrument reports summary metrics only."));
   }
   $("csv-btn").onclick = () => {
-    const blob = new Blob([toCSV(results.trials || [])], { type: "text/csv" });
+    const blob = new Blob([toCSV(exportTrials)], { type: "text/csv" });
     const a = el("a", { href: URL.createObjectURL(blob), download: `nanonetes-${id}-${new Date().toISOString().slice(0, 10)}.csv` });
     a.click();
     a.remove();
   };
+
+  // Ensure BIDS JSON export button and 3D Brain circuit projection button exist in .result-actions
+  const actionsBar = $("csv-btn")?.parentElement;
+  if (actionsBar) {
+    let bidsBtn = $("bids-btn");
+    if (!bidsBtn) {
+      bidsBtn = el("button", { class: "btn ghost", id: "bids-btn", type: "button" }, "Download BIDS JSON");
+      $("csv-btn").after(bidsBtn);
+    }
+    bidsBtn.onclick = () => {
+      const blob = new Blob([JSON.stringify(pub.bidsPayload, null, 2)], { type: "application/json" });
+      const a = el("a", {
+        href: URL.createObjectURL(blob),
+        download: `sub-01_task-${id}_beh.json`,
+      });
+      a.click();
+      a.remove();
+    };
+
+    let brainLink = $("result-brain-link");
+    if (!brainLink) {
+      brainLink = el("a", { class: "btn ghost", id: "result-brain-link", href: "/brain/" }, "View Engaged Regions in 3D Brain ↗");
+      bidsBtn.after(brainLink);
+    }
+    const regList = Array.isArray(meta?.regions) && meta.regions.length ? meta.regions.slice(0, 12).join(",") : "";
+    brainLink.href = regList ? `/brain/?sel=${encodeURIComponent(regList)}` : "/brain/";
+  }
+
   // "Run again" restarts the block in place. It must NOT also change the hash:
   // that fires the router, whose brief render raced the new run and left the
   // user looking at the brief while the task played invisibly behind it.
@@ -412,7 +799,7 @@ async function route(attempt = 0) {
    imported for their metadata on data-driven pages (the instruments catalog,
    the landing list), and route() there would reach for #choose and crash the
    page's console. Inert off /battery/, unchanged on it. */
-if (document.getElementById("choose")) {
+if (typeof document !== "undefined" && document.getElementById("choose")) {
   window.addEventListener("hashchange", route);
   route();
 }

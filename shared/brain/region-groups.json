@@ -1,517 +1,1180 @@
 {
- "generatedBy": "scripts/gen-region-groups.ts",
- "dataLimitations": [
-  "The atlas build (fsaverage extraction) is LEFT-DOMINANT: most cortical regions have a left instance only. Right-hemisphere twins exist for BA1/4/6, precentral, inferior colliculus and superior colliculus; everything else is a build-pipeline gap (build_brain.py), not an ontology gap — the BrainRegion type carries side for the moment the pipeline adds them.",
-  "IFG parts (opercularis/triangularis/orbitalis) exist LEFT-only, so VLPFC resolves to 3 left members; DLPFC = BA9 left. Do not 'fix' by inventing right coordinates."
- ],
- "groups": [
-  {
-   "id": "prg",
-   "label": "Precentral gyrus — both hemispheres",
-   "relation": "anatomical",
-   "members": [
-    "prg-l",
-    "prg-r"
-   ],
-   "cite": "derived from regions.json (L/R twins of record)"
-  },
-  {
-   "id": "lobe-frontal",
-   "label": "Frontal lobe",
-   "relation": "anatomical",
-   "members": [
-    "fp-m",
-    "sfg-l",
-    "mfg-l",
-    "ifgop-l",
-    "prg-l",
-    "prg-r",
-    "pcl-m",
-    "sma-m",
-    "ofg-l",
-    "sg-l",
-    "fmg-l",
-    "olfs-l",
-    "sfs-l",
-    "ifs-l",
-    "ce-l",
-    "ba4-r",
-    "ba6-l",
-    "ba8-l",
-    "ba9-l",
-    "ba10-l",
-    "ba11-l",
-    "ba44-l",
-    "ba45-l",
-    "cd-l",
-    "pu-l",
-    "egp-l",
-    "th-l",
-    "lv-l",
-    "3v-m",
-    "cc-m",
-    "ob-l",
-    "th-r",
-    "cd-r",
-    "pu-r",
-    "egp-r"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "lobe-parietal",
-   "label": "Parietal lobe",
-   "relation": "anatomical",
-   "members": [
-    "pog-l",
-    "spl-l",
-    "pcun-m",
-    "smg-l",
-    "ang-l",
-    "ipocs-l",
-    "ips-l",
-    "ba1-r",
-    "ba39-l",
-    "ba40-l"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "lobe-temporal",
-   "label": "Temporal lobe",
-   "relation": "anatomical",
-   "members": [
-    "ifgtr-l",
-    "ifgor-l",
-    "tp-l",
-    "stg-l",
-    "sts-l",
-    "mtg-l",
-    "itg-l",
-    "ttg-l",
-    "pte-l",
-    "ppo-l",
-    "fug-l",
-    "its-l",
-    "cos-l",
-    "rhs-l",
-    "scg-m",
-    "lf-l",
-    "cis-l",
-    "ba20-l",
-    "ba21-l",
-    "ba22-l",
-    "ba37-l",
-    "ba41-l",
-    "ba25-m",
-    "mb-mes-m"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "lobe-occipital",
-   "label": "Occipital lobe",
-   "relation": "anatomical",
-   "members": [
-    "pos-m",
-    "ocp-m",
-    "cun-m",
-    "lgg-m",
-    "sog-l",
-    "mog-l",
-    "iog-l",
-    "cs-m",
-    "tos-l",
-    "ba17-m",
-    "ba18-m",
-    "och-m"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "lobe-insula",
-   "label": "Insula",
-   "relation": "anatomical",
-   "members": [
-    "ins-l",
-    "cl-l",
-    "ins-r",
-    "cl-r"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "lobe-limbic",
-   "label": "Limbic lobe & medial ring",
-   "relation": "anatomical",
-   "members": [
-    "phg-l",
-    "ec-l",
-    "un-l",
-    "cg-m",
-    "cg-m-2",
-    "icg-m",
-    "ptg-m",
-    "pcg-m",
-    "hf-l",
-    "ba24-m",
-    "ba28-l",
-    "ba23-m",
-    "hi-l",
-    "amg-l",
-    "fx-m",
-    "mb-l",
-    "pit-m",
-    "ep-m",
-    "hi-r",
-    "amg-r"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "lobe-cerebellum",
-   "label": "Cerebellum",
-   "relation": "anatomical",
-   "members": [
-    "dt-l",
-    "ch-l",
-    "to-l",
-    "dt-r"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "lobe-brainstem",
-   "label": "Brainstem",
-   "relation": "anatomical",
-   "members": [
-    "rn-l",
-    "sn-l",
-    "aq-m",
-    "4v-m",
-    "ver-m",
-    "pons-m",
-    "md-m",
-    "sc-r",
-    "ic-r",
-    "rn-r",
-    "sn-r"
-   ],
-   "cite": "regions.json lobe facet (Mai 4th ed. mapping)"
-  },
-  {
-   "id": "ifg",
-   "label": "Inferior frontal gyrus",
-   "relation": "anatomical",
-   "members": [
-    "ifgop-l",
-    "ifgtr-l",
-    "ifgor-l"
-   ],
-   "cite": "opercular + triangular + orbital parts (Mai 4th ed.)"
-  },
-  {
-   "id": "vlpfc",
-   "label": "Ventrolateral prefrontal cortex",
-   "relation": "functional",
-   "members": [
-    "ifgop-l",
-    "ifgtr-l",
-    "ifgor-l"
-   ],
-   "cite": "BA44/45/47 territory — the inferior frontal parts"
-  },
-  {
-   "id": "dlpfc",
-   "label": "Dorsolateral prefrontal cortex",
-   "relation": "functional",
-   "members": [
-    "ba9-l"
-   ],
-   "cite": "BA9 dorsolateral territory (BA46 absent from this build)"
-  },
-  {
-   "id": "pfc",
-   "label": "Prefrontal cortex",
-   "relation": "anatomical",
-   "members": [
-    "fp-m",
-    "sfg-l",
-    "mfg-l",
-    "ifgop-l",
-    "ifgtr-l",
-    "ifgor-l",
-    "ba9-l",
-    "ba10-l",
-    "ba11-l",
-    "vlpfc",
-    "dlpfc"
-   ],
-   "cite": "frontal pole + superior/middle/inferior frontal gyri + BA9/10/11 + the vl/dl territories nested below"
-  },
-  {
-   "id": "motor",
-   "label": "Motor execution system",
-   "relation": "functional",
-   "members": [
-    "ba4-r",
-    "ba6-l",
-    "prg-l",
-    "prg-r",
-    "sma-m",
-    "pcl-m"
-   ],
-   "cite": "primary motor strip (BA4), premotor (BA6), SMA, paracentral lobule"
-  },
-  {
-   "id": "somatosensory",
-   "label": "Somatosensory system",
-   "relation": "functional",
-   "members": [
-    "pog-l",
-    "ba1-r"
-   ],
-   "cite": "postcentral gyrus + BA1"
-  },
-  {
-   "id": "striatum",
-   "label": "Striatum",
-   "relation": "anatomical",
-   "members": [
-    "cd-l",
-    "pu-l",
-    "cd-r",
-    "pu-r"
-   ],
-   "cite": "caudate + putamen"
-  },
-  {
-   "id": "lentiform",
-   "label": "Lentiform nucleus",
-   "relation": "anatomical",
-   "members": [
-    "pu-l",
-    "egp-l",
-    "pu-r",
-    "egp-r"
-   ],
-   "cite": "putamen + external globus pallidus"
-  },
-  {
-   "id": "medial-temporal",
-   "label": "Medial temporal complex",
-   "relation": "anatomical",
-   "members": [
-    "hi-l",
-    "amg-l",
-    "ec-l",
-    "phg-l",
-    "hi-r",
-    "amg-r"
-   ],
-   "cite": "hippocampus, amygdala, entorhinal & parahippocampal cortex"
-  },
-  {
-   "id": "language",
-   "label": "Language network (classic)",
-   "relation": "functional",
-   "members": [
-    "ifgop-l",
-    "ba22-l",
-    "smg-l",
-    "ang-l",
-    "stg-l"
-   ],
-   "cite": "Broca (IFGOp/BA44-45) — Wernicke (STG/BA22) axis + SMG/ANG"
-  },
-  {
-   "id": "visual",
-   "label": "Visual cortex",
-   "relation": "anatomical",
-   "members": [
-    "ba17-m",
-    "ba18-m",
-    "cun-m",
-    "lgg-m",
-    "ocp-m"
-   ],
-   "cite": "primary (BA17) + association (BA18) + cuneus + lingual gyrus"
-  },
-  {
-   "id": "occipital-gyri",
-   "label": "Occipital gyri",
-   "relation": "anatomical",
-   "members": [
-    "sog-l",
-    "mog-l",
-    "iog-l"
-   ],
-   "cite": "superior/middle/inferior occipital gyri"
-  },
-  {
-   "id": "temporal-gyri",
-   "label": "Temporal gyri",
-   "relation": "anatomical",
-   "members": [
-    "stg-l",
-    "mtg-l",
-    "itg-l",
-    "fug-l",
-    "pte-l"
-   ],
-   "cite": "superior/middle/inferior temporal, fusiform, inferior temporal area BA37"
-  },
-  {
-   "id": "cingulate",
-   "label": "Cingulate cortex",
-   "relation": "anatomical",
-   "members": [
-    "cg-m",
-    "cg-m-2",
-    "icg-m"
-   ],
-   "cite": "anterior + posterior cingulate"
-  },
-  {
-   "id": "ventricles",
-   "label": "Ventricular system",
-   "relation": "anatomical",
-   "members": [
-    "lv-l",
-    "3v-m",
-    "4v-m",
-    "aq-m"
-   ],
-   "cite": "lateral ventricle, 3rd, 4th, aqueduct"
-  },
-  {
-   "id": "brainstem-core",
-   "label": "Brainstem core",
-   "relation": "anatomical",
-   "members": [
-    "mb-mes-m",
-    "pons-m",
-    "md-m",
-    "rn-l",
-    "sn-l",
-    "sc-r",
-    "rn-r",
-    "sn-r"
-   ],
-   "cite": "midbrain, pons, medulla, red nucleus, substantia nigra, superior colliculus"
-  },
-  {
-   "id": "diencephalon-endocrine",
-   "label": "Diencephalon & endocrine",
-   "relation": "anatomical",
-   "members": [
-    "th-l",
-    "pit-m",
-    "och-m",
-    "th-r"
-   ],
-   "cite": "thalamus, pituitary, optic chiasm"
-  },
-  {
-   "id": "olfactory",
-   "label": "Olfactory system",
-   "relation": "anatomical",
-   "members": [
-    "ob-l",
-    "olfs-l"
-   ],
-   "cite": "olfactory bulb + sulcus"
-  },
-  {
-   "id": "insular",
-   "label": "Insula & circular sulcus",
-   "relation": "anatomical",
-   "members": [
-    "ins-l",
-    "cis-l",
-    "ins-r"
-   ],
-   "cite": "insula proper with its surrounding sulcus"
-  },
-  {
-   "id": "sylvian",
-   "label": "Sylvian fissure (lateral sulcus)",
-   "relation": "anatomical",
-   "members": [
-    "lf-l"
-   ],
-   "cite": "the lateral sulcus separating frontal/temporal opercula"
-  },
-  {
-   "id": "midcingulate-anterior",
-   "label": "Anterior midcingulate cortex (BA24/32)",
-   "relation": "anatomical",
-   "members": [
-    "ba24-m",
-    "cg-m"
-   ],
-   "cite": "BA 24/32 — anterior cingulate (midcingulate in the Vogt nomenclature)"
-  },
-  {
-   "id": "subgenual",
-   "label": "Subgenual cingulate cortex (BA25)",
-   "relation": "anatomical",
-   "members": [
-    "ba25-m"
-   ],
-   "cite": "BA 25 — subgenual cingulate (posterior-subgenual territory)"
-  },
-  {
-   "id": "cingulate-posterior",
-   "label": "Posterior cingulate cortex",
-   "relation": "anatomical",
-   "members": [
-    "cg-m-2"
-   ],
-   "cite": "cingulate gyrus, posterior division (MNI y −40)"
-  },
-  {
-   "id": "precuneus",
-   "label": "Precuneus",
-   "relation": "anatomical",
-   "members": [
-    "pcun-m"
-   ],
-   "cite": "precuneus — medial parietal"
-  },
-  {
-   "id": "temporal-pole",
-   "label": "Temporal pole",
-   "relation": "anatomical",
-   "members": [
-    "tp-l"
-   ],
-   "cite": "anterior temporal pole (left instance of record)"
-  },
-  {
-   "id": "caudate",
-   "label": "Caudate nucleus",
-   "relation": "anatomical",
-   "members": [
-    "cd-l",
-    "cd-r"
-   ],
-   "cite": "caudate nucleus (left instance of record)"
-  },
-  {
-   "id": "dmn",
-   "label": "Default mode network",
-   "relation": "system",
-   "members": [
-    "fp-m",
-    "ba10-l",
-    "cg-m-2",
-    "pcun-m",
-    "ang-l",
-    "hi-l",
-    "hi-r"
-   ],
-   "cite": "medial prefrontal + posterior cingulate/precuneus + angular + hippocampus (Raichle & Snyder 2007, Nat Rev Neurosci)"
-  }
- ]
+  "generatedBy": "scripts/gen-region-groups.ts",
+  "dataLimitations": [
+    "The atlas build (fsaverage extraction) is LEFT-DOMINANT for cortical surface rows; bilateral subcortical/insular pairs (thalamus, caudate, putamen, pallidum, hippocampus, amygdala, red nucleus, substantia nigra, dentate nucleus, insula, claustrum) carry both L and R instances.",
+    "IFG parts (opercularis/triangularis/orbitalis) exist LEFT-only, so VLPFC resolves to 3 left members; DLPFC includes BA9, MFG, and IFS."
+  ],
+  "groups": [
+    {
+      "id": "prg",
+      "abbr": "PrG",
+      "label": "Precentral gyrus — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "prg-l",
+        "prg-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "ins",
+      "abbr": "Ins",
+      "label": "Insular cortex — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "ins-l",
+        "ins-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "cd",
+      "abbr": "Cd",
+      "label": "Caudate nucleus — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "cd-l",
+        "cd-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "pu",
+      "abbr": "Pu",
+      "label": "Putamen — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "pu-l",
+        "pu-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "egp",
+      "abbr": "EGP",
+      "label": "Globus pallidus, external segment — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "egp-l",
+        "egp-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "th",
+      "abbr": "Th",
+      "label": "Thalamus — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "th-l",
+        "th-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "hi",
+      "abbr": "Hi",
+      "label": "Hippocampus — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "hi-l",
+        "hi-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "amg",
+      "abbr": "Amg",
+      "label": "Amygdala — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "amg-l",
+        "amg-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "cl",
+      "abbr": "Cl",
+      "label": "Claustrum — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "cl-l",
+        "cl-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "rn",
+      "abbr": "RN",
+      "label": "Red nucleus — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "rn-l",
+        "rn-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "sn",
+      "abbr": "SN",
+      "label": "Substantia nigra — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "sn-l",
+        "sn-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "dt",
+      "abbr": "Dt",
+      "label": "Dentate nucleus — bilateral",
+      "relation": "anatomical",
+      "members": [
+        "dt-l",
+        "dt-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — bilateral homologous pair"
+    },
+    {
+      "id": "lobe-frontal",
+      "label": "Frontal lobe",
+      "relation": "anatomical",
+      "members": [
+        "fp-m",
+        "sfg-l",
+        "mfg-l",
+        "ifgop-l",
+        "prg-l",
+        "prg-r",
+        "pcl-m",
+        "sma-m",
+        "ofg-l",
+        "sg-l",
+        "fmg-l",
+        "olfs-l",
+        "sfs-l",
+        "ifs-l",
+        "ce-l",
+        "ba4-r",
+        "ba6-l",
+        "ba8-l",
+        "ba9-l",
+        "ba10-l",
+        "ba11-l",
+        "ba44-l",
+        "ba45-l",
+        "cd-l",
+        "pu-l",
+        "egp-l",
+        "th-l",
+        "lv-l",
+        "3v-m",
+        "cc-m",
+        "ob-l",
+        "th-r",
+        "cd-r",
+        "pu-r",
+        "egp-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "lobe-parietal",
+      "label": "Parietal lobe",
+      "relation": "anatomical",
+      "members": [
+        "pog-l",
+        "spl-l",
+        "pcun-m",
+        "smg-l",
+        "ang-l",
+        "ipocs-l",
+        "ips-l",
+        "ba1-r",
+        "ba39-l",
+        "ba40-l"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "lobe-temporal",
+      "label": "Temporal lobe",
+      "relation": "anatomical",
+      "members": [
+        "ifgtr-l",
+        "ifgor-l",
+        "tp-l",
+        "stg-l",
+        "sts-l",
+        "mtg-l",
+        "itg-l",
+        "ttg-l",
+        "pte-l",
+        "ppo-l",
+        "fug-l",
+        "its-l",
+        "cos-l",
+        "rhs-l",
+        "scg-m",
+        "lf-l",
+        "cis-l",
+        "ba20-l",
+        "ba21-l",
+        "ba22-l",
+        "ba37-l",
+        "ba41-l",
+        "ba25-m",
+        "mb-mes-m"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "lobe-occipital",
+      "label": "Occipital lobe",
+      "relation": "anatomical",
+      "members": [
+        "pos-m",
+        "ocp-m",
+        "cun-m",
+        "lgg-m",
+        "sog-l",
+        "mog-l",
+        "iog-l",
+        "cs-m",
+        "tos-l",
+        "ba17-m",
+        "ba18-m",
+        "och-m"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "lobe-insula",
+      "label": "Insula",
+      "relation": "anatomical",
+      "members": [
+        "ins-l",
+        "cl-l",
+        "ins-r",
+        "cl-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "lobe-limbic",
+      "label": "Limbic lobe & medial ring",
+      "relation": "anatomical",
+      "members": [
+        "phg-l",
+        "ec-l",
+        "un-l",
+        "cg-m",
+        "cg-m-2",
+        "icg-m",
+        "ptg-m",
+        "pcg-m",
+        "hf-l",
+        "ba24-m",
+        "ba28-l",
+        "ba23-m",
+        "hi-l",
+        "amg-l",
+        "fx-m",
+        "mb-l",
+        "pit-m",
+        "ep-m",
+        "hi-r",
+        "amg-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "lobe-cerebellum",
+      "label": "Cerebellum",
+      "relation": "anatomical",
+      "members": [
+        "dt-l",
+        "ch-l",
+        "to-l",
+        "dt-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "lobe-brainstem",
+      "label": "Brainstem",
+      "relation": "anatomical",
+      "members": [
+        "rn-l",
+        "sn-l",
+        "aq-m",
+        "4v-m",
+        "ver-m",
+        "pons-m",
+        "md-m",
+        "sc-r",
+        "ic-r",
+        "rn-r",
+        "sn-r"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed., 2016) — lobe taxonomy"
+    },
+    {
+      "id": "ifg",
+      "label": "Inferior frontal gyrus (IFG)",
+      "relation": "anatomical",
+      "members": [
+        "ifgop-l",
+        "ifgtr-l",
+        "ifgor-l"
+      ],
+      "cite": "Mai, Majtanik & Paxinos, Atlas of the Human Brain (4th ed.) — opercular + triangular + orbital parts",
+      "abbr": "IFG",
+      "desc": "Ventrolateral frontal convolution comprising pars opercularis (BA44), pars triangularis (BA45), and pars orbitalis (BA47); core substrate for speech production, syntactic processing, and response inhibition."
+    },
+    {
+      "id": "vlpfc",
+      "label": "Ventrolateral prefrontal cortex (vlPFC)",
+      "relation": "functional",
+      "members": [
+        "ifgop-l",
+        "ifgtr-l",
+        "ifgor-l"
+      ],
+      "cite": "Gazzaniga, Ivry & Mangun, Cognitive Neuroscience (4th ed., ch. 12) — BA44/45/47 territory across the inferior frontal gyrus",
+      "abbr": "vlPFC",
+      "desc": "Ventrolateral prefrontal territory (IFG opercular, triangular, and orbital divisions; BA44/45/47). Supports controlled semantic retrieval, rule maintenance, cognitive reappraisal of emotion, and motor response stopping."
+    },
+    {
+      "id": "dlpfc",
+      "label": "Dorsolateral prefrontal cortex (dlPFC)",
+      "relation": "functional",
+      "members": [
+        "ba9-l",
+        "mfg-l",
+        "ifs-l"
+      ],
+      "cite": "Gazzaniga, Ivry & Mangun, Cognitive Neuroscience (4th ed., ch. 12); Miller & Cohen (2001) Annu Rev Neurosci — BA9/46 territory across middle and superior frontal gyri and inferior frontal sulcus",
+      "abbr": "dlPFC",
+      "desc": "Dorsolateral prefrontal convexity (BA9/46 across the middle frontal gyrus and inferior frontal sulcus). Central hub of active working-memory manipulation, goal maintenance, top-down attentional control, and cognitive set-shifting."
+    },
+    {
+      "id": "vmpfc",
+      "label": "Ventromedial prefrontal cortex (vmPFC)",
+      "relation": "functional",
+      "members": [
+        "fp-m",
+        "sg-l",
+        "ba25-m",
+        "scg-m",
+        "ptg-m",
+        "ba10-l",
+        "ba11-l"
+      ],
+      "cite": "Damasio (1996) Phil Trans R Soc B; Hiser & Koenigs (2018) Biol Psychiatry — medial orbitofrontal, gyrus rectus, subcallosal/subgenual (BA25), and ventral frontopolar (BA10/11) territory",
+      "abbr": "vmPFC",
+      "desc": "Ventromedial prefrontal territory spanning gyrus rectus, medial orbitofrontal cortex, ventral frontopolar cortex (BA10/11), and subgenual/subcallosal cingulate (BA25). Integrates subjective value, somatic markers, fear extinction, and self-referential affect."
+    },
+    {
+      "id": "dmpfc",
+      "label": "Dorsomedial prefrontal cortex (dmPFC)",
+      "relation": "functional",
+      "members": [
+        "sfg-l",
+        "sma-m",
+        "pcg-m",
+        "ba8-l",
+        "ba9-l"
+      ],
+      "cite": "Amodio & Frith (2006) Nat Rev Neurosci; Etkin et al. (2011) Trends Cogn Sci — medial superior frontal gyrus, paracingulate cortex, BA8/9 medial bank, and pre-SMA",
+      "abbr": "dmPFC",
+      "desc": "Dorsomedial prefrontal territory encompassing the medial superior frontal gyrus, paracingulate cortex (BA32), and medial BA8/9. Supports mentalizing (Theory of Mind), social inference, conflict monitoring, and conscious appraisal of threat."
+    },
+    {
+      "id": "ofc",
+      "label": "Orbitofrontal cortex (OFC)",
+      "relation": "functional",
+      "members": [
+        "ofg-l",
+        "sg-l",
+        "ifgor-l",
+        "olfs-l",
+        "ba11-l"
+      ],
+      "cite": "Rolls (2004) Brain Cogn; Wallis (2007) Annu Rev Neurosci — orbital gyri, gyrus rectus, orbital IFG, olfactory sulcus, and BA11",
+      "abbr": "OFC",
+      "desc": "Ventral prefrontal surface resting on the orbital plates (orbital gyri, gyrus rectus, pars orbitalis, BA11/47). Encodes outcome value, reversal learning, reward-punishment contingencies, and sensory-specific satiety."
+    },
+    {
+      "id": "apfc",
+      "label": "Anterior / Rostrolateral prefrontal cortex (aPFC / RLPFC)",
+      "relation": "functional",
+      "members": [
+        "fp-m",
+        "fmg-l",
+        "ba10-l"
+      ],
+      "cite": "Ramnani & Owen (2004) Nat Rev Neurosci; Koechlin et al. (1999) Nature — frontal pole, frontomarginal gyrus, and BA10",
+      "abbr": "aPFC",
+      "desc": "Rostralmost prefrontal territory (frontopolar cortex BA10 and frontomarginal gyrus). Apex of the rostro-caudal executive hierarchy: cognitive branching, prospective memory, subgoal integration, and counterfactual prospection."
+    },
+    {
+      "id": "mpfc",
+      "label": "Medial prefrontal cortex (mPFC)",
+      "relation": "functional",
+      "members": [
+        "fp-m",
+        "sfg-l",
+        "sg-l",
+        "pcg-m",
+        "cg-m",
+        "ba24-m",
+        "ba25-m",
+        "scg-m",
+        "ptg-m",
+        "ba10-l"
+      ],
+      "cite": "Euston, Gruber & McNaughton (2012) Neuron — full medial prefrontal wall from dmPFC and anterior cingulate to vmPFC",
+      "abbr": "mPFC",
+      "desc": "Medial wall of the prefrontal lobe spanning dorsomedial (dmPFC) and ventromedial (vmPFC) divisions alongside rostral/paracingulate cortex. Core anterior hub of the Default Mode Network, autobiographical self-representation, and value-guided decision making."
+    },
+    {
+      "id": "pfc",
+      "label": "Prefrontal cortex (PFC)",
+      "relation": "anatomical",
+      "members": [
+        "fp-m",
+        "sfg-l",
+        "mfg-l",
+        "ifgop-l",
+        "ifgtr-l",
+        "ifgor-l",
+        "ofg-l",
+        "sg-l",
+        "fmg-l",
+        "sfs-l",
+        "ifs-l",
+        "ba8-l",
+        "ba9-l",
+        "ba10-l",
+        "ba11-l",
+        "ba44-l",
+        "ba45-l",
+        "vlpfc",
+        "dlpfc",
+        "vmpfc",
+        "dmpfc",
+        "ofc",
+        "apfc",
+        "mpfc"
+      ],
+      "cite": "Fuster, The Prefrontal Cortex (5th ed.) — frontal pole + superior/middle/inferior/orbital frontal gyri + BA8/9/10/11/44/45/24/25 + nested dlPFC/vlPFC/vmPFC/dmPFC/OFC territories",
+      "abbr": "PFC",
+      "desc": "The complete prefrontal association cortex anterior to premotor areas: orchestrates executive control, working memory, value computation, goal-directed planning, and behavioural inhibition."
+    },
+    {
+      "id": "dacc",
+      "label": "Dorsal anterior / anterior midcingulate cortex (dACC / aMCC)",
+      "relation": "functional",
+      "members": [
+        "cg-m",
+        "ba24-m",
+        "pcg-m"
+      ],
+      "cite": "Shackman et al. (2011) Nat Rev Neurosci; Vogt (2005) Nat Rev Neurosci — BA24/32 anterior/midcingulate and paracingulate cortex",
+      "abbr": "dACC",
+      "desc": "Dorsal anterior cingulate / anterior midcingulate cortex (BA24/32 and paracingulate bank). Central hub of conflict monitoring, error detection (ERN), cognitive effort allocation, pain affect, and adaptive control."
+    },
+    {
+      "id": "midcingulate-anterior",
+      "label": "Anterior midcingulate cortex (BA24/32)",
+      "relation": "anatomical",
+      "members": [
+        "ba24-m",
+        "cg-m"
+      ],
+      "cite": "BA 24/32 — anterior cingulate (midcingulate in the Vogt nomenclature)",
+      "abbr": "aMCC",
+      "desc": "Anterior midcingulate division (BA24/32): integrates negative affect, pain, and cognitive control demands to bias motor and autonomic output."
+    },
+    {
+      "id": "sgacc",
+      "label": "Subgenual anterior cingulate cortex (sgACC / BA25)",
+      "relation": "functional",
+      "members": [
+        "ba25-m",
+        "scg-m",
+        "ptg-m"
+      ],
+      "cite": "Mayberg et al. (2005) Neuron; Drevets et al. (2008) — BA25 subgenual cingulate, subcallosal and paraterminal gyri",
+      "abbr": "sgACC",
+      "desc": "Subgenual cingulate region beneath the genu of the corpus callosum (BA25, subcallosal and paraterminal gyri). Regulates visceromotor autonomic tone, sadness/dysphoria, and HPA-axis stress reactivity; primary target of DBS for treatment-resistant depression."
+    },
+    {
+      "id": "subgenual",
+      "label": "Subgenual cingulate cortex (BA25)",
+      "relation": "anatomical",
+      "members": [
+        "ba25-m"
+      ],
+      "cite": "BA 25 — subgenual cingulate (posterior-subgenual territory)",
+      "abbr": "BA25"
+    },
+    {
+      "id": "pcc",
+      "label": "Posterior cingulate & retrosplenial cortex (PCC / RSC)",
+      "relation": "functional",
+      "members": [
+        "cg-m-2",
+        "ba23-m",
+        "icg-m"
+      ],
+      "cite": "Leech & Sharp (2014) Brain — posterior cingulate (BA23/31) and isthmus / retrosplenial cortex",
+      "abbr": "PCC",
+      "desc": "Posterior cingulate gyrus (BA23/31) and retrosplenial isthmus. Posterior core hub of the Default Mode Network; supports autobiographical memory retrieval, spatial scene construction, and internally directed thought."
+    },
+    {
+      "id": "cingulate-posterior",
+      "label": "Posterior cingulate cortex",
+      "relation": "anatomical",
+      "members": [
+        "cg-m-2"
+      ],
+      "cite": "cingulate gyrus, posterior division (MNI y −40)"
+    },
+    {
+      "id": "cingulate",
+      "label": "Cingulate cortex (full belt)",
+      "relation": "anatomical",
+      "members": [
+        "cg-m",
+        "cg-m-2",
+        "icg-m",
+        "pcg-m",
+        "ba23-m",
+        "ba24-m",
+        "ba25-m"
+      ],
+      "cite": "Mai, Majtanik & Paxinos (4th ed.) — anterior + posterior + isthmus + BA23/24/25 + paracingulate",
+      "abbr": "Cing",
+      "desc": "Full limbic cingulate belt arching around the corpus callosum from subgenual BA25 and anterior BA24/32 through posterior BA23/31 to the parahippocampal isthmus."
+    },
+    {
+      "id": "tpj",
+      "label": "Temporoparietal junction (TPJ)",
+      "relation": "functional",
+      "members": [
+        "smg-l",
+        "ang-l",
+        "ba39-l",
+        "ba40-l",
+        "sts-l"
+      ],
+      "cite": "Corbetta & Shulman (2002) Nat Rev Neurosci; Saxe & Kanwisher (2003) NeuroImage — supramarginal + angular gyri (BA39/40) + posterior superior temporal sulcus",
+      "abbr": "TPJ",
+      "desc": "Multimodal association zone at the intersection of the inferior parietal lobule (supramarginal BA40, angular BA39) and posterior superior temporal sulcus. Drives stimulus-driven attentional reorienting (Ventral Attention Network) and Theory of Mind attribution."
+    },
+    {
+      "id": "ipl",
+      "label": "Inferior parietal lobule (IPL)",
+      "relation": "anatomical",
+      "members": [
+        "smg-l",
+        "ang-l",
+        "ba39-l",
+        "ba40-l"
+      ],
+      "cite": "Mai, Majtanik & Paxinos (4th ed.) — supramarginal gyrus (BA40) + angular gyrus (BA39)",
+      "abbr": "IPL",
+      "desc": "Inferior parietal lobule comprising the supramarginal (BA40) and angular (BA39) gyri: phonological working memory, tool-use praxis, semantic integration, numerical cognition, and episodic retrieval."
+    },
+    {
+      "id": "ppc",
+      "label": "Posterior parietal cortex (PPC)",
+      "relation": "functional",
+      "members": [
+        "spl-l",
+        "ips-l",
+        "smg-l",
+        "ang-l",
+        "pcun-m",
+        "ba39-l",
+        "ba40-l"
+      ],
+      "cite": "Andersen & Buneo (2002) Annu Rev Neurosci — superior parietal lobule, intraparietal sulcus, inferior parietal lobule, and precuneus",
+      "abbr": "PPC",
+      "desc": "Dorsal and lateral parietal association cortex (SPL, IPS, IPL, precuneus): sensorimotor coordinate transformations, visuospatial attention, saccade/reach planning, and working-memory capacity."
+    },
+    {
+      "id": "precuneus",
+      "label": "Precuneus",
+      "relation": "anatomical",
+      "members": [
+        "pcun-m"
+      ],
+      "cite": "precuneus — medial parietal"
+    },
+    {
+      "id": "fef",
+      "label": "Frontal eye field (FEF / BA8)",
+      "relation": "functional",
+      "members": [
+        "ba8-l",
+        "sfs-l",
+        "prg-l"
+      ],
+      "cite": "Paus (1996) Neuropsychologia; Glasser et al. (2016) Nature — BA8 at the caudal middle/superior frontal sulcus and precentral junction",
+      "abbr": "FEF",
+      "desc": "Oculomotor and attentional control field at the junction of the superior frontal sulcus and precentral gyrus (BA8): voluntary saccade generation, antisaccade suppression, and covert spatial attention."
+    },
+    {
+      "id": "sma-complex",
+      "label": "Supplementary motor complex (SMA / pre-SMA)",
+      "relation": "functional",
+      "members": [
+        "sma-m",
+        "ba6-l",
+        "pcl-m"
+      ],
+      "cite": "Nachev, Kennard & Husain (2008) Nat Rev Neurosci — supplementary motor area (medial BA6) and paracentral lobule",
+      "abbr": "SMA",
+      "desc": "Medial premotor territory (SMA proper and rostral pre-SMA): internally generated movement sequences, bimanual coordination, response-conflict resolution, and stopping initiation."
+    },
+    {
+      "id": "pmc",
+      "label": "Premotor cortex (PMC / BA6)",
+      "relation": "functional",
+      "members": [
+        "ba6-l",
+        "prg-l",
+        "prg-r"
+      ],
+      "cite": "Rizzolatti & Luppino (2001) Neuron — lateral dorsal/ventral premotor cortex (BA6) and precentral gyrus",
+      "abbr": "PMC",
+      "desc": "Lateral premotor strip (BA6): sensory-guided movement selection, visuomotor transformations, and action observation."
+    },
+    {
+      "id": "m1",
+      "label": "Primary motor cortex (M1 / BA4)",
+      "relation": "functional",
+      "members": [
+        "prg-l",
+        "prg-r",
+        "ba4-r",
+        "pcl-m"
+      ],
+      "cite": "Kandel, Principles of Neural Science (6th ed.) — precentral gyrus (BA4) and anterior paracentral lobule",
+      "abbr": "M1",
+      "desc": "Somatotopically organized primary motor strip along the precentral gyrus and paracentral lobule (BA4): direct corticospinal execution of voluntary movement."
+    },
+    {
+      "id": "motor",
+      "label": "Motor execution system",
+      "relation": "functional",
+      "members": [
+        "ba4-r",
+        "ba6-l",
+        "prg-l",
+        "prg-r",
+        "sma-m",
+        "pcl-m"
+      ],
+      "cite": "primary motor strip (BA4), premotor (BA6), SMA, paracentral lobule"
+    },
+    {
+      "id": "s1",
+      "label": "Primary somatosensory cortex (S1 / BA1–3)",
+      "relation": "functional",
+      "members": [
+        "pog-l",
+        "ba1-r",
+        "pcl-m"
+      ],
+      "cite": "Kaas (1983) Physiol Rev — postcentral gyrus (BA3a, 3b, 1, 2) and posterior paracentral lobule",
+      "abbr": "S1",
+      "desc": "Primary somatosensory strip along the postcentral gyrus (BA3b/3a/1/2): contralateral tactile discrimination, proprioception, and two-point localization."
+    },
+    {
+      "id": "somatosensory",
+      "label": "Somatosensory system",
+      "relation": "functional",
+      "members": [
+        "pog-l",
+        "ba1-r"
+      ],
+      "cite": "postcentral gyrus + BA1"
+    },
+    {
+      "id": "v1",
+      "label": "Primary visual cortex (V1 / Striate / BA17)",
+      "relation": "functional",
+      "members": [
+        "ba17-m",
+        "cs-m",
+        "cun-m",
+        "lgg-m"
+      ],
+      "cite": "Wandell, Dumoulin & Brewer (2007) Neuron — calcarine sulcus and surrounding cuneus/lingual banks (BA17)",
+      "abbr": "V1",
+      "desc": "Retinotopically mapped primary visual (striate) cortex lining the calcarine sulcus (BA17): earliest cortical stage of orientation, spatial-frequency, contrast, and binocular disparity processing."
+    },
+    {
+      "id": "mt-v5",
+      "label": "Middle temporal visual motion complex (MT+ / V5)",
+      "relation": "functional",
+      "members": [
+        "mog-l",
+        "tos-l",
+        "its-l",
+        "ba18-m"
+      ],
+      "cite": "Kolster et al. (2010) J Neurosci; Born & Bradley (2005) Annu Rev Neurosci — ascending limb of inferior temporal sulcus and lateral occipitotemporal junction",
+      "abbr": "MT+/V5",
+      "desc": "Extrastriate motion-selective complex at the temporo-occipital junction: coherent motion perception, speed/direction discrimination, and optic-flow integration."
+    },
+    {
+      "id": "ffa",
+      "label": "Ventral occipitotemporal & fusiform complex (FFA / VWFA / BA37)",
+      "relation": "functional",
+      "members": [
+        "fug-l",
+        "ba37-l",
+        "itg-l",
+        "iog-l"
+      ],
+      "cite": "Kanwisher, McDermott & Chun (1997) J Neurosci; Dehaene & Cohen (2011) Trends Cogn Sci — fusiform gyrus, BA37, and inferior temporal/occipital cortex",
+      "abbr": "FFA/VWFA",
+      "desc": "Ventral visual stream territory along the lateral fusiform gyrus and occipitotemporal cortex (BA37): invariant face recognition (FFA), visual word-form orthographic decoding (VWFA), and high-level object categorization."
+    },
+    {
+      "id": "ppa",
+      "label": "Parahippocampal place area (PPA)",
+      "relation": "functional",
+      "members": [
+        "phg-l",
+        "cos-l",
+        "lgg-m"
+      ],
+      "cite": "Epstein & Kanwisher (1998) Nature — posterior parahippocampal gyrus, collateral sulcus, and anterior lingual gyrus",
+      "abbr": "PPA",
+      "desc": "Scene-selective region spanning the posterior parahippocampal cortex and collateral sulcus: encodes local spatial layout, landmarks, and environmental geometry."
+    },
+    {
+      "id": "visual",
+      "label": "Visual cortex",
+      "relation": "anatomical",
+      "members": [
+        "ba17-m",
+        "ba18-m",
+        "cun-m",
+        "lgg-m",
+        "ocp-m"
+      ],
+      "cite": "primary (BA17) + association (BA18) + cuneus + lingual gyrus"
+    },
+    {
+      "id": "occipital-gyri",
+      "label": "Occipital gyri",
+      "relation": "anatomical",
+      "members": [
+        "sog-l",
+        "mog-l",
+        "iog-l"
+      ],
+      "cite": "superior/middle/inferior occipital gyri"
+    },
+    {
+      "id": "a1",
+      "label": "Primary & belt auditory cortex (A1 / Heschl / BA41–42)",
+      "relation": "functional",
+      "members": [
+        "ttg-l",
+        "ba41-l",
+        "pte-l",
+        "ppo-l"
+      ],
+      "cite": "Hackett (2011) Hear Res — transverse temporal gyrus of Heschl (BA41/42), planum temporale, and planum polare",
+      "abbr": "A1",
+      "desc": "Tonotopically organized auditory core on Heschl's gyrus (BA41) and surrounding belt on the superior temporal plane (BA42, planum temporale, planum polare): pitch, spectrotemporal modulation, and early phonetic decoding."
+    },
+    {
+      "id": "broca",
+      "label": "Broca's area (IFG opercular & triangular / BA44–45)",
+      "relation": "functional",
+      "members": [
+        "ifgop-l",
+        "ifgtr-l",
+        "ba44-l",
+        "ba45-l"
+      ],
+      "cite": "Friederici (2011) Physiol Rev; Hagoort (2005) Trends Cogn Sci — pars opercularis (BA44) and pars triangularis (BA45)",
+      "abbr": "Broca",
+      "desc": "Classical anterior language zone in the left inferior frontal gyrus (pars opercularis BA44 and pars triangularis BA45): hierarchical syntactic structure building, phonological-articulatory sequencing, and controlled semantic selection."
+    },
+    {
+      "id": "wernicke",
+      "label": "Wernicke's area (posterior STG & planum temporale / BA22)",
+      "relation": "functional",
+      "members": [
+        "ba22-l",
+        "stg-l",
+        "pte-l",
+        "smg-l"
+      ],
+      "cite": "Binder et al. (2009) Cereb Cortex; Hickok & Poeppel (2007) Nat Rev Neurosci — posterior superior temporal gyrus (BA22), planum temporale, and supramarginal junction",
+      "abbr": "Wernicke",
+      "desc": "Posterior perisylvian language comprehension zone (BA22, posterior STG, planum temporale): spectrotemporal speech-to-phoneme mapping, lexical-semantic access, and auditory-motor integration."
+    },
+    {
+      "id": "language",
+      "label": "Language network (perisylvian dorsal & ventral streams)",
+      "relation": "functional",
+      "members": [
+        "ifgop-l",
+        "ifgtr-l",
+        "ba44-l",
+        "ba45-l",
+        "ba22-l",
+        "stg-l",
+        "pte-l",
+        "smg-l",
+        "ang-l",
+        "mtg-l",
+        "ba21-l"
+      ],
+      "cite": "Hickok & Poeppel (2007) Nat Rev Neurosci; Friederici (2011) — Broca (IFG/BA44-45) + Wernicke (STG/BA22/PT) + angular/supramarginal + middle temporal semantic hub",
+      "abbr": "Lang",
+      "desc": "Complete perisylvian language network linking inferior frontal (BA44/45) and temporoparietal (BA22, PT, SMG, Angular, MTG) nodes across dorsal phonological-articulatory and ventral lexical-semantic streams."
+    },
+    {
+      "id": "temporal-gyri",
+      "label": "Temporal gyri",
+      "relation": "anatomical",
+      "members": [
+        "stg-l",
+        "mtg-l",
+        "itg-l",
+        "fug-l",
+        "pte-l"
+      ],
+      "cite": "superior/middle/inferior temporal, fusiform, inferior temporal area BA37"
+    },
+    {
+      "id": "temporal-pole",
+      "label": "Temporal pole",
+      "relation": "anatomical",
+      "members": [
+        "tp-l"
+      ],
+      "cite": "anterior temporal pole (left instance of record)"
+    },
+    {
+      "id": "mtl",
+      "label": "Medial temporal lobe memory system (MTL)",
+      "relation": "functional",
+      "members": [
+        "hi-l",
+        "hi-r",
+        "amg-l",
+        "amg-r",
+        "phg-l",
+        "ec-l",
+        "un-l",
+        "ba28-l",
+        "hf-l",
+        "rhs-l"
+      ],
+      "cite": "Squire, Stark & Clark (2004) Annu Rev Neurosci — bilateral hippocampus, amygdala, parahippocampal, entorhinal (BA28), perirhinal/rhinal, and uncus",
+      "abbr": "MTL",
+      "desc": "Medial temporal declarative memory and emotional-tagging complex (bilateral hippocampus, amygdala, entorhinal BA28, parahippocampal cortex, uncus): episodic encoding, pattern separation/completion, spatial navigation, and affective consolidation."
+    },
+    {
+      "id": "medial-temporal",
+      "label": "Medial temporal complex",
+      "relation": "anatomical",
+      "members": [
+        "hi-l",
+        "amg-l",
+        "ec-l",
+        "phg-l"
+      ],
+      "cite": "hippocampus, amygdala, entorhinal & parahippocampal cortex"
+    },
+    {
+      "id": "striatum",
+      "label": "Striatum",
+      "relation": "anatomical",
+      "members": [
+        "cd-l",
+        "pu-l"
+      ],
+      "cite": "caudate + putamen"
+    },
+    {
+      "id": "dorsal-striatum",
+      "label": "Dorsal striatum (caudate & putamen, bilateral)",
+      "relation": "functional",
+      "members": [
+        "cd-l",
+        "cd-r",
+        "pu-l",
+        "pu-r"
+      ],
+      "cite": "Balleine, Delgado & Hikosaka (2007) J Neurosci — bilateral caudate nucleus and putamen",
+      "abbr": "dStriatum",
+      "desc": "Bilateral dorsal striatal input stage of the basal ganglia: goal-directed action-outcome contingency learning (caudate/dorsomedial) and stimulus-response habit automation (putamen/dorsolateral)."
+    },
+    {
+      "id": "lentiform",
+      "label": "Lentiform nucleus",
+      "relation": "anatomical",
+      "members": [
+        "pu-l",
+        "egp-l"
+      ],
+      "cite": "putamen + external globus pallidus"
+    },
+    {
+      "id": "basal-ganglia",
+      "label": "Basal ganglia (bilateral)",
+      "relation": "anatomical",
+      "members": [
+        "cd-l",
+        "cd-r",
+        "pu-l",
+        "pu-r",
+        "egp-l",
+        "egp-r",
+        "sn-l",
+        "sn-r"
+      ],
+      "cite": "Alexander, DeLong & Strick (1986) Annu Rev Neurosci — bilateral caudate, putamen, globus pallidus, and substantia nigra",
+      "abbr": "BG",
+      "desc": "Subcortical forebrain and midbrain nuclei (caudate, putamen, globus pallidus, substantia nigra): parallel cortico-basal ganglia-thalamocortical loops governing action selection, procedural learning, and reinforcement gating."
+    },
+    {
+      "id": "caudate",
+      "label": "Caudate nucleus",
+      "relation": "anatomical",
+      "members": [
+        "cd-l"
+      ],
+      "cite": "caudate nucleus (left instance of record)"
+    },
+    {
+      "id": "ventricles",
+      "label": "Ventricular system",
+      "relation": "anatomical",
+      "members": [
+        "lv-l",
+        "3v-m",
+        "4v-m",
+        "aq-m"
+      ],
+      "cite": "lateral ventricle, 3rd, 4th, aqueduct"
+    },
+    {
+      "id": "brainstem-core",
+      "label": "Brainstem core",
+      "relation": "anatomical",
+      "members": [
+        "mb-mes-m",
+        "pons-m",
+        "md-m",
+        "rn-l",
+        "rn-r",
+        "sn-l",
+        "sn-r",
+        "sc-r",
+        "ic-r"
+      ],
+      "cite": "midbrain, pons, medulla, red nucleus, substantia nigra, superior & inferior colliculi"
+    },
+    {
+      "id": "diencephalon-endocrine",
+      "label": "Diencephalon & neuroendocrine axis",
+      "relation": "anatomical",
+      "members": [
+        "th-l",
+        "th-r",
+        "pit-m",
+        "ep-m",
+        "mb-l",
+        "och-m"
+      ],
+      "cite": "bilateral thalamus, pituitary, pineal, mammillary body, optic chiasm",
+      "abbr": "Dienceph",
+      "desc": "Thalamic relay nuclei, hypothalamic mammillary bodies, optic chiasm, pituitary neuroendocrine axis, and pineal circadian gland."
+    },
+    {
+      "id": "olfactory",
+      "label": "Olfactory system",
+      "relation": "anatomical",
+      "members": [
+        "ob-l",
+        "olfs-l"
+      ],
+      "cite": "olfactory bulb + sulcus"
+    },
+    {
+      "id": "insular",
+      "label": "Insula & circular sulcus",
+      "relation": "anatomical",
+      "members": [
+        "ins-l",
+        "ins-r",
+        "cis-l",
+        "cl-l",
+        "cl-r"
+      ],
+      "cite": "bilateral insula proper with circular insular sulcus and claustrum"
+    },
+    {
+      "id": "sylvian",
+      "label": "Sylvian fissure (lateral sulcus)",
+      "relation": "anatomical",
+      "members": [
+        "lf-l"
+      ],
+      "cite": "the lateral sulcus separating frontal/temporal opercula"
+    },
+    {
+      "id": "dmn",
+      "label": "Default mode network (DMN)",
+      "relation": "system",
+      "members": [
+        "fp-m",
+        "ba10-l",
+        "cg-m-2",
+        "ba23-m",
+        "pcun-m",
+        "ang-l",
+        "ba39-l",
+        "hi-l",
+        "hi-r",
+        "phg-l",
+        "mtg-l"
+      ],
+      "cite": "Raichle et al. (2001) PNAS; Yeo et al. (2011) J Neurophysiol — medial prefrontal + posterior cingulate/precuneus + angular + lateral temporal + bilateral hippocampal formation",
+      "abbr": "DMN",
+      "desc": "Canonical task-negative intrinsic network anchored in the posterior cingulate/precuneus (PCC/PCun), ventromedial/anterior prefrontal cortex (vmPFC/BA10), angular gyrus, and hippocampal formation. Active during autobiographical memory, prospection, mentalizing, and mind-wandering; suppressed during externally focused executive demand."
+    },
+    {
+      "id": "cen",
+      "label": "Central executive / Frontoparietal control network (CEN / FPCN)",
+      "relation": "system",
+      "members": [
+        "ba9-l",
+        "mfg-l",
+        "ifs-l",
+        "smg-l",
+        "ang-l",
+        "ips-l",
+        "spl-l",
+        "ba39-l",
+        "ba40-l"
+      ],
+      "cite": "Menon (2011) Trends Cogn Sci; Yeo et al. (2011) J Neurophysiol — dorsolateral prefrontal cortex (BA9/MFG/IFS) + posterior parietal cortex (IPS/IPL/SPL)",
+      "abbr": "CEN/FPCN",
+      "desc": "Frontoparietal executive control network linking dorsolateral prefrontal cortex (dlPFC) and posterior parietal cortex (IPS/IPL). Dynamically couples with task-relevant sensory/motor systems to maintain working-memory representations, rules, and goal-directed control."
+    },
+    {
+      "id": "salience",
+      "label": "Salience / Cingulo-opercular network (SN)",
+      "relation": "system",
+      "members": [
+        "ins-l",
+        "ins-r",
+        "cg-m",
+        "ba24-m",
+        "pcg-m",
+        "amg-l",
+        "amg-r",
+        "th-l",
+        "th-r"
+      ],
+      "cite": "Seeley et al. (2007) J Neurosci; Menon & Uddin (2010) Brain Struct Funct — bilateral anterior insula + dorsal anterior cingulate (dACC/BA24) + bilateral amygdala & thalamus",
+      "abbr": "Salience",
+      "desc": "Anchored in the anterior insula and dorsal anterior cingulate cortex (dACC) with subcortical nodes in the amygdala and thalamus. Detects homeostatically, emotionally, or cognitively salient events and switches brain state from the Default Mode Network to the Central Executive Network."
+    },
+    {
+      "id": "dan",
+      "label": "Dorsal attention network (DAN)",
+      "relation": "system",
+      "members": [
+        "ips-l",
+        "spl-l",
+        "ba8-l",
+        "sfs-l",
+        "prg-l"
+      ],
+      "cite": "Corbetta & Shulman (2002) Nat Rev Neurosci; Yeo et al. (2011) — intraparietal sulcus (IPS) + superior parietal lobule (SPL) + frontal eye field (FEF / BA8)",
+      "abbr": "DAN",
+      "desc": "Bilateral dorsal frontoparietal network (IPS, SPL, FEF): mediates voluntary, top-down endogenous orientation of visuospatial attention and eye movements toward task-relevant locations and features."
+    },
+    {
+      "id": "van",
+      "label": "Ventral attention network (VAN)",
+      "relation": "system",
+      "members": [
+        "smg-l",
+        "ang-l",
+        "ba40-l",
+        "ifgtr-l",
+        "ifgop-l",
+        "ins-l"
+      ],
+      "cite": "Corbetta & Shulman (2002) Nat Rev Neurosci; Yeo et al. (2011) — temporoparietal junction (TPJ: SMG/ANG) + ventral frontal cortex (IFG/insula)",
+      "abbr": "VAN",
+      "desc": "Ventral frontoparietal network (TPJ and ventral frontal/insular cortex): acts as a circuit-breaker that detects unexpected, behaviourally relevant stimuli outside the current focus of attention."
+    },
+    {
+      "id": "papez",
+      "label": "Papez episodic memory circuit",
+      "relation": "system",
+      "members": [
+        "hi-l",
+        "hi-r",
+        "fx-m",
+        "mb-l",
+        "th-l",
+        "th-r",
+        "cg-m",
+        "cg-m-2",
+        "icg-m",
+        "phg-l",
+        "ec-l"
+      ],
+      "cite": "Papez (1937) Arch Neurol Psychiatr; Kandel, Principles of Neural Science (6th ed., ch. 66) — hippocampus → fornix → mammillary body → anterior thalamus → cingulate → parahippocampal/entorhinal → hippocampus",
+      "abbr": "Papez",
+      "desc": "Classical limbic loop linking hippocampal formation, fornix, mammillary bodies, anterior thalamic nuclei, cingulate cortex, and parahippocampal/entorhinal cortex; essential for episodic memory consolidation."
+    },
+    {
+      "id": "reward-circuit",
+      "label": "Mesocorticolimbic reward & valuation pathway",
+      "relation": "system",
+      "members": [
+        "sn-l",
+        "sn-r",
+        "mb-mes-m",
+        "cd-l",
+        "cd-r",
+        "pu-l",
+        "pu-r",
+        "amg-l",
+        "amg-r",
+        "ofg-l",
+        "sg-l",
+        "ba25-m",
+        "fp-m",
+        "cg-m",
+        "ba9-l"
+      ],
+      "cite": "Haber & Knutson (2010) Neuropsychopharmacology; Filbey, Neuroscience of Addiction — midbrain/SN dopaminergic nuclei → striatum (caudate/putamen) → amygdala → OFC/vmPFC/dACC/dlPFC",
+      "abbr": "Reward",
+      "desc": "Cortico-basal ganglia-midbrain valuation circuit: computes reward prediction errors, incentive salience, subjective expected value, and effort-cost trade-offs."
+    }
+  ]
 }

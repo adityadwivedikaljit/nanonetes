@@ -810,3 +810,36 @@ html[data-theme="light"] #controls .pane-note { color: #57574F; border-color: rg
   #panel, #controls { top: auto; }
   .hovercard { width: min(272px, calc(100vw - 24px)); }
 }
+
+/* ---------- scientific dossier extensions (territories, connectome, neurochemistry) ---------- */
+.info-scientific { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 4px; }
+.sci-block { border-top: 1px solid var(--panel-line); padding-top: 10px; }
+.sci-block > label {
+  display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-dim); margin: 0 0 6px;
+}
+.sci-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.sci-chip {
+  appearance: none; background: rgba(143, 175, 218, 0.11); border: 1px solid rgba(143, 175, 218, 0.28);
+  color: var(--text); border-radius: 5px; padding: 3px 8px; font-size: 11px; cursor: pointer;
+  font-family: inherit; text-align: left; line-height: 1.3;
+}
+.sci-chip strong { font-family: "Spline Sans Mono", ui-monospace, monospace; color: var(--accent); font-weight: 600; }
+.sci-chip:hover { border-color: var(--accent); background: rgba(143, 175, 218, 0.19); }
+.sci-edges { display: flex; flex-direction: column; gap: 3px; }
+.sci-edge {
+  appearance: none; background: transparent; border: 1px solid transparent; border-radius: 5px;
+  padding: 4px 6px; display: flex; align-items: baseline; gap: 6px; color: var(--text);
+  font-size: 11.5px; text-align: left; cursor: pointer; font-family: inherit;
+}
+.sci-edge:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--panel-line); }
+.sci-edge .dir { font-family: "Spline Sans Mono", ui-monospace, monospace; color: var(--accent); font-size: 11px; flex: none; }
+.sci-edge .nm { font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sci-edge .tract { font-size: 10.5px; color: var(--text-dim); font-style: italic; flex: none; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sci-notes { display: flex; flex-direction: column; gap: 4px; }
+.sci-line { font-size: 11.5px; line-height: 1.45; color: var(--text); margin: 0; }
+.dd-row.dd-territory .a { min-width: 58px; font-weight: 600; color: var(--accent); }
+html[data-theme="light"] .sci-chip { background: rgba(45, 93, 168, 0.07); border-color: rgba(45, 93, 168, 0.24); color: #1D1D1B; }
+html[data-theme="light"] .sci-edge:hover { background: rgba(29, 29, 27, 0.05); }
+html[data-theme="light"] .sci-line { color: #1D1D1B; }
+

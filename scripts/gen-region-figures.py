@@ -64,10 +64,27 @@ def main() -> None:
     for r in regions:
         region_lobe.setdefault(r["id"], r.get("lobe", "other"))
 
+    # Also generate 3-plane slice figures for functional territories & networks
+    kn = json.loads((DATA / "knowledge.json").read_text()) if (DATA / "knowledge.json").exists() else {}
+    circuits = kn.get("circuits") or {}
+    all_targets = [r["id"] for r in regions]
+    for cid, cmeta in circuits.items():
+        if cid.startswith("lobe-") or cid in region_labels:
+            continue
+        c_ids: list[int] = []
+        for m in cmeta.get("members", []):
+            for lid in region_labels.get(m, []):
+                if lid not in c_ids:
+                    c_ids.append(lid)
+        if c_ids:
+            region_labels[cid] = c_ids
+            m0 = (cmeta.get("members") or [""])[0]
+            region_lobe.setdefault(cid, region_lobe.get(m0, "frontal"))
+            all_targets.append(cid)
+
     OUT.mkdir(parents=True, exist_ok=True)
     made = 0
-    for r in regions:
-        rid = r["id"]
+    for rid in all_targets:
         page = ROOT / "public" / "regions" / rid / "index.html"
         labels = region_labels.get(rid)
         if not labels or not page.exists():

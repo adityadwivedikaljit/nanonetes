@@ -1378,6 +1378,8 @@ function select(r: EnginePart, { fly = true }: { fly?: boolean; add?: boolean } 
 function openCorrelate(term: string | null, { fly = true }: { fly?: boolean } = {}): void {
   if (!term) {
     activeTerm = null;
+    selectionIds.clear();
+    selected = null;
     applyRegionVisibility();
     return;
   }
@@ -1398,6 +1400,8 @@ function openCorrelate(term: string | null, { fly = true }: { fly?: boolean } = 
 function openCircuit(id: string | null, { fly = false }: { fly?: boolean } = {}): void {
   if (!id) {
     activeCircuit = null;
+    selectionIds.clear();
+    selected = null;
     applyRegionVisibility();
     return;
   }
@@ -1405,10 +1409,10 @@ function openCircuit(id: string | null, { fly = false }: { fly?: boolean } = {})
   activeTerm = null;
   activeCircuit = id;
   selectionIds.clear();
-  if (c) for (const m of c.members) selectionIds.add(m);
+  if (c) for (const m of c.members) if (REGION_BY_ID.has(m)) selectionIds.add(m);
   selected = null;
   applyRegionVisibility();
-  const first = c?.members[0];
+  const first = c?.members.find((m) => REGION_BY_ID.has(m));
   if (fly && first) {
     const r = REGION_BY_ID.get(first);
     if (r) flyToRegion(r);
@@ -1596,6 +1600,18 @@ interface KnowledgeEntry {
   name?: string;
   anatomical?: { text: string; citations: KnowledgeCite[] } | null;
   functional?: { text: string; citations: KnowledgeCite[] } | null;
+  connectome?: {
+    efferents: { to: string; toName: string; modality: string; tract: string | null; direction: string; citation: KnowledgeCite | null }[];
+    afferents: { from: string; fromName: string; modality: string; tract: string | null; direction: string; citation: KnowledgeCite | null }[];
+  } | null;
+  quantitative?: {
+    morphometrics?: Record<string, { value: number; unit: string; sex?: string; n?: number; citation?: KnowledgeCite }[]>;
+    electrophysiology?: { oscillations?: { band: string; bandHz: [number, number]; species?: string; citations?: KnowledgeCite[] }[] };
+    neurochemistry?: { principalTransmitter?: string; modulators?: string[] };
+  } | null;
+  qualitative?: { kind: string; species?: string; text: string; citations?: KnowledgeCite[] }[] | null;
+  modalities?: { kind: string; effect: string; basis?: string; species?: string; citations?: KnowledgeCite[] }[] | null;
+  partonomy?: { id: string; label: string; abbr: string; relation: string }[];
 }
 interface CorrelateEntry {
   instrument: string; role: string; tier: string; credibility: string; via: string;
@@ -1610,7 +1626,7 @@ interface CorrRegionDoc {
 interface CorrelateIndexDoc {
   terms: TermEntry[];
   regions: CorrRegionDoc[];
-  circuits: { id: string; label: string; members: string[]; relation: string; cite?: string }[];
+  circuits: { id: string; label: string; abbr?: string; members: string[]; relation: string; cite?: string; desc?: string }[];
 }
 interface InstrumentsIndexDoc {
   pairs: number;
@@ -1618,7 +1634,7 @@ interface InstrumentsIndexDoc {
   instruments: Record<string, { roles: string[]; regions: number; pairs: number }>;
 }
 interface GroupsDoc {
-  groups: { id: string; label: string; members: string[]; relation: string; cite?: string }[];
+  groups: { id: string; label: string; abbr?: string; members: string[]; relation: string; cite?: string; desc?: string }[];
 }
 
 let KNOWLEDGE: Record<string, KnowledgeEntry> | null = null;
@@ -1645,6 +1661,11 @@ function knowledgeOf(rid: string): UIKnowledge | null {
   return {
     anatomical: k.anatomical ? { text: k.anatomical.text, citations: k.anatomical.citations } : null,
     functional: k.functional ? { text: k.functional.text, citations: k.functional.citations } : null,
+    connectome: k.connectome ?? null,
+    quantitative: k.quantitative ?? null,
+    qualitative: k.qualitative ?? null,
+    modalities: k.modalities ?? null,
+    partonomy: k.partonomy ?? [],
   };
 }
 
@@ -1701,13 +1722,25 @@ async function loadSidecars(): Promise<void> {
       circuits: idx.circuits,
     };
   }
-  if (groups?.groups) {
-    CIRCUITS = groups.groups.map((g) => ({
+  if (idx?.circuits?.length) {
+    CIRCUITS = idx.circuits.map((g) => ({
       id: g.id,
       label: g.label,
+      ...(g.abbr ? { abbr: g.abbr } : {}),
       members: g.members,
       relation: g.relation,
       ...(g.cite ? { cite: g.cite } : {}),
+      ...(g.desc ? { desc: g.desc } : {}),
+    }));
+  } else if (groups?.groups) {
+    CIRCUITS = groups.groups.map((g) => ({
+      id: g.id,
+      label: g.label,
+      ...(g.abbr ? { abbr: g.abbr } : {}),
+      members: g.members,
+      relation: g.relation,
+      ...(g.cite ? { cite: g.cite } : {}),
+      ...(g.desc ? { desc: g.desc } : {}),
     }));
   }
   if (inst) INSTRUMENTS_INDEX = inst;

@@ -65,10 +65,27 @@ def main() -> None:
     for r in regions:
         lobe_of.setdefault(r["id"], r.get("lobe", "other"))
 
+    # Also build 3D boundary models for functional territories & networks
+    kn = json.loads((DATA / "knowledge.json").read_text()) if (DATA / "knowledge.json").exists() else {}
+    circuits = kn.get("circuits") or {}
+    all_targets = [r["id"] for r in regions]
+    for cid, cmeta in circuits.items():
+        if cid.startswith("lobe-") or cid in region_labels:
+            continue
+        c_ids: list[int] = []
+        for m in cmeta.get("members", []):
+            for lid in region_labels.get(m, []):
+                if lid not in c_ids:
+                    c_ids.append(lid)
+        if c_ids:
+            region_labels[cid] = c_ids
+            m0 = (cmeta.get("members") or [""])[0]
+            lobe_of.setdefault(cid, lobe_of.get(m0, "frontal"))
+            all_targets.append(cid)
+
     OUT.mkdir(parents=True, exist_ok=True)
     index: dict[str, dict] = {}
-    for r in regions:
-        rid = r["id"]
+    for rid in all_targets:
         page = ROOT / "public" / "regions" / rid / "index.html"
         labels = region_labels.get(rid)
         if not labels or not page.exists():

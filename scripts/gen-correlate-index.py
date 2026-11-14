@@ -320,15 +320,35 @@ def main() -> None:
         })
     regions_out.sort(key=lambda r: r["id"])
 
-    # ── circuits / groups ─────────────────────────────────────────────────
+    # ── circuits / groups (resolved to leaf region ids) ────────────────────
+    groups_by_id = {g["id"]: g for g in groups_doc["groups"]}
+
+    def resolve_members(gid: str, seen: set[str] | None = None) -> list[str]:
+        if seen is None:
+            seen = set()
+        if gid in seen:
+            return []
+        seen.add(gid)
+        g = groups_by_id.get(gid)
+        if not g:
+            return [gid]
+        out: list[str] = []
+        for m in g.get("members", []):
+            for leaf in (resolve_members(m, seen) if m in groups_by_id else [m]):
+                if leaf not in out:
+                    out.append(leaf)
+        return out
+
     circuits = []
     for g in groups_doc["groups"]:
         circuits.append({
             "id": g["id"],
             "label": g["label"],
-            "members": [m for m in g.get("members", [])],
+            "abbr": g.get("abbr") or g["id"].upper(),
+            "members": resolve_members(g["id"]),
             "relation": g.get("relation"),
             "cite": g.get("cite"),
+            "desc": g.get("desc") or "",
         })
 
     # ── search spec + worked examples (computed here, not promised) ────────

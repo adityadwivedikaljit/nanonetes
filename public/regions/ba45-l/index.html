@@ -16,9 +16,9 @@
   });
 })();
 </script>
-<title>ba45-l — Regions — Nanonetes</title>
-<meta name="description" content="ba45-l: what it does, where it sits, and every graded instrument that stimulates, assesses, or inhibits it — generated from the correlate matrix of record.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317171B'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%238FAFDA' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>BA 45 - Broca (triangular) — Regions — Nanonetes</title>
+<meta name="description" content="BA 45 - Broca (triangular): anatomical & functional dossier, 3D volumetric geometry, connectome pathways, decoded Neurosynth cognitive profile, and graded instruments.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317171B'/%3E%3Cpath d='M19 47V27a13 13 0 0 1 26 0v20' stroke='%238FAFDA' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg>">
 <meta name="theme-color" content="#17171B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,22 +32,42 @@
   .region-head h1::after { content: ""; display: block; width: 64px; height: 3px; background: var(--region-accent); margin-top: 10px; border-radius: 2px; }
   .region-meta { color: var(--ink-soft, #8b8b83); font-size: 15px; margin: 10px 0 2px; }
   .region-meta strong { color: inherit; font-family: "Spline Sans Mono", ui-monospace, monospace; }
-  .region-lobe { color: var(--region-accent); font-size: 13.5px; margin: 0 0 20px; }
+  .region-lobe { color: var(--region-accent); font-size: 13.5px; margin: 0 0 16px; }
   .region-block { display: none; margin: 0 0 22px; }
   .region-block .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft, #8b8b83); }
   .region-block p { font-size: 16px; line-height: 1.55; margin: 6px 0 0; max-width: 74ch; }
+  .region-cite { font-size: 12.5px; color: var(--ink-soft, #8b8b83); font-style: italic; margin: 6px 0 0; }
+  .region-chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .terr-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 11px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--region-accent) 38%, transparent); background: color-mix(in srgb, var(--region-accent) 10%, transparent); color: inherit; text-decoration: none; font-size: 13.5px; }
+  .terr-chip strong { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; color: var(--region-accent); }
+  .terr-chip:hover { border-color: var(--region-accent); }
+  .region-sci { border-top: 1px solid var(--line, #2a2a2e); margin: 28px 0 0; padding: 20px 0 0; }
+  .region-sci h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
+  .sci-card { border: 1px solid var(--line, #2a2a2e); border-radius: 8px; padding: 14px 16px; }
+  .sci-card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft, #8b8b83); margin: 0 0 8px; }
+  .sci-card ul { list-style: none; margin: 0; padding: 0; }
+  .sci-card li { padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--line, #2a2a2e) 50%, transparent); font-size: 14px; line-height: 1.45; }
+  .sci-card li:last-child { border-bottom: none; }
+  .sci-card a { color: var(--region-accent); text-decoration: none; font-weight: 500; }
+  .sci-card a:hover { text-decoration: underline; }
+  .sci-tract { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--ink-soft, #8b8b83); margin-left: 6px; }
   .region-story h2 { font-size: 24px; margin: 34px 0 6px; letter-spacing: -0.01em; }
   .region-note { color: var(--ink-soft, #8b8b83); font-size: 13.5px; margin: 0 0 18px; max-width: 72ch; }
+  .story-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+  .story-tab { appearance: none; background: transparent; border: 1px solid var(--line, #2a2a2e); color: inherit; padding: 6px 12px; border-radius: 5px; font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; cursor: pointer; }
+  .story-tab.on { border-color: var(--region-accent); background: color-mix(in srgb, var(--region-accent) 14%, transparent); }
+  .story-search { flex: 1; min-width: 180px; background: transparent; border: 1px solid var(--line, #2a2a2e); color: inherit; padding: 6px 12px; border-radius: 5px; font-family: inherit; font-size: 13.5px; }
   .region-inst { border-top: 1px solid var(--line, #2a2a2e); padding: 18px 0 14px; }
   .region-inst h3 { font-size: 19px; margin: 0 0 6px; }
   .region-inst h3 a { color: var(--region-accent); text-decoration: none; }
   .region-inst h3 a:hover { text-decoration: underline; }
   .region-roles .role { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 11.5px; padding: 2px 8px; border-radius: 3px; margin-right: 8px; }
-  .role-stimulates { background: rgba(143,175,218,0.14); color: #8FAFDA; }
-  .role-assesses { background: rgba(143,218,167,0.12); color: #8FDAA7; }
-  .role-inhibits { background: rgba(218,143,175,0.12); color: #DA8FAF; }
+  .role-stimulator, .role-stimulates { background: rgba(143,175,218,0.14); color: #8FAFDA; }
+  .role-assessor, .role-assesses { background: rgba(143,218,167,0.12); color: #8FDAA7; }
+  .role-inhibitor, .role-inhibits { background: rgba(218,143,175,0.12); color: #DA8FAF; }
   .region-fx { font-size: 14px; color: var(--ink-soft, #9a9a90); margin: 6px 0 0; max-width: 74ch; }
-  .region-runlink { margin: 12px 0 0; }
+  .region-runlink { margin: 12px 0 0; display: flex; gap: 8px; flex-wrap: wrap; }
   .role-link { font-size: 13.5px; text-decoration: none; border: 1px solid var(--line, #2a2a2e); padding: 7px 14px; border-radius: 4px; color: var(--ink, #e8e8e3); }
   .role-link:hover { border-color: var(--region-accent); }
   .region-corr { border-top: 1px solid var(--line, #2a2a2e); margin: 30px 0 0; padding: 18px 0 0; }
@@ -55,6 +75,8 @@
   .region-corr .corr-list { list-style: none; margin: 14px 0 0; padding: 0; max-width: 74ch; }
   .region-corr .corr-list li { display: flex; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--line, #2a2a2e) 55%, transparent); }
   .region-corr .ct { flex: 1; font-size: 15.5px; }
+  .region-corr .ct a { color: inherit; text-decoration: none; }
+  .region-corr .ct a:hover { color: var(--region-accent); text-decoration: underline; }
   .region-corr .cw { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; color: var(--region-accent); }
   .region-corr .corr-foot { font-size: 13px; color: var(--ink-soft, #8b8b83); margin: 12px 0 0; max-width: 74ch; }
   .region-corr .corr-gap { font-size: 13.5px; color: var(--ink-soft, #9a9a90); margin: 14px 0 0; max-width: 74ch; }
@@ -83,43 +105,49 @@
 
 <main>
   <section class="region-head">
-    <h1 id="region-name">ba45-l</h1>
+    <h1 id="region-name">BA 45 - Broca (triangular)</h1>
     <p class="region-meta" id="region-meta">loading from the data of record…</p>
     <p class="region-lobe" id="region-lobe"></p>
     <div class="region-block" id="region-does-block">
       <div class="label">What it does</div>
       <p id="region-does"></p>
+      <div class="region-cite" id="region-does-cite"></div>
     </div>
     <div class="region-block" id="region-sits-block">
       <div class="label">Where it sits</div>
       <p id="region-sits"></p>
+      <div class="region-cite" id="region-sits-cite"></div>
+    </div>
+    <div class="region-block" id="region-partonomy-block">
+      <div class="label" id="region-partonomy-label">Functional territories & networks</div>
+      <div class="region-chips-row" id="region-partonomy"></div>
     </div>
   </section>
+  <section class="region-sci" id="region-sci" hidden></section>
   <section class="region-corr">
     <h2>Neural correlates of record</h2>
-    <p class="region-note">This part has no master dossier on record, so the profile below was decoded from the Neurosynth v7 corpus of record with the same ROI law the other regions use: a study counts when at least one of its reported peaks falls within 10 mm of the coordinate of record (MNI -50, 24, 10) — 1,524 studies and 2,571 peaks. Association is the mean tf-idf term weight across those studies minus the corpus mean.</p>
+    <p class="region-note">Decoded from the Neurosynth v7 corpus of record using the 10 mm ROI law around MNI -50, 24, 10 (1,524 studies, 2,571 activation peaks). Click any term to project its whole-brain map in 3D.</p>
     <ol class="corr-list">
-      <li><span class="ct">semantic</span><span class="cw">0.019990</span></li>
-      <li><span class="ct">language</span><span class="cw">0.016220</span></li>
-      <li><span class="ct">words</span><span class="cw">0.011606</span></li>
-      <li><span class="ct">word</span><span class="cw">0.010869</span></li>
-      <li><span class="ct">reading</span><span class="cw">0.010172</span></li>
-      <li><span class="ct">comprehension</span><span class="cw">0.009978</span></li>
-      <li><span class="ct">sentences</span><span class="cw">0.009921</span></li>
-      <li><span class="ct">sentence</span><span class="cw">0.009105</span></li>
-      <li><span class="ct">inferior</span><span class="cw">0.009059</span></li>
-      <li><span class="ct">inferior frontal</span><span class="cw">0.008992</span></li>
-      <li><span class="ct">speech</span><span class="cw">0.008962</span></li>
-      <li><span class="ct">frontal</span><span class="cw">0.008550</span></li>
-      <li><span class="ct">gyrus</span><span class="cw">0.007819</span></li>
-      <li><span class="ct">ifg</span><span class="cw">0.007022</span></li>
-      <li><span class="ct">syntactic</span><span class="cw">0.006766</span></li>
-      <li><span class="ct">frontal gyrus</span><span class="cw">0.006616</span></li>
-      <li><span class="ct">encoding</span><span class="cw">0.006349</span></li>
-      <li><span class="ct">phonological</span><span class="cw">0.006119</span></li>
+      <li><span class="ct"><a href="/brain/?corr=semantic">semantic</a></span><span class="cw">0.019990</span></li>
+      <li><span class="ct"><a href="/brain/?corr=language">language</a></span><span class="cw">0.016220</span></li>
+      <li><span class="ct"><a href="/brain/?corr=words">words</a></span><span class="cw">0.011606</span></li>
+      <li><span class="ct"><a href="/brain/?corr=word">word</a></span><span class="cw">0.010869</span></li>
+      <li><span class="ct"><a href="/brain/?corr=reading">reading</a></span><span class="cw">0.010172</span></li>
+      <li><span class="ct"><a href="/brain/?corr=comprehension">comprehension</a></span><span class="cw">0.009978</span></li>
+      <li><span class="ct"><a href="/brain/?corr=sentences">sentences</a></span><span class="cw">0.009921</span></li>
+      <li><span class="ct"><a href="/brain/?corr=sentence">sentence</a></span><span class="cw">0.009105</span></li>
+      <li><span class="ct"><a href="/brain/?corr=inferior">inferior</a></span><span class="cw">0.009059</span></li>
+      <li><span class="ct"><a href="/brain/?corr=inferior frontal">inferior frontal</a></span><span class="cw">0.008992</span></li>
+      <li><span class="ct"><a href="/brain/?corr=speech">speech</a></span><span class="cw">0.008962</span></li>
+      <li><span class="ct"><a href="/brain/?corr=frontal">frontal</a></span><span class="cw">0.008550</span></li>
+      <li><span class="ct"><a href="/brain/?corr=gyrus">gyrus</a></span><span class="cw">0.007819</span></li>
+      <li><span class="ct"><a href="/brain/?corr=ifg">ifg</a></span><span class="cw">0.007022</span></li>
+      <li><span class="ct"><a href="/brain/?corr=syntactic">syntactic</a></span><span class="cw">0.006766</span></li>
+      <li><span class="ct"><a href="/brain/?corr=frontal gyrus">frontal gyrus</a></span><span class="cw">0.006616</span></li>
+      <li><span class="ct"><a href="/brain/?corr=encoding">encoding</a></span><span class="cw">0.006349</span></li>
+      <li><span class="ct"><a href="/brain/?corr=phonological">phonological</a></span><span class="cw">0.006119</span></li>
     </ol>
-    <p class="corr-foot">Ranked by Neurosynth v7 association weight (the sharper the weight, the more this part’s studies lean on the term). All 2,541 decoded terms in the atlas are searchable from the dropdown.</p>
-    <p class="corr-gap">Not on record for this part yet: anatomy and function text, graded instrument pairs, and papers of record. That is a gap in the downloaded corpus, not a claim about the region.</p>
+    <p class="corr-foot">Ranked by Neurosynth v7 association weight. All 2,541 decoded terms in the atlas are searchable from the 3D brain dropdown.</p>
   </section>
   <section class="region-story" id="region-story"></section>
 </main>

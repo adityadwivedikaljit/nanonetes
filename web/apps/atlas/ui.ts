@@ -36,9 +36,32 @@ export interface UIKnowledgeBlock {
   citations: UICite[];
 }
 
+export interface UIConnectomeEdge {
+  to?: string;
+  toName?: string;
+  from?: string;
+  fromName?: string;
+  modality: string;
+  tract: string | null;
+  direction: string;
+  citation: UICite | null;
+}
+
 export interface UIKnowledge {
   anatomical: UIKnowledgeBlock | null;
   functional: UIKnowledgeBlock | null;
+  connectome?: {
+    efferents: UIConnectomeEdge[];
+    afferents: UIConnectomeEdge[];
+  } | null;
+  quantitative?: {
+    morphometrics?: Record<string, { value: number; unit: string; sex?: string; n?: number; citation?: UICite }[]>;
+    electrophysiology?: { oscillations?: { band: string; bandHz: [number, number]; species?: string; citations?: UICite[] }[] };
+    neurochemistry?: { principalTransmitter?: string; modulators?: string[] };
+  } | null;
+  qualitative?: { kind: string; species?: string; text: string; citations?: UICite[] }[] | null;
+  modalities?: { kind: string; effect: string; basis?: string; species?: string; citations?: UICite[] }[] | null;
+  partonomy?: { id: string; label: string; abbr: string; relation: string }[];
 }
 
 export type UIRole = "assessor" | "inhibitor" | "stimulator";
@@ -79,9 +102,11 @@ export interface UICorrRegion {
 export interface UICircuit {
   id: string;
   label: string;
+  abbr?: string;
   members: string[];
   relation: string;
   cite?: string;
+  desc?: string;
 }
 
 export interface UICorrelateDoc {
@@ -283,8 +308,10 @@ export function mountUI(ctx: UIHost): UIHandle {
   const showAll = new Set<string>();
   let openKind: "regions" | "correlates" | null = null;
   let regionsBuilt = false;
+  let circuitsBuiltCount = 0;
   let lobeFilter: string | null = null;
   let regionRowMap = new Map<string, HTMLElement>();
+  let circuitRowMap = new Map<string, HTMLElement>();
   let kbIndex = -1;
 
   // ---------------------------------------------------------------- bar ----
@@ -421,6 +448,105 @@ export function mountUI(ctx: UIHost): UIHandle {
     }
     infoDesc.textContent = "";
     infoDesc.hidden = true;
+
+    // ── Partonomy (dlPFC, vlPFC, vmPFC, dmPFC, OFC, TPJ, DMN, CEN, Salience…) + Connectome + Neurochemistry/Oscillations ──
+    let extraBox = document.getElementById("infoScientific");
+    if (!extraBox) {
+      extraBox = el("div", "info-scientific");
+      extraBox.id = "infoScientific";
+      instHost.before(extraBox);
+    }
+    extraBox.replaceChildren();
+    if (k?.partonomy && k.partonomy.length) {
+      const pWrap = el("div", "sci-block");
+      pWrap.append(el("label", "", "Functional territories & networks"));
+      const chipsRow = el("div", "sci-chips");
+      for (const p of k.partonomy) {
+        const b = el("button", "sci-chip");
+        b.type = "button";
+        b.title = `${p.label} (${p.relation}) — click to view territory in 3D`;
+        b.append(el("strong", "", p.abbr), document.createTextNode(` ${p.label.replace(/\s*\([^)]*\)\s*$/, "")}`));
+        b.addEventListener("click", () => ctx.circuit(p.id));
+        chipsRow.append(b);
+      }
+      pWrap.append(chipsRow);
+      extraBox.append(pWrap);
+    }
+    if (k?.connectome && (k.connectome.efferents.length || k.connectome.afferents.length)) {
+      const cWrap = el("div", "sci-block");
+      cWrap.append(el("label", "", `Connectome & white-matter tracts (${k.connectome.efferents.length} out · ${k.connectome.afferents.length} in)`));
+      const ul = el("div", "sci-edges");
+      const edges = [
+        ...k.connectome.efferents.slice(0, 5).map((e) => ({ dir: "→", id: e.to ?? "", nm: e.toName ?? e.to ?? "", tract: e.tract, mod: e.modality })),
+        ...k.connectome.afferents.slice(0, 4).map((e) => ({ dir: "←", id: e.from ?? "", nm: e.fromName ?? e.from ?? "", tract: e.tract, mod: e.modality })),
+      ];
+      for (const e of edges) {
+        const row = el("button", "sci-edge");
+        row.type = "button";
+        row.append(
+          el("span", "dir", e.dir),
+          el("span", "nm", e.nm),
+          e.tract ? el("span", "tract", e.tract) : el("span", "tract", e.mod),
+        );
+        if (e.id && ctx.region(e.id)) {
+          row.addEventListener("click", () => ctx.only(e.id));
+        }
+        ul.append(row);
+      }
+      cWrap.append(ul);
+      extraBox.append(cWrap);
+    }
+    if (vox || k?.quantitative || (k?.qualitative && k.qualitative.length) || (k?.modalities && k.modalities.length)) {
+      const qWrap = el("div", "sci-block");
+      qWrap.append(el("label", "", "Quantitative morphometrics, neurochemistry & modalities"));
+      const lines = el("div", "sci-notes");
+      if (vox) {
+        lines.append(
+          el(
+            "p",
+            "sci-line",
+            `1 mm³ Atlas Volume: ${fmtInt(vox)} mm³ (${(vox / 1000).toFixed(2)} cm³) · Destrieux a2009s + ASEG`,
+          ),
+        );
+      }
+      const nc = k?.quantitative?.neurochemistry;
+      if (nc?.principalTransmitter) {
+        lines.append(el("p", "sci-line", `Principal transmitter: ${nc.principalTransmitter}`));
+      }
+      if (nc?.modulators?.length) {
+        for (const m of nc.modulators.slice(0, 2)) {
+          lines.append(el("p", "sci-line", `Neuromodulator: ${m}`));
+        }
+      }
+      const osc = k?.quantitative?.electrophysiology?.oscillations;
+      if (osc?.length) {
+        const bands = osc.map((o) => `${o.band} (${o.bandHz[0]}–${o.bandHz[1]} Hz)`).join(" · ");
+        lines.append(el("p", "sci-line", `Oscillations: ${bands}`));
+      }
+      const morph = k?.quantitative?.morphometrics;
+      if (morph) {
+        for (const [mkey, arr] of Object.entries(morph)) {
+          if (arr?.length) {
+            const first = arr[0]!;
+            lines.append(el("p", "sci-line", `${mkey}: ${first.value} ${first.unit}`));
+          }
+        }
+      }
+      if (k?.qualitative?.length) {
+        for (const q of k.qualitative.slice(0, 2)) {
+          lines.append(el("p", "sci-line", q.text));
+        }
+      }
+      if (k?.modalities?.length) {
+        const modNames = k.modalities.map((m) => `${m.kind} (${m.effect})`).join(" · ");
+        lines.append(el("p", "sci-line", `Modalities: ${modNames}`));
+      }
+      if (lines.childElementCount) {
+        qWrap.append(lines);
+        extraBox.append(qWrap);
+      }
+    }
+
     renderInstruments(instHost, ctx.needles(rid), `region:${rid}`);
     const has = ctx.hasPage(rid);
     infoPage.hidden = !has;
@@ -703,18 +829,32 @@ export function mountUI(ctx: UIHost): UIHandle {
       return;
     }
     const head = el("div", "pc-head");
+    const badge = el("span", "abbr", c.abbr ?? c.id.toUpperCase());
+    const relBadge = el("span", "side", c.relation === "system" ? "cognitive network" : c.relation === "functional" ? "functional territory" : "anatomical division");
     const x = el("button", "x", "Clear ✕");
     x.type = "button";
     x.setAttribute("aria-label", "Clear the circuit");
     x.addEventListener("click", () => ctx.circuit(null));
-    head.append(x);
+    head.append(badge, relBadge, x);
     panelCircuit.append(head, el("h2", "pc-h", c.label));
+    let totalVox = 0;
+    for (const rid of c.members) {
+      const v = ctx.voxelsOf(rid);
+      if (v) totalVox += v;
+    }
     panelCircuit.append(el(
       "div",
       "pc-meta",
-      `${c.relation} · ${c.members.length} member${c.members.length === 1 ? "" : "s"}${c.cite ? ` · ${c.cite}` : ""}`,
+      `${c.members.length} constituent 3D region${c.members.length === 1 ? "" : "s"}${totalVox ? ` · ${fmtInt(totalVox)} mm³ combined tissue` : ""}${c.cite ? ` · ${c.cite}` : ""}`,
     ));
-    panelCircuit.append(el("div", "pc-sub", "Members"));
+    if (c.desc) {
+      panelCircuit.append(el("p", "pc-prov", c.desc));
+    }
+    const pageLink = el("a", "page-link", "Open territory page ↗") as HTMLAnchorElement;
+    pageLink.href = `/regions/${c.id}/`;
+    pageLink.style.marginBottom = "10px";
+    panelCircuit.append(pageLink);
+    panelCircuit.append(el("div", "pc-sub", `Constituent 3D regions (${c.members.length})`));
     const rows = el("div", "pc-rows");
     const sel = new Set(ctx.state().selection);
     for (const rid of c.members) {
@@ -728,42 +868,30 @@ export function mountUI(ctx: UIHost): UIHandle {
       row.dataset.rid = rid;
       const dot = el("span", "dot");
       dot.style.background = ctx.lobeHex[r.lobe] ?? "#9aa3ad";
-      row.append(dot, el("span", "a", r.abbr), el("span", "n", sideName(r)), el("span", "tick", "✓"));
-      row.addEventListener("click", () => ctx.toggle(rid));
+      const vox = ctx.voxelsOf(rid);
+      row.append(
+        dot,
+        el("span", "a", r.abbr),
+        el("span", "n", `${sideName(r)}${vox ? ` · ${fmtInt(vox)} mm³` : ""}`),
+        el("span", "tick", "✓"),
+      );
+      row.addEventListener("click", () => ctx.only(rid));
       rows.append(row);
     }
     panelCircuit.append(rows);
-    panelCircuit.append(el("div", "pc-sub", "Instruments on this ground"));
-    const agg = new Map<string, { roles: Set<string>; count: number; hosted: string | null }>();
+    const allNeedles: UINeedle[] = [];
+    const seenNeedle = new Set<string>();
     for (const rid of c.members) {
-      const needles = ctx.needles(rid) ?? [];
-      for (const n of needles) {
-        const cur = agg.get(n.instrument) ?? { roles: new Set<string>(), count: 0, hosted: n.hosted };
-        cur.roles.add(n.role);
-        cur.count++;
-        if (!cur.hosted) cur.hosted = n.hosted;
-        agg.set(n.instrument, cur);
+      for (const n of ctx.needles(rid) ?? []) {
+        const k = `${n.instrument}|${n.role}|${n.observedEffect}`;
+        if (seenNeedle.has(k)) continue;
+        seenNeedle.add(k);
+        allNeedles.push(n);
       }
     }
-    if (!agg.size) {
-      panelCircuit.append(el("p", "pc-prov", "No instrument pair is recorded on these members yet."));
-      return;
-    }
-    const ul = el("ul", "inst-list");
-    for (const [name, meta] of [...agg.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 8)) {
-      const li = el("li", "inst");
-      const h = el("div", "inst-head");
-      if (meta.hosted) {
-        const a = el("a", "inst-name", name);
-        a.href = `/instruments/${meta.hosted}/`;
-        h.append(a);
-      } else h.append(el("span", "inst-name", name));
-      for (const role of meta.roles) h.append(el("span", `inst-chip ${role}`, role));
-      h.append(el("span", "inst-meta", `${meta.count} pair${meta.count === 1 ? "" : "s"}`));
-      li.append(h);
-      ul.append(li);
-    }
-    panelCircuit.append(ul);
+    const instBox = el("div", "instruments");
+    renderInstruments(instBox, allNeedles, `circuit:${c.id}`);
+    panelCircuit.append(instBox);
   }
 
   /** A structure row from the complete atlas index that has no 3D join: the
@@ -819,10 +947,23 @@ export function mountUI(ctx: UIHost): UIHandle {
   }
 
   // ------------------------------------------------------- regions list ----
+  function curatedTerritories(): UICircuit[] {
+    const list = ctx.circuits() ?? [];
+    return list.filter((c) =>
+      !c.id.startsWith("lobe-") &&
+      (c.relation === "functional" ||
+        c.relation === "system" ||
+        ["pfc", "ifg", "ipl", "cingulate", "basal-ganglia", "striatum", "diencephalon-endocrine"].includes(c.id))
+    );
+  }
+
   function buildRegionsList(): void {
-    if (regionsBuilt) return;
+    const terrs = curatedTerritories();
+    if (regionsBuilt && terrs.length === circuitsBuiltCount) return;
     regionsBuilt = true;
+    circuitsBuiltCount = terrs.length;
     regionRowMap = new Map();
+    circuitRowMap = new Map();
     const groups = new Map<string, UIRegion[]>();
     for (const key of LOBE_ORDER) groups.set(key, []);
     // regions come from the engine's own document, in its own order
@@ -831,6 +972,40 @@ export function mountUI(ctx: UIHost): UIHandle {
       g?.push(r);
     }
     regionsList.replaceChildren();
+    if (terrs.length) {
+      const th = el("div", "dd-group", `Functional territories & networks · ${terrs.length}`);
+      th.dataset.lobe = "territories";
+      regionsList.append(th);
+      for (const c of terrs) {
+        const row = el("div", "dd-row dd-territory");
+        row.dataset.cid = c.id;
+        row.dataset.lobe = "territories";
+        row.setAttribute("role", "option");
+        row.setAttribute("tabindex", "0");
+        const ab = c.abbr ?? c.id.toUpperCase();
+        row.setAttribute("aria-label", `${c.label}, ${c.relation}, ${c.members.length} regions`);
+        const dot = el("span", "dot");
+        dot.style.background = c.relation === "system" ? "#9ad4b0" : "#8fb2d9";
+        const a = el("span", "a", ab);
+        const n = el("span", "n", c.label.replace(/\s*\([^)]*\)\s*$/, ""));
+        const l = el("span", "l", `${c.members.length} reg`);
+        const tick = el("span", "tick", "✓");
+        row.append(dot, a, n, l, tick);
+        const trigger = () => {
+          const cur = ctx.state().circuit;
+          ctx.circuit(cur === c.id ? null : c.id);
+        };
+        row.addEventListener("click", trigger);
+        row.addEventListener("keydown", (ev: KeyboardEvent) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            trigger();
+          }
+        });
+        regionsList.append(row);
+        circuitRowMap.set(c.id, row);
+      }
+    }
     for (const key of LOBE_ORDER) {
       const items = groups.get(key) ?? [];
       if (!items.length) continue;
@@ -875,6 +1050,20 @@ export function mountUI(ctx: UIHost): UIHandle {
       renderRegionsList();
     });
     lobesEl.replaceChildren(all);
+    if (terrs.length) {
+      const tb = el("button", "dd-lobe");
+      tb.type = "button";
+      tb.dataset.lobe = "territories";
+      const dot = el("i");
+      dot.style.background = "#8fb2d9";
+      tb.append(dot, document.createTextNode("Territories & Networks"), el("span", "n", String(terrs.length)));
+      tb.addEventListener("click", () => {
+        lobeFilter = lobeFilter === "territories" ? null : "territories";
+        regionsQ.value = "";
+        renderRegionsList();
+      });
+      lobesEl.append(tb);
+    }
     for (const key of LOBE_ORDER) {
       const n = regionIndex().filter((r) => r.lobe === key).length;
       if (!n) continue;
@@ -930,17 +1119,41 @@ export function mountUI(ctx: UIHost): UIHandle {
   }
 
   function renderRegionsList(): void {
-    if (!regionsBuilt) buildRegionsList();
+    const terrs = curatedTerritories();
+    if (!regionsBuilt || terrs.length !== circuitsBuiltCount) buildRegionsList();
     const q = regionsQ.value.trim().toLowerCase();
-    const sel = new Set(ctx.state().selection);
+    const st = ctx.state();
+    const sel = new Set(st.selection);
     let visible = 0;
+
+    // Match functional territories & networks first
+    const matchedTerritoryMembers = new Set<string>();
+    for (const c of terrs) {
+      const row = circuitRowMap.get(c.id);
+      if (!row) continue;
+      const hay = `${c.id} ${c.abbr ?? ""} ${c.label} ${c.relation} ${c.desc ?? ""}`.toLowerCase();
+      const qMatch = !q || hay.includes(q);
+      if (q && qMatch) {
+        for (const m of c.members) matchedTerritoryMembers.add(m);
+      }
+      const ok = qMatch && (!lobeFilter || lobeFilter === "territories");
+      row.hidden = !ok;
+      if (ok) visible++;
+      const active = st.circuit === c.id;
+      row.classList.toggle("on", active);
+      row.setAttribute("aria-selected", active ? "true" : "false");
+    }
+
     for (const row of regionRowMap.values()) {
       const rid = row.dataset.rid ?? "";
       const r = ctx.region(rid);
       if (!r) continue;
       const lobe = row.dataset.lobe ?? "";
-      const hay = `${r.name} ${r.abbr} ${r.lobe} ${ctx.lobeLabel[r.lobe] ?? ""}`.toLowerCase();
-      const ok = (!q || hay.includes(q)) && (!lobeFilter || lobe === lobeFilter);
+      const k = ctx.knowledge(rid);
+      const partTags = (k?.partonomy ?? []).map((p) => `${p.id} ${p.abbr} ${p.label}`).join(" ");
+      const hay = `${r.name} ${r.abbr} ${r.lobe} ${ctx.lobeLabel[r.lobe] ?? ""} ${partTags}`.toLowerCase();
+      const qMatch = !q || hay.includes(q) || matchedTerritoryMembers.has(rid);
+      const ok = qMatch && (!lobeFilter || lobe === lobeFilter);
       row.hidden = !ok;
       if (ok) visible++;
       row.classList.toggle("on", sel.has(rid));
