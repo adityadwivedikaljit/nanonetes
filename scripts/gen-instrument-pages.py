@@ -110,7 +110,8 @@ TEMPLATE = """<!DOCTYPE html>
 
 def main():
     xw = json.load(open(XW))
-    ids = sorted((xw.get("hosted") or xw).keys())
+    hosted = xw.get("hosted") or xw
+    ids = sorted(set(hosted.keys()) | set(v for v in hosted.values() if isinstance(v, str) and v))
     made = 0
     for iid in ids:
         d = ROOT / "public" / "instruments" / iid

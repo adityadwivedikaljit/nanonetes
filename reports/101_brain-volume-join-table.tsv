@@ -8,7 +8,7 @@ ifgor-l	11113	54	529	false	Inferior frontal gyrus, orbital part
 prg-l	11129	70	5157	false	Precentral gyrus
 prg-r	12129	145	5204	true	Precentral gyrus, face/tongue region
 pcl-m	11103,12103	44,119	4956	false	Paracentral lobule
-sma-m			0	true	Supplementary motor area
+sma-m	11116,12116	57,132	26756	true	Supplementary motor area
 ofg-l	11124	65	5000	true	Orbitofrontal gyri
 sg-l	11131	72	2547	false	Straight gyrus (gyrus rectus)
 fmg-l	11101	42	1783	false	Frontomarginal gyrus
@@ -85,7 +85,7 @@ egp-l	13	9	1765	true	Globus pallidus, external segment
 th-l	10	6	8149	false	Thalamus
 hi-l	17	13	5101	false	Hippocampus
 amg-l	18	14	1941	false	Amygdala
-cl-l			0	false	Claustrum
+cl-l	90012	203	1988	true	Claustrum
 rn-l	90001	192	130	false	Red nucleus
 sn-l	90003	194	119	false	Substantia nigra
 dt-l	90005	196	239	false	Dentate nucleus
@@ -118,4 +118,4 @@ rn-r	90002	193	137	false	Red nucleus
 sn-r	90004	195	136	false	Substantia nigra
 dt-r	90006	197	235	false	Dentate nucleus
 ins-r	12117,12118	133,134	2931	false	Insular cortex
-cl-r			0	false	Claustrum
+cl-r	90013	204	1808	true	Claustrum

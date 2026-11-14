@@ -1,6 +1,6 @@
 {
  "generated": "region_label_map.py \u2014 Mai\u2192volumetric binding (2026-10-21)",
- "approxCount": 33,
+ "approxCount": 35,
  "emptyCount": 15,
  "map": {
   "fp-m": {
@@ -70,11 +70,11 @@
   },
   "sma-m": {
    "keys": [
-    "medial-wall-l",
-    "medial-wall-r"
+    "g-front-sup-l",
+    "g-front-sup-r"
    ],
    "approx": true,
-   "note": "SMA lies on the medial wall; Destrieux groups it without a dedicated patch."
+   "note": "Destrieux has no dedicated SMA parcel; approximated by the bilateral superior frontal gyri (which include the medial SMA bank)."
   },
   "ofg-l": {
    "keys": [
@@ -442,11 +442,10 @@
   "ba6-l": {
    "keys": [
     "g-precentral-l",
-    "g-front-sup-l",
-    "medial-wall-l"
+    "g-front-sup-l"
    ],
    "approx": true,
-   "note": "BA 6 spans premotor cortex: precentral gyrus, posterior SFG and the medial wall; shown as precentral+SFG."
+   "note": "BA 6 spans premotor cortex: precentral gyrus and posterior SFG; shown as precentral+SFG."
   },
   "ba8-l": {
    "keys": [
@@ -658,8 +657,8 @@
   },
   "cl-l": {
    "keys": [],
-   "approx": false,
-   "note": "The claustrum is a paper-thin sheet between putamen and insula \u2014 below the resolution of the volumetric atlas. Point view only."
+   "approx": true,
+   "note": "Claustrum is a thin sheet in the external/extreme capsule corridor between lateral putamen and insular cortex; extracted volumetrically from that corridor."
   },
   "rn-l": {
    "keys": [],
@@ -862,8 +861,8 @@
   },
   "cl-r": {
    "keys": [],
-   "approx": false,
-   "note": "The claustrum is below volumetric atlas resolution. Point view only."
+   "approx": true,
+   "note": "Claustrum is a thin sheet in the external/extreme capsule corridor between lateral putamen and insular cortex; extracted volumetrically from that corridor."
   }
  }
 }

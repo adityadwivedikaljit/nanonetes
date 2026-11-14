@@ -1093,9 +1093,16 @@ async function mountVolumeStage(): Promise<void> {
     };
   }
   volumeState = { uniforms: uniforms as Record<string, { value: unknown }>, mask, maskTex, sel, selTex, byRegionId, labels: lo, dims, bbox: bb, centerVox, rgba: lutData, rgbaAtlas: lut3d, dens: densRaw, densDims: dd[0], lut: meta.lut, byId };
-  // the region voxel counts of record (the panel shows mm³ of tissue)
-  const vregions = (meta as { regions?: Record<string, { voxels?: number }> }).regions;
-  if (vregions) for (const [rid, e] of Object.entries(vregions)) if (e && typeof e.voxels === 'number') volumeVoxels.set(rid, e.voxels);
+  // the region voxel counts & dense label ids of record (including the 32
+  // regions whose labels are shared with an exact primary owner)
+  const vregions = (meta as { regions?: Record<string, { voxels?: number; ids?: number[] }> }).regions;
+  if (vregions) {
+    for (const [rid, e] of Object.entries(vregions)) {
+      if (!e) continue;
+      if (typeof e.voxels === 'number') volumeVoxels.set(rid, e.voxels);
+      if (Array.isArray(e.ids) && e.ids.length) byRegionId.set(rid, e.ids);
+    }
+  }
 
   // the markers have been waiting for this: their anchors are the voxels
   centroidsDoc = (cents as CentroidDoc | null) ?? null;

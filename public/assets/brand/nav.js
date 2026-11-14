@@ -92,12 +92,8 @@ if (tbtn) tbtn.addEventListener("click", () => {
   const watch = new MutationObserver((muts) => {
     for (const m of muts) {
       const t = m.target;
-      if (t instanceof HTMLElement && !t.hidden && t.classList.contains("reveal")) {
+      if (t instanceof HTMLElement && !t.hidden && t.classList.contains("reveal") && !t.classList.contains("in")) {
         t.classList.add("in");
-        // MutationObserver has no unobserve() — this threw on every page that
-        // reveals a [hidden] section (the instrument runner, every trial).
-        watch.disconnect();
-        break;
       }
     }
   });

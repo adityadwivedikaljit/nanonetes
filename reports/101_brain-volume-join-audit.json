@@ -1,21 +1,5 @@
 {
- "protectedDropped": [
-  {
-   "region": "sma-m",
-   "label": 11142,
-   "tissue": "medial wall"
-  },
-  {
-   "region": "ba6-l",
-   "label": 11142,
-   "tissue": "medial wall"
-  },
-  {
-   "region": "sma-m",
-   "label": 12142,
-   "tissue": "medial wall"
-  }
- ],
+ "protectedDropped": [],
  "joinProblems": [
   "sc-r: key aseg-brain-stem-r has no solids/*.solid.json (no label known)",
   "ic-r: key aseg-brain-stem-r has no solids/*.solid.json (no label known)"
@@ -289,6 +273,54 @@
    ],
    "status": "voxelized",
    "painted_voxels": 89
+  },
+  {
+   "rid": "cl-l",
+   "node": "corridor(12<->11117)",
+   "src": 90012,
+   "name": "Claustrum",
+   "voxels": 1988,
+   "mesh_volume_mm3": 1988.0,
+   "mesh_watertight": true,
+   "mesh_tris": 0,
+   "method": "anatomical-corridor (putamen 1..3mm x insula 1..3.2mm in white matter)",
+   "sideClipped": false,
+   "centroid_vox": [
+    94.6,
+    126.6,
+    127.5
+   ],
+   "centroid_ras_mm": [
+    -32.4,
+    -1.4,
+    0.5
+   ],
+   "status": "voxelized",
+   "painted_voxels": 1988
+  },
+  {
+   "rid": "cl-r",
+   "node": "corridor(51<->12117)",
+   "src": 90013,
+   "name": "Claustrum",
+   "voxels": 1808,
+   "mesh_volume_mm3": 1808.0,
+   "mesh_watertight": true,
+   "mesh_tris": 0,
+   "method": "anatomical-corridor (putamen 1..3mm x insula 1..3.2mm in white matter)",
+   "sideClipped": false,
+   "centroid_vox": [
+    160.7,
+    125.8,
+    127.5
+   ],
+   "centroid_ras_mm": [
+    33.7,
+    -2.2,
+    0.5
+   ],
+   "status": "voxelized",
+   "painted_voxels": 1808
   }
  ],
  "overwrittenBylabel": {
@@ -358,14 +390,16 @@
   "90011": {
    "10": 84,
    "15": 5
+  },
+  "90012": {
+   "1": 1988
+  },
+  "90013": {
+   "20": 1808
   }
  },
- "emptyRegions": [
-  "cl-l",
-  "cl-r",
-  "sma-m"
- ],
- "coverage": "117/120",
+ "emptyRegions": [],
+ "coverage": "120/120",
  "frameOffsetScene": [
   -0.003035,
   -0.079811,

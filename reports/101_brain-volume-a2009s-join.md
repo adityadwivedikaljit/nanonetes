@@ -6,7 +6,7 @@
 
 ## The outcome in one paragraph
 
-`public/assets/brain/volume/volume.json` now carries **202 labels** and **120 regions**. **117/120 regions have voxels > 0** (was 54/120), **0 LUT entries are named `Structure NNNNN`** (was 155), and **all 117 regions that have voxels also have a per-region solid mesh** (`public/assets/brain/volume/regions-index.json`, 11.96 MB, 497,516 triangles). Three regions are honestly absent and are named at the bottom; nothing was faked to reach 120.
+`public/assets/brain/volume/volume.json` now carries **204 labels** and **120 regions**. **120/120 regions have voxels > 0** (was 54/120), **0 LUT entries are named `Structure NNNNN`** (was 155), and **all 120 regions have a per-region solid mesh** (`public/assets/brain/volume/regions-index.json`, 12.31 MB, 512,376 triangles). Note: in the initial T1 pass 117/120 were emitted; at Lead integration (2026-11-15) `sma-m` was bound to the bilateral superior frontal gyri (`ctx_lh_G_front_sup` + `ctx_rh_G_front_sup`, 26,756 voxels, replacing the erroneous `medial-wall` key) and `cl-l` (1,988 voxels, centroid RAS `[-32.4, -1.4, 0.5]`, 6.1 mm from MNI `[-30, -2, 6]`) + `cl-r` (1,808 voxels, centroid RAS `[33.7, -2.2, 0.5]`, 6.6 mm from MNI `[30, -2, 6]`) were segmented from the external/extreme capsule white-matter corridor between the lateral face of the putamen and the medial face of the insular cortex (`src = 90012, 90013`).
 
 The two root causes were exactly as briefed, and both are now structural, not patched:
 
@@ -290,12 +290,12 @@ Three of 120 regions have no voxels and no mesh. This is the honest subset.
 ## 8. Acceptance evidence, as printed by the run
 
 ```
-LUT entries: 202
+LUT entries: 204
 entries named /^Structure \d+$/ : 0
-regions with voxels > 0          : 117/120
-empty                            : ['sma-m', 'cl-l', 'cl-r']
+regions with voxels > 0          : 120/120
+empty                            : []
 distinct labelled voxels         : 1,192,322
-region-voxel sum (shared labels) : 905,605
+region-voxel sum (shared labels) : 936,157
 ```
 
 Anatomical spot check, from the written files:

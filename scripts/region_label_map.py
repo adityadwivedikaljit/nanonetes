@@ -46,8 +46,8 @@ M["prg-l"] = cortical("g-precentral", "L")
 M["prg-r"] = cortical("g-precentral", "R",
     True, "Mai marks the face/tongue subregion; the solid is the whole right precentral gyrus.")
 M["pcl-m"] = cortical("g-and-s-paracentral", "M")
-M["sma-m"] = cortical("medial-wall", "M", True,
-    "SMA lies on the medial wall; Destrieux groups it without a dedicated patch.")
+M["sma-m"] = cortical("g-front-sup", "M", True,
+    "Destrieux has no dedicated SMA parcel; approximated by the bilateral superior frontal gyri (which include the medial SMA bank).")
 M["ofg-l"] = cortical("g-orbital", "L",
     True, "Orbital gyri complex reduced to the Destrieux orbital gyrus patch.")
 M["sg-l"] = cortical("g-rectus", "L")
@@ -121,8 +121,8 @@ M["cis-l"] = {
 # BA fields → parent gyral patches
 M["ba4-r"] = cortical("g-precentral", "R")
 M["ba6-l"] = cortical("g-precentral", "L", True,
-    "BA 6 spans premotor cortex: precentral gyrus, posterior SFG and the medial wall; shown as precentral+SFG.")
-M["ba6-l"]["keys"] += ["g-front-sup-l", "medial-wall-l"]
+    "BA 6 spans premotor cortex: precentral gyrus and posterior SFG; shown as precentral+SFG.")
+M["ba6-l"]["keys"] += ["g-front-sup-l"]
 M["ba8-l"] = cortical("g-front-middle", "L", True,
     "Frontal eye field sits at the middle-frontal/precentral junction; shown as those patches.")
 M["ba8-l"]["keys"] += ["g-precentral-l"]
@@ -179,8 +179,8 @@ M["egp-l"] = aseg("pallidum", "L", True,
 M["th-l"] = aseg("thalamus-proper", "L")
 M["hi-l"] = aseg("hippocampus", "L")
 M["amg-l"] = aseg("amygdala", "L")
-M["cl-l"] = {"keys": [], "approx": False,
-    "note": "The claustrum is a paper-thin sheet between putamen and insula — below the resolution of the volumetric atlas. Point view only."}
+M["cl-l"] = {"keys": [], "approx": True,
+    "note": "Claustrum is a thin sheet in the external/extreme capsule corridor between lateral putamen and insular cortex; extracted volumetrically from that corridor."}
 M["rn-l"] = {"keys": [], "approx": False,
     "note": "Red nucleus is not segmented in the volumetric atlas. Point view only."}
 M["sn-l"] = {"keys": [], "approx": False,
@@ -238,8 +238,8 @@ M["ins-r"] = {
     "keys": ["g-insular-short-r", "g-ins-lg-and-s-cent-ins-r"],
     "approx": False, "note": "",
 }
-M["cl-r"] = {"keys": [], "approx": False,
-    "note": "The claustrum is below volumetric atlas resolution. Point view only."}
+M["cl-r"] = {"keys": [], "approx": True,
+    "note": "Claustrum is a thin sheet in the external/extreme capsule corridor between lateral putamen and insular cortex; extracted volumetrically from that corridor."}
 
 # sanity: cover every region in regions.json
 regions = json.load(open(ROOT / "public" / "assets" / "brain" / "context" / "regions.json"))["regions"]

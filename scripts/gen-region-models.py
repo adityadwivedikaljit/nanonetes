@@ -57,6 +57,13 @@ def main() -> None:
             continue
         region_labels.setdefault(rid, []).append(e["id"])
         lobe_of.setdefault(rid, colours["labels"].get(str(e["id"]), {}).get("lobe", "other"))
+    for rid, rmeta in meta.get("regions", {}).items():
+        ids = rmeta.get("ids") or []
+        if ids:
+            region_labels[rid] = list(ids)
+            lobe_of.setdefault(rid, colours["labels"].get(str(ids[0]), {}).get("lobe", "other"))
+    for r in regions:
+        lobe_of.setdefault(r["id"], r.get("lobe", "other"))
 
     OUT.mkdir(parents=True, exist_ok=True)
     index: dict[str, dict] = {}

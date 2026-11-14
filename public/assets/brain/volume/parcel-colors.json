@@ -818,6 +818,14 @@
 "202": {
 "hex": "#8A7EC1",
 "lobe": "limbic"
+},
+"203": {
+"hex": "#C985A8",
+"lobe": "subcortical"
+},
+"204": {
+"hex": "#C985A8",
+"lobe": "subcortical"
 }
 }
 }

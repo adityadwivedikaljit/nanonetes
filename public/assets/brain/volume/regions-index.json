@@ -2498,6 +2498,142 @@
     ]
    ]
   },
+  "cl-l": {
+   "glb": "regions/cl-l.glb",
+   "voxels": 1988,
+   "ids": [
+    203
+   ],
+   "tris": 4906,
+   "vertices": 2436,
+   "bytes": 118232,
+   "decimateCellVox": 0.795,
+   "trisBeforeDecimation": 6560,
+   "color": "#C985A8",
+   "lobe": "insula",
+   "name": "Claustrum",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.43783,
+     -0.26332
+    ],
+    [
+     -0.20266,
+     0.11242
+    ],
+    [
+     -0.41706,
+     0.08376
+    ]
+   ],
+   "centroid": [
+    -0.37167,
+    -0.03911,
+    -0.17933
+   ],
+   "bbox": [
+    [
+     -0.43333,
+     -0.26667
+    ],
+    [
+     -0.2,
+     0.11111
+    ],
+    [
+     -0.41667,
+     0.08333
+    ]
+   ],
+   "centroidVox": [
+    94.55,
+    126.64,
+    127.48
+   ],
+   "bboxVox": [
+    [
+     89,
+     104
+    ],
+    [
+     103,
+     148
+    ],
+    [
+     113,
+     141
+    ]
+   ]
+  },
+  "cl-r": {
+   "glb": "regions/cl-r.glb",
+   "voxels": 1808,
+   "ids": [
+    204
+   ],
+   "tris": 4972,
+   "vertices": 2475,
+   "bytes": 119956,
+   "decimateCellVox": 0.665,
+   "trisBeforeDecimation": 5920,
+   "color": "#C985A8",
+   "lobe": "insula",
+   "name": "Claustrum",
+   "approx": true,
+   "meshBbox": [
+    [
+     0.2634,
+     0.41666
+    ],
+    [
+     -0.19033,
+     0.1115
+    ],
+    [
+     -0.40881,
+     0.06542
+    ]
+   ],
+   "centroid": [
+    0.36333,
+    -0.03889,
+    -0.17022
+   ],
+   "bbox": [
+    [
+     0.25556,
+     0.41111
+    ],
+    [
+     -0.18889,
+     0.11111
+    ],
+    [
+     -0.41667,
+     0.06111
+    ]
+   ],
+   "centroidVox": [
+    160.7,
+    125.82,
+    127.5
+   ],
+   "bboxVox": [
+    [
+     151,
+     165
+    ],
+    [
+     105,
+     148
+    ],
+    [
+     114,
+     141
+    ]
+   ]
+  },
   "cos-l": {
    "glb": "regions/cos-l.glb",
    "voxels": 1326,
@@ -7003,6 +7139,75 @@
     ]
    ]
   },
+  "sma-m": {
+   "glb": "regions/sma-m.glb",
+   "voxels": 26756,
+   "ids": [
+    57,
+    132
+   ],
+   "tris": 4982,
+   "vertices": 2211,
+   "bytes": 113744,
+   "decimateCellVox": 3.151,
+   "trisBeforeDecimation": 55940,
+   "color": "#629abf",
+   "lobe": "frontal",
+   "name": "Supplementary motor area",
+   "approx": true,
+   "meshBbox": [
+    [
+     -0.30552,
+     0.27905
+    ],
+    [
+     -0.1706,
+     0.76549
+    ],
+    [
+     -0.95164,
+     0.14552
+    ]
+   ],
+   "centroid": [
+    -0.01444,
+    0.45722,
+    -0.49644
+   ],
+   "bbox": [
+    [
+     -0.3,
+     0.27778
+    ],
+    [
+     -0.17778,
+     0.76667
+    ],
+    [
+     -0.95,
+     0.15
+    ]
+   ],
+   "centroidVox": [
+    126.7,
+    155.18,
+    172.15
+   ],
+   "bboxVox": [
+    [
+     101,
+     153
+    ],
+    [
+     97,
+     196
+    ],
+    [
+     115,
+     200
+    ]
+   ]
+  },
   "smg-l": {
    "glb": "regions/smg-l.glb",
    "voxels": 4086,
@@ -8026,9 +8231,9 @@
   }
  },
  "totals": {
-  "regions": 117,
-  "bytes": 11957716,
-  "tris": 497516,
+  "regions": 120,
+  "bytes": 12309648,
+  "tris": 512376,
   "maxBytes": 121040
  }
 }

@@ -13,7 +13,15 @@ const crosswalk = await (await fetch("/assets/brain/data/hosted-instruments.json
 const corr = await (await fetch("/assets/brain/data/correlates.json")).json();
 const regionsDoc = await (await fetch("/assets/brain/data/regions.json")).json();
 
-const moduleKey = crosswalk.hosted && crosswalk.hosted[ID] ? crosswalk.hosted[ID] : crosswalk[ID];
+const hostedMap = crosswalk.hosted || crosswalk;
+const moduleKey = hostedMap[ID] || (Object.values(hostedMap).includes(ID) ? ID : null);
+const matchIds = new Set([ID]);
+if (moduleKey) {
+  matchIds.add(moduleKey);
+  for (const [k, v] of Object.entries(hostedMap)) {
+    if (v === moduleKey) matchIds.add(k);
+  }
+}
 
 // a fifth of the matrix rows carry the network template instead of a finding;
 // printed raw it reads as nonsense, so it is collapsed to honest structure
@@ -32,7 +40,7 @@ for (const r of regionsDoc.regions) { regionNames[r.id] = r.name; regionNodes[r.
 const byRegion = new Map();
 for (const [rid, rows] of Object.entries(corr.parts)) {
   for (const row of rows) {
-    if (row.instrument !== ID) continue;
+    if (!matchIds.has(row.instrument) && !(row.hosted && matchIds.has(row.hosted))) continue;
     if (!byRegion.has(rid)) byRegion.set(rid, []);
     byRegion.get(rid).push(row);
   }

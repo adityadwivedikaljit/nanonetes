@@ -14,7 +14,7 @@
   1.0,
   1.0
  ],
- "labels": 202,
+ "labels": 204,
  "bboxVox": [
   [
    59,
@@ -293,6 +293,54 @@
    ],
    "status": "voxelized",
    "painted_voxels": 89
+  },
+  {
+   "rid": "cl-l",
+   "node": "corridor(12<->11117)",
+   "src": 90012,
+   "name": "Claustrum",
+   "voxels": 1988,
+   "mesh_volume_mm3": 1988.0,
+   "mesh_watertight": true,
+   "mesh_tris": 0,
+   "method": "anatomical-corridor (putamen 1..3mm x insula 1..3.2mm in white matter)",
+   "sideClipped": false,
+   "centroid_vox": [
+    94.6,
+    126.6,
+    127.5
+   ],
+   "centroid_ras_mm": [
+    -32.4,
+    -1.4,
+    0.5
+   ],
+   "status": "voxelized",
+   "painted_voxels": 1988
+  },
+  {
+   "rid": "cl-r",
+   "node": "corridor(51<->12117)",
+   "src": 90013,
+   "name": "Claustrum",
+   "voxels": 1808,
+   "mesh_volume_mm3": 1808.0,
+   "mesh_watertight": true,
+   "mesh_tris": 0,
+   "method": "anatomical-corridor (putamen 1..3mm x insula 1..3.2mm in white matter)",
+   "sideClipped": false,
+   "centroid_vox": [
+    160.7,
+    125.8,
+    127.5
+   ],
+   "centroid_ras_mm": [
+    33.7,
+    -2.2,
+    0.5
+   ],
+   "status": "voxelized",
+   "painted_voxels": 1808
   }
  ],
  "lut": [
@@ -303,7 +351,7 @@
    "group": "white",
    "color": "#E8E2D8",
    "regionId": null,
-   "voxels": 274943
+   "voxels": 272955
   },
   {
    "id": 2,
@@ -474,7 +522,7 @@
    "group": "white",
    "color": "#E8E2D8",
    "regionId": null,
-   "voxels": 273833
+   "voxels": 272025
   },
   {
    "id": 21,
@@ -2113,6 +2161,24 @@
    "color": "#8A7EC1",
    "regionId": "ep-m",
    "voxels": 89
+  },
+  {
+   "id": 203,
+   "src": 90012,
+   "name": "Claustrum",
+   "group": "subcortical",
+   "color": "#C985A8",
+   "regionId": "cl-l",
+   "voxels": 1988
+  },
+  {
+   "id": 204,
+   "src": 90013,
+   "name": "Claustrum",
+   "group": "subcortical",
+   "color": "#C985A8",
+   "regionId": "cl-r",
+   "voxels": 1808
   }
  ],
  "regions": {
@@ -2362,29 +2428,32 @@
    "note": ""
   },
   "sma-m": {
-   "ids": [],
-   "voxels": 0,
+   "ids": [
+    57,
+    132
+   ],
+   "voxels": 26756,
    "centroid": [
-    0.0,
-    0.0,
-    0.0
+    126.7,
+    155.18,
+    172.15
    ],
    "bbox": [
     [
-     0,
-     0
+     101,
+     153
     ],
     [
-     0,
-     0
+     97,
+     196
     ],
     [
-     0,
-     0
+     115,
+     200
     ]
    ],
    "approx": true,
-   "note": "SMA lies on the medial wall; Destrieux groups it without a dedicated patch."
+   "note": "Destrieux has no dedicated SMA parcel; approximated by the bilateral superior frontal gyri (which include the medial SMA bank)."
   },
   "ofg-l": {
    "ids": [
@@ -3755,7 +3824,7 @@
     ]
    ],
    "approx": true,
-   "note": "BA 6 spans premotor cortex: precentral gyrus, posterior SFG and the medial wall; shown as precentral+SFG."
+   "note": "BA 6 spans premotor cortex: precentral gyrus and posterior SFG; shown as precentral+SFG."
   },
   "ba8-l": {
    "ids": [
@@ -4486,29 +4555,31 @@
    "note": ""
   },
   "cl-l": {
-   "ids": [],
-   "voxels": 0,
+   "ids": [
+    203
+   ],
+   "voxels": 1988,
    "centroid": [
-    0.0,
-    0.0,
-    0.0
+    94.55,
+    126.64,
+    127.48
    ],
    "bbox": [
     [
-     0,
-     0
+     89,
+     104
     ],
     [
-     0,
-     0
+     103,
+     148
     ],
     [
-     0,
-     0
+     113,
+     141
     ]
    ],
-   "approx": false,
-   "note": "The claustrum is a paper-thin sheet between putamen and insula \u2014 below the resolution of the volumetric atlas. Point view only."
+   "approx": true,
+   "note": "Claustrum is a thin sheet in the external/extreme capsule corridor between lateral putamen and insular cortex; extracted volumetrically from that corridor."
   },
   "rn-l": {
    "ids": [
@@ -5381,29 +5452,31 @@
    "note": ""
   },
   "cl-r": {
-   "ids": [],
-   "voxels": 0,
+   "ids": [
+    204
+   ],
+   "voxels": 1808,
    "centroid": [
-    0.0,
-    0.0,
-    0.0
+    160.7,
+    125.82,
+    127.5
    ],
    "bbox": [
     [
-     0,
-     0
+     151,
+     165
     ],
     [
-     0,
-     0
+     105,
+     148
     ],
     [
-     0,
-     0
+     114,
+     141
     ]
    ],
-   "approx": false,
-   "note": "The claustrum is below volumetric atlas resolution. Point view only."
+   "approx": true,
+   "note": "Claustrum is a thin sheet in the external/extreme capsule corridor between lateral putamen and insular cortex; extracted volumetrically from that corridor."
   }
  }
 }

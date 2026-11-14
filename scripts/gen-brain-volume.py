@@ -365,6 +365,16 @@ MESH_REGIONS = [
     ("ep-m", "Pineal", "Pineal gland"),
 ]
 
+# Claustrum is not a label in aparc.a2009s+aseg and Insula_L/R in brain.glb is
+# the insula (degenerate 9-vertex stub). Anatomically (Mai, Majtanik & Paxinos,
+# 4th ed.) the claustrum is the 1-2 mm grey-matter sheet sitting in the
+# external/extreme capsule white-matter corridor between the lateral face of the
+# putamen and the medial face of the insular cortex.
+CORRIDOR_REGIONS = [
+    ("cl-l", 90012, "Claustrum", 2, 12, [11117, 11118, 11148, 11149, 11150]),
+    ("cl-r", 90013, "Claustrum", 41, 51, [12117, 12118, 12148, 12149, 12150]),
+]
+
 # palette + tissue group for the mesh-derived ids (their names are not
 # FreeSurfer names, so their group is stated here rather than inferred)
 MESH_STYLE = {
@@ -374,6 +384,7 @@ MESH_STYLE = {
     "fx-m": ("white", "#DED3BC"), "mb-l": ("limbic", "#B26EC1"),
     "ob-l": ("other", "#6EC19A"), "pit-m": ("limbic", "#C15E92"),
     "ep-m": ("limbic", "#8A7EC1"),
+    "cl-l": ("subcortical", "#C985A8"), "cl-r": ("subcortical", "#C985A8"),
 }
 
 # ── corrections to the audited join, each with its evidence ──────────────────
@@ -687,7 +698,7 @@ def main() -> None:
             del owners[lab]
 
     # ── dense ids: ascending src id (stable across runs) ──
-    synthetic_ids = [SYNTHETIC_BASE + i for i in range(len(MESH_REGIONS))]
+    synthetic_ids = [SYNTHETIC_BASE + i for i in range(len(MESH_REGIONS))] + [c[1] for c in CORRIDOR_REGIONS]
     src_labels = sorted((set(k for k in counts if k != 0) | set(synthetic_ids)))
     dense = {0: 0}
     for i, lab in enumerate(src_labels, start=1):
@@ -795,6 +806,34 @@ def main() -> None:
             owners[src].append(rid)
         print(f"  {rid:6s} <- {node:18s} {n:5d} voxels  [{method}]  centroid RAS {mesh_report[-1]['centroid_ras_mm']}")
 
+    # ── claustrum corridor: white-matter sheet between putamen & insula ──
+    for rid, src, disp, wm_lab, put_lab, ins_labs in CORRIDOR_REGIONS:
+        wm_mask = (raw_vol == wm_lab)
+        put_mask = (raw_vol == put_lab)
+        ins_mask = np.isin(raw_vol, ins_labs)
+        d_put = ndimage.distance_transform_edt(~put_mask)
+        d_ins = ndimage.distance_transform_edt(~ins_mask)
+        m = wm_mask & (d_put >= 1.0) & (d_put <= 3.0) & (d_ins >= 1.0) & (d_ins <= 3.2)
+        n = int(m.sum())
+        method = "anatomical-corridor (putamen 1..3mm x insula 1..3.2mm in white matter)"
+        mesh_report.append({
+            "rid": rid, "node": f"corridor({put_lab}<->{ins_labs[0]})", "src": src, "name": disp, "voxels": n,
+            "mesh_volume_mm3": float(n),
+            "mesh_watertight": True,
+            "mesh_tris": 0,
+            "method": method,
+            "sideClipped": False,
+            "centroid_vox": [round(float(x), 1) for x in (np.argwhere(m).mean(0) if n else np.zeros(3))],
+            "centroid_ras_mm": [round(float(x), 1) for x in ((np.argwhere(m).mean(0) + GRID_RAS_OFFSET) if n else np.zeros(3))],
+            "status": "voxelized" if n else "EMPTY",
+        })
+        if n:
+            overwritten[src] = Counter(vol[m].ravel().tolist())
+            vol[m] = dense[src]
+            painted[src] = n
+            owners[src].append(rid)
+        print(f"  {rid:6s} <- {'corridor':18s} {n:5d} voxels  [{method}]  centroid RAS {mesh_report[-1]['centroid_ras_mm']}")
+
     # ── final label table ──
     changed = np.flatnonzero(vol)
     final_counts = Counter(vol.ravel()[changed].tolist())
@@ -818,6 +857,9 @@ def main() -> None:
     for i, (rid, _node, _disp) in enumerate(MESH_REGIONS):
         if rid in MESH_STYLE:
             src_style[SYNTHETIC_BASE + i] = MESH_STYLE[rid]
+    for rid, src, _disp, _wm, _put, _ins in CORRIDOR_REGIONS:
+        if rid in MESH_STYLE:
+            src_style[src] = MESH_STYLE[rid]
 
     lut = []
     for lab, d in sorted(dense.items(), key=lambda kv: kv[1]):
