@@ -207,11 +207,22 @@
   S.$("#preview")?.addEventListener("load", () => setTimeout(drawBpWh, 200));
   new ResizeObserver(drawBpWh).observe(S.$("#preview"));
   window.addEventListener("resize", drawBpWh);
-  S.$("#tab-add-btn").addEventListener("click", () => setTab("add"));
-  S.$("#tab-layers-btn").addEventListener("click", () => setTab("layers"));
-  S.$("#tab-media-btn").addEventListener("click", () => setTab("media"));
-  S.$("#tab-comments-btn").addEventListener("click", () => setTab("comments"));
-  S.$("#tab-submissions-btn").addEventListener("click", () => setTab("submissions"));
+  S.$("#tab-add-btn").addEventListener("click", () => {
+    const left = document.querySelector(".panel#left");
+    const alreadyAdd = S.$("#tab-add-btn")?.getAttribute("aria-pressed") === "true" && !left?.classList.contains("wx-collapsed");
+    if (alreadyAdd && window.__wxAddToggleArmed) {
+      left?.classList.add("wx-collapsed");
+      S.$("#tab-add-btn")?.setAttribute("aria-pressed", "false");
+      return;
+    }
+    window.__wxAddToggleArmed = true;
+    left?.classList.remove("wx-collapsed");
+    setTab("add");
+  });
+  S.$("#tab-layers-btn").addEventListener("click", () => { document.querySelector(".panel#left")?.classList.remove("wx-collapsed"); setTab("layers"); });
+  S.$("#tab-media-btn").addEventListener("click", () => { document.querySelector(".panel#left")?.classList.remove("wx-collapsed"); setTab("media"); });
+  S.$("#tab-comments-btn").addEventListener("click", () => { document.querySelector(".panel#left")?.classList.remove("wx-collapsed"); setTab("comments"); });
+  S.$("#tab-submissions-btn").addEventListener("click", () => { document.querySelector(".panel#left")?.classList.remove("wx-collapsed"); setTab("submissions"); });
   function setTab(t) {
     for (const k of ["add", "layers", "media", "comments", "submissions"]) {
       const btn = S.$("#tab-" + k + "-btn");
@@ -282,12 +293,13 @@
     void S.loadSitePages?.();
     const boot = new URLSearchParams(location.search).get("slug");
     const demo = new URLSearchParams(location.search).get("demo");
+    const wizParam = new URLSearchParams(location.search).get("wizard");
     if (boot) {
       const inp = S.$("#slug-input");
       if (inp && !inp.value) inp.value = boot; // the top bar tells the truth
       await S.loadSitePages?.();
       await S.loadSlug(boot);
-    } else if (demo) {
+    } else if (demo && demo !== "blank") {
       const t = state.templates.find((x) => x.domain === demo) ?? state.templates[0];
       if (t) {
         state.model = JSON.parse(JSON.stringify(t.model));
@@ -297,17 +309,21 @@
         S.$("#model-name").textContent = t.name;
       }
       await S.runCompose();
-    } else if (state.model.slots.main.length === 0 && wantsWizard) {
+    } else if (wizParam === "1") {
       S.renderWizardModal();
     } else {
-      const first = templates[0];
-      if (first && state.model.slots.main.length === 0) {
-        state.model = JSON.parse(JSON.stringify(first.model));
-        state.wizard.theme = state.model.theme ?? "beauty";
-        themeSel.value = state.model.theme;
-        S.seedWorking();
-        S.$("#model-name").textContent = first.name;
-      }
+      // Boot onto a clean Wix Studio canvas — no forced "YM Your Business Name"
+      // or day-1 template boilerplate unless the user explicitly picks a template
+      // from "Your sites" or passes ?demo=<world>.
+      state.model = {
+        title: "My Site",
+        theme: "atelier",
+        layout: "single",
+        slots: { main: [] },
+      };
+      themeSel.value = state.model.theme;
+      S.seedWorking();
+      S.$("#model-name").textContent = "Blank Canvas";
       await S.runCompose();
     }
     // PKG-029 boot: the no-selection page editor is the inspector's ground

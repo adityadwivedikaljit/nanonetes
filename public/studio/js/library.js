@@ -253,16 +253,9 @@
     },
   ];
 
-  const tabsFor = () => {
-    const base = WIX_TAXONOMY.map((t) => t.cat);
-    for (const c of state.citizens) {
-      const cat = c.category ?? "Sections";
-      if (!base.includes(cat)) base.push(cat);
-    }
-    return ["All", ...base];
-  };
-  let libCat = "All";
-  let libSubcat = "qa-all";
+  const tabsFor = () => WIX_TAXONOMY.map((t) => t.cat);
+  let libCat = "Text";
+  let libSubcat = "txt-themed";
 
   // Package 2 (Wix category grammar): every category carries its own glyph,
   // drawn as a mask so it tints with the label (accent when active).
@@ -1855,11 +1848,16 @@
       S.el("div", { class: "wx-wf-h" }, "Title Goes Here.\nClick to Edit and Add Your Own Text."),
       S.el("div", { class: "wx-wf-btns" }, S.el("span", { class: "ghost" }, "Learn More"), S.el("span", { class: "solid" }, "Contact Us")),
     );
-    wirePresetCard(wf1, "hero", "centered", {
-      kicker: "WIREFRAME",
-      headline: "Title Goes Here. Click to Edit and Add Your Own Text.",
-      lede: "Subtitle and supporting intro copy.",
-      actions: [{ cls: "btn primary", href: "#contact", label: "Contact Us" }],
+    wirePresetCard(wf1, "stack", "vertical", {
+      orientation: "vertical",
+      spacing: 16,
+      align: "center",
+      items: "kicker:WIREFRAME HERO\nheading:Title Goes Here. Click to Edit and Add Your Own Text.\ntext:I'm a paragraph. Click here to add your own text and edit me. It's a great place for you to tell a story.\nbutton:Contact Us -> #contact",
+    }, {
+      bg: "linear-gradient(135deg, #e0e8ff 0%, #f6f7f2 100%)",
+      pad: 56,
+      radius: 12,
+      align: "center",
     });
     const wf2 = S.el("div", { class: "wx-wf-card wf-split" });
     const left = S.el("div", { class: "wx-wf-art" });
@@ -1870,11 +1868,15 @@
       S.el("span", { class: "ghost" }, "Explore"),
     );
     wf2.append(left, right);
-    wirePresetCard(wf2, "hero", "atelier", {
-      kicker: "FEATURED",
-      headline: "Write a Title Here",
-      lede: "I'm a paragraph. Click here to add your own text and edit me.",
-      actions: [{ cls: "btn primary", href: "#contact", label: "Explore" }],
+    wirePresetCard(wf2, "container", "split", {
+      eyebrow: "SPOTLIGHT WIREFRAME",
+      heading: "Write a Title Here",
+      body: "I'm a paragraph. Click here to add your own text and edit me. It's a great place for you to tell a story and let your users know a little more about you.",
+      ctaLabel: "Explore",
+      ctaHref: "#contact",
+      bg: "#ffffff",
+      radius: 12,
+      pad: 44,
     });
     wfList.append(wf1, wf2);
     host.append(wfList);
@@ -1886,12 +1888,12 @@
     host.replaceChildren();
     renderCatTabs();
 
-    // Wire header close / help once
     const closeBtn = S.$("#wx-add-close");
     if (closeBtn && !closeBtn.__wired) {
       closeBtn.__wired = true;
       closeBtn.addEventListener("click", () => {
-        document.querySelector(".panel#left")?.classList.toggle("wx-collapsed");
+        document.querySelector(".panel#left")?.classList.add("wx-collapsed");
+        S.$("#tab-add-btn")?.setAttribute("aria-pressed", "false");
       });
     }
     const helpBtn = S.$("#wx-add-help");
@@ -1906,7 +1908,7 @@
     const libs = S.assetLibs ? S.assetLibs(site) : [];
     if (S.syncAssets) S.syncAssets(() => { if (S.$("#lib-host")) renderLibrary(); });
     const assets = libs.flatMap((l) => l.assets ?? []);
-    if (assets.length && (libCat === "All" || libCat === "Assets")) {
+    if (assets.length && libCat === "Assets") {
       host.append(S.el("div", { class: "lib-cat" }, "Your saved assets"));
       for (const lib of libs) {
         const libAssets = lib.assets ?? [];
@@ -1929,74 +1931,87 @@
     const q = (S.$("#lib-search")?.value ?? "").trim().toLowerCase();
 
     // Render Wix Studio visual preset galleries in Column 3 based on the active
-    // category/subcategory (when not filtering by search query)
+    // category/subcategory (when not filtering by search query). When a dedicated
+    // Wix specimen gallery renders, we do NOT append redundant mini-iframe boxes
+    // below it.
+    let specimenHandled = false;
     if (!q) {
       if (libCat === "Input" && (libSubcat === "inp-switch" || libSubcat === "inp-signature")) {
         renderSwitchAndSignatureSpecimen(host);
+        specimenHandled = true;
       } else if (libCat === "Button" || libSubcat === "btn-text-icon" || libSubcat === "qa-buttons") {
         renderButtonsSpecimen(host);
+        specimenHandled = true;
       } else if (libCat === "Embed & Social" || libSubcat === "emb-popular") {
         renderEmbedsSpecimen(host);
+        specimenHandled = true;
       } else if (libCat === "Text" || libSubcat === "txt-themed" || libSubcat === "qa-text") {
         renderTextSpecimen(host);
+        specimenHandled = true;
       } else if (libSubcat === "lt-popups") {
         renderPopupsSpecimen(host);
+        specimenHandled = true;
       } else if (libSubcat === "lt-flexboxes") {
         renderFlexboxesSpecimen(host);
+        specimenHandled = true;
       } else if (libCat === "Menu & Search" || libSubcat === "mnu-vert") {
         renderMenusSpecimen(host);
+        specimenHandled = true;
       } else if (libCat === "Wireframes") {
         renderWireframesSpecimen(host);
+        specimenHandled = true;
       } else if (libCat === "Quick Add" && libSubcat === "qa-all") {
         renderTextSpecimen(host);
         renderButtonsSpecimen(host);
         renderFlexboxesSpecimen(host);
         renderSwitchAndSignatureSpecimen(host);
+        specimenHandled = true;
       }
     }
 
-    // Determine which citizens to show in the live-thumbnail grid below the specimens
-    const activeGroups = subcatsForCat(libCat);
-    const activeItem = activeGroups.flatMap((g) => g.items).find((it) => it.id === libSubcat);
-    const allowedKinds = !q && activeItem?.kinds ? new Set(activeItem.kinds) : null;
-
-    const groups = {};
     let rendered = host.querySelectorAll(".lib-item").length;
-    for (const c of state.citizens) {
-      if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q) && !(c.category || "").toLowerCase().includes(q)) continue;
-      if (allowedKinds && !allowedKinds.has(c.kind)) continue;
-      const cat = c.category ?? "Sections";
-      if (!allowedKinds && libCat !== "All" && libCat !== "Quick Add" && cat !== libCat) continue;
-      (groups[cat] ??= []).push(c);
-    }
+    if (!specimenHandled) {
+      const activeGroups = subcatsForCat(libCat);
+      const activeItem = activeGroups.flatMap((g) => g.items).find((it) => it.id === libSubcat);
+      const allowedKinds = !q && activeItem?.kinds ? new Set(activeItem.kinds) : null;
 
-    for (const [cat, list] of Object.entries(groups)) {
-      if (!list || !list.length) continue;
-      host.append(S.el("div", { class: "lib-cat" }, cat));
-      const tileGrid = S.el("div", { class: "wx-live-grid" });
-      for (const c of list) {
-        const n = S.el("div", { class: "lib-item" + (state.selectedKind === c.kind ? " selected" : "") });
-        n.draggable = true;
-        n.dataset.kind = c.kind;
-        const cap = S.el("div", { class: "cap" });
-        cap.append(S.el("span", { class: "kind" }, c.name));
-        n.append(cap);
-        const big = makeThumb(c, c.variants[0] ?? "", false);
-        n.insertBefore(big, cap);
-        n.addEventListener("click", () => { S.selectCitizen(c); renderLibrary(); });
-        n.addEventListener("dragstart", (e) => {
-          if (e.dataTransfer) {
-            e.dataTransfer.setData("text/nn-citizen", c.kind);
-            e.dataTransfer.effectAllowed = "copy";
-          }
-        });
-        tileGrid.append(n);
-        rendered++;
+      const groups = {};
+      for (const c of state.citizens) {
+        if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q) && !(c.category || "").toLowerCase().includes(q)) continue;
+        if (allowedKinds && !allowedKinds.has(c.kind)) continue;
+        const cat = c.category ?? "Sections";
+        if (!allowedKinds && libCat !== "All" && libCat !== "Quick Add" && cat !== libCat) continue;
+        (groups[cat] ??= []).push(c);
       }
-      host.append(tileGrid);
+
+      for (const [cat, list] of Object.entries(groups)) {
+        if (!list || !list.length) continue;
+        host.append(S.el("div", { class: "lib-cat" }, cat));
+        const tileGrid = S.el("div", { class: "wx-live-grid" });
+        for (const c of list) {
+          const n = S.el("div", { class: "lib-item" + (state.selectedKind === c.kind ? " selected" : "") });
+          n.draggable = true;
+          n.dataset.kind = c.kind;
+          const cap = S.el("div", { class: "cap" });
+          cap.append(S.el("span", { class: "kind" }, c.name));
+          n.append(cap);
+          const big = makeThumb(c, c.variants[0] ?? "", false);
+          n.insertBefore(big, cap);
+          n.addEventListener("click", () => { S.placePreset(c.kind, c.variants[0] ?? ""); renderLibrary(); });
+          n.addEventListener("dragstart", (e) => {
+            if (e.dataTransfer) {
+              e.dataTransfer.setData("text/nn-citizen", c.kind);
+              e.dataTransfer.effectAllowed = "copy";
+            }
+          });
+          tileGrid.append(n);
+          rendered++;
+        }
+        host.append(tileGrid);
+      }
     }
 
-    if ((libCat === "All" || libCat === "Media" || libCat === "Assets")) renderIgPicker(host);
+    if (libCat === "Assets" && libSubcat === "assets-ig") renderIgPicker(host);
     if (!rendered && !assets.length) {
       host.append(S.el("div", { class: "kiln-empty" },
         q ? "No elements match \u201C" + q + "\u201D." : "Nothing in this category yet."));

@@ -40,10 +40,14 @@ window.Studio = window.Studio || {};
     compose: (model, site) => Promise.resolve(window.StudioEngine.composeHandler(model, site)),
   };
 
-  S.el = (tag, attrs = {}, text = "") => {
+  S.el = (tag, attrs = {}, ...children) => {
     const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-    n.textContent = text;
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    for (const c of children) {
+      if (c === undefined || c === null || c === "") continue;
+      if (c instanceof Node) n.append(c);
+      else n.append(String(c));
+    }
     return n;
   };
 

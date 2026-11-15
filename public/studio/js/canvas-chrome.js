@@ -170,13 +170,21 @@
       }
     }
     // the top ruler: "{i}.{fr}" per column track, accent tick at the boundary
-    let cx0 = 0;
+    const panelBg = css.getPropertyValue("--panel").trim() || "#ffffff";
+    gx.fillStyle = panelBg;
+    gx.fillRect(gr.x - doc.documentElement.scrollLeft, 0, gr.width, 13);
     gx.fillStyle = accent;
-    gx.strokeStyle = accent;
+    gx.globalAlpha = 0.12;
+    gx.fillRect(gr.x - doc.documentElement.scrollLeft, 0, gr.width, 13);
+    gx.globalAlpha = 1;
+    let cx0 = 0;
     colPx.forEach((cw, i) => {
       const label = labels.cols[i] ?? `${i}.1fr`;
       const mid = gr.x - doc.documentElement.scrollLeft + cx0 + cw / 2;
-      gx.fillText(label, mid - gx.measureText(label).width / 2, 8);
+      const tw = gx.measureText(label).width;
+      gx.fillStyle = accent;
+      gx.strokeStyle = accent;
+      gx.fillText(label, mid - tw / 2, 9);
       gx.beginPath();
       gx.moveTo(gr.x - doc.documentElement.scrollLeft + cx0 + 0.5, 14);
       gx.lineTo(x - doc.documentElement.scrollLeft + cx0 + 0.5, 22);
@@ -184,17 +192,24 @@
       cx0 += cw;
     });
     // the left ruler: the row tracks verbatim, rotated like the y labels
-    let cy0 = 0;
+    gy.fillStyle = panelBg;
+    gy.fillRect(0, gr.y - doc.documentElement.scrollTop, 13, gr.height);
     gy.fillStyle = accent;
-    gy.strokeStyle = accent;
+    gy.globalAlpha = 0.12;
+    gy.fillRect(0, gr.y - doc.documentElement.scrollTop, 13, gr.height);
+    gy.globalAlpha = 1;
+    let cy0 = 0;
     rowPx.forEach((rh, i) => {
       const label = labels.rows[i] ?? `minmax(${Math.round(rh)}px,auto)`;
       const mid = gr.y - doc.documentElement.scrollTop + cy0 + rh / 2;
+      const tw = gy.measureText(label).width;
       gy.save();
       gy.translate(10, mid);
       gy.rotate(-Math.PI / 2);
-      gy.fillText(label, -gy.measureText(label).width / 2, 10);
+      gy.fillStyle = accent;
+      gy.fillText(label, -tw / 2, 0);
       gy.restore();
+      gy.strokeStyle = accent;
       gy.beginPath();
       gy.moveTo(14, gr.y - doc.documentElement.scrollTop + cy0 + 0.5);
       gy.lineTo(22, y - doc.documentElement.scrollTop + cy0 + 0.5);
