@@ -7819,6 +7819,15 @@ var worker_default = {
       }
       return env.ASSETS.fetch(request);
     }
+    if (candidate === "sitemap") {
+      if (url.pathname === "/" || url.pathname === "") {
+        return env.ASSETS.fetch(new Request(new URL("/sitemap/", url.origin), request));
+      }
+      if (url.pathname === "/sitemap.xml") {
+        return env.ASSETS.fetch(new Request(new URL("/sitemap.xml", url.origin), request));
+      }
+      return env.ASSETS.fetch(request);
+    }
     let slug = null;
     const SITES_MAP = SITES;
     if (!candidate.includes(".") && SITES_MAP[candidate]) {
@@ -7874,6 +7883,11 @@ var worker_default = {
       );
       if (target !== void 0) {
         return new Response(null, { status: 301, headers: { location: url.origin + pagePathFor(target) } });
+      }
+      const clientUrl = new URL("/clients/" + site + (url.pathname === "/" ? "/" : url.pathname), url.origin);
+      const clientRes = await env.ASSETS.fetch(new Request(clientUrl, request));
+      if (clientRes.status !== 404) {
+        return clientRes;
       }
       return notFoundPage(env, url, request);
     }

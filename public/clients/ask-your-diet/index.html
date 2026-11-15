@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Your Diet — Nutrition Consultations, Online &amp; In-clinic</title>
+<meta name="description" content="Evidence-first nutrition consultations: a structured first assessment, plans built around your kitchen and schedule, and follow-ups that adjust — not lecture. Book on WhatsApp.">
+<meta name="theme-color" content="#F2F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E5C46'/%3E%3Cpath d='M20 40c8-2 12-8 14-16M32 40c0-10 4-16 12-20M18 40h28' stroke='%23F2F4EE' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@layer base {
+  :root {
+    --paper: #F2F4EE; --card: #FBFCF9; --sage: #3E5C46; --ink: #232A24;
+    --soft: #66716A; --line: #D8DDD2; --mark: #A4B494;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #161A16; --card: #1D231D; --sage: #9DBFA6; --ink: #E9EEE8;
+      --soft: #9AA69C; --line: #2C332C; --mark: #4C5C4E;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+@layer layout {
+  .bar {
+    display: flex; align-items: baseline; gap: 14px;
+    max-width: 880px; margin: 0 auto; padding: 22px 22px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .name { font-family: Lora, Georgia, serif; font-size: 19px; font-weight: 600; }
+  .bar .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-left: auto; }
+  main { max-width: 880px; margin: 0 auto; padding: 30px 22px 60px; }
+
+  .protocol-open { padding-block: 22px 30px; min-height: max(440px, calc(100svh - 140px)); align-content: center; display: grid; }
+  .lab-no { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  h1 {
+    font-family: Lora, Georgia, serif; font-weight: 600;
+    font-size: clamp(34px, 5.2vw, 56px); line-height: 1.12;
+    margin: 12px 0 18px; max-width: 22ch;
+  }
+  h1 em { font-style: italic; color: var(--sage); }
+  .open-p { font-size: 18px; max-width: 52ch; color: var(--ink); }
+  .book {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: var(--sage); color: var(--paper); text-decoration: none;
+    font-weight: 600; padding: 13px 26px; border-radius: 8px;
+    transition: filter 120ms ease;
+  }
+  .book:hover { filter: brightness(1.08); }
+
+  section { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 38px; }
+  .sec-label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: Lora, Georgia, serif; font-weight: 600;
+    font-size: clamp(24px, 3.2vw, 32px); margin-bottom: 18px; }
+
+  .steps { list-style: none; display: grid; gap: 0; counter-reset: s; }
+  .steps li { counter-increment: s; padding: 16px 0 16px 58px; position: relative;
+    border-bottom: 1px dashed var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: "0" counter(s); position: absolute; left: 0; top: 18px;
+    font-family: Lora, Georgia, serif; font-size: 22px; color: var(--sage); }
+  .steps b { display: block; margin-bottom: 3px; }
+  .steps p { color: var(--soft); font-size: 15px; }
+
+  .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .who div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .who b { display: block; margin-bottom: 3px; font-size: 15.5px; }
+  .who span { font-size: 14px; color: var(--soft); }
+
+  .disclaimer {
+    margin-top: 26px; padding: 14px 18px; border-left: 3px solid var(--mark);
+    font-size: 13.5px; color: var(--soft); background: color-mix(in srgb, var(--card) 60%, transparent);
+  }
+  .wa-inline { color: var(--sage); font-weight: 600; }
+  footer {
+    border-top: 1px solid var(--line); max-width: 880px; margin: 50px auto 0;
+    padding: 20px 22px 40px; font-size: 13px; color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="name">Ask Your Diet</span>
+  <span class="tag">Nutrition consultation · online &amp; in-clinic</span>
+</div>
+
+<main>
+  <section class="protocol-open" aria-labelledby="open-h">
+    <p class="lab-no">Consultation protocol · first visit</p>
+    <h1 id="open-h">A diet plan that starts from <em>your kitchen,</em> not a template.</h1>
+    <p class="open-p">The first consultation is ninety minutes of structured assessment —
+    history, routine, bloodwork if you have it, and the foods you actually eat.
+    What you get is a plan built to survive your weekdays.</p>
+    <a class="book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20a%20first%20nutrition%20consultation.">Book the first consult</a>
+  </section>
+
+  <section aria-labelledby="first-h">
+    <p class="sec-label">Procedure · 90 minutes</p>
+    <h2 id="first-h">What the first consult covers</h2>
+    <ol class="steps">
+      <li><b>History &amp; routine</b><p>Medical background, reports, sleep, work hours, who cooks at home — the context the plan must fit.</p></li>
+      <li><b>Current plate audit</b><p>We map a normal week of eating. No judgement week required; honesty works better.</p></li>
+      <li><b>The plan, drafted together</b><p>Built from foods available in your kitchen and your schedule — the version you can actually repeat.</p></li>
+      <li><b>Follow-up that adjusts</b><p>Plans change as your body responds. Follow-ups revise; they don't lecture.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <p class="sec-label">Who this is for</p>
+    <h2 id="who-h">Common starting points</h2>
+    <div class="who">
+      <div><b>PCOS &amp; thyroid support</b><span>Structured eating alongside your treatment, not instead of it.</span></div>
+      <div><b>Pre-diabetes &amp; sugar control</b><span>Glycemic-aware plans that respect real meals and festivals.</span></div>
+      <div><b>Weight &amp; energy</b><span>Deficit without misery — portions, timing and swaps.</span></div>
+      <div><b>Sports &amp; fitness goals</b><span>Fuelling for training days, not just rest days.</span></div>
+    </div>
+    <p class="disclaimer">Nutrition counselling supports medical care; it does not replace it.
+    Plans are dietary guidance, not a prescription. Ongoing conditions stay with your physician,
+    and I coordinate with them where needed.</p>
+  </section>
+
+  <section aria-labelledby="book-h">
+    <p class="sec-label">Next step</p>
+    <h2 id="book-h">Book the assessment</h2>
+    <p>Message <span class="wa-inline">Ask Your Diet</span> on WhatsApp with your city and a
+    one-line reason for the visit. You'll get the next open consultation slot and the
+    pre-visit checklist — nothing else.</p>
+    <a class="book" href="https://wa.me/?text=Hi!%20I%27d%20like%20to%20book%20a%20first%20nutrition%20consultation.%20My%20city%3A%20">Book on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+    <p>© 2026 · ask-your-diet.nanonetes.com</p>
+</footer>
+</body>
+</html>

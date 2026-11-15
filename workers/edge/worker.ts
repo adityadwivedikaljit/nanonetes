@@ -1291,6 +1291,17 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    // The platform's live directory & XML sitemap: sitemap.nanonetes.com
+    if (candidate === "sitemap") {
+      if (url.pathname === "/" || url.pathname === "") {
+        return env.ASSETS.fetch(new Request(new URL("/sitemap/", url.origin), request));
+      }
+      if (url.pathname === "/sitemap.xml") {
+        return env.ASSETS.fetch(new Request(new URL("/sitemap.xml", url.origin), request));
+      }
+      return env.ASSETS.fetch(request);
+    }
+
     let slug = null;
     const SITES_MAP: Record<string, string> = SITES;
     if (!candidate.includes(".") && SITES_MAP[candidate]) {
@@ -1379,6 +1390,13 @@ export default {
       );
       if (target !== undefined) {
         return new Response(null, { status: 301, headers: { location: url.origin + pagePathFor(target) } });
+      }
+      // Static client portfolio fallback: if /clients/<site>/ exists in static
+      // assets, serve it at <site>.nanonetes.com as a first-class client site.
+      const clientUrl = new URL("/clients/" + site + (url.pathname === "/" ? "/" : url.pathname), url.origin);
+      const clientRes = await env.ASSETS.fetch(new Request(clientUrl, request));
+      if (clientRes.status !== 404) {
+        return clientRes;
       }
       // no such page — the honest 404, never the home page wearing its URL
       return notFoundPage(env, url, request);
