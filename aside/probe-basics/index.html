@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nutrition &amp; Mind · Gurgaon</title>
-
+<meta property="og:title" content="Nutrition &amp; Mind · Gurgaon">
+<meta property="og:type" content="Website">
 <meta name="theme-color" content="#f5f7f2">
 <style>
 @layer nn-page {
@@ -32,7 +33,8 @@
   }
   .nn-page { --nn-pad: 20px; max-width: 1160px; margin: 0 auto; padding: 0 var(--nn-pad); }
   .nn-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
-  .nn-slot { min-width: 0; }
+  .nn-slot { min-width: 0; position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); } /* ISSUE-38: the containing block for the absolutized. B-2: the slot IS the 12-track canvas. */
+  .nn-slot > * { grid-column: 1 / -1; min-width: 0; } /* B-2: a section spans all 12 tracks unless it carries a grid placement (an inline grid-column beats this rule) */
   @media (max-width: 768px) {
     .nn-shell { grid-template-columns: minmax(0, 1fr); }
   }
@@ -104,7 +106,6 @@
 @media (max-width:1024px){.nn-page{--nn-pad:14px}}
 @media (max-width:1280px){.nn-page{--nn-pad:12px}}
 @media (max-width:1536px){.nn-page{--nn-pad:10px}}
-  
 }
 </style>
 </head>
@@ -141,14 +142,14 @@
 <section class="hero atelier">
       <div class="hero-art"><svg viewBox="0 0 400 500" style="right:4%;top:12%;width:min(38%,340px);opacity:.9" aria-hidden="true"><path d="M200 40 C 90 40 40 140 40 250 L 40 460 L 360 460 L 360 250 C 360 140 310 40 200 40 Z" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".55"/><path d="M200 80 C 120 80 80 160 80 255 L 80 460" fill="none" stroke="var(--accent)" stroke-width="1" opacity=".35"/><circle cx="200" cy="190" r="52" fill="var(--accent)" opacity=".12"/><circle cx="200" cy="190" r="26" fill="var(--accent)" opacity=".2"/></svg></div>
       <style>section.hero.atelier{display:flex;flex-direction:column;gap:30px;max-width:760px}</style>
-    <p class="kicker">THE MAKING</p>
-    <h1>Rooms that hold lives.</h1>
-    <p class="lede">Measured, made, handed over.</p>
+    <p class="kicker">NUTRITION &amp; MIND</p>
+    <h1>Eat well, without the noise.</h1>
+    <p class="lede">Practical nutrition for real kitchens and real weeks.</p>
     <div class="facts mono">
-      <span>SINCE 2012</span>
+      <span>PRACTISING SINCE 2015</span>
     </div>
     <div class="actions">
-      <a class="btn primary" href="#contact">Begin with a plan</a>
+      <a class="btn primary" href="#contact">Book a consultation</a>
     </div>
   </section>
 </div>
@@ -197,8 +198,8 @@
 </style>
 <section class="nn-proof" data-component="proof">
   <h2 class="band-title">The practice</h2>
-    <p class="proof-row"><strong>8,145</strong><span>people follow the work</span></p>
-    <p class="proof-row"><strong>73</strong><span>reels published</span></p>
+    <p class="proof-row"><strong>640</strong><span>clients guided</span></p>
+    <p class="proof-row"><strong>11</strong><span>years in practice</span></p>
 </section>
 <!--/nn-section-->
 <!--nn-section:story:chapters:id="story-1"-->
@@ -239,10 +240,10 @@
 }
 </style>
 <section class="nn-story" data-component="story">
-  <h2 class="band-title">How we work</h2>
-    <h3>The making</h3>
-    <p>A measured survey first.</p>
-    <p>Nothing is bought before the plan is agreed on paper.</p>
+  <h2 class="band-title">How we work together</h2>
+    <h3>The first session</h3>
+    <p>We start from what you already eat, not from a plan.</p>
+    <p>Small changes you can hold on a busy Tuesday.</p>
 </section>
 <!--/nn-section-->
 <!--nn-section:ledger:ledger:id="ledger-1"-->
@@ -282,10 +283,10 @@
 }
 </style>
 <section class="nn-ledger" data-component="ledger">
-  <h2 class="band-title">What we take on</h2>
+  <h2 class="band-title">What I help with</h2>
     <dl class="ledger nn-ledger">
-      <dt>Full homes</dt>
-      <dd>Concept to handover, one accountable team.</dd>
+      <dt>Everyday nutrition</dt>
+      <dd>Weight, energy, and meals that fit your kitchen.</dd>
     </dl>
 </section>
 <!--/nn-section-->
@@ -330,13 +331,10 @@
 }
 </style>
 <section class="nn-feed" data-component="feed">
-  <h2 class="band-title">From the feed</h2>
-  <div class="reel-grid">
-
-  </div>
+  <h2 class="band-title">From the clinic</h2>
       <figure class="reel-quote">
-        <blockquote><p>A caption worth reading, from the real feed.</p></blockquote>
-        <figcaption>&#9825; 12 &middot; Jul 2026</figcaption>
+        <blockquote><p>Six months in and I stopped thinking about food all day.</p></blockquote>
+        <figcaption>&#9825; 63 &middot; Feb 2026</figcaption>
       </figure>
 </section>
 <!--/nn-section-->
@@ -367,6 +365,7 @@
 @layer nn-contact {
 .nn-contact {
   & .book-form {
+    position: relative;
     display: grid;
     gap: 16px;
     max-width: 520px;
@@ -377,26 +376,112 @@
        per-instance style must never fight another instance's block */
     & .form-field.is-boxed { border: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 6px; padding: 10px 12px; background: color-mix(in srgb, var(--paper, #fff) 60%, transparent); }
     & .form-field.is-underline { border: none; border-bottom: 1px solid var(--line, rgba(0,0,0,.2)); border-radius: 0; padding: 10px 2px; }
+    & .form-field.is-textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
     & .form-field:focus { outline: none; border-color: var(--accent, currentColor); box-shadow: 0 1px 0 var(--accent, currentColor); }
     /* a real :has: the label above the focused field takes the accent */
     & .form-label:has(+ .form-field:focus) { color: var(--accent, currentColor); }
+    /* the honeypot is for bots, not people: out of the flow and out of sight */
+    & .form-trap { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    & .form-status { margin: 0; font-size: .95rem; color: var(--soft, rgba(0,0,0,.6)); }
+    & .form-status.is-error { color: var(--danger, #b3261e); }
+    & .form-status.is-sent { color: var(--accent, currentColor); }
     & .form-submit { justify-self: start; margin-top: 4px; padding: 12px 28px; font: inherit; font-size: 15px; color: var(--paper, #fff); background: var(--accent, #333); border: 1px solid var(--accent, currentColor); border-radius: 100px; cursor: pointer; }
+    & .form-submit:disabled { opacity: .6; cursor: progress; }
   }
   & .book-alt { color: var(--soft, rgba(0,0,0,.55)); font-size: .95rem; }
 }
 }
 </style>
 <section class="nn-contact" data-component="contact">
-  <h2 class="band-title">Say hello</h2>
-    <p>Write two lines — the reply comes the same day.</p>
+  <h2 class="band-title">Book a consultation</h2>
+    <p>Tell me a little about your week — I'll reply in a day.</p>
     <form class="book-form" novalidate>
-      <label class="form-label" for="nn-contact-name">Your name</label>
-      <input class="form-field is-boxed" id="nn-contact-name" name="name" type="text" aria-describedby="nn-contact-error" required>
-      <label class="form-label" for="nn-contact-need">What do you need</label>
-      <input class="form-field is-boxed" id="nn-contact-need" name="need" type="text" aria-describedby="nn-contact-error" required>
-      <output class="form-error" id="nn-contact-error" role="alert"></output>
-      <button class="form-submit" type="submit">Say hello</button>
+      <label class="form-label" for="nn-contact-first">First name</label>
+      <input class="form-field is-boxed" id="nn-contact-first" name="firstName" type="text" autocomplete="given-name" aria-describedby="nn-contact-status" required>
+      <label class="form-label" for="nn-contact-last">Last name</label>
+      <input class="form-field is-boxed" id="nn-contact-last" name="lastName" type="text" autocomplete="family-name" aria-describedby="nn-contact-status">
+      <label class="form-label" for="nn-contact-email">Email</label>
+      <input class="form-field is-boxed" id="nn-contact-email" name="email" type="email" autocomplete="email" aria-describedby="nn-contact-status" required>
+      <label class="form-label" for="nn-contact-message">Message</label>
+      <textarea class="form-field is-textarea is-boxed" id="nn-contact-message" name="message" rows="4" aria-describedby="nn-contact-status" required></textarea>
+      <span class="form-trap" aria-hidden="true"><label for="nn-contact-website">Website</label><input id="nn-contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></span>
+      <output class="form-status" id="nn-contact-status" role="status" aria-live="polite" hidden></output>
+      <button class="form-submit" type="submit">Book a session</button>
     </form>
+<script data-nn-contact>(function(){
+  function trim(v){ return String(v == null ? "" : v).replace(/^\s+|\s+$/g, ""); }
+  function siteKey(){
+    var m = location.pathname.match(/^\/site\/([a-z0-9~-]+)/i);
+    if (m) return m[1].toLowerCase();
+    var host = location.hostname.toLowerCase(), suffix = ".nanonetes.com";
+    if (host.length > suffix.length && host.slice(-suffix.length) === suffix) return host.slice(0, -suffix.length);
+    return "nanonetes";
+  }
+  var forms = document.querySelectorAll("form.book-form");
+  for (var i = 0; i < forms.length; i++) (function(form){
+    var openedAt = Date.now();
+    var status = form.querySelector(".form-status");
+    var button = form.querySelector(".form-submit");
+    var trap = form.querySelector(".form-trap");
+    function show(message, isError){
+      if (!status) return;
+      status.hidden = false;
+      status.textContent = message;
+      status.className = "form-status " + (isError ? "is-error" : "is-sent");
+    }
+    function fail(message){
+      if (button) button.disabled = false;
+      show(message, true);
+    }
+    function field(name){
+      var el = form.querySelector("[name=" + name + "]");
+      return el ? trim(el.value) : "";
+    }
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var firstName = field("firstName");
+      var lastName = field("lastName");
+      var email = field("email");
+      var message = field("message");
+      var honey = trap ? trim(trap.value) : "";
+      if (honey) {
+        form.reset();
+        show("Thank you — your message is received.", false);
+        return;
+      }
+      if (!firstName) return fail("Please add your first name.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please add an email address we can reply to.");
+      if (message.length < 2) return fail("Please write a message.");
+      if (button) button.disabled = true;
+      show("Sending…", false);
+      fetch("/api/forms/contact/submissions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          firstName: firstName,
+          lastName: lastName,
+          email: email,
+          message: message,
+          website: honey,
+          elapsedMs: Date.now() - openedAt,
+          site: siteKey()
+        })
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(body){ return { ok: res.ok, body: body || {} }; });
+      }).then(function(result){
+        if (result.ok && result.body.ok) {
+          form.reset();
+          if (button) button.disabled = false;
+          show("Thank you — your message is received. We reply the same day.", false);
+        } else {
+          fail(result.body.error || "Something went wrong — please try again, or write to us on WhatsApp.");
+        }
+      }).catch(function(){
+        fail("The message could not reach us — please try again, or write to us on WhatsApp.");
+      });
+    });
+  })(forms[i]);
+})();</script>
     <p class="book-alt">Prefer to write directly? <a href="https://wa.me/919876543210">WhatsApp us</a>.</p>
 </section>
 <!--/nn-section-->
@@ -458,12 +543,13 @@
   }
 }
 @layer nn-button {
-& .btn { display: inline-block; margin: 0; }
+& .btn { display: inline-block; margin: 0; text-decoration: none; }
+  & .btn { display: inline-block; margin: 0; }
 
 }
 </style>
 <section class="nn-button" data-component="button">
-  <div class="nn-button"><a class="btn" href="#contact">Book now</a></div>
+  <div class="nn-button nn-btn-cta"><a class="btn" href="#contact">Book now</a></div>
 </section>
 <!--/nn-section-->
 <!--nn-section:box:area:id="box-1"-->
