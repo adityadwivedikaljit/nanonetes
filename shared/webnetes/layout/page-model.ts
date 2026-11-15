@@ -44,6 +44,30 @@ export interface BpOverride {
   shadow?: { x?: number; y?: number; blur?: number; spread?: number; color?: string };
   marginSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
   padSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
+  // ---- Wix Studio Layout & Sizing Parity (Findings #4-#16) ----
+  /** CSS sizing with any unit (px, %, vw, vh, auto, max-content, calc(...)) */
+  cssW?: number | string;
+  cssH?: number | string;
+  minW?: number | string;
+  maxW?: number | string;
+  minH?: number | string;
+  maxH?: number | string;
+  /** Section height behavior: fixed | fit-screen (100vh) | auto */
+  heightMode?: "fixed" | "fit-screen" | "auto";
+  /** Element responsive behavior: scale | relative | fixed | stretch | hug */
+  responsive?: "scale" | "relative" | "fixed" | "stretch" | "hug";
+  /** Aspect-ratio lock (e.g. "16/9", "1/1", "4/3", "auto") */
+  aspectRatio?: string;
+  /** Position type: default | sticky | pinned */
+  posType?: "default" | "sticky" | "pinned";
+  /** Sticky / Pinned edge & offset */
+  pinEdge?: "top" | "bottom" | "both";
+  pinOffset?: number;
+  /** Overflow content: visible (Show) | hidden (Hide) | scroll (Scroll) | auto */
+  overflow?: "visible" | "hidden" | "scroll" | "auto";
+  /** Fluid text scaling bounds (min/max px for clamp(min, vw, max)) */
+  fontMin?: number;
+  fontMax?: number;
   /** Wix per-breakpoint LAYOUT: hide this section at this breakpoint.
    *  The emitted query is max-width, so the Wix cascade holds by construction:
    *  a hide set on tablet also applies at mobile (larger → smaller), while a
@@ -236,6 +260,30 @@ export interface SectionInstance {
     shadow?: { x?: number; y?: number; blur?: number; spread?: number; color?: string };
     /** per-side margin (px) — supersedes the single bottom `margin` */
     marginSides?: { t?: number | string; r?: number | string; b?: number | string; l?: number | string };
+    // ---- Wix Studio Layout & Sizing Parity (Findings #4-#16) ----
+    /** CSS sizing in px, %, vw, vh, auto, max-content, or calc(...) */
+    cssW?: number | string;
+    cssH?: number | string;
+    minW?: number | string;
+    maxW?: number | string;
+    minH?: number | string;
+    maxH?: number | string;
+    /** Section height behavior: fixed | fit-screen (min-height:100vh) | auto */
+    heightMode?: "fixed" | "fit-screen" | "auto";
+    /** Responsive behavior: scale | relative | fixed | stretch | hug */
+    responsive?: "scale" | "relative" | "fixed" | "stretch" | "hug";
+    /** Aspect-ratio lock ("16/9", "4/3", "1/1", "auto") */
+    aspectRatio?: string;
+    /** Position type: default | sticky | pinned */
+    posType?: "default" | "sticky" | "pinned";
+    /** Sticky / Pinned edge & offset (px) */
+    pinEdge?: "top" | "bottom" | "both";
+    pinOffset?: number;
+    /** Overflow content: visible | hidden | scroll | auto */
+    overflow?: "visible" | "hidden" | "scroll" | "auto";
+    /** Fluid text scaling bounds (min/max px) */
+    fontMin?: number;
+    fontMax?: number;
   };
   /** ISSUE-38: the freeform size — px; carried in the marker (v3) so the
    * byte law survives the round trip: extract reads it back into the model. */
@@ -679,6 +727,35 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
         const m = s.style.marginSides;
         stl.push(`margin:${cssLen(m.t)} ${cssLen(m.r)} ${cssLen(m.b)} ${cssLen(m.l)}`);
       } else if (s.style?.margin !== undefined) stl.push(`margin-bottom:${cssLen(s.style.margin)}`);
+      // ---- Wix Studio Layout & Sizing Parity emission ----
+      if (s.style?.cssW !== undefined) stl.push(`width:${cssLen(s.style.cssW)}`);
+      if (s.style?.cssH !== undefined) stl.push(`height:${cssLen(s.style.cssH)}`);
+      if (s.style?.minW !== undefined) stl.push(`min-width:${cssLen(s.style.minW)}`);
+      if (s.style?.maxW !== undefined) stl.push(`max-width:${cssLen(s.style.maxW)}`);
+      if (s.style?.minH !== undefined) stl.push(`min-height:${cssLen(s.style.minH)}`);
+      if (s.style?.maxH !== undefined) stl.push(`max-height:${cssLen(s.style.maxH)}`);
+      if (s.style?.heightMode === "fit-screen") stl.push("min-height:100vh");
+      else if (s.style?.heightMode === "auto") stl.push("height:auto");
+      if (s.style?.responsive === "hug") stl.push("width:fit-content", "height:fit-content");
+      else if (s.style?.responsive === "stretch") stl.push("width:100%");
+      else if (s.style?.responsive === "scale") stl.push("aspect-ratio:auto");
+      if (s.style?.aspectRatio) stl.push(`aspect-ratio:${s.style.aspectRatio}`);
+      if (s.style?.posType === "sticky") {
+        const off = s.style.pinOffset ?? 0;
+        stl.push("position:sticky");
+        if (s.style.pinEdge === "bottom") stl.push(`bottom:${off}px`);
+        else if (s.style.pinEdge === "both") stl.push(`top:${off}px`, `bottom:${off}px`);
+        else stl.push(`top:${off}px`);
+      } else if (s.style?.posType === "pinned") {
+        const off = s.style.pinOffset ?? 0;
+        stl.push("position:fixed");
+        if (s.style.pinEdge === "bottom") stl.push(`bottom:${off}px`);
+        else stl.push(`top:${off}px`);
+      }
+      if (s.style?.overflow) stl.push(`overflow:${s.style.overflow}`);
+      if (s.style?.fontMin !== undefined && s.style?.fontMax !== undefined) {
+        stl.push(`font-size:clamp(${s.style.fontMin}px,2.5vw,${s.style.fontMax}px)`);
+      }
       // ---- ISSUE-44 (Wix "Animations and Effects"): real CSS/DOM emission ----
       // The section root carries a deterministic scope, the inline knobs, and
       // the interaction attributes; the <style data-nn-fx> block below carries
@@ -903,6 +980,33 @@ function renderSections(sections: SectionInstance[] | undefined, lookup: Citizen
           const m = o.marginSides;
           t.push(`margin:${cssLen(m.t)} ${cssLen(m.r)} ${cssLen(m.b)} ${cssLen(m.l)}`);
         } else if (o.margin !== undefined) t.push(`margin-bottom:${cssLen(o.margin)}`);
+        if (o.cssW !== undefined) t.push(`width:${cssLen(o.cssW)}`);
+        if (o.cssH !== undefined) t.push(`height:${cssLen(o.cssH)}`);
+        if (o.minW !== undefined) t.push(`min-width:${cssLen(o.minW)}`);
+        if (o.maxW !== undefined) t.push(`max-width:${cssLen(o.maxW)}`);
+        if (o.minH !== undefined) t.push(`min-height:${cssLen(o.minH)}`);
+        if (o.maxH !== undefined) t.push(`max-height:${cssLen(o.maxH)}`);
+        if (o.heightMode === "fit-screen") t.push("min-height:100vh");
+        else if (o.heightMode === "auto") t.push("height:auto");
+        if (o.responsive === "hug") t.push("width:fit-content", "height:fit-content");
+        else if (o.responsive === "stretch") t.push("width:100%");
+        if (o.aspectRatio) t.push(`aspect-ratio:${o.aspectRatio}`);
+        if (o.posType === "sticky") {
+          const off = o.pinOffset ?? 0;
+          t.push("position:sticky");
+          if (o.pinEdge === "bottom") t.push(`bottom:${off}px`);
+          else if (o.pinEdge === "both") t.push(`top:${off}px`, `bottom:${off}px`);
+          else t.push(`top:${off}px`);
+        } else if (o.posType === "pinned") {
+          const off = o.pinOffset ?? 0;
+          t.push("position:fixed");
+          if (o.pinEdge === "bottom") t.push(`bottom:${off}px`);
+          else t.push(`top:${off}px`);
+        }
+        if (o.overflow) t.push(`overflow:${o.overflow}`);
+        if (o.fontMin !== undefined && o.fontMax !== undefined) {
+          t.push(`font-size:clamp(${o.fontMin}px,2.5vw,${o.fontMax}px)`);
+        }
         if (o.size?.w !== undefined) t.push(`width:${o.size.w}px`, "margin-inline:auto");
         if (o.size?.h !== undefined) t.push(`height:${o.size.h}px`);
         if (o.pos) t.push("position:relative", `left:${o.pos.x ?? 0}px`, `top:${o.pos.y ?? 0}px`);

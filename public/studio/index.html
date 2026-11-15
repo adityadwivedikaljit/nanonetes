@@ -148,9 +148,22 @@
   </nav>
   <section class="panel" id="left">
     <div class="tab-body" id="tab-add">
-      <input id="lib-search" placeholder="Search elements…">
-      <div class="cat-tabs" id="cat-tabs"></div>
-      <div id="lib-host"></div>
+      <div class="wx-add-header">
+        <span class="wx-add-title">Add Elements</span>
+        <div class="wx-add-actions">
+          <label class="wx-search-wrap" aria-label="Search elements">
+            <svg class="wx-search-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.6 10.6 3.4 3.4"/></svg>
+            <input id="lib-search" placeholder="Search...">
+          </label>
+          <button type="button" class="wx-head-btn" id="wx-add-help" title="Help — Wix Studio Add Elements reference" aria-label="Help">?</button>
+          <button type="button" class="wx-head-btn" id="wx-add-close" title="Collapse Add Elements drawer" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="wx-add-columns">
+        <div class="cat-tabs wx-col-cats" id="cat-tabs" role="tablist" aria-label="Element categories"></div>
+        <div class="wx-col-subcats" id="subcat-tabs" role="tablist" aria-label="Element subcategories"></div>
+        <div class="wx-col-content" id="lib-host"></div>
+      </div>
     </div>
     <div class="tab-body hidden" id="tab-layers">
       <div id="layers-host"></div>

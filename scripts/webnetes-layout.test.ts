@@ -1105,6 +1105,63 @@ Deno.test("site custom: All pages reaches every page (future ones too); specific
   assertEquals(composePage(page, L, { pageName: "home", custom: [] }), plain);
 });
 
+Deno.test("wix layout parity: CSS unit sizing, 100vh Fit-to-screen, Hug/Stretch, aspect-ratio, Sticky/Pinned, Overflow, and Fluid text round-trip byte-exact", () => {
+  const raw = {
+    title: "Wix Layout Parity",
+    theme: "beauty",
+    layout: "single",
+    slots: {
+      main: [
+        {
+          kind: "flexbox",
+          variant: "mosaic",
+          props: {},
+          style: {
+            cssW: "92%",
+            cssH: "calc(100vh - 64px)",
+            minW: 280,
+            maxW: "1200px",
+            heightMode: "fit-screen",
+            responsive: "hug",
+            aspectRatio: "16/9",
+            posType: "sticky",
+            pinEdge: "top",
+            pinOffset: 16,
+            overflow: "scroll",
+            fontMin: 16,
+            fontMax: 32,
+          },
+          bp: {
+            tablet: {
+              cssW: "100%",
+              heightMode: "auto",
+              posType: "default",
+              overflow: "hidden",
+              fontMin: 14,
+              fontMax: 24,
+            },
+          },
+        },
+      ],
+    },
+  };
+  const page = pageModelFromRaw(raw);
+  const html = composePage(page, L);
+  assertMatch(html, /width:92%/);
+  assertMatch(html, /height:calc\(100vh - 64px\)/);
+  assertMatch(html, /min-width:280px/);
+  assertMatch(html, /max-width:1200px/);
+  assertMatch(html, /min-height:100vh/);
+  assertMatch(html, /width:fit-content;height:fit-content/);
+  assertMatch(html, /aspect-ratio:16\/9/);
+  assertMatch(html, /position:sticky;top:16px/);
+  assertMatch(html, /overflow:scroll/);
+  assertMatch(html, /font-size:clamp\(16px,2\.5vw,32px\)/);
+  assertMatch(html, /@media \(max-width:1000px\)\{#main-flexbox-1\{[^}]*width:100%[^}]*overflow:hidden/);
+  const back = extractPage(html, L);
+  assertEquals(composePage(back, L), html, "byte-exact round trip for all new Wix layout fields");
+});
+
 Deno.test("site custom: a page model never absorbs site code — extract strips it, compose re-adds it", () => {
   const page = pageModelFromRaw(JSON.parse(JSON.stringify(CUSTOM_PAGE)));
   const html = composePage(page, L, { pageName: "about", custom: SITE_CUSTOM });

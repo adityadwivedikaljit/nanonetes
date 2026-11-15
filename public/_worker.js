@@ -249,6 +249,34 @@ function renderSections(sections, lookup, collections, slotId, overrideBps) {
       const m = s.style.marginSides;
       stl.push(`margin:${cssLen(m.t)} ${cssLen(m.r)} ${cssLen(m.b)} ${cssLen(m.l)}`);
     } else if (s.style?.margin !== void 0) stl.push(`margin-bottom:${cssLen(s.style.margin)}`);
+    if (s.style?.cssW !== void 0) stl.push(`width:${cssLen(s.style.cssW)}`);
+    if (s.style?.cssH !== void 0) stl.push(`height:${cssLen(s.style.cssH)}`);
+    if (s.style?.minW !== void 0) stl.push(`min-width:${cssLen(s.style.minW)}`);
+    if (s.style?.maxW !== void 0) stl.push(`max-width:${cssLen(s.style.maxW)}`);
+    if (s.style?.minH !== void 0) stl.push(`min-height:${cssLen(s.style.minH)}`);
+    if (s.style?.maxH !== void 0) stl.push(`max-height:${cssLen(s.style.maxH)}`);
+    if (s.style?.heightMode === "fit-screen") stl.push("min-height:100vh");
+    else if (s.style?.heightMode === "auto") stl.push("height:auto");
+    if (s.style?.responsive === "hug") stl.push("width:fit-content", "height:fit-content");
+    else if (s.style?.responsive === "stretch") stl.push("width:100%");
+    else if (s.style?.responsive === "scale") stl.push("aspect-ratio:auto");
+    if (s.style?.aspectRatio) stl.push(`aspect-ratio:${s.style.aspectRatio}`);
+    if (s.style?.posType === "sticky") {
+      const off = s.style.pinOffset ?? 0;
+      stl.push("position:sticky");
+      if (s.style.pinEdge === "bottom") stl.push(`bottom:${off}px`);
+      else if (s.style.pinEdge === "both") stl.push(`top:${off}px`, `bottom:${off}px`);
+      else stl.push(`top:${off}px`);
+    } else if (s.style?.posType === "pinned") {
+      const off = s.style.pinOffset ?? 0;
+      stl.push("position:fixed");
+      if (s.style.pinEdge === "bottom") stl.push(`bottom:${off}px`);
+      else stl.push(`top:${off}px`);
+    }
+    if (s.style?.overflow) stl.push(`overflow:${s.style.overflow}`);
+    if (s.style?.fontMin !== void 0 && s.style?.fontMax !== void 0) {
+      stl.push(`font-size:clamp(${s.style.fontMin}px,2.5vw,${s.style.fontMax}px)`);
+    }
     const fx = s.style?.fx;
     const fxScope = `${slotId}-${s.kind}-${n}`;
     const fxVars = [];
@@ -420,6 +448,33 @@ function renderSections(sections, lookup, collections, slotId, overrideBps) {
         const m = o.marginSides;
         t.push(`margin:${cssLen(m.t)} ${cssLen(m.r)} ${cssLen(m.b)} ${cssLen(m.l)}`);
       } else if (o.margin !== void 0) t.push(`margin-bottom:${cssLen(o.margin)}`);
+      if (o.cssW !== void 0) t.push(`width:${cssLen(o.cssW)}`);
+      if (o.cssH !== void 0) t.push(`height:${cssLen(o.cssH)}`);
+      if (o.minW !== void 0) t.push(`min-width:${cssLen(o.minW)}`);
+      if (o.maxW !== void 0) t.push(`max-width:${cssLen(o.maxW)}`);
+      if (o.minH !== void 0) t.push(`min-height:${cssLen(o.minH)}`);
+      if (o.maxH !== void 0) t.push(`max-height:${cssLen(o.maxH)}`);
+      if (o.heightMode === "fit-screen") t.push("min-height:100vh");
+      else if (o.heightMode === "auto") t.push("height:auto");
+      if (o.responsive === "hug") t.push("width:fit-content", "height:fit-content");
+      else if (o.responsive === "stretch") t.push("width:100%");
+      if (o.aspectRatio) t.push(`aspect-ratio:${o.aspectRatio}`);
+      if (o.posType === "sticky") {
+        const off = o.pinOffset ?? 0;
+        t.push("position:sticky");
+        if (o.pinEdge === "bottom") t.push(`bottom:${off}px`);
+        else if (o.pinEdge === "both") t.push(`top:${off}px`, `bottom:${off}px`);
+        else t.push(`top:${off}px`);
+      } else if (o.posType === "pinned") {
+        const off = o.pinOffset ?? 0;
+        t.push("position:fixed");
+        if (o.pinEdge === "bottom") t.push(`bottom:${off}px`);
+        else t.push(`top:${off}px`);
+      }
+      if (o.overflow) t.push(`overflow:${o.overflow}`);
+      if (o.fontMin !== void 0 && o.fontMax !== void 0) {
+        t.push(`font-size:clamp(${o.fontMin}px,2.5vw,${o.fontMax}px)`);
+      }
       if (o.size?.w !== void 0) t.push(`width:${o.size.w}px`, "margin-inline:auto");
       if (o.size?.h !== void 0) t.push(`height:${o.size.h}px`);
       if (o.pos) t.push("position:relative", `left:${o.pos.x ?? 0}px`, `top:${o.pos.y ?? 0}px`);
@@ -449,18 +504,18 @@ function seoHead(model) {
   const lines2 = [];
   if (seo?.index === false) lines2.push('<meta name="robots" content="noindex">');
   if (seo?.canonical) lines2.push(`<link rel="canonical" href="${esc(seo.canonical)}">`);
-  const social = seo?.social;
-  const ogTitle = social?.title ?? model.title;
-  const ogDescription = social?.description ?? model.description;
-  const ogImage = social?.image;
-  const ogUrl = social?.url ?? seo?.canonical;
+  const social2 = seo?.social;
+  const ogTitle = social2?.title ?? model.title;
+  const ogDescription = social2?.description ?? model.description;
+  const ogImage = social2?.image;
+  const ogUrl = social2?.url ?? seo?.canonical;
   if (ogTitle) lines2.push(`<meta property="og:title" content="${esc(ogTitle)}">`);
   lines2.push('<meta property="og:type" content="Website">');
   if (ogUrl) lines2.push(`<meta property="og:url" content="${esc(ogUrl)}">`);
   if (ogDescription) lines2.push(`<meta property="og:description" content="${esc(ogDescription)}">`);
   if (ogImage) lines2.push(`<meta property="og:image" content="${esc(ogImage)}">`);
-  if (social?.siteName) lines2.push(`<meta property="og:site_name" content="${esc(social.siteName)}">`);
-  const x = social?.x;
+  if (social2?.siteName) lines2.push(`<meta property="og:site_name" content="${esc(social2.siteName)}">`);
+  const x = social2?.x;
   if (x) {
     if (x.card) lines2.push(`<meta name="x:card" content="${esc(x.card)}">`);
     const xTitle = x.title ?? ogTitle;
@@ -1979,8 +2034,8 @@ var image = {
       throw new WebnetesError(`citizen "image": unknown variant "${v}" (known: "frame")`);
     }
     const d = p;
-    const shape = SHAPES.includes(d.shape) ? d.shape : void 0;
-    if (!shape) {
+    const shape2 = SHAPES.includes(d.shape) ? d.shape : void 0;
+    if (!shape2) {
       throw new WebnetesError(
         `citizen "image": unknown shape "${String(d.shape)}" (known: ${SHAPES.join(", ")})`
       );
@@ -1988,7 +2043,7 @@ var image = {
     const alt = String(d.alt ?? "");
     const focal = String(d.focal ?? "").trim();
     const focalStyle = focal ? ` style="object-position: ${esc2(focal)}"` : "";
-    const figure = String(d.src ?? "").trim() === "" ? `  <figure class="pic shape-${shape} pic-empty" role="img" aria-label="${esc2(alt)}"></figure>` : `  <figure class="pic shape-${shape}">
+    const figure = String(d.src ?? "").trim() === "" ? `  <figure class="pic shape-${shape2} pic-empty" role="img" aria-label="${esc2(alt)}"></figure>` : `  <figure class="pic shape-${shape2}">
     <img src="${esc2(d.src)}" alt="${esc2(alt)}" loading="lazy"${focalStyle}>
   </figure>`;
     return spine("image", `.nn-image {
@@ -2012,8 +2067,8 @@ ${foot("image")}`;
         `citizen "image" extract [${ctx}]: the data-component="image" anchor is missing \u2014 this markup is not this citizen's render`
       );
     }
-    const shape = html.match(/<figure[^>]*class="pic shape-(free|arch|circle)/)?.[1];
-    if (!shape) {
+    const shape2 = html.match(/<figure[^>]*class="pic shape-(free|arch|circle)/)?.[1];
+    if (!shape2) {
       throw new WebnetesError(
         `citizen "image" extract [${ctx}]: no shape class found \u2014 this markup is not this citizen's render`
       );
@@ -2023,15 +2078,15 @@ ${foot("image")}`;
     const alt = attr(imgTag, "alt") ?? html.match(/aria-label="([^"]*)"/)?.[1] ?? "";
     const src = attr(imgTag, "src") ?? "";
     const focal = (html.match(/object-position:\s*([^"]+)/)?.[1] ?? "").trim();
-    return { src: unesc2(src), alt: unesc2(alt), shape, focal: unesc2(focal) };
+    return { src: unesc2(src), alt: unesc2(alt), shape: shape2, focal: unesc2(focal) };
   }
 };
 
 // shared/webnetes/catalog/citizens/basics.ts
-var TAGS = ["p", "h2", "h3", "h4"];
+var TAGS = ["p", "h1", "h2", "h3", "h4", "h5", "h6"];
 var textSpecs = [
-  { name: "text", tier: "recommended", type: "longtext", label: "Text", description: "The paragraph itself \u2014 [label](https://url) makes a link, the DESIGN group sets its type." },
-  { name: "tag", tier: "advanced", type: "enum", label: "Tag", options: [...TAGS], description: "Which element carries it \u2014 p for prose, h2/h3/h4 for a heading (the page's one h1 stays the hero's)." }
+  { name: "text", tier: "recommended", type: "longtext", label: "Text", description: "The text itself \u2014 [label](https://url) makes a link, the DESIGN group sets its type." },
+  { name: "tag", tier: "recommended", type: "enum", label: "Tag", options: [...TAGS], description: "Which HTML element carries it \u2014 H1\u2013H6 headings or p paragraph." }
 ];
 var text = {
   kind: "text",
@@ -2050,11 +2105,12 @@ var text = {
 ${foot("text")}`;
   },
   extract: (html) => {
-    const m = html.match(/<div[^>]*class="[^"]*nn-text[^"]*"[^>]*><(p|h2|h3|h4)[^>]*>([\s\S]*?)<\/\1><\/div>/);
+    const m = html.match(/<div[^>]*class="[^"]*nn-text[^"]*"[^>]*><(p|h[1-6])[^>]*>([\s\S]*?)<\/\1><\/div>/);
     if (!m) throw new WebnetesError(`citizen "text" extract: the class="nn-text" anchor is missing \u2014 this markup is not this citizen's render`);
     return { text: unesc2(unmdLinks(m[2] ?? "")), tag: TAGS.includes(m[1] ?? "") ? m[1] : "p" };
   }
 };
+var BUTTON_VARIANTS = ["cta", "ghost", "outline", "pill-arrow", "soft", "framed"];
 var buttonSpecs = [
   { name: "label", tier: "recommended", type: "text", label: "Label", description: "The words on the button." },
   { name: "href", tier: "recommended", type: "text", label: "Points to", description: "Where it opens \u2014 an anchor (#section) or a path (/page)." }
@@ -2063,15 +2119,20 @@ var button = {
   kind: "button",
   name: "Button",
   category: "Basics",
-  variants: ["cta"],
+  variants: [...BUTTON_VARIANTS],
   propSpecs: buttonSpecs,
   defaults: () => ({ label: "Say hello", href: "#contact" }),
   render: (p, v) => {
-    if (v !== void 0 && v !== "cta") throw new WebnetesError(`citizen "button": unknown variant "${v}" (known: "cta")`);
+    const variant = v ?? "cta";
+    if (!BUTTON_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "button": unknown variant "${v}" (known: ${BUTTON_VARIANTS.join(", ")})`);
+    }
     const d = p;
-    return spine("button", `& .btn { display: inline-block; margin: 0; }
+    const vCss = variant === "ghost" ? `& .btn { background: transparent; color: inherit; border: 0; padding: 6px 2px; border-bottom: 1.5px solid currentColor; border-radius: 0; }` : variant === "outline" ? `& .btn { background: transparent; color: var(--accent, #116dff); border: 2px solid var(--accent, #116dff); border-radius: 0; padding: 10px 24px; font-weight: 600; }` : variant === "pill-arrow" ? `& .btn { background: #3b6e52; color: #fff; border-radius: 999px; padding: 10px 24px; letter-spacing: .12em; text-transform: uppercase; } & .btn::after { content: " \u2192"; }` : variant === "soft" ? `& .btn { background: rgba(17,109,255,.12); color: var(--accent, #116dff); border-radius: 999px; padding: 10px 26px; border: 0; }` : variant === "framed" ? `& .btn { background: #14345c; color: #fff; border: 1px solid #14345c; outline: 1px solid rgba(255,255,255,.65); outline-offset: -4px; padding: 10px 26px; letter-spacing: .14em; text-transform: uppercase; }` : `& .btn { display: inline-block; margin: 0; }`;
+    return spine("button", `& .btn { display: inline-block; margin: 0; text-decoration: none; }
+  ${vCss}
 `) + `
-  <div class="nn-button"><a class="btn" href="${esc2(d.href)}">${esc2(d.label)}</a></div>
+  <div class="nn-button nn-btn-${variant}"><a class="btn" href="${esc2(d.href)}">${esc2(d.label)}</a></div>
 ${foot("button")}`;
   },
   extract: (html) => {
@@ -2231,25 +2292,31 @@ ${foot("ui-slider")}`;
     return { label: uiLabel(block), min: num2("min"), max: num2("max"), value: num2("value"), help: uiHelp(block) };
   }
 };
+var TOGGLE_VARIANTS = ["switch", "line-knob", "outline-purple", "square-check", "dark-pill", "coral-pill", "square-mono", "line-ring"];
 var toggleSpecs = [
   { name: "label", tier: "recommended", type: "text", label: "Label", description: "The toggle's label, beside the switch." },
   { name: "on", tier: "recommended", type: "enum", label: "Starts", options: ["off", "on"], description: "Whether the switch starts on." }
 ];
 var toggle = {
   kind: "ui-toggle",
-  name: "Toggle",
+  name: "Switch",
   category: "UI Components",
-  variants: ["switch"],
+  variants: [...TOGGLE_VARIANTS],
   propSpecs: toggleSpecs,
   defaults: () => ({ label: "Email me updates", on: "off" }),
   render: (p, v) => {
-    if (v !== void 0 && v !== "switch") throw new WebnetesError(`citizen "ui-toggle": unknown variant "${v}" (known: "switch")`);
+    const variant = v ?? "switch";
+    if (!TOGGLE_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "ui-toggle": unknown variant "${v}" (known: ${TOGGLE_VARIANTS.join(", ")})`);
+    }
     const d = p;
     const on = d.on === "on";
+    const vCss = variant === "line-knob" ? `& .ui-switch { height: 4px; background: #111; border-radius: 2px; margin: 10px 0; } & .ui-switch::after { top: -8px; left: 0; width: 20px; height: 20px; background: #111; } & .ui-switch:checked::after { left: 24px; }` : variant === "outline-purple" ? `& .ui-switch { background: transparent; border: 2px solid #8c7ae6; } & .ui-switch::after { top: 2px; left: 2px; width: 16px; height: 16px; background: #8c7ae6; } & .ui-switch:checked { background: rgba(140,122,230,.12); } & .ui-switch:checked::after { left: 22px; }` : variant === "square-check" ? `& .ui-switch { border-radius: 4px; border: 1.5px solid #2ecc71; background: #fff; } & .ui-switch:checked { background: #2ecc71; } & .ui-switch::after { border-radius: 2px; background: #2ecc71; } & .ui-switch:checked::after { background: #fff; }` : variant === "dark-pill" ? `& .ui-switch { background: #484b52; } & .ui-switch:checked { background: #232529; }` : variant === "coral-pill" ? `& .ui-switch { background: #fab1a0; } & .ui-switch:checked { background: #e17055; }` : variant === "square-mono" ? `& .ui-switch { border-radius: 4px; background: #f1f2f6; border: 1px solid #dfe4ea; } & .ui-switch::after { border-radius: 3px; background: #111; } & .ui-switch:checked { background: #dfe4ea; }` : variant === "line-ring" ? `& .ui-switch { height: 3px; background: #38ada9; margin: 10px 0; } & .ui-switch::after { top: -9px; left: 0; width: 20px; height: 20px; border: 2px solid #38ada9; background: #fff; box-sizing: border-box; } & .ui-switch:checked::after { left: 24px; background: #38ada9; }` : "";
     return uiSpine("toggle", css + `& .ui-switch { appearance: none; width: 44px; height: 24px; border-radius: 999px; background: var(--line, rgba(0,0,0,.2)); position: relative; cursor: pointer; transition: background .2s; }
   & .ui-switch:checked { background: var(--accent, currentColor); }
   & .ui-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
   & .ui-switch:checked::after { left: 23px; }
+  ${vCss}
 `) + `
   <div class="nn-ui-toggle">
     <div class="ui-row">
@@ -2759,6 +2826,118 @@ ${foot("ui-complete")}`;
     };
   }
 };
+var SIGNATURE_VARIANTS = ["pad", "teal"];
+var signatureSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The signature field's label above the signing box." },
+  { name: "clearLabel", tier: "advanced", type: "text", label: "Clear text", description: "The Clear link text below the signature box." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "Optional helper note below the signature pad." }
+];
+var signatureInput = {
+  kind: "ui-signature",
+  name: "Signature Input",
+  category: "UI Components",
+  variants: [...SIGNATURE_VARIANTS],
+  propSpecs: signatureSpecs,
+  defaults: () => ({ label: "Your Signature", clearLabel: "Clear", help: "" }),
+  render: (p, v) => {
+    const variant = v ?? "pad";
+    if (!SIGNATURE_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "ui-signature": unknown variant "${v}" (known: ${SIGNATURE_VARIANTS.join(", ")})`);
+    }
+    const d = p;
+    const tealCss = variant === "teal" ? `& .ui-label { font-family: Georgia, serif; font-style: italic; font-weight: 700; color: #38ada9; text-transform: none; letter-spacing: 0; font-size: .92rem; } & .ui-sig-box { border-color: #38ada9; } & .ui-sig-line { background: rgba(56,173,169,.45); }` : "";
+    return uiSpine("signature", css + `& .ui-sig-box { position: relative; border: 1.5px solid var(--line, rgba(0,0,0,.38)); border-radius: 4px; background: color-mix(in srgb, var(--paper, #fff) 85%, transparent); height: 96px; display: flex; align-items: flex-end; padding: 18px 24px; box-sizing: border-box; }
+  & .ui-sig-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+  & .ui-sig-line { width: 100%; height: 1px; background: var(--ink, rgba(0,0,0,.55)); pointer-events: none; }
+  & .ui-sig-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
+  & .ui-sig-clear { border: 0; background: none; color: var(--soft, rgba(0,0,0,.5)); font-family: var(--label, system-ui, sans-serif); font-size: .76rem; cursor: pointer; padding: 2px 0; }
+  ${tealCss}
+`) + `
+  <div class="nn-ui-signature">
+    <label class="ui-label">${esc2(d.label ?? "Your Signature")}</label>
+    <div class="ui-sig-box"><canvas class="ui-sig-canvas" width="400" height="96"></canvas><div class="ui-sig-line"></div></div>
+    <div class="ui-sig-foot"><button type="button" class="ui-sig-clear">${esc2(d.clearLabel ?? "Clear")}</button></div>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-signature")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-signature");
+    if (!block) throw new WebnetesError(`citizen "ui-signature" extract: the class="nn-ui-signature" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      clearLabel: unesc2((block.match(/<button type="button" class="ui-sig-clear">([^<]*)<\/button>/) ?? ["", "Clear"])[1] ?? "Clear"),
+      help: uiHelp(block)
+    };
+  }
+};
+var addressSpecs = [
+  ...labelField("address input")
+];
+var addressInput = {
+  kind: "ui-address",
+  name: "Address Input",
+  category: "UI Components",
+  variants: ["address"],
+  propSpecs: addressSpecs,
+  defaults: () => ({ label: "Street address", placeholder: "Enter a location or street address\u2026", help: "" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "address") throw new WebnetesError(`citizen "ui-address": unknown variant "${v}" (known: "address")`);
+    const d = p;
+    return uiSpine("address", css + `& .ui-addr-wrap { position: relative; } & .ui-addr-pin { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: .5; pointer-events: none; font-style: normal; } & .ui-addr-wrap .ui-field { padding-left: 32px; }
+`) + `
+  <div class="nn-ui-address">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <div class="ui-addr-wrap"><i class="ui-addr-pin" aria-hidden="true">\u2316</i><input class="ui-field" type="text" autocomplete="street-address" placeholder="${esc2(d.placeholder)}"></div>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-address")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-address");
+    if (!block) throw new WebnetesError(`citizen "ui-address" extract: the class="nn-ui-address" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc2((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block)
+    };
+  }
+};
+var richTextSpecs = [
+  ...labelField("rich text input")
+];
+var richTextInput = {
+  kind: "ui-richtext",
+  name: "Rich Text",
+  category: "UI Components",
+  variants: ["editor"],
+  propSpecs: richTextSpecs,
+  defaults: () => ({ label: "Your story", placeholder: "Write formatted text\u2026", help: "" }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "editor") throw new WebnetesError(`citizen "ui-richtext": unknown variant "${v}" (known: "editor")`);
+    const d = p;
+    return uiSpine("richtext", css + `& .ui-rt-box { border: 1px solid var(--line, rgba(0,0,0,.22)); border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--paper, #fff) 65%, transparent); }
+  & .ui-rt-bar { display: flex; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--line, rgba(0,0,0,.14)); font-family: var(--label, system-ui, sans-serif); font-size: .76rem; color: var(--soft, rgba(0,0,0,.65)); }
+  & .ui-rt-bar span { padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.04); }
+  & .ui-rt-area { border: 0; border-radius: 0; background: transparent; min-height: 92px; }
+`) + `
+  <div class="nn-ui-richtext">
+    <label class="ui-label">${esc2(d.label)}</label>
+    <div class="ui-rt-box"><div class="ui-rt-bar" aria-hidden="true"><span><b>B</b></span><span><i>I</i></span><span><u>U</u></span><span>\u2261</span><span>\u{1F517}</span></div><textarea class="ui-field ui-rt-area" rows="4" placeholder="${esc2(d.placeholder)}"></textarea></div>
+    ${d.help ? `<div class="ui-help">${esc2(d.help)}</div>` : ""}
+  </div>
+${foot("ui-richtext")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-richtext");
+    if (!block) throw new WebnetesError(`citizen "ui-richtext" extract: the class="nn-ui-richtext" anchor is missing \u2014 this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc2((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block)
+    };
+  }
+};
 
 // shared/webnetes/catalog/citizens/repeater.ts
 var repeaterSpecs = [
@@ -3227,7 +3406,7 @@ var video = {
     const autoplayOn = !isBox && s.autoplay === "on";
     const webAddress = variant === "single" ? (s.url ?? "").trim() : "";
     const ref = webAddress ? parseVideoAddress(webAddress) : null;
-    const embed = ref ? videoEmbedUrl(ref, {
+    const embed2 = ref ? videoEmbedUrl(ref, {
       autoplay: autoplayOn,
       muted: autoplayOn,
       loop: s.loop === "on",
@@ -3244,16 +3423,16 @@ var video = {
     const pattern = isBox && s.patternOverlay === "on" ? `
     <span class="vd-pattern" aria-hidden="true"></span>` : "";
     const controls = !isBox && s.controlsShow === "hover";
-    const playBtn = !embed && (controls || isBox && s.start !== "automatic") && src ? `
+    const playBtn = !embed2 && (controls || isBox && s.start !== "automatic") && src ? `
     <button class="vd-play" type="button" aria-label="Play video">Play</button>` : "";
-    const media = embed ? `<iframe class="vd-el vd-embed" src="${esc2(embed)}" title="${esc2(title || "Video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>` : src ? `<video class="vd-el"${poster}${autoAttr}${loopAttr} playsinline preload="metadata" style="width:100%;display:block;${isBox && s.poster ? "object-fit:cover;" : ""}${focal}">
+    const media = embed2 ? `<iframe class="vd-el vd-embed" src="${esc2(embed2)}" title="${esc2(title || "Video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>` : src ? `<video class="vd-el"${poster}${autoAttr}${loopAttr} playsinline preload="metadata" style="width:100%;display:block;${isBox && s.poster ? "object-fit:cover;" : ""}${focal}">
       <source src="${esc2(src)}" type="${typeOf(src)}">
     </video>` : `<div class="vd-empty" role="img" aria-label="${esc2(title || "A video, not yet added")}"><span class="vd-empty-mark" aria-hidden="true">&#9654;</span></div>`;
     const frameClass = `vd-frame vd-frame-${variant}${maskClass}${s.contour === "on" && !masked ? " vd-contour" : ""}${s.shadow === "on" ? " vd-shadow" : ""}`;
     const frameStyle = variant === "transparent" ? "" : isBox ? ` style="border-width:${s.borderWidth ?? 0}px;color:${s.textColor}"` : ` style="background:color-mix(in srgb, ${s.fillColor} ${s.fillOpacity}%, transparent);border-width:${s.borderWidth}px;color:${s.textColor}"`;
     const wrapStyle = isBox ? `color:${s.textColor}` : `--vd-play:${s.playButtonSize}px;color:${s.textColor}`;
     let script = "";
-    if (src && !embed) {
+    if (src && !embed2) {
       const parts = [];
       if (controls || isBox && s.start !== "automatic") {
         parts.push(`if(b)b.addEventListener("click",function(){if(v.paused){v.play().catch(function(){})}else{v.pause()}});function set(){if(b)b.textContent=v.paused?"Play":"Pause"}v.addEventListener("play",set);v.addEventListener("pause",set);`);
@@ -3412,7 +3591,7 @@ var streetViewHref = (address) => {
   const coords = latLng(address);
   return coords ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${coords[0]},${coords[1]}` : `https://www.google.com/maps/search/?api=1&query=${esc2(encodeURIComponent(address.trim()))}`;
 };
-var pin = (shape, colorValue, image2 = "") => image2 ? `<img class="mp-pin-img" src="${esc2(image2)}" alt="" aria-hidden="true">` : `<span class="mp-pin mp-pin-${shape}" style="--mp-pin:${esc2(colorValue)}" aria-hidden="true"></span>`;
+var pin = (shape2, colorValue, image2 = "") => image2 ? `<img class="mp-pin-img" src="${esc2(image2)}" alt="" aria-hidden="true">` : `<span class="mp-pin mp-pin-${shape2}" style="--mp-pin:${esc2(colorValue)}" aria-hidden="true"></span>`;
 var locationBlock = (loc, i, image2 = "") => {
   const dest = linkDest(loc.link);
   const link = dest ? `<a class="mp-link" href="${esc2(dest)}" target="_blank" rel="noopener">${esc2(loc.linkText || loc.title || "Open")}</a>` : "";
@@ -3505,7 +3684,7 @@ var map = {
     const settings = encodeSettings(s);
     const uid = "mp" + hashSeed(settings).toString(36);
     const dest = linkDest(s.link);
-    const embed = parseMapEmbed(s.embed);
+    const embed2 = parseMapEmbed(s.embed);
     const locationLink = dest ? `
     <a class="mp-link" href="${esc2(dest)}" target="_blank" rel="noopener">${esc2(s.linkText)}</a>` : "";
     const directions = s.showDirections === "on" && s.address ? `
@@ -3521,7 +3700,7 @@ ${all.map((loc, i) => locationBlock(loc, i, s.pinImage)).join("\n")}
     const coord = latLng(s.address);
     const lat0 = coord ? coord[0] : NaN;
     const lng0 = coord ? coord[1] : NaN;
-    if (embed) {
+    if (embed2) {
       const mapTitle = `Map of ${s.title || s.address}`;
       return spine("map", `.nn-map {
   & .mp { --mp-ui: #24211c; --mp-ui-bg: rgba(255,255,255,.9); --mp-ui-line: rgba(0,0,0,.18); }
@@ -3549,7 +3728,7 @@ ${all.map((loc, i) => locationBlock(loc, i, s.pinImage)).join("\n")}
       <p class="mp-title">${esc2(s.title)}</p>
       <p class="mp-address">${esc2(s.address)}</p>${locationLink}
     </div>
-    <div class="mp-canvas" role="region" aria-roledescription="map" aria-label="${esc2(mapTitle)}"><iframe class="mp-frame" src="${esc2(embed)}" title="${esc2(mapTitle)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>${directions}<span class="mp-credit">Google Maps</span></div>
+    <div class="mp-canvas" role="region" aria-roledescription="map" aria-label="${esc2(mapTitle)}"><iframe class="mp-frame" src="${esc2(embed2)}" title="${esc2(mapTitle)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>${directions}<span class="mp-credit">Google Maps</span></div>
     ${s.description ? `<p class="mp-desc">${esc2(s.description)}</p>` : ""}${list}
   </div>
 ${foot("map")}`;
@@ -4167,9 +4346,792 @@ ${foot("popup")}`;
   }
 };
 
+// shared/webnetes/catalog/citizens/layout-tools.ts
+var FLEX_VARIANTS = ["columns", "rows", "mosaic", "slider"];
+var flexboxSpecs = [
+  { name: "heading", tier: "recommended", type: "text", label: "Heading", description: "Optional heading above the flexbox container." },
+  { name: "items", tier: "recommended", type: "longtext", label: "Flexbox items", description: "One item per line as Title | Body | Optional CTA label -> #href." },
+  { name: "direction", tier: "recommended", type: "enum", label: "Direction", options: ["row", "column", "row-reverse", "column-reverse"], description: "How items flow inside the flexbox container." },
+  { name: "wrap", tier: "recommended", type: "enum", label: "Wrap items", options: ["wrap", "nowrap"], description: "Whether items wrap onto multiple lines or stay on a single line." },
+  { name: "gap", tier: "recommended", type: "number", label: "Item gap", range: [0, 80], step: 2, unit: "px", description: "The gap between flex items in pixels." },
+  { name: "justify", tier: "advanced", type: "enum", label: "Justify content", options: ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"], description: "How items distribute along the main axis." },
+  { name: "alignItems", tier: "advanced", type: "enum", label: "Align items", options: ["stretch", "flex-start", "center", "flex-end", "baseline"], description: "How items align on the cross axis." },
+  { name: "minItemWidth", tier: "advanced", type: "number", label: "Min item width", range: [120, 600], step: 10, unit: "px", description: "Minimum width before an item wraps onto the next line." },
+  { name: "cardBg", tier: "advanced", type: "color", label: "Item background", description: "Background fill for each flex item container." },
+  { name: "cardRadius", tier: "advanced", type: "number", label: "Item corners", range: [0, 32], step: 2, unit: "px", description: "Corner radius on each flex item." },
+  { name: "cardPad", tier: "advanced", type: "number", label: "Item padding", range: [0, 64], step: 4, unit: "px", description: "Internal padding of each flex item." }
+];
+var flexbox = {
+  kind: "flexbox",
+  name: "Flexbox",
+  category: "Layout Tools",
+  variants: [...FLEX_VARIANTS],
+  propSpecs: flexboxSpecs,
+  defaults: () => ({
+    heading: "Responsive Flexbox",
+    items: "First item | Adapts smoothly across breakpoints with real flex basis and wrapping.\nSecond item | Grows and shrinks proportionally inside the container.\nThird item | Keeps consistent gaps and alignment at every viewport width.",
+    direction: "row",
+    wrap: "wrap",
+    gap: 20,
+    justify: "flex-start",
+    alignItems: "stretch",
+    minItemWidth: 240,
+    cardBg: "rgba(0,0,0,.03)",
+    cardRadius: 10,
+    cardPad: 22
+  }),
+  render: (p, v) => {
+    const variant = v ?? "columns";
+    if (!FLEX_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "flexbox": unknown variant "${v}" (known: ${FLEX_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      heading: str(r["heading"], "Responsive Flexbox"),
+      items: str(r["items"], "First item | Adapts smoothly across breakpoints.\nSecond item | Grows and shrinks proportionally.\nThird item | Keeps consistent gaps."),
+      direction: oneOf(r["direction"], ["row", "column", "row-reverse", "column-reverse"], variant === "rows" ? "column" : "row"),
+      wrap: oneOf(r["wrap"], ["wrap", "nowrap"], variant === "slider" ? "nowrap" : "wrap"),
+      gap: int(r["gap"], 20, 0, 80),
+      justify: oneOf(r["justify"], ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"], "flex-start"),
+      alignItems: oneOf(r["alignItems"], ["stretch", "flex-start", "center", "flex-end", "baseline"], "stretch"),
+      minItemWidth: int(r["minItemWidth"], 240, 120, 600),
+      cardBg: color(r["cardBg"], "rgba(0,0,0,.03)"),
+      cardRadius: int(r["cardRadius"], 10, 0, 32),
+      cardPad: int(r["cardPad"], 22, 0, 64)
+    };
+    const settings = encodeSettings(s);
+    const parsedItems = s.items.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line, idx) => {
+      const parts = line.split("|").map((x) => x.trim());
+      const title = parts[0] ?? `Item ${idx + 1}`;
+      const body = parts[1] ?? "";
+      const ctaRaw = parts[2] ?? "";
+      let ctaHtml = "";
+      if (ctaRaw) {
+        const [label, href] = ctaRaw.split("->").map((x) => x.trim());
+        if (label) ctaHtml = `
+        <a class="flx-cta" href="${esc2(href || "#contact")}">${esc2(label)}</a>`;
+      }
+      const mosaicSpan = variant === "mosaic" && idx === 0 ? ` style="flex: 2 1 ${s.minItemWidth * 1.6}px"` : "";
+      return `      <div class="flx-item"${mosaicSpan}>
+        <h3 class="flx-title">${esc2(title)}</h3>
+        ${body ? `<p class="flx-body">${mdLinks(esc2(body))}</p>` : ""}${ctaHtml}
+      </div>`;
+    }).join("\n");
+    const variantCss = variant === "slider" ? `& .flx-track { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } & .flx-item { flex: 0 0 min(320px, 82cqi); scroll-snap-align: start; }` : variant === "rows" ? `& .flx-track { flex-direction: column; } & .flx-item { flex: 1 1 auto; }` : `& .flx-item { flex: 1 1 ${s.minItemWidth}px; }`;
+    return spine("flexbox", `.nn-flexbox {
+  & .flx-head { margin: 0 0 18px; font-family: var(--display, Georgia, serif); font-weight: 400; font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
+  & .flx-track { display: flex; flex-direction: ${s.direction}; flex-wrap: ${s.wrap}; gap: ${s.gap}px; justify-content: ${s.justify}; align-items: ${s.alignItems}; }
+  & .flx-item { background: ${s.cardBg}; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: ${s.cardRadius}px; padding: ${s.cardPad}px; box-sizing: border-box; }
+  & .flx-title { margin: 0 0 8px; font-family: var(--display, Georgia, serif); font-size: 1.12rem; font-weight: 500; }
+  & .flx-body { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--soft, rgba(0,0,0,.68)); }
+  & .flx-cta { display: inline-block; margin-top: 12px; font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, currentColor); text-decoration: none; }
+  ${variantCss}
+}`) + `
+  <div class="flx flx-${variant}" data-nn-settings="${settings}">
+    ${s.heading ? `<h2 class="flx-head">${esc2(s.heading)}</h2>
+    ` : ""}<div class="flx-track">
+${parsedItems}
+    </div>
+  </div>
+${foot("flexbox")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="flexbox"')) {
+      throw new WebnetesError(`citizen "flexbox" extract: the data-component="flexbox" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "flexbox");
+  }
+};
+var STACK_VARIANTS = ["vertical", "horizontal"];
+var stackSpecs = [
+  { name: "orientation", tier: "recommended", type: "enum", label: "Stack direction", options: ["vertical", "horizontal"], description: "Stack items top-to-bottom (vertical) or side-by-side (horizontal)." },
+  { name: "spacing", tier: "recommended", type: "number", label: "Item spacing", range: [-40, 80], step: 2, unit: "px", description: "Consistent gap between stacked elements; negative values overlap intentionally." },
+  { name: "align", tier: "recommended", type: "enum", label: "Alignment", options: ["left", "center", "right", "justified"], description: "Wix Stack alignment: Left, Center, Right, or Justified." },
+  { name: "items", tier: "recommended", type: "longtext", label: "Stacked elements", description: "One stacked element per line: kicker:Text, heading:Text, text:Prose, or button:Label -> #href." }
+];
+var stack = {
+  kind: "stack",
+  name: "Stack",
+  category: "Layout Tools",
+  variants: [...STACK_VARIANTS],
+  propSpecs: stackSpecs,
+  defaults: () => ({
+    orientation: "vertical",
+    spacing: 14,
+    align: "left",
+    items: "kicker:STACKED GROUP\nheading:Elements that hug and never overlap\ntext:Wix Studio's Stack keeps every child in order with exact item spacing across all screen sizes.\nbutton:Explore Stack -> #contact"
+  }),
+  render: (p, v) => {
+    const variant = v ?? "vertical";
+    if (!STACK_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "stack": unknown variant "${v}" (known: ${STACK_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      orientation: oneOf(r["orientation"], ["vertical", "horizontal"], variant),
+      spacing: int(r["spacing"], 14, -40, 80),
+      align: oneOf(r["align"], ["left", "center", "right", "justified"], "left"),
+      items: str(r["items"], "kicker:STACKED GROUP\nheading:Elements that hug and never overlap\ntext:Wix Studio's Stack keeps every child in order.\nbutton:Explore Stack -> #contact")
+    };
+    const settings = encodeSettings(s);
+    const alignItems = s.align === "center" ? "center" : s.align === "right" ? "flex-end" : s.align === "justified" ? "stretch" : "flex-start";
+    const textAlign = s.align === "center" ? "center" : s.align === "right" ? "right" : "left";
+    const isHoriz = s.orientation === "horizontal";
+    const gapVal = Math.max(0, s.spacing);
+    const negMargin = s.spacing < 0 ? isHoriz ? `margin-left: ${s.spacing}px;` : `margin-top: ${s.spacing}px;` : "";
+    const children = s.items.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line) => {
+      const colon = line.indexOf(":");
+      const kind = colon > 0 ? line.slice(0, colon).trim().toLowerCase() : "text";
+      const val = colon > 0 ? line.slice(colon + 1).trim() : line;
+      if (kind === "kicker" || kind === "badge") {
+        return `    <span class="stk-kicker">${esc2(val)}</span>`;
+      }
+      if (kind === "heading" || kind === "title") {
+        return `    <h2 class="stk-heading">${esc2(val)}</h2>`;
+      }
+      if (kind === "button" || kind === "cta") {
+        const [label, href] = val.split("->").map((x) => x.trim());
+        return `    <a class="stk-btn" href="${esc2(href || "#contact")}">${esc2(label || "Learn more")}</a>`;
+      }
+      return `    <p class="stk-text">${mdLinks(esc2(val))}</p>`;
+    }).join("\n");
+    return spine("stack", `.nn-stack {
+  & .stk-box { display: inline-flex; flex-direction: ${isHoriz ? "row" : "column"}; flex-wrap: ${isHoriz ? "wrap" : "nowrap"}; gap: ${gapVal}px; align-items: ${alignItems}; text-align: ${textAlign}; width: ${s.align === "justified" ? "100%" : "auto"}; max-width: 100%; }
+  ${negMargin ? `& .stk-box > * + * { ${negMargin} }` : ""}
+  & .stk-kicker { font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent, currentColor); }
+  & .stk-heading { margin: 0; font-family: var(--display, Georgia, serif); font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 400; line-height: 1.2; }
+  & .stk-text { margin: 0; font-size: .98rem; line-height: 1.65; color: var(--soft, rgba(0,0,0,.72)); max-width: 62ch; }
+  & .stk-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 999px; background: var(--accent, #116dff); color: #fff; text-decoration: none; font-family: var(--label, system-ui, sans-serif); font-size: .8rem; letter-spacing: .06em; }
+}`) + `
+  <div class="stk-box" data-nn-settings="${settings}">
+${children}
+  </div>
+${foot("stack")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="stack"')) {
+      throw new WebnetesError(`citizen "stack" extract: the data-component="stack" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "stack");
+  }
+};
+var CONTAINER_VARIANTS = ["card", "strip", "glass", "split"];
+var containerSpecs = [
+  { name: "eyebrow", tier: "recommended", type: "text", label: "Eyebrow", description: "Small uppercase label at the top of the container." },
+  { name: "heading", tier: "recommended", type: "text", label: "Heading", description: "Headline inside the container or strip." },
+  { name: "body", tier: "recommended", type: "longtext", label: "Content", description: "Paragraph content inside the container." },
+  { name: "ctaLabel", tier: "recommended", type: "text", label: "Button label", description: "Optional button text inside the container." },
+  { name: "ctaHref", tier: "recommended", type: "text", label: "Button link", description: "Where the container button points." },
+  { name: "bg", tier: "advanced", type: "color", label: "Container fill", description: "Background color or gradient for the container box." },
+  { name: "radius", tier: "advanced", type: "number", label: "Corner radius", range: [0, 48], step: 2, unit: "px", description: "Corner rounding of the container." },
+  { name: "pad", tier: "advanced", type: "number", label: "Inner padding", range: [12, 96], step: 4, unit: "px", description: "Padding inside the container box." }
+];
+var container = {
+  kind: "container",
+  name: "Container",
+  category: "Containers",
+  variants: [...CONTAINER_VARIANTS],
+  propSpecs: containerSpecs,
+  defaults: () => ({
+    eyebrow: "CONTAINER BOX",
+    heading: "A self-contained layout box",
+    body: "Group headings, prose, and calls to action inside a framed container or full-width strip.",
+    ctaLabel: "Get started",
+    ctaHref: "#contact",
+    bg: "rgba(0,0,0,.04)",
+    radius: 14,
+    pad: 32
+  }),
+  render: (p, v) => {
+    const variant = v ?? "card";
+    if (!CONTAINER_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "container": unknown variant "${v}" (known: ${CONTAINER_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      eyebrow: str(r["eyebrow"], "CONTAINER BOX"),
+      heading: str(r["heading"], "A self-contained layout box"),
+      body: str(r["body"], "Group headings, prose, and calls to action inside a framed container or full-width strip."),
+      ctaLabel: str(r["ctaLabel"], "Get started"),
+      ctaHref: str(r["ctaHref"], "#contact"),
+      bg: color(r["bg"], "rgba(0,0,0,.04)"),
+      radius: int(r["radius"], 14, 0, 48),
+      pad: int(r["pad"], 32, 12, 96)
+    };
+    const settings = encodeSettings(s);
+    const glassCss = variant === "glass" ? "backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0,0,0,.08);" : "";
+    const stripCss = variant === "strip" ? "border-radius: 0; border-inline: 0;" : "";
+    const splitCss = variant === "split" ? "display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;" : "";
+    return spine("container", `.nn-container {
+  & .cnt-box { background: ${s.bg}; border: 1px solid var(--line, rgba(0,0,0,.14)); border-radius: ${s.radius}px; padding: ${s.pad}px; ${glassCss} ${stripCss} ${splitCss} }
+  & .cnt-eyebrow { margin: 0 0 8px; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent, currentColor); }
+  & .cnt-head { margin: 0 0 10px; font-family: var(--display, Georgia, serif); font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 400; }
+  & .cnt-body { margin: 0; font-size: .96rem; line-height: 1.65; color: var(--soft, rgba(0,0,0,.7)); }
+  & .cnt-cta { display: inline-block; margin-top: 16px; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line, rgba(0,0,0,.22)); color: inherit; text-decoration: none; font-family: var(--label, system-ui, sans-serif); font-size: .78rem; letter-spacing: .06em; }
+  @media (max-width: 750px) { & .cnt-box { grid-template-columns: 1fr; } }
+}`) + `
+  <div class="cnt-box cnt-${variant}" data-nn-settings="${settings}">
+    <div class="cnt-main">
+      ${s.eyebrow ? `<p class="cnt-eyebrow">${esc2(s.eyebrow)}</p>
+      ` : ""}<h2 class="cnt-head">${esc2(s.heading)}</h2>
+    </div>
+    <div class="cnt-side">
+      <p class="cnt-body">${mdLinks(esc2(s.body))}</p>${s.ctaLabel ? `
+      <a class="cnt-cta" href="${esc2(s.ctaHref || "#")}">${esc2(s.ctaLabel)}</a>` : ""}
+    </div>
+  </div>
+${foot("container")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="container"')) {
+      throw new WebnetesError(`citizen "container" extract: the data-component="container" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "container");
+  }
+};
+var ACCORDION_VARIANTS = ["clean", "boxed", "plus"];
+var accordionSpecs = [
+  { name: "heading", tier: "recommended", type: "text", label: "Heading", description: "Optional title above the accordion stack." },
+  { name: "items", tier: "recommended", type: "longtext", label: "Accordion items", description: "One item per line as Title | Expandable content." },
+  { name: "mode", tier: "recommended", type: "enum", label: "Expand mode", options: ["single", "multiple"], description: "Single closes other panels when one opens; Multiple allows any number open." },
+  { name: "firstOpen", tier: "recommended", type: "enum", label: "First item open", options: ["on", "off"], description: "Whether the first accordion item starts expanded." },
+  { name: "gap", tier: "advanced", type: "number", label: "Item gap", range: [0, 32], step: 2, unit: "px", description: "Vertical space between accordion panels." }
+];
+var accordion = {
+  kind: "accordion",
+  name: "Accordion",
+  category: "Layout Tools",
+  variants: [...ACCORDION_VARIANTS],
+  propSpecs: accordionSpecs,
+  defaults: () => ({
+    heading: "Details & Specifications",
+    items: "How does the layout adapt? | Every panel expands smoothly without shifting surrounding columns.\nCan visitors open multiple items? | Switch between Single and Multiple expand modes in the Inspector.\nDoes it work without JavaScript? | Yes \u2014 built on native HTML disclosure elements so the document stays king.",
+    mode: "single",
+    firstOpen: "on",
+    gap: 10
+  }),
+  render: (p, v) => {
+    const variant = v ?? "clean";
+    if (!ACCORDION_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "accordion": unknown variant "${v}" (known: ${ACCORDION_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      heading: str(r["heading"], "Details & Specifications"),
+      items: str(r["items"], "How does the layout adapt? | Every panel expands smoothly.\nCan visitors open multiple items? | Switch between Single and Multiple modes."),
+      mode: oneOf(r["mode"], ["single", "multiple"], "single"),
+      firstOpen: oneOf(r["firstOpen"], ["on", "off"], "on"),
+      gap: int(r["gap"], 10, 0, 32)
+    };
+    const settings = encodeSettings(s);
+    const grp2 = "nn-acc-" + token(settings);
+    const rows = s.items.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line, i) => {
+      const [q, a] = line.split("|").map((x) => x.trim());
+      const nameAttr = s.mode === "single" ? ` name="${grp2}"` : "";
+      const openAttr = i === 0 && s.firstOpen === "on" ? " open" : "";
+      return `    <details class="acc-item"${nameAttr}${openAttr}>
+      <summary class="acc-sum"><span>${esc2(q || `Section ${i + 1}`)}</span><i class="acc-icon" aria-hidden="true"></i></summary>
+      <div class="acc-body"><p>${mdLinks(esc2(a || ""))}</p></div>
+    </details>`;
+    }).join("\n");
+    const boxedCss = variant === "boxed" ? `& .acc-item { border: 1px solid var(--line, rgba(0,0,0,.15)); border-radius: 10px; padding: 0 18px; background: color-mix(in srgb, var(--paper, #fff) 65%, transparent); }` : `& .acc-item { border-bottom: 1px solid var(--line, rgba(0,0,0,.15)); }`;
+    return spine("accordion", `.nn-accordion {
+  & .acc-head { margin: 0 0 16px; font-family: var(--display, Georgia, serif); font-size: clamp(1.3rem, 2.3vw, 1.8rem); font-weight: 400; }
+  & .acc-list { display: flex; flex-direction: column; gap: ${s.gap}px; }
+  ${boxedCss}
+  & .acc-sum { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; font-family: var(--display, Georgia, serif); font-size: 1.06rem; }
+  & .acc-sum::-webkit-details-marker { display: none; }
+  & .acc-icon::before { content: "${variant === "plus" ? "+" : "\u2304"}"; font-style: normal; font-size: 1.1rem; color: var(--soft, rgba(0,0,0,.55)); transition: transform .2s; display: inline-block; }
+  & .acc-item[open] .acc-icon::before { content: "${variant === "plus" ? "\u2212" : "\u2304"}"; transform: ${variant === "plus" ? "none" : "rotate(180deg)"}; }
+  & .acc-body { padding: 0 0 16px; color: var(--soft, rgba(0,0,0,.7)); line-height: 1.65; font-size: .95rem; }
+  & .acc-body p { margin: 0; }
+}`) + `
+  <div class="acc-wrap acc-${variant}" data-nn-settings="${settings}">
+    ${s.heading ? `<h2 class="acc-head">${esc2(s.heading)}</h2>
+    ` : ""}<div class="acc-list">
+${rows}
+    </div>
+  </div>
+${foot("accordion")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="accordion"')) {
+      throw new WebnetesError(`citizen "accordion" extract: the data-component="accordion" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "accordion");
+  }
+};
+var MSB_VARIANTS = ["states"];
+var multistateSpecs = [
+  { name: "states", tier: "recommended", type: "longtext", label: "States (State ID | Heading | Body)", description: "One state per line: State Name | State Heading | State Content." },
+  { name: "activeState", tier: "recommended", type: "number", label: "Default state (0-based)", range: [0, 20], step: 1, description: "Which state is displayed initially (0 = first state)." },
+  { name: "showSwitcher", tier: "recommended", type: "enum", label: "State switcher bar", options: ["on", "off"], description: "Show interactive state buttons so visitors or previews can switch states." },
+  { name: "transition", tier: "advanced", type: "enum", label: "State transition", options: ["fade", "slide", "none"], description: "Animation when switching between states." }
+];
+var multistate = {
+  kind: "multistate",
+  name: "Multi-state Box",
+  category: "Layout Tools",
+  variants: [...MSB_VARIANTS],
+  propSpecs: multistateSpecs,
+  defaults: () => ({
+    states: "state1 | Overview | The primary state of the container \u2014 ideal for default content, pricing tiers, or step 1 of an onboarding flow.\nstate2 | Details | The second state \u2014 swaps into the exact same footprint with zero layout shift.\nstate3 | Confirmation | The final state \u2014 ready for completion messages or secondary offers.",
+    activeState: 0,
+    showSwitcher: "on",
+    transition: "fade"
+  }),
+  render: (p, v) => {
+    if (v !== void 0 && v !== "states") {
+      throw new WebnetesError(`citizen "multistate": unknown variant "${v}" (known: states)`);
+    }
+    const r = p;
+    const s = {
+      states: str(r["states"], "state1 | Overview | The primary state.\nstate2 | Details | The second state."),
+      activeState: int(r["activeState"], 0, 0, 20),
+      showSwitcher: oneOf(r["showSwitcher"], ["on", "off"], "on"),
+      transition: oneOf(r["transition"], ["fade", "slide", "none"], "fade")
+    };
+    const settings = encodeSettings(s);
+    const grp2 = "nn-msb-" + token(settings);
+    const parsed = s.states.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line, i) => {
+      const parts = line.split("|").map((x) => x.trim());
+      return {
+        id: parts[0] || `state${i + 1}`,
+        title: parts[1] || parts[0] || `State ${i + 1}`,
+        body: parts[2] || ""
+      };
+    });
+    const active = parsed.length ? Math.min(s.activeState, parsed.length - 1) : 0;
+    const pills = parsed.map(
+      (st, i) => `      <label class="msb-pill"><input type="radio" name="${grp2}"${i === active ? " checked" : ""}><span>${esc2(st.id)}</span></label>`
+    ).join("\n");
+    const panels = parsed.map(
+      (st) => `      <div class="msb-state" data-state-id="${esc2(st.id)}">
+        <h3 class="msb-title">${esc2(st.title)}</h3>
+        <p class="msb-body">${mdLinks(esc2(st.body))}</p>
+      </div>`
+    ).join("\n");
+    const showRules = parsed.map(
+      (_, i) => `  & .msb:has(.msb-pill:nth-of-type(${i + 1}) input:checked) .msb-state:nth-of-type(${i + 1}) { display: block; }`
+    ).join("\n");
+    return spine("multistate", `.nn-multistate {
+  & .msb { border: 1px solid var(--line, rgba(0,0,0,.15)); border-radius: 12px; padding: 24px; background: color-mix(in srgb, var(--paper, #fff) 75%, transparent); }
+  & .msb-bar { display: ${s.showSwitcher === "on" ? "flex" : "none"}; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line, rgba(0,0,0,.1)); }
+  & .msb-pill { cursor: pointer; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line, rgba(0,0,0,.16)); }
+  & .msb-pill input { position: absolute; opacity: 0; pointer-events: none; }
+  & .msb-pill:has(input:checked) { background: var(--accent, #116dff); color: #fff; border-color: var(--accent, #116dff); }
+  & .msb-state { display: none; }
+  & .msb-title { margin: 0 0 8px; font-family: var(--display, Georgia, serif); font-size: 1.25rem; font-weight: 400; }
+  & .msb-body { margin: 0; color: var(--soft, rgba(0,0,0,.7)); line-height: 1.65; }
+${showRules}
+}`) + `
+  <div class="msb" data-nn-settings="${settings}">
+    <div class="msb-bar" role="tablist" aria-label="State switcher">
+${pills}
+    </div>
+    <div class="msb-stage">
+${panels}
+    </div>
+  </div>
+${foot("multistate")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="multistate"')) {
+      throw new WebnetesError(`citizen "multistate" extract: the data-component="multistate" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "multistate");
+  }
+};
+
+// shared/webnetes/catalog/citizens/wix-elements.ts
+var EMBED_VARIANTS = ["html", "site", "custom"];
+var embedSpecs = [
+  { name: "mode", tier: "recommended", type: "enum", label: "Embed type", options: ["html", "site", "custom"], description: "Embed HTML snippet (sandboxed srcdoc), Embed an external HTTPS site URL, or render a Custom Element tag." },
+  { name: "code", tier: "recommended", type: "longtext", label: "HTML snippet", description: "HTML/CSS/JS widget code rendered safely inside a sandboxed iframe." },
+  { name: "siteUrl", tier: "recommended", type: "text", label: "Website address (HTTPS)", description: "External HTTPS URL when Embed type is 'site' (leave blank for offline-clean preview)." },
+  { name: "tagName", tier: "advanced", type: "text", label: "Custom element tag", description: "Custom element tag name (must contain a hyphen, e.g. nn-weather-card) when mode is 'custom'." },
+  { name: "title", tier: "recommended", type: "text", label: "Accessible title", description: "Screen-reader title describing the embedded widget or window." },
+  { name: "height", tier: "recommended", type: "number", label: "Window height", range: [80, 1200], step: 10, unit: "px", description: "Height of the embedded frame in pixels." }
+];
+var embed = {
+  kind: "embed",
+  name: "Embed HTML",
+  category: "Embed & Social",
+  variants: [...EMBED_VARIANTS],
+  propSpecs: embedSpecs,
+  defaults: () => ({
+    mode: "html",
+    code: '<div style="font:14px/1.5 system-ui,sans-serif;padding:18px;border-radius:10px;background:#f5f7fb;color:#1f2430"><strong>Embedded HTML Widget</strong><p style="margin:6px 0 0;color:#5f6673">Paste any interactive HTML, booking widget, calculator, or chart snippet in the Inspector.</p></div>',
+    siteUrl: "",
+    tagName: "nn-custom-widget",
+    title: "Embedded content",
+    height: 220
+  }),
+  render: (p, v) => {
+    const variant = v ?? "html";
+    if (!EMBED_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "embed": unknown variant "${v}" (known: ${EMBED_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      mode: oneOf(r["mode"], ["html", "site", "custom"], variant),
+      code: str(r["code"], '<div style="font:14px/1.5 system-ui,sans-serif;padding:18px"><strong>Embedded HTML Widget</strong></div>'),
+      siteUrl: str(r["siteUrl"], "").trim(),
+      tagName: str(r["tagName"], "nn-custom-widget").trim(),
+      title: str(r["title"], "Embedded content"),
+      height: int(r["height"], 220, 80, 1200)
+    };
+    const settings = encodeSettings(s);
+    const validCustomTag = /^[a-z][a-z0-9]*-[a-z0-9-]+$/.test(s.tagName) ? s.tagName : "nn-custom-widget";
+    let bodyHtml = "";
+    if (s.mode === "site") {
+      const safeHttps = /^https:\/\/[^\s"'<>]+$/i.test(s.siteUrl) ? s.siteUrl : "";
+      bodyHtml = safeHttps ? `<iframe class="emb-frame" data-nn-embed="site" src="${esc2(safeHttps)}" title="${esc2(s.title)}" sandbox="allow-scripts allow-forms allow-popups" loading="lazy"></iframe>` : `<div class="emb-placeholder"><strong>Embed a Site</strong><p>Enter an <code>https://</code> address in the Inspector to display an external site in this window.</p></div>`;
+    } else if (s.mode === "custom") {
+      bodyHtml = `<div class="emb-custom"><${validCustomTag} class="emb-ce">${esc2(s.title)} \u2014 Custom Element (&lt;${esc2(validCustomTag)}&gt;)</${validCustomTag}></div>`;
+    } else {
+      bodyHtml = `<iframe class="emb-frame" srcdoc="${esc2(s.code)}" title="${esc2(s.title)}" sandbox="allow-scripts" loading="lazy"></iframe>`;
+    }
+    return spine("embed", `.nn-embed {
+  & .emb-wrap { border: 1px solid var(--line, rgba(0,0,0,.14)); border-radius: 10px; overflow: hidden; background: var(--paper, #fff); }
+  & .emb-frame { display: block; width: 100%; height: ${s.height}px; border: 0; }
+  & .emb-placeholder, & .emb-custom { min-height: ${Math.min(s.height, 180)}px; display: grid; place-content: center; text-align: center; padding: 24px; color: var(--soft, rgba(0,0,0,.68)); }
+  & .emb-placeholder p { margin: 6px 0 0; font-size: .92rem; }
+}`) + `
+  <div class="emb-wrap emb-${variant}" data-nn-settings="${settings}">
+    ${bodyHtml}
+  </div>
+${foot("embed")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="embed"')) {
+      throw new WebnetesError(`citizen "embed" extract: the data-component="embed" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "embed");
+  }
+};
+var LOTTIE_VARIANTS = ["pulse", "orbit", "wave"];
+var lottieSpecs = [
+  { name: "caption", tier: "recommended", type: "text", label: "Caption / Alt label", description: "Accessible label describing the vector motion." },
+  { name: "jsonUrl", tier: "recommended", type: "text", label: "Lottie JSON path", description: "Local studio media path (assets/studio/anim.json) or leave blank for built-in vector motion." },
+  { name: "loop", tier: "recommended", type: "enum", label: "Loop animation", options: ["on", "off"], description: "Repeat the vector animation continuously." },
+  { name: "speed", tier: "advanced", type: "range", label: "Playback speed", range: [0.25, 3], step: 0.25, unit: "x", description: "Animation speed multiplier (1x = normal)." },
+  { name: "size", tier: "recommended", type: "number", label: "Canvas size", range: [64, 480], step: 8, unit: "px", description: "Height of the vector animation stage." }
+];
+var lottie = {
+  kind: "lottie",
+  name: "Lottie",
+  category: "Embed & Social",
+  variants: [...LOTTIE_VARIANTS],
+  propSpecs: lottieSpecs,
+  defaults: () => ({
+    caption: "Animated vector graphic",
+    jsonUrl: "",
+    loop: "on",
+    speed: 1,
+    size: 160
+  }),
+  render: (p, v) => {
+    const variant = v ?? "pulse";
+    if (!LOTTIE_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "lottie": unknown variant "${v}" (known: ${LOTTIE_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const speedRaw = typeof r["speed"] === "number" ? r["speed"] : Number(r["speed"] ?? 1);
+    const speed = Number.isFinite(speedRaw) ? Math.max(0.25, Math.min(3, speedRaw)) : 1;
+    const s = {
+      caption: str(r["caption"], "Animated vector graphic"),
+      jsonUrl: str(r["jsonUrl"], "").trim(),
+      loop: oneOf(r["loop"], ["on", "off"], "on"),
+      speed,
+      size: int(r["size"], 160, 64, 480)
+    };
+    const settings = encodeSettings(s);
+    const dur = Math.round(2.4 / s.speed * 100) / 100;
+    const iter = s.loop === "on" ? "infinite" : "1";
+    const svg = variant === "orbit" ? `<svg viewBox="0 0 120 120" class="lot-svg" role="img" aria-label="${esc2(s.caption)}"><circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/><g class="lot-spin"><circle cx="60" cy="20" r="7" fill="var(--accent, #116dff)"/><circle cx="60" cy="100" r="5" fill="currentColor" opacity=".55"/></g><circle cx="60" cy="60" r="12" fill="var(--accent, #116dff)" opacity=".2"/></svg>` : variant === "wave" ? `<svg viewBox="0 0 160 80" class="lot-svg" role="img" aria-label="${esc2(s.caption)}"><path class="lot-wave" d="M10 40 Q 45 10, 80 40 T 150 40" fill="none" stroke="var(--accent, #116dff)" stroke-width="4" stroke-linecap="round"/><path class="lot-wave lot-w2" d="M10 52 Q 45 22, 80 52 T 150 52" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"/></svg>` : `<svg viewBox="0 0 120 120" class="lot-svg" role="img" aria-label="${esc2(s.caption)}"><circle class="lot-ring" cx="60" cy="60" r="34" fill="none" stroke="var(--accent, #116dff)" stroke-width="3"/><circle class="lot-core" cx="60" cy="60" r="18" fill="var(--accent, #116dff)"/></svg>`;
+    return spine("lottie", `@keyframes lot-pulse { 0%, 100% { transform: scale(.88); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes lot-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.nn-lottie {
+  & .lot-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; }
+  & .lot-svg { height: ${s.size}px; width: auto; overflow: visible; }
+  & .lot-ring, & .lot-core, & .lot-wave { transform-origin: 60px 60px; animation: lot-pulse ${dur}s ease-in-out ${iter}; }
+  & .lot-w2 { animation-delay: .3s; }
+  & .lot-spin { transform-origin: 60px 60px; animation: lot-spin ${dur}s linear ${iter}; }
+  & .lot-cap { font-family: var(--label, system-ui, sans-serif); font-size: .75rem; color: var(--soft, rgba(0,0,0,.55)); }
+  @media (prefers-reduced-motion: reduce) { & .lot-ring, & .lot-core, & .lot-spin, & .lot-wave { animation: none !important; } }
+}`) + `
+  <div class="lot-stage lot-${variant}" data-nn-settings="${settings}"${s.jsonUrl ? ` data-lottie-src="${esc2(s.jsonUrl)}"` : ""}>
+    ${svg}
+    ${s.caption ? `<span class="lot-cap">${esc2(s.caption)}</span>` : ""}
+  </div>
+${foot("lottie")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="lottie"')) {
+      throw new WebnetesError(`citizen "lottie" extract: the data-component="lottie" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "lottie");
+  }
+};
+var SOCIAL_VARIANTS = ["minimal", "filled", "outline", "vertical"];
+var socialSpecs = [
+  { name: "links", tier: "recommended", type: "longtext", label: "Social links (Platform | URL)", description: "One social profile per line: Instagram | https://instagram.com/handle." },
+  { name: "iconSize", tier: "recommended", type: "number", label: "Icon size", range: [16, 48], step: 2, unit: "px", description: "Diameter of each social button in pixels." },
+  { name: "gap", tier: "recommended", type: "number", label: "Spacing", range: [4, 32], step: 2, unit: "px", description: "Gap between social icons." }
+];
+var SOCIAL_GLYPHS = {
+  instagram: `<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>`,
+  whatsapp: `<path d="M20 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.2-3.5A8.5 8.5 0 1 1 20 11.5Z"/>`,
+  linkedin: `<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5a2 2 0 0 1 4 0v5"/>`,
+  youtube: `<rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 15,12 10,15"/>`,
+  x: `<path d="M4 4l16 16M20 4L4 20"/>`
+};
+var social = {
+  kind: "social",
+  name: "Social Bar",
+  category: "Embed & Social",
+  variants: [...SOCIAL_VARIANTS],
+  propSpecs: socialSpecs,
+  defaults: () => ({
+    links: "Instagram | https://instagram.com/\nWhatsApp | https://wa.me/\nLinkedIn | https://linkedin.com/\nYouTube | https://youtube.com/",
+    iconSize: 36,
+    gap: 10
+  }),
+  render: (p, v) => {
+    const variant = v ?? "minimal";
+    if (!SOCIAL_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "social": unknown variant "${v}" (known: ${SOCIAL_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      links: str(r["links"], "Instagram | https://instagram.com/\nWhatsApp | https://wa.me/"),
+      iconSize: int(r["iconSize"], 36, 16, 48),
+      gap: int(r["gap"], 10, 4, 32)
+    };
+    const settings = encodeSettings(s);
+    const items = s.links.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line) => {
+      const [nameRaw, hrefRaw] = line.split("|").map((x) => x.trim());
+      const label = nameRaw || "Social";
+      const href = hrefRaw || "#";
+      const key = label.toLowerCase();
+      const glyph = SOCIAL_GLYPHS[key] ?? `<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>`;
+      return `    <a class="soc-btn" href="${esc2(href)}" aria-label="${esc2(label)}" title="${esc2(label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph}</svg></a>`;
+    }).join("\n");
+    const styleCss = variant === "filled" ? `& .soc-btn { background: var(--ink, #1f2430); color: var(--paper, #fff); border-radius: 50%; }` : variant === "outline" ? `& .soc-btn { border: 1px solid var(--line, rgba(0,0,0,.22)); border-radius: 50%; }` : `& .soc-btn { border-radius: 8px; }`;
+    return spine("social", `.nn-social {
+  & .soc-bar { display: inline-flex; flex-direction: ${variant === "vertical" ? "column" : "row"}; flex-wrap: wrap; gap: ${s.gap}px; align-items: center; }
+  & .soc-btn { width: ${s.iconSize}px; height: ${s.iconSize}px; display: inline-flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; transition: transform .15s, color .15s; }
+  & .soc-btn:hover { transform: translateY(-2px); color: var(--accent, #116dff); }
+  & .soc-btn svg { width: ${Math.round(s.iconSize * 0.52)}px; height: ${Math.round(s.iconSize * 0.52)}px; }
+  ${styleCss}
+}`) + `
+  <div class="soc-bar soc-${variant}" data-nn-settings="${settings}">
+${items}
+  </div>
+${foot("social")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="social"')) {
+      throw new WebnetesError(`citizen "social" extract: the data-component="social" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "social");
+  }
+};
+var SHAPE_VARIANTS = ["line", "badge", "arch", "arrow"];
+var shapeSpecs = [
+  { name: "label", tier: "recommended", type: "text", label: "Badge text (optional)", description: "Optional caption inside badge/seal shapes." },
+  { name: "tint", tier: "recommended", type: "color", label: "Shape color", description: "Fill or stroke color for the decorative vector." },
+  { name: "size", tier: "recommended", type: "number", label: "Height", range: [12, 360], step: 4, unit: "px", description: "Visual height of the shape in pixels." }
+];
+var shape = {
+  kind: "shape",
+  name: "Decorative Shape",
+  category: "Decorative",
+  variants: [...SHAPE_VARIANTS],
+  propSpecs: shapeSpecs,
+  defaults: () => ({
+    label: "ESTD",
+    tint: "var(--accent)",
+    size: 72
+  }),
+  render: (p, v) => {
+    const variant = v ?? "line";
+    if (!SHAPE_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "shape": unknown variant "${v}" (known: ${SHAPE_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      label: str(r["label"], "ESTD"),
+      tint: color(r["tint"], "var(--accent)"),
+      size: int(r["size"], 72, 12, 360)
+    };
+    const settings = encodeSettings(s);
+    const body = variant === "badge" ? `<div class="shp-badge"><span>${esc2(s.label)}</span></div>` : variant === "arch" ? `<div class="shp-arch" aria-hidden="true"></div>` : variant === "arrow" ? `<svg class="shp-arrow" viewBox="0 0 120 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16h108M98 6l14 10-14 10"/></svg>` : `<div class="shp-line" aria-hidden="true"><i></i></div>`;
+    return spine("shape", `.nn-shape {
+  & .shp-wrap { display: flex; align-items: center; justify-content: center; color: ${s.tint}; min-height: ${variant === "line" ? 24 : s.size}px; }
+  & .shp-line { width: 100%; display: flex; align-items: center; gap: 12px; }
+  & .shp-line::before, & .shp-line::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+  & .shp-line i { width: 8px; height: 8px; transform: rotate(45deg); background: currentColor; display: block; }
+  & .shp-badge { width: ${s.size}px; height: ${s.size}px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-family: var(--label, system-ui, sans-serif); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+  & .shp-arch { width: ${Math.round(s.size * 0.85)}px; height: ${s.size}px; border-radius: 999px 999px 8px 8px; border: 1.5px solid currentColor; background: color-mix(in srgb, currentColor 12%, transparent); }
+  & .shp-arrow { height: ${Math.min(s.size, 64)}px; width: auto; }
+}`) + `
+  <div class="shp-wrap shp-${variant}" data-nn-settings="${settings}">
+    ${body}
+  </div>
+${foot("shape")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="shape"')) {
+      throw new WebnetesError(`citizen "shape" extract: the data-component="shape" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "shape");
+  }
+};
+var MENU_VARIANTS = ["horizontal", "vertical", "vertical-pills", "vertical-boxed", "inpage", "anchor"];
+var menuSpecs = [
+  { name: "items", tier: "recommended", type: "longtext", label: "Menu items (Label | #href)", description: "One navigation item per line: Home | #top." },
+  { name: "activeIndex", tier: "recommended", type: "number", label: "Selected item (0-based)", range: [0, 20], step: 1, description: "Which item renders with the active/current-page highlight." },
+  { name: "anchorId", tier: "advanced", type: "text", label: "Anchor ID (for Anchor variant)", description: "Scroll target ID on the page (e.g. pricing) so #pricing jumps straight here." },
+  { name: "accentBg", tier: "advanced", type: "color", label: "Selected fill", description: "Highlight fill for the active menu item." }
+];
+var menu = {
+  kind: "menu",
+  name: "Menu & Anchor",
+  category: "Menu & Search",
+  variants: [...MENU_VARIANTS],
+  propSpecs: menuSpecs,
+  defaults: () => ({
+    items: "Home | #top\nAbout | #story\nGallery | #feed\nContact | #contact",
+    activeIndex: 0,
+    anchorId: "section-anchor",
+    accentBg: "var(--accent)"
+  }),
+  render: (p, v) => {
+    const variant = v ?? "horizontal";
+    if (!MENU_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "menu": unknown variant "${v}" (known: ${MENU_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      items: str(r["items"], "Home | #top\nAbout | #story\nGallery | #feed\nContact | #contact"),
+      activeIndex: int(r["activeIndex"], 0, 0, 20),
+      anchorId: str(r["anchorId"], "section-anchor").replace(/[^a-zA-Z0-9_-]/g, "") || "section-anchor",
+      accentBg: color(r["accentBg"], "var(--accent)")
+    };
+    const settings = encodeSettings(s);
+    if (variant === "anchor") {
+      return spine("menu", `.nn-menu { & .mnu-anchor { height: 2px; border-top: 1px dashed var(--line, rgba(0,0,0,.2)); position: relative; } }`) + `
+  <div id="${esc2(s.anchorId)}" class="mnu-anchor" data-nn-settings="${settings}" aria-label="Anchor ${esc2(s.anchorId)}"></div>
+${foot("menu")}`;
+    }
+    const links = s.items.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line, i) => {
+      const [lab, href] = line.split("|").map((x) => x.trim());
+      const active = i === s.activeIndex ? " is-active" : "";
+      return `    <a class="mnu-link${active}" href="${esc2(href || "#")}">${esc2(lab || `Link ${i + 1}`)}</a>`;
+    }).join("\n");
+    const isVert = variant.startsWith("vertical");
+    const variantCss = variant === "vertical-pills" ? `& .mnu-nav { flex-direction: column; max-width: 240px; gap: 8px; } & .mnu-link { border-radius: 999px; padding: 10px 20px; text-align: center; background: rgba(0,0,0,.04); } & .mnu-link.is-active { background: ${s.accentBg}; color: #fff; }` : variant === "vertical-boxed" ? `& .mnu-nav { flex-direction: column; max-width: 240px; gap: 6px; } & .mnu-link { border: 1px solid var(--line, rgba(0,0,0,.22)); padding: 10px 18px; text-align: center; font-weight: 600; } & .mnu-link.is-active { background: ${s.accentBg}; color: #fff; border-color: ${s.accentBg}; }` : isVert ? `& .mnu-nav { flex-direction: column; max-width: 220px; gap: 4px; } & .mnu-link { padding: 8px 12px; border-radius: 6px; } & .mnu-link.is-active { color: ${s.accentBg}; font-weight: 600; }` : variant === "inpage" ? `& .mnu-nav { flex-direction: row; gap: 6px; padding: 6px; border-radius: 999px; border: 1px solid var(--line, rgba(0,0,0,.15)); display: inline-flex; background: var(--paper, #fff); } & .mnu-link { padding: 6px 14px; border-radius: 999px; font-size: .78rem; } & .mnu-link.is-active { background: ${s.accentBg}; color: #fff; }` : `& .mnu-nav { flex-direction: row; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--line, rgba(0,0,0,.14)); padding-bottom: 8px; } & .mnu-link { padding: 6px 12px; border-radius: 4px; } & .mnu-link.is-active { background: ${s.accentBg}; color: #fff; }`;
+    return spine("menu", `.nn-menu {
+  & .mnu-nav { display: flex; }
+  & .mnu-link { text-decoration: none; color: inherit; font-family: var(--label, system-ui, sans-serif); font-size: .86rem; transition: background .15s, color .15s; }
+  & .mnu-link:hover { color: var(--accent, #116dff); }
+  ${variantCss}
+}`) + `
+  <nav class="mnu-nav mnu-${variant}" data-nn-settings="${settings}" aria-label="Menu">
+${links}
+  </nav>
+${foot("menu")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="menu"')) {
+      throw new WebnetesError(`citizen "menu" extract: the data-component="menu" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "menu");
+  }
+};
+var TEXTFX_VARIANTS = ["collapsible", "marquee", "mask"];
+var textFxSpecs = [
+  { name: "lead", tier: "recommended", type: "longtext", label: "Primary / Visible text", description: "The visible text (or marquee phrase / masked display words)." },
+  { name: "more", tier: "recommended", type: "longtext", label: "Expanded text (Collapsible)", description: "Additional text revealed when the visitor clicks Read more." },
+  { name: "moreLabel", tier: "advanced", type: "text", label: "Expand label", description: "Label on the expand toggle (default: Read more)." },
+  { name: "speed", tier: "advanced", type: "number", label: "Marquee duration (s)", range: [4, 60], step: 2, unit: "s", description: "Seconds per full marquee cycle." }
+];
+var textfx = {
+  kind: "textfx",
+  name: "Text Effects",
+  category: "Basics",
+  variants: [...TEXTFX_VARIANTS],
+  propSpecs: textFxSpecs,
+  defaults: () => ({
+    lead: "Thoughtful design speaks clearly in the first sentence.",
+    more: "When a visitor wants the full backstory, credentials, or methodology, collapsible text expands cleanly in place without cluttering the initial layout.",
+    moreLabel: "Read more",
+    speed: 18
+  }),
+  render: (p, v) => {
+    const variant = v ?? "collapsible";
+    if (!TEXTFX_VARIANTS.includes(variant)) {
+      throw new WebnetesError(`citizen "textfx": unknown variant "${v}" (known: ${TEXTFX_VARIANTS.join(", ")})`);
+    }
+    const r = p;
+    const s = {
+      lead: str(r["lead"], "Thoughtful design speaks clearly in the first sentence."),
+      more: str(r["more"], "When a visitor wants the full backstory, collapsible text expands cleanly in place."),
+      moreLabel: str(r["moreLabel"], "Read more"),
+      speed: int(r["speed"], 18, 4, 60)
+    };
+    const settings = encodeSettings(s);
+    if (variant === "marquee") {
+      const track = `<span>${esc2(s.lead)}</span><span aria-hidden="true"> \xB7 ${esc2(s.lead)} \xB7 ${esc2(s.lead)} \xB7 </span>`;
+      return spine("textfx", `@keyframes tfx-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.nn-textfx {
+  & .tfx-marquee { overflow: hidden; white-space: nowrap; border-block: 1px solid var(--line, rgba(0,0,0,.14)); padding: 12px 0; }
+  & .tfx-track { display: inline-block; font-family: var(--display, Georgia, serif); font-size: clamp(1.3rem, 3vw, 2.2rem); letter-spacing: .04em; animation: tfx-scroll ${s.speed}s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { & .tfx-track { animation: none; white-space: normal; } }
+}`) + `
+  <div class="tfx-marquee" data-nn-settings="${settings}">
+    <div class="tfx-track">${track}${track}</div>
+  </div>
+${foot("textfx")}`;
+    }
+    if (variant === "mask") {
+      return spine("textfx", `.nn-textfx {
+  & .tfx-mask { margin: 0; font-family: var(--display, Georgia, serif); font-size: clamp(2.2rem, 6vw, 4.4rem); font-weight: 800; line-height: 1.05; background: linear-gradient(125deg, var(--accent, #116dff) 0%, #7a5cff 50%, var(--ink, #1f2430) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}`) + `
+  <div class="tfx-mask-wrap" data-nn-settings="${settings}">
+    <p class="tfx-mask">${esc2(s.lead)}</p>
+  </div>
+${foot("textfx")}`;
+    }
+    return spine("textfx", `.nn-textfx {
+  & .tfx-lead { margin: 0; line-height: 1.68; }
+  & .tfx-details { margin-top: 8px; }
+  & .tfx-details summary { cursor: pointer; font-family: var(--label, system-ui, sans-serif); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #116dff); list-style: none; }
+  & .tfx-details summary::-webkit-details-marker { display: none; }
+  & .tfx-more { margin: 10px 0 0; line-height: 1.68; color: var(--soft, rgba(0,0,0,.72)); }
+}`) + `
+  <div class="tfx-collapse" data-nn-settings="${settings}">
+    <p class="tfx-lead">${mdLinks(esc2(s.lead))}</p>
+    <details class="tfx-details">
+      <summary>${esc2(s.moreLabel)}</summary>
+      <p class="tfx-more">${mdLinks(esc2(s.more))}</p>
+    </details>
+  </div>
+${foot("textfx")}`;
+  },
+  extract: (html) => {
+    if (!html.includes('data-component="textfx"')) {
+      throw new WebnetesError(`citizen "textfx" extract: the data-component="textfx" anchor is missing \u2014 this markup is not this citizen's render`);
+    }
+    return readSettings(html, "textfx");
+  }
+};
+
 // shared/webnetes/catalog/registry.ts
 var BY_KIND = new Map(
-  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, repeater, grid, video, map, table, tabs, popup].map((c) => [c.kind, c])
+  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput, repeater, grid, video, map, table, tabs, popup, flexbox, stack, container, accordion, multistate, embed, lottie, social, shape, menu, textfx].map((c) => [c.kind, c])
 );
 function citizen(kind) {
   const c = BY_KIND.get(kind);
@@ -4359,6 +5321,8 @@ function validateOffline(html) {
       } catch {
       }
       if (isMapEmbedUrl(url)) continue;
+      const tagClose = html.indexOf(">", m.index ?? 0);
+      if (open !== -1 && tagClose !== -1 && html.slice(open, tagClose).includes('data-nn-embed="site"')) continue;
     }
     out.push(vi("offline", `external subresource: ${url.slice(0, 80)}`));
   }
@@ -4501,8 +5465,10 @@ var cssLenV = (v, path, max) => {
     if (!Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`${path}: expected 0-${max}`);
     return v;
   }
-  const s = stringOf(v, path, { max: 24 });
-  if (!/^-?\d*\.?\d+(px|%|rem|em|vw|vh)$/.test(s)) throw new TypeError(`${path}: expected a number or a CSS length (px/%/rem/em/vw/vh)`);
+  const s = stringOf(v, path, { max: 48 });
+  if (!/^(-?\d*\.?\d+(px|%|rem|em|vw|vh|cqi|fr)|auto|max-content|min-content|fit-content|calc\([0-9a-zA-Z.%+\-*/ ()]+\))$/.test(s)) {
+    throw new TypeError(`${path}: expected a number or a CSS length (px/%/rem/em/vw/vh/auto/max-content/calc)`);
+  }
   return s;
 };
 var quadV = (v, path, max, keys = ["t", "r", "b", "l"]) => {
@@ -4815,6 +5781,31 @@ function parseSlots(x, knownBpIds) {
           if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`slots.${id}[${i}].style.fontFamily: expected a font family list`);
           out2["fontFamily"] = fs;
         }
+        for (const k of ["cssW", "cssH", "minW", "maxW", "minH", "maxH"]) {
+          if (so[k] !== void 0) out2[k] = cssLenV(so[k], `slots.${id}[${i}].style.${k}`, 5e3);
+        }
+        if (so["heightMode"] !== void 0) out2["heightMode"] = enumV(so["heightMode"], `slots.${id}[${i}].style.heightMode`, ["fixed", "fit-screen", "auto"], 16);
+        if (so["responsive"] !== void 0) out2["responsive"] = enumV(so["responsive"], `slots.${id}[${i}].style.responsive`, ["scale", "relative", "fixed", "stretch", "hug"], 16);
+        if (so["aspectRatio"] !== void 0) {
+          const ar = stringOf(so["aspectRatio"], `slots.${id}[${i}].style.aspectRatio`, { max: 20 });
+          if (!/^(auto|\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?)$/.test(ar)) throw new TypeError(`slots.${id}[${i}].style.aspectRatio: expected auto or W/H (e.g. 16/9)`);
+          out2["aspectRatio"] = ar;
+        }
+        if (so["posType"] !== void 0) out2["posType"] = enumV(so["posType"], `slots.${id}[${i}].style.posType`, ["default", "sticky", "pinned"], 12);
+        if (so["pinEdge"] !== void 0) out2["pinEdge"] = enumV(so["pinEdge"], `slots.${id}[${i}].style.pinEdge`, ["top", "bottom", "both"], 12);
+        if (so["pinOffset"] !== void 0) {
+          const po = so["pinOffset"];
+          if (typeof po !== "number" || !Number.isFinite(po) || po < -500 || po > 2e3) throw new TypeError(`slots.${id}[${i}].style.pinOffset: expected -500 to 2000`);
+          out2["pinOffset"] = po;
+        }
+        if (so["overflow"] !== void 0) out2["overflow"] = enumV(so["overflow"], `slots.${id}[${i}].style.overflow`, ["visible", "hidden", "scroll", "auto"], 12);
+        for (const fk of ["fontMin", "fontMax"]) {
+          if (so[fk] !== void 0) {
+            const fv = so[fk];
+            if (typeof fv !== "number" || !Number.isFinite(fv) || fv < 8 || fv > 240) throw new TypeError(`slots.${id}[${i}].style.${fk}: expected 8-240`);
+            out2[fk] = fv;
+          }
+        }
         if (Object.keys(out2).length) section["style"] = out2;
       }
       const bpRaw = sec["bp"];
@@ -4906,6 +5897,31 @@ function parseSlots(x, knownBpIds) {
             const fs = stringOf(ff, `${path}.fontFamily`, { max: 80 });
             if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`${path}.fontFamily: expected a font family list`);
             out2["fontFamily"] = fs;
+          }
+          for (const k of ["cssW", "cssH", "minW", "maxW", "minH", "maxH"]) {
+            if (o[k] !== void 0) out2[k] = cssLenV(o[k], `${path}.${k}`, 5e3);
+          }
+          if (o["heightMode"] !== void 0) out2["heightMode"] = enumV(o["heightMode"], `${path}.heightMode`, ["fixed", "fit-screen", "auto"], 16);
+          if (o["responsive"] !== void 0) out2["responsive"] = enumV(o["responsive"], `${path}.responsive`, ["scale", "relative", "fixed", "stretch", "hug"], 16);
+          if (o["aspectRatio"] !== void 0) {
+            const ar = stringOf(o["aspectRatio"], `${path}.aspectRatio`, { max: 20 });
+            if (!/^(auto|\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?)$/.test(ar)) throw new TypeError(`${path}.aspectRatio: expected auto or W/H (e.g. 16/9)`);
+            out2["aspectRatio"] = ar;
+          }
+          if (o["posType"] !== void 0) out2["posType"] = enumV(o["posType"], `${path}.posType`, ["default", "sticky", "pinned"], 12);
+          if (o["pinEdge"] !== void 0) out2["pinEdge"] = enumV(o["pinEdge"], `${path}.pinEdge`, ["top", "bottom", "both"], 12);
+          if (o["pinOffset"] !== void 0) {
+            const po = o["pinOffset"];
+            if (typeof po !== "number" || !Number.isFinite(po) || po < -500 || po > 2e3) throw new TypeError(`${path}.pinOffset: expected -500 to 2000`);
+            out2["pinOffset"] = po;
+          }
+          if (o["overflow"] !== void 0) out2["overflow"] = enumV(o["overflow"], `${path}.overflow`, ["visible", "hidden", "scroll", "auto"], 12);
+          for (const fk of ["fontMin", "fontMax"]) {
+            if (o[fk] !== void 0) {
+              const fv = o[fk];
+              if (typeof fv !== "number" || !Number.isFinite(fv) || fv < 8 || fv > 240) throw new TypeError(`${path}.${fk}: expected 8-240`);
+              out2[fk] = fv;
+            }
           }
           if (Object.keys(out2).length) return out2;
           return {};

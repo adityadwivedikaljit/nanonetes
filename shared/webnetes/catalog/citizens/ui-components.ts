@@ -144,6 +144,12 @@ const slider: CitizenDef = {
 };
 
 // ---------- Toggle ----------
+// Wix Studio Switch presets (Screenshot #1: 8 visual switch designs —
+// switch (blue pill), line-knob (thin black track + large knob), outline-purple,
+// square-check (green square with checkmark), dark-pill, coral-pill, square-mono,
+// line-ring (teal track + checkmark ring))
+const TOGGLE_VARIANTS = ["switch", "line-knob", "outline-purple", "square-check", "dark-pill", "coral-pill", "square-mono", "line-ring"] as const;
+
 const toggleSpecs: PropSpec[] = [
   { name: "label", tier: "recommended", type: "text", label: "Label", description: "The toggle's label, beside the switch." },
   { name: "on", tier: "recommended", type: "enum", label: "Starts", options: ["off", "on"], description: "Whether the switch starts on." },
@@ -151,19 +157,38 @@ const toggleSpecs: PropSpec[] = [
 
 const toggle: CitizenDef = {
   kind: "ui-toggle",
-  name: "Toggle",
+  name: "Switch",
   category: "UI Components",
-  variants: ["switch"],
+  variants: [...TOGGLE_VARIANTS],
   propSpecs: toggleSpecs,
   defaults: () => ({ label: "Email me updates", on: "off" }),
   render: (p, v) => {
-    if (v !== undefined && v !== "switch") throw new WebnetesError(`citizen "ui-toggle": unknown variant "${v}" (known: "switch")`);
+    const variant = v ?? "switch";
+    if (!(TOGGLE_VARIANTS as readonly string[]).includes(variant)) {
+      throw new WebnetesError(`citizen "ui-toggle": unknown variant "${v}" (known: ${TOGGLE_VARIANTS.join(", ")})`);
+    }
     const d = p as unknown as { label: string; on: string };
     const on = d.on === "on";
+    const vCss = variant === "line-knob"
+      ? `& .ui-switch { height: 4px; background: #111; border-radius: 2px; margin: 10px 0; } & .ui-switch::after { top: -8px; left: 0; width: 20px; height: 20px; background: #111; } & .ui-switch:checked::after { left: 24px; }`
+      : variant === "outline-purple"
+      ? `& .ui-switch { background: transparent; border: 2px solid #8c7ae6; } & .ui-switch::after { top: 2px; left: 2px; width: 16px; height: 16px; background: #8c7ae6; } & .ui-switch:checked { background: rgba(140,122,230,.12); } & .ui-switch:checked::after { left: 22px; }`
+      : variant === "square-check"
+      ? `& .ui-switch { border-radius: 4px; border: 1.5px solid #2ecc71; background: #fff; } & .ui-switch:checked { background: #2ecc71; } & .ui-switch::after { border-radius: 2px; background: #2ecc71; } & .ui-switch:checked::after { background: #fff; }`
+      : variant === "dark-pill"
+      ? `& .ui-switch { background: #484b52; } & .ui-switch:checked { background: #232529; }`
+      : variant === "coral-pill"
+      ? `& .ui-switch { background: #fab1a0; } & .ui-switch:checked { background: #e17055; }`
+      : variant === "square-mono"
+      ? `& .ui-switch { border-radius: 4px; background: #f1f2f6; border: 1px solid #dfe4ea; } & .ui-switch::after { border-radius: 3px; background: #111; } & .ui-switch:checked { background: #dfe4ea; }`
+      : variant === "line-ring"
+      ? `& .ui-switch { height: 3px; background: #38ada9; margin: 10px 0; } & .ui-switch::after { top: -9px; left: 0; width: 20px; height: 20px; border: 2px solid #38ada9; background: #fff; box-sizing: border-box; } & .ui-switch:checked::after { left: 24px; background: #38ada9; }`
+      : "";
     return uiSpine("toggle", css + `& .ui-switch { appearance: none; width: 44px; height: 24px; border-radius: 999px; background: var(--line, rgba(0,0,0,.2)); position: relative; cursor: pointer; transition: background .2s; }
   & .ui-switch:checked { background: var(--accent, currentColor); }
   & .ui-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
   & .ui-switch:checked::after { left: 23px; }
+  ${vCss}
 `)
       + `\n  <div class="nn-ui-toggle">\n    <div class="ui-row">\n      <input class="ui-switch" type="checkbox"${on ? " checked" : ""}>\n      <label class="ui-label">${esc(d.label)}</label>\n    </div>\n  </div>\n${foot("ui-toggle")}`;
   },
@@ -625,4 +650,111 @@ const autoComplete: CitizenDef = {
   },
 };
 
-export { textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete };
+// ---------- Signature Input (Wix Studio Input → Signature Input) ----------
+const SIGNATURE_VARIANTS = ["pad", "teal"] as const;
+const signatureSpecs: PropSpec[] = [
+  { name: "label", tier: "recommended", type: "text", label: "Label", description: "The signature field's label above the signing box." },
+  { name: "clearLabel", tier: "advanced", type: "text", label: "Clear text", description: "The Clear link text below the signature box." },
+  { name: "help", tier: "advanced", type: "text", label: "Help text", description: "Optional helper note below the signature pad." },
+];
+
+const signatureInput: CitizenDef = {
+  kind: "ui-signature",
+  name: "Signature Input",
+  category: "UI Components",
+  variants: [...SIGNATURE_VARIANTS],
+  propSpecs: signatureSpecs,
+  defaults: () => ({ label: "Your Signature", clearLabel: "Clear", help: "" }),
+  render: (p, v) => {
+    const variant = v ?? "pad";
+    if (!(SIGNATURE_VARIANTS as readonly string[]).includes(variant)) {
+      throw new WebnetesError(`citizen "ui-signature": unknown variant "${v}" (known: ${SIGNATURE_VARIANTS.join(", ")})`);
+    }
+    const d = p as unknown as { label: string; clearLabel: string; help: string };
+    const tealCss = variant === "teal"
+      ? `& .ui-label { font-family: Georgia, serif; font-style: italic; font-weight: 700; color: #38ada9; text-transform: none; letter-spacing: 0; font-size: .92rem; } & .ui-sig-box { border-color: #38ada9; } & .ui-sig-line { background: rgba(56,173,169,.45); }`
+      : "";
+    return uiSpine("signature", css + `& .ui-sig-box { position: relative; border: 1.5px solid var(--line, rgba(0,0,0,.38)); border-radius: 4px; background: color-mix(in srgb, var(--paper, #fff) 85%, transparent); height: 96px; display: flex; align-items: flex-end; padding: 18px 24px; box-sizing: border-box; }
+  & .ui-sig-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+  & .ui-sig-line { width: 100%; height: 1px; background: var(--ink, rgba(0,0,0,.55)); pointer-events: none; }
+  & .ui-sig-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
+  & .ui-sig-clear { border: 0; background: none; color: var(--soft, rgba(0,0,0,.5)); font-family: var(--label, system-ui, sans-serif); font-size: .76rem; cursor: pointer; padding: 2px 0; }
+  ${tealCss}
+`)
+      + `\n  <div class="nn-ui-signature">\n    <label class="ui-label">${esc(d.label ?? "Your Signature")}</label>\n    <div class="ui-sig-box"><canvas class="ui-sig-canvas" width="400" height="96"></canvas><div class="ui-sig-line"></div></div>\n    <div class="ui-sig-foot"><button type="button" class="ui-sig-clear">${esc(d.clearLabel ?? "Clear")}</button></div>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-signature")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-signature");
+    if (!block) throw new WebnetesError(`citizen "ui-signature" extract: the class="nn-ui-signature" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      clearLabel: unesc((block.match(/<button type="button" class="ui-sig-clear">([^<]*)<\/button>/) ?? ["", "Clear"])[1] ?? "Clear"),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Address Input (Wix Studio Input → Address Input) ----------
+const addressSpecs: PropSpec[] = [
+  ...labelField("address input"),
+];
+
+const addressInput: CitizenDef = {
+  kind: "ui-address",
+  name: "Address Input",
+  category: "UI Components",
+  variants: ["address"],
+  propSpecs: addressSpecs,
+  defaults: () => ({ label: "Street address", placeholder: "Enter a location or street address…", help: "" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "address") throw new WebnetesError(`citizen "ui-address": unknown variant "${v}" (known: "address")`);
+    const d = p as unknown as { label: string; placeholder: string; help: string };
+    return uiSpine("address", css + `& .ui-addr-wrap { position: relative; } & .ui-addr-pin { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: .5; pointer-events: none; font-style: normal; } & .ui-addr-wrap .ui-field { padding-left: 32px; }
+`)
+      + `\n  <div class="nn-ui-address">\n    <label class="ui-label">${esc(d.label)}</label>\n    <div class="ui-addr-wrap"><i class="ui-addr-pin" aria-hidden="true">⌖</i><input class="ui-field" type="text" autocomplete="street-address" placeholder="${esc(d.placeholder)}"></div>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-address")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-address");
+    if (!block) throw new WebnetesError(`citizen "ui-address" extract: the class="nn-ui-address" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block),
+    };
+  },
+};
+
+// ---------- Rich Text Input (Wix Studio Input → Text → Rich Text) ----------
+const richTextSpecs: PropSpec[] = [
+  ...labelField("rich text input"),
+];
+
+const richTextInput: CitizenDef = {
+  kind: "ui-richtext",
+  name: "Rich Text",
+  category: "UI Components",
+  variants: ["editor"],
+  propSpecs: richTextSpecs,
+  defaults: () => ({ label: "Your story", placeholder: "Write formatted text…", help: "" }),
+  render: (p, v) => {
+    if (v !== undefined && v !== "editor") throw new WebnetesError(`citizen "ui-richtext": unknown variant "${v}" (known: "editor")`);
+    const d = p as unknown as { label: string; placeholder: string; help: string };
+    return uiSpine("richtext", css + `& .ui-rt-box { border: 1px solid var(--line, rgba(0,0,0,.22)); border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--paper, #fff) 65%, transparent); }
+  & .ui-rt-bar { display: flex; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--line, rgba(0,0,0,.14)); font-family: var(--label, system-ui, sans-serif); font-size: .76rem; color: var(--soft, rgba(0,0,0,.65)); }
+  & .ui-rt-bar span { padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.04); }
+  & .ui-rt-area { border: 0; border-radius: 0; background: transparent; min-height: 92px; }
+`)
+      + `\n  <div class="nn-ui-richtext">\n    <label class="ui-label">${esc(d.label)}</label>\n    <div class="ui-rt-box"><div class="ui-rt-bar" aria-hidden="true"><span><b>B</b></span><span><i>I</i></span><span><u>U</u></span><span>≡</span><span>🔗</span></div><textarea class="ui-field ui-rt-area" rows="4" placeholder="${esc(d.placeholder)}"></textarea></div>\n    ${d.help ? `<div class="ui-help">${esc(d.help)}</div>` : ""}\n  </div>\n${foot("ui-richtext")}`;
+  },
+  extract: (html) => {
+    const block = uiSlice(html, "ui-richtext");
+    if (!block) throw new WebnetesError(`citizen "ui-richtext" extract: the class="nn-ui-richtext" anchor is missing — this markup is not this citizen's render`);
+    return {
+      label: uiLabel(block),
+      placeholder: unesc((block.match(/placeholder="([^"]*)"/) ?? ["", ""])[1] ?? ""),
+      help: uiHelp(block),
+    };
+  },
+};
+
+export { textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput };

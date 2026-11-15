@@ -443,6 +443,81 @@
     body.append(numRow("X", "x", posT, -4000, 4000, "px", basePos.x));
     body.append(numRow("Y", "y", posT, -4000, 4000, "px", basePos.y));
     body.append(numRow("Z ORDER", "z", st, 0, 999, "", effStyle("z")));
+    // Wix Studio Sizing & Position Parity: CSS unit sizing (%, vw, vh, auto,
+    // calc), min/max bounds, height behavior (Fixed / Fit to screen 100vh),
+    // responsive behavior (Scale / Relative / Fixed / Stretch / Hug),
+    // aspect-ratio lock, Position type (Default / Sticky / Pinned), Overflow.
+    const cssLenInputRow = (label, field, ph) => {
+      const row = S.el("div", { class: "style-row", "data-style": field });
+      row.append(S.el("span", { class: "style-label" }, label));
+      const cur = st[field];
+      const eff = effStyle(field);
+      const inp = S.el("input", { type: "text", value: cur ?? eff ?? "", placeholder: ph, spellcheck: "false" });
+      if (cur === undefined && eff !== undefined) inp.classList.add("bp-inherited");
+      inp.addEventListener("change", () => {
+        const raw = inp.value.trim();
+        if (!raw) delete st[field];
+        else if (/^\d+(\.\d+)?$/.test(raw)) st[field] = Number(raw);
+        else st[field] = raw;
+        S.record("style: " + field + " " + (st[field] ?? "reset") + (bpTag ? " @" + bpName : "") + " → " + key);
+        S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+      });
+      row.append(inp);
+      return row;
+    };
+    body.append(cssLenInputRow("CSS WIDTH", "cssW", "px · % · vw · auto · calc()"));
+    body.append(cssLenInputRow("CSS HEIGHT", "cssH", "px · % · vh · auto · calc()"));
+    body.append(cssLenInputRow("MIN / MAX W", "minW", "min-w (e.g. 240px)"));
+    body.append(cssLenInputRow("MAX WIDTH", "maxW", "max-w (e.g. 100%)"));
+    body.append(segRow("HEIGHT MODE", "heightMode", [["AUTO", "auto"], ["FIXED", "fixed"], ["100VH FIT", "fit-screen"]], effStyle("heightMode")));
+    body.append(segRow("RESPONSIVE", "responsive", [["SCALE", "scale"], ["REL", "relative"], ["FIXED", "fixed"], ["STRETCH", "stretch"], ["HUG", "hug"]], effStyle("responsive")));
+    body.append(cssLenInputRow("ASPECT", "aspectRatio", "auto · 16/9 · 4/3 · 1/1"));
+    body.append(segRow("POSITION", "posType", [["DEFAULT", "default"], ["STICKY", "sticky"], ["PINNED", "pinned"]], effStyle("posType")));
+    if (effStyle("posType") === "sticky" || effStyle("posType") === "pinned") {
+      body.append(segRow("PIN EDGE", "pinEdge", [["TOP", "top"], ["BOTTOM", "bottom"], ["BOTH", "both"]], effStyle("pinEdge")));
+      body.append(numRow("PIN OFFSET", "pinOffset", st, -500, 2000, "px", effStyle("pinOffset")));
+    }
+    body.append(segRow("OVERFLOW", "overflow", [["SHOW", "visible"], ["HIDE", "hidden"], ["SCROLL", "scroll"]], effStyle("overflow")));
+
+    // Wix Studio Section Grid Cell actions (Split H/V, Merge, Equalize) when a
+    // Grid section is selected
+    if (sec.kind === "grid") {
+      subHead("SECTION GRID CELLS");
+      const cellRow = S.el("div", { class: "style-row", "data-style": "grid-cells" });
+      cellRow.append(S.el("span", { class: "style-label" }, "CELLS"));
+      const cellSeg = S.el("div", { class: "style-seg" });
+      const liveGrid = state.working[sec.id] ?? (state.working[sec.id] = JSON.parse(JSON.stringify(sec.props ?? {})));
+      const addCellAct = (lab, fn) => {
+        const b = S.el("button", { type: "button" }, lab);
+        b.addEventListener("click", () => {
+          fn(liveGrid);
+          S.record("grid: " + lab.toLowerCase() + " → " + key);
+          S.renderInspector(); S.scheduleCompose(); S.focusSelected();
+        });
+        cellSeg.append(b);
+      };
+      addCellAct("SPLIT H", (g) => {
+        const cols = String(g.cols || "1fr,1fr").split(",").filter(Boolean);
+        if (cols.length < 16) g.cols = [...cols, "1fr"].join(",");
+        const cells = Array.isArray(g.cells) ? [...g.cells] : [];
+        if (cells.length < 16) cells.push({ cell: "New cell | Split horizontally." });
+        g.cells = cells;
+      });
+      addCellAct("SPLIT V", (g) => {
+        const rows = String(g.rows || "minmax(220px,Auto)").split(",").filter(Boolean);
+        if (rows.length < 16) g.rows = [...rows, "minmax(180px,Auto)"].join(",");
+      });
+      addCellAct("EQUALIZE", (g) => {
+        const n = Math.max(1, String(g.cols || "1fr,1fr").split(",").filter(Boolean).length);
+        g.cols = Array(n).fill("1fr").join(",");
+      });
+      addCellAct("MERGE", (g) => {
+        const cols = String(g.cols || "1fr,1fr").split(",").filter(Boolean);
+        if (cols.length > 1) g.cols = cols.slice(0, -1).join(",");
+      });
+      cellRow.append(cellSeg);
+      body.append(cellRow);
+    }
 
     // ISSUE-40/Wix per-breakpoint LAYOUT: Hide and visual re-order, available
     // only while a breakpoint context is active. Both write the bp override —
@@ -539,6 +614,8 @@
     fontRow.append(finp);
     body.append(fontRow);
     body.append(numRow("TEXT SIZE", "fontSize", st, 10, 200, "px", effStyle("fontSize")));
+    body.append(numRow("FLUID MIN", "fontMin", st, 8, 240, "px", effStyle("fontMin")));
+    body.append(numRow("FLUID MAX", "fontMax", st, 8, 240, "px", effStyle("fontMax")));
     body.append(numRow("TEXT WEIGHT", "fontWeight", st, 100, 900, "", effStyle("fontWeight")));
     body.append(colorRow("TEXT COLOR", "textColor"));
     body.append(numRow("LINE HEIGHT", "lineHeight", st, 0.5, 4, "", effStyle("lineHeight")));

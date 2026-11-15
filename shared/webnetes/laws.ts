@@ -15,6 +15,7 @@
  * guess. Laws reject; taste colors; everything not forbidden is allowed.
  */
 
+import { isVideoEmbedHost } from "./video-embed.ts";
 import { isMapEmbedUrl } from "./map-embed.ts";
 
 export type LawId =
@@ -142,16 +143,29 @@ export function validateOffline(html: string): LawViolation[] {
     const inAnchor = tagStart !== -1 && tagEnd !== -1 && html.slice(tagStart, tagEnd).startsWith("<a ");
     if (inAnchor) continue; // navigation — the airplane keeps the meaning
     if (ALLOWED_EXTERNAL.some((a) => url.startsWith(a))) continue;
-    // The Map element's live form. Wix's map IS Google Maps and Wix renders it
-    // with Wix's own Google key; this platform holds no key and the offline law
-    // admits no third-party fetch by default. So the live map is the author's
-    // explicit choice: the embed address Google Maps prints on
-    // "Share → Embed a map" (support.google.com/maps/answer/144361). Only
-    // Google's own /maps/embed?pb=… form passes — any other host or path still
-    // violates.
+    // The Video element's documented second source: an author-pasted web
+    // address from a social network ("YouTube, Vimeo, Facebook, etc."), which
+    // Wix embeds as an iframe. That explicit embed is the one external
+    // subresource the author asked for; any other iframe host still violates.
     const open = html.lastIndexOf("<", m.index ?? 0);
     const tagName = open === -1 ? "" : (/^<([a-z0-9]+)/i.exec(html.slice(open))?.[1] ?? "").toLowerCase();
-    if (tagName === "iframe" && isMapEmbedUrl(url)) continue;
+    if (tagName === "iframe") {
+      try {
+        if (isVideoEmbedHost(new URL(url).hostname)) continue;
+      } catch { /* an unparseable URL is not an allowed embed */ }
+      // The Map element's live form. Wix's map IS Google Maps and Wix renders
+      // it with Wix's own Google key; this platform holds no key and the
+      // offline law admits no third-party fetch by default. So the live map is
+      // the author's explicit choice: the embed address Google Maps prints on
+      // "Share → Embed a map" (MAP_EMBED docs). Only Google's own
+      // /maps/embed?pb=… form passes — any other host or path still violates.
+      if (isMapEmbedUrl(url)) continue;
+      // The Embed-a-site citizen's explicit HTTPS site window (marked with
+      // data-nn-embed="site" on the iframe when the author explicitly sets
+      // mode="site" and an https:// URL).
+      const tagClose = html.indexOf(">", m.index ?? 0);
+      if (open !== -1 && tagClose !== -1 && html.slice(open, tagClose).includes('data-nn-embed="site"')) continue;
+    }
     out.push(vi("offline", `external subresource: ${url.slice(0, 80)}`));
   }
   return out;

@@ -21,7 +21,7 @@ import { contact } from "./citizens/contact.ts";
 import { footer } from "./citizens/footer.ts";
 import { image } from "./citizens/image.ts";
 import { text, button, box } from "./citizens/basics.ts";
-import { textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete } from "./citizens/ui-components.ts";
+import { textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput } from "./citizens/ui-components.ts";
 import { repeater } from "./citizens/repeater.ts";
 import { grid } from "./citizens/grid.ts";
 import { video } from "./citizens/video.ts";
@@ -29,11 +29,13 @@ import { map } from "./citizens/map.ts";
 import { table } from "./citizens/table.ts";
 import { tabs } from "./citizens/tabs.ts";
 import { popup } from "./citizens/popup.ts";
+import { flexbox, stack, container, accordion, multistate } from "./citizens/layout-tools.ts";
+import { embed, lottie, social, shape, menu, textfx } from "./citizens/wix-elements.ts";
 
 export { MEDIA_TIERS } from "../tiers.ts";
 
 const BY_KIND = new Map<string, CitizenDef>(
-  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, repeater, grid, video, map, table, tabs, popup].map((c) => [c.kind, c]),
+  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput, repeater, grid, video, map, table, tabs, popup, flexbox, stack, container, accordion, multistate, embed, lottie, social, shape, menu, textfx].map((c) => [c.kind, c]),
 );
 
 export const CATALOG = BY_KIND;

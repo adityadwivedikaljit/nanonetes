@@ -48,14 +48,17 @@ const PAGE_LAYOUTS: readonly PageLayout[] = [
 
 // ---- the Wix-grade style vocabulary's boundary laws -----------------------
 // A CSS length: a number means px; a string is a verbatim unit (%, rem, em,
-// vw, vh) — the inspector's unit pickers are real, not a silently-dropped lie.
+// vw, vh, auto, max-content, fit-content, or calc(...)) — the inspector's unit
+// pickers are real, not a silently-dropped lie.
 const cssLenV = (v: unknown, path: string, max: number): number | string => {
   if (typeof v === "number") {
     if (!Number.isFinite(v) || v < 0 || v > max) throw new TypeError(`${path}: expected 0-${max}`);
     return v;
   }
-  const s = stringOf(v, path, { max: 24 });
-  if (!/^-?\d*\.?\d+(px|%|rem|em|vw|vh)$/.test(s)) throw new TypeError(`${path}: expected a number or a CSS length (px/%/rem/em/vw/vh)`);
+  const s = stringOf(v, path, { max: 48 });
+  if (!/^(-?\d*\.?\d+(px|%|rem|em|vw|vh|cqi|fr)|auto|max-content|min-content|fit-content|calc\([0-9a-zA-Z.%+\-*/ ()]+\))$/.test(s)) {
+    throw new TypeError(`${path}: expected a number or a CSS length (px/%/rem/em/vw/vh/auto/max-content/calc)`);
+  }
   return s;
 };
 // a {t,r,b,l} quad of CSS lengths (the per-side editors) — or a named key set
@@ -433,6 +436,32 @@ function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots
           if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`slots.${id}[${i}].style.fontFamily: expected a font family list`);
           out["fontFamily"] = fs;
         }
+        // Wix Studio Layout & Sizing Parity fields
+        for (const k of ["cssW", "cssH", "minW", "maxW", "minH", "maxH"] as const) {
+          if (so[k] !== undefined) out[k] = cssLenV(so[k], `slots.${id}[${i}].style.${k}`, 5000);
+        }
+        if (so["heightMode"] !== undefined) out["heightMode"] = enumV(so["heightMode"], `slots.${id}[${i}].style.heightMode`, ["fixed", "fit-screen", "auto"], 16);
+        if (so["responsive"] !== undefined) out["responsive"] = enumV(so["responsive"], `slots.${id}[${i}].style.responsive`, ["scale", "relative", "fixed", "stretch", "hug"], 16);
+        if (so["aspectRatio"] !== undefined) {
+          const ar = stringOf(so["aspectRatio"], `slots.${id}[${i}].style.aspectRatio`, { max: 20 });
+          if (!/^(auto|\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?)$/.test(ar)) throw new TypeError(`slots.${id}[${i}].style.aspectRatio: expected auto or W/H (e.g. 16/9)`);
+          out["aspectRatio"] = ar;
+        }
+        if (so["posType"] !== undefined) out["posType"] = enumV(so["posType"], `slots.${id}[${i}].style.posType`, ["default", "sticky", "pinned"], 12);
+        if (so["pinEdge"] !== undefined) out["pinEdge"] = enumV(so["pinEdge"], `slots.${id}[${i}].style.pinEdge`, ["top", "bottom", "both"], 12);
+        if (so["pinOffset"] !== undefined) {
+          const po = so["pinOffset"];
+          if (typeof po !== "number" || !Number.isFinite(po) || po < -500 || po > 2000) throw new TypeError(`slots.${id}[${i}].style.pinOffset: expected -500 to 2000`);
+          out["pinOffset"] = po;
+        }
+        if (so["overflow"] !== undefined) out["overflow"] = enumV(so["overflow"], `slots.${id}[${i}].style.overflow`, ["visible", "hidden", "scroll", "auto"], 12);
+        for (const fk of ["fontMin", "fontMax"] as const) {
+          if (so[fk] !== undefined) {
+            const fv = so[fk];
+            if (typeof fv !== "number" || !Number.isFinite(fv) || fv < 8 || fv > 240) throw new TypeError(`slots.${id}[${i}].style.${fk}: expected 8-240`);
+            out[fk] = fv;
+          }
+        }
         if (Object.keys(out).length) section["style"] = out;
       }
       // ISSUE-40: the per-breakpoint overrides ride the boundary like every
@@ -531,6 +560,31 @@ function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots
             const fs = stringOf(ff, `${path}.fontFamily`, { max: 80 });
             if (!/^[\w ,'-]+$/.test(fs)) throw new TypeError(`${path}.fontFamily: expected a font family list`);
             out["fontFamily"] = fs;
+          }
+          for (const k of ["cssW", "cssH", "minW", "maxW", "minH", "maxH"] as const) {
+            if (o[k] !== undefined) out[k] = cssLenV(o[k], `${path}.${k}`, 5000);
+          }
+          if (o["heightMode"] !== undefined) out["heightMode"] = enumV(o["heightMode"], `${path}.heightMode`, ["fixed", "fit-screen", "auto"], 16);
+          if (o["responsive"] !== undefined) out["responsive"] = enumV(o["responsive"], `${path}.responsive`, ["scale", "relative", "fixed", "stretch", "hug"], 16);
+          if (o["aspectRatio"] !== undefined) {
+            const ar = stringOf(o["aspectRatio"], `${path}.aspectRatio`, { max: 20 });
+            if (!/^(auto|\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?)$/.test(ar)) throw new TypeError(`${path}.aspectRatio: expected auto or W/H (e.g. 16/9)`);
+            out["aspectRatio"] = ar;
+          }
+          if (o["posType"] !== undefined) out["posType"] = enumV(o["posType"], `${path}.posType`, ["default", "sticky", "pinned"], 12);
+          if (o["pinEdge"] !== undefined) out["pinEdge"] = enumV(o["pinEdge"], `${path}.pinEdge`, ["top", "bottom", "both"], 12);
+          if (o["pinOffset"] !== undefined) {
+            const po = o["pinOffset"];
+            if (typeof po !== "number" || !Number.isFinite(po) || po < -500 || po > 2000) throw new TypeError(`${path}.pinOffset: expected -500 to 2000`);
+            out["pinOffset"] = po;
+          }
+          if (o["overflow"] !== undefined) out["overflow"] = enumV(o["overflow"], `${path}.overflow`, ["visible", "hidden", "scroll", "auto"], 12);
+          for (const fk of ["fontMin", "fontMax"] as const) {
+            if (o[fk] !== undefined) {
+              const fv = o[fk];
+              if (typeof fv !== "number" || !Number.isFinite(fv) || fv < 8 || fv > 240) throw new TypeError(`${path}.${fk}: expected 8-240`);
+              out[fk] = fv;
+            }
           }
           if (Object.keys(out).length) return out;
           return {};

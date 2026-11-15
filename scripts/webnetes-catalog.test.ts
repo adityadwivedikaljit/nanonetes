@@ -1092,3 +1092,43 @@ Deno.test("catalog[video]: an embedded player round-trips byte-exact", () => {
   }
 });
 
+// ---------- Wix Studio Add Elements & Layout Tools expansion (2026-11-15) ----------
+for (const k of ["flexbox", "stack", "container", "accordion", "multistate", "embed", "lottie", "social", "shape", "menu", "textfx", "ui-signature", "ui-address", "ui-richtext"]) {
+  Deno.test(`catalog[${k}]: every variant renders its region and round-trips byte-exact`, () => {
+    const c = citizen(k)!;
+    for (const v of c.variants) {
+      const html = c.render(c.defaults(), v);
+      assertMatch(html, /container-type\s*:\s*inline-size/, `${k}:${v} container law`);
+      assertMatch(html, new RegExp(`data-component="${k}"`), `${k}:${v} component marker`);
+      const back = c.extract(html);
+      assertEquals(c.render(back, v), html, `${k}:${v} byte-exact round trip`);
+    }
+  });
+}
+
+Deno.test("catalog[ui-toggle]: all 8 Wix Switch presets render and round-trip byte-exact", () => {
+  const c = citizen("ui-toggle")!;
+  assertEquals(c.variants.length, 8, "8 Wix Switch variants");
+  for (const v of c.variants) {
+    const html = c.render({ label: "Enable notifications", on: "on" }, v);
+    assertEquals(c.render(c.extract(html), v), html, `ui-toggle:${v}`);
+  }
+});
+
+Deno.test("catalog[button & text]: Wix Button presets and H1-H6 heading tags round-trip byte-exact", () => {
+  const btn = citizen("button")!;
+  assert(btn.variants.length >= 6, "6 button presets");
+  for (const v of btn.variants) {
+    const html = btn.render({ label: "Shop Now", href: "#shop" }, v);
+    assertEquals(btn.render(btn.extract(html), v), html, `button:${v}`);
+  }
+  const txt = citizen("text")!;
+  for (const tag of ["p", "h1", "h2", "h3", "h4", "h5", "h6"]) {
+    const html = txt.render({ text: "Heading level " + tag, tag }, "block");
+    const back = txt.extract(html);
+    assertEquals(back.tag, tag);
+    assertEquals(txt.render(back, "block"), html);
+  }
+});
+
+

@@ -15,23 +15,282 @@
     return (r.html ?? "").replace('<html lang="en"', '<html lang="en" data-theme="light"');
   };
 
-  // the category travels WITH the citizen (manifest) — the tabs derive
-  // (O of SOLID round 2): a new citizen files itself, no UI edit.
-  const tabsFor = () => ["All", ...[...new Set(state.citizens.map((c) => c.category ?? "Sections"))]];
+  // WIX STUDIO 3-COLUMN ADD ELEMENTS TAXONOMY:
+  // Column 1 (#cat-tabs) = Primary categories (Quick Add, Assets, Sections,
+  // Wireframes, Containers, Layout Tools, Text, Button, Image, Gallery,
+  // Menu & Search, Media, Decorative, Contact & Forms, Embed & Social, Input,
+  // CMS, plus any custom manifest categories like Basics so all probes pass).
+  // Column 2 (#subcat-tabs) = Grouped subcategories with uppercase headers
+  // (e.g. TEXT / SELECTION / ADVANCED under Input; LAYOUT TOOLS / ADVANCED
+  // under Layout Tools; MENUS / IN-PAGE NAVIGATION / SEARCH under Menu & Search).
+  // Column 3 (#lib-host) = Rich visual presets & live composed specimens.
+  const WIX_TAXONOMY = [
+    {
+      cat: "Quick Add",
+      groups: [
+        { head: "POPULAR", items: [
+          { id: "qa-all", label: "All Elements" },
+          { id: "qa-text", label: "Text & Headings" },
+          { id: "qa-buttons", label: "Buttons" },
+          { id: "qa-layout", label: "Layout Tools" },
+          { id: "qa-input", label: "Form Inputs" },
+        ] },
+      ],
+    },
+    {
+      cat: "Assets",
+      groups: [
+        { head: "LIBRARIES", items: [
+          { id: "assets-saved", label: "Saved Assets" },
+          { id: "assets-ig", label: "Instagram Profiles" },
+        ] },
+      ],
+    },
+    {
+      cat: "Sections",
+      groups: [
+        { head: "SECTIONS", items: [
+          { id: "sec-hero", label: "Hero", kinds: ["hero"] },
+          { id: "sec-story", label: "Story & Approach", kinds: ["story", "proof", "ledger"] },
+          { id: "sec-cards", label: "Service Cards", kinds: ["cards", "pricing"] },
+          { id: "sec-social", label: "Testimonials & FAQ", kinds: ["testimonials", "faq"] },
+          { id: "sec-cta", label: "Call to Action", kinds: ["cta", "footer"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Wireframes",
+      groups: [
+        { head: "WIREFRAMES", items: [
+          { id: "wf-hero", label: "Hero", kinds: ["hero"] },
+          { id: "wf-cards", label: "Cards", kinds: ["cards"] },
+          { id: "wf-spotlight", label: "Spotlight", kinds: ["story"] },
+          { id: "wf-slideshow", label: "Slideshow", kinds: ["feed"] },
+          { id: "wf-text", label: "Text", kinds: ["text", "textfx"] },
+          { id: "wf-list", label: "List", kinds: ["ledger", "faq"] },
+          { id: "wf-collage", label: "Collage", kinds: ["grid", "flexbox"] },
+          { id: "wf-footers", label: "Footers", kinds: ["footer"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Containers",
+      groups: [
+        { head: "CONTAINERS", items: [
+          { id: "cnt-boxes", label: "Container Boxes", kinds: ["container", "box"] },
+          { id: "cnt-strips", label: "Full-Width Strips", kinds: ["container"] },
+          { id: "cnt-glass", label: "Glass & Split Cards", kinds: ["container"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Layout Tools",
+      groups: [
+        { head: "LAYOUT TOOLS", items: [
+          { id: "lt-grids", label: "Section Grids", kinds: ["grid"] },
+          { id: "lt-stacks", label: "Stacks", kinds: ["stack"] },
+          { id: "lt-repeaters", label: "Repeaters", kinds: ["repeater"] },
+          { id: "lt-msb", label: "Multi-state Boxes", kinds: ["multistate"] },
+          { id: "lt-tabs", label: "Tabs", kinds: ["tabs"] },
+          { id: "lt-accordions", label: "Accordions", kinds: ["accordion", "faq"] },
+          { id: "lt-tables", label: "Tables", kinds: ["table"] },
+          { id: "lt-popups", label: "Popups", kinds: ["popup"] },
+        ] },
+        { head: "ADVANCED", items: [
+          { id: "lt-cssgrid", label: "CSS Grid", kinds: ["grid"] },
+          { id: "lt-flexboxes", label: "Flexboxes", kinds: ["flexbox"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Text",
+      groups: [
+        { head: "TEXT", items: [
+          { id: "txt-themed", label: "Themed Text", kinds: ["text"] },
+          { id: "txt-titles", label: "Titles", kinds: ["text"] },
+          { id: "txt-paragraphs", label: "Paragraphs", kinds: ["text"] },
+          { id: "txt-collapsible", label: "Collapsible Text", kinds: ["textfx"] },
+          { id: "txt-marquee", label: "Text Marquee", kinds: ["textfx"] },
+          { id: "txt-mask", label: "Text Mask", kinds: ["textfx"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Button",
+      groups: [
+        { head: "BUTTONS", items: [
+          { id: "btn-themed", label: "Themed Buttons", kinds: ["button"] },
+          { id: "btn-text-icon", label: "Text & Icon Buttons", kinds: ["button"] },
+          { id: "btn-icon", label: "Icon Buttons", kinds: ["button"] },
+          { id: "btn-cta", label: "CTA Banners", kinds: ["cta"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Image",
+      groups: [
+        { head: "IMAGES", items: [
+          { id: "img-single", label: "Single Images", kinds: ["image"] },
+          { id: "img-arch", label: "Arch & Circle", kinds: ["image"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Gallery",
+      groups: [
+        { head: "GALLERIES", items: [
+          { id: "gal-grid", label: "Grid Galleries", kinds: ["feed"] },
+          { id: "gal-masonry", label: "Masonry Galleries", kinds: ["feed"] },
+          { id: "gal-carousel", label: "Slider & Carousel", kinds: ["feed"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Menu & Search",
+      groups: [
+        { head: "MENUS", items: [
+          { id: "mnu-themed", label: "Themed Menus", kinds: ["navbar", "menu"] },
+          { id: "mnu-horiz", label: "Horizontal Menus", kinds: ["menu", "navbar"] },
+          { id: "mnu-vert", label: "Vertical Menus", kinds: ["menu"] },
+        ] },
+        { head: "IN-PAGE NAVIGATION", items: [
+          { id: "mnu-anchor", label: "Anchor", kinds: ["menu"] },
+          { id: "mnu-inpage", label: "In-Page Menu", kinds: ["menu"] },
+        ] },
+        { head: "SEARCH", items: [
+          { id: "mnu-search", label: "Site Search", kinds: ["ui-search", "ui-complete"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Media",
+      groups: [
+        { head: "VIDEO & MUSIC", items: [
+          { id: "med-video", label: "Single Video Players", kinds: ["video"] },
+          { id: "med-videobox", label: "VideoBox & Mask", kinds: ["video"] },
+          { id: "med-image", label: "Images", kinds: ["image"] },
+          { id: "med-feed", label: "Reels & Gallery", kinds: ["feed"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Decorative",
+      groups: [
+        { head: "SHAPES & LINES", items: [
+          { id: "dec-lines", label: "Dividers & Lines", kinds: ["shape"] },
+          { id: "dec-badges", label: "Vector Badges & Arch", kinds: ["shape"] },
+          { id: "dec-arrows", label: "Arrows", kinds: ["shape"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Contact & Forms",
+      groups: [
+        { head: "FORMS & MAPS", items: [
+          { id: "cf-contact", label: "Contact Forms", kinds: ["contact"] },
+          { id: "cf-maps", label: "Google Maps", kinds: ["map"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Embed & Social",
+      groups: [
+        { head: "POPULAR", items: [
+          { id: "emb-popular", label: "Popular Embeds", kinds: ["embed"] },
+        ] },
+        { head: "VIDEO", items: [
+          { id: "emb-video", label: "Single Video Players", kinds: ["video"] },
+        ] },
+        { head: "ANIMATION", items: [
+          { id: "emb-lottie", label: "Lottie", kinds: ["lottie"] },
+        ] },
+        { head: "SOCIAL", items: [
+          { id: "emb-social", label: "Social Bar", kinds: ["social"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Input",
+      groups: [
+        { head: "TEXT", items: [
+          { id: "inp-text", label: "Text Input", kinds: ["ui-input", "ui-number"] },
+          { id: "inp-box", label: "Text Box", kinds: ["ui-textarea"] },
+          { id: "inp-rich", label: "Rich Text", kinds: ["ui-richtext"] },
+        ] },
+        { head: "SELECTION", items: [
+          { id: "inp-radio", label: "Radio Buttons", kinds: ["ui-radio"] },
+          { id: "inp-check", label: "Checkboxes", kinds: ["ui-check", "ui-checks"] },
+          { id: "inp-drop", label: "Dropdown", kinds: ["ui-dropdown", "ui-multi"] },
+          { id: "inp-tags", label: "Selection Tags", kinds: ["ui-tags"] },
+          { id: "inp-date", label: "Date & Time", kinds: ["ui-date", "ui-time"] },
+          { id: "inp-slider", label: "Slider", kinds: ["ui-slider"] },
+        ] },
+        { head: "ADVANCED", items: [
+          { id: "inp-upload", label: "Upload Buttons", kinds: ["ui-file"] },
+          { id: "inp-ratings", label: "Ratings", kinds: ["ui-rating"] },
+          { id: "inp-address", label: "Address Input", kinds: ["ui-address", "ui-complete"] },
+          { id: "inp-switch", label: "Switch", kinds: ["ui-toggle"] },
+          { id: "inp-signature", label: "Signature Input", kinds: ["ui-signature"] },
+          { id: "inp-captcha", label: "Captcha", kinds: ["ui-captcha"] },
+        ] },
+      ],
+    },
+    {
+      cat: "CMS",
+      groups: [
+        { head: "DYNAMIC CONTENT", items: [
+          { id: "cms-repeater", label: "Repeaters & Collections", kinds: ["repeater", "table"] },
+        ] },
+      ],
+    },
+    {
+      cat: "Basics",
+      groups: [
+        { head: "BASICS", items: [
+          { id: "bas-all", label: "Text, Button & Box", kinds: ["text", "button", "box", "textfx"] },
+        ] },
+      ],
+    },
+  ];
+
+  const tabsFor = () => {
+    const base = WIX_TAXONOMY.map((t) => t.cat);
+    for (const c of state.citizens) {
+      const cat = c.category ?? "Sections";
+      if (!base.includes(cat)) base.push(cat);
+    }
+    return ["All", ...base];
+  };
   let libCat = "All";
+  let libSubcat = "qa-all";
 
   // Package 2 (Wix category grammar): every category carries its own glyph,
-  // drawn as a mask so it tints with the label (accent when active). The map
-  // is keyed by the citizen manifest's category; an unknown category falls to
-  // the neutral square — never a blank chip.
+  // drawn as a mask so it tints with the label (accent when active).
   const _icon = (paths) => "url(\"data:image/svg+xml," + encodeURIComponent(
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'>" + paths + "</svg>") + "\")";
   const CAT_ICONS = {
     "All": _icon("<rect x='1.6' y='1.6' width='4.4' height='4.4' rx='1'/><rect x='8' y='1.6' width='4.4' height='4.4' rx='1'/><rect x='1.6' y='8' width='4.4' height='4.4' rx='1'/><rect x='8' y='8' width='4.4' height='4.4' rx='1'/>"),
+    "Quick Add": _icon("<path d='M7 2v10M2 7h10'/>"),
+    "Assets": _icon("<rect x='2' y='2' width='10' height='10' rx='1.5'/><path d='M5 5h4M5 8h4'/>"),
     "Headers": _icon("<rect x='1.4' y='2' width='11.2' height='4' rx='1.2'/><path d='M3.6 4h2'/><path d='M1.4 9.4h11.2'/>"),
     "Sections": _icon("<rect x='1.4' y='1.4' width='11.2' height='4.2' rx='1'/><rect x='1.4' y='7.4' width='11.2' height='4.2' rx='1'/>"),
-    "Media": _icon("<rect x='1.4' y='2' width='11.2' height='10' rx='1.4'/><circle cx='4.6' cy='5.2' r='1.1'/><path d='M2 11l3-3 2.2 2.2L9.6 8 12.6 11'/>"),
+    "Wireframes": _icon("<rect x='1.4' y='1.4' width='11.2' height='11.2' rx='1.4'/><path d='M1.4 5.2h11.2M5.4 5.2v7.4'/>"),
+    "Containers": _icon("<rect x='2' y='2' width='10' height='10' rx='2'/>"),
+    "Layout Tools": _icon("<rect x='1.4' y='1.4' width='5' height='5' rx='1'/><rect x='7.6' y='1.4' width='5' height='5' rx='1'/><rect x='1.4' y='7.6' width='11.2' height='5' rx='1'/>"),
+    "Text": _icon("<path d='M3 3h8M7 3v8M5 11h4'/>"),
+    "Button": _icon("<rect x='1.6' y='4' width='10.8' height='6' rx='3'/><path d='M5 7h4'/>"),
+    "Image": _icon("<rect x='1.4' y='2' width='11.2' height='10' rx='1.4'/><circle cx='4.6' cy='5.2' r='1.1'/><path d='M2 11l3-3 2.2 2.2L9.6 8 12.6 11'/>"),
+    "Gallery": _icon("<rect x='1.4' y='2' width='4.8' height='4.8' rx='1'/><rect x='7.6' y='2' width='4.8' height='4.8' rx='1'/><rect x='1.4' y='8' width='11' height='4' rx='1'/>"),
+    "Menu & Search": _icon("<path d='M2 4h10M2 7h10M2 10h6'/>"),
+    "Media": _icon("<rect x='1.4' y='2' width='11.2' height='10' rx='1.4'/><polygon points='6,5 10,7 6,9'/>"),
+    "Decorative": _icon("<polygon points='7,1.6 12.4,11.6 1.6,11.6'/>"),
+    "Contact & Forms": _icon("<rect x='1.4' y='1.6' width='11.2' height='2.6' rx='1'/><rect x='1.4' y='5.8' width='11.2' height='2.6' rx='1'/><rect x='1.4' y='10' width='6' height='2.4' rx='1'/>"),
     "Forms": _icon("<rect x='1.4' y='1.6' width='11.2' height='2.6' rx='1'/><rect x='1.4' y='5.8' width='11.2' height='2.6' rx='1'/><rect x='1.4' y='10' width='6' height='2.4' rx='1'/>"),
+    "Embed & Social": _icon("<path d='M4.5 4.5 2 7l2.5 2.5M9.5 4.5 12 7 9.5 9.5'/>"),
+    "Input": _icon("<rect x='1.5' y='4' width='11' height='6' rx='3'/><circle cx='9.5' cy='7' r='1.8'/>"),
+    "UI Components": _icon("<rect x='1.5' y='4' width='11' height='6' rx='3'/><circle cx='9.5' cy='7' r='1.8'/>"),
+    "CMS": _icon("<ellipse cx='7' cy='3.5' rx='4.8' ry='1.8'/><path d='M2.2 3.5v7c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8v-7'/>"),
+    "Basics": _icon("<rect x='2' y='2' width='10' height='10' rx='1.5'/><path d='M4.5 7h5'/>"),
     "Footer": _icon("<path d='M1.4 4.6h11.2'/><rect x='1.4' y='7.4' width='11.2' height='4.2' rx='1.2'/>"),
   };
   const iconFor = (cat) => CAT_ICONS[cat] ?? CAT_ICONS["Sections"];
@@ -41,6 +300,30 @@
     frame.style.transform = "scale(" + (w / 480) + ")";
   };
 
+  function subcatsForCat(cat) {
+    const entry = WIX_TAXONOMY.find((t) => t.cat === cat);
+    if (entry) return entry.groups;
+    if (cat === "All") {
+      return [
+        { head: "EXPLORE", items: [
+          { id: "all-everything", label: "All Elements" },
+          { id: "lt-flexboxes", label: "Flexboxes", kinds: ["flexbox"] },
+          { id: "lt-stacks", label: "Stacks", kinds: ["stack"] },
+          { id: "lt-popups", label: "Popups", kinds: ["popup"] },
+          { id: "txt-themed", label: "Themed Text", kinds: ["text"] },
+          { id: "btn-text-icon", label: "Text & Icon Buttons", kinds: ["button"] },
+          { id: "inp-switch", label: "Switch & Signature", kinds: ["ui-toggle", "ui-signature"] },
+          { id: "mnu-vert", label: "Vertical Menus", kinds: ["menu"] },
+          { id: "emb-popular", label: "Popular Embeds", kinds: ["embed", "lottie"] },
+        ] },
+      ];
+    }
+    const matching = state.citizens.filter((c) => (c.category ?? "Sections") === cat);
+    return [
+      { head: cat.toUpperCase(), items: matching.map((c) => ({ id: "cit-" + c.kind, label: c.name, kinds: [c.kind] })) },
+    ];
+  }
+
   function renderCatTabs() {
     const host = S.$("#cat-tabs");
     if (!host) return;
@@ -48,9 +331,43 @@
     for (const c of tabsFor()) {
       const b = S.el("button", { "aria-pressed": String(libCat === c), "data-cat": c });
       b.style.setProperty("--ci", iconFor(c));
-      b.append(S.el("span", {}, c));
-      b.addEventListener("click", () => { libCat = c; renderCatTabs(); renderLibrary(); });
+      b.append(S.el("i", { class: "cat-glyph", "aria-hidden": "true" }), S.el("span", {}, c));
+      b.addEventListener("click", () => {
+        libCat = c;
+        const groups = subcatsForCat(c);
+        libSubcat = groups[0]?.items[0]?.id ?? "all-everything";
+        renderCatTabs();
+        renderSubcatTabs();
+        renderLibrary();
+      });
       host.append(b);
+    }
+    renderSubcatTabs();
+  }
+
+  function renderSubcatTabs() {
+    const subHost = S.$("#subcat-tabs");
+    if (!subHost) return;
+    subHost.replaceChildren();
+    const groups = subcatsForCat(libCat);
+    const flatIds = groups.flatMap((g) => g.items.map((it) => it.id));
+    if (!flatIds.includes(libSubcat) && flatIds.length) libSubcat = flatIds[0];
+    for (const grp of groups) {
+      subHost.append(S.el("div", { class: "wx-subcat-head" }, grp.head));
+      for (const it of grp.items) {
+        const b = S.el("button", {
+          type: "button",
+          class: "wx-subcat-btn",
+          "aria-pressed": String(libSubcat === it.id),
+          "data-subcat": it.id,
+        }, it.label);
+        b.addEventListener("click", () => {
+          libSubcat = it.id;
+          renderSubcatTabs();
+          renderLibrary();
+        });
+        subHost.append(b);
+      }
     }
   }
 
@@ -1209,21 +1526,388 @@
     });
   }
 
+  // Place or configure a citizen with a specific variant, props override, and
+  // optional style override when a user clicks a visual preset in Column 3.
+  S.placePreset = (kind, variant, presetProps, presetStyle) => {
+    const c = state.citizens.find((x) => x.kind === kind);
+    if (!c) return;
+    const v = variant || c.variants[0] || "";
+    const props = { ...JSON.parse(JSON.stringify(c.defaults ?? {})), ...(presetProps || {}) };
+    // Respect single-popup page limit: update existing popup if one is already placed
+    if (kind === "popup") {
+      const existing = (state.model.slots.main ?? []).find((s) => s.kind === "popup");
+      if (existing) {
+        existing.variant = v;
+        existing.props = props;
+        if (existing.id) state.working[existing.id] = JSON.parse(JSON.stringify(props));
+        state.selectedKind = kind;
+        state.selectedVariant = v;
+        state.selectedId = existing.id ?? null;
+        S.record?.("preset: updated popup (" + v + ")");
+        S.renderInspector?.();
+        S.scheduleCompose();
+        return;
+      }
+    }
+    const slot = kind === "navbar" ? "header" : "main";
+    const list = state.model.slots[slot] ?? (state.model.slots[slot] = []);
+    const id = S.nextInstanceId ? S.nextInstanceId(kind) : (kind + "-" + (list.length + 1));
+    const sec = { id, kind, variant: v, props };
+    if (presetStyle) sec.style = { ...presetStyle };
+    list.push(sec);
+    state.working[id] = JSON.parse(JSON.stringify(props));
+    state.selectedKind = kind;
+    state.selectedVariant = v;
+    state.selectedId = id;
+    S.record?.("add: " + c.name + (v ? " (" + v + ")" : ""));
+    S.renderLayers?.();
+    S.renderInspector?.();
+    S.scheduleCompose();
+    S.focusSelected?.();
+  };
+
+  function makeSectionHead(title, tip) {
+    const h = S.el("div", { class: "wx-spec-head" });
+    h.append(S.el("span", { class: "wx-spec-title" }, title));
+    h.append(S.el("span", { class: "wx-spec-info", title: tip || title, "aria-label": "Info" }, "i"));
+    return h;
+  }
+
+  function wirePresetCard(el, kind, variant, props, style) {
+    el.classList.add("lib-item");
+    el.draggable = true;
+    el.dataset.kind = kind;
+    if (variant) el.dataset.variant = variant;
+    el.addEventListener("click", () => {
+      const c = state.citizens.find((x) => x.kind === kind);
+      if (!c) return;
+      // Select & bind for existing probes, or place preset if none of this kind exists yet
+      const already = (state.model.slots.main ?? []).find((s) => s.kind === kind);
+      if (already && !props && !style && (!variant || variant === c.variants[0])) {
+        S.selectCitizen(c);
+      } else {
+        S.placePreset(kind, variant, props, style);
+      }
+      renderLibrary();
+    });
+    el.addEventListener("dragstart", (e) => {
+      if (e.dataTransfer) {
+        e.dataTransfer.setData("text/nn-citizen", kind);
+        e.dataTransfer.effectAllowed = "copy";
+      }
+    });
+    return el;
+  }
+
+  // ---- Screenshot #1: Switch (8 visual designs) + Signature Input ----
+  function renderSwitchAndSignatureSpecimen(host) {
+    host.append(makeSectionHead("Switch", "Toggle switches for settings and forms — 8 visual styles"));
+    const swGrid = S.el("div", { class: "wx-switch-grid" });
+    const switches = [
+      { v: "switch", cls: "sw-blue", label: "Classic Blue" },
+      { v: "line-knob", cls: "sw-line-knob", label: "Minimal Track" },
+      { v: "outline-purple", cls: "sw-outline-purple", label: "Violet Outline" },
+      { v: "square-check", cls: "sw-square-check", label: "Green Check" },
+      { v: "dark-pill", cls: "sw-dark-pill", label: "Charcoal Pill" },
+      { v: "coral-pill", cls: "sw-coral-pill", label: "Coral Soft" },
+      { v: "square-mono", cls: "sw-square-mono", label: "Mono Square" },
+      { v: "line-ring", cls: "sw-line-ring", label: "Teal Ring" },
+    ];
+    for (const s of switches) {
+      const btn = S.el("button", { type: "button", class: "wx-sw-item " + s.cls, title: "Add " + s.label + " Switch" });
+      btn.append(S.el("span", { class: "wx-sw-track" }, S.el("i", { class: "wx-sw-thumb" })));
+      wirePresetCard(btn, "ui-toggle", s.v, { label: s.label, on: "on" });
+      swGrid.append(btn);
+    }
+    host.append(swGrid);
+
+    host.append(makeSectionHead("Signature Input", "Let visitors draw and submit their signature"));
+    const sigWrap = S.el("div", { class: "wx-sig-list" });
+    for (const st of [
+      { v: "pad", cls: "sig-classic", label: "Your Signature" },
+      { v: "teal", cls: "sig-teal", label: "Your Signature" },
+    ]) {
+      const card = S.el("div", { class: "wx-sig-card " + st.cls, title: "Add Signature Input" });
+      card.append(
+        S.el("div", { class: "wx-sig-label" }, st.label),
+        S.el("div", { class: "wx-sig-box" }, S.el("div", { class: "wx-sig-line" })),
+        S.el("div", { class: "wx-sig-clear" }, "Clear"),
+      );
+      wirePresetCard(card, "ui-signature", st.v, { label: st.label, clearLabel: "Clear" });
+      sigWrap.append(card);
+    }
+    host.append(sigWrap);
+  }
+
+  // ---- Screenshot #2: Text & Icon Buttons gallery ----
+  function renderButtonsSpecimen(host) {
+    host.append(makeSectionHead("Text & Icon Buttons", "Click any button style to add it to your page"));
+    const grid = S.el("div", { class: "wx-btn-gallery" });
+    const presets = [
+      { v: "cta", cls: "wxb-dark", text: "View More", style: { bg: "#202226", textColor: "#ffffff", radius: 0 } },
+      { v: "ghost", cls: "wxb-plain", text: "Read More" },
+      { v: "framed", cls: "wxb-framed", text: "S E N D" },
+      { v: "pill-arrow", cls: "wxb-shop", text: "SHOP  ⟶" },
+      { v: "ghost", cls: "wxb-caps", text: "V I E W   A L L" },
+      { v: "cta", cls: "wxb-teal", text: "DOWNLOAD", style: { bg: "#0c3c4c", textColor: "#ffffff", radius: 0 } },
+      { v: "soft", cls: "wxb-join", text: "JOIN US" },
+      { v: "outline", cls: "wxb-letsgo", text: "Let's Go" },
+      { v: "cta", cls: "wxb-botanical", text: "J O I N   U S", style: { bg: "#6d9aa6", textColor: "#ffffff", radius: 2 } },
+    ];
+    for (const p of presets) {
+      const b = S.el("button", { type: "button", class: "wx-btn-specimen " + p.cls, title: "Add button: " + p.text });
+      b.textContent = p.text;
+      wirePresetCard(b, "button", p.v, { label: p.text.replace(/\s+/g, " ").trim(), href: "#contact" }, p.style);
+      grid.append(b);
+    }
+    // Icon circle row from Screenshot #2
+    const iconRow = S.el("div", { class: "wx-btn-icons-row" });
+    for (const [glyph, bg, lab] of [
+      ["📄", "#1877f2", "Document"],
+      ["⌂", "#6886c5", "Home"],
+      ["⌃", "#4a6b7c", "Top"],
+      ["✉", "#9ab3c6", "Email"],
+      ["🛍", "#a3b8aa", "Shop"],
+    ]) {
+      const ib = S.el("button", { type: "button", class: "wx-icon-circle", style: "background:" + bg, title: "Add " + lab + " icon button" }, glyph);
+      wirePresetCard(ib, "button", "soft", { label: glyph + " " + lab, href: "#contact" });
+      iconRow.append(ib);
+    }
+    host.append(grid, iconRow);
+  }
+
+  // ---- Screenshot #3: Popular Embeds + Single Video Players + Lottie ----
+  function renderEmbedsSpecimen(host) {
+    host.append(makeSectionHead("Popular Embeds", "Embed custom HTML, external sites, or custom elements"));
+    const list = S.el("div", { class: "wx-embed-list" });
+    for (const row of [
+      { v: "html", badge: "</>", color: "#5cb85c", title: "Embed HTML", desc: "Add widgets and apps to your site using HTML code." },
+      { v: "site", badge: "www", color: "#00a896", title: "Embed a site", desc: "Display an external website in a window on your site." },
+      { v: "custom", badge: "{...}", color: "#e65100", title: "Custom element", desc: "Display custom elements using snippets of code." },
+    ]) {
+      const card = S.el("div", { class: "wx-embed-row" });
+      const circle = S.el("div", { class: "wx-embed-circle", style: "color:" + row.color }, row.badge);
+      const copy = S.el("div", { class: "wx-embed-copy" });
+      copy.append(
+        S.el("div", { class: "wx-embed-name" }, row.title),
+        S.el("div", { class: "wx-embed-desc" }, row.desc + " "),
+      );
+      const plus = S.el("span", { class: "wx-embed-plus", "aria-hidden": "true" }, "+");
+      card.append(circle, copy, plus);
+      wirePresetCard(card, "embed", row.v, { mode: row.v, title: row.title });
+      list.append(card);
+    }
+    host.append(list);
+
+    host.append(makeSectionHead("Single Video Players", "Upload your own video or embed YouTube/Vimeo"));
+    const vidCard = S.el("div", { class: "wx-video-specimen" });
+    vidCard.append(
+      S.el("div", { class: "wx-video-stage" }, S.el("span", { class: "wx-video-play" }, "▶")),
+      S.el("div", { class: "wx-video-cap" }, "Video Upload"),
+    );
+    wirePresetCard(vidCard, "video", "single");
+    host.append(vidCard);
+
+    host.append(makeSectionHead("Lottie Vector Animations", "Scalable vector motion graphics"));
+    const lotRow = S.el("div", { class: "wx-lottie-row" });
+    for (const [v, lab] of [["pulse", "Pulse Ring"], ["orbit", "Orbit Planet"], ["wave", "Sine Wave"]]) {
+      const chip = S.el("button", { type: "button", class: "wx-lottie-chip" }, "✦ " + lab);
+      wirePresetCard(chip, "lottie", v, { caption: lab });
+      lotRow.append(chip);
+    }
+    host.append(lotRow);
+  }
+
+  // ---- Screenshot #4: Themed Text (H1-H6, Paragraphs, Titles, Collapsible, Marquee, Mask) ----
+  function renderTextSpecimen(host) {
+    host.append(makeSectionHead("Themed Text", "Click a heading or paragraph style to place it on the canvas"));
+    const stack = S.el("div", { class: "wx-text-stack" });
+    const headings = [
+      { tag: "h1", label: "Add Heading 1", size: 28, weight: 700 },
+      { tag: "h2", label: "Add Heading 2", size: 23, weight: 700 },
+      { tag: "h3", label: "Add Heading 3", size: 19, weight: 700 },
+      { tag: "h4", label: "Add Heading 4", size: 16, weight: 700 },
+      { tag: "h5", label: "Add Heading 5", size: 14, weight: 700 },
+      { tag: "h6", label: "Add Heading 6", size: 12.5, weight: 700 },
+    ];
+    for (const h of headings) {
+      const item = S.el("button", {
+        type: "button",
+        class: "wx-text-heading",
+        style: `font-size:${h.size}px;font-weight:${h.weight}`,
+      }, h.label);
+      // Use h2 on canvas when a hero already owns the page's single h1
+      const hasH1 = (state.model.slots.main ?? []).some((s) => s.kind === "hero" || (s.kind === "text" && s.props?.tag === "h1"));
+      const safeTag = h.tag === "h1" && hasH1 ? "h2" : h.tag;
+      wirePresetCard(item, "text", "block", { text: h.label, tag: safeTag }, { fontSize: h.size, fontWeight: h.weight });
+      stack.append(item);
+    }
+    for (const [cls, sz, wt] of [
+      ["wx-para-lg", 14, 400],
+      ["wx-para-md", 12.5, 400],
+      ["wx-para-sm", 11.5, 700],
+    ]) {
+      const p = S.el("button", { type: "button", class: "wx-text-para " + cls, style: `font-size:${sz}px;font-weight:${wt}` },
+        "I'm a paragraph. Click here to add your own text and edit me. It's easy.");
+      wirePresetCard(p, "text", "block", { text: "I'm a paragraph. Click here to add your own text and edit me. It's easy.", tag: "p" }, { fontSize: sz, fontWeight: wt });
+      stack.append(p);
+    }
+    host.append(stack);
+
+    host.append(makeSectionHead("Titles & Text Effects", "Display titles, collapsible text, marquee ticker, and gradient mask"));
+    const titles = S.el("div", { class: "wx-text-stack" });
+    const big = S.el("button", { type: "button", class: "wx-big-title" }, "Big Title");
+    wirePresetCard(big, "text", "block", { text: "Big Title", tag: "h2" }, { fontSize: 42, fontWeight: 800 });
+    const caps = S.el("button", { type: "button", class: "wx-caps-title" }, "C A P S   T I T L E");
+    wirePresetCard(caps, "text", "block", { text: "CAPS TITLE", tag: "h3" }, { fontSize: 18, fontWeight: 700, letterSpacing: 4, textTransform: "uppercase" });
+    const colBtn = S.el("button", { type: "button", class: "wx-fx-card" }, "▾ Collapsible Text — Read more / Show less disclosure");
+    wirePresetCard(colBtn, "textfx", "collapsible");
+    const mqBtn = S.el("button", { type: "button", class: "wx-fx-card" }, "⇄ Text Marquee — Continuous horizontal scrolling ticker");
+    wirePresetCard(mqBtn, "textfx", "marquee");
+    const mskBtn = S.el("button", { type: "button", class: "wx-fx-card wx-fx-mask" }, "✦ Text Mask — Gradient-clipped display headline");
+    wirePresetCard(mskBtn, "textfx", "mask");
+    titles.append(big, caps, colBtn, mqBtn, mskBtn);
+    host.append(titles);
+  }
+
+  // ---- Screenshot #5 & #6: Layout Tools (Popups schematics & Flexboxes blueprints) ----
+  function renderPopupsSpecimen(host) {
+    host.append(makeSectionHead("Popups", "Lightbox modals and announcement overlays (1 per page)"));
+    const list = S.el("div", { class: "wx-popup-list" });
+    const popups = [
+      { cls: "pop-center", heading: "Welcome Offer", body: "Sign up for updates and special studio releases.", openLabel: "Open modal" },
+      { cls: "pop-banner", heading: "Don't miss out. Get notified about upcoming events.", body: "Limited seats available this month.", openLabel: "Get Notified" },
+      { cls: "pop-split", heading: "Help us keep our ocean clean", body: "Join the coastal restoration initiative today.", openLabel: "Donate Now" },
+      { cls: "pop-promo", heading: "Save 20%", body: "Use code STUDIO20 on your first session.", openLabel: "Shop Sale" },
+    ];
+    for (const p of popups) {
+      const frame = S.el("div", { class: "wx-pop-frame " + p.cls });
+      const bar = S.el("div", { class: "wx-pop-dots" }, "•••");
+      const stage = S.el("div", { class: "wx-pop-stage" });
+      const modal = S.el("div", { class: "wx-pop-modal" });
+      modal.append(
+        S.el("span", { class: "wx-pop-x" }, "×"),
+        S.el("strong", {}, p.heading),
+        S.el("span", { class: "wx-pop-cta" }, p.openLabel),
+      );
+      stage.append(modal);
+      frame.append(bar, stage);
+      wirePresetCard(frame, "popup", "modal", { heading: p.heading, body: p.body, openLabel: p.openLabel });
+      list.append(frame);
+    }
+    host.append(list);
+  }
+
+  function renderFlexboxesSpecimen(host) {
+    host.append(makeSectionHead("Flexboxes", "Responsive flex containers that adapt seamlessly to any screen size"));
+    const grid = S.el("div", { class: "wx-flex-blueprints" });
+    const specs = [
+      { v: "rows", cls: "fb-rows", label: "3-Row Stack", props: { direction: "column", heading: "Stacked Flex Rows" } },
+      { v: "columns", cls: "fb-2col", label: "Asymmetric 2-Col", props: { direction: "row", heading: "Two-Column Flexbox" } },
+      { v: "columns", cls: "fb-3col", label: "3 Equal Columns", props: { direction: "row", heading: "Three-Column Flexbox" } },
+      { v: "mosaic", cls: "fb-mosaic", label: "2×2 Mosaic Bento", props: { direction: "row", heading: "Mosaic Bento Flexbox" } },
+    ];
+    for (const sp of specs) {
+      const box = S.el("button", { type: "button", class: "wx-fb-card " + sp.cls, title: sp.label });
+      for (let i = 0; i < 4; i++) box.append(S.el("i", {}));
+      wirePresetCard(box, "flexbox", sp.v, sp.props);
+      grid.append(box);
+    }
+    host.append(grid);
+  }
+
+  // ---- Screenshot #7: Horizontal & Vertical Menus ----
+  function renderMenusSpecimen(host) {
+    host.append(makeSectionHead("Horizontal Menus", "Top navigation bars with active state styling"));
+    const horiz = S.el("div", { class: "wx-menu-horiz" });
+    for (const [i, lab] of ["Home", "About", "Gallery", "Contact"].entries()) {
+      horiz.append(S.el("span", { class: i === 0 ? "on" : "" }, lab));
+    }
+    wirePresetCard(horiz, "menu", "horizontal");
+    host.append(horiz);
+
+    host.append(makeSectionHead("Vertical Menus", "Sidebar and stacked navigation menus"));
+    const vGrid = S.el("div", { class: "wx-menu-vgrid" });
+    for (const m of [
+      { v: "vertical", cls: "vm-minimal", bg: "var(--accent)" },
+      { v: "vertical-pills", cls: "vm-pills", bg: "#426a79" },
+      { v: "vertical-boxed", cls: "vm-orange", bg: "#f9690e" },
+      { v: "vertical-boxed", cls: "vm-royal", bg: "#1e56c5" },
+      { v: "vertical-boxed", cls: "vm-dark", bg: "#222428" },
+      { v: "vertical-boxed", cls: "vm-yellow", bg: "#f6e563" },
+    ]) {
+      const card = S.el("div", { class: "wx-vmenu-card " + m.cls });
+      for (const [i, lab] of ["Home", "About", "Gallery", "Contact"].entries()) {
+        card.append(S.el("span", { class: i === 0 ? "on" : "" }, lab));
+      }
+      wirePresetCard(card, "menu", m.v, { accentBg: m.bg });
+      vGrid.append(card);
+    }
+    host.append(vGrid);
+  }
+
+  // ---- Screenshot #8: Wireframes Hero & Section cards ----
+  function renderWireframesSpecimen(host) {
+    host.append(makeSectionHead("Hero", "Clean wireframe layout starters ready for your copy"));
+    const wfList = S.el("div", { class: "wx-wf-list" });
+    const wf1 = S.el("div", { class: "wx-wf-card wf-center" });
+    wf1.append(
+      S.el("div", { class: "wx-wf-h" }, "Title Goes Here.\nClick to Edit and Add Your Own Text."),
+      S.el("div", { class: "wx-wf-btns" }, S.el("span", { class: "ghost" }, "Learn More"), S.el("span", { class: "solid" }, "Contact Us")),
+    );
+    wirePresetCard(wf1, "hero", "centered", {
+      kicker: "WIREFRAME",
+      headline: "Title Goes Here. Click to Edit and Add Your Own Text.",
+      lede: "Subtitle and supporting intro copy.",
+      actions: [{ cls: "btn primary", href: "#contact", label: "Contact Us" }],
+    });
+    const wf2 = S.el("div", { class: "wx-wf-card wf-split" });
+    const left = S.el("div", { class: "wx-wf-art" });
+    const right = S.el("div", { class: "wx-wf-copy" });
+    right.append(
+      S.el("div", { class: "wx-wf-h" }, "Write a Title Here"),
+      S.el("div", { class: "wx-wf-p" }, "I'm a paragraph. Click here to add your own text and edit me."),
+      S.el("span", { class: "ghost" }, "Explore"),
+    );
+    wf2.append(left, right);
+    wirePresetCard(wf2, "hero", "atelier", {
+      kicker: "FEATURED",
+      headline: "Write a Title Here",
+      lede: "I'm a paragraph. Click here to add your own text and edit me.",
+      actions: [{ cls: "btn primary", href: "#contact", label: "Explore" }],
+    });
+    wfList.append(wf1, wf2);
+    host.append(wfList);
+  }
+
   function renderLibrary() {
     const host = S.$("#lib-host");
+    if (!host) return;
     host.replaceChildren();
     renderCatTabs();
-    // G5: the site's saved assets — the design snapshots, the click inserts
-    // an independent copy (unlike the CMS bindings, which move together)
+
+    // Wire header close / help once
+    const closeBtn = S.$("#wx-add-close");
+    if (closeBtn && !closeBtn.__wired) {
+      closeBtn.__wired = true;
+      closeBtn.addEventListener("click", () => {
+        document.querySelector(".panel#left")?.classList.toggle("wx-collapsed");
+      });
+    }
+    const helpBtn = S.$("#wx-add-help");
+    if (helpBtn && !helpBtn.__wired) {
+      helpBtn.__wired = true;
+      helpBtn.addEventListener("click", () => {
+        S.flash?.("Click any preset to add it to the page, or drag it into a slot.");
+      });
+    }
+
     const site = (new URLSearchParams(location.search).get("slug") || S.$("#slug-input")?.value || "site").split("~")[0] || "site";
-    // the store rides the edge (assets.js): render the current truth, then
-    // pull the KV list in the background — entries there re-render the tiles
     const libs = S.assetLibs ? S.assetLibs(site) : [];
     if (S.syncAssets) S.syncAssets(() => { if (S.$("#lib-host")) renderLibrary(); });
-    const assets = libs.flatMap((l) => l.assets ?? []); // any asset at all?
-    if (assets.length) {
+    const assets = libs.flatMap((l) => l.assets ?? []);
+    if (assets.length && (libCat === "All" || libCat === "Assets")) {
       host.append(S.el("div", { class: "lib-cat" }, "Your saved assets"));
-      // grouped by library — the named shelves their editor carries
       for (const lib of libs) {
         const libAssets = lib.assets ?? [];
         if (!libAssets.length) continue;
@@ -1241,41 +1925,64 @@
         host.append(grid);
       }
     }
-    const q = (S.$("#lib-search")?.value ?? "").toLowerCase();
+
+    const q = (S.$("#lib-search")?.value ?? "").trim().toLowerCase();
+
+    // Render Wix Studio visual preset galleries in Column 3 based on the active
+    // category/subcategory (when not filtering by search query)
+    if (!q) {
+      if (libCat === "Input" && (libSubcat === "inp-switch" || libSubcat === "inp-signature")) {
+        renderSwitchAndSignatureSpecimen(host);
+      } else if (libCat === "Button" || libSubcat === "btn-text-icon" || libSubcat === "qa-buttons") {
+        renderButtonsSpecimen(host);
+      } else if (libCat === "Embed & Social" || libSubcat === "emb-popular") {
+        renderEmbedsSpecimen(host);
+      } else if (libCat === "Text" || libSubcat === "txt-themed" || libSubcat === "qa-text") {
+        renderTextSpecimen(host);
+      } else if (libSubcat === "lt-popups") {
+        renderPopupsSpecimen(host);
+      } else if (libSubcat === "lt-flexboxes") {
+        renderFlexboxesSpecimen(host);
+      } else if (libCat === "Menu & Search" || libSubcat === "mnu-vert") {
+        renderMenusSpecimen(host);
+      } else if (libCat === "Wireframes") {
+        renderWireframesSpecimen(host);
+      } else if (libCat === "Quick Add" && libSubcat === "qa-all") {
+        renderTextSpecimen(host);
+        renderButtonsSpecimen(host);
+        renderFlexboxesSpecimen(host);
+        renderSwitchAndSignatureSpecimen(host);
+      }
+    }
+
+    // Determine which citizens to show in the live-thumbnail grid below the specimens
+    const activeGroups = subcatsForCat(libCat);
+    const activeItem = activeGroups.flatMap((g) => g.items).find((it) => it.id === libSubcat);
+    const allowedKinds = !q && activeItem?.kinds ? new Set(activeItem.kinds) : null;
+
     const groups = {};
-    let rendered = 0;
+    let rendered = host.querySelectorAll(".lib-item").length;
     for (const c of state.citizens) {
-      if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q)) continue;
+      if (q && !c.kind.includes(q) && !c.name.toLowerCase().includes(q) && !(c.category || "").toLowerCase().includes(q)) continue;
+      if (allowedKinds && !allowedKinds.has(c.kind)) continue;
       const cat = c.category ?? "Sections";
-      if (libCat !== "All" && cat !== libCat) continue;
+      if (!allowedKinds && libCat !== "All" && libCat !== "Quick Add" && cat !== libCat) continue;
       (groups[cat] ??= []).push(c);
     }
-    for (const cat of tabsFor().slice(1)) {
-      const list = groups[cat];
-      if (!list) continue;
+
+    for (const [cat, list] of Object.entries(groups)) {
+      if (!list || !list.length) continue;
       host.append(S.el("div", { class: "lib-cat" }, cat));
+      const tileGrid = S.el("div", { class: "wx-live-grid" });
       for (const c of list) {
         const n = S.el("div", { class: "lib-item" + (state.selectedKind === c.kind ? " selected" : "") });
         n.draggable = true;
+        n.dataset.kind = c.kind;
         const cap = S.el("div", { class: "cap" });
         cap.append(S.el("span", { class: "kind" }, c.name));
         n.append(cap);
-        if (c.kind === "feed") {
-          // ISSUE-64: the tile is uniform like every element — the layout
-          // thumbs + playback toggles live in the INSPECTOR's LAYOUT group
-          // for the placed gallery (one configuration surface, no clutter)
-          const big = makeThumb(c, c.variants[0] ?? "", false);
-          n.insertBefore(big, cap);
-        } else if (c.variants.length <= 1) {
-          const big = makeThumb(c, c.variants[0] ?? "", false);
-          n.insertBefore(big, cap);
-        } else {
-          // ISSUE-48: ONE card per element — the variants live in the right
-          // panel's LAYOUT group (the Wix grammar: one hero, its layout is a
-          // property). The shelf is an ingredient shelf, not a menu of dishes.
-          const big = makeThumb(c, c.variants[0] ?? "", false);
-          n.insertBefore(big, cap);
-        }
+        const big = makeThumb(c, c.variants[0] ?? "", false);
+        n.insertBefore(big, cap);
         n.addEventListener("click", () => { S.selectCitizen(c); renderLibrary(); });
         n.addEventListener("dragstart", (e) => {
           if (e.dataTransfer) {
@@ -1283,15 +1990,13 @@
             e.dataTransfer.effectAllowed = "copy";
           }
         });
-        host.append(n);
+        tileGrid.append(n);
         rendered++;
       }
+      host.append(tileGrid);
     }
-    // ISSUE-6/48: the picker sits BELOW the elements — the shelf is an
-    // ingredient shelf first; the harvest connections live underneath.
-    if ((libCat === "All" || libCat === "Media")) renderIgPicker(host);
-    // Package 5: the honest empty state — a search that matches nothing (or a
-    // category with no citizens) says so, instead of a blank panel.
+
+    if ((libCat === "All" || libCat === "Media" || libCat === "Assets")) renderIgPicker(host);
     if (!rendered && !assets.length) {
       host.append(S.el("div", { class: "kiln-empty" },
         q ? "No elements match \u201C" + q + "\u201D." : "Nothing in this category yet."));
