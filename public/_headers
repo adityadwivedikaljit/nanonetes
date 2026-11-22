@@ -1,76 +1,28 @@
 # Cloudflare Pages response headers.
 #
-# The studio ships as a live application. Its own assets (/studio/js/*.js,
-# /studio/*.css) are UNVERSIONED — plain <script src="/studio/js/x.js"> with no
-# content hash — so Pages' default max-age=14400 can hide a deploy from a
-# returning author for up to four hours (a shipped fix, or a regression,
-# invisible in the field). max-age=0 + must-revalidate makes the browser check
-# the ETag on every load: a 304 keeps it cheap, a new deploy changes the bytes.
+# ── THE STUDIO'S CACHE POLICY IS A ZONE SETTING, NOT THIS FILE ──────────────
+# The studio's own assets (/studio/js/*.js, /studio/*.css) are unversioned —
+# plain <script src="/studio/js/x.js"> with no content hash — so a deploy must
+# not be hidden behind a browser cache or a shipped fix is invisible for hours.
 #
-# NOTE: a bare `/studio/js/*` wildcard did NOT match these nested asset paths on
-# production (verified on the wire), so each file is listed explicitly. Adding a
-# studio script means adding its line here — scripts/studio-boot-api.ts-adjacent
-# drift is the risk, and the wildcard line is kept as a forward guard.
+# That policy is owned by the edge zone's "Browser Cache TTL"
+# (zones/<id>/settings/browser_cache_ttl == 0, "Respect Existing Headers").
+# It WAS 14400 (Cloudflare's 4-hour default), which OVERRODE origin
+# Cache-Control for static file types and made every studio asset 4h-stale.
+# With it at 0, Pages' own origin headers win and the studio JS is served
+# max-age=0, must-revalidate — revalidated (ETag) on every load.
 #
-# The boot APIs and the JSON they are served from are exact-path rules, which
-# _headers does honour: a stale catalog is a stale studio.
+# Leaving it at 0 is the standing requirement. If it is ever set back to a
+# fixed TTL, studio fixes stop reaching returning authors — and a _headers rule
+# cannot fix that, because the zone setting wins over origin headers.
+#
+# ── WHAT THIS FILE OWNS ────────────────────────────────────────────────────
+# The boot APIs and the JSON they are served from. Exact-path rules, which
+# _headers honours; a stale catalog is a stale studio (the "Add Elements does
+# nothing" outage). The client also fetches these with {cache:"no-cache"}.
 #
 # Media uploads and the marketing/site HTML are deliberately not listed — they
-# keep the default caching.
-
-/studio/js/*
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/assets.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/boot.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/canvas-chrome.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/comments.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/compose.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/engine.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/inspector.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/layers.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/library.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/palette.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/presence.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/save.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/state.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/submissions.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/js/wizard.js
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/media.css
-  Cache-Control: public, max-age=0, must-revalidate
-
-/studio/studio.css
-  Cache-Control: public, max-age=0, must-revalidate
+# keep the platform default.
 
 /api/citizens
   Cache-Control: no-store
