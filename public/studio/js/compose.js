@@ -24,6 +24,9 @@
   S.renderInvitation = () => {
     const frame = S.$("#canvas-frame");
     if (!frame) return null;
+    // a failed catalog owns the canvas: the error card stands until a reload,
+    // so a stray later compose can never resurrect the invitation on top of it.
+    if (state.catalogFailed) return { blank: false, shown: !!frame.querySelector(".boot-error") };
     const blank = (state.model.slots.main ?? []).length === 0 && (state.model.slots.header ?? []).length === 0;
     let inv = frame.querySelector(".blank-invite");
     if (blank && !inv) {

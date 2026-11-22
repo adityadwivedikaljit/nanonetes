@@ -29,9 +29,22 @@ window.Studio = window.Studio || {};
   };
   window.__studioState = S.state;
 
+  // A boot API that 404s (a deploy missing assets/studio/*.json) answers with
+  // the HTML 404 page, so r.json() throws "Unexpected token '<'" — a message
+  // that names neither the URL nor the cause. expectJson turns that into a
+  // named, actionable error at the fetch boundary, so the boot failure has a
+  // real story instead of a bare SyntaxError.
+  const expectJson = (label, url) => async (r) => {
+    const type = r.headers.get("content-type") ?? "";
+    if (!r.ok || !type.includes("json")) {
+      throw new Error(label + " failed to load (" + url + " → HTTP " + r.status + (type ? ", " + type : "") +
+        ") — the deploy is missing the generated assets/studio/*.json boot APIs");
+    }
+    return r.json();
+  };
   S.api = {
-    citizens: () => fetch("/api/citizens").then((r) => r.json()),
-    templates: () => fetch("/api/templates").then((r) => r.json()),
+    citizens: () => fetch("/api/citizens").then(expectJson("the element catalog", "/api/citizens")),
+    templates: () => fetch("/api/templates").then(expectJson("the template gallery", "/api/templates")),
     // the composer is in the browser (js/engine.js = the server's own
     // composeHandler bundled): one composer, two runtimes — the edge has no
     // server to POST to, and the local server keeps the route for the CLI.

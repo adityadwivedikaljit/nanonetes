@@ -6,7 +6,7 @@
 import { assert, assertEquals, assertMatch } from "jsr:@std/assert@1";
 import { CATALOG, citizen, citizenKinds } from "../shared/webnetes/catalog/registry.ts";
 import { heroDefinition } from "../shared/components/hero.ts";
-import { citizenManifest } from "../shared/webnetes/studio/handlers.ts";
+import { citizenManifest, templatesHandler } from "../shared/webnetes/studio/handlers.ts";
 import { LAWS } from "../shared/webnetes/laws.ts";
 import type { PropSpec, PropType } from "../shared/webnetes/catalog/types.ts";
 
@@ -1132,3 +1132,28 @@ Deno.test("catalog[button & text]: Wix Button presets and H1-H6 heading tags rou
 });
 
 
+
+// ---------- the deploy artifact (the "Add Elements does nothing" guard) ----------
+// ROOT CAUSE of a production outage: /api/citizens is served by the edge router
+// straight from public/assets/studio/citizens.json. When that deploy-time
+// artifact is missing, the route 404s, state.citizens stays [], and EVERY Add
+// path silently no-ops while the canvas keeps showing the invitation. The studio
+// is unrunnable in exactly the way that looks like "nothing happens". This test
+// turns that silent empty state into a loud, named failure at gate time.
+Deno.test("catalog artifact: the committed public/assets/studio boot APIs exist and match the live manifest", async () => {
+  const dir = new URL("../public/assets/studio/", import.meta.url);
+  const onDisk = async (name: string): Promise<unknown> => {
+    let raw: string;
+    try {
+      raw = await Deno.readTextFile(new URL(name, dir));
+    } catch {
+      throw new Error(
+        `public/assets/studio/${name} is MISSING — the studio boots from it; ` +
+          `regenerate with: deno run --allow-read=. --allow-write=public/assets/studio scripts/studio-boot-api.ts public/assets/studio`,
+      );
+    }
+    return JSON.parse(raw);
+  };
+  assertEquals(await onDisk("citizens.json"), citizenManifest(), "citizens.json is stale — regenerate the boot API artifacts");
+  assertEquals(await onDisk("templates.json"), templatesHandler(), "templates.json is stale — regenerate the boot API artifacts");
+});

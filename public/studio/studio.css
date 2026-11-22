@@ -1134,6 +1134,16 @@ main.studio:has(#tab-add.hidden) {
   align-items: center;
   gap: 10px;
 }
+/* boot failure — the invitation cards' honest sibling: same frame, a problem
+   tone, so a broken catalog never masquerades as the empty state. */
+.wx-canvas-empty.boot-error {
+  border-color: rgba(217, 119, 6, .5);
+  background: rgba(217, 119, 6, .05);
+}
+.boot-error .wx-ce-badge {
+  color: #b45309;
+  background: #fef3c7;
+}
 .wx-ce-badge {
   font-size: 10px;
   font-weight: 700;
