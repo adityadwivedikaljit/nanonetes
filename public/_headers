@@ -1,15 +1,76 @@
 # Cloudflare Pages response headers.
 #
-# NOTE: /studio/js/* is NOT listed here — a wildcard rule for it did not match
-# these nested asset paths on production (verified on the wire). That cache
-# policy lives in workers/edge/worker.ts, on the "studio" branch every studio
-# request takes, so it is deterministic. What remains here is the exact-path
-# class that _headers does honour: the boot APIs and the JSON they are served
-# from. A stale catalog is a stale studio; the client fetches these with
-# {cache:"no-cache"} and no-store guarantees a fresh copy at the edge too.
+# The studio ships as a live application. Its own assets (/studio/js/*.js,
+# /studio/*.css) are UNVERSIONED — plain <script src="/studio/js/x.js"> with no
+# content hash — so Pages' default max-age=14400 can hide a deploy from a
+# returning author for up to four hours (a shipped fix, or a regression,
+# invisible in the field). max-age=0 + must-revalidate makes the browser check
+# the ETag on every load: a 304 keeps it cheap, a new deploy changes the bytes.
+#
+# NOTE: a bare `/studio/js/*` wildcard did NOT match these nested asset paths on
+# production (verified on the wire), so each file is listed explicitly. Adding a
+# studio script means adding its line here — scripts/studio-boot-api.ts-adjacent
+# drift is the risk, and the wildcard line is kept as a forward guard.
+#
+# The boot APIs and the JSON they are served from are exact-path rules, which
+# _headers does honour: a stale catalog is a stale studio.
 #
 # Media uploads and the marketing/site HTML are deliberately not listed — they
 # keep the default caching.
+
+/studio/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/assets.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/boot.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/canvas-chrome.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/comments.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/compose.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/engine.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/inspector.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/layers.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/library.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/palette.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/presence.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/save.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/state.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/submissions.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/js/wizard.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/media.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/studio/studio.css
+  Cache-Control: public, max-age=0, must-revalidate
 
 /api/citizens
   Cache-Control: no-store
