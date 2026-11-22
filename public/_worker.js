@@ -7188,6 +7188,12 @@ var worker_default = {
     const host = (request.headers.get("host") || "").toLowerCase().split(":")[0] ?? "";
     const suffix = "." + APEX;
     const candidate = host.endsWith(suffix) ? host.slice(0, -suffix.length) : null;
+    if (url.pathname.startsWith("/studio/js/")) {
+      const res = await env.ASSETS.fetch(request);
+      const headers = new Headers(res.headers);
+      headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
     const SLUG_RE2 = /^[a-z0-9]+(-[a-z0-9]+)*(~[a-z0-9]+(-[a-z0-9]+)*)?$/;
     const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
     const decSeg = (s) => JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice(0, (4 - s.length % 4) % 4)));
@@ -7818,6 +7824,11 @@ var worker_default = {
         return env.ASSETS.fetch(new Request(new URL("/studio/", url.origin), request));
       }
       return env.ASSETS.fetch(request);
+    }
+    if (candidate === "mindlink") {
+      const p = url.pathname;
+      const target = p === "/" || p === "" ? "/mindlink/" : p.startsWith("/mindlink/") ? p : "/mindlink" + p;
+      return env.ASSETS.fetch(new Request(new URL(target + url.search, url.origin), request));
     }
     if (candidate === "sitemap") {
       if (url.pathname === "/" || url.pathname === "") {

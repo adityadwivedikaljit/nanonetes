@@ -534,6 +534,23 @@ export default {
     const suffix = "." + APEX;
     const candidate = host.endsWith(suffix) ? host.slice(0, -suffix.length) : null;
 
+    // The studio's own JavaScript is served UNVERSIONED (plain
+    // <script src="/studio/js/x.js">), and Pages' default cache of
+    // max-age=14400 would hide a deploy from a returning author for up to four
+    // hours — a shipped fix (or a regression) invisible in the field. Force
+    // ETag revalidation so a deploy lands on the next load; the 304s keep it
+    // cheap. Handled HERE, before the host routing, because the studio is
+    // reached as nanonetes.com/studio (candidate null), studio.nanonetes.com
+    // (candidate "studio"), and the project preview host alike — and
+    // public/_headers' wildcard does not match these nested asset paths on
+    // production (verified on the wire).
+    if (url.pathname.startsWith("/studio/js/")) {
+      const res = await env.ASSETS.fetch(request);
+      const headers = new Headers(res.headers);
+      headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
+
     // The studio's boot APIs are prebuilt static JSON (deploy-time artifacts
     // from scripts/studio-boot-api.ts): the same bytes the local studio
     // server serves, CDN-cached, zero compute on the edge.
@@ -1289,6 +1306,16 @@ export default {
         return env.ASSETS.fetch(new Request(new URL("/studio/", url.origin), request));
       }
       return env.ASSETS.fetch(request);
+    }
+
+    // MindLink's public face: mindlink.nanonetes.com serves the Memory 1 explorer
+    // (a static export refreshed by knowledge/etl/export_web.py after each phase).
+    if (candidate === "mindlink") {
+      const p = url.pathname;
+      const target = p === "/" || p === "" ? "/mindlink/"
+        : p.startsWith("/mindlink/") ? p
+        : "/mindlink" + p;
+      return env.ASSETS.fetch(new Request(new URL(target + url.search, url.origin), request));
     }
 
     // The platform's live directory & XML sitemap: sitemap.nanonetes.com

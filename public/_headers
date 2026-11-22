@@ -1,26 +1,15 @@
-# Cloudflare Pages response headers. The studio ships as a live application, so
-# two classes of asset must never be served from a stale cache:
+# Cloudflare Pages response headers.
 #
-#  1. /studio/js/* — the studio's own JavaScript. These files are NOT
-#     content-hashed in their URLs, and the default Pages cache (max-age=14400)
-#     means a deploy can be invisible to a returning author for up to four
-#     hours. That is a real hazard: a client-side fix (or a regression) would
-#     not reach users. must-revalidate + max-age=0 makes the browser check the
-#     ETag on every load; a 304 keeps it cheap, a new deploy changes the bytes.
-#     This is deploy-mechanism-agnostic: it works whether the deploy is a local
-#     `wrangler pages deploy` or a Git-connected build, unlike build-time URL
-#     stamping which only one of those paths performs.
+# NOTE: /studio/js/* is NOT listed here — a wildcard rule for it did not match
+# these nested asset paths on production (verified on the wire). That cache
+# policy lives in workers/edge/worker.ts, on the "studio" branch every studio
+# request takes, so it is deterministic. What remains here is the exact-path
+# class that _headers does honour: the boot APIs and the JSON they are served
+# from. A stale catalog is a stale studio; the client fetches these with
+# {cache:"no-cache"} and no-store guarantees a fresh copy at the edge too.
 #
-#  2. The boot APIs (/api/citizens, /api/templates) and the JSON they are
-#     served from — the element catalog and the template gallery. A stale
-#     catalog is a stale studio; the client fetches these with {cache:
-#     "no-cache"} and these headers guarantee a fresh copy at the edge too.
-#
-# Media uploads and the marketing/site HTML are deliberately NOT listed here —
-# they keep the default caching.
-
-/studio/js/*
-  Cache-Control: public, max-age=0, must-revalidate
+# Media uploads and the marketing/site HTML are deliberately not listed — they
+# keep the default caching.
 
 /api/citizens
   Cache-Control: no-store
