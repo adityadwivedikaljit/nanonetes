@@ -21,44 +21,78 @@
   // invitation (the page's serif on the world's paper); the first placed
   // section hides it. Every state change funnels through runCompose, so the
   // toggle rides it.
+  // CATALOG BOOT + PKG-035: the canvas carries exactly one posture, chosen by
+  // state.catalogStatus. While the catalog loads the invitation is shown but
+  // INERT — its buttons cannot place anything until the kinds exist. If the
+  // catalog fails, the canvas carries the honest error card instead. Only when
+  // the catalog is ready does the invitation become a real call to action. The
+  // rule the whole module obeys: the canvas must NEVER invite an action that
+  // cannot succeed. Rebuilt on every settle so postures never stack.
+  S.invitationCard = (inert) => {
+    const inv = S.el("div", { class: "blank-invite" + (inert ? " is-loading" : "") });
+    const card = S.el("div", { class: "wx-canvas-empty" });
+    card.append(
+      S.el("div", { class: "wx-ce-badge" }, "SECTION 1"),
+      S.el("h2", { class: "wx-ce-title" }, "Start building your page"),
+      S.el("p", { class: "wx-ce-sub" }, "Click any element, layout tool, button, text, or wireframe in the Add Elements panel on the left to place it onto your canvas."),
+    );
+    const btnRow = S.el("div", { class: "wx-ce-actions" });
+    const mkBtn = (label, primary, onRun) => {
+      const b = S.el("button", { type: "button", class: "wx-ce-btn" + (primary ? " primary" : "") }, label);
+      if (inert) b.disabled = true;
+      else b.addEventListener("click", onRun);
+      return b;
+    };
+    btnRow.append(
+      mkBtn("+ Add Elements", true, () => {
+        document.querySelector(".panel#left")?.classList.remove("wx-collapsed");
+        S.$("#tab-add-btn")?.click();
+      }),
+      mkBtn("+ Add Flexbox", false, () => S.placePreset?.("flexbox", "mosaic", { heading: "Mosaic Bento Flexbox" })),
+      mkBtn("+ Add Section Grid", false, () => S.placePreset?.("grid", "tracks", { heading: "Section Grid" })),
+    );
+    card.append(btnRow);
+    if (inert) card.append(S.el("p", { class: "wx-ce-note" }, "Loading elements…"));
+    inv.append(card);
+    return inv;
+  };
+
+  // The failure posture: one honest card naming what broke, with recovery that
+  // does NOT cost the user their work. "Try again" re-fetches and resumes the
+  // studio IN PLACE (S.retryCatalog); Reload is the last resort, offered only
+  // because a wedged runtime sometimes needs it. A page builder must never make
+  // Reload the only way out — a reload discards unsaved edits.
+  S.catalogErrorCard = (err) => {
+    const inv = S.el("div", { class: "blank-invite boot-error" });
+    const card = S.el("div", { class: "wx-canvas-empty boot-error", role: "alert" });
+    card.append(
+      S.el("div", { class: "wx-ce-badge" }, "STUDIO"),
+      S.el("h2", { class: "wx-ce-title" }, "The element catalog didn't load"),
+      S.el("p", { class: "wx-ce-sub" },
+        (err && err.message ? err.message : String(err)) +
+          " The Add Elements panel can't place anything until it loads."),
+    );
+    const row = S.el("div", { class: "wx-ce-actions" });
+    const tryBtn = S.el("button", { type: "button", class: "wx-ce-btn primary" }, "Try again");
+    tryBtn.addEventListener("click", () => S.retryCatalog?.());
+    const reloadBtn = S.el("button", { type: "button", class: "wx-ce-btn" }, "Reload the studio");
+    reloadBtn.addEventListener("click", () => location.reload());
+    row.append(tryBtn, reloadBtn);
+    card.append(row);
+    inv.append(card);
+    return inv;
+  };
+
   S.renderInvitation = () => {
     const frame = S.$("#canvas-frame");
     if (!frame) return null;
-    // a failed catalog owns the canvas: the error card stands until a reload,
-    // so a stray later compose can never resurrect the invitation on top of it.
-    if (state.catalogFailed) return { blank: false, shown: !!frame.querySelector(".boot-error") };
+    const status = state.catalogStatus ?? "ready";
     const blank = (state.model.slots.main ?? []).length === 0 && (state.model.slots.header ?? []).length === 0;
-    let inv = frame.querySelector(".blank-invite");
-    if (blank && !inv) {
-      inv = S.el("div", { class: "blank-invite" });
-      const card = S.el("div", { class: "wx-canvas-empty" });
-      card.append(
-        S.el("div", { class: "wx-ce-badge" }, "SECTION 1"),
-        S.el("h2", { class: "wx-ce-title" }, "Start building your page"),
-        S.el("p", { class: "wx-ce-sub" }, "Click any element, layout tool, button, text, or wireframe in the Add Elements panel on the left to place it onto your canvas."),
-      );
-      const btnRow = S.el("div", { class: "wx-ce-actions" });
-      const addSecBtn = S.el("button", { type: "button", class: "wx-ce-btn primary" }, "+ Add Elements");
-      addSecBtn.addEventListener("click", () => {
-        document.querySelector(".panel#left")?.classList.remove("wx-collapsed");
-        S.$("#tab-add-btn")?.click();
-      });
-      const addFlexBtn = S.el("button", { type: "button", class: "wx-ce-btn" }, "+ Add Flexbox");
-      addFlexBtn.addEventListener("click", () => {
-        S.placePreset?.("flexbox", "mosaic", { heading: "Mosaic Bento Flexbox" });
-      });
-      const addGridBtn = S.el("button", { type: "button", class: "wx-ce-btn" }, "+ Add Section Grid");
-      addGridBtn.addEventListener("click", () => {
-        S.placePreset?.("grid", "tracks", { heading: "Section Grid" });
-      });
-      btnRow.append(addSecBtn, addFlexBtn, addGridBtn);
-      card.append(btnRow);
-      inv.append(card);
-      frame.append(inv);
-    } else if (!blank && inv) {
-      inv.remove();
-    }
-    return { blank, shown: !!frame.querySelector(".blank-invite") };
+    const want = status === "failed" ? "error" : blank ? "invite" : "none";
+    frame.querySelectorAll(".blank-invite").forEach((n) => n.remove());
+    if (want === "none") return { blank: false, shown: false, status };
+    frame.append(want === "error" ? S.catalogErrorCard(state.catalogError) : S.invitationCard(status === "loading"));
+    return { blank, shown: true, status };
   };
 
   // PKG-036/PKG-040: the canvas affordances are styled INSIDE the preview's

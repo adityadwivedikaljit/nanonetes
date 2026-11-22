@@ -281,59 +281,34 @@
   const sitesBtn = document.querySelector("#btn-sites"); // static in the rail
   sitesBtn?.addEventListener("click", () => S.renderWelcomeGallery());
 
-  // BOOT RESILIENCE (the "Add Elements does nothing" class): the catalog is the
-  // studio's floor — no citizens, no canvas. A failed /api/citizens used to kill
-  // the whole .then chain below SILENTLY (state.citizens stayed []), so every
-  // Add path hit its own `if (!c) return` guard and no-op'd, while the canvas
-  // kept showing the invitation — an empty state inviting an impossible action.
-  // showBootError is the one honest failure surface; bootCatalogFailed owns the
-  // policy and is wired as the chain's catch.
-  S.showBootError = (title, detail, retry) => {
-    const frame = S.$("#canvas-frame");
-    if (!frame) return;
-    frame.querySelector(".blank-invite")?.remove();
-    const card = S.el("div", { class: "wx-canvas-empty blank-invite boot-error", role: "alert" });
-    card.append(
-      S.el("div", { class: "wx-ce-badge" }, "STUDIO"),
-      S.el("h2", { class: "wx-ce-title" }, title),
-      S.el("p", { class: "wx-ce-sub" }, detail),
-    );
-    if (retry) {
-      const row = S.el("div", { class: "wx-ce-actions" });
-      const b = S.el("button", { type: "button", class: "wx-ce-btn primary" }, "Reload the studio");
-      b.addEventListener("click", () => location.reload());
-      row.append(b);
-      card.append(row);
-    }
-    frame.append(card);
+  // ── CATALOG BOOT ─────────────────────────────────────────────────────────
+  // The element catalog is the studio's floor: every Add path resolves a kind
+  // against state.citizens, so an empty catalog makes the whole builder a dead
+  // surface (the "Add Elements does nothing" outage). It is fetched once at
+  // boot; state.js's fetchJson rides out a transient blip and fails fast on a
+  // missing artifact. state.catalogStatus is the ONE source of the canvas
+  // posture (compose.js renderInvitation): loading → the invitation is shown but
+  // INERT, ready → a real call to action, failed → one honest card. Recovery
+  // never costs work: retryCatalog() resumes IN PLACE, because a reload would
+  // discard the author's unsaved edits.
+  S.setCatalogStatus = (status) => {
+    state.catalogStatus = status;
+    S.renderInvitation();
   };
 
-  // ── YOUR CALL (≈ 5-10 lines) ─────────────────────────────────────────────
-  // The mechanism above is ready; this function owns the STANCE for a catalog
-  // that can't load. The default below is "degrade honestly": keep the shell,
-  // surface the real error, offer a reload. Meaningful alternatives:
-  //   • hard-block — also disable the Add Elements drawer + #tab-add-btn so the
-  //     studio is obviously unusable, not just unhelpful.
-  //   • auto-retry — re-fetch once with a short backoff before showing the card
-  //     (cheap insurance against a transient blip; a hard 404 still surfaces).
-  // Trade-off to weigh: a transient network blip vs. a real missing deploy
-  // artifact. Whichever you pick, keep it honest — the canvas must never invite
-  // an action that cannot succeed.
-  S.bootCatalogFailed = (err) => {
-    console.error("[studio] boot failed:", err);
-    state.catalogFailed = true;
-    S.showBootError(
-      "The element catalog didn't load",
-      (err && err.message ? err.message : String(err)) +
-        " The Add Elements panel can't place anything until it loads.",
-      true,
-    );
+  // The failure is recorded, not thrown: the canvas carries it, and "Try again"
+  // re-enters through retryCatalog.
+  S.catalogFailed = (err) => {
+    console.error("[studio] the element catalog failed to load:", err);
+    state.catalogError = err;
+    S.setCatalogStatus("failed");
   };
 
-  const wantsWizard = !new URLSearchParams(location.search).get("slug");
-  Promise.all([S.api.citizens(), S.api.templates()]).then(async ([citizens, templates]) => {
-    state.citizens = citizens;
-    state.templates = templates;
+  // startStudio — everything that needs the catalog, extracted so retryCatalog
+  // can resume it. Reads state.citizens/templates (already installed by
+  // bootCatalog). The first-run wizard path (?wizard=1) never composes; every
+  // other path settles the canvas through the one writer.
+  const startStudio = async () => {
     S.renderLibrary();
     S.renderLayers();
     // the page registry is server-held now — hydrate the shared list before
@@ -379,7 +354,35 @@
     // state — render it on every boot path (slug/demo/wizard/template), else
     // the panel is left on its static HTML placeholder.
     S.renderInspector();
-  }).catch((err) => S.bootCatalogFailed(err));
+  };
+
+  // bootCatalog — the ONE place the catalog is fetched. catalogStatus tracks the
+  // CATALOG, not the whole boot: the moment the floor is in place the canvas is
+  // honest ("ready"), and an error in a later boot step (a bad ?slug, say) is
+  // logged rather than mislabeled as a catalog failure. Try again → resume IN
+  // PLACE (never a reload: a reload would discard the author's unsaved edits).
+  const bootCatalog = async () => {
+    S.setCatalogStatus("loading");
+    try {
+      const [citizens, templates] = await Promise.all([S.api.citizens(), S.api.templates()]);
+      state.citizens = citizens;
+      state.templates = templates;
+      S.setCatalogStatus("ready");
+    } catch (err) {
+      S.catalogFailed(err);
+      return;
+    }
+    try {
+      await startStudio();
+    } catch (err) {
+      console.error("[studio] boot step failed after the catalog loaded:", err);
+    }
+  };
+  S.retryCatalog = bootCatalog;
+
+  const wantsWizard = !new URLSearchParams(location.search).get("slug");
+  void wantsWizard; // kept for parity with the legacy boot paths
+  bootCatalog();
   // S round 2: the two dead helpers (thumbHtmlFor/thumbHtml2) from the old
   // monolith were deleted here — void-kept placeholders, never called.
 })();

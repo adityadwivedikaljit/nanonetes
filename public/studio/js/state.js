@@ -13,6 +13,12 @@ window.Studio = window.Studio || {};
   S.$ = (s) => document.querySelector(s);
   S.state = {
     citizens: [], templates: [], selectedKind: null, selectedId: null, selectedVariant: null, activeBp: "desktop",
+    // the element catalog is the studio's floor: every Add path resolves a kind
+    // against state.citizens. "loading" | "ready" | "failed" drives the canvas
+    // posture (compose.js renderInvitation) so the studio never shows an empty
+    // state that invites an action the catalog cannot satisfy.
+    catalogStatus: "loading",
+    catalogError: null,
     focusTarget: null,
     working: {},
     model: { title: "Untitled", theme: "beauty", layout: "single", slots: { main: [] } },
@@ -32,19 +38,38 @@ window.Studio = window.Studio || {};
   // A boot API that 404s (a deploy missing assets/studio/*.json) answers with
   // the HTML 404 page, so r.json() throws "Unexpected token '<'" — a message
   // that names neither the URL nor the cause. expectJson turns that into a
-  // named, actionable error at the fetch boundary, so the boot failure has a
-  // real story instead of a bare SyntaxError.
+  // named, actionable error at the fetch boundary, and marks a hard 4xx
+  // `permanent` so the retry loop below fails fast on a genuinely missing
+  // artifact while still riding out a transient blip.
   const expectJson = (label, url) => async (r) => {
     const type = r.headers.get("content-type") ?? "";
     if (!r.ok || !type.includes("json")) {
-      throw new Error(label + " failed to load (" + url + " → HTTP " + r.status + (type ? ", " + type : "") +
+      const err = new Error(label + " failed to load (" + url + " → HTTP " + r.status + (type ? ", " + type : "") +
         ") — the deploy is missing the generated assets/studio/*.json boot APIs");
+      err.permanent = r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429;
+      throw err;
     }
     return r.json();
   };
+  // The boot APIs are the studio's floor, so a transient network blip must not
+  // brick the builder: revalidate (no-cache, so a fresh deploy is seen at once)
+  // and retry with backoff. A permanent 4xx (a missing artifact) fails fast —
+  // retrying a file that isn't there only wastes the user's time.
+  const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+  const fetchJson = async (label, url, delays = [400, 1200, 2500]) => {
+    for (let i = 0; ; i++) {
+      try {
+        return await expectJson(label, url)(await fetch(url, { cache: "no-cache" }));
+      } catch (e) {
+        if (e && e.permanent) throw e;
+        if (i >= delays.length) throw e;
+        await sleepMs(delays[i]);
+      }
+    }
+  };
   S.api = {
-    citizens: () => fetch("/api/citizens").then(expectJson("the element catalog", "/api/citizens")),
-    templates: () => fetch("/api/templates").then(expectJson("the template gallery", "/api/templates")),
+    citizens: () => fetchJson("the element catalog", "/api/citizens"),
+    templates: () => fetchJson("the template gallery", "/api/templates"),
     // the composer is in the browser (js/engine.js = the server's own
     // composeHandler bundled): one composer, two runtimes — the edge has no
     // server to POST to, and the local server keeps the route for the CLI.
