@@ -782,6 +782,22 @@ ${tsBlock}${fxScript}${slotsForFx.some((s) => s.kind === "canon" && !s.hidden) ?
 </html>
 `;
 }
+var MARKER_RE = /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?((?: [a-z]+="[^"]*")*)-->\n([\s\S]*?)\n<!--\/nn-section-->/g;
+var MARKER_ATTRIBUTES = [["style", "style"], ["pos", "pos"], ["grid", "grid"], ["bp", "bp"], ["bind", "bind"]];
+function markerAttributes(head) {
+  const attrs = /* @__PURE__ */ new Map();
+  const repeated = /* @__PURE__ */ new Set();
+  for (const attribute of head.matchAll(/ ([a-z]+)="([^"]*)"/g)) {
+    const name = attribute[1] ?? "";
+    if (attrs.has(name)) repeated.add(name);
+    else attrs.set(name, attribute[2] ?? "");
+  }
+  for (const name of repeated) attrs.delete(name);
+  return attrs;
+}
+function wholeNumber(value) {
+  return value !== void 0 && /^\d+$/.test(value) ? value : void 0;
+}
 function extractPage(html, lookup, slug) {
   let doc = html.replace(/<!--nn-site-custom [\s\S]*?-->\n?[\s\S]*?\n?<!--\/nn-site-custom-->/g, "");
   const customs = [];
@@ -856,53 +872,25 @@ function extractPage(html, lookup, slug) {
     const region = doc.match(new RegExp(`<!--nn-slot:${id}-->([\\s\\S]*?)<!--/nn-slot:${id}-->`))?.[1];
     if (region === void 0) continue;
     const sections = [];
-    for (const m of region.matchAll(
-      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: grid="([^"]*)")?(?: bp="([^"]*)")?(?: bind="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g
-    )) {
+    for (const m of region.matchAll(MARKER_RE)) {
       const kind = m[1] ?? "";
       const variant = m[2] || void 0;
       const id2 = m[3] || void 0;
-      const labelEnc = m[4];
-      const wEnc = m[5];
-      const hEnc = m[6];
-      const stEnc = m[7];
-      const pEnc = m[8];
-      const gEnc2 = m[9];
-      const bEnc = m[10];
-      const bindEnc = m[11];
-      const inner = m[12] ?? "";
+      const attrs = markerAttributes(m[4] ?? "");
+      const wEnc = wholeNumber(attrs.get("w"));
+      const hEnc = wholeNumber(attrs.get("h"));
+      const labelEnc = attrs.get("label");
+      const inner = m[5] ?? "";
       const props = lookup(kind).extract(inner, slug);
       const carried = {};
       if (wEnc !== void 0 || hEnc !== void 0) {
         carried.size = { ...wEnc !== void 0 ? { w: Number(wEnc) } : {}, ...hEnc !== void 0 ? { h: Number(hEnc) } : {} };
       }
-      if (stEnc !== void 0) {
+      for (const [attribute, field] of MARKER_ATTRIBUTES) {
+        const encoded = attrs.get(attribute);
+        if (encoded === void 0) continue;
         try {
-          carried.style = JSON.parse(decodeURIComponent(stEnc));
-        } catch {
-        }
-      }
-      if (pEnc !== void 0) {
-        try {
-          carried.pos = JSON.parse(decodeURIComponent(pEnc));
-        } catch {
-        }
-      }
-      if (gEnc2 !== void 0) {
-        try {
-          carried.grid = JSON.parse(decodeURIComponent(gEnc2));
-        } catch {
-        }
-      }
-      if (bEnc !== void 0) {
-        try {
-          carried.bp = JSON.parse(decodeURIComponent(bEnc));
-        } catch {
-        }
-      }
-      if (bindEnc !== void 0) {
-        try {
-          carried.bind = JSON.parse(decodeURIComponent(bindEnc));
+          carried[field] = JSON.parse(decodeURIComponent(encoded));
         } catch {
         }
       }
