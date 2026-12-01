@@ -74,6 +74,18 @@ _Avoid_: buffer, working copy, temp state
 The studio's single path that rebuilds every section and composes the page on each change.
 _Avoid_: renderer, saver
 
+**Admin**:
+A Nanonetes staff identity, admitted by the admin claim on a sign-in token, who may use the whole studio and author any client site.
+_Avoid_: superuser, owner, staff account
+
+**Member**:
+A signed-in Nanonetes account with a workspace of its own, who may build and publish its own sites and nobody else's.
+_Avoid_: user, account, customer
+
+**Client site**:
+A site Nanonetes built for a client, kept in the studio's private library and published at its own address.
+_Avoid_: tenant, customer site, portfolio page
+
 **Rebuild**:
 The writer's construction of the section that will be composed, from the saved section, the citizen's defaults and the draft.
 
