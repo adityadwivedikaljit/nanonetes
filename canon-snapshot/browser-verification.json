@@ -1,0 +1,19 @@
+{
+  "indexSha256": "6cc71178191db6498bc27f325f9d3e3dee61e61fece7cc1a24c2cac2a7706bf8",
+  "browser": "158.0.8127.36",
+  "entries": 10595,
+  "passes": 10595,
+  "failures": [],
+  "interactionChecks": [
+    "nvidia-elements__button-group__button-group-multi-select__55",
+    "opensourceui__buttons__buttons__quantity-stepper-button__1402",
+    "21st-dev__ui__8bit-date-picker__13130",
+    "21st-dev__ui__feedback-slider__2564"
+  ],
+  "verifiedAssetHashes": 376,
+  "distinctAssetRequests": 5,
+  "itemsWithExpectedLinkedMediaCspBlock": 0,
+  "nativeResizeObserverNotices": [],
+  "outsideRequestsBlocked": [],
+  "unexpectedExternalCspViolations": []
+}
