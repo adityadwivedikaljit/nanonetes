@@ -1,0 +1,17 @@
+import type { StudioStateBucket } from '../edge/studio-production/client-store.ts';
+
+export interface ExpiringStore {get:StudioStateBucket['get']; put(key:string,value:string,tag:string|null,expires:number):Promise<boolean>;remove(key:string):Promise<void>}
+export const uidKey = async (value:string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))), b=>b.toString(16).padStart(2,'0')).join('');
+export const secret = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b=>b.toString(16).padStart(2,'0')).join('');
+export const iso = () => new Date().toISOString();
+export class Problem extends Error {constructor(readonly status:number,message:string){super(message);}}
+export function json(value:unknown,status=200,headers:Record<string,string>={}){return Response.json(value,{status,headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer',...headers}});}
+export function fail(e:unknown){return json({error:e instanceof Problem?e.message:'Request could not be completed.'},e instanceof Problem?e.status:503);}
+export function limited(bytes:number,limit:number){if(bytes>limit)throw new Problem(413,'Request is too large.');}
+export async function readBytes(stream:ReadableStream<Uint8Array>|null,limit:number){if(!stream)return new Uint8Array();const reader=stream.getReader(),chunks:Uint8Array[]=[];let size=0;try{for(;;){const r=await reader.read();if(r.done)break;size+=r.value.length;if(size>limit){await reader.cancel();throw new Problem(413,'Request is too large.');}chunks.push(r.value);}}finally{reader.releaseLock();}const result=new Uint8Array(size);let pos=0;for(const c of chunks){result.set(c,pos);pos+=c.length;}return result;}
+export async function input(req:Request,limit=16384):Promise<Record<string,unknown>>{if(req.headers.get('content-type')?.split(';')[0]!=='application/json')throw new Problem(415,'Expected JSON.');limited(Number(req.headers.get('content-length')??0),limit);try{const o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readBytes(req.body,limit)));if(!o||typeof o!=='object'||Array.isArray(o))throw Error();return o;}catch(e){if(e instanceof Problem)throw e;throw new Problem(400,'Invalid JSON.');}}
+export async function record<T>(store:StudioStateBucket,key:string,limit=512000):Promise<{value:T;tag:string}|null>{const o=await store.get(key);if(!o)return null;if(o.size>limit){await o.body.cancel();throw Error('Invalid stored size');}return {value:JSON.parse(new TextDecoder().decode(await readBytes(o.body,limit))) as T,tag:o.httpEtag};}
+export async function write(store:StudioStateBucket,key:string,value:unknown,tag:string|null){return !!await store.put(key,JSON.stringify(value),{onlyIf:new Headers(tag?{'if-match':tag}:{'if-none-match':'*'})});}
+export function partition(store:StudioStateBucket,prefix:string):StudioStateBucket{return {get:k=>store.get(prefix+k),head:k=>store.head(prefix+k),put:(k,v,o)=>store.put(prefix+k,v,o)};}
+export function sameOrigin(req:Request){const u=new URL(req.url);if(req.headers.get('origin')!==u.origin||!['same-origin',''].includes(req.headers.get('sec-fetch-site')??''))throw new Problem(403,'This action requires the same origin.');}
+export function cookie(req:Request,name:string){const matches=(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'='));return matches.length===1?matches[0]!.slice(name.length+1):'';}
