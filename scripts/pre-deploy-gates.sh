@@ -25,8 +25,12 @@ echo "== pre-deploy gates =="
 # test-models: the shared model battery + real-data drift canaries
 # (33 sites / 197 sections / 303 leads / 109 regions / 919 structures).
 # test-worker: the 90-case worker battery — node:sqlite shims, fully offline.
-echo "-- gate: typecheck (deno check + lint + models + worker battery + test sources) --"
+# artifacts: every committed generated file is its build — the bundles rebuilt
+# into /tmp and compared byte for byte (ADR-0003). It rebuilds nothing in the
+# tree; it refuses a deploy whose committed bundle is not what its source builds.
+echo "-- gate: typecheck (deno check + lint + models + worker battery + artifacts + test sources) --"
 if deno task check && deno task lint && deno task test-models && deno task test-worker \
+   && deno task test-artifacts && deno task artifacts \
    && (cd tests && deno check --node-modules-dir=manual *.ts); then
   echo "typecheck: GREEN"
 else
