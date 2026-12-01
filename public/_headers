@@ -33,3 +33,11 @@
   Cache-Control: no-store
 /assets/studio/templates.json
   Cache-Control: no-store
+
+/studio/canon-data/index.json
+  Cache-Control: no-cache
+
+/studio/canon-data/assets/*
+  Access-Control-Allow-Origin: *
+  Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+  X-Content-Type-Options: nosniff

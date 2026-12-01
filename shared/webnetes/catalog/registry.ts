@@ -6,6 +6,7 @@
  * + one line in the map — the modularity law unchanged.
  */
 import type { CitizenDef } from "./types.ts";
+import { canon } from "./citizens/canon.ts";
 import { navbar } from "./citizens/navbar.ts";
 import { hero } from "./citizens/hero.ts";
 import { proof } from "./citizens/proof.ts";
@@ -35,7 +36,7 @@ import { embed, lottie, social, shape, menu, textfx } from "./citizens/wix-eleme
 export { MEDIA_TIERS } from "../tiers.ts";
 
 const BY_KIND = new Map<string, CitizenDef>(
-  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput, repeater, grid, video, map, table, tabs, popup, flexbox, stack, container, accordion, multistate, embed, lottie, social, shape, menu, textfx].map((c) => [c.kind, c]),
+  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput, repeater, grid, video, map, table, tabs, popup, flexbox, stack, container, accordion, multistate, embed, lottie, social, shape, menu, textfx, canon].map((c) => [c.kind, c]),
 );
 
 export const CATALOG = BY_KIND;

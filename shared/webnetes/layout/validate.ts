@@ -10,6 +10,7 @@
 // file as a TypeError with a named path, the shape the HTTP layer maps to 400.
 import { arrayOf, boolOf, optString, reqObj, reqString, stringOf, ParseError } from "../../parse.ts";
 import { isJsonValue } from "../../json.ts";
+import { canonInstanceFromRaw } from "../canon-instance.ts";
 import {
   CUSTOM_CATEGORIES,
   CUSTOM_LOADS,
@@ -252,6 +253,11 @@ function parseSlots(x: unknown, knownBpIds: readonly string[]): PageModel["slots
         ? undefined
         : stringOf(sec["variant"], `slots.${id}[${i}].variant`, { max: 40 });
       const props = reqObj(sec["props"], `slots.${id}[${i}].props`);
+      if (kind === "canon") {
+        if (variant !== undefined && variant !== "component") throw new TypeError(`slots.${id}[${i}].variant: expected component`);
+        if (sec["bind"] !== undefined) throw new TypeError(`slots.${id}[${i}].bind: Canon source cannot be collection-bound`);
+        canonInstanceFromRaw(props["instance"], `slots.${id}[${i}].props.instance`);
+      }
       // the video element's web-address field: a new model field is validated
       // at the door (and carried by the writer — §88)
       if (kind === "video") videoPropsV(props, `slots.${id}[${i}].props`);

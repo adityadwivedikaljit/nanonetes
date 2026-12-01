@@ -481,6 +481,45 @@ window.Studio = window.Studio || {};
     return null;
   };
 
+  // Canon lives on a native section. Its catalogue ID is not a placement ID:
+  // selecting, duplicating and removing sections use the normal Studio IDs.
+  const selectedCanonSection = () => {
+    const st = S.state;
+    if (!st.selectedId || st.selectedKind !== "canon" || st.multiSel?.length > 1) return null;
+    const sec = S.findSection(st.selectedId)?.sec;
+    return sec?.kind === "canon" ? sec : null;
+  };
+  S.selectedCanon = () => {
+    const instance = selectedCanonSection()?.props.instance;
+    return instance ? structuredClone(instance) : null;
+  };
+  const ownCanon = value => structuredClone(window.StudioEngine.canonInstanceFromRaw(value));
+  S.insertCanon = value => {
+    const instance = ownCanon(value);
+    const st = S.state, id = S.nextInstanceId("canon");
+    // A first insertion on a blank wizard canvas must also be undoable.
+    if (st.journalIndex < 0) S.recordCompose();
+    S.dirtyCheck?.();
+    (st.model.slots.main ??= []).push({ id, kind: "canon", variant: "component", label: instance.name, props: { instance } });
+    st.working[id] = { instance };
+    st.selectedKind = "canon"; st.selectedId = id; st.selectedVariant = "component"; st.multiSel = [];
+    S.record("add: " + instance.name);
+    S.dirtyCheck?.(); S.renderLayers?.(); S.renderInspector?.(); S.scheduleCompose(); S.focusSelected?.();
+    return id;
+  };
+  S.updateCanon = value => {
+    const sec = selectedCanonSection();
+    if (!sec || sec.locked || sec.props.instance.id !== value?.id) return false;
+    const instance = ownCanon(value);
+    if (JSON.stringify(sec.props.instance) === JSON.stringify(instance)) return true;
+    if (sec.label === sec.props.instance.name) sec.label = instance.name;
+    sec.props = { ...sec.props, instance };
+    S.state.working[sec.id] = { ...S.state.working[sec.id], instance };
+    S.record("edit: " + instance.name);
+    S.dirtyCheck?.(); S.renderInspector?.(); S.scheduleCompose();
+    return true;
+  };
+
   // Delete/Backspace: the instance and its draft die together; the journal
   // entry keeps the pre-delete state as `before`. The selection goes with it
   // — a selected instance that no longer exists is not a state.

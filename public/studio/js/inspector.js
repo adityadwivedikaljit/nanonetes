@@ -29,6 +29,15 @@
       box.append(row);
       return;
     }
+    // Canon owns its placed copy's source, not the wrapping citizen's prototype
+    // or generated embed code. Keep the normal placement controls underneath.
+    const canon = S.selectedCanon?.();
+    if (canon && S.renderCanonInspector) {
+      const tools = S.renderCanonInspector(box, canon);
+      tools.replaceChildren();
+      renderDesignGroup(tools, state.selectedId);
+      return;
+    }
     const kind = state.selectedKind;
     const c = state.citizens.find((x) => x.kind === kind);
     // PKG-029: with no selection the Mirror edits the PAGE itself — the

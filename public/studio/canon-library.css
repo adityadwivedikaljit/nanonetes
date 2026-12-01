@@ -1,0 +1,69 @@
+/* Catalogue borrows the editor's chrome. Only component bytes colour the previews. */
+#tab-add.canon-open .wx-add-columns { grid-template-columns: 138px minmax(0, 1fr); }
+#tab-add.canon-open #subcat-tabs { display: none; }
+#tab-add.canon-open #lib-host { padding: 16px; min-width: 0; }
+.canon-library { min-width: 0; color: var(--ink); }
+.canon-search-key { flex: none; padding: 0 4px; border: 1px solid var(--line-2); border-radius: 3px; color: var(--soft); font: 11px/1.4 system-ui, sans-serif; }
+.wx-search-wrap:focus-within .canon-search-key { visibility: hidden; }
+.canon-library h2, .canon-dialog h2 { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.35; letter-spacing: -.02em; }
+.canon-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(119px, 100%), 1fr)); gap: 7px; margin: 14px 0 10px; }
+.canon-library [hidden] { display: none; }
+.canon-filters label { display: grid; gap: 4px; font-size: 11.5px; color: var(--soft); }
+.canon-filters select { width: 100%; min-width: 0; min-height: 32px; padding: 4px 6px; border: 1px solid var(--line-2); border-radius: 5px; color: var(--ink); background: var(--panel); font: inherit; font-size: 12px; text-overflow: ellipsis; }
+.canon-pager, .canon-tools, .canon-dialog header, .canon-dialog footer { display: flex; align-items: center; gap: 6px; }
+.canon-pager { padding: 6px 0 10px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+.canon-pager > span, .canon-dialog h2, .canon-dialog footer p { flex: 1; }
+.canon-action { flex: none; padding: 4px 9px; min-height: 29px; border: 1px solid var(--line-2); border-radius: 5px; background: var(--panel); color: var(--ink); text-align: center; font-size: 12px; line-height: 1.3; }
+.canon-action:hover:not([aria-disabled='true']) { background: var(--panel-2); }
+.canon-action[aria-disabled='true'] { color: var(--soft); opacity: .55; cursor: default; }
+.canon-action[aria-busy='true'] { cursor: progress; }
+.canon-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; gap: 16px 12px; margin: 12px 0 0; padding: 0; }
+.canon-tile { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.canon-stage { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.65; overflow: hidden; isolation: isolate; border: 1px solid var(--line-2); border-radius: 5px; background: var(--panel-2); color: var(--soft); font-size: 12px; }
+.canon-stage iframe { position: absolute; inset: 0; width: 200%; height: 200%; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; background: var(--panel); }
+.panel .canon-tile h3 { margin: 7px 0 0; font-size: 13px; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+.canon-path { margin: 3px 0 8px; font-size: 11px; line-height: 1.4; color: var(--soft); overflow-wrap: anywhere; }
+.canon-tools { margin-top: auto; }
+.canon-tools > :last-child, .canon-dialog footer .canon-action { font-weight: 600; background: var(--panel-2); }
+.canon-feedback { margin: 6px 0 0; font-size: 12px; color: var(--soft); overflow-wrap: anywhere; }
+.canon-feedback:empty { margin: 0; }
+.canon-empty { color: var(--soft); }
+.canon-dialog { width: min(860px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line-2); border-radius: 8px; box-shadow: var(--shadow-3); color: var(--ink); background: var(--panel); }
+.canon-dialog::backdrop { background: rgba(31, 36, 48, .32); }
+.canon-dialog[open] { display: flex; flex-direction: column; }
+.canon-dialog header, .canon-dialog footer { flex: none; padding: 10px 14px; }
+.canon-dialog h2 { overflow-wrap: anywhere; }
+.canon-dialog footer { justify-content: flex-end; }
+.canon-provenance { flex: 0 1 auto; max-height: 30dvh; overflow: auto; padding: 8px 14px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 12px; overflow-wrap: anywhere; }
+.canon-provenance p { margin: 2px 0; }
+.canon-provenance p:first-child { color: var(--ink); font-weight: 600; }
+.canon-provenance summary { cursor: pointer; }
+.canon-full-stage { display: grid; place-items: center; min-height: 0; height: min(65dvh, 540px); border-block: 1px solid var(--line); color: var(--soft); }
+.canon-full-stage iframe { width: 100%; height: 100%; min-height: 0; border: 0; }
+/* On a phone the original fixed 640px drawer extends past the viewport.
+   Keep its primary rail reachable as a scrollable strip above the results. */
+@media (max-width: 700px) {
+  main.studio:has(#tab-add:not(.hidden)):not(:has(#left.wx-collapsed)) { grid-template-columns: 44px minmax(0, 1fr) 0 0; }
+  #tab-add .wx-add-header { padding-inline: 10px; gap: 6px; }
+  #tab-add .wx-search-wrap { min-width: 0; width: min(30vw, 160px); }
+  #tab-add .wx-search-wrap input { min-width: 0; }
+  #tab-add .wx-head-btn { flex: none; }
+  #tab-add .wx-add-columns { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); }
+  #tab-add.canon-open .wx-add-columns { grid-template-columns: minmax(0, 1fr); }
+  #tab-add #cat-tabs { grid-column: 1 / -1; flex-direction: row; gap: 3px; padding: 6px; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); }
+  #tab-add #cat-tabs button { flex: none; width: auto; padding: 6px 10px; white-space: nowrap; }
+  #tab-add #cat-tabs button[data-cat='Assets'] { border: 0; margin: 0; }
+  #tab-add.canon-open #lib-host { padding: 12px; }
+  .canon-results { gap: 16px 10px; }
+  .canon-action { min-height: 32px; padding-inline: 7px; }
+}
+@media (max-width: 500px) {
+  #tab-add .wx-add-header { display: grid; grid-template-columns: 1fr auto auto; height: auto; gap: 4px 6px; padding-block: 6px 8px; }
+  #tab-add .wx-add-actions { display: contents; }
+  #tab-add .wx-add-title, #tab-add .wx-head-btn { grid-row: 1; }
+  #tab-add .wx-search-wrap { grid-row: 2; grid-column: 1 / -1; width: 100%; }
+  #tab-add .wx-search-wrap #lib-search { font-size: 16px !important; }
+}
+@media (max-width: 360px) {
+  .canon-results { grid-template-columns: 1fr; }
+}

@@ -56,19 +56,33 @@
   };
   S.saveDraft = async () => {
     if (!S.isDirty()) return;
-    const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
+    const input = S.$('#slug-input');
+    const local = document.querySelector('meta[name="studio-mode"][content="local"]');
+    let slug = (input?.value || new URLSearchParams(location.search).get('slug') || '').trim();
+    if (!slug && local && input) input.value = slug = 'untitled-' + crypto.randomUUID().slice(0, 8);
     const key = "draft-" + slug;
     if (!DRAFT_LAW.test(key)) return;
     let r;
     try {
       const dr = await fetch("/api/save", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ slug: key, model: state.model }) });
-      if (!dr.ok) return; // edge mode: no persistence backend — the draft lives in this tab only
+      if (!dr.ok) {
+        const failure = await dr.json().catch(() => null);
+        if (failure?.error) S.flash("draft not saved: " + failure.error);
+        return;
+      }
       r = await dr.json();
     } catch {
       S.flash("draft save failed — offline?");
       return;
     }
     if (r.ok) {
+      if (local && input?.value.trim() === slug) {
+        const url = new URL(location.href);
+        if (url.searchParams.get('slug') !== slug) {
+          url.searchParams.delete('demo'); url.searchParams.delete('wizard');
+          url.searchParams.set('slug', slug); history.replaceState(null, '', url);
+        }
+      }
       S.flash("draft saved " + new Date().toTimeString().slice(0, 5));
       // Wix Studio's grammar: the autosave is a permanent top-bar word
       const a = S.$("#autosaved-state");
@@ -123,7 +137,12 @@
         return { ok: false, error: e.error ?? "unauthorized" };
       }
     }
-    if (!sr.ok) return { ok: false, error: "save unavailable on this deployment (no persistence backend)" };
+    if (!sr.ok) {
+      const failure = await sr.json().catch(() => null);
+      const error = failure?.error || "save unavailable on this deployment (no persistence backend)";
+      S.flash("publish refused: " + error);
+      return { ok: false, error };
+    }
     const r = await sr.json();
     if (r.ok) {
       const badge = S.$("#laws-status");
@@ -161,7 +180,8 @@
     const slug = String(slugArg ?? S.$("#slug-input")?.value ?? "").trim();
     const site = slug.split("~")[0] || "";
     if (!site) { strip.classList.add("hidden"); return; }
-    const url = "https://" + site + ".nanonetes.com";
+    const local = document.querySelector('meta[name="studio-mode"][content="local"]');
+    const url = local ? location.origin + '/site/' + encodeURIComponent(site) + '/' : "https://" + site + ".nanonetes.com";
     const a = S.$("#ds-url");
     a.textContent = url;
     a.href = url;
@@ -281,7 +301,8 @@
     await S.loadSiteCustom();
     S.seedWorking();
     S.$("#model-name").textContent = state.model.title || slug;
-    S.updateDomainStrip?.(slug); // G9: a loaded site lives at its subdomain
+    if (source === 'draft') S.$('#domain-strip')?.classList.add('hidden');
+    else S.updateDomainStrip?.(slug);
     await S.runCompose();
     S.renderLayers();
     if (source === "draft") {

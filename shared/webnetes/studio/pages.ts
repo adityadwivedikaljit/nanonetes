@@ -30,6 +30,7 @@
 import { extractPage, type PageModel } from "../layout/page-model.ts";
 import { pageModelFromRaw } from "../layout/validate.ts";
 import { citizen } from "../catalog/registry.ts";
+import { canonSections, checkStudioStorage } from "../canon-instance.ts";
 import { PAGE_RE } from "./slug.ts";
 
 /** Wix's documented ceilings (see the module note for the source). */
@@ -242,6 +243,17 @@ export function planSitePublish(
     // the caller supplies already-saved studio bytes; extract the model and
     // re-apply the menu so a newly added page reaches every page's navbar
     entries.push({ slug, model: applySiteMenu(extractPage(html, citizen, slug), pages) });
+  }
+  // Check the FINAL page records (including the applied menu), before writing
+  // even the first page. An oversized draft can still be exported locally.
+  try {
+    for (const { slug, model } of entries) {
+      const sections = canonSections(model);
+      if (sections.length) checkStudioStorage(model, { slug, model, savedAt: Number.MAX_SAFE_INTEGER }, sections, 2_000_000, "page model");
+    }
+  } catch (e) {
+    if (e instanceof TypeError) return { ok: false, error: e.message };
+    throw e;
   }
   return { ok: true, site, entries, skipped };
 }

@@ -8,6 +8,7 @@
  */
 import { CATALOG, citizen } from "../catalog/registry.ts";
 import { SLUG_RE } from "./slug.ts";
+import { canonSections, checkStudioStorage } from "../canon-instance.ts";
 import type { DescribesCitizen, PropSpec } from "../catalog/types.ts";
 import {
   composePage,
@@ -286,6 +287,8 @@ export function saveSite(
   let page: PageModel;
   try {
     page = pageModelFromRaw(model);
+    const sections = canonSections(page);
+    if (sections.length) checkStudioStorage(page, { slug, model: page, savedAt: Date.now() }, sections, 2_000_000, "page model");
   } catch (e) {
     if (e instanceof TypeError) return { ok: false, error: e.message };
     throw e;

@@ -10,16 +10,6 @@
   const siteKey = () =>
     (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").split("~")[0] || "site";
 
-  // TOP BAR / Package 1: Preview — open the page as a visitor sees it. The
-  // live URL the domain strip carries when the site is published; otherwise
-  // the studio's own preview route (the composed page, not the editor chrome).
-  S.preview = () => {
-    const live = S.$("#ds-url")?.getAttribute("href") || S.$("#view-live")?.getAttribute("href");
-    const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
-    const url = live || (slug ? "/?slug=" + encodeURIComponent(slug) + "&preview=1" : location.pathname + "?preview=1");
-    window.open(url, "_blank", "noopener");
-  };
-
   // TOP BAR / Package 1: the comments-bell count (the top bar's #bell-badge).
   // The badge shows the OPEN (unresolved) thread count; zero hides it.
   S.updateCommentsBell = (n) => {

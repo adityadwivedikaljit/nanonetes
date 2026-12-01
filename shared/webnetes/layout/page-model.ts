@@ -10,6 +10,7 @@
  * ever modified by composition.
  */
 import type { CitizenProps, RendersCitizen } from "../catalog/types.ts";
+import { canonFrameSizingScript } from "../canon-document.ts";
 
 /** a CSS length: a number means px; a string is emitted verbatim (so the
  *  inspector's px/% (and rem/em/vw) unit pickers are real, not a lie). */
@@ -1419,7 +1420,7 @@ ${header}
 ${shell}
 ${footer}
 </div>
-${tsBlock}${fxScript}${customBodyEnd ? "\n" + customBodyEnd : ""}
+${tsBlock}${fxScript}${slotsForFx.some(s => s.kind === "canon" && !s.hidden) ? `<script data-canon-sizing>${canonFrameSizingScript}</script>` : ""}${customBodyEnd ? "\n" + customBodyEnd : ""}
 </body>
 </html>
 `;

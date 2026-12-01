@@ -253,9 +253,11 @@
     },
   ];
 
-  const tabsFor = () => WIX_TAXONOMY.map((t) => t.cat);
-  let libCat = "Text";
-  let libSubcat = "txt-themed";
+  const CATALOGUE = "Catalogue";
+  const tabsFor = () => [CATALOGUE, ...WIX_TAXONOMY.map((t) => t.cat)];
+  let libCat = CATALOGUE;
+  let libSubcat = "";
+  const searches = { catalogue: "", builtins: "" };
 
   // Package 2 (Wix category grammar): every category carries its own glyph,
   // drawn as a mask so it tints with the label (accent when active).
@@ -320,22 +322,42 @@
   function renderCatTabs() {
     const host = S.$("#cat-tabs");
     if (!host) return;
-    host.replaceChildren();
-    for (const c of tabsFor()) {
-      const b = S.el("button", { "aria-pressed": String(libCat === c), "data-cat": c });
-      b.style.setProperty("--ci", iconFor(c));
-      b.append(S.el("i", { class: "cat-glyph", "aria-hidden": "true" }), S.el("span", {}, c));
-      b.addEventListener("click", () => {
-        libCat = c;
-        const groups = subcatsForCat(c);
-        libSubcat = groups[0]?.items[0]?.id ?? "all-everything";
-        renderCatTabs();
-        renderSubcatTabs();
-        renderLibrary();
+    // Keep the rail mounted: switching shelves must not drop keyboard focus.
+    if (!host.childElementCount) {
+      host.setAttribute("role", "group");
+      for (const c of tabsFor()) {
+        const b = S.el("button", { type: "button", "data-cat": c, "aria-controls": "lib-host" });
+        b.style.setProperty("--ci", iconFor(c === CATALOGUE ? "All" : c));
+        b.append(S.el("i", { class: "cat-glyph", "aria-hidden": "true" }), S.el("span", {}, c));
+        b.addEventListener("click", () => {
+          if (libCat === c) return;
+          libCat = c;
+          libSubcat = c === CATALOGUE ? "" : subcatsForCat(c)[0]?.items[0]?.id ?? "all-everything";
+          renderLibrary();
+        });
+        host.append(b);
+      }
+      host.addEventListener("keydown", (event) => {
+        const buttons = [...host.children];
+        const at = buttons.indexOf(event.target);
+        if (at < 0) return;
+        const next = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        event.stopPropagation();
+        buttons[(next + buttons.length) % buttons.length].focus();
       });
-      host.append(b);
     }
-    renderSubcatTabs();
+    for (const b of host.children) {
+      const active = b.dataset.cat === libCat;
+      b.setAttribute("aria-pressed", String(active));
+      b.tabIndex = active ? 0 : -1;
+    }
+    const subHost = S.$("#subcat-tabs");
+    subHost.setAttribute("role", "group");
+    subHost.hidden = libCat === CATALOGUE;
+    if (subHost.hidden) subHost.replaceChildren();
+    else renderSubcatTabs();
   }
 
   function renderSubcatTabs() {
@@ -1885,7 +1907,46 @@
   function renderLibrary() {
     const host = S.$("#lib-host");
     if (!host) return;
-    host.replaceChildren();
+    const panel = S.$("#tab-add");
+    const search = S.$("#lib-search");
+    const catalogue = libCat === CATALOGUE;
+    const lane = catalogue ? "catalogue" : "builtins";
+    panel.classList.toggle("canon-open", catalogue);
+    if (!panel.dataset.libraryWired) {
+      panel.dataset.libraryWired = "true";
+      search.type = "search";
+      search.setAttribute("aria-keyshortcuts", "/");
+      search.title = "Focus search from this shelf (/)";
+      search.parentElement.append(S.el("kbd", { class: "canon-search-key", "aria-hidden": "true" }, "/"));
+      search.addEventListener("input", () => {
+        if (libCat === CATALOGUE) {
+          searches.catalogue = search.value;
+          S.canonLibrary?.search(search.value);
+        } else {
+          searches.builtins = search.value;
+          renderLibrary();
+        }
+      });
+      // The canvas owns bare arrows, Delete and Escape on window. These keys
+      // belong to the drawer while browsing, never to the selected section.
+      panel.addEventListener("keydown", (e) => {
+        // A shelf-local shortcut, not a global character binding. Text editing,
+        // browser shortcuts and interactive component dialogs retain their keys.
+        if (e.key === "/" && !e.defaultPrevented && !e.isComposing && !e.ctrlKey && !e.altKey && !e.metaKey &&
+            !e.target.isContentEditable && !e.target.closest("input, textarea, [role=textbox], dialog, [role=dialog]")) {
+          e.preventDefault(); e.stopPropagation(); search.focus(); return;
+        }
+        if (["ArrowUp", "ArrowDown", "Delete", "Backspace", "Escape"].includes(e.key)) e.stopPropagation();
+      });
+      S.$("#tab-add-btn")?.addEventListener("click", (e) => {
+        if (e.detail !== 0 || document.activeElement !== e.currentTarget) return;
+        const opener = e.currentTarget;
+        requestAnimationFrame(() => { if (document.activeElement === opener && panel.getClientRects().length) search.focus(); });
+      });
+    }
+    search.placeholder = catalogue ? "Search catalogue" : "Search elements";
+    search.setAttribute("aria-label", search.placeholder);
+    if (search.value !== searches[lane]) search.value = searches[lane];
     renderCatTabs();
 
     const closeBtn = S.$("#wx-add-close");
@@ -1893,16 +1954,25 @@
       closeBtn.__wired = true;
       closeBtn.addEventListener("click", () => {
         document.querySelector(".panel#left")?.classList.add("wx-collapsed");
-        S.$("#tab-add-btn")?.setAttribute("aria-pressed", "false");
+        const opener = S.$("#tab-add-btn");
+        opener?.setAttribute("aria-pressed", "false");
+        opener?.focus();
       });
     }
     const helpBtn = S.$("#wx-add-help");
     if (helpBtn && !helpBtn.__wired) {
       helpBtn.__wired = true;
       helpBtn.addEventListener("click", () => {
-        S.flash?.("Click any preset to add it to the page, or drag it into a slot.");
+        S.flash?.(libCat === CATALOGUE ? "Search or filter the catalogue. Preview opens a component; Insert adds it to your page." : "Click any preset to add it to the page, or drag it into a slot.");
       });
     }
+    if (catalogue) {
+      if (S.canonLibrary) S.canonLibrary.show(host, search.value);
+      else host.replaceChildren(S.el("p", {}, "The catalogue is unavailable. Choose another shelf to browse built-in elements."));
+      return;
+    }
+    S.canonLibrary?.hide();
+    host.replaceChildren();
 
     const site = (new URLSearchParams(location.search).get("slug") || S.$("#slug-input")?.value || "site").split("~")[0] || "site";
     const libs = S.assetLibs ? S.assetLibs(site) : [];

@@ -10,6 +10,11 @@
   const S = window.Studio;
   const { state } = S;
 
+  // The composed DOM omits hidden sections. Translate its dense ordinals at
+  // the messaging boundary, not inside the model or in individual citizens.
+  const visibleSections = slot => (state.model.slots[slot] ?? []).filter(s => !s.hidden);
+  const modelIndex = (slot, i) => (state.model.slots[slot] ?? []).indexOf(visibleSections(slot)[i]);
+  const frameTarget = ({ slot, index }) => ({ slot, index: visibleSections(slot).indexOf(state.model.slots[slot]?.[index]) });
   let composeTimer = 0;
   S.scheduleCompose = () => {
     clearTimeout(composeTimer);
@@ -104,6 +109,8 @@
     // the builder law: canvas text is NEVER selectable by drag — a drag moves
     // sections, it never highlights words. Editing is explicit (double-click
     // → contenteditable, which re-enables selection for itself).
+    // Canvas gestures belong to the wrapper; visitor HTML remains interactive.
+    "[data-component=canon]>iframe{pointer-events:none}" +
     "[data-component]{user-select:none}" +
     "[data-component] [contenteditable=\"true\"]{user-select:text}" +
     "[data-component].nn-hover{outline:1px dashed color-mix(in srgb,var(--accent,currentColor) 40%,transparent);outline-offset:2px}" +
@@ -239,7 +246,7 @@
     'var col=Math.max(1,Math.min(12,Math.round((er.x-pl)/gap)+1));var span=Math.max(1,Math.min(13-col,Math.round(er.width/gap)));' +
     'if(Math.abs(d.dx)>=gap/2){parent.postMessage({nnGrid:{slot:d.slotName,index:d.index,c:col,span:span}},"*")}' +
     'else if(d.dx||d.dy){parent.postMessage({nnMove:{slot:d.slotName,index:d.index,dx:Math.round(d.dx)||0,dy:Math.round(d.dy)||0}},"*")}});' +
-    'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});\nwindow.addEventListener("message",function(e){var d=e.data||{};if(d.nnFocusApply){var sl=document.querySelector("[data-slot="+d.nnFocusApply.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnFocusApply.index];if(!el)return;el.scrollIntoView({block:"nearest"});el.classList.remove("nn-focus","nn-focus-flash");void el.offsetWidth;el.classList.add("nn-focus","nn-focus-flash");if(window.nnToolbarFor)window.nnToolbarFor(el,d.nnFocusApply.slot,d.nnFocusApply.index);setTimeout(function(){el.classList.remove("nn-focus-flash")},1500)}if(d.nnSelAll!==undefined){var root=document.querySelector("[data-slot=main]")||document;root.querySelectorAll("[data-component]").forEach(function(x){x.classList.toggle("nn-sel",!!d.nnSelAll)})}});' +
+    'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drag){document.body.classList.remove("nn-dragging");drag=null}});\nwindow.addEventListener("message",function(e){if(e.source!==parent)return;var d=e.data||{};if(d.nnFocusApply){var sl=document.querySelector("[data-slot="+d.nnFocusApply.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnFocusApply.index];if(!el)return;el.scrollIntoView({block:"nearest"});el.classList.remove("nn-focus","nn-focus-flash");void el.offsetWidth;el.classList.add("nn-focus","nn-focus-flash");if(window.nnToolbarFor)window.nnToolbarFor(el,d.nnFocusApply.slot,d.nnFocusApply.index);setTimeout(function(){el.classList.remove("nn-focus-flash")},1500)}if(d.nnSelAll!==undefined){var root=document.querySelector("[data-slot=main]")||document;root.querySelectorAll("[data-component]").forEach(function(x){x.classList.toggle("nn-sel",!!d.nnSelAll)})}});' +
     'document.addEventListener("contextmenu",function(e){var c=comp(e.target);if(!c)return;e.preventDefault();var sl=c.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var idx=all.indexOf(c);var sn=(sl.getAttribute&&sl.getAttribute("data-slot"))||"main";var old=document.getElementById("nn-ctx");if(old)old.remove();var mm=document.createElement("div");mm.id="nn-ctx";mm.className="nn-ctx";function mk(lab,msg){var bt=document.createElement("button");bt.textContent=lab;bt.addEventListener("mouseup",function(ev){ev.stopPropagation()});bt.addEventListener("click",function(ev){ev.stopPropagation();mm.remove();parent.postMessage(msg,"*")});mm.appendChild(bt)}var knd=c.getAttribute("data-component");mk("Duplicate",{nnToolbar:{verb:"duplicate",kind:knd,slot:sn,index:idx}});mk("Flow \\u21c4 Absolute",{nnToolbar:{verb:"absolute",kind:knd,slot:sn,index:idx}});mk("Save as asset",{nnToolbar:{verb:"saveAsset",kind:knd,slot:sn,index:idx}});mk("Delete",{nnToolbar:{verb:"delete",kind:knd,slot:sn,index:idx}});document.body.appendChild(mm);mm.style.left=Math.min(e.clientX+2,window.innerWidth-mm.offsetWidth-8)+"px";mm.style.top=Math.min(e.clientY+2,window.innerHeight-mm.offsetHeight-8)+"px"});' +
     'document.addEventListener("mousedown",function(e){var m=document.getElementById("nn-ctx");if(m&&!m.contains(e.target))m.remove()});\n' +
     // B-11: marquee multi-select — mousedown on EMPTY canvas starts a rubber
@@ -265,9 +272,12 @@
   S.__composeSignature = () => JSON.stringify([state.model, state.working, state.siteCustom]);
   let lastSig = null;
 
-  S.runCompose = async () => {
+  // Export runs the same draft merge and site context as Publish, but returns
+  // before canvas wiring. It never reads the editor iframe or a catalogue.
+  S.exportHTML = () => S.runCompose(true);
+  S.runCompose = async (forExport = false) => {
     const sig = S.__composeSignature();
-    if (lastSig !== null && sig === lastSig) return; // memo hit: nothing changed
+    if (!forExport && lastSig !== null && sig === lastSig) return; // memo hit: nothing changed
     const slots = {};
     for (const [slot, sections] of Object.entries(state.model.slots)) {
       slots[slot] = (sections ?? []).map((sec) => {
@@ -368,6 +378,10 @@
     const pageName = curSlug.includes("~") ? curSlug.split("~").slice(1).join("~") : "home";
     const siteCtx = (state.siteCustom ?? []).length ? { pageName, custom: state.siteCustom } : undefined;
     const r = await S.api.compose(payload, siteCtx);
+    if (forExport) {
+      if (!r.html) throw new Error(r.error || "The page could not be composed for export");
+      return r.html;
+    }
     if (r.html) {
       // the preview copy carries the selection wiring — never the saved bytes
       // ISSUE-8: the locked map rides the preview copy ONLY (never the saved
@@ -376,7 +390,7 @@
       const lockedMap = {};
       for (const [slotName, sections] of Object.entries(state.model.slots)) {
         const idx = [];
-        (sections ?? []).forEach((sec, si) => { if (sec.locked) idx.push(si); });
+        (sections ?? []).filter(sec => !sec.hidden).forEach((sec, si) => { if (sec.locked) idx.push(si); });
         if (idx.length) lockedMap[slotName] = idx;
       }
       // the preview is a srcdoc iframe, so its relative media paths resolve
@@ -392,7 +406,7 @@
         : r.html;
       const wired = previewHtml.replace("</body>",
         '<script>window.__NN_LOCKED=' + JSON.stringify(lockedMap) + ';</script>'
-        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});var otb=document.getElementById("nn-elem-toolbar");if(otb)otb.remove();if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");renderHandles(el);window.nnToolbarFor(el,(sl.getAttribute("data-slot")||"main"),all.indexOf(el));parent.postMessage({nnSelect:all.indexOf(el),slot:(sl.getAttribute("data-slot")||"main")},"*")});\nwindow.renderHandles=function(el){document.querySelectorAll(".nn-rs-handle").forEach(function(h){h.remove()});if(!el)return;var r=el.getBoundingClientRect();var dirs=["nw","n","ne","e","se","s","sw","w"];var pos={nw:[r.left,r.top],n:[r.left+r.width/2,r.top],ne:[r.right,r.top],e:[r.right,r.top+r.height/2],se:[r.right,r.bottom],s:[r.left+r.width/2,r.bottom],sw:[r.left,r.bottom],w:[r.left,r.top+r.height/2]};for(var i=0;i<8;i++){var h=document.createElement("div");h.className="nn-rs-handle "+dirs[i];h.dataset.dir=dirs[i];var xy=pos[dirs[i]];h.style.left=(xy[0]+window.scrollX-5)+"px";h.style.top=(xy[1]+window.scrollY-5)+"px";document.body.appendChild(h);h.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();startResize(el,this.dataset.dir,ev)})}};\nwindow.startResize=function(el,dir,ev){var r=el.getBoundingClientRect();var sx=ev.clientX,sy=ev.clientY,sw=r.width,sh=r.height,nw=sw,nh=sh;function onMove(e){if(dir.indexOf("e")>=0)nw=Math.max(240,sw+e.clientX-sx);if(dir.indexOf("s")>=0)nh=Math.max(160,sh+e.clientY-sy);if(dir.indexOf("w")>=0)nw=Math.max(240,sw-(e.clientX-sx));if(dir.indexOf("n")>=0)nh=Math.max(160,sh-(e.clientY-sy));el.style.width=nw+"px";el.style.height=nh+"px";window.renderHandles(el)}function onUp(){document.removeEventListener("mousemove",onMove);document.removeEventListener("mouseup",onUp);var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));parent.postMessage({nnResize:{slot:(sl.getAttribute("data-slot")||"main"),index:all.indexOf(el),w:Math.round(nw),h:Math.round(nh)}},"*")}document.addEventListener("mousemove",onMove);document.addEventListener("mouseup",onUp)};\nwindow.nnToolbarFor=function(el,slot,index){var tb=document.getElementById("nn-elem-toolbar");if(tb)tb.remove();if(!el||!el.dataset.component)return;tb=document.createElement("div");tb.id="nn-elem-toolbar";var mk=function(lab,msg,title){var bt=document.createElement("button");bt.textContent=lab;bt.title=title||lab;bt.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();parent.postMessage(msg,"*")});bt.addEventListener("click",function(ev){ev.stopPropagation()});bt.addEventListener("mouseup",function(ev){ev.stopPropagation()});return bt};tb.appendChild(mk("⧉",{nnToolbar:{verb:"duplicate",kind:el.dataset.component,slot:slot,index:index}},"Duplicate"));tb.appendChild(mk("⇄",{nnToolbar:{verb:"absolute",kind:el.dataset.component,slot:slot,index:index}},"Flow ⇄ Absolute"));tb.appendChild(mk("❑",{nnToolbar:{verb:"saveAsset",kind:el.dataset.component,slot:slot,index:index}},"Save this element as an asset"));tb.appendChild(mk("🗑",{nnToolbar:{verb:"delete",kind:el.dataset.component,slot:slot,index:index}},"Delete"));document.body.appendChild(tb);var hr=el.getBoundingClientRect();tb.style.position="absolute";tb.style.zIndex="2147483000";tb.style.top=Math.max(4,hr.top+window.scrollY-34)+"px";tb.style.left=Math.max(4,hr.right+window.scrollX-tb.offsetWidth-4)+"px"};\nwindow.syncSelChrome=function(){var el=document.querySelector("[data-component].nn-sel");if(!el)return;var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var idx=all.indexOf(el);if(idx<0)return;window.renderHandles(el);window.nnToolbarFor(el,(sl.getAttribute("data-slot")||"main"),idx)};\nwindow.addEventListener("resize",function(){window.syncSelChrome()});\nwindow.addEventListener("scroll",function(){window.syncSelChrome()},{passive:true});\nwindow.addEventListener("message",function(e){var d=e.data||{};if(d.nnToolbarRebuild){var sl=document.querySelector("[data-slot="+d.nnToolbarRebuild.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnToolbarRebuild.index];if(!el)return;el.classList.add("nn-sel");window.renderHandles(el);window.nnToolbarFor(el,d.nnToolbarRebuild.slot,d.nnToolbarRebuild.index)}});<\/script>'
+        + '<script>document.addEventListener("click",function(e){var el=e.target.closest("[data-component]");document.querySelectorAll("[data-component].nn-sel").forEach(function(x){x.classList.remove("nn-sel")});var otb=document.getElementById("nn-elem-toolbar");if(otb)otb.remove();if(!el){parent.postMessage({nnSelect:null},"*");return;}var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));var li=((window.__NN_LOCKED||{})[sl.getAttribute("data-slot")||"main"]||[]);if(li.indexOf(all.indexOf(el))>=0){parent.postMessage({nnSelect:null},"*");return;}if(!sl.contains(el)){parent.postMessage({nnSelect:null},"*");return;}el.classList.add("nn-sel");renderHandles(el);window.nnToolbarFor(el,(sl.getAttribute("data-slot")||"main"),all.indexOf(el));parent.postMessage({nnSelect:all.indexOf(el),slot:(sl.getAttribute("data-slot")||"main")},"*")});\nwindow.renderHandles=function(el){document.querySelectorAll(".nn-rs-handle").forEach(function(h){h.remove()});if(!el)return;var r=el.getBoundingClientRect();var dirs=["nw","n","ne","e","se","s","sw","w"];var pos={nw:[r.left,r.top],n:[r.left+r.width/2,r.top],ne:[r.right,r.top],e:[r.right,r.top+r.height/2],se:[r.right,r.bottom],s:[r.left+r.width/2,r.bottom],sw:[r.left,r.bottom],w:[r.left,r.top+r.height/2]};for(var i=0;i<8;i++){var h=document.createElement("div");h.className="nn-rs-handle "+dirs[i];h.dataset.dir=dirs[i];var xy=pos[dirs[i]];h.style.left=(xy[0]+window.scrollX-5)+"px";h.style.top=(xy[1]+window.scrollY-5)+"px";document.body.appendChild(h);h.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();startResize(el,this.dataset.dir,ev)})}};\nwindow.startResize=function(el,dir,ev){var r=el.getBoundingClientRect();var sx=ev.clientX,sy=ev.clientY,sw=r.width,sh=r.height,nw=sw,nh=sh;function onMove(e){if(dir.indexOf("e")>=0)nw=Math.max(240,sw+e.clientX-sx);if(dir.indexOf("s")>=0)nh=Math.max(160,sh+e.clientY-sy);if(dir.indexOf("w")>=0)nw=Math.max(240,sw-(e.clientX-sx));if(dir.indexOf("n")>=0)nh=Math.max(160,sh-(e.clientY-sy));el.style.width=nw+"px";el.style.height=nh+"px";window.renderHandles(el)}function onUp(){document.removeEventListener("mousemove",onMove);document.removeEventListener("mouseup",onUp);var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");var all=[].slice.call(sl.querySelectorAll("[data-component]"));parent.postMessage({nnResize:{slot:(sl.getAttribute("data-slot")||"main"),index:all.indexOf(el),w:Math.round(nw),h:Math.round(nh)}},"*")}document.addEventListener("mousemove",onMove);document.addEventListener("mouseup",onUp)};\nwindow.nnToolbarFor=function(el,slot,index){var tb=document.getElementById("nn-elem-toolbar");if(tb)tb.remove();if(!el||!el.dataset.component)return;tb=document.createElement("div");tb.id="nn-elem-toolbar";var mk=function(lab,msg,title){var bt=document.createElement("button");bt.textContent=lab;bt.title=title||lab;bt.addEventListener("mousedown",function(ev){ev.stopPropagation();ev.preventDefault();parent.postMessage(msg,"*")});bt.addEventListener("click",function(ev){ev.stopPropagation()});bt.addEventListener("mouseup",function(ev){ev.stopPropagation()});return bt};tb.appendChild(mk("⧉",{nnToolbar:{verb:"duplicate",kind:el.dataset.component,slot:slot,index:index}},"Duplicate"));tb.appendChild(mk("⇄",{nnToolbar:{verb:"absolute",kind:el.dataset.component,slot:slot,index:index}},"Flow ⇄ Absolute"));tb.appendChild(mk("❑",{nnToolbar:{verb:"saveAsset",kind:el.dataset.component,slot:slot,index:index}},"Save this element as an asset"));tb.appendChild(mk("🗑",{nnToolbar:{verb:"delete",kind:el.dataset.component,slot:slot,index:index}},"Delete"));document.body.appendChild(tb);var hr=el.getBoundingClientRect();tb.style.position="absolute";tb.style.zIndex="2147483000";tb.style.top=Math.max(4,hr.top+window.scrollY-34)+"px";tb.style.left=Math.max(4,hr.right+window.scrollX-tb.offsetWidth-4)+"px"};\nwindow.syncSelChrome=function(){var el=document.querySelector("[data-component].nn-sel");if(!el)return;var sl=el.closest("[data-slot]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var idx=all.indexOf(el);if(idx<0)return;window.renderHandles(el);window.nnToolbarFor(el,(sl.getAttribute("data-slot")||"main"),idx)};\nwindow.addEventListener("resize",function(){window.syncSelChrome()});\nwindow.addEventListener("scroll",function(){window.syncSelChrome()},{passive:true});\nwindow.addEventListener("message",function(e){if(e.source!==parent)return;var d=e.data||{};if(d.nnToolbarRebuild){var sl=document.querySelector("[data-slot="+d.nnToolbarRebuild.slot+"]")||document.querySelector("[data-slot=main]");if(!sl)return;var all=[].slice.call(sl.querySelectorAll("[data-component]"));var el=all[d.nnToolbarRebuild.index];if(!el)return;el.classList.add("nn-sel");window.renderHandles(el);window.nnToolbarFor(el,d.nnToolbarRebuild.slot,d.nnToolbarRebuild.index)}});<\/script>'
         + "<style>" + NN_PREVIEW_STYLE + "</style>"
         + "<script>" + NN_CANVAS_WIRING + "<\/script>"
         + "</body>");
@@ -468,6 +482,23 @@
   };
 
   window.addEventListener("message", (e) => {
+    // A sandboxed component is an opaque-origin GRANDCHILD. It may report
+    // height to its own host, but it can never issue Studio editing commands.
+    const previewWindow = S.$("#preview")?.contentWindow;
+    if (!previewWindow || e.source !== previewWindow || !e.data || typeof e.data !== "object") return;
+    if (e.data.nnSelect === null) { S.deselect?.(); return; }
+    const data = e.data;
+    if (typeof data.nnSelect === "number") data.nnSelect = modelIndex(data.slot || "main", data.nnSelect);
+    if (typeof data.nnText === "number") data.nnText = modelIndex(data.slot || "main", data.nnText);
+    for (const k of ["nnToolbar", "nnMove", "nnGrid", "nnResize"]) {
+      const cmd = data[k];
+      if (cmd && typeof cmd === "object") cmd.index = modelIndex(cmd.slot || "main", cmd.index);
+    }
+    if (Array.isArray(data.nnMulti?.ids)) data.nnMulti.ids = data.nnMulti.ids.map(i => modelIndex(data.nnMulti.slot || "main", i));
+    if (data.nnReorder && typeof data.nnReorder === "object") {
+      const cmd = data.nnReorder;
+      cmd.from = modelIndex(cmd.slot || "main", cmd.from); cmd.to = modelIndex(cmd.slot || "main", cmd.to);
+    }
     // G1: the floating element toolbar's verbs — the same model paths the
     // layers panel uses, addressed by slot + index
     if (e.data && e.data.nnToolbar) {

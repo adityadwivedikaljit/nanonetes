@@ -36,6 +36,42 @@ var SITES = {
   "psychline": "psychline"
 };
 
+// shared/webnetes/canon-document.ts
+var escapeText = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+var scriptLiteral = (value) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
+var sizeMessage = "webnetes:canon-height";
+var canonFrameSizingScript = `addEventListener('message',function(e){
+  var d=e.data;if(!d||d.type!=='${sizeMessage}'||!Number.isFinite(d.height)||e.origin!=='null')return;
+  for(var f of document.querySelectorAll('iframe[data-canon-frame]')){
+    if(f.contentWindow!==e.source)continue;
+    var h=Math.min(8192,Math.max(24,Math.ceil(d.height)))+'px';
+    if(f.style.height!==h)f.style.height=h;
+    break;
+  }
+});`;
+function canonDocument(instance) {
+  const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https: http:; media-src 'self' data: blob: https: http:; font-src 'self' data: https: http:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'";
+  const boot = `var mount=document.getElementById('mount');
+  var media="data: blob:";
+  try{var base=new URL(document.baseURI);if(base.protocol==='http:'||base.protocol==='https:')media+=' '+base.origin+'/studio/canon-data/assets/';}catch{}
+  ${instance.allowLinkedMedia === true ? "media+=' https:';" : ""}
+  var gate=document.createElement('meta');gate.httpEquiv='Content-Security-Policy';gate.content='img-src '+media+'; media-src '+media+'; font-src '+media;document.head.append(gate);
+  var data=${scriptLiteral({ html: instance.html, css: instance.css, js: instance.js, tokens: instance.tokens ?? {} })};
+  var style=document.createElement('style');style.textContent=data.css;document.head.append(style);
+  mount.innerHTML=data.html;
+  if(Object.keys(data.tokens).length){
+    var overrides=document.createElement('style');document.head.append(overrides);
+    var sheet=overrides.sheet;sheet.insertRule(':root,#mount,#mount *,#mount *::before,#mount *::after{}');
+    for(var [key,value] of Object.entries(data.tokens))if(key.startsWith('--c-')&&typeof value==='string')sheet.cssRules[0].style.setProperty(key,value,'important');
+  }
+  var last=-1,queued=false;
+  function measure(){queued=false;var h=Math.ceil(mount.getBoundingClientRect().height);if(h!==last){last=h;parent.postMessage({type:'${sizeMessage}',height:h},'*')}}
+  function queue(){if(!queued){queued=true;requestAnimationFrame(measure)}}
+  new ResizeObserver(queue).observe(mount);addEventListener('load',queue);queue();
+  var behavior=document.createElement('script');behavior.textContent='(function(){\\n'+data.js+'\\n;if(typeof mountComponent==="function"){var stop=mountComponent(document.getElementById("mount"));if(typeof stop==="function")addEventListener("pagehide",stop,{once:true})}\\n})();';document.body.append(behavior);`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeText(instance.name)}</title><style>:root{color-scheme:light dark}body{margin:0}#mount{display:flow-root;min-inline-size:0}</style></head><body><main id="mount"></main><script>(function(){${boot}})();<\/script></body></html>`;
+}
+
 // shared/webnetes/tiers.ts
 var MEDIA_TIERS = { xs: 480, sm: 768, md: 1024, lg: 1280, xl: 1536 };
 
@@ -741,7 +777,7 @@ ${header}
 ${shell}
 ${footer2}
 </div>
-${tsBlock}${fxScript}${customBodyEnd ? "\n" + customBodyEnd : ""}
+${tsBlock}${fxScript}${slotsForFx.some((s) => s.kind === "canon" && !s.hidden) ? `<script data-canon-sizing>${canonFrameSizingScript}<\/script>` : ""}${customBodyEnd ? "\n" + customBodyEnd : ""}
 </body>
 </html>
 `;
@@ -903,6 +939,71 @@ function unesc(s) {
   return s.split("&quot;").join('"').split("&lt;").join("<").split("&gt;").join(">").split("&amp;").join("&");
 }
 
+// shared/json.ts
+function isJsonValue(x) {
+  switch (typeof x) {
+    case "string":
+    case "number":
+    case "boolean":
+      return true;
+    case "object":
+      break;
+    default:
+      return false;
+  }
+  if (x === null) return true;
+  if (Array.isArray(x)) return x.every(isJsonValue);
+  const proto = Object.getPrototypeOf(x);
+  if (proto !== Object.prototype && proto !== null) return false;
+  return Object.values(x).every(isJsonValue);
+}
+
+// shared/webnetes/canon-instance.ts
+var encoder = new TextEncoder();
+var MAX_CANON_BYTES = 12e6;
+var MAX_CANON_RECORD_BYTES = 2e7;
+var jsonBytes = (value) => encoder.encode(JSON.stringify(value)).byteLength;
+var record = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+function canonInstanceFromRaw(value, path = "instance") {
+  if (!record(value)) throw new TypeError(`${path}: expected an editable Canon instance`);
+  for (const key of ["id", "name", "html", "css", "js"]) {
+    const s = value[key];
+    if (typeof s !== "string") throw new TypeError(`${path}.${key}: expected a string`);
+    if ((key === "id" || key === "name") && (!s.trim() || s.length > (key === "name" ? 200 : 512))) {
+      throw new TypeError(`${path}.${key}: expected a nonempty ${key} of at most ${key === "name" ? 200 : 512} characters`);
+    }
+  }
+  if (!record(value.tokens) || Object.values(value.tokens).some((v) => typeof v !== "string")) {
+    throw new TypeError(`${path}.tokens: expected a map of token names to strings`);
+  }
+  if (value.allowLinkedMedia !== void 0 && typeof value.allowLinkedMedia !== "boolean") throw new TypeError(`${path}.allowLinkedMedia: expected a boolean`);
+  if (!isJsonValue(value)) throw new TypeError(`${path}: metadata must be JSON`);
+  if (jsonBytes(value) > MAX_CANON_BYTES) throw new TypeError(`${path}: exceeds ${MAX_CANON_BYTES} UTF-8 bytes`);
+  return value;
+}
+function canonSections(model) {
+  return record(model) && record(model.slots) ? Object.values(model.slots).flatMap((v) => Array.isArray(v) ? v.filter((s) => record(s) && s.kind === "canon") : []) : [];
+}
+function canonAssets(libraries) {
+  return libraries.flatMap((lib) => record(lib) && Array.isArray(lib.assets) ? lib.assets.map((a) => a?.model).filter((s) => record(s) && s.kind === "canon") : []);
+}
+var StudioSizeError = class extends TypeError {
+};
+function checkStudioStorage(payload, envelope, sections, base, label) {
+  const total = jsonBytes(payload);
+  if (sections.length && jsonBytes(envelope) > MAX_CANON_RECORD_BYTES) {
+    throw new StudioSizeError(`${label} exceeds ${MAX_CANON_RECORD_BYTES} UTF-8 bytes; export a local copy instead`);
+  }
+  let sourceBytes = 0;
+  for (const [i, section] of sections.entries()) {
+    const instance = canonInstanceFromRaw(record(section.props) ? section.props.instance : null, `${label}.canon[${i}].instance`);
+    sourceBytes += jsonBytes({ html: instance.html, css: instance.css, js: instance.js, tokens: instance.tokens });
+  }
+  if (total - sourceBytes > base) {
+    throw new StudioSizeError(`${label} exceeds ${base} UTF-8 bytes of non-Canon content; export a local copy instead`);
+  }
+}
+
 // shared/webnetes/errors.ts
 var WebnetesError = class extends Error {
 };
@@ -912,6 +1013,109 @@ var decode = (s) => s.replaceAll("&#x27;", "'").replaceAll("&#39;", "'").replace
 var encode = (s) => s.replaceAll("&", "&amp;").replaceAll("'", "&#x27;").replaceAll('"', "&quot;");
 var mdLinks = (escaped) => escaped.replace(/\[([^\]]+)\]\((https?:[^\s)'"<>]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
 var unmdLinks = (html) => html.replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)");
+
+// shared/webnetes/catalog/spine.ts
+var esc2 = (s) => s.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
+var unesc2 = (s) => s.split("&quot;").join('"').split("&lt;").join("<").split("&gt;").join(">").split("&amp;").join("&");
+var grp = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+var spine = (kind, body) => `<style>
+@layer nn-${kind} {
+  .nn-${kind} {
+    container-type: inline-size;
+    display: block;
+    font-family: var(--body, Georgia, serif);
+    color: var(--ink, inherit);
+    & .band-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--display, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.12;
+      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
+      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
+    }
+    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
+    @media (max-width: ${MEDIA_TIERS.xs}px) { & { padding-inline: 2px; } }
+  }
+}
+@layer nn-${kind} {
+${body}
+}
+</style>
+<section class="nn-${kind}" data-component="${kind}">`;
+var foot = (_kind) => `</section>`;
+
+// shared/webnetes/catalog/citizens/settings.ts
+var str = (v, fallback = "") => v === void 0 || v === null ? fallback : String(v);
+var onOff = (v) => String(v) === "on" ? "on" : "off";
+var num = (v, fallback, lo, hi) => {
+  const n = typeof v === "number" ? v : Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(Math.max(n, lo), hi);
+};
+var int = (v, fallback, lo, hi) => Math.round(num(v, fallback, lo, hi));
+function oneOf(v, options, fallback) {
+  return options.includes(v) ? v : fallback;
+}
+var COLOR_RE = /^(#[0-9a-fA-F]{3,8}|var\(--[a-z0-9-]+\)|[a-z][a-z0-9 ,().%/#-]*)$/i;
+var color = (v, fallback) => {
+  const s = str(v, fallback).trim();
+  return COLOR_RE.test(s) ? s : fallback;
+};
+var token = (s) => {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+};
+var encodeSettings = (o) => esc2(JSON.stringify(o));
+function readSettings(html, kind) {
+  const m = html.match(/data-nn-settings="([^"]*)"/);
+  if (!m) {
+    throw new WebnetesError(
+      `citizen "${kind}" extract: the data-nn-settings anchor is missing \u2014 this markup is not this citizen's render`
+    );
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(unesc2(m[1] ?? ""));
+  } catch {
+    throw new WebnetesError(
+      `citizen "${kind}" extract: the settings envelope is not valid JSON \u2014 this markup is not this citizen's render`
+    );
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new WebnetesError(
+      `citizen "${kind}" extract: the settings envelope is not an object \u2014 this markup is not this citizen's render`
+    );
+  }
+  return parsed;
+}
+var lines = (v) => str(v).split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
+
+// shared/webnetes/catalog/citizens/canon.ts
+var canon = {
+  kind: "canon",
+  name: "Canon component",
+  category: "Canon",
+  variants: ["component"],
+  propSpecs: [],
+  defaults: () => ({ instance: { id: "custom", name: "Custom component", html: "<p>Custom component</p>", css: "", js: "", tokens: {} } }),
+  render(props, variant = "component") {
+    if (variant !== "component") throw new WebnetesError(`citizen "canon": unknown variant "${variant}"`);
+    const instance = canonInstanceFromRaw(props.instance);
+    return `<style>.nn-canon{container-type:inline-size;min-width:0}.nn-canon>iframe{display:block;width:100%;border:0}</style>
+<section class="nn-canon" data-component="canon" data-nn-settings="${encodeSettings({ instance })}"><iframe data-canon-frame sandbox="allow-scripts" referrerpolicy="no-referrer" title="${esc2(instance.name)}" srcdoc="${esc2(canonDocument(instance))}"></iframe></section>`;
+  },
+  extract(html) {
+    return { instance: canonInstanceFromRaw(readSettings(html, "canon").instance) };
+  }
+};
 
 // shared/components/types.ts
 function failComponent(kind, slug, detail) {
@@ -1190,40 +1394,6 @@ var hero = (() => {
   };
   return c;
 })();
-
-// shared/webnetes/catalog/spine.ts
-var esc2 = (s) => s.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
-var unesc2 = (s) => s.split("&quot;").join('"').split("&lt;").join("<").split("&gt;").join(">").split("&amp;").join("&");
-var grp = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-var spine = (kind, body) => `<style>
-@layer nn-${kind} {
-  .nn-${kind} {
-    container-type: inline-size;
-    display: block;
-    font-family: var(--body, Georgia, serif);
-    color: var(--ink, inherit);
-    & .band-title {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 0 0 20px;
-      font-family: var(--display, Georgia, serif);
-      font-weight: 400;
-      font-size: clamp(1.7rem, 4vw, 2.3rem);
-      line-height: 1.12;
-      &::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent, currentColor); opacity: .55; flex: 0 0 auto; border-radius: 1px; }
-      &::after { content: ""; height: 1px; flex: 0 0 44px; background: var(--accent-soft, rgba(0,0,0,.15)); }
-    }
-    & { background: linear-gradient(180deg, transparent 0%, var(--accent-soft, transparent) 340%, transparent 100%); }
-    @media (max-width: ${MEDIA_TIERS.xs}px) { & { padding-inline: 2px; } }
-  }
-}
-@layer nn-${kind} {
-${body}
-}
-</style>
-<section class="nn-${kind}" data-component="${kind}">`;
-var foot = (_kind) => `</section>`;
 
 // shared/webnetes/catalog/citizens/proof.ts
 var proofSpecs = [
@@ -3214,56 +3384,6 @@ function isVideoEmbedHost(host) {
   return VIDEO_EMBED_HOSTS.includes(h);
 }
 
-// shared/webnetes/catalog/citizens/settings.ts
-var str = (v, fallback = "") => v === void 0 || v === null ? fallback : String(v);
-var onOff = (v) => String(v) === "on" ? "on" : "off";
-var num = (v, fallback, lo, hi) => {
-  const n = typeof v === "number" ? v : Number(v);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(Math.max(n, lo), hi);
-};
-var int = (v, fallback, lo, hi) => Math.round(num(v, fallback, lo, hi));
-function oneOf(v, options, fallback) {
-  return options.includes(v) ? v : fallback;
-}
-var COLOR_RE = /^(#[0-9a-fA-F]{3,8}|var\(--[a-z0-9-]+\)|[a-z][a-z0-9 ,().%/#-]*)$/i;
-var color = (v, fallback) => {
-  const s = str(v, fallback).trim();
-  return COLOR_RE.test(s) ? s : fallback;
-};
-var token = (s) => {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(36);
-};
-var encodeSettings = (o) => esc2(JSON.stringify(o));
-function readSettings(html, kind) {
-  const m = html.match(/data-nn-settings="([^"]*)"/);
-  if (!m) {
-    throw new WebnetesError(
-      `citizen "${kind}" extract: the data-nn-settings anchor is missing \u2014 this markup is not this citizen's render`
-    );
-  }
-  let parsed;
-  try {
-    parsed = JSON.parse(unesc2(m[1] ?? ""));
-  } catch {
-    throw new WebnetesError(
-      `citizen "${kind}" extract: the settings envelope is not valid JSON \u2014 this markup is not this citizen's render`
-    );
-  }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new WebnetesError(
-      `citizen "${kind}" extract: the settings envelope is not an object \u2014 this markup is not this citizen's render`
-    );
-  }
-  return parsed;
-}
-var lines = (v) => str(v).split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
-
 // shared/webnetes/catalog/citizens/video.ts
 var VARIANTS = ["single", "videobox", "transparent"];
 var SINGLE = /* @__PURE__ */ new Set([
@@ -5131,7 +5251,7 @@ ${foot("textfx")}`;
 
 // shared/webnetes/catalog/registry.ts
 var BY_KIND = new Map(
-  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput, repeater, grid, video, map, table, tabs, popup, flexbox, stack, container, accordion, multistate, embed, lottie, social, shape, menu, textfx].map((c) => [c.kind, c])
+  [navbar, hero, proof, story, ledger, faq, testimonials, pricing, cards, cta, feed, contact, footer, image, text, button, box, textInput, dropdown, slider, toggle, checkbox, rating, textArea, numberInput, radioGroup, dateInput, fileUpload, searchInput, checksGroup, timeInput, multiSelect, tagsInput, captcha, autoComplete, signatureInput, addressInput, richTextInput, repeater, grid, video, map, table, tabs, popup, flexbox, stack, container, accordion, multistate, embed, lottie, social, shape, menu, textfx, canon].map((c) => [c.kind, c])
 );
 function citizen(kind) {
   const c = BY_KIND.get(kind);
@@ -5394,25 +5514,6 @@ function runAllLaws(html, opts = {}) {
   return { ok: violations.length === 0, violations, checks };
 }
 
-// shared/json.ts
-function isJsonValue(x) {
-  switch (typeof x) {
-    case "string":
-    case "number":
-    case "boolean":
-      return true;
-    case "object":
-      break;
-    default:
-      return false;
-  }
-  if (x === null) return true;
-  if (Array.isArray(x)) return x.every(isJsonValue);
-  const proto = Object.getPrototypeOf(x);
-  if (proto !== Object.prototype && proto !== null) return false;
-  return Object.values(x).every(isJsonValue);
-}
-
 // shared/parse.ts
 var ParseError = class extends Error {
   constructor(message) {
@@ -5621,6 +5722,11 @@ function parseSlots(x, knownBpIds) {
       const kind = stringOf(sec["kind"], `slots.${id}[${i}].kind`, { max: 60 });
       const variant = sec["variant"] === void 0 ? void 0 : stringOf(sec["variant"], `slots.${id}[${i}].variant`, { max: 40 });
       const props = reqObj(sec["props"], `slots.${id}[${i}].props`);
+      if (kind === "canon") {
+        if (variant !== void 0 && variant !== "component") throw new TypeError(`slots.${id}[${i}].variant: expected component`);
+        if (sec["bind"] !== void 0) throw new TypeError(`slots.${id}[${i}].bind: Canon source cannot be collection-bound`);
+        canonInstanceFromRaw(props["instance"], `slots.${id}[${i}].props.instance`);
+      }
       if (kind === "video") videoPropsV(props, `slots.${id}[${i}].props`);
       if (kind === "map") mapPropsV(props, `slots.${id}[${i}].props`);
       const section = { kind, props };
@@ -6430,6 +6536,15 @@ function planSitePublish(site, currentSlug, currentModel, pages, htmlBySlug) {
     }
     entries.push({ slug, model: applySiteMenu(extractPage(html, citizen, slug), pages) });
   }
+  try {
+    for (const { slug, model } of entries) {
+      const sections = canonSections(model);
+      if (sections.length) checkStudioStorage(model, { slug, model, savedAt: Number.MAX_SAFE_INTEGER }, sections, 2e6, "page model");
+    }
+  } catch (e) {
+    if (e instanceof TypeError) return { ok: false, error: e.message };
+    throw e;
+  }
   return { ok: true, site, entries, skipped };
 }
 
@@ -7063,7 +7178,7 @@ var AGG_LIST = {
   keep: () => true
 };
 var readSubmissions = (env, site, formId) => readList(env, formList(site, formId));
-var appendSubmission = (env, site, formId, record) => appendToList(env, formList(site, formId), record);
+var appendSubmission = (env, site, formId, record2) => appendToList(env, formList(site, formId), record2);
 var writeSubmissions = (env, site, formId, rows) => writeList(env, formList(site, formId), rows);
 var readAggregate = (env) => readList(env, AGG_LIST);
 var appendAggregate = (env, row) => appendToList(env, AGG_LIST, row);
@@ -7188,6 +7303,15 @@ var worker_default = {
     const host = (request.headers.get("host") || "").toLowerCase().split(":")[0] ?? "";
     const suffix = "." + APEX;
     const candidate = host.endsWith(suffix) ? host.slice(0, -suffix.length) : null;
+    if ((request.method === "GET" || request.method === "HEAD") && /^\/studio\/canon-data\/assets\/[a-f0-9]{64}\.(?:png|jpe?g|webp|gif|avif|svg|ico|woff2?|ttf|otf|webm|mp4)$/.test(url.pathname)) {
+      const res = await env.ASSETS.fetch(request);
+      const headers = new Headers(res.headers);
+      headers.set("Access-Control-Allow-Origin", "*");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+      if (res.ok) headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
     if (url.pathname.startsWith("/studio/js/")) {
       const res = await env.ASSETS.fetch(request);
       const headers = new Headers(res.headers);
@@ -7353,7 +7477,7 @@ var worker_default = {
         }
         await env.STUDIO_SITES.put(rateKey, JSON.stringify({ count: (rate.count ?? 0) + 1, at: Date.now() }), { expirationTtl: 600 });
       }
-      const record = {
+      const record2 = {
         id: crypto.randomUUID(),
         at: (/* @__PURE__ */ new Date()).toISOString(),
         // UTC — Wix exports every date/time in UTC
@@ -7366,11 +7490,11 @@ var worker_default = {
         status: spam ? "spam" : "inbox",
         emailed: false
       };
-      if (spam) record.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
-      record.emailed = spam ? false : await notifyOwner(env, record);
-      await appendSubmission(env, site, formId, record);
-      await appendAggregate(env, { id: record.id, at: record.at, site, formId, status: record.status });
-      return json({ ok: true, id: record.id, receivedAt: record.at, emailed: record.emailed });
+      if (spam) record2.expiresAt = new Date(Date.now() + SPAM_RETENTION_MS).toISOString();
+      record2.emailed = spam ? false : await notifyOwner(env, record2);
+      await appendSubmission(env, site, formId, record2);
+      await appendAggregate(env, { id: record2.id, at: record2.at, site, formId, status: record2.status });
+      return json({ ok: true, id: record2.id, receivedAt: record2.at, emailed: record2.emailed });
     }
     if (url.pathname.startsWith("/site/") && request.method === "GET") {
       const rest = url.pathname.slice("/site/".length);
@@ -7489,9 +7613,14 @@ var worker_default = {
           }
           if (lib.assets.length > 40) lib.assets = lib.assets.slice(0, 40);
         }
-        const bytes = JSON.stringify(libs);
-        if (bytes.length > 512e3) return json({ ok: false, error: "the asset library is over 512 KB" }, 413);
-        await env.STUDIO_SITES.put(key, JSON.stringify({ slug: slug2, libraries: libs, savedAt: Date.now() }));
+        const stored = { slug: slug2, libraries: libs, savedAt: Date.now() };
+        try {
+          checkStudioStorage(libs, stored, canonAssets(libs), 512e3, "asset library");
+        } catch (e) {
+          if (e instanceof TypeError) return json({ ok: false, error: e.message }, e instanceof StudioSizeError ? 413 : 400);
+          throw e;
+        }
+        await env.STUDIO_SITES.put(key, JSON.stringify(stored));
         return json({ ok: true, slug: slug2, count: libs.length });
       }
       const raw = await env.STUDIO_SITES.get(key);
@@ -7661,9 +7790,16 @@ var worker_default = {
       if (!SLUG_RE2.test(slug2)) return json({ ok: false, error: `illegal slug "${slug2}"` }, 400);
       const model = body.model;
       if (!model || typeof model !== "object" || !model.slots) return json({ ok: false, error: "the model carries no slots" }, 400);
-      const bytes = JSON.stringify(model);
-      if (bytes.length > 2e6) return json({ ok: false, error: "the model is over 2 MB" }, 413);
-      await env.STUDIO_SITES.put("site:" + slug2, JSON.stringify({ slug: slug2, model, savedAt: Date.now() }));
+      const stored = { slug: slug2, model, savedAt: Date.now() };
+      try {
+        const sections = canonSections(model);
+        checkStudioStorage(model, stored, sections, 2e6, "page model");
+        if (sections.length) pageModelFromRaw(model);
+      } catch (e) {
+        if (e instanceof TypeError) return json({ ok: false, error: e.message }, e instanceof StudioSizeError ? 413 : 400);
+        throw e;
+      }
+      await env.STUDIO_SITES.put("site:" + slug2, JSON.stringify(stored));
       await attachSiteDomain(env, slug2.split("~")[0] || slug2);
       return json({ ok: true, slug: slug2 });
     }

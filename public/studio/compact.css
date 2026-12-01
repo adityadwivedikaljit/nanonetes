@@ -1,0 +1,35 @@
+#workspace-views { display: none; }
+@media (min-width: 1025px) and (max-width: 1399px) {
+  main.studio:has(#tab-add.canon-open:not(.hidden)):not(:has(#left.wx-collapsed)) {
+    grid-template-columns: 48px minmax(400px, 36vw) minmax(0, 1fr) 260px;
+  }
+}
+@media (max-width: 1024px) {
+  #workspace-views { display: flex; flex: none; border-block-end: 1px solid var(--line); background: var(--panel); }
+  #workspace-views button { flex: 1; padding: .55rem; color: var(--soft); border-block-end: 2px solid transparent; }
+  #workspace-views button[aria-pressed=true] { color: var(--ink); border-color: var(--accent); }
+  #workbench.studio[data-pane] { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+  #workbench[data-pane] > .rail { grid-area: 1 / 1; }
+  #workbench[data-pane] > :is(#left, #right, .center) { grid-area: 1 / 2; min-width: 0; }
+  #workbench[data-pane=shelf] > #left { display: flex; }
+  #workbench[data-pane=shelf] > :is(.center, #right),
+  #workbench[data-pane=canvas] > :is(#left, #right),
+  #workbench[data-pane=inspector] > :is(#left, .center) { display: none; }
+  #workbench[data-pane=canvas] .canvas-scroll { padding-inline: 6px; }
+  #workbench .wx-canvas-empty { max-width: 100%; padding: 1rem; }
+  .top .bp-wh { display: none; }
+}
+@media (max-width: 700px) {
+  header.top { height: auto; min-height: 44px; padding: 4px 6px; gap: 2px 6px; grid-template-columns: minmax(0, 1fr) auto; }
+  .top .center-toggles { grid-area: 2 / 1 / 3 / -1; justify-self: center; }
+  .top .top-right { grid-area: 1 / 2; gap: 2px; }
+  .top .top-left { gap: 2px; }
+  .top :is(.model, .presence, .bell, .autosaved) { display: none; }
+  .top .ibtn { inline-size: 26px; }
+  .top :is(button.primary, button.preview) { padding: 5px 8px; }
+  .top #page-switch-btn { max-inline-size: 6rem; }
+  .top #page-switch-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top .top-more-panel { position: fixed; top: 2.75rem; right: 6px; max-block-size: 65dvh; overflow: auto; }
+  .top .bp-panel { top: 5.4rem; }
+  #workbench .status .hint { display: none; }
+}

@@ -5,6 +5,10 @@
 // composes in the browser; the server keeps the route for the CLI and tests.
 import { composeHandler } from "../shared/webnetes/studio/handlers.ts";
 import * as media from "../shared/webnetes/studio/media-library.ts";
+import { canonDocument } from "../shared/webnetes/canon-document.ts";
+import { canonInstanceFromRaw } from "../shared/webnetes/canon-instance.ts";
+
+(window as unknown as { CanonRuntime: unknown }).CanonRuntime = { document: canonDocument };
 import {
   allBreakpoints,
   BUILTIN_BREAKPOINTS,
@@ -22,6 +26,7 @@ import {
 // re-hardcodes the Wix ranges.
 (window as unknown as { StudioEngine: unknown }).StudioEngine = {
   composeHandler,
+  canonInstanceFromRaw,
   media,
   breakpoints: {
     builtins: BUILTIN_BREAKPOINTS,

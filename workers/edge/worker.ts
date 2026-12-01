@@ -17,7 +17,8 @@ import { composePage, pageNameOfSlug, type SiteCustomCode } from "../../shared/w
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
 import { isoDate, siteSeoFilesFor, withDefaultCanonical, type SitePageInput } from "../../shared/webnetes/seo.ts";
 import { runAllLaws } from "../../shared/webnetes/laws.ts";
-import { siteCustomFromRaw } from "../../shared/webnetes/layout/validate.ts";
+import { pageModelFromRaw, siteCustomFromRaw } from "../../shared/webnetes/layout/validate.ts";
+import { canonAssets, canonSections, checkStudioStorage, StudioSizeError } from "../../shared/webnetes/canon-instance.ts";
 import {
   addPage,
   parsePageRegistry,
@@ -544,6 +545,18 @@ export default {
     // (candidate "studio"), and the project preview host alike — and
     // public/_headers' wildcard does not match these nested asset paths on
     // production (verified on the wire).
+    // Published Canon frames have opaque origins (fonts need anonymous CORS).
+    // Serve only immutable passive, content-addressed media here, BEFORE any
+    // tenant/roster rewrite; no catalogue JSON or Studio JS is required.
+    if ((request.method === "GET" || request.method === "HEAD") && /^\/studio\/canon-data\/assets\/[a-f0-9]{64}\.(?:png|jpe?g|webp|gif|avif|svg|ico|woff2?|ttf|otf|webm|mp4)$/.test(url.pathname)) {
+      const res = await env.ASSETS.fetch(request);
+      const headers = new Headers(res.headers);
+      headers.set("Access-Control-Allow-Origin", "*");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+      if (res.ok) headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
     if (url.pathname.startsWith("/studio/js/")) {
       const res = await env.ASSETS.fetch(request);
       const headers = new Headers(res.headers);
@@ -918,9 +931,10 @@ export default {
           }
           if (lib.assets.length > 40) lib.assets = lib.assets.slice(0, 40);
         }
-        const bytes = JSON.stringify(libs);
-        if (bytes.length > 512_000) return json({ ok: false, error: "the asset library is over 512 KB" }, 413);
-        await env.STUDIO_SITES.put(key, JSON.stringify({ slug, libraries: libs, savedAt: Date.now() }));
+        const stored = { slug, libraries: libs, savedAt: Date.now() };
+        try { checkStudioStorage(libs, stored, canonAssets(libs), 512_000, "asset library"); }
+        catch (e) { if (e instanceof TypeError) return json({ ok: false, error: e.message }, e instanceof StudioSizeError ? 413 : 400); throw e; }
+        await env.STUDIO_SITES.put(key, JSON.stringify(stored));
         return json({ ok: true, slug, count: libs.length });
       }
       const raw = await env.STUDIO_SITES.get(key);
@@ -1119,9 +1133,13 @@ export default {
       if (!SLUG_RE.test(slug)) return json({ ok: false, error: `illegal slug "${slug}"` }, 400);
       const model = body.model;
       if (!model || typeof model !== "object" || !model.slots) return json({ ok: false, error: "the model carries no slots" }, 400);
-      const bytes = JSON.stringify(model);
-      if (bytes.length > 2_000_000) return json({ ok: false, error: "the model is over 2 MB" }, 413);
-      await env.STUDIO_SITES.put("site:" + slug, JSON.stringify({ slug, model, savedAt: Date.now() }));
+      const stored = { slug, model, savedAt: Date.now() };
+      try {
+        const sections = canonSections(model);
+        checkStudioStorage(model, stored, sections, 2_000_000, "page model");
+        if (sections.length) pageModelFromRaw(model);
+      } catch (e) { if (e instanceof TypeError) return json({ ok: false, error: e.message }, e instanceof StudioSizeError ? 413 : 400); throw e; }
+      await env.STUDIO_SITES.put("site:" + slug, JSON.stringify(stored));
       // G9: the domain attach — every saved site lives at <SITE>.nanonetes.com
       // (a page save attaches the site, never a "site~page" host). A failure
       // never blocks the save — the next save/publish retries the attach.

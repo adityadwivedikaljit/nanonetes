@@ -1,0 +1,25 @@
+/* The inspector borrows Studio's chrome palette, never component styles. */
+.canon-inspector { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+.canon-inspector h2 { margin: 0; }
+.canon-inspector .ci-note { margin: 5px 0 10px; color: var(--soft); font-size: 12px; line-height: 1.45; }
+.canon-inspector .ci-actions { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+.canon-inspector button, .canon-inspector summary { color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.canon-inspector button { min-height: 28px; padding: 3px 7px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 3px; }
+.canon-inspector button:not(:disabled):hover { background: var(--panel-2); }
+.canon-inspector button:disabled { color: var(--soft); opacity: .6; cursor: default; }
+.canon-inspector [aria-label="Component views"] { flex-wrap: nowrap; border-bottom: 1px solid var(--line-2); gap: 0; margin-top: 10px; }
+.canon-inspector [aria-pressed] { flex: 1; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+.canon-inspector [aria-pressed="true"] { border-bottom-color: var(--accent); font-weight: 650; }
+.canon-inspector .ci-body { padding-top: 3px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.canon-inspector label { display: grid; gap: 3px; min-width: 0; margin: 7px 0; }
+.canon-inspector label > span { font-size: 12px; font-weight: 600; }
+.canon-inspector :is(input, textarea, select) { min-width: 0; width: 100%; padding: 5px 7px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 3px; color: var(--ink); font: inherit; font-size: 12px; }
+.canon-inspector textarea { display: block; resize: vertical; line-height: 1.5; }
+.canon-inspector label.ci-linked-media { display: flex; align-items: center; gap: .5rem; }
+.canon-inspector .ci-linked-media input { width: auto; order: -1; }
+.canon-inspector .ci-code { font-family: ui-monospace, monospace; tab-size: 2; }
+.canon-inspector :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.canon-inspector details { margin: 10px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); }
+.canon-inspector summary { padding: 4px 0; font-weight: 600; }
+.canon-inspector .ci-attr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px; }
+.canon-inspector .ci-attr button { margin-bottom: 7px; }
