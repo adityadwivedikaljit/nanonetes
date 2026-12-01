@@ -18,7 +18,9 @@
 import assert from "node:assert/strict";
 import { createStudioAuth, type StudioSessionEnv } from "../edge/studio-production/auth.ts";
 import type { StudioStateBucket } from "../edge/studio-production/client-store.ts";
+import { member } from "../platform/members.ts";
 import { uidKey, type ExpiringStore } from "../platform/storage.ts";
+import { admit, dispatch, memberOf, READ_ONLY, type Gate, type Route, type RouteContext } from "./gates.ts";
 import { routeStudio, STUDIO_HOST, type AssetBinding, type StudioAuth } from "./router.ts";
 
 const ORIGIN = `https://${STUDIO_HOST}`;
@@ -110,6 +112,8 @@ interface Fixture {
   admin(): Promise<string>;
   /** A member session cookie, seeded the way the session store holds it. */
   member(): Promise<string>;
+  readonly env: Env;
+  readonly auth: StudioAuth;
 }
 
 function fixture(options: { platform?: boolean; limited?: boolean } = {}): Fixture {
@@ -174,6 +178,8 @@ function fixture(options: { platform?: boolean; limited?: boolean } = {}): Fixtu
   }
   const f: Fixture = {
     call,
+    env,
+    auth,
     async admin() {
       const response = await call("POST", `${ORIGIN}/api/studio/session`, { authorization: "Bearer " + await adminToken() });
       assert.equal(response.status, 200, "an admin token earns a session through the router");
@@ -313,4 +319,104 @@ Deno.test("router: a session earned for one identity does not open another's doo
   const member = await f.member();
   await assertPinned(await f.call("GET", `${ORIGIN}/api/client-page?id=alpha`, { cookie: member }), refused, "a member at the admin API");
   await assertPinned(await f.call("GET", `${ORIGIN}/member/`, { ...NAVIGATE, cookie: await f.admin() }), { status: 303, location: `${ORIGIN}/member/signin` }, "an admin at the member home");
+});
+
+// ---------- gates.ts on its own ----------
+// A route's gate is data. These hold the dispatcher to its four promises: the
+// gate comes before the method, a stranger never reaches a handler, an unmatched
+// path meets the table's default gate, and a route out of deployment is not there.
+
+function probe(options: { gate: Gate; methods?: readonly string[]; exists?: boolean; defaultGate: Gate }) {
+  const f = fixture({ platform: true });
+  let handled = 0;
+  const exists = options.exists;
+  const routes: Route<Env>[] = [{
+    gate: options.gate,
+    match: (path: string) => path === "/probe",
+    handle: () => {
+      handled++;
+      return Promise.resolve(new Response("handled"));
+    },
+    ...(options.methods ? { methods: options.methods } : {}),
+    ...(exists === undefined ? {} : { when: () => exists }),
+  }];
+  const send = (method: string, path: string, cookie = "") =>
+    dispatch(
+      routes,
+      new Request(`${ORIGIN}${path}`, { method, headers: { origin: ORIGIN, "sec-fetch-site": "same-origin", ...(cookie ? { cookie } : {}) } }),
+      new URL(`${ORIGIN}${path}`),
+      f.env,
+      f.auth,
+      { defaultGate: options.defaultGate, failure: (e: unknown) => new Response(String(e), { status: 500 }) },
+    );
+  return { f, send, handled: () => handled };
+}
+
+Deno.test("gates: every gate that is not public refuses a stranger, each in its own voice", async () => {
+  const f = fixture({ platform: true });
+  const req = new Request(`${ORIGIN}/member/x`, { headers: { origin: ORIGIN, "sec-fetch-site": "same-origin" } });
+  const url = new URL(`${ORIGIN}/member/x`);
+  assert.strictEqual(await admit("public", req, url, f.env, f.auth), null, "public admits everyone as no one");
+  const admin = await admit("admin", req, url, f.env, f.auth);
+  assert(admin instanceof Response && admin.status === 401, "admin: a stranger is refused");
+  const member = await admit("member", req, url, f.env, f.auth);
+  assert(member instanceof Response && member.status === 401, "member: a stranger is refused");
+  const either = await admit("member-or-admin", req, url, f.env, f.auth);
+  assert(either instanceof Response && either.status === 401, "member-or-admin: a stranger is refused");
+});
+
+Deno.test("gates: a gated route's handler never runs for a stranger", async () => {
+  const admin = probe({ gate: "admin", defaultGate: "public" });
+  const refusedAdmin = await admin.send("GET", "/probe");
+  assert.strictEqual(refusedAdmin.status, 401);
+  assert.strictEqual(admin.handled(), 0, "the admin handler did not run");
+  assert.strictEqual((await admin.send("GET", "/probe", await admin.f.admin())).status, 200);
+  assert.strictEqual(admin.handled(), 1);
+  const member = probe({ gate: "member", defaultGate: "public" });
+  const refusedMember = await member.send("GET", "/probe");
+  assert.strictEqual(refusedMember.status, 401);
+  assert.strictEqual(member.handled(), 0, "the member handler did not run");
+  assert.strictEqual((await member.send("GET", "/probe", await member.f.member())).status, 200);
+  assert.strictEqual(member.handled(), 1);
+});
+
+Deno.test("gates: the gate comes before the method", async () => {
+  const p = probe({ gate: "admin", methods: READ_ONLY, defaultGate: "public" });
+  const stranger = await p.send("POST", "/probe");
+  assert.strictEqual(stranger.status, 401, "a stranger is refused for who they are, not for their method");
+  const admin = await p.send("POST", "/probe", await p.f.admin());
+  assert.strictEqual(admin.status, 405, "an admin is refused for the method");
+  assert.strictEqual((await admin.text()).includes("Method not allowed."), true);
+  assert.strictEqual(p.handled(), 0);
+});
+
+Deno.test("gates: a path no route owns meets the table's default gate", async () => {
+  const p = probe({ gate: "admin", defaultGate: "admin" });
+  assert.strictEqual((await p.send("GET", "/elsewhere")).status, 401, "a stranger is refused before being told the path is absent");
+  const admin = await p.send("GET", "/elsewhere", await p.f.admin());
+  assert.strictEqual(admin.status, 404, "an admin is told the path is absent");
+});
+
+Deno.test("gates: a route that does not exist in this deployment is not there", async () => {
+  const absent = probe({ gate: "public", exists: false, defaultGate: "admin" });
+  assert.strictEqual((await absent.send("GET", "/probe")).status, 401, "the skipped route leaves the default gate to answer");
+  assert.strictEqual(absent.handled(), 0);
+  const present = probe({ gate: "public", exists: true, defaultGate: "admin" });
+  assert.strictEqual((await present.send("GET", "/probe")).status, 200);
+  assert.strictEqual(present.handled(), 1);
+});
+
+Deno.test("gates: a member route reached without a member fails loud instead of serving", async () => {
+  const f = fixture({ platform: true });
+  const req = new Request(`${ORIGIN}/member/x`);
+  const context = (identity: RouteContext["identity"]): RouteContext => ({ req, url: new URL(req.url), path: "/member/x", env: f.env, auth: f.auth, identity });
+  // Identity is read the way the router reads it: from the session cookie each gate accepts.
+  const carrying = (cookie: string) => new Request(`${ORIGIN}/member/x`, { headers: { origin: ORIGIN, "sec-fetch-site": "same-origin", cookie } });
+  const admin = await f.auth.requireStudioAdmin(carrying(await f.admin()), f.env);
+  assert(!(admin instanceof Response), "the fixture admin session yields an admin");
+  assert.throws(() => memberOf(context(admin)), Error, "gated by member but was reached without one");
+  assert.throws(() => memberOf(context(null)), Error, "a public nobody is not a member either");
+  const who = await member(carrying(await f.member()), f.env);
+  assert(who, "the fixture member session yields a member");
+  assert.strictEqual(memberOf(context(who)), who, "a member route reached with its member serves it");
 });

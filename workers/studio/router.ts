@@ -3,15 +3,10 @@
 // on an installed client route falls through to the original origin.
 import * as studioAuth from "../edge/studio-production/auth.ts";
 import {
-  createStudioAuth,
-  type StudioSessionEnv,
-} from "../edge/studio-production/auth.ts";
-import {
   handleClientAuthoring,
   isClientAuthoringPath,
   readPublishedClient,
   type StudioBaselineBucket,
-  type StudioStateBucket,
   type StudioStorage,
 } from "../edge/studio-production/client-store.ts";
 
@@ -21,10 +16,10 @@ import {publicPlatform} from '../platform/public.ts';
 import {manageKey} from '../platform/agents.ts';
 import {domains,customTarget,domainProof,type DomainEnv} from '../platform/domains.ts';
 import {fail as platformFailure,type ExpiringStore} from '../platform/storage.ts';
-export const STUDIO_HOST = "studio.nanonetes.com";
-
-/** The identity checks a request is gated by. The router takes them as an input. */
-export type StudioAuth = Pick<ReturnType<typeof createStudioAuth>, "requireStudioAdmin" | "handleStudioSession" | "verifyPlatformIdentity">;
+import { dispatch, memberOf, READ_ONLY, type GateEnv, type Route, type RouteContext, type StudioAuth } from "./gates.ts";
+import { error, harden, navigates, noRoute, read, redirect, STUDIO_HOST } from "./responses.ts";
+export { STUDIO_HOST } from "./responses.ts";
+export type { StudioAuth } from "./gates.ts";
 
 /** Production identity: Firebase tokens verified against Google's signing keys. */
 const productionAuth: StudioAuth = {
@@ -66,59 +61,11 @@ const editorAssets = new Set([
 export interface AssetBinding {
   fetch(request: Request): Promise<Response>;
 }
-interface AppEnv extends StudioSessionEnv,DomainEnv {
-  ASSETS: AssetBinding;
-  state: StudioStateBucket;
+interface AppEnv extends GateEnv,DomainEnv {
   publicPlatformEnabled?:boolean;
   PUBLIC_LIMIT?:{limit(o:{key:string}):Promise<{success:boolean}>};
   memberPublishing?:boolean;
   expiring?:ExpiringStore;
-}
-const error = (status: number, message: string) =>
-  Response.json({ error: message }, {
-    status,
-    headers: {
-      "cache-control": "private, no-store",
-      "x-content-type-options": "nosniff",
-      "referrer-policy": "no-referrer",
-    },
-  });
-const noRoute = () => error(404, "Not found.");
-const read = (r: Request) => r.method === "GET" || r.method === "HEAD";
-const navigates = (r: Request) =>
-  r.headers.get("sec-fetch-mode") === "navigate" ||
-  ["document", "iframe"].includes(r.headers.get("sec-fetch-dest") || "");
-function redirect(path: string, permanent = false) {
-  return new Response(null, {
-    status: permanent ? 308 : 303,
-    headers: {
-      location: `https://${STUDIO_HOST}${path}`,
-      "cache-control": "private, no-store",
-      "referrer-policy": "no-referrer",
-    },
-  });
-}
-
-const loginCSP =
-  "default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style 'sha256-88QphsXJQwxKP9xXR175ZSMzpaq6Swzj9u3QQ+G2Wig='; style-src-attr 'unsafe-inline'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://identitytoolkit.googleapis.com https://accounts.google.com/gsi/; img-src 'self' data: https://*.gstatic.com; form-action 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
-// srcdoc inherits the owner's CSP: allow inline scripts/styles in the child, but
-// forbid it from navigating to privileged HTML. The child has an opaque origin.
-const appCSP =
-  "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src about:; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'none'";
-function harden(response: Response, html = false, login = false) {
-  const headers = new Headers(response.headers);
-  headers.set("cache-control", "private, no-store");
-  headers.set("referrer-policy", "no-referrer");
-  headers.set("x-content-type-options", "nosniff");
-  headers.set("x-robots-tag", "noindex, nofollow, noarchive");
-  headers.set("x-frame-options", "DENY");
-  headers.delete("access-control-allow-origin");
-  headers.delete("access-control-allow-credentials");
-  if (html) {
-    headers.set("content-security-policy", login ? loginCSP : appCSP);
-    headers.set("cross-origin-opener-policy", login ? "same-origin-allow-popups" : "same-origin");
-  }
-  return new Response(response.body, { status: response.status, headers });
 }
 function internal(binding: AssetBinding, path: string, method = "GET") {
   // Build a new request: never forward Cookie, Authorization, Range, query, or host override to internal storage.
@@ -310,6 +257,75 @@ function isCatalog(path: string) {
     (path.startsWith("/studio/canon-data/assets/") &&
       passive.test(path.slice("/studio/canon-data/assets/".length)));
 }
+// ---------- the route tables ----------
+// A route declares its gate; gates.ts admits or refuses before the handler runs,
+// and a path no route owns meets the table's default gate. Order is the order of
+// the branches these replace. memberOf turns a gate's promise into a type: a
+// member route reached with no member throws instead of serving.
+
+const studioFailure = (e: unknown): Response => {
+  console.error("studio: request could not be completed", e instanceof Error ? e.message : "");
+  return error(503, "Studio could not confirm this request. Check the saved revision before retrying.");
+};
+const methodNotAllowed = (): Promise<Response> => Promise.resolve(error(405, "Method not allowed."));
+const notRead = (_path: string, _url: URL, req: Request): boolean => !read(req);
+
+/** The passive canon assets a member's preview and client API may read. */
+const memberCanon = (env: AppEnv) => assetBucket(env.ASSETS, "/studio/canon-data/assets/", (k) => passive.test(k));
+
+async function memberPreviewPage(c: RouteContext<AppEnv>): Promise<Response> {
+  if (navigates(c.req) && /\.html?$|\/$/.test(c.path)) return staticFile(c.req, c.env, "/studio/private-visitor.html", true, false, true);
+  return (await memberPreview(c.req, c.env, memberOf(c), memberCanon(c.env))) ?? noRoute();
+}
+
+/** The member Studio: everything under /member, admitted by a member session. */
+const memberRoutes: Route<AppEnv>[] = [
+  { gate: "member", match: (p) => p.startsWith("/member/api/client-"), handle: (c) => workspaceAPI(c.req, c.env, memberOf(c), memberCanon(c.env)) },
+  { gate: "member", match: (p, _u, req) => p === "/member/recovery" && req.method === "GET", handle: (c) => recoveryKey(c.env, memberOf(c)) },
+  { gate: "member", match: (p, _u, req) => p === "/member/recovery.js" && read(req), handle: (c) => staticFile(c.req, c.env, "/platform/recovery.js") },
+  { gate: "member", match: (p) => p === "/member/agent-key", handle: (c) => manageKey(c.req, c.env, memberOf(c)) },
+  { gate: "member", match: (p) => p === "/member/domains" || p === "/member/domains/verify" || p === "/member/domains/confirm", handle: (c) => domains(c.req, c.env, memberOf(c)) },
+  { gate: "member", match: notRead, handle: methodNotAllowed },
+  { gate: "member", methods: READ_ONLY, match: (p) => p === "/member/" || p === "/member", handle: (c) => staticFile(c.req, c.env, "/platform/member.html", true, false, true) },
+  { gate: "member", methods: READ_ONLY, match: (p) => p === "/member/editor", handle: (c) => staticFile(c.req, c.env, "/studio/client-edit.html", true, false, true) },
+  { gate: "member", methods: READ_ONLY, match: (p) => p === "/member/site.css" || p === "/member/workspace.js" || p === "/member/instruments.json", handle: (c) => staticFile(c.req, c.env, c.path === "/member/instruments.json" ? "/platform/data/instruments.json" : c.path.replace("/member/", "/platform/")) },
+  { gate: "member", methods: READ_ONLY, match: (p) => p.startsWith("/member/preview/"), handle: memberPreviewPage },
+];
+
+/** Client authoring: the private source editor's API and its page viewer. */
+async function authoring(c: RouteContext<AppEnv>): Promise<Response> {
+  const { req, env, url } = c;
+  const s = await storage(env);
+  if (read(req) && navigates(req) && c.path.startsWith("/client-sites/")) {
+    const seg = c.path.slice("/client-sites/".length).split("/"),
+      id = seg.shift() || "",
+      page = seg.join("/");
+    if (!page || /\.html?$/i.test(page)) {
+      // Validate the page against the same private directory before exposing a viewer.
+      const target = new URL("/api/client-page", url);
+      target.searchParams.set("id", id);
+      if (page) target.searchParams.set("page", decodeURIComponent(page));
+      const known = await handleClientAuthoring(new Request(target), s);
+      if (!known?.ok) return known ?? noRoute();
+      await known.body?.cancel();
+      return staticFile(req, env, "/studio/private-visitor.html", true);
+    }
+  }
+  return (await handleClientAuthoring(req, s)) ?? noRoute();
+}
+
+/** The admin Studio on its own host: the editor, its assets and its API, admitted by an admin session. */
+const studioRoutes: Route<AppEnv>[] = [
+  { gate: "member-or-admin", when: (env) => env.publicPlatformEnabled === true, match: (p, _u, req) => read(req) && (p === "/studio/js/insert-instrument.js" || p === "/studio/instruments.json"), handle: (c) => staticFile(c.req, c.env, c.path.endsWith(".js") ? "/platform/insert.js" : "/platform/data/instruments.json") },
+  { gate: "admin", match: (p) => isClientAuthoringPath(p), handle: authoring },
+  { gate: "admin", match: notRead, handle: methodNotAllowed },
+  { gate: "admin", methods: READ_ONLY, match: (p) => p === "/" || p === "/studio/" || p === "/studio" || p === "/studio/index.html" || p === "/studio/projects.html", handle: (c) => staticFile(c.req, c.env, "/studio/projects.html", true) },
+  { gate: "admin", methods: READ_ONLY, match: (p) => p === "/studio/editor", handle: () => Promise.resolve(redirect("/?new=1")) },
+  { gate: "admin", methods: READ_ONLY, match: (p) => p === "/studio/client-edit" || p === "/studio/client-edit.html", handle: (c) => staticFile(c.req, c.env, "/studio/client-edit.html", true) },
+  { gate: "admin", methods: READ_ONLY, match: (p) => p === "/api/citizens" || p === "/api/templates", handle: (c) => staticFile(c.req, c.env, "/assets/studio/" + c.path.slice(5) + ".json") },
+  { gate: "admin", methods: READ_ONLY, match: (p) => editorAssets.has(p) || isCatalog(p), handle: (c) => staticFile(c.req, c.env, c.path) },
+];
+
 export async function routeStudio(
   req: Request,
   env: AppEnv,
@@ -324,20 +340,7 @@ export async function routeStudio(
     if(u.origin!==`https://${STUDIO_HOST}`){const own=await memberWebsite(req,env);if(own)return own;
       if(!u.hostname.endsWith('.nanonetes.com')&&u.hostname!==APEX){const proof=await domainProof(req,env);if(proof)return proof;const linked=await customTarget(u.hostname,env);if(linked)return await memberWebsite(req,env,linked)??noRoute();}}
     if(u.hostname===STUDIO_HOST){const login=await memberLogin(req,env,auth.verifyPlatformIdentity);if(login)return login;
-      if(path.startsWith('/member/')||path==='/member'){
-        const who=await member(req,env);if(!who)return read(req)&&(navigates(req)||path==='/member/'||path==='/member')?redirect('/member/signin'+(u.searchParams.get('brand')==='www'?'?brand=www':'')):error(401,'Sign in with Nanonetes.');
-        const canon=assetBucket(env.ASSETS,'/studio/canon-data/assets/',k=>passive.test(k));
-        if(path.startsWith('/member/api/client-'))return workspaceAPI(req,env,who,canon);
-        if(path==='/member/recovery'&&req.method==='GET')return recoveryKey(env,who);
-        if(path==='/member/recovery.js'&&read(req))return staticFile(req,env,'/platform/recovery.js');
-        if(path==='/member/agent-key')return manageKey(req,env,who);
-        if(path==='/member/domains'||path==='/member/domains/verify'||path==='/member/domains/confirm')return domains(req,env,who);
-        if(!read(req))return error(405,'Method not allowed.');
-        if(path==='/member/'||path==='/member')return staticFile(req,env,'/platform/member.html',true,false,true);
-        if(path==='/member/editor')return staticFile(req,env,'/studio/client-edit.html',true,false,true);
-        if(path==='/member/site.css'||path==='/member/workspace.js'||path==='/member/instruments.json')return staticFile(req,env,path==='/member/instruments.json'?'/platform/data/instruments.json':path.replace('/member/','/platform/'));
-        if(path.startsWith('/member/preview/')){if(navigates(req)&&(/\.html?$|\/$/.test(path)))return staticFile(req,env,'/studio/private-visitor.html',true,false,true);return await memberPreview(req,env,who,canon)??noRoute();}return noRoute();
-      }
+      if(path.startsWith('/member/')||path==='/member')return await dispatch(memberRoutes,req,u,env,auth,{defaultGate:'member',failure:platformFailure});
       if(read(req)&&(editorAssets.has(path)||isCatalog(path))&&await member(req,env))return staticFile(req,env,path);
       if(path==='/'&&read(req)&&(navigates(req)||req.headers.get('accept')?.includes('text/html'))){const staff=await auth.requireStudioAdmin(req,env);if(staff instanceof Response)return redirect('/member/');}
     }
@@ -394,60 +397,12 @@ export async function routeStudio(
       if (!read(req)) return error(405, "Method not allowed.");
       return staticFile(req, env, path, path.endsWith(".html"), true);
     }
-    if(env.publicPlatformEnabled && read(req) && (path==='/studio/js/insert-instrument.js'||path==='/studio/instruments.json')){
-      const m=await member(req,env);if(!m&&(await auth.requireStudioAdmin(req,env)) instanceof Response)return error(401,'Sign in first.');
-      return staticFile(req,env,path.endsWith('.js')?'/platform/insert.js':'/platform/data/instruments.json');
-    }
     const session = await auth.handleStudioSession(req, env);
     if (session) return session;
-    const admin = await auth.requireStudioAdmin(req, env);
-    if (admin instanceof Response) {
-      if (
-        read(req) && admin.status === 401 &&
-        (navigates(req) ||
-          ((path === "/" || path === "/studio/") &&
-            req.headers.get("accept")?.includes("text/html")))
-      ) return redirect("/studio/login.html");
-      return harden(admin);
-    }
-    if (isClientAuthoringPath(path)) {
-      const s = await storage(env);
-      if (read(req) && navigates(req) && path.startsWith("/client-sites/")) {
-        const seg = path.slice("/client-sites/".length).split("/"),
-          id = seg.shift() || "",
-          page = seg.join("/");
-        if (!page || /\.html?$/i.test(page)) {
-          // Validate the page against the same private directory before exposing a viewer.
-          const target = new URL("/api/client-page", u);
-          target.searchParams.set("id", id);
-          if (page) target.searchParams.set("page", decodeURIComponent(page));
-          const known = await handleClientAuthoring(new Request(target), s);
-          if (!known?.ok) return known ?? noRoute();
-          await known.body?.cancel();
-          return staticFile(req, env, "/studio/private-visitor.html", true);
-        }
-      }
-      return await handleClientAuthoring(req, s) ?? noRoute();
-    }
-    if (!read(req)) return error(405, "Method not allowed.");
-    if (
-      path === "/" || path === "/studio/" || path === "/studio" || path === "/studio/index.html" ||
-      path === "/studio/projects.html"
-    ) return staticFile(req, env, "/studio/projects.html", true);
-    if (path === "/studio/editor") return redirect("/?new=1");
-    if (path === "/studio/client-edit" || path === "/studio/client-edit.html") {
-      return staticFile(req, env, "/studio/client-edit.html", true);
-    }
-    if (path === "/api/citizens" || path === "/api/templates") {
-      return staticFile(req, env, "/assets/studio/" + path.slice(5) + ".json");
-    }
-    if (editorAssets.has(path) || isCatalog(path)) return staticFile(req, env, path);
-    return noRoute();
-  } catch {
-    console.error("studio: request could not be completed");
-    return error(
-      503,
-      "Studio could not confirm this request. Check the saved revision before retrying.",
-    );
+    // The admin gate is not called here: each route below declares it, and a
+    // path no route owns meets the table's default gate.
+    return await dispatch(studioRoutes, req, u, env, auth, { defaultGate: "admin", failure: studioFailure });
+  } catch (e) {
+    return studioFailure(e);
   }
 }
