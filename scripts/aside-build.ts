@@ -14,7 +14,14 @@
  * text. The site's own address (the footer `© … · <sub>.nanonetes.com`
  * line) is the one allowed mention.
  *
- *   deno task aside-build        (or: deno run --allow-read=. --allow-write=aside-sites scripts/aside-build.ts)
+ *   deno task aside-build                          full fleet build (clean staging)
+ *   deno task aside-build --only <slug> [--only …] TARGETED SHIP: re-stage only
+ *                                  the named sites into the existing
+ *                                  aside-sites/public (merge — requires a prior
+ *                                  full build); router + 404 regenerate. A
+ *                                  one-site save never runs the whole fleet
+ *                                  (CEO, 2026-11-06).
+ *   (or: deno run --allow-read=. --allow-write=aside-sites scripts/aside-build.ts)
  *
  * TypeScript since Phase 3 (2026-10-02); output is byte-identical to the
  * .mjs original — including the GENERATED-by header line inside the
@@ -41,6 +48,29 @@ const manifest = JSON.parse(readFileSync(join(SRC, "aside-subs.json"), "utf8")) 
 const APEX = manifest.apex;
 const sites = manifest.sites;
 
+// --- targeted mode (--only <slug>, repeatable) ------------------------------
+// With --only, ONLY the named sites are re-staged (merged into the existing
+// aside-sites/public — never wiped) and the independence gate runs on the
+// targets. The router/404 still regenerate from the FULL manifest (cheap:
+// JSON only, no site copying) so the edge routing always matches the manifest.
+const onlyArgs: string[] = [];
+for (let i = 0; i < Deno.args.length; i++) {
+  if (Deno.args[i] === "--only") {
+    const v = Deno.args[i + 1] ?? "";
+    if (v) onlyArgs.push(v);
+    i++;
+  }
+}
+const only = new Set(onlyArgs);
+for (const s of only) {
+  if (!sites.some((x) => x.slug === s)) {
+    console.error(`aside-build: --only ${s}: no such aside slug`);
+    process.exit(1);
+  }
+}
+const targeted = only.size > 0;
+const gateSites = targeted ? sites.filter((x) => only.has(x.slug)) : sites;
+
 // --- independence gate -----------------------------------------------------
 const FORBIDDEN = [
   /\/assets\/brand/i,
@@ -59,7 +89,7 @@ const ALLOWED_LINE = new RegExp(
 );
 
 const problems: string[] = [];
-for (const { slug } of sites) {
+for (const { slug } of gateSites) {
   const file = join(SRC, slug, "index.html");
   if (!existsSync(file)) {
     problems.push(`${slug}: missing aside/${slug}/index.html`);
@@ -89,8 +119,20 @@ if (problems.length) {
 }
 
 // --- assemble --------------------------------------------------------------
-rmSync(join(root, "aside-sites"), { recursive: true, force: true });
+// Targeted mode MERGES into the existing staging dir — wiping it would drop
+// the other 46 sites from the next deploy — and therefore requires a prior
+// full build to have staged the fleet.
+if (!targeted) rmSync(join(root, "aside-sites"), { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
+if (targeted) {
+  for (const { slug } of sites) {
+    if (only.has(slug)) continue;
+    if (!existsSync(join(OUT, slug))) {
+      console.error(`aside-build: --only needs a prior full build — aside-sites/public/${slug} is missing. Run a full aside-build first.`);
+      process.exit(1);
+    }
+  }
+}
 
 // Plain read+write copy (not fs.cpSync): Deno's node-compat cp walks parent
 // directories and trips over the narrow permission scope this task runs in.
@@ -105,8 +147,15 @@ function copyTree(from: string, to: string): void {
   }
 }
 
-for (const { slug } of sites) {
-  copyTree(join(SRC, slug), join(OUT, slug));
+if (targeted) {
+  for (const slug of only) {
+    rmSync(join(OUT, slug), { recursive: true, force: true });
+    copyTree(join(SRC, slug), join(OUT, slug));
+  }
+} else {
+  for (const { slug } of sites) {
+    copyTree(join(SRC, slug), join(OUT, slug));
+  }
 }
 
 const ROUTER = `/**
@@ -181,4 +230,4 @@ const files: string[] = [];
   }
 })(OUT);
 
-console.log(`aside-build: staged ${sites.length} sites, ${files.length} files -> ${OUT}`);
+console.log(`aside-build: staged ${targeted ? `${only.size} of ${sites.length} sites (targeted ship: ${[...only].join(", ")})` : `${sites.length} sites (full)`}, ${files.length} files -> ${OUT}`);

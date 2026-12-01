@@ -62,24 +62,44 @@ const exec = promisify(execFile);
 // main site) does NOT carry asides and is the wrong pipeline here. Deploys
 // run DETACHED: saves return instantly, saves landing mid-deploy coalesce
 // into one follow-up (last-wins — each deploy builds from disk).
-const shipProject = (project: "aside-sites" | "main") =>
-  createDeployRunner(() =>
-    project === "aside-sites"
-      ? exec("deno", ["task", "aside-deploy"], {
-          cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
-          env: { ...process.env },
-        }).then((o) => o.stdout)
-      : exec("bash", ["scripts/deploy.sh"], {
-          cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
-          env: { ...process.env, SKIP_GATES: "1" },
-        }).then((o) => o.stdout),
-  );
-// Two INDEPENDENT locks: the two sites live in two Cloudflare Pages projects,
-// so an aside save never queues behind a therapist deploy. SKIP_GATES=1 on the
-// main ship per the CEO's standing deploy order (deploy.sh logs it loudly).
+// THREE independent locks — the two site trees live in two Cloudflare Pages
+// projects, and the manual Deploy card is a third, heavier path:
+//   aside-sites  save-ship: TARGETED — aside-build --only re-stages just the
+//                changed sites; wrangler's warm cache uploads only their
+//                bytes. A one-site save never runs the 47-site fleet
+//                (CEO, 2026-11-06). Empty scopes = full build (Deploy card).
+//   main         save-ship: LEAN therapist ship — stage+stamp+deploy without
+//                the platform build (no sync/gates/bundle rebuild).
+//   platform     the manual Deploy card: the FULL deploy.sh (sync, gates
+//                announcement, bundle build, everything) — unchanged.
 const ships = {
-  "aside-sites": shipProject("aside-sites"),
-  main: shipProject("main"),
+  "aside-sites": createDeployRunner(async (pendingScopes: string[]) => {
+    const buildArgs = pendingScopes.length
+      ? ["task", "aside-build", ...pendingScopes.flatMap((s) => ["--only", s])]
+      : ["task", "aside-build"];
+    await exec("deno", buildArgs, {
+      cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
+      env: { ...process.env },
+    });
+    const o = await exec("npx", ["-y", "wrangler", "pages", "deploy", "aside-sites/public", "--project-name", "aside-sites", "--commit-dirty=true"], {
+      cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
+      env: { ...process.env },
+    });
+    return o.stdout;
+  }),
+  main: createDeployRunner(async () => {
+    const o = await exec("bash", ["scripts/ship-therapist.sh"], {
+      cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
+      env: { ...process.env },
+    });
+    return o.stdout;
+  }),
+  platform: createDeployRunner(() =>
+    exec("bash", ["scripts/deploy.sh"], {
+      cwd: root, timeout: 900_000, maxBuffer: 4_000_000,
+      env: { ...process.env, SKIP_GATES: "1" },
+    }).then((o) => o.stdout),
+  ),
 };
 const shipFor = (slug: string) => {
   const roster = JSON.parse(readFileSync(join(root, "roster", "sites.json"), "utf8")) as { therapists: { slug: string; sub?: string }[] };
@@ -298,12 +318,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && url.pathname === "/api/deploy") {
-      const tail = await ships.main.runNow();
+      const tail = await ships.platform.runNow();
       return send(res, 200, { ok: true, tail: tail.split("\n").slice(-5) });
     }
 
     if (req.method === "GET" && url.pathname === "/api/deploy/status") {
-      return send(res, 200, { "aside-sites": ships["aside-sites"].status(), main: ships.main.status() });
+      return send(res, 200, { "aside-sites": ships["aside-sites"].status(), main: ships.main.status(), platform: ships.platform.status() });
     }
 
     if (req.method === "GET" && url.pathname === "/api/status") {
@@ -634,18 +654,24 @@ const server = http.createServer(async (req, res) => {
       const html = readFileSync(file, "utf8");
       const adapter = discoverAdapter(html);
       if (!adapter) throw { status: 500, message: "No adapter — impossible: universal-text claims every page." };
-      // parts present → the catalog orchestrates (content first, structure last);
-      // otherwise the discovered adapter applies exactly as before
+      // parts present → the catalog orchestrates (content first, structure last)
+      // — but ONLY for structural adapters: a text-scope adapter (universal-text)
+      // cannot render parts, and its extracted content rides parts as as-shipped
+      // values. Routing bespoke pages into the parts machinery sent them hunting
+      // for family anchors (brand-mark) that bespoke pages don't have.
       const hasParts = Boolean((storefront as { parts?: { navbar?: string; hero?: string } }).parts?.navbar) ||
         Boolean((storefront as { parts?: { navbar?: string; hero?: string } }).parts?.hero);
-      const out = hasParts
+      const out = hasParts && adapter.scope === "structural"
         ? applyStorefrontWithParts(html, storefront, slug)
-        : adapter.apply(html, storefront, slug); // universal-text claims what families decline
+        : adapter.apply(html, storefront, slug); // text adapters apply their honored set
       writeFileSync(file, out);
       const rel = file.slice(root.length + 1);
       await run("git", ["add", rel]);
-      await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} storefront content applied (control plane)`]);
-      shipFor(slug).request(); // W6: the save ships live — detached, coalesced, never blocks the save
+      // identical content stages nothing — a no-diff save is a clean no-op
+      // (fast targeted ship, zero uploads) instead of a git-commit failure
+      const staged = (await run("git", ["status", "--porcelain", "--", rel])).trim();
+      if (staged) await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} storefront content applied (control plane)`]);
+      shipFor(slug).request(slug); // targeted: only THIS site re-stages (W6, coalesced)
       return send(res, 200, { ok: true, slug, html: out, deploying: true });
     }
 
@@ -665,8 +691,9 @@ const server = http.createServer(async (req, res) => {
       writeFileSync(join(dir, rel.split("/").pop()!), bytes);
       const siteRel = siteFile.slice(root.length + 1, -"/index.html".length);
       await run("git", ["add", `${siteRel}/assets/gallery`]);
-      await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} gallery image ${rel.split("/").pop()} (uploaded)`]);
-      shipFor(slug).request();
+      const galleryStaged = (await run("git", ["status", "--porcelain", "--", `${siteRel}/assets/gallery`])).trim();
+      if (galleryStaged) await run("git", ["commit", "-q", "-m", `chore(webnetes): ${slug} gallery image ${rel.split("/").pop()} (uploaded)`]);
+      shipFor(slug).request(slug);
       return send(res, 200, { ok: true, path: rel, deploying: true });
     }
 
