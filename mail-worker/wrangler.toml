@@ -1,0 +1,25 @@
+# nn-mail — the nanonetes mail system's edge worker.
+# Two jobs: receive every mail addressed to @nanonetes.com (Email Worker)
+# and serve the admin-gated webmail UI + API at nanonetes.com/mail*.
+name = "nn-mail"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+account_id = "87126963bd48f158786778253ca7c398"
+
+routes = [
+  { pattern = "nanonetes.com/mail", zone_name = "nanonetes.com" },
+  { pattern = "nanonetes.com/mail/*", zone_name = "nanonetes.com" },
+]
+
+[[d1_databases]]
+binding = "MAILDB"
+database_name = "nn-mail"
+database_id = "259ae605-4d4b-4489-abe8-da8dbeba0666"
+
+[[kv_namespaces]]
+binding = "MAILKV"
+id = "c532cff9ce75452fa3eeda1ac12917f5"
+
+# outbound sending — no relay, no third party, no cost
+[[send_email]]
+name = "EMAIL"
