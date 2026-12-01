@@ -58,6 +58,13 @@
     "test-webnetes": "deno test --allow-read=. --allow-write scripts/webnetes.test.ts scripts/components.navbar.test.ts scripts/components.galleryband.test.ts scripts/components.hero.test.ts scripts/components.parts.test.ts",
     // Phase 4a: bundle web/apps → public/assets/app (gitignored output; deploy.sh builds after gates)
     "build-web": "deno run --allow-read=. --allow-write=public/assets/app --allow-env --allow-sys --allow-run scripts/build-web.ts",
+    // The committed artifacts, proven against their source: every bundle rebuilt
+    // into /tmp and compared byte for byte, the boot APIs against the live
+    // manifest, the MindLink registry projection when the registry is present.
+    // Never writes into the tree. Red on a stale, missing or unbuilt file, or
+    // on an orphan nobody has acknowledged.
+    "artifacts": "deno run --allow-read=.,/tmp,/home/kaljit/dev/workspace/resources/rag/brain_facts.db --allow-write=/tmp --allow-env --allow-sys --allow-run scripts/artifacts.ts",
+    "test-artifacts": "deno test --allow-read=.,..,/tmp --allow-write=/tmp scripts/artifacts.test.ts",
     "edge-worker": "deno run -A scripts/build-edge-worker.ts",
     "studio-engine": "deno run --allow-read=. --allow-write=public/studio/js --allow-env --allow-sys --allow-run scripts/build-studio-engine.ts",
     "ig-manifest": "deno run --allow-read=. --allow-write=public/studio scripts/studio-ig-manifest.ts",
