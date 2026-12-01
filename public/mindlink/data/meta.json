@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-11-23T20:18:32Z",
+  "db_sha256": "a265478f2a28df385b3f4ce6de5513aa894c1bf17790b90251bcb5894fd204bc",
+  "db_bytes": 49315840,
+  "counts": {
+    "entries": 224,
+    "terms defined": 1436,
+    "terms referenced": 10,
+    "definitions": 1805,
+    "mention edges": 79435,
+    "constructs": 2228,
+    "correlates": 1232,
+    "region parts": 58,
+    "region-paper links": 10098,
+    "papers indexed": 3926,
+    "visual objects": 1270,
+    "references": 2450
+  },
+  "tables": [
+    {
+      "id": "articles",
+      "label": "Entries",
+      "rows": 224,
+      "columns": [
+        "id",
+        "title",
+        "book_order",
+        "letter_bucket",
+        "printed_page_start",
+        "printed_page_end",
+        "pdf_page_start",
+        "pdf_page_end",
+        "has_glossary",
+        "phase_status"
+      ]
+    },
+    {
+      "id": "terms",
+      "label": "Terms",
+      "rows": 1446,
+      "columns": [
+        "id",
+        "label",
+        "initial",
+        "status",
+        "layer",
+        "loaded_definition_count",
+        "mentions"
+      ]
+    },
+    {
+      "id": "definitions",
+      "label": "Definitions",
+      "rows": 1805,
+      "columns": [
+        "term_id",
+        "article",
+        "term_order",
+        "definition",
+        "pdf_page"
+      ]
+    },
+    {
+      "id": "constructs",
+      "label": "Constructs",
+      "rows": 2228,
+      "columns": [
+        "id",
+        "label",
+        "construct_class",
+        "status",
+        "criteria",
+        "base_rate",
+        "bias",
+        "correlates"
+      ]
+    },
+    {
+      "id": "correlates",
+      "label": "Correlates",
+      "rows": 1232,
+      "columns": [
+        "construct",
+        "neural_term_id",
+        "direction",
+        "evidence_strength",
+        "source_locator",
+        "source_record_id",
+        "quote"
+      ]
+    },
+    {
+      "id": "region_parts",
+      "label": "Region parts",
+      "rows": 58,
+      "columns": [
+        "id",
+        "parent_term_id",
+        "label",
+        "abbreviation",
+        "brodmann",
+        "boundary",
+        "papers"
+      ]
+    },
+    {
+      "id": "region_papers",
+      "label": "Region papers",
+      "rows": 10098,
+      "columns": [
+        "region_id",
+        "region_kind",
+        "title",
+        "year",
+        "journal",
+        "association",
+        "weight"
+      ]
+    },
+    {
+      "id": "figures",
+      "label": "Figures & tables",
+      "rows": 1270,
+      "columns": [
+        "id",
+        "article",
+        "label",
+        "kind",
+        "pdf_page",
+        "width_px",
+        "height_px",
+        "caption"
+      ]
+    },
+    {
+      "id": "references",
+      "label": "Bibliography",
+      "rows": 2450,
+      "columns": [
+        "article_id",
+        "reference_order",
+        "authors_raw",
+        "year",
+        "title",
+        "container",
+        "parse_status"
+      ]
+    },
+    {
+      "id": "sources",
+      "label": "Source records",
+      "rows": 4150,
+      "columns": [
+        "id",
+        "record_type",
+        "title",
+        "authors_text",
+        "year",
+        "journal",
+        "doi",
+        "page_range",
+        "locator_scheme"
+      ]
+    },
+    {
+      "id": "phases",
+      "label": "Phase ledger",
+      "rows": 224,
+      "columns": [
+        "phase_number",
+        "article_id",
+        "finished_at",
+        "tool_version",
+        "counts_json"
+      ]
+    }
+  ]
+}
