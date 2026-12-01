@@ -1426,6 +1426,38 @@ ${tsBlock}${fxScript}${slotsForFx.some(s => s.kind === "canon" && !s.hidden) ? `
 `;
 }
 
+/**
+ * A section marker, read by name. The head is `kind:variant[:id="…"]` followed by
+ * a chain of ` name="value"` attributes in any order; the body follows on the next
+ * line. Emit order and read order are deliberately not coupled.
+ */
+const MARKER_RE = /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?((?: [a-z]+="[^"]*")*)-->\n([\s\S]*?)\n<!--\/nn-section-->/g;
+
+/** The marker attributes that carry a section field as encoded JSON: attribute → field. */
+const MARKER_ATTRIBUTES = [["style", "style"], ["pos", "pos"], ["grid", "grid"], ["bp", "bp"], ["bind", "bind"]] as const;
+
+/**
+ * The attributes of one marker head, by name. A repeated attribute is corrupt: it
+ * is dropped and never guessed at — it costs that attribute, never the section,
+ * the same policy a corrupt JSON token already has.
+ */
+function markerAttributes(head: string): Map<string, string> {
+  const attrs = new Map<string, string>();
+  const repeated = new Set<string>();
+  for (const attribute of head.matchAll(/ ([a-z]+)="([^"]*)"/g)) {
+    const name = attribute[1] ?? "";
+    if (attrs.has(name)) repeated.add(name);
+    else attrs.set(name, attribute[2] ?? "");
+  }
+  for (const name of repeated) attrs.delete(name);
+  return attrs;
+}
+
+/** A marker value that must be a whole number of pixels, or absent. */
+function wholeNumber(value: string | undefined): string | undefined {
+  return value !== undefined && /^\d+$/.test(value) ? value : undefined;
+}
+
 export function extractPage(html: string, lookup: CitizenLookup, slug?: string): PageModel {
   // SITE-WIDE custom code (Wix's "All pages" / "Choose specific pages") is
   // site state, never page state: strip its blocks first so a published page
@@ -1515,23 +1547,24 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
     const region = doc.match(new RegExp(`<!--nn-slot:${id}-->([\\s\\S]*?)<!--/nn-slot:${id}-->`))?.[1];
     if (region === undefined) continue;
     const sections: SectionInstance[] = [];
-    // marker v2 with optional legacy: v2 carries :id="…" [label="…"]; the legacy
-    // 3-part form (kind:variant only) still extracts — id/label simply absent.
-    for (const m of region.matchAll(
-      /<!--nn-section:([a-z-]+):([a-z-]*)(?::id="([^"]*)")?(?: label="([^"]*)")?(?: w="([\d]+)")?(?: h="([\d]+)")?(?: style="([^"]*)")?(?: pos="([^"]*)")?(?: grid="([^"]*)")?(?: bp="([^"]*)")?(?: bind="([^"]*)")?-->\n([\s\S]*?)\n<!--\/nn-section-->/g,
-    )) {
+    // marker v2 with optional legacy: v2 carries :id="…" and named attributes
+    // (label, w, h, style, pos, grid, bp, bind); the legacy 3-part form
+    // (kind:variant only) still extracts — id/label simply absent.
+    // The attributes are read BY NAME, in any order, so emit order and read
+    // order are not coupled, and an attribute this engine does not know is
+    // ignored instead of costing the section. A corrupt attribute — repeated,
+    // or a w or h that is not a whole number — is dropped like any corrupt
+    // token: it costs that attribute, never the section. (Until 2026-12-02 a
+    // fixed-order regex refused the whole marker, and the section was lost.)
+    for (const m of region.matchAll(MARKER_RE)) {
       const kind = m[1] ?? "";
       const variant = m[2] || undefined;
       const id = m[3] || undefined;
-      const labelEnc = m[4];
-      const wEnc = m[5];
-      const hEnc = m[6];
-      const stEnc = m[7];
-      const pEnc = m[8];
-      const gEnc2 = m[9];
-      const bEnc = m[10];
-      const bindEnc = m[11];
-      const inner = m[12] ?? "";
+      const attrs = markerAttributes(m[4] ?? "");
+      const wEnc = wholeNumber(attrs.get("w"));
+      const hEnc = wholeNumber(attrs.get("h"));
+      const labelEnc = attrs.get("label");
+      const inner = m[5] ?? "";
       const props = lookup(kind).extract(inner, slug);
       // ISSUE-48: size + style ride the marker back into the model — the byte
       // law holds because compose emits exactly what extract reads.
@@ -1539,20 +1572,10 @@ export function extractPage(html: string, lookup: CitizenLookup, slug?: string):
       if (wEnc !== undefined || hEnc !== undefined) {
         carried.size = { ...(wEnc !== undefined ? { w: Number(wEnc) } : {}), ...(hEnc !== undefined ? { h: Number(hEnc) } : {}) };
       }
-      if (stEnc !== undefined) {
-        try { carried.style = JSON.parse(decodeURIComponent(stEnc)); } catch { /* a corrupt token is dropped, never composed */ }
-      }
-      if (pEnc !== undefined) {
-        try { carried.pos = JSON.parse(decodeURIComponent(pEnc)); } catch { /* same: corrupt is dropped */ }
-      }
-      if (gEnc2 !== undefined) {
-        try { carried.grid = JSON.parse(decodeURIComponent(gEnc2)); } catch { /* same: corrupt is dropped */ }
-      }
-      if (bEnc !== undefined) {
-        try { carried.bp = JSON.parse(decodeURIComponent(bEnc)); } catch { /* same: corrupt is dropped */ }
-      }
-      if (bindEnc !== undefined) {
-        try { carried.bind = JSON.parse(decodeURIComponent(bindEnc)); } catch { /* corrupt is dropped */ }
+      for (const [attribute, field] of MARKER_ATTRIBUTES) {
+        const encoded = attrs.get(attribute);
+        if (encoded === undefined) continue;
+        try { carried[field] = JSON.parse(decodeURIComponent(encoded)); } catch { /* a corrupt token is dropped, never composed */ }
       }
       // legacy markers keep the exact legacy shape — no undefined keys synthesized
       if (id === undefined && labelEnc === undefined && Object.keys(carried).length === 0) {

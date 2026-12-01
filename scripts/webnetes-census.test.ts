@@ -13,14 +13,16 @@
  *   - an empty field is dropped by the writer, so the page composes as if it
  *     were absent (the writer's exact semantics, kept);
  *   - the copy is closed: a key no declaration owns never reaches the model;
- *   - the guard throws when a carried field vanishes.
+ *   - the guard throws when a carried field vanishes;
+ *   - the marker reader takes attributes by name: any order, an unknown one
+ *     ignored, a corrupt one dropped without costing the section.
  *
  * Real pages get the same treatment in webnetes-corpus.test.ts, where every
  * tracked page is run through the writer.
  *
  *   deno test --allow-read=.,.. scripts/webnetes-census.test.ts
  */
-import { assert, assertEquals, assertMatch, assertThrows } from "jsr:@std/assert@1";
+import { assert, assertEquals, assertMatch, assertNotEquals, assertThrows } from "jsr:@std/assert@1";
 import { composePage, extractPage, type PageModel, type SectionInstance } from "../shared/webnetes/layout/page-model.ts";
 import { pageModelFromRaw } from "../shared/webnetes/layout/validate.ts";
 import { citizen } from "../shared/webnetes/catalog/registry.ts";
@@ -129,4 +131,53 @@ Deno.test("census: the guard throws when a carried field vanishes", () => {
   assert(section, "the fixture page has a section");
   const error = assertThrows(() => assertSectionCarried(section, {}), SectionFieldLostError);
   assertMatch(error.message, /dropped "pos"/);
+});
+
+// ---------- the marker reader: by name, in any order ----------
+// Emit order and read order are not coupled. A fixed-order regex used to read
+// the marker, so adding an attribute meant editing both ends in step, and an
+// attribute the engine did not know — or a corrupt one — cost the whole section.
+
+/** One hero carrying label, size, pos, style and grid on its marker. */
+const carriedHtml = composePage(
+  pageWith({ label: "Census label", size: { w: 640 }, pos: { x: 12, y: 34 }, style: { pad: 24 }, grid: { c: 1, span: 6 } }),
+  L,
+);
+
+const markerHead = (html: string): string => html.match(/<!--nn-section:[^>]*-->/)?.[0] ?? "";
+
+/** The same page with its first marker head rewritten. */
+function withHead(html: string, rewrite: (head: string) => string): string {
+  const head = markerHead(html);
+  assert(head, "the page carries a section marker");
+  return html.replace(head, () => rewrite(head));
+}
+
+Deno.test("marker reader: attributes are read by name, whatever order they come in", () => {
+  const head = markerHead(carriedHtml);
+  const inOrder = [...head.matchAll(/ [a-z]+="[^"]*"/g)].map((a) => a[0]);
+  assert(inOrder.length >= 4, "the fixture marker carries several attributes");
+  const lead = head.slice(0, head.indexOf(inOrder[0] ?? ""));
+  const shuffled = withHead(carriedHtml, () => lead + inOrder.reverse().join("") + "-->");
+  assertNotEquals(shuffled, carriedHtml, "the attributes were actually reordered");
+  assertEquals(extractPage(shuffled, L), extractPage(carriedHtml, L));
+});
+
+Deno.test("marker reader: an attribute this engine does not know costs nothing", () => {
+  const extended = withHead(carriedHtml, (head) => head.replace(/-->$/, ' future="1"-->'));
+  const sections = extractPage(extended, L).slots.main ?? [];
+  assertEquals(sections.length, 1, "the section must survive an attribute it does not know");
+  assertEquals(sections[0]?.pos, { x: 12, y: 34 });
+});
+
+Deno.test("marker reader: a corrupt attribute costs that attribute, never the section", () => {
+  const repeated = withHead(carriedHtml, (head) => head.replace(/-->$/, ' pos="x"-->'));
+  const sections = extractPage(repeated, L).slots.main ?? [];
+  assertEquals(sections.length, 1, "a repeated attribute must not cost the section");
+  assertEquals(sections[0]?.pos, undefined, "a repeated attribute is dropped, never guessed at");
+  assertEquals(sections[0]?.style, { pad: 24 }, "every other attribute is untouched");
+  const malformed = withHead(carriedHtml, (head) => head.replace(' w="640"', ' w="six"'));
+  const [section] = extractPage(malformed, L).slots.main ?? [];
+  assertEquals(section?.size, undefined, "a size that is not a whole number is dropped");
+  assertEquals(section?.label, "Census label", "the rest of the section is intact");
 });
