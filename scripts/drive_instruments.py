@@ -125,7 +125,7 @@ def new_tab():
     return json.loads(urllib.request.urlopen(req, timeout=10).read())["id"]
 
 
-def drive(cdp, base, slug, budget=240.0, shot=None):
+def drive(cdp, base, slug, budget=200.0, shot=None):
     cdp.send("Page.navigate", {"url": f"{base}/instruments/run/?cb={int(time.time())}#{slug}"})
     t0 = time.time()
     # wait for the brief
@@ -169,8 +169,14 @@ def drive(cdp, base, slug, budget=240.0, shot=None):
             steps += 1
             time.sleep(0.03)   # a human-ish pace: the block needs ~48 x 2 s
             if act.startswith("canvas:"):
-                _, xy = act.split(":")
-                x, y = (int(v) for v in xy.split(","))
+                try:
+                    xy = act.split(":", 1)[1]
+                    x, y = (int(v) for v in xy.split(","))
+                except Exception:
+                    x = y = None
+                if x is None:
+                    time.sleep(0.05)
+                    continue
                 cdp.send("Input.dispatchMouseEvent", {"type": "mousePressed", "x": x, "y": y, "button": "left", "clickCount": 1})
                 cdp.send("Input.dispatchMouseEvent", {"type": "mouseReleased", "x": x, "y": y, "button": "left", "clickCount": 1})
             stalled = 0
