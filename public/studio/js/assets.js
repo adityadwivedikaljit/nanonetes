@@ -51,15 +51,19 @@
     lastFetch[site] = Date.now();
     let changed = false;
     try {
-      const tok = await window.NN_AUTH?.user?.getIdToken?.();
-      const headers = tok ? { authorization: "Bearer " + tok } : {};
-      const res = await fetch("/api/assets/" + encodeURIComponent(site), { headers }).then((x) => x.json());
-      if (res.ok && Array.isArray(res.libraries) && res.libraries.length) {
-        changed = JSON.stringify(res.libraries) !== JSON.stringify(remoteCache[site]);
-        remoteCache[site] = res.libraries;
-        writeLocal(site, res.libraries);
+      // One client owns the wire (StudioEngine.api): the author's token, the
+      // server's envelope, and every way the server can decline. An empty
+      // remote never erases local work.
+      const { libraries } = await window.StudioEngine.api.assets.pull(site);
+      if (libraries.length) {
+        changed = JSON.stringify(libraries) !== JSON.stringify(remoteCache[site]);
+        remoteCache[site] = libraries;
+        writeLocal(site, libraries);
       }
-    } catch { /* edge mode: the local store is the truth */ }
+    } catch (e) {
+      // Only a refusal falls back to the local store; a bug is not mistaken for one.
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+    }
     if (changed && rerender) rerender();
   };
 
@@ -71,13 +75,12 @@
     // the author's fresh Done/upload while the POST is in flight
     remoteCache[site] = libs;
     try {
-      const tok = await window.NN_AUTH?.user?.getIdToken?.();
-      const headers = { "content-type": "application/json", ...(tok ? { authorization: "Bearer " + tok } : {}) };
-      const res = await fetch("/api/assets/" + encodeURIComponent(site), {
-        method: "POST", headers, body: JSON.stringify({ libraries: libs }),
-      }).then((x) => x.json());
-      if (res.ok) remoteCache[site] = libs;
-      return res.ok === true;
-    } catch { return false; }
+      await window.StudioEngine.api.assets.push(site, libs);
+      return true;
+    } catch (e) {
+      // The wire refused or did not answer: the caller records it honestly. A bug is not a refusal.
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+      return false;
+    }
   };
 })();

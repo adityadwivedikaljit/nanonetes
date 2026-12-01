@@ -5,6 +5,7 @@
 // composes in the browser; the server keeps the route for the CLI and tests.
 import { composeHandler } from "../shared/webnetes/studio/handlers.ts";
 import { rebuildSection } from "../shared/webnetes/studio/section-rebuild.ts";
+import { ApiError, createStudioApi } from "../shared/webnetes/studio/api.ts";
 import * as media from "../shared/webnetes/studio/media-library.ts";
 import { canonDocument } from "../shared/webnetes/canon-document.ts";
 import { canonInstanceFromRaw } from "../shared/webnetes/canon-instance.ts";
@@ -25,8 +26,26 @@ import {
 // breakpoints export is the single source the device toggles, the editing-context
 // thresholds and the "Customize Breakpoints" panel read — the chrome never
 // re-hardcodes the Wix ranges.
+// The studio's one way of talking to its server. The browser adapter reads the
+// author's token off NN_AUTH; signed out, it offers none and lets the gate answer.
+const browserUser = () =>
+  (window as unknown as { NN_AUTH?: { user?: { getIdToken?: () => Promise<string> } } }).NN_AUTH?.user;
+const api = createStudioApi({
+  send: (input, init) => fetch(input, init),
+  token: async () => {
+    try {
+      return (await browserUser()?.getIdToken?.()) ?? null;
+    } catch {
+      return null; // signed out, or the session is still warming up
+    }
+  },
+});
+
 (window as unknown as { StudioEngine: unknown }).StudioEngine = {
   composeHandler,
+  api,
+  // The one error the client throws: a script with a local fallback catches it and lets a bug surface.
+  ApiError,
   // the writer's rebuild (§88): compose.js builds every section through this
   rebuildSection,
   canonInstanceFromRaw,

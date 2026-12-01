@@ -186,4 +186,5 @@ test('comments: adding a thread keeps it locally and posts the whole list', asyn
   assert.equal(post.url, '/api/comments/mysite');
   assert.equal(post.headers['content-type'], 'application/json');
   assert.deepEqual(JSON.parse(post.body).comments.at(-1).text, 'move the gallery up', 'the server is offered the whole list');
+  assert.equal(post.headers.authorization, 'Bearer tok-123', 'the write carries the author\u2019s token: until 2026-12-02 it never did, and the edge gate refused every bare post');
 });

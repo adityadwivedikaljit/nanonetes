@@ -1,0 +1,184 @@
+/**
+ * THE STUDIO API CLIENT'S BATTERY — the wire, pinned.
+ *
+ * shared/webnetes/studio/api.ts is the studio's one way of talking to its
+ * server. These tests hand it a recorder in place of fetch and hold it to:
+ *
+ *   - the exact request per operation: method, path, headers, body;
+ *   - the author's token offered when signed in and not invented when signed out;
+ *   - every way a call can fail named as one ApiError - the server's status, the
+ *     server's envelope saying no, an HTML page where JSON was promised, JSON of
+ *     the wrong shape, and silence;
+ *   - the boot ladder: asked again after a transient failure, given up on a
+ *     permanent one.
+ *
+ *   deno task test-studio
+ */
+import { assert, assertEquals, assertStrictEquals } from "jsr:@std/assert@1";
+import { ApiError, BOOT_RETRY_MS, createStudioApi, type Refusal } from "../shared/webnetes/studio/api.ts";
+
+interface Seen {
+  readonly path: string;
+  readonly method: string;
+  readonly headers: Record<string, string>;
+  readonly body: string | null;
+}
+
+/** A transport that records what the client sent and answers from a script. */
+function wire(...script: Array<Response | Error>) {
+  const seen: Seen[] = [];
+  const send: typeof fetch = (input, init) => {
+    seen.push({
+      path: typeof input === "string" ? input : input instanceof URL ? input.href : input.url,
+      method: init?.method ?? "GET",
+      headers: Object.fromEntries(new Headers(init?.headers).entries()),
+      body: typeof init?.body === "string" ? init.body : null,
+    });
+    const reply = script.shift();
+    if (!reply) return Promise.reject(new Error("no scripted reply left"));
+    return reply instanceof Error ? Promise.reject(reply) : Promise.resolve(reply);
+  };
+  return { seen, send };
+}
+
+const json = (value: unknown, status = 200): Response =>
+  new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json" } });
+const page = (status: number): Response =>
+  new Response("<!doctype html><html><title>Not found</title></html>", { status, headers: { "content-type": "text/html" } });
+const signedIn = (): Promise<string | null> => Promise.resolve("tok-123");
+const signedOut = (): Promise<string | null> => Promise.resolve(null);
+
+function client(send: typeof fetch, token = signedIn, pauses: number[] = []) {
+  return createStudioApi({ send, token, pause: (ms) => {
+    pauses.push(ms);
+    return Promise.resolve();
+  } });
+}
+
+/** Runs the call and returns the ApiError it must throw. */
+async function refusal(run: () => Promise<unknown>): Promise<ApiError> {
+  try {
+    await run();
+  } catch (e) {
+    if (e instanceof ApiError) return e;
+    throw new Error(`not an ApiError: ${String(e)}`);
+  }
+  throw new Error("the call succeeded where a refusal was due");
+}
+
+Deno.test("studio api: each operation sends exactly its request", async () => {
+  const libraries = [{ name: "Hero set", sections: [] }];
+  const threads = [{ id: "c1", text: "tighten the lede", resolved: false }];
+  const cases = [
+    ["boot.citizens", (api: ReturnType<typeof createStudioApi>) => api.boot.citizens(), "GET", "/api/citizens", false, false, null],
+    ["boot.templates", (api: ReturnType<typeof createStudioApi>) => api.boot.templates(), "GET", "/api/templates", false, false, null],
+    ["assets.pull", (api: ReturnType<typeof createStudioApi>) => api.assets.pull("my site"), "GET", "/api/assets/my%20site", true, false, null],
+    ["assets.push", (api: ReturnType<typeof createStudioApi>) => api.assets.push("a", libraries), "POST", "/api/assets/a", true, true, JSON.stringify({ libraries })],
+    ["comments.pull", (api: ReturnType<typeof createStudioApi>) => api.comments.pull("a~home"), "GET", "/api/comments/a~home", true, false, null],
+    ["comments.push", (api: ReturnType<typeof createStudioApi>) => api.comments.push("a", threads), "POST", "/api/comments/a", true, true, JSON.stringify({ comments: threads })],
+  ] as const;
+  for (const [name, run, method, path, bearer, jsonBody, body] of cases) {
+    const w = wire(json({ ok: true, libraries, comments: threads }));
+    await run(client(w.send));
+    const [sent] = w.seen;
+    assertEquals(w.seen.length, 1, `${name}: one request`);
+    assertEquals(sent?.method, method, `${name}: method`);
+    assertEquals(sent?.path, path, `${name}: path`);
+    assertEquals(sent?.headers["authorization"], bearer ? "Bearer tok-123" : undefined, `${name}: the token is offered exactly where the gate stands`);
+    assertEquals(sent?.headers["content-type"], jsonBody ? "application/json" : undefined, `${name}: JSON is declared exactly when there is a body`);
+    assertEquals(sent?.body, body, `${name}: body`);
+  }
+});
+
+Deno.test("studio api: signed out, the server is still asked, honestly and bare", async () => {
+  const w = wire(json({ ok: true, libraries: [] }));
+  await client(w.send, signedOut).assets.pull("a");
+  assertEquals(w.seen[0]?.headers["authorization"], undefined, "no token is invented for a signed-out author");
+  assertEquals(w.seen.length, 1, "and the request is not hidden from the server either");
+});
+
+Deno.test("studio api: every way a call fails is one ApiError, and each names what happened", async () => {
+  const libraries = { ok: true, libraries: [] as unknown[] };
+  const pull = (reply: Response | Error) => refusal(() => client(wire(reply).send).assets.pull("a"));
+
+  const unauthorized = await pull(json({ ok: false, error: "log in as the site's owner" }, 401));
+  assertEquals([unauthorized.refusal, unauthorized.status, unauthorized.detail], ["http", 401, "log in as the site's owner"]);
+
+  const refused = await pull(json({ ok: false, error: 'illegal slug "a"' }));
+  assertEquals([refused.refusal, refused.status, refused.detail], ["refused", 200, 'illegal slug "a"']);
+
+  const silent = await pull(json({ libraries: [] }));
+  assertEquals(silent.refusal, "refused", "an envelope that does not say yes has not said yes");
+
+  const html = await pull(page(404));
+  assertEquals([html.refusal, html.status, html.detail], ["http", 404, "<!doctype html><html><title>Not found</title></html>"]);
+
+  const wrongType = await pull(page(200));
+  assertEquals([wrongType.refusal, wrongType.status, wrongType.detail], ["not-json", 200, "text/html"]);
+
+  const malformed = await pull(json({ ok: true, libraries: "not a list" }));
+  assertEquals([malformed.refusal, malformed.status, malformed.detail], ["malformed", 200, "libraries: expected a list"]);
+
+  const down = await pull(new Error("connection refused"));
+  assertEquals([down.refusal, down.status, down.detail], ["network", 0, "connection refused"]);
+
+  assert(unauthorized.message.includes("the asset library failed (http, HTTP 401): log in as the site's owner"), unauthorized.message);
+  assert(down.message.includes("the asset library failed (network): connection refused"), down.message);
+  const kinds: Refusal[] = ["http", "refused", "not-json", "malformed", "network"];
+  for (const kind of kinds) {
+    assert([unauthorized, refused, silent, html, wrongType, malformed, down].some((e) => e.refusal === kind), `${kind} was produced`);
+  }
+  assertStrictEquals(libraries.ok, true);
+});
+
+Deno.test("studio api: a failed push is a refusal too, and a caller can tell it from a bug", async () => {
+  const api = client(wire(json({ ok: false, error: "libraries: expected a list" }, 400)).send);
+  const error = await refusal(() => api.assets.push("a", []));
+  assertEquals([error.refusal, error.status, error.detail], ["http", 400, "libraries: expected a list"]);
+  const bug = await refusal(() => client(wire(new TypeError("boom")).send).comments.push("a", []));
+  assertEquals(bug.refusal, "network", "a transport that throws is a network failure, in the caller's words");
+});
+
+Deno.test("studio api: the comments write carries the token it never used to", async () => {
+  const w = wire(json({ ok: true }));
+  await client(w.send).comments.push("a", [{ text: "tighten the lede" }]);
+  assertEquals(w.seen[0]?.headers["authorization"], "Bearer tok-123");
+});
+
+Deno.test("studio api: a site with no threads yet has an empty list, not a malformed one", async () => {
+  assertEquals((await client(wire(json({ ok: true })).send).comments.pull("a")).comments, []);
+  assertEquals((await client(wire(json({ ok: true, comments: null })).send).comments.pull("a").catch((e) => e)).detail, "comments: expected a list");
+});
+
+Deno.test("studio api: a boot API is asked again after a transient failure, with the ladder's pauses", async () => {
+  const pauses: number[] = [];
+  const w = wire(json({ ok: false }, 503), json({ ok: false }, 503), json([{ kind: "hero" }]));
+  assertEquals(await client(w.send, signedIn, pauses).boot.citizens(), [{ kind: "hero" }]);
+  assertEquals(w.seen.length, 3);
+  assertEquals(pauses, [400, 1200]);
+  assertEquals(BOOT_RETRY_MS, [400, 1200, 2500]);
+  assertEquals(w.seen[0]?.headers["authorization"], undefined, "the boot APIs are public");
+});
+
+Deno.test("studio api: a boot API that is not there is not coming back", async () => {
+  const pauses: number[] = [];
+  const w = wire(page(404));
+  const error = await refusal(() => client(w.send, signedIn, pauses).boot.citizens());
+  assertEquals([error.refusal, error.status, error.label], ["http", 404, "the element catalog"]);
+  assertEquals(w.seen.length, 1, "a 4xx is permanent: asked once");
+  assertEquals(pauses, []);
+});
+
+Deno.test("studio api: a boot API that answers a page where JSON was promised is asked again", async () => {
+  const pauses: number[] = [];
+  const w = wire(page(200), json([]));
+  assertEquals(await client(w.send, signedIn, pauses).boot.templates(), []);
+  assertEquals([w.seen.length, pauses], [2, [400]]);
+});
+
+Deno.test("studio api: the ladder ends", async () => {
+  const pauses: number[] = [];
+  const w = wire(json({ ok: false }, 503), json({ ok: false }, 503), json({ ok: false }, 503), json({ ok: false }, 503));
+  const error = await refusal(() => client(w.send, signedIn, pauses).boot.citizens());
+  assertEquals([error.refusal, error.status, w.seen.length, pauses], ["http", 503, 4, [400, 1200, 2500]]);
+});

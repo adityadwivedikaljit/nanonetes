@@ -43,7 +43,7 @@
     // Webnetes: the round-trip fleet law + the component catalog laws (navbar
     // round-trip on every family aside, rotation moves only the header, no-op
     // writes zero bytes, loud catalog) — reads the real aside fleet.
-    "test-studio": "deno test --allow-read=.,.. scripts/webnetes-studio.test.ts",
+    "test-studio": "deno test --allow-read=.,.. scripts/webnetes-studio.test.ts scripts/webnetes-api.test.ts",
     // --allow-net (not a bind-only grant) is the Import source: the server
     // fetches the author-pasted image; parseImportUrl refuses local/LAN hosts.
     "studio": "deno run --allow-net --allow-read=.,.. --allow-write=aside --allow-run=git scripts/studio-server.ts",

@@ -91,13 +91,14 @@
     if (!host) return;
     host.replaceChildren(S.el("div", { class: "kiln-empty" }, "Opening the threads…"));
     try {
-      // the reads ride the author's token when logged in — the edge gates
-      // both ends; signed out, the local store is the honest truth
-      const tok = await window.NN_AUTH?.user?.getIdToken?.();
-      const headers = tok ? { authorization: "Bearer " + tok } : {};
-      const r = await fetch("/api/comments/" + encodeURIComponent(siteKey()), { headers }).then((x) => x.json());
-      if (r.ok) remote = r.comments ?? [];
-    } catch { /* edge mode: the local store is the truth */ }
+      // One client owns the wire (StudioEngine.api): the author's token, the
+      // server's envelope, and every way the server can decline. The edge
+      // gates both ends; a refusal leaves the local store as the honest truth.
+      remote = (await window.StudioEngine.api.comments.pull(siteKey())).comments;
+    } catch (e) {
+      // Only a refusal falls back to the local store; a bug is not mistaken for one.
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+    }
     draw(host);
   };
 
@@ -226,12 +227,14 @@
 
   async function persist() {
     try {
-      const r = await fetch("/api/comments/" + encodeURIComponent(siteKey()), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ comments: comments() }),
-      });
-      if (r.ok) remote = comments();
-    } catch { /* edge mode: the local store holds */ }
+      // The write carries the author's token, as the read always did. Until
+      // 2026-12-02 it did not: the edge gates both ends, so a bare post could
+      // never pass and the threads only ever lived in this browser.
+      await window.StudioEngine.api.comments.push(siteKey(), comments());
+      remote = comments();
+    } catch (e) {
+      // Only a refusal leaves the local store holding; a bug is not mistaken for one.
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+    }
   }
 })();
