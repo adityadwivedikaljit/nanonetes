@@ -493,11 +493,13 @@ export function condRT(trials, cond, filter = (t) => t.correct && t.rt != null) 
   return rtMetrics(trials.filter((t) => t.cond === cond), filter);
 }
 
+const guestHistory = new Map();
 export function storeHistory(id, record) {
-  const key = "nanonetes-battery-" + id;
-  const hist = JSON.parse(localStorage.getItem(key) || "[]");
-  hist.push({ at: Date.now(), ...record });
-  localStorage.setItem(key, JSON.stringify(hist.slice(-20)));
+  const uid=window.NN_AUTH?.user?.uid;
+  if(!uid){const runs=guestHistory.get(id)||[];guestHistory.set(id,[...runs,{at:Date.now(),...record}].slice(-20));return;}
+  const key = "nanonetes-battery-v2-" + uid + '-' + id;
+  const hist=readHistory(id);hist.push({ at: Date.now(), ...record });
+  try { localStorage.setItem(key, JSON.stringify(hist.slice(-20))); } catch { /* A full device must not prevent the signed-in server save. */ }
   /* C2 seam: pages that sync results to the API listen for "nn-result".
      Firing it here (once per stored run) keeps the engine free of
      network/auth code. A listener absence is the normal case. */
@@ -505,7 +507,9 @@ export function storeHistory(id, record) {
   return hist;
 }
 export function readHistory(id) {
-  return JSON.parse(localStorage.getItem("nanonetes-battery-" + id) || "[]");
+  const uid=window.NN_AUTH?.user?.uid;
+  if(!uid)return guestHistory.get(id)||[];
+  try{return JSON.parse(localStorage.getItem('nanonetes-battery-v2-'+uid+'-'+id)||'[]');}catch{return [];}
 }
 
 export function toCSV(rows) {
@@ -597,6 +601,9 @@ async function renderChooser() {
 async function renderBrief(id) {
   const meta = (await importWithTimeout(TESTS[id].mod)).default;
   $("brief-title").textContent = meta.name;
+  if(!location.pathname.startsWith('/platform/run/')){
+    let invite=$("instrument-invitation");if(!invite){invite=el('a',{id:'instrument-invitation',class:'btn ghost'},'Share an instrument invitation');$('begin-btn').after(invite);}invite.href='/platform/assignments/?instrument='+encodeURIComponent(id);
+  }
   const facts = $("brief-facts");
   facts.replaceChildren(
     el("div", {}, el("dt", {}, "Measures"), el("dd", {}, meta.measures)),

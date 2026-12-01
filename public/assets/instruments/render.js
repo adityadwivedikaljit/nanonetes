@@ -9,6 +9,7 @@
 // Never a hand-typed number: if the matrix grows, these pages grow with it.
 
 const ID = window.__INSTRUMENT_ID__;
+const shareGuide=document.createElement('a');shareGuide.textContent='Copy instrument link';shareGuide.href=location.href.split('#')[0];shareGuide.addEventListener('click',async e=>{e.preventDefault();try{await navigator.clipboard.writeText(shareGuide.href);shareGuide.textContent='Instrument link copied';}catch{window.prompt('Copy this public instrument link:',shareGuide.href);}});
 
 const [crosswalk, corr, regionsDoc, instMetaDoc, chipsDoc] = await Promise.all([
   fetch("/assets/brain/data/hosted-instruments.json").then((r) => r.json()),
@@ -21,6 +22,7 @@ const chipsMap = chipsDoc?.chips || {};
 
 const hostedMap = crosswalk.hosted || crosswalk;
 const moduleKey = hostedMap[ID] || (Object.values(hostedMap).includes(ID) ? ID : null);
+const actions=document.createElement('nav');actions.setAttribute('aria-label','Share instrument');actions.append(shareGuide);if(moduleKey){const invite=document.createElement('a');invite.textContent='Create a research invitation';invite.href='/platform/assignments/?instrument='+encodeURIComponent(moduleKey);actions.append(' · ',invite);}document.querySelector('#inst-measures')?.after(actions);
 const matchIds = new Set([ID]);
 if (moduleKey) {
   matchIds.add(moduleKey);
