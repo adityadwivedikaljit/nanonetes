@@ -4,6 +4,7 @@
 // two runtimes. The edge deployment has no server to POST to, so the studio
 // composes in the browser; the server keeps the route for the CLI and tests.
 import { composeHandler } from "../shared/webnetes/studio/handlers.ts";
+import { rebuildSection } from "../shared/webnetes/studio/section-rebuild.ts";
 import * as media from "../shared/webnetes/studio/media-library.ts";
 import { canonDocument } from "../shared/webnetes/canon-document.ts";
 import { canonInstanceFromRaw } from "../shared/webnetes/canon-instance.ts";
@@ -26,6 +27,8 @@ import {
 // re-hardcodes the Wix ranges.
 (window as unknown as { StudioEngine: unknown }).StudioEngine = {
   composeHandler,
+  // the writer's rebuild (§88): compose.js builds every section through this
+  rebuildSection,
   canonInstanceFromRaw,
   media,
   breakpoints: {

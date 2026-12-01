@@ -21,8 +21,9 @@
  *   deno test --allow-read=.,.. scripts/webnetes-corpus.test.ts
  */
 import { assert, assertEquals, assertNotEquals } from "jsr:@std/assert@1";
-import { composePage, extractPage } from "../shared/webnetes/layout/page-model.ts";
+import { composePage, extractPage, type PageModel } from "../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../shared/webnetes/catalog/registry.ts";
+import { rebuildSection } from "../shared/webnetes/studio/section-rebuild.ts";
 
 const L = citizen;
 const MARKER = /<!--nn-section:[^>]*-->/g;
@@ -80,4 +81,22 @@ Deno.test("corpus replay: the gate sees a dropped field (a writer that loses pos
     markersOf(html).join("\n"),
     `${path}: losing pos on every section changed nothing — this gate cannot see the field`,
   );
+});
+
+// The writer's rebuild on real content: every extracted section goes through
+// rebuildSection with no draft, and the page must recompose to the same bytes
+// as the plain round trip. This is the exact invariant the five strikes broke,
+// measured against pages that already exist.
+Deno.test("corpus replay: the writer's rebuild carries every field on every real page", async () => {
+  for (const [path, html] of await corpus()) {
+    const model = extractPage(html, L);
+    const entries = Object.entries(model.slots).map(([slot, sections]) => [
+      slot,
+      (sections ?? []).map((s) =>
+        rebuildSection(s, { variant: s.variant ?? (L(s.kind).variants[0] ?? ""), id: s.id ?? "", draft: {}, defaults: {} })
+      ),
+    ]);
+    const slots = Object.fromEntries(entries) as PageModel["slots"];
+    assertEquals(composePage({ ...model, slots }, L), once(html), `${path}: a section changed in the writer's rebuild`);
+  }
 });

@@ -297,47 +297,18 @@
         // nextInstanceId scan, or two fresh heroes collide on one id.
         if (!sec.id) sec.id = S.nextInstanceId(sec.kind);
         const defaults = c ? c.defaults : {};
-        const out = {
-          id: sec.id,
-          kind: sec.kind,
-          variant,
-          // §88: the props spread carries EVERY deliberate prop-driven field —
-          // including the Video element's `url` ("What's the video's web
-          // address?") and the Map element's `embed` (Google Maps' "Embed a
-          // map" address) — through defaults ← model ← draft on each rebuild.
-          props: { ...defaults, ...(sec.props ?? {}), ...draft },
-        };
-        if (sec.label) out.label = sec.label; // preserved for the layers wave
-        // ISSUE-8: the editor flags ride the compose — hidden and locked are
-        // MODEL state, and the one writer rebuilds the slots every pass, so
-        // dropping them here would silently unhide/unlock on every edit.
-        // ISSUE-48: the DESIGN style and the freeform size ride the same way —
-        // the §88 law: the writer carries EVERY deliberate model field.
-        if (sec.hidden) out.hidden = true;
-        if (sec.locked) out.locked = true;
-        if (sec.style) out.style = sec.style;
-        // ISSUE-44 §88: the interactions (entrance/hover/click/reveal/loop) are
-        // a deliberate model field nested in style — the writer rebuilds the
-        // slots every pass, so name it here or it dies on the next compose.
-        if (sec.style?.fx) out.style = { ...sec.style, fx: sec.style.fx };
-        // the Loop Animation is a NEW field inside fx: named explicitly so the
-        // §88 law covers it even if the fx spread is ever refactored.
-        if (sec.style?.fx?.loop) out.style = { ...sec.style, fx: { ...sec.style.fx, loop: sec.style.fx.loop } };
-        if (sec.size) out.size = sec.size;
-        if (sec.pos) out.pos = sec.pos;
-        // B-2/B-3: the grid placement is deliberate model state too — the §88
-        // law, fifth strike: the writer rebuilds the slots every pass, so
-        // omitting it here silently dropped a placed span on the next compose.
-        if (sec.grid) out.grid = sec.grid;
-        // ISSUE-40: the bp overrides ride the rebuild — the §88 law, third
-        // time it has bitten: the writer carries EVERY deliberate model field.
-        // The breakpoint layer travels WHOLE: per-bp design overrides, size/pos,
-        // grid, and the per-bp LAYOUT fields (hidden, order). A field-by-field
-        // copy here is exactly how the earlier §88 strikes dropped a field.
-        if (sec.bp) out.bp = sec.bp;
-        // ISSUE-46: the content bindings ride too — §88, fourth strike
-        if (sec.bind) out.bind = sec.bind;
-        return out;
+        // §88: the writer carries EVERY deliberate section field. The field list
+        // and the copy live in ONE typed place — shared/webnetes/studio/
+        // section-rebuild.ts, bundled into the engine — so a field is declared
+        // there or it is not carried, nothing undeclared leaks into the model,
+        // and a declared field that vanishes throws instead of dying on the next
+        // compose. History, so nobody re-learns it by hand: the old
+        // field-by-field copy struck on hidden and locked (ISSUE-8), style and
+        // size (ISSUE-48), fx (ISSUE-44), grid (B-2/B-3), bp (ISSUE-40) and
+        // bind (ISSUE-46). The props spread still carries every prop-driven
+        // field — the Video element's url, the Map element's embed — through
+        // defaults ← model ← draft on each rebuild.
+        return window.StudioEngine.rebuildSection(sec, { variant, id: sec.id, draft, defaults });
       });
     }
     state.model.slots = slots;

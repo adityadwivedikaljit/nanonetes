@@ -16,10 +16,12 @@ import {
   pageNameOfSlug,
   siteCustomId,
   type PageModel,
+  type SectionInstance,
   type SiteCustomCode,
   SLOT_IDS,
 } from "../shared/webnetes/layout/page-model.ts";
 import { pageModelFromRaw, siteCustomFromRaw } from "../shared/webnetes/layout/validate.ts";
+import { rebuildSection } from "../shared/webnetes/studio/section-rebuild.ts";
 import { citizen as byKind } from "../shared/webnetes/catalog/registry.ts";
 const L = byKind;
 import { runAllLaws } from "../shared/webnetes/laws.ts";
@@ -551,12 +553,18 @@ Deno.test("per-bp layout validation: hidden:false and a non-integer order are re
   assertMatch(rangeErr, /bp\.tablet\.order/);
 });
 
-Deno.test("per-bp layout §§88: runCompose carries the breakpoint layer whole; the inspector exposes both rows", () => {
-  const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
-  assertMatch(writer, /out\.bp = sec\.bp/, "the writer assigns the whole bp object — nested hidden/order included");
-  assertMatch(writer, /hidden, order/, "the writer names the per-bp layout fields");
+Deno.test("per-bp layout §§88: the writer's rebuild carries the breakpoint layer whole; the inspector exposes both rows", () => {
+  // The strike: a field-by-field copy dropped the bp object. The copy is now
+  // driven by one declaration (shared/webnetes/studio/section-rebuild.ts), so
+  // the proof is behaviour - the layer survives the rebuild - where it used to
+  // be a check that a line naming `out.bp` existed in compose.js.
+  const layer = { tablet: { hidden: true, order: 2 } } as const;
+  const section = { kind: "hero", variant: "atelier", id: "hero-1", props: {}, bp: layer } as SectionInstance;
+  const rebuilt = rebuildSection(section, { variant: "atelier", id: "hero-1", draft: {}, defaults: {} });
+  assertEquals(rebuilt.bp, layer, "the whole bp object rides the rebuild — nested hidden/order included");
   // WIX-BP §88: the page's additional breakpoints are deliberate model state —
   // the writer names them so a payload rebuild cannot silently drop them
+  const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
   assertMatch(writer, /breakpoints: state\.model\.breakpoints/, "the writer carries the page breakpoints field");
   const insp = Deno.readTextFileSync(new URL("../public/studio/js/inspector.js", new URL(".", import.meta.url)));
   assertMatch(insp, /st\.hidden = true/, "the inspector writes the per-bp Hide");
@@ -801,12 +809,15 @@ Deno.test("fx validation: an unknown preset and a reversed animation area are re
   assertMatch(intensityError, /style\.fx\.loop\.intensity/);
 });
 
-Deno.test("fx §§88: the studio writer runCompose carries sec.style.fx", () => {
-  const writer = Deno.readTextFileSync(new URL("../public/studio/js/compose.js", new URL(".", import.meta.url)));
-  assertMatch(writer, /sec\.style\?\.fx/, "runCompose names the fx field");
-  assertMatch(writer, /out\.style = \{ \.\.\.sec\.style, fx: sec\.style\.fx \}/, "the fx field rides the rebuild");
-  assertMatch(writer, /sec\.style\?\.fx\?\.loop/, "the new Loop field is named by the writer");
-  assertMatch(writer, /loop: sec\.style\.fx\.loop/, "the loop object rides the rebuild explicitly");
+Deno.test("fx §§88: the writer's rebuild carries style.fx and its loop", () => {
+  // The strike: the interactions are a model field nested inside style, and a
+  // copy that named style but not style.fx dropped them. The rebuild now carries
+  // `style` whole from one declaration; this proves the nested fields travel.
+  const fx = { hover: { preset: "fade" }, loop: { preset: "pulse" } } as const;
+  const section = { kind: "hero", variant: "atelier", id: "hero-1", props: {}, style: { fx } } as SectionInstance;
+  const rebuilt = rebuildSection(section, { variant: "atelier", id: "hero-1", draft: {}, defaults: {} });
+  assertEquals(rebuilt.style?.fx, fx, "the fx field rides the rebuild");
+  assertEquals(rebuilt.style?.fx?.loop, fx.loop, "the loop object rides the rebuild");
 });
 
 // ---------- The Wix popup limit (and the missing-elements page law) ----------
