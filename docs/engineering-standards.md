@@ -335,6 +335,19 @@ exception lives in the §12.7 residue registry with a named closure condition.
    next compose), (4) the emit, (5) the extract. And a round-trip test asserts
    the field survives compose → extract → validate → compose byte-exactly.
    Four strikes on record: style, pos, bp, bind.
+1b. **THE DECLARED-FIELD AMENDMENT (2026-12-02, ADR-0001).** For a section's
+    top-level fields the five places are no longer maintained by hand. The
+    fields are declared once (`shared/webnetes/studio/section-rebuild.ts`),
+    the declaration is checked at compile time against `SectionInstance`,
+    and the writer's rebuild copies from it and nothing else. A new section
+    field is: declare it; make the validator carry it; emit it on the marker
+    and read it back (the reader takes attributes by name); the census
+    (`scripts/webnetes-census.test.ts`) stays red until the field survives.
+    The corpus replay (`scripts/webnetes-corpus.test.ts`) holds every real
+    page to the two promises that outlive an engine version: nothing lost,
+    nothing dropped. A test that matches source text is not a guard — the
+    two that did were replaced by tests of behaviour. The page-level payload
+    still copies the whole model and is out of this amendment's scope.
 2. **THE CANONICAL-ORDER LAW.** The style marker's JSON is key-order-sensitive
    and the validator is the canonicalizer. Test models pass `pageModelFromRaw`
    BEFORE composing, or the byte law reads false on an artifact. The real
