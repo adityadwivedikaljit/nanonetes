@@ -1,9 +1,9 @@
 // This Worker owns Studio, not the existing Pages deployment. Only an explicit
 // publication pointer may replace a public client's response; everything else
 // on an installed client route falls through to the original origin.
+import * as studioAuth from "../edge/studio-production/auth.ts";
 import {
-  handleStudioSession,
-  requireStudioAdmin,
+  createStudioAuth,
   type StudioSessionEnv,
 } from "../edge/studio-production/auth.ts";
 import {
@@ -22,6 +22,16 @@ import {manageKey} from '../platform/agents.ts';
 import {domains,customTarget,domainProof,type DomainEnv} from '../platform/domains.ts';
 import {fail as platformFailure,type ExpiringStore} from '../platform/storage.ts';
 export const STUDIO_HOST = "studio.nanonetes.com";
+
+/** The identity checks a request is gated by. The router takes them as an input. */
+export type StudioAuth = Pick<ReturnType<typeof createStudioAuth>, "requireStudioAdmin" | "handleStudioSession" | "verifyPlatformIdentity">;
+
+/** Production identity: Firebase tokens verified against Google's signing keys. */
+const productionAuth: StudioAuth = {
+  requireStudioAdmin: studioAuth.requireStudioAdmin,
+  handleStudioSession: studioAuth.handleStudioSession,
+  verifyPlatformIdentity: studioAuth.verifyPlatformIdentity,
+};
 const APEX = "nanonetes.com";
 const PRIVATE = "/__studio-private/client-library/";
 const passive = /^[a-f0-9]{64}\.(?:png|jpe?g|gif|svg|avif|webp|ico|mp4|webm|woff2?|ttf|otf)$/;
@@ -304,6 +314,7 @@ export async function routeStudio(
   req: Request,
   env: AppEnv,
   originFetch: (r: Request) => Promise<Response> = fetch,
+  auth: StudioAuth = productionAuth,
 ): Promise<Response> {
   const u = new URL(req.url), path = u.pathname;
   if (u.protocol !== "https:" || u.port || u.username || u.password) return noRoute();
@@ -312,7 +323,7 @@ export async function routeStudio(
     if(env.expiring){const pub=await publicPlatform(req,env,env.expiring);if(pub)return pub;}
     if(u.origin!==`https://${STUDIO_HOST}`){const own=await memberWebsite(req,env);if(own)return own;
       if(!u.hostname.endsWith('.nanonetes.com')&&u.hostname!==APEX){const proof=await domainProof(req,env);if(proof)return proof;const linked=await customTarget(u.hostname,env);if(linked)return await memberWebsite(req,env,linked)??noRoute();}}
-    if(u.hostname===STUDIO_HOST){const login=await memberLogin(req,env);if(login)return login;
+    if(u.hostname===STUDIO_HOST){const login=await memberLogin(req,env,auth.verifyPlatformIdentity);if(login)return login;
       if(path.startsWith('/member/')||path==='/member'){
         const who=await member(req,env);if(!who)return read(req)&&(navigates(req)||path==='/member/'||path==='/member')?redirect('/member/signin'+(u.searchParams.get('brand')==='www'?'?brand=www':'')):error(401,'Sign in with Nanonetes.');
         const canon=assetBucket(env.ASSETS,'/studio/canon-data/assets/',k=>passive.test(k));
@@ -328,7 +339,7 @@ export async function routeStudio(
         if(path.startsWith('/member/preview/')){if(navigates(req)&&(/\.html?$|\/$/.test(path)))return staticFile(req,env,'/studio/private-visitor.html',true,false,true);return await memberPreview(req,env,who,canon)??noRoute();}return noRoute();
       }
       if(read(req)&&(editorAssets.has(path)||isCatalog(path))&&await member(req,env))return staticFile(req,env,path);
-      if(path==='/'&&read(req)&&(navigates(req)||req.headers.get('accept')?.includes('text/html'))){const staff=await requireStudioAdmin(req,env);if(staff instanceof Response)return redirect('/member/');}
+      if(path==='/'&&read(req)&&(navigates(req)||req.headers.get('accept')?.includes('text/html'))){const staff=await auth.requireStudioAdmin(req,env);if(staff instanceof Response)return redirect('/member/');}
     }
   }catch(e){return platformFailure(e);}}
   if (
@@ -384,12 +395,12 @@ export async function routeStudio(
       return staticFile(req, env, path, path.endsWith(".html"), true);
     }
     if(env.publicPlatformEnabled && read(req) && (path==='/studio/js/insert-instrument.js'||path==='/studio/instruments.json')){
-      const m=await member(req,env);if(!m&&(await requireStudioAdmin(req,env)) instanceof Response)return error(401,'Sign in first.');
+      const m=await member(req,env);if(!m&&(await auth.requireStudioAdmin(req,env)) instanceof Response)return error(401,'Sign in first.');
       return staticFile(req,env,path.endsWith('.js')?'/platform/insert.js':'/platform/data/instruments.json');
     }
-    const session = await handleStudioSession(req, env);
+    const session = await auth.handleStudioSession(req, env);
     if (session) return session;
-    const admin = await requireStudioAdmin(req, env);
+    const admin = await auth.requireStudioAdmin(req, env);
     if (admin instanceof Response) {
       if (
         read(req) && admin.status === 401 &&

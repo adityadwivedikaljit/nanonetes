@@ -36,6 +36,10 @@
     // session/schema/nn-core/firebase-auth) — node:sqlite shims, fully offline.
     // read public/ too: crm.test proves no lead data leaks into the deploy surface
     "test-worker": "deno test --allow-read=workers,public workers/api/test/",
+    // The dedicated Webnetes Worker, offline: the router's characterization (every
+    // gate on the studio host, the apex and a client host), the platform handlers,
+    // and the auth and client-store modules it stands on.
+    "test-studio-worker": "deno test --allow-read=.,.. workers/studio/router.test.ts tests/platform.test.ts tests/platform-marketing_test.ts workers/edge/studio-production/auth.test.ts workers/edge/studio-production/client-store.test.ts",
     // Webnetes: the round-trip fleet law + the component catalog laws (navbar
     // round-trip on every family aside, rotation moves only the header, no-op
     // writes zero bytes, loud catalog) — reads the real aside fleet.
