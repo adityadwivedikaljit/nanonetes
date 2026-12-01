@@ -1,0 +1,6 @@
+# Byte-pinned vendor files. This repository runs core.autocrlf=input, which turns
+# CRLF into LF on add; that silently changed the pinned firebase-app.js the first
+# time it was committed (101,721 bytes on disk, 99,357 in the blob), and its content
+# hash is checked when the platform is packed. Under this path git stores and checks
+# out the exact bytes. (agent057, 2026-12-01)
+public/platform/sdk/** -text
