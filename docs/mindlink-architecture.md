@@ -84,5 +84,47 @@ Every clause is a built structure:
     universal over the 120 anchored rows;
   "see it in a neuroimaging scanner" → modalityOfAssessment (fMRI vs
     behavioral — the tier distinction) + quant.coordinates (the MNI peaks of
-    record): the app is the paradigm, the scanner is the readout, and the
-    schema already stores what the scanner would show.
+  record): the app is the paradigm, the scanner is the readout, and the
+  schema already stores what the scanner would show.
+
+---
+
+## 8. The deep structure module — one typed object per brain thing (2026-11-25)
+
+Ratified by CEO order ("we are not doing bridging, we are changing the internal
+structure of MindLink… Deep Modules are the key to everything") and built by
+agent050. It extends §7 rather than replacing it: the generated files are still
+the store of record, and every new layer enters through `buildMindLink()`.
+
+- **The one-entity law.** A brain structure is one object. `BrainPartClass`
+  extends `NeuralStructure` (`core/NeuralStructure.ts`), so all 1,029 generated
+  classes — and 214 registry structures generated as classes of their own —
+  read their canonical id, part–whole place, instruments, connections,
+  geometry, knowledge and computation through themselves.
+- **Canonical identity.** The registry of record (Memory 1, `registry_*`) holds
+  the canonical id. `scripts/gen-mindlink-identity.ts` projects it into
+  `core/registry.generated.ts`; run it after every registry build.
+- **Addresses are (space, id).** A region-row code and a Mai abbreviation can
+  share a string (`ppo-l`); a bare string is refused when it names two classes.
+- **Part–whole.** A side is an *instance* of its concept and never a part of
+  it. A structure's parent is the first container that is a structure; systems
+  and groups stay visible as containers. An instance is never invented.
+- **The level rule.** An instance may read its concept's rows and a concept its
+  held instances' rows when they agree. Nothing rolls from a part up to its
+  whole.
+- **Absence is stated.** `Reading<T>` is either recorded (with its provenance)
+  or unmeasured (with a reason); `structure.unmeasured` is the worklist.
+- **Instruments, both ways.** One `Instrument` of record carries its battery
+  profile, its generated class and every graded pair; every structure carries
+  the instruments that touch it.
+- **Computation.** Two pure functions per structure (`init`, `step`), authored
+  in `knowledge/transduction/<structure>.ts` and bound by canonical id. State
+  lives in the runner, never on the structure.
+- **Laws enforced at build.** No orphan class; one owner per registry
+  structure; no dead-end correlate target or connectome endpoint. A build that
+  throws installs nothing.
+
+Deliberately not built (Jev, agent050 `D-12`): the in-package memory seam
+(deferred, 0.76), connection rows between hippocampal subfields (0.06), a
+closed receptor vocabulary (no data of record), and condition/situation
+classes (no evidence-graded parameters yet).

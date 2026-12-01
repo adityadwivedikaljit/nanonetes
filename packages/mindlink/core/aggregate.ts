@@ -15,6 +15,11 @@ import { authoredModalityTargets, modalityProfilesFor, validateModalityVocab } f
 import { MINDLINK_BATTERY, instrumentFor, batteryTargetAddresses } from "../knowledge/instruments.ts";
 import { experienceRegistry } from "../knowledge/experiences.authored.ts";
 import { STRUCTURES_BY_ID } from "./universe.ts";
+import { buildStructureGraph } from "./graph.ts";
+import { installStructureGraph, type NeuralStructure } from "./NeuralStructure.ts";
+import type { Instrument } from "./instrument.ts";
+import type { Mention, Resolution } from "./structure.ts";
+import type { RegistryAddress } from "./registry.ts";
 
 /** The root aggregate of the ontology — the no-orphan law terminates here. */
 export const BRAIN_ROOT = "brain";
@@ -49,6 +54,21 @@ export interface MindLinkAggregate {
   instrumentFor(id: string): ReturnType<typeof instrumentFor>;
   readonly battery: typeof MINDLINK_BATTERY;
   readonly experiences: typeof experienceRegistry;
+  // ── the deep structure module: the brain as objects ──
+  /** Every structure singleton of the brain, in canonical-id order. */
+  readonly structures: readonly NeuralStructure[];
+  /** The whole brain — the registry's `brain` root. */
+  readonly brain: NeuralStructure;
+  /** Every instrument of record, in canonical-id order. */
+  readonly instruments: readonly Instrument[];
+  /** One structure by any name, canonical id or address. Throws on ambiguity or absence. */
+  structure(x: NeuralStructure | string): NeuralStructure;
+  /** The same lookup without throwing: an agent reads the state. */
+  resolve(x: string): Resolution;
+  /** A structure by its address of record: which generated file, which id. */
+  at(address: RegistryAddress): NeuralStructure | undefined;
+  /** Every structure named in a piece of prose, longest match first. */
+  mentionsIn(text: string): readonly Mention[];
   /** Coverage of record, asserted at build. */
   readonly coverage: {
     readonly regionRows: 120;
@@ -112,6 +132,13 @@ export function buildMindLink(): MindLinkAggregate {
     for (const t of [...x.targets, ...x.groundingTargets]) entityAddress(t);
   }
 
+  // THE DEEP STRUCTURE MODULE: assemble the brain as objects — one singleton
+  // per generated class, bound to its canonical id, placed in the part–whole
+  // graph, joined to its instruments in both directions. It is installed LAST:
+  // a build that throws anywhere above installs nothing, so a half-built brain
+  // is never readable.
+  const graph = buildStructureGraph();
+
   cached = {
     nodes: REGION_INSTANCE_IDS,
     recordFor: (id) => recordFor(aliases[id] ?? id),
@@ -135,7 +162,15 @@ export function buildMindLink(): MindLinkAggregate {
       experiencesPending: experienceRegistry.pending.length,
     },
     experiences: experienceRegistry,
+    structures: graph.structures,
+    brain: graph.brain,
+    instruments: graph.instruments,
+    structure: graph.structure,
+    resolve: graph.resolve,
+    at: graph.at,
+    mentionsIn: graph.mentionsIn,
   };
+  installStructureGraph(graph);
   return cached;
 }
 

@@ -2,7 +2,11 @@
 //
 // DESIGN LAW (CEO rulings 2026-10-02 → 2026-10-06): every brain entity is a
 // CLASS, and there is ONE species: the part of the brain.
-//   • Single spine: BrainEntity → BrainPartClass → every concrete class.
+//   • Single spine: BrainEntity → NeuralStructure → BrainPartClass → every
+//     concrete class. NeuralStructure (2026-11-25) is the deep read surface
+//     every structure inherits — one typed object per brain thing, with its
+//     part–whole place, instruments, connections and knowledge read through
+//     the structure itself (core/NeuralStructure.ts).
 //     There are no "region classes" and "structure classes" as kinds — the
 //     120 lateralized rows and the 919 index entries are the SAME species at
 //     two resolutions (anchored rows carry side/lobe/coordinates; index
@@ -16,24 +20,20 @@
 //   • Generated code law (§11.7): the part classes are GENERATED from the
 //     data of record — never hand-edited.
 
+// BrainEntity lives in its own leaf file so that NeuralStructure can extend it
+// without a module cycle (the generated files import this file). Re-exported
+// here unchanged, so every existing import keeps working.
+import { BrainEntity } from "./entity.ts";
+import { NeuralStructure } from "./NeuralStructure.ts";
+
+export { BrainEntity };
+
 export type Side = "L" | "R" | "M";
 
 export interface Vec3 {
   readonly x: number;
   readonly y: number;
   readonly z: number;
-}
-
-/** Every object in the brain ontology descends from this class. */
-export abstract class BrainEntity {
-  abstract readonly id: string;
-  abstract readonly name: string;
-  /** Discriminant — subclasses override ("part" | "system" | "network" | "lobe"). */
-  readonly kind: string = "entity";
-
-  eq(other: BrainEntity): boolean {
-    return this.id === other.id;
-  }
 }
 
 /** Classification interfaces — the multi-enum facets, compile-time. */
@@ -60,8 +60,11 @@ export interface LobeRef {
 /** THE base class of every part of the brain — the 919 index entries and the
     120 anchored (lateralized-row) parts alike. Anchored fields (side, lobe,
     coordinates) exist only on anchored parts; `anchored()` narrows at runtime,
-    `axes()` returns undefined when the part carries no coordinates. */
-export abstract class BrainPartClass extends BrainEntity {
+    `axes()` returns undefined when the part carries no coordinates.
+ *
+ * It extends NeuralStructure, so every one of the 1,029 generated classes —
+ * and every registry structure — reads deep once buildMindLink() has run. */
+export abstract class BrainPartClass extends NeuralStructure {
   override readonly kind: string = "part";
   abstract readonly abbr: string;
   abstract readonly category: string;
