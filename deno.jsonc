@@ -44,7 +44,9 @@
     // fetches the author-pasted image; parseImportUrl refuses local/LAN hosts.
     "studio": "deno run --allow-net --allow-read=.,.. --allow-write=aside --allow-run=git scripts/studio-server.ts",
     "studio-local": "deno run --allow-net=127.0.0.1:8774 --allow-read=. --allow-write=.studio-local scripts/studio-server.ts 8774 .studio-local",
-    "test-layout": "deno test --allow-read=.,.. scripts/webnetes-layout.test.ts",
+    // The layout battery plus the corpus replay: the byte law against every
+    // composed page tracked under aside/ (fixed point + every marker preserved).
+    "test-layout": "deno test --allow-read=.,.. scripts/webnetes-layout.test.ts scripts/webnetes-corpus.test.ts",
     "test-catalog": "deno test --allow-read=.,.. scripts/webnetes-catalog.test.ts",
     "test-laws": "deno test --allow-read=.,.. scripts/webnetes-laws.test.ts",
     "test-aside-catalog": "deno test --allow-read=.,.. --allow-write=aside scripts/aside-catalog.test.ts",
