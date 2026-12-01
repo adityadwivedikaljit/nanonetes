@@ -15,18 +15,25 @@
 //
 // Autoplay-with-sound is browser-blocked (Chrome 61+, Firefox 66+, Safari 11+),
 // so an autoplaying video renders `muted` — the only autoplay a browser will
-// honour. No file-size/format/duration limits are stated by Wix; the source is
-// site-relative by the offline law (upload it through the Kiln).
+// honour. No file-size/format/duration limits are stated by Wix; a file source
+// is site-relative by the offline law (upload it through the Kiln).
+//
+// The element has TWO sources, exactly as the manual states: "Upload your own
+// video or embed one from a social network." The social-network door is the
+// "What's the video's web address?" field (YouTube, Vimeo, Facebook, etc.),
+// read by the shared parser in ../../video-embed.ts. A web address wins when
+// both are present; the file renders when the address is empty.
 import { esc, spine, foot } from "../spine.ts";
 import { WebnetesError } from "../../errors.ts";
 import type { PropSpec, CitizenDef } from "../types.ts";
+import { parseVideoAddress, videoEmbedUrl } from "../../video-embed.ts";
 import { color, encodeSettings, int, onOff, oneOf, readSettings, str } from "./settings.ts";
 
 const VARIANTS = ["single", "videobox", "transparent"] as const;
 type Variant = (typeof VARIANTS)[number];
 
 const SINGLE = new Set([
-  "src", "title", "poster", "autoplay", "loop", "showTitle", "playButtonSize",
+  "src", "url", "title", "poster", "autoplay", "loop", "showTitle", "playButtonSize",
   "controlsShow", "fillColor", "fillOpacity", "borderWidth", "shadow", "textColor",
 ]);
 const VIDEOBOX = new Set([
@@ -39,7 +46,8 @@ const TRANSPARENT = new Set([
 ]);
 
 const videoSpecs: PropSpec[] = [
-  { name: "src", tier: "recommended", type: "media", label: "Change video", accept: ["video/*"], description: "The video file — a site path (assets/studio/...) or a data URL; the offline law keeps the page alive on a plane." },
+  { name: "src", tier: "recommended", type: "media", label: "Change video", accept: ["video/*"], description: "The video file — upload it through the Kiln (a site path) or let it embed as a data URL; the offline law keeps the page alive on a plane." },
+  { name: "url", tier: "recommended", type: "text", label: "What's the video's web address?", whenVariant: "single", description: "Paste a YouTube, Vimeo, Facebook or Dailymotion address to embed the player — Wix's other door beside Change Video. An address takes precedence over an uploaded file." },
   { name: "title", tier: "recommended", type: "text", label: "Video title", description: "The title the player can show above the frame; leave it empty for a silent player." },
   { name: "poster", tier: "advanced", type: "media", label: "Cover image", accept: ["image/*"], description: "The still shown before playback starts — the VideoBox cover image; a site path or data URL." },
   { name: "autoplay", tier: "recommended", type: "enum", label: "Autoplay", options: ["off", "on"], whenVariant: "single", description: "Single player only — starts with the page. Browsers block autoplay with sound, so the player starts muted." },
@@ -63,6 +71,7 @@ const videoSpecs: PropSpec[] = [
 
 interface VideoSettings {
   src: string;
+  url: string;
   title: string;
   poster: string;
   autoplay: "on" | "off";
@@ -86,6 +95,7 @@ interface VideoSettings {
 
 const read = (p: Record<string, unknown>): VideoSettings => ({
   src: str(p["src"]),
+  url: str(p["url"]),
   title: str(p["title"], "Untitled video"),
   poster: str(p["poster"]),
   autoplay: onOff(p["autoplay"]),
@@ -126,6 +136,7 @@ export const video: CitizenDef = {
   propSpecs: videoSpecs,
   defaults: () => ({
     src: "",
+    url: "",
     title: "A film from the house",
     poster: "",
     autoplay: "off",
@@ -163,6 +174,19 @@ export const video: CitizenDef = {
     const src = s.src ?? "";
     const title = s.title ?? "";
     const autoplayOn = !isBox && s.autoplay === "on";
+    // the manual's second door: "Upload your own video or embed one from a
+    // social network." Only the Single player documents the web-address field,
+    // so the other variants never read it (dormancy, same as their siblings).
+    const webAddress = variant === "single" ? (s.url ?? "").trim() : "";
+    const ref = webAddress ? parseVideoAddress(webAddress) : null;
+    const embed = ref
+      ? videoEmbedUrl(ref, {
+        autoplay: autoplayOn,
+        muted: autoplayOn,
+        loop: s.loop === "on",
+        controls: s.controlsShow !== "never",
+      })
+      : "";
     const loopAttr = !isBox && s.loop === "on" ? " loop" : isBox && s.loopBehavior === "loop" ? " loop" : "";
     const autoAttr = autoplayOn || (isBox && s.start === "automatic") ? " autoplay muted" : "";
     const poster = s.poster ? ` poster="${esc(s.poster)}"` : "";
@@ -172,10 +196,12 @@ export const video: CitizenDef = {
     const maskClass = isBox && s.mask !== "none" ? ` vd-masked vd-mask-${s.mask}` : "";
     const pattern = isBox && s.patternOverlay === "on" ? `\n    <span class="vd-pattern" aria-hidden="true"></span>` : "";
     const controls = !isBox && s.controlsShow === "hover";
-    const playBtn = (controls || (isBox && s.start !== "automatic")) && src
+    const playBtn = !embed && (controls || (isBox && s.start !== "automatic")) && src
       ? `\n    <button class="vd-play" type="button" aria-label="Play video">Play</button>`
       : "";
-    const media = src
+    const media = embed
+      ? `<iframe class="vd-el vd-embed" src="${esc(embed)}" title="${esc(title || "Video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+      : src
       ? `<video class="vd-el"${poster}${autoAttr}${loopAttr} playsinline preload="metadata" style="width:100%;display:block;${isBox && s.poster ? "object-fit:cover;" : ""}${focal}">\n      <source src="${esc(src)}" type="${typeOf(src)}">\n    </video>`
       : `<div class="vd-empty" role="img" aria-label="${esc(title || "A video, not yet added")}"><span class="vd-empty-mark" aria-hidden="true">&#9654;</span></div>`;
     const frameClass = `vd-frame vd-frame-${variant}${maskClass}${s.contour === "on" && !masked ? " vd-contour" : ""}${s.shadow === "on" ? " vd-shadow" : ""}`;
@@ -192,7 +218,7 @@ export const video: CitizenDef = {
     // the enhancement: controls + VideoBox behaviours. Static markup keeps the
     // player, poster and title; the script only adds the interaction Wix names.
     let script = "";
-    if (src) {
+    if (src && !embed) {
       const parts: string[] = [];
       if (controls || (isBox && s.start !== "automatic")) {
         parts.push(`if(b)b.addEventListener("click",function(){if(v.paused){v.play().catch(function(){})}else{v.pause()}});function set(){if(b)b.textContent=v.paused?"Play":"Pause"}v.addEventListener("play",set);v.addEventListener("pause",set);`);
@@ -214,6 +240,7 @@ export const video: CitizenDef = {
   & .vd-frame { position: relative; border-style: solid; border-color: var(--line, rgba(0,0,0,.14)); border-radius: 6px; overflow: hidden; }
   & .vd-frame-transparent { background: transparent; border: 0; }
   & .vd-el { aspect-ratio: 16 / 9; background: transparent; }
+  & .vd-embed { display: block; width: 100%; border: 0; }
   & .vd-empty { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, transparent 0 10px, var(--accent-soft, rgba(0,0,0,.05)) 10px 20px); }
   & .vd-empty-mark { font-size: 1.4rem; opacity: .55; }
   & .vd-shadow { box-shadow: 0 14px 34px -18px rgba(0,0,0,.5); }

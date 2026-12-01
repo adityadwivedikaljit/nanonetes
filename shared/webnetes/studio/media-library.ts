@@ -49,6 +49,11 @@ export interface MediaView extends MediaRecord {
 export const MEDIA_LIBRARY = "Media";
 /** The ceiling the edge route's 512 KB value budget can actually carry. */
 export const MAX_MEDIA_RECORDS = 200;
+/**
+ * The upload transport ceiling, re-exported for the browser panel: the panel
+ * and the server read ONE number (defined beside the image gate in media.ts).
+ */
+export { MAX_UPLOAD_BYTES } from "./media.ts";
 const MAX_NAME = 120;
 const MAX_TITLE = 120;
 const MAX_ALT = 500;

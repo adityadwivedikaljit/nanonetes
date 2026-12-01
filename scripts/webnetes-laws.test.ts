@@ -197,6 +197,27 @@ Deno.test("runAllLaws is registry-driven: checks accumulate from the dispatch ta
   assertEquals(r.checks, declared, "runAllLaws check count diverged from the table's declarations");
 });
 
+Deno.test("offline law: the Video element's documented social-network embed is allowed", () => {
+  // Wix: "Upload your own video or embed one from a social network" via
+  // "What's the video's web address?" (YouTube, Vimeo, Facebook, etc.).
+  for (const src of [
+    "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "https://player.vimeo.com/video/76979871",
+    "https://www.facebook.com/plugins/video.php?href=x",
+    "https://www.dailymotion.com/embed/video/x8abcde",
+  ]) {
+    assertEquals(
+      validateOffline(`<section data-component="video"><iframe src="${src}"></iframe></section>`),
+      [],
+      `the documented embed ${src} is the one external subresource the author asked for`,
+    );
+  }
+  // every other iframe host remains a violation
+  assert(validateOffline('<iframe src="https://evil.example/x"></iframe>').length > 0);
+  // and a non-iframe subresource to the same host is still external
+  assert(validateOffline('<script src="https://www.youtube.com/x.js"></script>').length > 0);
+});
+
 Deno.test("offline law: the Map element's author-pasted Google Maps embed is allowed", () => {
   // Wix's map is Google Maps; this platform holds no Wix key, so the live map
   // is the author's explicit ask: the embed address Google Maps prints on
