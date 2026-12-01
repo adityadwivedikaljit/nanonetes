@@ -16,6 +16,7 @@
  */
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { clientProjectRoutes } from './studio-client-projects.ts';
 import {
   addSitePage,
   citizenManifest,
@@ -45,10 +46,14 @@ import {
   writeMedia,
 } from "../shared/webnetes/studio/media.ts";
 import { parseMediaRecords } from "../shared/webnetes/studio/media-library.ts";
+import { canonAssets, checkStudioStorage, StudioSizeError } from "../shared/webnetes/canon-instance.ts";
 import { SLUG_RE, siteOf } from "../shared/webnetes/studio/slug.ts";
 import { addRedirect, parseRedirects } from "../shared/webnetes/pages.ts";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
+// A dedicated local store keeps authoring sessions out of the production aside tree.
+if (Deno.args[1]) Deno.mkdirSync(Deno.args[1], { recursive: true, mode: 0o700 });
+const ROOT = Deno.args[1] ? Deno.realPathSync(Deno.args[1]) : REPO;
 /** the real hands: write into the aside tree (text or bytes), commit through git */
 const realDeps = {
   write: (path: string, data: string | Uint8Array) => {
@@ -58,6 +63,7 @@ const realDeps = {
     else Deno.writeFileSync(file, data);
   },
   commit: (msg: string) => {
+    if (ROOT !== REPO) return;
     new Deno.Command("git", { cwd: ROOT, args: ["add", "-A", "aside/"] }).outputSync();
     new Deno.Command("git", { cwd: ROOT, args: ["commit", "-m", msg] }).outputSync();
   },
@@ -91,7 +97,7 @@ const realListHandles = (slug: string): string[] => {
 /** the real IG hands: the cross-fleet index, and one site's on-disk handles */
 const realIgDeps = {
   readIgIndex: (): unknown =>
-    JSON.parse(Deno.readTextFileSync(join(ROOT, "workers/api/src/data/ig-index.json"))),
+    JSON.parse(Deno.readTextFileSync(join(REPO, "workers/api/src/data/ig-index.json"))),
   listHandles: realListHandles,
 };
 
@@ -138,6 +144,11 @@ const MIME: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".html": "text/html; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+  ".gif": "image/gif", ".svg": "image/svg+xml", ".avif": "image/avif", ".ico": "image/x-icon",
+  ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf",
+  ".mp4": "video/mp4", ".webm": "video/webm", ".mp3": "audio/mpeg", ".wav": "audio/wav",
 };
 
 const json = (body: unknown, status = 200): Response =>
@@ -260,21 +271,53 @@ async function fetchImportImage(start: URL): Promise<{ bytes: Uint8Array; type: 
 // `deno run ... scripts/studio-server.ts 8773` lets a second instance run
 // beside an already-listening one (no new permission needed — argv is free)
 const STUDIO_PORT = Number(Deno.args[0] ?? "") || 8772;
+const clientProjects = clientProjectRoutes(ROOT);
 Deno.serve({ port: STUDIO_PORT, hostname: "127.0.0.1" }, async (req) => {
   const url = new URL(req.url);
-  if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
-    return new Response(Deno.readTextFileSync(STUDIO_HTML), { headers: { "content-type": "text/html; charset=utf-8" } });
+  const isolated = ROOT !== REPO;
+  if (isolated && (!['127.0.0.1', 'localhost'].includes(url.hostname) ||
+    (!['GET', 'HEAD'].includes(req.method) && ((req.headers.has('origin') && req.headers.get('origin') !== url.origin) || req.headers.get('sec-fetch-site') === 'cross-site')))) {
+    return json({ error: 'the local project store accepts same-origin requests only' }, 403);
+  }
+  if (isolated) {
+    const projectResponse = await clientProjects(req);
+    if (projectResponse) return projectResponse;
+    const home = ['/', '/index.html', '/studio', '/studio/'].includes(url.pathname) && !['slug','demo','wizard','preview'].some(k=>url.searchParams.has(k));
+    if (req.method === 'GET' && (home || url.pathname === '/studio/client-edit')) {
+      const file = STUDIO_DIR + (home ? 'projects.html' : 'client-edit.html');
+      try { return new Response(await Deno.readFile(file), {headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'}}); }
+      catch (e) { if (!(e instanceof Deno.errors.NotFound)) throw e; return json({error:'Studio view not installed'},503); }
+    }
+  }
+  if (req.method === "GET" && ["/", "/index.html", "/studio", "/studio/", "/studio/editor"].includes(url.pathname)) {
+    const index = Deno.readTextFileSync(STUDIO_HTML);
+    const html = isolated ? index.replace('</head>', '<meta name="studio-mode" content="local"></head>') : index;
+    return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
+  }
+  if (isolated && req.method === 'GET' && url.pathname.startsWith('/site/')) {
+    const slug = url.pathname.slice(6).replace(/\/$/, '').replace('/', '~');
+    const page = SLUG_RE.test(slug) && !slug.startsWith('draft-') ? realRead(slug) : '';
+    return page ? new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': 'sandbox allow-scripts' } }) : json({ error: 'page not locally published' }, 404);
   }
   // the studio's own static assets (S round 2: the app is split by responsibility)
   if (req.method === "GET" && url.pathname.startsWith("/studio/")) {
     const rel = url.pathname.slice("/studio/".length);
     const file = STUDIO_DIR + rel;
-    if (!file.startsWith(STUDIO_DIR) || !rel.match(/^([\w.-]+\/)?[\w.-]+\.[a-z]+$/)) {
+    const ext = rel.slice(rel.lastIndexOf(".")).toLowerCase();
+    const studioFile = /^([\w-]+\/)?[\w-]+\.[a-z0-9]+$/.test(rel);
+    const canonFile = /^canon-data\/(?:[\w-]+\/)*[\w.-]+\.[a-z0-9]+$/.test(rel);
+    if ((!studioFile && !canonFile) || !Object.hasOwn(MIME, ext)) {
       return json({ error: "not found" }, 404);
     }
     try {
-      return new Response(Deno.readTextFileSync(file), {
-        headers: { "content-type": MIME[file.slice(file.lastIndexOf("."))] ?? "text/plain" },
+      return new Response((await Deno.open(file)).readable, {
+        headers: {
+          "content-type": MIME[ext]!, "x-content-type-options": "nosniff",
+          ...(rel.startsWith("canon-data/assets/") ? {
+            "access-control-allow-origin": "*",
+            "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline'",
+          } : {}),
+        },
       });
     } catch {
       return json({ error: "not found" }, 404);
@@ -342,11 +385,12 @@ Deno.serve({ port: STUDIO_PORT, hostname: "127.0.0.1" }, async (req) => {
         }
       }
     }
-    const bytes = JSON.stringify(libs);
-    if (bytes.length > 512_000) return json({ ok: false, error: "the asset library is over 512 KB" }, 413);
+    const stored = { slug, libraries: libs, savedAt: Date.now() };
+    try { checkStudioStorage(libs, stored, canonAssets(libs), 512_000, "asset library"); }
+    catch (e) { if (e instanceof TypeError) return json({ ok: false, error: e.message }, e instanceof StudioSizeError ? 413 : 400); throw e; }
     try {
       Deno.mkdirSync(join(ROOT, "aside", slug), { recursive: true });
-      Deno.writeTextFileSync(join(ROOT, "aside", slug, "assets.json"), JSON.stringify({ slug, libraries: libs, savedAt: Date.now() }));
+      Deno.writeTextFileSync(join(ROOT, "aside", slug, "assets.json"), JSON.stringify(stored));
     } catch (e) {
       return json({ ok: false, error: String(e).slice(0, 120) }, 500);
     }

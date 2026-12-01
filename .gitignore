@@ -2,6 +2,9 @@ node_modules/
 .wrangler/
 .DS_Store
 aside-sites/
+.studio-local/
+.studio-release/
+.studio-rollout/
 .video_agent/
 public/assets/app/
 

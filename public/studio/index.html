@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-zcode-design>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +17,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23116dff'/%3E%3Cpath d='M4 11V5l4 4 4-4v6' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/studio/studio.css">
 <link rel="stylesheet" href="/studio/media.css">
+<link rel="stylesheet" href="/studio/canon-library.css">
+<link rel="stylesheet" href="/studio/canon-inspector.css">
+<link rel="stylesheet" href="/studio/page-output.css">
+<link rel="stylesheet" href="/studio/compact.css">
 </head>
 <body>
 <!-- THE CHROME LAW (CEO 2026-11-01/04): the editor chrome is Wix-true —
@@ -33,9 +37,9 @@
      #lib-search, #layers-host, #comments-host, #submissions-host, #cat-tabs, #dirty-state, #saved-state. -->
 <header class="top">
   <div class="top-left">
-    <span class="logo" aria-hidden="true">
+    <a class="logo" id="studio-home" href="/studio/" title="Studio home" aria-label="Studio home">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V5l4 4 4-4v6"/></svg>
-    </span>
+    </a>
     <div class="page-switch" id="page-switch">
       <button id="page-switch-btn" aria-haspopup="listbox" title="Switch page">
         <span id="page-switch-current">Home</span>
@@ -107,6 +111,7 @@
         <button class="tm-item" id="tm-history" type="button">History</button>
         <button class="tm-item" id="tm-shortcuts" type="button">Keyboard shortcuts</button>
         <button class="tm-item" id="tm-copy" type="button">Copy site link</button>
+        <button class="tm-item" id="tm-export" type="button">Download page HTML</button>
         <a class="tm-item view-live hidden" id="view-live" title="The published site — live at its own URL" target="_blank">View live ↗</a>
         <div class="tm-sep"></div>
         <div class="tm-row">
@@ -122,7 +127,12 @@
     <button class="primary" id="btn-save" title="Publish — writes the site to its live URL">Publish</button>
   </div>
 </header>
-<main class="studio">
+<nav id="workspace-views" aria-label="Workspace view">
+  <button type="button" data-pane="shelf" aria-pressed="true" aria-controls="left">Shelf</button>
+  <button type="button" data-pane="canvas" aria-pressed="false" aria-controls="canvas-workspace">Canvas</button>
+  <button type="button" data-pane="inspector" aria-pressed="false" aria-controls="right">Inspector</button>
+</nav>
+<main class="studio" id="workbench" data-pane="shelf">
   <nav class="rail" aria-label="studio panels">
     <button id="tab-add-btn" aria-pressed="true" title="Add elements">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
@@ -178,7 +188,7 @@
       <div id="submissions-host"></div>
     </div>
   </section>
-  <section class="center">
+  <section class="center" id="canvas-workspace">
     <div class="domain-strip hidden" id="domain-strip">
       <span class="ds-hint">live at</span>
       <a class="ds-url" id="ds-url" target="_blank" rel="noopener"></a>
@@ -201,12 +211,18 @@
   </section>
 </main>
 <div id="wizard-overlay" class="hidden"></div>
+<dialog id="draft-preview" aria-label="Visitor preview">
+  <header><strong>Visitor preview</strong><button class="ghost" type="button" autofocus>Close preview</button></header>
+  <iframe title="Current page as a visitor" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+</dialog>
 
 <script src="/studio/js/engine.js"></script>
 <script src="/studio/js/state.js"></script>
 <script src="/studio/js/wizard.js"></script>
+<script src="/studio/js/canon-library.js"></script>
 <script src="/studio/js/library.js"></script>
 <script src="/studio/js/palette.js"></script>
+<script src="/studio/js/canon-inspector.js"></script>
 <script src="/studio/js/inspector.js"></script>
 <script src="/studio/js/layers.js"></script>
 <script src="/studio/js/compose.js"></script>
@@ -217,5 +233,7 @@
 <script src="/studio/js/presence.js"></script>
 <script src="/studio/js/assets.js"></script>
 <script src="/studio/js/canvas-chrome.js"></script>
+<script src="/studio/js/page-output.js"></script>
+<script src="/studio/js/compact.js"></script>
 </body>
 </html>

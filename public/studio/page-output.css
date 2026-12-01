@@ -1,0 +1,19 @@
+#draft-preview {
+  padding: 0;
+  border: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  background: Canvas;
+  color: CanvasText;
+}
+#draft-preview[open] { display: grid; grid-template-rows: auto 1fr; }
+#draft-preview > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem 1rem;
+  border-block-end: 1px solid var(--line, #ddd);
+}
+#draft-preview > iframe { inline-size: 100%; block-size: 100%; border: 0; min-block-size: 0; }

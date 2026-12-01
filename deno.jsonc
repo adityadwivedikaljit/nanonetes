@@ -40,7 +40,10 @@
     // round-trip on every family aside, rotation moves only the header, no-op
     // writes zero bytes, loud catalog) — reads the real aside fleet.
     "test-studio": "deno test --allow-read=.,.. scripts/webnetes-studio.test.ts",
-    "studio": "deno run --allow-net=127.0.0.1:8772 --allow-read=.,.. --allow-write=aside --allow-run=git scripts/studio-server.ts",
+    // --allow-net (not a bind-only grant) is the Import source: the server
+    // fetches the author-pasted image; parseImportUrl refuses local/LAN hosts.
+    "studio": "deno run --allow-net --allow-read=.,.. --allow-write=aside --allow-run=git scripts/studio-server.ts",
+    "studio-local": "deno run --allow-net=127.0.0.1:8774 --allow-read=. --allow-write=.studio-local scripts/studio-server.ts 8774 .studio-local",
     "test-layout": "deno test --allow-read=.,.. scripts/webnetes-layout.test.ts",
     "test-catalog": "deno test --allow-read=.,.. scripts/webnetes-catalog.test.ts",
     "test-laws": "deno test --allow-read=.,.. scripts/webnetes-laws.test.ts",
