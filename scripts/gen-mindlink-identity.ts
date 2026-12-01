@@ -47,8 +47,12 @@ import {
 } from "../packages/mindlink/core/registry.ts";
 
 const DB_PATH = Deno.args[0] ?? "/home/kaljit/dev/workspace/resources/rag/brain_facts.db";
-const REGISTRY_OUT = "packages/mindlink/core/registry.generated.ts";
-const REGISTERED_OUT = "packages/mindlink/structures.registered.generated.ts";
+// An optional second argument redirects both outputs — the artifact check
+// (scripts/artifacts.ts) rebuilds into a scratch directory and compares. Without
+// it they land where they always did.
+const OUT_DIR = Deno.args[1] ?? "packages/mindlink";
+const REGISTRY_OUT = `${OUT_DIR}/core/registry.generated.ts`;
+const REGISTERED_OUT = `${OUT_DIR}/structures.registered.generated.ts`;
 
 const db = new DatabaseSync(DB_PATH, { readOnly: true });
 
