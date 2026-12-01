@@ -50,8 +50,10 @@ fi
 STAMP=$(git rev-parse --short HEAD 2>/dev/null || date +%Y%m%d%H%M%S)
 STAGE=/tmp/nanonetes-stage
 rm -rf "$STAGE"
-mkdir -p "$STAGE"
-cp -r public "$STAGE/public"
+mkdir -p "$STAGE/public"
+# Studio is a separate worker-first deployment. Do not put its catalogue, source
+# editor, or project files in a Pages asset bundle (including preview aliases).
+tar -C public --exclude='./studio' --exclude='./__studio-private' -cf - . | tar -C "$STAGE/public" -xf -
 # Lead-intel dirs (instagram/) are internal — stripped from staging, never deployed.
 find "$STAGE/public" -depth -type d -name instagram -exec rm -rf {} +
 # Cloudflare Pages refuses any file over 25 MiB. Oversized solids are stripped
@@ -68,11 +70,10 @@ cp -r roster "$STAGE/roster"
 # The studio's boot APIs as deploy-time JSON (the live studio boots from these
 # — /api/citizens, /api/templates answered by the edge router from CDN files).
 deno run --allow-read=. --allow-write="$STAGE/public/assets/studio" scripts/studio-boot-api.ts "$STAGE/public/assets/studio"
-# The Instagram picker's profiles (the harvest baked — same artifact law).
-# The bake writes $STAGE/public/studio (its argv); if it fails the wholesale
-# copy still ships the committed artifact — but it must be seen, not swallowed.
-if ! deno run --allow-read=. --allow-write="$STAGE/public/studio" scripts/studio-ig-manifest.ts "$STAGE/public/studio"; then
-  echo "⚠ ig-manifest bake failed — staging ships the committed public/studio/ig-profiles.json copy"
+# Guard the separation even if a later generator starts emitting Studio files.
+if [ -e "$STAGE/public/studio" ] || [ -e "$STAGE/public/__studio-private" ]; then
+  echo "Refusing to deploy private Studio files through Pages." >&2
+  exit 1
 fi
 grep -rl "@@V@@" "$STAGE/public" | xargs sed -i "s/@@V@@/$STAMP/g"
 

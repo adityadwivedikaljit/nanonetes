@@ -1,0 +1,31 @@
+@layer base, layout, controls;
+@layer base {
+  :root { --c-paper: #111210; --c-type: #f3f2ed; --c-muted: #b2b2a9; --c-line: #464740; --c-focus: #b0cef6; color-scheme: dark; font: 100%/1.5 system-ui, sans-serif; color: var(--c-type); background: var(--c-paper); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  :where(input,button):focus-visible { outline: 2px solid var(--c-focus); outline-offset: 4px; }
+  p { margin: 0; overflow-wrap: anywhere; }
+  button, input { font: inherit; min-inline-size: 0; }
+}
+@layer layout {
+  .masthead { padding: 1rem clamp(1rem, 4vw, 4rem); border-block-end: 1px solid var(--c-line); font-size: 1rem; }
+  main { width: min(100%, 72rem); margin-inline: auto; padding: clamp(2.4rem, 10vh, 8rem) clamp(1rem, 5vw, 4rem); }
+  #sign-in { width: min(100%, 30rem); margin-inline: auto; container-type: inline-size; }
+  h1 { font-size: clamp(2rem, 4.8vw, 3.5rem); line-height: 1.05; letter-spacing: -.055em; font-weight: 550; margin: 0; }
+  .intro { margin-block: .85rem 2rem; max-width: 36ch; }
+  :where(.intro,#status,#google-status) { color: var(--c-muted); }
+}
+@layer controls {
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; display: grid; grid-template-columns: minmax(0,1fr); }
+  legend { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+  label { font-size: .88rem; }
+  input { width: 100%; padding: .45rem .15rem; margin-block: .15rem 1.3rem; background: var(--c-paper); color: var(--c-type); border: 0; border-block-end: 1px solid var(--c-muted); border-radius: 0; }
+  button { justify-self: start; cursor: pointer; border: none; border-radius: 0; padding: .5rem .15rem; background: none; color: var(--c-type); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  fieldset:disabled button, button:disabled { color: var(--c-muted); cursor: wait; }
+  #status:not(:empty) { margin-block-start: .75rem; }
+  #google-sign-in { border-block-start: 1px solid var(--c-line); margin-block-start: 1.5rem; padding-block-start: 1.5rem; }
+  #google-status { font-size: .88rem; }
+  #google-button:not(:empty) + button + #google-status:empty { display: none; }
+  @container (max-width: 16rem) { h1 { font-size: 2rem; } .intro { margin-block-end: 1.4rem; } }
+}

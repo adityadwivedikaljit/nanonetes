@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin">
+  <title>Sign in · Webnetes Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio/login.css">
+  <script src="/assets/brand/firebase-config.js" defer></script>
+  <script src="/studio/js/login.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><strong>Webnetes</strong> Studio</header>
+  <main>
+    <section id="sign-in" aria-labelledby="title">
+      <h1 id="title">Sign in to Studio</h1>
+      <p class="intro">Use the Nanonetes account that has Studio admin access.</p>
+      <!-- Disabled until a handler is ready. No named fields: native form submission must never transmit credentials. -->
+      <form id="password-form" method="post" action="/studio/login.html">
+        <fieldset disabled>
+          <legend>Email sign-in</legend>
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button type="submit">Sign in</button>
+        </fieldset>
+      </form>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <section id="google-sign-in" aria-label="Google sign-in">
+        <div id="google-button"></div>
+        <button id="google-retry" type="button" hidden>Retry Google sign-in</button>
+        <p id="google-status" role="status" aria-live="polite">Preparing Google sign-in…</p>
+      </section>
+      <noscript><p>Enable JavaScript to sign in. Studio does not accept your password without a secure sign-in connection.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

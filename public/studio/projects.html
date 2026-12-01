@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-zcode-design>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Client directory · Webnetes Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio/projects.css">
+  <script defer src="/studio/js/client-api.js"></script>
+  <script defer src="/studio/js/projects.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#directory">Skip to client directory</a>
+  <header class="masthead">
+    <p class="wordmark"><strong>Webnetes</strong> Studio</p>
+    <a id="blank-site" class="new-site" href="/studio/editor" hidden>New blank site</a>
+    <nav id="directory-actions" aria-label="Studio actions" hidden><button id="new-site" class="new-site" type="button" hidden disabled>Create site</button><button class="new-site" data-studio-signout type="button">Sign out</button></nav>
+  </header>
+  <main id="directory" tabindex="-1">
+    <header class="directory-heading">
+      <h1>Client directory</h1>
+      <p id="totals" class="totals" aria-label="Directory totals" hidden></p>
+    </header>
+    <section id="clients" aria-label="Client sites">
+      <div class="controls" id="controls" hidden>
+        <search>
+          <label for="search">Search clients</label>
+          <input type="search" id="search" placeholder="Name, site title or ID" autocomplete="off" spellcheck="false" aria-controls="client-list">
+        </search>
+        <div class="sort-control">
+          <label for="sort">Sort by</label>
+          <select id="sort" aria-controls="client-list">
+            <option value="name">Name, A–Z</option>
+            <option value="reverse">Name, Z–A</option>
+            <option value="pages">Most pages</option>
+          </select>
+        </div>
+      </div>
+      <p id="results" role="status" aria-atomic="true" class="results"></p>
+      <div id="state" class="directory-state">
+        <h2 id="state-title">Loading client directory…</h2>
+        <p id="state-hint"></p>
+        <button type="button" id="state-action" hidden></button>
+        <a id="directory-signin" href="/studio/login.html" target="_blank" rel="noopener noreferrer" hidden>Sign in in a new tab</a>
+        <noscript><p>Enable JavaScript to load the directory.</p></noscript>
+      </div>
+      <div id="column-labels" class="column-labels" aria-hidden="true" hidden>
+        <span>Client / site title</span><span>Pages</span><span>Site actions</span>
+      </div>
+      <ul id="client-list" aria-label="Client projects" role="list"></ul>
+    </section>
+  </main>
+  <dialog id="create-dialog" aria-labelledby="create-heading" aria-describedby="create-note">
+    <form id="create-form" novalidate>
+      <h2 id="create-heading">Create a site</h2>
+      <p id="create-note">Start a draft in the client directory. Creating a site does not publish it.</p>
+      <label for="site-name">Site name</label><input id="site-name" name="name" required maxlength="120" autocomplete="off" autofocus>
+      <label for="site-slug">Site slug</label><input id="site-slug" name="slug" required maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="slug-note">
+      <small id="slug-note">Use lowercase letters, numbers and single hyphens. This is the directory ID, not a live address.</small>
+      <p id="create-error" role="status" aria-atomic="true"></p>
+      <a id="create-signin" href="/studio/login.html" target="_blank" rel="noopener noreferrer" hidden>Sign in in a new tab</a>
+      <div class="form-actions"><button id="create-cancel" type="button">Cancel</button><button id="create-submit" type="submit">Create draft site</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

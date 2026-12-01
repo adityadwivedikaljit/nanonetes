@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="studio-mode" content="production">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; media-src data:; font-src data:; frame-src about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Private site preview · Studio</title>
+  <style>html,body{margin:0;height:100%;background:#181818;color:#f7f7f7;font:14px/1.4 system-ui}main{height:100%;display:flex;flex-direction:column}iframe{border:0;width:100%;flex:1;min-height:0;background:white}header{padding:6px 12px}header[hidden],a[hidden]{display:none}a{color:inherit}a:focus-visible{outline:2px solid currentColor}</style>
+  <script defer src="/studio/js/client-edit-runtime.js"></script><script defer src="/studio/js/client-edit-source.js"></script>
+  <script defer src="/studio/js/client-edit-preview.js"></script><script defer src="/studio/js/client-api.js"></script>
+  <script defer src="/studio/js/private-preview.js"></script><script defer src="/studio/js/private-visitor.js"></script>
+</head><body><main>
+  <header><span id="notice" role="status" aria-live="polite">Loading private preview…</span> <a id="follow" hidden></a></header>
+  <iframe id="visitor" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Private site preview"></iframe>
+</main></body></html>

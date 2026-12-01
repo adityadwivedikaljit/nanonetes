@@ -1,0 +1,19 @@
+{
+  "name": "webnetes-studio",
+  "account_id": "87126963bd48f158786778253ca7c398",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../.studio-release/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {"bindings": [{"name":"STUDIO_STATE", "class_name":"StudioState"}]},
+  "migrations": [{"tag":"v1-studio-state", "new_sqlite_classes":["StudioState"]}],
+  "observability": {"enabled":true,"logs":{"enabled":true,"invocation_logs":false},"traces":{"enabled":false}},
+  "routes": []
+}

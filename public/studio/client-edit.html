@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-zcode-design>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' about:; object-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Client editor · Webnetes Studio</title>
+  <link rel="stylesheet" href="/studio/client-edit.css">
+  <link rel="stylesheet" href="/studio/canon-library.css">
+  <link rel="stylesheet" href="/studio/canon-inspector.css">
+  <script defer src="/studio/js/engine.js"></script>
+  <script defer src="/studio/js/state.js"></script>
+  <script defer src="/studio/js/canon-library.js"></script>
+  <script defer src="/studio/js/canon-inspector.js"></script>
+  <script defer src="/studio/js/client-edit-runtime.js"></script>
+  <script defer src="/studio/js/client-edit-source.js"></script>
+  <script defer src="/studio/js/client-edit-preview.js"></script>
+  <script defer src="/studio/js/client-api.js"></script>
+  <script defer src="/studio/js/client-release.js"></script>
+  <script defer src="/studio/js/private-preview.js"></script>
+  <script defer src="/studio/js/client-edit.js"></script>
+</head>
+<body>
+  <header class="topline">
+    <a href="/studio/" id="home" aria-label="Studio Home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15V5l7 7 7-7v10"/></svg> Studio Home</a>
+    <div class="switches"><label>Client <select id="client" disabled></select></label><label>Page <select id="page" disabled></select></label></div>
+    <div class="actions"><strong id="draft-state" role="status" hidden></strong><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="save" class="primary" disabled>Save draft</button><button id="release-open" hidden disabled>Site release…</button><button data-studio-signout hidden>Sign out</button></div>
+  </header>
+  <main>
+    <section class="canvas" aria-label="Page canvas">
+      <div class="canvas-tools"><div class="modes" role="group" aria-label="Canvas mode"><button data-mode="inspect" aria-pressed="true">Inspect</button><button data-mode="interact" aria-pressed="false">Interact</button><button data-mode="saved" aria-pressed="false" title="Compare the saved working copy at the same width">Saved copy</button></div><label class="device">Width <select id="width"><option value="100%">Fit</option><option value="768px">Tablet · 768</option><option value="390px">Phone · 390</option></select></label></div>
+      <div class="stage"><iframe id="preview" title="Client page preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+      <div class="caption"><span id="canvas-note">Select an element on the page to edit its source.</span><button id="linked-page" hidden>Open page in editor</button></div>
+    </section>
+    <aside class="panel" aria-label="Page inspector">
+      <div class="panel-title"><h1>Client editor</h1><button id="catalogue-open" disabled>+ Add component</button></div>
+      <nav class="tabs" aria-label="Editor panels"><button data-tab="elements" aria-pressed="true">Elements</button><button data-tab="styles" aria-pressed="false">CSS</button><button data-tab="source" aria-pressed="false">HTML</button></nav>
+      <div class="panel-scroll">
+        <section id="elements" aria-label="Elements"><label class="field">Page element<select id="element" disabled></select></label><div id="element-fields"></div><div id="component-fields"></div></section>
+        <section id="styles" aria-label="Stylesheets" hidden><label class="field">Stylesheet<select id="sheet"></select></label><p class="hint" id="sheet-note"></p><label class="field">CSS source<textarea id="css-input" class="code" rows="18" spellcheck="false"></textarea></label><button id="apply-css">Apply CSS</button></section>
+        <section id="source" aria-label="Page HTML" hidden><label class="field">Page HTML source<textarea id="html-input" class="code" rows="23" spellcheck="false"></textarea></label><button id="apply-html">Apply HTML</button></section>
+      </div>
+      <div class="save-state"><span id="status" role="status" aria-atomic="true">Loading project…</span><button id="review-conflict" hidden>Review conflict</button><button id="reload" disabled>Reload saved</button></div>
+    </aside>
+  </main>
+  <section id="session-notice" aria-label="Administrator session" hidden><strong id="session-reason"></strong> Keep this tab open. <a href="/studio/login.html" target="_blank" rel="noopener noreferrer">Sign in in a new tab</a>, then <button id="reconnect">check session</button>.</section>
+  <dialog id="conflict-dialog" class="editor-dialog" aria-labelledby="conflict-title">
+    <h2 id="conflict-title">Review the conflicting file</h2><p id="conflict-file"></p>
+    <label class="field">Latest saved source<textarea readonly class="code" id="conflict-server" rows="6"></textarea></label>
+    <label class="field">Your version · edit to merge<textarea class="code" id="conflict-mine" rows="7" spellcheck="false"></textarea></label>
+    <p id="conflict-hint">The server has not been overwritten. Keep your version or use the saved file; other files are not changed.</p>
+    <div class="dialog-actions"><button id="conflict-cancel">Cancel</button><button id="conflict-use">Use saved file</button><button class="primary" id="conflict-keep">Keep my version</button></div>
+  </dialog>
+  <dialog id="release-dialog" class="editor-dialog" aria-labelledby="release-title">
+    <h2 id="release-title">Site release</h2><p id="release-site"></p>
+    <dl id="release-details"><dt>Live destination</dt><dd id="release-target">Checking…</dd><dt>Current release</dt><dd id="release-current">—</dd><dt>Rollback destination</dt><dd id="release-previous">—</dd></dl>
+    <p id="release-note" role="status" aria-atomic="true"></p>
+    <div id="release-choice" class="dialog-actions"><button id="release-refresh">Refresh</button><button id="release-rollback" disabled>Roll back…</button><button id="release-publish" class="primary" disabled>Publish draft…</button></div>
+    <div id="release-confirmation" hidden><p id="release-question"></p><div class="dialog-actions"><button id="release-back">Go back</button><button id="release-confirm" class="primary"></button></div></div>
+    <button type="button" id="release-close" autofocus>Close</button>
+  </dialog>
+  <dialog id="picker" aria-labelledby="picker-heading"><header><h2 id="picker-heading">Add a component</h2><button id="close-picker">Close</button></header><div class="picker-inputs"><label class="field">Search catalogue<input type="search" id="lib-search" placeholder="Name, category or component ID"></label><label class="field">Insert at<select id="position"><option value="main">End of main content</option><option value="after">After selected element</option><option value="before">Before selected element</option><option value="body">End of page</option></select></label></div><div id="lib-host" class="panel"></div></dialog>
+</body>
+</html>
