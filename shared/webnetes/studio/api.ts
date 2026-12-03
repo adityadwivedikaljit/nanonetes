@@ -92,6 +92,28 @@ export interface StudioApi {
     pull(site: string): Promise<{ readonly custom: readonly unknown[] }>;
     push(site: string, custom: readonly unknown[]): Promise<{ readonly custom: readonly unknown[] }>;
   };
+  /**
+   * The media shelf. Two of these are not JSON: an upload's body is the file
+   * itself, and a copy's read is the picture's bytes.
+   */
+  readonly media: {
+    /** The site's uploaded files and folders. */
+    list(site: string, folder?: string): Promise<{ readonly files: readonly unknown[]; readonly folders: readonly string[] }>;
+    /** The account's other sites, for the "My Wix Account" picker. */
+    sites(): Promise<{ readonly sites: readonly unknown[] }>;
+    /** The site's Instagram harvest, where the deployment carries one. */
+    instagram(site: string): Promise<unknown>;
+    /** Paste an address and let the server fetch it onto the shelf. */
+    import(site: string, url: string, folder?: string): Promise<{ readonly path: string; readonly name: string; readonly size: number }>;
+    /**
+     * Put a file's own bytes on the shelf. The body is the file and the
+     * content-type is the file's - never a JSON envelope, so a 25 MB picture
+     * never has to be base64'd twice.
+     */
+    upload(site: string, filename: string, file: Blob, folder?: string): Promise<{ readonly path: string }>;
+    /** Read a picture back as bytes - a copy's source, not the API's own answer. */
+    read(url: string): Promise<Blob>;
+  };
   /** The site's page registry: which pages exist, held by the server. */
   readonly pages: {
     /** The registered page names. Public: the listing needs no token to read. */
@@ -125,6 +147,10 @@ interface Ask {
   readonly envelope?: boolean;
   /** Whether a transient failure is worth asking again. */
   readonly boot?: boolean;
+  /** A body that is the bytes themselves, sent under `type` rather than as JSON. */
+  readonly raw?: { readonly body: Blob; readonly type: string };
+  /** Ask for bytes back rather than JSON. */
+  readonly bytes?: boolean;
 }
 
 interface Answered {
@@ -148,7 +174,8 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
 
   async function answer(ask: Ask): Promise<Response> {
     const headers = new Headers();
-    if (ask.body !== undefined) headers.set("content-type", "application/json");
+    if (ask.raw) headers.set("content-type", ask.raw.type);
+    else if (ask.body !== undefined) headers.set("content-type", "application/json");
     if (ask.auth !== false) {
       const tok = await token();
       if (tok) headers.set("authorization", "Bearer " + tok);
@@ -156,7 +183,7 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
     return send(ask.path, {
       method: ask.method ?? "GET",
       headers,
-      ...(ask.body !== undefined ? { body: JSON.stringify(ask.body) } : {}),
+      ...(ask.raw ? { body: ask.raw.body } : ask.body !== undefined ? { body: JSON.stringify(ask.body) } : {}),
       ...(ask.boot ? { cache: "no-cache" } : {}),
     });
   }
@@ -168,6 +195,15 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
       response = await answer(ask);
     } catch (e) {
       throw new ApiError(ask.label, 0, "network", e instanceof Error ? e.message : String(e));
+    }
+    if (ask.bytes) {
+      // A copy's read: the server answers with the picture, not with JSON.
+      if (!response.ok) throw new ApiError(ask.label, response.status, "http", "the read was refused");
+      try {
+        return { raw: await response.blob(), status: response.status };
+      } catch (e) {
+        throw new ApiError(ask.label, response.status, "malformed", e instanceof Error ? e.message : String(e));
+      }
     }
     const text = await response.text().catch(() => "");
     if (!response.ok) {
@@ -296,6 +332,61 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
         const ask: Ask = { label: "the site custom code", path: at("/api/site-custom/", site), method: "POST", body: { custom }, envelope: true };
         const answered = await read(ask);
         return { custom: listOf(ask, answered, "custom") };
+      },
+    },
+    media: {
+      async list(site, folder) {
+        const ask: Ask = {
+          label: "the media shelf",
+          path: `/api/studio/media-list?${new URLSearchParams({ slug: site, ...(folder ? { folder } : {}) })}`,
+          envelope: true,
+        };
+        const answered = await read(ask);
+        const raw = answered.raw as Record<string, unknown>;
+        return {
+          files: Array.isArray(raw["files"]) ? raw["files"] : [],
+          folders: Array.isArray(raw["folders"]) ? raw["folders"] as readonly string[] : [],
+        };
+      },
+      async sites() {
+        const ask: Ask = { label: "the account's sites", path: "/api/studio/sites", envelope: true };
+        const answered = await read(ask);
+        const raw = answered.raw as Record<string, unknown>;
+        return { sites: Array.isArray(raw["sites"]) ? raw["sites"] : [] };
+      },
+      async instagram(site) {
+        const ask: Ask = { label: "the Instagram harvest", path: at("/api/studio/ig/", site), envelope: true };
+        return (await read(ask)).raw;
+      },
+      async import(site, url, folder) {
+        const ask: Ask = {
+          label: "the media import",
+          path: "/api/studio/media-import",
+          method: "POST",
+          body: { slug: site, url, ...(folder ? { folder } : {}) },
+          envelope: true,
+        };
+        const answered = await read(ask);
+        const raw = answered.raw as Record<string, unknown>;
+        if (typeof raw["path"] !== "string") throw new ApiError(ask.label, answered.status, "malformed", "path: expected a stored file");
+        return { path: raw["path"], name: said(raw["name"]), size: Number(raw["size"] ?? 0) };
+      },
+      async upload(site, filename, file, folder) {
+        const ask: Ask = {
+          label: "the media store",
+          path: `/api/studio/media?${new URLSearchParams({ slug: site, filename, ...(folder ? { folder } : {}) })}`,
+          method: "POST",
+          raw: { body: file, type: file.type || "application/octet-stream" },
+          envelope: true,
+        };
+        const answered = await read(ask);
+        const raw = answered.raw as Record<string, unknown>;
+        if (typeof raw["path"] !== "string") throw new ApiError(ask.label, answered.status, "malformed", "path: expected a stored file");
+        return { path: raw["path"] };
+      },
+      async read(url) {
+        const ask: Ask = { label: "the picture", path: url, auth: false, bytes: true };
+        return (await read(ask)).raw as Blob;
       },
     },
     pages: {

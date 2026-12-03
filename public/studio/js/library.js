@@ -785,10 +785,9 @@
     let files = [], folders = [];
     if (site) {
       try {
-        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(site), {
-          headers: await mediaAuth(),
-        }).then((x) => x.json());
-        if (r.ok) { files = r.files ?? []; folders = r.folders ?? []; }
+        const listed = await window.StudioEngine.api.media.list(site);
+        files = listed.files ?? [];
+        folders = listed.folders ?? [];
       } catch { /* the shelf's records still list when the wire is down */ }
     }
     let records = scan.records;
@@ -850,17 +849,14 @@
     const putMediaBlob = async (blob, safe) => {
       const q = new URLSearchParams({ slug: site, filename: safe });
       if (folder) q.set("folder", folder);
-      const res = await fetch("/api/studio/media?" + q.toString(), {
-        method: "POST",
-        headers: await mediaAuth({ "content-type": blob.type || "application/octet-stream" }),
-        body: blob,
-      });
-      let data = null;
-      try { data = await res.json(); } catch { /* a non-JSON answer is named below */ }
-      if (!res.ok || !data || data.ok !== true || typeof data.path !== "string") {
-        throw new Error((data && data.error) || ("the media store refused the upload (" + res.status + ")"));
+      // The file's own bytes go on the wire (StudioEngine.api.media.upload):
+      // the body is the file and the content-type is the file's, never JSON.
+      try {
+        return await window.StudioEngine.api.media.upload(site, safe, blob, folder || undefined);
+      } catch (e) {
+        if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+        throw new Error(e.detail || ("the media store refused the upload (" + e.status + ")"));
       }
-      return data;
     };
     // a picture read from elsewhere (another site's shelf, the connected
     // platform, a pasted URL's bytes) lands through the one upload door
@@ -901,8 +897,8 @@
     const loadAccountSites = async () => {
       accountStatus = "Reading the account's sites...";
       try {
-        const r = await fetch("/api/studio/sites", { headers: await mediaAuth() }).then((x) => x.json());
-        accountSites = r.ok && Array.isArray(r.sites) ? r.sites : [];
+        const { sites: listed } = await window.StudioEngine.api.media.sites();
+        accountSites = Array.isArray(listed) ? listed : [];
         accountStatus = accountSites.length
           ? ""
           : "The account has no other sites with a studio shelf yet.";
@@ -919,16 +915,11 @@
       draw();
       const list = [];
       try {
-        const r = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(nextSite), {
-          headers: await mediaAuth(),
-        }).then((x) => x.json());
-        if (!r.ok) throw new Error(r.error ?? "the list refused");
+        await window.StudioEngine.api.media.list(nextSite);
         list.push(...(r.files ?? []));
         for (const f of r.folders ?? []) {
-          const fr = await fetch("/api/studio/media-list?slug=" + encodeURIComponent(nextSite) + "&folder=" + encodeURIComponent(f), {
-            headers: await mediaAuth(),
-          }).then((x) => x.json());
-          if (fr.ok) list.push(...(fr.files ?? []));
+          const { files: folderFiles } = await window.StudioEngine.api.media.list(nextSite, f);
+          list.push(...(folderFiles ?? []));
         }
         accountFiles = list;
         accountStatus = list.length ? "" : "That site's shelf is empty.";
@@ -948,7 +939,10 @@
         return;
       }
       try {
-        const r = await fetch("/api/studio/ig/" + encodeURIComponent(site), { headers: await mediaAuth() }).then((x) => x.json());
+        const r = await window.StudioEngine.api.media.instagram(site).catch((e) => {
+          if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+          return { ok: false, error: e.detail };
+        });
         if (!r.ok) {
           // the harvest directories are deliberately stripped from deploys
           // (scripts/deploy.sh: lead-intel is internal) — the hosted studio
@@ -977,11 +971,12 @@
       draw();
       let r;
       try {
-        r = await fetch("/api/studio/media-import", {
-          method: "POST",
-          headers: await mediaAuth({ "content-type": "application/json" }),
-          body: JSON.stringify({ slug: site, url: raw, folder: folder || undefined }),
-        }).then((x) => x.json());
+        r = await window.StudioEngine.api.media.import(site, raw, folder || undefined)
+          .then((imported) => ({ ok: true, ...imported }))
+          .catch((e) => {
+            if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+            return { ok: false, error: e.detail };
+          });
       } catch (e) {
         draw(
           "The import could not be sent: " + String(e?.message ?? e).slice(0, 120) +

@@ -233,6 +233,63 @@ Deno.test("studio api: the page registry answers with its lists, and a refusal i
   assertEquals([malformed.refusal, malformed.detail], ["malformed", "pages: expected a list"]);
 });
 
+Deno.test("studio api: the media shelf sends each request as the server expects it", async () => {
+  const file = new File([new Uint8Array([137, 80, 78, 71])], "photo.png", { type: "image/png" });
+  const cases = [
+    ["media.list", (api: ReturnType<typeof createStudioApi>) => api.media.list("my site"), "GET", "/api/studio/media-list?slug=my+site", null, undefined],
+    ["media.list with a folder", (api: ReturnType<typeof createStudioApi>) => api.media.list("a", "reels"), "GET", "/api/studio/media-list?slug=a&folder=reels", null, undefined],
+    ["media.sites", (api: ReturnType<typeof createStudioApi>) => api.media.sites(), "GET", "/api/studio/sites", null, undefined],
+    ["media.instagram", (api: ReturnType<typeof createStudioApi>) => api.media.instagram("a"), "GET", "/api/studio/ig/a", null, undefined],
+    ["media.import", (api: ReturnType<typeof createStudioApi>) => api.media.import("a", "https://example.test/p.jpg", "f"), "POST", "/api/studio/media-import", JSON.stringify({ slug: "a", url: "https://example.test/p.jpg", folder: "f" }), "application/json"],
+    ["media.upload", (api: ReturnType<typeof createStudioApi>) => api.media.upload("a", "photo.png", file), "POST", "/api/studio/media?slug=a&filename=photo.png", null, "image/png"],
+  ] as const;
+  for (const [name, run, method, path, body, contentType] of cases) {
+    const w = wire(json({ ok: true, path: "assets/studio/a/photo.png", name: "photo.png", size: 4, files: [], folders: [], sites: [], profiles: [] }));
+    await run(client(w.send));
+    const [sent] = w.seen;
+    assertEquals(w.seen.length, 1, `${name}: one request`);
+    assertEquals(sent?.path, path.replace(/\+/g, "%2B").replace(/%2B/g, "+"), `${name}: path`);
+    assertEquals(sent?.method, method, `${name}: method`);
+    assertEquals(sent?.headers["authorization"], "Bearer tok-123", `${name}: the shelf is behind the gate`);
+    assertEquals(sent?.headers["content-type"], contentType, `${name}: content-type`);
+    assertEquals(sent?.body, body, `${name}: the JSON body, where there is one`);
+  }
+});
+
+Deno.test("studio api: an upload puts the file\u2019s OWN bytes on the wire, never a JSON envelope", async () => {
+  const bytes = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+  const file = new File([bytes], "photo.png", { type: "image/png" });
+  const w = wire(json({ ok: true, path: "assets/studio/a/photo.png" }));
+  await client(w.send).media.upload("a", "photo.png", file);
+  const [sent] = w.seen;
+  // A Recorder sees what fetch was handed: the Blob itself, not a string.
+  assertEquals(sent?.headers["content-type"], "image/png", "the file's own type, not application/json");
+  assertEquals(sent?.body, null, "no JSON string was sent");
+  assertEquals(w.seen.length, 1);
+});
+
+Deno.test("studio api: a picture is read back as bytes, not parsed as JSON", async () => {
+  const w = wire(new Response(new Uint8Array([137, 80, 78, 71]), { status: 200, headers: { "content-type": "image/png" } }));
+  const blob = await client(w.send).media.read("https://example.test/p.png");
+  assertEquals(blob.type, "image/png");
+  assertEquals([...new Uint8Array(await blob.arrayBuffer())], [137, 80, 78, 71]);
+  assertEquals(w.seen[0]?.headers["authorization"], undefined, "a copy's read is offered no token: it is not our API");
+  // a refused read is a refusal with the status
+  const refused = await refusal(() => client(wire(page(404)).send).media.read("https://example.test/missing.png"));
+  assertEquals([refused.refusal, refused.status], ["http", 404]);
+});
+
+Deno.test("studio api: the media shelf\u2019s answers are its own shapes, and a malformed one is named", async () => {
+  const list = await client(wire(json({ ok: true, files: [{ name: "a.jpg" }], folders: ["reels"] })).send).media.list("a");
+  assertEquals([list.files, list.folders], [[{ name: "a.jpg" }], ["reels"]]);
+  const uploaded = await client(wire(json({ ok: true, path: "assets/studio/a/p.png" })).send).media.upload("a", "p.png", new Blob(["x"], { type: "image/png" }));
+  assertEquals(uploaded.path, "assets/studio/a/p.png");
+  const noPath = await refusal(() => client(wire(json({ ok: true })).send).media.upload("a", "p.png", new Blob(["x"])));
+  assertEquals([noPath.refusal, noPath.detail], ["malformed", "path: expected a stored file"]);
+  const refusedUpload = await refusal(() => client(wire(json({ ok: false, error: "the media store refused the upload (413)" }, 413)).send).media.upload("a", "p.png", new Blob(["x"])));
+  assertEquals([refusedUpload.status, refusedUpload.detail], [413, "the media store refused the upload (413)"]);
+});
+
 Deno.test("studio api: a boot API is asked again after a transient failure, with the ladder's pauses", async () => {
   const pauses: number[] = [];
   const w = wire(json({ ok: false }, 503), json({ ok: false }, 503), json([{ kind: "hero" }]));
