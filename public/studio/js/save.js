@@ -64,15 +64,13 @@
     if (!DRAFT_LAW.test(key)) return;
     let r;
     try {
-      const dr = await fetch("/api/save", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ slug: key, model: state.model }) });
-      if (!dr.ok) {
-        const failure = await dr.json().catch(() => null);
-        if (failure?.error) S.flash("draft not saved: " + failure.error);
-        return;
-      }
-      r = await dr.json();
-    } catch {
-      S.flash("draft save failed — offline?");
+      // One client owns the wire (StudioEngine.api). A refusal carries the
+      // server's own words, which is what the author reads.
+      await window.StudioEngine.api.site.save(key, state.model);
+      r = { ok: true };
+    } catch (e) {
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e; // a bug is not an offline draft
+      S.flash(e.status === 0 ? "draft save failed — offline?" : "draft not saved: " + e.detail);
       return;
     }
     if (r.ok) {
@@ -91,17 +89,6 @@
     else S.flash("draft save refused: " + (r.error ?? ""));
   };
 
-  // the auth header: the edge save gate verifies the owner's Firebase token —
-  // an anonymous save is refused by name, not silently
-  const authHeaders = async () => {
-    const headers = { "content-type": "application/json" };
-    try {
-      const tok = await window.NN_AUTH?.user?.getIdToken?.();
-      if (tok) headers.authorization = "Bearer " + tok;
-    } catch { /* signed out: the save posts bare and the gate answers honestly */ }
-    return headers;
-  };
-
   S.saveSlug = async () => {
     const slug = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
     if (!slug) { S.flash("type a slug first"); return; }
@@ -113,37 +100,39 @@
     // in one act. Before this, Publish saved only the open page, so a new page
     // never reached the other pages' menus.
     //   https://support.wix.com/en/article/studio-editor-saving-previewing-and-publishing-your-site
-    let sr = await fetch("/api/publish/" + encodeURIComponent(site), {
-      method: "POST", headers: await authHeaders(),
-      // the live site custom-code list rides the publish: an Apply that has not
-      // finished its own POST cannot lose its snippet to a race
-      body: JSON.stringify({ slug, model: window.__studioState.model, siteCustom: window.__studioState.siteCustom ?? [] }),
-    });
-    if (sr.status === 401) {
-      const e = await sr.json().catch(() => ({}));
-      S.flash(e.error ?? "log in as the site's owner to publish");
-      return { ok: false, error: e.error ?? "unauthorized" };
-    }
-    // An older deployment has no site-publish route: fall back to the
-    // single-page save, and say so honestly rather than pretending it was
-    // site-wide.
+    // PUBLISH is SITE-LEVEL. One client owns the wire; a publish the server ran
+    // answers with its envelope whatever it said (a plan that skipped every page
+    // is HTTP 200 and ok: false), and a request the server refused throws with
+    // its status and its own words.
+    let r;
     let fallbackNote = "";
-    if (!sr.ok && (sr.status === 404 || sr.status === 405)) {
-      sr = await fetch("/api/save", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ slug, model: window.__studioState.model }) });
-      fallbackNote = " (this page only — site publish unavailable here)";
-      if (sr.status === 401) {
-        const e = await sr.json().catch(() => ({}));
-        S.flash(e.error ?? "log in as the site's owner to save");
-        return { ok: false, error: e.error ?? "unauthorized" };
+    try {
+      r = await window.StudioEngine.api.site.publish(
+        site, slug, window.__studioState.model, window.__studioState.siteCustom ?? [],
+      );
+    } catch (e) {
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+      if (e.status === 401) {
+        S.flash(e.detail || "log in as the site's owner to publish");
+        return { ok: false, error: e.detail || "unauthorized" };
+      }
+      // An older deployment has no site-publish route: fall back to the
+      // single-page save, and say so honestly rather than pretending it was
+      // site-wide.
+      if (e.status !== 404 && e.status !== 405) {
+        S.flash("publish refused: " + (e.detail || "save unavailable on this deployment (no persistence backend)"));
+        return { ok: false, error: e.detail || "save unavailable on this deployment (no persistence backend)" };
+      }
+      try {
+        await window.StudioEngine.api.site.save(slug, window.__studioState.model);
+        r = { ok: true };
+        fallbackNote = " (this page only — site publish unavailable here)";
+      } catch (fallback) {
+        if (!(fallback instanceof window.StudioEngine.ApiError)) throw fallback;
+        S.flash(fallback.status === 401 ? (fallback.detail || "log in as the site's owner to save") : "publish refused: " + (fallback.detail || "save unavailable on this deployment (no persistence backend)"));
+        return { ok: false, error: fallback.status === 401 ? (fallback.detail || "unauthorized") : (fallback.detail || "save unavailable on this deployment (no persistence backend)") };
       }
     }
-    if (!sr.ok) {
-      const failure = await sr.json().catch(() => null);
-      const error = failure?.error || "save unavailable on this deployment (no persistence backend)";
-      S.flash("publish refused: " + error);
-      return { ok: false, error };
-    }
-    const r = await sr.json();
     if (r.ok) {
       const badge = S.$("#laws-status");
       const lr = r.lawReport;
@@ -243,10 +232,14 @@
     const site = S.siteSlug();
     if (!site) { state.siteCustom = []; return []; }
     try {
-      const r = await fetch("/api/site-custom/" + encodeURIComponent(site), { headers: await authHeaders() });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && j && j.ok && Array.isArray(j.custom)) { state.siteCustom = j.custom; return j.custom; }
-    } catch { /* offline or an older deployment — no site code loads */ }
+      const { custom } = await window.StudioEngine.api.siteCustom.pull(site);
+      state.siteCustom = custom;
+      return custom;
+    } catch (e) {
+      // offline or a deployment without the route: no site code loads. Only a
+      // refusal is swallowed; a bug is not mistaken for an empty registry.
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+    }
     state.siteCustom = [];
     return [];
   };
@@ -254,17 +247,18 @@
     const site = S.siteSlug();
     if (!site) { S.flash("type a site slug first"); return { ok: false, error: "no site" }; }
     try {
-      const r = await fetch("/api/site-custom/" + encodeURIComponent(site), {
-        method: "POST", headers: await authHeaders(), body: JSON.stringify({ custom: state.siteCustom }),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && j && j.ok) { state.siteCustom = j.custom; return { ok: true }; }
-      S.flash("custom code refused: " + (j.error ?? "the server said no"));
-      return { ok: false, error: j.error ?? "refused" };
-    } catch {
-      // offline: the list stays in this tab; say so plainly, never pretend
-      S.flash("custom code saved in this browser only (offline)");
-      return { ok: false, error: "offline" };
+      const { custom } = await window.StudioEngine.api.siteCustom.push(site, state.siteCustom);
+      state.siteCustom = custom;
+      return { ok: true };
+    } catch (e) {
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+      if (e.status === 0) {
+        // offline: the list stays in this tab; say so plainly, never pretend
+        S.flash("custom code saved in this browser only (offline)");
+        return { ok: false, error: "offline" };
+      }
+      S.flash("custom code refused: " + (e.detail || "the server said no"));
+      return { ok: false, error: e.detail || "refused" };
     }
   };
 
@@ -280,16 +274,21 @@
     let r = null;
     let source = "published";
     try {
-      const wr = await fetch("/api/working/" + encodeURIComponent(slug), { headers: await authHeaders() });
-      if (wr.ok) r = await wr.json();
-    } catch { /* offline or an older deployment — fall through to the published route */ }
-    if (!r || !r.ok || !r.model) {
-      try {
-        const lr = await fetch("/api/site/" + encodeURIComponent(slug));
-        if (lr.ok) { const j = await lr.json(); if (j && j.ok && j.model) { r = j; source = "published"; } }
-      } catch { /* no persistence backend at all */ }
+      r = await window.StudioEngine.api.site.working(slug);
+    } catch (e) {
+      // offline, or an older deployment with no working route: fall through to
+      // the published copy. Only a refusal falls through; a bug does not.
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
     }
-    if (!r || !r.ok || !r.model) {
+    if (!r) {
+      try {
+        r = await window.StudioEngine.api.site.published(slug);
+        source = "published";
+      } catch (e) {
+        if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+      }
+    }
+    if (!r) {
       sb.textContent = "site load unavailable on this deployment (no persistence backend)";
       sb.classList.add("bad");
       return { ok: false, error: "site load unavailable on this deployment (no persistence backend)" };

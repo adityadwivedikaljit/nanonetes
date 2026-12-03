@@ -69,6 +69,36 @@ export interface StudioApi {
     pull(site: string): Promise<{ readonly comments: readonly unknown[] }>;
     push(site: string, comments: readonly unknown[]): Promise<void>;
   };
+  /** The save and publish path. */
+  readonly site: {
+    /** Write the working copy under `slug`. The draft autosave uses "draft-<slug>". */
+    save(slug: string, model: unknown): Promise<void>;
+    /**
+     * Make the site live in one act: the open page and every registered page.
+     * Resolves with the server's envelope whatever it said — a publish that ran
+     * and skipped every page is HTTP 200 and `ok: false`, and the caller tells
+     * the author which it was. Throws only when the server refused the request.
+     */
+    publish(site: string, slug: string, model: unknown, siteCustom: readonly unknown[]): Promise<PublishEnvelope>;
+    /** The working copy for the editor to open: the autosaved draft over the published page. */
+    working(slug: string): Promise<{ readonly source: string; readonly model: unknown }>;
+    /** The published page, for a deployment that has no working copy. */
+    published(slug: string): Promise<{ readonly model: unknown }>;
+  };
+  /** The site-wide custom-code list (Wix: Settings > Custom Code). */
+  readonly siteCustom: {
+    pull(site: string): Promise<{ readonly custom: readonly unknown[] }>;
+    push(site: string, custom: readonly unknown[]): Promise<{ readonly custom: readonly unknown[] }>;
+  };
+}
+
+/** What a publish answered. `ok` is false when it ran and nothing published. */
+export interface PublishEnvelope {
+  readonly ok: boolean;
+  readonly error?: string;
+  readonly published?: readonly string[];
+  readonly skipped?: readonly string[];
+  readonly lawReport?: unknown;
 }
 
 interface Ask {
@@ -202,6 +232,53 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
       },
       async push(site, comments) {
         await read({ label: "the comments", path: at("/api/comments/", site), method: "POST", body: { comments }, envelope: true });
+      },
+    },
+    site: {
+      async save(slug, model) {
+        const ask: Ask = { label: "the save", path: "/api/save", method: "POST", body: { slug, model }, envelope: true };
+        await read(ask);
+      },
+      async publish(site, slug, model, siteCustom) {
+        // No envelope gate here: the server's "ok: false" is an answer to report, not a refusal to throw.
+        const ask: Ask = { label: "the publish", path: at("/api/publish/", site), method: "POST", body: { slug, model, siteCustom } };
+        const answered = await read(ask);
+        const raw = answered.raw && typeof answered.raw === "object" ? answered.raw as Record<string, unknown> : {};
+        return {
+          ok: raw["ok"] === true,
+          ...(typeof raw["error"] === "string" ? { error: raw["error"] } : {}),
+          ...(Array.isArray(raw["published"]) ? { published: raw["published"] as readonly string[] } : {}),
+          ...(Array.isArray(raw["skipped"]) ? { skipped: raw["skipped"] as readonly string[] } : {}),
+          ...(raw["lawReport"] !== undefined ? { lawReport: raw["lawReport"] } : {}),
+        };
+      },
+      async working(slug) {
+        const ask: Ask = { label: "the working copy", path: at("/api/working/", slug), envelope: true };
+        const answered = await read(ask);
+        const raw = answered.raw as Record<string, unknown>;
+        if (!("model" in raw)) throw new ApiError(ask.label, answered.status, "malformed", "model: expected a page");
+        return { source: said(raw["source"]) || "published", model: raw["model"] };
+      },
+      async published(slug) {
+        const ask: Ask = { label: "the published page", path: at("/api/site/", slug), envelope: true };
+        const answered = await read(ask);
+        const raw = answered.raw as Record<string, unknown>;
+        if (!("model" in raw)) throw new ApiError(ask.label, answered.status, "malformed", "model: expected a page");
+        return { model: raw["model"] };
+      },
+    },
+    siteCustom: {
+      async pull(site) {
+        const ask: Ask = { label: "the site custom code", path: at("/api/site-custom/", site), envelope: true };
+        const answered = await read(ask);
+        const value = (answered.raw as Record<string, unknown>)["custom"];
+        // A site with no snippets answers with an empty list; a missing field is malformed.
+        return { custom: value === undefined ? [] : listOf(ask, answered, "custom") };
+      },
+      async push(site, custom) {
+        const ask: Ask = { label: "the site custom code", path: at("/api/site-custom/", site), method: "POST", body: { custom }, envelope: true };
+        const answered = await read(ask);
+        return { custom: listOf(ask, answered, "custom") };
       },
     },
   };

@@ -150,6 +150,57 @@ Deno.test("studio api: a site with no threads yet has an empty list, not a malfo
   assertEquals((await client(wire(json({ ok: true, comments: null })).send).comments.pull("a").catch((e) => e)).detail, "comments: expected a list");
 });
 
+Deno.test("studio api: the save path sends each request as the server expects it", async () => {
+  const model = { title: "A page", theme: "beauty", layout: "single", slots: { main: [] } };
+  const custom = [{ name: "site script", code: "x()", placement: "body-end" }];
+  const cases = [
+    ["site.save", (api: ReturnType<typeof createStudioApi>) => api.site.save("draft-mysite", model), "/api/save", JSON.stringify({ slug: "draft-mysite", model })],
+    ["site.publish", (api: ReturnType<typeof createStudioApi>) => api.site.publish("mysite", "mysite", model, custom), "/api/publish/mysite", JSON.stringify({ slug: "mysite", model, siteCustom: custom })],
+    ["site.working", (api: ReturnType<typeof createStudioApi>) => api.site.working("mysite~home"), "/api/working/mysite~home", null],
+    ["site.published", (api: ReturnType<typeof createStudioApi>) => api.site.published("mysite~home"), "/api/site/mysite~home", null],
+    ["siteCustom.pull", (api: ReturnType<typeof createStudioApi>) => api.siteCustom.pull("mysite"), "/api/site-custom/mysite", null],
+    ["siteCustom.push", (api: ReturnType<typeof createStudioApi>) => api.siteCustom.push("mysite", custom), "/api/site-custom/mysite", JSON.stringify({ custom })],
+  ] as const;
+  for (const [name, run, path, body] of cases) {
+    const w = wire(json({ ok: true, model, custom, published: [], skipped: [] }));
+    await run(client(w.send));
+    const [sent] = w.seen;
+    assertEquals(w.seen.length, 1, `${name}: one request`);
+    assertEquals(sent?.path, path, `${name}: path`);
+    assertEquals(sent?.method, body === null ? "GET" : "POST", `${name}: method`);
+    assertEquals(sent?.headers["authorization"], "Bearer tok-123", `${name}: the author's token, every time`);
+    assertEquals(sent?.headers["content-type"], body === null ? undefined : "application/json", `${name}: content-type exactly when there is a body`);
+    assertEquals(sent?.body, body, `${name}: body`);
+  }
+});
+
+Deno.test("studio api: a publish answers with its envelope, including the answer that published nothing", async () => {
+  const ran = await client(wire(json({ ok: true, site: "mysite", published: ["mysite"], skipped: [], lawReport: { ok: true, checks: 12 } })).send)
+    .site.publish("mysite", "mysite", {}, []);
+  assertEquals(ran.ok, true);
+  assertEquals(ran.published, ["mysite"]);
+  assertEquals(ran.skipped, []);
+  assertEquals(ran.lawReport, { ok: true, checks: 12 });
+  // HTTP 200, ok: false, every page skipped: an answer to report, never a thrown refusal
+  const nothing = await client(wire(json({ ok: false, site: "mysite", published: [], skipped: ["a", "b"], lawReport: { ok: false, checks: 0, violationsCount: 0 }, error: "the publish plan could not be built" })).send)
+    .site.publish("mysite", "mysite", {}, []);
+  assertEquals(nothing.ok, false);
+  assertEquals(nothing.skipped, ["a", "b"]);
+  assertEquals(nothing.error, "the publish plan could not be built");
+});
+
+Deno.test("studio api: the save path throws only when the request itself was refused, with the server's words and status", async () => {
+  const unauthorized = await refusal(() => client(wire(json({ ok: false, error: "log in as the site's owner to save" }, 401)).send).site.save("draft-a", {}));
+  assertEquals([unauthorized.refusal, unauthorized.status, unauthorized.detail], ["http", 401, "log in as the site's owner to save"]);
+  // a publish the server refused is an exception; a publish that ran and skipped everything is not
+  const refusedPublish = await refusal(() => client(wire(json({ ok: false, error: 'illegal slug "a~b"' }, 400)).send).site.publish("a", "a~b", {}, []));
+  assertEquals([refusedPublish.status, refusedPublish.detail], [400, 'illegal slug "a~b"']);
+  const missing = await refusal(() => client(wire(page(404)).send).site.working("mysite"));
+  assertEquals([missing.refusal, missing.status], ["http", 404]);
+  const unmodelled = await refusal(() => client(wire(json({ ok: true, source: "draft" })).send).site.working("mysite"));
+  assertEquals([unmodelled.refusal, unmodelled.detail], ["malformed", "model: expected a page"]);
+});
+
 Deno.test("studio api: a boot API is asked again after a transient failure, with the ladder's pauses", async () => {
   const pauses: number[] = [];
   const w = wire(json({ ok: false }, 503), json({ ok: false }, 503), json([{ kind: "hero" }]));
