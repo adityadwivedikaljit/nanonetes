@@ -35,38 +35,15 @@ window.Studio = window.Studio || {};
   };
   window.__studioState = S.state;
 
-  // A boot API that 404s (a deploy missing assets/studio/*.json) answers with
-  // the HTML 404 page, so r.json() throws "Unexpected token '<'" — a message
-  // that names neither the URL nor the cause. expectJson turns that into a
-  // named, actionable error at the fetch boundary, and marks a hard 4xx
-  // `permanent` so the retry loop below fails fast on a genuinely missing
-  // artifact while still riding out a transient blip.
-  const expectJson = (label, url) => async (r) => {
-    const type = r.headers.get("content-type") ?? "";
-    if (!r.ok || !type.includes("json")) {
-      const err = new Error(label + " failed to load (" + url + " → HTTP " + r.status + (type ? ", " + type : "") +
-        ") — the deploy is missing the generated assets/studio/*.json boot APIs");
-      err.permanent = r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429;
-      throw err;
-    }
-    return r.json();
-  };
-  // The boot APIs are the studio's floor, so a transient network blip must not
-  // brick the builder: revalidate (no-cache, so a fresh deploy is seen at once)
-  // and retry with backoff. A permanent 4xx (a missing artifact) fails fast —
-  // retrying a file that isn't there only wastes the user's time.
-  const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
-  const fetchJson = async (label, url, delays = [400, 1200, 2500]) => {
-    for (let i = 0; ; i++) {
-      try {
-        return await expectJson(label, url)(await fetch(url, { cache: "no-cache" }));
-      } catch (e) {
-        if (e && e.permanent) throw e;
-        if (i >= delays.length) throw e;
-        await sleepMs(delays[i]);
-      }
-    }
-  };
+  // The boot ladder and its retry live in the API client now
+  // (StudioEngine.api.boot): the same 400/1200/2500 pauses and the same
+  // "a permanent 4xx does not retry" as the ladder this file used to hold.
+  // boot.js logs the failure and shows the catalogue's card; the client's
+  // ApiError already names the boot API, the refusal and the status, so it is
+  // passed through rather than re-worded.
+  const fetchJson = (_label, url) =>
+    url === "/api/citizens" ? window.StudioEngine.api.boot.citizens() : window.StudioEngine.api.boot.templates();
+
   S.api = {
     citizens: () => fetchJson("the element catalog", "/api/citizens"),
     templates: () => fetchJson("the template gallery", "/api/templates"),
@@ -355,11 +332,12 @@ window.Studio = window.Studio || {};
       status("loading history…", FAINT);
       let r;
       try {
-        const hr = await fetch("/api/history/" + encodeURIComponent(slug));
-        if (!hr.ok) throw new Error("history unavailable on this deployment (no persistence backend)");
-        r = await hr.json();
-      } catch {
-        if (box.isConnected) status("history fetch failed — offline?", ERR);
+        r = await window.StudioEngine.api.history.list(slug);
+      } catch (e) {
+        // A deployment without the route is an honest absence, not an empty history.
+        if (box.isConnected) status(e instanceof window.StudioEngine.ApiError && e.status !== 0
+          ? "history unavailable on this deployment (no persistence backend)"
+          : "history fetch failed — offline?", ERR);
         return;
       }
       if (!box.isConnected) return; // the panel re-rendered under us — the stale answer is dropped
@@ -388,11 +366,11 @@ window.Studio = window.Studio || {};
       preview.replaceChildren(S.el("p", { style: FAINT }, "loading preview…"));
       let html;
       try {
-        const pr = await fetch("/api/history/" + encodeURIComponent(slug) + "/" + encodeURIComponent(v.hash));
-        if (!pr.ok) throw new Error("version preview unavailable on this deployment");
-        html = await pr.json();
-      } catch {
-        if (box.isConnected) preview.replaceChildren(S.el("p", { style: ERR }, "preview fetch failed — offline?"));
+        html = await window.StudioEngine.api.history.read(slug, v.hash);
+      } catch (e) {
+        if (box.isConnected) preview.replaceChildren(S.el("p", { style: ERR }, e instanceof window.StudioEngine.ApiError && e.status !== 0
+          ? "version preview unavailable on this deployment"
+          : "preview fetch failed — offline?"));
         return;
       }
       if (!box.isConnected) return;
@@ -426,13 +404,10 @@ window.Studio = window.Studio || {};
       preview.replaceChildren(S.el("p", { style: FAINT }, "restoring…"));
       let r;
       try {
-        r = await fetch("/api/history/" + encodeURIComponent(slug) + "/restore", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ hash }),
-        }).then((x) => x.json());
-      } catch {
-        if (box.isConnected) preview.replaceChildren(S.el("p", { style: ERR }, "restore failed — offline?"));
+        r = await window.StudioEngine.api.history.restore(slug, hash);
+      } catch (e) {
+        if (box.isConnected) preview.replaceChildren(S.el("p", { style: ERR }, e instanceof window.StudioEngine.ApiError && e.status !== 0
+          ? "restore failed on this deployment" : "restore failed — offline?"));
         return;
       }
       if (!box.isConnected) return;
