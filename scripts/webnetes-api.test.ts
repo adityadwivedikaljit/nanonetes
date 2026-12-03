@@ -201,6 +201,38 @@ Deno.test("studio api: the save path throws only when the request itself was ref
   assertEquals([unmodelled.refusal, unmodelled.detail], ["malformed", "model: expected a page"]);
 });
 
+Deno.test("studio api: the page registry sends each request as the server expects it", async () => {
+  const pages = ["home", "about"];
+  const cases = [
+    ["pages.list", (api: ReturnType<typeof createStudioApi>) => api.pages.list("mysite"), "GET", "/api/pages/mysite", null, false],
+    ["pages.add", (api: ReturnType<typeof createStudioApi>) => api.pages.add("mysite", "about us"), "POST", "/api/pages/mysite", JSON.stringify({ name: "about us" }), true],
+    ["pages.remove", (api: ReturnType<typeof createStudioApi>) => api.pages.remove("mysite", "about"), "DELETE", "/api/pages/mysite/about", null, true],
+    ["pages.redirect", (api: ReturnType<typeof createStudioApi>) => api.pages.redirect("mysite", "about", "about-us"), "POST", "/api/redirects/mysite", JSON.stringify({ from: "about", to: "about-us" }), true],
+  ] as const;
+  for (const [name, run, method, path, body, bearer] of cases) {
+    const w = wire(json({ ok: true, site: "mysite", pages, slug: "mysite~about", count: 1 }));
+    await run(client(w.send));
+    const [sent] = w.seen;
+    assertEquals(w.seen.length, 1, `${name}: one request`);
+    assertEquals(sent?.path, path, `${name}: path`);
+    assertEquals(sent?.method, method, `${name}: method`);
+    assertEquals(sent?.headers["authorization"], bearer ? "Bearer tok-123" : undefined, `${name}: the token exactly where the route gates`);
+    assertEquals(sent?.headers["content-type"], body === null ? undefined : "application/json", `${name}: content-type exactly when there is a body`);
+    assertEquals(sent?.body, body, `${name}: body`);
+  }
+});
+
+Deno.test("studio api: the page registry answers with its lists, and a refusal is the server's own words", async () => {
+  const api = client(wire(json({ ok: true, site: "mysite", pages: ["home", "about"] })).send);
+  assertEquals((await api.pages.list("mysite")).pages, ["home", "about"]);
+  const added = await client(wire(json({ ok: true, site: "mysite", pages: ["home", "about"], slug: "mysite~about" })).send).pages.add("mysite", "about");
+  assertEquals([added.pages, added.slug], [["home", "about"], "mysite~about"]);
+  const refused = await refusal(() => client(wire(json({ ok: false, error: '"about" is not a page of "mysite"' }, 400)).send).pages.remove("mysite", "about"));
+  assertEquals([refused.status, refused.detail], [400, '"about" is not a page of "mysite"']);
+  const malformed = await refusal(() => client(wire(json({ ok: true, site: "mysite" })).send).pages.list("mysite"));
+  assertEquals([malformed.refusal, malformed.detail], ["malformed", "pages: expected a list"]);
+});
+
 Deno.test("studio api: a boot API is asked again after a transient failure, with the ladder's pauses", async () => {
   const pauses: number[] = [];
   const w = wire(json({ ok: false }, 503), json({ ok: false }, 503), json([{ kind: "hero" }]));

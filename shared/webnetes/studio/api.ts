@@ -90,6 +90,17 @@ export interface StudioApi {
     pull(site: string): Promise<{ readonly custom: readonly unknown[] }>;
     push(site: string, custom: readonly unknown[]): Promise<{ readonly custom: readonly unknown[] }>;
   };
+  /** The site's page registry: which pages exist, held by the server. */
+  readonly pages: {
+    /** The registered page names. Public: the listing needs no token to read. */
+    list(site: string): Promise<{ readonly pages: readonly string[] }>;
+    /** Add a page; resolves with the new list and the page's full slug. */
+    add(site: string, name: string): Promise<{ readonly pages: readonly string[]; readonly slug: string }>;
+    /** Remove a page; resolves with the new list. */
+    remove(site: string, name: string): Promise<{ readonly pages: readonly string[]; readonly slug: string }>;
+    /** Record Wix's automatic 301: the old page name now refers to the new one. */
+    redirect(site: string, from: string, to: string): Promise<{ readonly count: number }>;
+  };
 }
 
 /** What a publish answered. `ok` is false when it ran and nothing published. */
@@ -279,6 +290,29 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
         const ask: Ask = { label: "the site custom code", path: at("/api/site-custom/", site), method: "POST", body: { custom }, envelope: true };
         const answered = await read(ask);
         return { custom: listOf(ask, answered, "custom") };
+      },
+    },
+    pages: {
+      async list(site) {
+        // The registry route reads without a gate; the token is offered only where it stands.
+        const ask: Ask = { label: "the page list", path: at("/api/pages/", site), envelope: true, auth: false };
+        const answered = await read(ask);
+        return { pages: listOf(ask, answered, "pages") as readonly string[] };
+      },
+      async add(site, name) {
+        const ask: Ask = { label: "the page list", path: at("/api/pages/", site), method: "POST", body: { name }, envelope: true };
+        const answered = await read(ask);
+        return { pages: listOf(ask, answered, "pages") as readonly string[], slug: said((answered.raw as Record<string, unknown>)["slug"]) };
+      },
+      async remove(site, name) {
+        const ask: Ask = { label: "the page list", path: `${at("/api/pages/", site)}/${encodeURIComponent(name)}`, method: "DELETE", envelope: true };
+        const answered = await read(ask);
+        return { pages: listOf(ask, answered, "pages") as readonly string[], slug: said((answered.raw as Record<string, unknown>)["slug"]) };
+      },
+      async redirect(site, from, to) {
+        const ask: Ask = { label: "the redirect", path: at("/api/redirects/", site), method: "POST", body: { from, to }, envelope: true };
+        const answered = await read(ask);
+        return { count: Number((answered.raw as Record<string, unknown>)["count"] ?? 0) };
       },
     },
   };
