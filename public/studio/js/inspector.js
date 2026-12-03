@@ -2158,14 +2158,14 @@
       }
       grid.append(S.el("div", { class: "kiln-empty" }, "Opening the kiln…"));
       let files = [], folders = [];
+      // Through the client: the edge gates this route behind the admin claim, and
+      // this surface used to read it bare, so the hosted Kiln was refused every time.
       try {
-        const q = "/api/studio/media-list?slug=" + encodeURIComponent(slug) + (kilnFolder ? "&folder=" + encodeURIComponent(kilnFolder) : "");
-        const r = await fetch(q).then((x) => x.json());
-        if (!r.ok) throw new Error(r.error ?? "the list refused");
-        files = r.files ?? [];
-        folders = r.folders ?? [];
+        const listed = await window.StudioEngine.api.media.list(slug, kilnFolder || undefined);
+        files = listed.files ?? [];
+        folders = listed.folders ?? [];
       } catch (e) {
-        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "The kiln could not be read: " + String(e.message ?? e).slice(0, 120)));
+        grid.replaceChildren(S.el("div", { class: "kiln-empty" }, "The kiln could not be read: " + String(e.detail ?? e.message ?? e).slice(0, 120)));
         return;
       }
       drawChips(folders);
@@ -2221,20 +2221,13 @@
       // it lands; "Keep as-is" rides the original bytes. A video is never
       // cropped (the canvas would need a decoder), so it ships as-is.
       const ship = (shipUrl) => {
-        const b64 = shipUrl.slice(shipUrl.indexOf(",") + 1);
+        // The shaped picture becomes a Blob and goes through the client's raw-body
+        // upload: the bytes themselves under the picture's own type, never base64.
         return (async () => {
       try {
-        const r = await fetch("/api/studio/media", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            slug,
-            folder: kilnFolder || undefined,
-            filename: safeMediaName(f.name, isVideo ? "mp4" : "png"),
-            dataBase64: b64,
-          }),
-        }).then((x) => x.json());
-        if (!r.ok) throw new Error(r.error ?? "upload refused");
+        const blob = await (await fetch(shipUrl)).blob();
+        const saved = await window.StudioEngine.api.media.upload(slug, safeMediaName(f.name, isVideo ? "mp4" : "png"), blob, kilnFolder || undefined);
+        const r = { ok: true, path: saved.path };
         if (isVideo && r.path) {
           // the clip is on the site's shelf — assign it like a picked tile
           target[p.name] = r.path;
@@ -2293,9 +2286,11 @@
       igBody.append(igEmpty("Opening the harvest…"));
       let data;
       try {
-        data = await fetch("/api/studio/ig/" + encodeURIComponent(slug)).then((x) => x.json());
+        // Gated behind the admin claim like the shelf: through the client, it
+        // carries the token this surface never sent.
+        data = await window.StudioEngine.api.media.instagram(slug);
       } catch (e) {
-        igBody.replaceChildren(igEmpty("The harvest could not be read: " + String(e.message ?? e).slice(0, 120)));
+        igBody.replaceChildren(igEmpty("The harvest could not be read: " + (e.detail ?? String(e.message ?? e)).slice(0, 120)));
         return;
       }
       const entries = Object.values(data?.bySlug ?? {});

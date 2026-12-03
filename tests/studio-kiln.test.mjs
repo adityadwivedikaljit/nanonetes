@@ -5,10 +5,11 @@
 // prop IS the door), which lists the site's uploads, uploads a shaped picture as
 // base64 JSON, and reads the site's Instagram harvest.
 //
-// Two facts about this surface are pinned as they ARE, not as they should be:
-// its reads carry no token, while the edge gates them behind the admin claim;
-// and its upload posts a base64 envelope where library.js sends raw bytes.
-// The pin records both so the migration can be measured against them.
+// Two facts about this surface were pinned as they WERE, and the migration
+// corrected both: its reads carried no token while the edge gates them behind
+// the admin claim (so the hosted Kiln was refused every time), and its upload
+// posted a base64 envelope where library.js sends raw bytes. The tests below
+// now hold the corrected behaviour.
 //
 // No service, credentials or catalogue writes.
 import assert from 'node:assert/strict';
@@ -100,7 +101,7 @@ async function kilnPage(t, { signedIn = true } = {}) {
 
 const obey = value => ({ status: 200, body: JSON.stringify(value) });
 
-test('kiln: the picture prop opens the shelf, and today\u2019s read carries no token', async t => {
+test('kiln: the picture prop opens the shelf, and the read carries the author\u2019s token', async t => {
   const { page, server, api, until, openKiln, kilnText } = await kilnPage(t);
   server.script(r => r.url.startsWith('/api/studio/media-list')
     ? obey({ ok: true, slug: 'mysite', folder: '', files: [{ name: 'photo.jpg', path: 'assets/studio/mysite/photo.jpg' }], folders: [] })
@@ -110,8 +111,11 @@ test('kiln: the picture prop opens the shelf, and today\u2019s read carries no t
   await sleep(80);
   const list = api().find(r => r.url.startsWith('/api/studio/media-list'));
   assert.equal(list.method, 'GET');
-  assert.equal(list.headers.authorization, undefined,
-    'PINNED: this surface reads the shelf without a token, and the edge gates that route behind the admin claim');
+  // The migration corrected this: the edge gates the shelf behind the admin
+  // claim, and this surface used to read it bare, so the hosted Kiln was
+  // refused every time. Through the client it now carries the author's token.
+  assert.equal(list.headers.authorization, 'Bearer tok-123',
+    'the shelf read carries the author\u2019s token, as the edge gate requires');
   const text = await kilnText();
   assert.ok(typeof text === 'string');
 });
@@ -135,7 +139,7 @@ test('kiln: a refused shelf is reported, never drawn as an empty shelf', async t
   assert.match(text, /could not be read|refused/, `the refusal reaches the panel: ${text.slice(-220)}`);
 });
 
-test('kiln: the Instagram harvest is read, and today without a token either', async t => {
+test('kiln: the Instagram harvest is read behind the author\u2019s token', async t => {
   const { page, server, api, until } = await kilnPage(t);
   server.script(r => r.url.startsWith('/api/studio/ig/')
     ? obey({ ok: true, bySlug: { mysite: { handle: 'a.studio', reels: [] } } })
@@ -161,5 +165,6 @@ test('kiln: the Instagram harvest is read, and today without a token either', as
   await until(() => api().some(r => r.url.startsWith('/api/studio/ig/')));
   const ig = api().find(r => r.url.startsWith('/api/studio/ig/'));
   assert.equal(ig.method, 'GET');
-  assert.equal(ig.headers.authorization, undefined, 'PINNED: the harvest is read without a token');
+  // Corrected by the same migration: the harvest route is gated too.
+  assert.equal(ig.headers.authorization, 'Bearer tok-123', 'the harvest read carries the author\u2019s token, as the edge gate requires');
 });
