@@ -84,6 +84,8 @@ export interface StudioApi {
     working(slug: string): Promise<{ readonly source: string; readonly model: unknown }>;
     /** The published page, for a deployment that has no working copy. */
     published(slug: string): Promise<{ readonly model: unknown }>;
+    /** Drop a saved page's model. Its registry entry is `pages.remove`'s job. */
+    removePage(slug: string): Promise<void>;
   };
   /** The site-wide custom-code list (Wix: Settings > Custom Code). */
   readonly siteCustom: {
@@ -276,6 +278,10 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
         const raw = answered.raw as Record<string, unknown>;
         if (!("model" in raw)) throw new ApiError(ask.label, answered.status, "malformed", "model: expected a page");
         return { model: raw["model"] };
+      },
+      async removePage(slug) {
+        // The route answers with a body; this operation promises only that it happened.
+        await read({ label: "the page's saved model", path: at("/api/site/", slug), method: "DELETE" });
       },
     },
     siteCustom: {

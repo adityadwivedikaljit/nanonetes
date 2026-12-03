@@ -555,26 +555,22 @@
   const writePagesCache = (list) => {
     try { localStorage.setItem("nn-pages-" + siteKey(), JSON.stringify(list)); } catch { /* private mode */ }
   };
-  const pageAuth = async () => {
-    const h = { "content-type": "application/json" };
-    try { const t = await window.NN_AUTH?.user?.getIdToken?.(); if (t) h.authorization = "Bearer " + t; } catch { /* signed out: the gate answers honestly */ }
-    return h;
-  };
+  // the page registry's token is the API client's job now (StudioEngine.api):
+  // one auth path, not one per file.
   // the server is the source of truth; the cache is the offline fallback
   S.loadSitePages = async () => {
     const site = siteKey();
     if (!site) { S._sitePages = []; return S._sitePages; }
     try {
-      const r = await fetch("/api/pages/" + encodeURIComponent(site));
-      if (r.ok) {
-        const j = await r.json();
-        if (j && j.ok && Array.isArray(j.pages)) {
-          S._sitePages = j.pages;
-          writePagesCache(j.pages);
-          return j.pages;
-        }
-      }
-    } catch { /* offline or an older deployment — the cache stands in */ }
+      const { pages } = await window.StudioEngine.api.pages.list(site);
+      S._sitePages = pages;
+      writePagesCache(pages);
+      return pages;
+    } catch (e) {
+      // offline or a deployment without the route: the cache stands in. Only a
+      // refusal falls back; a bug is not mistaken for an empty registry.
+      if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+    }
     S._sitePages = readPagesCache();
     return S._sitePages;
   };
@@ -613,13 +609,20 @@
           // unlisted page that still exists on disk is a lie the next boot
           // would tell. Offline, the local cache remains the honest fallback.
           try {
-            const dr = await fetch("/api/pages/" + encodeURIComponent(site) + "/" + encodeURIComponent(name), { method: "DELETE", headers: await pageAuth() });
-            if (dr.ok) {
-              const j = await dr.json();
-              if (j && j.ok && Array.isArray(j.pages)) { S._sitePages = j.pages; writePagesCache(j.pages); }
-            }
-          } catch { writePagesCache(readPagesCache().filter((x) => x !== name)); }
-          try { await fetch("/api/site/" + encodeURIComponent(site + "~" + name), { method: "DELETE" }); } catch { /* edge mode: no backend — the listing is all there is */ }
+            const { pages } = await window.StudioEngine.api.pages.remove(site, name);
+            S._sitePages = pages;
+            writePagesCache(pages);
+          } catch (e) {
+            if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+            writePagesCache(readPagesCache().filter((x) => x !== name));
+          }
+          try {
+            await window.StudioEngine.api.site.removePage(site + "~" + name);
+          } catch (e) {
+            // edge mode: no backend - the listing is all there is. A refusal is
+            // expected there; a bug is not.
+            if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+          }
           S.renderPagesPanel(host);
         });
         r.append(more, del);
@@ -637,30 +640,31 @@
       // move the saved model: read the old page, save it under the new slug,
       // then drop the old key. A page that never saved simply renames.
       try {
-        const gr = await fetch("/api/site/" + encodeURIComponent(site + "~" + oldName));
-        if (gr.ok) {
-          const gd = await gr.json();
-          if (gd.ok && gd.model) {
-            await fetch("/api/save", { method: "POST", headers: await pageAuth(), body: JSON.stringify({ slug: site + "~" + name, model: gd.model }) });
-            await fetch("/api/site/" + encodeURIComponent(site + "~" + oldName), { method: "DELETE" });
-          }
-        }
-      } catch { /* offline: the listing still renames; the model catches up on the next save */ }
+        const { model } = await window.StudioEngine.api.site.published(site + "~" + oldName);
+        await window.StudioEngine.api.site.save(site + "~" + name, model);
+        await window.StudioEngine.api.site.removePage(site + "~" + oldName);
+      } catch (e) {
+        // offline: the listing still renames; the model catches up on the next
+        // save. Only a refusal falls through; a bug is not mistaken for offline.
+        if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+      }
       // "Wix automatically creates a 301 redirect for the page so the old link
       // refers to the new link."
       try {
-        await fetch("/api/redirects/" + encodeURIComponent(site), {
-          method: "POST", headers: await pageAuth(), body: JSON.stringify({ from: oldName, to: name }),
-        });
-      } catch { /* best-effort: the edge record is retried on the next edit */ }
+        await window.StudioEngine.api.pages.redirect(site, oldName, name);
+      } catch (e) {
+        // best-effort: the edge record is retried on the next edit
+        if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+      }
       // move the registry entry through the server: add the new name, drop
       // the old. The panel, the link pickers, and the publish menu all read it.
       try {
-        const ar = await fetch("/api/pages/" + encodeURIComponent(site), { method: "POST", headers: await pageAuth(), body: JSON.stringify({ name }) });
-        if (ar.ok) {
-          await fetch("/api/pages/" + encodeURIComponent(site) + "/" + encodeURIComponent(oldName), { method: "DELETE", headers: await pageAuth() });
-        }
-      } catch { writePagesCache(readPagesCache().map((x) => (x === oldName ? name : x))); }
+        await window.StudioEngine.api.pages.add(site, name);
+        await window.StudioEngine.api.pages.remove(site, oldName);
+      } catch (e) {
+        if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+        writePagesCache(readPagesCache().map((x) => (x === oldName ? name : x)));
+      }
       await S.loadSitePages();
       // the open page follows its own rename — the address bar never lies
       const cur = (S.$("#slug-input")?.value || new URLSearchParams(location.search).get("slug") || "").trim();
@@ -682,23 +686,24 @@
       if (!typed) return;
       add.disabled = true;
       try {
-        const r = await fetch("/api/pages/" + encodeURIComponent(site), { method: "POST", headers: await pageAuth(), body: JSON.stringify({ name: typed }) });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j && j.ok) {
-          S._sitePages = j.pages;
-          writePagesCache(j.pages);
-          S.flash?.("page added — Publish puts it live and on the menu");
+        const { pages } = await window.StudioEngine.api.pages.add(site, typed);
+        S._sitePages = pages;
+        writePagesCache(pages);
+        S.flash?.("page added — Publish puts it live and on the menu");
+      } catch (e) {
+        if (!(e instanceof window.StudioEngine.ApiError)) throw e;
+        if (e.status !== 0) {
+          // the server refused it: say so in its words, add nothing locally
+          S.flash?.(e.detail || "the page was refused");
         } else {
-          S.flash?.(j && j.error ? j.error : "the page was refused");
-        }
-      } catch {
-        // offline: keep the editor usable in this browser, and say so plainly
-        const slug = typed.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        const list = readPagesCache();
-        if (slug && slug !== "home" && !list.includes(slug)) {
-          writePagesCache([...list, slug]);
-          S._sitePages = [...list, slug];
-          S.flash?.("page saved in this browser only (offline)");
+          // offline: keep the editor usable in this browser, and say so plainly
+          const slug = typed.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          const list = readPagesCache();
+          if (slug && slug !== "home" && !list.includes(slug)) {
+            writePagesCache([...list, slug]);
+            S._sitePages = [...list, slug];
+            S.flash?.("page saved in this browser only (offline)");
+          }
         }
       }
       add.disabled = false;
