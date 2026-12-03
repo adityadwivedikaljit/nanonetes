@@ -114,6 +114,19 @@ export interface StudioApi {
     /** Read a picture back as bytes - a copy's source, not the API's own answer. */
     read(url: string): Promise<Blob>;
   };
+  /**
+   * The site's notarized versions. The local studio server carries these; the
+   * Pages edge does not, so a hosted studio finds them unavailable - which the
+   * caller reports, it never invents history.
+   */
+  readonly history: {
+    /** The site's versions, newest first. */
+    list(slug: string): Promise<readonly unknown[]>;
+    /** The site's bytes as they were at `hash`. */
+    read(slug: string, hash: string): Promise<string>;
+    /** Put the site back the way it was. Refusals are named and nothing is written. */
+    restore(slug: string, hash: string): Promise<unknown>;
+  };
   /** The site's page registry: which pages exist, held by the server. */
   readonly pages: {
     /** The registered page names. Public: the listing needs no token to read. */
@@ -387,6 +400,26 @@ export function createStudioApi(options: StudioApiOptions = {}): StudioApi {
       async read(url) {
         const ask: Ask = { label: "the picture", path: url, auth: false, bytes: true };
         return (await read(ask)).raw as Blob;
+      },
+    },
+    history: {
+      async list(slug) {
+        // The route answers a bare array: no envelope to inspect.
+        const ask: Ask = { label: "the history", path: at("/api/history/", slug) };
+        const raw = (await read(ask)).raw;
+        if (!Array.isArray(raw)) throw new ApiError(ask.label, 200, "malformed", "versions: expected a list");
+        return raw as readonly unknown[];
+      },
+      async read(slug, hash) {
+        // The route answers the bytes as a JSON string.
+        const ask: Ask = { label: "the version", path: `${at("/api/history/", slug)}/${encodeURIComponent(hash)}` };
+        const raw = (await read(ask)).raw;
+        if (typeof raw !== "string") throw new ApiError(ask.label, 200, "malformed", "the version's bytes: expected a string");
+        return raw;
+      },
+      async restore(slug, hash) {
+        const ask: Ask = { label: "the restore", path: `${at("/api/history/", slug)}/restore`, method: "POST", body: { hash } };
+        return (await read(ask)).raw;
       },
     },
     pages: {

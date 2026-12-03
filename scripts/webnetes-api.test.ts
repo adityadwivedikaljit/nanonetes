@@ -290,6 +290,42 @@ Deno.test("studio api: the media shelf\u2019s answers are its own shapes, and a 
   assertEquals([refusedUpload.status, refusedUpload.detail], [413, "the media store refused the upload (413)"]);
 });
 
+Deno.test("studio api: the history's three calls send exactly their requests, and keep the route's bare shapes", async () => {
+  const hash = "a1b2c3d4";
+  const cases = [
+    ["history.list", (api: ReturnType<typeof createStudioApi>) => api.history.list("mysite~about"), "/api/history/mysite~about", "GET", null],
+    ["history.read", (api: ReturnType<typeof createStudioApi>) => api.history.read("mysite~about", hash), "/api/history/mysite~about/a1b2c3d4", "GET", null],
+    ["history.restore", (api: ReturnType<typeof createStudioApi>) => api.history.restore("mysite~about", hash), "/api/history/mysite~about/restore", "POST", JSON.stringify({ hash })],
+  ] as const;
+  for (const [name, run, path, method, body] of cases) {
+    const w = wire(json(name === "history.read" ? "<html>old bytes</html>" : name === "history.list" ? [{ hash, at: "2026-12-01" }] : { ok: true }));
+    await run(client(w.send));
+    const [sent] = w.seen;
+    assertEquals(w.seen.length, 1, `${name}: one request`);
+    assertEquals(sent?.path, path, `${name}: path`);
+    assertEquals(sent?.method, method, `${name}: method`);
+    assertEquals(sent?.headers["content-type"], body === null ? undefined : "application/json", `${name}: content-type`);
+    assertEquals(sent?.body, body, `${name}: body`);
+    // the local history routes gate on nothing: the studio server is the author's own
+    assertEquals(sent?.headers["authorization"], "Bearer tok-123", `${name}: the author's token rides it anyway, harmlessly`);
+  }
+});
+
+Deno.test("studio api: the history keeps the route's own shapes - a bare list and a bare string", async () => {
+  const versions = await client(wire(json([{ hash: "a1", at: "2026-12-01" }, { hash: "b2", at: "2026-12-02" }])).send).history.list("a");
+  assertEquals(versions.length, 2);
+  assertEquals(versions[0], { hash: "a1", at: "2026-12-01" });
+  const bytes = await client(wire(json("<main><h1>Old</h1></main>")).send).history.read("a", "a1");
+  assertEquals(bytes, "<main><h1>Old</h1></main>");
+  // a deployment without the route is a refusal the caller reports, never an invented history
+  const absent = await refusal(() => client(wire(page(404)).send).history.list("a"));
+  assertEquals([absent.refusal, absent.status], ["http", 404]);
+  const notAList = await refusal(() => client(wire(json({ ok: false })).send).history.list("a"));
+  assertEquals([notAList.refusal, notAList.detail], ["malformed", "versions: expected a list"]);
+  const notBytes = await refusal(() => client(wire(json({ ok: false })).send).history.read("a", "a1"));
+  assertEquals([notBytes.refusal, notBytes.detail], ["malformed", "the version's bytes: expected a string"]);
+});
+
 Deno.test("studio api: a boot API is asked again after a transient failure, with the ladder's pauses", async () => {
   const pauses: number[] = [];
   const w = wire(json({ ok: false }, 503), json({ ok: false }, 503), json([{ kind: "hero" }]));
