@@ -83,7 +83,23 @@ type MW = Middleware<Env> | Handler<Env>;
 const router = new Router<Env>();
 
 // ---- CORS: allowlisted browser origins only (bearer-first, no credentials) ----
-const CORS_DEFAULT_ORIGINS = ["https://nanonetes.com", "https://www.nanonetes.com", "https://crm.nanonetes.com", "https://auth.nanonetes.com", "http://localhost:8770", "http://127.0.0.1:8770"];
+// One company, one session (docs/backend-and-auth.md §3). Every Nanonetes
+// surface that reads the shared `nn_session` cookie must be named here, or the
+// browser refuses to send it. `crm` was the only admin host listed, which is
+// exactly why the studio, the brain and the admin console could not share the
+// sign-in: the cookie was never allowed to travel to them.
+const CORS_DEFAULT_ORIGINS = [
+  "https://nanonetes.com",
+  "https://www.nanonetes.com",
+  "https://crm.nanonetes.com",
+  "https://admin.nanonetes.com",
+  "https://mail.nanonetes.com",
+  "https://mindlink.nanonetes.com",
+  "https://studio.nanonetes.com",
+  "https://auth.nanonetes.com",
+  "http://localhost:8770",
+  "http://127.0.0.1:8770",
+];
 function corsOrigins(env: Env): Set<string> {
   return new Set([...CORS_DEFAULT_ORIGINS, ...String(env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean)]);
 }

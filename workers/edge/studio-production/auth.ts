@@ -16,6 +16,9 @@ const COOKIE = "__Host-studio-session";
 const SESSION_SECONDS = 15 * 60;
 const RECENT_AUTH_SECONDS = 5 * 60;
 const ISSUER = "https://securetoken.google.com/nanonetes";
+// The one host that mints the company session cookie. The studio asks it — server
+// to server — who the cookie belongs to; it never asks the browser to vouch for it.
+const AUTH_HOST = "https://auth.nanonetes.com";
 // JWK representation of Firebase's documented securetoken@system.gserviceaccount.com x509 keys.
 const JWKS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const rsa = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
@@ -80,6 +83,40 @@ export function createStudioAuth({fetchImpl = fetch, now = () => Math.floor(Date
 } = {}) {
   // Only public, immutable CryptoKeys and expiry metadata cross requests. Never share request-bound I/O promises.
   let cache = {until:0, keys:new Map<string,CryptoKey>()};
+
+  /**
+   * Read the shared company session (`nn_session`, Domain=.nanonetes.com) and
+   * return the admin it belongs to, or null.
+   *
+   * The studio does NOT trust a browser-sent Origin to prove identity — that is
+   * exactly what made the old cross-site handoff fail with `Origin: null`. It
+   * asks the one host that mints the cookie (`auth.nanonetes.com`) who the
+   * cookie's owner is, server to server, and believes only that answer. The
+   * short host-only studio session is still minted locally afterwards: a 15-minute
+   * handle stays a 15-minute handle.
+   */
+  async function sharedSession(req: Request): Promise<StudioAdmin | null> {
+    const seen = (req.headers.get("Cookie") || "").split(";").map((p) => p.trim()).filter((p) => p.startsWith("nn_session="));
+    if (seen.length !== 1) return null;
+    const token = seen[0]!.slice("nn_session=".length);
+    if (!/^[a-f0-9]{64}$/.test(token)) return null;
+    try {
+      const res = await fetchImpl(`${AUTH_HOST}/api/me`, {
+        method: "GET",
+        headers: { cookie: `nn_session=${token}`, accept: "application/json" },
+        redirect: "manual",
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!res.ok) return null;
+      const body = await res.json() as { user?: { id?: unknown; isAdmin?: unknown } };
+      const user = body?.user;
+      if (!user || typeof user.id !== "string" || !user.id || user.isAdmin !== true) return null;
+      return { uid: user.id, expiresAt: now() + SESSION_SECONDS };
+    } catch {
+      // The bureau is unreachable or refused: no studio session. Never invent one.
+      return null;
+    }
+  }
   let nextMissRefresh = 0;
   async function keyForKid(kid: string) {
     const t = now();
@@ -159,9 +196,22 @@ export function createStudioAuth({fetchImpl = fetch, now = () => Math.floor(Date
         if (old) await env.STUDIO_SITES.delete(await keyFor(old));
         return reply(204,null,{"Set-Cookie":cookie("",0)});
       }
+      // Two ways to open a studio session, one identity:
+      //   1. a Firebase ID token in the Authorization header (the login page's own sign-in)
+      //   2. the company session cookie the login page already holds (nn_session)
+      // The second is the whole point of "one login": a person signed in anywhere on
+      // nanonetes.com arrives here already known, and this route trades that for the
+      // short-lived studio handle. It is same-origin by trustedRequest above, so no
+      // cross-site Origin ever decides anything.
+      let admin: StudioAdmin;
       const bearer = /^Bearer ([^\s,]+)$/i.exec(req.headers.get("Authorization") || "")?.[1];
-      if (!bearer) throw invalid();
-      const admin = await verify(bearer);
+      if (bearer) {
+        admin = await verify(bearer);
+      } else {
+        const shared = await sharedSession(req);
+        if (!shared) throw invalid();
+        admin = shared;
+      }
       const ttl = admin.expiresAt-now();
       if (ttl <= 0) throw invalid();
       const fresh = hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -170,6 +220,6 @@ export function createStudioAuth({fetchImpl = fetch, now = () => Math.floor(Date
       return reply(200,admin,{"Set-Cookie":cookie(fresh,ttl)});
     } catch (err) {return failure(err);}
   }
-  return {requireStudioAdmin,handleStudioSession,verifyPlatformIdentity:identity};
+  return {requireStudioAdmin,handleStudioSession,sharedSession,verifyPlatformIdentity:identity};
 }
-export const {requireStudioAdmin,handleStudioSession,verifyPlatformIdentity} = createStudioAuth();
+export const {requireStudioAdmin,handleStudioSession,sharedSession,verifyPlatformIdentity} = createStudioAuth();

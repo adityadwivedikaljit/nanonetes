@@ -17,6 +17,31 @@
   }
   const common = { cache: "no-store", redirect: "error" };
   let busy = false;
+  // ONE LOGIN FOR THE COMPANY (docs/backend-and-auth.md §3). A person already
+  // signed in anywhere on nanonetes.com holds the domain-wide `nn_session`
+  // cookie; the studio trades that for its own short host-only handle instead
+  // of asking for a password again. Nothing is asked of the browser here —
+  // the POST is same-origin, and the server decides who the cookie belongs to.
+  async function sharedLogin() {
+    try {
+      const res = await fetch(session, { ...common, method: "POST", credentials: "same-origin", signal: AbortSignal.timeout(15000) });
+      if (!res.ok) return false;
+      const check = await fetch(session, { ...common, credentials: "same-origin", signal: AbortSignal.timeout(15000) });
+      if (!check.ok) return false;
+      location.replace("/");
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  void (async () => {
+    status.textContent = "Checking your Nanonetes sign-in…";
+    if (await sharedLogin()) return;
+    // No company session on this browser: the form below is the only way in,
+    // and it signs in with the same account, then mints the same two cookies.
+    status.textContent = "";
+    fields.disabled = false;
+  })();
   function message(code) {
     if (code === "admin_required") return "This account does not have Studio admin access. Ask your administrator to check your access.";
     if (code === "recent_login_required") return "Sign in again to start a fresh Studio session.";

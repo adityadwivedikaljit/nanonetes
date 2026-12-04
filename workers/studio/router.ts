@@ -333,13 +333,23 @@ export async function routeStudio(
   auth: StudioAuth = productionAuth,
 ): Promise<Response> {
   const u = new URL(req.url), path = u.pathname;
+  // A plain-HTTP visit is a visitor to send onward, not a path to refuse. The zone's
+  // Always Use HTTPS normally answers first; this keeps that failure from becoming a 404
+  // if a new route is ever pointed at a Worker without the setting. Ports and credentials
+  // are still refused: those are not an address we can upgrade.
+  if (u.protocol === "http:" && !u.port && !u.username && !u.password) {
+    return new Response(null, {
+      status: 301,
+      headers: { location: `https://${u.hostname}${u.pathname}${u.search}`, "cache-control": "private, no-store" },
+    });
+  }
   if (u.protocol !== "https:" || u.port || u.username || u.password) return noRoute();
   if(env.publicPlatformEnabled){try{
     if(env.PUBLIC_LIMIT&&(path==='/platform/mcp'||path.startsWith('/platform/api/invitations/')||path==='/member/exchange')){const ip=req.headers.get('cf-connecting-ip')||'unknown';const budget=await env.PUBLIC_LIMIT.limit({key:(path==='/platform/mcp'?'agent:':'public:')+ip});if(!budget.success)return new Response('Too many requests; retry in one minute.',{status:429,headers:{'retry-after':'60','cache-control':'no-store'}});}
     if(env.expiring){const pub=await publicPlatform(req,env,env.expiring);if(pub)return pub;}
     if(u.origin!==`https://${STUDIO_HOST}`){const own=await memberWebsite(req,env);if(own)return own;
       if(!u.hostname.endsWith('.nanonetes.com')&&u.hostname!==APEX){const proof=await domainProof(req,env);if(proof)return proof;const linked=await customTarget(u.hostname,env);if(linked)return await memberWebsite(req,env,linked)??noRoute();}}
-    if(u.hostname===STUDIO_HOST){const login=await memberLogin(req,env,auth.verifyPlatformIdentity);if(login)return login;
+    if(u.hostname===STUDIO_HOST){const login=await memberLogin(req,env);if(login)return login;
       if(path.startsWith('/member/')||path==='/member')return await dispatch(memberRoutes,req,u,env,auth,{defaultGate:'member',failure:platformFailure});
       if(read(req)&&(editorAssets.has(path)||isCatalog(path))&&await member(req,env))return staticFile(req,env,path);
       if(path==='/'&&read(req)&&(navigates(req)||req.headers.get('accept')?.includes('text/html'))){const staff=await auth.requireStudioAdmin(req,env);if(staff instanceof Response)return redirect('/member/');}

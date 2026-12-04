@@ -1,29 +1,50 @@
-import { verifyPlatformIdentity, type StudioSessionEnv } from '../edge/studio-production/auth.ts';
+import { type StudioSessionEnv } from '../edge/studio-production/auth.ts';
 import { handleClientAuthoring, readPublishedClient, type StudioBaselineBucket, type StudioStateBucket, type StudioStorage } from '../edge/studio-production/client-store.ts';
 import { cookie, fail, input, json, partition, Problem, readBytes, record, sameOrigin, secret, uidKey, write } from './storage.ts';
 
 export const STUDIO='https://studio.nanonetes.com', BRAND='https://nanonetes.com';
-const BRANDS=new Set([BRAND,'https://www.nanonetes.com']);
-const SESSION='__Host-webnetes-member', FLOW='__Host-webnetes-flow';
+const SESSION='__Host-webnetes-member';
 const setCookie=(name:string,value:string,ttl:number)=>`${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${ttl}`;
 const redirect=(url:string,headers:HeadersInit={})=>new Response(null,{status:303,headers:{'location':url,'cache-control':'private, no-store','referrer-policy':'no-referrer',...headers}});
 export interface Member { owner:string; email:string; verified:boolean; expires:number; staff?:boolean }
 export interface PlatformEnv extends StudioSessionEnv {state:StudioStateBucket;ASSETS:{fetch(req:Request):Promise<Response>}; memberPublishing?:boolean;PUBLIC_LIMIT?:{limit(o:{key:string}):Promise<{success:boolean}>};}
 export async function member(req:Request,env:PlatformEnv):Promise<Member|null>{const token=cookie(req,SESSION);if(!/^[a-f0-9]{48}$/.test(token))return null;const v=await env.STUDIO_SITES.get('members/sessions/'+await uidKey(token));if(!v)return null;const m=JSON.parse(v) as Member;return /^[a-f0-9]{64}$/.test(m.owner)&&m.expires>Date.now()?m:null;}
-export async function memberLogin(req:Request,env:PlatformEnv,verify=verifyPlatformIdentity):Promise<Response|null>{
+export async function memberLogin(req:Request,env:PlatformEnv):Promise<Response|null>{
  const u=new URL(req.url);if(u.origin!==STUDIO)return null;
+ // ONE LOGIN FOR THE COMPANY (docs/backend-and-auth.md §3). `/member/signin`
+ // used to bounce the browser through the apex and back as a cross-site form
+ // POST — a POST that arrives with `Origin: null` and is refused by design,
+ // which is why nobody could enter the member Studio. The company session is a
+ // Domain=.nanonetes.com cookie, so it is already present on this host: the
+ // studio asks `auth.nanonetes.com` who it belongs to, server to server, and
+ // mints the member session from that answer. No cross-site form, no Origin to
+ // trust, no second sign-in.
  if(u.pathname==='/member/signin'&&req.method==='GET'){
-   const nonce=secret(),brand=u.searchParams.get('brand')==='www'?'https://www.nanonetes.com':BRAND;
-   return redirect(brand+'/platform/connect?state='+nonce,{'set-cookie':setCookie(FLOW,nonce,300)});
+   return redirect('/studio/login.html');
  }
  if(u.pathname==='/member/exchange'&&req.method==='POST'){
-   try{if(!BRANDS.has(req.headers.get('origin')||''))throw new Problem(403,'Untrusted sign-in origin.');if(req.headers.get('content-type')?.split(';')[0]!=='application/x-www-form-urlencoded')throw new Problem(415,'Expected a sign-in form.');
-    const data=new URLSearchParams(new TextDecoder().decode(await readBytes(req.body,24576))), nonce=cookie(req,FLOW);if(!/^[a-f0-9]{48}$/.test(nonce)||nonce!==data.get('state')||data.getAll('state').length!==1||data.getAll('id_token').length!==1)throw new Problem(403,'Sign-in expired. Start again in Studio.');
-    const identity=await verify(data.get('id_token')||'').catch(()=>{throw new Problem(401,'Sign in again with Nanonetes.');});if(identity.anonymous)throw new Problem(403,'A registered account is required.');
+   try{
+    // Transport A (kept for the studio's own login page): a Firebase ID token.
+    // Transport B (the company session): no body at all — the cookie decides.
+    const company=cookie(req,'nn_session')||'';
+    let identity:{uid:string;email:string;emailVerified:boolean;admin:boolean;anonymous:boolean};
+    if(/^[a-f0-9]{64}$/.test(company)){
+      const res=await fetch('https://auth.nanonetes.com/api/me',{method:'GET',headers:{cookie:'nn_session='+company,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(5000)}).catch(()=>null);
+      if(!res||!res.ok)throw new Problem(401,'Sign in with Nanonetes first.');
+      const me=await res.json() as {user?:{id?:unknown;email?:unknown;isAdmin?:unknown;verified?:unknown}};
+      const user=me?.user;
+      if(!user||typeof user.id!=='string')throw new Problem(401,'Sign in with Nanonetes first.');
+      identity={uid:user.id,email:typeof user.email==='string'?user.email:'',emailVerified:user.verified===true,admin:user.isAdmin===true,anonymous:false};
+    } else {
+      const body=await readBytes(req.body,24576).catch(()=>new Uint8Array(0));
+      if(body.length)throw new Problem(415,'Expected a sign-in form or a company session.');
+      throw new Problem(401,'Sign in with Nanonetes first.');
+    }
+    if(identity.anonymous)throw new Problem(403,'A registered account is required.');
     const owner=await uidKey('nanonetes/member/'+identity.uid), token=secret(),ttl=3600;
     const prev=cookie(req,SESSION);if(/^[a-f0-9]{48}$/.test(prev))await env.STUDIO_SITES.delete('members/sessions/'+await uidKey(prev));
     await env.STUDIO_SITES.put('members/sessions/'+await uidKey(token),JSON.stringify({owner,email:identity.email,verified:identity.emailVerified,staff:identity.admin===true,expires:Date.now()+ttl*1000}),{expirationTtl:ttl});
-    const h=new Headers({'location':'/member/','cache-control':'no-store','referrer-policy':'no-referrer'}); h.append('set-cookie',setCookie(SESSION,token,ttl)); h.append('set-cookie',setCookie(FLOW,'',0));return new Response(null,{status:303,headers:h});
+    const h=new Headers({'location':'/member/','cache-control':'no-store','referrer-policy':'no-referrer'}); h.append('set-cookie',setCookie(SESSION,token,ttl)); return new Response(null,{status:303,headers:h});
    }catch(e){return fail(e);}
  }
  if(u.pathname==='/member/session'){try{if(req.method==='DELETE'){sameOrigin(req);const token=cookie(req,SESSION);if(/^[a-f0-9]{48}$/.test(token))await env.STUDIO_SITES.delete('members/sessions/'+await uidKey(token));return new Response(null,{status:204,headers:{'set-cookie':setCookie(SESSION,'',0),'cache-control':'no-store'}});}if(req.method!=='GET')return json({error:'Method not allowed'},405);const m=await member(req,env);return m?json({email:m.email,emailVerified:m.verified,staff:m.staff===true,workspaceId:m.owner,expiresAt:Math.floor(m.expires/1000)}):json({error:'Sign in with Nanonetes.'},401);}catch(e){return fail(e);}}
