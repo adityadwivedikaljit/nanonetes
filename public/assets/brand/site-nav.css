@@ -1,0 +1,103 @@
+/* One navigation for every public Nanonetes page.
+   The bar is deliberately quiet: a hairline, a wordmark, grouped menus and one
+   solid pill. Panels open on hover and on keyboard focus; touch gets a drawer. */
+.nn-head{
+  --nn-bg:#f4f4ef;
+  --nn-ink:#141412;
+  --nn-soft:#595951;
+  --nn-rule:#c9c9bf;
+  --nn-signal:#2d5da8;
+  --nn-raise:color-mix(in srgb,var(--nn-ink) 4%,var(--nn-bg));
+  --nn-hover:color-mix(in srgb,var(--nn-ink) 7%,transparent);
+  position:sticky;top:0;z-index:40;background:var(--nn-bg);color:var(--nn-ink);
+  border-bottom:1px solid var(--nn-rule);
+  font-family:var(--sans,"Barlow",system-ui,sans-serif);
+  transition:box-shadow .18s ease;
+}
+.nn-head{background:#f4f4ef}
+html[data-theme=dark] .nn-head{background:#121216;--nn-bg:#121216;--nn-ink:#ecece8;--nn-soft:#b2b2aa;--nn-rule:#3e3e43;--nn-signal:#7ea6e8}
+.nn-head .nn-moon{display:none}
+html[data-theme=dark] .nn-head .nn-sun{display:none}
+html[data-theme=dark] .nn-head .nn-moon{display:block}
+.nn-head.is-scrolled{box-shadow:0 10px 30px -22px rgba(0,0,0,.45)}
+.nn-head-in{max-width:1480px;margin:0 auto;height:66px;display:flex;align-items:center;gap:clamp(8px,1.4vw,22px);padding:0 clamp(16px,2.6vw,44px)}
+.nn-head .nn-word{font:750 1.42rem/1 var(--sans,system-ui,sans-serif);letter-spacing:-.03em;text-decoration:none;color:var(--nn-ink);display:inline-flex;align-items:center;gap:.52rem;flex:none}
+.nn-head .nn-word::before{content:"";inline-size:.56em;block-size:.56em;border-radius:50%;background:var(--nn-signal);flex:none}
+
+.nn-main{display:flex;align-items:center;gap:clamp(2px,.9vw,10px);min-width:0}
+.nn-item{position:relative}
+.nn-trigger{display:inline-flex;align-items:center;gap:5px;padding:9px 8px;border-radius:8px;text-decoration:none;color:var(--nn-ink);font-size:13.5px;font-weight:600;letter-spacing:-.006em;white-space:nowrap;line-height:1.15}
+.nn-trigger:hover{background:var(--nn-hover)}
+.nn-trigger .nn-chev{width:9px;height:9px;opacity:.5;transition:transform .16s ease}
+.nn-item:hover .nn-chev,.nn-item:focus-within .nn-chev{transform:rotate(180deg);opacity:.9}
+
+/* The panel is in the DOM for every visitor; visibility is the only thing JS-free CSS changes. */
+.nn-panel{position:absolute;top:calc(100% + 17px);left:-10px;z-index:2;width:min(660px,calc(100vw - 36px));
+  display:grid;grid-template-columns:minmax(0,1fr) 214px;gap:18px;padding:18px;
+  background:var(--nn-bg);border:1px solid var(--nn-rule);border-radius:16px;
+  box-shadow:0 30px 60px -30px rgba(12,14,20,.55),0 2px 8px -4px rgba(12,14,20,.18);
+  opacity:0;visibility:hidden;transform:translateY(-5px);pointer-events:none;
+  transition:opacity .14s ease,transform .14s ease,visibility .14s}
+.nn-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px}
+.nn-item:hover .nn-panel,.nn-item:focus-within .nn-panel{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.nn-item:nth-last-child(-n+3) .nn-panel{left:auto;right:-10px}
+.nn-links{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;align-content:start}
+.nn-group-label{grid-column:1/-1;margin:2px 8px 4px;font:500 10px/1.3 var(--mono,ui-monospace,monospace);letter-spacing:.11em;text-transform:uppercase;color:var(--nn-soft)}
+.nn-link{display:grid;gap:2px;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--nn-ink)}
+.nn-link:hover{background:var(--nn-hover)}
+.nn-link b{font-size:13.5px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.nn-link span{font-size:12px;line-height:1.45;color:var(--nn-soft)}
+.nn-feature{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:14px;border-radius:12px;background:var(--nn-raise);text-decoration:none;color:var(--nn-ink);border:1px solid transparent}
+.nn-feature:hover{border-color:var(--nn-rule)}
+.nn-feature .f-label{font:500 10px/1.3 var(--mono,ui-monospace,monospace);letter-spacing:.11em;text-transform:uppercase;color:var(--nn-soft)}
+.nn-feature b{font-size:14.5px;font-weight:680;line-height:1.3;letter-spacing:-.015em}
+.nn-feature span{font-size:12px;line-height:1.5;color:var(--nn-soft)}
+.nn-feature .f-arrow{font-family:var(--mono,monospace);font-size:15px;line-height:1;align-self:flex-end}
+
+.nn-right{display:flex;align-items:center;gap:clamp(6px,1vw,14px);margin-left:auto;flex:none}
+.nn-theme{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--nn-rule);border-radius:50%;background:transparent;color:var(--nn-ink);cursor:pointer;flex:none}
+.nn-theme:hover{border-color:var(--nn-soft)}
+.nn-head .auth-slot{display:flex;align-items:center;order:0}
+.nn-head .nn-cta{order:1}
+.nn-head .nn-burger{order:2}
+.nn-head .auth-signin{border:0;padding:8px 4px;font-size:13.5px;font-weight:600;color:var(--nn-soft);text-decoration:none;white-space:nowrap}
+.nn-head .auth-signin:hover{color:var(--nn-ink)}
+.nn-head .auth-account summary{display:flex;align-items:center;gap:7px;font-size:13.5px;cursor:pointer}
+.nn-head .auth-monogram{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--nn-ink);color:var(--nn-bg);font-weight:700}
+.nn-head .auth-label{max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nn-head .auth-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:180px;padding:6px;background:var(--nn-bg);border:1px solid var(--nn-rule);border-radius:12px;box-shadow:0 20px 40px -24px rgba(0,0,0,.5);z-index:5}
+.nn-head .auth-menu>*{display:block;width:100%;padding:9px 11px;border-radius:7px;text-align:left;font-size:13.5px;text-decoration:none;color:var(--nn-ink)}
+.nn-head .auth-menu>*:hover{background:var(--nn-hover)}
+.nn-cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 18px;border-radius:64px;background:var(--nn-ink);color:var(--nn-bg);font-size:13.5px;font-weight:650;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;border:1px solid var(--nn-ink)}
+.nn-cta:hover{background:var(--nn-signal);border-color:var(--nn-signal);color:#fff}
+.nn-burger{display:none;place-items:center;width:38px;height:38px;border:1px solid var(--nn-rule);border-radius:50%;background:transparent;color:var(--nn-ink);cursor:pointer}
+.nn-burger span{display:block;width:15px;height:1.5px;background:currentColor;position:relative}
+.nn-burger span::before,.nn-burger span::after{content:"";position:absolute;left:0;width:15px;height:1.5px;background:currentColor}
+.nn-burger span::before{top:-4.5px}.nn-burger span::after{top:4.5px}
+.nn-head :focus-visible,.nn-head a:focus-visible,.nn-head button:focus-visible{outline:2px solid var(--nn-signal);outline-offset:2px;border-radius:6px}
+
+@media(max-width:1180px){
+  .nn-main{display:none}
+  .nn-burger{display:grid}
+  .nn-head-in{height:60px}
+  .nn-head .auth-label{display:none}
+  body.nn-nav-open{overflow:hidden}
+  body.nn-nav-open .nn-main{display:block;position:fixed;inset:60px 0 0;z-index:3;overflow:auto;background:var(--nn-bg);padding:14px clamp(16px,5vw,40px) 40px;border-top:1px solid var(--nn-rule)}
+  body.nn-nav-open .nn-item{border-bottom:1px solid var(--nn-rule)}
+  body.nn-nav-open .nn-trigger{display:flex;justify-content:space-between;width:100%;padding:15px 2px;font-size:15px;border-radius:0}
+  body.nn-nav-open .nn-trigger .nn-chev{display:none}
+  body.nn-nav-open .nn-panel{position:static;display:grid;grid-template-columns:1fr;width:auto;padding:0 0 12px;border:0;border-radius:0;box-shadow:none;background:transparent;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  body.nn-nav-open .nn-links{grid-template-columns:1fr;gap:0}
+  body.nn-nav-open .nn-link{padding:10px 2px}
+  body.nn-nav-open .nn-feature{margin-top:8px}
+  body.nn-nav-open .nn-group-label{margin:6px 2px}
+}
+@media(max-width:760px){
+  .nn-head-in{gap:10px;padding-inline:16px}
+  .nn-head .nn-word{font-size:1.24rem}
+  .nn-cta{display:none}
+  .nn-theme{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nn-head,.nn-panel,.nn-trigger .nn-chev{transition:none}
+}

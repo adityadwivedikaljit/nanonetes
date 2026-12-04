@@ -11,7 +11,7 @@ def build(base,out):
  sdk={'firebase-app':'08b83f02859328aabb9acea9370d600ffe739d9e2c251b6668b6f6ff56a2e1d1','firebase-auth':'9b2ebba6ffced4657e12300f4187d53c8fc1762e98188e5e2005407a86e926b6'}
  for module,digest in sdk.items():
   rel='sdk/10.12.2/'+module+'.js';assert hashlib.sha256((src/rel).read_bytes()).hexdigest()==digest;fixed.append(rel)
- fixed += ['guide.css','theme.js','sdk/10.12.2/LICENSE.txt'] + ['guides/'+k+'.html' for k in ['instruments','regions','brain','mindlink','studio','agents','pricing']] + ['plates/'+v+'.png' for v in ['lateral','superior','anterior']]
+ fixed += ['guide.css','explore.css','explore.js','surface.js','plates/surface.bin','theme.js','sdk/10.12.2/LICENSE.txt'] + ['guides/'+k+'.html' for k in ['instruments','regions','brain','mindlink','studio','agents','pricing']] + ['plates/'+v+'.png' for v in ['lateral','superior','anterior']]
  for kind in ['entity','source']:
   index=json.loads((src/('data/'+kind+'-index.json')).read_text());ids2={r[0] for r in index};seen=set()
   for bin in sorted({hashlib.sha256(i.encode()).hexdigest()[:2] for i in ids2}):

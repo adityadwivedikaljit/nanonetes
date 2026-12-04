@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""The one public navigation bar.
+
+Every public page on nanonetes.com is rendered with this header: the marketing
+guides, the knowledge records and the native instrument/region/brain pages.
+It is plain semantic HTML; the menus open with CSS on hover and keyboard focus,
+and site-nav.js adds the touch drawer, theme control and scroll shadow.
+"""
+from html import escape as E
+from pathlib import Path
+
+GROUPS = [
+    ("instruments", "Instruments", "/platform/instruments/", "The library",
+     "Open the instrument library", "Fifty-one protocols, timings and interpretations, unchanged.",
+     "/instruments/", [
+         ("Overview", "Measure behaviour, one response at a time.", "/platform/instruments/"),
+         ("Practice trial", "A flanker example before the real task.", "/platform/instruments/#practice"),
+         ("Task directory", "Search by name, family or measurement.", "/platform/instruments/#directory"),
+         ("Results & consent", "Private runs, accounts and invitations.", "/platform/instruments/#results"),
+     ]),
+    ("regions", "Regions", "/platform/regions/", "The dossiers",
+     "Read a structure in context", "Coordinates, associations and the evidence trail.",
+     "/regions/", [
+         ("Overview", "Anatomy, coordinates and evidence.", "/platform/regions/"),
+         ("Dossier index", "194 region dossiers with MNI coordinates.", "/platform/regions/#dossiers"),
+         ("Coordinates", "What a point in MNI space means.", "/platform/regions/#coordinates"),
+         ("Structure or instance", "Keep the side and the identifier.", "/platform/regions/#instances"),
+     ]),
+    ("brain", "Brain", "/platform/brain/", "The atlas",
+     "Open the 3D atlas", "The cortical surface, searchable and interactive.",
+     "/brain/", [
+         ("Overview", "Phase one of MindLink.", "/platform/brain/"),
+         ("Surface views", "Turn the same surface.", "/platform/brain/#views"),
+         ("Atlas controls", "Find, isolate and follow a structure.", "/platform/brain/#navigate"),
+         ("Landmarks", "Three places to begin.", "/platform/brain/#landmarks"),
+     ]),
+    ("mindlink", "MindLink", "/platform/mindlink/", "Memory 1",
+     "Browse the entity registry", "Canonical identifiers for anatomy and tasks.",
+     "/platform/knowledge/?collection=entity", [
+         ("Overview", "A path from behaviour to evidence.", "/platform/mindlink/"),
+         ("Phase one", "Brain is the public atlas today.", "/platform/mindlink/#phase-one"),
+         ("Memory 1", "3,668 canonical entities.", "/platform/mindlink/#memory-one"),
+         ("Memory 2", "7,645 indexed sources.", "/platform/mindlink/#memory-two"),
+     ]),
+    ("studio", "Studio", "/platform/studio/", "My workspace",
+     "Open my Studio", "Edit a draft, then decide what visitors see.",
+     "https://studio.nanonetes.com/member/", [
+         ("Overview", "Publish a practice or lab site.", "/platform/studio/"),
+         ("Editing", "From a component to a page.", "/platform/studio/#components"),
+         ("Drafts & recovery", "Saving is not publishing.", "/platform/studio/#drafts"),
+         ("Domains", "A reserved address is not a published site.", "/platform/studio/#domains"),
+     ]),
+    ("agents", "Agent Skills & MCP", "/platform/agents/", "The endpoint",
+     "Read the developer guide", "Public research tools and scoped draft keys.",
+     "/platform/agents/", [
+         ("Overview", "MCP and skills for research agents.", "/platform/agents/"),
+         ("Public tools", "Search instruments and records.", "/platform/agents/#tools"),
+         ("Scoped draft keys", "One site, seven days, no publishing.", "/platform/agents/#drafts"),
+         ("Skills", "The actual skill documents.", "/platform/agents/#skills"),
+     ]),
+    ("pricing", "Pricing", "/platform/pricing/", "The plans",
+     "Compare proposed plans", "Free access plus four proposed tiers.",
+     "/platform/pricing/", [
+         ("Overview", "Five proposed plans. No checkout.", "/platform/pricing/"),
+         ("Plans", "Free plus four proposed tiers.", "/platform/pricing/#plans"),
+         ("Free access", "What works today.", "/platform/pricing/#free"),
+         ("Questions", "Billing and access answers.", "/platform/pricing/#questions"),
+     ]),
+]
+
+CHEV = ('<svg class="nn-chev" viewBox="0 0 10 10" aria-hidden="true" fill="none" '
+        'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
+        'stroke-linejoin="round"><path d="M2 3.5 5 6.5 8 3.5"/></svg>')
+THEME = ('<svg class="nn-sun" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" '
+         'stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/>'
+         '<path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>'
+         '<svg class="nn-moon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" '
+         'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+         '<path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>')
+
+
+def site_nav(active: str = "") -> str:
+    """Return the canonical header. `active` is one of the GROUPS keys."""
+    items = []
+    for key, label, href, f_label, f_title, f_desc, f_href, links in GROUPS:
+        current = ' aria-current="page"' if key == active else ""
+        rows = "".join(
+            f'<a class="nn-link" href="{E(href)}"><b>{E(title)}</b><span>{E(desc)}</span></a>'
+            for title, desc, href in links
+        )
+        items.append(
+            f'<div class="nn-item" data-nav="{key}">'
+            f'<a class="nn-trigger" id="nn-t-{key}" href="{E(href)}"{current}>{E(label)}{CHEV}</a>'
+            f'<div class="nn-panel" role="group" aria-labelledby="nn-t-{key}">'
+            f'<div class="nn-links"><p class="nn-group-label">{E(label)}</p>{rows}</div>'
+            f'<a class="nn-feature" href="{E(f_href)}">'
+            f'<span class="f-label">{E(f_label)}</span><b>{E(f_title)}</b>'
+            f'<span>{E(f_desc)}</span><span class="f-arrow" aria-hidden="true">↗</span></a>'
+            f'</div></div>'
+        )
+    return (
+        '<header class="nn-head">'
+        '<div class="nn-head-in">'
+        '<a class="nn-word" href="/">nanonetes</a>'
+        '<nav class="nn-main" id="nn-main" aria-label="Primary">' + "".join(items) + "</nav>"
+        '<div class="nn-right">'
+        f'<button class="nn-theme" id="theme-toggle" type="button" aria-label="Switch theme">{THEME}</button>'
+        '<div class="auth-slot" id="auth-slot"><a class="auth-signin" href="/account/">Sign in</a></div>'
+        '<a class="nn-cta" href="https://studio.nanonetes.com/member/">Open Studio</a>'
+        '<button class="nn-burger" type="button" aria-expanded="false" aria-controls="nn-main" aria-label="Menu"><span></span></button>'
+        "</div></div></header>"
+    )
+
+
+def site_nav_assets() -> str:
+    """Head tags every page needs, in one place."""
+    return ('<link rel="stylesheet" href="/assets/brand/site-nav.css">'
+            '<script defer src="/assets/brand/site-nav.js"></script>')
+
+
+def site_nav_ts() -> str:
+    """A generated module so Worker-served pages share the same markup."""
+    import json
+    return (
+        "// Generated by scripts/site_nav.py — do not edit by hand.\n"
+        "// The public navigation, shared by every page on nanonetes.com.\n"
+        f"export const SITE_NAV = {json.dumps(site_nav())};\n"
+        "export const SITE_NAV_ASSETS = '/assets/brand/site-nav.css';\n"
+    )
+
+
+if __name__ == "__main__":
+    root = Path(__file__).resolve().parents[1]
+    (root / "workers/platform/site-nav.generated.ts").write_text(site_nav_ts())
+    print("Wrote workers/platform/site-nav.generated.ts")

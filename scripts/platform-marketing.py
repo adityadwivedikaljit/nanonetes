@@ -6,6 +6,9 @@ from itertools import groupby
 import json, re, hashlib
 
 ROOT = Path(__file__).resolve().parents[1] / 'public'
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_nav import site_nav, site_nav_assets, site_nav_ts
 OUT = ROOT / 'platform'
 def dataset(path): return json.loads((ROOT / path).read_text())
 items = dataset('platform/data/instruments.json')
@@ -45,6 +48,22 @@ def record(id): return dataset('platform/data/entity/'+hashlib.sha256(id.encode(
 def plate():
     buttons=''.join(f'<button type="button" data-view="{slug}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,(slug,label) in enumerate([('lateral','Lateral'),('superior','Superior'),('anterior','Anterior')]))
     return f'<figure class="plate" data-plate><div class="instrument-label"><span>Atlas plate / 01</span><span>fsaverage</span></div><img width="720" height="560" src="{P}plates/lateral.png" alt="Left lateral projection of the atlas cortical surface"><figcaption><span>Cortical surface</span><span class="plate-views" aria-label="Projection">{buttons}</span></figcaption></figure>'
+def orbit_surface():
+    return f'''<figure class="surface" data-surface aria-labelledby="surface-title">
+      <header><h2 id="surface-title">Cortical surface</h2><span>fsaverage</span></header>
+      <div class="surface-stage"><img src="{P}plates/lateral.png" width="720" height="560" fetchpriority="high" alt="Left lateral view of the cortical surface"><canvas width="720" height="560" tabindex="0" aria-label="Rotatable cortical surface" aria-describedby="surface-help" hidden></canvas></div>
+      <figcaption><div class="surface-views" role="group" aria-label="Atlas orientation" hidden><button type="button" data-angle="lateral" aria-pressed="true">Side</button><button type="button" data-angle="front" aria-pressed="false">Front</button><button type="button" data-angle="top" aria-pressed="false">Top</button><button type="button" data-turn aria-pressed="false" hidden>Rotate</button></div><span data-surface-status aria-live="polite">Lateral view</span></figcaption>
+      <p id="surface-help" data-drag-help hidden>Drag sideways or use the arrow keys. Home resets the view.</p>
+    </figure>'''
+
+
+def compare(label, entries):
+    # All cases remain readable without enhancement. The browser selects one case at a time.
+    controls = ''.join(f'<button type="button" data-pick="{i}" aria-pressed="{str(i==0).lower()}">{E(title)}</button>' for i,(title,_) in enumerate(entries))
+    panes = ''.join(f'<div class="compare-case" data-case="{i}">{body}</div>' for i,(_,body) in enumerate(entries))
+    return f'<div class="comparison" data-comparison><div class="choice-line" role="group" aria-label="{E(label)}" hidden>{controls}</div>{panes}</div>'
+
+
 def trial():
     return '<figure class="trial" data-trial><div class="instrument-label"><span>Eriksen flanker</span><span>Practice only</span></div><div class="stimulus" role="img" aria-label="Five arrows. The centre points right.">← ← <b>→</b> ← ←</div><figcaption>Choose the direction of the <strong>centre arrow</strong>. Ignore the other four.</figcaption><p class="response"><button type="button" data-direction="left">← Left</button><button type="button" data-direction="right">Right →</button></p><output aria-live="polite">Illustration only. Nothing is saved or sent.</output></figure>'
 def catalog(full=False):
@@ -144,10 +163,47 @@ sections['mindlink'].append(sec('source-types','Inside the source catalogue','Wh
 sections['studio'].append(sec('draft-example','Try a draft edit','Two views of the same page.','Change the sample title below. The visitor-facing title stays put because an edit is not a publication. Your actual website has the same distinction between a working draft and the published revision.',draft_example()+actions((STUDIO,'Open a real workspace'))))
 sections['agents'].append(sec('request','Request anatomy','An inspectable, read-only call.','This request looks up one canonical entity. It asks neither for a project key nor for personal data. The returned record can be compared with the same entry in the public catalogue.',code(json.dumps({'jsonrpc':'2.0','id':1,'method':'tools/call','params':{'name':'get_knowledge_record','arguments':{'collection':'entity','id':'hippocampus'}}},indent=2))+actions(('#connect','Try a live lookup'),(ENTITY+'hippocampus','Compare the public record'))))
 sections['pricing'].append(sec('estimate','Budget illustration','Compare a proposed monthly budget.','Choose a proposed plan and a number of months. The illustration uses the displayed monthly amount. It does not include tax, discounts or a billing agreement; it cannot create a subscription.','<div class="example" data-estimate><div class="search-evidence"><label>Plan<select data-plan></select></label><label>Months<select data-months>'+''.join(f'<option>{m}</option>' for m in [1,3,6,12])+'</select></label></div><output class="estimate-result" aria-live="polite"></output><p class="caption">Illustration only. No charge or checkout.</p></div>'+actions(('#plans','Read the plan descriptions'))))
+def deep_home():
+    def panel(title, prose, *targets):
+        return f'<h3>{E(title)}</h3><p>{E(prose)}</p>'+actions(*targets)
+    region_cases=[]
+    selected=[(id,record(id)['links'][0]) for id in REGIONS[:4]]
+    landmarks=[regions[url.split('/')[-2]] for _,url in selected]
+    for i,((id,url),r) in enumerate(zip(selected,landmarks)):
+        title=r['name'];values=''.join(f'<div><dt>{axis}</dt><dd>{v}</dd></div>' for axis,v in zip('XYZ',r['mni']))
+        dots=''.join(f'<circle class="{"chosen" if j==i else "landmark"}" cx="{116+point["mni"][0]}" cy="{84-point["mni"][1]}" r="{6 if j==i else 3}"/>' for j,point in enumerate(landmarks))
+        plot=f'<figure class="coordinate-plot"><svg viewBox="0 0 232 120" aria-hidden="true"><path d="M116 8V112 M25 84H207"/>{dots}</svg><figcaption>X by Y · relative position in MNI space</figcaption></figure>'
+        readout=f'<div><p class="instrument-label">MNI coordinates / mm</p><h3>{E(title)}</h3><dl class="axes">{values}</dl>'+actions((url,'Read the region dossier'),(ENTITY+id,'Open the exact registry entry'))+'</div>'
+        region_cases.append((title,f'<div class="region-coordinate">{readout}{plot}</div>'))
+    evidence_cases=[
+        ('An instrument',panel('Eriksen flanker','Start with the instrument record. Its mapped entities are references to investigate, not a scan or diagnosis.',(ENTITY+'instrument-flanker','Read the instrument record'),('/instruments/flanker/','Read the protocol'))),
+        ('A structure',panel('Anterior cingulate gyrus','The selected midline entry names the specific anatomical instance. Its dossier and sources are separate records.',(CASE,'Read the registry entry'),('/regions/cg-m/','Read the dossier'))),
+        ('A source',panel('Research metadata','The region-master entry points to the anatomical literature. The public index also carries individual paper records and their available links.',(PAPER,'Open the region master'),(ARTICLE,'Open an example paper'))),
+    ]
+    sharing_cases=[
+        ('Ordinary visit',panel('You run the task. The link sender sees nothing.','An ordinary link does not deliver your activity to the person who sent it.',('/instruments/who5/','Read the WHO-5 guide'))),
+        ('Private account',panel('A result can stay with you.','Sign in to keep supported completed results across devices. A guest run is not an account backup.',(ACCOUNT,'Your results'))),
+        ('Research invitation',panel('The recipient is named before you choose.','Adults who explicitly opt in can share numeric observations, including incomplete runs, with that recipient. This comparison does not send or collect anything.',(ASSIGN,'Invitation console'))),
+    ]
+    contact_cases=[
+        ('Clinical work',panel('Read a guide, then try the task privately.','Compare the question you are asking with what the instrument actually measures.',('#instruments','Try a practice trial'),(product('instruments'),'Browse instrument families'))),
+        ('Research',panel('Follow a claim to its record.','Start with a named entity, compare the literature, or connect a read-only research client.',('#evidence','Trace a research record'),(AGENT,'Read the agent guide'))),
+        ('Build a site',panel('Edit a draft without changing a public page.','A practice, lab or site owner can review a draft before publishing. The public site and working draft are different versions.',('#publication','Try a draft edit'),(product('studio'),'Discover Studio'))),
+    ]
+    editors={
+        'library': catalog(True)+actions((product('instruments')+'#directory','Explore protocols and privacy'),('/instruments/','Open the native library')),
+        'regions': compare('Compare region records',region_cases)+actions((product('regions'),'Explore Regions'),('/regions/','All region dossiers')),
+        'evidence': compare('Trace a research record',evidence_cases)+evidence()+f'<p class="caption">{counts["entities"]:,} canonical entities · {counts["sources"]:,} source records</p>',
+        'sharing': compare('Compare result recipients',sharing_cases)+actions((PRIVACY,'Data and sharing')),
+        'contact': compare('Choose a starting point',contact_cases)+actions((PRICES,'View proposed pricing'),('mailto:dwikaljit@gmail.com?subject=Nanonetes','Contact Nanonetes')),
+    }
+    return [(id,label,title,lead,editors.get(id,body)) for id,label,title,lead,body in sections['home']]
+
+
 sections['home'].insert(-1,sec('publication','Draft & publication','What will a visitor actually see?','A working draft is private even after autosave. Try editing the sample title, then compare the two versions. On a real site, the owner chooses when the visitor-facing page changes.',draft_example()+actions((product('studio')+'#domains','How site addresses work'),(product('studio')+'#drafts','Autosave and recovery'))))
 
 heroes={
- 'home':('Field guide / Nanonetes','Neurotech &amp; psytech,<br>built for the clinic.','Run a behavioural instrument, explore the anatomy behind it, or build a website for your practice. Start with a question and follow it to the evidence.',[('/instruments/','Open the instruments'),('/brain/','Explore Brain')],plate),
+ 'home':('Field guide / Nanonetes','Neurotech &amp; psytech,<br>built for the clinic.','Turn the atlas. Try an instrument. Follow the evidence. Bring what you learn to a practice or research site.',[],orbit_surface),
  'instruments':('01 / Behavioural measurement','The instrument<br>library.','Choose a behavioural task or a self-report scale. Read its protocol, try a practice response and see where a completed result goes.',[('/instruments/','Open the library'),('#directory','Find an instrument')],lambda:sample('Library / at a glance',[('Runnable instruments',str(len(items))),('Families',str(len({r['group'] for r in items}))),('First example','Flanker')],'Public protocols · browser-native tasks')),
  'regions':('02 / Anatomical dossiers','Regions, in<br>context.','Follow a named structure from its atlas coordinates to associated tasks and literature. Keep the exact anatomical entry with the reference.',[('/regions/','Open the directory'),('#case','Follow an example')],plate),
  'brain':('03 / Spatial anatomy','Explore the<br>human brain.','Move between surface, slice and structure in the interactive atlas. Brain is the first public phase of MindLink.',[('/brain/','Launch the atlas'),('#navigate','How to explore')],plate),
@@ -156,19 +212,38 @@ heroes={
  'agents':('06 / Developer tools','Agent Skills<br>&amp; MCP.','Let an agent look up a public research record or help edit one private website. Those are different permissions. Start with a real public request.',[('#connect','Try the endpoint'),('#skills','Get the skills')],lambda:sample('Tool discovery / MCP',[('Transport','HTTP'),('Public tools','03'),('Scoped draft tools','02')],'Stateless Streamable HTTP · JSON-RPC 2.0')),
  'pricing':('07 / Access','Plans &amp;<br>pricing.','Explore Nanonetes for free. Compare the proposed monthly plans for individual practices, research teams and institutions. Billing is not enabled.',[('#plans','Compare plans'),('#free','What is free now?')],lambda:sample('Subscription status',[('Available','Free'),('Paid tiers','Proposed'),('Checkout','Not enabled')],'No payment details are requested.'))}
 
+def start_links():
+    entries = [
+        ('/instruments/', 'Open the instruments', f'{len(items)} tasks and scales'),
+        ('/brain/', 'Explore Brain', 'Interactive 3D atlas'),
+        (product('studio'), 'Discover Studio', 'Publish a practice or lab site'),
+    ]
+    return '<nav class="start-links" aria-label="Start exploring"><ul>'+''.join(
+        f'<li><a href="{E(url)}"><span>{E(label)}</span><small>{E(detail)}</small><span aria-hidden="true">↗</span></a></li>'
+        for url,label,detail in entries
+    )+'</ul></nav>'
+
+
 def header():
-    nav=[]
-    for k,(name,launch,url) in domains.items():
-        topics=''.join(a(product(k)+'#'+s[0],s[1]) for s in sections[k]);nav.append(f'<details class="domain"><summary>{E(name)}</summary><div class="fly">{a(product(k),name+" overview")}{a(url,launch)}<details class="layer"><summary>Chapters</summary><div class="subfly">{topics}</div></details></div></details>')
-    return '<header class="mast"><a class="wordmark" href="/">nanonetes</a><button class="nav-switch" type="button" aria-expanded="false" aria-controls="domain-nav">Menu</button><nav id="domain-nav" aria-label="Platform destinations">'+''.join(nav)+'</nav><div class="auth-slot" id="auth-slot"><a class="auth-signin" href="/account/">Sign in</a></div>'+theme+'</header>'
+    return site_nav(active.strip() if False else '')
+
 def rail(k):
     nav='<span class="rail-label">Platform index</span>'+''.join(f'<a href="{product(d)}"'+(' aria-current="page"' if d==k else '')+f'><small>{i:02}</small>{E(v[0])}</a>' for i,(d,v) in enumerate(domains.items(),1));chapters='<span class="rail-label">On this page</span>'+''.join(a('#'+s[0],s[1]) for s in sections[k]);return '<aside class="rail"><details open><summary>Browse domains &amp; chapters</summary><nav aria-label="Field guide index">'+a('/','Overview')+nav+chapters+'</nav></details></aside>'
 def page(k):
-    eyebrow,title,lead,cta,figure=heroes[k];name='Overview' if k=='home' else domains[k][0];url='/' if k=='home' else product(k);ptitle='Nanonetes — Neurotech & psytech, built for the clinic' if k=='home' else name+' · Nanonetes';h=header();content=''.join(f'<section class="chapter" id="{id}" aria-labelledby="h-{id}"><p class="folio">{i:02} <span>/</span> {E(label)}</p><h2 id="h-{id}">{E(t)}</h2><p class="intro">{E(l)}</p>{body}</section>' for i,(id,label,t,l,body) in enumerate(sections[k],1));nextk='instruments' if k=='home' else list(domains)[(list(domains).index(k)+1)%len(domains)];return f'''<!doctype html>
-<html lang="en" data-zcode-design><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(ptitle)}</title><meta name="description" content="{E(lead)}"><link rel="canonical" href="https://www.nanonetes.com{url}"><meta property="og:title" content="{E(ptitle)}"><meta property="og:description" content="{E(lead)}">{icon}<script type="importmap">{{"imports":{{"https://www.gstatic.com/firebasejs/10.12.2/":"/platform/sdk/10.12.2/"}}}}</script><script src="/platform/theme.js"></script><link rel="stylesheet" href="/platform/guide.css"><script defer src="/platform/menu.js"></script></head>
-<body data-guide="{k}"><a class="skip" href="#main">Skip to content</a>{h}<div class="spread">{rail(k)}<main id="main"><section class="cover" aria-labelledby="page-title"><div class="cover-top"><span>{E(eyebrow)}</span><span>Research &amp; practice</span></div><div class="cover-grid"><div><h1 id="page-title">{title}</h1><p class="deck">{E(lead)}</p>{actions(*cta)}</div>{figure()}</div><div class="cover-foot"><span>Nanonetes / {E(name)}</span>{a('#'+sections[k][0][0],'Read the guide ↓')}</div></section>{content}<footer><p class="folio">Continue exploring</p><h2>{a(product(nextk),domains[nextk][0]+' →')}</h2>{actions((ACCOUNT,'Your account'),(PRIVACY,'Data and sharing'),('mailto:dwikaljit@gmail.com','Contact'))}<p class="caption">nanonetes · Cognitive modelling, computational neuroscience and psychology</p></footer></main></div>{dialog}<script src="/assets/brand/firebase-config.js"></script><script type="module" src="/assets/brand/auth.js"></script></body></html>'''
+    eyebrow,title,lead,cta,figure=heroes[k];name='Overview' if k=='home' else domains[k][0];url='/' if k=='home' else product(k);ptitle='Nanonetes — Neurotech & psytech, built for the clinic' if k=='home' else name+' · Nanonetes';h=site_nav('' if k=='home' else k)
+    chapters=deep_home() if k=='home' else sections[k]
+    content=''.join(f'<section class="chapter" id="{id}" aria-labelledby="h-{id}"><header class="chapter-head"><p class="folio">{i:02} <span>/</span> {E(label)}</p><h2 id="h-{id}">{E(t)}</h2><p class="intro">{E(l)}</p></header>{body}</section>' for i,(id,label,t,l,body) in enumerate(chapters,1))
+    cover_copy=f'<h1 id="page-title">{title}</h1><p class="deck">{E(lead)}</p>'
+    cover_paths=actions(('#instruments','Try a task'))+start_links()
+    cover_grid=(f'<div class="cover-copy">{cover_copy}</div>{figure()}<div class="cover-paths">{cover_paths}</div>' if k=='home' else f'<div class="cover-copy">{cover_copy}{actions(*cta)}</div>{figure()}')
+    home_script=f'<script type="module" src="{P}surface.js"></script><script defer src="{P}explore.js"></script>' if k=='home' else ''
+    home_style=f'<link rel="stylesheet" href="{P}explore.css">' if k=='home' else ''
+    nextk='instruments' if k=='home' else list(domains)[(list(domains).index(k)+1)%len(domains)];return f'''<!doctype html>
+<html lang="en" data-zcode-design><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(ptitle)}</title><meta name="description" content="{E(lead)}"><link rel="canonical" href="https://www.nanonetes.com{url}"><meta property="og:title" content="{E(ptitle)}"><meta property="og:description" content="{E(lead)}">{icon}<script type="importmap">{{"imports":{{"https://www.gstatic.com/firebasejs/10.12.2/":"/platform/sdk/10.12.2/"}}}}</script><script src="/platform/theme.js"></script><link rel="stylesheet" href="/platform/guide.css">{site_nav_assets()}{home_style}<script defer src="/platform/menu.js"></script></head>
+<body data-guide="{k}"><a class="skip" href="#main">Skip to content</a>{h}<div class="spread">{rail(k)}<main id="main"><section class="cover" aria-labelledby="page-title"><div class="cover-top"><span>{E(eyebrow)}</span></div><div class="cover-grid">{cover_grid}</div><div class="cover-foot"><span>{'Platform guide' if k=='home' else E(name)+' guide'}</span>{a('#'+sections[k][0][0],'Start with '+sections[k][0][1].lower()+' ↓')}</div></section>{content}<footer><p class="folio">Continue exploring</p><h2>{a(product(nextk),domains[nextk][0]+' →')}</h2>{actions((ACCOUNT,'Your account'),(PRIVACY,'Data and sharing'),('mailto:dwikaljit@gmail.com','Contact'))}<p class="caption">nanonetes · Cognitive modelling, computational neuroscience and psychology</p></footer></main></div>{dialog}<script src="/assets/brand/firebase-config.js"></script><script type="module" src="/assets/brand/auth.js"></script>{home_script}</body></html>'''
 
 if __name__=='__main__':
+    (Path(__file__).resolve().parents[1]/'workers/platform/site-nav.generated.ts').write_text(site_nav_ts())
     dest=OUT/'guides';dest.mkdir(exist_ok=True)
     for k in heroes:
         path=OUT/'home.html' if k=='home' else dest/(k+'.html');path.write_text(page(k)+'\n');print(path.relative_to(ROOT),len(sections[k]),'chapters')

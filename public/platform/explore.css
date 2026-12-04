@@ -1,0 +1,75 @@
+/* Editorial experiments belong to the public homepage, not the native atlas or instrument tools. */
+[data-guide=home]{--c-observatory:#101216;--c-display:#e9edf2;--c-display-soft:#b0b8c7;--c-display-rule:#40454e;--c-display-focus:#9ebcf3;--c-display-hover:#1d222c}
+[data-guide=home] .cover{background:var(--c-observatory);color:var(--c-display);padding-top:clamp(22px,3.15cqw,54px)}
+[data-guide=home] .cover :focus-visible{outline-color:var(--c-display-focus)}
+[data-guide=home] .cover :where(a,button):hover{color:var(--c-display-focus)}
+[data-guide=home] .cover-top,[data-guide=home] .cover-foot,[data-guide=home] .deck,[data-guide=home] .start-links small{color:var(--c-display-soft)}
+[data-guide=home] .cover-top{padding-bottom:16px;border-bottom:1px solid var(--c-display-rule)}
+[data-guide=home] .cover-grid{grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);grid-template-rows:auto auto;align-items:center;gap:18px clamp(22px,3.5cqw,62px);padding-block:clamp(26px,3.1cqw,50px)}
+[data-guide=home] .cover-copy{align-self:end}
+[data-guide=home] .cover-paths{align-self:start}
+[data-guide=home] .cover-grid .surface{grid-column:2;grid-row:1/3}
+[data-guide=home] .cover-grid h1{font-size:clamp(42px,6.3cqw,106px);letter-spacing:-.064em}
+[data-guide=home] .cover-grid .deck{max-width:41ch;font-size:clamp(16px,1.65cqw,24px)}
+[data-guide=home] .cover .actions{margin-top:20px;gap:12px 18px}
+[data-guide=home] .cover .actions a:first-child{background:var(--c-display);border-color:var(--c-display);color:var(--c-observatory)}
+[data-guide=home] .cover .actions a:first-child:hover{background:transparent;color:var(--c-display)}
+[data-guide=home] .start-links{margin-top:24px}
+[data-guide=home] .start-links ul,[data-guide=home] .start-links li,[data-guide=home] .cover-foot{border-color:var(--c-display-rule)}
+[data-guide=home] .start-links a{min-height:44px}
+.surface{min-width:0;margin:0;font-family:var(--mono)}
+.surface>header,.surface figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;font-size:12px;color:var(--c-display-soft);flex-wrap:wrap}
+.surface>header h2{font:650 clamp(23px,2.9cqw,43px)/1.12 var(--sans);letter-spacing:-.045em;color:var(--c-display)}
+.surface-stage{position:relative;aspect-ratio:1.14;display:grid;place-items:center;isolation:isolate;overflow:hidden;margin-block:12px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--c-display-rule) calc(50% - .5px),var(--c-display-rule) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),var(--c-display-rule) calc(50% - .5px),var(--c-display-rule) calc(50% + .5px),transparent calc(50% + .5px));border-block:1px solid var(--c-display-rule)}
+.surface-stage canvas,.surface-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.surface-stage img{padding:8%;filter:brightness(1.14)}
+.surface-stage canvas{touch-action:pan-y;cursor:grab}
+.surface-stage canvas:active{cursor:grabbing}
+.surface-stage canvas:focus-visible{outline-offset:-3px}
+.surface-views,.choice-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+.surface-views button,.choice-line button{min-height:44px;padding:5px 2px;white-space:nowrap}
+.surface-views button[aria-pressed=true]{color:var(--c-display);box-shadow:inset 0 -2px var(--c-display-focus)}
+.surface [data-drag-help]{font-size:12px;line-height:1.5;color:var(--c-display-soft);margin-top:6px}
+[data-guide=home] .comparison{max-width:940px;margin-block:24px}
+.choice-line{border-block:1px solid var(--c-rule);padding-block:4px}
+.choice-line button{font-weight:630;white-space:normal;text-align:left}
+.choice-line button[aria-pressed=true]{color:var(--c-signal);box-shadow:inset 0 -2px var(--c-signal)}
+.compare-case{padding:clamp(16px,3cqw,38px) 0;border-bottom:1px solid var(--c-rule)}
+.compare-case>p{margin-top:10px;max-width:60ch;color:var(--c-soft)}
+.compare-case>.instrument-label{margin:0 0 12px}
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;max-width:28rem}
+.axes>div{border-bottom:1px solid var(--c-rule);padding-bottom:8px}
+.region-coordinate{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px 40px;align-items:end}
+.coordinate-plot{min-width:0;border-top:1px solid var(--c-rule);padding-top:10px}
+.coordinate-plot svg{display:block;width:100%;max-height:180px;fill:none;stroke:var(--c-rule);stroke-width:1}
+.coordinate-plot .landmark{fill:var(--c-soft);stroke:none}
+.coordinate-plot .chosen{fill:var(--c-signal);stroke:var(--c-paper);stroke-width:2}
+.coordinate-plot figcaption{font:12px/1.5 var(--mono);color:var(--c-soft);text-align:center}
+.axes dt{font:12px/1.5 var(--mono);color:var(--c-soft)}
+.axes dd{font:650 clamp(29px,5.3cqw,61px)/1 var(--sans);letter-spacing:-.075em;font-variant-numeric:tabular-nums}
+.trial-log{margin-top:22px;border-top:1px solid var(--c-rule);padding-top:10px}
+.trial-log ol{display:flex;flex-wrap:wrap;gap:7px 17px;list-style:none;padding:8px 0 0;font-size:14px;color:var(--c-soft)}
+.trial-log strong{color:var(--c-ink)}
+[data-guide=home] #publication .response{margin-top:14px}
+[data-guide=home] #publication output{display:block;margin-top:8px;font-size:14px;color:var(--c-soft)}
+[data-guide=home] #instruments .stimulus{display:block;min-height:clamp(124px,16cqw,220px);background:var(--c-observatory);color:var(--c-display);text-align:center;line-height:clamp(124px,16cqw,220px);margin-block:14px}
+[data-guide=home] #instruments .stimulus b{font-weight:800}
+@container (max-width:900px){
+  [data-guide=home] .cover-grid{gap:25px}
+  [data-guide=home] .cover-grid .deck{font-size:16px}
+  .surface [data-surface-status]{flex-basis:100%}
+}
+@container (max-width:690px){
+  [data-guide=home] .cover-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:20px}
+  [data-guide=home] .cover-grid h1{font-size:clamp(35px,10.5cqw,64px)}
+  [data-guide=home] .cover-grid .surface{grid-column:1;grid-row:auto}
+  .surface-stage{aspect-ratio:1.38}
+  .surface>header h2{font-size:24px}
+  .choice-line{gap:2px 12px}
+  .region-coordinate{grid-template-columns:minmax(0,1fr)}
+  .coordinate-plot{max-width:23rem}
+}
+@container (max-width:375px){
+  [data-guide=home] .cover .actions{gap:8px 12px}
+  [data-guide=home] .cover .actions a{font-size:.86rem}
+}

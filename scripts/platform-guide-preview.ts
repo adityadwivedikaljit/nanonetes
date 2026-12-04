@@ -15,7 +15,8 @@ Deno.serve({hostname:'127.0.0.1',port:8895},async req=>{const u=new URL(req.url)
   const branded=new Request(brand+path+u.search,{method:req.method});const guide=guides.find(g=>path==='/platform/'+g+'/');
   if(path==='/'||guide)return marketing(branded,assets,guide||'home');
   if(path==='/platform/knowledge/'||/^\/platform\/knowledge\/(entity|source)\/[\w-]+$/.test(path))return knowledgePage(new URL(branded.url),assets);
-  if(path==='/platform/sdk/10.12.2/LICENSE.txt'||/^\/platform\/sdk\/10\.12\.2\/firebase-(app|auth)\.js$/.test(path)||/^\/platform\/(guide\.css|site\.css|menu\.js|theme\.js|agent-bridge\.mjs|skills\/(webnetes|mindlink)\/SKILL\.md|plates\/(lateral|anterior|superior)\.png)$/.test(path)||/^\/assets\/brand\/(auth|firebase-config)\.js$/.test(path))return assets.fetch(branded);
+  if(/^\/assets\/brand\/(site-nav\.css|site-nav\.js)$/.test(path))return assets.fetch(branded);
+  if(path==='/platform/sdk/10.12.2/LICENSE.txt'||/^\/platform\/sdk\/10\.12\.2\/firebase-(app|auth)\.js$/.test(path)||/^\/platform\/(guide\.css|explore\.css|site-nav\.css|site-nav\.js|explore\.js|surface\.js|site\.css|menu\.js|theme\.js|agent-bridge\.mjs|skills\/(webnetes|mindlink)\/SKILL\.md|plates\/(lateral|anterior|superior)\.png|plates\/surface\.bin)$/.test(path)||/^\/assets\/brand\/(auth|firebase-config)\.js$/.test(path))return assets.fetch(branded);
   if(/^\/(instruments|brain|regions|account)(\/|$)/.test(path)||/^\/platform\/(assignments|embed|privacy)\//.test(path))return Response.redirect(branded.url,302);
   return new Response('Not part of the editorial preview.',{status:404});
 });

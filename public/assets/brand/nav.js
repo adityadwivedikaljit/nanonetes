@@ -24,14 +24,6 @@
   });
 })();
 
-/* theme toggle (brand + battery headers) */
-const tbtn = document.getElementById("theme-toggle");
-if (tbtn) tbtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  try { localStorage.setItem("nanonetes-theme", next); } catch (e) {}
-});
-
 /* ISSUE-64 (CEO 2026-11-04): the Studio link — ADMIN-ONLY. The nav renders
  * it only when a signed-in user holds the admin claim (NN_AUTH.isAdmin);
  * everyone else never sees the door. Subtle reveal so its arrival reads as
