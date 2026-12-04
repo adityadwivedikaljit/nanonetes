@@ -30,7 +30,7 @@ echo "== pre-deploy gates =="
 # tree; it refuses a deploy whose committed bundle is not what its source builds.
 echo "-- gate: typecheck (deno check + lint + models + worker battery + artifacts + test sources) --"
 if deno task check && deno task lint && deno task test-models && deno task test-worker \
-   && deno task test-artifacts && deno task artifacts \
+   && deno task test-artifacts && deno task artifacts && deno task test-admin-nav \
    && (cd tests && deno check --node-modules-dir=manual *.ts); then
   echo "typecheck: GREEN"
 else

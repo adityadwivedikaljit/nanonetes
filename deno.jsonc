@@ -43,6 +43,10 @@
     // that moved answers 301 to its host (edge-hosts); the mail webmail's config
     // is duplicated in the Worker and cannot drift (mail config test).
     "test-hosts": "deno test --allow-read=. scripts/edge-hosts.test.ts mail-worker/src/config.test.ts",
+    // The owner's row: decided server-side, absent (byte-identically) for
+    // everyone who cannot prove the claim, present for the one person who can.
+    // Runs through the real dispatcher, not a fixture.
+    "test-admin-nav": "deno test --allow-read=.,.. workers/platform/admin-nav.test.ts workers/platform/admin-nav-live.test.ts",
     "test-studio-worker": "deno test --allow-read=.,.. workers/studio/router.test.ts tests/platform.test.ts tests/platform-marketing_test.ts workers/edge/studio-production/auth.test.ts workers/edge/studio-production/client-store.test.ts",
     // Webnetes: the round-trip fleet law + the component catalog laws (navbar
     // round-trip on every family aside, rotation moves only the header, no-op

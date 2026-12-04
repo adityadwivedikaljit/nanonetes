@@ -36,6 +36,30 @@ var SITES = {
   "psychline": "psychline"
 };
 
+// workers/platform/admin-nav.ts
+var SESSION_COOKIE = "nn_session";
+var SESSION_SHAPE = /^[a-f0-9]{64}$/;
+var AUTH_HOST = "https://auth.nanonetes.com";
+async function proveAdmin(req, fetchImpl = fetch) {
+  const seen = (req.headers.get("Cookie") || "").split(";").map((part) => part.trim()).filter((part) => part.startsWith(SESSION_COOKIE + "="));
+  if (seen.length !== 1) return false;
+  const token2 = seen[0].slice(SESSION_COOKIE.length + 1);
+  if (!SESSION_SHAPE.test(token2)) return false;
+  try {
+    const res = await fetchImpl(`${AUTH_HOST}/api/me`, {
+      method: "GET",
+      headers: { cookie: `${SESSION_COOKIE}=${token2}`, accept: "application/json" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(5e3)
+    });
+    if (!res.ok) return false;
+    const body = await res.json();
+    return body?.user?.isAdmin === true;
+  } catch {
+    return false;
+  }
+}
+
 // shared/webnetes/canon-document.ts
 var escapeText = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 var scriptLiteral = (value) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
@@ -7956,6 +7980,12 @@ var worker_default = {
     }
     if (candidate === "crm" || candidate === "admin") {
       if (url.pathname === "/" || url.pathname === "") {
+        if (candidate === "admin" && !await proveAdmin(request)) {
+          return new Response(null, {
+            status: 302,
+            headers: { location: "https://nanonetes.com/account/", "cache-control": "private, no-store" }
+          });
+        }
         return env.ASSETS.fetch(new Request(new URL("/" + candidate + "/", url.origin), request));
       }
       return env.ASSETS.fetch(request);

@@ -79,7 +79,43 @@ Deno.test("hosts: www answers the same 301 as the apex", async () => {
 
 Deno.test("hosts: admin and crm each serve their own asset tree; a path that merely looks similar does not", async () => {
   const env = makeEnv(new MemoryKV());
-  for (const [host, page] of [["admin.nanonetes.com", "/admin/"], ["crm.nanonetes.com", "/crm/"]] as const) {
+  // A proved operator sees the console itself.
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (() =>
+    Promise.resolve(
+      new Response(JSON.stringify({ user: { id: "uid-owner", isAdmin: true } }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }),
+    )) as unknown as typeof fetch;
+  try {
+    const owner = await worker.fetch(
+      new Request("https://admin.nanonetes.com/", { headers: { host: "admin.nanonetes.com", cookie: "nn_session=" + "a".repeat(64) } }),
+      env,
+    );
+    assertEquals(await owner.text(), "asset:/admin/", "the proved operator receives the console");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+
+  // Everyone else is sent to the company sign-in and never receives the page.
+  const anonymous = await worker.fetch(get("admin.nanonetes.com", "/"), env);
+  assertEquals(anonymous.status, 302, "an anonymous visitor must not receive the console");
+  assertEquals(anonymous.headers.get("location"), "https://nanonetes.com/account/");
+  assertEquals(await anonymous.text(), "");
+  const forged = await worker.fetch(
+    new Request("https://admin.nanonetes.com/", { headers: { host: "admin.nanonetes.com", cookie: "nn_session=" + "b".repeat(64) } }),
+    env,
+  );
+  assertEquals(forged.status, 302, "a forged cookie must not receive the console");
+
+  // The console's own client modules still pass through, or a signed-in
+  // operator would get a page whose script never loads.
+  const asset = await worker.fetch(get("admin.nanonetes.com", "/assets/app/admin.js"), env);
+  assertEquals(asset.status, 200);
+  assertEquals(await asset.text(), "asset:/assets/app/admin.js");
+
+  for (const [host, page] of [["crm.nanonetes.com", "/crm/"]] as const) {
     const root = await worker.fetch(get(host, "/"), env);
     assertEquals(await root.text(), `asset:${page}`, `${host}/ serves ${page}`);
   }

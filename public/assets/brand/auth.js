@@ -38,29 +38,19 @@ function friendly(error) {
   return FRIENDLY[error && error.code] || (error && error.message) || "Sign-in failed.";
 }
 
-/* CRM lives in the site nav for admins ONLY — and the nav is NOT re-rendered
-   on auth changes, so the link must be removed just as deliberately as it is
-   added (otherwise it lingers after sign-out or an account switch). */
-function syncNavCrm(show) {
-  const nav = document.getElementById("site-nav");
-  if (!nav) return;
-  const existing = nav.querySelector("a[data-crm]");
-  if (show && !existing) {
-    const crmNav = document.createElement("a");
-    crmNav.href = "https://crm.nanonetes.com/";
-    crmNav.textContent = "CRM";
-    crmNav.dataset.crm = "1";
-    nav.appendChild(crmNav);
-  } else if (!show && existing) {
-    existing.remove();
-  }
-}
+/* The owner-only doors are not named here. This file is public: every
+   anonymous visitor downloads it and a shared cache may keep it, so an admin
+   destination written into it discloses the reserved areas to everyone. The
+   server decides those links instead (workers/platform/marketing.ts reads the
+   session and renders the admin row only for a proved claim). The only admin
+   fact that remains in this bundle is a boolean — true or false for the person
+   already signed in — which names nothing. */
 
 function slotRender(user) {
   const slot = document.getElementById("auth-slot");
   if (!slot) return;
   if (!user) {
-    syncNavCrm(false);
+    if (document.body.dataset.crmOpen === "1") { location.reload(); return; }
     const panel = document.getElementById("auth-panel");
     if (document.body.dataset.crmOpen === "1") { location.reload(); return; }
     if (panel) { wirePanel(); panel.hidden = false; slot.innerHTML = ""; return; }
@@ -95,32 +85,19 @@ function slotRender(user) {
   const menu = document.createElement("div");
   menu.className = "auth-menu";
   menu.setAttribute("role", "menu");
-  // dropdown law (CEO 2026-10-01): Profile / Administration / CRM / Settings —
-  // Administration and CRM exist ONLY for the admin claim, here and nowhere else
+  // The identity menu. Profile and Settings belong to whoever is signed in;
+  // the admin destinations do not live here at all — the server adds them to
+  // the nav only for a proved claim, so no page in this bundle names them.
   const profile = document.createElement("a");
   profile.setAttribute("role", "menuitem");
   profile.href = "/account/";
   profile.textContent = "Your profile";
   menu.appendChild(profile);
-  if (adminClaim) {
-    const admin = document.createElement("a");
-    admin.setAttribute("role", "menuitem");
-    admin.href = "/admin/";
-    admin.textContent = "Administration";
-    menu.appendChild(admin);
-    const crmLink = document.createElement("a");
-    crmLink.setAttribute("role", "menuitem");
-    crmLink.href = "https://crm.nanonetes.com/";
-    crmLink.textContent = "CRM";
-    menu.appendChild(crmLink);
-  }
   const settingsLink = document.createElement("a");
   settingsLink.setAttribute("role", "menuitem");
   settingsLink.href = "/account/#settings-section";
   settingsLink.textContent = "Settings";
   menu.appendChild(settingsLink);
-  syncNavCrm(!!adminClaim);
-
 
   const out = document.createElement("button");
   out.type = "button";
@@ -143,8 +120,8 @@ function slotRender(user) {
   slot.appendChild(account);
 }
 
-/* Inline sign-in panel (crm.nanonetes.com): sign-in only — Google + email.
-   No signup, no forgot, no dialog; errors render into the panel itself. */
+/* Inline sign-in panel: sign-in only — Google + email. No signup, no forgot,
+   no dialog; errors render into the panel itself. */
 function wirePanel() {
   const panel = document.getElementById("auth-panel");
   if (!panel || panel.dataset.wired) return;
@@ -258,9 +235,11 @@ onAuthStateChanged(auth, async (user) => {
       const token = await user.getIdTokenResult();
       adminClaim = !!token.claims.admin;
     } catch (e) {
-      /* claim read failed: render without admin affordances */
+      /* claim read failed: isAdmin() stays false */
     }
-    slotRender(user); // re-render with the claim known (admin affordances)
+    // The claim is published as a boolean only (window.NN_AUTH.isAdmin), for
+    // pages that own their own private affordance. Public admin links are
+    // rendered server-side and never appear in this bundle.
     // SSO cookie mint (backend-and-auth §3): the .nanonetes.com session cookie
     // can only be set by the same-site auth host. Mint it from the live
     // Firebase session once per sign-in, so every subdomain (crm, account,

@@ -13,6 +13,7 @@
  * hostname gets the 404 page — never brand content.
  */
 import { SITES, APEX } from "../../roster/site-map.js";
+import { proveAdmin } from "../platform/admin-nav.ts";
 import { composePage, pageNameOfSlug, type SiteCustomCode } from "../../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
 import { isoDate, siteSeoFilesFor, withDefaultCanonical, type SitePageInput } from "../../shared/webnetes/seo.ts";
@@ -1335,6 +1336,20 @@ export default {
     // decides which asset tree answers the page.
     if (candidate === "crm" || candidate === "admin") {
       if (url.pathname === "/" || url.pathname === "") {
+        // The console page is the one thing here that must not reach a visitor
+        // who cannot prove the claim. Its data was always server-gated, but the
+        // shell alone names every capability — impersonation, seed accounts,
+        // test-data wipes, the fleet control plane — so serving it to anyone
+        // discloses the reserved area's whole shape (CEO law: the server sees
+        // whether the person is an admin). Assets, including the console's own
+        // client modules, still pass through: they are inert without the page
+        // that wires them up, and gating them would break the signed-in console.
+        if (candidate === "admin" && !(await proveAdmin(request))) {
+          return new Response(null, {
+            status: 302,
+            headers: { location: "https://nanonetes.com/account/", "cache-control": "private, no-store" },
+          });
+        }
         return env.ASSETS.fetch(new Request(new URL("/" + candidate + "/", url.origin), request));
       }
       return env.ASSETS.fetch(request);
