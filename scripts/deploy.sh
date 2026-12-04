@@ -77,7 +77,14 @@ if [ -e "$STAGE/public/studio" ] || [ -e "$STAGE/public/__studio-private" ]; the
 fi
 grep -rl "@@V@@" "$STAGE/public" | xargs sed -i "s/@@V@@/$STAMP/g"
 
-# the edge worker: the typed source bundles into public/_worker.js
-$WRANGLER pages deploy "$STAGE/public" --project-name nanonetes --commit-dirty=true
+# The edge worker: the typed source bundles into public/_worker.js.
+#
+# --branch=main is NOT optional. Wrangler decides production-vs-preview from the
+# branch it uploads as: anything else (`HEAD` when git is detached, or a feature
+# branch) lands as a PREVIEW deployment and production keeps serving the last
+# `main` build. That is a silent no-op deploy — discovered 2026-12-05 when a
+# "successful" deploy left the live site on a build from hours earlier. The flag
+# makes every run from this script a production release.
+$WRANGLER pages deploy "$STAGE/public" --project-name nanonetes --branch=main --commit-dirty=true
 echo
 echo "Live at: https://nanonetes.pages.dev  (+ your custom domains once attached)"
