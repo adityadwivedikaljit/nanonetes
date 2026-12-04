@@ -65,9 +65,9 @@ core_routes = [
     ("https://nanonetes.com/solid-view.html", "3D Solid Brain Mesh Viewer", "Brain & Psychometrics"),
     ("https://nanonetes.com/voxel-cloud.html", "3D Voxel Cloud Brain Renderer", "Brain & Psychometrics"),
     ("https://crm.nanonetes.com/", "Nanonetes CRM — Lead & Client Pipeline", "Operations & Admin"),
-    ("https://nanonetes.com/mail/", "nn-mail — Self-Hosted Domain Webmail", "Operations & Admin"),
+    ("https://mail.nanonetes.com/", "nn-mail — Self-Hosted Domain Webmail", "Operations & Admin"),
     ("https://nanonetes.com/account/", "Nanonetes Account & Identity", "Operations & Admin"),
-    ("https://nanonetes.com/admin/", "Nanonetes Admin Control Plane", "Operations & Admin"),
+    ("https://admin.nanonetes.com/", "Nanonetes Admin Control Plane", "Operations & Admin"),
     ("https://nanonetes.com/workspace/", "Nanonetes Workspace Portal", "Operations & Admin"),
 ]
 

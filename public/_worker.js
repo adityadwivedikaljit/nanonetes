@@ -7935,11 +7935,28 @@ var worker_default = {
       return env.ASSETS.fetch(new Request(new URL(file, url.origin), request));
     }
     if (candidate === null || candidate === "" || candidate === "www") {
+      const moved = {
+        "/admin": "https://admin.nanonetes.com/",
+        "/mail": "https://mail.nanonetes.com/",
+        "/crm": "https://crm.nanonetes.com/"
+      };
+      const path = url.pathname;
+      for (const [from, to] of Object.entries(moved)) {
+        if (path === from || path === from + "/" || path.startsWith(from + "/")) {
+          return new Response(null, {
+            status: 301,
+            headers: {
+              location: to + path.slice(from.length + 1) + url.search,
+              "cache-control": "public, max-age=3600"
+            }
+          });
+        }
+      }
       return env.ASSETS.fetch(request);
     }
-    if (candidate === "crm") {
+    if (candidate === "crm" || candidate === "admin") {
       if (url.pathname === "/" || url.pathname === "") {
-        return env.ASSETS.fetch(new Request(new URL("/crm/", url.origin), request));
+        return env.ASSETS.fetch(new Request(new URL("/" + candidate + "/", url.origin), request));
       }
       return env.ASSETS.fetch(request);
     }

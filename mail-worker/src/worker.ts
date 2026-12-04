@@ -24,6 +24,22 @@
 import PostalMime from "postal-mime";
 import { UI } from "./ui";
 
+// The same public Firebase values as public/assets/brand/firebase-config.js, which
+// the webmail's sign-in expects to load from /assets/brand/. Duplicated here only
+// because this Worker has no assets binding; tests/mail-config.test.mjs proves the
+// two agree, so a change to one without the other fails the battery.
+const MAIL_FIREBASE_CONFIG = `window.NN_FIREBASE = {
+  apiKey: "AIzaSyAFEPaEzUmiXo1YecJBncuplWAv1NDUi-w",
+  authDomain: "nanonetes.firebaseapp.com",
+  projectId: "nanonetes",
+  appId: "1:709923784141:web:f9e8fc35084c5accba7084",
+  storageBucket: "nanonetes.firebasestorage.app",
+  messagingSenderId: "709923784141",
+};
+window.NN_API_BASE = "https://nanonetes-api.dwikaljit.workers.dev";
+window.NN_AUTH_HOST = "https://auth.nanonetes.com";
+`;
+
 interface Env {
   MAILDB: D1Database;
   MAILKV: KVNamespace;
@@ -306,6 +322,18 @@ const handleFetch = async (request: Request, env: Env): Promise<Response> => {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "public, max-age=60, must-revalidate",
       },
+    });
+  }
+
+  // The webmail's sign-in reads the public Firebase config, which used to be
+  // resolved by the apex because mail lived at nanonetes.com/mail. On its own
+  // host (mail.nanonetes.com) that path must answer here or the login dies
+  // silently. The values are public by design — Firebase governs access by its
+  // authorized domains, never by secrecy of this file — so this worker serves
+  // the identical config rather than adding an assets binding for one file.
+  if (p === "/assets/brand/firebase-config.js") {
+    return new Response(MAIL_FIREBASE_CONFIG, {
+      headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=300" },
     });
   }
 

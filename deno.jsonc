@@ -39,6 +39,10 @@
     // The dedicated Webnetes Worker, offline: the router's characterization (every
     // gate on the studio host, the apex and a client host), the platform handlers,
     // and the auth and client-store modules it stands on.
+    // The company's hosts: the owner-only doors are subdomains, and an apex path
+    // that moved answers 301 to its host (edge-hosts); the mail webmail's config
+    // is duplicated in the Worker and cannot drift (mail config test).
+    "test-hosts": "deno test --allow-read=. scripts/edge-hosts.test.ts mail-worker/src/config.test.ts",
     "test-studio-worker": "deno test --allow-read=.,.. workers/studio/router.test.ts tests/platform.test.ts tests/platform-marketing_test.ts workers/edge/studio-production/auth.test.ts workers/edge/studio-production/client-store.test.ts",
     // Webnetes: the round-trip fleet law + the component catalog laws (navbar
     // round-trip on every family aside, rotation moves only the header, no-op

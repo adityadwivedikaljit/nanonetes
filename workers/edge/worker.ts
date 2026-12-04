@@ -1303,6 +1303,26 @@ export default {
     }
 
     if (candidate === null || candidate === "" || candidate === "www") {
+      // The CEO's admin doors moved off the apex and onto their own hosts. An
+      // apex path that used to serve them now sends the browser onward, so one
+      // address family answers for them and nothing is reachable two ways.
+      const moved: Record<string, string> = {
+        "/admin": "https://admin.nanonetes.com/",
+        "/mail": "https://mail.nanonetes.com/",
+        "/crm": "https://crm.nanonetes.com/",
+      };
+      const path = url.pathname;
+      for (const [from, to] of Object.entries(moved)) {
+        if (path === from || path === from + "/" || path.startsWith(from + "/")) {
+          return new Response(null, {
+            status: 301,
+            headers: {
+              location: to + path.slice(from.length + 1) + url.search,
+              "cache-control": "public, max-age=3600",
+            },
+          });
+        }
+      }
       return env.ASSETS.fetch(request);
     }
 
@@ -1310,9 +1330,12 @@ export default {
     // sites): crm.nanonetes.com → /crm/. Only the page path is rewritten —
     // assets live at the project root and must pass through untouched
     // (rewriting /assets/* into /crm/assets/* 404s the whole page: A13 lesson).
-    if (candidate === "crm") {
+    // admin and mail join crm here: the company's three owner-only doors are
+    // subdomains, never apex paths. Their own workers gate the data; this only
+    // decides which asset tree answers the page.
+    if (candidate === "crm" || candidate === "admin") {
       if (url.pathname === "/" || url.pathname === "") {
-        return env.ASSETS.fetch(new Request(new URL("/crm/", url.origin), request));
+        return env.ASSETS.fetch(new Request(new URL("/" + candidate + "/", url.origin), request));
       }
       return env.ASSETS.fetch(request);
     }

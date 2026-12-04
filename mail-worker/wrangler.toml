@@ -7,8 +7,10 @@ compatibility_date = "2026-10-01"
 account_id = "87126963bd48f158786778253ca7c398"
 
 routes = [
-  { pattern = "nanonetes.com/mail", zone_name = "nanonetes.com" },
-  { pattern = "nanonetes.com/mail/*", zone_name = "nanonetes.com" },
+  # The mailbox lives on its own host, like the company's other owner-only doors.
+  # nanonetes.com/mail now 301s here (workers/edge/worker.ts), so one address
+  # family answers for the mail and nothing is served two ways.
+  { pattern = "mail.nanonetes.com/*", zone_name = "nanonetes.com" },
 ]
 
 [[d1_databases]]
