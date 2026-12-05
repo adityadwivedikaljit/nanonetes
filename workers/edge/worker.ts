@@ -13,7 +13,7 @@
  * hostname gets the 404 page — never brand content.
  */
 import { SITES, APEX } from "../../roster/site-map.js";
-import { proveAdmin } from "../platform/admin-nav.ts";
+import { proveAdmin, withAdminNav } from "../platform/admin-nav.ts";
 import { composePage, pageNameOfSlug, type SiteCustomCode } from "../../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
 import { isoDate, siteSeoFilesFor, withDefaultCanonical, type SitePageInput } from "../../shared/webnetes/seo.ts";
@@ -1323,6 +1323,22 @@ export default {
             },
           });
         }
+      }
+      // The brand homepage is a static asset (public/index.html) that carries the
+      // owner's empty slot. Pages answers it here, so this is the only place the
+      // slot can be filled for a proved admin — and the only place a non-admin's
+      // copy can stay byte-identical. Every other apex path passes through
+      // untouched: the asset server is a cache, not a decorator.
+      if ((path === "/" || path === "/index.html") && (request.method === "GET" || request.method === "HEAD") && await proveAdmin(request)) {
+        const page = await env.ASSETS.fetch(request);
+        if (page.ok) {
+          const body = withAdminNav(await page.text(), true);
+          return new Response(request.method === "HEAD" ? null : body, {
+            status: page.status,
+            headers: page.headers,
+          });
+        }
+        return page;
       }
       return env.ASSETS.fetch(request);
     }

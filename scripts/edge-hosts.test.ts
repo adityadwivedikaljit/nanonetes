@@ -77,6 +77,58 @@ Deno.test("hosts: www answers the same 301 as the apex", async () => {
   assertEquals(response.headers.get("location"), "https://admin.nanonetes.com/");
 });
 
+Deno.test("hosts: the homepage keeps the owner's slot empty for a visitor and filled for an admin", async () => {
+  // A real page, so the slot exists and the fill can be observed. This is the
+  // exact asset the apex serves.
+  const page = await Deno.readTextFile(new URL("../public/index.html", import.meta.url));
+  if (!page.includes("<!--admin-nav--><!--/admin-nav-->")) throw new Error("public/index.html lost its owner slot");
+
+  const withPage = (): WorkerEnv => ({
+    ASSETS: {
+      fetch: (req: Request) =>
+        Promise.resolve(new Response(req.method === "HEAD" ? null : page, { status: 200, headers: { "content-type": "text/html" } })),
+    },
+    STUDIO_SITES: new MemoryKV(),
+  } as WorkerEnv);
+
+  const realFetch = globalThis.fetch;
+
+  // Anonymous: the page must come back byte-identical — slot present, row absent.
+  globalThis.fetch = ((() => Promise.reject(new Error("no claim lookup for an anonymous visit"))) as unknown) as typeof fetch;
+  try {
+    const anon = await worker.fetch(get("nanonetes.com", "/"), withPage());
+    const body = await anon.text();
+    assertEquals(body, page, "an anonymous homepage was modified");
+    for (const name of ["admin.nanonetes.com", "crm.nanonetes.com", "mail.nanonetes.com"]) {
+      if (body.includes(name)) throw new Error(`an anonymous homepage names ${name}`);
+    }
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+
+  // A proved admin: the row replaces the slot, and nothing else changes.
+  globalThis.fetch = (() =>
+    Promise.resolve(
+      new Response(JSON.stringify({ user: { id: "uid-owner", isAdmin: true } }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }),
+    )) as unknown as typeof fetch;
+  try {
+    const admin = await worker.fetch(
+      new Request("https://nanonetes.com/", { headers: { host: "nanonetes.com", cookie: "nn_session=" + "a".repeat(64) } }),
+      withPage(),
+    );
+    const body = await admin.text();
+    if (!body.includes('data-admin="1"')) throw new Error("a proved admin did not receive the row");
+    if (body.includes("<!--admin-nav-->")) throw new Error("the slot survived the fill");
+    const restored = body.replace(/<div class="nn-admin" data-admin="1">[\s\S]*?<\/div>/, "<!--admin-nav--><!--/admin-nav-->");
+    assertEquals(restored, page, "an admin homepage differs beyond the row");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
 Deno.test("hosts: admin and crm each serve their own asset tree; a path that merely looks similar does not", async () => {
   const env = makeEnv(new MemoryKV());
   // A proved operator sees the console itself.

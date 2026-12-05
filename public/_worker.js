@@ -37,6 +37,14 @@ var SITES = {
 };
 
 // workers/platform/admin-nav.ts
+var ADMIN_SLOT = "<!--admin-nav--><!--/admin-nav-->";
+var ADMIN_ROW = (links = true) => `<div class="nn-admin" data-admin="1"><span class="nn-admin-label">Your company</span>` + (links ? `<a href="https://admin.nanonetes.com/">Admin</a><a href="https://crm.nanonetes.com/">CRM</a><a href="https://mail.nanonetes.com/">Mail</a>` : "") + `</div>`;
+function withAdminNav(html, admin) {
+  const at = html.indexOf(ADMIN_SLOT);
+  if (at < 0) return html;
+  if (!admin) return html;
+  return html.slice(0, at) + ADMIN_ROW() + html.slice(at + ADMIN_SLOT.length);
+}
 var SESSION_COOKIE = "nn_session";
 var SESSION_SHAPE = /^[a-f0-9]{64}$/;
 var AUTH_HOST = "https://auth.nanonetes.com";
@@ -7975,6 +7983,17 @@ var worker_default = {
             }
           });
         }
+      }
+      if ((path === "/" || path === "/index.html") && (request.method === "GET" || request.method === "HEAD") && await proveAdmin(request)) {
+        const page = await env.ASSETS.fetch(request);
+        if (page.ok) {
+          const body = withAdminNav(await page.text(), true);
+          return new Response(request.method === "HEAD" ? null : body, {
+            status: page.status,
+            headers: page.headers
+          });
+        }
+        return page;
       }
       return env.ASSETS.fetch(request);
     }
