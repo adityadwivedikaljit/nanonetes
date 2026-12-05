@@ -39,6 +39,36 @@ var SITES = {
 // workers/platform/admin-nav.ts
 var ADMIN_SLOT = "<!--admin-nav--><!--/admin-nav-->";
 var ADMIN_ROW = (links = true) => `<div class="nn-admin" data-admin="1"><span class="nn-admin-label">Your company</span>` + (links ? `<a href="https://admin.nanonetes.com/">Admin</a><a href="https://crm.nanonetes.com/">CRM</a><a href="https://mail.nanonetes.com/">Mail</a>` : "") + `</div>`;
+var AUTH_SLOT = '<div class="auth-slot" id="auth-slot"><a class="auth-signin" href="/account/">Sign in</a></div>';
+function withAuthSlot(html, email) {
+  if (!email) return html;
+  const at = html.indexOf(AUTH_SLOT);
+  if (at < 0) return html;
+  const initial = (email[0] || "n").toUpperCase();
+  const chip = `<div class="auth-slot" id="auth-slot"><details class="auth-account"><summary><span class="auth-monogram">${initial}</span><span class="auth-label">${email.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])}</span></summary></details></div>`;
+  return html.slice(0, at) + chip + html.slice(at + AUTH_SLOT.length);
+}
+async function proveIdentity(req, fetchImpl = fetch) {
+  const seen = (req.headers.get("Cookie") || "").split(";").map((part) => part.trim()).filter((part) => part.startsWith(SESSION_COOKIE + "="));
+  if (seen.length !== 1) return null;
+  const token2 = seen[0].slice(SESSION_COOKIE.length + 1);
+  if (!SESSION_SHAPE.test(token2)) return null;
+  try {
+    const res = await fetchImpl(`${AUTH_HOST}/api/me`, {
+      method: "GET",
+      headers: { cookie: `${SESSION_COOKIE}=${token2}`, accept: "application/json" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(5e3)
+    });
+    if (!res.ok) return null;
+    const body = await res.json();
+    const user = body?.user;
+    if (!user || typeof user.id !== "string" || !user.id) return null;
+    return typeof user.email === "string" && user.email ? user.email : null;
+  } catch {
+    return null;
+  }
+}
 function withAdminNav(html, admin) {
   const at = html.indexOf(ADMIN_SLOT);
   if (at < 0) return html;
@@ -7984,16 +8014,21 @@ var worker_default = {
           });
         }
       }
-      if ((path === "/" || path === "/index.html") && (request.method === "GET" || request.method === "HEAD") && await proveAdmin(request)) {
-        const page = await env.ASSETS.fetch(request);
-        if (page.ok) {
-          const body = withAdminNav(await page.text(), true);
-          return new Response(request.method === "HEAD" ? null : body, {
-            status: page.status,
-            headers: page.headers
-          });
+      if ((path === "/" || path === "/index.html") && (request.method === "GET" || request.method === "HEAD")) {
+        const cookie = request.headers.get("Cookie") || "";
+        if (cookie.includes("nn_session=")) {
+          const page = await env.ASSETS.fetch(request);
+          if (page.ok) {
+            const email = await proveIdentity(request);
+            const admin = await proveAdmin(request);
+            const body = withAdminNav(withAuthSlot(await page.text(), email), admin);
+            return new Response(request.method === "HEAD" ? null : body, {
+              status: page.status,
+              headers: page.headers
+            });
+          }
+          return page;
         }
-        return page;
       }
       return env.ASSETS.fetch(request);
     }

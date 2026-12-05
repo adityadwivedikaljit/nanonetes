@@ -32,6 +32,68 @@ export const ADMIN_ROW = (links = true): string =>
     : "") +
   `</div>`;
 
+/** The one identity slot the bar carries, and the signed-out form of it. */
+export const AUTH_SLOT = '<div class="auth-slot" id="auth-slot"><a class="auth-signin" href="/account/">Sign in</a></div>';
+
+/**
+ * Fill the identity slot for a person the server already knows.
+ *
+ * The bar ships with "Sign in" baked in, and auth.js corrects it once Firebase
+ * answers — that correction is the two-second flash of "Sign in" on a page the
+ * person is signed in to. When the request carries a live company session the
+ * server already knows the answer, so it renders the signed-in chip directly and
+ * the first paint is correct. The client still owns the menu, the sign-out and
+ * the claim (auth.js re-renders over this), so nothing is duplicated.
+ *
+ * Returns the input untouched when there is no identity: an anonymous visit is
+ * byte-identical to the page on disk.
+ */
+export function withAuthSlot(html: string, email: string | null): string {
+  if (!email) return html;
+  const at = html.indexOf(AUTH_SLOT);
+  if (at < 0) return html;
+  // A chip, not the full menu: the menu needs a click handler and a live token,
+  // which only the client can own. This is what the first paint shows.
+  const initial = (email[0] || "n").toUpperCase();
+  const chip =
+    `<div class="auth-slot" id="auth-slot"><details class="auth-account">` +
+    `<summary><span class="auth-monogram">${initial}</span>` +
+    `<span class="auth-label">${email.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!))}</span></summary>` +
+    `</details></div>`;
+  return html.slice(0, at) + chip + html.slice(at + AUTH_SLOT.length);
+}
+
+/**
+ * Prove a live company session and return the signed-in email, or null.
+ * Same transport as proveAdmin — the cookie is HttpOnly, so only a server-to-
+ * server question can say who holds it. Kept separate because this answer is
+ * needed for every public page, not only for an admin's.
+ */
+export async function proveIdentity(req: Request, fetchImpl: typeof fetch = fetch): Promise<string | null> {
+  const seen = (req.headers.get("Cookie") || "")
+    .split(";")
+    .map((part) => part.trim())
+    .filter((part) => part.startsWith(SESSION_COOKIE + "="));
+  if (seen.length !== 1) return null;
+  const token = seen[0]!.slice(SESSION_COOKIE.length + 1);
+  if (!SESSION_SHAPE.test(token)) return null;
+  try {
+    const res = await fetchImpl(`${AUTH_HOST}/api/me`, {
+      method: "GET",
+      headers: { cookie: `${SESSION_COOKIE}=${token}`, accept: "application/json" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { user?: { id?: unknown; email?: unknown } };
+    const user = body?.user;
+    if (!user || typeof user.id !== "string" || !user.id) return null;
+    return typeof user.email === "string" && user.email ? user.email : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Fill the slot for a proved admin; leave the slot untouched for everyone else.
  *

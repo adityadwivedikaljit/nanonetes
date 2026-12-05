@@ -20,6 +20,24 @@ export async function memberLogin(req:Request,env:PlatformEnv):Promise<Response|
  // mints the member session from that answer. No cross-site form, no Origin to
  // trust, no second sign-in.
  if(u.pathname==='/member/signin'&&req.method==='GET'){
+   // The entry point every "sign in to Studio" link uses. It must USE the
+   // company session, not bounce to the login page: the browser is already on
+   // this host, so the Domain=.nanonetes.com cookie is right here. A signed-in
+   // person is exchanged straight into their workspace; only someone with no
+   // company session at all sees the login page.
+   const company=cookie(req,'nn_session')||'';
+   if(/^[a-f0-9]{64}$/.test(company)){
+     const res=await fetch('https://auth.nanonetes.com/api/me',{method:'GET',headers:{cookie:'nn_session='+company,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(5000)}).catch(()=>null);
+     const me=res&&res.ok?await res.json().catch(()=>null) as {user?:{id?:unknown;email?:unknown;isAdmin?:unknown;verified?:unknown}}|null:null;
+     const user=me?.user;
+     if(user&&typeof user.id==='string'&&user.id){
+       const owner=await uidKey('nanonetes/member/'+user.id), token=secret(),ttl=3600;
+       const prev=cookie(req,SESSION);if(/^[a-f0-9]{48}$/.test(prev))await env.STUDIO_SITES.delete('members/sessions/'+await uidKey(prev));
+       await env.STUDIO_SITES.put('members/sessions/'+await uidKey(token),JSON.stringify({owner,email:typeof user.email==='string'?user.email:'',verified:user.verified===true,staff:user.isAdmin===true,expires:Date.now()+ttl*1000}),{expirationTtl:ttl});
+       const h=new Headers({'location':'/member/','cache-control':'no-store','referrer-policy':'no-referrer'});h.append('set-cookie',setCookie(SESSION,token,ttl));
+       return new Response(null,{status:303,headers:h});
+     }
+   }
    return redirect('/studio/login.html');
  }
  if(u.pathname==='/member/exchange'&&req.method==='POST'){

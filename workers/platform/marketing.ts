@@ -1,5 +1,5 @@
 import { data, esc, type PublicAssets } from './knowledge.ts';
-import { withAdminNav } from './admin-nav.ts';
+import { withAdminNav, withAuthSlot } from './admin-nav.ts';
 
 export const guides = ['instruments','regions','brain','mindlink','studio','agents','pricing'] as const;
 export type Guide = 'home' | typeof guides[number];
@@ -28,7 +28,7 @@ const csp=["default-src 'none'","script-src 'self' 'sha256-86FdJuDrlxbTLH+fWdiK6
  * session, never by a header the client controls. Omitting it means "not
  * proved": the page is then returned exactly as authored, marker and all.
  */
-export async function marketing(req:Request,assets:PublicAssets,guide:Guide,admin=false){
+export async function marketing(req:Request,assets:PublicAssets,guide:Guide,admin=false,email:string|null=null){
   const file=guide==='home'?'home.html':'guides/'+guide+'.html';
   const r=await assets.fetch(new Request('https://nanonetes.com/platform/'+file));
   if(!r.ok)return new Response('This guide is temporarily unavailable.',{status:503,headers:{'cache-control':'no-store'}});
@@ -41,5 +41,5 @@ export async function marketing(req:Request,assets:PublicAssets,guide:Guide,admi
   let html=await r.text();
   if(guide==='pricing')html=html.replace('<!--PRICES--><!--/PRICES-->',await priceList(req,assets));
   if(new URL(req.url).hostname==='www.nanonetes.com')html=html.replace(/href="https:\/\/studio\.nanonetes\.com\/member\/([^"#]*)"/g,(_,tail:string)=>`href="https://studio.nanonetes.com/member/${tail}${tail?'&amp;':'?'}brand=www"`);
-  return new Response(withAdminNav(html,admin),{headers});
+  return new Response(withAdminNav(withAuthSlot(html,email),admin),{headers});
 }

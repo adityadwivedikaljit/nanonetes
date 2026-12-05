@@ -7,18 +7,23 @@ const actor=(owner:string):Member=>({owner,email:owner.slice(0,4)+'@example.test
 function req(path:string,method='GET',data?:unknown,headers:Record<string,string>={}){const url=new URL(path,'https://studio.nanonetes.com');return new Request(url,{method,headers:{origin:url.origin,'content-type':'application/json',...headers},...(data===undefined?{}:{body:JSON.stringify(data)})});}
 Deno.test('two member accounts have disjoint directories, immutable hostname ownership, private drafts and independent publication',async()=>{const {env,state}=fixture();const call=(m:Member,p:string,method='GET',data?:unknown)=>workspaceAPI(req('/member/api/'+p,method,data),env,m,state);const a=await(await call(A,'client-projects','POST',{name:'Alice site',slug:'clinic'})).json();assert.equal(a.project.id,'clinic-wn');assert.equal((await call(B,'client-projects','POST',{name:'Other site',slug:'clinic'})).status,409);const bb=await(await call(B,'client-projects','POST',{name:'Unnamed address'})).json();assert.match(bb.project.id,/^s-[a-f0-9]{24}-wn$/);
  assert.deepEqual((await(await call(B,'client-projects')).json()).projects.map((p:{id:string})=>p.id),[bb.project.id]);assert.equal((await call(B,'client-page?id=clinic-wn')).status,404);assert.equal((await call(A,'client-page?id=portfolio-bombay-bake-house')).status,404);const s=await(await call(A,'client-page?id=clinic-wn')).json();await call(A,'client-page?id=clinic-wn','PUT',{html:'<h1>Owned</h1>',revision:s.revision});assert.equal((await memberWebsite(req('https://clinic-wn.nanonetes.com/'),env))?.status,404);const pub=await(await call(A,'client-publication?id=clinic-wn')).json();assert.equal(pub.liveUrl,'https://clinic-wn.nanonetes.com/');assert.equal((await call({...A,verified:false},'client-publish?id=clinic-wn','POST',pub)).status,403);assert.equal((await call(A,'client-publish?id=clinic-wn','POST',{revision:pub.revision,draftRevision:pub.draftRevision})).status,200);const page=await memberWebsite(req('https://clinic-wn.nanonetes.com/'),env);assert.equal(await page?.text(),'<h1>Owned</h1>');assert.match(page?.headers.get('content-security-policy')||'',/sandbox/);assert.doesNotMatch(page?.headers.get('content-security-policy')||'',/allow-same-origin/);});
-Deno.test('one company sign-in opens the member Studio: /member/signin hands the browser to the studio login, and a company session mints the member session with no staff claim',async()=>{const {env}=fixture();
+Deno.test('one company sign-in opens the member Studio: /member/signin exchanges the company cookie, and no company session still reaches the login page',async()=>{const {env}=fixture();
  // The old apex handoff (nonce + cross-site form POST) is gone: a cross-origin form
  // arrives with `Origin: null` and can never be trusted. The two-entry contract now:
- const start=await memberLogin(req('/member/signin'),env);
- assert.equal(start?.status,303);
- assert.equal(start?.headers.get('location'),'/studio/login.html');
- // A company session (nn_session) is what opens a member session — verified by the
- // one host that mints it, never by an Origin header the browser sent.
+ //  - WITH a company session: /member/signin uses it and opens the workspace. It
+ //    must not bounce to the login page — that bounce is what made the owner sign
+ //    in twice on one company.
  const company='c'.repeat(64);
  const realFetch=globalThis.fetch;
  globalThis.fetch=(async(target:RequestInfo|URL,init?:RequestInit)=>{const u=new URL(target instanceof Request?target.url:String(target));assert.equal(u.hostname,'auth.nanonetes.com');assert.equal(u.pathname,'/api/me');const sent=new Headers(init?.headers).get('cookie')||'';assert.equal(sent,'nn_session='+company,'the studio presents the company cookie to the one host that can judge it');return Response.json({user:{id:'company-member',email:'m@example.test',isAdmin:false,verified:true}});}) as typeof fetch;
  try{
+  const auto=await memberLogin(new Request('https://studio.nanonetes.com/member/signin',{headers:{cookie:'nn_session='+company}}),env);
+  assert.equal(auto?.status,303,'a signed-in person is exchanged, not asked again');
+  assert.equal(auto?.headers.get('location'),'/member/');
+  //  - WITHOUT one: the login page is the only remaining door.
+  const bare=await memberLogin(req('/member/signin'),env);
+  assert.equal(bare?.status,303);
+  assert.equal(bare?.headers.get('location'),'/studio/login.html');
   const good=await memberLogin(new Request('https://studio.nanonetes.com/member/exchange',{method:'POST',headers:{origin:'https://studio.nanonetes.com',cookie:'nn_session='+company}}),env);
   assert.equal(good?.status,303);
   const memberCookie=good!.headers.getSetCookie().find(k=>k.startsWith('__Host-webnetes-member='))!.split(';')[0]!;

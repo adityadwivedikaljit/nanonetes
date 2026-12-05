@@ -13,7 +13,7 @@
  * hostname gets the 404 page — never brand content.
  */
 import { SITES, APEX } from "../../roster/site-map.js";
-import { proveAdmin, withAdminNav } from "../platform/admin-nav.ts";
+import { proveAdmin, proveIdentity, withAdminNav, withAuthSlot } from "../platform/admin-nav.ts";
 import { composePage, pageNameOfSlug, type SiteCustomCode } from "../../shared/webnetes/layout/page-model.ts";
 import { citizen } from "../../shared/webnetes/catalog/registry.ts";
 import { isoDate, siteSeoFilesFor, withDefaultCanonical, type SitePageInput } from "../../shared/webnetes/seo.ts";
@@ -1329,16 +1329,27 @@ export default {
       // slot can be filled for a proved admin — and the only place a non-admin's
       // copy can stay byte-identical. Every other apex path passes through
       // untouched: the asset server is a cache, not a decorator.
-      if ((path === "/" || path === "/index.html") && (request.method === "GET" || request.method === "HEAD") && await proveAdmin(request)) {
-        const page = await env.ASSETS.fetch(request);
-        if (page.ok) {
-          const body = withAdminNav(await page.text(), true);
-          return new Response(request.method === "HEAD" ? null : body, {
-            status: page.status,
-            headers: page.headers,
-          });
+      if ((path === "/" || path === "/index.html") && (request.method === "GET" || request.method === "HEAD")) {
+        // One server-to-server question answers both the admin row and the
+        // identity chip; the identity answer is also what removes the flash of
+        // "Sign in" on a page the person is already signed in to.
+        const cookie = request.headers.get("Cookie") || "";
+        if (cookie.includes("nn_session=")) {
+          const page = await env.ASSETS.fetch(request);
+          if (page.ok) {
+            // Two questions, answered independently: an identity can be known
+            // without being an admin, and an admin claim must not depend on the
+            // profile carrying an email.
+            const email = await proveIdentity(request);
+            const admin = await proveAdmin(request);
+            const body = withAdminNav(withAuthSlot(await page.text(), email), admin);
+            return new Response(request.method === "HEAD" ? null : body, {
+              status: page.status,
+              headers: page.headers,
+            });
+          }
+          return page;
         }
-        return page;
       }
       return env.ASSETS.fetch(request);
     }

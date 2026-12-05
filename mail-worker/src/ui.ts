@@ -685,15 +685,42 @@ export const UI = `<!doctype html>
     if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); $("csend").click(); }
   });
 
-  // ── boot: validate the stored token; otherwise ride the Firebase session ──
+  // ── boot: the stored token, then the company session, then Firebase ──
   mode = localStorage.getItem("nnmail.mode") === "orig" ? "orig" : "reader";
+
+  // ONE SIGN-IN FOR THE COMPANY. The owner already signed in on nanonetes.com
+  // holds the domain-wide nn_session cookie, and the browser sends it with
+  // this same-origin request without any script reading it. The server decides
+  // whether it belongs to the owner; if it does, the webmail opens with no login
+  // form at all. Tried BEFORE Firebase so the owner is never asked for a
+  // password they already gave.
+  async function companySession() {
+    try {
+      const r = await fetch("/mail/api/mailboxes", {
+        cache: "no-store", credentials: "same-origin",
+        headers: { accept: "application/json" }, signal: AbortSignal.timeout(8000),
+      });
+      if (r.status !== 200) return false;
+      const d = await r.json();
+      if (!d || !d.ok) return false;
+      showApp(); render(); return true;
+    } catch { return false; }
+  }
+
   const bootToken = sessionStorage.getItem("nnmail.token");
   if (bootToken) {
     token = bootToken;
     try { const d = await api("/mailboxes"); if (d.ok) { showApp(); render(); return; } } catch (e) { if (e.status !== 401) { showApp(); render(); return; } }
   }
+  if (await companySession()) return;
   await new Promise((res) => auth.onAuthStateChanged(async (u) => {
-    if (!u) { showLogin(""); res(); return; }
+    if (!u) {
+      // No Firebase session in this tab — but the company cookie may still be
+      // good (a fresh browser, or one minted on another surface). One more try
+      // before the form appears.
+      if (await companySession()) { res(); return; }
+      showLogin(""); res(); return;
+    }
     try {
       const idr = await u.getIdTokenResult(true);
       if (idr.claims.admin !== true) { showLogin("this account is not the domain's owner"); res(); return; }

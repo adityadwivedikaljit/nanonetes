@@ -147,6 +147,52 @@ const certToSpki = (pem: string): ArrayBuffer => {
 
 type Claims = { admin?: boolean; exp?: number; aud?: string; iss?: string };
 
+/**
+ * The owner, proved from the company session.
+ *
+ * Mail used to accept nothing but a Firebase Bearer token, so a person already
+ * signed in to nanonetes.com — holding the domain-wide `nn_session` cookie —
+ * was asked to sign in AGAIN on mail.nanonetes.com. That is the one thing the
+ * company's identity rule forbids ("once you sign in, it stays").
+ *
+ * The cookie is HttpOnly, so no script can read it and no client can vouch for
+ * it; the claim is settled server to server against the auth host. Same shape
+ * the studio's /member/exchange uses. Refuses an absent, malformed, unreachable
+ * or non-admin answer, and never invents an owner.
+ */
+const AUTH_HOST = "https://auth.nanonetes.com";
+const sessionOwner = async (request: Request, t?: Timer): Promise<Claims | null> => {
+  const seen = (request.headers.get("cookie") || "")
+    .split(";").map((p) => p.trim()).filter((p) => p.startsWith("nn_session="));
+  if (seen.length !== 1) return null;
+  const token = seen[0]!.slice("nn_session=".length);
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
+  try {
+    const res = await fetch(`${AUTH_HOST}/api/me`, {
+      method: "GET",
+      headers: { cookie: `nn_session=${token}`, accept: "application/json" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(5000),
+    });
+    t?.lap("session");
+    if (!res.ok) return null;
+    const body = await res.json() as { user?: { id?: unknown; isAdmin?: unknown } };
+    const user = body?.user;
+    if (!user || typeof user.id !== "string" || !user.id || user.isAdmin !== true) return null;
+    // The webmail reads no claim beyond "this is the owner", so the shape stops here.
+    return { admin: true };
+  } catch {
+    return null;
+  }
+};
+
+/** The owner, by either proof: a Firebase Bearer token, or the company session. */
+const verifyOwner = async (request: Request, t?: Timer): Promise<Claims | null> => {
+  const bearer = await verifyAdmin(request, t);
+  if (bearer) return bearer;
+  return sessionOwner(request, t);
+};
+
 const verifyAdmin = async (request: Request, t?: Timer): Promise<Claims | null> => {
   try {
     const auth = request.headers.get("authorization") || "";
@@ -345,7 +391,10 @@ const handleFetch = async (request: Request, env: Env): Promise<Response> => {
     return new Response(null, { status: 204, headers: { "access-control-allow-headers": "authorization,content-type" } });
   }
 
-  const claims = await verifyAdmin(request, t);
+  // A Bearer token (the webmail's own sign-in) or the company session cookie —
+  // whichever the browser already holds. Mail is the owner's door, and the owner
+  // should never be asked twice.
+  const claims = await verifyOwner(request, t);
   if (!claims) return json({ ok: false, error: "log in as the domain's owner" }, 401, {}, t);
 
   await ensureSchema(env.MAILDB, env.MAILKV);

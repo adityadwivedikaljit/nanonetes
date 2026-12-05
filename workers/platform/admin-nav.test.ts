@@ -4,7 +4,7 @@
  *
  *   deno task test-hosts   (or: deno test --allow-read=. workers/platform/admin-nav.test.ts)
  */
-import { ADMIN_ROW, ADMIN_SLOT, proveAdmin, withAdminNav } from "./admin-nav.ts";
+import { ADMIN_ROW, ADMIN_SLOT, proveAdmin, withAdminNav, withAuthSlot } from "./admin-nav.ts";
 
 const page = `<header class="nn-head"><nav>…</nav>${ADMIN_SLOT}<div class="nn-right">…</div></header>`;
 
@@ -73,4 +73,22 @@ Deno.test("proveAdmin trusts only a well-formed company cookie and a real claim"
   // The one true case.
   const real = new Request("https://nanonetes.com/", { headers: { cookie: `nn_session=${cookie}` } });
   if (!(await proveAdmin(real, ok({ user: { isAdmin: true } })))) throw new Error("a real admin claim was refused");
+});
+
+Deno.test("a signer-in's first paint carries the identity chip; an anonymous visit is untouched", () => {
+  const page = `<header><nav>…</nav><div class="auth-slot" id="auth-slot"><a class="auth-signin" href="/account/">Sign in</a></div></header>`;
+  // No identity: byte-identical, still the signed-out control.
+  if (withAuthSlot(page, null) !== page) throw new Error("an anonymous page was modified");
+  // Known identity: the chip replaces the Sign in link, so nothing flashes.
+  const out = withAuthSlot(page, "dwikaljit@gmail.com");
+  if (out.includes("auth-signin")) throw new Error("the signed-out control survived for a signed-in person");
+  if (!out.includes("dwikaljit@gmail.com")) throw new Error("the chip does not carry the address");
+  if (!out.includes('class="auth-monogram"')) throw new Error("the chip has no monogram");
+  if (out.includes("nn-admin")) throw new Error("the chip leaked the admin row");
+});
+
+Deno.test("the chip escapes an address that tries to leave its element", () => {
+  const page = `<div class="auth-slot" id="auth-slot"><a class="auth-signin" href="/account/">Sign in</a></div>`;
+  const out = withAuthSlot(page, `"><script>alert(1)</script>@x.test`);
+  if (out.includes("<script>")) throw new Error("an address was interpolated as markup");
 });
