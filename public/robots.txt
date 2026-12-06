@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /data/
-Disallow: /master-dashboard
+# Private surfaces: a signed-out visitor can only reach a sign-in prompt here,
+# and the owner's own areas are gated server-side. Nothing to index.
+Disallow: /account/
+Disallow: /workspace/
+Disallow: /studio/
+
 Sitemap: https://nanonetes.com/sitemap.xml
